@@ -98,7 +98,8 @@ jobs:
         run: node scripts/cve.mjs nvd
       - name: Version ranges from vendor CSAF advisories and OSV (no AI model; My software matching)
         # Match schema 4.3 and 4.4: the CSAF documents the PSIRT and ICS collectors list (at most 200 a run, each read again
-        # when its advisory changes) and OSV's per-ecosystem exports (config/match/osv.json, once a day, only when changed),
+        # when its advisory changes) and OSV (config/match/osv.json: each ecosystem read in full once, then only the records
+        # changed since its checkpoint, from the head of modified_id.csv; no whole export is downloaded again),
         # parsed by rules into cache/cve/ranges/, beside the corpus's own ranges. Optional: a failing host or ecosystem keeps
         # its last good ranges, backs off and after a day is a pipeline-alert; it never stops the corpus or the commit.
         # Time-boxed (the step limit, and each command's own budget) so the job never reaches its own limit before the

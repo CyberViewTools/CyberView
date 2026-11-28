@@ -5,8 +5,8 @@
 //   csaf [--max N] [--minutes M]   the CSAF 2.0 documents the PSIRT and ICS collectors list (data/psirt, data/ics): each
 //                                  read again when its advisory changed, at most N a run (default 200), one at a time per
 //                                  host -> CVE_CORPUS/ranges/csaf.jsonl (one document per line)
-//   osv [--force] [--minutes M]    OSV's per-ecosystem exports (config/match/osv.json), at most once a day each and only
-//                                  when changed (ETag) -> CVE_CORPUS/ranges/osv/<ecosystem>.jsonl
+//   osv [--force] [--minutes M]    OSV (config/match/osv.json): one bootstrap per ecosystem, then each run only the records
+//                                  changed since its checkpoint (modified_id.csv head) -> CVE_CORPUS/ranges/osv/<eco>.jsonl
 //   kev                            CISA's catalog against every other source and the product dictionary (data/products)
 //                                  -> CVE_CORPUS/ranges/kev.jsonl (run after scripts/products.mjs build)
 //   stats                          what is on file
@@ -120,55 +120,131 @@ async function csafCmd() {
 
 /* ---------- OSV ---------- */
 
+// Per ecosystem (config/match/osv.json), never a whole export after the first read:
+//   bootstrap, once: ecosystems in `bootstrap_zip` (most of their export is CVE records) read all.zip one time; the others
+//     (npm: mostly malicious-package reports; Ubuntu: 847 MB) read modified_id.csv and queue every id that can name a CVE
+//     (osvWanted), fetched one record at a time over as many runs as it takes (`max_records_per_run`);
+//   every run after: only the head of modified_id.csv (byte ranges, newest first) down to the checkpoint, then each changed
+//     record that can name a CVE. A record that is now withdrawn or names no CVE leaves the file (the source says so); a
+//     record that cannot be read stays queued. Ecosystems in `hold` are not read at all (Ubuntu: see config note).
 function* jsonFiles(dir) { for (const f of readdirSync(dir)) { const p = join(dir, f); if (statSync(p).isDirectory()) yield* jsonFiles(p); else if (f.endsWith(".json")) yield p; } }
+const ecoFile = (eco) => join(OSV_DIR, `${eco.replace(/[^A-Za-z0-9.-]/g, "_")}.jsonl`);
+const err = (code) => Object.assign(new Error(code), { code });
+const docOf = (o, eco) => ({ src: "osv", doc: o.doc, at: o.at, url: o.url, eco, packages: o.packages, lines: o.lines });
+const addStats = (agg, s) => { for (const [k, v] of Object.entries(s || {})) agg[k] = (agg[k] || 0) + v; };
+
+/** The ids modified since `since`: the head of modified_id.csv read in byte ranges until it reaches `since` (or the whole
+ *  list when there is no checkpoint, the server ignores ranges, or the list turns out not to be newest first). */
+async function modifiedSince(url, since, chunk = 512 * 1024, maxBytes = 64e6) {
+  const all = [];
+  let off = 0, text = "";
+  for (;;) {
+    const r = await fetch(url, { headers: { ...UA, ...(since ? { range: `bytes=${off}-${off + chunk - 1}` } : {}) }, signal: AbortSignal.timeout(5 * 6e4) });
+    if (r.status === 416) break;
+    if (!r.ok) throw err(`http_${r.status}`);
+    const body = await r.text(), whole = r.status !== 206;
+    text += body; off += Buffer.byteLength(body);
+    const cut = whole ? text.length : text.lastIndexOf("\n") + 1;
+    const entries = R.parseModifiedIds(text.slice(0, cut)); text = text.slice(cut);
+    all.push(...entries);
+    if (whole || body.length < chunk) break;
+    if (all.length > 1 && all[0].at < all[all.length - 1].at) return modifiedSince(url, "", chunk, maxBytes);   // not newest first: read it all
+    if (R.osvChanged(entries, since).done || off >= maxBytes) break;
+  }
+  return all;
+}
+
+async function fetchRecords(base, eco, ids, { concurrency = 8, deadline }) {
+  const got = new Map(), failed = [];
+  let i = 0;
+  const worker = async () => {
+    while (i < ids.length && Date.now() < deadline) {
+      const id = ids[i++];
+      try { got.set(id, await get(`${base}/${encodeURIComponent(eco)}/${encodeURIComponent(id)}.json`, { as: "json", timeoutMs: 30000, retries: 1, key: `osv-${eco}` })); }
+      catch (e) { if (e && e.code === "http_404") got.set(id, null); else failed.push(id); }
+    }
+  };
+  await Promise.all(Array.from({ length: concurrency }, worker));
+  return { got, failed, left: ids.slice(i) };
+}
+
+async function bootstrapZip(base, eco, maxBytes) {
+  const tmp = join(RDIR, `.osv-${process.pid}`);
+  try {
+    const r = await fetch(`${base}/${encodeURIComponent(eco)}/all.zip`, { headers: UA, signal: AbortSignal.timeout(15 * 6e4) });
+    if (!r.ok) throw err(`http_${r.status}`);
+    const len = Number(r.headers.get("content-length")) || 0; if (len > maxBytes) throw err(`too_large_${Math.round(len / 1e6)}MB`);
+    const buf = Buffer.from(await r.arrayBuffer());
+    rmSync(tmp, { recursive: true, force: true }); mkdirSync(join(tmp, "x"), { recursive: true });
+    writeFileSync(join(tmp, "all.zip"), buf);
+    // OSV's zip is unpacked by the system's unzip into its own empty folder; the files are only ever read as JSON data
+    const u = spawnSync("unzip", ["-qq", "-o", join(tmp, "all.zip"), "-d", join(tmp, "x")], { stdio: ["ignore", "ignore", "pipe"], maxBuffer: 1 << 20 });
+    if (u.status !== 0) throw err(`unzip_${u.status}`);
+    const docs = new Map(), agg = {}; let records = 0;
+    for (const p of jsonFiles(join(tmp, "x"))) {
+      records++; let doc; try { doc = JSON.parse(readFileSync(p, "utf8")); } catch { agg.bad_json = (agg.bad_json || 0) + 1; continue; }
+      const o = R.osvRanges(doc); addStats(agg, o.stats);
+      if (o.lines.length) docs.set(o.doc, docOf(o, eco));
+    }
+    return { docs, agg, records, zip_bytes: buf.length };
+  } finally { rmSync(tmp, { recursive: true, force: true }); }
+}
+
 async function osvCmd() {
-  const cfg = readJson(join(ROOT, "config", "match", "osv.json"), {}) || {}, force = process.argv.includes("--force"), budget = (Number(arg("minutes", 25)) || 25) * 6e4;
+  const cfg = readJson(join(ROOT, "config", "match", "osv.json"), {}) || {}, force = process.argv.includes("--force"), budget = (Number(arg("minutes", 15)) || 15) * 6e4;
   const st = readJson(STATE, {}) || {}; st.osv ||= {};
   const meta = readMeta(); (meta.counts.osv ||= {}); (meta.files ||= {}).osv ||= {};
-  const base = String(cfg.base || "https://osv-vulnerabilities.storage.googleapis.com").replace(/\/$/, ""), every = (Number(cfg.every_hours) || 24) * 36e5, maxBytes = (Number(cfg.max_zip_mb) || 800) * 1e6;
-  let changed = 0;
+  const base = String(cfg.base || "https://osv-vulnerabilities.storage.googleapis.com").replace(/\/$/, ""), every = (Number(cfg.every_hours) || 1) * 36e5, maxBytes = (Number(cfg.max_zip_mb) || 100) * 1e6;
+  const perRun = Number(cfg.max_records_per_run) || 5000, hold = new Set(Array.isArray(cfg.hold) ? cfg.hold : []), zipFirst = new Set(Array.isArray(cfg.bootstrap_zip) ? cfg.bootstrap_zip : []);
+  let read = 0;
   for (const eco of Array.isArray(cfg.ecosystems) ? cfg.ecosystems : []) {
-    const hk = `osv:${eco}`, s = st.osv[eco] || {}, file = join(OSV_DIR, `${eco.replace(/[^A-Za-z0-9.-]/g, "_")}.jsonl`);
+    const hk = `osv:${eco}`, file = ecoFile(eco), s = (st.osv[eco] ||= {});
+    if (hold.has(eco)) { meta.counts.osv[eco] = { ...(meta.counts.osv[eco] || {}), held: true }; continue; }
     if (Date.now() - T0 > budget) { console.log(`  ${eco}: time budget spent, next run`); continue; }
     if (!due(meta.sources[hk])) { console.log(`  ${eco}: backing off until ${meta.sources[hk].next_try_at}`); continue; }
-    if (!force && existsSync(file) && s.checked_at && Date.now() - Date.parse(s.checked_at) < every) continue;
-    const url = `${base}/${encodeURIComponent(eco)}/all.zip`, tmp = join(RDIR, `.osv-${process.pid}`);
+    if (!force && s.checkpoint && !(s.queue || []).length && s.checked_at && Date.now() - Date.parse(s.checked_at) < every) continue;
     try {
-      const headers = { ...UA, ...(s.etag && existsSync(file) ? { "if-none-match": s.etag } : {}) };
-      const r = await fetch(url, { headers, signal: AbortSignal.timeout(15 * 6e4) });
-      if (r.status === 304) { st.osv[eco] = { ...s, checked_at: nowIso() }; health(meta, hk, { ok: true, items: s.docs || 0 }); console.log(`  ${eco}: unchanged`); continue; }
-      if (!r.ok) throw Object.assign(new Error(`http_${r.status}`), { code: `http_${r.status}` });
-      const len = Number(r.headers.get("content-length")) || 0; if (len > maxBytes) throw Object.assign(new Error("too_large"), { code: `too_large_${Math.round(len / 1e6)}MB` });
-      const buf = Buffer.from(await r.arrayBuffer());
-      rmSync(tmp, { recursive: true, force: true }); mkdirSync(join(tmp, "x"), { recursive: true });
-      writeFileSync(join(tmp, "all.zip"), buf);
-      // OSV's zip is unpacked by the system's unzip into its own empty folder; the files are only ever read as JSON data
-      const u = spawnSync("unzip", ["-qq", "-o", join(tmp, "all.zip"), "-d", join(tmp, "x")], { stdio: ["ignore", "ignore", "pipe"], maxBuffer: 1 << 20 });
-      if (u.status !== 0) throw Object.assign(new Error("unzip"), { code: `unzip_${u.status}` });
-      const agg = {}, out = [];
-      let records = 0;
-      for (const p of jsonFiles(join(tmp, "x"))) {
-        records++; let doc; try { doc = JSON.parse(readFileSync(p, "utf8")); } catch { agg.bad_json = (agg.bad_json || 0) + 1; continue; }
-        const o = R.osvRanges(doc); for (const [k, v] of Object.entries(o.stats)) agg[k] = (agg[k] || 0) + v;
-        if (o.lines.length) out.push({ src: "osv", doc: o.doc, at: o.at, url: o.url, eco, packages: o.packages, lines: o.lines });
+      const docs = new Map(); for await (const d of readDocs(file)) docs.set(d.doc, d);
+      const agg = {}; let fetched = 0, note = "";
+      if (!s.checkpoint && zipFirst.has(eco)) {
+        // bootstrap by one download; the checkpoint is set before it, so anything changed meanwhile is read next run
+        const t0 = nowIso(), z = await bootstrapZip(base, eco, maxBytes);
+        docs.clear(); for (const [k, v] of z.docs) docs.set(k, v); addStats(agg, z.agg);
+        Object.assign(s, { mode: "zip", checkpoint: t0, queue: [], bootstrapped_at: nowIso(), zip_bytes: z.zip_bytes, records: z.records });
+        note = `bootstrap: all.zip ${Math.round(z.zip_bytes / 1e6)} MB, ${z.records} record(s)`;
+      } else {
+        const list = await modifiedSince(`${base}/${encodeURIComponent(eco)}/modified_id.csv`, s.checkpoint || "");
+        const ch = R.osvChanged(list, s.checkpoint || "");
+        if (!s.checkpoint) { Object.assign(s, { mode: "records", bootstrapped_at: nowIso(), listed: list.length }); note = `bootstrap: ${list.length} id(s) listed, ${ch.ids.length} can name a CVE`; }
+        s.queue = [...new Set([...(s.queue || []), ...ch.ids])]; s.checkpoint = ch.newest || s.checkpoint || nowIso();
+        const todo = s.queue.slice(0, perRun), res = await fetchRecords(base, eco, todo, { deadline: T0 + budget });
+        for (const [id, doc] of res.got) {
+          fetched++;
+          const o = doc ? R.osvRanges(doc) : null; if (o) addStats(agg, o.stats);
+          if (o && o.lines.length) docs.set(o.doc, docOf(o, eco)); else docs.delete(id);
+        }
+        s.queue = [...res.failed, ...res.left, ...s.queue.slice(todo.length)];
+        if (res.failed.length && !res.got.size) throw err(`records_failed_${res.failed.length}`);
+        note = `${note ? note + "; " : ""}${ch.ids.length} changed, ${fetched} fetched, ${s.queue.length} queued`;
       }
-      out.sort((a, b) => (a.doc < b.doc ? -1 : 1));
+      s.checked_at = nowIso();
+      const out = [...docs.values()].sort((a, b) => (a.doc < b.doc ? -1 : 1));
       writeDocs(file, out);
       const ranges = out.reduce((a, d) => a + d.lines.reduce((b, l) => b + l.e.reduce((c, e) => c + e.ranges.length, 0), 0), 0);
-      st.osv[eco] = { etag: r.headers.get("etag") || "", checked_at: nowIso(), changed_at: nowIso(), zip_bytes: buf.length, records, docs: out.length };
-      meta.counts.osv[eco] = { records, docs: out.length, lines: out.reduce((a, d) => a + d.lines.length, 0), ranges, cves: new Set(out.flatMap((d) => d.lines.map((l) => l.cve))).size, zip_bytes: buf.length, stats: agg };
+      meta.counts.osv[eco] = { mode: s.mode, docs: out.length, lines: out.reduce((a, d) => a + d.lines.length, 0), ranges, cves: new Set(out.flatMap((d) => d.lines.map((l) => l.cve))).size,
+        queued: (s.queue || []).length, checkpoint: s.checkpoint, ...(s.zip_bytes ? { bootstrap_zip_bytes: s.zip_bytes } : {}), last_run: { fetched, stats: agg } };
       meta.files.osv[eco] = size(file);
-      health(meta, hk, { ok: true, items: out.length }); changed++;
-      console.log(`  ${eco}: ${records} record(s), ${out.length} with a CVE and a range, ${ranges} range(s); zip ${Math.round(buf.length / 1e6)} MB, stored ${Math.round(size(file) / 1e6)} MB`);
+      health(meta, hk, { ok: true, items: out.length }); read++;
+      console.log(`  ${eco}: ${note}; ${out.length} record(s) with a CVE and a range, ${ranges} range(s), stored ${Math.round(size(file) / 1e5) / 10} MB`);
     } catch (e) {
       health(meta, hk, { ok: false, error: String((e && (e.code || e.message)) || "error") });
       console.log(`  ${eco}: FAILED ${(e && (e.code || e.message)) || e}; the last good ranges are kept`);
-    } finally { rmSync(tmp, { recursive: true, force: true }); }
+    }
   }
   mkdirSync(RDIR, { recursive: true }); writeJson(STATE, st);
   const tot = Object.values(meta.counts.osv).reduce((a, x) => ({ docs: a.docs + (x.docs || 0), ranges: a.ranges + (x.ranges || 0) }), { docs: 0, ranges: 0 });
   saveMeta(meta, `OSV: ${tot.docs} records with a CVE, ${tot.ranges} ranges`);
-  console.log(`RANGES OSV: ${changed} ecosystem(s) read; ${tot.docs} record(s), ${tot.ranges} range(s) on file.`);
+  console.log(`RANGES OSV: ${read} ecosystem(s) read; ${tot.docs} record(s), ${tot.ranges} range(s) on file.`);
 }
 
 /* ---------- KEV ---------- */

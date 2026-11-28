@@ -270,10 +270,7 @@ export function osvRanges(doc, { url = "" } = {}) {
   const out = { doc: id, at, url: url || (id ? `https://osv.dev/vulnerability/${encodeURIComponent(id)}` : ""), packages: [], lines: [], stats };
   if (!doc || typeof doc !== "object" || !id) return out;
   if (doc.withdrawn) { stats.withdrawn++; return out; }
-  const cves = osvCves(doc);
-  if (!cves.length) { stats.no_cve++; return out; }
-  if (OSV_BUNDLES.test(id) && cves.length > 1) { stats.bundle++; return out; }
-  const byKey = new Map();
+  const cves = osvCves(doc), byKey = new Map();
   for (const a of arr(doc.affected)) {
     const p = a && a.package; if (!p || !p.name) continue;
     stats.packages++;
@@ -307,6 +304,9 @@ export function osvRanges(doc, { url = "" } = {}) {
     } else if (vers.length) stats.versions_dropped += vers.length;
     if (!usable && !vers.length) stats.no_range++;
   }
+  // the record is read in full first (so its counts say what it held), then kept only when it speaks for CVEs
+  if (!cves.length) { stats.no_cve++; return out; }
+  if (OSV_BUNDLES.test(id) && cves.length > 1) { stats.bundle++; return out; }
   const e = [...byKey.values()].filter((x) => x.ranges.length).slice(0, ENTRY_CAP);
   const seen = new Set();
   for (const x of byKey.values()) if (x.purl && purlId(x.purl) && !seen.has(x.purl)) { seen.add(x.purl); out.packages.push({ purl: x.purl, name: x.pkg, ecosystem: x.eco }); }
@@ -411,4 +411,32 @@ export function csafTargets(psirt, ics) {
   for (const a of arr(psirt)) if (a && a.csaf) add(a.csaf, a.updated || a.published, a.vendor, `psirt:${a.vkey || ""}`);
   for (const a of arr(ics)) if (a && ICS_CSAF.has(a.source) && /\.json$/i.test(String(a.doc || ""))) add(a.doc, a.updated || a.published, a.vendor, `ics:${a.source}`);
   return [...by.values()].sort((a, b) => (a.updated < b.updated ? 1 : a.updated > b.updated ? -1 : a.url < b.url ? -1 : 1));
+}
+
+/* ---------- OSV incremental reading (after one bootstrap, only changed records) ---------- */
+
+// OSV publishes, per ecosystem, modified_id.csv: one "<modified>,<id>" line per record, newest first. After the first read
+// of an ecosystem (one all.zip, or this list plus one fetch per record), each run reads only the head of the list and fetches
+// the records modified since its checkpoint; whole exports are never downloaded again.
+/** modified_id.csv text -> [{at, id}]; with partial, the last line (cut by a byte range) is left out. */
+export function parseModifiedIds(text, { partial = false } = {}) {
+  const lines = String(text || "").split("\n"); if (partial) lines.pop();
+  const out = [];
+  for (const l of lines) { const m = /^\s*(\d{4}-\d{2}-\d{2}T[0-9:.]+Z?)\s*,\s*([A-Za-z0-9._:\/-]{3,120})\s*$/.exec(l); if (m) out.push({ at: m[1], id: m[2].slice(m[2].lastIndexOf("/") + 1) }); }
+  return out;
+}
+/** May this OSV id speak for a CVE? Malicious-package reports (MAL-) never do, and advisory bundles (USN-, DSA-, DLA-, ...)
+ *  are covered by the per-CVE records (UBUNTU-CVE-*, DEBIAN-CVE-*) of the same ecosystem; both are never fetched. */
+export function osvWanted(id) { const s = String(id || ""); return !!s && !/^MAL-/i.test(s) && !OSV_BUNDLES.test(s); }
+/** The head of modified_id.csv -> {ids: wanted ids modified after `since` (each once), newest (the new checkpoint), done
+ *  (the list reached `since`, so nothing older needs reading)}. */
+export function osvChanged(entries, since) {
+  const ids = [], seen = new Set(); let newest = since || "", done = false;
+  for (const e of arr(entries)) {
+    if (!e || !e.at) continue;
+    if (e.at > newest) newest = e.at;
+    if (since && e.at <= since) { done = true; continue; }
+    if (osvWanted(e.id) && !seen.has(e.id)) { seen.add(e.id); ids.push(e.id); }
+  }
+  return { ids, newest, done };
 }

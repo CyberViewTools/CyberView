@@ -332,3 +332,67 @@ test("csafTargets: the CSAF documents the PSIRT and ICS collectors list, https o
     { url: "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-169-04.json", updated: "2026-06-19T06:00:00Z", vendor: "Schneider Electric", src: "ics:cisa" }]);
   assert.deepEqual(R.csafTargets(null, undefined), []);
 });
+
+/* ---------- documents fetched from a GitHub runner (tests/fixtures/ranges/README.md) ---------- */
+
+test("4.4 OSV DEBIAN-CVE-2024-6387: three Debian releases, each its own distro range; the enumerated versions beside the range are dropped", () => {
+  const o = osv("DEBIAN-CVE-2024-6387"), l = o.lines[0];
+  assert.deepEqual([l.cve, l.doc, l.at], ["CVE-2024-6387", "DEBIAN-CVE-2024-6387", "2026-11-24T09:47:26.990469392Z"]);
+  const deb = (rel, fixed) => ({ vendor: "", product: "openssh", pkg: "openssh", eco: "Debian", purl: "pkg:deb/debian/openssh", ranges: [{ status: "affected", distro: { name: "debian", release: rel }, scheme: "deb", vtype: `Debian:${rel}`, fixed }] });
+  assert.deepEqual(l.e, [deb("12", "1:9.2p1-2+deb12u3"), deb("13", "1:9.7p1-7"), deb("14", "1:9.7p1-7")]);
+  assert.deepEqual(o.stats.versions_dropped, 3);
+  assert.deepEqual(o.packages, [{ purl: "pkg:deb/debian/openssh", name: "openssh", ecosystem: "Debian" }]);
+});
+
+test("4.4 OSV OSV-2020-111 (OSS-Fuzz): the GIT range is dropped and counted; a record naming no CVE gives no line and no package", () => {
+  const o = osv("OSV-2020-111");
+  assert.deepEqual(o.lines, []); assert.deepEqual(o.packages, []);
+  assert.deepEqual([o.stats.git, o.stats.no_cve, o.stats.no_range, o.stats.packages], [1, 1, 1, 1]);
+  // the same rule inside a record that does name a CVE: its GIT range alone leaves the package with no range and no line
+  const withCve = R.osvRanges({ ...fx("ranges/osv/OSV-2020-111.json"), aliases: ["CVE-2020-0001"] });
+  assert.deepEqual([withCve.lines.length, withCve.stats.git, withCve.stats.no_range], [0, 1, 1]);
+});
+
+test("4.3 CSAF Cisco cisco-sa-nginx-nov-2026-e8jska2s (Cisco's own document): products named by family, no versions -> no ranges, every statement counted", () => {
+  const out = R.csafRanges(fx("ranges/csaf/cisco-sa-nginx-nov-2026-e8jska2s.json"), { url: "https://www.cisco.com/.well-known/csaf/2026/cisco-sa-nginx-nov-2026-e8jska2s.json" });
+  assert.equal(out.doc, "cisco-sa-nginx-nov-2026-e8jska2s"); assert.equal(out.at, "2026-11-27T20:04:26+00:00");
+  assert.deepEqual(out.lines, []);
+  assert.deepEqual([out.stats.statements, out.stats.no_version], [10, 10]);
+  // the products still reach the dictionary
+  assert.deepEqual(out.products.map((p) => p.product), ["Cisco Identity Services Engine Software", "Cisco Intersight Virtual Appliance"]);
+});
+
+test("4.3 CSAF ABB 2NGA002995: listed versions per product under a nested product name; a fixed build beside them is unaffected", () => {
+  const out = R.csafRanges(fx("ranges/csaf/abb-2nga002995.json"), { url: "https://psirt.abb.com/csaf/2026/2nga002995.json" });
+  assert.equal(out.doc, "2NGA002995");
+  const a = line(out, "CVE-2026-4641"), b = line(out, "CVE-2026-4642");
+  assert.deepEqual(ent(a, "REX610"), { vendor: "ABB", product: "REX610", ranges: [{ status: "affected", exact: ["1.0", "1.1", "1.2"] }] });
+  assert.deepEqual(ent(a, "REX615").ranges, [{ status: "affected", exact: ["PCL1 (6.0)", "PCL2 (SW 6.1)", "PCL3 (SW 6.2)"] }, { status: "unaffected", exact: ["SW 6.2.1 (PCL3)"] }]);
+  assert.deepEqual(ent(a, "REX640").ranges[1], { status: "unaffected", exact: ["SW 6.2.1 (PCL7)"] });
+  // CVE-2026-4642 lists fewer builds and no fix
+  assert.deepEqual(ent(b, "REX615").ranges, [{ status: "affected", exact: ["PCL1 (6.0)"] }]);
+  assert.ok(!ent(b, "REX640"));
+});
+
+test("4.3 CSAF Siemens SSA-443410: vers:intdot bounds and vers:all, one entry per product", () => {
+  const l = line(R.csafRanges(fx("ranges/csaf/ssa-443410.json"), { url: "https://cert-portal.siemens.com/productcert/csaf/ssa-443410.json" }), "CVE-2026-111497");
+  assert.equal(l.doc, "SSA-443410"); assert.equal(l.e.length, 10);
+  assert.deepEqual(ent(l, "Cloud Connector Configurator"), { vendor: "Siemens", product: "Cloud Connector Configurator", ranges: [{ status: "affected", vtype: "vers:intdot", fixed: "1.24.3" }] });
+  assert.deepEqual(ent(l, "Industrial Edge Hub").ranges, [{ status: "affected", vtype: "vers:all", all_versions: true }]);
+  assert.deepEqual(ent(l, "Common Configurator on Device (CC on Edge)").ranges, [{ status: "affected", vtype: "vers:intdot", fixed: "2.7.2" }]);
+});
+
+test("OSV incremental reading: only ids that can name a CVE are fetched, only those modified after the checkpoint", () => {
+  // ids and modified times of the real records above
+  const recs = ["DEBIAN-CVE-2024-6387", "GHSA-35jh-r3h4-6jhm", "GHSA-qppj-fm5r-hxr3", "GO-2022-0969", "OSV-2020-111", "UBUNTU-CVE-2024-6387"].map((f) => { const d = fx(`ranges/osv/${f}.json`); return { at: d.modified, id: d.id }; })
+    .sort((a, b) => (a.at < b.at ? 1 : -1));
+  for (const id of ["GHSA-35jh-r3h4-6jhm", "UBUNTU-CVE-2024-6387", "DEBIAN-CVE-2024-6387", "GO-2022-0969", "OSV-2020-111"]) assert.ok(R.osvWanted(id), id);
+  for (const id of ["USN-6859-1", "DSA-5724-1", ""]) assert.ok(!R.osvWanted(id), id);
+  const all = R.osvChanged(recs, "");
+  assert.deepEqual(all.ids, recs.map((r) => r.id)); assert.equal(all.newest, "2026-11-24T10:01:54Z"); assert.equal(all.done, false);
+  // after a checkpoint of 2026-01-01 only the records changed since are read, and the list is known to be complete there
+  const since = R.osvChanged(recs, "2026-01-01T00:00:00Z");
+  assert.deepEqual(since.ids, ["UBUNTU-CVE-2024-6387", "DEBIAN-CVE-2024-6387", "GHSA-qppj-fm5r-hxr3"]);
+  assert.equal(since.done, true); assert.equal(since.newest, "2026-11-24T10:01:54Z");
+  assert.deepEqual(R.osvChanged(recs, "2026-11-24T10:01:54Z"), { ids: [], newest: "2026-11-24T10:01:54Z", done: true });
+});

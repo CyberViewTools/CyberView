@@ -27,3 +27,13 @@ tests are written out by hand from these documents.
   `https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/<year>/<n>xxx/<id>.json`: CVE-2021-27104 (no
   versions at all) and CVE-2022-26134 (two product names that KEV writes as one), both 23:05:24Z-23:05:25Z. Other CVE
   List records are used from `../products/cvelist/` and `../cve-ranges/`.
+- Fetched unmodified from a GitHub Actions runner at 2026-11-28T23:29:46Z (the session that wrote the tests cannot reach
+  these hosts):
+  - `csaf/cisco-sa-nginx-nov-2026-e8jska2s.json`: `https://www.cisco.com/.well-known/csaf/2026/cisco-sa-nginx-nov-2026-e8jska2s.json`
+  - `csaf/abb-2nga002995.json`: ABB PSIRT's CSAF document `https://psirt.abb.com/csaf/2026/2nga002995.json`
+  - `csaf/ssa-443410.json`: Siemens ProductCERT's CSAF document `https://cert-portal.siemens.com/productcert/csaf/ssa-443410.json`
+  - `osv/DEBIAN-CVE-2024-6387.json`: `https://osv-vulnerabilities.storage.googleapis.com/Debian/DEBIAN-CVE-2024-6387.json`
+  - `osv/OSV-2020-111.json` (OSS-Fuzz, a GIT range): `https://api.osv.dev/v1/vulns/OSV-2020-111`
+  - `osv-index/ecosystems.txt`: `https://osv-vulnerabilities.storage.googleapis.com/ecosystems.txt`
+  - `osv-index/all-zip-sizes.txt`: the size in bytes of `https://osv-vulnerabilities.storage.googleapis.com/<ecosystem>/all.zip`
+    for each ecosystem in config/match/osv.json, as the runner measured it (the zips themselves are not kept)

@@ -228,7 +228,10 @@ function capSource(entries) {
     const keepSet = new Set(all.sort((x, y) => y.w - x.w || x.i - y.i).slice(0, SRC_CAP).map((x) => `${x.ei}/${x.ri}`));
     out.forEach((e, ei) => { const before = e.ranges.length; e.ranges = e.ranges.filter((_, ri) => keepSet.has(`${ei}/${ri}`)); if (e.ranges.length < before) e.cut = true; });
   }
-  if (out.length > ENTRY_CAP) { out.length = ENTRY_CAP; out[ENTRY_CAP - 1].cut = true; }
+  if (out.length > ENTRY_CAP) {   // entries that still hold ranges first, then name-only ones, each in the order listed
+    const keepE = new Set([...out.filter((e) => e.ranges.length), ...out.filter((e) => !e.ranges.length)].slice(0, ENTRY_CAP));
+    const kept = out.filter((e) => keepE.has(e)); kept[kept.length - 1].cut = true; return kept;
+  }
   return out;
 }
 
@@ -251,12 +254,14 @@ function nvdMatch(m) {
   const f = splitCpe(m.criteria);
   if (f.length < 6 || !/^cpe$/i.test(f[0]) || f[1] !== "2.3") return null;
   const id = cpeId(m.criteria); if (!id) return null;
-  const field = (i) => { const t = vs(unesc(f[i])); return t && t !== "*" && t !== "-" ? t : ""; };
+  // "*" = any value (left out); "-" = not applicable, i.e. the plain release / no edition / no target, which is narrower than
+  // "*" and kept as "-" (NVD lists PAN-OS 10.2.9:- beside 10.2.9:h1, Ubuntu 22.10 sw_edition "-" beside 22.04 "lts")
+  const field = (i) => { const t = vs(unesc(f[i])); return t && t !== "*" ? t : ""; };
   const r = {};
   const si = vs(m.versionStartIncluding), se = vs(m.versionStartExcluding), ee = vs(m.versionEndExcluding), ei = vs(m.versionEndIncluding);
   if (si || se) { r.intro = si || se; r.intro_incl = !!si; }
   if (ee) r.fixed = ee; else if (ei) r.last = ei;
-  if (!si && !se && !ee && !ei) { const v = field(5); if (v) r.exact = [v]; else r.all_versions = true; }
+  if (!si && !se && !ee && !ei) { const v = field(5); if (v && v !== "-") r.exact = [v]; else r.all_versions = true; }   // version "-": unversioned (firmware, hardware)
   const upd = field(6); if (upd) r.update = upd;
   const ed = [field(7), field(9)].filter(Boolean); if (ed.length) r.editions = [...new Set(ed)];
   const tsw = field(10), thw = field(11); if (tsw) r.target_sw = tsw; if (thw) r.target_hw = thw;
@@ -302,7 +307,10 @@ export function nvdEntries(cve) {
     for (const n of nodes) for (const m of matches(n)) { if (!m || m.vulnerable !== true) continue; const mm = nvdMatch(m); if (mm) add(mm, cfg); }
   }
   const e = capSource([...byKey.values()].map((x) => { delete x._x; delete x._s; return x; }));
-  return e.length ? { e, req } : null;
+  // requirements of AND configurations whose ranges were all cut are dropped, and the rest renumbered
+  const used = [...new Set(e.flatMap((x) => x.ranges.map((r) => r.cfg)).filter((c) => c != null))].sort((a, b) => a - b), map = new Map(used.map((c, i) => [c, i]));
+  for (const x of e) for (const r of x.ranges) if (r.cfg != null) r.cfg = map.get(r.cfg);
+  return e.length ? { e, req: used.map((c) => req[c]) } : null;
 }
 
 const REF = { cna: (id) => `https://www.cve.org/CVERecord?id=${id}`, adp: (id) => `https://www.cve.org/CVERecord?id=${id}`, nvd: (id) => `https://nvd.nist.gov/vuln/detail/${id}` };

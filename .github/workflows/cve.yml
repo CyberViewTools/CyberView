@@ -10,7 +10,7 @@ on:
     - cron: "41 * * * *"
   push:
     branches: [main]
-    paths: [".github/workflows/cve.yml", "scripts/cve.mjs", "scripts/lib/cve.mjs", "scripts/cve-baseline.sh"]
+    paths: [".github/workflows/cve.yml", "scripts/cve.mjs", "scripts/lib/cve.mjs", "scripts/cve-baseline.sh", "scripts/products.mjs", "scripts/lib/products.mjs", "config/match/**"]
   # GitHub runs scheduled workflows late or not at all under load (19 Nov 2026: collect ran 3 times in a day), so every
   # finished deploy also starts this workflow; the gate below lets it through only when it is due
   workflow_run:
@@ -94,6 +94,18 @@ jobs:
         env:
           NVD_API_KEY: ${{ secrets.NVD_API_KEY }}
         run: node scripts/cve.mjs nvd
+      - name: The product dictionary (NVD's product list, then the rules; no AI model)
+        # NVD's Products API read alongside the step above, with its paging and pauses (a full read the first time, resumed
+        # across runs within a 20-minute budget, then only NVD's changes); then data/products/ is rebuilt from the corpus.
+        # Optional: a failure leaves the last good dictionary in place and the pipeline check reports the stale
+        # last_products_at as a pipeline-alert; it never stops the corpus from being saved or the commit below.
+        if: steps.gate.outputs.go == '1'
+        continue-on-error: true
+        env:
+          NVD_API_KEY: ${{ secrets.NVD_API_KEY }}
+        run: |
+          node scripts/products.mjs fetch --minutes 20 || echo "NVD product list not read this run; the dictionary uses the last copy"
+          node scripts/products.mjs build
       - name: Audit our counts against NVD and CISA
         if: steps.gate.outputs.go == '1'
         continue-on-error: true
@@ -110,7 +122,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           node -e 'const f="data/status.json",fs=require("fs"),s=JSON.parse(fs.readFileSync(f)),c=require(process.env.CVE_CORPUS+"/state.json");s.last_cve_at=new Date().toISOString().replace(/\.\d+Z$/,"Z");s.cve_total=c.total||s.cve_total;s.cve_note=`${c.total||"?"} CVEs; changes to ${c.delta_since||"?"}; EPSS ${c.epss_date||"?"}; ${(c.pending||[]).length} waiting`;fs.writeFileSync(f,JSON.stringify(s,null,2)+"\n")'
-          node scripts/data-commit.mjs "data: CVE corpus updated" data/leads data/status.json
+          prod=""; [ -d data/products ] && prod=data/products
+          node scripts/data-commit.mjs "data: CVE corpus updated" data/leads data/status.json $prod
       - name: Alert on failure
         if: failure()
         run: |

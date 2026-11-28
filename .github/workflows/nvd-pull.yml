@@ -12,20 +12,13 @@ jobs:
       - name: Fetch source documents, saved unmodified
         run: |
           set -uo pipefail
-          rm -rf out && mkdir -p out/osv out/csaf
+          rm -rf out && mkdir -p out/html
           UA="CyberView fixture fetch (https://cyberview.tools)"
-          get(){ curl -fsS --retry 4 --retry-delay 8 -A "$UA" "$1" -o "$2" || echo "FAILED $1" >> out/FAILED; sleep 3; }
-          B=https://osv-vulnerabilities.storage.googleapis.com
-          get "$B/ecosystems.txt" out/osv/ecosystems.txt
-          for eco in npm PyPI Maven Go crates.io NuGet RubyGems Packagist Hex Pub Debian Ubuntu Alpine; do
-            sz=$(curl -sSI -A "$UA" "$B/$eco/all.zip" | tr -d '\r' | awk 'tolower($1)=="content-length:"{print $2}')
-            echo "$eco ${sz:-unknown}" >> out/osv/all-zip-sizes.txt
-          done
-          get "$B/Debian/DEBIAN-CVE-2024-6387.json" out/osv/DEBIAN-CVE-2024-6387.json
-          get "https://api.osv.dev/v1/vulns/OSV-2020-111" out/osv/OSV-2020-111.json
-          get "https://www.cisco.com/.well-known/csaf/2026/cisco-sa-nginx-nov-2026-e8jska2s.json" out/csaf/cisco-sa-nginx-nov-2026-e8jska2s.json
-          get "https://psirt.abb.com/csaf/2026/2nga002995.json" out/csaf/abb-2nga002995.json
-          get "https://cert-portal.siemens.com/productcert/csaf/ssa-443410.json" out/csaf/ssa-443410.json
+          get(){ curl -fsSL --retry 4 --retry-delay 8 -A "$UA" "$1" -o "$2" || echo "FAILED $1" >> out/FAILED; sleep 3; }
+          get "https://aws.amazon.com/security/security-bulletins/AWS-2025-013/" out/html/aws-2025-013.html
+          get "https://www.twcert.org.tw/tw/cp-132-5429-4185b-1.html" out/html/twcert-cp-132-5429-4185b-1.html
+          get "https://gstreamer.freedesktop.org/security/sa-2026-0001.html" out/html/gstreamer-sa-2026-0001.html
+          get "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-109480" out/html/msrc-CVE-2026-109480.html
           date -u +%Y-%m-%dT%H:%M:%SZ > out/FETCHED_AT
           ls -la out/*; cat out/FAILED 2>/dev/null || true
       - name: Commit the replies to this branch

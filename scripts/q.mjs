@@ -14,7 +14,7 @@
 //   add --json to find/kev/leads for machine-readable output
 import { join } from "node:path";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
-import { DATA, readJson, listEventFiles, listDir, dayAgo } from "./lib/store.mjs";
+import { DATA, readJson, listEventFiles, listDir, dayAgo, runDays } from "./lib/store.mjs";
 
 const argv = process.argv.slice(2), cmd = argv[0] || "help";
 const flags = {}, words = [];
@@ -32,7 +32,7 @@ const events = () => listEventFiles().filter((x) => x.e).map((x) => x.e);
 const line = (e) => `${e.date} ${String(e.category).padEnd(11)} s${e.severity} ${e.status === "claimed" ? "claimed " : ""}${e.id} | ${cut(e.title, 110)}${e.duplicate_of ? " [duplicate of " + e.duplicate_of + "]" : ""}`;
 function runs(days) {
   const dir = join(DATA, "runs"); if (!existsSync(dir)) return [];
-  return readdirSync(dir).filter((d) => d >= dayAgo(days)).sort().flatMap((d) =>
+  return runDays(dir, dayAgo(days)).flatMap((d) =>
     readdirSync(join(dir, d)).filter((f) => f.endsWith(".json")).sort().map((f) => ({ day: d, file: f, r: readJson(join(dir, d, f), {}) })));
 }
 

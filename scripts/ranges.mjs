@@ -148,7 +148,7 @@ async function modifiedSince(url, since, chunk = 512 * 1024, maxBytes = 64e6) {
     const entries = R.parseModifiedIds(text.slice(0, cut)); text = text.slice(cut);
     all.push(...entries);
     if (whole || body.length < chunk) break;
-    if (all.length > 1 && all[0].at < all[all.length - 1].at) return modifiedSince(url, "", chunk, maxBytes);   // not newest first: read it all
+    if (all.length > 1 && R.timeKey(all[0].at) < R.timeKey(all[all.length - 1].at)) return modifiedSince(url, "", chunk, maxBytes);   // not newest first: read it all
     if (R.osvChanged(entries, since).done || off >= maxBytes) break;
   }
   return all;

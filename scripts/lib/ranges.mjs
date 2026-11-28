@@ -418,6 +418,12 @@ export function csafTargets(psirt, ics) {
 // OSV publishes, per ecosystem, modified_id.csv: one "<modified>,<id>" line per record, newest first. After the first read
 // of an ecosystem (one all.zip, or this list plus one fetch per record), each run reads only the head of the list and fetches
 // the records modified since its checkpoint; whole exports are never downloaded again.
+/** An OSV time -> a key that sorts in time order as a string: the fraction padded to nine digits
+ *  ("2026-11-28T22:00:06.656759644Z" and "2025-08-12T21:44:24Z" compare correctly; as written, "." sorts before "Z"). */
+export function timeKey(t) {
+  const m = /^(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2})(?:\.(\d{1,9}))?Z?$/.exec(String(t || "").trim());
+  return m ? `${m[1]}.${(m[2] || "").padEnd(9, "0")}Z` : String(t || "");
+}
 /** modified_id.csv text -> [{at, id}]; with partial, the last line (cut by a byte range) is left out. */
 export function parseModifiedIds(text, { partial = false } = {}) {
   const lines = String(text || "").split("\n"); if (partial) lines.pop();
@@ -431,11 +437,12 @@ export function osvWanted(id) { const s = String(id || ""); return !!s && !/^MAL
 /** The head of modified_id.csv -> {ids: wanted ids modified after `since` (each once), newest (the new checkpoint), done
  *  (the list reached `since`, so nothing older needs reading)}. */
 export function osvChanged(entries, since) {
-  const ids = [], seen = new Set(); let newest = since || "", done = false;
+  const ids = [], seen = new Set(), sk = since ? timeKey(since) : ""; let newest = since || "", done = false;
   for (const e of arr(entries)) {
     if (!e || !e.at) continue;
-    if (e.at > newest) newest = e.at;
-    if (since && e.at <= since) { done = true; continue; }
+    const k = timeKey(e.at);
+    if (k > timeKey(newest)) newest = e.at;
+    if (sk && k <= sk) { done = true; continue; }
     if (osvWanted(e.id) && !seen.has(e.id)) { seen.add(e.id); ids.push(e.id); }
   }
   return { ids, newest, done };

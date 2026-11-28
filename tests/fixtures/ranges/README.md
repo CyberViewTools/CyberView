@@ -37,3 +37,12 @@ tests are written out by hand from these documents.
   - `osv-index/ecosystems.txt`: `https://osv-vulnerabilities.storage.googleapis.com/ecosystems.txt`
   - `osv-index/all-zip-sizes.txt`: the size in bytes of `https://osv-vulnerabilities.storage.googleapis.com/<ecosystem>/all.zip`
     for each ecosystem in config/match/osv.json, as the runner measured it (the zips themselves are not kept)
+- Measured on a GitHub Actions runner at 2026-11-28T23:41:47Z (the time the runner recorded as FETCHED_AT-measure):
+  - `osv-index/shares.txt`: for every ecosystem in config/match/osv.json except Ubuntu, its all.zip
+    (`https://osv-vulnerabilities.storage.googleapis.com/<ecosystem>/all.zip`) downloaded and counted: size, records,
+    records whose id, aliases or upstream name a CVE (not withdrawn), the size of `<ecosystem>/modified_id.csv`, and the
+    compressed bytes of the CVE records. Ubuntu's zip was not downloaded; only its modified_id.csv size is given.
+  - `osv-index/npm-modified_id.head.csv` and `osv-index/Debian-modified_id.head.csv`: the first 65,536 bytes, byte for
+    byte, of `https://osv-vulnerabilities.storage.googleapis.com/npm/modified_id.csv` and
+    `https://osv-vulnerabilities.storage.googleapis.com/Debian/modified_id.csv` (the last line is cut by the byte range,
+    as in the collector's own head reads).

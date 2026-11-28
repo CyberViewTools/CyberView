@@ -396,3 +396,22 @@ test("OSV incremental reading: only ids that can name a CVE are fetched, only th
   assert.equal(since.done, true); assert.equal(since.newest, "2026-11-24T10:01:54Z");
   assert.deepEqual(R.osvChanged(recs, "2026-11-24T10:01:54Z"), { ids: [], newest: "2026-11-24T10:01:54Z", done: true });
 });
+
+test("OSV modified_id.csv, real bytes (npm and Debian heads): parsed, newest first, a cut last line left out, only changed CVE-capable ids", () => {
+  const head = (e) => readFileSync(new URL(`ranges/osv-index/${e}-modified_id.head.csv`, FX), "utf8");
+  const npm = R.parseModifiedIds(head("npm"), { partial: true }), deb = R.parseModifiedIds(head("Debian"), { partial: true });
+  assert.deepEqual([npm.length, deb.length], [1442, 1228]);   // 65,536 bytes each: the cut last line is not read
+  assert.deepEqual(npm[0], { at: "2026-11-28T21:30:04.405393438Z", id: "MAL-2026-20746" });
+  assert.deepEqual(deb[0], { at: "2026-11-28T22:00:06.656759644Z", id: "DEBIAN-CVE-2026-86312" });
+  // newest first in both (what the head-only read relies on), by time, not by the string as written
+  for (const l of [npm, deb]) for (let i = 1; i < l.length; i++) assert.ok(R.timeKey(l[i].at) <= R.timeKey(l[i - 1].at), l[i].id);
+  assert.ok(R.timeKey("2026-11-28T22:00:06.656759644Z") > R.timeKey("2026-11-28T22:00:06Z"));
+  assert.ok(!("2026-11-28T22:00:06.656759644Z" > "2026-11-28T22:00:06Z"), "as plain strings they compare the wrong way");
+  // npm: 1,433 of 1,442 are malicious-package reports, never fetched
+  assert.deepEqual(npm.filter((x) => R.osvWanted(x.id)).map((x) => x.id).slice(0, 3), ["GHSA-mmhx-hmjr-r674", "GHSA-8332-j7wj-wjw4", "GHSA-gg4r-jv3p-qx3c"]);
+  assert.equal(npm.filter((x) => R.osvWanted(x.id)).length, 9);
+  // a checkpoint at line 56 of npm's list: the one GHSA above it, nothing older; the list is known to be complete there
+  assert.deepEqual(R.osvChanged(npm, "2026-11-27T06:55:58.348385093Z"), { ids: ["GHSA-mmhx-hmjr-r674"], newest: "2026-11-28T21:30:04.405393438Z", done: true });
+  // Debian: the DLA bundle between two per-CVE records is skipped
+  assert.deepEqual(R.osvChanged(deb, "2026-11-28T21:00:05.582896423Z"), { ids: ["DEBIAN-CVE-2026-86312"], newest: "2026-11-28T22:00:06.656759644Z", done: true });
+});

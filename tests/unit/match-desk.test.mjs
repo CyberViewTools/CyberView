@@ -233,6 +233,23 @@ test("real pages: AWS's 'Affected version: ALL' states no version, so nothing is
   assert.deepEqual(calls.map((c) => c.role), ["match-range-reader"]);
   assert.equal(it.page.url, "https://aws.amazon.com/security/security-bulletins/AWS-2025-013/"); assert.ok(it.page.chars < 10000);
 });
+test("real pages: AWS's own 'Affected version: ALL' becomes an all-versions range, checked, affected only, never clearing", async () => {
+  const AWS = "https://aws.amazon.com/security/security-bulletins/AWS-2025-013/", aws = M.pageText(page("aws-2025-013.html"), "text/html"), prods = M.recordProducts(row("CVE-2025-6031"));
+  const all = { p: 0, status: "affected", all_versions: true, intro: "", fixed: "", last: "", exact: [], quote: "Affected version: ALL" };
+  const c = M.checkRangeProposal({ found: true, ranges: [all, { ...all, status: "unaffected" }, { ...all, fixed: "2.0" }, { ...all, quote: "Amazon Cloud Cam is a home security camera" }, { ...all, quote: "Affected version: every" }] }, { text: aws, products: prods });
+  assert.deepEqual(c.ranges, [{ p: 0, status: "affected", all_versions: true, intro: null, intro_incl: true, fixed: null, last: null, exact: [], quote: "Affected version: ALL" }]);
+  assert.deepEqual(c.dropped.map((d) => d.code), ["all-versions-unaffected", "all-versions-and-bounds", "all-not-in-quote", "quote-not-on-page"]);
+  const calls = [], prompts = [], base = pageDeps({ [AWS]: "aws-2025-013.html" }, calls, { found: true, ranges: [all] });
+  const deps = { ...base, call: async (role, prompt, o) => { prompts.push(prompt); calls.push({ role }); return role === "match-range-reader" ? { ok: true, json: { found: true, ranges: [all] } } : { ok: true, json: { ranges: [{ i: 0, verdict: "confirmed" }] } }; } };
+  const it = await rangeItem({ cve: "CVE-2025-6031", row: row("CVE-2025-6031"), reason: "new" }, ctxOf(deps));
+  assert.equal(it.status, "approved"); assert.deepEqual(calls.map((x) => x.role), ["match-range-reader", "match-range-checker"]);
+  assert.match(prompts[1], /"all_versions":true/, "the checker is told the range claims every version");
+  const [r] = M.aiRangeRecords([it]);
+  assert.deepEqual({ src: r.src, status: r.status, all_versions: r.all_versions, may_clear: r.may_clear, fixed: r.fixed, ref: r.ref, product: r.product_ref.product, evidence: r.evidence },
+    { src: "ai", status: "affected", all_versions: true, may_clear: false, fixed: null, ref: AWS, product: "Cloud Cam", evidence: "Affected version: ALL" });
+  assert.match(PR.rulesFor("match-range-reader"), /Never write "all_versions" with "unaffected"/);
+});
+
 test("real pages: the MSRC script shell is not relevant and costs no model call", async () => {
   const calls = [], it = await rangeItem({ cve: "CVE-2026-109480", row: row("CVE-2026-109480"), reason: "new" },
     ctxOf(pageDeps({ "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-109480": "msrc-CVE-2026-109480.html" }, calls, null)));

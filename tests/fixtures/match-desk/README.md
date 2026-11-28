@@ -29,7 +29,7 @@ written inside the tests (no model is ever called in a test), and every quote in
 - `fetched-2026-11-28/`: four advisory pages the proxy here could not reach, fetched unmodified from a GitHub Actions runner at
   2026-11-28T23:31:57Z (`FETCHED_AT`):
   - `aws-2025-013.html` (297 KB): `https://aws.amazon.com/security/security-bulletins/AWS-2025-013/`, the bulletin CVE-2025-6031
-    tags vendor-advisory ("Affected version: ALL": no version);
+    tags vendor-advisory ("Affected version: ALL": an all-versions statement);
   - `twcert-cp-132-5429-4185b-1.html`: `https://www.twcert.org.tw/tw/cp-132-5429-4185b-1.html` (CVE-2021-44160; the page asks
     readers to contact the hospital for the affected versions);
   - `gstreamer-sa-2026-0001.html`: `https://gstreamer.freedesktop.org/security/sa-2026-0001.html` (CVE-2026-1940, "GStreamer

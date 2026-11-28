@@ -114,6 +114,8 @@ export function pageRelevant(text, cve, products) {
 const NO_VERSION = /^(0|\*|-|\?|n\/?a|unspecified|unknown|all|all versions|earlier|previous versions|latest)$/i;
 const VERSION_RE = /^[A-Za-z0-9][A-Za-z0-9._+~:-]{0,63}$/;
 const WILDCARD = /(^|[._-])(x|\*)($|[._-])/i;
+// the words a quote must hold for an all-versions statement ("ALL", "all versions", "every version", Chinese 所有 / 全部)
+const ALL_WORDS = /\ball\b|\bevery\b|所有|全部/i;
 /** Pure: the CVE record's products (CNA and ADP affected entries) as [{vendor, product}], de-duplicated, at most PRODUCTS_MAX. */
 export function recordProducts(row) {
   const out = [], seen = new Set();
@@ -179,6 +181,21 @@ export function checkRangeProposal(reply, { text, products }) {
     const p = Number.isInteger(r.p) && r.p >= 0 && r.p < (products || []).length ? r.p : -1;
     if (p < 0) return drop("unknown-product");
     if (r.status !== "affected" && r.status !== "unaffected") return drop("status");
+    // a vendor's own "all versions are affected" is a statement too (AWS: "Affected version: ALL"). Affected only, never
+    // "unaffected", with no version beside it, quoted word for word; it flags affected and never clears (may_clear false)
+    if (r.all_versions === true) {
+      if (r.status !== "affected") return drop("all-versions-unaffected");
+      if ([r.intro, r.fixed, r.last, ...(Array.isArray(r.exact) ? r.exact : [])].map(vstr).some(Boolean)) return drop("all-versions-and-bounds");
+      const quote = txt(r.quote, 400);
+      if (!quote || quote.length > QUOTE_MAX) return drop(quote ? "quote-too-long" : "no-quote");
+      if (!quoteOnPage(quote, text)) return drop("quote-not-on-page");
+      const q = normQuote(quote).toLowerCase();
+      if (!ALL_WORDS.test(q)) return drop("all-not-in-quote");
+      if (many && !q.includes(normQuote(products[p].product).toLowerCase())) return drop("product-not-in-quote");
+      const out = { p, status: "affected", all_versions: true, intro: null, intro_incl: true, fixed: null, last: null, exact: [], quote: normQuote(quote) };
+      const k = JSON.stringify({ ...out, quote: "" }); if (seen.has(k)) return drop("duplicate"); seen.add(k);
+      return kept.push(out);
+    }
     const raw = [r.intro, r.fixed, r.last, ...(Array.isArray(r.exact) ? r.exact : [])].map((x) => txt(x, 80)).filter(Boolean);
     const intro = vstr(r.intro), fixed = vstr(r.fixed), last = vstr(r.last), exact = [...new Set((Array.isArray(r.exact) ? r.exact : []).map(vstr).filter(Boolean))].slice(0, EXACT_MAX);
     const vers = [intro, fixed, last, ...exact].filter(Boolean);
@@ -221,7 +238,7 @@ export function aiRangeRecords(items, { proven = false } = {}) {
     for (const r of it.proposal.ranges) {
       const pr = (it.products || [])[r.p] || {};
       out.push({ cve: it.cve, src: "ai", ref: it.advisory, status: r.status, scheme: null, intro: r.intro, intro_incl: r.intro_incl, fixed: r.fixed, last: r.last, exact: r.exact || [],
-        changes: [], open: false, all_versions: false, platforms: [], editions: [], update: null, target_sw: null, target_hw: null, modules: [], requires: [], distro: null, text_parsed: false,
+        changes: [], open: false, all_versions: r.all_versions === true, platforms: [], editions: [], update: null, target_sw: null, target_hw: null, modules: [], requires: [], distro: null, text_parsed: false,
         may_clear: proven === true, evidence: r.quote, checked_at: it.check && it.check.at, product_ref: { vendor: pr.vendor || "", product: pr.product || "" } });
     }
   }

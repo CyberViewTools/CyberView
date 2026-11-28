@@ -52,6 +52,6 @@ export function rangeReaderPrompt({ cve, desc, products, url, text }, md = null)
 }
 /** Range checker: the same CVE and page, and the ranges the script kept (numbered i), with their quotes. */
 export function rangeCheckerPrompt({ cve, desc, products, url, text }, ranges, md = null) {
-  const list = ranges.map((r, i) => ({ i, product: products[r.p] ? `${products[r.p].vendor} ${products[r.p].product}`.trim() : "", status: r.status, intro: r.intro, intro_included: r.intro_incl, fixed_first_unaffected: r.fixed, last_affected: r.last, exact: r.exact, quote: r.quote }));
+  const list = ranges.map((r, i) => ({ i, product: products[r.p] ? `${products[r.p].vendor} ${products[r.p].product}`.trim() : "", status: r.status, all_versions: r.all_versions === true, intro: r.intro, intro_included: r.intro_incl, fixed_first_unaffected: r.fixed, last_affected: r.last, exact: r.exact, quote: r.quote }));
   return [rulesFor("match-range-checker", md), "", DATA_NOTE, JSON_ONLY, wrap("THE CVE (JSON)", cveBlock(cve, desc, products)), wrap("THE RANGES TO CHECK (JSON)", JSON.stringify(list)), wrap(`THE ADVISORY PAGE (${one(url, 300)})`, cut(text))].join("\n");
 }

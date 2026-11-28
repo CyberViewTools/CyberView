@@ -25,7 +25,8 @@ const ROOT = join(import.meta.dirname, "..", "..");
 export const W = (() => { const sb = { window: {} }; vm.runInNewContext(readFileSync(join(ROOT, "site", "workbench-lib.js"), "utf8"), sb); return sb.window.CVWorkbench; })();
 
 export const V = 1;                                       // schema version of every file written to data/products/
-export const ID_RE = /^[^\sA-Z:]{1,80}:[^\sA-Z:]{1,200}$/; // vendor:product, lowercase, no spaces (purl ids keep '/' and '@')
+export const ID_RE = /^[^\sA-Z:]{1,80}:[^\sA-Z]{1,200}$/; // vendor:product, lowercase, no spaces (purl ids keep '/' and '@'; a
+                                                          // CPE product may hold an escaped ':', cisco:dna_spaces:_connector)
 export const NVD_API = "https://services.nvd.nist.gov/rest/json/cpes/2.0";
 export const NVD_STEMS = 3;                               // English title stems kept per NVD product
 export const LIMITS = { file: 5e6, alias_shard: 2e6, product_shard: 2e6 };
@@ -51,7 +52,7 @@ export function parseCpe(s) {
   else if (/^cpe:\/[aoh]?:/i.test(s)) { f = s.slice(5).split(":").map((x) => { try { return decodeURIComponent(x); } catch { return x; } }); f = [f[0], f[1], f[2], f[3], f[4], "", "", "", "", "", ""]; }
   else return null;
   const part = String(f[0] || "").toLowerCase(), vendor = cpeField(f[1]), product = cpeField(f[2]);
-  if (!/^[aoh]$/.test(part) || !vendor || !product || /[\s<>:]/.test(vendor + product) || vendor.length > 80 || product.length > 160) return null;
+  if (!/^[aoh]$/.test(part) || !vendor || !product || /[\s<>]/.test(vendor + product) || vendor.includes(":") || vendor.length > 80 || product.length > 160) return null;
   return { part, vendor, product, version: cpeField(f[3]), update: cpeField(f[4]), target_sw: cpeField(f[8]), target_hw: cpeField(f[9]) };
 }
 /** CPE string -> its product id ("vendor:product"), or null. */
@@ -129,23 +130,44 @@ function entry(cve, src, a) {
     ranged: Array.isArray(a.ranges) ? a.ranges.length > 0 : arr(a.versions).some((v) => v && !/^(n\/a|unspecified|unknown|)$/i.test(String(v.version || "").trim())) || a.defaultStatus === "affected" };
   return e.vendor || e.product || e.packageName || e.cpes.length ? e : null;
 }
-/** One corpus row (cache/cve/<year>.jsonl) -> identity entries. Reads the full-affected shape of design section 2 (`affected`:
- *  the assigner's and CISA's entries, each with `src` and its section 4 `ranges` or CVE JSON 5 `versions`), and today's
- *  compact rows (first vendor/product only); NVD's ranges (`aff`) add their CPE vendor:product as `nvd` entries.
- *  Rejected CVEs are left out of the lookup (design, builder's call). */
+/** One corpus row (cache/cve/<year>.jsonl) -> identity entries. The corpus shape of scripts/lib/cve.mjs (CORPUS_VERSION 3,
+ *  docs/schema.md): `rng`, every assigner and ADP affected entry ({src, org?, vendor, product, pkg?, coll?, repo?, cpes?
+ *  as "vendor:product" ids, part?, platforms?, ranges}), and `nrng.e`, NVD's entries ({src: "nvd", vendor, product, part,
+ *  cpes, ranges}); the same entries rangeRecords(row) turns into range records with this `product_ref`. A row from before
+ *  version 3 gives its first vendor/product and NVD's `aff` instead. Rejected CVEs are left out (design, builder's call). */
+const idCpe = (id, part) => { const i = String(id || "").indexOf(":"); return i > 0 ? `cpe:2.3:${/^[aoh]$/.test(part || "") ? part : "a"}:${id.slice(0, i)}:${id.slice(i + 1).replace(/:/g, "\\:")}` : null; };
 export function corpusEntries(row) {
   if (!row || row.state === "R" || !/^CVE-\d{4}-\d{4,}$/.test(row.id || "")) return [];
-  const out = [], list = Array.isArray(row.affected) ? row.affected : Array.isArray(row.af) ? row.af : null;
-  if (list) { for (const a of list) { const e = entry(row.id, ["cna", "adp", "nvd", "csaf", "osv", "kev"].includes(a && a.src) ? a.src : "cna", { ...a, packageName: a && (a.packageName || a.pkg), collectionURL: a && (a.collectionURL || a.repo) }); if (e) out.push(e); } }
-  else if (row.vendor || row.product) { const e = entry(row.id, "cna", { vendor: row.vendor, product: row.product }); if (e) out.push(e); }
+  const out = [], nv = row.nrng && Array.isArray(row.nrng.e) ? row.nrng.e : [];
+  for (const a of [...arr(row.rng), ...nv]) {
+    if (!a || typeof a !== "object") continue;
+    const e = entry(row.id, ["cna", "adp", "nvd"].includes(a.src) ? a.src : "cna", { vendor: a.vendor, product: a.product, packageName: a.pkg, collectionURL: a.coll,
+      cpes: arr(a.cpes).map((c) => idCpe(c, a.part)).filter(Boolean), platforms: a.platforms, ranges: arr(a.ranges) });
+    if (e) out.push(e);
+  }
+  if (Array.isArray(row.rng) || row.nrng) return out;
+  // before CORPUS_VERSION 3: the first vendor/product of the record and NVD's ranges (affectedFromNvd's shape)
+  if (row.vendor || row.product) { const e = entry(row.id, "cna", { vendor: row.vendor, product: row.product }); if (e) out.push(e); }
   const seen = new Set();
   for (const r of arr(row.aff)) {
     if (!r || !r.vendor || !r.product) continue;
-    const v = String(r.vendor).toLowerCase().replace(/ /g, "_"), p = String(r.product).toLowerCase().replace(/ /g, "_"), part = /^[aoh]$/.test(r.part || "") ? r.part : "a";
+    const v = String(r.vendor).toLowerCase().replace(/ /g, "_"), p = String(r.product).toLowerCase().replace(/ /g, "_");
     if (seen.has(v + ":" + p)) continue; seen.add(v + ":" + p);
-    out.push({ cve: row.id, src: "nvd", vendor: r.vendor, product: r.product, packageName: "", collectionURL: "", cpes: [`cpe:2.3:${part}:${v}:${p}`], platforms: [], ranged: true });
+    out.push({ cve: row.id, src: "nvd", vendor: r.vendor, product: r.product, packageName: "", collectionURL: "", cpes: [idCpe(`${v}:${p}`, r.part)], platforms: [], ranged: true });
   }
   return out;
+}
+/** A range record's product_ref (rangeRecords in scripts/lib/cve.mjs) -> the dictionary's product id and how it was found:
+ *  its CPE id (A), its package URL (A), else the rule join of its vendor and product name (B or C), else null. */
+export function productIdFor(dict, ref) {
+  if (!ref) return null;
+  for (const c of arr(ref.cpe)) if (dict.products.has(c)) return { id: c, strength: "A", via: "cpe" };
+  const purl = ref.package && purlFromPackage(ref.package, ref.collection);
+  if (purl && dict.purl.has(purl)) return { id: dict.purl.get(purl), strength: "A", via: "package" };
+  const name = ref.product || ref.package; if (!name) return null;
+  const VT = dict.config && dict.config.vendors, vk = ref.vendor ? W.normVendor(ref.vendor, VT, name) : "";
+  const j = dict.joins.get(`${vk}|${W.aliasKey(W.splitName(name, { vendor: ref.vendor || "", vendors: VT }))}`);
+  return j && j.id ? { id: j.id, strength: j.strength, via: j.via } : null;
 }
 /** OSV record -> [{cve, purl, name, ecosystem}], one per package. */
 export function osvPackages(doc) {
@@ -179,6 +201,9 @@ export function csafProducts(doc) {
         if (vendor && product && !out.has(vendor + "|" + product)) out.set(vendor + "|" + product, { vendor, product, cpe: h.cpe, purl: h.purl, cves });
         continue;
       }
+      // a leaf outside any product_name branch (Red Hat lists its packages under architecture branches): its purl names it
+      const ph = b.product && b.product.product_identification_helper, pu = ph && ph.purl && purlBase(ph.purl), pid = pu && purlId(pu);
+      if (vendor && pid && !out.has("purl|" + pu)) out.set("purl|" + pu, { vendor, product: pid.slice(pid.lastIndexOf("/") + 1).replace(/^[^:]*:/, ""), cpe: null, purl: pu, cves });
       walk(b.branches, vendor);
     }
   };
@@ -291,7 +316,7 @@ export function buildDictionary(inp, { holdOut = false } = {}) {
   // display name priority: 0 a vendor's own name from a record, KEV or CSAF; 1 the Scanner's label; 2 NVD's title; a name
   // given without a vendor drops to 3
   // (a vendor written as the CPE's own vendor code, "paloaltonetworks", is a code, not a display name: 2)
-  const seeDisplay = (id, name, vendor, pri) => { if (!name) return; if (!txt(vendor, 80)) pri = 3; else if (String(vendor).toLowerCase() === id.slice(0, id.indexOf(":"))) pri = Math.max(pri, 2); const m = display.get(id) || new Map(); display.set(id, m); const k = txt(name, 120) + "\u0000" + txt(vendor, 80), x = m.get(k) || [pri, 0]; x[0] = Math.min(x[0], pri); x[1]++; m.set(k, x); };
+  const seeDisplay = (id, name, vendor, pri) => { if (!name) return; if (!txt(vendor, 80)) pri = 3; else if (String(vendor) === id.slice(0, id.indexOf(":"))) pri = Math.max(pri, 2); const m = display.get(id) || new Map(); display.set(id, m); const k = txt(name, 120) + "\u0000" + txt(vendor, 80), x = m.get(k) || [pri, 0]; x[0] = Math.min(x[0], pri); x[1]++; m.set(k, x); };
   const ensure = (id, o = {}) => {
     if (!ID_RE.test(id || "")) { stats.bad_id++; return null; }
     let p = products.get(id);

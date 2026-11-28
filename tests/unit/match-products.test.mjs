@@ -8,7 +8,7 @@ import { readFileSync, mkdtempSync, readdirSync, existsSync, statSync } from "no
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 import * as P from "../../scripts/lib/products.mjs";
-import { compact } from "../../scripts/lib/cve.mjs";
+import { compact, nvdEntries, rangeRecords } from "../../scripts/lib/cve.mjs";
 
 const FX = new URL("../fixtures/", import.meta.url);
 const fx = (p) => JSON.parse(readFileSync(new URL(p, FX), "utf8"));
@@ -81,7 +81,7 @@ test("3.4 step 5: CSAF product trees give vendor and product names (real OASIS e
 
 test("NVD Products API replies are read into a compact store; merging is idempotent", () => {
   const rows = NVD_FILES.flatMap((f) => P.nvdRows(fx(`nvd-cpes/${f}`)));
-  assert.equal(rows.length, NVD_FILES.length * 200);
+  assert.equal(rows.length, NVD_FILES.reduce((n, f) => n + fx(`nvd-cpes/${f}`).products.length, 0));
   const ssh = rows.filter((r) => r.vp === "openbsd:openssh");
   assert.ok(ssh.length > 100 && ssh.every((r) => !/\d/.test(r.stem)), "the version is cut from every title");
   assert.ok(ssh.some((r) => r.stem === "OpenBSD OpenSSH"));
@@ -112,17 +112,36 @@ test("CVE JSON 5 records give identity entries for the assigner and CISA's ADP c
   assert.deepEqual(P.entriesFromRecord(null), []);
 });
 
-test("corpus rows: today's compact rows and the full-affected shape (design section 2) both give entries", () => {
-  // today's row: compact() of the real record, with NVD's ranges as our KEV file holds them (affectedFromNvd's shape)
-  const kev = KEV.find((k) => k.cve === "CVE-2026-123158"), row = { ...compact(rec("CVE-2026-123158")), aff: kev.affected };
-  const a = P.corpusEntries(row);
-  assert.equal(a[0].src, "cna"); assert.equal(a[0].cve, "CVE-2026-123158");
-  const nvd = a.filter((x) => x.src === "nvd");
-  assert.deepEqual(nvd.map((x) => P.cpeId(x.cpes[0])), ["openbsd:openssh"]);       // three ranges, one product
-  // the full shape: every assigner and CISA entry of the record, each with its src
-  const r = rec("CVE-2024-3400"), full = { ...compact(r), affected: [...r.containers.cna.affected.map((x) => ({ ...x, src: "cna" })), ...r.containers.adp.flatMap((c) => (c.affected || []).map((x) => ({ ...x, src: "adp" })))] };
-  assert.deepEqual(P.corpusEntries(full).map((x) => x.src + "|" + x.vendor + "|" + x.product), P.entriesFromRecord(r).filter((x) => !x.applicability).map((x) => x.src + "|" + x.vendor + "|" + x.product));
-  assert.deepEqual(P.corpusEntries({ ...row, state: "R" }), []);                     // rejected CVEs are left out
+test("corpus rows in the shape scripts/lib/cve.mjs keeps (rng, nrng) give one identity entry per affected entry", () => {
+  // B's real fixtures: a CVE List record through compact(), NVD's reply through nvdEntries()
+  for (const id of ["CVE-2024-3400", "CVE-2024-6387", "CVE-2021-44228", "CVE-2023-20198", "CVE-2025-0282"]) {
+    const row = { ...compact(fx(`cve-ranges/${id}.json`)), nrng: nvdEntries(fx(`nvd/${id}.json`).vulnerabilities[0].cve) };
+    const e = P.corpusEntries(row), recs = rangeRecords(row);
+    assert.equal(e.length, row.rng.length + row.nrng.e.length, id);
+    assert.ok(e.every((x) => x.cve === id));
+    // every NVD entry's CPE id survives the round trip
+    assert.deepEqual(e.filter((x) => x.src === "nvd").map((x) => P.cpeId(x.cpes[0])), row.nrng.e.map((x) => x.cpes[0]));
+    // the same entries rangeRecords() writes: each record's product_ref names an entry's vendor/product/package
+    for (const r of recs) assert.ok(e.some((x) => x.src === r.src && x.vendor === r.product_ref.vendor && x.product === r.product_ref.product), `${id} ${r.product_ref.product}`);
+  }
+  const ssh = P.corpusEntries({ ...compact(fx("cve-ranges/CVE-2024-6387.json")), nrng: nvdEntries(fx("nvd/CVE-2024-6387.json").vulnerabilities[0].cve) });
+  const rhel = ssh.find((x) => x.product === "Red Hat Enterprise Linux 9");
+  assert.equal(P.cpeId(rhel.cpes[0]), "redhat:enterprise_linux"); assert.equal(rhel.packageName, "openssh");
+  assert.ok(ssh.some((x) => x.src === "nvd" && P.cpeId(x.cpes[0]) === "openbsd:openssh"));
+  // an older row (before CORPUS_VERSION 3): its first vendor/product and NVD's ranges as our KEV file holds them
+  const kev = KEV.find((k) => k.cve === "CVE-2026-123158"), { rng, ...old } = compact(rec("CVE-2026-123158"));
+  assert.deepEqual(P.corpusEntries({ ...old, aff: kev.affected }).filter((x) => x.src === "nvd").map((x) => P.cpeId(x.cpes[0])), ["openbsd:openssh"]);
+  assert.deepEqual(P.corpusEntries({ ...compact(fx("cve-ranges/CVE-2024-3400.json")), state: "R" }), []);   // rejected CVEs are left out
+});
+
+test("every range record of the corpus fixtures finds its product id in a dictionary built from those rows", () => {
+  const ids = ["CVE-2024-3400", "CVE-2024-6387", "CVE-2021-44228", "CVE-2023-20198", "CVE-2025-0282"];
+  const rows = ids.map((id) => ({ ...compact(fx(`cve-ranges/${id}.json`)), nrng: nvdEntries(fx(`nvd/${id}.json`).vulnerabilities[0].cve) }));
+  const d = P.buildDictionary(inputs({ entries: rows.flatMap((r) => P.corpusEntries(r)) }));
+  let n = 0, a = 0;
+  for (const r of rows.flatMap((row) => rangeRecords(row))) { const x = P.productIdFor(d, r.product_ref); n++; assert.ok(x && d.products.has(x.id), r.product_ref.product); if (x.strength === "A") a++; }
+  assert.ok(n > 50 && a > 0);
+  assert.equal(P.productIdFor(d, { vendor: "Palo Alto Networks", product: "PAN-OS", cpe: [] }).id, "paloaltonetworks:pan-os");
 });
 
 test("3.4 step 1: NVD's product list seeds one product per vendor:product, with its titles as aliases (A)", () => {
@@ -215,6 +234,32 @@ test("3.5: renames (successor) from NVD's deprecations and from the hand table",
   const hand = P.buildDictionary(inputs({ nvd: nvdStore(NVD_FILES.filter((f) => f !== "connect-secure.json")),
     config: { vendors: VENDORS, renames: { renames: [{ from: "pulsesecure:pulse_connect_secure", to: "ivanti:connect_secure" }] } } }));
   assert.equal(hand.products.get("pulsesecure:pulse_connect_secure").successor, "ivanti:connect_secure");
+});
+
+test("3.5 families: NVD's release products join their base (windows_10_22h2 in microsoft:windows_10)", () => {
+  assert.ok(BUILT.products.has("microsoft:windows_10"));                         // from NVD's reply for the base product
+  assert.equal(BUILT.products.get("microsoft:windows_10_22h2").family, "microsoft:windows_10");
+  assert.equal(BUILT.products.get("microsoft:windows_11_22h2").family, null);    // NVD's list here has no windows_11 base
+  assert.equal(BUILT.products.get("microsoft:windows_10").family, null);
+  // the assigner's names alone (Microsoft's cpeApplicability left out): a release NVD lists joins it; a release it does not
+  // list gets its own id in the family of the base, and is not listed as unresolved
+  const names = inputs(); names.entries = names.entries.filter((e) => !e.applicability);
+  const d = P.buildDictionary(names);
+  assert.deepEqual(d.joins.get("microsoft|windows_10_22h2"), { id: "microsoft:windows_10_22h2", strength: "B", via: "keys" });
+  assert.deepEqual(d.joins.get("microsoft|windows_10_21h2"), { id: "microsoft:windows_10_21h2", strength: "B", via: "family" });
+  assert.equal(d.products.get("microsoft:windows_10_21h2").family, "microsoft:windows_10");
+  assert.deepEqual(d.products.get("microsoft:windows_10_21h2").basis, ["rule"]);
+  assert.ok(!d.unresolved.some((u) => u.id === "microsoft:windows_10_21h2"));
+  assert.equal(P.resolveName(d, "Microsoft", "Windows 10 Version 21H2 for x64-based Systems").id, "microsoft:windows_10_21h2");
+});
+
+test("3.4 step 5, A path: a CSAF product's CPE or purl helper names its product (Red Hat RHSA-2024:4312)", () => {
+  const rh = P.csafProducts(CSAF.find((d) => /4312/.test(JSON.stringify(d.document && d.document.tracking && d.document.tracking.id))));
+  assert.deepEqual(rh.filter((p) => p.cpe).map((p) => `${p.product}|${p.cpe}`).sort(), ["Red Hat Enterprise Linux AppStream (v. 9)|redhat:enterprise_linux", "Red Hat Enterprise Linux BaseOS (v. 9)|redhat:enterprise_linux"]);
+  assert.ok(rh.some((p) => p.purl === "pkg:rpm/redhat/openssh-askpass"));
+  assert.ok(to(BUILT, "enterprise_linux_appstream").includes("redhat:enterprise_linux|A|cpe"));
+  assert.ok(BUILT.products.get("rpm:redhat/openssh-askpass").basis.includes("package"));
+  assert.ok(!BUILT.aliases.has("openssh_askpass"), "a distribution package is reached by its purl only");
 });
 
 test("3.1: product records carry exactly the schema's fields, platforms from the sources, sorted lists", () => {

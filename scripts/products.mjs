@@ -57,7 +57,13 @@ export async function gather({ records = "" } = {}) {
   for (const k of (cat && cat.entries) || []) if (k && !have.has(k.cve)) kev.push({ cve: k.cve, vendor: k.vendor, product: k.product, affected: [] });
   const want = new Set(kev.filter((k) => !k.affected.length).map((k) => k.cve));
   let rows = 0;
-  for (const row of corpusRows()) { rows++; for (const e of P.corpusEntries(row)) entries.push(e); if (want.has(row.id) && Array.isArray(row.aff)) kevAff.set(row.id, row.aff); }
+  for (const row of corpusRows()) {
+    rows++; for (const e of P.corpusEntries(row)) entries.push(e);
+    if (!want.has(row.id)) continue;
+    // NVD's products for a KEV entry: nrng (CORPUS_VERSION 3) or, in an older row, aff
+    const nv = row.nrng && Array.isArray(row.nrng.e) ? row.nrng.e.map((e) => ({ vendor: e.vendor, product: e.product, part: e.part })) : Array.isArray(row.aff) ? row.aff : [];
+    if (nv.length) kevAff.set(row.id, nv);
+  }
   for (const k of kev) if (!k.affected.length && kevAff.has(k.cve)) k.affected = kevAff.get(k.cve);
   let recs = 0;
   if (records) for (const p of recordFiles(records)) { const r = readJson(p, null); const e = P.entriesFromRecord(r); if (r) recs++; entries.push(...e); }

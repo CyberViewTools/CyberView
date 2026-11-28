@@ -602,6 +602,7 @@
     cut(/ sp ?(\d+)(?= )/g, function (a, n) { out.update = "sp" + n; });
     cut(/\bupdate (\d+)\b/g, function (a, n) { out.update = "update " + n; });
     cut(/\b(?:version|ver\.?) (v?\d[\w.\-]*)/g, function (a, x) { x = x.replace(/^v/, ""); if (/^\d{2}h\d$|^\d{4}$/.test(x)) out.release = out.release || x; else out.version = out.version || x; });
+    cut(/\(v\. ?(\d[\w.]*)\)/g, function (a, x) { out.version = out.version || x; });
     cut(/ v (\d+(?:\.\d+)+)(?= )/g, function (a, x) { out.version = out.version || x; });
     cut(/ (\d{2}h[12])(?= )/g, function (a, r) { out.release = out.release || r; });
     var ed = Array.isArray(o.editions) ? o.editions : [];

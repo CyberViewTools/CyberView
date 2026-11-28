@@ -15,7 +15,9 @@ written by hand. NVD Products API replies are in `../nvd-cpes/` (see its README)
   (`https://raw.githubusercontent.com/github/advisory-database/main/advisories/github-reviewed/2021/12/GHSA-jfh8-c2jp-5v3q/GHSA-jfh8-c2jp-5v3q.json`),
   fetched 2026-11-28T21:56Z.
 - `csaf/`: CSAF 2.0 examples published by the OASIS CSAF TC (`https://raw.githubusercontent.com/oasis-tcs/csaf/master/csaf_2.0/examples/csaf/<file>`):
-  `cisco-sa-20180328-smi2.json` and `rhsa-2019_1862.json`, fetched 2026-11-28T21:56Z.
+  `cisco-sa-20180328-smi2.json` and `rhsa-2019_1862.json`, fetched 2026-11-28T21:56Z. `rhsa-2024_4312.json` is Red Hat's own
+  CSAF advisory RHSA-2024:4312 (`https://security.access.redhat.com/data/csaf/v2/advisories/2024/rhsa-2024_4312.json`, with
+  product_identification_helper CPEs and purls), fetched unmodified from a GitHub Actions runner at 2026-11-28T22:33:06Z.
 - `kev/`: CyberView's own known-exploited files from the data branch (`data/kev/<CVE>.json`, written by scripts/feeds.mjs
   from CISA's catalog and NVD's CPE ranges): CVE-2021-44228 (no NVD ranges in it) copied 2026-11-28T22:14Z, CVE-2026-123158
   and CVE-2026-104935 copied 2026-11-28T22:19Z.

@@ -2,7 +2,7 @@
 // runner's restart delay. Owner, 2026-11-28: researchers were cut off by the launcher's 10-minute shell call.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { researchBy, subagentPer, agentModel, researchDispatchLines, runnerDelayMs } from "../../scripts/lib/research-mode.mjs";
+import { researchBy, subagentPer, agentModel, researchDispatchLines, runnerDelayMs, catchUp } from "../../scripts/lib/research-mode.mjs";
 
 const MODELS = { roles: { researcher: { model: "sonnet" }, "researcher-deep": { model: "sonnet" }, analysis: { model: "opus" } } };
 
@@ -56,4 +56,20 @@ test("runner restart delay: a normal run restarts quickly, quick failures back o
   assert.equal(runnerDelayMs(5000, 1, 0), 30000);
   assert.equal(runnerDelayMs(5000, 1, 3), 240000);
   assert.equal(runnerDelayMs(5000, 1, 9), 600000);
+});
+
+test("catch-up: wider research only while the backlog is over the threshold, then back to normal by itself", () => {
+  const pipe = { catch_up: { above: 200, researchers: 16, subagent_stories_per_researcher: 6, backlog_triagers: 8, backlog_researchers: 8 },
+    sweep: { researchers: 8, subagent_stories_per_researcher: 5 }, backlog: { triagers: 3, researchers: 4 } };
+  const big = catchUp(pipe, 1890);
+  assert.deepEqual([big.on, big.researchers, big.per, big.triagers, big.backlog_researchers], [true, 16, 6, 8, 8]);
+  const normal = catchUp(pipe, 200);
+  assert.deepEqual([normal.on, normal.researchers, normal.per, normal.triagers, normal.backlog_researchers], [false, 8, 5, 3, 4], "at the threshold it is off");
+  assert.equal(catchUp({ ...pipe, catch_up: { ...pipe.catch_up, enabled: false } }, 5000).on, false, "the switch turns it off");
+  assert.equal(catchUp({ catch_up: { researchers: 99 } }, 5000).researchers, 16, "code cap of 16");
+});
+
+test("dispatch lines: the commit step says to run it always", () => {
+  const lines = researchDispatchLines({ root: "/r", plan: { stories: [{ id: "a", batch: 1 }] }, flowTail: "t" });
+  assert.match(lines.find((l) => /finish\.mjs sweep/.test(l)), /ALWAYS run this/);
 });

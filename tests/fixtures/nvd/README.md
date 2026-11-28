@@ -1,0 +1,1 @@
+Real NVD API 2.0 replies (services.nvd.nist.gov/rest/json/cves/2.0?cveId=...), fetched unmodified from a GitHub Actions runner at 2026-11-28T22:10:40Z (FETCHED_AT); keep them byte-for-byte, never trim or edit.

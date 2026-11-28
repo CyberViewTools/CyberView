@@ -23,10 +23,10 @@ import { get } from "./lib/net.mjs";
 import vm from "node:vm";
 // the site's rating code, run here too so the counts on the page and the ratings in the browser cannot disagree
 const RATE = (() => { const sb = { window: {} }; vm.runInNewContext(readFileSync(join(ROOT, "site", "cvedb-lib.js"), "utf8"), sb); return sb.window.CVDB; })();
-import { compact, parseEpss, bucket, deltaSince, notable, toLead, FIELDS, toArr, ID, parseKevCatalog, nvdScore, affectedFromNvd } from "./lib/cve.mjs";
+import { compact, parseEpss, bucket, deltaSince, notable, toLead, FIELDS, toArr, ID, parseKevCatalog, nvdScore, affectedFromNvd, nvdEntries } from "./lib/cve.mjs";
 import { advisory as psirtAdvisory, byCve as psirtByCve } from "./lib/psirt.mjs";
 
-export const CORPUS_VERSION = 2;
+export const CORPUS_VERSION = 3;   // 3: rows keep the full affected data of the CVE record (rng) and of NVD (nrng)
 /** Critical the way NVD counts it: a CVSS v3 or v4 rating of Critical (CVSS v2 has no Critical). The assigner's or CISA's
  *  score first, NVD's when they gave none. */
 export function isCritical(r) {
@@ -60,19 +60,25 @@ const setState = (o) => writeJson(STATE, { ...state(), ...o });
 // ---------- commands ----------
 function baseline(src) {
   if (!src || !existsSync(src)) { console.error("usage: cve.mjs baseline <unpacked cvelistV5 dir>"); process.exit(1); }
-  const byYear = new Map(); let n = 0, bad = 0;
+  // file paths first, grouped by the year in the file name; then one year at a time, so only one year's rows (with their full
+  // affected data, CORPUS_VERSION 3) are held in memory at once
+  const files = new Map(); let n = 0, bad = 0;
   const walk = (d) => { for (const f of readdirSync(d)) { const p = join(d, f), s = statSync(p);
     if (s.isDirectory()) walk(p);
-    else if (/^CVE-\d{4}-\d+\.json$/.test(f)) { try { const r = compact(JSON.parse(readFileSync(p, "utf8"))); if (!r) { bad++; continue; } const y = yearOf(r.id); if (!byYear.has(y)) byYear.set(y, new Map()); byYear.get(y).set(r.id, r); n++; } catch { bad++; } } } };
+    else if (/^CVE-\d{4}-\d+\.json$/.test(f)) { const y = f.split("-")[1]; if (!files.has(y)) files.set(y, []); files.get(y).push(p); } } };
   walk(src);
-  for (const [y, m] of byYear) saveYear(y, m);
+  for (const [y0, paths] of files) {
+    const byYear = new Map();
+    for (const p of paths) { try { const r = compact(JSON.parse(readFileSync(p, "utf8"))); if (!r) { bad++; continue; } const y = yearOf(r.id); if (!byYear.has(y)) byYear.set(y, y === y0 ? new Map() : loadYear(y)); byYear.get(y).set(r.id, r); n++; } catch { bad++; } }
+    for (const [y, m] of byYear) saveYear(y, m);
+  }
   setState({ baseline_at: nowIso(), delta_since: process.env.CVE_BASELINE_AT || nowIso(), pending: [], version: CORPUS_VERSION, nvd_since: null });
-  console.log(`BASELINE: ${n} CVE(s) in ${byYear.size} year file(s); ${bad} file(s) skipped.`);
+  console.log(`BASELINE: ${n} CVE(s) in ${files.size} year file(s); ${bad} file(s) skipped.`);
 }
 
-// enrichments that do not come from the CVE List itself survive a record's update (NVD's score and affected-version ranges;
-// the CVE List carries neither, so a delta update must not drop what the nvd command wrote)
-const keep = (p) => (p ? { due: p.due || "", ransom: !!p.ransom, ncvss: p.ncvss ?? null, nsev: p.nsev || "", nvec: p.nvec || "", n3: p.n3 || "", n3c: !!p.n3c, aff: Array.isArray(p.aff) && p.aff.length ? p.aff : null } : {});
+// enrichments that do not come from the CVE List itself survive a record's update (NVD's score, its site ranges `aff` and its
+// full configurations `nrng`; the CVE List carries none of them, so a delta update must not drop what the nvd command wrote)
+export const keep = (p) => (p ? { due: p.due || "", ransom: !!p.ransom, ncvss: p.ncvss ?? null, nsev: p.nsev || "", nvec: p.nvec || "", n3: p.n3 || "", n3c: !!p.n3c, aff: Array.isArray(p.aff) && p.aff.length ? p.aff : null, nrng: p.nrng && Array.isArray(p.nrng.e) && p.nrng.e.length ? p.nrng : null } : {});
 
 async function delta() {
   const st = state(), max = opt("max", 4000);
@@ -142,7 +148,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
  *  read is the bounded backfill (it never blocks the deploy: cve.yml runs this step continue-on-error and the lookup files are
  *  written from whatever is in the corpus), and the incremental windows pick up ranges for CVEs as NVD analyses them. */
 async function nvd() {
-  const NVD_VERSION = 3;   // raise when nvdScore/affectedFromNvd keep more: the next run reads all of NVD again (3: ranges added)
+  const NVD_VERSION = 4;   // raise when nvdScore/affectedFromNvd/nvdEntries keep more: the next run reads all of NVD again (3: ranges added; 4: full configurations, nrng)
   const st = state(), full = !st.nvd_since || (st.nvd_version || 1) < NVD_VERSION, startedAt = nowIso(), key = process.env.NVD_API_KEY || "";
   const pause = key ? 700 : 6500, byYear = new Map(); let pages = 0, scored = 0, seen = 0, ranged = 0;
   const windows = [];
@@ -160,6 +166,8 @@ async function nvd() {
         const row = byYear.get(y).get(id), s = nvdScore(it); if (!row) continue;
         row.ncvss = s ? s.ncvss : null; row.nsev = s ? s.nsev : ""; row.nvec = s ? s.nvec : ""; row.n3 = s ? s.n3 : ""; row.n3c = !!(s && s.n3c); if (s && s.ncvss != null) scored++;
         const aff = affectedFromNvd(it.cve); row.aff = aff.length ? aff : null; if (aff.length) ranged++;
+        // the full configurations, kept beside the CVE record's own entries (rng) for the match build; none for rejected CVEs
+        const nr = row.state === "R" ? null : nvdEntries(it.cve); if (nr) row.nrng = nr; else delete row.nrng;
       }
       if (start + 2000 < total) await sleep(pause);
     }

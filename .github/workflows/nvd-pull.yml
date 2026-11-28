@@ -9,18 +9,36 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Fetch source documents, saved unmodified
+      - name: Fetch OSV list heads and measure CVE shares
         run: |
           set -uo pipefail
-          rm -rf out && mkdir -p out/html
+          rm -rf out && mkdir -p out/osv-index && cd out/osv-index
           UA="CyberView fixture fetch (https://cyberview.tools)"
-          get(){ curl -fsSL --retry 4 --retry-delay 8 -A "$UA" "$1" -o "$2" || echo "FAILED $1" >> out/FAILED; sleep 3; }
-          get "https://aws.amazon.com/security/security-bulletins/AWS-2025-013/" out/html/aws-2025-013.html
-          get "https://www.twcert.org.tw/tw/cp-132-5429-4185b-1.html" out/html/twcert-cp-132-5429-4185b-1.html
-          get "https://gstreamer.freedesktop.org/security/sa-2026-0001.html" out/html/gstreamer-sa-2026-0001.html
-          get "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-109480" out/html/msrc-CVE-2026-109480.html
-          date -u +%Y-%m-%dT%H:%M:%SZ > out/FETCHED_AT
-          ls -la out/*; cat out/FAILED 2>/dev/null || true
+          B=https://osv-vulnerabilities.storage.googleapis.com
+          for eco in npm Debian; do
+            curl -fsS -A "$UA" -r 0-65535 "$B/$eco/modified_id.csv" -o "$eco-modified_id.head.csv" || echo "FAILED $eco head" >> FAILED
+          done
+          echo "eco zip_bytes records cve_linked modified_id_bytes" > shares.txt
+          for eco in npm PyPI Maven Go crates.io NuGet RubyGems Packagist Hex Pub Debian Alpine Ubuntu; do
+            mb=$(curl -sSI -A "$UA" "$B/$eco/modified_id.csv" | tr -d '\r' | awk 'tolower($1)=="content-length:"{print $2}')
+            if [ "$eco" = "Ubuntu" ]; then echo "$eco skipped-zip - - ${mb:-?}" >> shares.txt; continue; fi
+            curl -fsS -A "$UA" "$B/$eco/all.zip" -o /tmp/a.zip || { echo "$eco FAILED" >> shares.txt; continue; }
+            zb=$(stat -c %s /tmp/a.zip)
+            python3 - "$eco" "$zb" "${mb:-?}" >> shares.txt <<'PY'
+          import sys, zipfile, json
+          eco, zb, mb = sys.argv[1:4]
+          z = zipfile.ZipFile('/tmp/a.zip'); n = c = 0; cb = 0
+          for i in z.infolist():
+              n += 1
+              j = json.loads(z.read(i))
+              ids = [j.get('id','')] + list(j.get('aliases') or []) + list(j.get('upstream') or [])
+              if any(str(x).startswith('CVE-') for x in ids) and not j.get('withdrawn'):
+                  c += 1; cb += i.compress_size
+          print(eco, zb, n, c, mb, 'cve_compressed_bytes=%d' % cb)
+          PY
+            rm -f /tmp/a.zip
+          done
+          cd ..; date -u +%Y-%m-%dT%H:%M:%SZ > FETCHED_AT; cat osv-index/shares.txt; cat osv-index/FAILED 2>/dev/null || true
       - name: Commit the replies to this branch
         run: |
           git config user.name "cyberview-bot"

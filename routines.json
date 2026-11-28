@@ -604,6 +604,32 @@
    "active_since": "2026-11-26T17:57:50Z",
    "does": "The Library desk (scripts/library-desk.mjs): turns the mirrored ORKL threat reports into fact cards (Sonnet reads each report, owner 2026-11-27, and a Sonnet auditor re-checks a 20% sample of cards against the report; only an audited card shows its summary), writes a story per threat actor and per detailed unattributed subject from the cards (Sonnet), and has a second Sonnet reviewer check every story against the original reports before it is published; no worker has tools and the report text is never stored (only CyberView's own summary, facts and quotes of at most 160 characters, on the data branch and never shown on the site). It starts with a pilot set, works on the backlog only when the owner sets library.backfill, and never uses the subscription, so it takes nothing from the map pipeline's usage window. Switched on by the owner on 2026-11-26: it runs on GitHub Actions (.github/workflows/library.yml) three times an hour, bills only the API key within its own monthly cap (config/pipeline.json library.api, $75), and with library.backfill true goes from the pilot straight on to the backlog. Set \"active\": false here to stop it.",
    "reviewed": "2026-11-25"
+  },
+  {
+    "key": "match-alias",
+    "name": "Match alias desk",
+    "tier": "ai",
+    "workflow": "match-desk.yml",
+    "cron": "23 * * * *",
+    "model": "claude-haiku-5-5",
+    "status_key": "last_match_alias_at",
+    "max_age_hours": 3,
+    "active": false,
+    "does": "The alias desk of My software matching (scripts/match-desk.mjs; match schema 3.4 step 8 and 3.6): names in CVE records that the product dictionary's rules could not join get a proposed product from a Haiku model (one of the candidates the script offers, a product of its own, or unsure), and a separate Sonnet call approves or rejects each one before the dictionary uses it as an alias of its own strength \"AI\", which decides nothing until the identity test proves it at 99%. Public CVE data only, never client data. Bills only the API key, no monthly cap: the backfill runs continuously on GitHub Actions (.github/workflows/match-desk.yml) until the queue is empty and stops early only for no credit or the key's limit (a pipeline-alert); then hourly. Ships OFF: set \"active\": true here to start it.",
+    "reviewed": "2026-11-28"
+  },
+  {
+    "key": "match-range",
+    "name": "Match range desk",
+    "tier": "ai",
+    "workflow": "match-desk.yml",
+    "cron": "23 * * * *",
+    "model": "claude-haiku-5-5",
+    "status_key": "last_match_range_at",
+    "max_age_hours": 3,
+    "active": false,
+    "does": "The range desk of My software matching (scripts/match-desk.mjs; match schema 4.6): CVEs that name a product but carry no usable versions from any structured source get the versions their vendor's own advisory states. The advisory linked from the CVE record is read in passing and never stored; a Haiku model proposes ranges with quotes of at most 160 characters, the script checks every quote word for word against the page, and a separate Sonnet call checks every range against the same page. Approved ranges are their own source (src \"ai\") that can flag affected and never clear an item until the gold set proves it at 99%. Public CVE data and vendor advisories only, never client data. Bills only the API key, no monthly cap: backfill continuously on GitHub Actions (.github/workflows/match-desk.yml) until the queue is empty, stopping early only for no credit or the key's limit (a pipeline-alert); then hourly. Ships OFF: set \"active\": true here to start it.",
+    "reviewed": "2026-11-28"
   }
  ]
 }

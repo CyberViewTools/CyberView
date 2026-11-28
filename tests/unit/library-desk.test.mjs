@@ -317,7 +317,7 @@ test("stages: the library heartbeat row", () => {
 });
 test("models.json: the four Library roles are frozen, all on sonnet (owner, 2026-11-27: the reader moved off Haiku)", () => {
   const m = rj("config/models.json");
-  assert.deepEqual([...m.frozen].sort(), ["library-auditor", "library-reader", "library-reviewer", "library-writer"]);
+  assert.deepEqual([...m.frozen].filter((r) => r.startsWith("library-")).sort(), ["library-auditor", "library-reader", "library-reviewer", "library-writer"]);
   assert.deepEqual(["library-reader", "library-writer", "library-reviewer", "library-auditor"].map((r) => m.roles[r].model), ["sonnet", "sonnet", "sonnet", "sonnet"]);
 });
 
@@ -481,7 +481,8 @@ test("routines.json: the Library is switched on (active + active_since): about, 
   const real = rj("routines.json").routines, lib = real.find((r) => r.key === "library");
   assert.equal(lib.active, true); assert.ok(lib.active_since);
   const flipped = real;
-  const inv = await inventory(), on = { ...inv, routines: flipped.filter((r) => r.active !== false).map((r) => r.key) };
+  // an AI routine that ships off (the matching desks, 2026-11-28) is in the about inventory too, like an active one
+  const inv = await inventory(), on = { ...inv, routines: flipped.filter((r) => r.active !== false || (r.tier === "ai" && !r.retired)).map((r) => r.key) };
   assert.ok(inv.routines.includes("library"), "an off routine is described too, so the about entry ships now");
   assert.deepEqual(aboutProblems(about(), on), []); assert.deepEqual(aboutProblems(about(), inv), []);
   const jobs = readFileSync(join(ROOT, "docs", "jobs.md"), "utf8");

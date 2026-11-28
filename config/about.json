@@ -111,6 +111,18 @@
       }
     },
     {
+      "key": "match-desks",
+      "title": "AI help for My software matching (back end only, checked twice; switched off for now)",
+      "link": "vulnerabilities.html",
+      "text": "Two back-end desks run by CyberView Tools AI fill gaps the rules cannot: a small model proposes which known product a name from a CVE record is (for names the product dictionary could not join), and reads the vendor's own advisory linked from a CVE that names a product but gives no usable versions, proposing the affected versions with a short quote. A script checks every quote word for word against the advisory, and a second, separate model run checks every answer before anything uses it. They work only on public CVE records and public vendor advisories and never see a visitor's software list, which is matched in the browser by code alone. The advisory text is read in passing and never stored. AI-made names and version ranges are kept apart from every other source and must prove themselves on checked cases before they can decide anything: until then an AI name gives only a check-by-hand answer, and an AI range can flag a version as affected but never clear one. Billed to CyberView's API account, never the usage the map needs. Both desks are switched off until their review is done.",
+      "covers": {
+        "routines": [
+          "match-alias",
+          "match-range"
+        ]
+      }
+    },
+    {
       "key": "ics",
       "title": "Industrial (ICS/OT) advisories",
       "link": "vulnerabilities.html#ot",

@@ -241,7 +241,7 @@ export function fallbackSpend(lines, now = Date.now(), prices = PRICES) {
   const mk = iso(now).slice(0, 7); let usd = 0, workers = 0, last_at = null;
   for (const l of lines || []) {
     if (!l || (l.served !== "api-fallback" && l.served !== "api") || typeof l.at !== "string" || l.at.slice(0, 7) !== mk) continue;
-    if (l.job === "library") continue;   // the Library has its own API budget (library.api, librarySpend below)
+    if (l.job === "library" || MATCH_JOBS.includes(l.job)) continue;   // the Library and the matching desks bill the key on their own terms (librarySpend, matchDecision below)
     workers++; usd += estimateCost(l, prices); if (!last_at || l.at > last_at) last_at = l.at;
   }
   return { month: mk, usd: Math.round(usd * 100) / 100, workers, last_at };
@@ -276,6 +276,31 @@ export function libraryDecision({ keyPresent = false, enabled = true, monthSpend
   const c = Number(cap); if (isFinite(c) && Number(monthSpendUsd) >= c) return "park";
   return "api";
 }
+// ---------- The matching desks (owner, 2026-11-28; match schema 13; scripts/match-desk.mjs). They bill ONLY the API key, like the
+// Library, but with NO monthly cap of their own: the backfill runs until its queue is empty and stops early only when the key
+// has no credit left or hits its own limit (then a pipeline-alert). Their spend is counted apart from the pipeline's fallback
+// cap and shown per job by `node scripts/budget.mjs status`. match-gold is the gold-set labeller's job name (12.4), kept here
+// so its spend lands in the same place when it is built.
+export const MATCH_JOBS = ["match-alias", "match-range", "match-gold"];
+/** Pure: does a failed call's text say the API key has no credit left? (Matched only on failed calls, never logged.) */
+export const CREDIT_RE = /credit balance is too low|insufficient[_ ]credit|purchase (?:more )?credits|billing[_ ]error/i;
+/** Pure decision for a matching-desk call: "api" (bill the key) or "park" (start nothing). Never "subscription", and no cap. */
+export function matchDecision({ keyPresent = false, enabled = true, keyLimited = false, noCredit = false } = {}) {
+  return keyPresent && enabled && !keyLimited && !noCredit ? "api" : "park";
+}
+/** Pure: one job's API spend this calendar month (UTC) from ledger lines served "api": the CLI's own cost when the line has one,
+ *  else the PRICES x tokens estimate. -> { job, month, usd, calls, tokens, last_at } */
+export function jobSpend(lines, job, now = Date.now(), prices = PRICES) {
+  const mk = iso(now).slice(0, 7); let usd = 0, calls = 0, tokens = 0, last_at = null;
+  for (const l of lines || []) {
+    if (!l || l.job !== job || l.served !== "api" || typeof l.at !== "string" || l.at.slice(0, 7) !== mk) continue;
+    usd += l.cost != null && l.cost !== "" && isFinite(Number(l.cost)) ? Number(l.cost) : estimateCost(l, prices);
+    calls++; tokens += (Number(l.in) || 0) + (Number(l.out) || 0) + (Number(l.cache_read) || 0) + (Number(l.cache_write) || 0);
+    if (!last_at || l.at > last_at) last_at = l.at;
+  }
+  return { job, month: mk, usd: Math.round(usd * 100) / 100, calls, tokens, last_at };
+}
+
 /** Pure decision: which credential the pipeline pool should use right now. The subscription stays primary; the API key
  *  bills ONLY while the subscription window is exhausted. Covers every branch:
  *    limited_until not live        -> "subscription" (the window is usable; no key injected)

@@ -1,5 +1,6 @@
 // The product dictionary for My software matching (match schema 3, design section 3): one id per product, every name the
-// sources use for it, renames, release families, and the names no rule could join. Rules only, no AI model.
+// sources use for it, renames, release families, and the names no rule could join. Rules only: no AI model runs here (the alias
+// desk's approved joins, made by scripts/match-desk.mjs and checked by a second call, are read in as aliases of strength "AI").
 // Run: node scripts/products.mjs <command>
 //   fetch [--minutes N]   NVD's product list (Products API 2.0) into the corpus cache (CVE_CORPUS/nvd-products.json), with
 //                         the CVE step's paging and pauses: a full read the first time, resumed across runs, then only
@@ -7,7 +8,8 @@
 //   build [--out DIR] [--records DIR] [--no-status]
 //                         corpus + NVD's list + the Scanner's rules + CISA KEV + CSAF/OSV documents on file -> data/products/
 //                         (or DIR): products/<sha1 2 hex>.json, aliases/<first char>.json, purl.json, cpe.json, vendors.json,
-//                         unresolved.json and meta.json (counts, the identity test, sources). --records reads raw CVE JSON 5
+//                         unresolved.json and meta.json (counts, the identity test, sources), with the alias desk's approved
+//                         joins (data/match/alias) applied as aliases of strength "AI". --records reads raw CVE JSON 5
 //                         records (a cvelistV5 folder) as well as, or instead of, the corpus. Stamps last_products_at.
 //   stats | unresolved [--top N] | resolve "<vendor>" "<name>" [--out DIR]
 // The corpus is CVE_CORPUS (default cache/cve/), kept in the GitHub Actions cache by cve.yml, which runs fetch and build
@@ -18,6 +20,7 @@ import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { ROOT, DATA, readJson, writeJson, nowIso, readStatus } from "./lib/store.mjs";
 import * as P from "./lib/products.mjs";
+import { approvedAliases, applyAiAliases } from "./lib/match-desk.mjs";
 
 const CORPUS = process.env.CVE_CORPUS || join(ROOT, "cache", "cve");
 const NVD_FILE = join(CORPUS, "nvd-products.json"), KEV_FILE = join(CORPUS, "kev-catalog.json");
@@ -81,7 +84,10 @@ export async function gather({ records = "" } = {}) {
 
 async function build() {
   const out = arg("out", OUT), inp = await gather({ records: arg("records", "") });
-  const d = P.buildDictionary(inp), identity = P.identityTest(inp);
+  // the alias desk's approved joins (data/match/alias, scripts/match-desk.mjs): aliases of strength "AI", basis ai-reviewed (3.4 step 8)
+  const ai = approvedAliases(join(DATA, "match", "alias"));
+  const d = P.buildDictionary(inp), applied = applyAiAliases(d, ai), identity = P.identityTest(inp, { extend: (h) => applyAiAliases(h, ai) });
+  inp.sources.ai_aliases = applied.applied; inp.sources.ai_aliases_skipped = applied.skipped;
   const meta = P.writeDictionary(out, d, { builtAt: nowIso(), identity, sources: { ...inp.sources, csaf_docs: inp.csaf.length, osv_docs: inp.osv.length, scanner_seeds: inp.scanner.length } });
   if (out === OUT && !process.argv.includes("--no-status")) { const s = readStatus(); s.last_products_at = nowIso(); s.products_note = `${meta.counts.products} products, ${meta.counts.alias_keys} names, ${meta.counts.unresolved} unresolved`; writeJson(join(DATA, "status.json"), s); }
   const c = meta.counts, id = meta.identity;

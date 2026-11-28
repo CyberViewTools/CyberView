@@ -15,7 +15,7 @@ import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { ROOT, DATA, readJson, readStatus, writeJson, nowIso, listEventFiles } from "./lib/store.mjs";
 import { claim, release, RUN_ID, readLeases, leaderOf, LEADER_MIN, hostId, leaderBlocks, yieldsTo, takeLock, leaderLease } from "./lib/lease.mjs";
-import { budgetState, budgetLine, tightCuts, readUsage, LIMIT_RE, resetFrom, fallbackConfig, fallbackDecision, actionsServed, fallbackSpend, apiPrimaryLive, libraryApiConfig, librarySpend, libraryDecision } from "./lib/usage.mjs";
+import { budgetState, budgetLine, tightCuts, readUsage, LIMIT_RE, resetFrom, fallbackConfig, fallbackDecision, actionsServed, fallbackSpend, apiPrimaryLive, libraryApiConfig, librarySpend, libraryDecision, MATCH_JOBS, matchDecision } from "./lib/usage.mjs";
 import { roleFor, baseRole } from "./lib/routing.mjs";
 import { lastRunOf, gapDryRun, gapEveryMinutes } from "./lib/gates.mjs";
 import { waitingSince, OVERDUE_MIN } from "./review.mjs";
@@ -213,6 +213,7 @@ export function fallbackNote(now = Date.now()) {
  *  the fallback state. A limit on the subscription parks (or, if a fallback key is set, flips to the API key); a limit the
  *  fallback key itself returns parks for the rest of this run instead of looping on an exhausted key. */
 export function noteOutcome(l, served) {
+  if (MATCH_JOBS.includes(l.job)) { if (l.error === "no-credit") matchNoCredit = true; else if (l.limit) matchKeyLimited = true; return; }   // the matching desks park on their own; the pipeline is untouched
   if (l.limit && l.job === "library" && served === "api") { libraryKeyLimited = true; libCache.at = 0; return; }   // the Library's key hit a limit: the Library parks, the pipeline is untouched
   if (l.job === "library") { libCache.at = 0; return; }   // a Library call's spend just landed: re-check its own cap
   if (l.limit) { if (served === "api-fallback" || served === "api") { fallbackKeyLimited = true; fbCache.at = 0; } else { limitHit = l; fbCache.at = 0; } }
@@ -241,6 +242,22 @@ export function libraryNote(now = Date.now()) {
   if (s.spend.usd >= LIBAPI.monthly_usd_cap) return `usage limit reached; the Library's API cap ($${LIBAPI.monthly_usd_cap} a month) is reached ($${s.spend.usd} this month)`;
   return `Library on the API ($${s.spend.usd} of $${LIBAPI.monthly_usd_cap} this month)`;
 }
+// ---------- The matching desks (scripts/match-desk.mjs; owner, 2026-11-28) bill only the API key, with no monthly cap of their own:
+// they park when the key is missing, switched off (config/pipeline.json match.api_enabled), out of credit or limited.
+let matchKeyLimited = false, matchNoCredit = false;
+const matchEnabled = () => (PIPE.match || {}).api_enabled !== false;
+/** "api" or "park" for a matching-desk call right now. */
+export const matchServedNow = () => matchDecision({ keyPresent: !!FALLBACK_KEY, enabled: matchEnabled(), keyLimited: matchKeyLimited, noCredit: matchNoCredit });
+/** Why the matching desks are parked (never the key): "no credit" and "usage limit reached" end the desk run and raise an alert. */
+export function matchNote() {
+  if (!FALLBACK_KEY) return `not started: the matching desks bill only the API and the key (${FB.env_var}) is not set here`;
+  if (!matchEnabled()) return "not started: the matching desks' API billing is switched off (match.api_enabled)";
+  if (matchNoCredit) return "no credit: the API key has no credit left";
+  if (matchKeyLimited) return "usage limit reached: the API key hit its own limit";
+  return "matching desks on the API";
+}
+/** The matching desks' park state (tests). */
+export const matchState = () => ({ matchKeyLimited, matchNoCredit });
 /** The limit state noteOutcome keeps (for tests and status lines). */
 export const limitState = () => ({ limitHit, fallbackKeyLimited });
 /** The environment for a worker served this way; the fallback key is read here and handed straight to workerEnv. */

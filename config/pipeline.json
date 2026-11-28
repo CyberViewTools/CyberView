@@ -182,5 +182,14 @@
    "improver",
    "advisory"
   ]
+ },
+ "match": {
+  "_note": "The matching desks (scripts/match-desk.mjs, routines match-alias and match-range, .github/workflows/match-desk.yml; match schema 3.4 step 8, 4.6 and 13; owner 2026-11-27/28). AI on public CVE data and public vendor advisories only, never on client data; every answer is approved by a second, separate call. api_enabled: false parks both desks (they bill ONLY the API key, never the subscription, with no monthly cap of their own: they stop only when the key has no credit left or hits its own limit, which raises a pipeline-alert). ai_source_proven: the OWNER's switch, set only when the gold set has proven src \"ai\" ranges at 99% (schema 12.3c); until then AI ranges may flag affected and never clear an item (may_clear false). run_minutes: the most one runner run works; reserve_minutes: an item starts only with this much time left. alias: max_items names per run, concurrency batches in flight, batch names per proposer call. range: max_items CVEs per run, concurrency CVEs in flight, links advisory pages tried per CVE; structured_vendors and structured_assigners: CVEs left to the vendor's own CSAF feed (a structured source), never sent to the AI desk.",
+  "api_enabled": true,
+  "ai_source_proven": false,
+  "run_minutes": 40,
+  "reserve_minutes": 5,
+  "alias": { "max_items": 400, "concurrency": 3, "batch": 8 },
+  "range": { "max_items": 150, "concurrency": 4, "links": 2, "structured_vendors": ["Red Hat"], "structured_assigners": ["redhat"] }
  }
 }

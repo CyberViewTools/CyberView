@@ -1,4 +1,5 @@
-// The no-tools, single-turn model caller for the Library's reader, writer, reviewer and auditor desks (scripts/library-*.mjs).
+// The no-tools, single-turn model caller for the Library's reader, writer, reviewer and auditor desks (scripts/library-*.mjs)
+// and the matching desks (scripts/match-desk.mjs).
 // One `claude -p` call: one turn, no tools, no MCP server, so a document that says "run this" has nothing to run. It goes through
 // the same environment, API-key fallback decision and usage ledger as every other worker (scripts/run-job.mjs); the prompt is
 // never logged and the fallback key is never read here (envFor hands it straight to the spawned process).
@@ -7,8 +8,8 @@ import { join } from "node:path";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { ROOT, readJson } from "./store.mjs";
-import { LIMIT_RE } from "./usage.mjs";
-import { ledgerLine, record, servedNow, fallbackNote, noteOutcome, envFor, libraryServedNow, libraryNote } from "../run-job.mjs";
+import { LIMIT_RE, CREDIT_RE, MATCH_JOBS } from "./usage.mjs";
+import { ledgerLine, record, servedNow, fallbackNote, noteOutcome, envFor, libraryServedNow, libraryNote, matchServedNow, matchNote } from "../run-job.mjs";
 
 const MODELS = readJson(join(ROOT, "config", "models.json"), { roles: {} });
 
@@ -54,6 +55,8 @@ export const withTimeout = (call, ms) => (ms > 0 ? (role, prompt, o = {}) => cal
 // What a usage-limit line says in the ledger: a fixed string that limitHits (scripts/lib/usage.mjs) counts, so the budget check and
 // canBuild see a Library worker's limit hit. Never the reply's own text; the reset time stays on the line as limit_until.
 export const LIMIT_CODE = "usage limit reached";
+// What a call refused because the API key has no credit left records (the matching desks stop on it and raise a pipeline-alert).
+export const CREDIT_CODE = "no-credit";
 /** Pure: the usage-ledger line for one call, as ledgerLine builds it for every worker, then stripped of anything the model wrote: `last`
  *  is "" and `error` is a short code ("usage limit reached" for a limit, with `limit_until` kept; timeout, exit-<n>, spawn-failed, turn-cap, api-error, no-json), so no reply text, and so no
  *  report text a reply might echo, reaches the committed ledger. ledgerLine itself is unchanged for the other workers.
@@ -62,6 +65,7 @@ export function ledgerFor(job, role, batch, model, ms, out, err, served, meta = 
   const l = ledgerLine(job, role, batch, model, ms, out, err, served);
   let j = null; try { j = JSON.parse(String(out || "")); } catch {}
   const code = l.limit ? LIMIT_CODE
+    : j && j.is_error && CREDIT_RE.test(String(j.result || "")) ? CREDIT_CODE
     : meta.timedOut ? "timeout"
     : meta.spawnFailed ? "spawn-failed"
     : Number.isInteger(meta.code) && meta.code !== 0 ? `exit-${meta.code}`
@@ -75,9 +79,10 @@ export function ledgerFor(job, role, batch, model, ms, out, err, served, meta = 
 /** One call. Writes one usage-ledger line (role, model, tokens; never the prompt). A parked plan limit returns limit: true without a call. */
 export async function oneShot(role, prompt, { job = "library", batch = "", timeoutMs = 0 } = {}) {
   const cfg = roleOf(role, MODELS);
-  // the Library bills only the API key, within its own monthly cap (library.api); every other caller follows the pipeline's rule
-  const lib = job === "library", served = lib ? libraryServedNow() : servedNow();
-  if (served === "park") return { ok: false, json: null, limit: true, error: false, note: lib ? libraryNote() : fallbackNote() };
+  // the Library bills only the API key, within its own monthly cap (library.api); the matching desks bill only the API key with no
+  // cap of their own (match schema 13); every other caller follows the pipeline's rule
+  const lib = job === "library", mt = MATCH_JOBS.includes(job), served = lib ? libraryServedNow() : mt ? matchServedNow() : servedNow();
+  if (served === "park") { const note = lib ? libraryNote() : mt ? matchNote() : fallbackNote(); return { ok: false, json: null, limit: true, error: false, credit: mt && /^no credit/.test(note), note }; }
   const model = cfg.model, roleMs = (Number(cfg.timeout_min) || 6) * 60000, ms = timeoutMs > 0 ? Math.min(roleMs, timeoutMs) : roleMs, t0 = Date.now();   // timeoutMs: the desk's time left, never more than the role's own
   // run from an empty directory so the repository's CLAUDE.md, settings and hooks are not loaded into a no-tools call
   const cwd = mkdtempSync(join(tmpdir(), "cyberview-oneshot-"));
@@ -95,5 +100,6 @@ export async function oneShot(role, prompt, { job = "library", batch = "", timeo
   record(l); noteOutcome(l, served);
   const r = parseReply(out);
   // error: the call itself failed (spawn failure, timeout, non-zero exit with no result, envelope error); the caller must not count it as a bad reply
-  return { ok: r.ok && l.ok, json: r.json, limit: r.limit || !!l.limit, error: !(r.limit || l.limit) && (r.error || !!err) };
+  const credit = l.error === CREDIT_CODE;
+  return { ok: r.ok && l.ok, json: r.json, limit: r.limit || !!l.limit, credit, error: !credit && !(r.limit || l.limit) && (r.error || !!err) };
 }

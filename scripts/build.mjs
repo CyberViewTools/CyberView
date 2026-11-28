@@ -516,7 +516,7 @@ try {
   const st = docs["meta/status"] || {};
   const routines = reg.routines.map((r) => ({ ...r, last_at: (r.status_key && st[r.status_key]) || null }));
   const runsDir = join(DATA, "runs"), runs = [];
-  for (const d of runDays(runsDir, 7).reverse())
+  if (existsSync(runsDir)) for (const d of runDays(runsDir, dayAgo(7)).reverse())
     for (const f of readdirSync(join(runsDir, d)).filter((f) => f.endsWith(".json")).sort().reverse()) {
       if (runs.length >= 40) break;
       if (/-tmp\.json$/.test(f)) continue;   // a worker's unfinished scratch file, not a run log

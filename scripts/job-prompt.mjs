@@ -166,7 +166,7 @@ if (job === "researcher") {
     if (ranked.length) { const r = ranked[(slot + n - 1) % Math.min(3, ranked.length)]; f = r.x; why = ` (chosen from the data: ${r.leads} lead(s) from its region in 3 days, ${r.events} event(s) on the map from its countries)`; }
   }
   const since = Date.now() - 12 * 36e5, searched = [], runsDir = join(DATA, "runs");
-  for (const d of runDays(runsDir).slice(-2)) for (const fn of readdirSync(join(runsDir, d)).filter((x) => /sweep-gap/.test(x))) {
+  if (existsSync(runsDir)) for (const d of runDays(runsDir).slice(-2)) for (const fn of readdirSync(join(runsDir, d)).filter((x) => /sweep-gap/.test(x))) {
     const r = readJson(join(runsDir, d, fn), {}); if (Date.parse(r.started_at || r.finished_at || 0) < since) continue;
     (r.searches || []).forEach((q) => searched.push(String(typeof q === "string" ? q : (q && (q.query || q.q)) || "").slice(0, 90)));
   }

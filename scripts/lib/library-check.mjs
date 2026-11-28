@@ -5,6 +5,9 @@ import { txt, clip } from "../orkl.mjs";
 import { COUNTRIES, AMBIGUOUS } from "./library-countries.mjs";
 
 export const BY = "CyberView Tools AI";
+/** Bylines stored before the label changed (owner, 2026-11-28): still ours, so stored cards and stories stay valid; output always carries BY. */
+export const LEGACY_BY = Object.freeze(["CyberView AI (a Claude model)"]);
+export const isOurBy = (x) => x === BY || LEGACY_BY.includes(x);
 export const KINDS = ["actor-campaign", "malware-analysis", "vulnerability", "incident", "overview", "not-a-threat-report"];
 export const SECTIONS = ["who", "targets", "methods", "operations", "takeaway"];
 export const QUOTE_MAX = 160;
@@ -224,7 +227,7 @@ export function storyProblems(story, cards, actor) {
   const sections = (Array.isArray(s.sections) ? s.sections : []).filter(isObj);
   const filled = sections.filter((x) => (Array.isArray(x.sentences) ? x.sentences : []).some(isObj));
   const cardMap = cards instanceof Map ? cards : new Map();
-  if (s.by !== BY) p.push("no-byline");
+  if (!isOurBy(s.by)) p.push("no-byline");
   if (!filled.length) p.push("missing-section");
   // the site lists a story by its headline and in_short: either one empty once cleaned would fail verify-build and stop the deploy
   if (!clip(s.headline, 120)) p.push("no-headline");

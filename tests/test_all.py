@@ -391,7 +391,8 @@ async def main():
             await pg.goto(url.replace("index.html", "status.html")); await pg.wait_for_timeout(1200)
             # budget raised from 6,000 to 6,400 px on 2026-11-26: the page grew past 6,000 (6,026) with the live data once the
             # Library routine was switched on and wrote its heartbeat and note; it is a length budget for phones, not a correctness check.
-            # Raised to 6,800 px on 2026-11-28 (owner): the live data grew the page to 6,513 px on the CI runner (6,315 px locally)
+            # Raised to 6,800 px on 2026-11-28: during the data/runs/fix-r1.mjs outage the live status page listed 20 stale-stage
+            # problems and measured 6,492 px, which blocked the very fix that clears them
             ok("phone status: under 6,800 px with details collapsed", await pg.evaluate("document.documentElement.scrollHeight") < 6800, await pg.evaluate("document.documentElement.scrollHeight"))
             fl = await pg.evaluate("""(() => { const b = [...document.querySelectorAll('#flow > li')].map(l => l.getBoundingClientRect()); let bad = 0; for (let i = 1; i < b.length; i++) if (b[i].top < b[i - 1].bottom + 4 || Math.abs(b[i].left - b[0].left) > 1) bad++; return [b.length, bad]; })()""")
             ok("phone status: the flow is stacked, one stage under the other", fl[0] >= 7 and fl[1] == 0, fl)

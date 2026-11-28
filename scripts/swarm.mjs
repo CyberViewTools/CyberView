@@ -165,7 +165,7 @@ function board() {
   const paused = readJson(join(SW, "paused.json"), {});
   console.log(`  paused     ${paused.restored_at || !(paused.triggers || []).length ? "none" : (paused.triggers || []).map((t) => t.name).join(", ")}`);
   const runs = join(DATA, "runs"), last = {};
-  for (const day of runDays(runs).slice(-2)) {
+  if (existsSync(runs)) for (const day of runDays(runs).slice(-2)) {
     const f = join(runs, day, "jobruns.jsonl"); if (!existsSync(f)) continue;
     for (const l of readFileSync(f, "utf8").split("\n").filter(Boolean)) { try { const r = JSON.parse(l); last[r.job] = r; } catch {} }
   }

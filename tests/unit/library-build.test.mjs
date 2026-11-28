@@ -104,6 +104,8 @@ test("writeLibrarySite: no stories gives an empty index and no story folder file
 
 test("byline: the published byline is the constant and a different stored byline is not published", () => {
   assert.equal(STORY_BY, CHECK_BY); assert.equal(siteStory({ live: S }, R).by, CHECK_BY);
+  // a story stored with the old byline (before 2026-11-28) is still published, under the current byline
+  assert.equal(siteStory({ live: { ...S, by: "CyberView AI (a Claude model)" } }, R).by, CHECK_BY);
   const w = [];
   assert.equal(siteStory({ live: { ...S, by: "A human" } }, R, (m) => w.push(m)), null);
   assert.ok(w.some((m) => m.includes("a-1")));

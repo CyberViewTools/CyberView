@@ -157,17 +157,23 @@ export function cpeId(c) {
 }
 const cpePart = (c) => { const f = splitCpe(c); const p = f[1] === "2.3" ? f[2] : String(f[1] || "").slice(1); return /^[aoh]$/i.test(p || "") ? p.toLowerCase() : ""; };
 
-/** One CVE JSON 5 version row -> range or null (status unknown, no version). Bounds as stated; "0", "*" or empty start -> none. */
+// a range start that names no version: the schema's "0" and "*", and the words assigners write there instead (counted in the
+// CVE List, 2024-2026 plus samples: "n/a" 2,503 rows, "unspecified" 1,493, "N/A" 735, "*" 481, "-" 187, "?" 116, "earlier" 96,
+// "all" 60, "All versions" 52, "previous versions" 22); a version row with one of the empty words and no bound states no version
+const NO_START = /^(0|\*|-|\?|n\/a|unspecified|earlier|all|all versions|previous versions)$/i, NO_VERSION = /^(-|\?|n\/a|unspecified)$/i;
+/** One CVE JSON 5 version row -> range or null (status unknown, no version). Bounds as stated; a start in NO_START -> none. */
 function rowRange(v) {
   const status = v && v.status === "affected" ? "affected" : v && v.status === "unaffected" ? "unaffected" : "";
   const ver = vs(v && v.version);
   if (!status || !ver) return null;
+  const lt0 = vs(v.lessThan), le0 = vs(v.lessThanOrEqual);
+  if (!lt0 && !le0 && NO_VERSION.test(ver)) return null;
   const r = { status }, vt = vs(v.versionType).slice(0, 40), sc = schemeOf(v.versionType);
   if (vt) r.vtype = vt;
   if (sc) r.scheme = sc;
   const lt = vs(v.lessThan), le = vs(v.lessThanOrEqual);
   if (lt || le) {
-    if (!/^(0|\*)$/.test(ver)) { r.intro = ver; r.intro_incl = true; }
+    if (!NO_START.test(ver)) { r.intro = ver; r.intro_incl = true; }
     if (lt) { if (lt === "*") r.open = true; else r.fixed = lt; }
     else if (le === "*") r.open = true; else r.last = le;
     const ch = []; for (const c of Array.isArray(v.changes) ? v.changes : []) {

@@ -172,6 +172,98 @@
     var total = Math.min(100, pts.reduce(function (s, p) { return s + p[0]; }, 0));
     return { total: total, points: pts };
   };
+  /* ==== product names: W.normName and friends (match schema 3.3) ====================================================
+     ONE implementation, used by the product dictionary build (scripts/products.mjs, run in Node through vm) and by the
+     browser when it resolves a visitor's list, so the two can never disagree. Pure: no state is kept between calls.
+       L.normVendor(vendor, table, product)  steps 1-4 -> vendor key ("Red Hat, Inc." -> "redhat")
+       L.splitName(product, {vendor, vendors, editions})  steps 1-2 and 5-8 -> {key, version, release, build, update,
+                                             platforms, distro, lang, edition}
+       L.normName(product, opts)             splitName(...).key
+       L.aliasKey(split)                     the key with its release kept ("windows_10_22h2"), as the alias index stores it
+     `vendors` / `table` is config/match/vendors.json ({aliases, by_product}); without it only the built-in rules apply. */
+  var NAME_MAX = 200;
+  var LEGAL = { inc: 1, corp: 1, corporation: 1, co: 1, ltd: 1, limited: 1, llc: 1, gmbh: 1, ag: 1, sa: 1, bv: 1, nv: 1, plc: 1, pty: 1, srl: 1, oy: 1, ab: 1, kk: 1,
+    se: 1, kg: 1, spa: 1, sro: 1, as: 1, asa: 1, ltda: 1, pte: 1, bhd: 1, sdn: 1, incorporated: 1, lp: 1 };
+  var LANGS = { "en-us": 1, "en-gb": 1, "fr-fr": 1, "de-de": 1, "es-es": 1, "it-it": 1, "ja-jp": 1, "zh-cn": 1, "zh-tw": 1, "ko-kr": 1, "pt-br": 1, "ru-ru": 1, "nl-nl": 1 };
+  var LANG_WORDS = "english|german|french|japanese|chinese|spanish|italian|korean|portuguese|russian|dutch|multilingual";
+  var OS_WORDS = { windows: "windows", linux: "linux", macos: "macos", "mac os x": "macos", "mac os": "macos", "os x": "macos", mac: "macos", android: "android", ios: "ios", iphone: "ios", ipad: "ios", ipados: "ios" };
+  function fold(s) {   // steps 1 and 2 (marks first: NFKD would turn the trademark sign into the letters "tm")
+    return String(s == null ? "" : s).slice(0, 4 * NAME_MAX).replace(/[\u00ae\u2122\u00a9]/g, " ").normalize("NFKD")
+      .replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\((?:r|tm|c)\)/g, " ").replace(/\\(.)/g, "$1");
+  }
+  function words(s) { return s.replace(/[^a-z0-9]+/g, " ").trim().split(" ").filter(Boolean); }
+  // steps 1-3: the vendor's words, legal forms and a leading "the" removed
+  function vendorWords(v) {
+    var w = fold(v).replace(/[,()]/g, " ").split(/\s+/).filter(Boolean);
+    while (w.length > 1 && LEGAL[w[w.length - 1].replace(/[.\/]/g, "")]) w.pop();
+    // "s.a." / "s. a." / "co., ltd." split into pieces: drop trailing pieces that join into a legal form
+    for (var k = 3; k >= 2; k--) if (w.length > k && LEGAL[w.slice(-k).join("").replace(/[.\/]/g, "")]) { w = w.slice(0, -k); while (w.length > 1 && LEGAL[w[w.length - 1].replace(/[.\/]/g, "")]) w.pop(); }
+    if (w.length > 1 && w[0] === "the") w.shift();
+    return words(w.join(" "));
+  }
+  L.normVendor = function (v, table, product) {
+    var w = vendorWords(v), phrase = w.join(" "), t = table && table.aliases || {}, key = Object.prototype.hasOwnProperty.call(t, phrase) ? String(t[phrase]) : w.join("");
+    var byp = table && Array.isArray(table.by_product) ? table.by_product : [];
+    if (product) { var first = words(fold(product))[0] || ""; for (var i = 0; i < byp.length; i++) if (byp[i] && byp[i].vendor === key && byp[i].product_prefix === first) key = String(byp[i].to); }
+    return key.slice(0, 80);
+  };
+  L.splitName = function (product, o) {
+    o = o || {};
+    var out = { key: "", version: "", release: "", build: "", update: "", platforms: [], distro: null, lang: "", edition: "" };
+    var s = " " + fold(product).replace(/_/g, " ") + " ", plat = {}, m;
+    var cut = function (re, fn) { s = s.replace(re, function () { fn.apply(null, arguments); return " "; }); };
+    // step 5: platforms, languages, builds, updates, releases, versions and editions move into fields
+    s = s.replace(/\bx86[ -]64\b/g, " x64 ").replace(/\bamd64\b/g, " x64 ").replace(/\baarch64\b/g, " arm64 ");
+    cut(/\bfor (x64|x86|arm64|arm|32-bit|64-bit|itanium)[- ]based systems\b/g, function (a, p) { plat[p === "32-bit" ? "x86" : p === "64-bit" ? "x64" : p] = 1; });
+    cut(/\bfor (32|64)-bit systems\b/g, function (a, b) { plat[b === "32" ? "x86" : "x64"] = 1; });
+    cut(/\(?\b(32|64)[- ]bit\b\)?/g, function (a, b) { plat[b === "32" ? "x86" : "x64"] = 1; });
+    cut(/\((x64|x86|arm64|arm)\)/g, function (a, p) { plat[p] = 1; });
+    cut(/ (x64|x86|arm64|i386|i686)(?= )/g, function (a, p) { plat[p === "i386" || p === "i686" ? "x86" : p] = 1; });
+    cut(/\bfor (?:rhel|red hat enterprise linux)(?: (\d+(?:\.\d+)?))?\b/g, function (a, r) { out.distro = { name: "rhel", release: r || "" }; });
+    cut(/\bfor (windows|linux|macos|mac os x|mac os|os x|mac|android|ios|iphone|ipad|ipados)\b/g, function (a, p) { plat[OS_WORDS[p]] = 1; });
+    cut(new RegExp("\\((?:" + LANG_WORDS + ")\\)", "g"), function () { if (!out.lang) out.lang = "lang"; });
+    s = s.replace(/ ([a-z]{2}-[a-z]{2})(?= )/g, function (a, l) { if (LANGS[l]) { out.lang = l; return " "; } return a; });
+    if (out.lang === "lang") out.lang = "";
+    cut(/\(server core installation\)/g, function () { out.edition = out.edition || "server core"; });
+    cut(/\(?\bbuild (\d[\w.]*)\)?/g, function (a, b) { if (!out.build) out.build = b; });
+    cut(/\bservice pack (\d+)\b/g, function (a, n) { out.update = "sp" + n; });
+    cut(/ sp ?(\d+)(?= )/g, function (a, n) { out.update = "sp" + n; });
+    cut(/\bupdate (\d+)\b/g, function (a, n) { out.update = "update " + n; });
+    cut(/\b(?:version|ver\.?) (v?\d[\w.\-]*)/g, function (a, x) { x = x.replace(/^v/, ""); if (/^\d{2}h\d$|^\d{4}$/.test(x)) out.release = out.release || x; else out.version = out.version || x; });
+    cut(/ v (\d+(?:\.\d+)+)(?= )/g, function (a, x) { out.version = out.version || x; });
+    cut(/ (\d{2}h[12])(?= )/g, function (a, r) { out.release = out.release || r; });
+    var ed = Array.isArray(o.editions) ? o.editions : [];
+    for (var e = 0; e < ed.length; e++) { var ew = words(fold(ed[e])).join(" "); if (ew) cut(new RegExp(" " + ew.replace(/ /g, " ") + "(?= )", "g"), function () { out.edition = out.edition || ew; }); }
+    var tok = s.split(/\s+/).filter(Boolean), keep = [];
+    for (var i = 0; i < tok.length; i++) {
+      var t = tok[i].replace(/^[(\[]+|[)\],;]+$/g, "");
+      // a dotted version (6.17, v3.1.5, 9.8p1, 1.2.x) after the first word is a version, never part of the name
+      if (i > 0 && /^v?\d+(?:\.\d+)+(?:[-.+~]?[a-z0-9]+)*$|^v?\d+(?:\.\d+)*\.[x*]$/.test(t)) { out.version = out.version || t.replace(/^v/, ""); continue; }
+      if (i > 0 && /^v\d+$/.test(t)) { out.version = out.version || t.slice(1); continue; }
+      if (t) keep.push(tok[i]);
+    }
+    // step 7: "asp.net" -> "aspdotnet", ".net" -> "dotnet", "c#" -> "csharp", "notepad++" -> "notepadplusplus", then
+    // punctuation to single spaces
+    var w = words(keep.join(" ").replace(/([a-z0-9])\.net\b/g, "$1dotnet").replace(/(^|[^a-z0-9])\.net\b/g, "$1dotnet").replace(/\+/g, "plus").replace(/#/g, "sharp"));
+    // step 6: the vendor repeated at the start of the product is removed (never down to nothing)
+    if (o.vendor) {
+      // the longest run of leading words that is the vendor: its own words, its key run together, or a table alias
+      var vw = vendorWords(o.vendor), vk = L.normVendor(o.vendor, o.vendors, product), n = 0;
+      for (var j = Math.min(5, w.length - 1); j >= 1 && !n; j--) {
+        var lead = w.slice(0, j);
+        if (lead.join(" ") === vw.join(" ") || lead.join("") === vk || L.normVendor(lead.join(" "), o.vendors) === vk) n = j;
+      }
+      if (n) w = w.slice(n);
+    }
+    // step 8
+    out.key = w.join("_").slice(0, NAME_MAX).replace(/_+$/, "");
+    out.platforms = Object.keys(plat).sort();
+    return out;
+  };
+  L.normName = function (product, o) { return L.splitName(product, o).key; };
+  L.aliasKey = function (sp) { return sp && sp.key ? (sp.release ? sp.key + "_" + sp.release : sp.key) : ""; };
+  /* ==== end of product names ==== */
+
   L.MAX_ITEMS = MAX_ITEMS;
 
   if (typeof module !== "undefined" && module.exports) module.exports = L; else root.CVWorkbench = L;

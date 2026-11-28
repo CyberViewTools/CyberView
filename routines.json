@@ -45,7 +45,7 @@
    "status_key": "last_cve_at",
    "max_age_hours": 3,
    "active": true,
-   "does": "Keeps every published CVE current from the official CVE List (with CISA's enrichment), EPSS daily and CISA's known-exploited dates, for the CVE lookup page; files new notable CVEs (exploited, known exploited or CVSS 9+) as leads for the research loop; after NVD's step it reads NVD's product list and rebuilds the product dictionary (data/products/, rules only)."
+   "does": "Keeps every published CVE current from the official CVE List (with CISA's enrichment), EPSS daily and CISA's known-exploited dates, for the CVE lookup page; files new notable CVEs (exploited, known exploited or CVSS 9+) as leads for the research loop; after NVD's step it reads version ranges from vendor CSAF advisories and OSV, reads NVD's product list, rebuilds the product dictionary (data/products/, rules only) and checks CISA's known-exploited entries against every range source (scripts/ranges.mjs, rules only)."
   },
   {
    "key": "monitor",

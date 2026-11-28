@@ -26,7 +26,7 @@ const RATE = (() => { const sb = { window: {} }; vm.runInNewContext(readFileSync
 import { compact, parseEpss, bucket, deltaSince, notable, toLead, FIELDS, toArr, ID, parseKevCatalog, nvdScore, affectedFromNvd, nvdEntries } from "./lib/cve.mjs";
 import { advisory as psirtAdvisory, byCve as psirtByCve } from "./lib/psirt.mjs";
 
-export const CORPUS_VERSION = 3;   // 3: rows keep the full affected data of the CVE record (rng) and of NVD (nrng)
+export const CORPUS_VERSION = 4;   // 3: rows keep the full affected data of the CVE record (rng) and of NVD (nrng); 4: rng keeps cpeApplicability (appl)
 /** Critical the way NVD counts it: a CVSS v3 or v4 rating of Critical (CVSS v2 has no Critical). The assigner's or CISA's
  *  score first, NVD's when they gave none. */
 export function isCritical(r) {

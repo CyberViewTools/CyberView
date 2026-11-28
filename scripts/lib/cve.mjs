@@ -186,8 +186,57 @@ function rowRange(v) {
   return r;
 }
 
-/** One CVE JSON 5 affected entry -> stored entry, or null when it names nothing (no vendor, product, package or CPE). */
-function entryOf(a, src, org) {
+// CVE JSON 5.1 cpeApplicability: the assigner states its CPE names there instead of on each affected entry (Microsoft
+// does, CVE-2024-38063). An entry is joined to an applicability CPE only when the record itself proves the pair:
+//   1. the container has one named entry and its applicability one CPE vendor:product; or
+//   2. the CPEs whose version bounds are exactly one of the entry's version rows (start = version, end = lessThan or
+//      lessThanOrEqual; or the CPE's own version = a listed version) name one vendor:product; when they name several
+//      (Windows 10 1809 and Windows Server 2019 share 10.0.17763.0 - 10.0.17763.6293), the one whose product, written
+//      without separators and the word "version", starts the entry's product name (longest wins) when only one does.
+// Anything else stays unjoined; every applicability CPE is also kept as one name-less entry per CPE part (`appl`), as
+// entriesFromRecord in scripts/lib/products.mjs does for the dictionary.
+const flatName = (s) => String(s || "").toLowerCase().replace(/\\/g, "").replace(/\bversion\b/g, "").replace(/[^a-z0-9]/g, "");
+/** One container (cna or an adp) -> { all: [{id, part, start, end, ver}], pairs: Map(affected index -> [CPE ids]) }. */
+export function applicability(cont) {
+  const all = [];
+  const walk = (nodes) => {
+    for (const n of Array.isArray(nodes) ? nodes : []) {
+      if (!n || typeof n !== "object" || n.negate) continue;
+      for (const m of Array.isArray(n.cpeMatch) ? n.cpeMatch : []) {
+        if (!m || m.vulnerable === false || typeof m.criteria !== "string" || all.length >= 200) continue;
+        const id = cpeId(m.criteria); if (!id) continue;
+        const f = splitCpe(m.criteria), ver = f[1] === "2.3" ? vs(unesc(f[5])) : "";
+        all.push({ id, part: cpePart(m.criteria), start: vs(m.versionStartIncluding) || vs(m.versionStartExcluding), end: vs(m.versionEndExcluding) || vs(m.versionEndIncluding), ver: ver && ver !== "*" && ver !== "-" ? ver : "" });
+      }
+      walk(n.children);
+    }
+  };
+  for (const a of Array.isArray(cont && cont.cpeApplicability) ? cont.cpeApplicability : []) walk(a && a.nodes);
+  const pairs = new Map();
+  if (!all.length) return { all, pairs };
+  const named = (Array.isArray(cont.affected) ? cont.affected : []).map((a, i) => ({ a, i })).filter((x) => x.a && typeof x.a === "object" && (nm(x.a.vendor, 80) || nm(x.a.product)));
+  const ids = [...new Set(all.map((x) => x.id))];
+  if (named.length === 1 && ids.length === 1) { pairs.set(named[0].i, ids); return { all, pairs }; }
+  for (const { a, i } of named) {
+    const keys = new Set();
+    for (const v of Array.isArray(a.versions) ? a.versions : []) {
+      const ver = vs(v && v.version), end = vs(v && v.lessThan) || vs(v && v.lessThanOrEqual);
+      if (end) keys.add(`${NO_START.test(ver) ? "" : ver}|${end}`); else if (ver && !NO_VERSION.test(ver)) keys.add(`=${ver}`);
+    }
+    let cand = [...new Set(all.filter((m) => keys.has(`${m.start}|${m.end}`) || (m.ver && keys.has(`=${m.ver}`))).map((m) => m.id))];
+    if (cand.length > 1) {
+      const n = flatName(a.product), pre = cand.map((id) => [id, flatName(id.slice(id.indexOf(":") + 1))]).filter(([, p]) => p && n.startsWith(p));
+      const best = Math.max(0, ...pre.map(([, p]) => p.length));
+      cand = pre.filter(([, p]) => p.length === best).map(([id]) => id);
+    }
+    if (cand.length === 1) pairs.set(i, cand);
+  }
+  return { all, pairs };
+}
+
+/** One CVE JSON 5 affected entry -> stored entry, or null when it names nothing (no vendor, product, package or CPE).
+ *  appCpes: the CPEs ({id, part}) applicability() proved for this entry (marked `appl`). */
+function entryOf(a, src, org, appCpes = []) {
   if (!a || typeof a !== "object") return null;
   const e = { src };
   if (org) e.org = org;
@@ -196,6 +245,7 @@ function entryOf(a, src, org) {
   if (pkg) e.pkg = pkg; if (coll) e.coll = coll; if (repo) e.repo = repo;
   const cpes = []; let part = "";
   for (const c of Array.isArray(a.cpes) ? a.cpes.slice(0, 50) : []) { const id = cpeId(c); if (id && !cpes.includes(id)) cpes.push(id); if (!part) part = cpePart(c); if (cpes.length >= 10) break; }
+  for (const x of appCpes) if (!cpes.includes(x.id) && cpes.length < 10) { cpes.push(x.id); e.appl = true; if (!part) part = x.part; }
   if (cpes.length) e.cpes = cpes;
   if (!e.vendor && !e.product && !pkg && !cpes.length) return null;
   if (part) e.part = part;
@@ -246,11 +296,15 @@ export function affectedFromRecord(r) {
   const md = (r && r.cveMetadata) || {};
   if (!ID.test(md.cveId || "") || md.state === "REJECTED") return [];
   const c = (r && r.containers) || {}, cna = c.cna || {};
-  const out = capSource((Array.isArray(cna.affected) ? cna.affected : []).map((a) => entryOf(a, "cna")));
-  for (const adp of Array.isArray(c.adp) ? c.adp : []) {
-    const org = nm(adp && adp.providerMetadata && adp.providerMetadata.shortName, 40);
-    out.push(...capSource((Array.isArray(adp && adp.affected) ? adp.affected : []).map((a) => entryOf(a, "adp", org))));
-  }
+  const take = (cont, src, org) => {
+    const ap = applicability(cont), es = capSource((Array.isArray(cont && cont.affected) ? cont.affected : []).map((a, i) => entryOf(a, src, org, (ap.pairs.get(i) || []).map((id) => ({ id, part: (ap.all.find((m) => m.id === id) || {}).part || "" })))));
+    // every applicability CPE, as one name-less entry per CPE part (no ranges: the entries above carry the versions)
+    const byPart = new Map(); for (const m of ap.all) { const l = byPart.get(m.part) || []; if (!l.includes(m.id) && l.length < 60) l.push(m.id); byPart.set(m.part, l); }
+    for (const [part, ids] of byPart) es.push({ src, ...(org ? { org } : {}), vendor: "", product: "", cpes: ids, ...(part ? { part } : {}), appl: true, ranges: [] });
+    return es;
+  };
+  const out = take(cna, "cna", "");
+  for (const adp of Array.isArray(c.adp) ? c.adp : []) out.push(...take(adp, "adp", nm(adp && adp.providerMetadata && adp.providerMetadata.shortName, 40)));
   return out;
 }
 

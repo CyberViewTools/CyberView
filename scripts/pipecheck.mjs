@@ -20,6 +20,7 @@
 //   leads-growth     today's lead file growing far faster than the last week's median (a collector looping or flooding)
 //   data-size        the data branch's files growing much faster than usual in a day
 //   collector-<name> an open-source collector failing for a day (backoff in scripts/lib/backoff.mjs)
+//   range-source-<name> a CSAF host, OSV ecosystem or the KEV step of scripts/ranges.mjs failing for a day
 //   feeds-propose    feeds failing for 7 days or more: proposed for the watch list (never retired silently)
 //   broken-links     source links the weekly link check found gone (info only: the verify desk replaces them)
 //   usage-limit      the plan's usage limit was reached (a worker's limit error, or the 5-hour estimate passed stop_pct):
@@ -257,6 +258,8 @@ export async function check(now = Date.now()) {
   const osint = readJson(join(DATA, "osint.json"), {}) || {}, cfg = readJson(join(ROOT, "config", "feeds.json"), {}) || {};
   for (const [name, h] of Object.entries(osint.sources || {})) if (h && h.ok === false && h.state === "failing" && failingDays(h, now) >= 1)
     problems.push({ id: `collector-${name.replace(/[^a-z0-9-]/gi, "").toLowerCase()}`, level: "warn", threshold_min: THRESHOLD.collector, text: `the ${name} collector has failed ${h.fails} runs in a row since ${String(h.failing_since).slice(0, 16).replace("T", " ")} UTC: ${h.error}` });
+  // the range sources of My software matching (scripts/ranges.mjs): a source failing a day or more (its last good ranges kept)
+  try { const { rangeSourceProblems } = await import("./lib/ranges.mjs"); problems.push(...rangeSourceProblems(readJson(join(DATA, "ranges", "meta.json"), null), now)); } catch (e) { console.warn("pipecheck: the range source check could not run: " + String((e && e.message) || e).slice(0, 160)); }
   const failingFeeds = Object.entries(osint.feeds || {}).filter(([, h]) => h && h.state === "failing").map(([name, h]) => ({ name, fails: h.fails, since: h.failing_since || "", error: h.error, days: +failingDays(h, now).toFixed(1), next_try_at: h.next_try_at || "" }));
   const prop = feedProposals(osint.feeds, cfg, now);
   if (prop.watch.length || prop.retire.length) problems.push({ id: "feeds-propose", level: "warn", threshold_min: THRESHOLD["feeds-propose"],

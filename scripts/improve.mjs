@@ -19,7 +19,7 @@ import { casesNow, report as evalsReport, reportForImprover } from "./evals.mjs"
 const TIERS = ["haiku", "sonnet", "opus"];
 /** Bounds for every key the improver may change: [min, max] for numbers. */
 export const BOUNDS = {
-  "pipeline.sweep.researchers": [1, 16], "pipeline.sweep.review_workers": [0, 8], "pipeline.sweep.stories_per_researcher": [4, 12], "pipeline.sweep.gap_workers": [0, 3],
+  "pipeline.sweep.researchers": [1, 16], "pipeline.sweep.review_workers": [0, 8], "pipeline.sweep.stories_per_researcher": [2, 12], "pipeline.sweep.gap_workers": [0, 3],
   "pipeline.backlog.triagers": [1, 6], "pipeline.backlog.researchers": [1, 6], "pipeline.backlog.leave_for_sweep": [16, 96],
   "pipeline.analyst.workers": [1, 4], "pipeline.analyst.per_worker": [1, 5], "pipeline.review.reviewers": [1, 8], "pipeline.review.events_per_reviewer": [5, 15],
   "pipeline.max_parallel": [2, 12],

@@ -175,6 +175,8 @@ DONE WHEN: every picked story is either an event, an update, or closed with a re
 TIMESTAMP: last_sweep_at, last_sweep_added, last_sweep_updated, note.
 ```
 
+Batch size (owner, 2026-11-28): headless sweep researchers take `sweep.stories_per_researcher` = 2 stories each (was 8). A launcher's research span is about 7 minutes (`flow.foreground_minutes`, inside the 10-minute tool call), and with 8 stories nearly every researcher was stopped before it wrote anything: sweeps handled 0 to 18 of 64 planned stories from 26 to 28 November while the backlog grew to 1,678. Two stories fit inside a span; the improver may move it within 2 to 12.
+
 ## Review desk (every 2 hours at :25, Sonnet 5.5)
 
 ```

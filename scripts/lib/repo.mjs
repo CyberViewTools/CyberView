@@ -117,6 +117,25 @@ export function protectDeletes(cwd, prefix = "") {
   return back.length;
 }
 
+/** Pure: is a checkout whose HEAD tree is `headTree` an older copy of `remoteTrees` (newest first, the trees of origin/main's
+ *  recent commits)? True when that exact tree is on origin/main: the checkout holds no work of its own. */
+export function sameCodeOnMain(headTree, remoteTrees) {
+  return /^[0-9a-f]{40,64}$/.test(String(headTree || "")) && remoteTrees.includes(headTree);
+}
+/** After main's history is rewritten (owner, 2026-11-28: commits re-authored), a fast-forward pull fails in every older
+ *  checkout. When this checkout's code is exactly a commit on origin/main (same tree, different id), move it to
+ *  origin/main; `reset --keep` keeps uncommitted changes and refuses rather than lose them. Any other failure is left as
+ *  it was. Returns true when it moved the checkout. */
+export function catchUpRewritten(root = ROOT) {
+  const headTree = run(root, ["rev-parse", "HEAD^{tree}"]).stdout.trim();
+  const trees = run(root, ["log", "-n", "500", "--format=%T", "origin/main"]).stdout.split("\n").map((l) => l.trim()).filter(Boolean);
+  if (!sameCodeOnMain(headTree, trees)) return false;
+  const r = run(root, ["reset", "-q", "--keep", "origin/main"]);
+  if (r.status !== 0) { console.error(`pullAll: main was rewritten; could not move to origin/main: ${(r.stderr || "").trim().split("\n").pop()}`); return false; }
+  console.error("pullAll: main was rewritten upstream; this checkout held the same code and now follows origin/main");
+  return true;
+}
+
 /** Bring code (main, fast-forward only) and data (data branch) up to date. Never throws. */
 export function pullAll(root = ROOT) {
   if (dataMode(root) === "branch") {
@@ -126,7 +145,7 @@ export function pullAll(root = ROOT) {
     const drops = run(root, ["cat-file", "-e", "HEAD:data"]).status === 0 && run(root, ["cat-file", "-e", "origin/main:data"]).status !== 0;
     const d = join(root, "data"), aside = join(root, ".data-pull");
     if (drops) { try { renameSync(d, aside); } catch { return; } }
-    try { run(root, ["pull", "-q", "--ff-only", "origin", "main"]); }
+    try { if (run(root, ["pull", "-q", "--ff-only", "origin", "main"]).status !== 0) catchUpRewritten(root); }
     finally { if (drops) { try { rmSync(d, { recursive: true, force: true }); renameSync(aside, d); } catch (e) { console.error(`pullAll: could not put ./data back from .data-pull: ${e.message}`); } } }
     // main may still carry its old copy of data/ (until it is removed there): keep git from comparing it with ./data
     run(root, ["config", "sparse.expectFilesOutsideOfPatterns", "true"]);

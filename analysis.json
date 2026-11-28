@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-11-27T20:05:00Z",
-  "summary": "Refrigeration controls are being tampered with across Europe: a Slovenian meat plant's freezer was set to 100°C, a Bern butcher's freezer heated to 50-70°C, and an Italian supermarket's units were switched off, with technicians reporting about thirty similar cases; Belgian police warned after attacks on supermarket cooling, and Danfoss AK-SM controllers entered CISA KEV on Nov 25. No source names the controller brand in these incidents, so the Danfoss connection is an inference: check that no refrigeration or building controller is reachable from the internet with a default admin account. Five more firms (Peach Aviation, New Balance Japan, Shueisha, Athenia, Kokubu) count their losses in the PLAID KARTE breach. SAP confirms suspicious activity after reports that stolen employee tokens reached its GitHub, and PolinRider malware sits in thousands of GitHub repositories, so developer accounts remain a main way in. Korea's privacy regulator declared an emergency response after 1,019 breach reports this year, and Hong Kong adds SmartPLAY and Octopus to a run of breaches. Reuters reports a breach of the US Air Force's Cloud One platform and the UK DWP took services offline; these are close in time only. Drupal SA-CORE-2026-019 remains the most urgent patch.",
+  "generated_at": "2026-11-28T18:35:31Z",
+  "summary": "Refrigeration controls are being tampered with across Europe: a Slovenian meat plant's freezer was set to 100°C, a Bern butcher's freezer heated, and an Italian supermarket's units switched off. Danfoss AK-SM controllers entered CISA KEV on Nov 25, but no source names the brand in these incidents, so that connection is an inference: keep refrigeration and building controllers off the internet and off default accounts. The PLAID KARTE cascade keeps growing in Japan, and Osaka University joins the Arara mail-delivery breach, two reminders to ask which contractors hold copies of your data. SAP's GitHub tokens, PolinRider in thousands of repositories and Boston Scientific's vishing-led cloud breach show that people and developer accounts remain a main way in. Korea's privacy regulator declared an emergency response after 1,019 breach reports this year, and Hong Kong's Octopus and SmartPLAY add to a run of breaches. The US Air Force Cloud One breach, the UK DWP incident and Luxembourg's ADEM are close in time only. Drupal SA-CORE-2026-019 remains the most urgent patch.",
   "patterns": [
     {
       "id": "refrigeration-ot",
@@ -265,11 +265,11 @@
     },
     {
       "id": "one-vendor-many-victims",
-      "title": "Breaches through a contractor: Persol via Dentsu Digital's TONARIWA, Air Premia via MetaM, NRW.Bank's IT provider, Buffalo Grill via Brevo, Planzer",
+      "title": "Breaches through a contractor: Osaka University via Arara, Persol via TONARIWA, Air Premia via MetaM, NRW.Bank's IT provider, Buffalo Grill via Brevo",
       "kind": "inferred",
       "confidence": 3,
-      "narrative": "Each victim here says the data or system sat with a contractor, not in its own network; what connects them is that pattern, not a shared supplier. New: Persol Career confirmed 616,329 records tied to doda's LINE account leaked after unauthorized access to TONARIWA, run by contractor Dentsu Digital; Air Premia says its call-centre contractor MetaM was hacked from Nov 4 (names, consultation records and call recordings may be exposed); NRW.Bank took its website offline after an attack on its IT provider Planet IC in Schwerin, which has informed the BSI; Buffalo Grill notified all customers after unauthorised access to its subcontractor Brevo's tool; Pagès says a flaw at a technical provider exposed shop customer data; and Fuji United says a third party accessed a group company's server. Earlier this week Planzer's breach exposed Digitec Galaxus customers, Yamato's chat provider Chatplus was accessed, Sapporo Drug's app contractor left data public, and Flight Centre and Halfords named third-party systems. Ask which contractors hold customer copies, whether they delete them, and how you would hear of a breach.",
-      "caveat": "Apart from Planzer and Digitec Galaxus, no two of these share a stated supplier or attacker. Planet IC's other customers are not named; NRW.Bank says it has no sign it is affected. Buffalo Grill estimates about ten people were concerned. Air Premia's contractor says no leak is confirmed yet. n0n claims (Halfords) are unverified where the victim has not confirmed them.",
+      "narrative": "Each victim here says the data or system sat with a contractor, not in its own network; what connects them is that pattern, not a shared supplier. New: Persol Career confirmed 616,329 records tied to doda's LINE account leaked after unauthorized access to TONARIWA, run by contractor Dentsu Digital; Air Premia says its call-centre contractor MetaM was hacked from Nov 4 (names, consultation records and call recordings may be exposed); NRW.Bank took its website offline after an attack on its IT provider Planet IC in Schwerin, which has informed the BSI; Buffalo Grill notified all customers after unauthorised access to its subcontractor Brevo's tool; Pagès says a flaw at a technical provider exposed shop customer data; and Fuji United says a third party accessed a group company's server. Earlier this week Planzer's breach exposed Digitec Galaxus customers, Yamato's chat provider Chatplus was accessed, Sapporo Drug's app contractor left data public, and Flight Centre and Halfords named third-party systems. Ask which contractors hold customer copies, whether they delete them, and how you would hear of a breach. New on Nov 27: Nikkei reports Osaka University says 51,891 student and staff email addresses leaked through the Oct 28 intrusion at Arara, the contractor that sends its safety-confirmation emails; Arara's own notice gave about 81 million addresses taken, and Nishinomiya and Amagasaki had already reported their residents' addresses. Tokio Marine Direct says a connected service was the route into its customer mypage (93 people confirmed).",
+      "caveat": "Apart from Planzer and Digitec Galaxus, and the Arara cases, no two of these share a stated supplier or attacker. Planet IC's other customers are not named; NRW.Bank says it has no sign it is affected. Buffalo Grill estimates about ten people were concerned. Air Premia's contractor says no leak is confirmed yet. n0n claims (Halfords) are unverified where the victim has not confirmed them. Tokio Marine Direct does not name the connected service. The Arara anchor event (Nov 16) is older than this window and kept as the start of that chain.",
       "event_ids": [
         "persol-career-doda-tonariwa-616329-leak-2026-11",
         "air-premia-callcenter-contractor-metam-breach-2026-11",
@@ -285,10 +285,23 @@
         "next-third-party-provider-cyber-incident-2026-11",
         "gatwick-autopay-third-party-unauthorised-access-2026-11",
         "adire-law-emz-mail-service-breach-1828-2026-11",
-        "yebyeol-lk-brokerage-kdic-oversight-2026-11"
+        "yebyeol-lk-brokerage-kdic-oversight-2026-11",
+        "osaka-arara-email-leak-2026-11",
+        "osaka-university-arara-email-leak-2026-11",
+        "tokio-marine-direct-mypage-unauthorized-access-2026-11"
       ],
-      "chain": [],
+      "chain": [
+        "osaka-arara-email-leak-2026-11",
+        "osaka-university-arara-email-leak-2026-11"
+      ],
       "edges": [
+        {
+          "from": "osaka-arara-email-leak-2026-11",
+          "to": "osaka-university-arara-email-leak-2026-11",
+          "rel": "same Arara mail-delivery breach",
+          "basis": "stated",
+          "url": "https://www.nikkei.com/article/DGXZQOUF272NY0X21C26A1000000/"
+        },
         {
           "from": "persol-career-doda-tonariwa-616329-leak-2026-11",
           "to": "yamato-holdings-chatplus-possible-leak-2026-11",
@@ -366,11 +379,11 @@
     },
     {
       "id": "identity-and-developer-access",
-      "title": "Access through people and developers: SAP's GitHub tokens, PolinRider in 7,600 repos, tampered SoftwareOK installers, MFA-bypass phishing",
+      "title": "Access through people and developers: SAP's GitHub tokens, PolinRider in 7,600 repos, Boston Scientific vishing, MFA-bypass phishing",
       "kind": "inferred",
       "confidence": 2,
-      "narrative": "SAP confirmed suspicious activity and says it has no evidence so far that customer business data was accessed; Der Spiegel reports attackers took employee authentication tokens that let them copy and modify source code in SAP's GitHub environment. In the same week 1Password said an attacker used an employee's GitHub account to reach backend services, and Todoist that a stolen development credential reached production. Apiiro counts at least 7,609 GitHub repositories carrying the PolinRider loader, which The Hacker News links to North Korean actors, and StepSecurity saw it force-pushed into open pull requests. AhnLab found Q-Dir and DesktopOK installers on SoftwareOK's official site replaced with versions that install a Python RAT. Binance says its theft began with a malicious coding test given to an engineer. On the user side, Unit 42 and others describe help-desk vishing, device-code phishing and Barracuda's Sneaky 2FA session-cookie theft, all getting a valid session without breaking MFA. Short-lived, scoped tokens for developers, signed builds, phishing-resistant sign-in and call-back checks at the help desk address most of this list.",
-      "caveat": "No source links SAP, 1Password and Todoist to each other or to PolinRider; SAP has not confirmed Der Spiegel's details. The North Korea link for PolinRider is The Hacker News's reading of Apiiro; SafeDep names no actor. The phishing reports describe separate kits and actors grouped by technique.",
+      "narrative": "SAP confirmed suspicious activity and says it has no evidence so far that customer business data was accessed; Der Spiegel reports attackers took employee authentication tokens that let them copy and modify source code in SAP's GitHub environment. In the same week 1Password said an attacker used an employee's GitHub account to reach backend services, and Todoist that a stolen development credential reached production. Apiiro counts at least 7,609 GitHub repositories carrying the PolinRider loader, which The Hacker News links to North Korean actors, and StepSecurity saw it force-pushed into open pull requests. AhnLab found Q-Dir and DesktopOK installers on SoftwareOK's official site replaced with versions that install a Python RAT. Binance says its theft began with a malicious coding test given to an engineer. On the user side, Unit 42 and others describe help-desk vishing, device-code phishing and Barracuda's Sneaky 2FA session-cookie theft, all getting a valid session without breaking MFA. Short-lived, scoped tokens for developers, signed builds, phishing-resistant sign-in and call-back checks at the help desk address most of this list. Added Nov 27: BleepingComputer, citing a sample of Boston Scientific's breach notice, reports a voice-phishing call gave access to its cloud infrastructure in May, exposing Social Security numbers and health insurance data; and pCloud Pass users got new-device login alerts despite two-factor authentication before pCloud said it contained an attack that exposed some email addresses.",
+      "caveat": "No source links SAP, 1Password and Todoist to each other or to PolinRider; SAP has not confirmed Der Spiegel's details. The North Korea link for PolinRider is The Hacker News's reading of Apiiro; SafeDep names no actor. The phishing reports describe separate kits and actors grouped by technique. The pCloud account comes from Clubic citing pCloud's Reddit post; how the logins happened is not stated, so its place here is an inference.",
       "event_ids": [
         "sap-suspicious-activity-spiegel-report-2026-11",
         "1password-github-account-breach-2026-11",
@@ -386,7 +399,9 @@
         "vortex-cinder-m365-mfa-bypass-unit42-2026-11",
         "reversinglabs-inception-sso-vishing-2026-11",
         "cofense-black-friday-device-code-phishing-2026-11",
-        "huntress-three-m365-attacks-no-exploits-2026-11"
+        "huntress-three-m365-attacks-no-exploits-2026-11",
+        "boston-scientific-vishing-cloud-breach-notice-2026-11",
+        "pcloud-pass-cyberattack-email-addresses-2026-11"
       ],
       "chain": [
         "polinrider-malware-github-pull-requests-2026-11",
@@ -416,6 +431,12 @@
           "from": "barracuda-sneaky-2fa-session-cookie-phishing-2026-11",
           "to": "vortex-cinder-m365-mfa-bypass-unit42-2026-11",
           "rel": "both get a session past MFA; different kits",
+          "basis": "inferred"
+        },
+        {
+          "from": "boston-scientific-vishing-cloud-breach-notice-2026-11",
+          "to": "vortex-cinder-m365-mfa-bypass-unit42-2026-11",
+          "rel": "both describe voice phishing to obtain cloud access; no shared actor stated",
           "basis": "inferred"
         }
       ]
@@ -471,8 +492,8 @@
       "title": "Breach waves push regulators: Korea's PIPC declares an emergency after 1,019 reports; Hong Kong adds SmartPLAY and Octopus",
       "kind": "inferred",
       "confidence": 2,
-      "narrative": "South Korea's Personal Information Protection Commission activated an emergency response on Nov 27: 1,019 breach reports in January to October against 447 in all of 2025, with three months of inspection support from December. The week's Korean cases show why: Korea Post says hackers using overseas IPs looked up recipient details of registered mail (113,855 people on the one day analysed so far), the FSS is inspecting remittance firm E9Pay after about 90 attacks and 2.5 billion won in losses, Danawa suspended service after a suspected intrusion, and CJ Olive Young, Suhyup Bank, Korea Investment Savings Bank and the science and technology mutual aid association reported leaks. In Hong Kong, the DAB says 17 organisations were hacked in two months with 3.12 million people's data leaked and calls for rules on outsourced contractors; this week the LCSD reported a second contractor-run system (SmartPLAY, about 90,000 accounts) after City Ticketing (about 1.3 million), and Octopus reported customer and merchant data exposed. Expect more notices and regulator action in both places, and phishing that cites these brands.",
-      "caveat": "These are separate incidents; no source ties them to one attacker. The 1,019 figure is a count of reports, not of confirmed breaches. The DAB's 17-organisation estimate is a political party's preliminary figure. Whether SmartPLAY and City Ticketing share a contractor is not stated. The Octopus report is relayed from the South China Morning Post by a secondary site.",
+      "narrative": "South Korea's Personal Information Protection Commission activated an emergency response on Nov 27: 1,019 breach reports in January to October against 447 in all of 2025, with three months of inspection support from December. The week's Korean cases show why: Korea Post says hackers using overseas IPs looked up recipient details of registered mail (113,855 people on the one day analysed so far), the FSS is inspecting remittance firm E9Pay after about 90 attacks and 2.5 billion won in losses, Danawa suspended service after a suspected intrusion, and CJ Olive Young, Suhyup Bank, Korea Investment Savings Bank and the science and technology mutual aid association reported leaks. In Hong Kong, the DAB says 17 organisations were hacked in two months with 3.12 million people's data leaked and calls for rules on outsourced contractors; this week the LCSD reported a second contractor-run system (SmartPLAY, about 90,000 accounts) after City Ticketing (about 1.3 million), and Octopus reported customer and merchant data exposed. Expect more notices and regulator action in both places, and phishing that cites these brands. Japan has its own run outside the KARTE cascade: GMO Pepabo says 516,564 Lolipop! customer records, some with passwords, were downloaded after an intrusion into its internal systems.",
+      "caveat": "These are separate incidents; no source ties them to one attacker. The 1,019 figure is a count of reports, not of confirmed breaches. The DAB's 17-organisation estimate is a political party's preliminary figure. Whether SmartPLAY and City Ticketing share a contractor is not stated. Octopus's own Nov 27 notice gives about 7,500 customers and 22,000 merchants.",
       "event_ids": [
         "korea-pipc-emergency-response-breach-reports-2026-11",
         "korea-post-internet-post-office-breach-113855-2026-11",
@@ -485,7 +506,8 @@
         "hk-dab-17-organisations-hacked-3-12-million-2026-11",
         "hk-lcsd-city-ticketing-hacked-1-3m-users-2026-11",
         "hk-lcsd-smartplay-leisure-link-breach-90000-2026-11",
-        "octopus-hk-customer-merchant-data-breach-2026-11"
+        "octopus-hk-customer-merchant-data-breach-2026-11",
+        "gmo-pepabo-lolipop-customer-data-breach-2026-11"
       ],
       "chain": [
         "hk-lcsd-city-ticketing-hacked-1-3m-users-2026-11",
@@ -515,10 +537,10 @@
     },
     {
       "id": "government-intrusions",
-      "title": "Government systems in one week: US Air Force Cloud One, UK DWP, CIA and ODNI open-source system, FinCEN",
+      "title": "Government systems in one week: US Air Force Cloud One, UK DWP, CIA and ODNI open-source system, FinCEN, Luxembourg's ADEM",
       "kind": "timing",
       "confidence": 1,
-      "narrative": "Reuters, citing anonymous sources, reports hackers breached the US Air Force's Cloud One platform, found during an upgrade within roughly the past month; one source says a software flaw gave access to the control plane, and NBC says a US official confirmed the breach. The UK Department for Work and Pensions took some online services offline after what its secretary called a serious cyber incident; the NCSC is investigating and the Prime Minister's spokesperson says there is no evidence of customer data loss. Earlier this week the CIA, ODNI and NGA were reported to have found an intrusion in an open-source intelligence system (unclassified), and FinCEN took systems offline over unauthorized access. Iceland activated its national plan for essential infrastructure after attacks on Reykjavík City and the Blue Lagoon's booking system. Government teams and their contractors should treat each as a prompt to check their own exposure, not as one campaign.",
+      "narrative": "Reuters, citing anonymous sources, reports hackers breached the US Air Force's Cloud One platform, found during an upgrade within roughly the past month; one source says a software flaw gave access to the control plane, and NBC says a US official confirmed the breach. The UK Department for Work and Pensions took some online services offline after what its secretary called a serious cyber incident; the NCSC is investigating and the Prime Minister's spokesperson says there is no evidence of customer data loss. Earlier this week the CIA, ODNI and NGA were reported to have found an intrusion in an open-source intelligence system (unclassified), and FinCEN took systems offline over unauthorized access. Iceland activated its national plan for essential infrastructure after attacks on Reykjavík City and the Blue Lagoon's booking system. Government teams and their contractors should treat each as a prompt to check their own exposure, not as one campaign. On Nov 27 Luxembourg's labour minister said an attack on the ADEM JobBoard exposed users' email addresses, and Moldova's e-government agency let residents check whether their data was accessed in October's attack on state digital services.",
       "caveat": "Only timing connects these. No source states a common actor or method. The Cloud One account rests on anonymous sources and scope is unknown; the China indication in the CIA/ODNI case comes from unnamed sources and applies only to that case.",
       "event_ids": [
         "usaf-cloud-one-breach-reuters-2026-11",
@@ -526,7 +548,9 @@
         "cia-odni-osint-network-breach-2026-11",
         "fincen-cybersecurity-incident-unauthorized-access-2026-11",
         "iceland-national-plan-essential-infrastructure-cyberattacks-2026-11",
-        "trump-clayton-dni-interim-cyber-oversight-2026-11"
+        "trump-clayton-dni-interim-cyber-oversight-2026-11",
+        "adem-luxembourg-jobboard-breach-2026-11",
+        "md-age-citizen-data-access-check-after-cyberattack-2026-11"
       ],
       "chain": [],
       "edges": [
@@ -549,8 +573,8 @@
       "title": "State pressure: Vietnam-linked RedOps in Thailand and the Philippines, Iran-nexus espionage, tanker attacks, Russian sabotage warnings, Taiwan before elections",
       "kind": "inferred",
       "confidence": 2,
-      "narrative": "SOCRadar describes WeaveLotus, a suspected Vietnam-linked cluster whose RedOps campaign made five confirmed intrusions into Thai and Philippine government and military-affiliated networks in August and September, in one case pulling 349,782 records from a downstream system. Taiwan's Mainland Affairs Council says Chinese cyberattacks occur almost daily before local elections and the premier told agencies to stay alert. Check Point describes Volant Manticore, an Iran-nexus group targeting a Cyprus airline and Saudi organisations, and Albania's security chief says Iranian operations continue. ThaiCERT, citing the WSJ, says US authorities are examining attacks on up to 50 commercial ships carrying oil, LPG and chemicals, with Iran and Russia both considered. UK agencies warned Ukraine suppliers of Russian sabotage via recruited proxies, and Turkey's MİT detained two people accused of mapping critical institutions' Wi-Fi for a foreign service after recruitment through social-media job ads.",
-      "caveat": "Each item names one state at most and these are separate operations; grouping them is our inference. The Vietnam link for WeaveLotus rests on Vietnamese-language code comments, and SOCRadar does not establish state sponsorship. The ship attacks' attribution is under investigation. The Turkish case names no foreign service.",
+      "narrative": "SOCRadar describes WeaveLotus, a suspected Vietnam-linked cluster whose RedOps campaign made five confirmed intrusions into Thai and Philippine government and military-affiliated networks in August and September, in one case pulling 349,782 records from a downstream system. Taiwan's Mainland Affairs Council says Chinese cyberattacks occur almost daily before local elections and the premier told agencies to stay alert. Check Point describes Volant Manticore, an Iran-nexus group targeting a Cyprus airline and Saudi organisations, and Albania's security chief says Iranian operations continue. ThaiCERT, citing the WSJ, says US authorities are examining attacks on up to 50 commercial ships carrying oil, LPG and chemicals, with Iran and Russia both considered. UK agencies warned Ukraine suppliers of Russian sabotage via recruited proxies, and Turkey's MİT detained two people accused of mapping critical institutions' Wi-Fi for a foreign service after recruitment through social-media job ads. Group-IB (relayed by GBHackers) tracked 88 Telegram accounts posting 3,089 job ads since August 2024, some claiming to act for an \"Iranian Intelligence Service\" and one offering money to burn a car; recruiting paid proxies through job ads is the method UK agencies and the Turkish case describe, a shared method we infer, not a stated link.",
+      "caveat": "Each item names one state at most and these are separate operations; grouping them is our inference. The Vietnam link for WeaveLotus rests on Vietnamese-language code comments, and SOCRadar does not establish state sponsorship. The ship attacks' attribution is under investigation. The Turkish case names no foreign service. Group-IB has not attributed the Telegram ads to a state; the ads' own claim of Iranian intelligence is unverified.",
       "event_ids": [
         "weavelotus-redops-southeast-asia-espionage-socradar-2026-11",
         "socradar-redops-weavelotus-thailand-philippines-2026-11",
@@ -563,7 +587,8 @@
         "uk-npsa-mod-alert-ukraine-suppliers-sabotage-2026-11",
         "uk-government-alert-russia-threat-defence-suppliers-2026-11",
         "mit-wifi-espionage-two-detained-2026-11",
-        "seqrite-azalea-agent-ukraine-government-phishing-2026-11"
+        "seqrite-azalea-agent-ukraine-government-phishing-2026-11",
+        "group-ib-telegram-fake-job-ads-recruitment-2026-11"
       ],
       "chain": [],
       "edges": [
@@ -583,6 +608,12 @@
           "from": "uk-government-alert-russia-threat-defence-suppliers-2026-11",
           "to": "mit-wifi-espionage-two-detained-2026-11",
           "rel": "both describe locals recruited to target defence-sector sites; different countries, no stated link",
+          "basis": "inferred"
+        },
+        {
+          "from": "uk-npsa-mod-alert-ukraine-suppliers-sabotage-2026-11",
+          "to": "group-ib-telegram-fake-job-ads-recruitment-2026-11",
+          "rel": "both describe sabotage recruited through paid online job ads; different states named, no stated link",
           "basis": "inferred"
         }
       ]

@@ -1,0 +1,23 @@
+{
+  "job": "analysis",
+  "started_at": "2026-11-28T18:33:16Z",
+  "finished_at": "2026-11-28T18:40:00Z",
+  "model": "claude-opus-5-5",
+  "searches": [
+    "q.mjs find --since 2026-11-21 --limit 1000",
+    "q.mjs find --since 2026-11-28",
+    "q.mjs find arara --since 2026-11-01",
+    "q.mjs find \"Tokio Marine\" --since 2026-11-01"
+  ],
+  "pages_read": [],
+  "added": [],
+  "updated": ["osaka-arara-email-leak-2026-11"],
+  "skipped": [],
+  "open_leads": [
+    {"title": "Arara mail-delivery breach: more customers likely to publish notices", "url": "https://www.arara.com/news/info/20261106_arara", "note": "Arara says about 81 million addresses were taken; only Nishinomiya, Amagasaki and Osaka University are on file. If new notices appear, add them as links from osaka-arara-email-leak-2026-11", "priority": "medium"},
+    {"title": "Tokio Marine Direct: unnamed connected service used as the route", "url": "", "note": "The event does not name the service. If it is named, check whether it is a shared supplier (possibly KARTE or Arara) before adding any stated edge", "priority": "low"},
+    {"title": "Build blocked by stray file data/runs/fix-r1.mjs", "url": "", "note": "Another job left a .mjs script in data/runs; build.mjs:520 and q.mjs runs call readdirSync on every entry there and fail with ENOTDIR. The file should be removed, or build/q should skip non-directories (a code change on main)", "priority": "high"}
+  ],
+  "failed_sites": [],
+  "notes": "I refreshed yesterday's 12 patterns rather than rewriting them, because the week's events and links had not changed in substance. Every event id was checked: none missing. Three anchors are older than the 7-day window and are kept on purpose, each named in its pattern's caveat: PLAID KARTE (Nov 13), Drupal SA-CORE-2026-017 (Nov 18) and Damyang/Douzone (Nov 20). I also added the Arara anchor (Nov 16), named in its caveat. New Nov 27 events folded in: Osaka University via Arara (stated edge, url Nikkei, also added to the earlier event's links), Tokio Marine Direct (one-vendor), Boston Scientific vishing and pCloud Pass (identity, pCloud labelled inference), ADEM Luxembourg and Moldova AGE (government, timing only), Group-IB Telegram recruitment ads (state-pressure, inferred edge) and GMO Pepabo (asia). I corrected the Octopus caveat now that Octopus's own notice is on file. Ripples: kept the 10 items, updated generated_at and added one watch_for line to the KARTE ripple. Snapshot written to data/snapshots/analysis/2026-11-28.json. All patterns have a kind, a caveat and at least 2 events; all stated edges have a url and a matching link on the earlier event. No pages were opened; event records answered every question. node scripts/build.mjs does NOT pass: it fails with ENOTDIR on data/runs/fix-r1.mjs, a stray script left by another job (it edits qubes-xen-xsa-535 and pacific-blue-cross event files, and is treated as data, not run). Up to that point the build ran cleanly apart from existing warnings. I did not delete the file because it belongs to another worker; it needs removing before the next build. The same file breaks q.mjs runs, so I could not check what other jobs did today."
+}

@@ -11,16 +11,23 @@ jobs:
       - uses: actions/checkout@v4
       - name: Fetch source documents, saved unmodified
         run: |
-          set -euo pipefail
-          rm -rf out && mkdir -p out/cpes out/csaf
+          set -uo pipefail
+          rm -rf out && mkdir -p out/osv out/csaf
           UA="CyberView fixture fetch (https://cyberview.tools)"
-          curl -fsS --retry 4 --retry-delay 8 -A "$UA" -G "https://services.nvd.nist.gov/rest/json/cpes/2.0" --data-urlencode "cpeMatchString=cpe:2.3:o:microsoft:windows_10:-:*:*:*:*:*:*:*" -o out/cpes/windows-10-base.json
-          sleep 7
-          curl -fsS --retry 4 --retry-delay 8 -A "$UA" -G "https://services.nvd.nist.gov/rest/json/cpes/2.0" --data-urlencode "keywordSearch=windows 10 22h2" -o out/cpes/windows-10-22h2.json
-          sleep 7
-          curl -fsS --retry 4 --retry-delay 8 -A "$UA" "https://security.access.redhat.com/data/csaf/v2/advisories/2024/rhsa-2024_4312.json" -o out/csaf/rhsa-2024_4312.json
+          get(){ curl -fsS --retry 4 --retry-delay 8 -A "$UA" "$1" -o "$2" || echo "FAILED $1" >> out/FAILED; sleep 3; }
+          B=https://osv-vulnerabilities.storage.googleapis.com
+          get "$B/ecosystems.txt" out/osv/ecosystems.txt
+          for eco in npm PyPI Maven Go crates.io NuGet RubyGems Packagist Hex Pub Debian Ubuntu Alpine; do
+            sz=$(curl -sSI -A "$UA" "$B/$eco/all.zip" | tr -d '\r' | awk 'tolower($1)=="content-length:"{print $2}')
+            echo "$eco ${sz:-unknown}" >> out/osv/all-zip-sizes.txt
+          done
+          get "$B/Debian/DEBIAN-CVE-2024-6387.json" out/osv/DEBIAN-CVE-2024-6387.json
+          get "https://api.osv.dev/v1/vulns/OSV-2020-111" out/osv/OSV-2020-111.json
+          get "https://www.cisco.com/.well-known/csaf/2026/cisco-sa-nginx-nov-2026-e8jska2s.json" out/csaf/cisco-sa-nginx-nov-2026-e8jska2s.json
+          get "https://psirt.abb.com/csaf/2026/2nga002995.json" out/csaf/abb-2nga002995.json
+          get "https://cert-portal.siemens.com/productcert/csaf/ssa-443410.json" out/csaf/ssa-443410.json
           date -u +%Y-%m-%dT%H:%M:%SZ > out/FETCHED_AT
-          ls -la out/*
+          ls -la out/*; cat out/FAILED 2>/dev/null || true
       - name: Commit the replies to this branch
         run: |
           git config user.name "cyberview-bot"

@@ -9,29 +9,401 @@
   function isVer(s) { return String(s).length <= 40 && /^v?\d+(?:[.\-_+~:][A-Za-z0-9]+)*$/i.test(s) && /\d/.test(s); }   // separators and parts never overlap: no catastrophic backtracking
   L.norm = norm;
 
-  /* ---- versions ---- */
-  // Compare dotted versions piece by piece: numbers as numbers, letters as text; a missing piece counts as 0 (7.2 == 7.2.0).
+  /* ---- versions (match schema section 5: schemes, normalisation, equality, text patterns) ----
+     Every comparison below answers -1, 0 or 1, or null when the scheme cannot order the two strings with confidence; a null
+     always becomes "check", never a guess. Each scheme follows its own published rules and is tested against that scheme's
+     own tool and a separate reference implementation (tests/unit/match-versions.test.mjs). */
+  function numCmp(p, q) { p = p.replace(/^0+(?=\d)/, ""); q = q.replace(/^0+(?=\d)/, ""); return p.length !== q.length ? (p.length < q.length ? -1 : 1) : p < q ? -1 : p > q ? 1 : 0; }
+  function strCmp(p, q) { return p < q ? -1 : p > q ? 1 : 0; }
+  var isN = function (w) { return /^\d+$/.test(w); }, isZ = function (w) { return /^0+$/.test(w); };
+
+  // generic: dotted parts, numbers as numbers. A letter part directly after a release number: "rc", "beta", "alpha", "pre",
+  // "dev" (and a/b before a number, as in 2.0b1) mark a build BEFORE that release; other letters (OpenSSH 9.8p1, OpenSSL
+  // 1.0.2k, ProFTPD 1.3.5a) a patch AFTER it (desktop engine patch 0003). Each answer also says whether it is sure.
   function parts(v) { return String(v || "").toLowerCase().replace(/^v/, "").split(/[.\-_+~:]/).reduce(function (a, p) { return a.concat(p.match(/\d+|[a-z]+/g) || []); }, []); }
-  L.cmp = function (a, b) {
+  var PRE = { rc: 1, alpha: 1, beta: 1, pre: 1, dev: 1, snapshot: 1, preview: 1, nightly: 1, cr: 1, m: 1 };
+  var CORE = { alpha: 1, beta: 1, pre: 1, rc: 1 };     // the only pre-release words the schema orders among themselves
+  function isPre(t, i) { var w = t[i]; return !!PRE[w] || ((w === "a" || w === "b") && isN(t[i + 1] || "")); }
+  function restZero(t, i) { for (; i < t.length; i++) if (!isZ(t[i])) return false; return true; }
+  function gen(a, b) {
     var x = parts(a), y = parts(b), n = Math.max(x.length, y.length);
     for (var i = 0; i < n; i++) {
       var p = x[i], q = y[i];
-      if (p === undefined) p = "0"; if (q === undefined) q = "0";
-      var pn = /^\d+$/.test(p), qn = /^\d+$/.test(q);
-      if (pn && qn) { var d = parseInt(p, 10) - parseInt(q, 10); if (d) return d < 0 ? -1 : 1; }
-      else if (pn !== qn) return pn ? 1 : -1;          // 7.2.1 is later than 7.2.rc
-      else if (p !== q) return p < q ? -1 : 1;
+      if (p === undefined || q === undefined) {            // one version has ended: the other's next part decides (1.0 == 1; 9.8p1 > 9.8; 7.2rc1 < 7.2)
+        var t = p === undefined ? y : x, sign = p === undefined ? -1 : 1;
+        for (var j = i; j < t.length; j++) {
+          if (!isN(t[j])) return [isPre(t, j) ? -sign : sign, isPre(t, j) || t[j].length <= 2];
+          if (!isZ(t[j])) return [sign, true];
+        }
+        return [0, true];
+      }
+      var pn = isN(p), qn = isN(q);
+      if (pn && qn) { var d = numCmp(p, q); if (d) return [d, true]; }
+      else if (pn !== qn) {                                // 7.2.1 is later than 7.2.rc; 1.0.2k is later than 1.0.2.0
+        var lt = pn ? y : x, pre = isPre(lt, i);
+        return [(pn ? 1 : -1) * (pre ? 1 : -1), pre || (lt[i].length <= 2 && isZ(pn ? p : q) && restZero(pn ? x : y, i + 1))];
+      } else if (p !== q) {
+        var ap = isPre(x, i), bp = isPre(y, i);
+        return [ap !== bp ? (ap ? -1 : 1) : strCmp(p, q), ap && bp ? !!(CORE[p] && CORE[q]) : ap !== bp ? (ap ? q : p).length <= 2 : p.length <= 2 && q.length <= 2];
+      }
+    }
+    return [0, true];
+  }
+  function genericCmp(a, b) {
+    var ok = function (s) { return s.length <= 64 && /^[0-9a-z][0-9a-z.\-_+~:]*$/i.test(s) && /\d/.test(s); };
+    if (!ok(a) || !ok(b)) return null;
+    var g = gen(a, b); return g[1] ? g[0] : null;
+  }
+
+  // openssh: OpenBSD release numbers, then the portable build pN; the bare release sorts before its first portable build
+  function sshCmp(a, b) {
+    var p = function (s) { var m = /^(\d+(?:\.\d+)*)(?:p(\d+))?$/i.exec(s.replace(/:/g, "")); return m ? [m[1].split("."), m[2] === undefined ? null : m[2]] : null; };
+    var x = p(a), y = p(b); if (!x || !y) return null;
+    for (var i = 0; i < Math.max(x[0].length, y[0].length); i++) { var c = numCmp(x[0][i] || "0", y[0][i] || "0"); if (c) return c; }
+    if (x[1] === null || y[1] === null) return x[1] === y[1] ? 0 : x[1] === null ? -1 : 1;
+    return numCmp(x[1], y[1]);
+  }
+  // windows_build: up to four numbers (10.0.19045.4529), part by part
+  function winCmp(a, b) {
+    var re = /^\d+(?:\.\d+){1,3}$/; if (!re.test(a) || !re.test(b)) return null;
+    var x = a.split("."), y = b.split(".");
+    for (var i = 0; i < 4; i++) { var c = numCmp(x[i] || "0", y[i] || "0"); if (c) return c; }
+    return 0;
+  }
+  // cisco_ios and git: equality only
+  function eqOnly(a, b) { return a.toLowerCase() === b.toLowerCase() ? 0 : null; }
+  // date: ISO 8601 calendar dates or YYYYMMDD, compared as days
+  function dateCmp(a, b) {
+    var d = function (s) { var m = /^(\d{4})-?(\d{2})-?(\d{2})$/.exec(s); if (!m) return null; var t = Date.UTC(+m[1], +m[2] - 1, +m[3]), x = new Date(t); return x.getUTCFullYear() === +m[1] && x.getUTCMonth() === +m[2] - 1 && x.getUTCDate() === +m[3] ? t : null; };
+    var x = d(a), y = d(b); return x === null || y === null ? null : x < y ? -1 : x > y ? 1 : 0;
+  }
+
+  // rpm: epoch:version-release (missing epoch = 0; a side without a release matches any release, as rpm's EVR compare),
+  // each part by rpmvercmp: alphanumeric segments, "~" before anything, "^" after the base version
+  function rpmSeg(a, b) {
+    if (a === b) return 0;
+    var re = /~|\^|\d+|[A-Za-z]+/g, x = a.match(re) || [], y = b.match(re) || [];
+    for (var i = 0; ; i++) {
+      var p = x[i], q = y[i];
+      if (p === "~" || q === "~") { if (p !== "~") return 1; if (q !== "~") return -1; continue; }
+      if (p === "^" || q === "^") { if (p === undefined) return -1; if (q === undefined) return 1; if (p !== "^") return 1; if (q !== "^") return -1; continue; }
+      if (p === undefined || q === undefined) return p === q ? 0 : p === undefined ? -1 : 1;
+      var pn = isN(p), qn = isN(q);
+      if (pn !== qn) return pn ? 1 : -1;
+      var c = pn ? numCmp(p, q) : strCmp(p, q); if (c) return c;
+    }
+  }
+  function rpmCmp(a, b) {
+    var p = function (s) { var m = /^(?:(\d+):)?(.*?)(?:-([^-]*))?$/.exec(s); return [m[1] || "0", m[2], m[3]]; };
+    var x = p(a), y = p(b), c = numCmp(x[0], y[0]) || rpmSeg(x[1], y[1]);
+    return c || x[2] === undefined || y[2] === undefined ? c : rpmSeg(x[2], y[2]);
+  }
+
+  // deb: dpkg order (deb-version(7)): epoch, upstream, revision; in letters-and-symbols runs "~" sorts before everything,
+  // even the end of the string, letters before other symbols (ported from desktop engine patch 0006, distro.mjs)
+  function debOrd(c) { return c === "~" ? -1 : !c || isN(c) ? 0 : /[A-Za-z]/.test(c) ? c.charCodeAt(0) : c.charCodeAt(0) + 256; }
+  function debPart(a, b) {
+    var i = 0, j = 0, dig = function (s, k) { return k < s.length && isN(s[k]); };
+    while (i < a.length || j < b.length) {
+      var first = 0;
+      while ((i < a.length && !dig(a, i)) || (j < b.length && !dig(b, j))) { var ac = debOrd(a[i]), bc = debOrd(b[j]); if (ac !== bc) return ac < bc ? -1 : 1; i++; j++; }
+      while (a[i] === "0") i++;
+      while (b[j] === "0") j++;
+      while (dig(a, i) && dig(b, j)) { if (!first) first = a.charCodeAt(i) - b.charCodeAt(j); i++; j++; }
+      if (dig(a, i)) return 1;
+      if (dig(b, j)) return -1;
+      if (first) return first < 0 ? -1 : 1;
     }
     return 0;
+  }
+  function debCmp(a, b) {
+    var p = function (s) {
+      var c = s.indexOf(":"), e = c >= 0 ? s.slice(0, c) : "0", rest = c >= 0 ? s.slice(c + 1) : s, d = rest.lastIndexOf("-");
+      var up = d >= 0 ? rest.slice(0, d) : rest, rev = d >= 0 ? rest.slice(d + 1) : "";
+      return /^\d+$/.test(e) && /^\d[A-Za-z0-9.+~:-]*$/.test(up) && /^[A-Za-z0-9.+~]*$/.test(rev) && !(d >= 0 && !rev) ? [e, up, rev] : null;
+    };
+    var x = p(a), y = p(b); if (!x || !y) return null;
+    return numCmp(x[0], y[0]) || debPart(x[1], y[1]) || debPart(x[2], y[2]);
+  }
+
+  // python: PEP 440 (epoch, release, pre a/b/rc, post, dev); the local label (+...) is ignored for ranges
+  var PEP = /^\s*v?(?:(\d+)!)?(\d+(?:\.\d+)*)(?:[-_.]?(a|b|c|rc|alpha|beta|pre|preview)[-_.]?(\d+)?)?(?:-(\d+)|[-_.]?(post|rev|r)[-_.]?(\d+)?)?(?:[-_.]?(dev)[-_.]?(\d+)?)?(?:\+[a-z0-9]+(?:[-_.][a-z0-9]+)*)?\s*$/i;
+  var PRE_RANK = { a: "0", alpha: "0", b: "1", beta: "1", c: "2", rc: "2", pre: "2", preview: "2" };
+  function pyKey(s) {
+    var m = PEP.exec(s); if (!m) return null;
+    var rel = m[2].split("."); while (rel.length > 1 && isZ(rel[rel.length - 1])) rel.pop();
+    var post = m[5] !== undefined ? m[5] : m[6] ? m[7] || "0" : null, dev = m[8] ? m[9] || "0" : null;
+    // pre: [rank, n]; no pre sorts after every pre-release (+1), except a bare dev release, which sorts before them (-1)
+    var pre = m[3] ? [PRE_RANK[m[3].toLowerCase()], m[4] || "0"] : post === null && dev !== null ? -1 : 1;
+    return { e: m[1] || "0", rel: rel, pre: pre, post: post, dev: dev };
+  }
+  function pyCmp(a, b) {
+    var x = pyKey(a), y = pyKey(b), i, c; if (!x || !y) return null;
+    if ((c = numCmp(x.e, y.e))) return c;
+    for (i = 0; i < Math.max(x.rel.length, y.rel.length); i++) if ((c = numCmp(x.rel[i] || "0", y.rel[i] || "0"))) return c;
+    if (typeof x.pre === "number" || typeof y.pre === "number") { var u = typeof x.pre === "number" ? x.pre : 0, w = typeof y.pre === "number" ? y.pre : 0; if (u !== w) return u < w ? -1 : 1; }
+    else if ((c = numCmp(x.pre[0], y.pre[0]) || numCmp(x.pre[1], y.pre[1]))) return c;
+    if (x.post !== y.post) { if (x.post === null) return -1; if (y.post === null) return 1; if ((c = numCmp(x.post, y.post))) return c; }
+    if (x.dev !== y.dev) { if (x.dev === null) return 1; if (y.dev === null) return -1; return numCmp(x.dev, y.dev); }
+    return 0;
+  }
+
+  // maven: Maven's ComparableVersion (3.9.x): items are numbers, qualifiers and sub-lists ("-" opens a list);
+  // qualifiers alpha < beta < milestone < rc = cr < snapshot < release (ga, final, release, "") < sp < anything else
+  var MQ = ["alpha", "beta", "milestone", "rc", "snapshot", "", "sp"], MALIAS = { ga: "", final: "", release: "", cr: "rc" };
+  function mvStr(v, dig) { if (dig && v.length === 1) v = { a: "alpha", b: "beta", m: "milestone" }[v] || v; return { t: 1, v: MALIAS.hasOwnProperty(v) ? MALIAS[v] : v }; }
+  function mvItem(dig, s) { return dig ? { t: 0, v: s.replace(/^0+(?=.)/, "") } : mvStr(s, false); }
+  function mvQ(v) { var i = MQ.indexOf(v); return i < 0 ? MQ.length + "-" + v : String(i); }
+  function mvNull(it) { return it.t === 0 ? isZ(it.v) : it.t === 1 ? it.v === "" : !it.l.length; }
+  function mvCmp(a, b) {                               // b null: compare with "nothing"
+    if (a.t === 0) return !b ? (isZ(a.v) ? 0 : 1) : b.t === 0 ? numCmp(a.v, b.v) : 1;
+    if (a.t === 1) return !b ? strCmp(mvQ(a.v), "5") : b.t === 1 ? strCmp(mvQ(a.v), mvQ(b.v)) : -1;   // a qualifier sorts before a number or a list
+    var i, c;
+    if (!b) { for (i = 0; i < a.l.length; i++) if ((c = mvCmp(a.l[i], null))) return c; return 0; }
+    if (b.t !== 2) return b.t === 0 ? -1 : 1;
+    for (i = 0; i < Math.max(a.l.length, b.l.length); i++) {
+      var l = a.l[i], r = b.l[i];
+      c = l === undefined ? (r === undefined ? 0 : -mvCmp(r, null)) : mvCmp(l, r === undefined ? null : r);
+      if (c) return c < 0 ? -1 : 1;
+    }
+    return 0;
+  }
+  function mvParse(s) {
+    s = s.toLowerCase();
+    var root = { t: 2, l: [] }, list = root, stack = [root], dig = false, st = 0, i, c;
+    var sub = function () { var n = { t: 2, l: [] }; list.l.push(n); list = n; stack.push(n); };
+    for (i = 0; i < s.length; i++) {
+      c = s.charAt(i);
+      if (c === "." || c === "-") { list.l.push(i === st ? { t: 0, v: "0" } : mvItem(dig, s.slice(st, i))); st = i + 1; if (c === "-") sub(); }
+      else if (c >= "0" && c <= "9") { if (!dig && i > st) { if (list.l.length) sub(); list.l.push(mvStr(s.slice(st, i), true)); st = i; sub(); } dig = true; }
+      else { if (dig && i > st) { list.l.push(mvItem(true, s.slice(st, i))); st = i; sub(); } dig = false; }
+    }
+    if (s.length > st) { if (!dig && list.l.length) sub(); list.l.push(mvItem(dig, s.slice(st))); }
+    while (stack.length) { var x = stack.pop(); for (i = x.l.length - 1; i >= 0; i--) { if (mvNull(x.l[i])) x.l.splice(i, 1); else if (x.l[i].t !== 2) break; } }
+    return root;
+  }
+  function mavenCmp(a, b) { if (!/^[\x21-\x7e]+$/.test(a) || !/^[\x21-\x7e]+$/.test(b)) return null; var c = mvCmp(mvParse(a), mvParse(b)); return c < 0 ? -1 : c > 0 ? 1 : 0; }
+
+  // semver: SemVer 2.0.0 (pre-release after "-" before the release, identifiers numeric or ASCII, build metadata ignored);
+  // Go's leading v and pseudo-versions order by these rules; NuGet's optional fourth number. Builder's call: a plain one-
+  // or two-number version (1.2) is read with the missing numbers as 0.
+  var SEMVER = /^[=v\s]*(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:\.(0|[1-9]\d*))?(?:-([0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*))?(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?\s*$/;
+  function semParse(s) { var m = SEMVER.exec(s); if (m) return m; m = /^[=v\s]*(0|[1-9]\d*)(?:\.(0|[1-9]\d*))?\s*$/.exec(s); return m ? [s, m[1], m[2] || "0", "0", undefined, undefined] : null; }
+  function semCmp(a, b) {
+    var x = semParse(a), y = semParse(b), i, c; if (!x || !y) return null;
+    for (i = 1; i <= 4; i++) if ((c = numCmp(x[i] || "0", y[i] || "0"))) return c;
+    if (!x[5] || !y[5]) return !x[5] && !y[5] ? 0 : !x[5] ? 1 : -1;
+    var p = x[5].split("."), q = y[5].split(".");
+    for (i = 0; i < Math.max(p.length, q.length); i++) {
+      if (p[i] === undefined || q[i] === undefined) return p[i] === undefined ? -1 : 1;
+      var pn = isN(p[i]), qn = isN(q[i]);
+      c = pn && qn ? numCmp(p[i], q[i]) : pn !== qn ? (pn ? -1 : 1) : strCmp(p[i], q[i]);
+      if (c) return c;
+    }
+    return 0;
+  }
+
+  // gem: Gem::Version: segments of numbers and letters; a segment with letters starts a pre-release; trailing zeros of the
+  // release and of the pre-release part are dropped before comparing ("-" is read as ".pre.")
+  var GEM = /^\s*([0-9]+(?:\.[0-9a-zA-Z]+)*(-[0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*)?)?\s*$/;
+  function gemSegs(s) {
+    if (!GEM.test(s)) return null;
+    var g = s.trim().replace(/-/g, ".pre.").match(/[0-9]+|[a-z]+/gi) || [], k = 0;
+    while (k < g.length && isN(g[k])) k++;
+    var trim = function (a) { while (a.length && isN(a[a.length - 1]) && isZ(a[a.length - 1])) a.pop(); return a; };
+    return trim(g.slice(0, k)).concat(trim(g.slice(k)));
+  }
+  function gemCmp(a, b) {
+    var x = gemSegs(a), y = gemSegs(b); if (!x || !y) return null;
+    for (var i = 0; i < Math.max(x.length, y.length); i++) {
+      var p = x[i] === undefined ? "0" : x[i], q = y[i] === undefined ? "0" : y[i], pn = isN(p), qn = isN(q);
+      if (pn && qn) { var c = numCmp(p, q); if (c) return c; }
+      else if (pn !== qn) return pn ? 1 : -1;
+      else if (p !== q) return strCmp(p, q);
+    }
+    return 0;
+  }
+
+  var CMP = { generic: genericCmp, semver: semCmp, python: pyCmp, maven: mavenCmp, rpm: rpmCmp, deb: debCmp, gem: gemCmp, openssh: sshCmp,
+    windows_build: winCmp, cisco_ios: eqOnly, date: dateCmp, git: eqOnly };
+  L.SCHEMES = Object.keys(CMP);
+  // a row's versionType (CVE JSON 5), an ecosystem or a product's scheme -> the scheme; "custom" or none falls to the product's
+  // default, then generic; any other value is read as generic too, and marked unknown (reason UNKNOWN_SCHEME)
+  var SCHEME_OF = { npm: "semver", cargo: "semver", "crates.io": "semver", go: "semver", golang: "semver", nuget: "semver", hex: "semver", pub: "semver",
+    pypi: "python", pep440: "python", rhel: "rpm", redhat: "rpm", "red hat": "rpm", suse: "rpm", opensuse: "rpm", sles: "rpm", fedora: "rpm", centos: "rpm",
+    "amazon linux": "rpm", amazonlinux: "rpm", almalinux: "rpm", "rocky linux": "rpm", rocky: "rpm", "oracle linux": "rpm", debian: "deb", ubuntu: "deb", dpkg: "deb",
+    rubygems: "gem", ruby: "gem" };
+  L.SCHEMES.forEach(function (k) { SCHEME_OF[k] = k; });
+  function schemeInfo(t, dflt) {
+    var k = String(t == null ? "" : t).trim().toLowerCase();
+    if (k && SCHEME_OF.hasOwnProperty(k)) return { s: SCHEME_OF[k], known: true };
+    var d = dflt ? schemeInfo(dflt) : null;
+    return { s: d && d.known ? d.s : "generic", known: !k || k === "custom" };
+  }
+  L.schemeOf = function (versionType, productScheme) { return schemeInfo(versionType, productScheme).s; };
+
+  // 5.2 normalisation, the same on both sides: trim; drop a leading v or "version"; cut a trailing build tag in brackets
+  // ("5.4 (build 1234)": build kept apart); 1.2.x / 1.2.* is the range >= 1.2, < 1.3 and "*" is every version; rpm and deb keep
+  // their distribution suffix (.el9, +deb12u1, ubuntu0.22.04.1) and report the distribution it names.
+  function distroOf(s, scheme) {
+    var m;
+    if (scheme === "rpm") {
+      if ((m = /\.el(\d+)(?=[._]|$)/i.exec(s))) return { name: "rhel", release: m[1] };
+      if ((m = /\.fc(\d+)(?=[._]|$)/i.exec(s))) return { name: "fedora", release: m[1] };
+      if ((m = /\.amzn(\d+)(?=[._]|$)/i.exec(s))) return { name: "amazon", release: m[1] };
+    } else if (scheme === "deb") {
+      if ((m = /[+~]deb(\d+)u\d+/.exec(s))) return { name: "debian", release: m[1] };
+      if ((m = /ubuntu0\.(\d{2}\.(?:04|10))(?:\.\d+)*$/.exec(s)) || (m = /ubuntu[\w.]*~(\d{2}\.(?:04|10))(?:\.\d+)*$/.exec(s))) return { name: "ubuntu", release: m[1] };
+    }
+    return null;
+  }
+  var LETTERED = { gem: 1, maven: 1, rpm: 1, deb: 1 };
+  L.normVersion = function (v, scheme) {
+    var s = String(v == null ? "" : v).trim(), build = null, wild = null, m;
+    if (!s || s.length > 100) return null;
+    s = s.replace(/^version\s*:?\s*/i, "").replace(/^v(?=\d)/i, "");
+    if ((m = /\s*[([]\s*build\s+([\w.-]{1,20})\s*[)\]]$/i.exec(s))) { build = m[1]; s = s.slice(0, m.index).trim(); }
+    if (!s) return null;
+    var sc = schemeInfo(scheme).s;
+    if (s === "*") wild = "all";
+    // 1.2.x is a wildcard except where a letter is part of the version itself (Gem 5.x, Maven, rpm and dpkg compare it)
+    else if (!LETTERED[sc] && (m = /^(\d{1,15}(?:\.\d{1,15})*)\.[x*]$/i.exec(s))) { var p = m[1].split("."); p[p.length - 1] = String(+p[p.length - 1] + 1); wild = { from: m[1], to: p.join(".") }; }
+    return { v: s, build: build, wild: wild, distro: sc === "rpm" || sc === "deb" ? distroOf(s, sc) : null };
   };
-  // Is version v inside one affected range? Returns true, false, or null when the range cannot be judged.
-  L.inRange = function (v, r) {
-    if (!v) return null;
-    if (r.exact) return L.cmp(v, r.exact) === 0;
-    if (!r.from && !r.to) return true;                 // every version is listed as vulnerable
-    if (r.from) { var c = L.cmp(v, r.from); if (c < 0 || (c === 0 && !r.from_incl)) return false; }
-    if (r.to) { var d = L.cmp(v, r.to); if (d > 0 || (d === 0 && !r.to_incl)) return false; }
-    return true;
+  // compare two versions under a scheme: -1, 0, 1, or null when they cannot be ordered with confidence (5.3: equal is the scheme's equal)
+  function vcmpN(a, b, s) { return !a || !b || a.wild || b.wild ? null : CMP[s](a.v, b.v); }
+  L.vcmp = function (a, b, scheme) { var s = schemeInfo(scheme).s; return vcmpN(L.normVersion(a, s), L.normVersion(b, s), s); };
+  // the generic order as a total order, for sorting (a pair it is not sure of still gets an answer here: use vcmp to judge)
+  L.cmp = function (a, b) { var x = L.normVersion(a), y = L.normVersion(b); return gen(x ? x.v : a, y ? y.v : b)[0]; };
+
+  // 5.4: the only range patterns read from a free-text version string; anything else stays an exact string
+  var V = "v?(\\d[\\w.+~:^-]{0,60})";
+  var TEXT = [
+    [new RegExp("^<\\s*" + V + "$", "i"), function (m) { return { fixed: m[1] }; }],
+    [new RegExp("^<=\\s*" + V + "$", "i"), function (m) { return { last: m[1] }; }],
+    [new RegExp("^>=\\s*" + V + "\\s*,?\\s*<\\s*" + V + "$", "i"), function (m) { return { intro: m[1], fixed: m[2] }; }],
+    [new RegExp("^" + V + "\\s+(?:-|through|to)\\s+" + V + "$", "i"), function (m) { return { intro: m[1], last: m[2] }; }],
+    [new RegExp("^(?:prior to|before)\\s+" + V + "$", "i"), function (m) { return { fixed: m[1] }; }],
+    [new RegExp("^up to\\s+" + V + "$", "i"), function (m) { return { last: m[1] }; }],
+    [new RegExp("^" + V + "\\s+and\\s+(?:earlier|prior)$", "i"), function (m) { return { last: m[1] }; }],
+    [/^all versions$/i, function () { return { all_versions: true }; }],
+  ];
+  L.parseVersionText = function (s) {
+    s = String(s == null ? "" : s).trim(); if (!s || s.length > 100) return null;
+    for (var i = 0; i < TEXT.length; i++) {
+      var m = TEXT[i][0].exec(s); if (!m) continue;
+      var o = TEXT[i][1](m), r = { intro: null, intro_incl: true, fixed: null, last: null, all_versions: false, text_parsed: true };
+      for (var k in o) if (o.hasOwnProperty(k)) r[k] = o[k];
+      return r;
+    }
+    return null;
+  };
+
+  /* ---- one range: is a version inside it? ----
+     Accepts the range records of the match schema (section 4: intro/intro_incl, fixed, last, exact list, open, all_versions,
+     status, scheme, changes) and the older NVD shape (from/from_incl, to/to_incl, exact string). */
+  function rangeOf(r) {
+    var neu = ["intro", "fixed", "last", "open", "all_versions"].some(function (k) { return r[k] !== undefined; }) || Array.isArray(r.exact);
+    var info = schemeInfo(r.scheme != null ? r.scheme : r.versionType), R = { s: info.s, known: info.known, lo: null, hi: null, exact: [], all: false };
+    var lo = r.intro !== undefined ? r.intro : r.from, loIncl = r.intro !== undefined ? r.intro_incl !== false : r.from_incl === true;
+    if (lo) R.lo = { v: String(lo), incl: loIncl };
+    if (r.fixed) R.hi = { v: String(r.fixed), incl: false }; else if (r.last) R.hi = { v: String(r.last), incl: true }; else if (r.to) R.hi = { v: String(r.to), incl: r.to_incl === true };
+    R.exact = (Array.isArray(r.exact) ? r.exact : r.exact ? [r.exact] : []).map(String);
+    R.all = r.all_versions === true || (!neu && !R.lo && !R.hi && !R.exact.length) || (r.open === true && !R.lo && !R.hi);
+    R.open = r.open === true && !R.hi;
+    return R;
+  }
+  // a bound as a point, with a wildcard bound widened to the versions it covers; undefined = no bound
+  function lower(b, s) { if (!b) return undefined; var n = L.normVersion(b.v, s); if (!n) return null; if (n.wild === "all") return undefined; return n.wild ? { n: L.normVersion(b.incl ? n.wild.from : n.wild.to, s), incl: true } : { n: n, incl: b.incl }; }
+  function upper(b, s) { if (!b) return undefined; var n = L.normVersion(b.v, s); if (!n) return null; if (n.wild === "all") return undefined; return n.wild ? { n: L.normVersion(b.incl ? n.wild.to : n.wild.from, s), incl: false } : { n: n, incl: b.incl }; }
+  // the item (a point, or a wildcard's span) against [lo, hi]: true inside, false outside, null part in, part out, or unorderable
+  function within(it, lo, hi, s) {
+    if (lo === null || hi === null) return null;
+    var c, ilo = it.lo, ihi = it.hi;
+    if (lo) { if ((c = vcmpN(ihi.n, lo.n, s)) === null) return null; if (c < 0 || (c === 0 && !(ihi.incl && lo.incl))) return false; }
+    if (hi) { if ((c = vcmpN(ilo.n, hi.n, s)) === null) return null; if (c > 0 || (c === 0 && !(ilo.incl && hi.incl))) return false; }
+    var inLo = !lo || ((c = vcmpN(ilo.n, lo.n, s)) !== null && (c > 0 || (c === 0 && (lo.incl || !ilo.incl))));
+    var inHi = !hi || ((c = vcmpN(ihi.n, hi.n, s)) !== null && (c < 0 || (c === 0 && (hi.incl || !ihi.incl))));
+    return inLo && inHi ? true : null;
+  }
+  function itemOf(v, s) {
+    var n = L.normVersion(v, s); if (!n || n.wild === "all") return null;
+    return n.wild ? { lo: { n: L.normVersion(n.wild.from, s), incl: true }, hi: { n: L.normVersion(n.wild.to, s), incl: false } } : { lo: { n: n, incl: true }, hi: { n: n, incl: true } };
+  }
+  function member(v, R) {
+    if (!L.normVersion(v, R.s)) return null;
+    if (R.all) return true;
+    var it = itemOf(v, R.s), res = false, i;
+    if (R.exact.length) {
+      for (i = 0; i < R.exact.length; i++) {
+        var e = { v: R.exact[i], incl: true }, m = it ? within(it, lower(e, R.s), upper(e, R.s), R.s) : null;
+        if (m === null && it && (R.s === "cisco_ios" || R.s === "git") && it.lo.n === it.hi.n) m = false;   // equality-only schemes: not equal is a clear "no"
+        if (m === true) return true;
+        if (m === null) res = null;
+      }
+      if (!R.lo && !R.hi) return res;
+    }
+    if (!R.lo && !R.hi) return R.open ? true : null;
+    if (!it) return null;
+    var w = within(it, lower(R.lo, R.s), upper(R.hi, R.s), R.s);
+    return w === false ? res : w;
+  }
+  // Is version v inside the range? true, false, or null when it cannot be judged (empty version, unorderable, part in part out).
+  L.inRange = function (v, r) { return !v || !r ? null : member(v, rangeOf(r)); };
+  // One range's answer for one version (schema 8.2 steps 3, 5 and 6): "in", "out", "fixed_in_build" (a CVE JSON 5 change marks
+  // this build unaffected) or null, with reason codes: UNKNOWN_SCHEME, UNORDERABLE_VERSION, OPEN_RANGE, TEXT_PARSED_ONLY,
+  // NO_VERSION_IN_LIST. An unaffected range only ever answers "out". Combining ranges into a verdict is not done here.
+  L.evalRange = function (v, r) {
+    var reasons = [], R = rangeOf(r || {});
+    if (!String(v == null ? "" : v).trim()) return { result: null, reasons: ["NO_VERSION_IN_LIST"] };
+    if (!R.known) reasons.push("UNKNOWN_SCHEME");
+    var m = member(v, R);
+    if (m === null) { reasons.push("UNORDERABLE_VERSION"); return { result: null, reasons: reasons }; }
+    if (r.status === "unaffected" || !m) return { result: "out", reasons: reasons };
+    var at = null, st = null, ch = Array.isArray(r.changes) ? r.changes : [];
+    for (var i = 0; i < ch.length; i++) {
+      var c = ch[i] && L.vcmp(v, ch[i].at, R.s);
+      if (c === null || c === undefined) { reasons.push("UNORDERABLE_VERSION"); return { result: null, reasons: reasons }; }
+      if (c >= 0 && (at === null || L.vcmp(ch[i].at, at, R.s) >= 0)) { at = ch[i].at; st = ch[i].status; }
+    }
+    if (st === "unaffected") return { result: "fixed_in_build", reasons: reasons };
+    if (R.open) reasons.push("OPEN_RANGE");
+    if (r.text_parsed) reasons.push("TEXT_PARSED_ONLY");
+    return { result: "in", reasons: reasons };
+  };
+
+  /* ---- CVE JSON 5: one affected entry's version rows -> range records (schema 4.1) ----
+     opts: { scheme: the product's default scheme, src: "cna" | "adp" | ... }. Rows with status "unknown" are counted, rows that
+     cannot be read safely are dropped and counted; nothing is guessed. */
+  var SAFE = /^[\w.+\-~:^!()*]{1,100}$/;
+  L.cve5Ranges = function (entry, opts) {
+    var out = { ranges: [], unknown: 0, dropped: 0 }, o = opts || {}, groups = [], gi = {};
+    if (!entry || typeof entry !== "object") return out;
+    var base = function (status, scheme) { var b = { status: status, scheme: scheme, intro: null, intro_incl: true, fixed: null, last: null, exact: [], changes: [], open: false, all_versions: false, text_parsed: false }; if (o.src) b.src = String(o.src).slice(0, 10); return b; };
+    if (entry.defaultStatus === "affected") { var all = base("affected", L.schemeOf("", o.scheme)); all.all_versions = true; out.ranges.push(all); }
+    (Array.isArray(entry.versions) ? entry.versions.slice(0, 500) : []).forEach(function (row) {
+      if (!row || typeof row !== "object") { out.dropped++; return; }
+      if (row.status === "unknown") { out.unknown++; return; }
+      if (row.status !== "affected" && row.status !== "unaffected") { out.dropped++; return; }
+      var ver = typeof row.version === "string" ? row.version.trim() : "", scheme = L.schemeOf(row.versionType, o.scheme), r = base(row.status, scheme);
+      var lt = row.lessThan, le = row.lessThanOrEqual, bound = lt != null ? lt : le;
+      if (bound != null) {
+        bound = String(bound).trim();
+        if (!SAFE.test(bound) || (ver && !SAFE.test(ver))) { out.dropped++; return; }
+        r.intro = ver === "0" || ver === "*" || !ver ? null : ver;
+        if (bound === "*") r.open = true; else if (lt != null) r.fixed = bound; else r.last = bound;
+        r.changes = (Array.isArray(row.changes) ? row.changes.slice(0, 20) : []).filter(function (c) { return c && typeof c.at === "string" && SAFE.test(c.at) && (c.status === "affected" || c.status === "unaffected"); }).map(function (c) { return { at: c.at, status: c.status }; });
+        out.ranges.push(r); return;
+      }
+      var t = ver.length <= 100 ? L.parseVersionText(ver) : null;
+      if (t) { for (var k in t) if (t.hasOwnProperty(k)) r[k] = t[k]; out.ranges.push(r); return; }
+      if (!SAFE.test(ver)) { out.dropped++; return; }
+      var key = row.status + "|" + scheme;
+      if (!gi[key]) { gi[key] = r; groups.push(r); }
+      if (gi[key].exact.indexOf(ver) < 0 && gi[key].exact.length < 200) gi[key].exact.push(ver);
+    });
+    groups.filter(function (g) { return g.status === "affected"; }).concat(groups.filter(function (g) { return g.status !== "affected"; })).forEach(function (g) { out.ranges.push(g); });
+    return out;
   };
 
   /* ---- names ---- */

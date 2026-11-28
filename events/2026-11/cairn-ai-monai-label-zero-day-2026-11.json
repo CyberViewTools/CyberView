@@ -81,20 +81,25 @@
   ],
   "source_tier": "primary",
   "validation": {
-    "state": "corroborated",
-    "note": "BleepingComputer and The Record (independent publishers) both relay Amazon's finding of a path traversal zero-day in a medical imaging application, used against a university and then a second one, since fixed by the maintainers. The Record does not name MONAI Label or give a confidence level; both rely on Amazon, whose own report was not read. Follow-up 23 Nov: Startup Fortune (22 Nov, relaying SecurityWeek and The Hacker News) says the fix is merged in source but not in a release, against BleepingComputer's 18 November security update; the GitHub advisory returned 403 and Amazon's post did not load, so both accounts are given. Follow-up 23 Nov: ENISA's EUVD record (read via its API) gives CVE-2026-133968, affected versions before 0.8.6, and says exploitation in the wild from September 2026. Follow-up 24 Nov: The Hacker News (24 Nov) says CISA added CVE-2026-133968 to KEV on 23 November; it states no fix or affected versions. Follow-up 25 Nov: Minuto da Segurança (25 Nov, relaying Amazon) says GHSA-qc22-rmgc-vg94 is fixed in 0.8.6 and notes no confirmed Brazilian victims; it gives no CVE. Follow-up 27 Nov: ThaiCERT (27 Nov, read) gives CVE-2026-133968, affected 0.8.5 and earlier, fixed 0.8.6 or later, and says CISA added it to KEV.",
-    "checked_at": "2026-11-27T18:41:51Z"
+    "state": "disputed",
+    "checked_at": "2026-11-28T20:26:58Z",
+    "note": "Second review: Facts, date, figure, attribution, fix versions and advice match BleepingComputer and ThaiCERT. Severity is 2 but CISA KEV lists CVE-2026-133968 as known-exploited; checklist rule 6 says 3. Reviewer may not raise severity: nee"
   },
   "first_seen": "2026-11-20T17:43:41Z",
   "updated_at": "2026-11-28T20:15:31Z",
   "review": {
-    "state": "passed",
-    "at": "2026-11-27T19:09:07Z",
+    "state": "flagged",
+    "at": "2026-11-28T20:26:58Z",
     "first_at": "2026-11-20T17:46:01Z",
-    "note": "compared Amazon finding, 11 minutes, 8-10 Sep dates, moderate-confidence attribution, 18 Nov update vs BleepingComputer; 0.8.5/0.8.6, auth, logs advice and KEV vs ThaiCERT",
-    "flags": []
+    "note": "Facts, date, figure, attribution, fix versions and advice match BleepingComputer and ThaiCERT. Severity is 2 but CISA KEV lists CVE-2026-133968 as known-exploited; checklist rule 6 says 3. Reviewer may not raise severity: needs a decision.",
+    "flags": [],
+    "categories": [
+      "action",
+      "figure",
+      "attribution"
+    ]
   },
-  "qa_checked_at": "2026-11-27T19:09:07Z",
+  "qa_checked_at": "2026-11-28T20:26:58Z",
   "sectors": {
     "values": [
       "education"

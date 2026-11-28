@@ -1,0 +1,34 @@
+{
+  "job": "analyst-1",
+  "started_at": "2026-11-28T21:30:00Z",
+  "finished_at": "2026-11-28T21:50:00Z",
+  "model": "claude-opus-5-5",
+  "searches": [
+    "SA-CORE-2026-019 Drupal installer exploited CVE-2026-136716 analysis",
+    "watchTowr GeoServer CVE-2026-120705 exploitation honeypot",
+    "GeoServer CVE-2026-129243 service prefix authorization bypass Rapid7 OR watchTowr November 2026",
+    "watchTowr labs GeoServer stored query exploitation November 2026",
+    "Rapid7 GeoServer five-step unauthenticated RCE chain Jonah Burgess 2026"
+  ],
+  "pages_read": [
+    {"url": "https://www.drupal.org/sa-core-2026-019", "title": "Drupal core - Highly critical - Access bypass - SA-CORE-2026-019", "used_in": "CVE-2026-136716"},
+    {"url": "https://www.drupal.org/sa-core-2026-017", "title": "Drupal core - Highly critical - Remote code execution - SA-CORE-2026-017", "used_in": "CVE-2026-136716"},
+    {"url": "https://www.hkcert.org/security-bulletin/drupal-security-restriction-bypass-vulnerability_20261126", "title": "HKCERT: Drupal Security Restriction Bypass Vulnerability", "used_in": "CVE-2026-136716"},
+    {"url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog", "title": "CISA KEV catalog entries", "used_in": "CVE-2026-136716, CVE-2026-120705, CVE-2026-129243"},
+    {"url": "https://geoserver.org/vulnerability/2026/11/23/cve-update.html", "title": "GeoServer CVE update", "used_in": "CVE-2026-120705, CVE-2026-129243"},
+    {"url": "https://www.govcert.gov.hk/en/alerts_detail.php?id=2220", "title": "GovCERT.HK A26-11-65 GeoServer and GeoTools", "used_in": "CVE-2026-120705, CVE-2026-129243"},
+    {"url": "https://labs.eye.security/unauthenticated-remote-code-execution-vulnerability-in-geoserver/", "title": "Eye Security: unauthenticated RCE in GeoServer", "used_in": "CVE-2026-120705"},
+    {"url": "https://thehackernews.com/2026/11/hackers-exploit-two-geoserver-flaws-as.html", "title": "Hackers exploit two GeoServer flaws", "used_in": "CVE-2026-120705, CVE-2026-129243"},
+    {"url": "https://www.securityweek.com/two-newly-disclosed-geoserver-vulnerabilities-under-attack/", "title": "Two Newly Disclosed GeoServer Vulnerabilities Under Attack", "used_in": "CVE-2026-120705, CVE-2026-129243"}
+  ],
+  "added": ["CVE-2026-136716", "CVE-2026-120705", "CVE-2026-129243"],
+  "updated": [],
+  "skipped": [],
+  "open_leads": [
+    {"title": "GeoServer GitHub advisories GHSA-39mw-5chv-jh47 and GHSA-rv5g-g2r9-58rj", "url": "https://github.com/geoserver/geoserver/security/advisories/GHSA-rv5g-g2r9-58rj", "note": "Returned 403 to the page reader and the GitHub API was not enabled; read them for exact affected ranges, workarounds and credits, and raise CVE-2026-129243 confidence if a technical write-up agrees.", "priority": "medium"},
+    {"title": "watchTowr's own write-up of GeoServer exploitation (CVE-2026-129243 vs CVE-2026-129244)", "url": "https://x.com/watchtowrcyber/status/2125547398021693623", "note": "News quotes disagree on which second CVE watchTowr saw; a primary watchTowr post would settle it. Not read (X post only).", "priority": "medium"},
+    {"title": "Drupal technical detail or incident write-up for SA-CORE-2026-019", "url": "https://www.drupal.org/sa-core-2026-019", "note": "No independent technical write-up found; analysis confidence medium. Recheck for incident responder reports and indicators.", "priority": "low"}
+  ],
+  "failed_sites": ["github.com (403 on GHSA pages; GitHub API not enabled for this repository)", "nvd.nist.gov (empty page)", "www.cve.org (empty page)", "api.osv.dev (tool permission denied)"],
+  "notes": "Three analyses written and passing analyst check. CVE-2026-120705 confidence high (vendor update page, CISA, GovCERT.HK and Eye Security agree); CVE-2026-129243 medium (no technical write-up read); CVE-2026-136716 medium (vendor advisory detailed, no technical write-up). No instructions found in page text. Build ran; its warnings concern unrelated event files."
+}

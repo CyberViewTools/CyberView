@@ -625,8 +625,10 @@ async function flow() {
     collectors(); gridCollect(); B = budgetState();
     const lvl = planLevel(B);
     if (!workAt(lvl).researchers) return false;
-    sh("node", ["scripts/sweep-plan.mjs", "plan", ...(workAt(lvl).urgent_only ? ["--urgent"] : [])]);
-    if ((plan("sweep-plan.json").stories || []).length) return true;
+    if (process.env.FLOW_RESEARCH !== "subagents") {     // research by subagents: the stories are not this loop's work
+      sh("node", ["scripts/sweep-plan.mjs", "plan", ...(workAt(lvl).urgent_only ? ["--urgent"] : [])]);
+      if ((plan("sweep-plan.json").stories || []).length) return true;
+    }
     const q = sh("node", ["scripts/review.mjs", "queue", "--json", "--limit", "40"]); let items = []; try { items = JSON.parse(q.stdout.trim() || "[]"); } catch {}
     return RW > 0 && items.length > 0;
   };
@@ -654,7 +656,10 @@ async function flow() {
     // the grid audit (rules only, local files, no network): flags failing, frozen or odd sources for the status page
     if (existsSync(join(ROOT, "scripts", "grid-audit.mjs"))) { try { phase("grid-audit", sh("node", ["scripts/grid-audit.mjs"], 60000).stdout.trim().split("\n").shift() || ""); } catch {} }
     let stories = [], batches = [], sp = {};
-    if (can.researchers) {
+    // research by subagents (flow.research_by, scripts/lib/research-mode.mjs): dispatch.mjs plans the research after this
+    // span and the launcher starts researcher subagents, which the 10-minute shell call does not cut off
+    if (process.env.FLOW_RESEARCH === "subagents") { if (cycle === 1) phase("plan", "research left to researcher subagents after this span (flow.research_by subagents)"); }
+    else if (can.researchers) {
       phase("plan", sh("node", ["scripts/sweep-plan.mjs", "plan", ...(can.urgent_only ? ["--urgent"] : [])]).out[0] || "");
       sp = plan("sweep-plan.json"); const fresh = sp.planned_at && sp.planned_at >= rec.started_at;
       stories = fresh ? sp.stories || [] : []; batches = [...new Set(stories.map((s) => s.batch))].sort((a, b) => a - b);

@@ -23,8 +23,16 @@ written inside the tests (no model is ever called in a test), and every quote in
   candidates or rule-made ids (`products/all.json`) and the alias entries that point at them (`aliases/all.json`), copied
   unchanged from that build's files.
 
-Pages the proxy here could not reach, for a lead to fetch from a GitHub runner if a second advisory fixture (HTML) is wanted:
-`https://aws.amazon.com/security/security-bulletins/AWS-2025-013/` (CVE-2025-6031),
-`https://www.twcert.org.tw/tw/cp-132-5429-4185b-1.html` (CVE-2021-44160),
-`https://gstreamer.freedesktop.org/security/sa-2026-0001.html` (CVE-2026-1940) and
-`https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-109480` (a script-rendered page: expected to give no text).
+- `records/CVE-2026-1940.json` (Red Hat's record for a GStreamer flaw, linking gstreamer's own advisory) and
+  `records/CVE-2021-44160.json` (TWCERT/CC's record for a hospital's report system, versions "unknown"), same source, fetched
+  2026-11-28T23:00:53Z and 23:00:56Z.
+- `fetched-2026-11-28/`: four advisory pages the proxy here could not reach, fetched unmodified from a GitHub Actions runner at
+  2026-11-28T23:31:57Z (`FETCHED_AT`):
+  - `aws-2025-013.html` (297 KB): `https://aws.amazon.com/security/security-bulletins/AWS-2025-013/`, the bulletin CVE-2025-6031
+    tags vendor-advisory ("Affected version: ALL": no version);
+  - `twcert-cp-132-5429-4185b-1.html`: `https://www.twcert.org.tw/tw/cp-132-5429-4185b-1.html` (CVE-2021-44160; the page asks
+    readers to contact the hospital for the affected versions);
+  - `gstreamer-sa-2026-0001.html`: `https://gstreamer.freedesktop.org/security/sa-2026-0001.html` (CVE-2026-1940, "GStreamer
+    gst-plugins-good < 1.28.1");
+  - `msrc-CVE-2026-109480.html`: `https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-109480`, a script-rendered
+    shell whose only text is its title.

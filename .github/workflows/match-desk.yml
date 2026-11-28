@@ -10,7 +10,8 @@ name: Match desks
 # "Run workflow" with test_items > 0 runs at most that many items as a test even while the routine is off (it bills the key).
 # While a desk's backfill is not done (data/match/desk.json backfill_done_at), a run that ends with work left dispatches the
 # next run at once, so the backfill runs continuously until its queue is empty; then the hourly schedule takes new and changed
-# input only. Keep the cron equal to routines.json (match-alias and match-range).
+# input only. The proposers run on Sonnet during the backfill and on Haiku after it (config/models.json backfill_model and
+# model); the checkers always on Sonnet. Keep the cron equal to routines.json (match-alias and match-range).
 on:
   schedule:
     - cron: "23 * * * *"

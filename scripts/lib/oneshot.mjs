@@ -17,9 +17,9 @@ const roleOf = (role, models) => { const r = (models.roles || {})[role]; if (!r 
 
 /** Pure: the claude command line for one no-tools role. The prompt is not in it: it goes in on stdin (a long report would
  *  overrun the one-argument limit of 131072 bytes, and argv is readable by other processes). */
-export function oneShotArgs(role, models = MODELS) {
+export function oneShotArgs(role, models = MODELS, model = null) {
   const r = roleOf(role, models);
-  return ["-p", "--model", r.model, "--max-turns", "1", "--output-format", "json", "--tools", "", "--strict-mcp-config"];
+  return ["-p", "--model", model || r.model, "--max-turns", "1", "--output-format", "json", "--tools", "", "--strict-mcp-config"];
 }
 
 /** The first balanced {...} in the text that parses as an object (string-aware), else null. */
@@ -77,18 +77,19 @@ export function ledgerFor(job, role, batch, model, ms, out, err, served, meta = 
 }
 
 /** One call. Writes one usage-ledger line (role, model, tokens; never the prompt). A parked plan limit returns limit: true without a call. */
-export async function oneShot(role, prompt, { job = "library", batch = "", timeoutMs = 0 } = {}) {
+export async function oneShot(role, prompt, { job = "library", batch = "", timeoutMs = 0, model: modelOverride = null } = {}) {
   const cfg = roleOf(role, MODELS);
   // the Library bills only the API key, within its own monthly cap (library.api); the matching desks bill only the API key with no
   // cap of their own (match schema 13); every other caller follows the pipeline's rule
   const lib = job === "library", mt = MATCH_JOBS.includes(job), served = lib ? libraryServedNow() : mt ? matchServedNow() : servedNow();
   if (served === "park") { const note = lib ? libraryNote() : mt ? matchNote() : fallbackNote(); return { ok: false, json: null, limit: true, error: false, credit: mt && /^no credit/.test(note), note }; }
-  const model = cfg.model, roleMs = (Number(cfg.timeout_min) || 6) * 60000, ms = timeoutMs > 0 ? Math.min(roleMs, timeoutMs) : roleMs, t0 = Date.now();   // timeoutMs: the desk's time left, never more than the role's own
+  // a desk may choose the role's model per run (the matching desks: backfill_model during their backfill, scripts/match-desk.mjs)
+  const model = modelOverride || cfg.model, roleMs = (Number(cfg.timeout_min) || 6) * 60000, ms = timeoutMs > 0 ? Math.min(roleMs, timeoutMs) : roleMs, t0 = Date.now();   // timeoutMs: the desk's time left, never more than the role's own
   // run from an empty directory so the repository's CLAUDE.md, settings and hooks are not loaded into a no-tools call
   const cwd = mkdtempSync(join(tmpdir(), "cyberview-oneshot-"));
   const { out, err, meta } = await new Promise((resolve) => {
     let out = "", err = "", timedOut = false, spawnFailed = false;
-    let ch; try { ch = spawn("claude", oneShotArgs(role), { cwd, env: envFor(served), stdio: ["pipe", "pipe", "pipe"] }); } catch (e) { return resolve({ out: "", err: String(e.message), meta: { spawnFailed: true } }); }
+    let ch; try { ch = spawn("claude", oneShotArgs(role, MODELS, model), { cwd, env: envFor(served), stdio: ["pipe", "pipe", "pipe"] }); } catch (e) { return resolve({ out: "", err: String(e.message), meta: { spawnFailed: true } }); }
     ch.stdin.on("error", () => {}); ch.stdin.end(String(prompt));
     const kill = setTimeout(() => { timedOut = true; ch.kill("SIGTERM"); setTimeout(() => ch.kill("SIGKILL"), 5000); }, ms);
     ch.stdout.on("data", (d) => { out += d; }); ch.stderr.on("data", (d) => { err += d; });

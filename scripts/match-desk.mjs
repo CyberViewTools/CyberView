@@ -39,7 +39,14 @@ export function deskConfig(file = join(ROOT, "config", "pipeline.json")) {
   const m = (readJson(file, {}) || {}).match || {}, out = { ...DEFAULTS, ...m, alias: { ...DEFAULTS.alias, ...(m.alias || {}) }, range: { ...DEFAULTS.range, ...(m.range || {}) } };
   return out;
 }
-const modelOf = (role) => String(((MODELS.roles || {})[role] || {}).model || "");
+/** Pure: the model a desk role runs on. During its desk's backfill a role with `backfill_model` (the proposers: Sonnet) runs on
+ *  it; after the backfill queue first empties (desk.json backfill_done_at) every role runs on its `model` (the proposers: Haiku,
+ *  hourly). The checkers have no backfill_model: Sonnet always (owner, 2026-11-28). */
+export function modelFor(role, backfill, models = MODELS) {
+  const r = (models.roles || {})[role] || {};
+  return String((backfill && r.backfill_model) || r.model || "");
+}
+const modelOf = (ctx, role) => (ctx && typeof ctx.model === "function" ? ctx.model(role) : modelFor(role, false));
 const roleMs = (role) => (Number(((MODELS.roles || {})[role] || {}).timeout_min) || 4) * 60000;
 const callId = () => randomBytes(4).toString("hex");
 const short = (s) => String(s || "").slice(0, 40);
@@ -75,22 +82,22 @@ export async function rangeItem(q, ctx) {
   if (q.reason === "changed" && M.TERMINAL.has(prev.status) && prev.page && prev.page.sha256 === page.sha256 && prev.advisory === page.url && JSON.stringify(prev.products || []) === JSON.stringify(products))
     return { ...prev, upd: base.upd, rechecked_at: at };
   const input = { cve, desc: row.desc, products, url: use.link.url, text: use.text }, roles = M.ROLES["match-range"];
-  const c1 = callId(), r1 = await deps.call(roles.propose, PR.rangeReaderPrompt(input), { job: "match-range", batch: cve, timeoutMs: ctx.timeoutMs() });
+  const c1 = callId(), r1 = await deps.call(roles.propose, PR.rangeReaderPrompt(input), { job: "match-range", batch: cve, timeoutMs: ctx.timeoutMs(), model: modelOf(ctx, roles.propose) });
   if (r1.credit) { ctx.halt("no credit"); return null; }
   if (r1.limit) { ctx.halt("usage limit reached"); return null; }
   if (!r1.ok) return { ...M.failed(base, "failed", r1.error ? "reader-call-failed" : "reader-no-json", now), advisory: page.url, page };
   const chk = M.checkRangeProposal(r1.json, { text: use.text, products });
-  const proposal = { role: roles.propose, model: modelOf(roles.propose), call: c1, at, ranges: chk.ranges, dropped: chk.dropped };
+  const proposal = { role: roles.propose, model: modelOf(ctx, roles.propose), call: c1, at, ranges: chk.ranges, dropped: chk.dropped };
   if (chk.bad) return { ...M.failed(base, "failed", `reader-${chk.bad}`, now), advisory: page.url, page };
   if (!chk.found) return { ...base, advisory: page.url, page, proposal, status: "no-versions", decided_at: at, tries: 0, next_at: null };
   if (!chk.ranges.length) return { ...base, advisory: page.url, page, proposal, status: "no-usable-ranges", decided_at: at, tries: 0, next_at: null };
-  const c2 = callId(), r2 = await deps.call(roles.check, PR.rangeCheckerPrompt(input, chk.ranges), { job: "match-range", batch: cve, timeoutMs: ctx.timeoutMs() });
+  const c2 = callId(), r2 = await deps.call(roles.check, PR.rangeCheckerPrompt(input, chk.ranges), { job: "match-range", batch: cve, timeoutMs: ctx.timeoutMs(), model: modelOf(ctx, roles.check) });
   if (r2.credit) { ctx.halt("no credit"); return null; }
   if (r2.limit) { ctx.halt("usage limit reached"); return null; }
   if (!r2.ok) return { ...M.failed(base, "failed", r2.error ? "checker-call-failed" : "checker-no-json", now), advisory: page.url, page };
   const v = M.checkRangeVerdict(r2.json, chk.ranges.length);
   if (v.bad) return { ...M.failed(base, "failed", `checker-${v.bad}`, now), advisory: page.url, page };
-  return { ...base, advisory: page.url, page, proposal, check: { role: roles.check, model: modelOf(roles.check), call: c2, at: nowIso(), ok: v.ok, verdicts: v.verdicts },
+  return { ...base, advisory: page.url, page, proposal, check: { role: roles.check, model: modelOf(ctx, roles.check), call: c2, at: nowIso(), ok: v.ok, verdicts: v.verdicts },
     status: v.ok ? "approved" : "rejected", decided_at: nowIso(), tries: 0, next_at: null, code: null };
 }
 
@@ -102,18 +109,18 @@ export async function aliasBatch(batch, ctx) {
     candidates: b.candidates.map((c) => c.id), tries: Number(((ctx.prev || new Map()).get(M.aliasKeyOf(b.u)) || {}).tries) || 0 });
   const out = (fn) => batch.map((b, n) => [M.aliasKeyOf(b.u), fn(b, n)]);
   const allFailed = (code) => out((b) => M.failed(base(b), "failed", code, now));
-  const c1 = callId(), r1 = await deps.call(roles.propose, PR.aliasProposerPrompt(batch), { job: "match-alias", batch: batch[0].u.vendor_key || batch[0].u.key, timeoutMs: ctx.timeoutMs() });
+  const c1 = callId(), r1 = await deps.call(roles.propose, PR.aliasProposerPrompt(batch), { job: "match-alias", batch: batch[0].u.vendor_key || batch[0].u.key, timeoutMs: ctx.timeoutMs(), model: modelOf(ctx, roles.propose) });
   if (r1.credit) { ctx.halt("no credit"); return []; }
   if (r1.limit) { ctx.halt("usage limit reached"); return []; }
   if (!r1.ok) return allFailed(r1.error ? "proposer-call-failed" : "proposer-no-json");
   const p = M.checkAliasProposal(r1.json, batch);
   if (p.bad) return allFailed(`proposer-${p.bad}`);
-  const prop = { role: roles.propose, model: modelOf(roles.propose), call: c1, at };
+  const prop = { role: roles.propose, model: modelOf(ctx, roles.propose), call: c1, at };
   const ans = new Map(p.answers.map((a) => [a.n, a])), drop = new Map(p.dropped.map((d) => [d.n, d.code]));
   const ask = p.answers.filter((a) => a.to !== "unsure");
   let ver = { bad: null, by: new Map() }, c2 = "";
   if (ask.length) {
-    c2 = callId(); const r2 = await deps.call(roles.check, PR.aliasCheckerPrompt(batch, ask), { job: "match-alias", batch: batch[0].u.vendor_key || batch[0].u.key, timeoutMs: ctx.timeoutMs() });
+    c2 = callId(); const r2 = await deps.call(roles.check, PR.aliasCheckerPrompt(batch, ask), { job: "match-alias", batch: batch[0].u.vendor_key || batch[0].u.key, timeoutMs: ctx.timeoutMs(), model: modelOf(ctx, roles.check) });
     if (r2.credit) { ctx.halt("no credit"); return []; }
     if (r2.limit) { ctx.halt("usage limit reached"); return []; }
     ver = !r2.ok ? { bad: r2.error ? "call-failed" : "no-json", by: new Map() } : M.checkAliasVerdict(r2.json, ask.map((a) => a.n));
@@ -123,7 +130,7 @@ export async function aliasBatch(batch, ctx) {
     const a = ans.get(n), it = { ...base(b), to: a.to, why: a.why, proposal: prop };
     if (a.to === "unsure") return { ...it, status: "unsure", decided_at: at, tries: 0, next_at: null };
     if (ver.bad) return M.failed(it, "failed", `checker-${ver.bad}`, now);
-    const v = ver.by.get(n), check = { role: roles.check, model: modelOf(roles.check), call: c2, at: nowIso(), verdict: v.verdict, code: v.code };
+    const v = ver.by.get(n), check = { role: roles.check, model: modelOf(ctx, roles.check), call: c2, at: nowIso(), verdict: v.verdict, code: v.code };
     const status = v.verdict === "approve" ? (a.to === "new" ? "new-product" : "approved") : "rejected";
     return { ...it, check, status, decided_at: nowIso(), tries: 0, next_at: null, code: null };
   });
@@ -146,13 +153,15 @@ export function rangeRows(dir = CORPUS) {
  *  { note, stop, more, results, queue }. Stamps last_<job>_at and <job>_note in status.json, match_stop when it stopped for
  *  no credit or a limit (cleared after a run that answered), the desk file and a run log. */
 export async function run(job, { deps = null, cfg = deskConfig(), max = null, minutes = null, now = Date.now, storeDir = STORE[job], dictDir = DICT, corpus = CORPUS,
-  covered = new Set(), statusFile = join(DATA, "status.json"), deskFile = DESK_FILE, writeLog = (l) => writeRunLog(job, l), log = console.log } = {}) {
+  covered = new Set(), statusFile = join(DATA, "status.json"), deskFile = DESK_FILE, models: models_ = null, writeLog = (l) => writeRunLog(job, l), log = console.log } = {}) {
   if (!M.ROLES[job]) throw new Error(`match-desk: unknown job ${job}`);
   const startedAt = nowIso(), t0 = now(), deadline = t0 + Math.max(1, Number(minutes ?? cfg.run_minutes) || 40) * 60000, reserve = Math.max(1, Number(cfg.reserve_minutes) || 5) * 60000;
   const D = deps || (await realDeps());
   const store = M.openStore(storeDir, job === "match-alias" ? M.aliasItemShard : M.rangeShardOf);
   let halted = null; const results = [], pages = [];
-  const ctx = { deps: D, cfg, now, halt: (r) => { if (!halted) halted = r; }, timeoutMs: () => Math.max(1000, Math.min(Math.max(...Object.values(M.ROLES[job]).map(roleMs)), deadline - now() - 20000)) };
+  // the desk's own latch: until its backfill queue first empties the proposers run on their backfill_model (Sonnet)
+  const backfill = !((readJson(deskFile, {}) || {})[job] || {}).backfill_done_at, models = models_ || MODELS;
+  const ctx = { deps: D, cfg, now, backfill, model: (role) => modelFor(role, backfill, models), halt: (r) => { if (!halted) halted = r; }, timeoutMs: () => Math.max(1000, Math.min(Math.max(...Object.values(M.ROLES[job]).map(roleMs)), deadline - now() - 20000)) };
   const stop = () => !!halted || deadline - now() < reserve;
   let saved = 0; const done = () => { if (++saved % 10 === 0) store.save(); };
   let queue, again;
@@ -161,6 +170,7 @@ export async function run(job, { deps = null, cfg = deskConfig(), max = null, mi
     const q = M.rangeQueue(src.rows, { records, items: store.items, covered, cfg: rc, now: now() });
     queue = { ...q.counts, usable: q.counts.usable + src.usable, rows: src.all };
     const list = q.queue.slice(0, Math.max(0, Number(max ?? cfg.range.max_items) || 0));
+    log(`match-range: ${backfill ? "backfill" : "hourly"}, reader on ${ctx.model(M.ROLES[job].propose)}, check on ${ctx.model(M.ROLES[job].check)}`);
     log(`match-range: ${q.counts.queued} CVE(s) queued of ${src.all} corpus rows (${q.counts.candidates} without usable versions; ${q.counts.structured} left to a vendor's CSAF; ${q.counts.decided} answered); this run takes ${list.length}`);
     await pool(list, cfg.range.concurrency, async (x) => {
       const it = await rangeItem(x, { ...ctx, prev: store.items.get(x.cve) });
@@ -179,6 +189,7 @@ export async function run(job, { deps = null, cfg = deskConfig(), max = null, mi
       withC.push({ ...x, candidates: c });
     }
     const batches = M.aliasBatches(withC, cfg.alias.batch).map((b) => b.map((x) => ({ u: x.u, candidates: x.candidates })));
+    log(`match-alias: ${backfill ? "backfill" : "hourly"}, proposer on ${ctx.model(M.ROLES[job].propose)}, check on ${ctx.model(M.ROLES[job].check)}`);
     log(`match-alias: ${q.counts.queued} name(s) queued of ${q.counts.names} unresolved; this run takes ${take.length} (${take.length - withC.length} with no candidate, decided by script; ${batches.length} batch(es) for the model)`);
     await pool(batches, cfg.alias.concurrency, async (b) => {
       for (const [k, it] of await aliasBatch(b, { ...ctx, prev: store.items })) { store.put(k, it); results.push(it); }
@@ -207,7 +218,7 @@ export async function run(job, { deps = null, cfg = deskConfig(), max = null, mi
   try { writeLog(runLog({ job, startedAt, finishedAt: nowIso(), results, queue: left, note, pages })); } catch (e) { log(`match-desk: run log not written (${String((e && e.name) || "Error")})`); }
   if (process.env.GITHUB_OUTPUT && deps == null) appendFileSync(process.env.GITHUB_OUTPUT, `more=${more}\nstop=${halted ? halted.replace(/\s+/g, "-") : ""}\n`);
   log(`CyberView ${job}: ${note}`);
-  return { note, stop: halted, more, results, queue: left };
+  return { note, stop: halted, more, results, queue: left, backfill };
 }
 
 /* ---------------- the network and the model (not used by the tests) ---------------- */

@@ -2,7 +2,7 @@
 // call and no network here (scripts/match-desk.mjs runs them). AI works only on public CVE data and public vendor
 // advisories, never on a visitor's list (owner, 2026-11-27).
 //   alias desk (job match-alias): a name the dictionary's rules could not join (data/products/unresolved/) gets a proposal
-//     from a small model: one of the existing products the script offers as candidates, "new" (a product of its own) or
+//     from a model (Sonnet during the backfill, Haiku after it): one of the existing products the script offers as candidates, "new" (a product of its own) or
 //     "unsure". A second, separate call on a different role approves or rejects it. Approved joins become aliases of their
 //     own strength "AI" (basis ai-reviewed), held to the same identity test as rule aliases (12.3a): they decide nothing
 //     until that stratum is proven at 99% on 300 held-out pairs (identityTest ai_trusted); until then they act like C.

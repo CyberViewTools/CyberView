@@ -17,6 +17,7 @@ const rec = (id) => JSON.parse(readFileSync(join(FX, "records", `${id}.json`), "
 const GL = readFileSync(join(FX, "gl-inet-libcmcollect-set_traffic_config.md"), "utf8");
 const GL_RAW = "https://raw.githubusercontent.com/gl-inet/CVE-issues/main/4.0.0/libcmcollect.set_traffic_config%20Null%20Pointer%20Dereference%20Denial-of-Service%20Vulnerability%20After%20Authentication.md";
 const IDS = ["CVE-2026-136869", "CVE-2026-136873", "CVE-2026-1467", "CVE-2026-109480", "CVE-2026-1200", "CVE-2025-6031"];
+const MORE = ["CVE-2026-1940", "CVE-2021-44160"];   // a Red Hat record with gstreamer's own advisory; a TWCERT/CC record
 const ROWS = IDS.map((id) => compact(rec(id)));
 const row = (id) => ROWS.find((r) => r.id === id);
 const PRODS = M.recordProducts(row("CVE-2026-136869")), pi = (name) => PRODS.findIndex((p) => p.product === name);
@@ -24,13 +25,13 @@ const MD = readFileSync(join(ROOT, "docs", "jobs.md"), "utf8");
 const tmp = () => mkdtempSync(join(tmpdir(), "match-desk-"));
 
 /* ---------- prompts: the rules live in docs/jobs.md ---------- */
-test("every desk role has its rules in docs/jobs.md, and the roles are frozen in config/models.json: Haiku proposes, Sonnet checks", () => {
+test("every desk role has its rules in docs/jobs.md, and the roles are frozen in config/models.json: Sonnet proposes during the backfill and Haiku after it, Sonnet always checks", () => {
   const b = PR.promptBlocks(MD), models = JSON.parse(readFileSync(join(ROOT, "config", "models.json"), "utf8"));
   for (const role of PR.PROMPT_ROLES) {
     assert.ok(b[role] && b[role].length > 400, `${role}: no rules block`);
     assert.match(b[role], /Shape: \{/, `${role}: no reply shape`);
     assert.ok(models.frozen.includes(role), `${role} is not frozen`);
-    assert.deepEqual({ ...models.roles[role] }, { model: /checker$/.test(role) ? "sonnet" : "haiku", max_turns: 1, tools: "none", timeout_min: 4 });
+    assert.deepEqual({ ...models.roles[role] }, /checker$/.test(role) ? { model: "sonnet", max_turns: 1, tools: "none", timeout_min: 4 } : { model: "haiku", backfill_model: "sonnet", max_turns: 1, tools: "none", timeout_min: 4 });
   }
   assert.throws(() => PR.rulesFor("match-gold-labeller", MD), /no ```prompt match-gold-labeller block/);
   for (const k of Object.keys(M.ROLES)) for (const role of Object.values(M.ROLES[k])) assert.ok(PR.PROMPT_ROLES.includes(role));
@@ -58,12 +59,27 @@ test("quotes are checked word for word against the page: whitespace and typograp
   assert.equal(M.normQuote("“fixed” – in  4.8.3"), "\"fixed\" - in 4.8.3");
 });
 
-test("pageText: a real HTML page loses its scripts, styles and tags and keeps its words; Markdown is kept as written", () => {
-  const html = readFileSync(join(ROOT, "legal", "privacy.html"), "utf8"), t = M.pageText(html, "text/html");
-  assert.doesNotMatch(t, /<script|<style|<\/?[a-z]+[\s>]/i);
-  const h1 = /<h1[^>]*>([^<]+)<\/h1>/i.exec(html);
-  if (h1) assert.ok(t.includes(h1[1].trim()), "the heading's words are kept");
-  assert.ok(M.pageText(GL, "text/plain; charset=utf-8").includes("● GL-SFT1200 fixed in 4.8.3"));
+const PAGES = join(FX, "fetched-2026-11-28"), page = (f) => readFileSync(join(PAGES, f), "utf8");
+test("pageText on real advisory pages: scripts, styles, tags and entities go, the advisory's own lines stay on one line each", () => {
+  for (const f of readdirSync(PAGES).filter((f) => f.endsWith(".html"))) {
+    const t = M.pageText(page(f), "text/html; charset=utf-8");
+    assert.doesNotMatch(t, /<script|<style|<\/?(div|span|td|a)\b|&lt;|&amp;|&nbsp;/i, f);
+  }
+  const aws = M.pageText(page("aws-2025-013.html"), "text/html");
+  assert.ok(page("aws-2025-013.html").length > 290000 && aws.length < 10000, "AWS's 297 KB page is a few thousand characters of text");
+  assert.ok(aws.includes("CVE-2025-6031 - Insecure device pairing in end-of-life Amazon Cloud Cam"));
+  assert.ok(M.quoteOnPage("Affected version: ALL", aws));
+  const gst = M.pageText(page("gstreamer-sa-2026-0001.html"), "text/html");
+  assert.ok(gst.split("\n").includes("Affected Versions GStreamer gst-plugins-good < 1.28.1"), "table cells of one row on one line, &lt; decoded");
+  const tw = M.pageText(page("twcert-cp-132-5429-4185b-1.html"), "text/html");
+  assert.ok(tw.includes("聯繫耕莘醫院詢問受影響之健檢報告查詢系統版本"), "TWCERT/CC's page keeps its Chinese text");
+});
+
+test("the MSRC page is a script shell: its text is only its title, so it names neither the CVE nor the product and is never sent to a model", () => {
+  const t = M.pageText(page("msrc-CVE-2026-109480.html"), "text/html");
+  assert.equal(t, "Security Update Guide - Microsoft Security Response Center");
+  assert.ok(!M.pageRelevant(t, "CVE-2026-109480", M.recordProducts(row("CVE-2026-109480"))));
+  assert.ok(M.pageRelevant(M.pageText(page("aws-2025-013.html"), "text/html"), "CVE-2025-6031", M.recordProducts(row("CVE-2025-6031"))));
 });
 
 /* ---------- advisory links ---------- */
@@ -202,6 +218,61 @@ test("rangeItem: no advisory, an unreachable advisory (retried later) and a stop
   }
   const f = await rangeItem({ cve: "CVE-2026-136869", row: row("CVE-2026-136869"), reason: "new" }, ctxOf(rangeDeps({ fail: { "match-range-checker": { ok: false, error: true } } })));
   assert.equal(f.status, "failed"); assert.equal(f.code, "checker-call-failed");
+});
+
+/* ---------- the real pages fetched from a runner ---------- */
+function pageDeps(map, calls, reader) {
+  return { fetchRecord: async (cve) => rec(cve), fetchPage: async (url) => (map[url] ? { ok: true, status: 200, type: "text/html; charset=utf-8", text: page(map[url]) } : { ok: false, code: "http-403" }),
+    call: async (role, prompt, o) => { calls.push({ role, model: o.model }); return role === "match-range-reader" ? { ok: true, json: reader } : { ok: true, json: { ranges: [] } }; } };
+}
+test("real pages: AWS's 'Affected version: ALL' states no version, so nothing is kept and nothing is checked", async () => {
+  const calls = [], deps = pageDeps({ "https://aws.amazon.com/security/security-bulletins/AWS-2025-013/": "aws-2025-013.html" }, calls,
+    { found: true, ranges: [{ p: 0, status: "affected", intro: "", fixed: "", last: "", exact: ["ALL"], quote: "Affected version: ALL" }] });
+  const it = await rangeItem({ cve: "CVE-2025-6031", row: row("CVE-2025-6031"), reason: "new" }, ctxOf(deps));
+  assert.equal(it.status, "no-usable-ranges"); assert.deepEqual(it.proposal.dropped, [{ i: 0, code: "no-version" }]);
+  assert.deepEqual(calls.map((c) => c.role), ["match-range-reader"]);
+  assert.equal(it.page.url, "https://aws.amazon.com/security/security-bulletins/AWS-2025-013/"); assert.ok(it.page.chars < 10000);
+});
+test("real pages: the MSRC script shell is not relevant and costs no model call", async () => {
+  const calls = [], it = await rangeItem({ cve: "CVE-2026-109480", row: row("CVE-2026-109480"), reason: "new" },
+    ctxOf(pageDeps({ "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-109480": "msrc-CVE-2026-109480.html" }, calls, null)));
+  assert.equal(it.status, "not-relevant"); assert.deepEqual(it.tried, [{ url: "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-109480", code: "not-relevant" }]); assert.equal(calls.length, 0);
+});
+test("real pages: gstreamer's advisory states upstream versions, not Red Hat's builds; TWCERT/CC is not the vendor", () => {
+  const r1940 = compact(rec(MORE[0])), prods = M.recordProducts(r1940), gst = M.pageText(page("gstreamer-sa-2026-0001.html"), "text/html");
+  assert.ok(M.structuredSource(r1940, deskConfig().range), "a Red Hat record is left to Red Hat's CSAF");
+  assert.ok(!M.advisoryLinks(rec(MORE[0])).some((l) => /gstreamer/.test(l.url)), "gstreamer's page is not Red Hat's own advisory");
+  assert.ok(prods.length > 1 && prods.every((p) => /Red Hat/.test(p.vendor)));
+  const c = M.checkRangeProposal({ found: true, ranges: [{ p: 0, status: "affected", fixed: "1.28.1", quote: "Affected Versions GStreamer gst-plugins-good < 1.28.1" }] }, { text: gst, products: prods });
+  assert.deepEqual(c.dropped, [{ i: 0, code: "product-not-in-quote" }], "the quote is on the page but names no product of this record");
+  const r44160 = compact(rec(MORE[1]));
+  assert.deepEqual(M.advisoryLinks(rec(MORE[1])), [], "TWCERT/CC's page is a coordinator's, not the hospital's: no-advisory");
+  assert.ok(M.pageRelevant(M.pageText(page("twcert-cp-132-5429-4185b-1.html"), "text/html"), "CVE-2021-44160", M.recordProducts(r44160)));
+});
+
+/* ---------- models: Sonnet proposes during the backfill, Haiku after it; Sonnet always checks ---------- */
+test("modelFor: the proposers' backfill_model until the desk's backfill is done, then their model; the checkers never change", async () => {
+  const { modelFor } = await import("../../scripts/match-desk.mjs");
+  assert.deepEqual(["match-alias-proposer", "match-range-reader", "match-alias-checker", "match-range-checker"].map((r) => [modelFor(r, true), modelFor(r, false)]),
+    [["sonnet", "haiku"], ["sonnet", "haiku"], ["sonnet", "sonnet"], ["sonnet", "sonnet"]]);
+  const { oneShotArgs } = await import("../../scripts/lib/oneshot.mjs");
+  assert.equal(oneShotArgs("match-range-reader")[2], "haiku"); assert.equal(oneShotArgs("match-range-reader", undefined, "sonnet")[2], "sonnet");
+});
+test("run: the backfill calls the proposer on Sonnet; once desk.json records the backfill done, the hourly run calls it on Haiku", async () => {
+  const d = tmp(), status = join(d, "status.json"); writeFileSync(status, "{}");
+  const seen = (calls) => calls.map((c) => `${c.role}:${c.model}`);
+  const base = { corpus: corpusDir(), storeDir: join(d, "range"), statusFile: status, deskFile: join(d, "desk.json"), writeLog: () => {}, log: () => {} };
+  const withModel = (calls) => { const x = rangeDeps(); return { ...x, call: async (role, p, o) => { calls.push({ role, model: o.model }); return x.call(role, p, o); } }; };
+  const c1 = [], r1 = await run("match-range", { ...base, deps: withModel(c1) });
+  assert.equal(r1.backfill, true); assert.deepEqual(seen(c1), ["match-range-reader:sonnet", "match-range-checker:sonnet"]);
+  const a = M.openStore(join(d, "range"), M.rangeShardOf).items.get("CVE-2026-136869");
+  assert.equal(a.proposal.model, "sonnet"); assert.equal(a.check.model, "sonnet");
+  assert.ok(JSON.parse(readFileSync(join(d, "desk.json"), "utf8"))["match-range"].backfill_done_at, "the queue emptied: the latch is set");
+  // a changed record that now names another product is read again, now on the hourly model
+  const later = ROWS.map((r) => (r.id === "CVE-2026-136869" ? { ...r, upd: "2026-12-01", rng: [...r.rng, { src: "adp", vendor: "GL.iNet", product: "GL-ADDED", ranges: [] }] } : r)), corpus = tmp();
+  writeFileSync(join(corpus, "2026.jsonl"), later.filter((r) => r.id.startsWith("CVE-2026")).map((r) => JSON.stringify(r)).join("\n") + "\n");
+  const c2 = [], r2 = await run("match-range", { ...base, corpus, deps: withModel(c2) });
+  assert.equal(r2.backfill, false); assert.deepEqual(seen(c2), ["match-range-reader:haiku", "match-range-checker:sonnet"]);
 });
 
 /* ---------- a whole range run on a corpus made from the real records ---------- */

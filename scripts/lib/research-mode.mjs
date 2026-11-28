@@ -1,0 +1,63 @@
+// Where sweep research runs (owner, 2026-11-28). No AI model; pure helpers for scripts/dispatch.mjs, scripts/run-job.mjs
+// and scripts/research-runner.mjs.
+//
+// A launcher's research span is about 7 minutes: the scheduled task runs dispatch.mjs in ONE shell call, capped at 10
+// minutes. Researchers take about 2.5 minutes per story (median of finished run logs, 24-28 November; 4 at p75), so a
+// researcher handed a batch inside a span was usually stopped before it wrote anything: sweeps handled 0 to 18 of 64
+// planned stories a run from 26 to 28 November and the backlog reached 1,678 stories.
+//
+// flow.research_by (config/pipeline.json):
+//   "workers"    (the old way) the bounded flow starts headless researcher workers inside its span.
+//   "subagents"  the bounded flow runs every other desk (collect, review, update, follow-up, grid, outage, claims), plans
+//                the research and returns; dispatch.mjs then prints DISPATCH instructions and the launcher session starts
+//                one researcher subagent per batch. A subagent is not one shell call, so the 10-minute cap does not apply.
+// An always-on runner (scripts/research-runner.mjs) has no hard stop at all and keeps headless workers in the flow.
+
+/** Pure: the research mode in force. Anything but "subagents" is "workers". */
+export const researchBy = (pipe = {}) => ((pipe.flow || {}).research_by === "subagents" ? "subagents" : "workers");
+
+/** Pure: stories per researcher for a subagent batch (sweep.subagent_stories_per_researcher, 1 to 12, default 5). */
+export const subagentPer = (pipe = {}) => Math.max(1, Math.min(12, Number((pipe.sweep || {}).subagent_stories_per_researcher) || 5));
+
+/** Pure: the Agent tool's model name for a role, from config/models.json roles (opus, haiku, else sonnet). The deep
+ *  researcher runs on Sonnet since 2026-11-23 (owner); this reads it instead of assuming Opus. */
+export function agentModel(role, models = {}) {
+  const m = String((((models.roles || {})[role]) || {}).model || "sonnet");
+  return /opus/.test(m) ? "opus" : /haiku/.test(m) ? "haiku" : "sonnet";
+}
+
+/** Pure: the task text one researcher subagent gets. */
+export const researcherTask = (root, batch) =>
+  `You are a CyberView researcher. In ${root} run \`node scripts/job-prompt.mjs researcher --batch ${batch}\` and carry out the printed instructions exactly and completely. Do not run any git command. End with the one line the instructions ask for.`;
+
+const AGENT = (m) => `Agent tool, subagent_type "general-purpose", model "${m}", run_in_background false`;
+
+/** Pure: the DISPATCH lines for researcher subagents after a bounded flow span. plan: data/sweep-plan.json ({stories:
+ *  [{batch}], deep: [batch...]}); flowTail: the flow's last line(s); fixer: the build-fixer task text. Returns the lines
+ *  to print; the first starts "DISPATCH", which the launcher prompt acts on. The launcher reads the output through
+ *  `tail -15`, so the lines never grow with the number of researchers: one task template and the batch numbers. */
+export function researchDispatchLines({ root, plan = {}, models = {}, flowTail = "", fixer = "" }) {
+  const batches = [...new Set((plan.stories || []).map((s) => s.batch))].filter((b) => b != null).sort((a, b) => a - b);
+  const deep = new Set(plan.deep || []), n = (plan.stories || []).length;
+  const tail = String(flowTail || "").trim().split("\n").filter(Boolean).slice(-1)[0] || "";
+  if (!batches.length) return [`DISPATCH sweep (research by subagents): the research loop ran and no story is waiting for research. ${tail}`.trim(),
+    `End with exactly: "${tail.startsWith("CyberView sweep:") ? tail : "CyberView sweep: research queue empty"}"`];
+  const base = agentModel("researcher", models), dm = agentModel("researcher-deep", models);
+  const other = dm !== base ? batches.filter((b) => deep.has(b)) : [];
+  const lines = [`DISPATCH sweep (research by subagents, owner 2026-11-28). The bounded loop already ran the other desks and committed: ${tail}`,
+    `${n} stories are planned for ${batches.length} researcher(s). Do not research, read data files or read job instructions yourself.`,
+    `1. Start ${batches.length} subagents IN ONE MESSAGE so they run in parallel (${AGENT(base)}${other.length ? `; for batches ${other.join(" ")} use model "${dm}"` : ""}), one for EACH batch number N in: ${batches.join(" ")}`,
+    `   Task text for each, exactly, with N replaced by its batch number: ${researcherTask(root, "N")}`,
+    "2. When ALL have returned, run: node scripts/sweep-plan.mjs check   (stories left unhandled stay in the queue for the next run; do not retry)",
+    "3. Run: node scripts/finish.mjs sweep"];
+  if (fixer) lines.push(`   If it prints BUILD FAILED: start ONE subagent (${AGENT("sonnet")}) with: ${fixer}  Then run: node scripts/finish.mjs sweep --force`);
+  lines.push('4. End with exactly one line: "CyberView sweep: " followed by the scorecard line and the line finish.mjs printed. If a subagent fails or returns nothing, say so in that line; do not do its work yourself.');
+  return lines;
+}
+
+/** Pure: how long the always-on runner waits before starting the flow again, after a run that took `ms` and ended with
+ *  `code` (a quick failure backs off up to 10 minutes; a normal end restarts after 20 seconds). */
+export function runnerDelayMs(ms, code, failures = 0) {
+  if (code === 0 && ms > 60000) return 20000;
+  return Math.min(10 * 6e4, 30000 * 2 ** Math.min(5, Math.max(0, failures)));
+}

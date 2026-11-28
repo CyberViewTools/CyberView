@@ -78,6 +78,25 @@ if (job === "sweep" && (PL.flow || {}).enabled !== false && (PL.headless === tru
   // commits before the turn ends; the frequent sweep schedules give continuous coverage, and FLOW_LOCK still makes a
   // second session stand by. config/pipeline.json flow.foreground_minutes tunes the span (kept under the 10-min tool cap).
   const fm = Math.max(2, Math.min(9, Number((PL.flow || {}).foreground_minutes) || 7)), tmo = Math.min(600000, (fm + 2) * 60000);
+  // research by subagents (owner, 2026-11-28; scripts/lib/research-mode.mjs): the bounded span runs every desk but research,
+  // then the plan is made here and the launcher starts researcher subagents, which the 10-minute shell call cannot cut off
+  const RM = await import("./lib/research-mode.mjs");
+  if (EXEC && RM.researchBy(PL) === "subagents") {
+    const ms = execBudgetMs(Date.now()) - 120000;          // two minutes kept for the plan and this output
+    const x = spawnSync("node", [join(ROOT, "scripts", "run-job.mjs"), "flow"], { cwd: ROOT, encoding: "utf8", timeout: Math.max(60000, ms), env: { ...process.env, FLOW_MINUTES: String(fm), FLOW_RESEARCH: "subagents", FLOW_HARD_AT: String(Date.now() + Math.max(60000, ms) - 90000) } });
+    const fl = `${x.stdout || ""}${x.stderr || ""}`.split("\n").filter((l) => l.trim());
+    if (fl.some((l) => /HEADLESS UNAVAILABLE/.test(l))) {
+      const f = spawnSync("node", [join(ROOT, "scripts", "dispatch.mjs"), job], { cwd: ROOT, encoding: "utf8", env: { ...process.env, CYBERVIEW_SUBAGENTS: "1" } });
+      console.log(String(f.stdout || "").trim()); process.exit(0);
+    }
+    const tail = (fl.filter((l) => l.startsWith("CyberView sweep:")).pop() || fl.pop() || `CyberView sweep: research loop ended (exit ${x.status})`);
+    const { budgetState, budgetLine } = await import("./lib/usage.mjs"), B = budgetState();
+    if (B.level === "stop") { console.log(`DISPATCH sweep: ${budgetLine(B)}. Start no researchers. End with exactly: "${tail}"`); process.exit(0); }
+    spawnSync("node", [join(ROOT, "scripts", "sweep-plan.mjs"), "plan", ...(B.level === "tight" ? ["--urgent"] : [])], { cwd: ROOT, encoding: "utf8", timeout: 120000, env: { ...process.env, SWEEP_PER: String(RM.subagentPer(PL)) } });
+    const sp = readJson(join(DATA, "sweep-plan.json"), { stories: [] }), models = readJson(join(ROOT, "config", "models.json"), {});
+    console.log(RM.researchDispatchLines({ root: ROOT, plan: sp, models, flowTail: tail, fixer }).join("\n"));
+    process.exit(0);
+  }
   if (EXEC) execHeadless({ FLOW_MINUTES: String(fm) }, [join(ROOT, "scripts", "run-job.mjs"), "flow"], "CyberView sweep:");
   console.log([`DISPATCH sweep (bounded foreground flow). The owner approved running jobs through scripts/run-job.mjs, which starts headless workers with only the tools each role needs and git denied.`,
     `1. Run this ONE command in the FOREGROUND (run_in_background FALSE) with timeout ${tmo} — it runs about ${fm} minutes of research cycles, committing every few minutes, then returns: FLOW_MINUTES=${fm} node scripts/run-job.mjs flow 2>&1 | tail -3`,
@@ -124,8 +143,10 @@ if (job === "sweep") {
   say(`Community feed: ${posts} post(s) or report(s) waiting.`);
   const tasks = batches.map((b) => worker("researcher", b)).concat(Array.from({ length: gap }, (_, i) => worker("gap", i + 1))).concat(posts ? [`You are the CyberView community moderator. In ${ROOT} run \`node scripts/job-prompt.mjs moderator\` and carry out the printed instructions exactly, EXCEPT: do not run any git command and do not edit data/status.json (the dispatcher commits). End with one line starting "moderator:".`] : []);
   if (!tasks.length) { say('The queue is empty and no search is due this run. Run: node scripts/finish.mjs sweep   then end with exactly: "CyberView sweep: queue empty, nothing to research"'); process.exit(0); }
-  say(`1. Start these ${tasks.length} subagents IN ONE MESSAGE so they run in parallel (${AGENT("sonnet")}, except the ones marked [model opus]: model "opus", the deep batches of scripts/lib/routing.mjs). The task text for each, exactly:`);
-  tasks.forEach((t, i) => say(`   (${i + 1})${i < batches.length && deepB.has(batches[i]) ? " [model opus]" : ""} ${t}`));
+  // the deep batches of scripts/lib/routing.mjs run on researcher-deep's model in config/models.json (Sonnet since 2026-11-23)
+  const { agentModel } = await import("./lib/research-mode.mjs"), dm = agentModel("researcher-deep", readJson(join(ROOT, "config", "models.json"), {}));
+  say(`1. Start these ${tasks.length} subagents IN ONE MESSAGE so they run in parallel (${AGENT("sonnet")}${dm !== "sonnet" ? `, except the ones marked [model ${dm}]: model "${dm}", the deep batches of scripts/lib/routing.mjs` : ""}). The task text for each, exactly:`);
+  tasks.forEach((t, i) => say(`   (${i + 1})${dm !== "sonnet" && i < batches.length && deepB.has(batches[i]) ? ` [model ${dm}]` : ""} ${t}`));
   say("2. When ALL have returned, run: node scripts/sweep-plan.mjs check");
   say(`   If it exits 1 (stories NOT HANDLED), run \`node scripts/sweep-plan.mjs retry\` and start ONE more subagent (${AGENT("sonnet")}) with: ${worker("researcher", "retry")}`);
   say("3. Run: node scripts/finish.mjs sweep");

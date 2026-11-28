@@ -12,7 +12,7 @@
 import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
-import { ROOT, DATA, readJson, writeJson, listEventFiles, nowIso, dayAgo } from "./lib/store.mjs";
+import { ROOT, DATA, readJson, writeJson, listEventFiles, nowIso, dayAgo, runDays } from "./lib/store.mjs";
 import { errorReport, writersFrom, loadRunLogs } from "./review.mjs";
 import { casesNow, report as evalsReport, reportForImprover } from "./evals.mjs";
 
@@ -64,7 +64,7 @@ function readUsage(days) {
 }
 function runLogs(days) {
   const dir = join(DATA, "runs"), out = []; if (!existsSync(dir)) return out;
-  for (const d of readdirSync(dir).filter((d) => d >= dayAgo(days))) for (const f of readdirSync(join(dir, d)).filter((f) => f.endsWith(".json"))) {
+  for (const d of runDays(dir, dayAgo(days))) for (const f of readdirSync(join(dir, d)).filter((f) => f.endsWith(".json"))) {
     const r = readJson(join(dir, d, f), {}); out.push({ job: String(r.job || f.slice(5, -5)), added: (r.added || []).length, updated: (r.updated || []).length, skipped: (r.skipped || []).map((s) => String(s && s.reason || "")) });
   }
   return out;

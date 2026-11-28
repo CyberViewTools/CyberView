@@ -225,7 +225,9 @@ export function libraryIndex(reports, actors, builtAt = "", links = {}) {
 
 /* ---------- Library output: reviewed stories and read fact cards (values only), written to site/data ---------- */
 // the one byline every Library story carries (the same constant as BY in scripts/lib/library-check.mjs, which a test pins)
-export const STORY_BY = "CyberView AI (a Claude model)";
+export const STORY_BY = "CyberView Tools AI";
+// stories stored before the label changed (owner, 2026-11-28) carry the old byline; they are published with STORY_BY
+const LEGACY_STORY_BY = ["CyberView AI (a Claude model)"];
 const SHA1 = /^[0-9a-f]{40}$/;
 const SKEY = /^[A-Za-z0-9-]{1,70}$/;
 const isObj = (x) => x && typeof x === "object" && !Array.isArray(x);
@@ -265,7 +267,7 @@ export function siteStory(file, reports, warn = () => {}) {
   if (live.status === "stale" && live.stale_reason === "card-wrong") return null;
   const key = txt(live.key, 70), byHash = reportMap(reports), cited = [], seen = new Set(), sections = [];
   if (!SKEY.test(key)) return null;
-  if (live.by !== STORY_BY) { warn(`orkl story ${key}: the byline is not "${STORY_BY}", so the story is not published`); return null; }
+  if (live.by !== STORY_BY && !LEGACY_STORY_BY.includes(live.by)) { warn(`orkl story ${key}: the byline is not "${STORY_BY}", so the story is not published`); return null; }
   for (const sec of arr(live.sections)) {
     if (!isObj(sec)) continue;
     const sentences = [];

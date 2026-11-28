@@ -25,7 +25,9 @@ import { inflateRawSync } from "node:zlib";
 import { DATA, ROOT, readJson, writeJson, nowIso, writeRunLog, readStatus } from "./lib/store.mjs";
 import { get } from "./lib/net.mjs";
 
-export const AI_BY = "CyberView AI (a Claude model)";
+export const AI_BY = "CyberView Tools AI";
+// checks stored before the label changed (owner, 2026-11-28) carry the old byline and stay valid
+const LEGACY_AI_BY = ["CyberView AI (a Claude model)"];
 const KEEP_STALE_HOURS = 6;
 const CLOSED_KEEP_DAYS = 30;
 const CONTEXT_MAX = 60, OUTAGE_MAX = 400, COLLECT_PARALLEL = 8, SOURCE_TIMEOUT_S = 60;          // incidents, then single outages of show_customers or more
@@ -942,7 +944,7 @@ export function checkContext(d) {
     if (!(ISO.test(x.since || "") || (x.scope === "outage" && x.since === ""))) e.push(`${p}.since: not ISO`);
     if (!isStr(x.cause, 120)) e.push(`${p}.cause: not a string <= 120`);
     if (!(x.url === "" || ownUrl(x.source, x.url) === x.url)) e.push(`${p}.url: not https on the operator's host`);
-    if (x.checked !== null && !(x.checked && DECISIONS.includes(x.checked.decision) && isStr(x.checked.summary, 300) && x.checked.by === AI_BY))
+    if (x.checked !== null && !(x.checked && DECISIONS.includes(x.checked.decision) && isStr(x.checked.summary, 300) && (x.checked.by === AI_BY || LEGACY_AI_BY.includes(x.checked.by))))
       e.push(`${p}.checked: not null or { decision, summary, by }`);
     if (x.stale !== undefined && (x.stale !== true || !(x.stale_since === "" || ISO.test(x.stale_since || "")))) e.push(`${p}.stale: not true with stale_since ISO or ""`);
     if (x.customers_band !== undefined && !isStr(x.customers_band, 30)) e.push(`${p}.customers_band: not a string <= 30`);

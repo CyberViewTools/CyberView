@@ -62,6 +62,8 @@ test("storyProblems: years, figures, bad cites, bylines, sections, code", () => 
   assert.ok(mk("It hit 9,000 hosts.").some((x) => x.startsWith("unbacked")));
   assert.ok(mk("Fine.", ["c".repeat(40)]).some((x) => x.startsWith("bad-cite")));
   assert.ok(mk("Fine.", [A], { by: "someone" }).includes("no-byline"));
+  // stored before the label changed (2026-11-28): still a valid byline
+  assert.ok(!mk("Fine.", [A], { by: "CyberView AI (a Claude model)" }).includes("no-byline"));
   assert.ok(mk("Run `ls` now.").includes("code"));
   assert.ok(storyProblems(story([]), cards, null).some((x) => x.startsWith("missing-section")));
   const two = new Map([...cards, [B, card({}, { sha1: B })]]);

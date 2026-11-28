@@ -1,0 +1,14 @@
+{
+  "job": "triage",
+  "started_at": "2026-11-28T19:55:00Z",
+  "finished_at": "2026-11-28T19:58:00Z",
+  "model": "claude-haiku-5-5",
+  "searches": [],
+  "pages_read": [],
+  "added": [],
+  "updated": [],
+  "skipped": [],
+  "open_leads": [],
+  "failed_sites": [],
+  "notes": "Triage did not run. Every story tool failed before listing anything: node scripts/fuse.mjs list (and --claims) and node scripts/q.mjs leads/runs throw ENOTDIR, because data/runs/fix-r1.mjs is a plain file in the runs folder and scripts/lib/store.mjs forEachSkipped() and scripts/q.mjs runs() call readdirSync on every entry of data/runs. The file is a one-off script (it edits data/events/2026-11 records, dated 2026-11-28T00:12Z), not a run log. I did not delete or move it: it is not this job's file and it may be in another worker's or the fix desk's hands. A workaround in a copy of the scripts outside the repo was denied at the permission prompt, so I stopped there and did not retry. No stories were closed and none were left open on purpose; the queue is untouched. Fix needed before the next triage: move data/runs/fix-r1.mjs out of data/runs (or make the readers skip non-directories). Also: the data/runs/2026-11-28 folder may not have existed before this log was written. Oldest open strong story: unknown, because the queue could not be read."
+}

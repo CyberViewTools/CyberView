@@ -19,6 +19,24 @@ export const researchBy = (pipe = {}) => ((pipe.flow || {}).research_by === "sub
 /** Pure: stories per researcher for a subagent batch (sweep.subagent_stories_per_researcher, 1 to 12, default 5). */
 export const subagentPer = (pipe = {}) => Math.max(1, Math.min(12, Number((pipe.sweep || {}).subagent_stories_per_researcher) || 5));
 
+/** Pure: catch-up mode (owner, 2026-11-28: "do it all now and then go back to the schedule"). While more than
+ *  catch_up.above stories wait for a decision (scripts/backlog.mjs status), research runs wider: catch_up.researchers
+ *  researcher subagents of catch_up.subagent_stories_per_researcher stories each per sweep, and the backlog desk runs
+ *  catch_up.backlog_triagers triagers and catch_up.backlog_researchers researchers. At or under the threshold everything
+ *  is back to its normal setting by itself. catch_up.enabled false turns it off. */
+export function catchUp(pipe = {}, waiting = 0) {
+  const c = pipe.catch_up || {}, sw = pipe.sweep || {}, bl = pipe.backlog || {}, above = Math.max(0, Number(c.above ?? 200));
+  const on = c.enabled !== false && Number(waiting) > above;
+  const clamp = (v, lo, hi, d) => Math.max(lo, Math.min(hi, Number(v) || d));
+  return {
+    on, waiting: Number(waiting) || 0, above,
+    researchers: on ? clamp(c.researchers, 1, 16, 16) : clamp(sw.researchers, 1, 16, 2),
+    per: on ? clamp(c.subagent_stories_per_researcher, 1, 12, 6) : subagentPer(pipe),
+    triagers: on ? clamp(c.backlog_triagers, 1, 8, 8) : clamp(bl.triagers, 1, 8, 3),
+    backlog_researchers: on ? clamp(c.backlog_researchers, 1, 8, 8) : clamp(bl.researchers, 1, 8, 4),
+  };
+}
+
 /** Pure: the Agent tool's model name for a role, from config/models.json roles (opus, haiku, else sonnet). The deep
  *  researcher runs on Sonnet since 2026-11-23 (owner); this reads it instead of assuming Opus. */
 export function agentModel(role, models = {}) {
@@ -49,7 +67,7 @@ export function researchDispatchLines({ root, plan = {}, models = {}, flowTail =
     `1. Start ${batches.length} subagents IN ONE MESSAGE so they run in parallel (${AGENT(base)}${other.length ? `; for batches ${other.join(" ")} use model "${dm}"` : ""}), one for EACH batch number N in: ${batches.join(" ")}`,
     `   Task text for each, exactly, with N replaced by its batch number: ${researcherTask(root, "N")}`,
     "2. When ALL have returned, run: node scripts/sweep-plan.mjs check   (stories left unhandled stay in the queue for the next run; do not retry)",
-    "3. Run: node scripts/finish.mjs sweep"];
+    "3. ALWAYS run this, even if a subagent failed or the check exited 1 (it commits the researchers' events; skipping it leaves them unpublished until the next job): node scripts/finish.mjs sweep"];
   if (fixer) lines.push(`   If it prints BUILD FAILED: start ONE subagent (${AGENT("sonnet")}) with: ${fixer}  Then run: node scripts/finish.mjs sweep --force`);
   lines.push('4. End with exactly one line: "CyberView sweep: " followed by the scorecard line and the line finish.mjs printed. If a subagent fails or returns nothing, say so in that line; do not do its work yourself.');
   return lines;

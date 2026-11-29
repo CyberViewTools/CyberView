@@ -89,18 +89,21 @@ export function vendorHost(url, vendors) {
   return keys.some((k) => labels.includes(k) || alnum(labels.join("")).includes(k) && k.length >= 5);
 }
 /** Pure: the vendor advisory pages a CVE record links to, best first: references tagged vendor-advisory, then references on
- *  the vendor's own host or code-host owner; https only, never a database or aggregator; at most `max`. record: CVE JSON 5. */
-export function advisoryLinks(record, max = 2) {
+ *  the assigner's own advisory pages (`assigners`: config/match/advisory-hosts.json `assigners`, by assignerOrgId; the Go
+ *  team's pkg.go.dev reports are untagged and "Go standard library" is not a host), then references on the vendor's own host
+ *  or code-host owner; https only, never a database or aggregator; at most `max`. record: CVE JSON 5. */
+export function advisoryLinks(record, max = 2, { assigners = {} } = {}) {
   const c = (record && record.containers) || {}, cna = c.cna || {};
   const refs = [...(Array.isArray(cna.references) ? cna.references : []), ...(Array.isArray(c.adp) ? c.adp : []).flatMap((a) => (Array.isArray(a && a.references) ? a.references : []))];
   const vendors = [...new Set((Array.isArray(cna.affected) ? cna.affected : []).flatMap((a) => [a && a.vendor]).filter((v) => v && !/^(n\/?a|unknown|-)$/i.test(v)))];
   const out = [], seen = new Set();
   const ok = (u) => { try { const x = new URL(u); return x.protocol === "https:" && !NOT_ADVISORY.test(x.hostname.toLowerCase().replace(/^www\./, "")); } catch { return false; } };
-  for (const pass of [0, 1]) for (const r of refs) {
+  const own = ((assigners || {})[String(((record && record.cveMetadata) || {}).assignerOrgId || "")] || {}).prefixes || [];
+  for (const pass of [0, 1, 2]) for (const r of refs) {
     const url = String((r && r.url) || "").trim(), tags = Array.isArray(r && r.tags) ? r.tags : [];
     if (!url || seen.has(url) || !ok(url) || tags.includes("broken-link")) continue;
-    const pick = pass === 0 ? tags.includes("vendor-advisory") : vendorHost(url, vendors);
-    if (pick) { seen.add(url); out.push({ url, fetch: rawUrl(url), why: pass === 0 ? "tagged vendor-advisory" : "vendor host" }); }
+    const pick = pass === 0 ? tags.includes("vendor-advisory") : pass === 1 ? own.some((p) => typeof p === "string" && p.startsWith("https://") && url.startsWith(p)) : vendorHost(url, vendors);
+    if (pick) { seen.add(url); out.push({ url, fetch: rawUrl(url), why: ["tagged vendor-advisory", "assigner's advisory", "vendor host"][pass] }); }
     if (out.length >= max) return out;
   }
   return out;

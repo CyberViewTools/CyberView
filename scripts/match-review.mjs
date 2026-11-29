@@ -16,8 +16,7 @@ import { existsSync, readdirSync, readFileSync, writeFileSync, mkdirSync } from 
 import { join } from "node:path";
 import { spawnSync } from "node:child_process";
 import { pathToFileURL } from "node:url";
-import { DATA, nowIso } from "./lib/store.mjs";
-import * as M from "./lib/match-desk.mjs";
+import { ROOT, DATA, nowIso, readJson } from "./lib/store.mjs";
 import * as G from "./lib/match-gold.mjs";
 import * as RV from "./lib/match-review.mjs";
 
@@ -66,7 +65,7 @@ function issuesApply(store) {
 }
 
 function main() {
-  const cmd = process.argv[2], store = M.openStore(GOLD_DIR, G.caseShard);
+  const cmd = process.argv[2], g = ((readJson(join(ROOT, "config", "pipeline.json"), {}) || {}).match || {}).gold || {}, store = G.openCaseStore(GOLD_DIR, "gold", { minChecked: g.min_checked || 20, precision: g.precision || 0.99 });
   if (cmd === "write") {
     const date = arg("date", nowIso().slice(0, 10));
     if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) { console.error("match-review: --date YYYY-MM-DD"); process.exit(1); }

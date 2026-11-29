@@ -7,7 +7,6 @@ import { readFileSync, mkdtempSync, writeFileSync, existsSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import * as G from "../../scripts/lib/match-gold.mjs";
-import * as M from "../../scripts/lib/match-desk.mjs";
 import * as RV from "../../scripts/lib/match-review.mjs";
 import { writePacket, applyText } from "../../scripts/match-review.mjs";
 
@@ -97,7 +96,7 @@ test("issueAllowed: only an issue labelled match-review from the repository's ow
 });
 
 test("writePacket and applyText on files: the packet is written, a started packet is never written over, answers come back", () => {
-  const d = mkdtempSync(join(tmpdir(), "match-review-")), store = M.openStore(join(d, "gold"), G.caseShard);
+  const d = mkdtempSync(join(tmpdir(), "match-review-")), store = G.openCaseStore(join(d, "gold"), "gold");
   const a = kase("4.8.2", { sample: true }), b = kase("4.8.3", { l2: "not_affected" }); store.put(a.case_id, a); store.put(b.case_id, b);
   assert.equal(writePacket(store, { date: "2026-11-29", dir: join(d, "review") }), 2);
   const csv = readFileSync(join(d, "review", "2026-11-29.csv"), "utf8"), md = readFileSync(join(d, "review", "2026-11-29.md"), "utf8");
@@ -110,7 +109,22 @@ test("writePacket and applyText on files: the packet is written, a started packe
   assert.equal(writePacket(store, { date: "2026-11-29", dir: join(d, "review") }), 0, "his answers are not written over");
   const res = applyText(store, readFileSync(join(d, "review", "2026-11-29.csv"), "utf8"), { via: "file", at: "2026-11-29T03:00:00Z" });
   assert.equal(res.applied, 1); store.save();
-  const back = M.openStore(join(d, "gold"), G.caseShard); assert.equal(back.items.get(b.case_id).status, "checked");
+  const back = G.openCaseStore(join(d, "gold"), "gold"); assert.equal(back.items.get(b.case_id).status, "checked");
   assert.equal(writePacket(back, { date: "2026-11-30", dir: join(d, "review") }), 1, "the next day's packet holds the new case; the one left open in the 29th's packet stays there to be answered");
   assert.ok(existsSync(join(d, "review", "2026-11-30.md")));
+});
+
+test("ownerReport: a short phone-readable report from the match build's meta.json and the gold desk's proof.json", () => {
+  const meta = { built_at: "2026-11-29T03:00:00Z", ok: true,
+    coverage: { cves_with_ranges: 251234, by_source_pct: { cna_pct: 61.2, nvd_pct: 70.4 }, ranges_resolved_pct: 93.1, names: { products: 180000, unresolved: 2062 }, cases: { raw_decisive_pct: 88.5, published_decisive_pct: 10 } },
+    ground_truth: { cves: 1000, compared: 9000, agree_pct: 0.9912, false_not_affected: 0, false_affected: 12, check_pct: 0.31 },
+    strata: { "affected|semver|A|cna+osv+nvd": { gold_n: 300, gold_errors: 0, precision: 1, proven: true, need: 0 }, "not_affected|semver|A|cna+osv+nvd": { gold_n: 40, gold_errors: 1, precision: 0.975, proven: false, need: 433 } },
+    false_clear: { n: 340, errors: 0, proven: false, need: 2655 }, gates: [{ gate: 1, name: "reference", ok: true }] };
+  const proof = { labellers: { ai_ok: false, why: "only 3 of the 20 sample cases the owner must check first are checked", sample: { checked: 3, accuracy: 1 } }, gold: { cases: 341, waiting_for_owner: 7 } };
+  const md = RV.ownerReport({ meta, proof, packets: ["2026-11-28.csv", "2026-11-29.csv"], date: "2026-11-29" });
+  assert.match(md, /^# My software matching: where the proof stands \(2026-11-29\)/);
+  for (const want of ["251,234", "cna 61.2%", "93.1%", "2,062", "99.1%", "False \"not affected\": 0 (target 0)", "1 of 2 strata proven", "433 more needed", "340 not-affected cases", "2655 more needed".replace("2655", "2,655"), "waiting for your answer: 7", "Review packets on file: 2 (latest 2026-11-29", "CyberView Tools AI"]) assert.ok(md.includes(want), want);
+  assert.ok(md.split("\n").length < 45, "short enough for a phone");
+  assert.match(RV.ownerReport({ date: "d" }), /has not run yet/);
+  assert.match(RV.ownerReport({ date: "d" }), /has not written its figures yet/);
 });

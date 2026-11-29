@@ -126,3 +126,43 @@ export function applyAnswers(items, answers, { via = "", at = "" } = {}) {
   }
   return r;
 }
+
+/* ---------- the owner's report ---------- */
+const pc = (x) => (x == null ? "n/a" : `${Number(x).toFixed(1)}%`);
+const num = (x) => (x == null ? "n/a" : Number(x).toLocaleString("en-US"));
+/** Pure: the owner's short report, readable on a phone (Markdown): from the match build's data/match/meta.json (coverage, the
+ *  ground-truth test, proven strata, the false-clear bar, the gates) and the gold desk's proof.json (the labellers, the cases
+ *  waiting for him), and the packets on file. Figures only; nothing here is computed again. */
+export function ownerReport({ meta = null, proof = null, packets = [], date = "" } = {}) {
+  const out = [`# My software matching: where the proof stands (${md(date)})`, ""];
+  if (!meta) out.push("The match build has not run yet (data/match/meta.json is missing): there are no coverage figures or proven strata to report.", "");
+  else {
+    const cv = meta.coverage || {}, gt = meta.ground_truth || {}, fc = meta.false_clear || {}, strata = meta.strata || {}, keys = Object.keys(strata), pr = keys.filter((k) => strata[k].proven);
+    out.push(`Match build ${md(meta.built_at || "")}: ${meta.ok ? "passed its gates" : "REFUSED by a gate (the last good lookup is kept)"}.`, "",
+      "## Coverage", `- CVEs with a range from any source: ${num(cv.cves_with_ranges)}`,
+      `- By source: ${Object.entries(cv.by_source_pct || {}).map(([k, v]) => `${md(k.replace(/_pct$/, ""))} ${pc(v)}`).join(", ") || "n/a"}`,
+      `- Ranges joined to a product: ${pc(cv.ranges_resolved_pct)}`,
+      `- Products in the dictionary: ${num(cv.names && cv.names.products)}; names not resolved: ${num(cv.names && cv.names.unresolved)}`,
+      `- Measured cases decisive before the gates: ${pc(cv.cases && cv.cases.raw_decisive_pct)}; as published: ${pc(cv.cases && cv.cases.published_decisive_pct)}`, "",
+      "## Ground truth (the other sources against NVD)", `- ${num(gt.cves)} CVEs, ${num(gt.compared)} versions compared; agree ${gt.agree_pct == null ? "n/a" : pc(gt.agree_pct * 100)}`,
+      `- False "not affected": ${num(gt.false_not_affected)} (target 0); false "affected": ${num(gt.false_affected)}; check: ${gt.check_pct == null ? "n/a" : pc(gt.check_pct * 100)}`, "",
+      "## Proven (99% at 95% confidence)", `- ${pr.length} of ${keys.length} strata proven.`);
+    // stratum keys are CyberView's own (verdict|scheme|strength|source): shown as code, never as Markdown
+    const key = (k) => `\`${String(k).replace(/`/g, "")}\``;
+    for (const k of pr.slice(0, 20)) out.push(`- proven: ${key(k)}: ${pc(strata[k].precision * 100)} on ${num(strata[k].gold_n)} checked cases`);
+    const un = keys.filter((k) => !strata[k].proven).sort((a, b) => (strata[a].need || 0) - (strata[b].need || 0));
+    for (const k of un.slice(0, 10)) out.push(`- not yet: ${key(k)}: ${num(strata[k].gold_n)} checked, ${num(strata[k].gold_errors)} wrong, ${num(strata[k].need)} more needed`);
+    if (un.length > 10) out.push(`- and ${un.length - 10} more strata not yet proven`);
+    out.push("", "## False clears (at most 0.1%)", `- ${num(fc.n)} not-affected cases counted (gold and three-source silver), ${num(fc.errors)} wrong: ${fc.proven ? "PROVEN, not-affected answers may be shown" : `not proven, ${num(fc.need)} more needed; every not-affected answer is shown as check`}`);
+    const gates = (meta.gates || []).filter((g) => !g.ok); if (gates.length) { out.push("", "## Gates that failed"); for (const g of gates) out.push(`- ${g.gate}: ${md(g.name)} (${num(g.count)})`); }
+    out.push("");
+  }
+  const lab = (proof && proof.labellers) || null, gold = (proof && proof.gold) || {};
+  out.push("## Labellers and your checks");
+  if (!proof) out.push("- The gold desk has not written its figures yet (data/match/proof.json).");
+  else out.push(`- Gold cases: ${num(gold.cases)}; waiting for your answer: ${num(gold.waiting_for_owner)}`, `- AI labels ${lab && lab.ai_ok ? "count as gold" : "do not count as gold yet"}: ${md(lab ? lab.why : "")}`,
+    `- Your 5% sample: ${num(lab && lab.sample.checked)} checked, agreed AI label right in ${lab && lab.sample.accuracy != null ? pc(lab.sample.accuracy * 100) : "n/a"}`);
+  out.push(`- Review packets on file: ${packets.length}${packets.length ? ` (latest ${md(String(packets[packets.length - 1]).replace(/\.csv$/, ""))}, in data/match/review/)` : ""}`, "",
+    "Figures from CyberView's match build and gold desk; the labellers are CyberView Tools AI. No visitor's software list is used anywhere in this.");
+  return out.join("\n") + "\n";
+}

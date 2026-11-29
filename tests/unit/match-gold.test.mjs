@@ -1,7 +1,7 @@
 // The proof of 99% (match schema 11, 12.4, 12.5, 13): sample sizes, silver, gold sampling, the labellers' answers, the gate
 // and the proof, the gold desk. No network and no model: the real source documents are in tests/fixtures/match-gold/ and
 // tests/fixtures/match-desk/ (READMEs there), every labeller reply is written here with quotes copied from the real advisory,
-// and the verdict engine (W.matchVerdict and stratumOf, built in another slice) is a small test double named as such.
+// and the verdict engine is the real one (W.matchVerdict and stratumOf through scripts/lib/match-verdict.mjs).
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, mkdtempSync, existsSync, readdirSync } from "node:fs";
@@ -15,7 +15,9 @@ import * as PR from "../../scripts/lib/match-prompts.mjs";
 import { W } from "../../scripts/lib/products.mjs";
 import { PRICES, estimateCost } from "../../scripts/lib/usage.mjs";
 import { run, goldGroup, deskConfig } from "../../scripts/match-desk.mjs";
-import { goldConfig, measuredTokens } from "../../scripts/match-gold.mjs";
+import { goldConfig, measuredTokens, proofOf } from "../../scripts/match-gold.mjs";
+import * as MV from "../../scripts/lib/match-verdict.mjs";
+import * as GT from "../../scripts/lib/match-gates.mjs";
 
 const FX = new URL("../fixtures/match-gold/", import.meta.url).pathname, DX = new URL("../fixtures/match-desk/", import.meta.url).pathname, ROOT = new URL("../../", import.meta.url).pathname;
 const json = (p) => JSON.parse(readFileSync(p, "utf8"));
@@ -23,7 +25,7 @@ const tmp = () => mkdtempSync(join(tmpdir(), "match-gold-"));
 /** The real records of one CVE from the CVE List, NVD (the mirror of its API reply) and an OSV or CSAF document. */
 function sources(id, { osv = null, csaf = null } = {}) {
   const row = compact(json(join(FX, "cvelist", `${id}.json`)));
-  row.nrng = nvdEntries(json(join(FX, "nvd-mirror", `${id}.json`)));
+  row.nrng = nvdEntries(json(join(FX, "fetched-2026-11-29", `${id}.json`)).vulnerabilities[0].cve);
   const extra = osv ? R.osvRanges(json(osv)).lines : csaf ? R.csafRanges(json(csaf), { url: "https://example.invalid/csaf" }).lines : [];
   return [...rangeRecords(row), ...extra.filter((l) => l.cve === id).flatMap(R.expandLine)];
 }
@@ -31,30 +33,16 @@ const GO = sources("CVE-2023-39325", { osv: join(FX, "osv", "GO-2023-2102.json")
 const STD = GO.filter((r) => ["net/http", "go", "stdlib"].includes(r.product_ref.product));
 const XNET = GO.filter((r) => ["golang.org/x/net/http2", "http2", "golang.org/x/net"].includes(r.product_ref.product));
 
-// TEST DOUBLE of the verdict engine (the real W.matchVerdict and stratumOf come from the verdict slice): affected when a
-// range of any source puts the version in, not affected when every range answers out, else check; stratum = verdict x
-// scheme x identity strength x sources, as the contract names it.
-const MV = {
-  matchVerdict(item, cve, ranges) {
-    const res = ranges.map((r) => W.evalRange(item.version, r).result);
-    const state = res.includes("in") ? "affected" : res.length && res.every((x) => x === "out") ? "not_affected" : "check";
-    return { state, confidence: "high", sources: [...new Set(ranges.map((r) => r.src))].sort(), steps: [] };
-  },
-  stratumOf(v, item, ranges) { return `${v.state}|${ranges.find((r) => r.scheme) ? ranges.find((r) => r.scheme).scheme : "generic"}|${item.product.strength}|${v.sources.join("+")}`; },
-};
-
 /* ---------- sample sizes ---------- */
 test("sample sizes are computed: 299 / 473 / 628 for 99% at 95% with 0 / 1 / 2 errors, 2,995 for the 0.1% false-clear bar", () => {
   assert.deepEqual([0, 1, 2].map((e) => G.samplesNeeded(e)), [299, 473, 628]);
   assert.equal(G.samplesNeeded(0, { precision: 0.999 }), 2995, "about 3,000 (schema 12.1)");
   assert.equal(G.samplesNeeded(0, { precision: 0.95 }), 59, "the rule of three at 95%: ln(0.05)/ln(0.95) = 58.4");
   // the defining property at the edges: n proves it, n - 1 does not
-  for (const [e, n] of [[0, 299], [1, 473], [2, 628]]) { assert.ok(G.binomCdf(e, n, 0.01) <= 0.05); assert.ok(G.binomCdf(e, n - 1, 0.01) > 0.05); }
-  assert.ok(Math.abs(G.binomCdf(0, 299, 0.01) - 0.99 ** 299) < 1e-12);
-  assert.ok(Math.abs(G.binomCdf(3, 10, 0.5) - 176 / 1024) < 1e-12, "exact on a small case");
-  assert.ok(G.proven(299, 0) && !G.proven(298, 0) && G.proven(473, 1) && !G.proven(472, 1) && !G.proven(0, 0));
-  assert.ok(G.errorUpper(299, 0) <= 0.01 && G.errorUpper(298, 0) > 0.01);
-  assert.equal(G.errorUpper(0, 0), 1);
+  // the match build's own arithmetic (match-gates.mjs), so the desk and the gates can never disagree on a sample size
+  for (const [e, n] of [[0, 299], [1, 473], [2, 628]]) { assert.ok(G.binomCdf(n, e, 0.01) <= 0.05); assert.ok(G.binomCdf(n - 1, e, 0.01) > 0.05); assert.equal(GT.casesNeeded(e), n); }
+  assert.ok(Math.abs(G.binomCdf(299, 0, 0.01) - 0.99 ** 299) < 1e-12);
+  assert.ok(Math.abs(G.binomCdf(10, 3, 0.5) - 176 / 1024) < 1e-12, "exact on a small case");
   const s = G.sampleSizes();
   assert.deepEqual(s.per_verdict.map((x) => x.cases), [299, 473, 628]);
   assert.equal(s.false_clear.cases, 2995);
@@ -77,7 +65,7 @@ test("versions under test: just below, at and just above every bound the sources
   assert.equal(G.bumpVersion("1.20.0", -1), null, "nothing below zero");
   assert.equal(G.bumpVersion("alpha", 1), null);
   assert.deepEqual(G.probeVersions(STD).slice(0, 3), ["1.20.9", "1.20.10", "1.20.11"]);
-  assert.ok(G.probeVersions(STD).length <= 12);
+  assert.ok(G.probeVersions(STD).length <= 16);
   assert.deepEqual(G.boundsOf([{ exact: ["Prior to V6.3 SP1", "6.3"] }]), ["6.3"], "words are not a version");
 });
 
@@ -117,20 +105,23 @@ test("silver refuses what three sources do not state plainly (real records)", ()
 
 /* ---------- gold sampling ---------- */
 test("goldCandidates and pickStratified: decisive verdicts only, by stratum, by hash order, at most per CVE, never twice", () => {
-  const g = { id: "golang:go", strength: "A", ranges: STD, names: [{ vendor: "Go standard library", product: "net/http", src: "cna" }] };
+  const g = { id: "golang:go", strength: "A", via: "cpe", ranges: STD, names: [{ vendor: "Go standard library", product: "net/http", src: "cna" }] };
   const cands = G.goldCandidates("CVE-2023-39325", g, MV);
-  assert.ok(cands.length >= 10);
-  for (const c of cands) { assert.match(c.case_id, /^CVE-2023-39325\/[0-9a-f]{10}$/); assert.ok(G.DECISIVE.includes(c.verdict)); assert.match(c.stratum, /^(affected|not_affected)\|semver\|A\|cna\+nvd\+osv$/); }
+  assert.ok(cands.length >= 12);
+  for (const c of cands) { assert.match(c.case_id, /^CVE-2023-39325\/[0-9a-f]{10}$/); assert.ok(G.DECISIVE.includes(c.verdict)); }
+  // the real engine's strata: NVD's ranges are generic, the Go team's and OSV's semver; at 1.19.0 only the two that cover it decide
+  assert.deepEqual([...new Set(cands.map((c) => c.stratum))].sort(), ["affected|generic+semver|A|cna+osv+nvd", "affected|semver|A|cna+osv", "not_affected|generic+semver|A|cna+osv+nvd"]);
+  assert.equal(cands.find((c) => c.version === "1.19.0").stratum, "affected|semver|A|cna+osv");
   assert.equal(G.caseId("CVE-2023-39325", "golang:go", "1.20.9"), cands.find((c) => c.version === "1.20.9").case_id);
   const pick = G.pickStratified(cands, { perStratum: 3, perCve: 2 });
-  assert.equal(pick.length, 4, "two strata, two per CVE in each");
+  assert.equal(pick.length, 5, "three strata, at most two per CVE in each (one stratum holds a single candidate)");
   const again = G.pickStratified(cands, { perStratum: 3, perCve: 2 });
   assert.deepEqual(again.map((c) => c.case_id), pick.map((c) => c.case_id), "the same every time");
   const have = new Map([[pick[0].stratum, 3]]), more = G.pickStratified(cands, { perStratum: 3, perCve: 5, have, taken: new Set(pick.map((c) => c.case_id)) });
   assert.ok(more.every((c) => c.stratum !== pick[0].stratum), "a full stratum takes no more");
   assert.ok(more.every((c) => !pick.some((p) => p.case_id === c.case_id)));
   const grown = G.pickStratified(cands, { perStratum: (s) => (s.startsWith("affected") ? 5 : 1), perCve: 9 });
-  assert.deepEqual([grown.filter((c) => c.stratum.startsWith("affected")).length, grown.filter((c) => c.stratum.startsWith("not_affected")).length], [5, 1], "a per-stratum target (a stratum with errors needs more)");
+  assert.deepEqual([grown.filter((c) => c.stratum.startsWith("affected|generic")).length, grown.filter((c) => c.stratum.startsWith("not_affected")).length], [5, 1], "a per-stratum target (a stratum with errors needs more)");
   // the reservoir keeps the same first cases a full sort would
   const rv = G.reservoir(2, "gold"); for (const c of cands) rv.add(c);
   const viaRv = G.pickStratified(rv.list(), { perStratum: 2, perCve: 9 }).map((c) => c.case_id).sort(), full = G.pickStratified(cands, { perStratum: 2, perCve: 9 }).map((c) => c.case_id).sort();
@@ -140,13 +131,18 @@ test("goldCandidates and pickStratified: decisive verdicts only, by stratum, by 
 });
 
 test("verdictOf: an engine error is a check (ENGINE_ERROR), and the item and context carry the resolved product", () => {
-  const c = { cve: "CVE-2023-39325", vendor: "Go standard library", product: "net/http", product_id: "golang:go", strength: "A", version: "1.20.9" };
-  assert.deepEqual(G.verdictOf({ matchVerdict() { throw new Error("x"); }, stratumOf() {} }, c, STD), { verdict: "check", stratum: null, confidence: null, reasons: ["ENGINE_ERROR"] });
-  let seen = null; G.verdictOf({ matchVerdict(item, cve, ranges, ctx) { seen = { item, cve, ctx }; return { state: "check", reason: "OPEN_RANGE" }; }, stratumOf() { return "x"; } }, c, STD);
-  assert.equal(seen.item.version, "1.20.9"); assert.equal(seen.item.name, "net/http"); assert.equal(seen.cve, "CVE-2023-39325"); assert.deepEqual(seen.ctx.product, { id: "golang:go", strength: "A", how: "gold/silver case" });
-  assert.equal(G.rightVerdict("fixed_in_build", "not_affected"), true);
-  assert.equal(G.rightVerdict("affected", "not_affected"), false);
-  assert.equal(G.rightVerdict("check", "affected"), null);
+  const c = { cve: "CVE-2023-39325", vendor: "Go standard library", product: "net/http", product_id: "golang:go", strength: "A", via: "cpe", version: "1.20.9" };
+  assert.deepEqual(G.verdictOf({ matchVerdict() { throw new Error("x"); }, stratumOf() {} }, c, STD), { verdict: "check", stratum: null, confidence: null, reasons: ["ENGINE_ERROR"], weak: false });
+  let seen = null; G.verdictOf({ matchVerdict(item, cve, ranges, ctx) { seen = { item, cve, ctx }; return { state: "check", reason: "OPEN_RANGE", reasons: ["OPEN_RANGE"] }; }, stratumOf() { return "x"; } }, c, STD, { b_vendors: ["golang"], no_clear: [] });
+  assert.equal(seen.item.version, "1.20.9"); assert.equal(seen.item.name, "net/http"); assert.equal(seen.cve, "CVE-2023-39325");
+  assert.deepEqual(seen.ctx, GT.caseCtx({ product: { id: "golang:go", strength: "A", via: "cpe", exact: true } }, { b_vendors: ["golang"], no_clear: [] }), "exactly the match build's ctx for a case");
+  assert.deepEqual([seen.ctx.product.ids, seen.ctx.product.exact, seen.ctx.trust.b_vendors], [["golang:go"], true, ["golang"]]);
+  // the real engine, measured raw: a C identity gives no decisive verdict
+  assert.equal(G.verdictOf(MV, c, STD).verdict, "affected");
+  const weak = G.verdictOf(MV, { ...c, strength: "C", via: "alias" }, STD);
+  assert.deepEqual([weak.verdict, weak.weak], ["affected", true], "raw, as the build measures it, and marked: an identity rule always turns it into check");
+  assert.deepEqual(G.goldCandidates("CVE-2023-39325", { id: "golang:go", strength: "C", ranges: STD, names: [{ vendor: "Go standard library", product: "net/http" }] }, MV), [], "no gold case is spent on a verdict never shown");
+  assert.deepEqual(G.identityTrustOf({ trust: { identity: { b_vendors: ["x"], ai_trusted: false }, no_clear: ["nvd:y"] } }), { b_vendors: ["x"], ai_trusted: false, no_clear: ["nvd:y"] });
 });
 
 test("the 5% sample is fixed by the case id's hash: the same every time, about one in twenty", () => {
@@ -212,26 +208,54 @@ test("labellerAccuracy: AI labels count only after the owner checked min_checked
   assert.equal(G.goldLabel(mk(1, { status: "set-aside", owner: { answer: "source_wrong" } }), true), null);
 });
 
-test("judge and proof: a counted gold case the verdict now gets wrong fails the gate; strata, verdicts and false clears are measured", () => {
-  const gold = [
-    ...Array.from({ length: 299 }, (_, i) => mk(i, { status: "checked", owner: { answer: "affected", was: "disputed" } })),
-    mk(500, { status: "checked", stratum: "not_affected|generic|A|cna", owner: { answer: "affected", was: "disputed" } }),
-    mk(501, { status: "agreed", label: "affected" }) ];
-  const silver = [{ case_id: "CVE-2023-39325/aaaaaaaaaa", verdict_expected: "not_affected" }, { case_id: "CVE-2023-39325/bbbbbbbbbb", verdict_expected: "affected" }];
-  const verdictFor = (c) => (c.case_id.startsWith("CVE-2026-10500") ? { verdict: "not_affected", stratum: "not_affected|generic|A|cna" } : c.case_id.endsWith("aaaaaaaaaa") ? { verdict: "not_affected", stratum: "not_affected|semver|A|cna+nvd+osv" } : c.case_id.endsWith("bbbbbbbbbb") ? { verdict: "check", stratum: null } : { verdict: "affected", stratum: "affected|generic|A|cna" });
-  const j = G.judge({ gold, silver, aiOk: false, verdictFor });
-  assert.equal(j.counts.gold, 300); assert.equal(j.counts.not_counted, 1, "an agreed AI label does not count while the labellers are unproven");
-  assert.equal(j.failed.length, 1); assert.equal(j.failed[0].expected, "affected"); assert.equal(j.failed[0].verdict, "not_affected");
-  assert.equal(j.counts.silver, 1); assert.equal(j.counts.silver_check, 1);
-  const p = G.proof(j.results);
-  assert.equal(p.strata["affected|generic|A|cna"].gold.n, 299); assert.equal(p.strata["affected|generic|A|cna"].proven, true);
-  assert.equal(p.strata["not_affected|generic|A|cna"].proven, false);
-  assert.equal(p.strata["not_affected|generic|A|cna"].more_needed, 473 - 1, "one error: 473 needed");
-  assert.equal(p.strata["not_affected|semver|A|cna+nvd+osv"].silver.n, 1);
-  assert.equal(p.strata["not_affected|semver|A|cna+nvd+osv"].proven, false, "silver never proves a stratum");
-  assert.equal(p.verdicts.affected.proven, true);
-  assert.deepEqual([p.false_clear.n, p.false_clear.errors, p.false_clear.proven], [2, 1, false]);
-  assert.equal(p.false_clear.more_needed, G.samplesNeeded(1, { precision: 0.999 }) - 2);
+test("case files: the writer's files pass the match build's readCases and caseProblems and are counted by its gates", () => {
+  const d = tmp(), store = G.openCaseStore(join(d, "gold"), "gold", { minChecked: 1 });
+  const go = (v, verdict) => G.newGoldCase({ case_id: G.caseId("CVE-2023-39325", "golang:go", v), cve: "CVE-2023-39325", vendor: "Go standard library", product: "net/http", product_id: "golang:go", strength: "A", via: "cpe", version: v, verdict, stratum: `${verdict}|generic+semver|A|cna+osv+nvd` }, "2026-11-29T02:00:00Z");
+  const lab = (answer) => ({ answer, quote: "before go1.20.10, from go1.21.0-0 before go1.21.3", code: null, role: "match-gold-labeller-1", model: "sonnet", call: "c", at: "t" });
+  const adv = "https://pkg.go.dev/vuln/GO-2023-2102";
+  const a = G.settleCase({ ...go("1.20.9", "affected"), sample: true }, lab("affected"), lab("affected"), { advisory: adv, page: { sha256: "h", chars: 1 }, at: "t" });
+  const b = G.settleCase({ ...go("1.20.10", "not_affected"), sample: false }, lab("not_affected"), lab("not_affected"), { advisory: adv, page: null, at: "t" });
+  const q = go("1.21.4", "not_affected");
+  const w = { ...G.settleCase(go("1.21.2", "affected"), lab("affected"), lab("not_affected"), { advisory: adv, page: null, at: "t" }), owner: { answer: "source_wrong", was: "disputed" }, status: "set-aside", set_aside: "source-wrong", source_page: adv };
+  for (const c of [{ ...a, owner: { answer: "affected", was: "agreed" }, status: "checked" }, b, q, w]) store.put(c.case_id, c);
+  store.save();
+  const files = readdirSync(join(d, "gold")).map((f) => ({ name: f, json: json(join(d, "gold", f)) }));
+  assert.deepEqual(files.map((f) => [f.name, f.json.v, f.json.kind]), [["2023.json", 1, "gold"]]);
+  const r = GT.readCases(files, "gold");
+  assert.deepEqual(r.problems, [], "every case passes caseProblems, the desk's own fields beside");
+  for (const c of r.cases) assert.deepEqual(GT.caseProblems(c, "gold"), []);
+  const by = Object.fromEntries(r.cases.map((c) => [c.version, c]));
+  assert.deepEqual([by["1.20.9"].expect, by["1.20.10"].expect, by["1.21.4"].expect, by["1.21.2"].expect], ["affected", "not_affected", "cant_tell", "cant_tell"], "the owner's answer and (labellers proven on one checked case here) the agreed label; queued and set-aside cases count for nothing");
+  assert.deepEqual(by["1.21.2"].set_aside, { reason: "source_wrong", ref: adv });
+  assert.deepEqual(by["1.20.9"].product, { id: "golang:go", strength: "A", via: "cpe", exact: true });
+  assert.deepEqual(by["1.20.9"].item, { name: "net/http", vendor: "Go standard library", version: "1.20.9" });
+  assert.equal(by["1.20.9"].labels[0].by, "match-gold-labeller-1"); assert.equal(by["1.20.9"].labels[0].url, adv);
+  for (const k of ["status", "stratum", "verdict_under_test", "sample", "owner", "version"]) assert.ok(k in by["1.20.9"], k);
+  // the gates count them: the real engine on today's ranges, the two labelled cases right, in their strata
+  const res = GT.evaluateCases(r.cases, { rangesFor: () => STD.map((x) => ({ ...x, product_id: "golang:go" })) });
+  const t = GT.strataTable(res);
+  assert.equal(t["affected|generic+semver|A|cna+osv+nvd"].gold_n, 1); assert.equal(t["not_affected|generic+semver|A|cna+osv+nvd"].gold_n, 1);
+  assert.ok(Object.values(t).every((x) => x.gold_errors === 0));
+  // read back: the working fields come back as they were
+  const back = G.openCaseStore(join(d, "gold"), "gold").items.get(w.case_id);
+  assert.deepEqual([back.product, back.vendor, back.product_id, back.version, back.set_aside, back.source_page], ["net/http", "Go standard library", "golang:go", "1.21.2", "source-wrong", adv]);
+  // a fixed-build case labelled not affected is written as the build compares it
+  assert.equal(G.expectOf({ ...b, verdict_under_test: "fixed_in_build" }, "gold", true), "fixed_in_build");
+  // silver: the sources that agree
+  const sd = tmp(), ss = G.openCaseStore(join(sd, "silver"), "silver"), sv = G.silverVersions(STD)[0];
+  ss.replace([{ case_id: G.caseId("CVE-2023-39325", "golang:go", sv.version), cve: "CVE-2023-39325", vendor: "Go standard library", product: "net/http", product_id: "golang:go", strength: "A", version: sv.version, verdict_expected: sv.expected, sources: sv.answers, verdict_under_test: sv.expected, stratum: "x" }]);
+  ss.save({ made_at: "2026-11-29T00:00:00Z" });
+  const sr = GT.readCases(readdirSync(join(sd, "silver")).map((f) => ({ name: f, json: json(join(sd, "silver", f)) })), "silver");
+  assert.deepEqual(sr.problems, []); assert.deepEqual(sr.cases[0].agree, ["cna", "nvd", "osv"]);
+  const fc = GT.falseClear(GT.evaluateCases(sr.cases, { rangesFor: () => STD.map((x) => ({ ...x, product_id: "golang:go" })) }));
+  assert.equal(fc.n, sv.expected === "not_affected" ? 1 : 0, "three-source silver counts toward the false-clear bar");
+});
+
+test("proofOf: the gold desk's own figures, and the false-clear bar's progress from the match build's meta", () => {
+  const cfg = goldConfig(), p = proofOf({ gold: [], silver: [], meta: { false_clear: { n: 10, errors: 1, proven: false } }, cfg });
+  assert.equal(p.false_clear.needed, G.samplesNeeded(1, { precision: 0.999 }));
+  assert.deepEqual(p.false_clear.counted_by_build, { n: 10, errors: 1, proven: false });
+  assert.equal(p.labellers.ai_ok, false); assert.match(p.note, /meta\.json/);
 });
 
 /* ---------- the desk ---------- */
@@ -295,21 +319,22 @@ test("goldGroup: no record, a failed call, a bad reply and a stop for no credit 
 });
 
 test("run match-gold: labels stored by year, the queue measured, the heartbeat stamped; a no-credit stop is recorded for the alert", async () => {
-  const d = tmp(), store = M.openStore(join(d, "gold"), G.caseShard), a = glCase("4.8.2", "affected"), b = glCase("4.8.3", "not_affected");
+  const d = tmp(), store = G.openCaseStore(join(d, "gold"), "gold"), a = glCase("4.8.2", "affected"), b = glCase("4.8.3", "not_affected");
   store.put(a.case_id, a); store.put(b.case_id, b); store.save();
   const reply = { ok: true, json: { answers: [{ n: 0, answer: "affected", quote: "GL-SFT1200 fixed in 4.8.3" }, { n: 1, answer: "not_affected", quote: "GL-SFT1200 fixed in 4.8.3" }] } };
   const status = join(d, "status.json"), logs = [];
   const r = await run("match-gold", { deps: glDeps({ "match-gold-labeller-1": reply, "match-gold-labeller-2": reply }), storeDir: join(d, "gold"), statusFile: status, deskFile: join(d, "desk.json"), writeLog: (l) => logs.push(l), log: () => {} });
   assert.equal(r.stop, null); assert.equal(r.results.length, 2); assert.ok(r.results.every((x) => x.status === "agreed"));
   assert.ok(existsSync(join(d, "gold", "2026.json"))); assert.deepEqual(readdirSync(join(d, "gold")), ["2026.json"]);
+  const file = json(join(d, "gold", "2026.json")); assert.equal(file.kind, "gold"); assert.deepEqual(GT.readCases([{ name: "2026.json", json: file }], "gold").problems, []);
   const st = json(status); assert.ok(st.last_match_gold_at); assert.match(st.match_gold_note, /agreed 2/);
   assert.ok(json(join(d, "desk.json"))["match-gold"].backfill_done_at, "the first gold set is labelled");
   assert.match(logs[0].model, /match-gold-labeller-1 and match-gold-labeller-2/);
   // a stop for no credit leaves the cases queued and records match_stop
-  const d2 = tmp(), s2 = M.openStore(join(d2, "gold"), G.caseShard); s2.put(a.case_id, a); s2.save();
+  const d2 = tmp(), s2 = G.openCaseStore(join(d2, "gold"), "gold"); s2.put(a.case_id, a); s2.save();
   const r2 = await run("match-gold", { deps: glDeps({ "match-gold-labeller-1": { ok: false, credit: true }, "match-gold-labeller-2": reply }), storeDir: join(d2, "gold"), statusFile: join(d2, "status.json"), deskFile: join(d2, "desk.json"), writeLog: () => {}, log: () => {} });
   assert.equal(r2.stop, "no credit"); assert.equal(json(join(d2, "status.json")).match_stop["match-gold"].reason, "no credit");
-  assert.equal(M.openStore(join(d2, "gold"), G.caseShard).items.get(a.case_id).status, "queued");
+  assert.equal(G.openCaseStore(join(d2, "gold"), "gold").items.get(a.case_id).status, "queued");
 });
 
 /* ---------- prompts, roles and cost ---------- */
@@ -342,4 +367,58 @@ test("costEstimate: tokens x PRICES through estimateCost, billed as one-turn cac
   assert.deepEqual([t.overhead, t.out, t.lines], [3002, 600, 2]);
   const g = measuredTokens([{ ok: true, served: "api", role: "match-gold-labeller-1", job: "match-gold", in: 2, cache_write: 5000, out: 300 }, { ok: true, served: "api", role: "library-auditor", job: "library", in: 2, cache_write: 3000, out: 900 }]);
   assert.equal(g.out, 300, "the labellers' own lines once there are any");
+});
+
+/* ---------- follow-ups: the scheme's predecessor, the false-clear top-up, coverage, ground truth, the Go advisory ---------- */
+test("predecessor: below a bound ending in zero, the scheme's own rule where one is defined; none where it is not", () => {
+  assert.equal(G.predecessor("1.20.0", "semver"), "1.19.0", "the 1.19.x family");
+  assert.equal(G.predecessor("2.0.0", "semver"), "1.0.0");
+  assert.equal(G.predecessor("v1.20.0", "semver"), "v1.19.0");
+  assert.equal(G.predecessor("3.0", "python"), "2.0");
+  assert.equal(G.predecessor("2024-03-01", "date"), "2024-02-29", "the day before, leap year");
+  assert.equal(G.predecessor("20240301", "date"), "20240229");
+  for (const [v, s] of [["1.21.0-0", "semver"], ["0.0.0", "semver"], ["4.2.0", "rpm"], ["1:2.0-1", "deb"], ["17.3.0", "cisco_ios"], ["10.0.19045.0", "windows_build"], ["1.20.1", "semver"]]) assert.equal(G.predecessor(v, s), null, `${v} ${s}`);
+  // on the real Go ranges: NVD's own start 1.20.0 now has 1.19.0 below it, where the sources really disagree
+  const pv = G.probeVersions(STD, 16);
+  assert.ok(pv.includes("1.19.0"));
+  assert.deepEqual(["cna", "nvd", "osv"].map((s) => G.sourceAnswer(STD.filter((r) => r.src === s), "1.19.0")), ["in", "out", "in"], "the assigner and OSV say every version before 1.20.10; NVD starts at 1.20.0");
+  assert.ok(!G.silverVersions(STD, { max: 16 }).some((x) => x.version === "1.19.0"), "a disagreement is never silver");
+});
+
+test("topUpTargets: when silver falls short of the false-clear bar, the clearing strata are raised in turn from their own candidates", () => {
+  const mkC = (s, verdict, n) => Array.from({ length: n }, (_, i) => ({ case_id: `CVE-2026-${i}/${s}`, stratum: s, verdict }));
+  const cands = [...mkC("na|semver", "not_affected", 50), ...mkC("na|rpm", "not_affected", 5), ...mkC("fb|deb", "fixed_in_build", 20), ...mkC("af|semver", "affected", 50)];
+  const base = () => 10, have = new Map([["na|semver", 4]]);
+  const t = G.topUpTargets({ base, cands, have, need: 60, held: 4 });
+  assert.equal(t.target("af|semver"), 10, "an affected stratum is never topped up");
+  assert.equal(t.target("na|rpm"), 10, "the base target stands as the floor; only 5 candidates exist, and the top-up never counts more than those");
+  assert.equal(t.gap, 0);
+  const extra = (s) => t.target(s) - (have.get(s) || 0);
+  assert.equal(4 + Math.min(extra("na|semver"), 50) + Math.min(extra("na|rpm"), 5) + Math.min(extra("fb|deb"), 20), 60, "held plus planned reach the bar");
+  const short = G.topUpTargets({ base, cands, have, need: 500, held: 4 });
+  assert.equal(short.gap, 500 - 4 - 50 - 5 - 20, "what the candidates cannot cover is reported, never invented");
+  assert.equal(G.topUpTargets({ base, cands, need: 0 }).target("na|semver"), 10, "with silver enough, the base target stands");
+});
+
+const GO_PAGE = readFileSync(join(FX, "fetched-2026-11-29", "go-GO-2023-2102.html"), "utf8");
+const GO_REC = json(join(FX, "cvelist", "CVE-2023-39325.json"));
+test("goldGroup on the Go team's own advisory (pkg.go.dev, found through the assigner's advisory pages): both labellers, quotes word for word", async () => {
+  const adv = json(join(ROOT, "config", "match", "advisory-hosts.json"));
+  assert.deepEqual(M.advisoryLinks(GO_REC, 2).map((l) => l.url), [], "untagged, and \"Go standard library\" is no host");
+  assert.deepEqual(M.advisoryLinks(GO_REC, 2, adv).map((l) => [l.url, l.why]), [["https://pkg.go.dev/vuln/GO-2023-2102", "assigner's advisory"]]);
+  const vs = ["1.20.9", "1.20.10", "1.21.2", "1.19.0"], cs = vs.map((v) => G.newGoldCase({ case_id: G.caseId("CVE-2023-39325", "golang:go", v), cve: "CVE-2023-39325", vendor: "Go standard library", product: "net/http", product_id: "golang:go", strength: "A", version: v, verdict: "affected", stratum: "affected|semver|A|cna+nvd+osv" }, "2026-11-29T02:00:00Z"));
+  const Q = "before go1.20.10, from go1.21.0-0 before go1.21.3";
+  const r1 = { ok: true, json: { answers: [{ n: 0, answer: "affected", quote: Q }, { n: 1, answer: "not_affected", quote: Q }, { n: 2, answer: "affected", quote: Q }, { n: 3, answer: "affected", quote: "net/http is affected before go1.20.10" }] } };
+  const r2 = { ok: true, json: { answers: [{ n: 0, answer: "affected", quote: Q }, { n: 1, answer: "not_affected", quote: Q }, { n: 2, answer: "affected", quote: Q }, { n: 3, answer: "affected", quote: Q }] } };
+  const seen = [], deps = { fetchRecord: async () => GO_REC, fetchPage: async (u) => (u === "https://pkg.go.dev/vuln/GO-2023-2102" ? { ok: true, status: 200, type: "text/html; charset=utf-8", text: GO_PAGE } : { ok: false, code: "http-404" }),
+    call: async (role, prompt, o) => { seen.push({ role, prompt }); return role === "match-gold-labeller-1" ? r1 : r2; } };
+  const out = new Map(await goldGroup({ cve: "CVE-2023-39325", product_id: "golang:go", vendor: "Go standard library", product: "net/http", ids: cs.map((c) => c.case_id) }, glCtx(deps, new Map(cs.map((c) => [c.case_id, c])))));
+  assert.equal(seen.length, 2);
+  for (const s of seen) { assert.ok(s.prompt.includes(Q), "the page's own line is in the prompt"); assert.ok(!s.prompt.includes("affected|semver"), "never the stratum"); }
+  const st = vs.map((v) => out.get(G.caseId("CVE-2023-39325", "golang:go", v)));
+  assert.deepEqual(st.map((c) => [c.version, c.status, c.label]), [["1.20.9", "agreed", "affected"], ["1.20.10", "agreed", "not_affected"], ["1.21.2", "agreed", "affected"], ["1.19.0", "disputed", null]],
+    "labeller 1's quote for 1.19.0 adds words the page does not have, so it is not on the page: cant_tell, a disagreement for the owner");
+  assert.ok(M.quoteOnPage("net/http before go1.20.10", M.pageText(GO_PAGE, "text/html")), "line breaks count as spaces: the table's two cells read as one line");
+  assert.equal(st[3].labels[0].code, "quote-not-on-page");
+  assert.equal(st[0].advisory, "https://pkg.go.dev/vuln/GO-2023-2102");
 });

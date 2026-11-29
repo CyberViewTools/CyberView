@@ -257,14 +257,14 @@ export function loadDictionary(dir = join(DATA, "products")) {
   for (const f of existsSync(join(dir, "aliases")) ? readdirSync(join(dir, "aliases")) : []) for (const a of (readJson(join(dir, "aliases", f), {}) || {}).aliases || []) d.aliases.set(a.k, a.to);
   return d;
 }
-/** A range record's product_ref -> {id, strength} in a dictionary loadDictionary read: its CPE id (A), its package URL (A),
+/** A range record's product_ref -> {id, strength, via (cpe | package | alias)} in a dictionary loadDictionary read: its CPE id (A), its package URL (A),
  *  else its vendor and name through the alias index (that alias's strength), else null (also ambiguous names). */
 export function idForRef(dict, ref) {
   if (!ref) return null;
-  for (const c of ref.cpe || []) { const p = dict.products.get(c); if (p) return { id: p.id, strength: "A" }; }
-  const pu = ref.purl ? P.purlBase(ref.purl) : ref.package ? P.purlFromPackage(ref.package, ref.collection) : null; if (pu && dict.purl.has(pu)) return { id: dict.purl.get(pu), strength: "A" };
+  for (const c of ref.cpe || []) { const p = dict.products.get(c); if (p) return { id: p.id, strength: "A", via: "cpe" }; }
+  const pu = ref.purl ? P.purlBase(ref.purl) : ref.package ? P.purlFromPackage(ref.package, ref.collection) : null; if (pu && dict.purl.has(pu)) return { id: dict.purl.get(pu), strength: "A", via: "package" };
   const name = ref.product || ref.package; if (!name || !dict.aliases.size) return null;
-  const x = P.resolveName(dict, ref.vendor || "", name); return x && x.id ? { id: x.id, strength: x.strength || "C" } : null;
+  const x = P.resolveName(dict, ref.vendor || "", name); return x && x.id ? { id: x.id, strength: x.strength || "C", via: "alias" } : null;
 }
 async function kevCmd() {
   const meta = readMeta(), hk = "kev";

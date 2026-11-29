@@ -34,13 +34,17 @@ import * as PR from "./lib/match-prompts.mjs";
 import * as G from "./lib/match-gold.mjs";
 
 export const STORE = { "match-alias": join(DATA, "match", "alias"), "match-range": join(DATA, "match", "range"), "match-gold": join(DATA, "match", "gold") };
-const SHARD = { "match-alias": M.aliasItemShard, "match-range": M.rangeShardOf, "match-gold": G.caseShard };
+const SHARD = { "match-alias": M.aliasItemShard, "match-range": M.rangeShardOf };
+/** The store a desk keeps its answers in: the gold set is the match build's case files (scripts/lib/match-gold.mjs
+ *  openCaseStore), the others the desks' shard files. */
+export const openDeskStore = (job, dir = STORE[job], cfg = deskConfig()) => (job === "match-gold" ? G.openCaseStore(dir, "gold", { minChecked: cfg.gold.min_checked, precision: cfg.gold.precision }) : M.openStore(dir, SHARD[job]));
 export const DESK_FILE = join(DATA, "match", "desk.json");
 const CORPUS = process.env.CVE_CORPUS || join(ROOT, "cache", "cve"), DICT = process.env.MATCH_DICT || join(DATA, "products");   // MATCH_DICT: another dictionary folder (a local measurement)
 const MODELS = readJson(join(ROOT, "config", "models.json"), { roles: {} });
+const ADV = { assigners: (readJson(join(ROOT, "config", "match", "advisory-hosts.json"), {}) || {}).assigners || {} };   // assigners' own advisory pages
 export const DEFAULTS = { api_enabled: true, ai_source_proven: false, run_minutes: 40, reserve_minutes: 5,
   alias: { max_items: 400, concurrency: 3, batch: M.ALIAS_BATCH }, range: { max_items: 150, concurrency: 4, links: 2, structured_vendors: ["Red Hat"], structured_assigners: ["redhat"] },
-  gold: { max_groups: 60, concurrency: 3, per_call: 6, links: 2, sample_pct: 5 } };
+  gold: { max_groups: 60, concurrency: 3, per_call: 6, links: 2, sample_pct: 5, min_checked: 20, precision: 0.99 } };
 /** config/pipeline.json `match` over the defaults. */
 export function deskConfig(file = join(ROOT, "config", "pipeline.json")) {
   const m = (readJson(file, {}) || {}).match || {}, out = { ...DEFAULTS, ...m, alias: { ...DEFAULTS.alias, ...(m.alias || {}) }, range: { ...DEFAULTS.range, ...(m.range || {}) }, gold: { ...DEFAULTS.gold, ...(m.gold || {}) } };
@@ -72,7 +76,7 @@ export async function rangeItem(q, ctx) {
   const products = M.recordProducts(row), base = { cve, upd: row.upd || null, products, tries: q.reason === "changed" ? 0 : Number(prev.tries) || 0, queued_as: q.reason };
   const rec = await deps.fetchRecord(cve);
   if (!rec) return M.failed(base, "unreachable", "record-unreachable", now);
-  const links = M.advisoryLinks(rec, cfg.range.links);
+  const links = M.advisoryLinks(rec, cfg.range.links, ADV);
   if (!links.length) return { ...base, status: "no-advisory", decided_at: at, tries: 0, next_at: null };
   let use = null, unreachable = 0; const tried = [];
   for (const l of links) {
@@ -152,7 +156,7 @@ export async function goldGroup(g, ctx) {
   const all = (fn) => cs.map((c) => [c.case_id, fn(c)]);
   const rec = await deps.fetchRecord(g.cve);
   if (!rec) return all((c) => M.failed(c, "unreachable", "record-unreachable", now));
-  const links = M.advisoryLinks(rec, cfg.gold.links);
+  const links = M.advisoryLinks(rec, cfg.gold.links, ADV);
   if (!links.length) return all((c) => ({ ...c, status: "set-aside", set_aside: "no-advisory", tries: 0, next_at: null, code: "no-advisory", decided_at: at }));
   let use = null, unreachable = 0; const tried = [], name = [{ vendor: g.vendor, product: g.product }];
   for (const l of links) {
@@ -200,7 +204,7 @@ export async function run(job, { deps = null, cfg = deskConfig(), max = null, mi
   if (!M.ROLES[job]) throw new Error(`match-desk: unknown job ${job}`);
   const startedAt = nowIso(), t0 = now(), deadline = t0 + Math.max(1, Number(minutes ?? cfg.run_minutes) || 40) * 60000, reserve = Math.max(1, Number(cfg.reserve_minutes) || 5) * 60000;
   const D = deps || (await realDeps());
-  const store = M.openStore(storeDir, SHARD[job]);
+  const store = openDeskStore(job, storeDir, cfg);
   let halted = null; const results = [], pages = [];
   // the desk's own latch: until its backfill queue first empties the proposers run on their backfill_model (Sonnet)
   const backfill = !((readJson(deskFile, {}) || {})[job] || {}).backfill_done_at, models = models_ || MODELS;
@@ -330,14 +334,14 @@ function queueCmd(which, json) {
   const out = {};
   if (!which || which === "match-alias") { const s = M.openStore(STORE["match-alias"], M.aliasItemShard), un = M.loadUnresolved(DICT); out["match-alias"] = { ...M.aliasQueue(un, { items: s.items }).counts, dictionary: un.length ? DICT : `${DICT} (no dictionary here)` }; }
   if (!which || which === "match-range") { const s = M.openStore(STORE["match-range"], M.rangeShardOf), src = rangeRows(); const c = M.rangeQueue(src.rows, { records: rangeRecords, items: s.items, cfg: deskConfig().range }).counts; out["match-range"] = { ...c, usable: c.usable + src.usable, rows: src.all, corpus: src.all ? CORPUS : `${CORPUS} (no corpus here: set CVE_CORPUS)` }; }
-  if (!which || which === "match-gold") { const s = M.openStore(STORE["match-gold"], SHARD["match-gold"]); out["match-gold"] = G.goldQueue(s.items, { perCall: deskConfig().gold.per_call }).counts; }
+  if (!which || which === "match-gold") { const s = openDeskStore("match-gold"); out["match-gold"] = G.goldQueue(s.items, { perCall: deskConfig().gold.per_call }).counts; }
   if (json) { console.log(JSON.stringify(out, null, 2)); return; }
   for (const [j, c] of Object.entries(out)) console.log(`${j}: ${c.queued} queued; ${JSON.stringify(c)}`);
 }
 async function statusCmd() {
   const desk = readJson(DESK_FILE, {}) || {}, cfg = deskConfig();
   for (const job of ["match-alias", "match-range", "match-gold"]) {
-    const s = M.openStore(STORE[job], SHARD[job]), d = desk[job] || {};
+    const s = openDeskStore(job), d = desk[job] || {};
     console.log(`${job}: ${s.items.size} answer(s) on file ${JSON.stringify(tally([...s.items.values()]))}; backfill ${d.backfill_done_at ? "done " + d.backfill_done_at : "not done"}; last run ${d.last_run_at || "never"}`);
   }
   console.log(`ai ranges ${cfg.ai_source_proven ? "PROVEN (may clear)" : "unproven: they may flag affected, never clear"}; API billing ${cfg.api_enabled === false ? "off" : "on"}`);

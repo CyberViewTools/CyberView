@@ -9,11 +9,18 @@
 //           independent model runs (different prompts, one Sonnet and one Opus) that are never shown the verdict under test;
 //           agreement is the label; disagreements and a fixed 5% sample of agreed cases go to the owner, whose answer wins
 //           and measures the labellers. Public CVE data and advisories only, never a visitor's list.
-// The verdict engine (W.matchVerdict and stratumOf, re-exported by scripts/lib/match-verdict.mjs) is passed in by the
-// caller as `mv = { matchVerdict, stratumOf }`; itemFor and ctxFor are the one place that builds its input.
+// The verdict engine (W.matchVerdict and stratumOf, scripts/lib/match-verdict.mjs) is passed in by the caller as
+// `mv = { matchVerdict, stratumOf }` (tests may pass the real one or none); itemFor and ctxFor are the one place that builds its
+// input. The files are the match build's case files (scripts/lib/match-gates.mjs readCases): toFileCase and fromFileCase are
+// the one place that maps this desk's working fields to them. The proof itself (strata, the false-clear bar, coverage and the
+// ground-truth test of schema 11) is the match build's (scripts/match-build.mjs, data/match/meta.json); nothing here repeats it.
 import { createHash } from "node:crypto";
+import { existsSync, readdirSync } from "node:fs";
+import { join } from "node:path";
 import { W } from "./products.mjs";
 import { quoteOnPage, normQuote, QUOTE_MAX } from "./match-desk.mjs";
+import { readJson, writeJson } from "./store.mjs";
+import * as GT from "./match-gates.mjs";
 
 export const V = 1;
 export const DECISIVE = ["affected", "not_affected", "fixed_in_build"];
@@ -23,51 +30,18 @@ const txt = (s, n) => String(s == null ? "" : s).replace(/[\u0000-\u001f\u007f]/
 const sha = (s) => createHash("sha256").update(String(s)).digest("hex");
 const arr = (a) => (Array.isArray(a) ? a : []);
 
-/* ================= sample sizes (12.1, 12.4) ================= */
-// Lanczos approximation of ln Γ(x) (g = 7, n = 9), accurate to about 15 digits for x > 0.
-const LZ = [0.99999999999980993, 676.5203681218851, -1259.1392167224028, 771.32342877765313, -176.61502916214059, 12.507343278686905, -0.13857109526572012, 9.9843695780195716e-6, 1.5056327351493116e-7];
-export function lgamma(x) {
-  if (x < 0.5) return Math.log(Math.PI / Math.sin(Math.PI * x)) - lgamma(1 - x);
-  x -= 1; let a = LZ[0]; const t = x + 7.5;
-  for (let i = 1; i < 9; i++) a += LZ[i] / (x + i);
-  return 0.5 * Math.log(2 * Math.PI) + (x + 0.5) * Math.log(t) - t + Math.log(a);
+/* ================= sample sizes (12.1, 12.4): the match build's own arithmetic (match-gates.mjs) ================= */
+/** P(X <= e) for X ~ Binomial(n, p) (match-gates.mjs binomCdf). */
+export const binomCdf = (n, e, p) => GT.binomCdf(n, e, p);
+/** The fewest checked cases that prove a precision of `precision` at `confidence` with `errors` wrong (exact binomial,
+ *  match-gates.mjs casesNeeded): 99% at 95%: 299 with no error, 473 with one, 628 with two; the 0.1% false-clear bar
+ *  (precision 0.999): 2,995 with no error. */
+export function samplesNeeded(errors = 0, { precision = GT.PRECISION, confidence = GT.CONFIDENCE } = {}) {
+  const p = 1 - precision; if (!(p > 0 && p < 1) || !(confidence > 0 && confidence < 1)) throw new Error("samplesNeeded: precision and confidence must be between 0 and 1");
+  return GT.casesNeeded(Math.max(0, Math.floor(Number(errors) || 0)), p, confidence);
 }
-const lchoose = (n, k) => lgamma(n + 1) - lgamma(k + 1) - lgamma(n - k + 1);
-/** Pure: P(X <= k) for X ~ Binomial(n, p), summed in log space (n in the tens of thousands is fine). */
-export function binomCdf(k, n, p) {
-  if (k < 0) return 0;
-  if (k >= n || p <= 0) return 1;
-  if (p >= 1) return 0;
-  let s = 0; const lp = Math.log(p), lq = Math.log1p(-p);
-  for (let i = 0; i <= k; i++) s += Math.exp(lchoose(n, i) + i * lp + (n - i) * lq);
-  return Math.min(1, s);
-}
-/** Pure: the smallest number of checked cases that proves an error rate of at most 1 - precision at the given confidence when
- *  at most `errors` of them are wrong (exact binomial, the one-sided Clopper-Pearson bound): the n with
- *  P(X <= errors | n, 1 - precision) <= 1 - confidence. 99% at 95%: 299 with no error, 473 with one, 628 with two; the 0.1%
- *  false-clear bar (precision 0.999): 2,995 with no error. */
-export function samplesNeeded(errors = 0, { precision = 0.99, confidence = 0.95 } = {}) {
-  const p = 1 - precision, alpha = 1 - confidence, e = Math.max(0, Math.floor(Number(errors) || 0));
-  if (!(p > 0 && p < 1) || !(alpha > 0 && alpha < 1)) throw new Error("samplesNeeded: precision and confidence must be between 0 and 1");
-  let lo = e + 1, hi = lo;
-  while (binomCdf(e, hi, p) > alpha) { lo = hi; hi *= 2; if (hi > 1e8) throw new Error("samplesNeeded: no n up to 1e8"); }
-  if (binomCdf(e, lo, p) <= alpha) return lo;
-  while (hi - lo > 1) { const mid = Math.floor((lo + hi) / 2); if (binomCdf(e, mid, p) <= alpha) hi = mid; else lo = mid; }
-  return hi;
-}
-/** Pure: the one-sided upper confidence bound on the error rate after `errors` wrong in `n` checked (Clopper-Pearson), by
- *  bisection: the p with P(X <= errors | n, p) = 1 - confidence. 1 when nothing was checked. */
-export function errorUpper(n, errors, confidence = 0.95) {
-  n = Math.floor(Number(n) || 0); errors = Math.floor(Number(errors) || 0);
-  if (n <= 0 || errors >= n) return 1;
-  const alpha = 1 - confidence; let lo = 0, hi = 1;
-  for (let i = 0; i < 200 && hi - lo > 1e-12; i++) { const mid = (lo + hi) / 2; if (binomCdf(errors, n, mid) > alpha) lo = mid; else hi = mid; }
-  return hi;
-}
-/** Pure: is a precision of at least `precision` proven at `confidence` by n checked cases with `errors` wrong? */
-export function proven(n, errors, { precision = 0.99, confidence = 0.95 } = {}) { return n > 0 && errorUpper(n, errors, confidence) <= 1 - precision + 1e-12; }
-/** Pure: the sizes the schema states, computed (12.4). */
-export function sampleSizes({ precision = 0.99, confidence = 0.95, falseClear = 0.001 } = {}) {
+/** The sizes the schema states, computed (12.4). */
+export function sampleSizes({ precision = GT.PRECISION, confidence = GT.CONFIDENCE, falseClear = GT.FALSE_CLEAR } = {}) {
   return { per_verdict: [0, 1, 2].map((e) => ({ errors: e, cases: samplesNeeded(e, { precision, confidence }) })), false_clear: { errors: 0, cases: samplesNeeded(0, { precision: 1 - falseClear, confidence }) }, precision, confidence, false_clear_rate: falseClear };
 }
 
@@ -94,15 +68,46 @@ export function bumpVersion(v, d) {
 }
 /** Pure: every bound the ranges state (first affected, first fixed, last affected, listed versions), in order, once each;
  *  only strings that are a version (no spaces, no words such as "Prior to V6.3 SP1"). */
-export function boundsOf(ranges) {
-  const out = [];
-  for (const r of arr(ranges)) for (const b of [r && r.intro, r && r.fixed, r && r.last, ...arr(r && r.exact)]) { const s = String(b == null ? "" : b).trim(); if (s && VERSIONISH.test(s) && !out.includes(s)) out.push(s); }
+export function boundsOf(ranges) { return boundsWithScheme(ranges).map((x) => x.v); }
+/** Pure: boundsOf with the scheme of the range each bound came from (its own scheme, else its versionType, else generic). */
+export function boundsWithScheme(ranges) {
+  const out = [], seen = new Set();
+  for (const r of arr(ranges)) {
+    const scheme = W.schemeOf((r && (r.scheme || r.vtype)) || "");
+    for (const b of [r && r.intro, r && r.fixed, r && r.last, ...arr(r && r.exact)]) { const s = String(b == null ? "" : b).trim(); if (s && VERSIONISH.test(s) && !seen.has(s)) { seen.add(s); out.push({ v: s, scheme }); } }
+  }
   return out;
 }
-/** Pure: the versions under test for a set of ranges: each bound, the version just below it and just above it. */
-export function probeVersions(ranges, max = 12) {
+// schemes whose versions are plain dotted numbers, where the release family just below X.Y.0 is X.(Y-1) (semver, PEP 440,
+// Maven, RubyGems, the generic order); rpm, deb, openssh, windows_build, cisco_ios and git define no predecessor here
+const FAMILY = new Set(["generic", "semver", "python", "maven", "gem"]);
+/** Pure: the version below a bound that ends in zero, by the scheme's own rule, or null where the scheme defines none:
+ *  - dotted numeric schemes: the release family below, written with the same number of parts (1.20.0 -> 1.19.0, the 1.19.x
+ *    line; 2.0.0 -> 1.0.0; 3.10 -> 3.9 is bumpVersion's job, not this one's); a leading v is kept; anything with letters or
+ *    a pre-release part is left alone (its predecessor is not defined by the numbers);
+ *  - date: the day before (2024-03-01 -> 2024-02-29; 20240301 -> 20240229).
+ *  The result is checked with the scheme's own order (W.vcmp): it must sort strictly below the bound. */
+export function predecessor(v, scheme) {
+  const s = String(v == null ? "" : v).trim(); let out = null, m;
+  if (scheme === "date") {
+    if ((m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s)) || (m = /^(\d{4})(\d{2})(\d{2})$/.exec(s))) {
+      const t = Date.UTC(+m[1], +m[2] - 1, +m[3]) - 864e5, d = new Date(t).toISOString().slice(0, 10);
+      if (Number.isFinite(t)) out = s.includes("-") ? d : d.replace(/-/g, "");
+    }
+  } else if (FAMILY.has(scheme) && (m = /^(v?)(\d{1,9}(?:\.\d{1,9})+)$/.exec(s))) {
+    const parts = m[2].split(".").map(Number);
+    if (parts[parts.length - 1] === 0) {
+      let i = parts.length - 1; while (i >= 0 && parts[i] === 0) i--;
+      if (i >= 0) { parts[i] -= 1; out = m[1] + parts.join("."); }
+    }
+  }
+  return out && W.vcmp(out, s, scheme) === -1 ? out : null;
+}
+/** Pure: the versions under test for a set of ranges: each bound, the version just below it and just above it. Just below is
+ *  the last digit run minus one; when that is zero, the scheme's own predecessor (predecessor()), where one is defined. */
+export function probeVersions(ranges, max = 16) {
   const out = [];
-  for (const b of boundsOf(ranges)) for (const v of [bumpVersion(b, -1), b, bumpVersion(b, 1)]) if (v && VERSIONISH.test(v) && !out.includes(v)) out.push(v);
+  for (const { v: b, scheme } of boundsWithScheme(ranges)) for (const v of [bumpVersion(b, -1) || predecessor(b, scheme), b, bumpVersion(b, 1)]) if (v && VERSIONISH.test(v) && !out.includes(v)) out.push(v);
   return out.slice(0, Math.max(0, max));
 }
 
@@ -141,7 +146,7 @@ export function sourceAnswer(ranges, version) {
 /** Pure: the silver answers for one product's ranges: [{version, expected, answers: {cna, nvd, csaf?, osv?}}] for every
  *  version under test where the assigner, NVD and the vendor's own source (each of CSAF and OSV that has ranges) all answer,
  *  and all the same. "in" -> expected "affected", "out" -> "not_affected". */
-export function silverVersions(ranges, { max = 12 } = {}) {
+export function silverVersions(ranges, { max = 16 } = {}) {
   const by = {}; for (const r of arr(ranges)) if (r && SILVER_SOURCES.includes(r.src)) (by[r.src] ||= []).push(r);
   const vendor = ["csaf", "osv"].filter((s) => by[s] && by[s].length);
   if (!by.cna || !by.nvd || !vendor.length) return [];
@@ -157,16 +162,17 @@ export function silverVersions(ranges, { max = 12 } = {}) {
 
 /* ================= products and the verdict engine ================= */
 const RANK = { A: 0, B: 1, AI: 2, C: 3 };
-/** Pure: a CVE's range records grouped by the product they resolve to. idFor(product_ref) -> {id, strength} | null (the
- *  dictionary's resolution). Each group: {id, strength (the strongest), ranges, names: [{vendor, product}] as the CVE
- *  record's assigner, then CISA, write them}. Records that resolve to nothing are left out. */
+/** Pure: a CVE's range records grouped by the product they resolve to. idFor(product_ref) -> {id, strength, via?} | null (the
+ *  dictionary's resolution). Each group: {id, strength and via (the strongest resolution), ranges (each with product_id, as
+ *  the match build hands them to the engine), names: [{vendor, product}] as the CVE record's assigner, then CISA, write
+ *  them}. Records that resolve to nothing are left out. */
 export function groupByProduct(records, idFor) {
   const by = new Map();
   for (const r of arr(records)) {
     const x = r && idFor(r.product_ref); if (!x || !x.id) continue;
-    let g = by.get(x.id); if (!g) { g = { id: x.id, strength: x.strength || "C", ranges: [], names: [] }; by.set(x.id, g); }
-    if ((RANK[x.strength] ?? 9) < (RANK[g.strength] ?? 9)) g.strength = x.strength;
-    g.ranges.push(r);
+    let g = by.get(x.id); if (!g) { g = { id: x.id, strength: x.strength || "C", via: x.via || "", ranges: [], names: [] }; by.set(x.id, g); }
+    if ((RANK[x.strength] ?? 9) < (RANK[g.strength] ?? 9)) { g.strength = x.strength; g.via = x.via || ""; }
+    g.ranges.push({ ...r, product_id: x.id });
     const pr = r.product_ref || {};
     if ((r.src === "cna" || r.src === "adp") && (pr.vendor || pr.product)) { const n = { vendor: txt(pr.vendor, 80), product: txt(pr.product || pr.package, 120), src: r.src }; if (!g.names.some((y) => y.vendor === n.vendor && y.product === n.product)) g.names.push(n); }
   }
@@ -174,41 +180,42 @@ export function groupByProduct(records, idFor) {
   return [...by.values()];
 }
 /** Pure: the item the verdict engine is asked about (schema 6.1's item record), built from a case: the product as the CVE
- *  record writes it, already resolved to `product_id` with `strength` (a list line would be resolved the same way). */
+ *  record writes it and the version under test. */
 export function itemFor(c) {
-  return { line: 0, raw: txt(`${c.vendor || ""} ${c.product || ""} ${c.version || ""}`, 300), vendor: c.vendor || "", name: c.product || "", version: c.version || "", purl: null, cpe: null, ecosystem: null,
-    arch: null, platform: null, edition: null, distro: null, count: 1, product: { id: c.product_id, strength: c.strength || "C" } };
+  return { line: 0, raw: txt(`${c.vendor || ""} ${c.product || ""} ${c.version || ""}`, 300), vendor: c.vendor || "", name: c.product || "", version: c.version || "" };
 }
-/** Pure: the context the verdict engine is given for a case (the resolved product, 6.3). */
-export const ctxFor = (c) => ({ product: { id: c.product_id, strength: c.strength || "C", how: "gold/silver case" }, products: [c.product_id] });
-/** The verdict and stratum for a case from the engine: { verdict, stratum, confidence, reasons }. Never throws: an engine
- *  error is the verdict "check" with the reason ENGINE_ERROR (a case that cannot be judged proves nothing). */
-export function verdictOf(mv, c, ranges) {
+/** Pure: the product of a case as the match build's case files and ctx carry it ({id, strength, via?, exact?}): an exact
+ *  resolution is one by CPE or package URL. */
+export const productOf = (c) => ({ id: c.product_id, strength: c.strength || "C", ...(c.via ? { via: c.via } : {}), ...(c.via === "cpe" || c.via === "package" ? { exact: true } : {}) });
+/** Pure: the ctx the verdict engine is given for a case: exactly the match build's (match-gates.mjs caseCtx: the case's own
+ *  product resolution, the build's trust, no stratum gate), so a case is judged here as the build will judge it.
+ *  trust: data/match/meta.json's {b_vendors, ai_trusted, no_clear} (identityTrustOf). */
+export const ctxFor = (c, trust = {}) => GT.caseCtx({ product: productOf(c), list: c.list }, trust);
+/** Pure: the trust the build last measured (data/match/meta.json), as the engine reads it. */
+export const identityTrustOf = (meta) => { const t = (meta && meta.trust) || {}; return { ...(t.identity || {}), no_clear: arr(t.no_clear) }; };
+/** The verdict and stratum for a case from the engine, before any gate (the raw verdict the build measures):
+ *  { verdict, stratum, confidence, reasons, weak (an identity that can never give a decisive answer: WEAK_IDENTITY or
+ *  AMBIGUOUS_PRODUCT) }. Never throws: an engine error is "check" with the reason ENGINE_ERROR. */
+export function verdictOf(mv, c, ranges, trust = {}) {
   try {
-    const v = mv.matchVerdict(itemFor(c), c.cve, ranges, ctxFor(c)) || {};
-    const state = DECISIVE.includes(v.state) ? v.state : "check";
-    return { verdict: state, stratum: state === "check" ? null : String(mv.stratumOf(v, itemFor(c), ranges) || ""), confidence: v.confidence || null, reasons: arr(v.reason ? [v.reason] : v.reasons).slice(0, 8) };
-  } catch { return { verdict: "check", stratum: null, confidence: null, reasons: ["ENGINE_ERROR"] }; }
-}
-/** Pure: is CyberView's verdict right against the expected one? A fixed build and "not affected" both mean the version is
- *  not vulnerable. null when the verdict is not decisive (check proves nothing either way). */
-export function rightVerdict(verdict, expected) {
-  if (!DECISIVE.includes(verdict)) return null;
-  if (expected === "affected") return verdict === "affected";
-  if (expected === "not_affected") return verdict === "not_affected" || verdict === "fixed_in_build";
-  return null;
+    const item = itemFor(c), v = mv.matchVerdict(item, c.cve, ranges, ctxFor(c, trust)) || {}, raw = v.raw_state || v.state;
+    const state = DECISIVE.includes(raw) ? raw : "check";
+    const reasons = arr(v.reasons && v.reasons.length ? v.reasons : v.reason ? [v.reason] : []).slice(0, 8);
+    return { verdict: state, stratum: state === "check" ? null : String(mv.stratumOf(v, item, ranges) || "") || null, confidence: v.confidence || null, reasons, weak: reasons.includes("WEAK_IDENTITY") || reasons.includes("AMBIGUOUS_PRODUCT") };
+  } catch { return { verdict: "check", stratum: null, confidence: null, reasons: ["ENGINE_ERROR"], weak: false }; }
 }
 
 /* ================= sampling ================= */
 /** Pure: the gold candidates for one product of one CVE: every version under test whose verdict is decisive, with its
  *  stratum. group: groupByProduct's group; it needs a name as the record writes it (the case shows it to the owner). */
-export function goldCandidates(cve, group, mv, { max = 12 } = {}) {
+export function goldCandidates(cve, group, mv, { max = 16, trust = {} } = {}) {
   const name = arr(group && group.names)[0]; if (!name) return [];
   const out = [];
   for (const version of probeVersions(group.ranges, max)) {
-    const c = { cve, vendor: name.vendor, product: name.product, product_id: group.id, strength: group.strength, version };
-    const v = verdictOf(mv, c, group.ranges);
-    if (v.verdict === "check" || !v.stratum) continue;
+    const c = { cve, vendor: name.vendor, product: name.product, product_id: group.id, strength: group.strength, ...(group.via ? { via: group.via } : {}), version };
+    const v = verdictOf(mv, c, group.ranges, trust);
+    // a verdict an identity rule will always turn into check is never shown decisive: no gold case is spent on it
+    if (v.verdict === "check" || !v.stratum || v.weak) continue;
     out.push({ ...c, case_id: caseId(cve, group.id, version), verdict: v.verdict, stratum: v.stratum });
   }
   return out;
@@ -251,7 +258,7 @@ export function reservoir(k, seed = "gold") {
 /** Pure: a new gold case from a candidate (status queued). The verdict under test is kept for the gate and never shown to a
  *  labeller or put in the owner's packet. */
 export function newGoldCase(c, at, { samplePct = 5 } = {}) {
-  return { v: V, case_id: c.case_id, cve: c.cve, vendor: txt(c.vendor, 80), product: txt(c.product, 120), product_id: c.product_id, strength: c.strength || "C", version: txt(c.version, 64),
+  return { case_id: c.case_id, cve: c.cve, vendor: txt(c.vendor, 80), product: txt(c.product, 120), product_id: c.product_id, strength: c.strength || "C", ...(c.via ? { via: c.via } : {}), version: txt(c.version, 64),
     verdict_under_test: c.verdict, stratum: c.stratum, sampled_at: at, status: "queued", advisory: null, page: null, labels: [], label: null, verdict_expected: null,
     sample: inSample(c.case_id, samplePct), why: null, packet: null, owner: null, source_page: null, tries: 0, next_at: null, code: null };
 }
@@ -286,7 +293,8 @@ export function decide(a, b) {
 export function settleCase(c, l1, l2, { advisory, page, at }) {
   const status = decide(l1.answer, l2.answer), label = status === "agreed" ? l1.answer : null;
   const why = status === "disputed" ? "disagreement" : status === "agreed" && c.sample ? "sample" : null;
-  return { ...c, advisory, page, labels: [{ n: 1, ...l1 }, { n: 2, ...l2 }], status, label, verdict_expected: label, why, labelled_at: at, tries: 0, next_at: null, code: null };
+  // each label also in the build's shape ({by, answer, quote, url})
+  return { ...c, advisory, page, labels: [{ n: 1, by: l1.role || "labeller-1", url: advisory, ...l1 }, { n: 2, by: l2.role || "labeller-2", url: advisory, ...l2 }], status, label, verdict_expected: label, why, labelled_at: at, tries: 0, next_at: null, code: null };
 }
 /** Pure: does a case wait for the owner? A disagreement, or an agreed case in the 5% sample, with no answer from the owner. */
 export const needsOwner = (c) => !!c && !c.owner && (c.status === "disputed" || (c.status === "agreed" && c.sample === true));
@@ -321,46 +329,59 @@ export function goldLabel(c, aiOk) {
   return null;
 }
 
-/* ================= the gate and the proof (12.4, 12.5) ================= */
-/** Pure: every counted gold and silver case judged again by the current verdict code. verdictFor(c) -> {verdict, stratum}.
- *  -> { results: [{kind, case_id, stratum, verdict, expected, ok}], failed: [gold cases whose decisive verdict is wrong],
- *  counts } A failed gold case blocks the build (12.4) until it is fixed or the owner shows the source is wrong. */
-export function judge({ gold = [], silver = [], aiOk = false, verdictFor }) {
-  const results = [], failed = [], counts = { gold: 0, gold_check: 0, gold_failed: 0, silver: 0, silver_check: 0, silver_wrong: 0, not_counted: 0 };
-  for (const c of arr(gold)) {
-    const g = goldLabel(c, aiOk); if (!g) { counts.not_counted++; continue; }
-    const v = verdictFor(c), ok = rightVerdict(v.verdict, g.label);
-    if (ok === null) { counts.gold_check++; continue; }
-    counts.gold++;
-    results.push({ kind: "gold", by: g.by, case_id: c.case_id, stratum: v.stratum, verdict: v.verdict, expected: g.label, ok });
-    if (!ok) { counts.gold_failed++; failed.push({ case_id: c.case_id, cve: c.cve, product_id: c.product_id, version: c.version, expected: g.label, verdict: v.verdict, stratum: v.stratum, labelled_by: g.by }); }
-  }
-  for (const c of arr(silver)) {
-    const v = verdictFor(c), ok = rightVerdict(v.verdict, c.verdict_expected);
-    if (ok === null) { counts.silver_check++; continue; }
-    counts.silver++; if (!ok) counts.silver_wrong++;
-    results.push({ kind: "silver", case_id: c.case_id, stratum: v.stratum, verdict: v.verdict, expected: c.verdict_expected, ok });
-  }
-  return { results, failed, counts };
+/* ================= the case files (the match build's shape, match-gates.mjs readCases) ================= */
+/** Pure: the label a case is measured against in the file (`expect`): the owner's answer or, while the labellers are proven,
+ *  the agreed AI label; "cant_tell" for every case with no label that counts yet (queued, disputed, set aside, AI labels not
+ *  yet proven), which the build reads as not counted. A "not affected" label on a case whose verdict under test is
+ *  fixed_in_build is written "fixed_in_build": the advisory says this build is not vulnerable, and the build compares the
+ *  verdict with the label exactly. Silver: the sources' agreed answer. */
+export function expectOf(c, kind, aiOk) {
+  if (kind === "silver") return c.verdict_expected || "cant_tell";
+  const g = goldLabel(c, aiOk); if (!g) return "cant_tell";
+  return g.label === "not_affected" && c.verdict_under_test === "fixed_in_build" ? "fixed_in_build" : g.label;
 }
-const verdictOfStratum = (s) => String(s || "").split(/[|×x/: ]/)[0];
-/** Pure: what the results prove (12.4, 12.5 gates 3 and 4). Per stratum and per verdict: gold cases and errors, the upper
- *  bound on the error rate, proven or not, and how many more checked cases would prove it with the errors so far (silver is
- *  counted beside, never in the proof). False clears: every not-affected verdict (gold and silver; silver only where all
- *  three sources agree) whose expected answer was affected, against the 0.1% bar. */
-export function proof(results, { precision = 0.99, confidence = 0.95, falseClear = 0.001 } = {}) {
-  const strata = {}, verdicts = {}, fc = { n: 0, errors: 0 };
-  const row = (o, k, verdict) => (o[k] ||= { verdict, gold: { n: 0, errors: 0 }, silver: { n: 0, errors: 0 } });
-  for (const r of arr(results)) {
-    const verdict = DECISIVE.includes(r.verdict) ? r.verdict : verdictOfStratum(r.stratum);
-    for (const x of [row(strata, r.stratum || "(none)", verdict), row(verdicts, verdict, verdict)]) { const b = r.kind === "gold" ? x.gold : x.silver; b.n++; if (!r.ok) b.errors++; }
-    if (r.verdict === "not_affected" || r.verdict === "fixed_in_build") { fc.n++; if (r.expected === "affected") fc.errors++; }
+/** Pure: a working case -> the case file's case: {id, cve, item {name, vendor, version}, product {id, strength, via?, exact?},
+ *  expect, advisory?, labels?, set_aside? ({reason: "source_wrong", ref: the advisory}), agree? (silver)} with every 12.4 field
+ *  of this desk kept beside (version, stratum, verdict_under_test, status, page, label, sample, why, packet, owner,
+ *  source_page, set_aside_why for the other reasons a case is set aside, ...). */
+export function toFileCase(c, kind, aiOk) {
+  const { case_id, vendor, product, product_id, strength, via, set_aside, sources, ...rest } = c, i = itemFor(c);
+  const out = { ...rest, id: case_id, cve: c.cve, item: { name: i.name, vendor: i.vendor, version: i.version }, product: productOf(c), expect: expectOf(c, kind, aiOk), version: c.version };
+  if (set_aside === "source-wrong" && /^https:\/\//.test(c.source_page || "")) out.set_aside = { reason: "source_wrong", ref: c.source_page };
+  else if (set_aside) out.set_aside_why = set_aside;
+  if (kind === "silver") { out.sources = sources || {}; out.agree = Object.keys(sources || {}).sort(); }
+  return out;
+}
+/** Pure: a case file's case -> the working case (case_id, vendor, product as written, product_id, strength, via, set_aside as
+ *  this desk's reason string); the inverse of toFileCase. */
+export function fromFileCase(f) {
+  const { id, item = {}, product = {}, set_aside, set_aside_why, expect, agree, kind, file, ...rest } = f || {};
+  return { ...rest, case_id: id, cve: f.cve, vendor: item.vendor || "", product: item.name || "", product_id: product.id, strength: product.strength || "C", ...(product.via ? { via: product.via } : {}),
+    version: rest.version != null ? rest.version : item.version || "", set_aside: set_aside_why || (set_aside ? "source-wrong" : null) };
+}
+/** The cases of data/match/gold/ or data/match/silver/ as a working store: { items: Map(case_id -> case), put, save, replace }.
+ *  Every file is {v: 1, kind, cases} (match-gates.mjs readCases), one per CVE year (<year>.json). save() writes every shard
+ *  again (an `expect` can change when the labellers' accuracy does) and empties a shard that no longer holds a case.
+ *  opts: { minChecked, precision } for the labellers' accuracy (gold). */
+export function openCaseStore(dir, kind, { minChecked = 20, precision = GT.PRECISION } = {}) {
+  const items = new Map(), shards = new Set();
+  if (existsSync(dir)) for (const f of readdirSync(dir).filter((f) => f.endsWith(".json")).sort()) {
+    const j = readJson(join(dir, f), null); shards.add(f.slice(0, -5));
+    if (j && Array.isArray(j.cases)) for (const c of j.cases) if (c && c.id) items.set(c.id, fromFileCase(c));
   }
-  const fill = (x) => { const u = errorUpper(x.gold.n, x.gold.errors, confidence); return Object.assign(x, { error_upper: Math.round(u * 1e6) / 1e6, precision_lower: Math.round((1 - u) * 1e6) / 1e6, proven: proven(x.gold.n, x.gold.errors, { precision, confidence }), more_needed: Math.max(0, samplesNeeded(x.gold.errors, { precision, confidence }) - x.gold.n) }); };
-  Object.values(strata).forEach(fill); Object.values(verdicts).forEach(fill);
-  const fu = errorUpper(fc.n, fc.errors, confidence);
-  return { precision, confidence, false_clear_rate: falseClear, strata, verdicts,
-    false_clear: { ...fc, error_upper: Math.round(fu * 1e6) / 1e6, proven: proven(fc.n, fc.errors, { precision: 1 - falseClear, confidence }), more_needed: Math.max(0, samplesNeeded(fc.errors, { precision: 1 - falseClear, confidence }) - fc.n) } };
+  return {
+    items,
+    put(k, v) { items.set(k, v); },
+    replace(list) { items.clear(); for (const c of list) items.set(c.case_id, c); },
+    accuracy() { return labellerAccuracy([...items.values()], { minChecked, precision }); },
+    save(extra = {}) {
+      const aiOk = kind === "gold" && this.accuracy().ai_ok, by = new Map();
+      for (const c of items.values()) { const s = caseShard(c.case_id); (by.get(s) || by.set(s, []).get(s)).push(toFileCase(c, kind, aiOk)); }
+      for (const s of new Set([...shards, ...by.keys()])) writeJson(join(dir, `${s}.json`), { v: GT.V, kind, ...extra, cases: (by.get(s) || []).sort((a, b) => (a.id < b.id ? -1 : 1)) });
+      for (const s of by.keys()) shards.add(s);
+      return by.size;
+    },
+  };
 }
 
 /* ================= the desk's queue ================= */
@@ -405,4 +426,28 @@ export function costEstimate({ cases, perCall = 2, overheadTokens, promptChars, 
   const mean = run(page), ceil = run(pageCut);
   return { cases: Number(cases) || 0, per_call_versions: perCall, calls_per_labeller: calls, input_tokens_per_call: tok(page), page_chars_mean: page, pages_measured: ps.length, output_tokens_per_call: outTokens, chars_per_token: charsPerToken,
     labellers: mean.per, usd: Math.round(mean.total * 100) / 100, usd_per_case: cases ? Math.round((mean.total / cases) * 1e4) / 1e4 : 0, usd_if_every_page_at_cut: Math.round(ceil.total * 100) / 100 };
+}
+
+/* ================= the false-clear bar: topping up not-affected gold (12.1, 12.4) ================= */
+export const CLEARING = new Set(["not_affected", "fixed_in_build"]);
+/** Pure: per-stratum targets that also reach the false-clear bar when silver falls short (12.4: about 3,000 checked
+ *  not-affected cases, gold and silver combined). Every stratum keeps its own target (`base`); the clearing strata (verdict
+ *  not_affected or fixed_in_build) that still have candidates are raised one case at a time in turn (still within strata,
+ *  so no stratum is filled from another's cases) until the clearing cases held and planned reach `need`.
+ *  base(s) -> target; cands: candidates with {stratum, verdict}; have: Map stratum -> cases held; held: clearing gold cases
+ *  already held; need: clearing cases still needed from gold (the bar's sample size less the silver clears).
+ *  -> { target(s), gap (what candidates cannot cover), planned } */
+export function topUpTargets({ base, cands, have = new Map(), need = 0, held = 0 }) {
+  const avail = new Map();
+  for (const c of arr(cands)) if (c && c.stratum && CLEARING.has(c.verdict)) avail.set(c.stratum, (avail.get(c.stratum) || 0) + 1);
+  const t = new Map(); let planned = held;
+  for (const [s, a] of avail) { const h = have.get(s) || 0, add = Math.min(a, Math.max(0, base(s) - h)); t.set(s, h + add); planned += add; }
+  let gap = Math.max(0, Math.floor(need) - planned);
+  const strata = [...avail.keys()].sort();
+  while (gap > 0) {
+    let moved = false;
+    for (const s of strata) { if (gap <= 0) break; if (t.get(s) < (have.get(s) || 0) + avail.get(s)) { t.set(s, t.get(s) + 1); gap--; planned++; moved = true; } }
+    if (!moved) break;
+  }
+  return { target: (s) => Math.max(base(s), t.has(s) ? t.get(s) : 0), gap, planned };
 }

@@ -14,7 +14,8 @@ name: Match desks
 # model); the checkers always on Sonnet. match-gold (the gold set, the proof of 99%) first reads the owner's answers (committed
 # packets and match-review issues from the owner, a member or a collaborator), rebuilds the silver set once a day and samples
 # new cases when none waits (scripts/match-gold.mjs, no AI), then labels with match-gold-labeller-1 (Sonnet) and
-# match-gold-labeller-2 (Opus), writes the owner's review packet (scripts/match-review.mjs) and data/match/proof.json.
+# match-gold-labeller-2 (Opus), writes the owner's review packet (scripts/match-review.mjs), data/match/proof.json and the
+# owner's report data/match/report.md (what is proven is measured by the match build in cve.yml: data/match/meta.json).
 # Keep the cron equal to routines.json (match-alias, match-range and match-gold).
 on:
   schedule:
@@ -128,7 +129,8 @@ jobs:
         if: env.HAS_KEY == 'true' && steps.gate.outputs.go == 'true' && matrix.job == 'match-gold' && always()
         run: |
           node scripts/match-review.mjs write || echo "::warning::match-review write failed"
-          node scripts/match-gold.mjs check --report 2>&1 | tee -a "$GITHUB_STEP_SUMMARY" || echo "::warning::match-gold check failed"
+          node scripts/match-gold.mjs proof || echo "::warning::match-gold proof failed"
+          node scripts/match-gold.mjs report >> "$GITHUB_STEP_SUMMARY" || echo "::warning::match-gold report failed"
 
       - name: Commit the answers (data branch)
         if: env.HAS_KEY == 'true' && steps.gate.outputs.go == 'true' && always()

@@ -103,11 +103,11 @@ export function render(name, body, cfg, page = {}) {
 <meta name="color-scheme" content="dark">
 <title>${esc(title)} · CyberView</title>
 <meta name="description" content="${esc(desc)}">
-<link rel="icon" href="favicon.ico?v=2" sizes="48x48">
-<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
-<link rel="icon" href="icon-48.png?v=2" sizes="48x48" type="image/png">
-<link rel="icon" href="icon-192.png?v=2" sizes="192x192" type="image/png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
+<link rel="icon" href="favicon.ico?v=3" sizes="48x48">
+<link rel="icon" href="favicon.svg?v=3" type="image/svg+xml">
+<link rel="icon" href="icon-48.png?v=3" sizes="48x48" type="image/png">
+<link rel="icon" href="icon-192.png?v=3" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
 <link rel="manifest" href="site.webmanifest">
 <meta property="og:site_name" content="CyberView">
 <meta property="og:type" content="website">

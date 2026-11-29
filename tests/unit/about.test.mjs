@@ -37,3 +37,35 @@ test("about: the real config/about.json has the required shape and labels AI tex
   assert.ok(r.capabilities.length >= 10 && r.capabilities.every((c) => c.key && c.title && c.text && c.link));
   assert.ok(JSON.stringify(r).includes("CyberView AI"));
 });
+
+// the data overview on the About page (moved from the status page, owner 2026-11-29)
+import { overviewSection, overviewStages } from "../../scripts/about.mjs";
+import { NAV, SITEMAP } from "../../scripts/pages.mjs";
+const win = (k) => ({ hours: 24 * k, leads: 2000 * k, stories: 1500 * k, rule: 400 * k, researched: 1900 * k, to_event: 130 * k, added: 100 * k, updated: 60 * k, reviewed: 95 * k, passed: 64 * k, corrected: 28 * k, flagged: 3 * k });
+const eff = { built_at: "2026-11-29T06:00:00Z", flow: { sources: { feeds: 6977, by_tier: { gov: 882, vendor: 1432, news: 4663 }, languages: 78, regions: 9 }, d1: win(1), d7: win(7) },
+  sources: { events: 832, tier: { news: 678, gov: 55, database: 0 }, family: { rss: 484, gdelt: 124 }, publishers: [{ host: "x.example", name: "<b>X</b> News", events: 38 }] } };
+
+test("overview: stages carry the 24-hour and 7-day figures", () => {
+  const s = overviewStages(eff.flow);
+  assert.deepEqual(s.map((x) => x.name), ["Sources", "Leads collected", "Stories", "Closed by rule", "Researched by AI agents", "Published events", "Second review"]);
+  assert.equal(s[1].fig, "2,000"); assert.equal(s[1].f7, "14,000");
+  assert.equal(s[5].fig, "160"); assert.match(s[6].sub, /64 passed, 28 corrected, 3 flagged/);
+});
+
+test("overview: both panels render, every value escaped, empty rows left out", () => {
+  const html = overviewSection(eff);
+  assert.match(html, /<section class="panel legal" id="flow">\s*<h2>How the data flows<\/h2>/);
+  assert.match(html, /<section class="panel legal" id="from">\s*<h2>Where the data comes from<\/h2>/);
+  assert.ok(html.includes("&lt;b&gt;X&lt;/b&gt; News") && !html.includes("<b>X"));
+  assert.ok(html.includes("Government or CERT") && !html.includes("Database row"));
+  assert.ok(!/<script|\son[a-z]+=/.test(html));
+});
+
+test("overview: no figures, no panel", () => {
+  assert.equal(overviewSection(null), ""); assert.equal(overviewSection({ error: "x" }), ""); assert.equal(overviewSection({ flow: { error: "x" } }), "");
+  assert.deepEqual(overviewStages({ d1: win(1) }), []);
+});
+
+test("status page is not in the menu or the sitemap", () => {
+  assert.ok(!NAV.some((x) => /status/.test(x[0])) && !SITEMAP.some((p) => /status/.test(p)));
+});

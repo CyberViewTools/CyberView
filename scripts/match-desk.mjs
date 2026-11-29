@@ -296,7 +296,7 @@ export async function run(job, { deps = null, cfg = deskConfig(), max = null, mi
   if (batchMode) {
     const c = await collectBatches(job, bs, { batchApi: D.batch, record, budget, now, log });
     memo = c.memo; collected = c.collected; if (c.credit) halt("no credit");
-    for (const [k, it] of store.items) if (readyItem(it, memo)) store.items.set(k, { ...it, next_at: nowIso() });   // due now, first in line
+    for (const [k, it] of store.items) if (readyItem(it, memo)) store.items.set(k, { ...it, next_at: new Date(now()).toISOString().replace(/\.\d+Z$/, "Z") });   // due now (the run's own clock), first in line
   }
   const isReady = (it) => readyItem(it, memo);
   const capped = budget.left() <= 0;

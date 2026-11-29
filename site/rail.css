@@ -1,5 +1,5 @@
 /* CyberView app navigation (owner, 2026-11-29): one navigation element on every page instead of a top menu bar.
-   Wide screens: a glass rail fixed to the left edge (Hoot, the sections, X); the page is moved over, nothing sits under it.
+   Wide screens: a rounded glass capsule fixed at the left (Hoot, the sections as round bubbles, X); the page is moved over, nothing sits under it.
    Phones: Hoot in a slim top row and a floating glass dock at the bottom (four sections and More); More opens a sheet
    above the dock with every section, never a side menu. Markup: <header class="rail"> with nav.sitenav (scripts/pages.mjs
    railMarkup; the same markup in the static pages). Loaded last on every page, so it overrides each page's own styles. It sits under dialogs and their backdrops (z-index 15).
@@ -9,11 +9,12 @@
 @media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.18s}
 
-header.rail{all:revert;box-sizing:border-box;position:fixed;left:0;top:0;bottom:0;width:var(--railw);z-index:15;display:flex;flex-direction:column;align-items:stretch;gap:2px;
-  padding:14px 8px 14px;overflow-x:hidden;overflow-y:auto;scrollbar-width:none;
-  background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02) 40%),rgba(26,28,36,.30);
+/* wide screens: a rounded glass capsule, set in from the left edge like the page's own panels (never a square strip) */
+header.rail{all:revert;box-sizing:border-box;position:fixed;left:10px;top:12px;bottom:12px;width:calc(var(--railw) - 14px);z-index:15;display:flex;flex-direction:column;align-items:stretch;gap:4px;
+  padding:14px 4px 14px;overflow-x:hidden;overflow-y:auto;scrollbar-width:none;border-radius:999px;
+  background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.02) 45%),rgba(26,28,36,.30);
   -webkit-backdrop-filter:blur(28px) saturate(185%);backdrop-filter:blur(28px) saturate(185%);
-  border-right:1px solid rgba(255,255,255,.12);view-transition-name:cv-rail}
+  border:1px solid rgba(255,255,255,.14);box-shadow:0 12px 34px rgba(0,0,0,.30),inset 0 1px 0 rgba(255,255,255,.16);view-transition-name:cv-rail}
 .rail .brand{display:flex;justify-content:center;margin:0 0 10px;padding:4px 0;border-radius:14px}
 .rail .brand img{display:block;width:38px;height:38px}
 .rail .sitenav{display:flex;flex-direction:column;gap:2px;margin:0;padding:0}
@@ -45,6 +46,21 @@ body{padding-left:var(--railw)}
 header.glass h1 .logo{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 body.wall header.rail{display:none}
 body.wall{padding-left:0}
+
+/* wide screens: each section is a round bubble with its name under it; the current one is filled */
+@media (min-width:901px) and (min-height:521px),(min-width:901px) and (pointer:fine){
+  .rail .brand{margin:2px 0 8px}
+  .rail .sitenav{gap:6px}
+  .rail .sitenav a{position:relative;isolation:isolate;gap:5px;padding:0 0 2px;border-radius:0;background:none!important;box-shadow:none!important;font-size:9.5px;letter-spacing:-.15px}
+  .rail .sitenav a::before{width:20px;height:20px;margin:11px 0}
+  .rail .sitenav a::after{content:"";position:absolute;z-index:-1;top:0;left:50%;width:42px;height:42px;margin-left:-21px;border-radius:50%;
+    background:rgba(255,255,255,.07);box-shadow:inset 0 1px 0 rgba(255,255,255,.14);transition:background .15s,transform .15s}
+  .rail .sitenav a:hover::after{background:rgba(255,255,255,.16);transform:scale(1.06)}
+  .rail .sitenav a[aria-current="page"]::after{background:linear-gradient(180deg,rgba(255,255,255,.30),rgba(255,255,255,.14));box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 0 0 1.5px var(--accent,#6cb6ff),0 6px 16px rgba(108,182,255,.25)}
+  .rail .sitenav a:focus-visible{outline:none}
+  .rail .sitenav a:focus-visible::after{box-shadow:0 0 0 2px var(--accent,#6cb6ff)}
+  @media (max-height:700px){.rail .sitenav{gap:2px}.rail .sitenav a::before{margin:8px 0}.rail .sitenav a::after{width:36px;height:36px;margin-left:-18px}.rail .brand img{width:32px;height:32px}}
+}
 
 /* the map page on wide screens: one bar. Its buttons (Refresh, wall, full screen, shortcuts) sit at the right end of the
    row that holds the view switcher and the counts, instead of in a row of their own */

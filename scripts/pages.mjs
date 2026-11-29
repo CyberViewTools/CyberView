@@ -151,7 +151,7 @@ export function render(name, body, cfg, page = {}) {
 <main${page.doc ? ' class="doc"' : ""}>
 ${html.trim()}
 </main>
-${footer()}${["nav.js", "seo.js", ...(page.scripts || []), ...(page.doc ? ["doc.js"] : [])].map((s) => `\n<script src="${s}"></script>`).join("")}
+${footer()}${["nav.js", "hoot.js", "seo.js", ...(page.scripts || []), ...(page.doc ? ["doc.js"] : [])].map((s) => `\n<script src="${s}"></script>`).join("")}
 </body>
 </html>
 `;

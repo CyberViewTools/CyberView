@@ -71,7 +71,7 @@ var BASIS={stated:"stated by the source",inferred:"inferred by "+AI_BY,keyword:"
 function basisNote(list,k){var b=k==="layer"?"layerBasis":"secgBasis",c={stated:0,inferred:0,keyword:0};list.forEach(function(e){if(own(c,e[b]))c[e[b]]++;});
   return (k==="layer"?"Attack surface":"Sector")+": "+c.stated+" "+BASIS.stated+", "+c.inferred+" "+BASIS.inferred+", "+c.keyword+" keyword-assigned from the wording (can be wrong).";}
 function basisEl(list,k){var p=el("p","cav basis",basisNote(list,k));p.dataset.basis=k;return p;}
-var BUILD={version:"2.01",date:"2026-11-29"};
+var BUILD={version:"2.03",date:"2026-11-29"};
 var viz={lane:"layer",mat:"layer"};
 var kev=[],ripples=null;
 function own(o,k){return typeof k==="string"&&Object.prototype.hasOwnProperty.call(o,k);}
@@ -1684,26 +1684,140 @@ function startSpin(){
     globeProj.rotate(rot);frame();});
 }
 /* the map is always a globe: Refresh turns it back to the starting view and lets it spin again */
-function resetGlobe(){stopSpin();rot=ROT0.slice();globeProj.rotate(rot);repath(false);drawMarks();startSpin();}
+function resetGlobe(){unHoot();stopSpin();rot=ROT0.slice();globeProj.rotate(rot);repath(false);drawMarks();startSpin();}
 document.body.classList.add("globe");
 // drag turns the globe (the flat map pans with d3.zoom instead)
-function turnBy(dx,dy){var d=180/(Math.PI*globeProj.scale()*T.k);rot=[rot[0]+dx*d,Math.max(-80,Math.min(80,rot[1]-dy*d))];globeProj.rotate(rot);frame();}
+function turnBy(dx,dy){var d=180/(Math.PI*globeProj.scale()*T.k);rot=[rot[0]+dx*d,Math.max(-80,Math.min(80,rot[1]-dy*d))];hootCount(dx*d);globeProj.rotate(rot);frame();}
 /* mouse, pen, and touch on wide screens: drag turns the globe. On the phone layout the page scrolls, so one-finger
    touches are handled below instead: a sideways swipe turns the globe, an up or down swipe scrolls the page. */
+/* Easter egg: turn the world 1,000 times by hand (drags and flicks, this visit only, nothing stored) and it becomes Hoot.
+   A tap on Hoot, or Refresh, brings the globe back. */
+var HOOT_TURNS=1000,hootDeg=0,hootEl=null,hootHint=[250,500,750,900,990];
+function hootCount(deg){if(hootEl||!globe)return false;hootDeg+=Math.abs(deg);var turns=Math.floor(hootDeg/360);
+  while(hootHint.length&&turns>=hootHint[0]){var h=hootHint.shift();toast(h===990?"990 turns. Something is waking up…":h+" turns of the world. Keep spinning…");}
+  if(turns>=HOOT_TURNS){becomeHoot();return true;}return false;}
+function hootBox(){var st=$("stage"),sp=st.querySelector("path.sphere"),sb=st.getBoundingClientRect(),b=sp?sp.getBoundingClientRect():null,ok=b&&b.width;
+  return {st:st,size:(ok?Math.min(b.width,b.height):Math.min(sb.width,sb.height)*.8)*.82,cx:ok?b.left+b.width/2-sb.left:sb.width/2,cy:ok?b.top+b.height/2-sb.top:sb.height/2};}
+function fxDiv(fx,x,y,d,css){var e=document.createElement("div"),z=e.style;z.position="absolute";z.left=(x-d/2)+"px";z.top=(y-d/2)+"px";z.width=d+"px";z.height=d+"px";z.borderRadius="50%";z.pointerEvents="none";
+  Object.keys(css).forEach(function(k){z[k]=css[k];});fx.appendChild(e);return e;}
+/* the entrance: the world winds up faster and faster, collapses into a ball of aurora light, bursts, and Hoot spins out of it,
+   lands with a bounce, gives a little "Hoot!" and floats. Reduced motion gets a plain cross-fade. */
+function becomeHoot(){
+  stopSpin();var B=hootBox(),st=B.st,cx=B.cx,cy=B.cy,size=B.size,g=$("svg");
+  var fx=document.createElement("div"),fz=fx.style;fz.position="absolute";fz.left="0";fz.top="0";fz.right="0";fz.bottom="0";fz.pointerEvents="none";fz.zIndex="5";fz.overflow="hidden";st.appendChild(fx);
+  var img=document.createElement("img");img.src="logo.svg?v=2";img.alt="Hoot, the CyberView owl";img.title="Tap to bring the world back";
+  var z=img.style;z.position="absolute";z.left=(cx-size/2)+"px";z.top=(cy-size/2)+"px";z.width=size+"px";z.height=size+"px";z.cursor="pointer";z.pointerEvents="auto";z.opacity="0";
+  z.filter="drop-shadow(0 0 26px rgba(106,124,246,.7))";fx.appendChild(img);
+  hootEl={fx:fx,img:img,cx:cx,cy:cy,anims:[]};img.addEventListener("click",unHoot);
+  var say=function(){toast("You spun the world 1,000 times. Hoot says hi. Tap Hoot to bring the world back.");};
+  if(reduced||!img.animate){g.style.transition="opacity .4s";g.style.opacity="0";z.transition="opacity .4s";requestAnimationFrame(function(){z.opacity="1";});say();return;}
+  /* 1. wind-up: the spin speeds up to a blur while the globe shrinks into a bright point */
+  var v0=.6,last=-1;spin=d3.timer(function(t){var dt=last<0?16:Math.min(64,t-last);last=t;if(t>1000){stopSpin();return;}
+    rot[0]+=(v0+Math.pow(t/1000,2)*7)*dt;globeProj.rotate(rot);frame();});
+  g.style.transformOrigin=cx+"px "+cy+"px";
+  hootEl.anims.push(g.animate([{transform:"scale(1)",filter:"none",opacity:1},{transform:"scale(.75)",filter:"brightness(1.4) saturate(1.4)",opacity:1,offset:.6},
+    {transform:"scale(.08)",filter:"brightness(3) saturate(2) blur(2px)",opacity:0}],{duration:1000,easing:"cubic-bezier(.55,0,.85,.35)",fill:"forwards"}));
+  /* 2. the burst: a ball of aurora light, a shockwave ring and sparks */
+  var orb=fxDiv(fx,cx,cy,size*.55,{background:"radial-gradient(circle,#fff 0%,#a78bfa 30%,#6a7cf6 55%,rgba(34,211,197,.6) 72%,rgba(34,211,197,0) 75%)",opacity:"0"});
+  orb.animate([{transform:"scale(.05)",opacity:0},{transform:"scale(.35)",opacity:1,offset:.35},{transform:"scale(1.5)",opacity:.9,offset:.6},{transform:"scale(2.2)",opacity:0}],{duration:900,delay:780,easing:"ease-out",fill:"forwards"});
+  var ring=fxDiv(fx,cx,cy,size*.5,{border:"3px solid #22d3c5",boxShadow:"0 0 22px #6a7cf6",opacity:"0"});
+  ring.animate([{transform:"scale(.2)",opacity:1},{transform:"scale(3.2)",opacity:0}],{duration:850,delay:950,easing:"cubic-bezier(.2,.7,.3,1)",fill:"forwards"});
+  var cols=["#a78bfa","#6a7cf6","#22d3c5","#ffffff"];
+  for(var i=0;i<22;i++){var ang=i/22*Math.PI*2+Math.random()*.3,dist=size*(.55+Math.random()*.55),d=4+Math.random()*6;
+    var sp=fxDiv(fx,cx,cy,d,{background:cols[i%4],boxShadow:"0 0 8px "+cols[i%4],opacity:"0"});
+    sp.animate([{transform:"translate(0,0) scale(1)",opacity:1},{transform:"translate("+(Math.cos(ang)*dist).toFixed(1)+"px,"+(Math.sin(ang)*dist).toFixed(1)+"px) scale(.2)",opacity:0}],
+      {duration:700+Math.random()*500,delay:960+Math.random()*120,easing:"cubic-bezier(.1,.8,.3,1)",fill:"forwards"});}
+  /* 3. Hoot spins out of the light, overshoots, lands with a squash, then looks around */
+  img.animate([{transform:"scale(.05) rotate(-720deg)",opacity:0},{transform:"scale(1.22) rotate(12deg)",opacity:1,offset:.55},
+    {transform:"scale(.9,1.08) rotate(-5deg)",opacity:1,offset:.75},{transform:"scale(1.04,.96) rotate(2deg)",opacity:1,offset:.88},{transform:"scale(1) rotate(0)",opacity:1}],
+    {duration:1250,delay:1000,easing:"cubic-bezier(.2,.9,.3,1)",fill:"forwards"}).onfinish=function(){
+    if(!hootEl||hootEl.img!==img)return;z.opacity="1";
+    /* a head-tilt "hoot" and a speech bubble, then a gentle float until tapped */
+    img.animate([{transform:"rotate(0)"},{transform:"rotate(-9deg) scale(1.03)"},{transform:"rotate(8deg) scale(1.03)"},{transform:"rotate(-4deg)"},{transform:"rotate(0)"}],{duration:900,easing:"ease-in-out"}).onfinish=function(){
+      if(hootEl&&hootEl.img===img)hootEl.anims.push(img.animate([{transform:"translateY(0)"},{transform:"translateY(-8px)"},{transform:"translateY(0)"}],{duration:3200,iterations:Infinity,easing:"ease-in-out"}));};
+    var bub=document.createElement("div"),bz=bub.style;bub.textContent="Hoot!";bz.position="absolute";bz.left=(cx+size*.28)+"px";bz.top=Math.max(4,cy-size*.62)+"px";
+    bz.padding="6px 14px";bz.borderRadius="18px 18px 18px 4px";bz.background="linear-gradient(135deg,#a78bfa,#22d3c5)";bz.color="#0b0d14";bz.font="700 16px system-ui,sans-serif";bz.boxShadow="0 6px 20px rgba(0,0,0,.35)";bz.pointerEvents="none";
+    fx.appendChild(bub);bub.animate([{transform:"scale(0) rotate(-12deg)",opacity:0},{transform:"scale(1.15) rotate(4deg)",opacity:1,offset:.5},{transform:"scale(1)",opacity:1}],{duration:450,easing:"ease-out",fill:"forwards"});
+    setTimeout(function(){bub.animate([{opacity:1},{opacity:0,transform:"translateY(-10px)"}],{duration:500,fill:"forwards"}).onfinish=function(){if(bub.parentNode)bub.parentNode.removeChild(bub);};},2600);
+    say();};
+}
+/* and back: Hoot shrinks into a point of light and the world unfolds out of it, spinning down to rest */
+function unHoot(){if(!hootEl)return;var h=hootEl,g=$("svg");hootEl=null;hootDeg=0;hootHint=[250,500,750,900,990];
+  h.anims.forEach(function(a){try{a.cancel();}catch(e){}});
+  var done=function(){if(h.fx.parentNode)h.fx.parentNode.removeChild(h.fx);g.style.transform="";g.style.filter="";g.style.opacity="";g.style.transition="";g.style.transformOrigin="";};
+  if(reduced||!h.img.animate){h.img.style.opacity="0";done();return;}
+  h.img.animate([{transform:"scale(1) rotate(0)",opacity:1},{transform:"scale(1.1) rotate(-20deg)",opacity:1,offset:.25},{transform:"scale(0) rotate(540deg)",opacity:0}],{duration:600,easing:"cubic-bezier(.6,0,.9,.4)",fill:"forwards"});
+  g.style.transformOrigin=h.cx+"px "+h.cy+"px";
+  g.animate([{transform:"scale(.08)",filter:"brightness(3)",opacity:0},{transform:"scale(1.06)",filter:"brightness(1.2)",opacity:1,offset:.7},{transform:"scale(1)",filter:"none",opacity:1}],{duration:900,delay:450,easing:"cubic-bezier(.2,.9,.3,1)",fill:"backwards"}).onfinish=done;
+  var v=4,last=-1;stopSpin();spin=d3.timer(function(t){var dt=last<0?16:Math.min(64,t-last);last=t;if(t<450)return;rot[0]+=v*dt;v*=Math.exp(-dt/350);
+    if(v<.004){stopSpin();settle();return;}globeProj.rotate(rot);frame();});
+}
+/* Point Nemo (48.8767 S, 123.3933 W), the place in the ocean farthest from any land: a double-click, or two quick taps,
+   near it brings Hoot out with a line about the cables. A view only; nothing is stored. */
+var NEMO=[-123.3933,-48.8767],nemoTap=null;
+function nemoAt(cx,cy){if(!globe)return;var r=$("svg").getBoundingClientRect(),p=T.invert([cx-r.left,cy-r.top]),ll=globeProj.invert(p);
+  if(!ll||isNaN(ll[0])||d3.geoDistance(ll,[-rot[0],-rot[1]])>Math.PI/2)return;
+  if(d3.geoDistance(ll,NEMO)*6371>1400)return;                             /* within about 1,400 km of the spot */
+  var st=$("stage"),sb=st.getBoundingClientRect(),x=cx-sb.left,y=cy-sb.top,box=document.createElement("div"),b=box.style;
+  b.position="absolute";b.left=Math.max(6,Math.min(sb.width-250,x-28))+"px";b.top=Math.max(6,y-92)+"px";b.zIndex="6";b.display="flex";b.alignItems="center";b.gap="8px";b.pointerEvents="none";
+  var img=document.createElement("img");img.src="logo.svg?v=2";img.alt="Hoot";img.width=56;img.height=56;img.style.filter="drop-shadow(0 0 12px rgba(34,211,197,.6))";
+  var t=document.createElement("div"),ts=t.style;t.textContent="Point Nemo. Nothing out here but us. And some undersea cables.";
+  ts.maxWidth="190px";ts.padding="8px 12px";ts.borderRadius="16px 16px 16px 4px";ts.background="linear-gradient(135deg,#a78bfa,#22d3c5)";ts.color="#0b0d14";ts.font="600 13px/1.3 system-ui,sans-serif";ts.boxShadow="0 8px 22px rgba(0,0,0,.35)";
+  box.appendChild(img);box.appendChild(t);st.appendChild(box);
+  if(!reduced&&box.animate){img.animate([{transform:"translateY(40px) scale(.2)",opacity:0},{transform:"translateY(-6px) scale(1.1)",opacity:1,offset:.6},{transform:"none",opacity:1}],{duration:650,easing:"cubic-bezier(.2,.9,.3,1)"});
+    t.animate([{transform:"scale(0)",opacity:0},{transform:"scale(0)",opacity:0,offset:.4},{transform:"scale(1)",opacity:1}],{duration:700,easing:"ease-out"});}
+  setTimeout(function(){var gone=function(){if(box.parentNode)box.parentNode.removeChild(box);};if(reduced||!box.animate)return gone();box.animate([{opacity:1},{opacity:0,transform:"translateY(8px)"}],{duration:500,fill:"forwards"}).onfinish=gone;},5000);
+}
+svg.on("dblclick.nemo",function(ev){nemoAt(ev.clientX,ev.clientY);});
+$("svg").addEventListener("touchend",function(ev){if(ev.changedTouches.length!==1||ev.touches.length)return;var c=ev.changedTouches[0],n=Date.now();
+  if(nemoTap&&n-nemoTap.t<380&&Math.abs(c.clientX-nemoTap.x)<30&&Math.abs(c.clientY-nemoTap.y)<30){nemoTap=null;nemoAt(c.clientX,c.clientY);}else nemoTap={t:n,x:c.clientX,y:c.clientY};},{passive:true});
+/* Konami code (keyboard): up up down down left right left right B A turns the globe into an old green terminal for 10 seconds */
+var KONAMI=["arrowup","arrowup","arrowdown","arrowdown","arrowleft","arrowright","arrowleft","arrowright","b","a"],konI=0,termT=0;
+document.addEventListener("keydown",function(ev){var tg2=ev.target;if(tg2&&(tg2.tagName==="INPUT"||tg2.tagName==="TEXTAREA"||tg2.isContentEditable))return;
+  var k=(ev.key||"").toLowerCase();konI=k===KONAMI[konI]?konI+1:(k===KONAMI[0]?1:0);if(konI===KONAMI.length){konI=0;termMode();}});
+function termMode(){var st=$("stage"),old=document.getElementById("termTxt");if(old)old.parentNode.removeChild(old);
+  document.body.classList.add("term");clearTimeout(termT);
+  var box=document.createElement("div");box.id="termTxt";box.className="termtxt";st.appendChild(box);
+  var lines=["> connecting to globe.cyberview ...","> access granted","> hello, defender_"],li=0,ci=0;
+  var pre=document.createElement("div");box.appendChild(pre);
+  (function type(){if(!box.parentNode||li>=lines.length)return;if(ci===0&&li>0){pre=document.createElement("div");box.appendChild(pre);}
+    pre.textContent=lines[li].slice(0,++ci);if(ci>=lines[li].length){li++;ci=0;setTimeout(type,260);}else setTimeout(type,reduced?0:28);})();
+  termT=setTimeout(function(){document.body.classList.remove("term");if(box.parentNode)box.parentNode.removeChild(box);},10000);
+}
+/* flick to spin: a fast swipe that lets go keeps the globe turning at the finger's speed (boosted, so one hard flick
+   sends it round several times) and it slows down by itself. Runs on the spin timer, so the next touch catches it. */
+var flk=[];
+function flickNote(x){var n=performance.now();flk.push([n,x]);while(flk.length>1&&n-flk[0][0]>90)flk.shift();}
+function flickGo(){
+  var s=flk;flk=[];if(reduced||!globe||s.length<2)return;
+  var n=performance.now(),a=s[0],b=s[s.length-1];if(n-b[0]>60)return;      /* finger stopped before lifting: no flick */
+  var ms=Math.max(8,b[0]-a[0]),vx=(b[1]-a[1])/ms;                         /* px per ms */
+  if(Math.abs(vx)<.35)return;                                             /* a slow drag just stops where it is */
+  var d=180/(Math.PI*globeProj.scale()*T.k),v=vx*d*2.6;                   /* degrees per ms */
+  v=Math.max(-4.5,Math.min(4.5,v));                                       /* cap about 4500 degrees a second */
+  stopSpin();var last=-1;
+  spin=d3.timer(function(t){var dt=last<0?16:Math.min(64,t-last);last=t;
+    if(!globe||document.hidden||!onGlobe()){stopSpin();settle();return;}
+    rot[0]+=v*dt;if(hootCount(v*dt))return;v*=Math.exp(-dt/1500);                                   /* light friction: a hard flick turns the world about a dozen times */
+    if(Math.abs(v)<.004){stopSpin();settle();return;}
+    globeProj.rotate(rot);frame();});
+}
 svg.call(d3.drag().filter(function(ev){var touch=/^touch/.test(ev.type)||ev.pointerType==="touch";return globe&&onGlobe()&&!ev.button&&!(ev.touches&&ev.touches.length>1)&&!(touch&&!wide);})
-  .on("start",function(){stopSpin();hideTip();})
-  .on("drag",function(ev){turnBy(ev.dx,ev.dy);}));
+  .on("start",function(ev){stopSpin();hideTip();flk=[];flickNote(ev.x);})
+  .on("drag",function(ev){turnBy(ev.dx,ev.dy);flickNote(ev.x);})
+  .on("end",function(ev){var se=ev.sourceEvent;if(se&&(se.pointerType==="touch"||/^touch/.test(se.type)))flickGo();else flk=[];}));
 var tg=null;
 $("svg").addEventListener("touchstart",function(ev){tg=!wide&&globe&&onGlobe()&&ev.touches.length===1?{x:ev.touches[0].clientX,y:ev.touches[0].clientY,mode:""}:null;},{passive:true});
 $("svg").addEventListener("touchmove",function(ev){
   if(!tg||ev.touches.length!==1){tg=null;return;}
   var t=ev.touches[0],dx=t.clientX-tg.x,dy=t.clientY-tg.y;
-  if(!tg.mode){if(Math.abs(dx)<7&&Math.abs(dy)<7)return;tg.mode=Math.abs(dx)>=Math.abs(dy)?"turn":"scroll";if(tg.mode==="turn"){stopSpin();hideTip();}}
+  if(!tg.mode){if(Math.abs(dx)<7&&Math.abs(dy)<7)return;tg.mode=Math.abs(dx)>=Math.abs(dy)?"turn":"scroll";if(tg.mode==="turn"){stopSpin();hideTip();flk=[];flickNote(tg.x);}}
   if(tg.mode!=="turn")return;
   if(ev.cancelable)ev.preventDefault();
-  tg.x=t.clientX;tg.y=t.clientY;turnBy(dx,dy);
+  tg.x=t.clientX;tg.y=t.clientY;turnBy(dx,dy);flickNote(t.clientX);
 },{passive:false});
-["touchend","touchcancel"].forEach(function(n){$("svg").addEventListener(n,function(){tg=null;},{passive:true});});
+$("svg").addEventListener("touchend",function(){var f=tg&&tg.mode==="turn";tg=null;if(f)flickGo();else flk=[];},{passive:true});
+$("svg").addEventListener("touchcancel",function(){tg=null;flk=[];},{passive:true});
 $("svg").addEventListener("wheel",stopSpin,{passive:true,capture:true});
 /* While the globe moves, its markers are redrawn every frame, so a tap would land on a marker that is gone a moment later.
    The first touch or press freezes the globe exactly as it is; quality is restored after the tap has had time to finish. */
@@ -2833,7 +2947,9 @@ $("wlCopy").addEventListener("click",function(){
   try{var t=JSON.parse(lsGet("cwm.wl")||"[]");wlApply(wlClean(t));}catch(x){}
   syncLevel();
 })();
-var qt=0;$("q").addEventListener("input",function(ev){var v=ev.target.value.trim();clearTimeout(qt);qt=setTimeout(function(){state.q=v;render();},140);});
+var qt=0;$("q").addEventListener("input",function(ev){var v=ev.target.value.trim();clearTimeout(qt);
+  /* two little answers in the search box (nothing is searched for these) */
+  var lv=v.toLowerCase();if(lv==="whoami"){toast("A defender. Hoot vouches for you.");return;}if(/^sudo(\s|$)/.test(lv)){toast("Nice try. Hoot has root, you have read-only.");return;}qt=setTimeout(function(){state.q=v;render();},140);});
 $("status").addEventListener("change",function(ev){state.status=ev.target.value;render();});
 $("sort").addEventListener("change",function(ev){state.sort=ev.target.value;render();});
 $("scopeClear").addEventListener("click",function(){state.spot=null;state.country=null;state.day=null;state.pattern=null;

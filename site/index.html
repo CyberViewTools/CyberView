@@ -65,6 +65,11 @@ button{cursor:pointer}
   -webkit-backdrop-filter:blur(20px) saturate(150%);backdrop-filter:blur(20px) saturate(150%);box-shadow:var(--shadow),inset 0 1px 0 var(--glass-hi)}
 
 #stage{position:absolute;inset:0}
+/* Konami code easter egg: an old green terminal for 10 seconds */
+body.term #svg{filter:grayscale(1) sepia(1) hue-rotate(65deg) saturate(6) brightness(.95) contrast(1.25);transition:filter .4s}
+body.term #stage::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:4;background:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 1px,transparent 1px 3px)}
+.termtxt{position:absolute;left:18px;bottom:18px;z-index:5;pointer-events:none;font:600 15px/1.6 ui-monospace,Menlo,Consolas,monospace;color:#4ade80;text-shadow:0 0 8px rgba(74,222,128,.8)}
+@media (max-width:900px){.termtxt{left:12px;bottom:12px;font-size:13px}}
 #svg{display:block;width:100%;height:100%;touch-action:none}
 .grat{fill:none;stroke:var(--grat);stroke-width:.6;vector-effect:non-scaling-stroke}
 .sphere{fill:none;stroke:var(--land-line);stroke-opacity:.5;stroke-width:1;vector-effect:non-scaling-stroke}
@@ -1242,6 +1247,7 @@ body[data-view="grid"] aside>*:not(#gridp):not(#fault){display:none!important}
 <script src="vendor/topojson.min.js"></script>
 <script src="app.js"></script>
 <script src="nav.js"></script>
+<script src="hoot.js"></script>
 <script src="seo.js"></script>
 </body>
 </html>

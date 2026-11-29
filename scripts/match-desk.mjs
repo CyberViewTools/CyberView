@@ -14,8 +14,12 @@
 // data/status.json, which `alert` turns into a pipeline-alert issue. Every call is a usage-ledger line under its job name, so
 // `node scripts/budget.mjs status` shows the spend. Model replies and page text are never logged or printed.
 // Run (normally by .github/workflows/match-desk.yml; behind a proxy add NODE_USE_ENV_PROXY=1):
-//   node scripts/match-desk.mjs run <match-alias|match-range> [--max N] [--minutes M]
-//   node scripts/match-desk.mjs queue [match-alias|match-range] [--json]     the measured queues, no model, no network
+//   match-gold   the gold set (schema 12.4): the cases scripts/match-gold.mjs sampled are labelled from their vendor advisory by
+//                match-gold-labeller-1 (Sonnet) and match-gold-labeller-2 (Opus), separately, neither shown CyberView's verdict;
+//                every quote checked word for word; agreement is the label, the rest goes to the owner (scripts/match-review.mjs).
+//                Stored in data/match/gold/<year>.json (scripts/lib/match-gold.mjs).
+//   node scripts/match-desk.mjs run <match-alias|match-range|match-gold> [--max N] [--minutes M]
+//   node scripts/match-desk.mjs queue [match-alias|match-range|match-gold] [--json]   the measured queues, no model, no network
 //   node scripts/match-desk.mjs status                                       stored answers by state, spend this month
 //   node scripts/match-desk.mjs alert                                        open, update or close the pipeline-alert
 import { randomBytes } from "node:crypto";
@@ -27,16 +31,23 @@ import { ROOT, DATA, readJson, writeJson, readStatus, nowIso, writeRunLog } from
 import { rangeRecords } from "./lib/cve.mjs";
 import * as M from "./lib/match-desk.mjs";
 import * as PR from "./lib/match-prompts.mjs";
+import * as G from "./lib/match-gold.mjs";
 
-export const STORE = { "match-alias": join(DATA, "match", "alias"), "match-range": join(DATA, "match", "range") };
+export const STORE = { "match-alias": join(DATA, "match", "alias"), "match-range": join(DATA, "match", "range"), "match-gold": join(DATA, "match", "gold") };
+const SHARD = { "match-alias": M.aliasItemShard, "match-range": M.rangeShardOf };
+/** The store a desk keeps its answers in: the gold set is the match build's case files (scripts/lib/match-gold.mjs
+ *  openCaseStore), the others the desks' shard files. */
+export const openDeskStore = (job, dir = STORE[job], cfg = deskConfig()) => (job === "match-gold" ? G.openCaseStore(dir, "gold", { minChecked: cfg.gold.min_checked, precision: cfg.gold.precision }) : M.openStore(dir, SHARD[job]));
 export const DESK_FILE = join(DATA, "match", "desk.json");
 const CORPUS = process.env.CVE_CORPUS || join(ROOT, "cache", "cve"), DICT = process.env.MATCH_DICT || join(DATA, "products");   // MATCH_DICT: another dictionary folder (a local measurement)
 const MODELS = readJson(join(ROOT, "config", "models.json"), { roles: {} });
+const ADV = { assigners: (readJson(join(ROOT, "config", "match", "advisory-hosts.json"), {}) || {}).assigners || {} };   // assigners' own advisory pages
 export const DEFAULTS = { api_enabled: true, ai_source_proven: false, run_minutes: 40, reserve_minutes: 5,
-  alias: { max_items: 400, concurrency: 3, batch: M.ALIAS_BATCH }, range: { max_items: 150, concurrency: 4, links: 2, structured_vendors: ["Red Hat"], structured_assigners: ["redhat"] } };
+  alias: { max_items: 400, concurrency: 3, batch: M.ALIAS_BATCH }, range: { max_items: 150, concurrency: 4, links: 2, structured_vendors: ["Red Hat"], structured_assigners: ["redhat"] },
+  gold: { max_groups: 60, concurrency: 3, per_call: 6, links: 2, sample_pct: 5, min_checked: 20, precision: 0.99 } };
 /** config/pipeline.json `match` over the defaults. */
 export function deskConfig(file = join(ROOT, "config", "pipeline.json")) {
-  const m = (readJson(file, {}) || {}).match || {}, out = { ...DEFAULTS, ...m, alias: { ...DEFAULTS.alias, ...(m.alias || {}) }, range: { ...DEFAULTS.range, ...(m.range || {}) } };
+  const m = (readJson(file, {}) || {}).match || {}, out = { ...DEFAULTS, ...m, alias: { ...DEFAULTS.alias, ...(m.alias || {}) }, range: { ...DEFAULTS.range, ...(m.range || {}) }, gold: { ...DEFAULTS.gold, ...(m.gold || {}) } };
   return out;
 }
 /** Pure: the model a desk role runs on. During its desk's backfill a role with `backfill_model` (the proposers: Sonnet) runs on
@@ -65,7 +76,7 @@ export async function rangeItem(q, ctx) {
   const products = M.recordProducts(row), base = { cve, upd: row.upd || null, products, tries: q.reason === "changed" ? 0 : Number(prev.tries) || 0, queued_as: q.reason };
   const rec = await deps.fetchRecord(cve);
   if (!rec) return M.failed(base, "unreachable", "record-unreachable", now);
-  const links = M.advisoryLinks(rec, cfg.range.links);
+  const links = M.advisoryLinks(rec, cfg.range.links, ADV);
   if (!links.length) return { ...base, status: "no-advisory", decided_at: at, tries: 0, next_at: null };
   let use = null, unreachable = 0; const tried = [];
   for (const l of links) {
@@ -136,6 +147,42 @@ export async function aliasBatch(batch, ctx) {
   });
 }
 
+/* ---------------- the gold desk ---------------- */
+/** One CVE-and-product group of gold cases through both labellers. g: goldQueue's group; cases: Map(case_id -> case).
+ *  -> [[case_id, case]] (empty when the run was stopped for no credit or a limit: the cases stay as they were). The two
+ *  calls are separate and run side by side; neither sees the other's answer or CyberView's verdict. */
+export async function goldGroup(g, ctx) {
+  const { deps, cfg } = ctx, now = ctx.now(), at = nowIso(), roles = M.ROLES["match-gold"], cs = g.ids.map((id) => ctx.cases.get(id)).filter(Boolean);
+  const all = (fn) => cs.map((c) => [c.case_id, fn(c)]);
+  const rec = await deps.fetchRecord(g.cve);
+  if (!rec) return all((c) => M.failed(c, "unreachable", "record-unreachable", now));
+  const links = M.advisoryLinks(rec, cfg.gold.links, ADV);
+  if (!links.length) return all((c) => ({ ...c, status: "set-aside", set_aside: "no-advisory", tries: 0, next_at: null, code: "no-advisory", decided_at: at }));
+  let use = null, unreachable = 0; const tried = [], name = [{ vendor: g.vendor, product: g.product }];
+  for (const l of links) {
+    const pg = await deps.fetchPage(l.fetch);
+    if (!pg || !pg.ok) { unreachable++; tried.push({ url: l.url, code: short((pg && pg.code) || "unreachable") }); continue; }
+    const text = PR.pageForModel(M.pageText(pg.text, pg.type));
+    if (!M.pageRelevant(text, g.cve, name)) { tried.push({ url: l.url, code: "not-relevant" }); continue; }
+    use = { link: l, text }; break;
+  }
+  if (!use) return unreachable === links.length ? all((c) => ({ ...M.failed(c, "unreachable", tried[0].code, now), tried })) : all((c) => ({ ...c, status: "set-aside", set_aside: "not-relevant", tried, tries: 0, next_at: null, code: "not-relevant", decided_at: at }));
+  const page = { url: use.link.url, read: use.link.fetch, sha256: M.sha256(use.text), chars: use.text.length, fetched_at: at }, versions = cs.map((c) => c.version);
+  const input = { cve: g.cve, vendor: g.vendor, product: g.product, versions, url: use.link.url, text: use.text };
+  const ask = (role) => deps.call(role, PR.goldLabellerPrompt(role, input), { job: "match-gold", batch: g.cve, timeoutMs: ctx.timeoutMs(), model: modelOf(ctx, role) });
+  const c1 = callId(), c2 = callId(), [r1, r2] = await Promise.all([ask(roles.label1), ask(roles.label2)]);
+  if (r1.credit || r2.credit) { ctx.halt("no credit"); return []; }
+  if (r1.limit || r2.limit) { ctx.halt("usage limit reached"); return []; }
+  for (const [r, k] of [[r1, 1], [r2, 2]]) if (!r.ok) return all((c) => ({ ...M.failed(c, "failed", `labeller-${k}-${r.error ? "call-failed" : "no-json"}`, now), advisory: use.link.url }));
+  const a = G.checkLabels(r1.json, { versions, page: use.text }), b = G.checkLabels(r2.json, { versions, page: use.text });
+  for (const [x, k] of [[a, 1], [b, 2]]) if (x.bad) return all((c) => ({ ...M.failed(c, "failed", `labeller-${k}-${x.bad}`, now), advisory: use.link.url }));
+  const meta = (role, call) => ({ role, model: modelOf(ctx, role), call, at });
+  return cs.map((c, n) => {
+    const l1 = a.labels[n], l2 = b.labels[n];
+    return [c.case_id, G.settleCase(c, { answer: l1.answer, quote: l1.quote, code: l1.code, ...meta(roles.label1, c1) }, { answer: l2.answer, quote: l2.quote, code: l2.code, ...meta(roles.label2, c2) }, { advisory: use.link.url, page, at: nowIso() })];
+  });
+}
+
 /* ---------------- one run ---------------- */
 const tally = (items) => { const t = {}; for (const it of items) if (it) t[it.status] = (t[it.status] || 0) + 1; return t; };
 /** Pure: the desk's run log for data/runs/ (counts, codes and advisory addresses only; never a page's or a model's text). */
@@ -157,7 +204,7 @@ export async function run(job, { deps = null, cfg = deskConfig(), max = null, mi
   if (!M.ROLES[job]) throw new Error(`match-desk: unknown job ${job}`);
   const startedAt = nowIso(), t0 = now(), deadline = t0 + Math.max(1, Number(minutes ?? cfg.run_minutes) || 40) * 60000, reserve = Math.max(1, Number(cfg.reserve_minutes) || 5) * 60000;
   const D = deps || (await realDeps());
-  const store = M.openStore(storeDir, job === "match-alias" ? M.aliasItemShard : M.rangeShardOf);
+  const store = openDeskStore(job, storeDir, cfg);
   let halted = null; const results = [], pages = [];
   // the desk's own latch: until its backfill queue first empties the proposers run on their backfill_model (Sonnet)
   const backfill = !((readJson(deskFile, {}) || {})[job] || {}).backfill_done_at, models = models_ || MODELS;
@@ -165,7 +212,19 @@ export async function run(job, { deps = null, cfg = deskConfig(), max = null, mi
   const stop = () => !!halted || deadline - now() < reserve;
   let saved = 0; const done = () => { if (++saved % 10 === 0) store.save(); };
   let queue, again;
-  if (job === "match-range") {
+  if (job === "match-gold") {
+    const gq = () => G.goldQueue(store.items, { now: now(), perCall: cfg.gold.per_call });
+    const q = gq(); queue = { ...q.counts };
+    const list = q.queue.slice(0, Math.max(0, Number(max ?? cfg.gold.max_groups) || 0));
+    log(`match-gold: labeller 1 on ${ctx.model(M.ROLES[job].label1)}, labeller 2 on ${ctx.model(M.ROLES[job].label2)}`);
+    log(`match-gold: ${q.counts.queued + q.counts.retry} case(s) to label in ${q.counts.groups} group(s) (${q.counts.labelled} labelled, ${q.counts.owner} waiting for the owner, ${q.counts.set_aside} set aside); this run takes ${list.length} group(s)`);
+    await pool(list, cfg.gold.concurrency, async (g) => {
+      const out = await goldGroup(g, { ...ctx, cases: store.items });
+      for (const [k, it] of out) { store.put(k, it); results.push(it); if (it.advisory && it.page && !pages.includes(it.advisory)) pages.push(it.advisory); }
+      if (out.length) done();
+    }, stop);
+    again = () => { const c = gq().counts; return { ...c, queued: c.queued + c.retry }; };
+  } else if (job === "match-range") {
     const src = rangeRows(corpus), records = (r) => rangeRecords(r), rc = { ...cfg.range };
     const q = M.rangeQueue(src.rows, { records, items: store.items, covered, cfg: rc, now: now() });
     queue = { ...q.counts, usable: q.counts.usable + src.usable, rows: src.all };
@@ -211,7 +270,7 @@ export async function run(job, { deps = null, cfg = deskConfig(), max = null, mi
     const st = readStatus(), k = job.replace(/-/g, "_");
     st[`last_${k}_at`] = nowIso(); st[`${k}_note`] = note.slice(0, 300);
     const ms = { ...(st.match_stop || {}) };
-    if (halted) ms[job] = { reason: halted, at: nowIso() }; else if (results.some((r) => r.proposal)) delete ms[job];
+    if (halted) ms[job] = { reason: halted, at: nowIso() }; else if (results.some((r) => r.proposal || (Array.isArray(r.labels) && r.labels.length))) delete ms[job];
     if (Object.keys(ms).length) st.match_stop = ms; else delete st.match_stop;
     writeJson(statusFile, st);
   } catch (e) { log(`match-desk: status not written (${String((e && e.name) || "Error")})`); }
@@ -275,13 +334,14 @@ function queueCmd(which, json) {
   const out = {};
   if (!which || which === "match-alias") { const s = M.openStore(STORE["match-alias"], M.aliasItemShard), un = M.loadUnresolved(DICT); out["match-alias"] = { ...M.aliasQueue(un, { items: s.items }).counts, dictionary: un.length ? DICT : `${DICT} (no dictionary here)` }; }
   if (!which || which === "match-range") { const s = M.openStore(STORE["match-range"], M.rangeShardOf), src = rangeRows(); const c = M.rangeQueue(src.rows, { records: rangeRecords, items: s.items, cfg: deskConfig().range }).counts; out["match-range"] = { ...c, usable: c.usable + src.usable, rows: src.all, corpus: src.all ? CORPUS : `${CORPUS} (no corpus here: set CVE_CORPUS)` }; }
+  if (!which || which === "match-gold") { const s = openDeskStore("match-gold"); out["match-gold"] = G.goldQueue(s.items, { perCall: deskConfig().gold.per_call }).counts; }
   if (json) { console.log(JSON.stringify(out, null, 2)); return; }
   for (const [j, c] of Object.entries(out)) console.log(`${j}: ${c.queued} queued; ${JSON.stringify(c)}`);
 }
 async function statusCmd() {
   const desk = readJson(DESK_FILE, {}) || {}, cfg = deskConfig();
-  for (const job of ["match-alias", "match-range"]) {
-    const s = M.openStore(STORE[job], job === "match-alias" ? M.aliasItemShard : M.rangeShardOf), d = desk[job] || {};
+  for (const job of ["match-alias", "match-range", "match-gold"]) {
+    const s = openDeskStore(job), d = desk[job] || {};
     console.log(`${job}: ${s.items.size} answer(s) on file ${JSON.stringify(tally([...s.items.values()]))}; backfill ${d.backfill_done_at ? "done " + d.backfill_done_at : "not done"}; last run ${d.last_run_at || "never"}`);
   }
   console.log(`ai ranges ${cfg.ai_source_proven ? "PROVEN (may clear)" : "unproven: they may flag affected, never clear"}; API billing ${cfg.api_enabled === false ? "off" : "on"}`);
@@ -293,12 +353,12 @@ async function statusCmd() {
 async function main() {
   const [cmd, job] = process.argv.slice(2), arg = (k) => { const i = process.argv.indexOf("--" + k); return i > 0 ? process.argv[i + 1] : null; };
   if (cmd === "run") {
-    if (!M.ROLES[job]) { console.error("usage: match-desk.mjs run <match-alias|match-range> [--max N] [--minutes M]"); process.exit(1); }
+    if (!M.ROLES[job]) { console.error("usage: match-desk.mjs run <match-alias|match-range|match-gold> [--max N] [--minutes M]"); process.exit(1); }
     await run(job, { max: arg("max") != null ? Number(arg("max")) : null, minutes: arg("minutes") != null ? Number(arg("minutes")) : null }); return;
   }
   if (cmd === "queue") return queueCmd(M.ROLES[job] ? job : null, process.argv.includes("--json"));
   if (cmd === "status") return statusCmd();
   if (cmd === "alert") return alertCmd();
-  console.error("usage: match-desk.mjs run <match-alias|match-range> [--max N] [--minutes M] | queue [job] [--json] | status | alert"); process.exit(1);
+  console.error("usage: match-desk.mjs run <match-alias|match-range|match-gold> [--max N] [--minutes M] | queue [job] [--json] | status | alert"); process.exit(1);
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) await main();

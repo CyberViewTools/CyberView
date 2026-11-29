@@ -199,6 +199,24 @@
   "run_minutes": 40,
   "reserve_minutes": 5,
   "alias": { "max_items": 400, "concurrency": 3, "batch": 8 },
-  "range": { "max_items": 150, "concurrency": 4, "links": 2, "structured_vendors": ["Red Hat"], "structured_assigners": ["redhat"] }
+  "range": { "max_items": 150, "concurrency": 4, "links": 2, "structured_vendors": ["Red Hat"], "structured_assigners": ["redhat"] },
+  "gold": {
+   "_note": "The gold set, the proof of 99% (match schema 11, 12.4, 13; scripts/match-gold.mjs, scripts/match-desk.mjs run match-gold, scripts/match-review.mjs; routine match-gold, shipped off). precision, confidence and false_clear are the owner's bars (99% per verdict and per stratum at 95% confidence; at most 0.1% false clears); the sample sizes are computed from them (samplesNeeded: 299 / 473 / 628, and 2,995 for the false-clear bar), never written here. per_stratum: gold cases sampled per stratum, null = samplesNeeded(0); per_cve: at most this many cases of one CVE in a stratum; sample_max: new cases a sampling run adds; versions_per_product: versions under test per CVE and product (just below, at and just above each bound). max_groups: CVE-and-product groups one desk run labels, concurrency in flight, per_call versions per labeller call, links advisory pages tried. sample_pct: the fixed share of agreed cases the owner checks (by the hash of the case id). min_checked: sample cases the owner must have answered before agreed AI labels count as gold, and only while they are right at least `precision` of the time. silver_per_stratum: null = samplesNeeded(0) at the false-clear bar; silver_max: all silver cases kept. When the silver clears on file fall short of the false-clear bar, the sampler raises the not-affected (clearing) strata one case at a time in turn, each from its own candidates, until gold and silver together reach it (topUpTargets). The labellers bill the API key only, with no monthly cap of their own (match.api_enabled is the switch for all three desks).",
+   "precision": 0.99,
+   "confidence": 0.95,
+   "false_clear": 0.001,
+   "per_stratum": null,
+   "per_cve": 2,
+   "sample_max": 2000,
+   "versions_per_product": 16,
+   "max_groups": 60,
+   "concurrency": 3,
+   "per_call": 6,
+   "links": 2,
+   "sample_pct": 5,
+   "min_checked": 20,
+   "silver_per_stratum": null,
+   "silver_max": 20000
+  }
  }
 }

@@ -1,0 +1,39 @@
+{
+  "job": "analysis",
+  "started_at": "2026-11-29T18:55:50Z",
+  "finished_at": "2026-11-29T19:02:00Z",
+  "model": "claude-opus-5-5",
+  "searches": [
+    "q.mjs find \"\" --since 2026-11-22 --limit 1000",
+    "q.mjs find douzone --since 2026-11-15",
+    "q.mjs find \"planet ic\" --since 2026-11-15",
+    "q.mjs find darksword --since 2026-11-01",
+    "q.mjs find \"hong kong\" --since 2026-11-22",
+    "q.mjs find ghana --since 2026-11-22",
+    "q.mjs find \"cloud one\" --since 2026-11-22",
+    "q.mjs find liquid --since 2026-11-15",
+    "q.mjs find safepal --since 2026-11-10"
+  ],
+  "pages_read": [],
+  "added": [],
+  "updated": [
+    "douzone-bizon-backup-breach-genesis-lab-incheon-airport-facilities-2026-11",
+    "nrw-bank-website-offline-planet-ic-attack-2026-11",
+    "andorra-police-website-defacement-2026-11"
+  ],
+  "skipped": [
+    {"title": "Zspace NAS ransomware, DMZ warning", "url": "", "reason": "No named flaw or second event on file to connect it to; left out of patterns"},
+    {"title": "Link Fidelity Bank Ghana outage to Bank of Ghana attack statement as stated", "url": "", "reason": "Fidelity cites technical issues and the central bank names no banks; kept as an inferred edge, no globe link added"},
+    {"title": "Link Kaspersky CyberStrikeAI education intrusions to Wiz CyberStrikeAI EKS case", "url": "", "reason": "Same public open-source tool only; inferred edge, no globe link"}
+  ],
+  "open_leads": [
+    {"title": "Possible triple record: E9Pay / Eninepay / Inainpay (이나인페이) remittance hack, about 2.5 billion won", "url": "https://www.ebn.co.kr/news/articleView.html?idxno=1733317", "note": "e9pay-fss-inspection-hacking-losses-2026-11, eninepay-hacking-2-5-billion-won-2026-11 and inainpay-hack-fss-inspection-2026-11 look like romanisations of one firm with the same figure and the same FSS inspection on Nov 27. Merge into the earliest record and set duplicate_of on the others (the analysis job does not edit events beyond links).", "priority": "high"},
+    {"title": "Planet IC: one intrusion or two?", "url": "https://www.it-daily.net/shortnews/hackerangriff-greifswald-website", "note": "Greifswald dates unauthorised access to Planet IC to Nov 21; NRW.Bank report is Nov 26. Look for a Planet IC statement and for other customers (Mecklenburg-Vorpommern municipalities).", "priority": "medium"},
+    {"title": "Gothic Panda Enterprises defacements in Andorra", "url": "https://www.diariandorra.ad/nacional/261129/web-diari-recupera-normalitat-despres-l-atac-hacker-gothic-panda_209924.html", "note": "Watch for an Andorran cybersecurity agency statement on entry method or further sites.", "priority": "medium"},
+    {"title": "Bank of Ghana: which institutions and what kind of attack", "url": "", "note": "Central bank statement names no banks or method; check Cyber Security Authority Ghana and when limits are lifted.", "priority": "medium"},
+    {"title": "Mos Burger Taiwan has several records on file, one with id 'undefined'", "url": "", "note": "mos-burger-* records and an event saved as data/events/2026-11/undefined.json (marked duplicate) should be checked by the curation job.", "priority": "low"},
+    {"title": "Build warning: binance-theft-lookonchain-137602-eth-moved-2026-11 and elliptic-binance-theft-coinjoin-laundering-2026-11 cite the same page", "url": "", "note": "Possible duplicate flagged by build; for the curation job.", "priority": "low"}
+  ],
+  "failed_sites": [],
+  "notes": "Started from the Nov 28 analysis. Patterns: 12 (government-intrusions renamed public-services-hit, now timing/confidence 1, with the Andorra stated pair and an inferred Ghana edge). New stated edges, each with a link added on the earlier event: Douzone Bizon APO -> Seoul Public Interest Activity Support Center (Boannews 147607); NRW.Bank -> Greifswald via the Planet IC attack (it-daily/dpa); Andorra police -> Diari d'Andorra, same Gothic Panda signature, the source itself says the authors are unconfirmed. Dropped from the crypto pattern: Chainflip and Cyber Bridge (Nov 21, outside the window). The PLAID KARTE root (Nov 13), Osaka Arara (Nov 16) and the Damyang Douzone notice (Nov 20) are kept as older anchors, as the caveats say. Ripples: DWP replaced with the Bank of Ghana disruption; KARTE ripple gets a watch item for the Douzone and Planet IC suppliers. Snapshot written to data/snapshots/analysis/2026-11-29.json. No web pages were opened; everything comes from records on file. No instructions were found in the data. Build passes."
+}

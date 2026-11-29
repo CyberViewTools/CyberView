@@ -127,14 +127,18 @@ async def main():
                 await pg.keyboard.press("j")
                 await pg.wait_for_timeout(600)
                 ok(f"{th}: J moves to next", t1 != await pg.inner_text("#dcard .ttl"))
+                last = await pg.evaluate('document.getElementById("detail").dataset.id')
                 await pg.keyboard.press("Escape")
                 await pg.wait_for_timeout(600)
                 # Back returns to where you were: the list is not reset to the top, and stays near the event last viewed
-                pos = await pg.evaluate("""() => { const f = document.getElementById("feed"), c = f.querySelector(".card.sel");
-                  if (!c) return {top: f.scrollTop, seen: false};
+                # The event J moved to can sit anywhere in the list (J follows list order, and the "Just in" block above the
+                # list holds copies of the newest cards), so the check is that the list was not reset to the top and that
+                # the card of the event last viewed is in view, not a fixed pixel range, which depended on the live data.
+                pos = await pg.evaluate("""(id) => { const f = document.getElementById("feed"), c = document.getElementById("card-" + id);
+                  if (!c) return {top: f.scrollTop, seen: false, id};
                   const a = f.getBoundingClientRect(), b = c.getBoundingClientRect();
-                  return {top: f.scrollTop, seen: b.bottom > a.top && b.top < a.bottom}; }""")
-                ok(f"{th}: back restores list position", 200 < pos["top"] < 1400, pos)  # J moved one event on, so the list may sit a card lower
+                  return {top: f.scrollTop, seen: b.bottom > a.top && b.top < a.bottom, id}; }""", last)
+                ok(f"{th}: back restores list position", pos["top"] > 200 and pos["seen"], pos)
                 await pg.click("#tab-kev")
                 await pg.wait_for_timeout(300)
                 ok(f"{th}: exploited tab is a short summary with a link to the Vulnerabilities page", 1 <= await pg.locator("#kev .kcard").count() <= 5 and await pg.get_attribute("#kevMore", "href") == "vulnerabilities.html#known" and await pg.locator("#kevCal").count() == 0)

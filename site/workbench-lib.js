@@ -261,10 +261,12 @@
   L.normVersion = function (v, scheme) {
     var s = String(v == null ? "" : v).trim(), build = null, wild = null, m;
     if (!s || s.length > 100) return null;
-    s = s.replace(/^version\s*:?\s*/i, "").replace(/^v(?=\d)/i, "");
+    var sc = schemeInfo(scheme).s;
+    // rpm and dpkg compare a leading "v" as a letter (rpmvercmp: "v6.8.1" sorts before "6.8.1"), so only other schemes drop it
+    s = s.replace(/^version\s*:?\s*/i, "");
+    if (sc !== "rpm" && sc !== "deb") s = s.replace(/^v(?=\d)/i, "");
     if ((m = /\s*[([]\s*build\s+([\w.-]{1,20})\s*[)\]]$/i.exec(s))) { build = m[1]; s = s.slice(0, m.index).trim(); }
     if (!s) return null;
-    var sc = schemeInfo(scheme).s;
     if (s === "*") wild = "all";
     // 1.2.x is a wildcard except where a letter is part of the version itself (Gem 5.x, Maven, rpm and dpkg compare it)
     else if (!LETTERED[sc] && (m = /^(\d{1,15}(?:\.\d{1,15})*)\.[x*]$/i.exec(s))) { var p = m[1].split("."); p[p.length - 1] = String(+p[p.length - 1] + 1); wild = { from: m[1], to: p.join(".") }; }

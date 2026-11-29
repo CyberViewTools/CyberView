@@ -34,6 +34,7 @@ export const STAGES = [
   { key: "cve", label: "the CVE corpus", status: "last_cve_at", routine: "cve", heal: "cve.yml" },
   { key: "products", label: "the product dictionary (My software matching)", status: "last_products_at", max_min: 6 * 60, heal: "cve.yml" },
   { key: "ranges", label: "the CSAF, OSV and KEV range sources (My software matching)", status: "last_ranges_at", max_min: 6 * 60, heal: "cve.yml" },
+  { key: "verdict-build", label: "the My software match build (verdicts measured on the gold set, gates, lookup files)", status: "last_match_build_at", max_min: 6 * 60, heal: "cve.yml" },
   { key: "feeds", label: "the vulnerability feeds", status: "last_feeds_at", routine: "feeds", heal: "feeds.yml" },
   { key: "kev", label: "CISA's known-exploited catalog", status: "last_kev_at", max_min: 8 * 60, heal: "feeds.yml" },
   { key: "context", label: "the map context layers (IODA, GDACS)", status: "last_context_at", max_min: 6 * 60, heal: "feeds.yml" },

@@ -419,3 +419,13 @@ test("cve5Ranges: defaultStatus affected (every version, unaffected rows carve o
   assert.equal(odd.ranges.length, 0, "over-long, unsafe or missing versions are dropped");
   assert.equal(odd.dropped, 4);
 });
+
+// Found by the first match build on the real corpus (2026-11-29, gate 1): rpm compared "v6.8.1-431" after "vertx-http"
+// because the site dropped the leading v; rpmvercmp compares it as a letter. rpm and dpkg keep it; other schemes drop it.
+test("rpm and deb keep a leading v, as rpmvercmp and dpkg do; other schemes drop it", () => {
+  assert.equal(rpmvercmp("v6.8.1-431", "vertx-http"), -1);
+  assert.equal(W.vcmp("v6.8.1-431", "vertx-http", "rpm"), -1);
+  assert.equal(W.vcmp("v6.8.1", "6.8.1", "rpm"), rpmvercmp("v6.8.1", "6.8.1"));
+  assert.equal(W.vcmp("v1.2.3", "1.2.3", "semver"), 0);
+  assert.equal(W.vcmp("v1.2.3", "1.2.3", "generic"), 0);
+});

@@ -69,6 +69,13 @@ export function idForRef(dict, ref) {
   const name = ref.product || ref.package; if (!name || !dict.aliases.size) return null;
   const x = P.resolveName(dict, ref.vendor || "", name); return x && x.id ? x.id : null;
 }
+/** Every product id a range record's product_ref names: idForRef's one id, or, for a list name the dictionary's name-shape
+ *  rules joined ("SC9863A/SC9832E", "Acrobat and Reader", scripts/lib/name-rules.mjs), each product of the list. [] when none. */
+export function idsForRef(dict, ref) {
+  const id = idForRef(dict, ref); if (id) return [id];
+  const name = ref && (ref.product || ref.package); if (!dict || !name || !dict.aliases.size) return [];
+  const x = P.resolveName(dict, ref.vendor || "", name); return x && x.list ? [...x.ambiguous] : [];
+}
 /** The trust the identity test earned (12.3a): the vendors whose B aliases may decide, and whether AI aliases may. */
 export function identityTrust(dictMeta) {
   const id = (dictMeta && dictMeta.identity) || {};
@@ -147,12 +154,14 @@ export async function build(o = {}) {
       const bit = { cna: 1, adp: 2, nvd: 4, csaf: 8, osv: 16, kev: 32, ai: 64 }[r.src] || 0; cveSrc.set(r.cve, (cveSrc.get(r.cve) || 0) | bit);
       const sc = W.schemeOf(r.scheme || r.vtype || ""); schemes[sc] = (schemes[sc] || 0) + 1;
       if (r.scheme && refSchemes.has(r.scheme)) { const l = versions[r.scheme] || (versions[r.scheme] = new Set()); if (l.size < VERSIONS_PER_SCHEME) for (const v of [r.intro, r.fixed, r.last, ...arr(r.exact).slice(0, 20)]) { const n = v && W.normVersion(v, r.scheme); if (n && !n.wild) l.add(v); } }
-      let id = null;
-      if (dict) { const pr = r.product_ref || {}, k = JSON.stringify([pr.cpe, pr.purl, pr.package, pr.collection, pr.vendor, pr.product]); if (idMemo.has(k)) id = idMemo.get(k); else { id = idForRef(dict, pr); if (idMemo.size < 500000) idMemo.set(k, id); } }
+      // a list name joins one range to each product it names (idsForRef); the first is the record's product_id
+      let ids = [];
+      if (dict) { const pr = r.product_ref || {}, k = JSON.stringify([pr.cpe, pr.purl, pr.package, pr.collection, pr.vendor, pr.product]); if (idMemo.has(k)) ids = idMemo.get(k); else { ids = idsForRef(dict, pr); if (idMemo.size < 500000) idMemo.set(k, ids); } }
+      const id = ids[0] || null;
       if (dict) { if (id) counts.resolved++; else counts.unresolved++; }
       const rec = id ? { ...r, product_id: id } : r;
-      if (caseCves.has(r.cve)) { const l = byCaseCve.get(r.cve) || []; l.push(rec); byCaseCve.set(r.cve, l); }
-      if (id && o.write !== false) put(P.productShard(id), JSON.stringify([id, compactRange(r)]));
+      if (caseCves.has(r.cve)) { const l = byCaseCve.get(r.cve) || []; l.push(rec); for (const x of ids.slice(1)) l.push({ ...r, product_id: x }); byCaseCve.set(r.cve, l); }
+      if (o.write !== false) for (const x of ids) put(P.productShard(x), JSON.stringify([x, compactRange(r)]));
       // corpus rows arrive one CVE at a time (their cna, adp and nvd ranges together): the ground-truth sample is drawn there
       if (r.src === "cna" || r.src === "adp" || r.src === "nvd") { if (r.cve !== cur) { flushCve(); cur = r.cve; } curList.push(rec); continue; }
       if (cur) { flushCve(); sampleCut(true); }

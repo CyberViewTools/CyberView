@@ -31,7 +31,8 @@ for (const p of pages) {
     const src = (m[1].match(/\bsrc\s*=\s*"([^"]+)"/) || [])[1];
     if (src && /^(https?:)?\/\//i.test(src)) fails.push(`${rel(p)}: script loaded from another site: ${src}`);
   }
-  for (const m of html.matchAll(/<link\b[^>]*href\s*=\s*"((?:https?:)?\/\/[^"]+)"/gi)) fails.push(`${rel(p)}: stylesheet or resource from another site: ${m[1]}`);
+  // a canonical link names this page's own address for search engines and loads nothing; it must point at this site
+  for (const m of html.matchAll(/<link\b[^>]*href\s*=\s*"((?:https?:)?\/\/[^"]+)"/gi)) if (!(/^<link rel="canonical" href="https:\/\/cyberview\.tools\/[\w.-]*"$/.test(m[0]))) fails.push(`${rel(p)}: stylesheet or resource from another site: ${m[1]}`);
   for (const m of html.matchAll(/\s(on[a-z]+)\s*=\s*["']/gi)) fails.push(`${rel(p)}: inline event handler ${m[1]}= (the CSP blocks it; use addEventListener)`);
   if (/vendor\/supabase\.min\.js/.test(html) && !["account.html", "unsubscribe.html"].includes(p.split("/").pop())) fails.push(`${rel(p)}: only the account pages may load the Supabase library`);
 }

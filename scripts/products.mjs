@@ -83,7 +83,7 @@ export async function gather({ records = "" } = {}) {
     scanner: P.scannerSeeds(await P.loadScannerRules()),
     csaf: jsonDocs(join(DATA, "psirt", "csaf")), osv: jsonDocs(join(DATA, "osv")), csafProducts: stored.csafProducts, osvPackages: stored.osvPackages,
     advisoryVendors: [...psirt, ...ics].map((a) => a && a.vendor).filter(Boolean),
-    config: { vendors: readJson(join(ROOT, "config", "match", "vendors.json"), null), renames: readJson(join(ROOT, "config", "match", "renames.json"), null), schemes: readJson(join(ROOT, "config", "match", "schemes.json"), null) },
+    config: { vendors: readJson(join(ROOT, "config", "match", "vendors.json"), null), renames: readJson(join(ROOT, "config", "match", "renames.json"), null), schemes: readJson(join(ROOT, "config", "match", "schemes.json"), null), names: readJson(join(ROOT, "config", "match", "names.json"), null) },
   };
 }
 

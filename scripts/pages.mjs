@@ -12,6 +12,12 @@ import { withAnalytics } from "./lib/analytics.mjs";
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 export const CSP = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'none'; object-src 'none'";
 export const LEGAL_PAGES = ["about", "privacy", "terms"];
+// search engines: the pages listed in site/sitemap.xml (written by buildPages), most important first, and the pages
+// kept out of search results (personal account pages; the two "this page moved" stubs carry their own noindex)
+export const SITEMAP = ["", "vulnerabilities.html", "tools.html", "library.html", "trends.html", "tabletop.html", "community.html", "actors.html", "archive.html", "about.html", "access.html", "privacy.html", "terms.html"];
+export const NOINDEX = ["account", "unsubscribe"];
+/** Pure: the sitemap for the given day (YYYY-MM-DD). */
+export const sitemapXml = (day) => `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${SITEMAP.map((p) => `  <url><loc>https://cyberview.tools/${p}</loc><lastmod>${day}</lastmod></url>`).join("\n")}\n</urlset>\n`;
 // document pages: a search header, a contents rail and the sections as a full-width grid of glass panels (site/doc.js)
 export const DOC_PAGES = { about: "Search this page", privacy: "Search the privacy policy", terms: "Search the terms", tools: "Search the tools" };
 const SEARCH_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';
@@ -63,7 +69,7 @@ export function siteConfig() {
 }
 
 // the site's top bar (owner, 2026-11-25): Actors and the event Archive live under Library (its section links), not in the bar
-export const NAV = [["./", "Map", "index"], ["vulnerabilities.html", "Vulnerabilities", "vulnerabilities"], ["tools.html", "Tools", "tools"], ["library.html", "Library", "library"], ["trends.html", "Trends", "trends"], ["tabletop.html", "Exercise", "tabletop"], ["community.html", "Community", "community"], ["status.html", "Status", "status"], ["about.html", "About", "about"]];
+export const NAV = [["./", "Map", "index"], ["vulnerabilities.html", "Vulnerabilities", "vulnerabilities"], ["tools.html", "Tools", "tools"], ["library.html", "Library", "library"], ["trends.html", "Trends", "trends"], ["tabletop.html", "Exercise", "tabletop"], ["community.html", "Community", "community"], ["about.html", "About", "about"]];
 // pages reached from the Library section strip (site/library.html, actors.html, archive.html), no longer in the top bar
 export const LIBNAV = [["actors.html", "Actors in events", "actors"], ["archive.html", "Event archive", "archive"]];
 export const navMarkup = (cur, cls) => `<nav class="${cls}" aria-label="Site">` + NAV.map(([h, t, k]) => `<a href="${h}"${k === cur ? ' aria-current="page"' : ""}>${t}</a>`).join("") + "</nav>";
@@ -102,6 +108,7 @@ export function render(name, body, cfg, page = {}) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <title>${esc(title)} · CyberView</title>
+<link rel="canonical" href="https://cyberview.tools/${name}.html">${NOINDEX.includes(name) ? '\n<meta name="robots" content="noindex, follow">' : ""}
 <meta name="description" content="${esc(desc)}">
 <link rel="icon" href="favicon.ico?v=3" sizes="48x48">
 <link rel="icon" href="favicon.svg?v=3" type="image/svg+xml">
@@ -133,7 +140,7 @@ export function render(name, body, cfg, page = {}) {
 <main${page.doc ? ' class="doc"' : ""}>
 ${html.trim()}
 </main>
-${footer()}${["nav.js", ...(page.scripts || []), ...(page.doc ? ["doc.js"] : [])].map((s) => `\n<script src="${s}"></script>`).join("")}
+${footer()}${["nav.js", "seo.js", ...(page.scripts || []), ...(page.doc ? ["doc.js"] : [])].map((s) => `\n<script src="${s}"></script>`).join("")}
 </body>
 </html>
 `;
@@ -146,9 +153,13 @@ export async function buildPages() {
     let body = readFileSync(join(ROOT, "legal", f), "utf8");
     // the About page's description is generated from config/about.json with live numbers (scripts/about.mjs)
     if (name === "about") {
-      const { about, numbers, aboutSection, fill } = await import("./about.mjs");
+      const { about, numbers, aboutSection, overviewSection, fill } = await import("./about.mjs");
       const a = about(), n = await numbers();
       body = body.replace("<p data-about-tagline></p>", `<p>${esc(fill(a.tagline, n))}</p>`).replace("<section data-about-generated></section>", aboutSection(a, n));
+      // the data overview (how the data flows, where it comes from), from the efficiency report the build has just written
+      let eff = null;
+      try { eff = JSON.parse(readFileSync(join(ROOT, "site", "data", "efficiency.json"), "utf8")); } catch { eff = null; }
+      body = body.replace("<section data-about-overview></section>\n\n", (() => { const o = overviewSection(eff); return o ? o + "\n\n" : ""; })());
       // power grid data: each source's required credit, from scripts/grid.mjs (the same text the map shows next to the data)
       let credits = "";
       try {
@@ -207,6 +218,11 @@ export async function buildPages() {
     "",
   ].join("\n"));
   out.push(".well-known/security.txt");
+  // the page list for search engines (robots.txt points at it); every page in it must exist
+  const missing = SITEMAP.filter((p) => p && !existsSync(join(ROOT, "site", p)));
+  if (missing.length) throw new Error("sitemap: page(s) listed in SITEMAP do not exist: " + missing.join(", "));
+  writeFileSync(join(ROOT, "site", "sitemap.xml"), sitemapXml(new Date().toISOString().slice(0, 10)));
+  out.push("sitemap.xml");
   return out;
 }
 

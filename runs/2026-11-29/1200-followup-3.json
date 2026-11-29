@@ -1,40 +1,43 @@
 {
   "job": "followup",
-  "started_at": "2026-11-29",
-  "finished_at": "2026-11-29",
+  "started_at": "2026-11-29T12:00:00Z",
+  "finished_at": "2026-11-29T12:10:00Z",
   "model": "claude-sonnet-5-5",
   "searches": [
-    "CVE-2026-134815 simple-git",
-    "CVE-2026-134882 TOTOLINK A7100RU exportOvpn"
+    "CVE-2026-133993 D-Link DIR-600L gena.cgi",
+    "CVE-2026-135790 Panabit ajax_chart_dump"
   ],
-  "pages_read": [],
+  "pages_read": [
+    {
+      "url": "https://vulnerability.circl.lu/vuln/cve-2026-135790",
+      "title": "CIRCL CVE-2026-135790",
+      "used_in": "panabit"
+    }
+  ],
   "added": [],
   "updated": [],
-  "unchanged_checked": [],
+  "unchanged_checked": [
+    {
+      "id": "panabit-smart-application-gateway-cve-2026-135790-os-command-injection-2026-11",
+      "url": "https://vulnerability.circl.lu/vuln/cve-2026-135790"
+    }
+  ],
   "unfinished": [
-    "simple-git-cve-2026-134815-rce-2026-11",
-    "totolink-a7100ru-cve-2026-134882-exportovpn-2026-11"
+    "dlink-dir-600l-gena-cgi-cve-2026-133993-2026-11"
   ],
   "skipped": [],
   "open_leads": [
     {
-      "title": "CVE-2026-134815 simple-git",
-      "url": "https://github.com/steveukx/git-js/security/advisories",
-      "note": "GitHub advisory returned 403; search found no page mentioning this CVE ID",
-      "priority": "low"
-    },
-    {
-      "title": "CVE-2026-134882 TOTOLINK",
-      "url": "https://www.cve.org/CVERecord?id=CVE-2026-134882",
-      "note": "CVE.org page returned no record content; search found no page mentioning this ID",
+      "title": "D-Link DIR-600L CVE-2026-133993",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133993",
+      "note": "NVD page did not render; search found nothing new; no vendor advisory found",
       "priority": "low"
     }
   ],
   "failed_sites": [
-    "github.com advisories (403)",
-    "cve.org (no content)"
+    "nvd.nist.gov (no content)"
   ],
-  "notes": "No primary page could be read and searches found nothing on either CVE ID; no records changed.",
+  "notes": "Panabit: record still says vendor did not respond; nothing new. D-Link not re-read successfully.",
   "worker_role": "followup",
   "worker_model": "sonnet"
 }

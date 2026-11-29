@@ -1,4 +1,4 @@
-<p align="center"><img src="site/icon-512.png" alt="CyberView logo: a pixel-art masked head" width="128"></p>
+<p align="center"><img src="site/icon-512.png" alt="CyberView logo: Hoot, the CyberView owl" width="128"></p>
 
 # CyberView
 

@@ -110,7 +110,7 @@ export function render(name, body, cfg, page = {}) {
 </head>
 <body>
 <header class="bar">
-  <a class="brand" href="./"><img src="logo.svg" alt="" width="26" height="26">CyberView</a>
+  <a class="brand" href="./" aria-label="CyberView home"><img src="logo.svg" alt="Hoot, the CyberView owl" width="32" height="32"></a>
   ${navMarkup(name, "sitenav")}
   <span class="spacer"></span>
   ${BURGER}

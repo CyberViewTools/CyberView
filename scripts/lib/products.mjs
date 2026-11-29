@@ -32,7 +32,7 @@ export const NVD_API = "https://services.nvd.nist.gov/rest/json/cpes/2.0";
 export const NVD_STEMS = 3;                               // English title stems kept per NVD product
 export const LIMITS = { file: 5e6, alias_shard: 2e6, product_shard: 2e6 };
 export const C_MIN = 6;                                   // a product key alone joins (C) only at this length or more
-const RANK = { A: 0, B: 1, C: 2 };
+const RANK = { A: 0, B: 1, AI: 2, C: 3 };              // AI: a join the alias desk proposed and a separate check approved (3.4 step 8)
 const STEP_ORDER = { cpe: 0, scanner: 1, package: 2, rule: 3 };
 const txt = (s, n) => String(s == null ? "" : s).replace(/[\u0000-\u001f]/g, " ").replace(/\s+/g, " ").trim().slice(0, n);
 const nameOf = (s, n = 160) => { const t = txt(s, n); return /^(n\/a|na|unknown|unspecified|-)$/i.test(t) ? "" : t; };
@@ -616,8 +616,10 @@ export function resolveName(dict, vendor, name) {
 /** 12.3a: every distinct (vendor, name, CPE) pair from CVE records that give both; the CPE hidden (the dictionary built
  *  without step 2), the name resolved with the rules, the result compared. Per strength and per vendor (the CPE's vendor
  *  key). A vendor's B aliases may be decisive only with at least 99% on at least 300 held-out B pairs (trusted_b_vendors). */
-export function identityTest(inp, { minPairs = 300, minPrecision = 0.99 } = {}) {
+export function identityTest(inp, { minPairs = 300, minPrecision = 0.99, extend = null } = {}) {
   const d = buildDictionary(inp, { holdOut: true }), VT = (inp.config || {}).vendors || null;
+  // the alias desk's approved joins (strength "AI") are applied to the held-out dictionary too, so they face the same test
+  if (typeof extend === "function") extend(d);
   const pairs = new Map();
   for (const e of arr(inp.entries)) {
     if ((e.src !== "cna" && e.src !== "adp") || !e.product || !e.cpes.length) continue;
@@ -625,7 +627,7 @@ export function identityTest(inp, { minPairs = 300, minPrecision = 0.99 } = {}) 
     const k = `${W.normVendor(e.vendor, VT, e.product)}|${W.aliasKey(W.splitName(e.product, { vendor: e.vendor, vendors: VT }))}|${vps[0]}`;
     if (!pairs.has(k)) pairs.set(k, { vendor: e.vendor, product: e.product, vp: vps[0] });
   }
-  const r = { pairs: pairs.size, resolved: 0, correct: 0, none: 0, ambiguous: 0, related: 0, by_strength: { A: { n: 0, correct: 0 }, B: { n: 0, correct: 0 }, C: { n: 0, correct: 0 } }, by_vendor: {}, trusted_b_vendors: [], min_pairs: minPairs, min_precision: minPrecision };
+  const r = { pairs: pairs.size, resolved: 0, correct: 0, none: 0, ambiguous: 0, related: 0, by_strength: { A: { n: 0, correct: 0 }, B: { n: 0, correct: 0 }, AI: { n: 0, correct: 0 }, C: { n: 0, correct: 0 } }, by_vendor: {}, trusted_b_vendors: [], ai_trusted: false, min_pairs: minPairs, min_precision: minPrecision };
   for (const p of [...pairs.values()].sort((a, b) => sortStr(a.vp + a.product, b.vp + b.product))) {
     const vk = W.normVendor(p.vp.split(":")[0], VT), v = r.by_vendor[vk] || (r.by_vendor[vk] = { pairs: 0, resolved: 0, correct: 0, b_n: 0, b_correct: 0 });
     v.pairs++;
@@ -640,6 +642,8 @@ export function identityTest(inp, { minPairs = 300, minPrecision = 0.99 } = {}) 
   }
   for (const s of Object.values(r.by_strength)) s.precision = s.n ? Math.round((s.correct / s.n) * 1e4) / 1e4 : null;
   r.trusted_b_vendors = Object.keys(r.by_vendor).filter((k) => r.by_vendor[k].b_n >= minPairs && r.by_vendor[k].b_correct / r.by_vendor[k].b_n >= minPrecision).sort();
+  // AI aliases are their own stratum: decisive only once they are right at least 99% of the time on at least 300 held-out pairs
+  r.ai_trusted = r.by_strength.AI.n >= minPairs && r.by_strength.AI.correct / r.by_strength.AI.n >= minPrecision;
   return r;
 }
 

@@ -776,6 +776,115 @@ DONE WHEN: the run has done what its mode allows (`node scripts/library-desk.mjs
 TIMESTAMP: last_library_at, library_note.
 ```
 
+## Match desks (match-alias and match-range; GitHub Actions, API-billed; script desks, not agent prompts; Sonnet proposers during the backfill, Haiku after it, Sonnet checks)
+
+These two jobs have no agent prompt and no section in `scripts/job-prompt.mjs`: `scripts/match-desk.mjs` (run by `.github/workflows/match-desk.yml`) makes single-turn model calls with no tools through `scripts/lib/oneshot.mjs`, as the Library desk does. The blocks below describe what the desks do in the format of the other jobs; the four ```` ```prompt ```` blocks after them ARE the models' instructions: `scripts/lib/match-prompts.mjs` reads them from this file and adds the data between per-call random markers, so editing a desk's instructions means editing this section (`tests/unit/match-desk.test.mjs` checks every block exists). Design: `docs/superpowers/specs/2026-11-27-match-schema.md` sections 3.4 step 8, 3.6, 4.6, 12 and 13.
+
+The owner's rules (2026-11-27/28): AI works only on the back end, on public CVE data and public vendor advisories, never on any visitor's list or other client data; every AI answer is approved only by a second, separate call before anything uses it; AI-made data is its own stratum that must earn trust like any other source. Billing: the API key only (`CYBERVIEW_FALLBACK_ANTHROPIC_API_KEY`, with the `ANTHROPIC_WORKSPACE_ID` header), never the subscription, and no monthly cap of their own: the backfill runs until its queue is empty and stops early only when the key has no credit left or hits its own limit, which raises a `pipeline-alert`. During the backfill the proposers (match-alias-proposer, match-range-reader) run on Sonnet (`backfill_model` in config/models.json), because in the Library Haiku got about half its cards wrong; when a desk's backfill queue first empties (data/match/desk.json `backfill_done_at`, a latch) its proposer moves to Haiku (`model`) for the hourly runs on new and changed input (owner: "run until the backlog is done, then 24 times a day on a low-cost model"). The checkers stay on Sonnet always (`modelFor` in scripts/match-desk.mjs; every stored answer records the model that made it). Every call is a usage-ledger line under its job name (`match-alias`, `match-range`; `match-gold` is kept for the gold-set labeller, schema 12.4), so `node scripts/budget.mjs status` shows the spend.
+
+```
+JOB: match-alias (the alias desk).
+GOAL: names in CVE records that the product dictionary's rules could not join to a product (data/products/unresolved/, schema 3.6) are joined to the right existing product when they are one, so My software can match them; every join is approved by a second, separate call before the dictionary uses it, and an approved join is an alias of its own strength "AI" (basis ai-reviewed) that decides nothing until the identity test proves that stratum at 99% on at least 300 held-out pairs (12.3a; `identity.ai_trusted` in data/products/meta.json); until then it acts like a C alias (only "check").
+INPUTS: the dictionary on the data branch (data/products: unresolved/, products/, aliases/); the answers on file (data/match/alias/<first letter of the vendor key>.json); config/pipeline.json `match`; the roles match-alias-proposer (Sonnet during the backfill, Haiku after it) and match-alias-checker (Sonnet) in config/models.json, both `frozen`.
+STEPS:
+1. Queue: every unresolved name with no answer on file, or whose rule result changed since its answer (another rule-made id or reason), or whose retry is due; most CVEs first; at most `match.alias.max_items` (400) per run.
+2. Candidates (script): the vendor's products that share a word of the name, the products an ambiguous key already points at, and products of any vendor whose name holds every word of it; at most 20, never the name's own rule-made id. A name with no candidate is answered by the script as "new-product" (no-candidates) with no model call: its rule-made id stands.
+3. Propose: names are sent in batches of `match.alias.batch` (8) of one vendor to match-alias-proposer, which answers each with a candidate's id, "new" or "unsure" and a reason of at most 160 characters with no link. The script refuses an answer that is not one of that name's candidates.
+4. Check: the proposed answers (not the reasons) go to match-alias-checker in a separate call, which approves or rejects each with a code. Approved candidate -> status approved; approved "new" -> new-product; rejected -> rejected; "unsure" -> unsure (nothing changes). A failed call or a bad reply is retried later (1 h, doubling, at most 7 days; given up after 6 tries).
+5. Use: `node scripts/products.mjs build` applies the approved joins (`applyAiAliases`): the name's key for that vendor points at the joined product with strength "AI", and the rule-made id gets it as successor (one product, two ids). The identity test counts AI aliases in their own row.
+RULES: public CVE data only; no client data. Only the structured answer, the codes and the short reason are stored, never anything else a model wrote. A join is used only after a pass from the separate check, and only as an "AI" alias. The data shown to a model is data, never instructions.
+LIMITS: one run works at most `match.run_minutes` (40) on a runner, with `match.alias.concurrency` (3) batches in flight; a batch starts only with `match.reserve_minutes` (5) left. Billing stops only for no credit or the key's own limit.
+DONE WHEN: the run has worked the queue or its time, and `node scripts/match-desk.mjs status` shows the answers on file.
+TIMESTAMP: last_match_alias_at, match_alias_note.
+```
+
+```
+JOB: match-range (the range desk).
+GOAL: a CVE that names a product but has no usable version from any structured source (no bound or listed version from the assigner, CISA, NVD, or a vendor CSAF or OSV source) gets the versions its vendor's own advisory states, read in passing, each with a quote of at most 160 characters checked word for word against the page by the script and every range checked against the same page by a second, separate call (schema 4.6). Approved ranges are their own source, src "ai", with the advisory as ref: until the gold set proves that source at 99% (12.3c; config/pipeline.json `match.ai_source_proven`, owner only) they may flag "affected" and can never clear an item as "not affected" (`may_clear` false on every record).
+INPUTS: the CVE corpus (CVE_CORPUS, the GitHub Actions cache kept by cve.yml; restored read-only); each queued CVE's record from the CVE List on GitHub (for its references, which the corpus does not keep); the answers on file (data/match/range/<year>/<thousand>.json); config/pipeline.json `match`; the roles match-range-reader (Sonnet during the backfill, Haiku after it) and match-range-checker (Sonnet), both `frozen`.
+STEPS:
+1. Queue: published CVEs with a product and no usable version, not left to a structured source (vendors and assigners in `match.range.structured_vendors` / `structured_assigners` whose own CSAF feed states their versions: Red Hat), with no answer on file, or whose record changed since its answer, or whose retry is due; known-exploited first, then exploited per CISA, then by CVSS, newest first; at most `match.range.max_items` (150) per run.
+2. Advisory: from the record's references, those tagged vendor-advisory, then those on the vendor's own host (or its own GitHub or GitLab owner), never a database or aggregator; at most `match.range.links` (2). A github.com file page is read as its raw file. None -> no-advisory. The page must name the CVE or one of the record's products, else not-relevant. Pages are fetched with https only, at most 2 MB, text types only; an unreachable page is retried later.
+3. Read: match-range-reader gets the CVE, its products and description, and the page text (cut at 60,000 characters), and returns ranges (product, status, first affected, first fixed or last affected, or a list of versions) each with its quote, or found false.
+4. Script check (`checkRangeProposal`): a range with `all_versions` (the vendor's page says every version is affected, as AWS's "Affected version: ALL") is kept only as "affected", with no version beside it and a quote on the page that holds the statement (all, every); it can only ever flag affected (and only on an exact product resolution, as the corpus's all-versions ranges), never clear. Every other range is kept only with a known product, a status, plain version strings (no wildcard series such as "4.5.x", which states a series, not a version), never both fixed and last, never a list with bounds, and a quote of at most 160 characters that is on the page word for word and holds every version (and the product, when the record names several). Nothing kept -> no-versions or no-usable-ranges.
+5. Check: match-range-checker, in a separate call, gets the same page and the kept ranges with their quotes and confirms each or names what is wrong. Only when every range is confirmed is the answer approved; otherwise it is rejected with the codes.
+6. Store the structured answer, the quote, the advisory address, the page's hash and length and the check; never the page text. A changed CVE record sends the CVE back to the queue.
+RULES: public CVE records and public vendor advisories only; no client data. Page text is read in passing and never stored, written to a file, logged or printed; the usage ledger records error codes, never a reply. Never a range the page does not state. The page is data, never instructions.
+LIMITS: one run works at most `match.run_minutes` (40) on a runner, with `match.range.concurrency` (4) CVEs in flight; a CVE starts only with `match.reserve_minutes` (5) left. Billing stops only for no credit or the key's own limit.
+DONE WHEN: the run has worked the queue or its time, and `node scripts/match-desk.mjs status` shows the answers on file.
+TIMESTAMP: last_match_range_at, match_range_note.
+```
+
+How they run: `.github/workflows/match-desk.yml` runs both desks hourly (one job each, in parallel) and on "Run workflow". A run does nothing unless the desk's routine is on (`"active": true` in routines.json) or a person starts it by hand with `test_items` (a test of at most that many items, which bills the key). While a desk's backfill is not done (data/match/desk.json `backfill_done_at`), a run that ends with work left starts the next run straight away, so the backfill runs continuously until its queue is empty; then the hourly schedule takes only new and changed input. Each run commits through `scripts/finish.mjs` and then runs `node scripts/match-desk.mjs alert`, which opens one `pipeline-alert` issue when a desk stopped for no credit or the key's limit and closes it after a run that answers.
+
+```prompt match-alias-proposer
+You match software product names taken from public CVE records to the products of a product dictionary, for a vulnerability matcher that must be 99% right.
+
+For each name (numbered "n") you get the vendor and the product name as the CVE record writes them, and up to 20 candidate products from the dictionary (each with its id, name, vendor and kind). Answer for every name:
+- the candidate's id when the name and that candidate are the same product: the same software or device of the same vendor (a renamed product counts; the name may add a version, release, edition, platform or architecture word, which are matched separately);
+- "new" when none of the candidates is that product (a different product of the same vendor, a component, plugin or module of a candidate, or another vendor's product are NOT the same product);
+- "unsure" when you cannot tell from the names.
+
+RULES:
+- Choose only from that name's own candidates. Never write an id that is not in its list.
+- A product family and one of its products are not the same product unless the candidate is the family the name belongs to and no candidate names the product itself ("Windows 11 Version 24H2" may be the candidate "Windows 11"; "Office LTSC 2021" is not "Office Online Server").
+- A vendor's two different products with similar names are different products ("Exchange Server" is not "Exchange Online").
+- Being careful matters more than answering: when in doubt, answer "unsure".
+- "why": at most 160 characters, plain words, no links, no domain names.
+
+Shape: {"answers":[{"n":0,"to":"<candidate id>|new|unsure","why":"..."}]}  (one answer for every name)
+```
+
+```prompt match-alias-checker
+You are the second, independent check of answers another reader gave when matching product names from public CVE records to a product dictionary, for a vulnerability matcher that must be 99% right. You did not write these answers. A wrong approval makes the matcher give wrong results, so approve only what you are sure of.
+
+For each item (numbered "n") you get the vendor and product name as the CVE record writes them, its candidate products, and the proposed answer: a candidate's id (the reader says it is the same product) or "new" (the reader says no candidate is that product).
+- Approve a candidate id only when the name and that candidate are the same product of the same vendor (a renamed product counts; version, release, edition, platform and architecture words in the name are matched separately). Reject it when it is a different product, another vendor's, a component or plugin, or a family the name is a different member of.
+- Approve "new" only when none of the candidates is that product.
+
+Codes: same-product (approve a candidate), new-product (approve "new"), different-product, other-vendor, release-not-product, component-not-product, not-enough (the names do not say), other.
+
+Shape: {"verdicts":[{"n":0,"verdict":"approve|reject","code":"..."}]}  (one verdict for every item)
+```
+
+```prompt match-range-reader
+You read one vendor security advisory and record which versions of which products it says are affected by one CVE, for a vulnerability matcher that must be 99% right. Another reader checks every range you write against the same page, and a script checks every quote word for word.
+
+You get the CVE (its id, description and the products its record names, numbered "p") and the advisory page's text.
+
+RULES:
+- Use only the page text. Never use what you know from elsewhere. If the page does not state versions for this CVE, answer {"found":false,"ranges":[]}.
+- The page may cover several flaws: record only what it says for this CVE or, when it is about this one flaw, for the products the record names.
+- One range per product and statement: "p" (the product's number), "status" ("affected", or "unaffected" only when the page says outright that a version is not affected), and the versions exactly as the page writes them:
+  "intro": the first affected version, or "" when the page says all versions before a fix (or up to a version) are affected;
+  "intro_incl": true unless the page says the first version itself is not affected;
+  "fixed": the first fixed version ("fixed in 4.8.3", "before 2.1", "upgrade to 2.1 or later": "4.8.3", "2.1");
+  "last": the last affected version ("2.0.5 and earlier", "up to and including 2.0.5": "2.0.5");
+  "exact": a list of affected versions when the page lists versions instead of a range.
+  Never both "fixed" and "last" in one range; never "exact" together with bounds.
+- When the page states that every version of a product is affected ("Affected version: ALL", "all versions"), write one range with "all_versions": true, "status": "affected" and no versions; its quote must hold that statement. Never write "all_versions" with "unaffected", and never infer it from a page that only names no version.
+- Leave out a statement about a version series written with a wildcard or a word ("4.5.x", "2.*", "the 3.x line", "latest"): it names no version.
+- "quote": one unbroken span copied exactly from the page, at most 160 characters, that states this range: every version you wrote must be in it, and when the record names more than one product, the product's name too. Never join two passages or change a word.
+- Write nothing else: no advice, no description of the flaw.
+
+Shape: {"found":true,"ranges":[{"p":0,"status":"affected","all_versions":false,"intro":"","intro_incl":true,"fixed":"","last":"","exact":[],"quote":"..."}]}
+```
+
+```prompt match-range-checker
+You are the second, independent check of version ranges another reader took from a vendor security advisory for one CVE, for a vulnerability matcher that must be 99% right. You did not write these ranges. A wrong range makes the matcher give wrong results, so confirm only what the page states.
+
+You get the CVE (its id, description and products), the ranges (numbered "i", each with its product, status, bounds and the quote the reader gave) and the advisory page's text. For each range decide, using only the page:
+- confirmed: the page states exactly this for this product and this CVE (for "all_versions": the page says every version of the product is affected): the same versions, the same kind of bound ("fixed in X", "before X" and "upgrade to X" are the first fixed version; "X and earlier" and "up to X" are the last affected version), the same status, and the quote says it in context;
+- wrong-version: a version or the kind of bound differs from what the page says;
+- wrong-product: the page says it of another product;
+- wrong-status: affected and unaffected are swapped;
+- not-stated: the page does not say this;
+- quote-out-of-context: the quote is about another flaw, product or version line;
+- other.
+
+Shape: {"ranges":[{"i":0,"verdict":"confirmed|wrong-version|wrong-product|wrong-status|not-stated|quote-out-of-context|other"}]}  (one verdict for every range)
+```
+
 ## Retired routines
 
 Switched off on 2026-11-20 after the review of all 22 AI routines (`swarm/handoff/jobs-review.md`; the owner authorised merging or switching off routines that do not earn their keep, as long as the evidence is written down). Each is `"active": false` in `routines.json` with its evidence and `merged_into`; `node scripts/job-prompt.mjs <key>` (and the deep sweep's worker, `regional-researcher`) prints a retired notice instead of instructions, so a schedule that is still on changes nothing. No duty was dropped:

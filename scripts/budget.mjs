@@ -16,7 +16,7 @@ import { appendFileSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
-import { budgetConfig, canBuild, readUsage, budgetState, fallbackConfig, fallbackDecision, fallbackSpend, apiPrimaryLive, apiTestReport } from "./lib/usage.mjs";
+import { budgetConfig, canBuild, readUsage, budgetState, fallbackConfig, fallbackDecision, fallbackSpend, apiPrimaryLive, apiTestReport, jobSpend, MATCH_JOBS } from "./lib/usage.mjs";
 
 export const BUILD_LEDGER = () => process.env.CYBERVIEW_BUILD_LEDGER || join(tmpdir(), "cyberview-build-usage.jsonl");
 /** The build work recorded with `spent` (lines of the last 7 days; a missing or broken file is no usage). */
@@ -47,6 +47,12 @@ export function fallbackStatus(now = Date.now(), cfg = budgetConfig(), lines = [
 export function fallbackLine(f) {
   const w = f.api_primary ? ` API-primary test window ${f.api_primary.from} to ${f.api_primary.until}.` : "";
   return `API fallback: ${f.enabled ? "enabled" : "disabled"}, cap $${f.cap_usd}/month, key ${f.key_present ? "present" : `not set (${f.env_var})`}; now ${f.state}; $${f.usd} billed to the API this month (${f.workers} worker line(s)${f.last_at ? ", last " + f.last_at : ""}).${w}`;
+}
+
+/** Pure: this month's API spend of the jobs that bill only the API key on their own terms (the Library and the matching desks,
+ *  match schema 13), one line each, from the usage ledger. lines: ledger lines of this month. */
+export function apiJobLines(lines, now = Date.now()) {
+  return ["library", ...MATCH_JOBS].map((job) => { const s = jobSpend(lines, job, now); return `API ${job}: $${s.usd} this month (${s.calls} call(s), ${s.tokens} tokens${s.last_at ? ", last " + s.last_at : ""}).`; });
 }
 
 /** Pure: the lines `api-test` prints. */
@@ -88,7 +94,11 @@ function main() {
     if (rest.includes("--json")) console.log(JSON.stringify({ ...r, pipeline_lines: lines.length, fallback: fb }));
     else {
       console.log(v.line);
-      if (cmd === "status") { console.log(`pipeline level ${r.level}; ${lines.length} pipeline worker line(s) in the last 7 days${lines.length ? "" : " (no data/usage here: mount the data branch, or the estimate counts nothing)"}`); console.log(fallbackLine(fb)); }
+      if (cmd === "status") {
+        console.log(`pipeline level ${r.level}; ${lines.length} pipeline worker line(s) in the last 7 days${lines.length ? "" : " (no data/usage here: mount the data branch, or the estimate counts nothing)"}`); console.log(fallbackLine(fb));
+        let month = []; try { month = readUsage(Date.UTC(new Date(now).getUTCFullYear(), new Date(now).getUTCMonth(), 1), now); } catch {}
+        for (const l of apiJobLines(month, now)) console.log(l);
+      }
     }
     if (cmd === "can-build") process.exit(v.code);
     return;

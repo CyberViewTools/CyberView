@@ -14,14 +14,16 @@ const AI = REG.filter((r) => r.tier === "ai");
 const MD = readFileSync(join(ROOT, "docs", "jobs.md"), "utf8");
 const prompt = (args, env = {}) => spawnSync("node", [join(ROOT, "scripts", "job-prompt.mjs"), ...args], { cwd: ROOT, encoding: "utf8", timeout: 60000, env: { ...process.env, NO_HOUSEKEEPING: "1", ...env } });
 
-test("routines: the 25 AI routines are all still listed, active, retired or off (the outage desk joined on 2026-11-20, the claims desk on 2026-11-21, the Library reports desk on 2026-11-26)", () => {
+test("routines: the 27 AI routines are all still listed, active, retired or off (the outage desk joined on 2026-11-20, the claims desk on 2026-11-21, the Library reports desk on 2026-11-26, the two matching desks on 2026-11-28)", () => {
   const keys = AI.map((r) => r.key).sort();
-  assert.deepEqual(keys, ["advisory", "analysis", "analyst", "backlog", "brief", "claims", "deep-sweep", "editor", "followup", "guardian", "improver", "library", "moderator", "outage", "regional", "report-review", "review", "scout", "security-review", "steward", "sweep", "tabletop", "triage", "verify", "watchdog"]);
+  assert.deepEqual(keys, ["advisory", "analysis", "analyst", "backlog", "brief", "claims", "deep-sweep", "editor", "followup", "guardian", "improver", "library", "match-alias", "match-range", "moderator", "outage", "regional", "report-review", "review", "scout", "security-review", "steward", "sweep", "tabletop", "triage", "verify", "watchdog"]);
 });
+// The matching desks ship off until the lead has reviewed them; "active": true in routines.json switches each on.
+const SHIPS_OFF = new Set(["match-alias", "match-range"]);
 
 const RETIRED = AI.filter((x) => x.active === false && x.retired);
 test("routines: every AI routine that is off is retired (the Library reports desk was switched on by the owner, 2026-11-26)", () => {
-  assert.deepEqual(AI.filter((x) => x.active === false && !x.retired).map((x) => x.key), []);
+  assert.deepEqual(AI.filter((x) => x.active === false && !x.retired && !SHIPS_OFF.has(x.key)).map((x) => x.key), []);
   const lib = AI.find((x) => x.key === "library");
   assert.notEqual(lib.active, false); assert.match(lib.active_since, /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/);
 });
@@ -46,6 +48,7 @@ test("routines: the guardian, second review, moderator and the four research res
 test("jobs.md: every active scheduled AI routine has a section in the standard format that prints", () => {
   for (const r of AI.filter((x) => x.active !== false)) {
     if (r.key === "library") continue;   // the Library desk runs scripts/library-desk.mjs; it has no job-prompt section
+    if (SHIPS_OFF.has(r.key)) continue;   // the matching desks run scripts/match-desk.mjs; no job-prompt section either
     if (r.key === "backlog") { assert.equal(prompt(["backlog-triager", "--batch", "1"]).status, 0, "the backlog desk's triager section"); continue; }   // planned by scripts, no section of its own
     const p = prompt([r.key, "--worker"]);
     assert.equal(p.status, 0, `${r.key}: job-prompt failed: ${p.stderr}`);

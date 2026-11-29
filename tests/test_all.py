@@ -1629,7 +1629,8 @@ async def main():
             ok("phone: Show more adds events", await pg.locator("#feed .card").count() > 30)
             await pg.locator("#toMap").tap(); await pg.wait_for_timeout(300)
             ok("phone: Map button goes back to the globe", await pg.evaluate("scrollY") == 0)
-            ok("phone: no blur effects to repaint while scrolling", await pg.evaluate("[...document.querySelectorAll('*')].filter(e => { const s = getComputedStyle(e); return s.backdropFilter && s.backdropFilter !== 'none'; }).length") == 0)
+            ok("phone: no blur effects to repaint while scrolling (the navigation dock excepted)", await pg.evaluate("[...document.querySelectorAll('*')].filter(e => { const s = getComputedStyle(e); return s.backdropFilter && s.backdropFilter !== 'none' && !e.closest('header.rail'); }).length") == 0)
+            ok("phone: the map dock looks the same as on every other page", await pg.evaluate("(() => { const s = getComputedStyle(document.querySelector('header.rail .sitenav')); return s.backgroundColor + ' ' + s.backdropFilter; })()") == "rgba(84, 93, 110, 0.5) blur(6px) saturate(1.6)")
             ok("v1.24: no script errors", not errs, errs)
             # v1.25 (phone review): Back closes an event, fields do not trigger iOS zoom, the tabs stay in reach
             await pg.evaluate("scrollTo(0,0)"); await pg.locator("#feed .card .head").nth(2).scroll_into_view_if_needed()

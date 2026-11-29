@@ -85,11 +85,13 @@ body.wall{padding-left:0}
   .rail .brand img{width:34px;height:34px}
   .rail .spacer,.rail .xlink{display:none}
   .rail .sitenav{position:fixed;z-index:15;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));height:var(--dockh);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;padding:6px;
-    border-radius:26px;background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.03)),rgba(26,28,36,.36);
-    -webkit-backdrop-filter:blur(22px) saturate(185%);backdrop-filter:blur(22px) saturate(185%);
+    /* one look on every page (owner, 2026-11-29): the lighter slate, see-through; only a light blur, so what scrolls under it still shows */
+    border-radius:26px;background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.04)),rgba(84,93,110,.50);
+    -webkit-backdrop-filter:blur(6px) saturate(160%);backdrop-filter:blur(6px) saturate(160%);
     border:1px solid rgba(255,255,255,.16);box-shadow:0 10px 30px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.14);view-transition-name:cv-rail}
-  /* the map page uses no blur on phones (it repaints while the page scrolls), so its dock is less see-through */
-  .rail.onmap .sitenav{-webkit-backdrop-filter:none;backdrop-filter:none;background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.03)),rgba(70,78,95,.93)}
+  /* the map page's panels use no blur on phones (they repaint while the page scrolls); the dock is the one exception, a small
+     light blur, so the timeline's numbers scrolling under it never clash with the section names (owner, 2026-11-29: same dock everywhere) */
+  .rail .sitenav a,.rail .navbtn{text-shadow:0 1px 2px rgba(0,0,0,.45)}
   .rail .sitenav a,.rail .navbtn{padding:6px 0 5px;gap:3px;border-radius:20px;font-size:10px;overflow:hidden;justify-content:center}
   .rail .sitenav a[href="tools.html"],.rail .sitenav a[href="tabletop.html"],.rail .sitenav a[href="community.html"],.rail .sitenav a[href="about.html"]{display:none}
   /* the full name stays the link text; the dock shows the short form */

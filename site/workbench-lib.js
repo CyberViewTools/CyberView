@@ -406,6 +406,314 @@
     return out;
   };
 
+  /* ==== verdicts: one item, one CVE (match schema 8; 7 for conditions; 12.4 strata, 12.5 gates 3 and 4) ===========
+     W.matchVerdict(item, cveId, ranges, ctx) -> the explanation object of 8.5. ONE implementation: the back-end build
+     (scripts/lib/match-verdict.mjs, through vm) measures it on the gold set, and the browser will run the same function on a
+     visitor's list (Round 4). Pure: nothing is kept between calls and nothing is sent anywhere.
+       item    a parsed list item (6.1): {line, raw, vendor, name, version, purl, cpe, ecosystem, arch, platform, edition,
+               update, modules, distro: {name, release}, count}
+       ranges  range records (section 4), every source side by side; records of another CVE, or of a product id the item did
+               not resolve to (when the record carries `product_id`), are left out
+       ctx     product: {id, ids (with successor and family applied), strength "A"|"B"|"C"|"AI"|"fuzzy", via, how, exact,
+                         scheme (the product's default), vendor_key, ambiguous: [ids], release_unknown}
+               list:    the other items of the list as [{ids, version}], for required products (7.6)
+               trust:   {b_vendors: [vendor keys whose B aliases passed 12.3a], ai_trusted (12.3a for strength AI),
+                         no_clear: ["nvd", "cna:<org>", "csaf:<vendor>", ...] sources downgraded by 12.3c}
+               strata:  {<stratum key>: {proven, precision, n}} gate 3; left out = measuring (no stratum gate)
+               clear_ok false: gate 4 (every not_affected becomes check)
+     Rules beyond 8.2 (task contract, owner 2026-11-28): src "ai" ranges without may_clear and ranges of a source downgraded
+     by 12.3c can make "affected" and never "not_affected"; an AI alias acts like C unless ai_trusted; an all_versions range
+     is a finding only on an exact vendor+product resolution; KEV's product-level range is always "check"; a range whose
+     bounds cannot be ordered gives "check"; the CPE update field is part of the version ("8.5" update "p1" is 8.5p1, "-"
+     is the plain release), which the older page matcher (L.match) ignores. */
+  var VCODES = ["AMBIGUOUS_PRODUCT", "WEAK_IDENTITY", "NAME_ONLY", "NO_VERSION_IN_LIST", "RELEASE_UNKNOWN", "NO_VERSION_DATA", "UNKNOWN_SCHEME", "UNORDERABLE_VERSION",
+    "OPEN_RANGE", "PLATFORM_UNKNOWN", "EDITION_UNKNOWN", "COMPONENT_ONLY", "CONFIG_DEPENDENT", "TEXT_PARSED_ONLY", "SOURCES_DISAGREE", "UNPROVEN"];
+  L.REASONS = VCODES.slice();
+  var SRC_ORDER = ["cna", "csaf", "osv", "adp", "nvd", "ai", "kev"];
+  var KNOWN_VT = { "": 1, custom: 1, vls: 1, "vers:generic": 1, "vers:intdot": 1, "vers:all": 1 };
+  function low(s) { return String(s == null ? "" : s).trim().toLowerCase(); }
+  function uniq(a) { var o = []; for (var i = 0; i < a.length; i++) if (o.indexOf(a[i]) < 0) o.push(a[i]); return o; }
+  function addR(list, code) { if (code && list.indexOf(code) < 0) list.push(code); }
+  // a range's scheme: its own scheme, else its versionType (an unknown one is marked), else the product's default, else generic
+  function rangeScheme(r, dflt) {
+    if (r.scheme) { var k = low(r.scheme); return { s: CMP[k] ? k : "generic", known: !!CMP[k] }; }
+    var vt = low(r.vtype != null ? r.vtype : r.versionType);
+    if (KNOWN_VT[vt]) return schemeInfo("", dflt);
+    var i = schemeInfo(vt, dflt); return { s: i.s, known: !!SCHEME_OF[vt] };
+  }
+  // 7.2 platform words (CVE JSON 5 platforms, CPE target_sw / target_hw, the item's platform and arch) -> {os} or {arch}
+  var OSW = { windows: "windows", win: "windows", microsoft_windows: "windows", linux: "linux", linux_kernel: "linux", macos: "macos", "mac os": "macos", "mac os x": "macos", mac_os_x: "macos", mac_os: "macos", "os x": "macos", osx: "macos",
+    android: "android", ios: "ios", iphone_os: "ios", ipados: "ios", "iphone os": "ios" };
+  var ARW = { x64: "x64", "x86_64": "x64", "x86-64": "x64", amd64: "x64", "64-bit": "x64", "64 bit": "x64", "64bit": "x64", x86: "x86", i386: "x86", i686: "x86", "32-bit": "x86", "32 bit": "x86", "32bit": "x86",
+    arm64: "arm64", aarch64: "arm64", arm: "arm" };
+  function platWord(w) { w = low(w).replace(/[()]/g, "").replace(/[- ]?based systems?$/, "").replace(/ systems?$/, "").trim(); return OSW[w] ? { os: OSW[w] } : ARW[w] ? { arch: ARW[w] } : null; }
+  // does a platform condition fit the item? true, false, or null (the item does not say, or the range word is not known)
+  function platFit(words, item) {
+    var os = [], ar = [], unknown = false, i;
+    for (i = 0; i < words.length; i++) { if (!words[i] || words[i] === "-") continue; var p = platWord(words[i]); if (!p) unknown = true; else if (p.os) os.push(p.os); else ar.push(p.arch); }
+    // a range listing x86, x64 and arm64 names every architecture the platforms here run on: no architecture condition
+    if (ar.indexOf("x86") >= 0 && ar.indexOf("x64") >= 0 && ar.indexOf("arm64") >= 0) ar = [];
+    if (!os.length && !ar.length) return unknown ? null : true;
+    var io = item.platform ? (platWord(item.platform) || {}).os || null : null, ia = item.arch ? (platWord(item.arch) || {}).arch || null : null;
+    if (os.length) { if (!io) return null; if (os.indexOf(io) < 0) return false; }
+    if (ar.length) { if (!ia) return null; if (ar.indexOf(ia) < 0) return false; }
+    return true;
+  }
+  function edFit(eds, item) {
+    var list = (eds || []).map(low).filter(function (e) { return e && e !== "-"; });
+    if (!list.length) return true;
+    var ie = low(item.edition).replace(/\s+/g, "_");
+    if (!ie) return null;
+    return list.some(function (e) { return e.replace(/\s+/g, "_") === ie; });
+  }
+  function normUpd(u) { return low(u).replace(/^update\s*/, "").replace(/^service pack\s*/, "sp").replace(/\s+/g, ""); }
+  // the item's upstream version: a distribution build (epoch:version-revision) compared with an upstream range loses its
+  // epoch and its distribution revision (1:9.2p1-2+deb12u3 -> 9.2p1); everything else is compared as listed
+  function upstreamOf(item) {
+    var v = String(item.version || "").trim();
+    if (!item.distro || !v) return v;
+    return v.replace(/^\d+:/, "").replace(/-[^-]*$/, "") || v;
+  }
+  function rangeText(r) {
+    if (r.all_versions) return "every version";
+    var s = [], lo = r.intro != null ? r.intro : r.from;
+    if (lo) s.push(lo + (r.intro_incl === false ? " < v" : " ≤ v"));
+    if (r.fixed) s.push((s.length ? "" : "v") + " < " + r.fixed);
+    else if (r.last) s.push((s.length ? "" : "v") + " ≤ " + r.last);
+    var t = s.join("").replace(/^\s+/, "");
+    if (!t && r.open) t = "every version (no upper bound stated)";
+    else if (r.open && !r.fixed && !r.last) t += " (no upper bound stated)";
+    var ex = Array.isArray(r.exact) ? r.exact : [];
+    if (ex.length) t += (t ? "; " : "") + "v = " + ex.slice(0, 5).join(", ") + (ex.length > 5 ? " (+" + (ex.length - 5) + " more)" : "");
+    if (r.update) t += " (update " + r.update + ")";
+    return String(t || "versions not stated").replace(/[\u0000-\u001f]/g, " ").slice(0, 200);
+  }
+  // the CPE update field is part of the version: "8.5" update "p1" is 8.5p1, update "-" the plain release only
+  function withUpdate(r, item, scheme) {
+    var u = r.update == null ? "" : String(r.update);
+    if (!u) return { r: r, fit: true };
+    var iu = normUpd(item.update);
+    if (u === "-") return { r: r, fit: iu ? false : true };
+    if (iu) return { r: r, fit: iu === normUpd(u) };
+    var ex = Array.isArray(r.exact) ? r.exact : [];
+    if (!ex.length || r.intro || r.fixed || r.last) return { r: r, fit: null };
+    var both = [], c = {};
+    for (var k in r) if (Object.prototype.hasOwnProperty.call(r, k)) c[k] = r[k];
+    ex.forEach(function (v) { var a = [v + u, v + "-" + u].filter(function (x) { return L.vcmp(x, x, scheme) === 0; }); if (a.length) both.push(a[0]); });
+    if (!both.length) return { r: r, fit: null };
+    c.exact = both; c.update = null;
+    return { r: c, fit: true };
+  }
+  // 7.6: every requirement group met by another item of the list (true), one not met (false), or not known (null)
+  function requiresFit(req, list) {
+    if (!req || !req.length) return true;
+    if (!Array.isArray(list)) return null;
+    var groups = {}, g, out = true;
+    req.forEach(function (q) { var k = String(q.grp == null ? 0 : q.grp); (groups[k] = groups[k] || []).push(q); });
+    for (g in groups) {
+      var res = groups[g].map(function (q) {
+        if (!q.id) return null;
+        var on = list.filter(function (it) { return it && Array.isArray(it.ids) && it.ids.indexOf(q.id) >= 0; });
+        if (!on.length) return null;
+        if (q.all_versions) return true;
+        var bounded = q.intro || q.fixed || q.last || (q.exact && q.exact.length);
+        if (!bounded) return true;
+        var any = null;
+        for (var i = 0; i < on.length; i++) { var m = on[i].version ? L.inRange(on[i].version, q) : null; if (m === true) return true; if (m === false && any === null) any = false; }
+        return any === false ? false : null;
+      });
+      var gr = res.indexOf(true) >= 0 ? true : res.indexOf(null) >= 0 ? null : false;
+      if (gr === false) return false;
+      if (gr === null) out = null;
+    }
+    return out;
+  }
+  function moduleFit(mods, item) {
+    if (!mods || !mods.length) return true;
+    var have = (Array.isArray(item.modules) ? item.modules : []).map(function (m) { return norm(m); });
+    var name = " " + norm(item.name) + " ";
+    return mods.some(function (m) { var w = norm(m); return w && (have.indexOf(w) >= 0 || name.indexOf(" " + w + " ") >= 0); }) ? true : null;
+  }
+  function stratumKey(state, steps, strength) {
+    var dec = steps.filter(function (s) { return s.decides; });
+    var sc = uniq(dec.map(function (s) { return s.scheme; })).sort(), src = uniq(dec.map(function (s) { return s.src; })).sort(function (a, b) { return SRC_ORDER.indexOf(a) - SRC_ORDER.indexOf(b); });
+    return [state, sc.join("+") || "generic", strength || "-", src.join("+") || "-"].join("|");
+  }
+  L.stratumKey = function (v) {
+    if (!v || typeof v !== "object") return null;
+    var st = v.raw_state || v.state;
+    if (st !== "affected" && st !== "not_affected" && st !== "fixed_in_build") return null;
+    return v.stratum || stratumKey(st, v.steps || [], v.product && v.product.strength);
+  };
+
+  L.matchVerdict = function (item, cveId, ranges, ctx) {
+    item = item && typeof item === "object" ? item : {}; ctx = ctx && typeof ctx === "object" ? ctx : {};
+    var P = ctx.product && typeof ctx.product === "object" ? ctx.product : {}, T = ctx.trust && typeof ctx.trust === "object" ? ctx.trust : {};
+    var ids = Array.isArray(P.ids) && P.ids.length ? P.ids : P.id ? [P.id] : [];
+    var reasons = [], notes = [], steps = [];
+    // identity (6.3, 12.3a): the strength that decides; C, fuzzy, an untrusted AI alias and a B alias of a vendor that did not
+    // pass the identity test give no decisive verdict
+    var raw = P.strength || null, eff = raw;
+    if (raw === "AI") eff = T.ai_trusted === true ? "B" : "C";
+    if (raw === "B" && Array.isArray(T.b_vendors) && T.b_vendors.indexOf(P.vendor_key || String(P.id || "").split(":")[0]) < 0) eff = "C";
+    var decisiveId = eff === "A" || eff === "B";
+    var exactId = P.exact !== undefined ? P.exact === true : raw === "A";
+    if (Array.isArray(P.ambiguous) && P.ambiguous.length > 1) addR(reasons, "AMBIGUOUS_PRODUCT");
+    else if (!decisiveId) addR(reasons, "WEAK_IDENTITY");
+    var mine = (Array.isArray(ranges) ? ranges : []).filter(function (r) {
+      return r && typeof r === "object" && (!r.cve || r.cve === cveId) && (!r.product_id || !ids.length || ids.indexOf(r.product_id) >= 0);
+    });
+    if (!mine.length) addR(reasons, "NAME_ONLY");
+    var ver = String(item.version == null ? "" : item.version).trim();
+    if (!ver) addR(reasons, "NO_VERSION_IN_LIST");
+    if (P.release_unknown) addR(reasons, "RELEASE_UNKNOWN");
+    // a CVE JSON 5 entry whose defaultStatus is "affected" says every version outside its rows is affected
+    var seenDef = {}, all = mine.slice();
+    mine.forEach(function (r) {
+      var pr = r.product_ref || {};
+      if (pr.default_status !== "affected" || r.all_versions) return;
+      var k = r.src + "|" + JSON.stringify(pr);
+      if (seenDef[k]) return; seenDef[k] = 1;
+      all.push({ cve: r.cve, src: r.src, ref: r.ref, status: "affected", all_versions: true, intro: null, fixed: null, last: null, exact: [], product_ref: pr, platforms: r.platforms, modules: r.modules, _default: true });
+    });
+    var upstream = upstreamOf(item), bySrc = {}, distro = [];
+    all.forEach(function (r0) {
+      var src = String(r0.src || "?"), sc = rangeScheme(r0, P.scheme), pr = r0.product_ref || {};
+      var st = { src: src, status: r0.status === "unaffected" ? "unaffected" : "affected", range: rangeText(r0), scheme: sc.s, result: null, ref: r0.ref || "", reasons: [] };
+      if (r0._default) st.range = "every version outside the listed ones (the entry's default status)";
+      var isDistro = r0.distro && r0.distro.name;
+      if (isDistro) {
+        st.distro = r0.distro.name + (r0.distro.release ? " " + r0.distro.release : "");
+        var id = item.distro || null;
+        if (!id || low(id.name) !== low(r0.distro.name) || (r0.distro.release && String(id.release || "") !== String(r0.distro.release))) { st.result = "excluded"; st.why = "another distribution's build"; steps.push(st); return; }
+      }
+      // 7: conditions
+      var cond = [], fit = true, f;
+      var u = withUpdate(r0, item, sc.s), r = u.r;
+      f = u.fit; if (f === false) fit = false; else if (f === null) cond.push("EDITION_UNKNOWN");
+      f = platFit((r.platforms || []).concat(r.target_sw ? [r.target_sw] : [], r.target_hw ? [r.target_hw] : []), item); if (f === false) fit = false; else if (f === null) cond.push("PLATFORM_UNKNOWN");
+      f = edFit(r.editions, item); if (f === false) fit = false; else if (f === null) cond.push("EDITION_UNKNOWN");
+      f = requiresFit(r.requires, ctx.list); if (f === false) fit = false; else if (f === null) cond.push("CONFIG_DEPENDENT");
+      f = moduleFit(r.modules, item); if (f === null) cond.push("COMPONENT_ONLY");
+      if (!fit) { st.result = "excluded"; st.why = "its platform, edition, update or required product is not the item's"; steps.push(st); return; }
+      if (!ver) { st.result = null; steps.push(st); return; }
+      // a distribution build is compared whole with a range in its own packaging scheme, and by its upstream part elsewhere
+      var v = isDistro || sc.s === "deb" || sc.s === "rpm" ? ver : upstream, res, rr = [];
+      var rs = {}; for (var k in r) if (Object.prototype.hasOwnProperty.call(r, k)) rs[k] = r[k];
+      rs.scheme = sc.s; rs.versionType = undefined;
+      var exactOnly = Array.isArray(rs.exact) && rs.exact.length && !rs.intro && !rs.fixed && !rs.last && !rs.all_versions && !rs.open;
+      if (st.status === "unaffected") {
+        var m = rs.all_versions ? true : L.inRange(v, rs);
+        res = m === true && !cond.length ? "out" : "none";
+        if (m === true) st.covers = true;
+        if (m === true && cond.length) rr = cond.slice();
+      } else {
+        // a range whose own bounds are not versions of its scheme, or cannot be ordered against each other, decides nothing
+        var bad = [rs.intro, rs.fixed, rs.last].filter(function (b) { return b != null && b !== ""; }).some(function (b) { return L.vcmp(b, b, sc.s) !== 0; }) ||
+          (rs.intro && (rs.fixed || rs.last) && L.vcmp(rs.intro, rs.fixed || rs.last, sc.s) === null);
+        var e = rs.all_versions ? { result: "in", reasons: [] } : bad ? { result: null, reasons: ["UNORDERABLE_VERSION"] } : L.evalRange(v, rs);
+        res = e.result; rr = e.reasons.slice();
+        if (!sc.known) addR(rr, "UNKNOWN_SCHEME");
+        if (res === "in") {
+          if (rs.open) { res = null; addR(rr, "OPEN_RANGE"); }
+          else if (rs.all_versions) {
+            st.all_versions = true;
+            if (src === "kev") { res = null; addR(rr, "NO_VERSION_DATA"); }
+            else if (!exactId) { res = null; addR(rr, "WEAK_IDENTITY"); }
+          }
+          if (res === "in" && cond.length) { res = null; cond.forEach(function (c) { addR(rr, c); }); }
+          if (res === "in" && rs.text_parsed) st.text_parsed = true;
+        } else if (res === "out") {
+          if (!sc.known) { res = null; }
+          else if (pr.cut) { res = null; addR(rr, "NO_VERSION_DATA"); }
+          else if (pr.default_status === "unknown") res = "none";
+          if (exactOnly) st.exact_miss = true;
+        } else if (res === "fixed_in_build" && cond.length) { res = null; cond.forEach(function (c) { addR(rr, c); }); }
+        if (res === "out" && rs.text_parsed) st.text_parsed = true;
+      }
+      st.result = res; st.reasons = rr;
+      if (r0.may_clear === false || (src === "ai" && r0.may_clear !== true)) st.no_clear = "ai";
+      var nc = Array.isArray(T.no_clear) ? T.no_clear : [];
+      if (nc.indexOf(src) >= 0 || (pr.org && nc.indexOf(src + ":" + low(pr.org)) >= 0) || (pr.vendor && nc.indexOf(src + ":" + low(pr.vendor)) >= 0)) st.no_clear = st.no_clear || "trust";
+      steps.push(st);
+      if (isDistro) distro.push(st); else (bySrc[src] = bySrc[src] || []).push(st);
+    });
+    // 8.2 step 4: a miss on an exact list says nothing when the same source also gives bounded ranges for the product
+    Object.keys(bySrc).forEach(function (s) {
+      var list = bySrc[s], bounded = list.some(function (x) { return x.status === "affected" && !x.exact_miss && x.result !== "excluded"; });
+      list.forEach(function (x) { if (x.exact_miss && x.result === "out" && bounded) x.result = "none"; });
+    });
+    // one answer per source: an explicit unaffected statement for this version wins inside its source; then in, fixed in
+    // build, undecided, out; a source that only says nothing has no data. A clear from a source that may not clear is no data.
+    function sourceOf(list) {
+      var live = list.filter(function (x) { return x.result !== "excluded"; });
+      var cov = live.filter(function (x) { return x.status === "unaffected" && x.result === "out" && x.covers; });
+      var ins = live.filter(function (x) { return x.status === "affected" && x.result === "in"; });
+      var fx = live.filter(function (x) { return x.result === "fixed_in_build"; });
+      var nul = live.filter(function (x) { return x.result === null; });
+      var outs = live.filter(function (x) { return x.result === "out"; });
+      if (cov.length) return { r: "out", by: cov.concat(outs.filter(function (x) { return cov.indexOf(x) < 0; })) };
+      if (ins.length) return { r: "in", by: ins };
+      if (fx.length) return { r: "fixed_in_build", by: fx };
+      if (nul.length) return { r: null, by: nul };
+      if (outs.length) return { r: "out", by: outs };
+      return { r: "none", by: [] };
+    }
+    var res = {};
+    Object.keys(bySrc).forEach(function (s) {
+      var o = sourceOf(bySrc[s]);
+      if (o.r === "out" && o.by.some(function (x) { return x.no_clear; })) {
+        o.by.forEach(function (x) { if (x.no_clear) addR(x.reasons, "UNPROVEN"); });
+        if (o.by.every(function (x) { return x.no_clear; })) o = { r: "none", by: o.by, unproven: true };
+      }
+      res[s] = o;
+    });
+    // 8.2 step 6: a distribution build statement for the item's own build
+    if (distro.length) {
+      var d = sourceOf(distro);
+      if (d.r === "out" && d.by.every(function (x) { return x.no_clear; })) d = { r: "none", by: d.by, unproven: true };
+      if (d.r === "out") Object.keys(res).forEach(function (s) { if (res[s].r === "in") { res[s].by.forEach(function (x) { x.result = "fixed_in_build"; x.why = "the distribution's own build is fixed"; }); res[s] = { r: "fixed_in_build", by: res[s].by.concat(d.by) }; } });
+      res["distro"] = d;
+    }
+    var srcs = Object.keys(res), pick = function (r) { return srcs.filter(function (s) { return res[s].r === r; }); };
+    var inS = pick("in"), fxS = pick("fixed_in_build"), nuS = pick(null), outS = pick("out"), noneS = pick("none");
+    var state = "check", dec = [];
+    if (inS.length) { state = "affected"; inS.forEach(function (s) { dec = dec.concat(res[s].by); }); if (outS.length || nuS.length) addR(notes, "SOURCES_DISAGREE"); }
+    else if (fxS.length) { state = "fixed_in_build"; fxS.forEach(function (s) { dec = dec.concat(res[s].by); }); }
+    else if (nuS.length) { nuS.forEach(function (s) { res[s].by.forEach(function (x) { x.reasons.forEach(function (c) { addR(reasons, c); }); }); }); if (outS.length) addR(reasons, "SOURCES_DISAGREE"); if (!res[nuS[0]].by.some(function (x) { return x.reasons.length; })) addR(reasons, "UNORDERABLE_VERSION"); }
+    else if (outS.length) { state = "not_affected"; outS.forEach(function (s) { dec = dec.concat(res[s].by); }); }
+    else if (ver && mine.length) { if (noneS.some(function (s) { return res[s].unproven; })) addR(reasons, "UNPROVEN"); else addR(reasons, "NO_VERSION_DATA"); }
+    dec.forEach(function (x) { x.decides = true; });
+    // 8.4: confidence; a finding that rests only on a text pattern is medium on an exact identity and "check" on a B identity
+    var confidence = null;
+    if (state !== "check") {
+      var textOnly = dec.length && dec.every(function (x) { return x.text_parsed; }), aiOnly = dec.length && dec.every(function (x) { return x.src === "ai"; });
+      confidence = eff === "A" ? (textOnly || aiOnly ? "medium" : "high") : textOnly || aiOnly ? "low" : "medium";
+      if (textOnly && eff !== "A") { addR(reasons, "TEXT_PARSED_ONLY"); }
+      if (dec.some(function (x) { return x.all_versions; })) addR(notes, "ALL_VERSIONS");
+    }
+    var rawState = state;
+    if (state !== "check" && (reasons.length || !ver || !decisiveId)) state = "check";
+    var out = { item: txt((item.raw || [item.vendor, item.name, item.version].filter(Boolean).join(" ")) + (item.line ? "  · line " + item.line : ""), 240),
+      product: { id: P.id || null, how: txt(P.how || P.via || "", 160), strength: raw }, cve: cveId, state: state, verdict: state,
+      reason: null, reasons: reasons, confidence: state === "check" ? null : confidence, sources: uniq(steps.filter(function (x) { return x.result !== "excluded"; }).map(function (x) { return x.src; })), steps: steps, notes: notes, stratum: null };
+    if (rawState !== "check") { out.raw_state = rawState; out.stratum = stratumKey(rawState, steps, raw); }
+    // gates 3 and 4 (12.5): a decisive verdict ships only from a proven stratum, and no clear while the false-clear bar fails
+    if (state !== "check") {
+      if (ctx.strata && typeof ctx.strata === "object") {
+        var p = ctx.strata[out.stratum];
+        if (!p || p.proven !== true) { state = "check"; addR(reasons, "UNPROVEN"); }
+        else out.proven = { precision: p.precision, n: p.n };
+      }
+      if (state === "not_affected" && ctx.clear_ok === false) { state = "check"; addR(reasons, "UNPROVEN"); delete out.proven; }
+    }
+    if (state === "check") { out.confidence = null; delete out.proven; if (!reasons.length) addR(reasons, rawState === "check" ? "NO_VERSION_DATA" : "UNPROVEN"); }
+    out.state = out.verdict = state;
+    out.reason = reasons[0] || null;
+    steps.forEach(function (x) { if (!x.reasons.length) delete x.reasons; });
+    return out;
+  };
+
   /* ---- names ---- */
   var GENERIC = { server: 1, client: 1, manager: 1, core: 1, enterprise: 1, security: 1, cloud: 1, connect: 1, gateway: 1, office: 1, desktop: 1, agent: 1, platform: 1, suite: 1, center: 1, service: 1, services: 1, firmware: 1, software: 1, edge: 1, access: 1, one: 1, pro: 1 };
   // Does an inventory name refer to this vendor/product? Every word of the product must be in the name;

@@ -5,14 +5,15 @@ name: CVE corpus (CVE List, EPSS)
 # when it fell behind the change log), apply the CVE List's change log, attach EPSS once a day and CISA known-exploited
 # dates, save it again, and file new notable CVEs (exploited per CISA, on KEV, or CVSS 9+) as leads for the
 # research loop. For My software matching it also keeps the product dictionary (data/products) and the rules-only range
-# sources (vendor CSAF, OSV, KEV; scripts/ranges.mjs, ranges in cache/cve/ranges, counts in data/ranges/meta.json).
+# sources (vendor CSAF, OSV, KEV; scripts/ranges.mjs, ranges in cache/cve/ranges, counts in data/ranges/meta.json) and the
+# match build (scripts/match-build.mjs: lookup files in cache/cve/match, measurements and gates in data/match/meta.json).
 # Its commit starts a deploy, which publishes the lookup files.
 on:
   schedule:
     - cron: "41 * * * *"
   push:
     branches: [main]
-    paths: [".github/workflows/cve.yml", "scripts/cve.mjs", "scripts/lib/cve.mjs", "scripts/cve-baseline.sh", "scripts/products.mjs", "scripts/lib/products.mjs", "scripts/ranges.mjs", "scripts/lib/ranges.mjs", "config/match/**"]
+    paths: [".github/workflows/cve.yml", "scripts/cve.mjs", "scripts/lib/cve.mjs", "scripts/cve-baseline.sh", "scripts/products.mjs", "scripts/lib/products.mjs", "scripts/ranges.mjs", "scripts/lib/ranges.mjs", "scripts/match-build.mjs", "scripts/lib/match-verdict.mjs", "scripts/lib/match-gates.mjs", "site/workbench-lib.js", "config/match/**"]
   # GitHub runs scheduled workflows late or not at all under load (19 Nov 2026: collect ran 3 times in a day), so every
   # finished deploy also starts this workflow; the gate below lets it through only when it is due
   workflow_run:
@@ -129,6 +130,16 @@ jobs:
         continue-on-error: true
         timeout-minutes: 10
         run: node scripts/ranges.mjs kev
+      - name: The match build (verdicts measured on the gold set, the gates, the lookup files; no AI model)
+        # Match schema 2, 11, 12: every range joined to its product, the lookup files (cache/cve/match/, a back-end output
+        # until the page switches to it), the version orders checked against their reference implementations (gate 1), the
+        # gold set re-run (gate 2), decisive precision per stratum (gate 3) and the false-clear bar (gate 4), the ground-truth
+        # test, coverage (gate 5) -> data/match/meta.json. Optional and time-boxed: a refused or failed build keeps the last
+        # good lookup and is a pipeline-alert; it never stops the corpus from being saved or the commit below.
+        if: steps.gate.outputs.go == '1'
+        continue-on-error: true
+        timeout-minutes: 25
+        run: node scripts/match-build.mjs build --minutes 20
       - name: Audit our counts against NVD and CISA
         if: steps.gate.outputs.go == '1'
         continue-on-error: true
@@ -147,7 +158,8 @@ jobs:
           node -e 'const f="data/status.json",fs=require("fs"),s=JSON.parse(fs.readFileSync(f)),c=require(process.env.CVE_CORPUS+"/state.json");s.last_cve_at=new Date().toISOString().replace(/\.\d+Z$/,"Z");s.cve_total=c.total||s.cve_total;s.cve_note=`${c.total||"?"} CVEs; changes to ${c.delta_since||"?"}; EPSS ${c.epss_date||"?"}; ${(c.pending||[]).length} waiting`;fs.writeFileSync(f,JSON.stringify(s,null,2)+"\n")'
           prod=""; [ -d data/products ] && prod=data/products
           rng=""; [ -d data/ranges ] && rng=data/ranges
-          node scripts/data-commit.mjs "data: CVE corpus updated" data/leads data/status.json $prod $rng
+          mb=""; [ -f data/match/meta.json ] && mb=data/match/meta.json
+          node scripts/data-commit.mjs "data: CVE corpus updated" data/leads data/status.json $prod $rng $mb
       - name: Alert on failure
         if: failure()
         run: |

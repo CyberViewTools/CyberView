@@ -1,0 +1,100 @@
+/* CyberView app navigation (owner, 2026-11-29): one navigation element on every page instead of a top menu bar.
+   Wide screens: a glass rail fixed to the left edge (Hoot, the sections, X); the page is moved over, nothing sits under it.
+   Phones: Hoot in a slim top row and a floating glass dock at the bottom (four sections and More); More opens a sheet
+   above the dock with every section, never a side menu. Markup: <header class="rail"> with nav.sitenav (scripts/pages.mjs
+   railMarkup; the same markup in the static pages). Loaded last on every page, so it overrides each page's own styles. It sits under dialogs and their backdrops (z-index 15).
+   Icons are CSS masks (data: images, allowed by the CSP's img-src); the link text stays the real section name. */
+:root{--railw:96px;--dockh:66px;--barh:0px}   /* --barh: no bar sticks to the top any more, so sticky panels start at the top */
+@view-transition{navigation:auto}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.18s}
+
+header.rail{all:revert;box-sizing:border-box;position:fixed;left:0;top:0;bottom:0;width:var(--railw);z-index:15;display:flex;flex-direction:column;align-items:stretch;gap:2px;
+  padding:14px 8px 14px;overflow-x:hidden;overflow-y:auto;scrollbar-width:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02) 40%),rgba(26,28,36,.30);
+  -webkit-backdrop-filter:blur(28px) saturate(185%);backdrop-filter:blur(28px) saturate(185%);
+  border-right:1px solid rgba(255,255,255,.12);view-transition-name:cv-rail}
+.rail .brand{display:flex;justify-content:center;margin:0 0 10px;padding:4px 0;border-radius:14px}
+.rail .brand img{display:block;width:38px;height:38px}
+.rail .sitenav{display:flex;flex-direction:column;gap:2px;margin:0;padding:0}
+.rail .sitenav a,.rail .navbtn{all:unset;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:4px;padding:9px 2px 8px;border-radius:14px;cursor:pointer;
+  color:var(--muted,#b9bdc6);font:600 10.5px/1.15 var(--font,Inter,system-ui,sans-serif);letter-spacing:-.1px;text-align:center;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.rail .sitenav a::before,.rail .navbtn::before,.navsheet .sheetnav a::before{content:"";flex:none;width:22px;height:22px;background:currentColor;
+  -webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+.rail .sitenav a:hover,.rail .navbtn:hover{color:var(--ink,#f5f5f7);background:rgba(255,255,255,.08)}
+.rail .sitenav a[aria-current="page"]{color:var(--ink,#f5f5f7);background:rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.16)}
+.rail .sitenav a:focus-visible,.rail .navbtn:focus-visible,.rail .brand:focus-visible{outline:2px solid var(--accent,#6cb6ff);outline-offset:-2px}
+.rail .navbtn{display:none}
+.rail .spacer{flex:1;min-height:8px}
+.rail .xlink{display:inline-flex;align-self:center;margin-top:6px}
+a[href="./"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18'/%3E%3C/svg%3E")}
+a[href="vulnerabilities.html"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6z'/%3E%3Cpath d='M12 8v5M12 16v.5'/%3E%3C/svg%3E")}
+a[href="tools.html"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14.5 6.5a4 4 0 0 0 5 5L11 20a2.1 2.1 0 0 1-3-3z'/%3E%3C/svg%3E")}
+a[href="library.html"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 4.5h4.5v15H5zM9.5 4.5H14v15H9.5zM15.3 7l3.4-.9 2.6 12.4-3.4.9z'/%3E%3C/svg%3E")}
+a[href="trends.html"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 17l6-6 4 4 8-8M15 7h6v6'/%3E%3C/svg%3E")}
+a[href="tabletop.html"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 21V4M5 4h12l-2 4 2 4H5'/%3E%3C/svg%3E")}
+a[href="community.html"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 5h16v11H9l-5 4z'/%3E%3C/svg%3E")}
+a[href="about.html"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 11v6M12 7.5v.5'/%3E%3C/svg%3E")}
+.rail .navbtn{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23000'%3E%3Ccircle cx='5' cy='12' r='1.9'/%3E%3Ccircle cx='12' cy='12' r='1.9'/%3E%3Ccircle cx='19' cy='12' r='1.9'/%3E%3C/svg%3E")}
+
+/* the page moves over: nothing is drawn under the rail */
+body{padding-left:var(--railw)}
+#stage{left:var(--railw)}
+.ui{left:calc(var(--railw) + 12px)}
+/* the map page's own Hoot gives way to the rail's; it stays the page heading for screen readers */
+header.glass h1 .logo{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+body.wall header.rail{display:none}
+body.wall{padding-left:0}
+
+/* the map page on wide screens: one bar. Its buttons (Refresh, wall, full screen, shortcuts) sit at the right end of the
+   row that holds the view switcher and the counts, instead of in a row of their own */
+@media (min-width:901px) and (min-height:521px),(min-width:901px) and (pointer:fine){
+  header.glass{position:relative}
+  header.glass .top{position:absolute;top:10px;right:14px;z-index:1;flex-wrap:nowrap;gap:8px}
+  header.glass .top .spacer{display:none}
+  header.glass .meta{padding-right:300px;min-height:38px}
+}
+@media (max-width:1360px) and (min-width:901px){header.glass .meta{padding-right:230px}}
+
+/* phones (and phones on their side): Hoot on top, the dock at the bottom, More opens a sheet above the dock */
+@media (max-width:900px),(max-height:520px) and (pointer:coarse){
+  body{padding-left:0;padding-bottom:calc(var(--dockh) + 22px + env(safe-area-inset-bottom,0px))}
+  #stage{left:auto}
+  .ui{left:auto}
+  header.glass h1 .logo{position:static;width:32px;height:32px;overflow:visible;clip-path:none}
+  header.rail{position:static;width:auto;flex-direction:row;align-items:center;gap:0;padding:10px 14px 0;overflow:visible;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;border:0;view-transition-name:none}
+  header.rail.onmap{padding:0}
+  header.rail.onmap .brand{display:none}
+  .rail .brand{margin:0;padding:0}
+  .rail .brand img{width:34px;height:34px}
+  .rail .spacer,.rail .xlink{display:none}
+  .rail .sitenav{position:fixed;z-index:15;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));height:var(--dockh);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;padding:6px;
+    border-radius:26px;background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.03)),rgba(26,28,36,.36);
+    -webkit-backdrop-filter:blur(22px) saturate(185%);backdrop-filter:blur(22px) saturate(185%);
+    border:1px solid rgba(255,255,255,.16);box-shadow:0 10px 30px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.14);view-transition-name:cv-rail}
+  /* the map page uses no blur on phones (it repaints while the page scrolls), so its dock is less see-through */
+  .rail.onmap .sitenav{-webkit-backdrop-filter:none;backdrop-filter:none;background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.02)),rgba(24,26,33,.80)}
+  .rail .sitenav a,.rail .navbtn{padding:6px 0 5px;gap:3px;border-radius:20px;font-size:10px;overflow:hidden;justify-content:center}
+  .rail .sitenav a[href="tools.html"],.rail .sitenav a[href="tabletop.html"],.rail .sitenav a[href="community.html"],.rail .sitenav a[href="about.html"]{display:none}
+  /* the full name stays the link text; the dock shows the short form */
+  .rail .sitenav a[href="vulnerabilities.html"]{font-size:0}
+  .rail .sitenav a[href="vulnerabilities.html"]::after{content:"Vulns";font-size:10px}
+  .rail .navbtn{display:flex}
+  .rail .navbtn[aria-expanded="true"],
+  .rail .sitenav:has(a[href="tools.html"][aria-current],a[href="tabletop.html"][aria-current],a[href="community.html"][aria-current],a[href="about.html"][aria-current]) .navbtn{color:var(--ink,#f5f5f7);background:rgba(255,255,255,.14)}
+  .navsheet{position:fixed;z-index:16;inset:auto 10px calc(var(--dockh) + 20px + env(safe-area-inset-bottom,0px)) 10px;max-height:min(70vh,520px);overflow:auto;overscroll-behavior:contain;padding:12px 12px 14px;border-radius:26px;
+    background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.02)),rgba(22,24,31,.93);border:1px solid rgba(255,255,255,.16);box-shadow:0 18px 46px rgba(0,0,0,.5)}
+  .navsheet[hidden]{display:none}
+  .navsheet .sheethead{margin:0 2px 8px 6px;font-size:15px;color:var(--muted,#b9bdc6)}
+  .navsheet .sheetclose{width:36px;height:36px;font-size:20px}
+  .navsheet .sheetnav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .navsheet .sheetnav a{display:flex;align-items:center;gap:10px;padding:13px 12px;font-size:15px;border-radius:16px;background:rgba(255,255,255,.05);color:var(--ink,#f5f5f7);box-shadow:none}
+  .navsheet .sheetnav a[aria-current="page"]{background:rgba(255,255,255,.16);box-shadow:inset 0 0 0 1px var(--accent,#6cb6ff)}
+  .navsheet .sheetx{margin-top:8px}
+  /* things each page fixes to the bottom of a phone screen sit above the dock */
+  #toMap{bottom:calc(var(--dockh) + 24px + env(safe-area-inset-bottom,0px))}
+  .replay{bottom:calc(var(--dockh) + 20px + env(safe-area-inset-bottom,0px))}
+  body.nav-open{overflow:auto}
+  body.wall{padding-bottom:0}
+}
+@media print{header.rail,.navsheet{display:none!important}body{padding-left:0!important;padding-bottom:0!important}}

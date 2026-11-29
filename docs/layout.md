@@ -30,6 +30,7 @@ supabase/migrations/     accounts schema with row-level security; tests/sql/ att
 scripts/alerts.mjs       email alerts (alerts.yml; secrets in GitHub only); docs/accounts.md and docs/legal.md explain both
 site/logo.svg, *.png     logo (Hoot, the CyberView owl) and icons: favicon.ico/.svg, icon-48/192/512, apple-touch-icon,
                          og-image.png (link-preview card), site.webmanifest (install name and icons)
+site/rail.css            the app navigation on every page (owner, 2026-11-29): a glass rail fixed to the left on wide screens, Hoot on top and a dock at the bottom on phones (four sections and More, which opens a sheet with every section), page cross-fades; loaded last, sits under dialogs. Markup: railMarkup in scripts/pages.mjs and the same block in the static pages
 site/seo.js              search-engine data on every page: the site's name, its other names (CyberView Tools, CyberView AI) and the Hoot logo (schema.org), added as a data block
 site/sitemap.xml         (built) the page list for search engines, written by scripts/pages.mjs from its SITEMAP list; robots.txt points at it
 site/robots.txt          crawler rules: search engines may index the pages but not /data/ or /vendor/; named AI-training and bulk-scraper crawlers are asked not to crawl. Advisory only; it stops no one from reading public pages

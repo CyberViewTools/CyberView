@@ -130,13 +130,15 @@ export function render(name, body, cfg, page = {}) {
 <meta property="og:title" content="${esc(title)} · CyberView">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="https://cyberview.tools/${name}.html">
-<meta property="og:image" content="https://cyberview.tools/og-image.png">
+<meta property="og:image" content="https://cyberview.tools/og-image.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="CyberView: Hoot the owl beside the live cyber threat map">
+<meta property="og:image:alt" content="CyberView: Hoot the owl beside the live cyber threat map, with tools for defenders and everyday users">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="${xHandle()}">
-<meta name="twitter:image" content="https://cyberview.tools/og-image.png">
+<meta name="twitter:image" content="https://cyberview.tools/og-image.png?v=2">
+<meta name="twitter:image:alt" content="CyberView: Hoot the owl beside the live cyber threat map, with tools for defenders and everyday users">
+<meta name="twitter:creator" content="${xHandle()}">
 <link rel="stylesheet" href="archive.css">
 <link rel="stylesheet" href="rail.css">
 </head>

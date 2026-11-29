@@ -71,7 +71,7 @@ var BASIS={stated:"stated by the source",inferred:"inferred by "+AI_BY,keyword:"
 function basisNote(list,k){var b=k==="layer"?"layerBasis":"secgBasis",c={stated:0,inferred:0,keyword:0};list.forEach(function(e){if(own(c,e[b]))c[e[b]]++;});
   return (k==="layer"?"Attack surface":"Sector")+": "+c.stated+" "+BASIS.stated+", "+c.inferred+" "+BASIS.inferred+", "+c.keyword+" keyword-assigned from the wording (can be wrong).";}
 function basisEl(list,k){var p=el("p","cav basis",basisNote(list,k));p.dataset.basis=k;return p;}
-var BUILD={version:"2.03",date:"2026-11-29"};
+var BUILD={version:"2.04",date:"2026-11-29"};
 var viz={lane:"layer",mat:"layer"};
 var kev=[],ripples=null;
 function own(o,k){return typeof k==="string"&&Object.prototype.hasOwnProperty.call(o,k);}
@@ -3014,6 +3014,9 @@ document.addEventListener("keydown",function(ev){
   else if(!typing&&(ev.key==="w"||ev.key==="W")&&!modalOpen){wallStart();}
 });
 if(window.ResizeObserver){var rt=0;var rsz="";new ResizeObserver(function(){var r=$("stage").getBoundingClientRect(),k=Math.round(r.width)+"x"+Math.round(r.height)+"|"+(window.innerWidth>900);if(k===rsz)return;rsz=k;clearTimeout(rt);rt=setTimeout(function(){layout();render();},140);}).observe($("stage"));
+  /* the map bar grows after the first layout (the wire line, counts and fonts arrive later, and it wraps on narrower
+     screens): keep --hdr in step so the zoom controls and layers panel sit below it, never over it */
+  var hdrEl=document.querySelector("header.glass"),hdrH=0;if(hdrEl)new ResizeObserver(function(){var h=Math.round(hdrEl.getBoundingClientRect().height);if(!h||h===hdrH)return;hdrH=h;document.documentElement.style.setProperty("--hdr",h+"px");clearTimeout(rt);rt=setTimeout(function(){layout();render();},140);}).observe(hdrEl);
   window.addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(function(){var k2=window.innerWidth+"x"+window.innerHeight;if(wide||k2.split("x")[0]!==String(lastW)){lastW=window.innerWidth;layout();render();}},160);});}
 var lastW=window.innerWidth;
 setInterval(function(){renderStats(lastList);if(state.tab==="ins")renderInsights(lastList);},60000);

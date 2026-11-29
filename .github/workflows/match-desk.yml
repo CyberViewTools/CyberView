@@ -2,15 +2,18 @@ name: Match desks
 
 # The matching desks of My software (routines match-alias, match-range and match-gold, scripts/match-desk.mjs; match schema
 # 3.4 step 8, 4.6, 12.4 and 13; owner 2026-11-27/28): AI on public CVE data and public vendor advisories only, never on client data, each answer
-# approved by a second, separate call. Billing: ONLY the API key (repository secret CYBERVIEW_FALLBACK_ANTHROPIC_API_KEY,
-# handed to each call as ANTHROPIC_API_KEY; the repository variable ANTHROPIC_WORKSPACE_ID is sent as the
-# anthropic-workspace-id header), never the subscription, and no monthly cap of their own: they stop only when the key has
-# no credit left or hits its own limit, which opens a pipeline-alert (`node scripts/match-desk.mjs alert`).
+# approved by a second, separate call. Billing: ONLY the API key (repository secret CYBERVIEW_FALLBACK_ANTHROPIC_API_KEY), never
+# the subscription: the desks call the Claude API directly from Node (scripts/lib/claude-api.mjs; no Claude Code install), and
+# the repository variable ANTHROPIC_WORKSPACE_ID is sent as the anthropic-workspace-id header. Each desk has its own monthly
+# cap (config/pipeline.json match.api); a desk stops when the key has no credit left, hits its own limit or the desk reaches
+# its cap, which opens one pipeline-alert (`node scripts/match-desk.mjs alert`). With match.api.batches on, a run submits its
+# work as a Message Batch (half price) and the next run collects the answers (data/match/batches/<job>.json).
 # SHIPS OFF. A scheduled or dispatched run does nothing unless the desk's routine is on ("active": true in routines.json).
 # "Run workflow" with test_items > 0 runs at most that many items as a test even while the routine is off (it bills the key).
-# While a desk's backfill is not done (data/match/desk.json backfill_done_at), a run that ends with work left dispatches the
-# next run at once, so the backfill runs continuously until its queue is empty; then the hourly schedule takes new and changed
-# input only. The proposers run on Sonnet during the backfill and on Haiku after it (config/models.json backfill_model and
+# In direct mode (match.api.batches false), while a desk's backfill is not done (data/match/desk.json backfill_done_at), a run
+# that ends with work left dispatches the next run at once, so the backfill runs continuously until its queue is empty; in
+# batch mode the hourly schedule collects and submits (a batch takes up to an hour or more). Then the hourly schedule takes
+# new and changed input only. The proposers run on Sonnet during the backfill and on Haiku after it (config/models.json backfill_model and
 # model); the checkers always on Sonnet. match-gold (the gold set, the proof of 99%) first reads the owner's answers (committed
 # packets and match-review issues from the owner, a member or a collaborator), rebuilds the silver set once a day and samples
 # new cases when none waits (scripts/match-gold.mjs, no AI), then labels with match-gold-labeller-1 (Sonnet) and
@@ -98,10 +101,6 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Install Claude Code
-        if: env.HAS_KEY == 'true' && steps.gate.outputs.go == 'true'
-        run: npm install -g @anthropic-ai/claude-code@2.1.331 && claude --version
-
       - name: The owner's answers, the silver set and new gold cases (match-gold; no AI)
         if: env.HAS_KEY == 'true' && steps.gate.outputs.go == 'true' && matrix.job == 'match-gold'
         env:
@@ -117,10 +116,9 @@ jobs:
         if: env.HAS_KEY == 'true' && steps.gate.outputs.go == 'true'
         env:
           CYBERVIEW_FALLBACK_ANTHROPIC_API_KEY: ${{ secrets.CYBERVIEW_FALLBACK_ANTHROPIC_API_KEY }}
-          WORKSPACE_ID: ${{ vars.ANTHROPIC_WORKSPACE_ID }}
+          ANTHROPIC_WORKSPACE_ID: ${{ vars.ANTHROPIC_WORKSPACE_ID }}
         run: |
           unset ANTHROPIC_API_KEY CLAUDE_CODE_OAUTH_TOKEN
-          if [ -n "$WORKSPACE_ID" ]; then export ANTHROPIC_CUSTOM_HEADERS="anthropic-workspace-id: $WORKSPACE_ID"; fi
           max=""; [ "$TEST_ITEMS" -gt 0 ] 2>/dev/null && max="--max $TEST_ITEMS"
           node scripts/match-desk.mjs run "$JOB" $max 2>&1 | tee out.txt
           { echo "Job: $JOB"; echo '```'; tail -8 out.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
@@ -138,7 +136,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: node scripts/finish.mjs "$JOB" || node scripts/finish.mjs "$JOB" --force
 
-      - name: Open or close the pipeline-alert (no credit, key limit)
+      - name: Open or close the pipeline-alert (no credit, key limit, monthly cap)
         if: env.HAS_KEY == 'true' && steps.gate.outputs.go == 'true' && always()
         env:
           GH_TOKEN: ${{ github.token }}

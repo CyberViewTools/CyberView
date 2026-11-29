@@ -153,14 +153,16 @@
   "api": {
    "enabled": true,
    "monthly_usd_cap": 75,
-   "month_caps": { "2026-11": 80 }
+   "month_caps": {
+    "2026-11": 80
+   }
   },
   "reread": 3,
   "audit_pct": 20,
   "audit_pause_pct": 5,
   "audit_min": 50,
-    "rewrite_hours": 24,
-    "audit_since": "2026-11-27T22:00:00Z"
+  "rewrite_hours": 24,
+  "audit_since": "2026-11-27T22:00:00Z"
  },
  "usage_budget": {
   "_note": "The Max plan has no dollar limit but a 5-hour and a weekly usage window, and it does not publish them. These are estimates (scripts/lib/usage.mjs reads data/usage/*.jsonl, headless workers only; the ops and interactive sessions use the same plan and are not counted, so keep a margin). Derived 2026-11-20 from 26.6 hours of the usage log (2026-11-19 04:35 to 11-20 07:13), no limit hit in that time: peak rolling 5 hours 86.0 M tokens and $40.05 (19 Nov 17:47 to 22:47, while two loops ran at once), x 1.5 = window_tokens and window_cost. The log holds less than a week, so the weekly figures are the peak rolling 24 hours (319.1 M tokens, $152.25) x 7 x 1.5. Levels: tight at tight_pct of either window (the loop runs only researchers on incidents and exploited flaws and reviewers past 20 minutes; the jobs in tight_skip_jobs wait), stop at stop_pct of the 5-hour window or on a real limit hit (no workers until the reset time the error gives, else limit_backoff_minutes). The weekly estimate never stops the loop by itself. Re-derive these once a full week of the log exists (node scripts/lib/usage.mjs prints the current level and the peaks). Owner, 2026-11-21: \"use whatever it needs\": the only protection left is the stop level. tight_cuts_work false (the default) makes tight work like ok: researchers, reviewers, updaters, grid and outage workers, the follow-up desk, gap searchers and the jobs in tight_skip_jobs all run; set it to true to restore the old tight behaviour (scripts/run-job.mjs workAt, scripts/dispatch.mjs). Re-derived 2026-11-22 (owner: fix the loop stopping for usage) from 3.6 days of the log: the 5-hour peak with no limit hit inside it is 126.1 M tokens and $74.42 (12:58 to 17:58 UTC on 22 Nov), x 1.5 = window_tokens 189 M and window_cost $112 (was 129 M / $60, which stopped the loop at $72 while no limit was near). Real 5-hour limit hits (2026-11-21 22:55, 2026-11-22 01:58 and 09:07) came at only $19 to $66 of headless spend because the ops and interactive sessions share the window and are not counted, so no headless-only estimate can predict them: the real-limit stop (a worker's limit error, until the reset time it gives) is what catches those. The weekly figures are left as they were: the 24-hour peak window includes those limit hits, and the account's 7-day limit was already at a warning, so the weekly estimate is not loosened. pipeline_reserve_pct (owner, 2026-11-23, after a code-build swarm used the whole 5-hour window on 22 November and the pipeline published nothing for 2.5 hours): this share of the 5-hour estimate is kept for the pipeline. Work that is not the pipeline (code builds, swarms) runs `node scripts/budget.mjs can-build` before it launches agents and between waves, and waits while it exits non-zero: the window above (100 - reserve)% of the estimate, or the plan refused a pipeline worker in the last hour (scripts/lib/usage.mjs canBuild). It does not change when the pipeline itself stops. A worker that hits the limit is recorded as that (ledger `limit`, `limit_until`), no further worker is started in that run, and the pipeline check reports \"usage limit reached, resets <time>\".",
@@ -193,13 +195,50 @@
   ]
  },
  "match": {
-  "_note": "The matching desks (scripts/match-desk.mjs, routines match-alias and match-range, .github/workflows/match-desk.yml; match schema 3.4 step 8, 4.6 and 13; owner 2026-11-27/28). AI on public CVE data and public vendor advisories only, never on client data; every answer is approved by a second, separate call. api_enabled: false parks both desks (they bill ONLY the API key, never the subscription, with no monthly cap of their own: they stop only when the key has no credit left or hits its own limit, which raises a pipeline-alert). ai_source_proven: the OWNER's switch, set only when the gold set has proven src \"ai\" ranges at 99% (schema 12.3c); until then AI ranges may flag affected and never clear an item (may_clear false). run_minutes: the most one runner run works; reserve_minutes: an item starts only with this much time left. alias: max_items names per run, concurrency batches in flight, batch names per proposer call. range: max_items CVEs per run, concurrency CVEs in flight, links advisory pages tried per CVE; structured_vendors and structured_assigners: CVEs left to the vendor's own CSAF feed (a structured source), never sent to the AI desk. Models: config/models.json (the proposers' backfill_model, Sonnet, until a desk's backfill queue first empties; then model, Haiku; the checkers Sonnet always).",
+  "_note": "The matching desks (scripts/match-desk.mjs, routines match-alias and match-range, .github/workflows/match-desk.yml; match schema 3.4 step 8, 4.6 and 13; owner 2026-11-27/28). AI on public CVE data and public vendor advisories only, never on client data; every answer is approved by a second, separate call. api_enabled: false parks all three desks (they bill ONLY the API key, never the subscription, calling the Claude API directly, scripts/lib/claude-api.mjs; they stop when the key has no credit left, hits its own limit or a desk reaches its monthly cap in `api`, each of which raises a pipeline-alert). ai_source_proven: the OWNER's switch, set only when the gold set has proven src \"ai\" ranges at 99% (schema 12.3c); until then AI ranges may flag affected and never clear an item (may_clear false). run_minutes: the most one runner run works; reserve_minutes: an item starts only with this much time left. alias: max_items names per direct run (batch_max_items in batch mode), concurrency batches in flight, batch names per proposer call (across vendors, each name with its own candidates). range: max_items CVEs per direct run (batch_max_items in batch mode), concurrency CVEs in flight, links advisory pages tried per CVE; structured_vendors and structured_assigners: CVEs left to the vendor's own CSAF feed (a structured source), never sent to the AI desk. Models: config/models.json (the proposers' backfill_model, Sonnet, until a desk's backfill queue first empties; then model, Haiku; the checkers Sonnet always).",
   "api_enabled": true,
   "ai_source_proven": false,
   "run_minutes": 40,
   "reserve_minutes": 5,
-  "alias": { "max_items": 400, "concurrency": 3, "batch": 8 },
-  "range": { "max_items": 150, "concurrency": 4, "links": 2, "structured_vendors": ["Red Hat"], "structured_assigners": ["redhat"] },
+  "api": {
+   "_note": "Owner, 2026-11-29 (\"we don't have the budget right now\"): each desk's own monthly API cap in USD, counted from the usage ledger (estimateCost: PRICES with cache prices and the Batch API's half price, scripts/lib/usage.mjs) plus what its submitted batches may still bill; at its cap a desk starts nothing and raises one pipeline-alert. monthly_usd_cap applies to every month; month_caps { \"YYYY-MM\": { desk: usd } } replaces it for one UTC month; a desk with no cap set starts nothing. Wave 1: $25 a month for the three desks together in November and December 2026 (alias $12, range $8, gold $5). batches: true sends the work through the Message Batches API (half price; a run submits, the next run collects and applies the answers through the same checks; scripts/match-desk.mjs); false makes one Messages call at a time.",
+   "batches": true,
+   "monthly_usd_cap": {
+    "match-alias": 12,
+    "match-range": 8,
+    "match-gold": 5
+   },
+   "month_caps": {
+    "2026-11": {
+     "match-alias": 12,
+     "match-range": 8,
+     "match-gold": 5
+    },
+    "2026-12": {
+     "match-alias": 12,
+     "match-range": 8,
+     "match-gold": 5
+    }
+   }
+  },
+  "alias": {
+   "max_items": 400,
+   "batch_max_items": 2500,
+   "concurrency": 3,
+   "batch": 25
+  },
+  "range": {
+   "max_items": 150,
+   "batch_max_items": 500,
+   "concurrency": 4,
+   "links": 2,
+   "structured_vendors": [
+    "Red Hat"
+   ],
+   "structured_assigners": [
+    "redhat"
+   ]
+  },
   "gold": {
    "_note": "The gold set, the proof of 99% (match schema 11, 12.4, 13; scripts/match-gold.mjs, scripts/match-desk.mjs run match-gold, scripts/match-review.mjs; routine match-gold, shipped off). precision, confidence and false_clear are the owner's bars (99% per verdict and per stratum at 95% confidence; at most 0.1% false clears); the sample sizes are computed from them (samplesNeeded: 299 / 473 / 628, and 2,995 for the false-clear bar), never written here. per_stratum: gold cases sampled per stratum, null = samplesNeeded(0); per_cve: at most this many cases of one CVE in a stratum; sample_max: new cases a sampling run adds; versions_per_product: versions under test per CVE and product (just below, at and just above each bound). max_groups: CVE-and-product groups one desk run labels, concurrency in flight, per_call versions per labeller call, links advisory pages tried. sample_pct: the fixed share of agreed cases the owner checks (by the hash of the case id). min_checked: sample cases the owner must have answered before agreed AI labels count as gold, and only while they are right at least `precision` of the time. silver_per_stratum: null = samplesNeeded(0) at the false-clear bar; silver_max: all silver cases kept. When the silver clears on file fall short of the false-clear bar, the sampler raises the not-affected (clearing) strata one case at a time in turn, each from its own candidates, until gold and silver together reach it (topUpTargets). The labellers bill the API key only, with no monthly cap of their own (match.api_enabled is the switch for all three desks).",
    "precision": 0.99,
@@ -210,6 +249,7 @@
    "sample_max": 2000,
    "versions_per_product": 16,
    "max_groups": 60,
+   "batch_max_groups": 60,
    "concurrency": 3,
    "per_call": 6,
    "links": 2,

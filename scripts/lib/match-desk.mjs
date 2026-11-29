@@ -21,7 +21,7 @@ import { readJson, writeJson } from "./store.mjs";
 export const V = 1;
 export const JOBS = ["match-alias", "match-range", "match-gold"];
 export const QUOTE_MAX = 160, WHY_MAX = 160, PAGE_CUT = 60000, PAGE_BYTES = 2e6;
-export const ALIAS_BATCH = 8, CANDIDATES_MAX = 20, PRODUCTS_MAX = 40, EXACT_MAX = 50;
+export const ALIAS_BATCH = 25, CANDIDATES_MAX = 20, PRODUCTS_MAX = 40, EXACT_MAX = 50;
 export const ROLES = { "match-alias": { propose: "match-alias-proposer", check: "match-alias-checker" }, "match-range": { propose: "match-range-reader", check: "match-range-checker" },
   // the gold set (schema 12.4): two independent labellers, never one checking the other (scripts/lib/match-gold.mjs)
   "match-gold": { label1: "match-gold-labeller-1", label2: "match-gold-labeller-2" } };
@@ -297,13 +297,14 @@ export function aliasQueue(unresolved, { items = new Map(), now = Date.now() } =
   counts.queued = queue.length;
   return { queue, counts };
 }
-/** Pure: batches of at most `size` names, one vendor per batch (they share a candidate list's context), in queue order. */
+/** Pure: batches of at most `size` names across vendors (owner, 2026-11-29: one vendor per batch averaged 1.25 names a call).
+ *  Each name keeps its own candidate list, so the answers and checks are per name as before; names of one vendor are kept
+ *  next to each other (vendors in the order their first name is queued), so a batch mixes as few vendors as it can. */
 export function aliasBatches(queue, size = ALIAS_BATCH) {
-  const out = [], open = new Map();
-  for (const q of queue) {
-    const v = q.u.vendor_key || "", b = open.get(v);
-    if (b && b.length < size) b.push(q); else { const nb = [q]; out.push(nb); open.set(v, nb); }
-  }
+  const by = new Map();
+  for (const q of queue) { const v = q.u.vendor_key || ""; (by.get(v) || by.set(v, []).get(v)).push(q); }
+  const flat = [...by.values()].flat(), n = Math.max(1, Math.floor(Number(size) || ALIAS_BATCH)), out = [];
+  for (let i = 0; i < flat.length; i += n) out.push(flat.slice(i, i + n));
   return out;
 }
 const URLISH = /https?:\/\/|www\.|\b[a-z0-9-]+\.(com|net|org|io|gov)\b|@/i;

@@ -1,10 +1,11 @@
-// The matching desks bill ONLY the API key, never the subscription, with no monthly cap of their own (owner, 2026-11-28; match
-// schema 13): they stop only when the key has no credit left or hits its own limit. Their spend is counted per job, apart from
+// The matching desks bill ONLY the API key, never the subscription (owner, 2026-11-28; match schema 13), each within its own
+// monthly cap since 2026-11-29 (owner: "we don't have the budget right now"): they stop when the key has no credit left, hits
+// its own limit or the desk reaches its cap. Their spend is counted per job, apart from
 // the pipeline's fallback cap, and shown by `node scripts/budget.mjs status`. They ship switched off.
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { matchDecision, jobSpend, fallbackSpend, MATCH_JOBS, CREDIT_RE, limitHits } from "../../scripts/lib/usage.mjs";
+import { matchDecision, matchApiConfig, jobSpend, fallbackSpend, MATCH_JOBS, CREDIT_RE, limitHits } from "../../scripts/lib/usage.mjs";
 import { ledgerFor, oneShot, CREDIT_CODE } from "../../scripts/lib/oneshot.mjs";
 import { noteOutcome, matchState, matchServedNow, limitState } from "../../scripts/run-job.mjs";
 import { apiJobLines } from "../../scripts/budget.mjs";
@@ -14,11 +15,26 @@ const ROOT = new URL("../../", import.meta.url).pathname;
 const now = Date.parse("2026-11-28T18:00:00Z");
 const line = (o) => ({ at: "2026-11-28T17:00:00Z", job: "match-range", served: "api", model: "haiku", in: 0, out: 0, ...o });
 
-test("matchDecision: the API key or nothing; no cap; parks for no key, switched off, no credit or the key's limit", () => {
+test("matchDecision: the API key or nothing; parks for no key, switched off, no credit, the key's limit or the desk's cap", () => {
   assert.equal(matchDecision({ keyPresent: true }), "api");
   for (const o of [{}, { keyPresent: false }, { keyPresent: true, enabled: false }, { keyPresent: true, keyLimited: true }, { keyPresent: true, noCredit: true }]) assert.equal(matchDecision(o), "park");
-  assert.equal(matchDecision({ keyPresent: true, monthSpendUsd: 1e9, cap: 1 }), "api", "no monthly cap of its own");
+  assert.equal(matchDecision({ keyPresent: true, monthSpendUsd: 12, cap: 12 }), "park", "at the cap");
+  assert.equal(matchDecision({ keyPresent: true, monthSpendUsd: 11.99, cap: 12 }), "api");
   assert.deepEqual(MATCH_JOBS, ["match-alias", "match-range", "match-gold"]);
+});
+
+test("matchApiConfig: each desk's cap, month_caps first; wave 1 is $25 a month for November and December 2026 (alias $12, range $8, gold $5)", () => {
+  const match = JSON.parse(readFileSync(`${ROOT}config/pipeline.json`, "utf8")).match;
+  for (const m of ["2026-11-15T00:00:00Z", "2026-12-31T23:00:00Z"]) {
+    const caps = MATCH_JOBS.map((j) => matchApiConfig(match, j, Date.parse(m)).cap);
+    assert.deepEqual(caps, [12, 8, 5]); assert.equal(caps.reduce((a, b) => a + b, 0), 25);
+  }
+  assert.equal(matchApiConfig(match, "match-alias", now).batches, true);
+  const cfg = { api: { monthly_usd_cap: { "match-alias": 3 }, month_caps: { "2026-11": { "match-alias": 9, "match-range": "x" } } } };
+  assert.equal(matchApiConfig(cfg, "match-alias", now).cap, 9, "this month's entry replaces the cap");
+  assert.equal(matchApiConfig(cfg, "match-alias", Date.parse("2027-01-02T00:00:00Z")).cap, 3);
+  assert.equal(matchApiConfig(cfg, "match-range", now).cap, 0, "no valid cap: start nothing");
+  assert.equal(matchApiConfig({ api_enabled: false, ...cfg }, "match-alias", now).enabled, false);
 });
 
 test("jobSpend counts one job's API lines this month (the CLI's cost first); the pipeline's fallback cap leaves the desks out", () => {
@@ -54,13 +70,14 @@ test("oneShot on a desk job without the key starts nothing and says why (never t
 });
 
 const yml = readFileSync(`${ROOT}.github/workflows/match-desk.yml`, "utf8"), REG = JSON.parse(readFileSync(`${ROOT}routines.json`, "utf8")).routines;
-test("match-desk.yml: one hourly schedule equal to routines.json, the API key only with the workspace header, guarded by the routines", () => {
+test("match-desk.yml: one hourly schedule equal to routines.json, the API key only with the workspace header, no Claude Code, guarded by the routines", () => {
   const crons = [...yml.matchAll(/^\s*- cron: "([^"]+)"/gm)].map((m) => m[1]);
   for (const k of ["match-alias", "match-range"]) assert.deepEqual(crons, [REG.find((r) => r.key === k).cron]);
   assert.match(yml, /HAS_KEY: \$\{\{ secrets\.CYBERVIEW_FALLBACK_ANTHROPIC_API_KEY != '' \}\}/);
   assert.doesNotMatch(yml, /secrets\.CLAUDE_CODE_OAUTH_TOKEN|secrets\.ANTHROPIC_API_KEY/);
   assert.match(yml, /unset ANTHROPIC_API_KEY CLAUDE_CODE_OAUTH_TOKEN/);
-  assert.match(yml, /export ANTHROPIC_CUSTOM_HEADERS="anthropic-workspace-id: \$WORKSPACE_ID"/);
+  assert.match(yml, /ANTHROPIC_WORKSPACE_ID: \$\{\{ vars\.ANTHROPIC_WORKSPACE_ID \}\}/, "the client sends it as the anthropic-workspace-id header");
+  assert.doesNotMatch(yml, /claude-code|claude --version/, "the desks call the API directly");
   assert.match(yml, /const test = Number\(process\.env\.TEST_ITEMS\) > 0, go = r\.active === true \|\| test;/, "nothing runs while the routine is off, unless a person starts a test");
   assert.match(yml, /node scripts\/match-desk\.mjs run "\$JOB"/);
   assert.match(yml, /node scripts\/finish\.mjs "\$JOB"/);

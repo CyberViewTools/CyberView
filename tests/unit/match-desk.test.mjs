@@ -343,11 +343,14 @@ test("candidates: the vendor's products sharing a word, an ambiguous key's own i
   assert.ok(Object.values(by).every((l) => l.length <= M.CANDIDATES_MAX));
 });
 
-test("aliasQueue and aliasBatches: most CVEs first, one vendor per batch, changed rule results come back", () => {
+test("aliasQueue and aliasBatches: most CVEs first, batches across vendors with each vendor's names together, changed rule results come back", () => {
   const q = M.aliasQueue(UN);
   assert.equal(q.counts.queued, 6); assert.equal(q.queue[0].u.key, "linux");
-  const b = M.aliasBatches(q.queue, 2);
-  assert.ok(b.every((x) => new Set(x.map((y) => y.u.vendor_key)).size === 1)); assert.ok(b.every((x) => x.length <= 2));
+  const b = M.aliasBatches(q.queue, 4);
+  assert.deepEqual(b.map((x) => x.length), [4, 2]); assert.equal(M.ALIAS_BATCH, 25);
+  assert.ok(new Set(b[0].map((y) => y.u.vendor_key)).size > 1, "one batch holds several vendors");
+  const flat = b.flat().map((y) => y.u.vendor_key); assert.ok(flat.every((v, i) => flat.indexOf(v) === i || flat[i - 1] === v), "a vendor's names are next to each other");
+  assert.deepEqual(M.aliasBatches(q.queue).map((x) => x.length), [6], "the default, 25, takes all six in one call");
   const items = new Map([["linux|linux", { status: "approved", rule_id: "linux:linux", rule_reason: "no product with these keys" }], ["apple|visionos", { status: "new-product", rule_id: "apple:visionos_old", rule_reason: "no product with these keys" }]]);
   const q2 = M.aliasQueue(UN, { items });
   assert.equal(q2.counts.decided, 1); assert.equal(q2.counts.changed, 1);

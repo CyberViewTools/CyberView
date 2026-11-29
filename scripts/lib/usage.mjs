@@ -224,15 +224,26 @@ export function apiTestReport(lines, w, now = Date.now(), prices = PRICES) {
     per_24h_usd: hours >= 1 ? r2((cost / hours) * 24) : null, by_model, by_job };
 }
 // API list price per MILLION tokens (input / output), one place. The owner updates these when Anthropic changes prices.
-// Cache reads are billed at 0.1x the input rate, cache writes (5-minute) at 1.25x. Keyed by the model alias the workers
-// spawn with (config/models.json): sonnet, opus (Opus 4.8), haiku. An unknown model is priced as sonnet (never zero).
-export const PRICES = { sonnet: { in: 2, out: 10 }, opus: { in: 5, out: 25 }, haiku: { in: 0.1, out: 0.5 } };
+// Cache reads are billed at 0.1x the input rate, cache writes (5-minute) at 1.25x, unless an entry gives its own `read` and
+// `write` price. Keyed by the model alias the workers spawn with (config/models.json): sonnet, opus (Opus 4.8), haiku; and by
+// the Claude API model ids the matching desks call directly (scripts/lib/claude-api.mjs, config/models.json api_models), with
+// their own cache prices: https://platform.claude.com/docs/about-claude/pricing (read 2026-11-29: Sonnet 5.5 $2 / $10, cache
+// write $2.50, cache hit $0.10; Haiku 5.5 $0.10 / $0.50, $0.125, $0.01 for prompts up to 100K tokens; Opus 5.5 $4 / $20, $5,
+// $0.20). An unknown model is priced as sonnet (never zero).
+export const PRICES = { sonnet: { in: 2, out: 10 }, opus: { in: 5, out: 25 }, haiku: { in: 0.1, out: 0.5 },
+  "claude-sonnet-5-5": { in: 2, out: 10, write: 2.5, read: 0.1 }, "claude-haiku-5-5": { in: 0.1, out: 0.5, write: 0.125, read: 0.01 }, "claude-opus-5-5": { in: 4, out: 20, write: 5, read: 0.2 } };
 const CACHE_READ_MULT = 0.1, CACHE_WRITE_MULT = 1.25;
-/** Pure: the estimated API-list USD of one ledger line's tokens (PRICES x tokens), for the monthly fallback accrual. */
+// The Message Batches API: "a 50 percent discount on both input and output tokens", and the cache multipliers "stack with other
+// pricing modifiers such as the Batch API discount" (https://platform.claude.com/docs/about-claude/pricing and
+// https://platform.claude.com/docs/en/build-with-claude/prompt-caching, read 2026-11-29). A ledger line of a batch result
+// carries `via: "batch"`.
+export const BATCH_DISCOUNT = 0.5;
+/** Pure: the estimated API-list USD of one ledger line's tokens (PRICES x tokens), for the monthly fallback accrual and the
+ *  matching desks' caps. A batch result (`via: "batch"`) is billed at half. */
 export function estimateCost(line, prices = PRICES) {
   const p = (prices && prices[String((line && line.model) || "").toLowerCase()]) || (prices && prices.sonnet) || PRICES.sonnet;
-  const n = (v) => Number(v) || 0;
-  const usd = (n(line && line.in) * p.in + n(line && line.out) * p.out + n(line && line.cache_read) * p.in * CACHE_READ_MULT + n(line && line.cache_write) * p.in * CACHE_WRITE_MULT) / 1e6;
+  const n = (v) => Number(v) || 0, read = p.read != null ? p.read : p.in * CACHE_READ_MULT, write = p.write != null ? p.write : p.in * CACHE_WRITE_MULT;
+  const usd = ((n(line && line.in) * p.in + n(line && line.out) * p.out + n(line && line.cache_read) * read + n(line && line.cache_write) * write) / 1e6) * (line && line.via === "batch" ? BATCH_DISCOUNT : 1);
   return Math.round(usd * 1e4) / 1e4;
 }
 /** Pure: the estimated API spend this calendar month, from the ledger lines marked served "api-fallback" or "api".
@@ -277,16 +288,27 @@ export function libraryDecision({ keyPresent = false, enabled = true, monthSpend
   return "api";
 }
 // ---------- The matching desks (owner, 2026-11-28; match schema 13; scripts/match-desk.mjs). They bill ONLY the API key, like the
-// Library, but with NO monthly cap of their own: the backfill runs until its queue is empty and stops early only when the key
-// has no credit left or hits its own limit (then a pipeline-alert). Their spend is counted apart from the pipeline's fallback
-// cap and shown per job by `node scripts/budget.mjs status`. match-gold is the gold-set labeller's job name (12.4), kept here
-// so its spend lands in the same place when it is built.
+// Library, and stop early when the key has no credit left or hits its own limit (then a pipeline-alert). Since 2026-11-29
+// (owner: "we don't have the budget right now") each desk also has its own monthly cap, config/pipeline.json
+// match.api.monthly_usd_cap { job: usd } with match.api.month_caps { "YYYY-MM": { job: usd } } replacing it for one UTC month,
+// like the Library's; a desk with no cap set starts nothing. Their spend is counted apart from the pipeline's fallback cap and
+// shown per job by `node scripts/budget.mjs status`.
 export const MATCH_JOBS = ["match-alias", "match-range", "match-gold"];
 /** Pure: does a failed call's text say the API key has no credit left? (Matched only on failed calls, never logged.) */
 export const CREDIT_RE = /credit balance is too low|insufficient[_ ]credit|purchase (?:more )?credits|billing[_ ]error/i;
-/** Pure decision for a matching-desk call: "api" (bill the key) or "park" (start nothing). Never "subscription", and no cap. */
-export function matchDecision({ keyPresent = false, enabled = true, keyLimited = false, noCredit = false } = {}) {
-  return keyPresent && enabled && !keyLimited && !noCredit ? "api" : "park";
+/** Pure: one desk's API settings this month from config/pipeline.json `match`: { enabled, cap, batches }. cap: the month's
+ *  entry in month_caps, else monthly_usd_cap, else 0 (start nothing); a value that is not a number >= 0 is ignored. */
+export function matchApiConfig(match = {}, job, now = Date.now()) {
+  const m = (match && typeof match === "object" && match) || {}, a = (m.api && typeof m.api === "object" && m.api) || {};
+  const pick = (o) => (o && typeof o === "object" && capOk(o[job]) ? Number(o[job]) : null);
+  const mc = pick(a.month_caps && typeof a.month_caps === "object" ? a.month_caps[iso(now).slice(0, 7)] : null), base = pick(a.monthly_usd_cap);
+  return { enabled: m.api_enabled !== false && a.enabled !== false, cap: mc != null ? mc : base != null ? base : 0, batches: a.batches !== false };
+}
+/** Pure decision for a matching-desk call: "api" (bill the key) or "park" (start nothing). Never "subscription". With a cap
+ *  (matchApiConfig), a desk whose spend this month (plus what its submitted batches may still bill) has reached it parks. */
+export function matchDecision({ keyPresent = false, enabled = true, keyLimited = false, noCredit = false, monthSpendUsd = 0, cap = Infinity } = {}) {
+  if (!(keyPresent && enabled && !keyLimited && !noCredit)) return "park";
+  const c = Number(cap); return isFinite(c) && Number(monthSpendUsd) >= c ? "park" : "api";
 }
 /** Pure: one job's API spend this calendar month (UTC) from ledger lines served "api": the CLI's own cost when the line has one,
  *  else the PRICES x tokens estimate. -> { job, month, usd, calls, tokens, last_at } */

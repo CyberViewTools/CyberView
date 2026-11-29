@@ -9,16 +9,18 @@
 //                script checks every quote word for word against the page, and a separate match-range-checker call checks
 //                every range against the same page. Stored in data/match/range/; approved ranges are src "ai" range records
 //                that can flag "affected" and never clear (aiRangeRecords in scripts/lib/match-desk.mjs).
-// Billing: the API key only (CYBERVIEW_FALLBACK_ANTHROPIC_API_KEY on the GitHub runner), never the subscription, with no
-// monthly cap of its own; a call refused for no credit or the key's own limit ends the run and records match_stop in
-// data/status.json, which `alert` turns into a pipeline-alert issue. Every call is a usage-ledger line under its job name, so
+// Billing: the API key only (CYBERVIEW_FALLBACK_ANTHROPIC_API_KEY on the GitHub runner), never the subscription, called directly
+// (scripts/lib/claude-api.mjs; owner 2026-11-29: "we can do this for way cheaper"), by default through the half-price Message
+// Batches API (see "the Message Batches path" below), each desk within its own monthly cap (config/pipeline.json match.api); a
+// call refused for no credit or the key's own limit, or the desk's cap, ends the run and records match_stop in
+// data/status.json, which `alert` turns into one pipeline-alert issue. Every call is a usage-ledger line under its job name, so
 // `node scripts/budget.mjs status` shows the spend. Model replies and page text are never logged or printed.
 // Run (normally by .github/workflows/match-desk.yml; behind a proxy add NODE_USE_ENV_PROXY=1):
 //   match-gold   the gold set (schema 12.4): the cases scripts/match-gold.mjs sampled are labelled from their vendor advisory by
 //                match-gold-labeller-1 (Sonnet) and match-gold-labeller-2 (Opus), separately, neither shown CyberView's verdict;
 //                every quote checked word for word; agreement is the label, the rest goes to the owner (scripts/match-review.mjs).
 //                Stored in data/match/gold/<year>.json (scripts/lib/match-gold.mjs).
-//   node scripts/match-desk.mjs run <match-alias|match-range|match-gold> [--max N] [--minutes M]
+//   node scripts/match-desk.mjs run <match-alias|match-range|match-gold> [--max N] [--minutes M] [--sync]
 //   node scripts/match-desk.mjs queue [match-alias|match-range|match-gold] [--json]   the measured queues, no model, no network
 //   node scripts/match-desk.mjs status                                       stored answers by state, spend this month
 //   node scripts/match-desk.mjs alert                                        open, update or close the pipeline-alert
@@ -32,6 +34,8 @@ import { rangeRecords } from "./lib/cve.mjs";
 import * as M from "./lib/match-desk.mjs";
 import * as PR from "./lib/match-prompts.mjs";
 import * as G from "./lib/match-gold.mjs";
+import * as API from "./lib/claude-api.mjs";
+import { estimateCost, matchApiConfig, readUsage, jobSpend } from "./lib/usage.mjs";
 
 export const STORE = { "match-alias": join(DATA, "match", "alias"), "match-range": join(DATA, "match", "range"), "match-gold": join(DATA, "match", "gold") };
 const SHARD = { "match-alias": M.aliasItemShard, "match-range": M.rangeShardOf };
@@ -43,8 +47,8 @@ const CORPUS = process.env.CVE_CORPUS || join(ROOT, "cache", "cve"), DICT = proc
 const MODELS = readJson(join(ROOT, "config", "models.json"), { roles: {} });
 const ADV = { assigners: (readJson(join(ROOT, "config", "match", "advisory-hosts.json"), {}) || {}).assigners || {} };   // assigners' own advisory pages
 export const DEFAULTS = { api_enabled: true, ai_source_proven: false, run_minutes: 40, reserve_minutes: 5,
-  alias: { max_items: 400, concurrency: 3, batch: M.ALIAS_BATCH }, range: { max_items: 150, concurrency: 4, links: 2, structured_vendors: ["Red Hat"], structured_assigners: ["redhat"] },
-  gold: { max_groups: 60, concurrency: 3, per_call: 6, links: 2, sample_pct: 5, min_checked: 20, precision: 0.99 } };
+  alias: { max_items: 400, batch_max_items: 2500, concurrency: 3, batch: M.ALIAS_BATCH }, range: { max_items: 150, batch_max_items: 500, concurrency: 4, links: 2, structured_vendors: ["Red Hat"], structured_assigners: ["redhat"] },
+  gold: { max_groups: 60, batch_max_groups: 60, concurrency: 3, per_call: 6, links: 2, sample_pct: 5, min_checked: 20, precision: 0.99 } };
 /** config/pipeline.json `match` over the defaults. */
 export function deskConfig(file = join(ROOT, "config", "pipeline.json")) {
   const m = (readJson(file, {}) || {}).match || {}, out = { ...DEFAULTS, ...m, alias: { ...DEFAULTS.alias, ...(m.alias || {}) }, range: { ...DEFAULTS.range, ...(m.range || {}) }, gold: { ...DEFAULTS.gold, ...(m.gold || {}) } };
@@ -62,6 +66,13 @@ const roleMs = (role) => (Number(((MODELS.roles || {})[role] || {}).timeout_min)
 const callId = () => randomBytes(4).toString("hex");
 const short = (s) => String(s || "").slice(0, 40);
 
+/** A call's answer that ends the run: no credit, the key's limit, the desk's monthly cap, or no key (nothing was sent). Records
+ *  the reason through ctx.halt and says so. */
+export function stopped(r, ctx) {
+  const why = !r ? null : r.credit ? "no credit" : r.limit ? "usage limit reached" : r.cap ? "monthly cap reached" : r.park ? "no API key" : null;
+  if (why) ctx.halt(why);
+  return !!why;
+}
 /** Run `fn` over `list` with `n` in flight, stopping new starts when `stop()` says so. */
 export async function pool(list, n, fn, stop) {
   let i = 0;
@@ -94,8 +105,9 @@ export async function rangeItem(q, ctx) {
     return { ...prev, upd: base.upd, rechecked_at: at };
   const input = { cve, desc: row.desc, products, url: use.link.url, text: use.text }, roles = M.ROLES["match-range"];
   const c1 = callId(), r1 = await deps.call(roles.propose, PR.rangeReaderPrompt(input), { job: "match-range", batch: cve, timeoutMs: ctx.timeoutMs(), model: modelOf(ctx, roles.propose) });
-  if (r1.credit) { ctx.halt("no credit"); return null; }
-  if (r1.limit) { ctx.halt("usage limit reached"); return null; }
+  if (stopped(r1, ctx)) return null;
+  // the Message Batches path (run, batch mode): the request is waiting in a batch; the item waits with it
+  if (r1.deferred) return { ...base, status: "pending", advisory: page.url, page };
   if (!r1.ok) return { ...M.failed(base, "failed", r1.error ? "reader-call-failed" : "reader-no-json", now), advisory: page.url, page };
   const chk = M.checkRangeProposal(r1.json, { text: use.text, products });
   const proposal = { role: roles.propose, model: modelOf(ctx, roles.propose), call: c1, at, ranges: chk.ranges, dropped: chk.dropped };
@@ -103,8 +115,8 @@ export async function rangeItem(q, ctx) {
   if (!chk.found) return { ...base, advisory: page.url, page, proposal, status: "no-versions", decided_at: at, tries: 0, next_at: null };
   if (!chk.ranges.length) return { ...base, advisory: page.url, page, proposal, status: "no-usable-ranges", decided_at: at, tries: 0, next_at: null };
   const c2 = callId(), r2 = await deps.call(roles.check, PR.rangeCheckerPrompt(input, chk.ranges), { job: "match-range", batch: cve, timeoutMs: ctx.timeoutMs(), model: modelOf(ctx, roles.check) });
-  if (r2.credit) { ctx.halt("no credit"); return null; }
-  if (r2.limit) { ctx.halt("usage limit reached"); return null; }
+  if (stopped(r2, ctx)) return null;
+  if (r2.deferred) return { ...base, status: "pending", advisory: page.url, page, proposal };
   if (!r2.ok) return { ...M.failed(base, "failed", r2.error ? "checker-call-failed" : "checker-no-json", now), advisory: page.url, page };
   const v = M.checkRangeVerdict(r2.json, chk.ranges.length);
   if (v.bad) return { ...M.failed(base, "failed", `checker-${v.bad}`, now), advisory: page.url, page };
@@ -121,8 +133,8 @@ export async function aliasBatch(batch, ctx) {
   const out = (fn) => batch.map((b, n) => [M.aliasKeyOf(b.u), fn(b, n)]);
   const allFailed = (code) => out((b) => M.failed(base(b), "failed", code, now));
   const c1 = callId(), r1 = await deps.call(roles.propose, PR.aliasProposerPrompt(batch), { job: "match-alias", batch: batch[0].u.vendor_key || batch[0].u.key, timeoutMs: ctx.timeoutMs(), model: modelOf(ctx, roles.propose) });
-  if (r1.credit) { ctx.halt("no credit"); return []; }
-  if (r1.limit) { ctx.halt("usage limit reached"); return []; }
+  if (stopped(r1, ctx)) return [];
+  if (r1.deferred) return out((b) => ({ ...base(b), status: "pending" }));
   if (!r1.ok) return allFailed(r1.error ? "proposer-call-failed" : "proposer-no-json");
   const p = M.checkAliasProposal(r1.json, batch);
   if (p.bad) return allFailed(`proposer-${p.bad}`);
@@ -132,8 +144,9 @@ export async function aliasBatch(batch, ctx) {
   let ver = { bad: null, by: new Map() }, c2 = "";
   if (ask.length) {
     c2 = callId(); const r2 = await deps.call(roles.check, PR.aliasCheckerPrompt(batch, ask), { job: "match-alias", batch: batch[0].u.vendor_key || batch[0].u.key, timeoutMs: ctx.timeoutMs(), model: modelOf(ctx, roles.check) });
-    if (r2.credit) { ctx.halt("no credit"); return []; }
-    if (r2.limit) { ctx.halt("usage limit reached"); return []; }
+    if (stopped(r2, ctx)) return [];
+    // the whole batch waits for its check, so it is asked again exactly as it was (the same names, the same order)
+    if (r2.deferred) return out((b) => ({ ...base(b), status: "pending" }));
     ver = !r2.ok ? { bad: r2.error ? "call-failed" : "no-json", by: new Map() } : M.checkAliasVerdict(r2.json, ask.map((a) => a.n));
   }
   return out((b, n) => {
@@ -171,8 +184,8 @@ export async function goldGroup(g, ctx) {
   const input = { cve: g.cve, vendor: g.vendor, product: g.product, versions, url: use.link.url, text: use.text };
   const ask = (role) => deps.call(role, PR.goldLabellerPrompt(role, input), { job: "match-gold", batch: g.cve, timeoutMs: ctx.timeoutMs(), model: modelOf(ctx, role) });
   const c1 = callId(), c2 = callId(), [r1, r2] = await Promise.all([ask(roles.label1), ask(roles.label2)]);
-  if (r1.credit || r2.credit) { ctx.halt("no credit"); return []; }
-  if (r1.limit || r2.limit) { ctx.halt("usage limit reached"); return []; }
+  if (stopped(r1, ctx) || stopped(r2, ctx)) return [];
+  if (r1.deferred || r2.deferred) return all((c) => ({ ...c, status: "pending", advisory: use.link.url }));
   for (const [r, k] of [[r1, 1], [r2, 2]]) if (!r.ok) return all((c) => ({ ...M.failed(c, "failed", `labeller-${k}-${r.error ? "call-failed" : "no-json"}`, now), advisory: use.link.url }));
   const a = G.checkLabels(r1.json, { versions, page: use.text }), b = G.checkLabels(r2.json, { versions, page: use.text });
   for (const [x, k] of [[a, 1], [b, 2]]) if (x.bad) return all((c) => ({ ...M.failed(c, "failed", `labeller-${k}-${x.bad}`, now), advisory: use.link.url }));
@@ -181,6 +194,65 @@ export async function goldGroup(g, ctx) {
     const l1 = a.labels[n], l2 = b.labels[n];
     return [c.case_id, G.settleCase(c, { answer: l1.answer, quote: l1.quote, code: l1.code, ...meta(roles.label1, c1) }, { answer: l2.answer, quote: l2.quote, code: l2.code, ...meta(roles.label2, c2) }, { advisory: use.link.url, page, at: nowIso() })];
   });
+}
+
+/* ---------------- the Message Batches path (owner, 2026-11-29: half price) ---------------- */
+// In batch mode a desk run does not wait for a model. Each item goes through the same desk function as in a direct run
+// (rangeItem, aliasBatch, goldGroup), with a `call` that answers from the results of earlier batches when the same request
+// (role, model and prompt, its random markers aside) was asked, and otherwise adds the request to this run's batch and
+// tells the item to wait ("pending"). The next run collects the results and runs the waiting items again: every answer goes
+// through exactly the checks of a direct run, against the page fetched again (a changed page is a different request, asked
+// anew). The run's own state: data/match/batches/<job>.json (batch ids, and per request its key, role, model and the items
+// waiting on it; never a prompt, a page or a reply). Results are read in passing and kept only in memory.
+export const BATCH_DIR = join(DATA, "match", "batches");
+export const PENDING_HOURS = 26;   // a batch ends within 24 hours; an item whose batch never comes back is asked again after this
+export const BATCH_KEEP_DAYS = 28; // results are kept 29 days after a batch is created
+/** Pure: the identity of one request: its role, the API model and the prompt with its per-call nonces taken out. */
+export function requestKey(role, model, prompt) {
+  const { system, user } = PR.splitPrompt(prompt);
+  return M.sha256(JSON.stringify([role, model, system, user.replace(/(<<<|>>>)[0-9a-f]{12}/g, "$1")])).slice(0, 40);
+}
+/** Pure: what one request may bill at most as a batch request (the cap reserves it until its result is ledgered): every
+ *  character an input token at the full input price (prompts run 2.3 to 3.5 characters a token) and 1,500 output tokens. */
+export const requestEstimate = (params) => estimateCost({ model: params.model, in: JSON.stringify(params).length, out: 1500, via: "batch" });
+export function loadBatches(job, dir = BATCH_DIR) { const j = readJson(join(dir, `${job}.json`), null); return { v: 1, job, batches: j && Array.isArray(j.batches) ? j.batches : [] }; }
+export const saveBatches = (job, bs, dir = BATCH_DIR) => writeJson(join(dir, `${job}.json`), { v: 1, job, batches: bs.batches });
+/** Pure: the desk's budget this month: { cap, spent, reserved, left(), add, reserve, release }. reserved: what submitted
+ *  batches not yet collected may still bill. */
+export function deskBudget(cap, spent, batches = []) {
+  const b = { cap: Number(cap) || 0, spent: Number(spent) || 0, reserved: batches.filter((x) => !x.ledgered).reduce((s, x) => s + (Number(x.est_usd) || 0), 0) };
+  return { ...b, left() { return this.cap - this.spent - this.reserved; }, add(c) { this.spent += Number(c) || 0; }, reserve(c) { this.reserved += Number(c) || 0; }, release(c) { this.reserved = Math.max(0, this.reserved - (Number(c) || 0)); } };
+}
+/** Collect what earlier batches returned. -> { memo: Map(key -> result + batch_id), collected } and the ledger lines written
+ *  (once per result, at half price, `via: "batch"`). A batch that cannot be read now is tried again next run. */
+export async function collectBatches(job, bs, { batchApi, record, budget, now = Date.now(), log = () => {} }) {
+  const memo = new Map(); let collected = 0, credit = false;
+  for (const b of bs.batches) {
+    if (b.status !== "ended") {
+      const g = await batchApi.get(b.id);
+      if (!g || !g.ok) { log(`${job}: batch ${b.id} not read now (${(g && g.code) || "error"}); next run`); continue; }
+      b.status = String(g.batch.processing_status || b.status); b.results_url = g.batch.results_url || null; b.ended_at = g.batch.ended_at || null;
+      if (b.status !== "ended") continue;
+    }
+    const r = await batchApi.results(b);
+    if (!r || !r.ok) { log(`${job}: results of batch ${b.id} not read now (${(r && r.code) || "error"}); next run`); continue; }
+    for (const res of r.results) {
+      const q = (b.requests || {})[res.custom_id]; if (!q) continue;
+      memo.set(q.key, { ...res, batch_id: b.id });
+      if (!b.ledgered) { const l = API.usageLine({ at: now(), job, role: q.role, batch: q.label, model: res.model || q.model, ok: res.ok, usage: res.usage, error: res.code, via: "batch" }); record(l); budget.add(l.cost); if (res.credit) credit = true; }
+    }
+    if (!b.ledgered) { b.ledgered = true; b.collected_at = nowIso(); budget.release(b.est_usd); collected++; }
+  }
+  return { memo, collected, credit };
+}
+/** Pure: is a waiting item's every request answered? (its result is in the memo) */
+export const readyItem = (it, memo) => !!(it && it.status === "pending" && it.pending && Array.isArray(it.pending.keys) && it.pending.keys.length && it.pending.keys.every((k) => memo.has(k)));
+/** Pure: the batches still needed: not yet collected, or holding a result a waiting item relies on; none older than BATCH_KEEP_DAYS. */
+export function keepBatches(bs, items, now = Date.now()) {
+  const need = new Set();
+  for (const it of items) if (it && it.status === "pending" && it.pending) for (const id of [it.pending.batch, ...(it.pending.used || [])]) if (id) need.add(id);
+  bs.batches = bs.batches.filter((b) => (!b.ledgered || need.has(b.id)) && now - Date.parse(b.created_at || 0) < BATCH_KEEP_DAYS * 864e5);
+  return bs;
 }
 
 /* ---------------- one run ---------------- */
@@ -196,31 +268,75 @@ export function rangeRows(dir = CORPUS) {
   for (const r of M.corpusRows(dir)) { all++; if (r && r.state !== "R" && M.hasUsableVersions(rangeRecords(r))) { usable++; continue; } rows.push(r); }
   return { rows, usable, all };
 }
-/** One desk run. deps: { call, fetchPage, fetchRecord } (tests inject them; default: oneShot and the network). Returns
- *  { note, stop, more, results, queue }. Stamps last_<job>_at and <job>_note in status.json, match_stop when it stopped for
- *  no credit or a limit (cleared after a run that answered), the desk file and a run log. */
-export async function run(job, { deps = null, cfg = deskConfig(), max = null, minutes = null, now = Date.now, storeDir = STORE[job], dictDir = DICT, corpus = CORPUS,
-  covered = new Set(), statusFile = join(DATA, "status.json"), deskFile = DESK_FILE, models: models_ = null, writeLog = (l) => writeRunLog(job, l), log = console.log } = {}) {
+/** One desk run. deps: { call, fetchPage, fetchRecord, batch: { create, get, results }, record, spend } (tests inject them;
+ *  default: the Claude API client, scripts/lib/claude-api.mjs, and the network). mode: "batch" (the Message Batches API: submit
+ *  now, collect next run) or "sync" (one Messages call at a time); by default batch when match.api.batches is on (injected deps:
+ *  batch only when they bring a batch API). Before any call the desk's monthly cap (match.api) is checked against its spend this
+ *  month (the ledger) plus what its batches in flight may bill; at the cap it starts nothing and stops with "monthly cap reached".
+ *  Returns { note, stop, more, results, queue, batch }. Stamps last_<job>_at and <job>_note in status.json, match_stop when it
+ *  stopped for no credit, a limit or the cap (cleared after a run that answered), the desk file and a run log. */
+export async function run(job, { deps = null, cfg = deskConfig(), max = null, minutes = null, now = Date.now, storeDir = STORE[job], dictDir = DICT, corpus = CORPUS, mode = null,
+  covered = new Set(), statusFile = join(DATA, "status.json"), deskFile = DESK_FILE, batchDir = BATCH_DIR, models: models_ = null, writeLog = (l) => writeRunLog(job, l), log = console.log } = {}) {
   if (!M.ROLES[job]) throw new Error(`match-desk: unknown job ${job}`);
   const startedAt = nowIso(), t0 = now(), deadline = t0 + Math.max(1, Number(minutes ?? cfg.run_minutes) || 40) * 60000, reserve = Math.max(1, Number(cfg.reserve_minutes) || 5) * 60000;
-  const D = deps || (await realDeps());
-  const store = openDeskStore(job, storeDir, cfg);
-  let halted = null; const results = [], pages = [];
+  const D = deps || (await realDeps()), apiCfg = matchApiConfig(cfg, job, now());
+  const batchMode = (mode || (deps ? (deps.batch ? "batch" : "sync") : apiCfg.batches ? "batch" : "sync")) === "batch" && !!D.batch;
+  const store = openDeskStore(job, storeDir, cfg), models = models_ || MODELS;
+  let halted = null, detail = ""; const results = [], pages = [];
   // the desk's own latch: until its backfill queue first empties the proposers run on their backfill_model (Sonnet)
-  const backfill = !((readJson(deskFile, {}) || {})[job] || {}).backfill_done_at, models = models_ || MODELS;
-  const ctx = { deps: D, cfg, now, backfill, model: (role) => modelFor(role, backfill, models), halt: (r) => { if (!halted) halted = r; }, timeoutMs: () => Math.max(1000, Math.min(Math.max(...Object.values(M.ROLES[job]).map(roleMs)), deadline - now() - 20000)) };
+  const backfill = !((readJson(deskFile, {}) || {})[job] || {}).backfill_done_at;
+  const record = D.record || (() => {});
+  const bs = batchMode ? loadBatches(job, batchDir) : { batches: [] };
+  const budget = deskBudget(apiCfg.enabled ? apiCfg.cap : 0, typeof D.spend === "function" ? D.spend(job, now()) : 0, bs.batches);
+  const halt = (r) => { if (!halted) { halted = r; if (r === "monthly cap reached") detail = `$${Math.round((budget.spent + budget.reserved) * 100) / 100} of $${budget.cap} this month`; } };
+  // in a direct run every call checks the cap first and adds its cost after
+  const direct = async (role, prompt, o) => { if (budget.left() <= 0) return { ok: false, json: null, cap: true }; const r = await D.call(role, prompt, o); if (r && Number(r.cost)) budget.add(Number(r.cost)); return r; };
+  // batch mode: answers from earlier batches; anything else waits in this run's batch
+  let memo = new Map(), collected = 0; const units = [];
+  if (batchMode) {
+    const c = await collectBatches(job, bs, { batchApi: D.batch, record, budget, now, log });
+    memo = c.memo; collected = c.collected; if (c.credit) halt("no credit");
+    for (const [k, it] of store.items) if (readyItem(it, memo)) store.items.set(k, { ...it, next_at: nowIso() });   // due now, first in line
+  }
+  const isReady = (it) => readyItem(it, memo);
+  const capped = budget.left() <= 0;
+  if (capped && !batchMode) halt("monthly cap reached");
+  /** a ctx for one unit of work (an item, a batch of names, a group of cases) */
+  const unitCtx = (extra = {}) => {
+    if (!batchMode) return { ...ctx, ...extra, deps: { ...D, call: direct } };
+    const u = { deferred: [], used: new Set() };
+    const call = async (role, prompt, o) => {
+      const model = API.apiModel(o.model, models), key = requestKey(role, model, prompt), hit = memo.get(key);
+      if (hit) { u.used.add(hit.batch_id); return { ok: hit.ok, json: hit.json, credit: hit.credit, limit: false, error: hit.error || hit.limit }; }   // a limit inside a batch result is retried, never a stop
+      u.deferred.push({ key, role, model, label: String(o.batch || "").slice(0, 80), params: API.messageParams(model, PR.splitPrompt(prompt)) });
+      return { ok: false, json: null, deferred: true };
+    };
+    return { ...ctx, ...extra, deps: { ...D, call }, unit: u };
+  };
+  const ctx = { deps: D, cfg, now, backfill, model: (role) => modelFor(role, backfill, models), halt, timeoutMs: () => Math.max(1000, Math.min(Math.max(...Object.values(M.ROLES[job]).map(roleMs)), deadline - now() - 20000)) };
+  // a batch-mode run makes no model call, so its time goes to fetching pages; new work stops at the cap (answers that came
+  // back are still applied: they are paid for)
   const stop = () => !!halted || deadline - now() < reserve;
+  const startNew = () => !(batchMode && capped);
   let saved = 0; const done = () => { if (++saved % 10 === 0) store.save(); };
+  /** after one unit: stored now, or held until its batch is accepted */
+  const settle = (cx, pairs) => {
+    if (batchMode && cx.unit && cx.unit.deferred.length) { units.push({ pairs, deferred: cx.unit.deferred, used: [...cx.unit.used] }); return; }
+    for (const [k, it] of pairs) { store.put(k, it); results.push(it); }
+  };
+  const take = (n, def) => Math.max(0, Number(max ?? (batchMode ? n : def)) || 0);
   let queue, again;
   if (job === "match-gold") {
     const gq = () => G.goldQueue(store.items, { now: now(), perCall: cfg.gold.per_call });
     const q = gq(); queue = { ...q.counts };
-    const list = q.queue.slice(0, Math.max(0, Number(max ?? cfg.gold.max_groups) || 0));
-    log(`match-gold: labeller 1 on ${ctx.model(M.ROLES[job].label1)}, labeller 2 on ${ctx.model(M.ROLES[job].label2)}`);
-    log(`match-gold: ${q.counts.queued + q.counts.retry} case(s) to label in ${q.counts.groups} group(s) (${q.counts.labelled} labelled, ${q.counts.owner} waiting for the owner, ${q.counts.set_aside} set aside); this run takes ${list.length} group(s)`);
+    const ready = q.queue.filter((g) => g.ids.some((id) => isReady(store.items.get(id)))), rest = startNew() ? q.queue.filter((g) => !ready.includes(g)) : [];
+    const list = [...ready, ...rest].slice(0, Math.max(ready.length, take(cfg.gold.batch_max_groups, cfg.gold.max_groups)));
+    log(`match-gold: ${batchMode ? "batch" : "direct"}, labeller 1 on ${ctx.model(M.ROLES[job].label1)}, labeller 2 on ${ctx.model(M.ROLES[job].label2)}`);
+    log(`match-gold: ${q.counts.queued + q.counts.retry} case(s) to label in ${q.counts.groups} group(s) (${q.counts.labelled} labelled, ${q.counts.owner} waiting for the owner, ${q.counts.set_aside} set aside); this run takes ${list.length} group(s)${batchMode ? `, ${ready.length} with answers back` : ""}`);
     await pool(list, cfg.gold.concurrency, async (g) => {
-      const out = await goldGroup(g, { ...ctx, cases: store.items });
-      for (const [k, it] of out) { store.put(k, it); results.push(it); if (it.advisory && it.page && !pages.includes(it.advisory)) pages.push(it.advisory); }
+      const cx = unitCtx({ cases: store.items }), out = await goldGroup(g, cx);
+      settle(cx, out);
+      for (const [, it] of out) if (it.advisory && it.page && !pages.includes(it.advisory)) pages.push(it.advisory);
       if (out.length) done();
     }, stop);
     again = () => { const c = gq().counts; return { ...c, queued: c.queued + c.retry }; };
@@ -228,56 +344,104 @@ export async function run(job, { deps = null, cfg = deskConfig(), max = null, mi
     const src = rangeRows(corpus), records = (r) => rangeRecords(r), rc = { ...cfg.range };
     const q = M.rangeQueue(src.rows, { records, items: store.items, covered, cfg: rc, now: now() });
     queue = { ...q.counts, usable: q.counts.usable + src.usable, rows: src.all };
-    const list = q.queue.slice(0, Math.max(0, Number(max ?? cfg.range.max_items) || 0));
-    log(`match-range: ${backfill ? "backfill" : "hourly"}, reader on ${ctx.model(M.ROLES[job].propose)}, check on ${ctx.model(M.ROLES[job].check)}`);
-    log(`match-range: ${q.counts.queued} CVE(s) queued of ${src.all} corpus rows (${q.counts.candidates} without usable versions; ${q.counts.structured} left to a vendor's CSAF; ${q.counts.decided} answered); this run takes ${list.length}`);
+    const ready = q.queue.filter((x) => isReady(store.items.get(x.cve))), rest = startNew() ? q.queue.filter((x) => !isReady(store.items.get(x.cve))) : [];
+    const list = [...ready, ...rest].slice(0, Math.max(ready.length, take(cfg.range.batch_max_items, cfg.range.max_items)));
+    log(`match-range: ${backfill ? "backfill" : "hourly"} (${batchMode ? "batch" : "direct"}), reader on ${ctx.model(M.ROLES[job].propose)}, check on ${ctx.model(M.ROLES[job].check)}`);
+    log(`match-range: ${q.counts.queued} CVE(s) queued of ${src.all} corpus rows (${q.counts.candidates} without usable versions; ${q.counts.structured} left to a vendor's CSAF; ${q.counts.decided} answered); this run takes ${list.length}${batchMode ? `, ${ready.length} with answers back` : ""}`);
     await pool(list, cfg.range.concurrency, async (x) => {
-      const it = await rangeItem(x, { ...ctx, prev: store.items.get(x.cve) });
-      if (it) { store.put(x.cve, it); results.push(it); if (it.page) pages.push(it.page.url); done(); }
+      const cx = unitCtx({ prev: store.items.get(x.cve) }), it = await rangeItem(x, cx);
+      if (it) { settle(cx, [[x.cve, it]]); if (it.page) pages.push(it.page.url); done(); }
     }, stop);
     again = () => M.rangeQueue(src.rows, { records, items: store.items, covered, cfg: rc, now: now() }).counts;
   } else {
     const un = M.loadUnresolved(dictDir), dict = M.loadDictionary(dictDir), ix = M.candidateIndex(dict.products);
     const q = M.aliasQueue(un, { items: store.items, now: now() });
     queue = { ...q.counts };
-    const take = q.queue.slice(0, Math.max(0, Number(max ?? cfg.alias.max_items) || 0)), withC = [];
-    for (const x of take) {
-      const ids = ((dict.aliases.get(x.u.key) || []).map((t) => t.id)), c = M.candidates(x.u, ix, x.u.reason === "ambiguous" ? ids : []);
-      // nothing in the dictionary could be this product: the rule-made id stands, decided by the script with no model call
-      if (!c.length) { const it = { vendor: x.u.vendor || "", product: x.u.product || "", vendor_key: x.u.vendor_key || "", key: x.u.key, rule_id: x.u.id || null, rule_reason: x.u.reason || "", cves: x.u.cves || 0, candidates: [], to: "new", status: "new-product", code: "no-candidates", by: "script", decided_at: nowIso(), tries: 0, next_at: null }; store.put(M.aliasKeyOf(x.u), it); results.push(it); continue; }
-      withC.push({ ...x, candidates: c });
+    // names whose answers came back are asked again in the batches they were asked in (the same names, the same order), so
+    // the same request finds its answer; the rest of the queue follows
+    const byKey = new Map(q.queue.map((x) => [M.aliasKeyOf(x.u), x])), groups = [], grouped = new Set();
+    for (const [k, it] of store.items) {
+      if (grouped.has(k) || !isReady(it)) continue;
+      const b = bs.batches.find((x) => x.id === it.pending.batch), r = b && (b.requests || {})[it.pending.cids && it.pending.cids[0]];
+      const keys = (r && Array.isArray(r.items) ? r.items : [k]).filter((x) => byKey.has(x) && !grouped.has(x));
+      for (const x of keys) grouped.add(x);
+      if (keys.length) groups.push(keys.map((x) => byKey.get(x)));
     }
-    const batches = M.aliasBatches(withC, cfg.alias.batch).map((b) => b.map((x) => ({ u: x.u, candidates: x.candidates })));
-    log(`match-alias: ${backfill ? "backfill" : "hourly"}, proposer on ${ctx.model(M.ROLES[job].propose)}, check on ${ctx.model(M.ROLES[job].check)}`);
-    log(`match-alias: ${q.counts.queued} name(s) queued of ${q.counts.names} unresolved; this run takes ${take.length} (${take.length - withC.length} with no candidate, decided by script; ${batches.length} batch(es) for the model)`);
+    const rest = startNew() ? q.queue.filter((x) => !grouped.has(M.aliasKeyOf(x.u))) : [];
+    const takeN = Math.max(0, take(cfg.alias.batch_max_items, cfg.alias.max_items) - grouped.size), withC = [];
+    const withCands = (list, sink) => {
+      for (const x of list) {
+        const ids = ((dict.aliases.get(x.u.key) || []).map((t) => t.id)), c = M.candidates(x.u, ix, x.u.reason === "ambiguous" ? ids : []);
+        // nothing in the dictionary could be this product: the rule-made id stands, decided by the script with no model call
+        if (!c.length) { const it = { vendor: x.u.vendor || "", product: x.u.product || "", vendor_key: x.u.vendor_key || "", key: x.u.key, rule_id: x.u.id || null, rule_reason: x.u.reason || "", cves: x.u.cves || 0, candidates: [], to: "new", status: "new-product", code: "no-candidates", by: "script", decided_at: nowIso(), tries: 0, next_at: null }; store.put(M.aliasKeyOf(x.u), it); results.push(it); continue; }
+        sink.push({ u: x.u, candidates: c });
+      }
+      return sink;
+    };
+    const again_ = groups.map((g) => withCands(g, [])).filter((g) => g.length);
+    const takeList = rest.slice(0, takeN);
+    const batches = [...again_, ...M.aliasBatches(withCands(takeList, withC), cfg.alias.batch).map((b) => b.map((x) => ({ u: x.u, candidates: x.candidates })))];
+    log(`match-alias: ${backfill ? "backfill" : "hourly"} (${batchMode ? "batch" : "direct"}), proposer on ${ctx.model(M.ROLES[job].propose)}, check on ${ctx.model(M.ROLES[job].check)}`);
+    log(`match-alias: ${q.counts.queued} name(s) queued of ${q.counts.names} unresolved; this run takes ${takeList.length + grouped.size} (${takeList.length - withC.length} with no candidate, decided by script; ${batches.length} batch(es) of up to ${cfg.alias.batch} names for the model${batchMode ? `, ${again_.length} with answers back` : ""})`);
     await pool(batches, cfg.alias.concurrency, async (b) => {
-      for (const [k, it] of await aliasBatch(b, { ...ctx, prev: store.items })) { store.put(k, it); results.push(it); }
-      done();
+      const cx = unitCtx({ prev: store.items }), out = await aliasBatch(b, cx);
+      settle(cx, out); done();
     }, stop);
     again = () => M.aliasQueue(un, { items: store.items, now: now() }).counts;
   }
+  // batch mode: submit what waits, within the cap; an item whose requests are not accepted keeps its earlier state
+  let submitted = null;
+  if (batchMode && units.length && !halted) {
+    const reqs = new Map(), inBatch = [];
+    for (const u of units) {
+      const fresh = u.deferred.filter((d) => !reqs.has(d.key)), est = fresh.reduce((s, d) => s + requestEstimate(d.params), 0);
+      if (budget.left() - est < 0) { halt("monthly cap reached"); continue; }
+      budget.reserve(est); for (const d of fresh) reqs.set(d.key, { ...d, est, items: [] }); inBatch.push(u);
+    }
+    const list = [...reqs.values()].map((d, i) => ({ ...d, custom_id: `r${i}_${d.key.slice(0, 32)}` })), cidOf = new Map(list.map((d) => [d.key, d.custom_id]));
+    for (const u of inBatch) for (const d of u.deferred) reqs.get(d.key).items.push(...u.pairs.map(([k]) => k));
+    if (list.length) {
+      const r = await D.batch.create(list.map((d) => ({ custom_id: d.custom_id, params: d.params })));
+      if (r && r.ok) {
+        const est = list.reduce((s, d) => s + requestEstimate(d.params), 0);
+        bs.batches.push({ id: r.id, created_at: r.created_at || nowIso(), expires_at: r.expires_at || null, status: r.processing_status || "in_progress", ledgered: false, est_usd: Math.round(est * 1e4) / 1e4,
+          requests: Object.fromEntries(list.map((d) => [d.custom_id, { key: d.key, role: d.role, model: d.model, label: d.label, items: [...new Set(reqs.get(d.key).items)] }])) });
+        const next = new Date(now() + PENDING_HOURS * 36e5).toISOString().replace(/\.\d+Z$/, "Z");
+        for (const u of inBatch) for (const [k, it] of u.pairs) store.put(k, { ...it, status: "pending", next_at: next, pending: { batch: r.id, cids: u.deferred.map((d) => cidOf.get(d.key)), keys: u.deferred.map((d) => d.key), used: u.used, at: nowIso() } });
+        submitted = { id: r.id, requests: list.length, est_usd: Math.round(est * 100) / 100 };
+        log(`${job}: batch ${r.id} submitted, ${list.length} request(s) for ${inBatch.reduce((s, u) => s + u.pairs.length, 0)} item(s), at most $${submitted.est_usd}`);
+      } else {
+        budget.release(list.reduce((s, d) => s + d.est, 0));
+        if (r && r.credit) halt("no credit"); else if (r && r.limit) halt("usage limit reached"); else if (r && r.park) halt("no API key");
+        log(`${job}: batch not submitted (${(r && r.code) || "error"}); the items stay as they were and are asked again next run`);
+      }
+    }
+  }
+  if (batchMode && capped) halt("monthly cap reached");
   store.save();
-  const left = again(), late = !halted && deadline - now() < reserve;
-  // the backfill: until a run ends with an empty queue the desk asks for another run straight away (match-desk.yml dispatches
-  // one); after that it runs hourly on new and changed input only
+  if (batchMode) { keepBatches(bs, store.items.values(), now()); saveBatches(job, bs, batchDir); }
+  const left = again(), late = !halted && deadline - now() < reserve, inFlight = bs.batches.some((b) => !b.ledgered) || [...store.items.values()].some((it) => it && it.status === "pending");
+  // the backfill: until a run ends with an empty queue (and, in batch mode, nothing waiting) the desk asks for another run
+  // straight away (match-desk.yml dispatches one) in direct mode; a batch-mode run leaves the next one to the hourly schedule,
+  // since its batches take up to an hour or more. After that it runs hourly on new and changed input only.
   const desk = readJson(deskFile, {}) || {}, d = desk[job] || {};
-  if (!d.backfill_done_at && left.queued === 0 && !halted) d.backfill_done_at = nowIso();
-  Object.assign(d, { last_run_at: nowIso(), queue: left.queued, counts: tally([...store.items.values()]) });
+  if (!d.backfill_done_at && left.queued === 0 && !inFlight && !halted) d.backfill_done_at = nowIso();
+  Object.assign(d, { last_run_at: nowIso(), queue: left.queued, counts: tally([...store.items.values()]), ...(batchMode ? { batches_in_flight: bs.batches.filter((b) => !b.ledgered).length } : {}) });
   writeJson(deskFile, { ...desk, v: M.V, [job]: d });
-  const more = !halted && !d.backfill_done_at && left.queued > 0;
-  const t = tally(results), note = `${Object.entries(t).map(([k, v]) => `${k} ${v}`).join(", ") || "nothing to do"}; ${left.queued} left in the queue${d.backfill_done_at ? "" : " (backfill)"}${halted ? `; stopped: ${halted}` : late ? "; stopped at the time limit" : ""}`;
+  const more = !batchMode && !halted && !d.backfill_done_at && left.queued > 0;
+  const t = tally(results), note = `${Object.entries(t).map(([k, v]) => `${k} ${v}`).join(", ") || "nothing to do"}; ${left.queued} left in the queue${d.backfill_done_at ? "" : " (backfill)"}${batchMode ? `; ${collected} batch(es) collected${submitted ? `, batch of ${submitted.requests} submitted` : ""}` : ""}${halted ? `; stopped: ${halted}${detail ? ` (${detail})` : ""}` : late ? "; stopped at the time limit" : ""}`;
   try {
     const st = readStatus(), k = job.replace(/-/g, "_");
     st[`last_${k}_at`] = nowIso(); st[`${k}_note`] = note.slice(0, 300);
     const ms = { ...(st.match_stop || {}) };
-    if (halted) ms[job] = { reason: halted, at: nowIso() }; else if (results.some((r) => r.proposal || (Array.isArray(r.labels) && r.labels.length))) delete ms[job];
+    if (halted) ms[job] = { reason: halted, ...(detail ? { detail } : {}), at: nowIso() }; else if (submitted || collected || results.some((r) => r.proposal || (Array.isArray(r.labels) && r.labels.length))) delete ms[job];
     if (Object.keys(ms).length) st.match_stop = ms; else delete st.match_stop;
     writeJson(statusFile, st);
   } catch (e) { log(`match-desk: status not written (${String((e && e.name) || "Error")})`); }
   try { writeLog(runLog({ job, startedAt, finishedAt: nowIso(), results, queue: left, note, pages })); } catch (e) { log(`match-desk: run log not written (${String((e && e.name) || "Error")})`); }
   if (process.env.GITHUB_OUTPUT && deps == null) appendFileSync(process.env.GITHUB_OUTPUT, `more=${more}\nstop=${halted ? halted.replace(/\s+/g, "-") : ""}\n`);
   log(`CyberView ${job}: ${note}`);
-  return { note, stop: halted, more, results, queue: left, backfill };
+  return { note, stop: halted, more, results, queue: left, backfill, batch: submitted, collected, budget: { cap: budget.cap, spent: Math.round(budget.spent * 1e4) / 1e4, reserved: Math.round(budget.reserved * 1e4) / 1e4 } };
 }
 
 /* ---------------- the network and the model (not used by the tests) ---------------- */
@@ -301,9 +465,14 @@ export async function fetchRecord(cve) {
   const [, y, n] = String(cve).split("-"), url = `https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/${y}/${Math.floor(Number(n) / 1000)}xxx/${cve}.json`;
   try { const r = await fetch(url, { headers: UA, signal: AbortSignal.timeout(30000) }); return r.ok ? await r.json() : null; } catch { return null; }
 }
+/** The month's API spend of one desk from the usage ledger (jobSpend: each line's cost, else estimateCost). */
+export function ledgerSpend(job, now = Date.now()) {
+  try { return jobSpend(readUsage(Date.UTC(new Date(now).getUTCFullYear(), new Date(now).getUTCMonth(), 1), now), job, now).usd; } catch { return 0; }
+}
 async function realDeps() {
-  const { oneShot } = await import("./lib/oneshot.mjs");
-  return { call: (role, prompt, o) => oneShot(role, prompt, o), fetchPage, fetchRecord };
+  const { record } = await import("./run-job.mjs");   // the one writer of data/usage/<month>.jsonl
+  const call = async (role, prompt, o) => { let cost = 0; const r = await API.callMessages(role, PR.splitPrompt(prompt), { ...o, models: MODELS, record: (l) => { cost = l.cost; record(l); } }); return { ...r, cost }; };
+  return { call, fetchPage, fetchRecord, record, spend: ledgerSpend, batch: { create: (reqs) => API.createBatch(reqs), get: (id) => API.getBatch(id), results: (b) => API.batchResults(b) } };
 }
 
 /* ---------------- alerts ---------------- */
@@ -313,10 +482,18 @@ export const ALERT_MARK = "<!-- match-desk:stop -->";
 export function alertPlan(stop, issue) {
   const jobs = Object.entries(stop || {});
   if (!jobs.length) return issue ? { action: "close", body: "Recovered: the matching desks answered again on the API key." } : { action: "none" };
-  const lines = jobs.map(([j, s]) => `- ${j}: ${s.reason} (at ${s.at})`).join("\n");
-  const credit = jobs.some(([, s]) => /credit/.test(s.reason));
-  const body = `${ALERT_MARK}\n**The matching desks stopped early: ${credit ? "the API key has no credit left" : "the API key hit its own limit"}.**\n\n${lines}\n\nThey bill only the API key (CYBERVIEW_FALLBACK_ANTHROPIC_API_KEY) and have no monthly cap of their own (match schema 13), so they stop only for this. ${credit ? "Add credit to the API account;" : "The limit resets on its own;"} the next run (hourly, or Run workflow on match-desk.yml) carries on where they stopped, and this issue closes itself after a run that answers.`;
-  return issue ? { action: "comment", body } : { action: "open", title: `Pipeline: matching desks stopped (${credit ? "no API credit" : "API key limit"})`, body };
+  const kind = (r) => (/credit/.test(r) ? "credit" : /cap/.test(r) ? "cap" : /key/.test(r) && !/limit/.test(r) ? "key" : "limit");
+  // one alert: a run that stops for a reason the open issue already names adds nothing to it
+  if (issue && jobs.every(([j, s]) => String(issue.body || "").includes(`- ${j}: ${s.reason}`))) return { action: "none" };
+  const lines = jobs.map(([j, s]) => `- ${j}: ${s.reason}${s.detail ? ` (${s.detail})` : ""} (at ${s.at})`).join("\n");
+  const kinds = new Set(jobs.map(([, s]) => kind(s.reason)));
+  const head = kinds.has("credit") ? "the API key has no credit left" : kinds.has("limit") ? "the API key hit its own limit" : kinds.has("cap") ? "a desk reached its monthly cap" : "the API key is not set";
+  const what = [kinds.has("credit") && "Add credit to the API account.", kinds.has("limit") && "The key's limit resets on its own.",
+    kinds.has("cap") && "A desk at its cap (config/pipeline.json match.api.monthly_usd_cap, or month_caps for one month) starts nothing until the next month or until the owner raises it.",
+    kinds.has("key") && "Set the repository secret CYBERVIEW_FALLBACK_ANTHROPIC_API_KEY."].filter(Boolean).join(" ");
+  const body = `${ALERT_MARK}\n**The matching desks stopped early: ${head}.**\n\n${lines}\n\nThey bill only the API key (CYBERVIEW_FALLBACK_ANTHROPIC_API_KEY), each within its own monthly cap. ${what} The next run (hourly, or Run workflow on match-desk.yml) carries on where they stopped, and this issue closes itself after a run that answers.`;
+  const short = kinds.has("credit") ? "no API credit" : kinds.has("limit") ? "API key limit" : kinds.has("cap") ? "monthly cap reached" : "no API key";
+  return issue ? { action: "comment", body } : { action: "open", title: `Pipeline: matching desks stopped (${short})`, body };
 }
 function alertCmd() {
   const st = readStatus(), gh = (args, input) => spawnSync("gh", args, { encoding: "utf8", input, timeout: 60000 });
@@ -345,20 +522,20 @@ async function statusCmd() {
     console.log(`${job}: ${s.items.size} answer(s) on file ${JSON.stringify(tally([...s.items.values()]))}; backfill ${d.backfill_done_at ? "done " + d.backfill_done_at : "not done"}; last run ${d.last_run_at || "never"}`);
   }
   console.log(`ai ranges ${cfg.ai_source_proven ? "PROVEN (may clear)" : "unproven: they may flag affected, never clear"}; API billing ${cfg.api_enabled === false ? "off" : "on"}`);
-  const { readUsage, jobSpend } = await import("./lib/usage.mjs"), t = Date.now();
+  const t = Date.now();
   let lines = []; try { lines = readUsage(Date.UTC(new Date(t).getUTCFullYear(), new Date(t).getUTCMonth(), 1), t); } catch {}
-  for (const j of ["match-alias", "match-range", "match-gold"]) { const s = jobSpend(lines, j, t); console.log(`API ${j}: $${s.usd} this month (${s.calls} call(s))`); }
+  for (const j of ["match-alias", "match-range", "match-gold"]) { const s = jobSpend(lines, j, t), c = matchApiConfig(cfg, j, t), b = loadBatches(j); console.log(`API ${j}: $${s.usd} of its $${c.cap} cap this month (${s.calls} call(s)); ${b.batches.filter((x) => !x.ledgered).length} batch(es) in flight`); }
 }
 
 async function main() {
   const [cmd, job] = process.argv.slice(2), arg = (k) => { const i = process.argv.indexOf("--" + k); return i > 0 ? process.argv[i + 1] : null; };
   if (cmd === "run") {
-    if (!M.ROLES[job]) { console.error("usage: match-desk.mjs run <match-alias|match-range|match-gold> [--max N] [--minutes M]"); process.exit(1); }
-    await run(job, { max: arg("max") != null ? Number(arg("max")) : null, minutes: arg("minutes") != null ? Number(arg("minutes")) : null }); return;
+    if (!M.ROLES[job]) { console.error("usage: match-desk.mjs run <match-alias|match-range|match-gold> [--max N] [--minutes M] [--sync]"); process.exit(1); }
+    await run(job, { max: arg("max") != null ? Number(arg("max")) : null, minutes: arg("minutes") != null ? Number(arg("minutes")) : null, mode: process.argv.includes("--sync") ? "sync" : null }); return;
   }
   if (cmd === "queue") return queueCmd(M.ROLES[job] ? job : null, process.argv.includes("--json"));
   if (cmd === "status") return statusCmd();
   if (cmd === "alert") return alertCmd();
-  console.error("usage: match-desk.mjs run <match-alias|match-range|match-gold> [--max N] [--minutes M] | queue [job] [--json] | status | alert"); process.exit(1);
+  console.error("usage: match-desk.mjs run <match-alias|match-range|match-gold> [--max N] [--minutes M] [--sync] | queue [job] [--json] | status | alert"); process.exit(1);
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) await main();

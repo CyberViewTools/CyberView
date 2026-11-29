@@ -242,8 +242,10 @@ export function libraryNote(now = Date.now()) {
   if (s.spend.usd >= LIBAPI.monthly_usd_cap) return `usage limit reached; the Library's API cap ($${LIBAPI.monthly_usd_cap} a month) is reached ($${s.spend.usd} this month)`;
   return `Library on the API ($${s.spend.usd} of $${LIBAPI.monthly_usd_cap} this month)`;
 }
-// ---------- The matching desks (scripts/match-desk.mjs; owner, 2026-11-28) bill only the API key, with no monthly cap of their own:
-// they park when the key is missing, switched off (config/pipeline.json match.api_enabled), out of credit or limited.
+// ---------- The matching desks (scripts/match-desk.mjs; owner, 2026-11-28) bill only the API key. Since 2026-11-29 they call the
+// Claude API directly (scripts/lib/claude-api.mjs) and check their own monthly caps there (config/pipeline.json match.api); this
+// state only parks a match-* call that still comes through oneShot: when the key is missing, switched off
+// (config/pipeline.json match.api_enabled), out of credit or limited.
 let matchKeyLimited = false, matchNoCredit = false;
 const matchEnabled = () => (PIPE.match || {}).api_enabled !== false;
 /** "api" or "park" for a matching-desk call right now. */

@@ -396,8 +396,11 @@ export function goldQueue(items, { now = Date.now(), perCall = 6 } = {}) {
     counts.cases++;
     if (LABELLED.has(c.status)) { counts.labelled++; labelled.set(c.stratum, (labelled.get(c.stratum) || 0) + 1); if (needsOwner(c)) counts.owner++; continue; }
     if (c.status === "set-aside" || c.status === "cant-tell") { counts.set_aside++; continue; }
-    if (c.status !== "queued" && !RETRY.has(c.status)) { counts.other++; continue; }
-    if (RETRY.has(c.status) && !due(c)) { counts.waiting++; continue; }
+    // "pending": the case's labelling requests are in a Message Batch (scripts/match-desk.mjs); it comes back when its results
+    // are in (next_at set to then) or, if they never come, once next_at passes, like a retry
+    const again = RETRY.has(c.status) || c.status === "pending";
+    if (c.status !== "queued" && !again) { counts.other++; continue; }
+    if (again && !due(c)) { counts.waiting++; continue; }
     counts[c.status === "queued" ? "queued" : "retry"]++;
     const k = `${c.cve}|${c.product_id}`; let g = groups.get(k);
     if (!g) { g = { key: k, cve: c.cve, product_id: c.product_id, vendor: c.vendor, product: c.product, ids: [], stratum: c.stratum }; groups.set(k, g); }

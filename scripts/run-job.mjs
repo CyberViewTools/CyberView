@@ -868,7 +868,7 @@ async function main() {
     // backlog is over its threshold; the normal backlog.triagers / backlog.researchers below it
     const { catchUp } = await import("./lib/research-mode.mjs"), cu = catchUp(PIPE, st.waiting), T = cu.triagers, R = cu.backlog_researchers;
     if (cu.on) phase("catch-up", `${st.waiting} waiting, over ${cu.above}: ${T} triager(s), up to ${R} researcher(s)`);
-    if (!(st.waiting > Number(bc.leave_for_sweep ?? 48))) phase("plan", `only ${st.waiting ?? 0} waiting: the research runs cover it`);
+    if (!(st.waiting > Number(bc.leave_for_sweep ?? 0))) phase("plan", `only ${st.waiting ?? 0} waiting: the research runs cover it`);
     else {
       phase("plan", sh("node", ["scripts/backlog.mjs", "plan", "--per", "40", "--max", String(T)]).out[0] || "");
       const nb = ((plan("backlog-plan.json").batches) || []).length;

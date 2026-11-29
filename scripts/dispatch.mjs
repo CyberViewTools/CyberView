@@ -157,7 +157,7 @@ if (job === "sweep") {
   say('4. End with exactly one line: "CyberView sweep: " followed by the scorecard line and the line finish.mjs printed.');
 } else if (job === "backlog") {
   // drains whatever the sweeps cannot reach: rules close the noise, triagers sort headlines, researchers take what is left
-  const bc = readJson(join(ROOT, "config", "pipeline.json"), {}).backlog || {}, T = Math.max(1, Math.min(8, Number(bc.triagers) || 3)), R = Math.max(1, Math.min(8, Number(bc.researchers) || 4)), floor = Number(bc.leave_for_sweep ?? 16);
+  const bc = readJson(join(ROOT, "config", "pipeline.json"), {}).backlog || {}, T = Math.max(1, Math.min(8, Number(bc.triagers) || 3)), R = Math.max(1, Math.min(8, Number(bc.researchers) || 4)), floor = Number(bc.leave_for_sweep ?? 0);
   sh("node", ["scripts/triage.mjs"]);
   const auto = sh("node", ["scripts/backlog.mjs", "auto"]), plan = sh("node", ["scripts/backlog.mjs", "plan", "--per", "40", "--max", String(T)]), st = JSON.parse(sh("node", ["scripts/backlog.mjs", "status", "--json"]).out.join("") || "{}");
   const nb = ((readJson(join(DATA, "backlog-plan.json"), { batches: [] }).batches) || []).length;

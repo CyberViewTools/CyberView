@@ -25,7 +25,7 @@ export const subagentPer = (pipe = {}) => Math.max(1, Math.min(12, Number((pipe.
  *  catch_up.backlog_triagers triagers and catch_up.backlog_researchers researchers. At or under the threshold everything
  *  is back to its normal setting by itself. catch_up.enabled false turns it off. */
 export function catchUp(pipe = {}, waiting = 0) {
-  const c = pipe.catch_up || {}, sw = pipe.sweep || {}, bl = pipe.backlog || {}, above = Math.max(0, Number(c.above ?? 200));
+  const c = pipe.catch_up || {}, sw = pipe.sweep || {}, bl = pipe.backlog || {}, above = Math.max(0, Number(c.above ?? 0));
   const on = c.enabled !== false && Number(waiting) > above;
   const clamp = (v, lo, hi, d) => Math.max(lo, Math.min(hi, Number(v) || d));
   return {

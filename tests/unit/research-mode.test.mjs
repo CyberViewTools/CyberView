@@ -67,6 +67,8 @@ test("catch-up: wider research only while the backlog is over the threshold, the
   assert.deepEqual([normal.on, normal.researchers, normal.per, normal.triagers, normal.backlog_researchers], [false, 8, 5, 3, 4], "at the threshold it is off");
   assert.equal(catchUp({ ...pipe, catch_up: { ...pipe.catch_up, enabled: false } }, 5000).on, false, "the switch turns it off");
   assert.equal(catchUp({ catch_up: { researchers: 99 } }, 5000).researchers, 16, "code cap of 16");
+  assert.equal(catchUp({}, 1).on, true, "no backlog (owner, 2026-11-29): with no threshold set, one waiting story turns it on");
+  assert.equal(catchUp({}, 0).on, false, "nothing waiting: off");
 });
 
 test("dispatch lines: the commit step says to run it always", () => {

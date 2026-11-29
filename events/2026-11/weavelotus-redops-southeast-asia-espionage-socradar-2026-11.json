@@ -3,8 +3,8 @@
   "category": "report",
   "status": "developing",
   "severity": 2,
-  "date": "2026-11-27",
-  "date_note": "The Hacker News gives only its own publication day, 27 November; the campaign was observed between August and September 2026, per SOCRadar's analysis as relayed.",
+  "date": "2026-11-26",
+  "date_note": "SOCRadar's report is dated 26 November and the page gives no earlier day; the campaign was observed between August and September 2026.",
   "time_basis": "published",
   "org": "Government and military organisations in Thailand and the Philippines",
   "sector": "Government / military",
@@ -26,11 +26,17 @@
   "tags": [
     "espionage"
   ],
-  "summary": "The Hacker News relays SOCRadar's analysis of a previously undocumented cluster it codenamed WeaveLotus. The campaign, RedOps, was observed between August and September 2026, compromising targets in Thailand and the Philippines across five confirmed intrusions. SOCRadar bases the Vietnam link on native Vietnamese-language code comments, without conclusively establishing state sponsorship. In one case 349,782 records were pulled from a downstream application.",
+  "summary": "SOCRadar describes a previously undocumented cluster it codenamed WeaveLotus. The campaign, RedOps, was observed between August and September 2026, compromising targets in Thailand and the Philippines across five confirmed intrusions. SOCRadar bases the Vietnam link on native Vietnamese-language code comments, without conclusively establishing state sponsorship. In one case 349,782 records were pulled from a downstream application.",
   "plain": "Security firm SOCRadar reports a previously undocumented group, WeaveLotus, that broke into Thai and Philippine targets in five confirmed intrusions. It suspects a Vietnam link but has not conclusively shown state sponsorship.",
-  "exec": "SOCRadar's analysis, as relayed by The Hacker News, describes five confirmed intrusions in Thailand and the Philippines; in one case 349,782 records were pulled from a downstream application.",
-  "action": "No action needed; for awareness.",
+  "exec": "SOCRadar's report describes five confirmed intrusions in Thailand and the Philippines; in one case 349,782 records were pulled from a downstream application.",
+  "action": "SOCRadar advises patching internet-facing open-source applications, starting with GeoServer and osTicket, removing default credentials such as those on JasperReports, and disabling debug mode on production Laravel applications.",
   "sources": [
+    {
+      "name": "SOCRadar",
+      "url": "https://socradar.io/blog/redops-weavelotus-southeast-asian-governments/",
+      "published": "2026-11-26",
+      "read_depth": "full"
+    },
     {
       "name": "The Hacker News",
       "url": "https://thehackernews.com/2026/11/suspected-vietnam-linked-hackers-target.html",
@@ -57,11 +63,11 @@
     }
   ],
   "validation": {
-    "state": "single_source",
-    "checked_at": "2026-11-27T19:02:17Z",
-    "note": "Only The Hacker News read; SOCRadar's own report was not found or read."
+    "state": "primary",
+    "checked_at": "2026-11-28T23:50:36Z",
+    "note": "SOCRadar's own report read, with The Hacker News (27 November) relaying it. The report itself says state sponsorship is not conclusively established."
   },
-  "source_tier": "established",
+  "source_tier": "primary",
   "sectors": {
     "values": [
       "government-facilities"
@@ -73,7 +79,7 @@
     "basis": "stated"
   },
   "first_seen": "2026-11-27T19:02:17Z",
-  "updated_at": "2026-11-27T19:31:39Z",
+  "updated_at": "2026-11-28T23:50:36Z",
   "review": {
     "state": "passed",
     "at": "2026-11-27T20:11:02Z",
@@ -97,5 +103,6 @@
       "kev": false,
       "kev_due": ""
     }
-  ]
+  ],
+  "duplicate_of": "socradar-redops-weavelotus-thailand-philippines-2026-11"
 }

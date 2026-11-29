@@ -15,7 +15,7 @@ const JSON_ONLY = "Reply with one JSON object and nothing else: no prose before 
 /** Pure: the rule blocks of docs/jobs.md text -> { role: text }. A block is a fence opened by ```prompt <role>. */
 export function promptBlocks(md) {
   const out = {};
-  for (const m of String(md || "").matchAll(/^```prompt ([a-z-]+)\n([\s\S]*?)^```$/gm)) out[m[1]] = m[2].trim();
+  for (const m of String(md || "").matchAll(/^```prompt ([a-z0-9-]+)\n([\s\S]*?)^```$/gm)) out[m[1]] = m[2].trim();
   return out;
 }
 let cache = null;
@@ -54,4 +54,16 @@ export function rangeReaderPrompt({ cve, desc, products, url, text }, md = null)
 export function rangeCheckerPrompt({ cve, desc, products, url, text }, ranges, md = null) {
   const list = ranges.map((r, i) => ({ i, product: products[r.p] ? `${products[r.p].vendor} ${products[r.p].product}`.trim() : "", status: r.status, all_versions: r.all_versions === true, intro: r.intro, intro_included: r.intro_incl, fixed_first_unaffected: r.fixed, last_affected: r.last, exact: r.exact, quote: r.quote }));
   return [rulesFor("match-range-checker", md), "", DATA_NOTE, JSON_ONLY, wrap("THE CVE (JSON)", cveBlock(cve, desc, products)), wrap("THE RANGES TO CHECK (JSON)", JSON.stringify(list)), wrap(`THE ADVISORY PAGE (${one(url, 300)})`, cut(text))].join("\n");
+}
+
+// The gold-set labellers (match schema 12.4; scripts/match-desk.mjs run match-gold): two roles with different rules, one on
+// Sonnet and one on Opus, each reading the vendor's own advisory on its own. Neither is ever given CyberView's verdict, the
+// ranges any source states, the CVE description or the other labeller's answer: only the CVE id, the product as the CVE
+// record writes it, the versions under test and the page.
+export const GOLD_ROLES = ["match-gold-labeller-1", "match-gold-labeller-2"];
+/** Gold labeller: one CVE, one product as written, the versions under test (numbered n) and the advisory page's text. */
+export function goldLabellerPrompt(role, { cve, vendor, product, versions, url, text }, md = null) {
+  if (!GOLD_ROLES.includes(role)) throw new Error(`match-prompts: ${role} is not a gold labeller`);
+  const data = JSON.stringify({ cve, vendor: one(vendor, 80), product: one(product, 160), versions: versions.map((v, n) => ({ n, version: one(v, 64) })) });
+  return [rulesFor(role, md), "", DATA_NOTE, JSON_ONLY, wrap("THE CVE, PRODUCT AND VERSIONS TO JUDGE (JSON)", data), wrap(`THE ADVISORY PAGE (${one(url, 300)})`, cut(text))].join("\n");
 }

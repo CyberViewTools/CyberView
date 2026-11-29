@@ -1,7 +1,7 @@
 name: Match desks
 
-# The matching desks of My software (routines match-alias and match-range, scripts/match-desk.mjs; match schema 3.4 step 8,
-# 4.6 and 13; owner 2026-11-27/28): AI on public CVE data and public vendor advisories only, never on client data, each answer
+# The matching desks of My software (routines match-alias, match-range and match-gold, scripts/match-desk.mjs; match schema
+# 3.4 step 8, 4.6, 12.4 and 13; owner 2026-11-27/28): AI on public CVE data and public vendor advisories only, never on client data, each answer
 # approved by a second, separate call. Billing: ONLY the API key (repository secret CYBERVIEW_FALLBACK_ANTHROPIC_API_KEY,
 # handed to each call as ANTHROPIC_API_KEY; the repository variable ANTHROPIC_WORKSPACE_ID is sent as the
 # anthropic-workspace-id header), never the subscription, and no monthly cap of their own: they stop only when the key has
@@ -11,7 +11,11 @@ name: Match desks
 # While a desk's backfill is not done (data/match/desk.json backfill_done_at), a run that ends with work left dispatches the
 # next run at once, so the backfill runs continuously until its queue is empty; then the hourly schedule takes new and changed
 # input only. The proposers run on Sonnet during the backfill and on Haiku after it (config/models.json backfill_model and
-# model); the checkers always on Sonnet. Keep the cron equal to routines.json (match-alias and match-range).
+# model); the checkers always on Sonnet. match-gold (the gold set, the proof of 99%) first reads the owner's answers (committed
+# packets and match-review issues from the owner, a member or a collaborator), rebuilds the silver set once a day and samples
+# new cases when none waits (scripts/match-gold.mjs, no AI), then labels with match-gold-labeller-1 (Sonnet) and
+# match-gold-labeller-2 (Opus), writes the owner's review packet (scripts/match-review.mjs) and data/match/proof.json.
+# Keep the cron equal to routines.json (match-alias, match-range and match-gold).
 on:
   schedule:
     - cron: "23 * * * *"
@@ -20,8 +24,8 @@ on:
       job:
         description: "which desk"
         type: choice
-        options: ["both", "match-alias", "match-range"]
-        default: "both"
+        options: ["all", "match-alias", "match-range", "match-gold"]
+        default: "all"
       test_items:
         description: "a test of at most this many items, also while the routine is off (0: a normal run, only when the routine is on)"
         required: false
@@ -37,12 +41,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        job: ${{ fromJSON((inputs.job == 'match-alias' || inputs.job == 'match-range') && format('["{0}"]', inputs.job) || '["match-alias","match-range"]') }}
+        job: ${{ fromJSON((inputs.job == 'match-alias' || inputs.job == 'match-range' || inputs.job == 'match-gold') && format('["{0}"]', inputs.job) || '["match-alias","match-range","match-gold"]') }}
     concurrency:
       group: match-desk-${{ matrix.job }}
       cancel-in-progress: false
     runs-on: ubuntu-latest
-    timeout-minutes: 55
+    timeout-minutes: ${{ matrix.job == 'match-gold' && 90 || 55 }}
     env:
       HAS_KEY: ${{ secrets.CYBERVIEW_FALLBACK_ANTHROPIC_API_KEY != '' }}
       JOB: ${{ matrix.job }}
@@ -81,7 +85,7 @@ jobs:
         uses: ./.github/actions/data
 
       - name: Restore the CVE corpus (read only; cve.yml keeps it)
-        if: env.HAS_KEY == 'true' && steps.gate.outputs.go == 'true' && matrix.job == 'match-range'
+        if: env.HAS_KEY == 'true' && steps.gate.outputs.go == 'true' && (matrix.job == 'match-range' || matrix.job == 'match-gold')
         uses: actions/cache/restore@v4
         with:
           path: cache/cve
@@ -97,6 +101,16 @@ jobs:
         if: env.HAS_KEY == 'true' && steps.gate.outputs.go == 'true'
         run: npm install -g @anthropic-ai/claude-code@2.1.331 && claude --version
 
+      - name: The owner's answers, the silver set and new gold cases (match-gold; no AI)
+        if: env.HAS_KEY == 'true' && steps.gate.outputs.go == 'true' && matrix.job == 'match-gold'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # each step on its own: a failure here never stops the labelling or the commit
+          node scripts/match-review.mjs apply --files --issues || echo "::warning::match-review apply failed"
+          node scripts/match-gold.mjs silver --daily || echo "::warning::match-gold silver failed"
+          node scripts/match-gold.mjs sample --if-empty || echo "::warning::match-gold sample failed"
+
       - name: Run the desk
         id: run
         if: env.HAS_KEY == 'true' && steps.gate.outputs.go == 'true'
@@ -109,6 +123,12 @@ jobs:
           max=""; [ "$TEST_ITEMS" -gt 0 ] 2>/dev/null && max="--max $TEST_ITEMS"
           node scripts/match-desk.mjs run "$JOB" $max 2>&1 | tee out.txt
           { echo "Job: $JOB"; echo '```'; tail -8 out.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: The owner's review packet and the proof (match-gold; no AI)
+        if: env.HAS_KEY == 'true' && steps.gate.outputs.go == 'true' && matrix.job == 'match-gold' && always()
+        run: |
+          node scripts/match-review.mjs write || echo "::warning::match-review write failed"
+          node scripts/match-gold.mjs check --report 2>&1 | tee -a "$GITHUB_STEP_SUMMARY" || echo "::warning::match-gold check failed"
 
       - name: Commit the answers (data branch)
         if: env.HAS_KEY == 'true' && steps.gate.outputs.go == 'true' && always()

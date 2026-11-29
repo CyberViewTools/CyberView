@@ -50,7 +50,7 @@ function writeDocs(file, docs) {
   renameSync(tmp, file);
   return n;
 }
-const osvFiles = () => (existsSync(OSV_DIR) ? readdirSync(OSV_DIR).filter((f) => f.endsWith(".jsonl")).sort().map((f) => join(OSV_DIR, f)) : []);
+export const osvFiles = () => (existsSync(OSV_DIR) ? readdirSync(OSV_DIR).filter((f) => f.endsWith(".jsonl")).sort().map((f) => join(OSV_DIR, f)) : []);
 const size = (f) => { try { return statSync(f).size; } catch { return 0; } };
 /** The documents the range sources stored, for the product dictionary (scripts/products.mjs gather): CSAF products and OSV
  *  packages, each document once. */
@@ -249,12 +249,22 @@ async function osvCmd() {
 
 /* ---------- KEV ---------- */
 
-/** The product dictionary as written to data/products (scripts/products.mjs build), for looking up ids. */
-function loadDictionary(dir = join(DATA, "products")) {
+/** The product dictionary as written to data/products (scripts/products.mjs build), for looking up ids (also read by
+ *  scripts/match-gold.mjs). */
+export function loadDictionary(dir = join(DATA, "products")) {
   const d = { products: new Map(), aliases: new Map(), purl: new Map(), vendors: readJson(join(dir, "vendors.json"), {}) || {}, config: { vendors: readJson(join(ROOT, "config", "match", "vendors.json"), null) } };
   for (const f of existsSync(join(dir, "products")) ? readdirSync(join(dir, "products")) : []) for (const p of (readJson(join(dir, "products", f), {}) || {}).products || []) { d.products.set(p.id, p); for (const u of p.purl || []) if (!d.purl.has(u)) d.purl.set(u, p.id); for (const c of p.cpe || []) if (!d.products.has(c)) d.products.set(c, p); }
   for (const f of existsSync(join(dir, "aliases")) ? readdirSync(join(dir, "aliases")) : []) for (const a of (readJson(join(dir, "aliases", f), {}) || {}).aliases || []) d.aliases.set(a.k, a.to);
   return d;
+}
+/** A range record's product_ref -> {id, strength} in a dictionary loadDictionary read: its CPE id (A), its package URL (A),
+ *  else its vendor and name through the alias index (that alias's strength), else null (also ambiguous names). */
+export function idForRef(dict, ref) {
+  if (!ref) return null;
+  for (const c of ref.cpe || []) { const p = dict.products.get(c); if (p) return { id: p.id, strength: "A" }; }
+  const pu = ref.purl ? P.purlBase(ref.purl) : ref.package ? P.purlFromPackage(ref.package, ref.collection) : null; if (pu && dict.purl.has(pu)) return { id: dict.purl.get(pu), strength: "A" };
+  const name = ref.product || ref.package; if (!name || !dict.aliases.size) return null;
+  const x = P.resolveName(dict, ref.vendor || "", name); return x && x.id ? { id: x.id, strength: x.strength || "C" } : null;
 }
 async function kevCmd() {
   const meta = readMeta(), hk = "kev";
@@ -271,13 +281,7 @@ async function kevCmd() {
     const seen = new Set();
     for (const f of osvFiles()) for await (const d of readDocs(f)) { if (seen.has(d.doc)) continue; seen.add(d.doc); for (const l of d.lines || []) if (want.has(l.cve)) R.expandLine(l).forEach(addR); }
     const dict = loadDictionary(), VT = dict.config.vendors;
-    const idFor = (ref) => {
-      if (!ref) return null;
-      for (const c of ref.cpe || []) { const p = dict.products.get(c); if (p) return p.id; }
-      const pu = ref.purl ? P.purlBase(ref.purl) : ref.package ? P.purlFromPackage(ref.package, ref.collection) : null; if (pu && dict.purl.has(pu)) return dict.purl.get(pu);
-      const name = ref.product || ref.package; if (!name || !dict.aliases.size) return null;
-      const x = P.resolveName(dict, ref.vendor || "", name); return x && x.id ? x.id : null;
-    };
+    const idFor = (ref) => { const x = idForRef(dict, ref); return x ? x.id : null; };
     const keyFor = (v, p) => `${v ? P.W.normVendor(v, VT, p) : ""}|${P.W.aliasKey(P.W.splitName(p || "", { vendor: v || "", vendors: VT }))}`;
     const lines = R.kevLines([...entries.values()], { rangesFor: (c) => recs.get(c) || [], idFor, keyFor });
     writeDocs(KEV_FILE, lines);

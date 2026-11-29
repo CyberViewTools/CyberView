@@ -22,7 +22,9 @@ export const V = 1;
 export const JOBS = ["match-alias", "match-range", "match-gold"];
 export const QUOTE_MAX = 160, WHY_MAX = 160, PAGE_CUT = 60000, PAGE_BYTES = 2e6;
 export const ALIAS_BATCH = 8, CANDIDATES_MAX = 20, PRODUCTS_MAX = 40, EXACT_MAX = 50;
-export const ROLES = { "match-alias": { propose: "match-alias-proposer", check: "match-alias-checker" }, "match-range": { propose: "match-range-reader", check: "match-range-checker" } };
+export const ROLES = { "match-alias": { propose: "match-alias-proposer", check: "match-alias-checker" }, "match-range": { propose: "match-range-reader", check: "match-range-checker" },
+  // the gold set (schema 12.4): two independent labellers, never one checking the other (scripts/lib/match-gold.mjs)
+  "match-gold": { label1: "match-gold-labeller-1", label2: "match-gold-labeller-2" } };
 // item states: terminal ones wait for new input (a changed CVE record, a changed rule result); retry ones wait for next_at
 export const TERMINAL = new Set(["approved", "rejected", "new-product", "unsure", "no-advisory", "not-relevant", "no-versions", "no-usable-ranges", "gave-up", "structured"]);
 export const RETRY = new Set(["failed", "unreachable"]);

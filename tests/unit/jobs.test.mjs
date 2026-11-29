@@ -14,12 +14,12 @@ const AI = REG.filter((r) => r.tier === "ai");
 const MD = readFileSync(join(ROOT, "docs", "jobs.md"), "utf8");
 const prompt = (args, env = {}) => spawnSync("node", [join(ROOT, "scripts", "job-prompt.mjs"), ...args], { cwd: ROOT, encoding: "utf8", timeout: 60000, env: { ...process.env, NO_HOUSEKEEPING: "1", ...env } });
 
-test("routines: the 27 AI routines are all still listed, active, retired or off (the outage desk joined on 2026-11-20, the claims desk on 2026-11-21, the Library reports desk on 2026-11-26, the two matching desks on 2026-11-28)", () => {
+test("routines: the 28 AI routines are all still listed, active, retired or off (the outage desk joined on 2026-11-20, the claims desk on 2026-11-21, the Library reports desk on 2026-11-26, the two matching desks on 2026-11-28, the gold set on 2026-11-29)", () => {
   const keys = AI.map((r) => r.key).sort();
-  assert.deepEqual(keys, ["advisory", "analysis", "analyst", "backlog", "brief", "claims", "deep-sweep", "editor", "followup", "guardian", "improver", "library", "match-alias", "match-range", "moderator", "outage", "regional", "report-review", "review", "scout", "security-review", "steward", "sweep", "tabletop", "triage", "verify", "watchdog"]);
+  assert.deepEqual(keys, ["advisory", "analysis", "analyst", "backlog", "brief", "claims", "deep-sweep", "editor", "followup", "guardian", "improver", "library", "match-alias", "match-gold", "match-range", "moderator", "outage", "regional", "report-review", "review", "scout", "security-review", "steward", "sweep", "tabletop", "triage", "verify", "watchdog"]);
 });
-// The matching desks ship off until the lead has reviewed them; "active": true in routines.json switches each on.
-const SHIPS_OFF = new Set(["match-alias", "match-range"]);
+// The matching desks and the gold set ship off until the lead has reviewed them; "active": true in routines.json switches each on.
+const SHIPS_OFF = new Set(["match-alias", "match-range", "match-gold"]);
 
 const RETIRED = AI.filter((x) => x.active === false && x.retired);
 test("routines: every AI routine that is off is retired (the Library reports desk was switched on by the owner, 2026-11-26)", () => {

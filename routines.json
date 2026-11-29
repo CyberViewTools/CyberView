@@ -630,6 +630,19 @@
     "active": false,
     "does": "The range desk of My software matching (scripts/match-desk.mjs; match schema 4.6): CVEs that name a product but carry no usable versions from any structured source get the versions their vendor's own advisory states. The advisory linked from the CVE record is read in passing and never stored; a model (Sonnet during the backfill, Haiku for the hourly runs after it) proposes ranges with quotes of at most 160 characters, the script checks every quote word for word against the page, and a separate Sonnet call checks every range against the same page. Approved ranges are their own source (src \"ai\") that can flag affected and never clear an item until the gold set proves it at 99%. Public CVE data and vendor advisories only, never client data. Bills only the API key, no monthly cap: backfill continuously on GitHub Actions (.github/workflows/match-desk.yml) until the queue is empty, stopping early only for no credit or the key's limit (a pipeline-alert); then hourly. Ships OFF: set \"active\": true here to start it.",
     "reviewed": "2026-11-28"
+  },
+  {
+    "key": "match-gold",
+    "name": "Match gold set",
+    "tier": "ai",
+    "workflow": "match-desk.yml",
+    "cron": "23 * * * *",
+    "model": "claude-opus-5-5",
+    "status_key": "last_match_gold_at",
+    "max_age_hours": 3,
+    "active": false,
+    "does": "The gold set of My software matching, the proof of 99% (scripts/match-gold.mjs, scripts/match-desk.mjs run match-gold, scripts/match-review.mjs; match schema 11, 12.4 and 13). No AI: a silver set where the CVE record's assigner, NVD and the vendor's own CSAF or OSV agree, and a stratified sample of CyberView's decisive verdicts (verdict x scheme x identity strength x source; 299 per stratum, computed from the owner's 99% at 95% bar). Then two independent labellers, one on Sonnet and one on Opus with different prompts, each read the vendor's own advisory and quote the deciding line (checked word for word by the script), never shown CyberView's verdict; agreement is the label; disagreements and a fixed 5% sample go to the owner in data/match/review/<date>.csv and .md (at most 50 cases), and his answers come back from the committed file or an issue labelled match-review. The labellers' accuracy on his sample decides whether AI labels count. data/match/proof.json says which strata are proven. Public CVE data and advisories only, never client data. Bills only the API key, no monthly cap; stops early only for no credit or the key's limit (a pipeline-alert). Ships OFF: set \"active\": true here to start it.",
+    "reviewed": "2026-11-29"
   }
  ]
 }

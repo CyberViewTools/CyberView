@@ -34,7 +34,7 @@ test("every desk role has its rules in docs/jobs.md, and the roles are frozen in
     assert.deepEqual({ ...models.roles[role] }, /checker$/.test(role) ? { model: "sonnet", max_turns: 1, tools: "none", timeout_min: 4 } : { model: "haiku", backfill_model: "sonnet", max_turns: 1, tools: "none", timeout_min: 4 });
   }
   assert.throws(() => PR.rulesFor("match-gold-labeller", MD), /no ```prompt match-gold-labeller block/);
-  for (const k of Object.keys(M.ROLES)) for (const role of Object.values(M.ROLES[k])) assert.ok(PR.PROMPT_ROLES.includes(role));
+  for (const k of Object.keys(M.ROLES)) for (const role of Object.values(M.ROLES[k])) assert.ok([...PR.PROMPT_ROLES, ...PR.GOLD_ROLES].includes(role), role);
 });
 
 test("prompts carry the rules and wrap every piece of data between fresh nonce markers; a nonce inside the data is removed", () => {

@@ -518,7 +518,9 @@ h1{font-weight:700;letter-spacing:-.02em}
 .viz .nd{fill:var(--accent)}
 .viz .ndl{font-size:11.5px;font-weight:600}
 .viz .colh{font-size:10.5px;fill:var(--muted);text-transform:uppercase;letter-spacing:.04em}
-.tabs button{white-space:nowrap;font-size:12.5px;padding:6px 2px}
+/* each tab is as wide as its own label (Exploited carries a count and used to run into Feed); the strip scrolls sideways if it must */
+.tabs{overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:1 0 auto;white-space:nowrap;font-size:12.5px;padding:6px 8px}
 .vleg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:11.5px;color:var(--muted);margin-top:4px}.vleg span{display:inline-flex;align-items:center;gap:5px}.vleg i{width:10px;height:10px;border-radius:3px;display:inline-block}
 .viz .gl{stroke:var(--line)}
 
@@ -827,7 +829,8 @@ body.wall #svg{cursor:default}
   /* blur behind every panel is the most expensive thing a phone paints while scrolling: use solid panels instead */
   .glass,.card,header,aside,.days,#tip,.wcap,.wtick,.replay,.navsheet,.backdrop{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
   .glass{background:var(--solid)}
-  [data-theme="dark"] .glass{background:#23262e}
+  /* the same lighter slate glass as the other pages (owner, 2026-11-29: the map was too dark on phones), still with no blur */
+  [data-theme="dark"] .glass{background:linear-gradient(180deg,#535d6e,#424959)}
   .m .pulse{animation:none;display:none}
   #feed .card{content-visibility:auto;contain-intrinsic-size:auto 150px}
 }
@@ -849,7 +852,7 @@ button,a,select,label,.zoomer,.days,.chips,.seg{touch-action:manipulation}
   #toFeed{min-height:36px}
   /* the tabs (or, with an event open, its back/next bar) stay at the top of the screen while reading the list */
   aside .tabs{position:sticky;top:0;z-index:5;background:var(--solid);border-radius:14px 14px 0 0;padding-bottom:2px}
-  [data-theme="dark"] aside .tabs,[data-theme="dark"] body.reading .dbar{background:#23262e}
+  [data-theme="dark"] aside .tabs,[data-theme="dark"] body.reading .dbar{background:#515b6c}
   body.reading aside .tabs{position:static}
   body.reading .dbar{position:sticky;top:0;z-index:5;background:var(--solid)}
   .tabs button{min-height:44px;font-size:13.5px}

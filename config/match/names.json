@@ -1,0 +1,17 @@
+{
+  "_note": "Vendor tables for the name-shape rules of the product dictionary (scripts/lib/name-rules.mjs, match schema 3.4 step 7, docs/schema.md 'Name-shape rules'), reviewed by hand. order_numbers: the shape of a vendor's hardware order numbers; a name ending in a bracket that holds only such numbers is joined to the product named before the bracket, the order number kept as the model. vendor is CyberView's vendor key (W.normVendor), pattern a regular expression matched against the whole bracket entry, case ignored. running_on: vendors whose names say '<product> on <platform>' for a platform starting with one of the listed words; the product is joined, the platform kept as the platform. Add an entry only from the vendor's own advisories showing the shape, with a real record in tests/fixtures/products/name-rules/ and a test in tests/unit/match-name-rules.test.mjs.",
+  "order_numbers": [
+    {
+      "vendor": "siemens",
+      "pattern": "6[A-Z]{2}\\d{1,4}[ -]?[0-9A-Z]{3,5}(?:-[0-9A-Z]{4,5})?",
+      "source": "Siemens ProductCERT advisories (CVE List records assigned by siemens) name each hardware variant as '<product> (<MLFB order number>)', e.g. 6ES7518-4AX00-1AB0, 6GK5328-4TS01-2EC2, 6AG1518-4AX00-4AC0"
+    }
+  ],
+  "running_on": [
+    {
+      "vendor": "microsoft",
+      "platforms": ["Windows"],
+      "source": "Microsoft Security Response Center product names such as 'Internet Explorer 11 on Windows Server 2012' and 'Microsoft Edge (EdgeHTML-based) on Windows 10 Version 1809 for 32-bit Systems' (CVE List records assigned by microsoft)"
+    }
+  ]
+}

@@ -12,7 +12,9 @@
 //   6 CISA KEV vendor + product, joined to the CPE of the entry's CVE                                  B  basis cpe
 //   7 every other vendor/product name: equal vendor and product keys (B), a product key unique across vendors and at
 //     least 6 characters (C), a release of a known family (B, family set), else a new rule-made id (B with a vendor,
-//     C without), listed in unresolved.json with its CVE count (3.6)
+//     C without), listed in unresolved.json with its CVE count (3.6); before the C join and the new id, the name-shape rules
+//     (scripts/lib/name-rules.mjs: order number, restated bracket, running on, tagline, list) join a name whose every
+//     reading resolves under its vendor (B, basis rule, with the rule's name in `rule`)
 // Step 8 (the AI alias desk) is not part of this file: this slice is rules only.
 import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync, readdirSync, renameSync } from "node:fs";
 import { join } from "node:path";
@@ -20,6 +22,7 @@ import { createHash } from "node:crypto";
 import { pathToFileURL } from "node:url";
 import vm from "node:vm";
 import { applicability } from "./cve.mjs";
+import { nameRulesConfig, ruleJoin } from "./name-rules.mjs";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 /** The browser's matcher library, run here so the build and the page normalise names with the same code. */
@@ -325,7 +328,7 @@ export function platformWord(s) { s = String(s || "").toLowerCase(); for (const 
 export function buildDictionary(inp, { holdOut = false } = {}) {
   const cfg = inp.config || {}, VT = cfg.vendors || null;
   const products = new Map(), aliases = new Map(), purls = new Map(), cpes = new Map(), joins = new Map(), unresolved = [], learned = new Map(), unresolvedCves = new Set();
-  const stats = { entries: 0, record_cpe_pairs: 0, multi_cpe: 0, bad_id: 0, rule_pairs: 0, joined_b: 0, joined_c: 0, joined_family: 0, new_ids: 0, ambiguous: 0, packages: 0, kev_joined: 0, kev_rule: 0, csaf_names: 0, scanner: 0, nvd_products: 0 };
+  const stats = { entries: 0, record_cpe_pairs: 0, multi_cpe: 0, bad_id: 0, rule_pairs: 0, joined_b: 0, joined_c: 0, joined_family: 0, joined_shape: {}, new_ids: 0, ambiguous: 0, packages: 0, kev_joined: 0, kev_rule: 0, csaf_names: 0, scanner: 0, nvd_products: 0 };
   const vkey = (v, p) => (v ? W.normVendor(v, VT, p) : "");
   const split = (p, v) => W.splitName(p, { vendor: v || "", vendors: VT });
   const display = new Map();   // id -> Map("name|vendor" -> [priority, count])
@@ -343,11 +346,11 @@ export function buildDictionary(inp, { holdOut = false } = {}) {
     if (o.kind && p.kind === "application" && o.kind !== "application") p.kind = o.kind;
     return p;
   };
-  const addAlias = (key, id, vendor_key, strength, basis) => {
+  const addAlias = (key, id, vendor_key, strength, basis, extra = null) => {
     if (!key || !products.has(id)) return;
     const m = aliases.get(key) || new Map(); aliases.set(key, m);
     const was = m.get(id);
-    if (!was || RANK[strength] < RANK[was.strength]) m.set(id, { id, vendor_key: was ? was.vendor_key : vendor_key, strength, basis });
+    if (!was || RANK[strength] < RANK[was.strength]) m.set(id, { id, vendor_key: was ? was.vendor_key : vendor_key, strength, basis, ...(extra || {}) });
   };
   const platformsTo = (id, list, name) => { const p = products.get(id); if (!p) return; for (const x of arr(list)) { const w = platformWord(x); if (w) p.platforms.add(w); } for (const w of arr(name && split(name).platforms)) p.platforms.add(String(w)); };
   const kindOf = (part, product) => (/_firmware$/.test(product) ? "firmware" : KIND[part] || "application");
@@ -477,6 +480,16 @@ export function buildDictionary(inp, { holdOut = false } = {}) {
   for (const id of products.keys()) { const i = id.indexOf(":"), k = `${vendorOfId(id)}|${W.aliasKey(split(id.slice(i + 1), id.slice(0, i)))}`; if (!byKeys.has(k)) byKeys.set(k, []); byKeys.get(k).push(id); }
   // a renamed id and its successor under one key are one product: the current id
   const current = (ids) => { const live = ids.filter((id) => !(products.get(id).successor && ids.includes(products.get(id).successor))); return live.length ? live : ids; };
+  const NR = nameRulesConfig(cfg.names);
+  // the one product a key names under a vendor by steps a-a3 (equal keys, a trailing number, a trailing "software"), or null
+  const keyJoin = (ak, vk) => {
+    if (!ak || !vk) return null;
+    const ids = byVendor(ak, vk);
+    if (ids.length === 1) return ids[0];
+    if (ids.length > 1) return preferOwn(ids, vk, ak);
+    for (const re of [/^(.+?)(?:_\d+)+$/, /^(.+?)_software$/]) { const t = re.exec(ak); if (t) { const x = byVendor(t[1], vk); if (x.length === 1) return x[0]; } }
+    return null;
+  };
   const byVendor = (key, vk) => current([...new Set([...(known.get(key) || []).filter((t) => sameVendor(t, vk)).map((t) => t.id), ...(vk ? byKeys.get(`${vk}|${key}`) || [] : [])])].sort());
   for (const gk of [...groups.keys()].sort()) {
     // the name shown and listed: a vendor's own spelling before a CPE-style code ("Palo Alto Networks|PAN-OS" before
@@ -503,6 +516,16 @@ export function buildDictionary(inp, { holdOut = false } = {}) {
       if (trail && g.vk) { const t = byVendor(trail[1], g.vk); if (t.length === 1) { addAlias(g.ak, t[0], g.vk, "B", "rule"); stats.joined_b++; finish(t[0], "B", via); fell = true; break; } }
     }
     if (fell) continue;
+    // b0: the name-shape rules (scripts/lib/name-rules.mjs): a name whose every reading is a product this vendor already has
+    if (g.vk) {
+      const rj = ruleJoin(rp, g.vk, (name) => keyJoin(W.aliasKey(split(name, rv)), g.vk), NR, (v) => W.normVendor(v, VT));
+      if (rj) {
+        stats.joined_shape[rj.rule] = (stats.joined_shape[rj.rule] || 0) + 1;
+        if (rj.ids) { for (const id of rj.ids) addAlias(g.ak, id, g.vk, "B", "rule", { rule: "list" }); joins.set(gk, { id: null, ids: rj.ids, strength: "B", via: "list" }); continue; }
+        const extra = { rule: rj.rule }; if (rj.model) extra.model = rj.model; if (rj.platform) extra.platform = rj.platform;
+        addAlias(g.ak, rj.id, g.vk, "B", "rule", extra); stats.joined_b++; finish(rj.id, "B", rj.rule); continue;
+      }
+    }
     // b: a release of a known family ("Windows 10 Version 21H2" -> microsoft:windows_10_21h2, family microsoft:windows_10)
     if (g.release && g.vk) {
       const base = byVendor(g.key, g.vk);
@@ -592,7 +615,7 @@ function advisoryVendors(list, VT) {
 
 /** Resolve one name the way the alias index is meant to be used (6.3 steps 4 and 5): with a vendor, the alias whose vendor
  *  key matches (its own strength); without one, or when no vendor matches, a key that points at a single id (C); several
- *  ids -> {ambiguous}; nothing -> null. The release-keyed alias ("windows_10_22h2") is tried before the bare key. */
+ *  ids -> {ambiguous}; a list name's aliases (rule "list") -> {ambiguous, list: true} (idsForName gives them all); nothing -> null. The release-keyed alias ("windows_10_22h2") is tried before the bare key. */
 export function resolveName(dict, vendor, name) {
   const VT = dict.config && dict.config.vendors, sp = W.splitName(name, { vendor: vendor || "", vendors: VT }), vk = vendor ? W.normVendor(vendor, VT, name) : "";
   const learned = (dict.vendors && dict.vendors.learned) || {};
@@ -601,6 +624,8 @@ export function resolveName(dict, vendor, name) {
     if (vk) {
       const m = list.filter((t) => t.vendor_key === vk || W.normVendor(t.id.split(":")[0], VT) === vk || (learned[vk] && (t.vendor_key === learned[vk] || W.normVendor(t.id.split(":")[0], VT) === learned[vk])));
       if (m.length === 1) return { id: m[0].id, strength: m[0].strength, basis: m[0].basis, key };
+      // a list name ("SC9863A/SC9832E", "Acrobat and Reader") names every one of its products: never one of them alone
+      if (m.length > 1 && m.every((t) => t.rule === "list")) return { ambiguous: m.map((t) => t.id), list: true, key };
       const own = m.length > 1 && preferOwn(m.map((t) => t.id), vk, key);
       if (own) { const t = m.find((x) => x.id === own); return { id: own, strength: t.strength, basis: t.basis, key }; }
       if (m.length > 1) return { ambiguous: m.map((t) => t.id), key };

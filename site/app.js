@@ -71,7 +71,7 @@ var BASIS={stated:"stated by the source",inferred:"inferred by "+AI_BY,keyword:"
 function basisNote(list,k){var b=k==="layer"?"layerBasis":"secgBasis",c={stated:0,inferred:0,keyword:0};list.forEach(function(e){if(own(c,e[b]))c[e[b]]++;});
   return (k==="layer"?"Attack surface":"Sector")+": "+c.stated+" "+BASIS.stated+", "+c.inferred+" "+BASIS.inferred+", "+c.keyword+" keyword-assigned from the wording (can be wrong).";}
 function basisEl(list,k){var p=el("p","cav basis",basisNote(list,k));p.dataset.basis=k;return p;}
-var BUILD={version:"2.03",date:"2026-11-29"};
+var BUILD={version:"2.04",date:"2026-11-29"};
 var viz={lane:"layer",mat:"layer"};
 var kev=[],ripples=null;
 function own(o,k){return typeof k==="string"&&Object.prototype.hasOwnProperty.call(o,k);}
@@ -1784,17 +1784,20 @@ function termMode(){var st=$("stage"),old=document.getElementById("termTxt");if(
     pre.textContent=lines[li].slice(0,++ci);if(ci>=lines[li].length){li++;ci=0;setTimeout(type,260);}else setTimeout(type,reduced?0:28);})();
   termT=setTimeout(function(){document.body.classList.remove("term");if(box.parentNode)box.parentNode.removeChild(box);},10000);
 }
-/* flick to spin: a fast swipe that lets go keeps the globe turning at the finger's speed (boosted, so one hard flick
+/* flick to spin (touch, and a mouse throw on desktop): a fast swipe that lets go keeps the globe turning at the finger's speed (boosted, so one hard flick
    sends it round several times) and it slows down by itself. Runs on the spin timer, so the next touch catches it. */
 var flk=[];
-function flickNote(x){var n=performance.now();flk.push([n,x]);while(flk.length>1&&n-flk[0][0]>90)flk.shift();}
+function flickNote(x){var n=performance.now();flk.push([n,x]);while(flk.length>2&&n-flk[0][0]>220)flk.shift();}
 function flickGo(){
   var s=flk;flk=[];if(reduced||!globe||s.length<2)return;
-  var n=performance.now(),a=s[0],b=s[s.length-1];if(n-b[0]>60)return;      /* finger stopped before lifting: no flick */
-  var ms=Math.max(8,b[0]-a[0]),vx=(b[1]-a[1])/ms;                         /* px per ms */
-  if(Math.abs(vx)<.35)return;                                             /* a slow drag just stops where it is */
-  var d=180/(Math.PI*globeProj.scale()*T.k),v=vx*d*2.6;                   /* degrees per ms */
-  v=Math.max(-4.5,Math.min(4.5,v));                                       /* cap about 4500 degrees a second */
+  var n=performance.now(),b=s[s.length-1];if(n-b[0]>110)return;          /* finger or mouse held still before letting go: no flick */
+  /* the fastest stretch of the last 220 ms: a real swipe slows a little just before the finger lifts, so the average
+     right at the end undersells it */
+  var vx=0;[40,80,140,220].forEach(function(w){var a=null;for(var i=s.length-2;i>=0;i--){a=s[i];if(b[0]-s[i][0]>=w)break;}
+    if(!a)return;var ms=Math.max(8,b[0]-a[0]),v0=(b[1]-a[1])/ms;if(Math.abs(v0)>Math.abs(vx))vx=v0;});   /* px per ms */
+  if(Math.abs(vx)<.2)return;                                              /* a slow drag just stops where it is */
+  var d=180/(Math.PI*globeProj.scale()*T.k),v=vx*d*4.6;                   /* degrees per ms: a hard flick spins the world many times */
+  v=Math.max(-9,Math.min(9,v));                                           /* cap about 9000 degrees a second */
   stopSpin();var last=-1;
   spin=d3.timer(function(t){var dt=last<0?16:Math.min(64,t-last);last=t;
     if(!globe||document.hidden||!onGlobe()){stopSpin();settle();return;}
@@ -1802,22 +1805,38 @@ function flickGo(){
     if(Math.abs(v)<.004){stopSpin();settle();return;}
     globeProj.rotate(rot);frame();});
 }
-svg.call(d3.drag().filter(function(ev){var touch=/^touch/.test(ev.type)||ev.pointerType==="touch";return globe&&onGlobe()&&!ev.button&&!(ev.touches&&ev.touches.length>1)&&!(touch&&!wide);})
+/* mouse and pen: d3.drag (it follows the pointer on the window). Touch is handled below on every screen size. */
+svg.call(d3.drag().filter(function(ev){var touch=/^touch/.test(ev.type)||ev.pointerType==="touch";return globe&&onGlobe()&&!ev.button&&!touch;})
   .on("start",function(ev){stopSpin();hideTip();flk=[];flickNote(ev.x);})
   .on("drag",function(ev){turnBy(ev.dx,ev.dy);flickNote(ev.x);})
-  .on("end",function(ev){var se=ev.sourceEvent;if(se&&(se.pointerType==="touch"||/^touch/.test(se.type)))flickGo();else flk=[];}));
+  .on("end",function(){flickGo();}));   /* a mouse throw spins the globe too */
+/* One finger turns the globe. The browser sends every move of a touch to the element the finger first touched, and when
+   that element is a marker the globe redraws it as it turns: the moves then go to a node that is no longer in the page and
+   never reach the globe or the document, so a swipe that began on a marker died after a few pixels (fixed in v2.04). The
+   move and end listeners are therefore put on that very element for the length of the touch. On the phone layout a
+   sideways swipe turns the globe and an up or down swipe scrolls the page; on wide screens any direction turns it. */
 var tg=null;
-$("svg").addEventListener("touchstart",function(ev){tg=!wide&&globe&&onGlobe()&&ev.touches.length===1?{x:ev.touches[0].clientX,y:ev.touches[0].clientY,mode:""}:null;},{passive:true});
-$("svg").addEventListener("touchmove",function(ev){
-  if(!tg||ev.touches.length!==1){tg=null;return;}
+function tgMove(ev){
+  if(!tg)return;if(ev.touches.length!==1){tgDone(false);return;}
   var t=ev.touches[0],dx=t.clientX-tg.x,dy=t.clientY-tg.y;
-  if(!tg.mode){if(Math.abs(dx)<7&&Math.abs(dy)<7)return;tg.mode=Math.abs(dx)>=Math.abs(dy)?"turn":"scroll";if(tg.mode==="turn"){stopSpin();hideTip();flk=[];flickNote(tg.x);}}
+  if(!tg.mode){if(Math.abs(dx)<(tg.wide?3:7)&&Math.abs(dy)<(tg.wide?3:7))return;tg.mode=tg.wide||Math.abs(dx)>=Math.abs(dy)?"turn":"scroll";if(tg.mode==="turn"){stopSpin();hideTip();flk=[];flickNote(tg.x);}}
   if(tg.mode!=="turn")return;
   if(ev.cancelable)ev.preventDefault();
   tg.x=t.clientX;tg.y=t.clientY;turnBy(dx,dy);flickNote(t.clientX);
-},{passive:false});
-$("svg").addEventListener("touchend",function(){var f=tg&&tg.mode==="turn";tg=null;if(f)flickGo();else flk=[];},{passive:true});
-$("svg").addEventListener("touchcancel",function(){tg=null;flk=[];},{passive:true});
+}
+function tgEnd(ev){if(tg&&!ev.touches.length)tgDone(true);}
+function tgCancel(){tgDone(false);}
+function tgDone(throwIt){
+  if(!tg)return;var g=tg,f=throwIt&&g.mode==="turn";tg=null;
+  g.el.removeEventListener("touchmove",tgMove);g.el.removeEventListener("touchend",tgEnd);g.el.removeEventListener("touchcancel",tgCancel);
+  if(f)flickGo();else flk=[];
+}
+$("svg").addEventListener("touchstart",function(ev){
+  tgDone(false);if(!globe||!onGlobe()||ev.touches.length!==1)return;
+  var el=ev.target&&ev.target.addEventListener?ev.target:$("svg");
+  tg={x:ev.touches[0].clientX,y:ev.touches[0].clientY,mode:"",wide:wide,el:el};
+  el.addEventListener("touchmove",tgMove,{passive:false});el.addEventListener("touchend",tgEnd,{passive:true});el.addEventListener("touchcancel",tgCancel,{passive:true});
+},{passive:true});
 $("svg").addEventListener("wheel",stopSpin,{passive:true,capture:true});
 /* While the globe moves, its markers are redrawn every frame, so a tap would land on a marker that is gone a moment later.
    The first touch or press freezes the globe exactly as it is; quality is restored after the tap has had time to finish. */

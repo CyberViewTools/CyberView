@@ -859,9 +859,13 @@ async function main() {
     phase("plan", sh("node", ["scripts/analyst.mjs", "plan", "--workers", String(ac.workers || 2), "--per", String(ac.per_worker || 3)]).out[0] || "");
     const n = ((plan("analyst-plan.json").batches) || []).length; for (let i = 1; i <= n; i++) work.push(["exploit-analyst", i]);
   } else if (job === "backlog") {
-    const bc = PIPE.backlog || {}, T = Math.max(1, Math.min(8, Number(bc.triagers) || 3)), R = Math.max(1, Math.min(8, Number(bc.researchers) || 4));
+    const bc = PIPE.backlog || {};
     sh("node", ["scripts/triage.mjs"]); sh("node", ["scripts/backlog.mjs", "auto"]);
     const st = JSON.parse(sh("node", ["scripts/backlog.mjs", "status", "--json"]).stdout.trim() || "{}");
+    // catch-up mode (config/pipeline.json catch_up, scripts/lib/research-mode.mjs): more triagers and researchers while the
+    // backlog is over its threshold; the normal backlog.triagers / backlog.researchers below it
+    const { catchUp } = await import("./lib/research-mode.mjs"), cu = catchUp(PIPE, st.waiting), T = cu.triagers, R = cu.backlog_researchers;
+    if (cu.on) phase("catch-up", `${st.waiting} waiting, over ${cu.above}: ${T} triager(s), up to ${R} researcher(s)`);
     if (!(st.waiting > Number(bc.leave_for_sweep ?? 48))) phase("plan", `only ${st.waiting ?? 0} waiting: the research runs cover it`);
     else {
       phase("plan", sh("node", ["scripts/backlog.mjs", "plan", "--per", "40", "--max", String(T)]).out[0] || "");

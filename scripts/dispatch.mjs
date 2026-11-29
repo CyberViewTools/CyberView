@@ -92,9 +92,12 @@ if (job === "sweep" && (PL.flow || {}).enabled !== false && (PL.headless === tru
     const tail = (fl.filter((l) => l.startsWith("CyberView sweep:")).pop() || fl.pop() || `CyberView sweep: research loop ended (exit ${x.status})`);
     const { budgetState, budgetLine } = await import("./lib/usage.mjs"), B = budgetState();
     if (B.level === "stop") { console.log(`DISPATCH sweep: ${budgetLine(B)}. Start no researchers. End with exactly: "${tail}"`); process.exit(0); }
-    spawnSync("node", [join(ROOT, "scripts", "sweep-plan.mjs"), "plan", ...(B.level === "tight" ? ["--urgent"] : [])], { cwd: ROOT, encoding: "utf8", timeout: 120000, env: { ...process.env, SWEEP_PER: String(RM.subagentPer(PL)) } });
+    // catch-up mode (config/pipeline.json catch_up): wider research while the backlog is over its threshold, normal below it
+    let waiting = 0; try { waiting = Number(JSON.parse(spawnSync("node", [join(ROOT, "scripts", "backlog.mjs"), "status", "--json"], { cwd: ROOT, encoding: "utf8", timeout: 120000 }).stdout.trim() || "{}").waiting) || 0; } catch {}
+    const cu = RM.catchUp(PL, waiting);
+    spawnSync("node", [join(ROOT, "scripts", "sweep-plan.mjs"), "plan", ...(B.level === "tight" ? ["--urgent"] : [])], { cwd: ROOT, encoding: "utf8", timeout: 120000, env: { ...process.env, SWEEP_PER: String(cu.per), SWEEP_RESEARCHERS: String(cu.researchers) } });
     const sp = readJson(join(DATA, "sweep-plan.json"), { stories: [] }), models = readJson(join(ROOT, "config", "models.json"), {});
-    console.log(RM.researchDispatchLines({ root: ROOT, plan: sp, models, flowTail: tail, fixer }).join("\n"));
+    console.log(RM.researchDispatchLines({ root: ROOT, plan: sp, models, flowTail: cu.on ? `${tail} [catch-up: ${waiting} waiting, over ${cu.above}]` : tail, fixer }).join("\n"));
     process.exit(0);
   }
   if (EXEC) execHeadless({ FLOW_MINUTES: String(fm) }, [join(ROOT, "scripts", "run-job.mjs"), "flow"], "CyberView sweep:");

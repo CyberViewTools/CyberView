@@ -243,7 +243,8 @@ test("3.5 families: NVD's release products join their base (windows_10_22h2 in m
   assert.equal(BUILT.products.get("microsoft:windows_10").family, null);
   // the assigner's names alone (Microsoft's cpeApplicability left out): a release NVD lists joins it; a release it does not
   // list gets its own id in the family of the base, and is not listed as unresolved
-  const names = inputs(); names.entries = names.entries.filter((e) => !e.applicability);
+  // (also the CPEs applicability() in scripts/lib/cve.mjs joined to named entries, `appl_cpes`)
+  const names = inputs(); names.entries = names.entries.filter((e) => !e.applicability).map((e) => (e.appl_cpes ? { ...e, cpes: e.cpes.filter((c) => !e.appl_cpes.includes(c)) } : e));
   const d = P.buildDictionary(names);
   assert.deepEqual(d.joins.get("microsoft|windows_10_22h2"), { id: "microsoft:windows_10_22h2", strength: "B", via: "keys" });
   assert.deepEqual(d.joins.get("microsoft|windows_10_21h2"), { id: "microsoft:windows_10_21h2", strength: "B", via: "family" });

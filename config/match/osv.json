@@ -1,0 +1,10 @@
+{
+  "note": "The OSV ecosystems the range source reads (match schema 4.4; scripts/ranges.mjs osv). Each ecosystem is read in full once (bootstrap), then every run reads only the head of OSV's <base>/<ecosystem>/modified_id.csv down to its checkpoint and fetches the changed records one by one (<base>/<ecosystem>/<id>.json): no whole export is downloaded after the first time. Bootstrap: ecosystems in bootstrap_zip download all.zip once (most of their export is CVE records and the zip is at most max_zip_mb); the others list modified_id.csv once and fetch, over as many runs as needed (max_records_per_run), only ids that can name a CVE (not MAL- malicious-package reports, not USN-/DSA-/DLA- bundles, whose per-CVE records are read instead). npm goes that way because its 223 MB export is mostly MAL- reports. Only records that name a CVE and hold a usable range are kept. hold: wired but not read. Ubuntu's export is 847 MB compressed (2026-11-28), twice every other ecosystem here together (404 MB, whose 133,089 CVE records measured 150 MB compressed, about 165 MB stored; docs/schema.md); its CVE share is not measured, so it waits for the owner's decision (remove it from hold to start; it is then read record by record, never by its zip). GIT-only ecosystems (OSS-Fuzz, Linux) are left out: a GIT range has no version to compare. Exact ecosystem names: https://osv-vulnerabilities.storage.googleapis.com/ecosystems.txt.",
+  "base": "https://osv-vulnerabilities.storage.googleapis.com",
+  "every_hours": 1,
+  "max_zip_mb": 100,
+  "max_records_per_run": 5000,
+  "ecosystems": ["npm", "PyPI", "Maven", "Go", "crates.io", "NuGet", "RubyGems", "Packagist", "Hex", "Pub", "Debian", "Ubuntu", "Alpine"],
+  "bootstrap_zip": ["PyPI", "Maven", "Go", "crates.io", "NuGet", "RubyGems", "Packagist", "Hex", "Pub", "Debian", "Alpine"],
+  "hold": ["Ubuntu"]
+}

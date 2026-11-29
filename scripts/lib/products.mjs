@@ -19,6 +19,7 @@ import { join } from "node:path";
 import { createHash } from "node:crypto";
 import { pathToFileURL } from "node:url";
 import vm from "node:vm";
+import { applicability } from "./cve.mjs";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 /** The browser's matcher library, run here so the build and the page normalise names with the same code. */
@@ -100,7 +101,8 @@ export function purlId(purl) {
   const id = `${m[1].toLowerCase()}:${path.toLowerCase()}`;
   return ID_RE.test(id) ? id : null;
 }
-const purlBase = (p) => { const m = /^pkg:[a-z][a-z0-9.+-]*\/[^?#]+/i.exec(String(p || "")); if (!m) return null; let b = m[0]; const at = b.lastIndexOf("@"); if (at > b.lastIndexOf("/")) b = b.slice(0, at); return b; };
+/** A package URL without its version, qualifiers and subpath ("pkg:rpm/redhat/openssh@8.7p1?arch=x86_64" -> "pkg:rpm/redhat/openssh"). */
+export const purlBase = (p) => { const m = /^pkg:[a-z][a-z0-9.+-]*\/[^?#]+/i.exec(String(p || "")); if (!m) return null; let b = m[0]; const at = b.lastIndexOf("@"); if (at > b.lastIndexOf("/")) b = b.slice(0, at); return b; };
 
 /* ---------- sources -> entries ---------- */
 
@@ -111,7 +113,10 @@ export function entriesFromRecord(rec) {
   if (!/^CVE-\d{4}-\d{4,}$/.test(id || "") || md.state === "REJECTED") return [];
   const c = rec.containers || {}, out = [];
   const take = (src, cont) => {
-    for (const a of arr(cont && cont.affected)) { const e = entry(id, src, a); if (e) out.push(e); }
+    // an entry the record pairs with an applicability CPE (applicability() in scripts/lib/cve.mjs) carries that CPE, as
+    // the corpus row does
+    const ap = applicability(cont || {}), pairs = ap.pairs, partOf = new Map(ap.all.map((m) => [m.id, m.part]));
+    arr(cont && cont.affected).forEach((a, i) => { const e = entry(id, src, a); if (!e) return; for (const vp of pairs.get(i) || []) { const c = idCpe(vp, partOf.get(vp)); if (c && !e.cpes.some((x) => cpeId(x) === vp)) { e.cpes.push(c); (e.appl_cpes ||= []).push(c); } } out.push(e); });
     // CVE JSON 5.1 cpeApplicability (Microsoft and others state their CPEs there, not per affected entry): its vulnerable
     // CPE names are the assigner's own product codes, kept as one entry without a name
     const crit = new Set();
@@ -143,6 +148,9 @@ export function corpusEntries(row) {
     if (!a || typeof a !== "object") continue;
     const e = entry(row.id, ["cna", "adp", "nvd"].includes(a.src) ? a.src : "cna", { vendor: a.vendor, product: a.product, packageName: a.pkg, collectionURL: a.coll,
       cpes: arr(a.cpes).map((c) => idCpe(c, a.part)).filter(Boolean), platforms: a.platforms, ranges: arr(a.ranges) });
+    // the record's cpeApplicability CPEs (CORPUS_VERSION 4): the name-less entry seeds the products like NVD's (step 1);
+    // an entry joined to them by applicability() in scripts/lib/cve.mjs teaches its name at strength A (step 2)
+    if (e && a.appl && !e.vendor && !e.product && !e.packageName) e.applicability = true;
     if (e) out.push(e);
   }
   if (Array.isArray(row.rng) || row.nrng) return out;
@@ -157,17 +165,28 @@ export function corpusEntries(row) {
   }
   return out;
 }
-/** A range record's product_ref (rangeRecords in scripts/lib/cve.mjs) -> the dictionary's product id and how it was found:
- *  its CPE id (A), its package URL (A), else the rule join of its vendor and product name (B or C), else null. */
+/** A range record's product_ref (rangeRecords in scripts/lib/cve.mjs, expandLine in scripts/lib/ranges.mjs) -> the
+ *  dictionary's product id and how it was found: its CPE id (A), its package URL (A), else the rule join of its vendor and product name (B or C), else null. */
 export function productIdFor(dict, ref) {
   if (!ref) return null;
   for (const c of arr(ref.cpe)) if (dict.products.has(c)) return { id: c, strength: "A", via: "cpe" };
-  const purl = ref.package && purlFromPackage(ref.package, ref.collection);
-  if (purl && dict.purl.has(purl)) return { id: dict.purl.get(purl), strength: "A", via: "package" };
+  // a package URL the source states (OSV, CSAF helpers), else one built from packageName + collectionURL
+  for (const purl of [ref.purl && purlBase(ref.purl), ref.package && purlFromPackage(ref.package, ref.collection)]) if (purl && dict.purl.has(purl)) return { id: dict.purl.get(purl), strength: "A", via: "package" };
   const name = ref.product || ref.package; if (!name) return null;
   const VT = dict.config && dict.config.vendors, vk = ref.vendor ? W.normVendor(ref.vendor, VT, name) : "";
   const j = dict.joins.get(`${vk}|${W.aliasKey(W.splitName(name, { vendor: ref.vendor || "", vendors: VT }))}`);
   return j && j.id ? { id: j.id, strength: j.strength, via: j.via } : null;
+}
+/** An OSV affected[].package -> its package URL without version: its own purl, else built from the ecosystem and name
+ *  (language registries, and Debian, Ubuntu and Alpine builds), or null. */
+export function osvPurl(p) {
+  if (!p || typeof p !== "object") return null;
+  const eco = String(p.ecosystem || "").split(":")[0], low = eco.toLowerCase();
+  let purl = p.purl ? purlBase(p.purl) : null;
+  if (!purl && OSV_TYPES[low]) purl = purlOf(OSV_TYPES[low], p.name);
+  if (!purl && (low === "debian" || low === "ubuntu")) purl = purlOf("deb", p.name, low);
+  if (!purl && low === "alpine") purl = purlOf("apk", p.name, "alpine");
+  return purl && purlId(purl) ? purl : null;
 }
 /** OSV record -> [{cve, purl, name, ecosystem}], one per package. */
 export function osvPackages(doc) {
@@ -175,12 +194,8 @@ export function osvPackages(doc) {
   const cve = [doc.id, ...arr(doc.aliases)].find((x) => /^CVE-\d{4}-\d{4,}$/.test(x || "")) || "", out = new Map();
   for (const a of arr(doc.affected)) {
     const p = a && a.package; if (!p) continue;
-    const eco = String(p.ecosystem || "").split(":")[0], low = eco.toLowerCase();
-    let purl = p.purl ? purlBase(p.purl) : null;
-    if (!purl && OSV_TYPES[low]) purl = purlOf(OSV_TYPES[low], p.name);
-    if (!purl && (low === "debian" || low === "ubuntu")) purl = purlOf("deb", p.name, low);
-    if (!purl && low === "alpine") purl = purlOf("apk", p.name, "alpine");
-    if (purl && purlId(purl) && !out.has(purl)) out.set(purl, { cve, purl, name: txt(p.name, 200), ecosystem: txt(eco, 40) });
+    const purl = osvPurl(p);
+    if (purl && !out.has(purl)) out.set(purl, { cve, purl, name: txt(p.name, 200), ecosystem: txt(String(p.ecosystem || "").split(":")[0], 40) });
   }
   return [...out.values()];
 }
@@ -303,7 +318,8 @@ const PLATFORM_WORDS = [[/arm64|aarch64/, "arm64"], [/x64|x86[-_ ]64|amd64|64-bi
 /** A source's platform string ("x64-based Systems", "32-bit Systems", "Linux") -> the 7.2 vocabulary word, or "". */
 export function platformWord(s) { s = String(s || "").toLowerCase(); for (const [re, w] of PLATFORM_WORDS) if (re.test(s)) return w; return ""; }
 
-/** Build the dictionary. inp: {nvd (store), entries, scanner (seeds), kev, csaf (docs), osv (docs), config: {vendors,
+/** Build the dictionary. inp: {nvd (store), entries, scanner (seeds), kev, csaf (docs), osv (docs), csafProducts and
+ *  osvPackages (the range sources' stored products, csafProducts()/osvPackages() shape), config: {vendors,
  *  renames, schemes}, advisoryVendors}. With holdOut, step 2 (names taught by CVE records' own CPEs) is left out: the
  *  identity test (12.3a) resolves those names without them. */
 export function buildDictionary(inp, { holdOut = false } = {}) {
@@ -412,15 +428,18 @@ export function buildDictionary(inp, { holdOut = false } = {}) {
     if (e.product) rulePairs.push({ cve: e.cve, src: e.src, vendor: e.vendor, product: e.product, platforms: e.platforms });
     else if (e.packageName && !purl && !e.cpes.length) rulePairs.push({ cve: e.cve, src: e.src, vendor: e.vendor, product: e.packageName, platforms: e.platforms });
   }
-  for (const doc of arr(inp.osv)) for (const p of osvPackages(doc)) pkg(p.purl, p.name, "");
+  // OSV records on file, and the packages the OSV range source stored (scripts/ranges.mjs: cache/cve/ranges/osv/)
+  for (const p of [...arr(inp.osv).flatMap(osvPackages), ...arr(inp.osvPackages)]) if (p && p.purl) pkg(p.purl, p.name, "");
 
   // 5. CSAF product trees: by helper first, else to the rules
-  for (const doc of arr(inp.csaf)) for (const c of csafProducts(doc)) {
+  // CSAF documents on file, and the products the CSAF range source stored (scripts/ranges.mjs: cache/cve/ranges/csaf.jsonl)
+  for (const c of [...arr(inp.csaf).flatMap(csafProducts), ...arr(inp.csafProducts)]) {
+    if (!c || !c.vendor || !c.product) continue;
     stats.csaf_names++;
     const vk = vkey(c.vendor, c.product), ak = W.aliasKey(split(c.product, c.vendor));
     if (c.cpe && ensure(c.cpe, { basis: "cpe", cpe: c.cpe })) { addAlias(ak, c.cpe, vk, "A", "cpe"); seeDisplay(c.cpe, stripVendor(c.product, c.vendor), c.vendor, 0); }
     else if (c.purl && purlId(c.purl)) { pkg(c.purl, c.product, c.vendor); }
-    else for (const cve of c.cves.length ? c.cves : [""]) rulePairs.push({ cve, src: "csaf", vendor: c.vendor, product: c.product, platforms: [] });
+    else for (const cve of arr(c.cves).length ? c.cves : [""]) rulePairs.push({ cve, src: "csaf", vendor: c.vendor, product: c.product, platforms: [] });
   }
 
   // 6. CISA KEV: joined to the CPE of the entry's CVE (B), else to the rules

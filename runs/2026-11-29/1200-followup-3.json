@@ -1,34 +1,39 @@
 {
   "job": "followup",
-  "started_at": "2026-11-29T12:00:00Z",
-  "finished_at": "2026-11-29T12:05:00Z",
+  "started_at": "2026-11-29",
+  "finished_at": "2026-11-29",
   "model": "claude-sonnet-5-5",
   "searches": [
-    "CVE-2026-134815 simple-git",
-    "CVE-2026-134882 TOTOLINK A7100RU exportOvpn"
+    "CVE-2026-70229 Active Directory Domain Services exploit"
   ],
   "pages_read": [],
   "added": [],
   "updated": [],
   "unchanged_checked": [],
   "unfinished": [
-    "simple-git-cve-2026-134815-rce-2026-11",
-    "totolink-a7100ru-cve-2026-134882-exportovpn-2026-11"
+    "volans-ngfw-sslvpn-client-os-command-injection-cve-2026-135797-2026-11",
+    "windows-ad-ds-cve-2026-70229-poc-2026-11"
   ],
   "skipped": [],
   "open_leads": [
     {
-      "title": "CVE-2026-134815 / CVE-2026-134882",
-      "url": "",
-      "note": "GitHub advisory 403, NVD page empty, gh API not enabled; searches found no page mentioning either CVE ID (related simple-git CVEs 2026-6951/28291/28292 exist). No page opened, so no record changed. Verify the IDs against a primary source.",
+      "title": "CVE-2026-70229",
+      "url": "https://www.action1.com/vulnerabilities/cve-2026-70229/",
+      "note": "Search snippet only (Action1 reportedly lists public PoC as not confirmed); page returned 403 so no record changed",
       "priority": "medium"
+    },
+    {
+      "title": "CVE-2026-135797",
+      "url": "https://vuldb.com/?search=CVE-2026-135797",
+      "note": "403; no vendor page found",
+      "priority": "low"
     }
   ],
   "failed_sites": [
-    "github.com advisories (403)",
-    "nvd.nist.gov (empty)"
+    "action1.com 403",
+    "vuldb.com 403"
   ],
-  "notes": "No change made; searches turned up nothing confirming either CVE ID.",
-  "worker_role": "followup-deep",
+  "notes": "No page could be opened that gives new facts; no records changed. A direct curl was denied by the sandbox.",
+  "worker_role": "followup",
   "worker_model": "sonnet"
 }

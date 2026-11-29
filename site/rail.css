@@ -75,6 +75,8 @@ body.wall{padding-left:0}
 /* phones (and phones on their side): Hoot on top, the dock at the bottom, More opens a sheet above the dock */
 @media (max-width:900px),(max-height:520px) and (pointer:coarse){
   body{padding-left:0;padding-bottom:calc(var(--dockh) + 22px + env(safe-area-inset-bottom,0px))}
+  /* the map page keeps its own 10px side margin on both sides (it was 0 on the left, 10 on the right) */
+  body.globe{padding-left:10px}
   #stage{left:auto}
   .ui{left:auto}
   header.glass h1 .logo{position:static;width:32px;height:32px;overflow:visible;clip-path:none}

@@ -142,10 +142,6 @@ async def main():
                 await pg.click("#tab-kev")
                 await pg.wait_for_timeout(300)
                 ok(f"{th}: exploited tab is a short summary with a link to the Vulnerabilities page", 1 <= await pg.locator("#kev .kcard").count() <= 5 and await pg.get_attribute("#kevMore", "href") == "vulnerabilities.html#known" and await pg.locator("#kevCal").count() == 0)
-                await pg.click("#hoOpen")
-                await pg.wait_for_timeout(200)
-                ok(f"{th}: handover text built", "TOP PRIORITY" in await pg.input_value("#hoText"))
-                await pg.click("#hoClose")
                 await pg.click("[data-view=time]")
                 await pg.wait_for_timeout(600)
                 ok(f"{th}: timeline has three sections", await pg.locator("#viz .vsec").count() == 3)
@@ -1246,11 +1242,7 @@ async def main():
             ok("env: Tab stays inside the dialog", await pg.evaluate("!!document.activeElement.closest('#wlDlg')"))
             await pg.mouse.click(12, 12)
             ok("env: backdrop click closes and returns focus", await pg.locator("#wlDlg").is_hidden() and await pg.locator("#backdrop").is_hidden() and await pg.evaluate("document.activeElement.id") == "wlOpen")
-            await pg.click("#hoOpen"); await pg.wait_for_timeout(200)
-            ok("handover: modal with backdrop", await pg.locator("#hoDlg").is_visible() and await pg.locator("#backdrop").is_visible())
-            await pg.keyboard.press("Escape")
-            ok("handover: Esc closes", await pg.locator("#hoDlg").is_hidden() and await pg.locator("#backdrop").is_hidden())
-            ok("handover: CyberView name", "CYBERVIEW HANDOVER" in await pg.evaluate("document.getElementById('hoText').value"))
+            ok("handover removed: no button or dialog", await pg.locator("#hoOpen").count() == 0 and await pg.locator("#hoDlg").count() == 0)
             ok("v1.12: no script errors", not errs, errs)
             await pg.context.close()
             ctx = await browser.new_context(viewport={"width": 390, "height": 844})
@@ -1578,11 +1570,13 @@ async def main():
             ok("phone: an up or down swipe on the globe scrolls the page", await pg.evaluate("getComputedStyle(document.getElementById('svg')).touchAction") == "pan-y")
             cdp = await ctx.new_cdp_session(pg)
             box = await pg.locator("#svg").bounding_box(); cx, cy = box["x"] + box["width"] / 2, box["y"] + box["height"] / 2
-            async def swipe(dx, dy):
+            async def swipe(dx, dy, flick=False):
+                # a drag holds still before lifting, so the globe stops where it is; a flick lifts while moving and keeps it spinning (v2.00)
                 await cdp.send("Input.dispatchTouchEvent", {"type": "touchStart", "touchPoints": [{"x": cx, "y": cy}]})
                 for i in range(1, 11):
-                    await cdp.send("Input.dispatchTouchEvent", {"type": "touchMove", "touchPoints": [{"x": cx + dx * i / 10, "y": cy + dy * i / 10}]}); await pg.wait_for_timeout(16)
-                await cdp.send("Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []}); await pg.wait_for_timeout(700)
+                    await cdp.send("Input.dispatchTouchEvent", {"type": "touchMove", "touchPoints": [{"x": cx + dx * i / 10, "y": cy + dy * i / 10}]}); await pg.wait_for_timeout(4 if flick else 16)
+                if not flick: await pg.wait_for_timeout(150)
+                await cdp.send("Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []}); await pg.wait_for_timeout(0 if flick else 700)
             land = "[...document.querySelectorAll('#svg path.country')].map(p => (p.getAttribute('d')||'').slice(0,24)).join('|')"
             await swipe(-6, 0); a = await pg.evaluate(land)          # under the threshold: only stops nothing
             await swipe(-150, 8); b2 = await pg.evaluate(land)
@@ -1591,6 +1585,13 @@ async def main():
             ok("phone: full outlines are restored when the globe stops", full > 60000, full)
             await swipe(0, -220)
             ok("phone: a vertical swipe scrolls the page and leaves the globe alone", await pg.evaluate("scrollY") > 100 and await pg.evaluate(land) == b2, await pg.evaluate("scrollY"))
+            # v2.00: a fast flick keeps the globe turning after the finger lifts, and the next touch catches it
+            await pg.evaluate("scrollTo(0,0)"); await pg.wait_for_timeout(300)
+            await swipe(-260, 0, flick=True); await pg.wait_for_timeout(250); f1 = await pg.evaluate(land); await pg.wait_for_timeout(250); f2 = await pg.evaluate(land)
+            ok("phone: a fast flick keeps the globe spinning after the finger lifts", f1 != f2)
+            await cdp.send("Input.dispatchTouchEvent", {"type": "touchStart", "touchPoints": [{"x": cx, "y": cy}]}); await cdp.send("Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []})
+            await pg.wait_for_timeout(1000); c1 = await pg.evaluate(land); await pg.wait_for_timeout(400)   # after the full-detail redraw (700 ms)
+            ok("phone: a touch catches a flicked globe", c1 == await pg.evaluate(land))
             await pg.evaluate("scrollTo(0,0)"); await pg.click("#filtersBtn"); await pg.wait_for_timeout(250)
             ok("phone: Filters opens the filter rows", await pg.locator("#chips").is_visible() and await pg.locator("#wlOpen").is_visible() and await pg.locator("#filtersBtn").get_attribute("aria-expanded") == "true")
             ok("phone: no sideways page scroll", await pg.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"))

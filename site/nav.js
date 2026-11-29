@@ -176,11 +176,3 @@
   setInterval(function () { Array.prototype.forEach.call(document.querySelectorAll(".cvsel>select"), function (s) { if (s._cvsync) { var b = s.nextSibling; if (b && b.textContent !== label(s)) s._cvsync(); } }); }, 400);
 })();
 
-/* pill tracks that scroll sideways (Vulnerabilities tabs, Library sections): drop the edge fade once the end is reached */
-(function () {
-  "use strict";
-  Array.prototype.forEach.call(document.querySelectorAll(".wbtabs, .libnav"), function (t) {
-    function at() { t.classList.toggle("end", t.scrollLeft + t.clientWidth >= t.scrollWidth - 2); }
-    t.addEventListener("scroll", at, { passive: true }); window.addEventListener("resize", at); at();
-  });
-})();

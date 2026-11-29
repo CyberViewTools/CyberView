@@ -71,12 +71,14 @@ var BASIS={stated:"stated by the source",inferred:"inferred by "+AI_BY,keyword:"
 function basisNote(list,k){var b=k==="layer"?"layerBasis":"secgBasis",c={stated:0,inferred:0,keyword:0};list.forEach(function(e){if(own(c,e[b]))c[e[b]]++;});
   return (k==="layer"?"Attack surface":"Sector")+": "+c.stated+" "+BASIS.stated+", "+c.inferred+" "+BASIS.inferred+", "+c.keyword+" keyword-assigned from the wording (can be wrong).";}
 function basisEl(list,k){var p=el("p","cav basis",basisNote(list,k));p.dataset.basis=k;return p;}
-var BUILD={version:"2.01",date:"2026-11-29"};
+var BUILD={version:"2.02",date:"2026-11-29"};
 var viz={lane:"layer",mat:"layer"};
 var kev=[],ripples=null;
 function own(o,k){return typeof k==="string"&&Object.prototype.hasOwnProperty.call(o,k);}
 function lsGet(k){try{return window.localStorage.getItem(k);}catch(x){return null;}}
 function lsSet(k,v){try{window.localStorage.setItem(k,v);return true;}catch(x){return false;}}
+/* the shift handover was removed in 1.99: drop the timestamp it kept on this device */
+try{window.localStorage.removeItem("cwm.ho");}catch(x){}
 var wl={terms:[],lower:[],res:[],doc:null,mode:"local",stored:true};
 var rep={id:null,text:"",fail:false,busy:false};
 var savedT=null,feedTop=0,feedKey="",keyShut=true,feedLimit=30,winTop=0;
@@ -900,7 +902,7 @@ function nav(d){
   if(n<0||n>=list.length)return;
   select(list[n].id,true);
 }
-/* "N days" is today and the N-1 calendar days before it, on the map, the day bars, the counts and the handover alike */
+/* "N days" is today and the N-1 calendar days before it, on the map, the day bars and the counts alike */
 function inWindow(e){return e.date>=ymd(daysAgo(state.win-1))&&e.date<=ymd(daysAgo(-1));}
 function matchQ(e){
   if(!state.q)return true;
@@ -2250,23 +2252,6 @@ function notifyKev(){
   kevSeen=ids;
 }
 
-/* ---------- shift handover ---------- */
-function hoBuild(){
-  var since=lsGet("cwm.ho")||"",list=base(),now=new Date(),L=[];
-  var sev=["","Low","Med","High"],line=function(e){return "- ["+sev[e.severity]+"] "+e.title+" ("+fmtDay(e.date)+")"+(e.action&&!/^no action/i.test(e.action)?"\n    Do: "+e.action:"");};
-  L.push("CYBERVIEW HANDOVER  "+now.toLocaleString(undefined,{weekday:"short",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}));
-  L.push("Window: last "+state.win+" days (today and the "+(state.win-1)+" before)"+(isFiltered()?" (filters on: "+$("scopeText").textContent+")":"")+" · "+list.length+" events");
-  var todo=list.filter(function(e){return urgent(e);}).sort(function(a,b){return b.pri-a.pri;});
-  L.push("");L.push("TOP PRIORITY ("+todo.length+")");todo.slice(0,10).forEach(function(e){L.push(line(e));});if(todo.length>10)L.push("  …and "+(todo.length-10)+" more");if(!todo.length)L.push("- none");
-  var dl=kev.filter(function(k){var n=kevLeft(k);return n!==null&&n<=7&&n>=-3;}).sort(function(a,b){return kevLeft(a)-kevLeft(b);});
-  L.push("");L.push("PATCH DEADLINES, KNOWN-EXPLOITED ("+dl.length+")");dl.slice(0,12).forEach(function(k){L.push("- "+k.cve+"  "+[k.vendor,k.product].filter(Boolean).join(" ")+" — "+kevDueText(kevLeft(k))+(k.ransom?" · used by ransomware":""));});if(!dl.length)L.push("- none within 7 days");
-  if(since){var nw=list.filter(function(e){return e.firstSeen&&e.firstSeen>since;}).sort(function(a,b){return b.pri-a.pri;});
-    L.push("");L.push("NEW SINCE LAST HANDOVER ("+nw.length+", since "+fmtTime(since)+")");nw.slice(0,10).forEach(function(e){L.push(line(e));});if(nw.length>10)L.push("  …and "+(nw.length-10)+" more");if(!nw.length)L.push("- none");}
-  var wlh=list.filter(function(e){return e.wl;});
-  if(wl.terms.length){L.push("");L.push("MATCHES YOUR ENVIRONMENT ("+wlh.length+")");wlh.slice(0,8).forEach(function(e){L.push(line(e));});if(!wlh.length)L.push("- none");}
-  L.push("");L.push("Unverified attacker claims are left out. Details and sources: "+location.href.split("#")[0]);
-  return L.join("\n");
-}
 function showKeys(){toast("Keys: J/K next and previous · O open source · / search · 1 2 3 4 views · drag to turn the globe · double-click to zoom in (shift: out) · L layers · W wall mode · R refresh · F full screen · Esc back");}
 /* ---------- modal dialogs: backdrop, focus moved in and restored, Tab kept inside, Esc closes ---------- */
 var modalOpen=null,modalReturn=null;
@@ -2275,15 +2260,13 @@ function modalShow(id,open,opener){
   if(open){if(modalOpen&&modalOpen!==id)modalShow(modalOpen,false);modalReturn=opener||document.activeElement;modalOpen=id;d.hidden=false;$("backdrop").hidden=false;document.body.classList.add("modal-open");}
   else{d.hidden=true;if(modalOpen===id){modalOpen=null;$("backdrop").hidden=true;document.body.classList.remove("modal-open");if(modalReturn&&modalReturn.focus)try{modalReturn.focus();}catch(x){}modalReturn=null;}}
 }
-$("backdrop").addEventListener("click",function(){if(modalOpen==="wlDlg")wlToggle(false);else if(modalOpen==="hoDlg")hoToggle(false);});
+$("backdrop").addEventListener("click",function(){if(modalOpen==="wlDlg")wlToggle(false);});
 document.addEventListener("keydown",function(ev){
   if(ev.key!=="Tab"||!modalOpen)return;
   var f=Array.prototype.filter.call($(modalOpen).querySelectorAll("button,textarea,input,select,a[href],[tabindex]"),function(x){return !x.disabled&&x.offsetParent!==null&&x.tabIndex>=0;});
   if(!f.length)return;var first=f[0],last=f[f.length-1];
   if(ev.shiftKey&&document.activeElement===first){ev.preventDefault();last.focus();}else if(!ev.shiftKey&&document.activeElement===last){ev.preventDefault();first.focus();}
 },true);
-function hoToggle(open){var d=$("hoDlg");modalShow("hoDlg",open,$("hoOpen"));$("hoOpen").setAttribute("aria-expanded",open?"true":"false");
-  if(open){var s=lsGet("cwm.ho");$("hoNote").textContent=s?"Includes what is new since your last handover on "+fmtTime(s)+".":"First handover on this device. Later ones also list what is new since the previous one.";$("hoText").value=hoBuild();$("hoText").focus();$("hoText").scrollTop=0;}}
 /* power grid incidents: neutral ink, dashed rings sized by customers (log scale, capped); context, not cyber events */
 function gridR(x){
   if(x.scope==="outage")return Math.min(8,3+Math.max(0,Math.log10(Math.max(100,x.customers||100))-2)*2.5);
@@ -2735,7 +2718,7 @@ function apply(snap){
 function resetMain(){
   state.q="";state.status="all";state.lens="all";state.sev=1;state.win=7;state.sort="pri";state.wlOnly=false;state.claims=false;lsSet("cwm.claims","0");
   state.cats=new Set(CATS.map(function(c){return c.k;}));state.day=null;state.spot=null;state.country=null;state.pattern=null;state.sel=null;savedT=null;feedKey="";
-  if(!$("wlDlg").hidden)wlToggle(false);if(!$("hoDlg").hidden)hoToggle(false);
+  if(!$("wlDlg").hidden)wlToggle(false);
   try{history.replaceState(null,"",location.pathname+location.search);}catch(x){}
   syncControls();setTab("feed");setView("map");resetGlobe();
   var f=$("feed");if(f)f.scrollTop=0;
@@ -2980,10 +2963,6 @@ $("tab-brief").addEventListener("click",function(){setTab("brief");});
 $("tab-ins").addEventListener("click",function(){setTab("ins");});
 $("tab-pat").addEventListener("click",function(){setTab("pat");});
 $("tab-kev").addEventListener("click",function(){setTab("kev");renderKev();});
-$("hoOpen").addEventListener("click",function(){hoToggle($("hoDlg").hidden);});
-$("hoClose").addEventListener("click",function(){hoToggle(false);$("hoOpen").focus();});
-$("hoCopy").addEventListener("click",function(){var t=$("hoText").value,ok=function(){lsSet("cwm.ho",new Date().toISOString());toast("Handover copied. The next one will also list what is new from now.");hoToggle(false);},bad=function(){$("hoText").select();toast("Copy was blocked by the browser. The text is selected: copy it with your keyboard.");};
-  try{navigator.clipboard.writeText(t).then(ok,bad);}catch(x){bad();}});
 document.querySelectorAll("[data-view]").forEach(function(b){b.addEventListener("click",function(){setView(b.dataset.view);});});
 function fsOn(){return !!(document.fullscreenElement||document.webkitFullscreenElement);}
 function fsSync(){$("fs").setAttribute("aria-pressed",fsOn()?"true":"false");$("fsLabel").textContent=fsOn()?"Exit full screen":"Full screen";}
@@ -3015,7 +2994,6 @@ document.addEventListener("keydown",function(ev){
   if(wall.on){if(ev.key==="Escape"||ev.key==="w"||ev.key==="W"){ev.preventDefault();wallStop();}else if(ev.key==="f"||ev.key==="F")toggleFs();else if(ev.key===" "||ev.key==="ArrowRight"){ev.preventDefault();wallNext();}return;}
   if(rp.on&&!typing){if(ev.key==="Escape"){replayStop();return;}if(ev.key==="ArrowRight"){ev.preventDefault();replayPlay(false);replayGo(rp.i+1);return;}if(ev.key==="ArrowLeft"){ev.preventDefault();replayPlay(false);replayGo(rp.i-1);return;}if(ev.key===" "&&document.activeElement===document.body){ev.preventDefault();replayPlay(!rp.timer);return;}}
   if(ev.key==="Escape"&&!$("wlDlg").hidden){wlToggle(false);$("wlOpen").focus();return;}
-  if(ev.key==="Escape"&&!$("hoDlg").hidden){hoToggle(false);$("hoOpen").focus();return;}
   if(ev.key==="Escape"&&!$("layers").hidden){layersToggle(false);$("zlayers").focus();return;}
   if(state.view==="grid"&&!typing&&!ev.metaKey&&!ev.ctrlKey&&!ev.altKey){
     if(ev.key==="Escape"){if(gridUi.sel){gridUi.sel=null;hideTip();gridMark();drawMarks();}return;}

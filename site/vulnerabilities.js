@@ -881,7 +881,14 @@
     cur = t;
     VIEWS.forEach(function (k) { $("wbt-" + k).setAttribute("aria-selected", k === t ? "true" : "false"); $("wbp-" + k).hidden = k !== t; });
     var tb = $("wbt-" + t), bar = tb && tb.parentNode; // phones: the tab bar scrolls sideways; bring the chosen tab into it without moving the page
-    if (bar && bar.scrollWidth > bar.clientWidth) bar.scrollLeft = Math.max(0, tb.offsetLeft - (bar.clientWidth - tb.offsetWidth) / 2);
+    if (bar && bar.scrollWidth > bar.clientWidth) {
+      // bring the selected tab into view only when it is cut off, measured against the track itself; the first tab
+      // always leaves the track at its start, so it keeps the track's padding on its left
+      var br = bar.getBoundingClientRect(), tr = tb.getBoundingClientRect(), pad = 6;
+      if (tb === bar.firstElementChild) bar.scrollLeft = 0;
+      else if (tr.left < br.left + pad) bar.scrollLeft -= br.left + pad - tr.left;
+      else if (tr.right > br.right - pad) bar.scrollLeft += tr.right - (br.right - pad);
+    }
     $("wbSearchBar").hidden = t !== "queue" && t !== "all";
     ["wbPane", "cvPane", "otPane"].forEach(paneSync);
     $("wbSearchHint").textContent = t === "all" ? "Filters the years you have loaded. To look up one CVE, type its id and press Enter. Nothing you type is sent anywhere." : "Filters the list below. Nothing you type is sent anywhere.";

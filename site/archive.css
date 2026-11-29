@@ -267,8 +267,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   .filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .filters label.grow,.filters label.check{grid-column:1/-1}
   .filters select{width:100%;min-width:0;padding-left:8px;padding-right:24px;background-position:right 7px center}
-  .wbtabs{display:flex;overflow-x:auto;gap:2px;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
-  .wbtabs [role=tab]{flex:none;padding:9px 13px;font-size:14px;line-height:1.2;scroll-snap-align:start}
+  .wbtabs{display:flex;overflow-x:auto;gap:2px;-webkit-overflow-scrolling:touch}
+  .wbtabs [role=tab]{flex:none;padding:9px 13px;font-size:14px;line-height:1.2}
   .ttclock{position:sticky;top:var(--barh,56px);z-index:1;padding:8px 0;background:var(--panel)}
 }
 .wbrow,.ttinj>li,#list>li{scroll-margin-top:calc(var(--barh,56px) + 8px)}
@@ -946,9 +946,9 @@ button.linkish:focus-visible{outline:2px solid var(--accent);outline-offset:2px;
 .wbtabs,.libnav,.doctoc ol,#featList,.seg{-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
 /* only the card row snaps; the pill tracks scroll freely, so the first pill never snaps flush against the track's edge */
 #featList{scroll-snap-type:x proximity;scroll-padding-inline:2px}#featList>*{scroll-snap-align:start}
-/* a pill track that scrolls fades at the edge it continues past, so a cut-off pill reads as "more this way" */
-@media (max-width:900px){.wbtabs,.libnav{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
-  .wbtabs.end,.libnav.end{-webkit-mask-image:none;mask-image:none}}
+/* pill tracks never snap, and any scroll keeps the track's own padding, so the selected pill always sits inside the track
+   with an even gap all round (owner, 2026-11-29: the first pill was pressed flat against the track's left edge) */
+.wbtabs,.libnav,.doctoc ol{scroll-snap-type:none;scroll-padding-inline:6px}
 /* the page itself never moves sideways: swiping a strip on iPhone no longer drags the whole page and shows a dark gap */
 html{overscroll-behavior-x:none;background:#2a2c33}
 body{overflow-x:clip}

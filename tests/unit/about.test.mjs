@@ -81,7 +81,7 @@ test("x link: every page with a top bar, the map page and the search data carry 
     assert.ok(all.length >= 2 && all.every((x) => x === u), f + ".html");
     assert.ok(h.includes(`<a class="xlink" href="${u}" target="_blank" rel="noopener noreferrer"`), f + ".html header link");
   }
-  assert.ok(rf(new URL("seo.js", site), "utf8").includes(`"sameAs": ["${u}"]`));
+  assert.ok(rf(new URL("seo.js", site), "utf8").includes(`"sameAs": ["${u}", "${u.replace("https://x.com/", "https://twitter.com/")}"]`));
   const page = render("terms", "<!-- title: T --><section class=\"intro\"><h1>T</h1></section>", { contact_email: "" });
   assert.ok(page.includes(`class="xlink" href="${u}"`) && page.includes(`class="sheetx" href="${u}"`) && /<footer class="foot">.*x\.com/.test(page));
   assert.ok(rd(site).length > 0);

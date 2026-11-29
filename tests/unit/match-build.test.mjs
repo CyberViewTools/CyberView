@@ -185,3 +185,13 @@ test("compactRange keeps what the verdict reads and drops the defaults", () => {
   const d = { products: new Map([["openbsd:openssh", {}]]), cpe: new Map(), purl: new Map(), aliases: new Map() };
   assert.equal(idForRef(d, { cpe: ["openbsd:openssh"] }), "openbsd:openssh"); assert.equal(idForRef(d, { product: "x" }), null); assert.equal(loadDict("/nonexistent"), null);
 });
+
+test("a fixed build answers a not-affected label, and the reverse; affected never does", async () => {
+  const { sameAnswer } = await import("../../scripts/lib/match-gates.mjs");
+  assert.equal(sameAnswer("fixed_in_build", "not_affected"), true);
+  assert.equal(sameAnswer("not_affected", "fixed_in_build"), true);
+  assert.equal(sameAnswer("affected", "affected"), true);
+  assert.equal(sameAnswer("affected", "not_affected"), false);
+  assert.equal(sameAnswer("not_affected", "affected"), false);
+  assert.equal(sameAnswer("fixed_in_build", "affected"), false);
+});

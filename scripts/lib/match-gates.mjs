@@ -84,6 +84,14 @@ export function caseCtx(c, trust = {}) {
   return { product: { id: p.id, ids: arr(p.ids).length ? p.ids : [p.id], strength: p.strength, via: p.via || "", how: p.how || "", exact: p.exact, scheme: p.scheme || null,
     vendor_key: p.vendor_key || String(p.id).split(":")[0], ambiguous: p.ambiguous, release_unknown: p.release_unknown }, list: c.list, trust };
 }
+/** A verdict is right against its label when they match, or when both say "not affected" in different words: a fixed
+ * build (fixed_in_build) is not affected, so fixed_in_build and not_affected answer each other. */
+export function sameAnswer(verdict, expect) {
+  if (verdict === expect) return true;
+  const clear = (s) => s === "not_affected" || s === "fixed_in_build";
+  return clear(verdict) && clear(expect);
+}
+
 /** Cases -> one result each: {id, kind, cve, expect, verdict (raw), stratum, ok (null when not decisive or labelled
  *  cant_tell or set aside), set_aside, reasons}. rangesFor(case) -> the range records the build has for the case (its
  *  frozen `ranges` when the build has none). */
@@ -93,7 +101,7 @@ export function evaluateCases(cases, { rangesFor = (c) => c.ranges || [], trust 
     const ranges = arr(rangesFor(c)), v = matchVerdict(c.item, c.cve, ranges, caseCtx(c, trust)), raw = v.raw_state || v.state;
     const decisive = DECISIVE.includes(raw), labelled = c.expect !== "cant_tell", aside = !!c.set_aside;
     out.push({ id: c.id, kind: c.kind, cve: c.cve, product: c.product.id, expect: c.expect, verdict: raw, published: v.state, stratum: decisive ? stratumOf(v, c.item, ranges) : null,
-      ok: decisive && labelled && !aside ? raw === c.expect : null, set_aside: aside, reasons: v.reasons, no_ranges: !ranges.length, agree: arr(c.agree).length });
+      ok: decisive && labelled && !aside ? sameAnswer(raw, c.expect) : null, set_aside: aside, reasons: v.reasons, no_ranges: !ranges.length, agree: arr(c.agree).length });
   }
   return out;
 }

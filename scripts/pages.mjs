@@ -75,8 +75,15 @@ export const LIBNAV = [["actors.html", "Actors in events", "actors"], ["archive.
 export const navMarkup = (cur, cls) => `<nav class="${cls}" aria-label="Site">` + NAV.map(([h, t, k]) => `<a href="${h}"${k === cur ? ' aria-current="page"' : ""}>${t}</a>`).join("") + "</nav>";
 const BURGER = '<button type="button" class="navbtn" id="navBtn" aria-expanded="false" aria-controls="navSheet" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>';
 
+// CyberView on X (owner, 2026-11-29). The address is config/site.json `x_url`; the static pages under site/ and site/seo.js
+// carry the same address, and tests/unit/about.test.mjs fails when one of them differs.
+export const xUrl = () => { const u = String(JSON.parse(readFileSync(join(ROOT, "config", "site.json"), "utf8")).x_url || ""); if (!/^https:\/\/x\.com\/[A-Za-z0-9_]{1,15}$/.test(u)) throw new Error("config/site.json: x_url must be https://x.com/<handle>"); return u; };
+const xHandle = () => "@" + xUrl().split("/").pop();
+export const xLink = () => `<a class="xlink" href="${xUrl()}" target="_blank" rel="noopener noreferrer" aria-label="CyberView on X, ${xHandle()} (opens in a new tab)" title="CyberView on X">X</a>`;
+const xSheet = () => `<a class="sheetx" href="${xUrl()}" target="_blank" rel="noopener noreferrer"><span class="xmark" aria-hidden="true">X</span>Follow ${xHandle()}</a>`;
+
 export function footer() {
-  return `<footer class="foot"><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="about.html#corrections">Corrections</a><a href="about.html#security">Report a security issue</a><a href="account.html">Account</a></footer>`;
+  return `<footer class="foot"><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="about.html#corrections">Corrections</a><a href="about.html#security">Report a security issue</a><a href="account.html">Account</a><a href="${xUrl()}" target="_blank" rel="noopener noreferrer">X</a></footer>`;
 }
 
 export function accountsConfig() {
@@ -126,6 +133,7 @@ export function render(name, body, cfg, page = {}) {
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="CyberView: Hoot the owl beside the live cyber threat map">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="${xHandle()}">
 <meta name="twitter:image" content="https://cyberview.tools/og-image.png">
 <link rel="stylesheet" href="archive.css">
 </head>
@@ -134,9 +142,10 @@ export function render(name, body, cfg, page = {}) {
   <a class="brand" href="./" aria-label="CyberView home"><img src="logo.svg?v=2" alt="Hoot, the CyberView owl" width="32" height="32"></a>
   ${navMarkup(name, "sitenav")}
   <span class="spacer"></span>
+  ${xLink()}
   ${BURGER}
 </header>
-<div class="navsheet" id="navSheet" hidden role="dialog" aria-modal="true" aria-label="Menu"><div class="sheethead">CyberView<button type="button" class="sheetclose" id="navClose" aria-label="Close menu">&times;</button></div>${navMarkup(name, "sheetnav")}</div>
+<div class="navsheet" id="navSheet" hidden role="dialog" aria-modal="true" aria-label="Menu"><div class="sheethead">CyberView<button type="button" class="sheetclose" id="navClose" aria-label="Close menu">&times;</button></div>${navMarkup(name, "sheetnav")}${xSheet()}</div>
 <main${page.doc ? ' class="doc"' : ""}>
 ${html.trim()}
 </main>

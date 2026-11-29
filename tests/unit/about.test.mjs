@@ -69,3 +69,20 @@ test("overview: no figures, no panel", () => {
 test("status page is not in the menu or the sitemap", () => {
   assert.ok(!NAV.some((x) => /status/.test(x[0])) && !SITEMAP.some((p) => /status/.test(p)));
 });
+
+// CyberView on X: one address everywhere (config/site.json x_url)
+import { readFileSync as rf, readdirSync as rd } from "node:fs";
+import { xUrl, render } from "../../scripts/pages.mjs";
+test("x link: every page with a top bar, the map page and the search data carry config/site.json x_url", () => {
+  const u = xUrl(), site = new URL("../../site/", import.meta.url);
+  assert.match(u, /^https:\/\/x\.com\/\w+$/);
+  for (const f of ["index", "vulnerabilities", "library", "trends", "tabletop", "community", "actors", "archive", "status"]) {
+    const h = rf(new URL(f + ".html", site), "utf8"), all = [...h.matchAll(/https:\/\/x\.com\/\w+/g)].map((m) => m[0]);
+    assert.ok(all.length >= 2 && all.every((x) => x === u), f + ".html");
+    assert.ok(h.includes(`<a class="xlink" href="${u}" target="_blank" rel="noopener noreferrer"`), f + ".html header link");
+  }
+  assert.ok(rf(new URL("seo.js", site), "utf8").includes(`"sameAs": ["${u}"]`));
+  const page = render("terms", "<!-- title: T --><section class=\"intro\"><h1>T</h1></section>", { contact_email: "" });
+  assert.ok(page.includes(`class="xlink" href="${u}"`) && page.includes(`class="sheetx" href="${u}"`) && /<footer class="foot">.*x\.com/.test(page));
+  assert.ok(rd(site).length > 0);
+});

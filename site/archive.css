@@ -943,6 +943,15 @@ button.linkish:focus-visible{outline:2px solid var(--accent);outline-offset:2px;
   .doctoc{background:var(--sheen),rgba(66,70,82,.96)}
 }
 /* every sideways scroller: momentum, a soft snap to the next item, no page drag at either end, no scrollbar on touch */
-.wbtabs,.libnav,.doctoc ol,#featList,.seg{-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scroll-snap-type:x proximity}
-.wbtabs>*,.libnav>*,.doctoc ol>*,#featList>*{scroll-snap-align:start}
+.wbtabs,.libnav,.doctoc ol,#featList,.seg{-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+/* only the card row snaps; the pill tracks scroll freely, so the first pill never snaps flush against the track's edge */
+#featList{scroll-snap-type:x proximity;scroll-padding-inline:2px}#featList>*{scroll-snap-align:start}
+/* a pill track that scrolls fades at the edge it continues past, so a cut-off pill reads as "more this way" */
+@media (max-width:900px){.wbtabs,.libnav{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+  .wbtabs.end,.libnav.end{-webkit-mask-image:none;mask-image:none}}
+/* the page itself never moves sideways: swiping a strip on iPhone no longer drags the whole page and shows a dark gap */
+html{overscroll-behavior-x:none;background:#2a2c33}
+body{overflow-x:clip}
+/* archive month bars: a full-size tap target on phones */
+@media (pointer:coarse){.arm{min-height:40px}}
 @media (pointer:coarse){#featList{scrollbar-width:none}#featList::-webkit-scrollbar{display:none}}

@@ -990,6 +990,7 @@ body[data-view="grid"] aside>*:not(#gridp):not(#fault){display:none!important}
 }
 @media (max-width:420px){#viewseg button{padding-left:4px!important;padding-right:4px!important;font-size:12px!important}#viewseg .gico{margin-right:2px}}
 </style>
+<link rel="stylesheet" href="rail.css">
 </head>
 <body>
 <div id="stage">
@@ -1005,13 +1006,17 @@ body[data-view="grid"] aside>*:not(#gridp):not(#fault){display:none!important}
   <section class="layers glass" id="layers" hidden aria-label="Map layers"></section>
   <div id="tip"></div>
 </div>
+<header class="rail onmap" id="rail">
+  <a class="brand" href="./" aria-label="CyberView home"><img src="logo.svg?v=2" alt="Hoot, the CyberView owl" width="32" height="32"></a>
+  <nav class="sitenav" aria-label="Site"><a href="./" aria-current="page">Map</a><a href="vulnerabilities.html">Vulnerabilities</a><a href="tools.html">Tools</a><a href="library.html">Library</a><a href="trends.html">Trends</a><a href="tabletop.html">Exercise</a><a href="community.html">Community</a><a href="about.html">About</a><button type="button" class="navbtn" id="navBtn" aria-expanded="false" aria-controls="navSheet" aria-label="Open menu">More</button></nav>
+  <span class="spacer"></span>
+  <a class="xlink" href="https://x.com/CyberViewTools" target="_blank" rel="noopener noreferrer" aria-label="CyberView on X, @CyberViewTools (opens in a new tab)" title="CyberView on X">X</a>
+</header>
 <div class="ui">
   <header class="glass">
     <div class="top">
       <h1><span class="live" id="live" title="Live data connection" hidden></span><img class="logo" src="logo.svg?v=2" alt="CyberView: Hoot the owl" width="32" height="32"></h1>
-      <nav class="sitenav" aria-label="Site"><a href="./" aria-current="page">Map</a><a href="vulnerabilities.html">Vulnerabilities</a><a href="tools.html">Tools</a><a href="library.html">Library</a><a href="trends.html">Trends</a><a href="tabletop.html">Exercise</a><a href="community.html">Community</a><a href="about.html">About</a></nav>
       <div class="spacer"></div>
-      <a class="xlink" href="https://x.com/CyberViewTools" target="_blank" rel="noopener noreferrer" aria-label="CyberView on X, @CyberViewTools (opens in a new tab)" title="CyberView on X">X</a>
       <button type="button" class="btn" id="refresh" title="Reload the latest data and return to the main view (R)">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
         <span class="lbl">Refresh</span>
@@ -1019,7 +1024,6 @@ body[data-view="grid"] aside>*:not(#gridp):not(#fault){display:none!important}
       <button type="button" class="iconbtn" id="wallBtn" title="Wall mode: a hands-off display for a team screen (W)" aria-label="Wall mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="12.5" rx="1.8"/><path d="M8 20.5h8M12 16.5v4"/><circle cx="12" cy="10.2" r="3.1"/></svg></button>
       <button type="button" class="iconbtn" id="fs" aria-pressed="false" title="Full screen (F)" aria-label="Full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span id="fsLabel" class="sr">Full screen</span></button>
       <button type="button" class="iconbtn" id="keysBtn" title="Keyboard shortcuts (?)" aria-label="Keyboard shortcuts">?</button>
-      <button type="button" class="navbtn" id="navBtn" aria-expanded="false" aria-controls="navSheet" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
     <p id="phoneIntro"><span>Cyber events from the last seven days, each checked against its sources.</span><button type="button" class="btn ghost sm" id="toFeed">Latest events &darr;</button></p>
     <div class="meta">

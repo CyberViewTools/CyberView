@@ -73,7 +73,9 @@ export const NAV = [["./", "Map", "index"], ["vulnerabilities.html", "Vulnerabil
 // pages reached from the Library section strip (site/library.html, actors.html, archive.html), no longer in the top bar
 export const LIBNAV = [["actors.html", "Actors in events", "actors"], ["archive.html", "Event archive", "archive"]];
 export const navMarkup = (cur, cls) => `<nav class="${cls}" aria-label="Site">` + NAV.map(([h, t, k]) => `<a href="${h}"${k === cur ? ' aria-current="page"' : ""}>${t}</a>`).join("") + "</nav>";
-const BURGER = '<button type="button" class="navbtn" id="navBtn" aria-expanded="false" aria-controls="navSheet" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>';
+// the app navigation (site/rail.css): a rail on the left on wide screens, a dock at the bottom on phones, where this
+// button (the dock's fifth item) opens the sheet with every section
+const MORE = '<button type="button" class="navbtn" id="navBtn" aria-expanded="false" aria-controls="navSheet" aria-label="Open menu">More</button>';
 
 // CyberView on X (owner, 2026-11-29). The address is config/site.json `x_url`; the static pages under site/ and site/seo.js
 // carry the same address, and tests/unit/about.test.mjs fails when one of them differs.
@@ -136,14 +138,14 @@ export function render(name, body, cfg, page = {}) {
 <meta name="twitter:site" content="${xHandle()}">
 <meta name="twitter:image" content="https://cyberview.tools/og-image.png">
 <link rel="stylesheet" href="archive.css">
+<link rel="stylesheet" href="rail.css">
 </head>
 <body>
-<header class="bar">
+<header class="rail" id="rail">
   <a class="brand" href="./" aria-label="CyberView home"><img src="logo.svg?v=2" alt="Hoot, the CyberView owl" width="32" height="32"></a>
-  ${navMarkup(name, "sitenav")}
+  ${navMarkup(name, "sitenav").replace("</nav>", MORE + "</nav>")}
   <span class="spacer"></span>
   ${xLink()}
-  ${BURGER}
 </header>
 <div class="navsheet" id="navSheet" hidden role="dialog" aria-modal="true" aria-label="Menu"><div class="sheethead">CyberView<button type="button" class="sheetclose" id="navClose" aria-label="Close menu">&times;</button></div>${navMarkup(name, "sheetnav")}${xSheet()}</div>
 <main${page.doc ? ' class="doc"' : ""}>

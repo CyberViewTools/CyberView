@@ -297,7 +297,7 @@ test("goldGroup on GL.iNet's real advisory: both labellers read it separately, n
   }
   const x = out.get(a.case_id), y = out.get(b.case_id);
   assert.equal(x.status, "agreed"); assert.equal(x.label, "affected"); assert.equal(x.advisory, "https://github.com/gl-inet/CVE-issues/blob/main/4.0.0/libcmcollect.set_traffic_config%20Null%20Pointer%20Dereference%20Denial-of-Service%20Vulnerability%20After%20Authentication.md");
-  assert.equal(x.page.chars, PR.pageForModel(M.pageText(GL, "text/plain")).length); assert.equal(x.page.text, undefined, "never the page text");
+  assert.equal(x.page.chars, M.pageText(GL, "text/plain").length); assert.equal(x.page.sent, x.page.chars, "a short page is sent whole"); assert.equal(x.page.text, undefined, "never the page text");
   assert.deepEqual(x.labels.map((l) => [l.n, l.model, l.answer]), [[1, "sonnet", "affected"], [2, "opus", "affected"]]);
   assert.equal(y.status, "disputed"); assert.equal(y.why, "disagreement");
 });
@@ -348,6 +348,15 @@ test("the labellers' rules are in docs/jobs.md, different for each, and the role
   assert.throws(() => PR.goldLabellerPrompt("match-range-reader", {}), /not a gold labeller/);
   const p = PR.goldLabellerPrompt("match-gold-labeller-1", { cve: "CVE-2026-136869", vendor: "GL.iNet", product: "GL-SFT1200", versions: ["4.8.2"], url: GL_RAW, text: GL });
   assert.match(p, /"versions":\[\{"n":0,"version":"4\.8\.2"\}\]/);
+  // a long page: the labellers get its passages (the CVE id, the product, the versions under test, range statements), at most
+  // EXCERPT_MAX characters, with the deciding lines; their quotes are checked against the whole page (goldGroup, checkLabels)
+  const NEWS = M.pageText(readFileSync(new URL("../fixtures/match-desk/fetched-2026-11-29/openssl-NEWS.md", import.meta.url), "utf8"), "text/plain");
+  const g = { cve: "CVE-2025-69421", vendor: "OpenSSL", product: "OpenSSL", versions: ["3.6.0", "3.6.1", "3.5.4"], url: "https://raw.githubusercontent.com/openssl/openssl/master/NEWS.md", text: NEWS };
+  const lp = PR.goldLabellerPrompt("match-gold-labeller-2", g), sent = PR.splitPrompt(lp).user;
+  assert.ok(sent.length < M.EXCERPT_MAX + 1500 && NEWS.length > 100000, `${sent.length}`);
+  for (const q of ["OpenSSL 3.6.1 is a security patch release", "Fixed NULL Pointer Dereference in `PKCS12_item_decrypt_d2i_ex()` function."]) assert.ok(M.quoteOnPage(q, sent), q);
+  const lab = G.checkLabels({ answers: [{ n: 0, answer: "affected", quote: "Major changes between OpenSSL 3.6.0 and OpenSSL 3.6.1" }, { n: 1, answer: "not_affected", quote: "OpenSSL 3.6.1 is a security patch release" }, { n: 2, answer: "cant_tell", quote: "" }] }, { versions: g.versions, page: NEWS });
+  assert.deepEqual(lab.labels.map((l) => [l.answer, l.code]), [["affected", null], ["not_affected", null], ["cant_tell", null]]);
   const routine = json(join(ROOT, "routines.json")).routines.find((x) => x.key === "match-gold");
   assert.equal(routine.active, false, "ships off"); assert.equal(routine.workflow, "match-desk.yml"); assert.equal(routine.status_key, "last_match_gold_at");
 });

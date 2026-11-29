@@ -170,11 +170,12 @@ async function costCmd() {
   const now = Date.now(), lines = readUsage(Date.UTC(new Date(now).getUTCFullYear(), new Date(now).getUTCMonth() - 1, 1), now), t = measuredTokens(lines);
   if (t.overhead == null || t.out == null) { console.log("match-gold cost: no one-turn API calls in the usage ledger to measure tokens from"); return; }
   const files = process.argv.slice(process.argv.indexOf("--pages") + 1).filter((x) => process.argv.includes("--pages") && !x.startsWith("--"));
+  // what a labeller is given of each page: the stored `sent` (since 2026-11-29), else the page's length up to the excerpt cap
   let pages = files.map((f) => PR.pageForModel(M.pageText(readFileSync(f, "utf8"), /\.html?$/i.test(f) ? "text/html" : "text/plain")).length), from = `${files.length} page file(s)`;
-  if (!pages.length) { pages = [...M.openStore(RANGE_DIR, M.rangeShardOf).items.values(), ...store.items.values()].map((x) => x.page && x.page.chars).filter((x) => x > 0); from = `${pages.length} advisory page(s) the desks read`; }
-  if (!pages.length) { pages = [M.PAGE_CUT]; from = "no page measured: the cut (60,000 characters), the most a labeller is given"; }
+  if (!pages.length) { pages = [...M.openStore(RANGE_DIR, M.rangeShardOf).items.values(), ...store.items.values()].map((x) => x.page && (x.page.sent ?? Math.min(x.page.chars, M.EXCERPT_MAX))).filter((x) => x > 0); from = `${pages.length} advisory page(s) the desks read`; }
+  if (!pages.length) { pages = [M.EXCERPT_MAX]; from = "no page measured: the excerpt cap (12,000 characters), the most a labeller is given"; }
   const versions = Array.from({ length: perCall }, (_, i) => `1.2.${i}`), promptChars = Math.max(...PR.GOLD_ROLES.map((role) => PR.goldLabellerPrompt(role, { cve: "CVE-2026-12345", vendor: "Example Vendor", product: "Example Product", versions, url: "https://example.com/advisory", text: "" }).length));
-  const est = G.costEstimate({ cases, perCall, overheadTokens: t.overhead, promptChars, pageChars: pages, outTokens: t.out, models: { 1: "sonnet", 2: "opus" }, estimateCost: (l) => estimateCost(l, PRICES) });
+  const est = G.costEstimate({ cases, perCall, overheadTokens: t.overhead, promptChars, pageChars: pages, outTokens: t.out, models: { 1: "sonnet", 2: "opus" }, estimateCost: (l) => estimateCost(l, PRICES), pageCut: M.EXCERPT_MAX });
   console.log(JSON.stringify({ ...est, measured: { ...t, pages_from: from }, prices: { sonnet: PRICES.sonnet, opus: PRICES.opus } }, null, 2));
 }
 

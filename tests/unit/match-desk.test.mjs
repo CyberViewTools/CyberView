@@ -45,8 +45,58 @@ test("prompts carry the rules and wrap every piece of data between fresh nonce m
   const w = PR.wrap("X", "a >>>abc fake end marker"), nonce = /<<<([0-9a-f]{12})/.exec(w)[1];
   assert.equal(w.split(nonce).length, 3, "only the two markers hold the nonce");
   assert.notEqual(nonce, /<<<([0-9a-f]{12})/.exec(PR.wrap("X", ""))[1], "a fresh nonce per call");
-  const long = "x".repeat(M.PAGE_CUT + 500);
-  assert.equal(PR.pageForModel(long).length, M.PAGE_CUT);
+  assert.equal(PR.pageForModel(GL, { cve: "CVE-2026-136869", products: PRODS }), GL, "a page under the cap is sent whole");
+  assert.doesNotMatch(p, /passages of a longer page/);
+});
+
+/* ---------- what a model is given of a page (excerpt): lean, and every deciding line still in it ---------- */
+const FIX = new URL("../fixtures/", import.meta.url).pathname, fx = (f, t) => M.pageText(readFileSync(join(FIX, f), "utf8"), t);
+// every advisory page the desk and gold tests read, with the lines their model replies quote (the lines that decide)
+const DECIDING = [
+  ["GL.iNet write-up", fx("match-desk/gl-inet-libcmcollect-set_traffic_config.md", "text/plain"), { cve: "CVE-2026-136869", products: PRODS }, ["GL-SFT1200 fixed in 4.8.3", "GL-BE9300 fixed in 4.10.x"]],
+  ["AWS bulletin", fx("match-desk/fetched-2026-11-28/aws-2025-013.html", "text/html"), { cve: "CVE-2025-6031", products: [{ product: "Amazon Cloud Cam" }] }, ["Affected version: ALL", "CVE-2025-6031 - Insecure device pairing in end-of-life Amazon Cloud Cam"]],
+  ["GStreamer advisory", fx("match-desk/fetched-2026-11-28/gstreamer-sa-2026-0001.html", "text/html"), { cve: "CVE-2026-1940", products: [{ product: "Red Hat Enterprise Linux 9" }] }, ["Affected Versions GStreamer gst-plugins-good < 1.28.1"]],
+  ["TWCERT/CC page", fx("match-desk/fetched-2026-11-28/twcert-cp-132-5429-4185b-1.html", "text/html"), { cve: "CVE-2021-44160" }, ["聯繫耕莘醫院詢問受影響之健檢報告查詢系統版本"]],
+  ["Go advisory", fx("match-gold/fetched-2026-11-29/go-GO-2023-2102.html", "text/html"), { cve: "CVE-2023-39325", products: ["net/http"], versions: ["1.19.0", "1.20.10", "1.21.3"] }, ["before go1.20.10, from go1.21.0-0 before go1.21.3", "net/http before go1.20.10"]],
+];
+const OPENSSL = fx("match-desk/fetched-2026-11-29/openssl-NEWS.md", "text/plain");
+const OPENSSL_FOCUS = { cve: "CVE-2025-69421", products: [{ vendor: "OpenSSL", product: "OpenSSL" }] };
+const OPENSSL_LINES = ["OpenSSL 3.6.1 is a security patch release", "Fixed NULL Pointer Dereference in `PKCS12_item_decrypt_d2i_ex()` function."];
+
+test("excerpt: every real advisory page is under the cap and sent whole; squeezed to 1,500 characters, the deciding lines are still in it", () => {
+  for (const [name, text, focus, lines] of DECIDING) {
+    for (const q of lines) assert.ok(M.quoteOnPage(q, text), `${name}: the line is on the page`);
+    const all = M.excerpt(text, focus);
+    assert.ok(all.full && all.text === text && text.length <= M.EXCERPT_MAX, `${name}: ${text.length} characters, sent whole`);
+    const e = M.excerpt(text, focus, 1500);
+    assert.ok(e.chars <= 1500, `${name}: ${e.chars} characters`);
+    for (const q of lines) assert.ok(M.quoteOnPage(q, e.text), `${name}: "${q}" is in the squeezed excerpt`);
+  }
+});
+
+test("excerpt on a long real vendor page (OpenSSL's NEWS, 114,438 characters): at most 12,000 characters, the fix statement 1,000 characters above the CVE's line kept", () => {
+  assert.equal(OPENSSL.length, 114438);
+  const e = M.excerpt(OPENSSL, OPENSSL_FOCUS);
+  assert.equal(e.full, false); assert.ok(e.chars <= M.EXCERPT_MAX && e.chars > 4000, `${e.chars}`);
+  assert.ok(e.text.startsWith("NEWS\n====\n"), "the page's head comes first");
+  for (const q of OPENSSL_LINES) assert.ok(M.quoteOnPage(q, e.text), q);
+  assert.match(e.text, /\n\[\.\.\.\]\n/, "a break is marked");
+  for (const cap of [8000, 4000]) { const x = M.excerpt(OPENSSL, OPENSSL_FOCUS, cap); assert.ok(x.chars <= cap); for (const q of OPENSSL_LINES) assert.ok(M.quoteOnPage(q, x.text), `${cap}: ${q}`); }
+  assert.equal(M.excerpt(OPENSSL, OPENSSL_FOCUS).text, e.text, "the same page gives the same excerpt (a batch request is found again)");
+  // the prompt says it is passages, and carries exactly the excerpt
+  const p = PR.rangeReaderPrompt({ cve: "CVE-2025-69421", desc: "", products: OPENSSL_FOCUS.products, url: "https://raw.githubusercontent.com/openssl/openssl/master/NEWS.md", text: OPENSSL });
+  assert.match(p, /passages of a longer page, "\[\.\.\.\]" marks text left out/);
+  assert.ok(PR.splitPrompt(p).user.length < 13000 && p.includes(OPENSSL_LINES[0]));
+});
+
+test("quotes are checked against the whole page, not the excerpt: a quote across a break is refused, a line outside the excerpt is still on the page", () => {
+  const e = M.excerpt(OPENSSL, OPENSSL_FOCUS), prods = OPENSSL_FOCUS.products;
+  const kept = M.checkRangeProposal({ found: true, ranges: [{ p: 0, status: "affected", intro: "3.6.0", fixed: "3.6.1", last: "", exact: [], quote: "Major changes between OpenSSL 3.6.0 and OpenSSL 3.6.1" }] }, { text: OPENSSL, products: prods });
+  assert.equal(kept.ranges.length, 1, "a heading the excerpt holds, checked against the whole page");
+  const i = e.text.indexOf("\n[...]\n"), across = (e.text.slice(i - 30, i) + " " + e.text.slice(i + 7, i + 40)).replace(/\s+/g, " ").trim();
+  assert.ok(!M.quoteOnPage(across, OPENSSL), "text joined across a break is on no page");
+  const far = "Major changes between OpenSSL 1.0.2h and OpenSSL 1.1.0 [25 Aug 2016]";
+  assert.ok(M.quoteOnPage(far, OPENSSL) && !e.text.includes(far), "a line the excerpt left out is still found on the page");
 });
 
 /* ---------- quotes and pages ---------- */
@@ -172,8 +222,9 @@ test("rangeItem: the GL.iNet write-up gives an approved range; the page is not s
   assert.equal(it.status, "approved");
   assert.deepEqual(calls.map((c) => [c.role, c.job, c.batch]), [["match-range-reader", "match-range", "CVE-2026-136869"], ["match-range-checker", "match-range", "CVE-2026-136869"]]);
   assert.equal(it.advisory, "https://github.com/gl-inet/CVE-issues/blob/main/4.0.0/libcmcollect.set_traffic_config%20Null%20Pointer%20Dereference%20Denial-of-Service%20Vulnerability%20After%20Authentication.md");
-  const seen = PR.pageForModel(M.pageText(GL, "text/plain"));
-  assert.equal(it.page.sha256, M.sha256(seen)); assert.equal(it.page.chars, seen.length);
+  const whole = M.pageText(GL, "text/plain");
+  assert.equal(it.page.sha256, M.sha256(whole)); assert.equal(it.page.chars, whole.length);
+  assert.equal(it.page.sent, PR.pageForModel(whole, { cve: "CVE-2026-136869", products: PRODS }).length, "what the models were given is recorded as its length");
   assert.notEqual(it.proposal.call, it.check.call, "the check is a separate call");
   assert.equal(it.proposal.model, "haiku"); assert.equal(it.check.model, "sonnet");
   const s = JSON.stringify(it);
@@ -341,6 +392,30 @@ test("candidates: the vendor's products sharing a word, an ambiguous key's own i
   assert.ok(by["365_apps_for_enterprise"].includes("microsoft:365_apps"));
   assert.deepEqual(by.visionos, [], "nothing in the dictionary could be visionOS");
   assert.ok(Object.values(by).every((l) => l.length <= M.CANDIDATES_MAX));
+  assert.equal(M.CANDIDATES_MAX, 10, "measured 2026-11-29: the first 10 keep 99.45% of the right answers the old first 20 held");
+  assert.ok(by.office_ltsc_2021.includes("microsoft:office_2021"), "a product whose key is inside the name's (letters and digits only)");
+  assert.ok(by.office_ltsc_2021.indexOf("microsoft:office_2021") < by.office_ltsc_2021.indexOf("microsoft:office_online_server"));
+});
+
+const IXA = M.candidateIndex(DD.products, DD.aliases);
+test("candidateLine: one short line per candidate; the name only when it says more than the id; aka only a strength-A name of that product alone with new words", () => {
+  const line = (id) => PR.candidateLine(IXA.products.get(id));
+  assert.equal(line("linux:linux_kernel"), "linux:linux_kernel = Kernel [os]");
+  assert.equal(line("microsoft:office_2021"), "microsoft:office_2021 [app]", "a name that only repeats the id is left out");
+  assert.equal(line("redhat:enterprise_linux"), "redhat:enterprise_linux = Enterprise Linux 9 [os] aka fast_datapath", "enterprise_linux_3 adds only a release number");
+  assert.equal(line("microsoft:.net_8.0_installed_on_linux"), "microsoft:.net_8.0_installed_on_linux [app]", "dotnet_installed_on_linux names four products: no aka");
+  assert.deepEqual(M.candidateIndex(DD.products).products.get("redhat:enterprise_linux").aka, [], "no alias index, no aka");
+});
+
+test("alias prompts: candidates as lines, a third of the old JSON objects' size, and the data still parses the same way", () => {
+  const b = UN.filter((u) => u.key !== "visionos").map((u) => ({ u, candidates: M.candidates(u, IXA, u.reason === "ambiguous" ? (DD.aliases.get(u.key) || []).map((t) => t.id) : []) }));
+  const p = PR.aliasProposerPrompt(b), data = JSON.parse(/\(between the markers\):\n<<<[0-9a-f]+\n(.*)\n>>>/.exec(p)[1]);
+  assert.deepEqual(data.map((x) => x.name), b.map((x) => x.u.product));
+  assert.ok(data.every((x, n) => x.candidates.every((c, i) => c.startsWith(`${b[n].candidates[i].id} `))), "each line starts with the id a model answers with");
+  const asObjects = JSON.stringify(b.map((x, n) => ({ n, vendor: x.u.vendor, name: x.u.product, cves: x.u.cves || 0, candidates: x.candidates.map((c) => ({ id: c.id, name: c.name, vendor: c.vendor, kind: c.kind })) })));
+  assert.ok(JSON.stringify(data).length < asObjects.length * 0.6, `${JSON.stringify(data).length} vs ${asObjects.length}`);
+  const c = PR.aliasCheckerPrompt(b, [{ n: 0, to: "linux:linux_kernel" }]);
+  assert.match(c, /"candidates":\["linux:linux_kernel = Kernel \[os\]"/);
 });
 
 test("aliasQueue and aliasBatches: most CVEs first, batches across vendors with each vendor's names together, changed rule results come back", () => {

@@ -36,3 +36,10 @@ written inside the tests (no model is ever called in a test), and every quote in
     gst-plugins-good < 1.28.1");
   - `msrc-CVE-2026-109480.html`: `https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-109480`, a script-rendered
     shell whose only text is its title.
+- `fetched-2026-11-29/openssl-NEWS.md` (116,880 bytes): OpenSSL's own release notes from the vendor's repository,
+  `https://raw.githubusercontent.com/openssl/openssl/master/NEWS.md`, fetched unmodified at 2026-11-29T07:11:01Z
+  (SHA-256 9a2756f931f137e59d6cb8618e6bac12131aca45acdf60720e14b200c754dccd). A long real vendor page (114,438 characters of
+  text) that states the fix of CVE-2025-69421 ("OpenSSL 3.6.1 is a security patch release", about 1,000 characters above the
+  CVE's own line). The CVE record (`../match-gold/cvelist/CVE-2025-69421.json`) does not link this file; it is used to prove
+  that what a model is given of a long page (`excerpt`) still holds the lines that decide, and that the quote check runs
+  against the whole page.

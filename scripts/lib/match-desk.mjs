@@ -20,8 +20,8 @@ import { readJson, writeJson } from "./store.mjs";
 
 export const V = 1;
 export const JOBS = ["match-alias", "match-range", "match-gold"];
-export const QUOTE_MAX = 160, WHY_MAX = 160, PAGE_CUT = 60000, PAGE_BYTES = 2e6;
-export const ALIAS_BATCH = 25, CANDIDATES_MAX = 20, PRODUCTS_MAX = 40, EXACT_MAX = 50;
+export const QUOTE_MAX = 160, WHY_MAX = 160, PAGE_BYTES = 2e6;
+export const ALIAS_BATCH = 25, CANDIDATES_MAX = 10, PRODUCTS_MAX = 40, EXACT_MAX = 50;
 export const ROLES = { "match-alias": { propose: "match-alias-proposer", check: "match-alias-checker" }, "match-range": { propose: "match-range-reader", check: "match-range-checker" },
   // the gold set (schema 12.4): two independent labellers, never one checking the other (scripts/lib/match-gold.mjs)
   "match-gold": { label1: "match-gold-labeller-1", label2: "match-gold-labeller-2" } };
@@ -66,6 +66,52 @@ export function pageText(body, contentType = "") {
     .replace(/<[^>]+>/g, " ")
     .replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m, e) => { if (e[0] === "#") { const c = e[1] === "x" || e[1] === "X" ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10); return c > 0 && c < 0x110000 ? String.fromCodePoint(c) : " "; } return ENT[e.toLowerCase()] ?? m; });
   return s.split("\n").map((l) => l.replace(/[ \t ]+/g, " ").trim()).filter((l, i, a) => l || (a[i - 1] && a[i - 1] !== "")).join("\n").replace(/\n{3,}/g, "\n\n").trim();
+}
+
+/* ================= what a model is given of a page ================= */
+// Owner, 2026-11-29: cheap AND accurate. The first batch billed 20,178 input tokens for one CVE because the whole page (cut at
+// 60,000 characters) was sent. A model now gets the page's head and the passages that bear on the call, at most EXCERPT_MAX
+// characters in all; every check (quotes word for word, relevance) still runs against the whole page text.
+export const EXCERPT_MAX = 12000, EXCERPT_HEAD = 600, GAP = "\n[...]\n";
+const CTX_ANCHOR = 1500, CTX_NEAR = 400, CTX_WORD = 250, HITS_MAX = 20000;
+const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+// version-like strings ("4.8.3", "go1.20.10", "v2.1.0-rc1", "1.1.1ze") and the words a range statement is made of
+const VERSIONISH = /(?<![\w.])(?:v|go)?\d+(?:\.\d+)+(?:[-+~]?[a-z0-9]+)*(?![\w])/gi;
+const RANGE_WORDS = /\b(?:affected|unaffected|vulnerable|fixed|fixes|patch(?:ed|es)?|upgrade|update|versions?|releases?|prior to|earlier|later|before|all versions)\b|版本|影響|修補|修正|更新|バージョン/gi;
+/** Pure: what a model is given of a page: the whole text when it fits in `max` characters; otherwise the page's head and the
+ *  passages around what bears on the call, merged, in page order, each break marked "[...]". What bears on it: the CVE id
+ *  (1,500 characters either side, the most weight), the products as the record writes them and the versions under test (400
+ *  either side; a name the page repeats everywhere weighs little), version-like strings and range words (250). Windows are
+ *  taken by weight until `max` is reached. focus: { cve, products: [{product}] | [string], versions: [string] }.
+ *  -> { text, full (the whole page was sent), passages, chars } */
+export function excerpt(page, focus = {}, max = EXCERPT_MAX) {
+  const s = String(page == null ? "" : page), L = s.length;
+  if (L <= max) return { text: s, full: true, passages: 1, chars: L };
+  const hits = [], hit = (re, w, ctx, cap = HITS_MAX) => { let n = 0; for (const m of s.matchAll(re)) { if (!m[0] || hits.length >= HITS_MAX || n >= cap) break; hits.push({ at: m.index, len: m[0].length, w, ctx }); n++; } return n; };
+  const term = (t, w) => { const x = String(t == null ? "" : t).trim(); if (x.length < 3) return; const re = new RegExp(esc(x).replace(/\s+/g, "\\s+"), "gi"); const n = [...s.matchAll(re)].length; if (n) hit(re, n <= 3 ? w : n <= 20 ? w / 2 : 0.5, CTX_NEAR); };
+  if (focus.cve) hit(new RegExp(esc(String(focus.cve)), "gi"), 20, CTX_ANCHOR);
+  for (const p of focus.products || []) term(typeof p === "string" ? p : p && p.product, 5);
+  for (const v of focus.versions || []) term(v, 4);
+  hit(VERSIONISH, 1, CTX_WORD); hit(RANGE_WORDS, 1, CTX_WORD);
+  hits.sort((a, b) => a.at - b.at);
+  // weight of a window = the weight of every hit that starts inside it (prefix sums over the sorted hits)
+  const pos = hits.map((h) => h.at), pre = [0]; for (const h of hits) pre.push(pre[pre.length - 1] + h.w);
+  const lb = (x) => { let lo = 0, hi = pos.length; while (lo < hi) { const m = (lo + hi) >> 1; if (pos[m] < x) lo = m + 1; else hi = m; } return lo; };
+  // a window's edges move out to the nearest line break (within 200 characters), else to a space, so no word is cut
+  const snapStart = (i) => { if (i <= 0) return 0; const nl = s.lastIndexOf("\n", i); if (nl >= 0 && i - nl <= 200) return nl + 1; const sp = s.lastIndexOf(" ", i); return sp >= 0 && i - sp <= 60 ? sp + 1 : i; };
+  const snapEnd = (i) => { if (i >= L) return L; const nl = s.indexOf("\n", i); if (nl >= 0 && nl - i <= 200) return nl; const sp = s.indexOf(" ", i); return sp >= 0 && sp - i <= 60 ? sp : i; };
+  const wins = hits.map((h) => { const a = snapStart(h.at - h.ctx), b = snapEnd(h.at + h.len + h.ctx); return { a, b, w: pre[lb(b)] - pre[lb(a)] }; })
+    .sort((x, y) => y.w - x.w || x.a - y.a);
+  let chosen = [[0, snapEnd(Math.min(EXCERPT_HEAD, Math.floor(max / 5)))]];
+  const merge = (list) => { const out = []; for (const [a, b] of [...list].sort((x, y) => x[0] - y[0])) { const l = out[out.length - 1]; if (l && a <= l[1] + GAP.length) l[1] = Math.max(l[1], b); else out.push([a, b]); } return out; };
+  const size = (list) => list.reduce((n, [a, b]) => n + (b - a), 0) + (list.length - 1) * GAP.length + (list[list.length - 1][1] < L ? GAP.length : 0);
+  for (const w of wins.slice(0, 4000)) {
+    if (w.w <= 0) break;
+    const next = merge([...chosen, [w.a, w.b]]);
+    if (size(next) <= max) chosen = next;
+  }
+  const text = chosen.map(([a, b]) => s.slice(a, b)).join(GAP) + (chosen[chosen.length - 1][1] < L ? GAP.trimEnd() : "");
+  return { text, full: false, passages: chosen.length, chars: text.length };
 }
 
 /* ================= advisory links ================= */
@@ -253,31 +299,60 @@ export function aiRangeRecords(items, { proven = false } = {}) {
 /* ================= the alias desk ================= */
 const STOP = new Set(["the", "for", "and", "of", "software", "server", "client", "app", "application", "plugin", "system", "suite", "edition", "version", "pro", "enterprise", "community", "web", "management", "manager", "service", "services", "platform", "module", "tool", "tools", "library"]);
 const toks = (k) => String(k || "").split(/[_\s]+/).filter((t) => t.length >= 3 && !STOP.has(t) && !/^\d+$/.test(t));
-/** Index of the dictionary for candidate search: { byVendor: Map(vendor -> [id]), byToken: Map(token -> Set(id)), products: Map(id -> {id,name,vendor}) }. */
-export function candidateIndex(products) {
+const parts = (k) => String(k || "").toLowerCase().split(/[^a-z0-9]+/).filter((t) => t && !STOP.has(t));
+const AKA_MAX = 2, AKA_LEN = 60;
+/** Index of the dictionary for candidate search: { byVendor: Map(vendor -> [id]), byToken: Map(token -> Set(id)), products:
+ *  Map(id -> {id, name, vendor, kind, aka}) }. aliases (optional): the alias index (key -> [{id, strength}]); each product's
+ *  `aka` is then up to two other names the dictionary knows it by (strength A, a name of that product alone), the ones with
+ *  the most words beyond its id (a release number is not a word). */
+export function candidateIndex(products, aliases = null) {
   const byVendor = new Map(), byToken = new Map(), info = new Map();
   for (const p of products || []) {
     if (!p || !p.id) continue;
     const i = p.id.indexOf(":"), v = p.id.slice(0, i), k = p.id.slice(i + 1);
-    info.set(p.id, { id: p.id, name: txt(p.name, 120), vendor: txt(p.vendor, 80), kind: p.kind || "" });
+    info.set(p.id, { id: p.id, name: txt(p.name, 120), vendor: txt(p.vendor, 80), kind: p.kind || "", aka: [] });
     (byVendor.get(v) || byVendor.set(v, []).get(v)).push(p.id);
     for (const t of toks(k.replace(/[^a-z0-9]+/g, "_"))) (byToken.get(t) || byToken.set(t, new Set()).get(t)).add(p.id);
   }
+  if (aliases) {
+    const all = new Map();
+    for (const [key, to] of aliases) {
+      // only a name that points at one product, and only strength A (CPE, package or Scanner names; B joins are rule guesses)
+      const ids = new Set((to || []).map((t) => t && t.id)); if (ids.size !== 1 || key.length > AKA_LEN) continue;
+      for (const t of to) if (t && t.strength === "A" && info.has(t.id)) (all.get(t.id) || all.set(t.id, new Set()).get(t.id)).add(key);
+    }
+    for (const [id, keys] of all) {
+      const x = info.get(id), own = new Set([...parts(id.slice(id.indexOf(":") + 1)), ...parts(x.name)]), seen = new Set([alnum(id.slice(id.indexOf(":") + 1)), alnum(x.name)]);
+      // words neither the id nor the name has; a release number alone ("enterprise_linux_3") says nothing new
+      const news = (k) => parts(k).filter((w) => !own.has(w) && !/^\d+[a-z]?\d*$/.test(w)).length;
+      x.aka = [...keys].filter((k) => !seen.has(alnum(k)) && news(k) > 0).sort((a, b) => news(b) - news(a) || a.length - b.length || (a < b ? -1 : 1)).slice(0, AKA_MAX);
+    }
+  }
   return { byVendor, byToken, products: info };
 }
-/** Pure: the existing products a name may be (never its own rule-made id): the vendor's products that share a word of the name,
- *  the products an ambiguous key already points at, and products of any vendor whose name holds every word of it. Best first,
- *  at most CANDIDATES_MAX. u: an unresolved entry ({vendor_key, key, id}); aliasIds: ids the alias index lists for the key. */
-export function candidates(u, ix, aliasIds = []) {
-  const words = toks(u.key), score = new Map(), add = (id, s) => { if (id !== u.id && ix.products.has(id)) score.set(id, Math.max(score.get(id) || 0, s)); };
-  for (const id of aliasIds) add(id, 100);
+/** Pure: the existing products a name may be (never its own rule-made id), best first, at most `max` (CANDIDATES_MAX):
+ *  the products an ambiguous key already points at; the vendor's products whose key shares a word or a number with the name,
+ *  or whose key, letters and digits only, is inside the name's or holds it ("dap2622firmware" in "dlinkdap2622firmware"),
+ *  an exact match first; then products of any vendor whose key holds every word of the name. Measured 2026-11-29 on 20,000
+ *  names whose product a CVE record's CPE gives (docs/jobs.md, match-alias step 2): the right product is first for 88% of
+ *  those it ranks at all and inside the first 10 for 98%. u: an unresolved entry ({vendor_key, key, id}); aliasIds: ids the
+ *  alias index lists for the key. */
+export function candidates(u, ix, aliasIds = [], max = CANDIDATES_MAX) {
+  const words = toks(u.key), all = new Set(parts(u.key)), nA = alnum(u.key), score = new Map(), add = (id, s) => { if (id !== u.id && ix.products.has(id)) score.set(id, Math.max(score.get(id) || 0, s)); };
+  for (const id of aliasIds) add(id, 1000);
   const own = new Set(ix.byVendor.get(u.vendor_key) || []);
-  for (const id of own) { const k = id.slice(id.indexOf(":") + 1), kw = new Set(toks(k.replace(/[^a-z0-9]+/g, "_"))), shared = words.filter((w) => kw.has(w)).length; if (shared) add(id, 50 + shared * 10 - Math.abs(kw.size - words.length)); }
+  for (const id of own) {
+    const k = id.slice(id.indexOf(":") + 1), kw = new Set(parts(k)), pA = alnum(k);
+    let shared = 0; for (const w of all) if (kw.has(w)) shared += /^\d+$/.test(w) || w.length < 3 ? 1 : 2;
+    const inside = pA.length >= 3 && nA.includes(pA) ? pA.length / Math.max(nA.length, 1) : nA.length >= 3 && pA.includes(nA) ? nA.length / Math.max(pA.length, 1) : 0;
+    if (!shared && !inside) continue;
+    add(id, 100 + (pA === nA ? 400 : 0) + Math.round(inside * 100) + shared * 10 - Math.abs(kw.size - all.size));
+  }
   if (words.length) {
     let set = null; for (const w of words) { const s = ix.byToken.get(w) || new Set(); set = set ? new Set([...set].filter((x) => s.has(x))) : new Set(s); if (!set.size) break; }
     for (const id of set || []) if (!own.has(id)) add(id, 20);
   }
-  return [...score].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, CANDIDATES_MAX).map(([id]) => ix.products.get(id));
+  return [...score].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, max).map(([id]) => ix.products.get(id));
 }
 export const aliasKeyOf = (u) => `${u.vendor_key || ""}|${u.key}`;
 /** Pure: the alias desk's queue: unresolved names with no stored answer, or whose rule result changed since (another rule-made

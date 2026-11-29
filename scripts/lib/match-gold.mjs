@@ -421,7 +421,7 @@ export function goldQueue(items, { now = Date.now(), perCall = 6 } = {}) {
  *  promptChars (rules and data), pageChars (the advisory texts measured: their mean, since the total is a sum), outTokens
  *  (per call, measured), charsPerToken, models: {1: "sonnet", 2: "opus"}, estimateCost, pageCut (the most a labeller is
  *  given: the same total if every page were that long, the ceiling) }. */
-export function costEstimate({ cases, perCall = 2, overheadTokens, promptChars, pageChars, outTokens, charsPerToken = 3.5, models = { 1: "sonnet", 2: "opus" }, estimateCost, pageCut = 60000 }) {
+export function costEstimate({ cases, perCall = 2, overheadTokens, promptChars, pageChars, outTokens, charsPerToken = 3.5, models = { 1: "sonnet", 2: "opus" }, estimateCost, pageCut = 12000 }) {
   const ps = arr(pageChars).map(Number).filter((x) => x >= 0), page = ps.length ? Math.round(ps.reduce((a, b) => a + b, 0) / ps.length) : 0;
   const calls = Math.ceil(Math.max(0, Number(cases) || 0) / Math.max(1, perCall));
   const tok = (chars) => Math.round(Number(overheadTokens) + (Number(promptChars) + chars) / charsPerToken);

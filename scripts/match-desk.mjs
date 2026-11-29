@@ -93,12 +93,13 @@ export async function rangeItem(q, ctx) {
   for (const l of links) {
     const pg = await deps.fetchPage(l.fetch);
     if (!pg || !pg.ok) { unreachable++; tried.push({ url: l.url, code: short((pg && pg.code) || "unreachable") }); continue; }
-    const text = PR.pageForModel(M.pageText(pg.text, pg.type));
+    // the whole page text: relevance and every quote are checked against it; the models get pageForModel of it
+    const text = M.pageText(pg.text, pg.type);
     if (!M.pageRelevant(text, cve, products)) { tried.push({ url: l.url, code: "not-relevant" }); continue; }
     use = { link: l, text }; break;
   }
   if (!use) return unreachable === links.length ? { ...M.failed(base, "unreachable", tried[0].code, now), tried } : { ...base, status: "not-relevant", tried, decided_at: at, tries: 0, next_at: null };
-  const page = { url: use.link.url, read: use.link.fetch, sha256: M.sha256(use.text), chars: use.text.length, fetched_at: at };
+  const page = { url: use.link.url, read: use.link.fetch, sha256: M.sha256(use.text), chars: use.text.length, sent: PR.pageForModel(use.text, { cve, products }).length, fetched_at: at };
   // a record that changed (CISA adds scores, a reference is added) with the same advisory page and the same products keeps its
   // answer: nothing the models read has changed, so no call is made again
   if (q.reason === "changed" && M.TERMINAL.has(prev.status) && prev.page && prev.page.sha256 === page.sha256 && prev.advisory === page.url && JSON.stringify(prev.products || []) === JSON.stringify(products))
@@ -175,12 +176,12 @@ export async function goldGroup(g, ctx) {
   for (const l of links) {
     const pg = await deps.fetchPage(l.fetch);
     if (!pg || !pg.ok) { unreachable++; tried.push({ url: l.url, code: short((pg && pg.code) || "unreachable") }); continue; }
-    const text = PR.pageForModel(M.pageText(pg.text, pg.type));
+    const text = M.pageText(pg.text, pg.type);
     if (!M.pageRelevant(text, g.cve, name)) { tried.push({ url: l.url, code: "not-relevant" }); continue; }
     use = { link: l, text }; break;
   }
   if (!use) return unreachable === links.length ? all((c) => ({ ...M.failed(c, "unreachable", tried[0].code, now), tried })) : all((c) => ({ ...c, status: "set-aside", set_aside: "not-relevant", tried, tries: 0, next_at: null, code: "not-relevant", decided_at: at }));
-  const page = { url: use.link.url, read: use.link.fetch, sha256: M.sha256(use.text), chars: use.text.length, fetched_at: at }, versions = cs.map((c) => c.version);
+  const versions = cs.map((c) => c.version), page = { url: use.link.url, read: use.link.fetch, sha256: M.sha256(use.text), chars: use.text.length, sent: PR.pageForModel(use.text, { cve: g.cve, products: [g.product], versions }).length, fetched_at: at };
   const input = { cve: g.cve, vendor: g.vendor, product: g.product, versions, url: use.link.url, text: use.text };
   const ask = (role) => deps.call(role, PR.goldLabellerPrompt(role, input), { job: "match-gold", batch: g.cve, timeoutMs: ctx.timeoutMs(), model: modelOf(ctx, role) });
   const c1 = callId(), c2 = callId(), [r1, r2] = await Promise.all([ask(roles.label1), ask(roles.label2)]);
@@ -354,7 +355,7 @@ export async function run(job, { deps = null, cfg = deskConfig(), max = null, mi
     }, stop);
     again = () => M.rangeQueue(src.rows, { records, items: store.items, covered, cfg: rc, now: now() }).counts;
   } else {
-    const un = M.loadUnresolved(dictDir), dict = M.loadDictionary(dictDir), ix = M.candidateIndex(dict.products);
+    const un = M.loadUnresolved(dictDir), dict = M.loadDictionary(dictDir), ix = M.candidateIndex(dict.products, dict.aliases);
     const q = M.aliasQueue(un, { items: store.items, now: now() });
     queue = { ...q.counts };
     // names whose answers came back are asked again in the batches they were asked in (the same names, the same order), so

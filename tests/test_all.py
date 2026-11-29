@@ -1592,6 +1592,21 @@ async def main():
             await cdp.send("Input.dispatchTouchEvent", {"type": "touchStart", "touchPoints": [{"x": cx, "y": cy}]}); await cdp.send("Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []})
             await pg.wait_for_timeout(1000); c1 = await pg.evaluate(land); await pg.wait_for_timeout(400)   # after the full-detail redraw (700 ms)
             ok("phone: a touch catches a flicked globe", c1 == await pg.evaluate(land))
+            # v2.04: a swipe that starts on a marker keeps turning the globe all the way (the marker is redrawn under the finger)
+            await pg.wait_for_timeout(1200)
+            mk2 = await pg.evaluate("(() => { for (const m of document.querySelectorAll('#svg g.m')) { const r = m.getBoundingClientRect(), x = r.x + r.width / 2, y = r.y + r.height / 2; if (x < 60 || x > innerWidth - 200) continue; const at = document.elementFromPoint(x, y); if (at && at.closest('g.m') === m) return [x, y]; } return null; })()")
+            if mk2:
+                await cdp.send("Input.dispatchTouchEvent", {"type": "touchStart", "touchPoints": [{"x": mk2[0], "y": mk2[1]}]})
+                for i in range(1, 6):
+                    await cdp.send("Input.dispatchTouchEvent", {"type": "touchMove", "touchPoints": [{"x": mk2[0] + 16 * i, "y": mk2[1]}]}); await pg.wait_for_timeout(30)
+                h1 = await pg.evaluate(land)
+                for i in range(6, 11):
+                    await cdp.send("Input.dispatchTouchEvent", {"type": "touchMove", "touchPoints": [{"x": mk2[0] + 16 * i, "y": mk2[1]}]}); await pg.wait_for_timeout(30)
+                h2 = await pg.evaluate(land)
+                await pg.wait_for_timeout(200); await cdp.send("Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []}); await pg.wait_for_timeout(900)
+                ok("phone: a swipe that starts on a marker keeps turning the globe", h1 != h2)
+            else:
+                ok("phone: a swipe that starts on a marker keeps turning the globe (no free marker in this data)", True)
             await pg.evaluate("scrollTo(0,0)"); await pg.click("#filtersBtn"); await pg.wait_for_timeout(250)
             ok("phone: Filters opens the filter rows", await pg.locator("#chips").is_visible() and await pg.locator("#wlOpen").is_visible() and await pg.locator("#filtersBtn").get_attribute("aria-expanded") == "true")
             ok("phone: no sideways page scroll", await pg.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"))

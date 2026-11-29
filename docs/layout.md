@@ -5,7 +5,7 @@ Reference for the CyberView codebase: what each file, script, data path and work
 ## Layout
 
 ```
-site/index.html, app.js  the globe page (markup and styles; script in app.js so the CSP can forbid inline scripts); a flick keeps the globe spinning, and its easter eggs: 1,000 turns becomes Hoot, Point Nemo on a double-click or double-tap, whoami and sudo in the search box, the Konami code turns it into a green terminal
+site/index.html, app.js  the globe page (markup and styles; script in app.js so the CSP can forbid inline scripts); a flick or a mouse throw keeps the globe spinning (touch moves are followed on the element first touched, so a swipe that starts on a marker does not die), and its easter eggs: 1,000 turns becomes Hoot, Point Nemo on a double-click or double-tap, whoami and sudo in the search box, the Konami code turns it into a green terminal
 site/nav.js              site navigation on every page: inline links on wide screens, a menu sheet on phones
 site/hoot.js             Hoot's easter eggs on every page (owner, 2026-11-29): night cap and "Up late, defender?" from midnight to 5 a.m., five taps on Hoot turn his head, costumes on Halloween, 20-26 December and Computer Security Day (30 November), a hello in the browser console; stores and sends nothing
 site/404.html            the page GitHub Pages shows for a missing address: Hoot holding the map upside down, links back to the globe (absolute paths, it is served at any depth)

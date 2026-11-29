@@ -932,3 +932,17 @@ button.linkish:focus-visible{outline:2px solid var(--accent);outline-offset:2px;
 .story .srcs{margin:4px 0 0;padding-left:22px}
 .story .srcs li{margin:5px 0}
 .story .storyend{margin-top:16px}
+
+/* ===== smooth scrolling (owner, 2026-11-29) =====
+   Phones: blur behind a panel is repainted on every frame of a scroll. The panels sit on a smooth gradient, so without
+   blur they look the same and the page scrolls without stutter (the map page has done this since 2026-11-19). Bars that
+   stick over moving text get a fuller background instead. The navigation dock (rail.css) keeps its blur: one small strip. */
+@media (max-width:900px),(max-height:520px) and (pointer:coarse){
+  main *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  .vlist>.count,.vlist>.wbacts,.vdbar{background:rgba(62,66,78,.97)}
+  .doctoc{background:var(--sheen),rgba(66,70,82,.96)}
+}
+/* every sideways scroller: momentum, a soft snap to the next item, no page drag at either end, no scrollbar on touch */
+.wbtabs,.libnav,.doctoc ol,#featList,.seg{-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scroll-snap-type:x proximity}
+.wbtabs>*,.libnav>*,.doctoc ol>*,#featList>*{scroll-snap-align:start}
+@media (pointer:coarse){#featList{scrollbar-width:none}#featList::-webkit-scrollbar{display:none}}

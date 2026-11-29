@@ -10,7 +10,7 @@
       { "@type": "Organization", "@id": "https://cyberview.tools/#org", "name": "CyberView",
         "alternateName": ["CyberView Tools", "CyberView Tools AI", "CyberView AI", "cyberview.tools"],
         "url": "https://cyberview.tools/",
-        "description": "CyberView, from CyberView Tools, is a free live map of verified cyber threats worldwide for defenders, researched by CyberView Tools AI. Its logo is Hoot, the CyberView owl.",
+        "description": "CyberView, from CyberView Tools, is a free live map of verified cyber threats worldwide, with tools for defenders and everyday users, researched by CyberView Tools AI. Its logo is Hoot, the CyberView owl.",
         "logo": { "@type": "ImageObject", "url": "https://cyberview.tools/icon-512.png", "width": 512, "height": 512, "caption": "Hoot, the CyberView owl" },
         "image": "https://cyberview.tools/og-image.png" },
       { "@type": "WebSite", "@id": "https://cyberview.tools/#site", "name": "CyberView",

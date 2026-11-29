@@ -1,0 +1,965 @@
+{
+  "document": {
+    "acknowledgments": [
+      {
+        "names": [
+          "Ruben Santamarta"
+        ],
+        "organization": "Reversemode",
+        "summary": "responsibly disclosing these vulnerabilities and helping protect our customers"
+      }
+    ],
+    "category": "csaf_security_advisory",
+    "csaf_version": "2.0",
+    "distribution": {
+      "text": "© Copyright 2026 ABB. All rights reserved.",
+      "tlp": {
+        "label": "WHITE"
+      }
+    },
+    "lang": "en",
+    "notes": [
+      {
+        "category": "summary",
+        "text": "ABB is aware of vulnerabilities in the product versions listed as affected in the advisory.\n\nAn attacker who successfully exploits these vulnerabilities could gain unauthorized control of the product or execute arbitrary code on it.",
+        "title": "Summary"
+      },
+      {
+        "category": "other",
+        "text": "For additional instructions and support please contact your local ABB service organization. For contact information, see www.abb.com/contactcenters.\n\nInformation about ABB’s cyber security program and capabilities can be found at www.abb.com/cybersecurity.",
+        "title": "Support"
+      },
+      {
+        "category": "legal_disclaimer",
+        "text": "The information in this document is subject to change without notice, and should not be construed as a commitment by ABB.\n\nABB provides no warranty, express or implied, including warranties of merchantability and fitness for a particular purpose, for the information contained in this document, and assumes no responsibility for any errors that may appear in this document. To the maximum extent permitted by applicable law, in no event shall ABB or any of its suppliers be liable for direct, indirect, special, incidental or consequential damages of any nature or kind arising from the use of this document, or from the use of any hardware or software described in this document, even if ABB or its suppliers have been advised of the possibility of such damages. This document does not modify any contractual agreement between ABB and its customers.\n\nThis document and parts hereof must not be reproduced or copied without written permission from ABB, and the contents hereof must not be imparted to a third party nor used for any unauthorized purpose, except that this Cyber Security Advisory may be freely reproduced and distributed in its entirety, without modification, for the purpose of informing affected parties.\n\nAll rights to registrations and trademarks reside with their respective owners.\n",
+        "title": "Notice"
+      },
+      {
+        "category": "other",
+        "text": "For any installation of software-related ABB products we strongly recommend the following (non-exhaustive) list of cyber security practices:\n- Isolate special purpose networks (e.g. for automation systems) and remote devices behind firewalls and separate them from any general-purpose network (e.g. office or home networks).\n- Install physical controls so no unauthorized personnel can access your devices, components, peripheral equipment, and networks.\n- Never connect programming software or computers containing programing software to any network other than the network for the devices that it is intended for.\n- Scan all data imported into your environment before use to detect potential malware infections.\n- Minimize network exposure for all applications and endpoints to ensure that they are not accessible from the Internet unless they are designed for such exposure and the intended use requires such.\n- Ensure all nodes are always up to date in terms of installed software, operating system, and firmware patches as well as anti-virus and firewall.\n- When remote access is required, use secure methods, such as Virtual Private Networks (VPNs). Recognize that VPNs may have vulnerabilities and should be updated to the most current version available. Also, understand that VPNs are only as secure as the connected devices.",
+        "title": "General security recommendations"
+      },
+      {
+        "category": "other",
+        "text": "ABB has a rigorous internal cyber security continuous improvement process which involves regular testing with industry leading tools and periodic assessments to identify potential product issues. Occasionally an issue is determined to be a design or coding flaw with implications that may impact product cyber security.\n\nWhen a potential product vulnerability is identified or reported, ABB initiates its vulnerability handling process, which typically includes validating if the issue is in fact a product issue, identifying root causes, determining what related products may be impacted, developing a remediation, and notifying end users and governmental organizations.\n\nThe resulting Cyber Security Advisory intends to notify customers of the vulnerability and provide details on which products are impacted, how to mitigate the vulnerability or explain workarounds that minimize the potential risk as much as possible. The release of a Cyber Security Advisory should not be misconstrued as an affirmation or indication of an active threat or ongoing campaign targeting the products mentioned here. If ABB is aware of any specific threats, it will be clearly mentioned in the communication.\n\nThe publication of this Cyber Security Advisory is an example of ABB’s commitment to the user community in support of this critical topic. Responsible disclosure is an important element in the chain of trust we work to maintain with our many customers. The release of an Advisory provides timely information which is essential to help ensure our customers are fully informed.",
+        "title": "Purpose"
+      },
+      {
+        "category": "faq",
+        "text": "What causes these vulnerabilities?\n- These vulnerabilities are caused by implementation of the One-time Password functionality and undocumented factory users in the products listed above.\n\nWhat is a One-Time Password?\n- The one-time password feature enables password recovery when the privileged user's password is lost.\n\nWhat is an undocumented factory user?\n- In the context of affected protection relays, it is a user account used during manufacturing. Once the manufacturing process is completed, the user is disabled.\n\nWhat might an attacker use these vulnerabilities to do?\n- An attacker who successfully exploits these vulnerabilities could gain unauthorized control of the system node or execute arbitrary code on the product. Exploitation requires specific prerequisites, which are detailed in the following section.\n\nHow could an attacker exploit these vulnerabilities?\n- CVE-2026-4641: The following attack scenarios have been identified:\n  1. An attacker with physical access to the relay could exploit OTP functionality to gain administrative privileges.\n   \n  2. If the REX640's X0/HMI port is connected to the station bus, contrary to the user documentation, a remote unauthenticated attacker could exploit the OTP functionality to gain administrative privileges, provided they can access the substation network, for example by exploiting another, unspecified vulnerability.\n\n   The first scenario requires direct physical access to the affected relay. Exploitation would require either an internal attacker or an external attacker who can bypass or defeat the physical security controls protecting the substation and relay.\n\n   CVE-2026-4642: A privileged, authenticated adversary with a network access to the product, and sufficient system knowledge could exploit the undocumented factory accounts to run arbitrary code in the product.\n\nCould these vulnerabilities be exploited remotely?\n- CVE-2026-4641: No, this is not the case for most of the relays. However, unlike the other relays affected, the REX640's X0/HMI port does not enforce point-to-point connections exclusively. If the port is connected to a station LAN contrary to the user documentation, it could provide a remote attack path if an attacker can access the substation network, for example by exploiting another, unspecified vulnerability.\n\nRecommended practices include: The process control systems are physically protected, have no direct connections to the Internet, and are separated from other networks by means of a firewall system that has a minimal number of ports exposed.\n\n- CVE-2026-4642: Yes, if the attacker can remotely reach the relevant interface and meet the required authentication and privilege conditions.\n\nCan functional safety be affected by exploiting these vulnerabilities?\n- Yes, if an attacker successfully exploits these vulnerabilities to gain control over the product.\n\nWhen this security advisory was issued, had this vulnerability been publicly disclosed?\n- No, ABB received information about this vulnerability through responsible disclosure.\n\nWhen this security advisory was issued, had ABB received any reports that this vulnerability was being exploited?\n- No, ABB had not received any information indicating that this vulnerability had been exploited when this security advisory was originally issued.",
+        "title": "Frequently asked questions"
+      }
+    ],
+    "publisher": {
+      "category": "vendor",
+      "name": "ABB PSIRT",
+      "namespace": "https://www.abb.com/global/en/company/about/cybersecurity/alerts-and-notifications"
+    },
+    "references": [
+      {
+        "category": "self",
+        "summary": "ABB CYBERSECURITY ADVISORY - PDF Version ",
+        "url": "https://search.abb.com/library/Download.aspx?DocumentID=2NGA002995&LanguageCode=en&DocumentPartId=pdf&Action=Launch"
+      },
+      {
+        "category": "self",
+        "summary": "ABB CYBERSECURITY ADVISORY - CSAF Version ",
+        "url": "https://psirt.abb.com/csaf/2026/2nga002995.json"
+      },
+      {
+        "summary": "2NGA002924, Rev A REX640 and REX615 Cyber Security Deployment Guideline ",
+        "url": "https://search.abb.com/library/Download.aspx?DocumentID=2NGA002924&LanguageCode=en&DocumentPartId=&Action=Launch"
+      },
+      {
+        "summary": "1MRS758294, Rev B RE_620 Cyber Security Deployment Guideline ",
+        "url": "https://library.e.abb.com/public/7271d319aa7040619f58b8a3aa297b23/620_series_csdepl_758294_ENb.pdf"
+      },
+      {
+        "summary": "1MAC303953-RG, Rev A RER620 Cyber Security Deployment Guideline ",
+        "url": "https://library.e.abb.com/public/7b16702930d34404ac597d88aaa802b6/1MAC303953-RG%20A%20Cyber%20Security%20Deployment%20Guideline.pdf"
+      },
+      {
+        "summary": "1MRS758280, Rev C RE_615 Cyber Security Deployment Guideline ",
+        "url": "https://library.e.abb.com/public/312f8a33d7944236b68561932441f737/RE_615_csdepl_758280_ENc.pdf"
+      },
+      {
+        "summary": "1MRS758245, Rev A REC615 and RER615 Cyber Security Deployment Guideline ",
+        "url": "https://search.abb.com/library/Download.aspx?DocumentID=1MRS758245&LanguageCode=en&DocumentPartId=&Action=Launch"
+      },
+      {
+        "summary": "1MRS758410, Rev B SMU615 Cyber Security Deployment Guideline ",
+        "url": "https://search.abb.com/library/Download.aspx?DocumentID=1MRS758410&LanguageCode=en&DocumentPartId=&Action=Launch"
+      },
+      {
+        "summary": "1MRS758337, Rev B RE_611 Cyber Security Deployment Guideline ",
+        "url": "https://library.e.abb.com/public/6ffcc4a667664fddbd278722a454451e/611_series_csdepl_758337_ENb.pdf?x-sign=fcKtB4jtlVlrin8gea%2F60A9lBTS5CeT3D%2FaBpadiq68zWahDjFGEo9YFRcCtb7ec"
+      },
+      {
+        "summary": "2NGA000818, Rev D REX610 Cyber Security Deployment Guideline ",
+        "url": "https://search.abb.com/library/Download.aspx?DocumentID=2NGA000818&LanguageCode=en&DocumentPartId=&Action=Launch"
+      }
+    ],
+    "title": "ABB Relion Protection Relays One-time password and factory account vulnerabilities",
+    "tracking": {
+      "current_release_date": "2026-11-27T00:30:00.000Z",
+      "generator": {
+        "date": "2026-11-27T11:39:49.751Z",
+        "engine": {
+          "name": "Secvisogram",
+          "version": "2.6.21"
+        }
+      },
+      "id": "2NGA002995",
+      "initial_release_date": "2026-11-27T00:30:00.000Z",
+      "revision_history": [
+        {
+          "date": "2026-11-27T00:30:00.000Z",
+          "legacy_version": "A",
+          "number": "1",
+          "summary": "Initial version."
+        }
+      ],
+      "status": "final",
+      "version": "1"
+    }
+  },
+  "product_tree": {
+    "branches": [
+      {
+        "branches": [
+          {
+            "branches": [
+              {
+                "branches": [
+                  {
+                    "category": "product_version",
+                    "name": "1.0",
+                    "product": {
+                      "name": "ABB Relion REX610 1.0",
+                      "product_id": "AV1"
+                    }
+                  },
+                  {
+                    "category": "product_version",
+                    "name": "1.1",
+                    "product": {
+                      "name": "ABB Relion REX610 1.1",
+                      "product_id": "AV2"
+                    }
+                  },
+                  {
+                    "category": "product_version",
+                    "name": "1.2",
+                    "product": {
+                      "name": "ABB Relion REX610 1.2",
+                      "product_id": "AV3"
+                    }
+                  }
+                ],
+                "category": "product_name",
+                "name": "REX610"
+              },
+              {
+                "branches": [
+                  {
+                    "category": "product_version",
+                    "name": "1.0",
+                    "product": {
+                      "name": "ABB Relion RE_611 IEC/CN 1.0",
+                      "product_id": "AV4"
+                    }
+                  },
+                  {
+                    "category": "product_version",
+                    "name": "2.0",
+                    "product": {
+                      "name": "ABB Relion RE_611 IEC/CN 2.0",
+                      "product_id": "AV5"
+                    }
+                  }
+                ],
+                "category": "product_name",
+                "name": "RE_611 IEC/CN"
+              },
+              {
+                "branches": [
+                  {
+                    "category": "product_version",
+                    "name": "1.0",
+                    "product": {
+                      "name": "ABB Relion RBX615 1.0",
+                      "product_id": "AV6"
+                    }
+                  },
+                  {
+                    "category": "product_version",
+                    "name": "2.0",
+                    "product": {
+                      "name": "ABB Relion RBX615 2.0",
+                      "product_id": "AV7"
+                    }
+                  }
+                ],
+                "category": "product_name",
+                "name": "RBX615"
+              },
+              {
+                "branches": [
+                  {
+                    "category": "product_version",
+                    "name": "4.1",
+                    "product": {
+                      "name": "ABB Relion REF615 ANSI 4.1",
+                      "product_id": "AV8"
+                    }
+                  }
+                ],
+                "category": "product_name",
+                "name": "REF615 ANSI"
+              },
+              {
+                "branches": [
+                  {
+                    "category": "product_version",
+                    "name": "4.0",
+                    "product": {
+                      "name": "ABB Relion REF615R ANSI 4.0",
+                      "product_id": "AV9"
+                    }
+                  },
+                  {
+                    "category": "product_version",
+                    "name": "4.0 FP1",
+                    "product": {
+                      "name": "ABB Relion REF615R ANSI 4.0 FP1",
+                      "product_id": "AV10"
+                    }
+                  }
+                ],
+                "category": "product_name",
+                "name": "REF615R ANSI"
+              },
+              {
+                "branches": [
+                  {
+                    "category": "product_version",
+                    "name": "1.0",
+                    "product": {
+                      "name": "ABB Relion RER615 1.0",
+                      "product_id": "AV11"
+                    }
+                  },
+                  {
+                    "category": "product_version",
+                    "name": "1.1",
+                    "product": {
+                      "name": "ABB Relion RER615 1.1",
+                      "product_id": "AV12"
+                    }
+                  },
+                  {
+                    "category": "product_version",
+                    "name": "2.0",
+                    "product": {
+                      "name": "ABB Relion RER615 2.0",
+                      "product_id": "AV13"
+                    }
+                  }
+                ],
+                "category": "product_name",
+                "name": "RER615"
+              },
+              {
+                "branches": [
+                  {
+                    "category": "product_version",
+                    "name": "1.0",
+                    "product": {
+                      "name": "ABB Relion REC615 1.0",
+                      "product_id": "AV14"
+                    }
+                  },
+                  {
+                    "category": "product_version",
+                    "name": "1.1",
+                    "product": {
+                      "name": "ABB Relion REC615 1.1",
+                      "product_id": "AV15"
+                    }
+                  },
+                  {
+                    "category": "product_version",
+                    "name": "2.0",
+                    "product": {
+                      "name": "ABB Relion REC615 2.0",
+                      "product_id": "AV16"
+                    }
+                  },
+                  {
+                    "category": "product_version",
+                    "name": "3.0",
+                    "product": {
+                      "name": "ABB Relion REC615 3.0",
+                      "product_id": "AV17"
+                    }
+                  }
+                ],
+                "category": "product_name",
+                "name": "REC615"
+              },
+              {
+                "branches": [
+                  {
+                    "category": "product_version",
+                    "name": "PCL1 (6.0)",
+                    "product": {
+                      "name": "ABB Relion REX615 PCL1 (6.0)",
+                      "product_id": "AV18"
+                    }
+                  },
+                  {
+                    "category": "product_version",
+                    "name": "PCL2 (SW 6.1)",
+                    "product": {
+                      "name": "ABB Relion REX615 PCL2 (SW 6.1)",
+                      "product_id": "AV19"
+                    }
+                  },
+                  {
+                    "category": "product_version",
+                    "name": "PCL3 (SW 6.2)",
+                    "product": {
+                      "name": "ABB Relion REX615 PCL3 (SW 6.2)",
+                      "product_id": "AV20"
+                    }
+                  },
+                  {
+                    "category": "product_version",
+                    "name": "SW 6.2.1 (PCL3)",
+                    "product": {
+                      "name": "ABB Relion REX615 SW 6.2.1 (PCL3)",
+                      "product_id": "FX1"
+                    }
+                  }
+                ],
+                "category": "product_name",
+                "name": "REX615"
+              },
+              {
+                "branches": [
+                  {
+                    "category": "product_version",
+                    "name": "3.1",
+                    "product": {
+                      "name": "ABB Relion 615 series IEC 3.1",
+                      "product_id": "AV21"
+                    }
+                  },
+                  {
+                    "category": "product_version",
+                    "name": "4.0",
+                    "product": {
+                      "name": "ABB Relion 615 series IEC 4.0",
+                      "product_id": "AV22"
+                    }
+                  },
+                  {
+                    "category": "product_version",
+                    "name": "4.0 FP1",
+                    "product": {
+                      "name": "ABB Relion 615 series IEC 4.0 FP1",
+                      "product_id": "AV23"
+                    }
+                  },
+                  {
+                    "category": "product_version",
+                    "name": "5.0",
+                    "product": {
+                      "name": "ABB Relion 615 series IEC 5.0",
+                      "product_id": "AV24"
+                    }
+                  },
+                  {
+                    "category": "product_version",
+                    "name": "5.0 FP1",
+                    "product": {
+                      "name": "ABB Relion 615 series IEC 5.0 FP1",
+                      "product_id": "AV25"
+                    }
+                  }
+                ],
+                "category": "product_name",
+                "name": "615 series IEC"
+              },
+              {
+                "branches": [
+                  {
+                    "category": "product_version",
+                    "name": "3.1",
+                    "product": {
+                      "name": "ABB Relion 615 series CN 3.1",
+                      "product_id": "AV26"
+                    }
+                  },
+                  {
+                    "category": "product_version",
+                    "name": "4.1",
+                    "product": {
+                      "name": "ABB Relion 615 series CN 4.1",
+                      "product_id": "AV27"
+                    }
+                  },
+                  {
+                    "category": "product_version",
+                    "name": "5.0 FP1",
+                    "product": {
+                      "name": "ABB Relion 615 series CN 5.0 FP1",
+                      "product_id": "AV28"
+                    }
+                  }
+                ],
+                "category": "product_name",
+                "name": "615 series CN"
+              },
+              {
+                "branches": [
+                  {
+                    "category": "product_version",
+                    "name": "4.0",
+                    "product": {
+                      "name": "ABB Relion 615 series ANSI 4.0",
+                      "product_id": "AV29"
+                    }
+                  },
+                  {
+                    "category": "product_version",
+                    "name": "4.0 FP1",
+                    "product": {
+                      "name": "ABB Relion 615 series ANSI 4.0 FP1",
+                      "product_id": "AV30"
+                    }
+                  },
+                  {
+                    "category": "product_version",
+                    "name": "4.0 FP2",
+                    "product": {
+                      "name": "ABB Relion 615 series ANSI 4.0 FP2",
+                      "product_id": "AV31"
+                    }
+                  },
+                  {
+                    "category": "product_version",
+                    "name": "5.0 FP1",
+                    "product": {
+                      "name": "ABB Relion 615 series ANSI 5.0 FP1",
+                      "product_id": "AV32"
+                    }
+                  }
+                ],
+                "category": "product_name",
+                "name": "615 series ANSI"
+              },
+              {
+                "branches": [
+                  {
+                    "category": "product_version",
+                    "name": "1.1",
+                    "product": {
+                      "name": "ABB Relion RER620 ANSI 1.1",
+                      "product_id": "AV33"
+                    }
+                  },
+                  {
+                    "category": "product_version",
+                    "name": "1.2",
+                    "product": {
+                      "name": "ABB Relion RER620 ANSI 1.2",
+                      "product_id": "AV34"
+                    }
+                  },
+                  {
+                    "category": "product_version",
+                    "name": "1.3",
+                    "product": {
+                      "name": "ABB Relion RER620 ANSI 1.3",
+                      "product_id": "AV35"
+                    }
+                  }
+                ],
+                "category": "product_name",
+                "name": "RER620 ANSI"
+              },
+              {
+                "branches": [
+                  {
+                    "category": "product_version",
+                    "name": "2.0",
+                    "product": {
+                      "name": "ABB Relion 620 series ANSI 2.0",
+                      "product_id": "AV36"
+                    }
+                  },
+                  {
+                    "category": "product_version",
+                    "name": "2.0 FP1",
+                    "product": {
+                      "name": "ABB Relion 620 series ANSI 2.0 FP1",
+                      "product_id": "AV37"
+                    }
+                  }
+                ],
+                "category": "product_name",
+                "name": "620 series ANSI"
+              },
+              {
+                "branches": [
+                  {
+                    "category": "product_version",
+                    "name": "2.0",
+                    "product": {
+                      "name": "ABB Relion 620 series IEC/CN 2.0",
+                      "product_id": "AV38"
+                    }
+                  },
+                  {
+                    "category": "product_version",
+                    "name": "2.0 FP1",
+                    "product": {
+                      "name": "ABB Relion 620 series IEC/CN 2.0 FP1",
+                      "product_id": "AV39"
+                    }
+                  }
+                ],
+                "category": "product_name",
+                "name": "620 series IEC/CN"
+              },
+              {
+                "branches": [
+                  {
+                    "category": "product_version",
+                    "name": "PCL1 ... PCL5 (1.0, 1.1, 1.2, 1.3, 2.0)",
+                    "product": {
+                      "name": "ABB Relion REX640 PCL1 ... PCL5 (1.0, 1.1, 1.2, 1.3, 2.0)",
+                      "product_id": "AV40"
+                    }
+                  },
+                  {
+                    "category": "product_version",
+                    "name": "PCL6 (SW 6.1)",
+                    "product": {
+                      "name": "ABB Relion REX640 PCL6 (SW 6.1)",
+                      "product_id": "AV41"
+                    }
+                  },
+                  {
+                    "category": "product_version",
+                    "name": "PCL7 (SW 6.2)",
+                    "product": {
+                      "name": "ABB Relion REX640 PCL7 (SW 6.2)",
+                      "product_id": "AV42"
+                    }
+                  },
+                  {
+                    "category": "product_version",
+                    "name": "SW 6.2.1 (PCL7)",
+                    "product": {
+                      "name": "ABB Relion REX640 SW 6.2.1 (PCL7)",
+                      "product_id": "FX2"
+                    }
+                  }
+                ],
+                "category": "product_name",
+                "name": "REX640"
+              },
+              {
+                "branches": [
+                  {
+                    "category": "product_version",
+                    "name": "1.0",
+                    "product": {
+                      "name": "ABB Relion SMU615 1.0",
+                      "product_id": "AV43"
+                    }
+                  }
+                ],
+                "category": "product_name",
+                "name": "SMU615"
+              }
+            ],
+            "category": "product_family",
+            "name": "Relion Protection Relays"
+          }
+        ],
+        "category": "vendor",
+        "name": "ABB"
+      }
+    ]
+  },
+  "vulnerabilities": [
+    {
+      "cve": "CVE-2026-4641",
+      "cwe": {
+        "id": "CWE-863",
+        "name": "Incorrect Authorization"
+      },
+      "notes": [
+        {
+          "category": "description",
+          "text": "The affected products utilize a cryptographically weak implementation for One-Time Password (OTP) generation. An adversary with physical access to the product and sufficient system knowledge could exploit this weakness by forging an OTP secret to gain administrative privileges on the affected system.",
+          "title": "CVE description"
+        }
+      ],
+      "product_status": {
+        "fixed": [
+          "FX1",
+          "FX2"
+        ],
+        "known_affected": [
+          "AV1",
+          "AV2",
+          "AV3",
+          "AV4",
+          "AV5",
+          "AV6",
+          "AV7",
+          "AV8",
+          "AV9",
+          "AV10",
+          "AV11",
+          "AV12",
+          "AV13",
+          "AV14",
+          "AV15",
+          "AV16",
+          "AV17",
+          "AV18",
+          "AV19",
+          "AV20",
+          "AV21",
+          "AV22",
+          "AV23",
+          "AV24",
+          "AV25",
+          "AV26",
+          "AV27",
+          "AV28",
+          "AV29",
+          "AV30",
+          "AV31",
+          "AV32",
+          "AV33",
+          "AV34",
+          "AV35",
+          "AV36",
+          "AV37",
+          "AV38",
+          "AV39",
+          "AV40",
+          "AV41",
+          "AV42",
+          "AV43"
+        ]
+      },
+      "references": [
+        {
+          "category": "external",
+          "summary": "NVD - CVE-2026-4641",
+          "url": "https://nvd.nist.gov/vuln/detail/cve-2026-4641"
+        }
+      ],
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "The following firmware patch release corrects this vulnerability:\n- SW 6.2.1 (PCL3) for REX615\n\nUpdate to SW 6.2.1 (PCL3). If unable to update, follow the mitigation instructions.",
+          "product_ids": [
+            "AV19",
+            "AV20"
+          ]
+        },
+        {
+          "category": "vendor_fix",
+          "details": "The following firmware patch release corrects this vulnerability:\n- SW 6.2.1 (PCL7) for REX640\n\nUpdate to SW 6.2.1 (PCL7). If unable to update, follow the mitigation instructions.",
+          "product_ids": [
+            "AV41",
+            "AV42"
+          ]
+        },
+        {
+          "category": "mitigation",
+          "details": "Mitigating factors describe conditions and circumstances that make an attack that exploits vulnerabilities difficult or less likely to succeed. The following mitigating factors have been identified.\n\n1. Use the front port of the relay (and the X0/HMI port in REX640) only for engineering and maintenance purposes and do not connect it to the station network. Disconnect the engineering workstation from the relay's front port after completing the required engineering or maintenance work.\n2. Implement and maintain robust physical security controls to prevent unauthorized access to substation premises.\n3. Use an approved, maintained engineering workstation. Keep its operating system and security tools updated in accordance with utility policy. Before connecting it to a relay, scan it and any files to be transferred using the utility's approved process. Disable all other active network connections on the workstation before connecting it to the relay.\n4. Review relay security logs (e.g., where possible, monitor the security log event 1730 'Admin password reset to factory default' in REX615 and REX640 relays) or where available, use passive OT monitoring to identify unexpected engineering access or connections.\n\nRefer to section “General security recommendations” for further advise on how to keep your system secure.",
+          "product_ids": [
+            "AV1",
+            "AV2",
+            "AV3",
+            "AV4",
+            "AV5",
+            "AV6",
+            "AV7",
+            "AV8",
+            "AV9",
+            "AV10",
+            "AV11",
+            "AV12",
+            "AV13",
+            "AV14",
+            "AV15",
+            "AV16",
+            "AV17",
+            "AV18",
+            "AV19",
+            "AV20",
+            "AV21",
+            "AV22",
+            "AV23",
+            "AV24",
+            "AV25",
+            "AV26",
+            "AV27",
+            "AV28",
+            "AV29",
+            "AV30",
+            "AV31",
+            "AV32",
+            "AV33",
+            "AV34",
+            "AV35",
+            "AV36",
+            "AV37",
+            "AV38",
+            "AV39",
+            "AV40",
+            "AV41",
+            "AV42",
+            "AV43"
+          ]
+        }
+      ],
+      "scores": [
+        {
+          "cvss_v3": {
+            "attackComplexity": "HIGH",
+            "attackVector": "LOCAL",
+            "availabilityImpact": "HIGH",
+            "baseScore": 7.4,
+            "baseSeverity": "HIGH",
+            "confidentialityImpact": "HIGH",
+            "exploitCodeMaturity": "FUNCTIONAL",
+            "integrityImpact": "HIGH",
+            "privilegesRequired": "NONE",
+            "remediationLevel": "WORKAROUND",
+            "reportConfidence": "CONFIRMED",
+            "scope": "UNCHANGED",
+            "temporalScore": 7,
+            "temporalSeverity": "HIGH",
+            "userInteraction": "NONE",
+            "vectorString": "CVSS:3.1/AV:L/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H/E:F/RL:W/RC:C",
+            "version": "3.1"
+          },
+          "products": [
+            "AV1",
+            "AV2",
+            "AV3",
+            "AV4",
+            "AV5",
+            "AV6",
+            "AV7",
+            "AV8",
+            "AV9",
+            "AV10",
+            "AV11",
+            "AV12",
+            "AV13",
+            "AV14",
+            "AV15",
+            "AV16",
+            "AV17",
+            "AV18",
+            "AV19",
+            "AV20",
+            "AV21",
+            "AV22",
+            "AV23",
+            "AV24",
+            "AV25",
+            "AV26",
+            "AV27",
+            "AV28",
+            "AV29",
+            "AV30",
+            "AV31",
+            "AV32",
+            "AV33",
+            "AV34",
+            "AV35",
+            "AV36",
+            "AV37",
+            "AV38",
+            "AV39",
+            "AV43"
+          ]
+        },
+        {
+          "cvss_v3": {
+            "attackComplexity": "HIGH",
+            "attackVector": "NETWORK",
+            "availabilityImpact": "HIGH",
+            "baseScore": 8.1,
+            "baseSeverity": "HIGH",
+            "confidentialityImpact": "HIGH",
+            "exploitCodeMaturity": "FUNCTIONAL",
+            "integrityImpact": "HIGH",
+            "privilegesRequired": "NONE",
+            "remediationLevel": "WORKAROUND",
+            "reportConfidence": "CONFIRMED",
+            "scope": "UNCHANGED",
+            "temporalScore": 7.7,
+            "temporalSeverity": "HIGH",
+            "userInteraction": "NONE",
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H/E:F/RL:W/RC:C",
+            "version": "3.1"
+          },
+          "products": [
+            "AV40",
+            "AV41",
+            "AV42"
+          ]
+        }
+      ],
+      "title": "CVE-2026-4641"
+    },
+    {
+      "cve": "CVE-2026-4642",
+      "cwe": {
+        "id": "CWE-863",
+        "name": "Incorrect Authorization"
+      },
+      "notes": [
+        {
+          "category": "description",
+          "text": "The affected products contain undocumented factory accounts with credentials embedded in the application code. Although accounts are disabled during manufacturing initialization, they persist within the codebase.\n\nAn adversary with sufficient system knowledge and elevated privileges (e.g., ENGINEER or ADMINISTRATOR, depending on the product and its configured role permissions) may potentially exploit these accounts to run arbitrary code in the product.",
+          "title": "CVE description"
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "AV1",
+          "AV2",
+          "AV3",
+          "AV4",
+          "AV5",
+          "AV6",
+          "AV7",
+          "AV8",
+          "AV9",
+          "AV10",
+          "AV11",
+          "AV12",
+          "AV13",
+          "AV14",
+          "AV15",
+          "AV16",
+          "AV18",
+          "AV21",
+          "AV22",
+          "AV23",
+          "AV24",
+          "AV25",
+          "AV26",
+          "AV27",
+          "AV28"
+        ]
+      },
+      "references": [
+        {
+          "category": "external",
+          "summary": "NVD - CVE-2026-4642",
+          "url": "https://nvd.nist.gov/vuln/detail/cve-2026-4642"
+        }
+      ],
+      "remediations": [
+        {
+          "category": "mitigation",
+          "details": "Mitigating factors describe conditions and circumstances that make an attack that exploits vulnerabilities difficult or less likely to succeed. The following mitigating factors have been identified.\n\n1. Use the front port of the relay (and the X0/HMI port in REX640) only for engineering and maintenance purposes and do not connect it to the station network. Disconnect the engineering workstation from the relay's front port after completing the required engineering or maintenance work.\n2. Implement and maintain robust physical security controls to prevent unauthorized access to substation premises.\n3. Use an approved, maintained engineering workstation. Keep its operating system and security tools updated in accordance with utility policy. Before connecting it to a relay, scan it and any files to be transferred using the utility's approved process. Disable all other active network connections on the workstation before connecting it to the relay.\n4. Review relay security logs (e.g., where possible, monitor the security log event 1730 'Admin password reset to factory default' in REX615 and REX640 relays) or where available, use passive OT monitoring to identify unexpected engineering access or connections.\n\nRefer to section “General security recommendations” for further advise on how to keep your system secure.",
+          "product_ids": [
+            "AV1",
+            "AV2",
+            "AV3",
+            "AV4",
+            "AV5",
+            "AV6",
+            "AV7",
+            "AV8",
+            "AV9",
+            "AV10",
+            "AV11",
+            "AV12",
+            "AV13",
+            "AV14",
+            "AV15",
+            "AV16",
+            "AV18",
+            "AV21",
+            "AV22",
+            "AV23",
+            "AV24",
+            "AV25",
+            "AV26",
+            "AV27",
+            "AV28"
+          ]
+        }
+      ],
+      "scores": [
+        {
+          "cvss_v3": {
+            "attackComplexity": "HIGH",
+            "attackVector": "NETWORK",
+            "availabilityImpact": "HIGH",
+            "baseScore": 6.6,
+            "baseSeverity": "MEDIUM",
+            "confidentialityImpact": "HIGH",
+            "exploitCodeMaturity": "PROOF_OF_CONCEPT",
+            "integrityImpact": "HIGH",
+            "privilegesRequired": "HIGH",
+            "remediationLevel": "WORKAROUND",
+            "reportConfidence": "CONFIRMED",
+            "scope": "UNCHANGED",
+            "temporalScore": 6.1,
+            "temporalSeverity": "MEDIUM",
+            "userInteraction": "NONE",
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:U/C:H/I:H/A:H/E:P/RL:W/RC:C",
+            "version": "3.1"
+          },
+          "products": [
+            "AV1",
+            "AV2",
+            "AV3",
+            "AV4",
+            "AV5",
+            "AV6",
+            "AV7",
+            "AV8",
+            "AV9",
+            "AV10",
+            "AV11",
+            "AV12",
+            "AV13",
+            "AV14",
+            "AV15",
+            "AV16",
+            "AV18",
+            "AV21",
+            "AV22",
+            "AV23",
+            "AV24",
+            "AV25",
+            "AV26",
+            "AV27",
+            "AV28"
+          ]
+        }
+      ],
+      "title": "CVE-2026-4642"
+    }
+  ]
+}

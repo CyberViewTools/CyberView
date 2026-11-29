@@ -4,13 +4,15 @@ name: CVE corpus (CVE List, EPSS)
 # committed; if the cache is evicted, the next run rebuilds it from the CVE List in about two minutes. Each run: download it, or build it from the CVE List's midnight release (first run, on request, or
 # when it fell behind the change log), apply the CVE List's change log, attach EPSS once a day and CISA known-exploited
 # dates, save it again, and file new notable CVEs (exploited per CISA, on KEV, or CVSS 9+) as leads for the
-# research loop. Its commit starts a deploy, which publishes the lookup files.
+# research loop. For My software matching it also keeps the product dictionary (data/products) and the rules-only range
+# sources (vendor CSAF, OSV, KEV; scripts/ranges.mjs, ranges in cache/cve/ranges, counts in data/ranges/meta.json).
+# Its commit starts a deploy, which publishes the lookup files.
 on:
   schedule:
     - cron: "41 * * * *"
   push:
     branches: [main]
-    paths: [".github/workflows/cve.yml", "scripts/cve.mjs", "scripts/lib/cve.mjs", "scripts/cve-baseline.sh", "scripts/products.mjs", "scripts/lib/products.mjs", "config/match/**"]
+    paths: [".github/workflows/cve.yml", "scripts/cve.mjs", "scripts/lib/cve.mjs", "scripts/cve-baseline.sh", "scripts/products.mjs", "scripts/lib/products.mjs", "scripts/ranges.mjs", "scripts/lib/ranges.mjs", "config/match/**"]
   # GitHub runs scheduled workflows late or not at all under load (19 Nov 2026: collect ran 3 times in a day), so every
   # finished deploy also starts this workflow; the gate below lets it through only when it is due
   workflow_run:
@@ -35,7 +37,7 @@ concurrency:
 jobs:
   cve:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 120
     env:
       GH_TOKEN: ${{ github.token }}
       CVE_CORPUS: ${{ github.workspace }}/cache/cve
@@ -94,6 +96,20 @@ jobs:
         env:
           NVD_API_KEY: ${{ secrets.NVD_API_KEY }}
         run: node scripts/cve.mjs nvd
+      - name: Version ranges from vendor CSAF advisories and OSV (no AI model; My software matching)
+        # Match schema 4.3 and 4.4: the CSAF documents the PSIRT and ICS collectors list (at most 200 a run, each read again
+        # when its advisory changes) and OSV (config/match/osv.json: each ecosystem read in full once, then only the records
+        # changed since its checkpoint, from the head of modified_id.csv; no whole export is downloaded again),
+        # parsed by rules into cache/cve/ranges/, beside the corpus's own ranges. Optional: a failing host or ecosystem keeps
+        # its last good ranges, backs off and after a day is a pipeline-alert; it never stops the corpus or the commit.
+        # Time-boxed (the step limit, and each command's own budget) so the job never reaches its own limit before the
+        # corpus is saved; an ecosystem not reached this run is read on the next.
+        if: steps.gate.outputs.go == '1'
+        continue-on-error: true
+        timeout-minutes: 30
+        run: |
+          node scripts/ranges.mjs csaf --max 200 --minutes 8 || echo "CSAF ranges not read this run; the last copy is kept"
+          node scripts/ranges.mjs osv --minutes 15 || echo "OSV ranges not read this run; the last copy is kept"
       - name: The product dictionary (NVD's product list, then the rules; no AI model)
         # NVD's Products API read alongside the step above, with its paging and pauses (a full read the first time, resumed
         # across runs within a 20-minute budget, then only NVD's changes); then data/products/ is rebuilt from the corpus.
@@ -106,6 +122,13 @@ jobs:
         run: |
           node scripts/products.mjs fetch --minutes 20 || echo "NVD product list not read this run; the dictionary uses the last copy"
           node scripts/products.mjs build
+      - name: KEV against every range source (match schema 4.5; needs the dictionary above)
+        # A KEV entry adds no range; only a KEV product no source gives a range for gets one all-versions kev range, so it
+        # is at least "check". Optional, as the step above.
+        if: steps.gate.outputs.go == '1'
+        continue-on-error: true
+        timeout-minutes: 10
+        run: node scripts/ranges.mjs kev
       - name: Audit our counts against NVD and CISA
         if: steps.gate.outputs.go == '1'
         continue-on-error: true
@@ -123,7 +146,8 @@ jobs:
         run: |
           node -e 'const f="data/status.json",fs=require("fs"),s=JSON.parse(fs.readFileSync(f)),c=require(process.env.CVE_CORPUS+"/state.json");s.last_cve_at=new Date().toISOString().replace(/\.\d+Z$/,"Z");s.cve_total=c.total||s.cve_total;s.cve_note=`${c.total||"?"} CVEs; changes to ${c.delta_since||"?"}; EPSS ${c.epss_date||"?"}; ${(c.pending||[]).length} waiting`;fs.writeFileSync(f,JSON.stringify(s,null,2)+"\n")'
           prod=""; [ -d data/products ] && prod=data/products
-          node scripts/data-commit.mjs "data: CVE corpus updated" data/leads data/status.json $prod
+          rng=""; [ -d data/ranges ] && rng=data/ranges
+          node scripts/data-commit.mjs "data: CVE corpus updated" data/leads data/status.json $prod $rng
       - name: Alert on failure
         if: failure()
         run: |

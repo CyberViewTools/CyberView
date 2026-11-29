@@ -3,9 +3,11 @@
 // Run: node scripts/products.mjs <command>
 //   fetch [--minutes N]   NVD's product list (Products API 2.0) into the corpus cache (CVE_CORPUS/nvd-products.json), with
 //                         the CVE step's paging and pauses: a full read the first time, resumed across runs, then only
-//                         NVD's changes; and CISA's known-exploited catalog (vendor and product names) next to it
+//                         NVD's changes; and CISA's known-exploited catalog (vendor and product names, date added and
+//                         ransomware use, read by scripts/ranges.mjs kev) next to it
 //   build [--out DIR] [--records DIR] [--no-status]
-//                         corpus + NVD's list + the Scanner's rules + CISA KEV + CSAF/OSV documents on file -> data/products/
+//                         corpus + NVD's list + the Scanner's rules + CISA KEV + CSAF/OSV documents on file and the products
+//                         the CSAF and OSV range sources stored (scripts/ranges.mjs, CVE_CORPUS/ranges/) -> data/products/
 //                         (or DIR): products/<sha1 2 hex>.json, aliases/<first char>.json, purl.json, cpe.json, vendors.json,
 //                         unresolved.json and meta.json (counts, the identity test, sources). --records reads raw CVE JSON 5
 //                         records (a cvelistV5 folder) as well as, or instead of, the corpus. Stamps last_products_at.
@@ -18,6 +20,7 @@ import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { ROOT, DATA, readJson, writeJson, nowIso, readStatus } from "./lib/store.mjs";
 import * as P from "./lib/products.mjs";
+import { storedIdentities } from "./ranges.mjs";
 
 const CORPUS = process.env.CVE_CORPUS || join(ROOT, "cache", "cve");
 const NVD_FILE = join(CORPUS, "nvd-products.json"), KEV_FILE = join(CORPUS, "kev-catalog.json");
@@ -35,7 +38,7 @@ async function fetchCmd() {
   console.log(`NVD PRODUCTS: ${r.rows} CPE name(s) read in ${r.pages} page(s)${r.full ? " (full read)" : ""}; ${Object.keys(store.products).length} vendor:product pairs on file; ${r.complete ? "up to date" : `resumes at ${store.next ?? "the next window"}`}.`);
   try {
     const j = await fetchJson(KEV_URL, {});
-    if (j && Array.isArray(j.vulnerabilities)) { writeJson(KEV_FILE, { at: nowIso(), entries: j.vulnerabilities.map((v) => ({ cve: v.cveID, vendor: v.vendorProject, product: v.product })) }); console.log(`KEV: ${j.vulnerabilities.length} catalog entries kept for their vendor and product names.`); }
+    if (j && Array.isArray(j.vulnerabilities)) { writeJson(KEV_FILE, { at: nowIso(), entries: j.vulnerabilities.map((v) => ({ cve: v.cveID, vendor: v.vendorProject, product: v.product, added: v.dateAdded, ransom: /^known$/i.test(v.knownRansomwareCampaignUse || "") })) }); console.log(`KEV: ${j.vulnerabilities.length} catalog entries kept for their vendor and product names.`); }
   } catch (e) { console.log(`KEV: catalog not fetched (${e.code || e.message}); the last copy and data/kev are used`); }
 }
 
@@ -68,12 +71,14 @@ export async function gather({ records = "" } = {}) {
   let recs = 0;
   if (records) for (const p of recordFiles(records)) { const r = readJson(p, null); const e = P.entriesFromRecord(r); if (r) recs++; entries.push(...e); }
   const nvd = readJson(NVD_FILE, null) || P.emptyNvdStore();
+  // the products named by the CSAF and OSV range sources (scripts/ranges.mjs, in the corpus cache)
+  const stored = await storedIdentities();
   const psirt = (readJson(join(DATA, "psirt", "advisories.json"), {}) || {}).advisories || [], ics = (readJson(join(DATA, "ics", "advisories.json"), {}) || {}).advisories || [];
-  Object.assign(sources, { corpus_rows: rows, records: recs, nvd_products: Object.keys(nvd.products).length, nvd_since: nvd.since, nvd_next: nvd.next, kev: kev.length, kev_catalog_at: cat ? cat.at : null });
+  Object.assign(sources, { range_csaf_products: stored.csafProducts.length, range_osv_packages: stored.osvPackages.length, corpus_rows: rows, records: recs, nvd_products: Object.keys(nvd.products).length, nvd_since: nvd.since, nvd_next: nvd.next, kev: kev.length, kev_catalog_at: cat ? cat.at : null });
   return {
     nvd, entries, kev, sources,
     scanner: P.scannerSeeds(await P.loadScannerRules()),
-    csaf: jsonDocs(join(DATA, "psirt", "csaf")), osv: jsonDocs(join(DATA, "osv")),
+    csaf: jsonDocs(join(DATA, "psirt", "csaf")), osv: jsonDocs(join(DATA, "osv")), csafProducts: stored.csafProducts, osvPackages: stored.osvPackages,
     advisoryVendors: [...psirt, ...ics].map((a) => a && a.vendor).filter(Boolean),
     config: { vendors: readJson(join(ROOT, "config", "match", "vendors.json"), null), renames: readJson(join(ROOT, "config", "match", "renames.json"), null), schemes: readJson(join(ROOT, "config", "match", "schemes.json"), null) },
   };

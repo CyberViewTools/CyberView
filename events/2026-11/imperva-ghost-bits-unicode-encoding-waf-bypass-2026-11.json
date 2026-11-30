@@ -1,7 +1,10 @@
 {
   "action": "Imperva advises WAF-GW customers to apply the available patch; Cloud WAF customers are already covered by the normalization update.",
   "actor": "",
-  "attack": ["encoding bypass", "WAF evasion"],
+  "attack": [
+    "encoding bypass",
+    "WAF evasion"
+  ],
   "category": "report",
   "country": "United States",
   "cves": [],
@@ -12,17 +15,25 @@
   "updated_at": "2026-11-30T19:02:30Z",
   "geo_basis": "vendor country; the source gives no location and this is not a victim location",
   "lat": 38.9,
-  "lng": -77.0,
+  "lng": -77,
   "org": "Imperva",
   "pin_type": "country",
   "place": "United States",
   "plain": "Imperva describes a trick in which characters are turned into bytes by Java code so that harmful input can look harmless to a web application firewall. Imperva says it has updated its cloud firewall.",
-  "products": ["Imperva Cloud WAF", "Imperva WAF-GW", "Java"],
+  "products": [
+    "Imperva Cloud WAF",
+    "Imperva WAF-GW",
+    "Java"
+  ],
   "sector": "Web application security",
   "severity": 1,
   "source_tier": "primary",
   "sources": [
-    {"name": "Imperva threat research", "url": "https://www.imperva.com/blog/ghost-bits-imperva-customers-protected-against-unicode-encoding-bypass-attacks/", "published": "2026-11-30"}
+    {
+      "name": "Imperva threat research",
+      "url": "https://www.imperva.com/blog/ghost-bits-imperva-customers-protected-against-unicode-encoding-bypass-attacks/",
+      "published": "2026-11-30"
+    }
   ],
   "status": "confirmed",
   "summary": "Imperva's post describes Ghost Bits, a class of encoding-based attacks in which Unicode characters are converted to bytes by Java code, which can make malicious input look harmless to a WAF. Imperva says it is not a single vulnerability and has no CVE of its own. Imperva says it has deployed updated normalization across all Cloud WAF proxies worldwide.",
@@ -33,6 +44,22 @@
     "checked_at": "2026-11-30T19:02:30Z",
     "note": "Imperva's own post read; no second publisher read, and the post does not mention exploitation."
   },
-  "sectors": {"values": ["cross-sector"], "basis": "inferred"},
-  "surface": {"value": "web-app", "basis": "inferred"}
+  "sectors": {
+    "values": [
+      "cross-sector"
+    ],
+    "basis": "inferred"
+  },
+  "surface": {
+    "value": "web-app",
+    "basis": "inferred"
+  },
+  "review": {
+    "state": "passed",
+    "at": "2026-11-30T19:08:33Z",
+    "first_at": "2026-11-30T19:08:33Z",
+    "note": "Compared no-CVE, Cloud WAF deployment, WAF-GW patch, date with Imperva post",
+    "flags": []
+  },
+  "qa_checked_at": "2026-11-30T19:08:33Z"
 }

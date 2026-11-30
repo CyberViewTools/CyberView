@@ -1,88 +1,99 @@
 {
-  "title": "Calif publishes one-click chain that leaked Tor Browser users' real IP; Privacy Affairs says part of the fix never reached the older Tor Browser branch",
-  "category": "vuln",
-  "status": "developing",
-  "severity": 2,
-  "date": "2026-11-26",
-  "date_note": "Privacy Affairs (published 27 November) says Calif published its research on 26 November; Calif's own page was not read.",
-  "time_basis": "reported",
-  "org": "Tor Project",
-  "sector": "Technology / software",
-  "country": "",
-  "place": "",
-  "pin_type": "none",
-  "geo_basis": "no place stated; a browser flaw",
-  "lat": null,
-  "lng": null,
-  "attack": [],
-  "products": [
-    "Tor Browser",
-    "Firefox ESR"
-  ],
-  "cves": [
-    "CVE-2026-92027"
-  ],
-  "tags": [
-    "poc-public"
-  ],
-  "summary": "Privacy Affairs reports that security firm Calif published a chain in which one click on a malicious page revealed the real IP of Tor Browser 15.0.22 users on Linux. IT Daily, too, says a proof-of-concept exploit was published and that, according to Mozilla and Calif, there is no evidence of real-world attacks so far. Calif says the chain stopped working in 15.0.23. Privacy Affairs says the older Tor Browser branch never received a second fix.",
-  "plain": "Researchers published an exploit: one click on a booby-trapped page could expose a Tor Browser user’s real IP address. Calif says the chain stopped working in 15.0.23.",
-  "exec": "Privacy Affairs and IT Daily report a published exploit could unmask Tor Browser users on outdated versions; Privacy Affairs says the older branch never got one of the two fixes.",
-  "action": "IT Daily advises updating Tor Browser via the built-in updater or the official Tor Project website.",
-  "sources": [
-    {
-      "name": "Privacy Affairs",
-      "url": "https://www.privacyaffairs.com/tor-browser-ip-leak-exploit/",
-      "published": "2026-11-27",
-      "read_depth": "full"
-    },
-    {
-      "name": "IT Daily",
-      "url": "https://www.it-daily.net/shortnews/tor-browser-exploit-ip-adresse",
-      "published": "2026-11-27",
-      "read_depth": "full"
-    },
-    {
-      "name": "Mozilla Foundation Security Advisory 2026-92",
-      "url": "https://www.mozilla.org/en-US/security/advisories/mfsa2026-92/",
-      "published": "2026-09-15",
-      "read_depth": "summary"
-    }
-  ],
-  "evidence": [],
-  "validation": {
-    "state": "corroborated",
-    "checked_at": "2026-11-29T05:21:29Z",
-    "note": "Two publishers, Privacy Affairs and IT Daily, each state the one-click IP-leak exploit published by Calif; the older-branch claim stays Privacy Affairs only. Calif and Tor Project pages not read."
+ "title": "Calif publishes one-click chain that leaked Tor Browser users' real IP; Privacy Affairs says part of the fix never reached the older Tor Browser branch",
+ "category": "vuln",
+ "status": "developing",
+ "severity": 2,
+ "date": "2026-11-26",
+ "date_note": "Privacy Affairs (published 27 November) says Calif published its research on 26 November; Calif's own page was not read.",
+ "time_basis": "reported",
+ "org": "Tor Project",
+ "sector": "Technology / software",
+ "country": "",
+ "place": "",
+ "pin_type": "none",
+ "geo_basis": "no place stated; a browser flaw",
+ "lat": null,
+ "lng": null,
+ "attack": [],
+ "products": [
+  "Tor Browser",
+  "Firefox ESR"
+ ],
+ "cves": [
+  "CVE-2026-92027"
+ ],
+ "tags": [
+  "poc-public"
+ ],
+ "summary": "Privacy Affairs reports that security firm Calif published a chain in which one click on a malicious page revealed the real IP of Tor Browser 15.0.22 users on Linux. IT Daily says a proof-of-concept exploit was published. CSIRT Italy lists affected versions as 15.0.x, versions prior to 15.0.23, and recommends updating. Privacy Affairs says the older Tor Browser branch never received a second fix.",
+ "plain": "Researchers published an exploit: one click on a booby-trapped page could expose a Tor Browser user’s real IP address. Calif says the chain stopped working in 15.0.23.",
+ "exec": "Privacy Affairs and IT Daily report a published exploit could unmask Tor Browser users on outdated versions; Privacy Affairs says the older branch never got one of the two fixes.",
+ "action": "CSIRT Italy recommends promptly updating vulnerable products to the latest available version; IT Daily advises using the built-in updater or the official Tor Project website.",
+ "sources": [
+  {
+   "name": "CSIRT Italy (ACN)",
+   "url": "https://www.acn.gov.it/portale/w/tor-disponibile-poc-per-lo-sfruttamento-della-cve-2026-92027",
+   "published": "2026-11-30",
+   "read_depth": "full"
   },
-  "source_tier": "established",
-  "sectors": {
-    "values": [
-      "cross-sector"
-    ],
-    "basis": "inferred"
+  {
+   "name": "Privacy Affairs",
+   "url": "https://www.privacyaffairs.com/tor-browser-ip-leak-exploit/",
+   "published": "2026-11-27",
+   "read_depth": "full"
   },
-  "surface": {
-    "value": "endpoint",
-    "basis": "stated"
+  {
+   "name": "IT Daily",
+   "url": "https://www.it-daily.net/shortnews/tor-browser-exploit-ip-adresse",
+   "published": "2026-11-27",
+   "read_depth": "full"
   },
-  "first_seen": "2026-11-27T17:01:44Z",
-  "updated_at": "2026-11-29T05:21:29Z",
-  "review": {
-    "state": "passed",
-    "at": "2026-11-29T05:26:49Z",
-    "first_at": "2026-11-27T17:11:05Z",
-    "note": "compared 26 Nov date, 15.0.22/15.0.23, CVE-2026-92027, PoC, no-real-world-attacks statement, update advice and older-branch claim against Privacy Affairs and IT Daily",
-    "flags": []
-  },
-  "qa_checked_at": "2026-11-29T05:26:49Z",
-  "cve_meta": [
-    {
-      "id": "CVE-2026-92027",
-      "cvss": null,
-      "epss": 0.00326,
-      "kev": false,
-      "kev_due": ""
-    }
-  ]
+  {
+   "name": "Mozilla Foundation Security Advisory 2026-92",
+   "url": "https://www.mozilla.org/en-US/security/advisories/mfsa2026-92/",
+   "published": "2026-09-15",
+   "read_depth": "summary"
+  }
+ ],
+ "evidence": [
+  {
+   "url": "https://www.acn.gov.it/portale/w/tor-disponibile-poc-per-lo-sfruttamento-della-cve-2026-92027",
+   "quote": "15.0.x, versioni precedenti alla 15.0.23"
+  }
+ ],
+ "validation": {
+  "state": "primary",
+  "checked_at": "2026-11-30T19:08:20Z",
+  "note": "CSIRT Italy (an authority) lists the CVE, affected versions and PoC; Privacy Affairs and IT Daily report the Calif chain; older-branch claim stays Privacy Affairs only. Calif and Tor Project pages not read."
+ },
+ "source_tier": "primary",
+ "sectors": {
+  "values": [
+   "cross-sector"
+  ],
+  "basis": "inferred"
+ },
+ "surface": {
+  "value": "endpoint",
+  "basis": "stated"
+ },
+ "first_seen": "2026-11-27T17:01:44Z",
+ "updated_at": "2026-11-30T19:08:20Z",
+ "review": {
+  "state": "passed",
+  "at": "2026-11-29T05:26:49Z",
+  "first_at": "2026-11-27T17:11:05Z",
+  "note": "compared 26 Nov date, 15.0.22/15.0.23, CVE-2026-92027, PoC, no-real-world-attacks statement, update advice and older-branch claim against Privacy Affairs and IT Daily",
+  "flags": []
+ },
+ "qa_checked_at": "2026-11-29T05:26:49Z",
+ "cve_meta": [
+  {
+   "id": "CVE-2026-92027",
+   "cvss": null,
+   "epss": 0.00326,
+   "kev": false,
+   "kev_due": ""
+  }
+ ]
 }

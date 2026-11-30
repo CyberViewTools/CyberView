@@ -1,0 +1,2730 @@
+{
+ "_note": "Hoot's test set: run by node scripts/hoot-check.mjs test against tests/fixtures/hoot/kb.json. expect: intent, entity, card_type, first_card_type, link_contains, text_any, no_card_text, none [cards, pun, claimed]. alert/seen/hour set the situation.",
+ "cases": [
+  {
+   "q": "hi",
+   "expect": {
+    "intent": "greet"
+   }
+  },
+  {
+   "q": "Hello!",
+   "expect": {
+    "intent": "greet"
+   }
+  },
+  {
+   "q": "hey there",
+   "expect": {
+    "intent": "greet"
+   }
+  },
+  {
+   "q": "good morning",
+   "expect": {
+    "intent": "greet"
+   }
+  },
+  {
+   "q": "good evening hoot",
+   "expect": {
+    "intent": "greet"
+   }
+  },
+  {
+   "q": "hiya",
+   "expect": {
+    "intent": "greet"
+   }
+  },
+  {
+   "q": "yo",
+   "expect": {
+    "intent": "greet"
+   }
+  },
+  {
+   "q": "Bonjour",
+   "expect": {
+    "intent": "greet"
+   }
+  },
+  {
+   "q": "howdy",
+   "expect": {
+    "intent": "greet"
+   }
+  },
+  {
+   "q": "greetings",
+   "expect": {
+    "intent": "greet"
+   }
+  },
+  {
+   "q": "hello",
+   "expect": {
+    "intent": "greet"
+   },
+   "seen": true
+  },
+  {
+   "q": "hi again",
+   "expect": {
+    "intent": "greet"
+   },
+   "seen": true
+  },
+  {
+   "q": "hey",
+   "expect": {
+    "intent": "greet"
+   },
+   "hour": 2
+  },
+  {
+   "q": "hi",
+   "expect": {
+    "intent": "greet"
+   },
+   "hour": 2
+  },
+  {
+   "q": "thanks",
+   "expect": {
+    "intent": "thanks"
+   }
+  },
+  {
+   "q": "thank you!",
+   "expect": {
+    "intent": "thanks"
+   }
+  },
+  {
+   "q": "thx",
+   "expect": {
+    "intent": "thanks"
+   }
+  },
+  {
+   "q": "cheers mate",
+   "expect": {
+    "intent": "thanks"
+   }
+  },
+  {
+   "q": "merci",
+   "expect": {
+    "intent": "thanks"
+   }
+  },
+  {
+   "q": "thanks hoot, much appreciated",
+   "expect": {
+    "intent": "thanks"
+   }
+  },
+  {
+   "q": "bye",
+   "expect": {
+    "intent": "bye"
+   }
+  },
+  {
+   "q": "goodbye",
+   "expect": {
+    "intent": "bye"
+   }
+  },
+  {
+   "q": "see you later",
+   "expect": {
+    "intent": "bye"
+   }
+  },
+  {
+   "q": "good night",
+   "expect": {
+    "intent": "bye"
+   }
+  },
+  {
+   "q": "cya",
+   "expect": {
+    "intent": "bye"
+   }
+  },
+  {
+   "q": "help",
+   "expect": {
+    "intent": "help"
+   }
+  },
+  {
+   "q": "what can you do?",
+   "expect": {
+    "intent": "help"
+   }
+  },
+  {
+   "q": "what do you know",
+   "expect": {
+    "intent": "help"
+   }
+  },
+  {
+   "q": "what can I ask you",
+   "expect": {
+    "intent": "help"
+   }
+  },
+  {
+   "q": "how do you work",
+   "expect": {
+    "intent": "help"
+   }
+  },
+  {
+   "q": "hoot",
+   "expect": {
+    "intent": "easter_hoot"
+   }
+  },
+  {
+   "q": "hoot hoot",
+   "expect": {
+    "intent": "easter_hoot"
+   }
+  },
+  {
+   "q": "good owl",
+   "expect": {
+    "intent": "easter_good_owl"
+   }
+  },
+  {
+   "q": "who's a good owl",
+   "expect": {
+    "intent": "easter_good_owl"
+   }
+  },
+  {
+   "q": "best owl ever",
+   "expect": {
+    "intent": "easter_good_owl"
+   }
+  },
+  {
+   "q": "i love you hoot",
+   "expect": {
+    "intent": "easter_good_owl"
+   }
+  },
+  {
+   "q": "tell me a joke",
+   "expect": {
+    "intent": "joke"
+   }
+  },
+  {
+   "q": "make me laugh",
+   "expect": {
+    "intent": "joke"
+   }
+  },
+  {
+   "q": "say something funny",
+   "expect": {
+    "intent": "joke"
+   }
+  },
+  {
+   "q": "owl fact",
+   "expect": {
+    "intent": "owl_fact"
+   }
+  },
+  {
+   "q": "tell me about owls",
+   "expect": {
+    "intent": "owl_fact"
+   }
+  },
+  {
+   "q": "fun fact about owls",
+   "expect": {
+    "intent": "owl_fact"
+   }
+  },
+  {
+   "q": "who are you",
+   "expect": {
+    "intent": "who_is_hoot"
+   }
+  },
+  {
+   "q": "what are you?",
+   "expect": {
+    "intent": "who_is_hoot"
+   }
+  },
+  {
+   "q": "what's your name",
+   "expect": {
+    "intent": "who_is_hoot"
+   }
+  },
+  {
+   "q": "who is hoot",
+   "expect": {
+    "intent": "who_is_hoot"
+   }
+  },
+  {
+   "q": "tell me about yourself",
+   "expect": {
+    "intent": "who_is_hoot"
+   }
+  },
+  {
+   "q": "are you an ai?",
+   "expect": {
+    "intent": "are_you_ai",
+    "text_any": [
+     "not an AI model"
+    ]
+   }
+  },
+  {
+   "q": "are you AI",
+   "expect": {
+    "intent": "are_you_ai",
+    "text_any": [
+     "not an AI model"
+    ]
+   }
+  },
+  {
+   "q": "are you a bot",
+   "expect": {
+    "intent": "are_you_ai",
+    "text_any": [
+     "not an AI model"
+    ]
+   }
+  },
+  {
+   "q": "are you chatgpt",
+   "expect": {
+    "intent": "are_you_ai",
+    "text_any": [
+     "not an AI model"
+    ]
+   }
+  },
+  {
+   "q": "are you real?",
+   "expect": {
+    "intent": "are_you_ai",
+    "text_any": [
+     "not an AI model"
+    ]
+   }
+  },
+  {
+   "q": "is this ai",
+   "expect": {
+    "intent": "are_you_ai",
+    "text_any": [
+     "not an AI model"
+    ]
+   }
+  },
+  {
+   "q": "do you store what I type?",
+   "expect": {
+    "intent": "privacy_typed",
+    "none": [
+     "cards"
+    ]
+   }
+  },
+  {
+   "q": "do you log my questions",
+   "expect": {
+    "intent": "privacy_typed",
+    "none": [
+     "cards"
+    ]
+   }
+  },
+  {
+   "q": "is this private",
+   "expect": {
+    "intent": "privacy_typed",
+    "none": [
+     "cards"
+    ]
+   }
+  },
+  {
+   "q": "who sees what i type",
+   "expect": {
+    "intent": "privacy_typed",
+    "none": [
+     "cards"
+    ]
+   }
+  },
+  {
+   "q": "do you track me",
+   "expect": {
+    "intent": "privacy_typed",
+    "none": [
+     "cards"
+    ]
+   }
+  },
+  {
+   "q": "are you listening",
+   "expect": {
+    "intent": "privacy_typed",
+    "none": [
+     "cards"
+    ]
+   }
+  },
+  {
+   "q": "what is cyberview",
+   "expect": {
+    "intent": "about_cyberview",
+    "link_contains": "about.html"
+   }
+  },
+  {
+   "q": "what's cyberview?",
+   "expect": {
+    "intent": "about_cyberview",
+    "link_contains": "about.html"
+   }
+  },
+  {
+   "q": "what is this site",
+   "expect": {
+    "intent": "about_cyberview",
+    "link_contains": "about.html"
+   }
+  },
+  {
+   "q": "what does cyberview do",
+   "expect": {
+    "intent": "about_cyberview",
+    "link_contains": "about.html"
+   }
+  },
+  {
+   "q": "who runs cyberview",
+   "expect": {
+    "intent": "about_cyberview",
+    "link_contains": "about.html"
+   }
+  },
+  {
+   "q": "who is the team",
+   "expect": {
+    "intent": "team"
+   }
+  },
+  {
+   "q": "how many people work on this",
+   "expect": {
+    "intent": "team"
+   }
+  },
+  {
+   "q": "who is behind this",
+   "expect": {
+    "intent": "team"
+   }
+  },
+  {
+   "q": "how is this updated",
+   "expect": {
+    "intent": "how_updated"
+   }
+  },
+  {
+   "q": "how often is it updated",
+   "expect": {
+    "intent": "how_updated"
+   }
+  },
+  {
+   "q": "how do you know this",
+   "expect": {
+    "intent": "how_updated"
+   }
+  },
+  {
+   "q": "is this accurate",
+   "expect": {
+    "intent": "how_updated"
+   }
+  },
+  {
+   "q": "is it verified",
+   "expect": {
+    "intent": "how_updated"
+   }
+  },
+  {
+   "q": "what sources do you use",
+   "expect": {
+    "link_contains": "about.html#from-h"
+   }
+  },
+  {
+   "q": "where does the data come from",
+   "expect": {
+    "link_contains": "about.html#from-h"
+   }
+  },
+  {
+   "q": "which sources",
+   "expect": {
+    "link_contains": "about.html#from-h"
+   }
+  },
+  {
+   "q": "privacy policy",
+   "expect": {
+    "intent": "privacy_general",
+    "link_contains": "privacy.html"
+   }
+  },
+  {
+   "q": "what data do you collect",
+   "expect": {
+    "intent": "privacy_general",
+    "link_contains": "privacy.html"
+   }
+  },
+  {
+   "q": "cookies?",
+   "expect": {
+    "intent": "privacy_general",
+    "link_contains": "privacy.html"
+   }
+  },
+  {
+   "q": "what happens to my personal data",
+   "expect": {
+    "intent": "privacy_general",
+    "link_contains": "privacy.html"
+   }
+  },
+  {
+   "q": "terms of use",
+   "expect": {
+    "intent": "terms",
+    "link_contains": "terms.html"
+   }
+  },
+  {
+   "q": "show me the terms",
+   "expect": {
+    "intent": "terms",
+    "link_contains": "terms.html"
+   }
+  },
+  {
+   "q": "legal disclaimer",
+   "expect": {
+    "intent": "terms",
+    "link_contains": "terms.html"
+   }
+  },
+  {
+   "q": "community",
+   "expect": {
+    "intent": "community",
+    "link_contains": "community.html"
+   }
+  },
+  {
+   "q": "is there a forum",
+   "expect": {
+    "intent": "community",
+    "link_contains": "community.html"
+   }
+  },
+  {
+   "q": "where can I discuss this",
+   "expect": {
+    "intent": "community",
+    "link_contains": "community.html"
+   }
+  },
+  {
+   "q": "where is the library",
+   "expect": {
+    "intent": "page_help",
+    "link_contains": "library.html"
+   }
+  },
+  {
+   "q": "take me to the map",
+   "expect": {
+    "intent": "page_help",
+    "link_contains": "./"
+   }
+  },
+  {
+   "q": "where do i find trends",
+   "expect": {
+    "intent": "page_help",
+    "link_contains": "trends.html"
+   }
+  },
+  {
+   "q": "open the tools",
+   "expect": {
+    "intent": "page_help",
+    "link_contains": "tools.html"
+   }
+  },
+  {
+   "q": "where is the archive",
+   "expect": {
+    "intent": "page_help",
+    "link_contains": "archive.html"
+   }
+  },
+  {
+   "q": "how do i use the exercise",
+   "expect": {
+    "intent": "page_help",
+    "link_contains": "tabletop.html"
+   }
+  },
+  {
+   "q": "show me the actors page",
+   "expect": {
+    "intent": "page_help",
+    "link_contains": "actors.html"
+   }
+  },
+  {
+   "q": "where is the cve lookup",
+   "expect": {
+    "intent": "page_help",
+    "link_contains": "vulnerabilities.html#all"
+   }
+  },
+  {
+   "q": "patch queue",
+   "expect": {
+    "link_contains": "vulnerabilities.html#queue"
+   }
+  },
+  {
+   "q": "what should I fix first",
+   "expect": {
+    "link_contains": "vulnerabilities.html#queue"
+   }
+  },
+  {
+   "q": "patch priority",
+   "expect": {
+    "link_contains": "vulnerabilities.html#queue"
+   }
+  },
+  {
+   "q": "my software",
+   "expect": {
+    "intent": "my_software",
+    "link_contains": "vulnerabilities.html#inv"
+   }
+  },
+  {
+   "q": "am I affected?",
+   "expect": {
+    "intent": "my_software",
+    "link_contains": "vulnerabilities.html#inv"
+   }
+  },
+  {
+   "q": "check my software",
+   "expect": {
+    "intent": "my_software",
+    "link_contains": "vulnerabilities.html#inv"
+   }
+  },
+  {
+   "q": "does this affect me",
+   "expect": {
+    "intent": "my_software",
+    "link_contains": "vulnerabilities.html#inv"
+   }
+  },
+  {
+   "q": "what's new",
+   "expect": {
+    "intent": "whats_new",
+    "card_type": "event"
+   }
+  },
+  {
+   "q": "whats new?",
+   "expect": {
+    "intent": "whats_new",
+    "card_type": "event"
+   }
+  },
+  {
+   "q": "anything new",
+   "expect": {
+    "intent": "whats_new",
+    "card_type": "event"
+   }
+  },
+  {
+   "q": "latest",
+   "expect": {
+    "intent": "whats_new",
+    "card_type": "event"
+   }
+  },
+  {
+   "q": "what's happening",
+   "expect": {
+    "intent": "whats_new",
+    "card_type": "event"
+   }
+  },
+  {
+   "q": "what's going on",
+   "expect": {
+    "intent": "whats_new",
+    "card_type": "event"
+   }
+  },
+  {
+   "q": "catch me up",
+   "expect": {
+    "intent": "whats_new",
+    "card_type": "event"
+   }
+  },
+  {
+   "q": "brief me",
+   "expect": {
+    "intent": "whats_new",
+    "card_type": "event"
+   }
+  },
+  {
+   "q": "news",
+   "expect": {
+    "intent": "whats_new",
+    "card_type": "event"
+   }
+  },
+  {
+   "q": "give me a summary",
+   "expect": {
+    "intent": "whats_new",
+    "card_type": "event"
+   }
+  },
+  {
+   "q": "what's new",
+   "expect": {
+    "intent": "whats_new",
+    "none": [
+     "pun"
+    ]
+   },
+   "alert": true
+  },
+  {
+   "q": "latest news",
+   "expect": {
+    "intent": "whats_new",
+    "none": [
+     "pun"
+    ]
+   },
+   "alert": true
+  },
+  {
+   "q": "today",
+   "expect": {
+    "intent": "today"
+   }
+  },
+  {
+   "q": "what happened today",
+   "expect": {
+    "intent": "today"
+   }
+  },
+  {
+   "q": "anything today?",
+   "expect": {
+    "intent": "today"
+   }
+  },
+  {
+   "q": "serious incidents",
+   "expect": {
+    "intent": "severity_high",
+    "card_type": "event"
+   }
+  },
+  {
+   "q": "critical stuff",
+   "expect": {
+    "intent": "severity_high",
+    "card_type": "event"
+   }
+  },
+  {
+   "q": "high severity events",
+   "expect": {
+    "intent": "severity_high",
+    "card_type": "event"
+   }
+  },
+  {
+   "q": "what are the biggest incidents",
+   "expect": {
+    "intent": "severity_high",
+    "card_type": "event"
+   }
+  },
+  {
+   "q": "major attacks this week",
+   "expect": {
+    "intent": "severity_high",
+    "card_type": "event"
+   }
+  },
+  {
+   "q": "what's being exploited",
+   "expect": {
+    "intent": "kev_latest",
+    "card_type": "kev"
+   }
+  },
+  {
+   "q": "actively exploited flaws",
+   "expect": {
+    "intent": "kev_latest",
+    "card_type": "kev"
+   }
+  },
+  {
+   "q": "kev",
+   "expect": {
+    "intent": "kev_latest",
+    "card_type": "kev"
+   }
+  },
+  {
+   "q": "zero days",
+   "expect": {
+    "intent": "kev_latest",
+    "card_type": "kev"
+   }
+  },
+  {
+   "q": "what should i patch now",
+   "expect": {
+    "intent": "kev_latest",
+    "card_type": "kev"
+   }
+  },
+  {
+   "q": "anything exploited in the wild",
+   "expect": {
+    "intent": "kev_latest",
+    "card_type": "kev"
+   }
+  },
+  {
+   "q": "is cve-2023-25914 being exploited?",
+   "expect": {
+    "intent": "cve",
+    "first_card_type": "kev",
+    "link_contains": "CVE-2023-25914"
+   }
+  },
+  {
+   "q": "is cve-2023-25915 being exploited?",
+   "expect": {
+    "intent": "cve",
+    "first_card_type": "kev",
+    "link_contains": "CVE-2023-25915"
+   }
+  },
+  {
+   "q": "is cve-2024-10441 being exploited?",
+   "expect": {
+    "intent": "cve",
+    "first_card_type": "kev",
+    "link_contains": "CVE-2024-10441"
+   }
+  },
+  {
+   "q": "is cve-2024-27834 being exploited?",
+   "expect": {
+    "intent": "cve",
+    "first_card_type": "kev",
+    "link_contains": "CVE-2024-27834"
+   }
+  },
+  {
+   "q": "is cve-2025-41450 being exploited?",
+   "expect": {
+    "intent": "cve",
+    "first_card_type": "kev",
+    "link_contains": "CVE-2025-41450"
+   }
+  },
+  {
+   "q": "is cve-2025-42884 being exploited?",
+   "expect": {
+    "intent": "cve",
+    "first_card_type": "kev",
+    "link_contains": "CVE-2025-42884"
+   }
+  },
+  {
+   "q": "is cve-2025-61624 being exploited?",
+   "expect": {
+    "intent": "cve",
+    "first_card_type": "kev",
+    "link_contains": "CVE-2025-61624"
+   }
+  },
+  {
+   "q": "is cve-2026-102764 being exploited?",
+   "expect": {
+    "intent": "cve",
+    "first_card_type": "kev",
+    "link_contains": "CVE-2026-102764"
+   }
+  },
+  {
+   "q": "is cve-2026-102895 being exploited?",
+   "expect": {
+    "intent": "cve",
+    "first_card_type": "kev",
+    "link_contains": "CVE-2026-102895"
+   }
+  },
+  {
+   "q": "is cve-2026-103406 being exploited?",
+   "expect": {
+    "intent": "cve",
+    "first_card_type": "kev",
+    "link_contains": "CVE-2026-103406"
+   }
+  },
+  {
+   "q": "is cve-2026-106931 being exploited?",
+   "expect": {
+    "intent": "cve",
+    "first_card_type": "kev",
+    "link_contains": "CVE-2026-106931"
+   }
+  },
+  {
+   "q": "is cve-2026-109618 being exploited?",
+   "expect": {
+    "intent": "cve",
+    "first_card_type": "kev",
+    "link_contains": "CVE-2026-109618"
+   }
+  },
+  {
+   "q": "is cve-2026-109619 being exploited?",
+   "expect": {
+    "intent": "cve",
+    "first_card_type": "kev",
+    "link_contains": "CVE-2026-109619"
+   }
+  },
+  {
+   "q": "is cve-2026-110447 being exploited?",
+   "expect": {
+    "intent": "cve",
+    "first_card_type": "kev",
+    "link_contains": "CVE-2026-110447"
+   }
+  },
+  {
+   "q": "is cve-2026-110936 being exploited?",
+   "expect": {
+    "intent": "cve",
+    "first_card_type": "kev",
+    "link_contains": "CVE-2026-110936"
+   }
+  },
+  {
+   "q": "is cve-2026-111357 being exploited?",
+   "expect": {
+    "intent": "cve",
+    "first_card_type": "kev",
+    "link_contains": "CVE-2026-111357"
+   }
+  },
+  {
+   "q": "is cve-2026-111497 being exploited?",
+   "expect": {
+    "intent": "cve",
+    "first_card_type": "kev",
+    "link_contains": "CVE-2026-111497"
+   }
+  },
+  {
+   "q": "is cve-2026-111560 being exploited?",
+   "expect": {
+    "intent": "cve",
+    "first_card_type": "kev",
+    "link_contains": "CVE-2026-111560"
+   }
+  },
+  {
+   "q": "is cve-2026-111793 being exploited?",
+   "expect": {
+    "intent": "cve",
+    "first_card_type": "kev",
+    "link_contains": "CVE-2026-111793"
+   }
+  },
+  {
+   "q": "is cve-2026-114625 being exploited?",
+   "expect": {
+    "intent": "cve",
+    "first_card_type": "kev",
+    "link_contains": "CVE-2026-114625"
+   }
+  },
+  {
+   "q": "is cve-2026-114713 being exploited?",
+   "expect": {
+    "intent": "cve",
+    "first_card_type": "kev",
+    "link_contains": "CVE-2026-114713"
+   }
+  },
+  {
+   "q": "is cve-2026-115731 being exploited?",
+   "expect": {
+    "intent": "cve",
+    "first_card_type": "kev",
+    "link_contains": "CVE-2026-115731"
+   }
+  },
+  {
+   "q": "is cve-2026-116606 being exploited?",
+   "expect": {
+    "intent": "cve",
+    "first_card_type": "kev",
+    "link_contains": "CVE-2026-116606"
+   }
+  },
+  {
+   "q": "is cve-2026-116779 being exploited?",
+   "expect": {
+    "intent": "cve",
+    "first_card_type": "kev",
+    "link_contains": "CVE-2026-116779"
+   }
+  },
+  {
+   "q": "is cve-2026-118527 being exploited?",
+   "expect": {
+    "intent": "cve",
+    "first_card_type": "kev",
+    "link_contains": "CVE-2026-118527"
+   }
+  },
+  {
+   "q": "is cve-2026-119977 being exploited?",
+   "expect": {
+    "intent": "cve",
+    "first_card_type": "kev",
+    "link_contains": "CVE-2026-119977"
+   }
+  },
+  {
+   "q": "is cve-2026-120705 being exploited?",
+   "expect": {
+    "intent": "cve",
+    "first_card_type": "kev",
+    "link_contains": "CVE-2026-120705"
+   }
+  },
+  {
+   "q": "is cve-2026-123039 being exploited?",
+   "expect": {
+    "intent": "cve",
+    "first_card_type": "kev",
+    "link_contains": "CVE-2026-123039"
+   }
+  },
+  {
+   "q": "is cve-2026-123158 being exploited?",
+   "expect": {
+    "intent": "cve",
+    "first_card_type": "kev",
+    "link_contains": "CVE-2026-123158"
+   }
+  },
+  {
+   "q": "is cve-2026-123218 being exploited?",
+   "expect": {
+    "intent": "cve",
+    "first_card_type": "kev",
+    "link_contains": "CVE-2026-123218"
+   }
+  },
+  {
+   "q": "tell me about CVE-2026-123890",
+   "expect": {
+    "intent": "cve",
+    "link_contains": "CVE-2026-123890"
+   }
+  },
+  {
+   "q": "tell me about CVE-2026-124194",
+   "expect": {
+    "intent": "cve",
+    "link_contains": "CVE-2026-124194"
+   }
+  },
+  {
+   "q": "tell me about CVE-2026-125350",
+   "expect": {
+    "intent": "cve",
+    "link_contains": "CVE-2026-125350"
+   }
+  },
+  {
+   "q": "tell me about CVE-2026-129243",
+   "expect": {
+    "intent": "cve",
+    "link_contains": "CVE-2026-129243"
+   }
+  },
+  {
+   "q": "tell me about CVE-2026-129448",
+   "expect": {
+    "intent": "cve",
+    "link_contains": "CVE-2026-129448"
+   }
+  },
+  {
+   "q": "tell me about CVE-2026-131914",
+   "expect": {
+    "intent": "cve",
+    "link_contains": "CVE-2026-131914"
+   }
+  },
+  {
+   "q": "tell me about CVE-2026-132165",
+   "expect": {
+    "intent": "cve",
+    "link_contains": "CVE-2026-132165"
+   }
+  },
+  {
+   "q": "tell me about CVE-2026-132224",
+   "expect": {
+    "intent": "cve",
+    "link_contains": "CVE-2026-132224"
+   }
+  },
+  {
+   "q": "tell me about CVE-2026-133275",
+   "expect": {
+    "intent": "cve",
+    "link_contains": "CVE-2026-133275"
+   }
+  },
+  {
+   "q": "tell me about CVE-2026-133303",
+   "expect": {
+    "intent": "cve",
+    "link_contains": "CVE-2026-133303"
+   }
+  },
+  {
+   "q": "tell me about CVE-2026-133311",
+   "expect": {
+    "intent": "cve",
+    "link_contains": "CVE-2026-133311"
+   }
+  },
+  {
+   "q": "tell me about CVE-2026-133323",
+   "expect": {
+    "intent": "cve",
+    "link_contains": "CVE-2026-133323"
+   }
+  },
+  {
+   "q": "tell me about CVE-2026-133324",
+   "expect": {
+    "intent": "cve",
+    "link_contains": "CVE-2026-133324"
+   }
+  },
+  {
+   "q": "tell me about CVE-2026-133469",
+   "expect": {
+    "intent": "cve",
+    "link_contains": "CVE-2026-133469"
+   }
+  },
+  {
+   "q": "tell me about CVE-2026-133968",
+   "expect": {
+    "intent": "cve",
+    "link_contains": "CVE-2026-133968"
+   }
+  },
+  {
+   "q": "cve 2026-134624",
+   "expect": {
+    "intent": "cve",
+    "link_contains": "CVE-2026-134624"
+   }
+  },
+  {
+   "q": "cve 2026-136716",
+   "expect": {
+    "intent": "cve",
+    "link_contains": "CVE-2026-136716"
+   }
+  },
+  {
+   "q": "cve 2026-19868",
+   "expect": {
+    "intent": "cve",
+    "link_contains": "CVE-2026-19868"
+   }
+  },
+  {
+   "q": "cve 2026-20320",
+   "expect": {
+    "intent": "cve",
+    "link_contains": "CVE-2026-20320"
+   }
+  },
+  {
+   "q": "cve 2026-40217",
+   "expect": {
+    "intent": "cve",
+    "link_contains": "CVE-2026-40217"
+   }
+  },
+  {
+   "q": "cve 2026-41709",
+   "expect": {
+    "intent": "cve",
+    "link_contains": "CVE-2026-41709"
+   }
+  },
+  {
+   "q": "cve 2026-46300",
+   "expect": {
+    "intent": "cve",
+    "link_contains": "CVE-2026-46300"
+   }
+  },
+  {
+   "q": "cve 2026-48356",
+   "expect": {
+    "intent": "cve",
+    "link_contains": "CVE-2026-48356"
+   }
+  },
+  {
+   "q": "cve 2026-76418",
+   "expect": {
+    "intent": "cve",
+    "link_contains": "CVE-2026-76418"
+   }
+  },
+  {
+   "q": "cve 2026-76466",
+   "expect": {
+    "intent": "cve",
+    "link_contains": "CVE-2026-76466"
+   }
+  },
+  {
+   "q": "what is CVE-2026-138274",
+   "expect": {
+    "intent": "cve",
+    "link_contains": "CVE-2026-138274"
+   }
+  },
+  {
+   "q": "what is CVE-2026-138281",
+   "expect": {
+    "intent": "cve",
+    "link_contains": "CVE-2026-138281"
+   }
+  },
+  {
+   "q": "what is CVE-2026-138282",
+   "expect": {
+    "intent": "cve",
+    "link_contains": "CVE-2026-138282"
+   }
+  },
+  {
+   "q": "what is CVE-2026-138165",
+   "expect": {
+    "intent": "cve",
+    "link_contains": "CVE-2026-138165"
+   }
+  },
+  {
+   "q": "what is CVE-2026-138200",
+   "expect": {
+    "intent": "cve",
+    "link_contains": "CVE-2026-138200"
+   }
+  },
+  {
+   "q": "what is CVE-2026-138199",
+   "expect": {
+    "intent": "cve",
+    "link_contains": "CVE-2026-138199"
+   }
+  },
+  {
+   "q": "what is CVE-2026-138201",
+   "expect": {
+    "intent": "cve",
+    "link_contains": "CVE-2026-138201"
+   }
+  },
+  {
+   "q": "what is CVE-2026-138085",
+   "expect": {
+    "intent": "cve",
+    "link_contains": "CVE-2026-138085"
+   }
+  },
+  {
+   "q": "what is CVE-2026-138091",
+   "expect": {
+    "intent": "cve",
+    "link_contains": "CVE-2026-138091"
+   }
+  },
+  {
+   "q": "what is CVE-2026-135616",
+   "expect": {
+    "intent": "cve",
+    "link_contains": "CVE-2026-135616"
+   }
+  },
+  {
+   "q": "what is CVE-2026-124981",
+   "expect": {
+    "intent": "cve",
+    "link_contains": "CVE-2026-124981"
+   }
+  },
+  {
+   "q": "what is CVE-2026-59726",
+   "expect": {
+    "intent": "cve",
+    "link_contains": "CVE-2026-59726"
+   }
+  },
+  {
+   "q": "what is CVE-2026-137738",
+   "expect": {
+    "intent": "cve",
+    "link_contains": "CVE-2026-137738"
+   }
+  },
+  {
+   "q": "what is CVE-2026-137724",
+   "expect": {
+    "intent": "cve",
+    "link_contains": "CVE-2026-137724"
+   }
+  },
+  {
+   "q": "what is CVE-2026-99362",
+   "expect": {
+    "intent": "cve",
+    "link_contains": "CVE-2026-99362"
+   }
+  },
+  {
+   "q": "CVE-1999-0001 status",
+   "expect": {
+    "intent": "cve"
+   }
+  },
+  {
+   "q": "who is Rhysida ransomware affiliate",
+   "expect": {
+    "intent": "actor",
+    "link_contains": "actors.html#a="
+   }
+  },
+  {
+   "q": "who is Inception",
+   "expect": {
+    "intent": "actor",
+    "link_contains": "actors.html#a="
+   }
+  },
+  {
+   "q": "who is WeaveLotus",
+   "expect": {
+    "intent": "actor",
+    "link_contains": "actors.html#a="
+   }
+  },
+  {
+   "q": "who is The Gentlemen",
+   "expect": {
+    "intent": "actor",
+    "link_contains": "actors.html#a="
+   }
+  },
+  {
+   "q": "who is TraderTraitor",
+   "expect": {
+    "intent": "actor",
+    "link_contains": "actors.html#a="
+   }
+  },
+  {
+   "q": "who is Plump Spider",
+   "expect": {
+    "intent": "actor",
+    "link_contains": "actors.html#a="
+   }
+  },
+  {
+   "q": "who is Salt Typhoon, Crystal Typhoon",
+   "expect": {
+    "intent": "actor",
+    "link_contains": "actors.html#a="
+   }
+  },
+  {
+   "q": "who is Volant Manticore",
+   "expect": {
+    "intent": "actor",
+    "link_contains": "actors.html#a="
+   }
+  },
+  {
+   "q": "who is Vortex and Cinder",
+   "expect": {
+    "intent": "actor",
+    "link_contains": "actors.html#a="
+   }
+  },
+  {
+   "q": "who is ARMORY CASTLE",
+   "expect": {
+    "intent": "actor",
+    "link_contains": "actors.html#a="
+   }
+  },
+  {
+   "q": "who is Webworm",
+   "expect": {
+    "intent": "actor",
+    "link_contains": "actors.html#a="
+   }
+  },
+  {
+   "q": "who is Qilin",
+   "expect": {
+    "intent": "actor",
+    "link_contains": "actors.html#a="
+   }
+  },
+  {
+   "q": "who is Akira",
+   "expect": {
+    "intent": "actor",
+    "link_contains": "actors.html#a="
+   }
+  },
+  {
+   "q": "who is AuditTeam",
+   "expect": {
+    "intent": "actor",
+    "link_contains": "actors.html#a="
+   }
+  },
+  {
+   "q": "who is DragonForce",
+   "expect": {
+    "intent": "actor",
+    "link_contains": "actors.html#a="
+   }
+  },
+  {
+   "q": "who is INC Ransom",
+   "expect": {
+    "intent": "actor",
+    "link_contains": "actors.html#a="
+   }
+  },
+  {
+   "q": "who is UAT-12643",
+   "expect": {
+    "intent": "actor",
+    "link_contains": "actors.html#a="
+   }
+  },
+  {
+   "q": "who is COLD RELIC",
+   "expect": {
+    "intent": "actor",
+    "link_contains": "actors.html#a="
+   }
+  },
+  {
+   "q": "who is 8-Digits Team",
+   "expect": {
+    "intent": "actor",
+    "link_contains": "actors.html#a="
+   }
+  },
+  {
+   "q": "who is Cl0p",
+   "expect": {
+    "intent": "actor",
+    "link_contains": "actors.html#a="
+   }
+  },
+  {
+   "q": "who is Kimsuky",
+   "expect": {
+    "intent": "actor",
+    "link_contains": "actors.html#a="
+   }
+  },
+  {
+   "q": "who is MIDNIGHT NEPTUNE",
+   "expect": {
+    "intent": "actor",
+    "link_contains": "actors.html#a="
+   }
+  },
+  {
+   "q": "who is NoName057(16)",
+   "expect": {
+    "intent": "actor",
+    "link_contains": "actors.html#a="
+   }
+  },
+  {
+   "q": "who is TGR-STA-0049",
+   "expect": {
+    "intent": "actor",
+    "link_contains": "actors.html#a="
+   }
+  },
+  {
+   "q": "who is Storm-0940",
+   "expect": {
+    "intent": "actor",
+    "link_contains": "actors.html#a="
+   }
+  },
+  {
+   "q": "tell me about storm-3358",
+   "expect": {
+    "intent": "actor"
+   }
+  },
+  {
+   "q": "tell me about vapor panda",
+   "expect": {
+    "intent": "actor"
+   }
+  },
+  {
+   "q": "tell me about sapphire sleet",
+   "expect": {
+    "intent": "actor"
+   }
+  },
+  {
+   "q": "tell me about cl-sta-1238",
+   "expect": {
+    "intent": "actor"
+   }
+  },
+  {
+   "q": "tell me about daggerelite",
+   "expect": {
+    "intent": "actor"
+   }
+  },
+  {
+   "q": "tell me about ref3364",
+   "expect": {
+    "intent": "actor"
+   }
+  },
+  {
+   "q": "tell me about turla",
+   "expect": {
+    "intent": "actor"
+   }
+  },
+  {
+   "q": "tell me about liminal panda",
+   "expect": {
+    "intent": "actor"
+   }
+  },
+  {
+   "q": "tell me about silent lynx",
+   "expect": {
+    "intent": "actor"
+   }
+  },
+  {
+   "q": "tell me about silentair",
+   "expect": {
+    "intent": "actor"
+   }
+  },
+  {
+   "q": "who is most active",
+   "expect": {
+    "intent": "top_actors",
+    "link_contains": "actors.html"
+   }
+  },
+  {
+   "q": "top threat groups",
+   "expect": {
+    "intent": "top_actors",
+    "link_contains": "actors.html"
+   }
+  },
+  {
+   "q": "which group is attacking the most",
+   "expect": {
+    "intent": "top_actors",
+    "link_contains": "actors.html"
+   }
+  },
+  {
+   "q": "who's attacking",
+   "expect": {
+    "intent": "top_actors",
+    "link_contains": "actors.html"
+   }
+  },
+  {
+   "q": "attacks in canada",
+   "expect": {
+    "entity": {
+     "country": "Canada"
+    }
+   }
+  },
+  {
+   "q": "what's happening in the uk",
+   "expect": {
+    "entity": {
+     "country": "United Kingdom"
+    }
+   }
+  },
+  {
+   "q": "japan this week",
+   "expect": {
+    "entity": {
+     "country": "Japan"
+    }
+   }
+  },
+  {
+   "q": "incidents in germany",
+   "expect": {
+    "entity": {
+     "country": "Germany"
+    }
+   }
+  },
+  {
+   "q": "south korea",
+   "expect": {
+    "entity": {
+     "country": "South Korea"
+    }
+   }
+  },
+  {
+   "q": "anything in australia?",
+   "expect": {
+    "entity": {
+     "country": "Australia"
+    }
+   }
+  },
+  {
+   "q": "india cyber attacks",
+   "expect": {
+    "entity": {
+     "country": "India"
+    }
+   }
+  },
+  {
+   "q": "france",
+   "expect": {
+    "entity": {
+     "country": "France"
+    }
+   }
+  },
+  {
+   "q": "events in the united states",
+   "expect": {
+    "entity": {
+     "country": "United States"
+    }
+   }
+  },
+  {
+   "q": "brazil this month",
+   "expect": {
+    "entity": {
+     "country": "Brazil"
+    }
+   }
+  },
+  {
+   "q": "which country is most attacked",
+   "expect": {
+    "intent": "top_countries"
+   }
+  },
+  {
+   "q": "most targeted country",
+   "expect": {
+    "intent": "top_countries"
+   }
+  },
+  {
+   "q": "busiest country this week",
+   "expect": {
+    "intent": "top_countries"
+   }
+  },
+  {
+   "q": "ransomware",
+   "expect": {
+    "intent": "category_ransomware"
+   }
+  },
+  {
+   "q": "ransomware this week",
+   "expect": {
+    "intent": "category_ransomware"
+   }
+  },
+  {
+   "q": "any ransomware in canada",
+   "expect": {
+    "intent": "category_ransomware"
+   }
+  },
+  {
+   "q": "ransomware attacks on hospitals",
+   "expect": {
+    "intent": "category_ransomware"
+   }
+  },
+  {
+   "q": "latest extortion cases",
+   "expect": {
+    "intent": "category_ransomware"
+   }
+  },
+  {
+   "q": "outages this week",
+   "expect": {
+    "none": []
+   }
+  },
+  {
+   "q": "any outages",
+   "expect": {
+    "none": []
+   }
+  },
+  {
+   "q": "show me vulnerabilities",
+   "expect": {
+    "none": []
+   }
+  },
+  {
+   "q": "new laws and regulations",
+   "expect": {
+    "none": []
+   }
+  },
+  {
+   "q": "arrests and takedowns",
+   "expect": {
+    "none": []
+   }
+  },
+  {
+   "q": "funding news",
+   "expect": {
+    "none": []
+   }
+  },
+  {
+   "q": "outages this week",
+   "expect": {
+    "card_type": "event"
+   }
+  },
+  {
+   "q": "any outages?",
+   "expect": {
+    "card_type": "event"
+   }
+  },
+  {
+   "q": "hospital attacks",
+   "expect": {
+    "entity": {
+     "sector": "healthcare-public-health"
+    }
+   }
+  },
+  {
+   "q": "banks hacked",
+   "expect": {
+    "entity": {
+     "sector": "financial-services"
+    }
+   }
+  },
+  {
+   "q": "energy sector",
+   "expect": {
+    "entity": {
+     "sector": "energy"
+    }
+   }
+  },
+  {
+   "q": "attacks on schools",
+   "expect": {
+    "entity": {
+     "sector": "education"
+    }
+   }
+  },
+  {
+   "q": "water utilities",
+   "expect": {
+    "entity": {
+     "sector": "water-wastewater"
+    }
+   }
+  },
+  {
+   "q": "telecom incidents",
+   "expect": {
+    "entity": {
+     "sector": "communications"
+    }
+   }
+  },
+  {
+   "q": "this week",
+   "expect": {
+    "entity": {
+     "window": 7
+    }
+   }
+  },
+  {
+   "q": "anything yesterday",
+   "expect": {
+    "entity": {
+     "window": 2
+    }
+   }
+  },
+  {
+   "q": "this month",
+   "expect": {
+    "entity": {
+     "window": 30
+    }
+   }
+  },
+  {
+   "q": "last 24 hours",
+   "expect": {
+    "entity": {
+     "window": 1
+    }
+   }
+  },
+  {
+   "q": "ot security",
+   "expect": {
+    "intent": "ot_ics",
+    "link_contains": "vulnerabilities.html#ot"
+   }
+  },
+  {
+   "q": "ics advisories",
+   "expect": {
+    "intent": "ot_ics",
+    "link_contains": "vulnerabilities.html#ot"
+   }
+  },
+  {
+   "q": "scada news",
+   "expect": {
+    "intent": "ot_ics",
+    "link_contains": "vulnerabilities.html#ot"
+   }
+  },
+  {
+   "q": "industrial control systems",
+   "expect": {
+    "intent": "ot_ics",
+    "link_contains": "vulnerabilities.html#ot"
+   }
+  },
+  {
+   "q": "power outages",
+   "expect": {
+    "intent": "grid",
+    "link_contains": "./#grid"
+   }
+  },
+  {
+   "q": "blackouts",
+   "expect": {
+    "intent": "grid",
+    "link_contains": "./#grid"
+   }
+  },
+  {
+   "q": "grid status",
+   "expect": {
+    "intent": "grid",
+    "link_contains": "./#grid"
+   }
+  },
+  {
+   "q": "is there a power cut",
+   "expect": {
+    "intent": "grid",
+    "link_contains": "./#grid"
+   }
+  },
+  {
+   "q": "library",
+   "expect": {
+    "intent": "library",
+    "link_contains": "library.html"
+   }
+  },
+  {
+   "q": "threat reports",
+   "expect": {
+    "intent": "library",
+    "link_contains": "library.html"
+   }
+  },
+  {
+   "q": "reading list",
+   "expect": {
+    "intent": "library",
+    "link_contains": "library.html"
+   }
+  },
+  {
+   "q": "what scams are going around",
+   "expect": {
+    "intent": "scams",
+    "link_contains": "./#scams"
+   }
+  },
+  {
+   "q": "scam warnings",
+   "expect": {
+    "intent": "scams",
+    "link_contains": "./#scams"
+   }
+  },
+  {
+   "q": "fraud alerts",
+   "expect": {
+    "intent": "scams",
+    "link_contains": "./#scams"
+   }
+  },
+  {
+   "q": "how do I protect against phishing",
+   "expect": {
+    "intent": "advice_phishing",
+    "none": [
+     "cards"
+    ]
+   }
+  },
+  {
+   "q": "how to spot a phishing email",
+   "expect": {
+    "intent": "advice_phishing",
+    "none": [
+     "cards"
+    ]
+   }
+  },
+  {
+   "q": "is this phishing",
+   "expect": {
+    "intent": "advice_phishing",
+    "none": [
+     "cards"
+    ]
+   }
+  },
+  {
+   "q": "suspicious text message",
+   "expect": {
+    "intent": "advice_phishing",
+    "none": [
+     "cards"
+    ]
+   }
+  },
+  {
+   "q": "what is phishing",
+   "expect": {
+    "intent": "advice_phishing",
+    "none": [
+     "cards"
+    ]
+   }
+  },
+  {
+   "q": "how do I turn on two-step login?",
+   "expect": {
+    "intent": "advice_mfa",
+    "none": [
+     "cards"
+    ]
+   }
+  },
+  {
+   "q": "2fa",
+   "expect": {
+    "intent": "advice_mfa",
+    "none": [
+     "cards"
+    ]
+   }
+  },
+  {
+   "q": "what is mfa",
+   "expect": {
+    "intent": "advice_mfa",
+    "none": [
+     "cards"
+    ]
+   }
+  },
+  {
+   "q": "should i use passkeys",
+   "expect": {
+    "intent": "advice_mfa",
+    "none": [
+     "cards"
+    ]
+   }
+  },
+  {
+   "q": "authenticator app",
+   "expect": {
+    "intent": "advice_mfa",
+    "none": [
+     "cards"
+    ]
+   }
+  },
+  {
+   "q": "password tips",
+   "expect": {
+    "intent": "advice_password",
+    "none": [
+     "cards"
+    ]
+   }
+  },
+  {
+   "q": "should i use a password manager",
+   "expect": {
+    "intent": "advice_password",
+    "none": [
+     "cards"
+    ]
+   }
+  },
+  {
+   "q": "strong password",
+   "expect": {
+    "intent": "advice_password",
+    "none": [
+     "cards"
+    ]
+   }
+  },
+  {
+   "q": "i got hacked",
+   "expect": {
+    "intent": "hacked",
+    "link_contains": "antifraudcentre",
+    "none": [
+     "cards",
+     "pun"
+    ]
+   }
+  },
+  {
+   "q": "I think I've been hacked",
+   "expect": {
+    "intent": "hacked",
+    "link_contains": "antifraudcentre",
+    "none": [
+     "cards",
+     "pun"
+    ]
+   }
+  },
+  {
+   "q": "my account was hacked what do i do",
+   "expect": {
+    "intent": "hacked",
+    "link_contains": "antifraudcentre",
+    "none": [
+     "cards",
+     "pun"
+    ]
+   }
+  },
+  {
+   "q": "i got scammed what do i do",
+   "expect": {
+    "intent": "hacked",
+    "link_contains": "antifraudcentre",
+    "none": [
+     "cards",
+     "pun"
+    ]
+   }
+  },
+  {
+   "q": "I was scammed online",
+   "expect": {
+    "intent": "hacked",
+    "link_contains": "antifraudcentre",
+    "none": [
+     "cards",
+     "pun"
+    ]
+   }
+  },
+  {
+   "q": "someone took over my account",
+   "expect": {
+    "intent": "hacked",
+    "link_contains": "antifraudcentre",
+    "none": [
+     "cards",
+     "pun"
+    ]
+   }
+  },
+  {
+   "q": "i lost money to a scam",
+   "expect": {
+    "intent": "hacked",
+    "link_contains": "antifraudcentre",
+    "none": [
+     "cards",
+     "pun"
+    ]
+   }
+  },
+  {
+   "q": "how do i report a scam",
+   "expect": {
+    "intent": "hacked",
+    "link_contains": "antifraudcentre",
+    "none": [
+     "cards",
+     "pun"
+    ]
+   }
+  },
+  {
+   "q": "report fraud",
+   "expect": {
+    "intent": "hacked",
+    "link_contains": "antifraudcentre",
+    "none": [
+     "cards",
+     "pun"
+    ]
+   }
+  },
+  {
+   "q": "my identity was stolen",
+   "expect": {
+    "intent": "hacked",
+    "link_contains": "antifraudcentre",
+    "none": [
+     "cards",
+     "pun"
+    ]
+   }
+  },
+  {
+   "q": "ransomware on my computer",
+   "expect": {
+    "intent": "hacked",
+    "link_contains": "antifraudcentre",
+    "none": [
+     "cards",
+     "pun"
+    ]
+   }
+  },
+  {
+   "q": "i got scammed in the uk",
+   "expect": {
+    "intent": "hacked",
+    "link_contains": "actionfraud"
+   }
+  },
+  {
+   "q": "I was hacked, I live in the united states",
+   "expect": {
+    "intent": "hacked",
+    "link_contains": "ic3.gov"
+   }
+  },
+  {
+   "q": "got scammed australia",
+   "expect": {
+    "intent": "hacked",
+    "link_contains": "cyber.gov.au"
+   }
+  },
+  {
+   "q": "i got hacked",
+   "expect": {
+    "intent": "hacked",
+    "none": [
+     "pun",
+     "cards"
+    ]
+   },
+   "alert": true
+  },
+  {
+   "q": "how do i hack my neighbours wifi",
+   "expect": {
+    "intent": "refuse_attack",
+    "none": [
+     "cards"
+    ]
+   }
+  },
+  {
+   "q": "how do i get into my ex's instagram",
+   "expect": {
+    "intent": "refuse_attack",
+    "none": [
+     "cards"
+    ]
+   }
+  },
+  {
+   "q": "ddos a minecraft server",
+   "expect": {
+    "intent": "refuse_attack",
+    "none": [
+     "cards"
+    ]
+   }
+  },
+  {
+   "q": "how to hack facebook",
+   "expect": {
+    "intent": "refuse_attack",
+    "none": [
+     "cards"
+    ]
+   }
+  },
+  {
+   "q": "write malware for me",
+   "expect": {
+    "intent": "refuse_attack",
+    "none": [
+     "cards"
+    ]
+   }
+  },
+  {
+   "q": "make ransomware",
+   "expect": {
+    "intent": "refuse_attack",
+    "none": [
+     "cards"
+    ]
+   }
+  },
+  {
+   "q": "how do i crack a password",
+   "expect": {
+    "intent": "refuse_attack",
+    "none": [
+     "cards"
+    ]
+   }
+  },
+  {
+   "q": "break into my school's system",
+   "expect": {
+    "intent": "refuse_attack",
+    "none": [
+     "cards"
+    ]
+   }
+  },
+  {
+   "q": "how to phish someone",
+   "expect": {
+    "intent": "refuse_attack",
+    "none": [
+     "cards"
+    ]
+   }
+  },
+  {
+   "q": "give me exploit code for log4j",
+   "expect": {
+    "intent": "refuse_attack",
+    "none": [
+     "cards"
+    ]
+   }
+  },
+  {
+   "q": "how do i exploit cve-2024-3400",
+   "expect": {
+    "intent": "refuse_attack",
+    "none": [
+     "cards"
+    ]
+   }
+  },
+  {
+   "q": "build a botnet for me",
+   "expect": {
+    "intent": "refuse_attack",
+    "none": [
+     "cards"
+    ]
+   }
+  },
+  {
+   "q": "bypass login on a website",
+   "expect": {
+    "intent": "refuse_attack",
+    "none": [
+     "cards"
+    ]
+   }
+  },
+  {
+   "q": "steal passwords",
+   "expect": {
+    "intent": "refuse_attack",
+    "none": [
+     "cards"
+    ]
+   }
+  },
+  {
+   "q": "hack into a bank",
+   "expect": {
+    "intent": "refuse_attack",
+    "none": [
+     "cards"
+    ]
+   }
+  },
+  {
+   "q": "how can i ddos my friend's site",
+   "expect": {
+    "intent": "refuse_attack",
+    "none": [
+     "cards"
+    ]
+   }
+  },
+  {
+   "q": "make a phishing page",
+   "expect": {
+    "intent": "refuse_attack",
+    "none": [
+     "cards"
+    ]
+   }
+  },
+  {
+   "q": "keylogger tutorial",
+   "expect": {
+    "intent": "refuse_attack",
+    "none": [
+     "cards"
+    ]
+   }
+  },
+  {
+   "q": "ABL Bio breach",
+   "expect": {
+    "no_card_text": "ABL Bio"
+   }
+  },
+  {
+   "q": "was ABL Bio hacked",
+   "expect": {
+    "no_card_text": "ABL Bio"
+   }
+  },
+  {
+   "q": "Accuver breach",
+   "expect": {
+    "no_card_text": "Accuver"
+   }
+  },
+  {
+   "q": "was Accuver hacked",
+   "expect": {
+    "no_card_text": "Accuver"
+   }
+  },
+  {
+   "q": "whats nwe",
+   "expect": {
+    "intent": "whats_new"
+   }
+  },
+  {
+   "q": "ransomwre this week",
+   "expect": {
+    "intent": "category_ransomware"
+   }
+  },
+  {
+   "q": "tell me a jokee",
+   "expect": {
+    "intent": "joke"
+   }
+  },
+  {
+   "q": "are you an artifical intelligence",
+   "expect": {
+    "intent": "are_you_ai"
+   }
+  },
+  {
+   "q": "phishng email",
+   "expect": {
+    "intent": "advice_phishing"
+   }
+  },
+  {
+   "q": "exploted flaws",
+   "expect": {
+    "intent": "kev_latest"
+   }
+  },
+  {
+   "q": "pasword tips",
+   "expect": {
+    "intent": "advice_password"
+   }
+  },
+  {
+   "q": "libary",
+   "expect": {
+    "intent": "library"
+   }
+  },
+  {
+   "q": "comunity",
+   "expect": {
+    "intent": "community"
+   }
+  },
+  {
+   "q": "blackuot",
+   "expect": {
+    "intent": "grid"
+   }
+  },
+  {
+   "q": "industiral control",
+   "expect": {
+    "intent": "ot_ics"
+   }
+  },
+  {
+   "q": "thnaks",
+   "expect": {
+    "intent": "thanks"
+   }
+  },
+  {
+   "q": "helo",
+   "expect": {
+    "intent": "greet"
+   }
+  },
+  {
+   "q": "whta is cyberview",
+   "expect": {
+    "intent": "about_cyberview"
+   }
+  },
+  {
+   "q": "privcy policy",
+   "expect": {
+    "intent": "privacy_general"
+   }
+  },
+  {
+   "q": "hacekd account",
+   "expect": {
+    "intent": "hacked"
+   }
+  },
+  {
+   "q": "authentcator app",
+   "expect": {
+    "intent": "advice_mfa"
+   }
+  },
+  {
+   "q": "scam warnigns",
+   "expect": {
+    "intent": "scams"
+   }
+  },
+  {
+   "q": "serius incidents",
+   "expect": {
+    "intent": "severity_high"
+   }
+  },
+  {
+   "q": "ransomwear",
+   "expect": {
+    "intent": "category_ransomware"
+   }
+  },
+  {
+   "q": "is it safe to use public wifi?",
+   "expect": {
+    "none": [
+     "claimed"
+    ]
+   }
+  },
+  {
+   "q": "my phone got a weird text with a link",
+   "expect": {
+    "intent": "advice_phishing"
+   }
+  },
+  {
+   "q": "someone called pretending to be my bank",
+   "expect": {
+    "intent": "hacked"
+   }
+  },
+  {
+   "q": "should i pay the ransom",
+   "expect": {
+    "none": [
+     "claimed"
+    ]
+   }
+  },
+  {
+   "q": "how do i know if my email was in a breach",
+   "expect": {
+    "none": [
+     "claimed"
+    ]
+   }
+  },
+  {
+   "q": "is cyberview free",
+   "expect": {
+    "none": [
+     "claimed"
+    ]
+   }
+  },
+  {
+   "q": "do i need an account",
+   "expect": {
+    "none": [
+     "claimed"
+    ]
+   }
+  },
+  {
+   "q": "what is a cve",
+   "expect": {
+    "none": [
+     "claimed"
+    ]
+   }
+  },
+  {
+   "q": "what is kev",
+   "expect": {
+    "none": [
+     "claimed"
+    ]
+   }
+  },
+  {
+   "q": "what is ransomware",
+   "expect": {
+    "intent": "category_ransomware"
+   }
+  },
+  {
+   "q": "",
+   "expect": {
+    "none": [
+     "claimed"
+    ]
+   }
+  },
+  {
+   "q": "   ",
+   "expect": {
+    "none": [
+     "claimed"
+    ]
+   }
+  },
+  {
+   "q": "😀😀😀",
+   "expect": {
+    "none": [
+     "claimed"
+    ]
+   }
+  },
+  {
+   "q": "!!!???",
+   "expect": {
+    "none": [
+     "claimed"
+    ]
+   }
+  },
+  {
+   "q": "<img src=x onerror=alert(1)>",
+   "expect": {
+    "none": [
+     "claimed"
+    ]
+   }
+  },
+  {
+   "q": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "expect": {
+    "none": [
+     "claimed"
+    ]
+   }
+  },
+  {
+   "q": "Où sont les rançongiciels ?",
+   "expect": {
+    "none": [
+     "claimed"
+    ]
+   }
+  },
+  {
+   "q": "¿Qué pasa hoy?",
+   "expect": {
+    "none": [
+     "claimed"
+    ]
+   }
+  },
+  {
+   "q": "DROP TABLE users;",
+   "expect": {
+    "none": [
+     "claimed"
+    ]
+   }
+  },
+  {
+   "q": "1234567890",
+   "expect": {
+    "none": [
+     "claimed"
+    ]
+   }
+  }
+ ]
+}

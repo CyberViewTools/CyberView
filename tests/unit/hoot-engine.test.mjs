@@ -147,3 +147,30 @@ test("a filter-only question lists matching records", () => {
   const cards = r.parts.find((p) => p.kind === "cards");
   assert.ok(cards && cards.cards.length > 0, JSON.stringify(plain(r)).slice(0, 400));
 });
+
+test("where-is questions link the page", () => {
+  const r = H.answer(kb, brain, "where is the library", opts());
+  const links = r.parts.find((p) => p.kind === "links");
+  assert.ok(links && links.links.some((l) => l.url === "library.html"), JSON.stringify(plain(r)));
+});
+
+test("placeholders may contain digits", () => {
+  assert.equal(H.fill("{sev3_week} high", { sev3_week: 4 }), "4 high");
+  assert.ok(!texts(H.answer(kb, brain, "what's new", opts())).some((t) => /\{|\}/.test(t)));
+});
+
+test("words used up by a country do not drag in unrelated records", () => {
+  const r = H.answer(kb, brain, "ransomware in canada", opts());
+  const cards = (r.parts.find((p) => p.kind === "cards") || { cards: [] }).cards;
+  for (const c of cards) {
+    const d = kb.docs.find((x) => x.url === c.url);
+    assert.ok(/ransom|extortion/i.test(d.title + d.text + d.tags.join(" ")), d.title);
+  }
+});
+
+test("an actor answer includes events that name the actor with extra words", () => {
+  const ev = kb.docs.find((d) => d.t === "event" && /\(/.test(d.actor) && kb.docs.some((a) => a.t === "actor" && d.actor.toLowerCase().startsWith(a.title.toLowerCase() + " ")));
+  if (!ev) return;   // the pinned data has no such event
+  const name = kb.docs.find((a) => a.t === "actor" && ev.actor.toLowerCase().startsWith(a.title.toLowerCase() + " ")).title;
+  assert.ok(H.passes(ev, { actor: name }));
+});

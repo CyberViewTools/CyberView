@@ -84,15 +84,18 @@
     if (cve) e.cve = "CVE-" + cve[1] + "-" + cve[2];
     var toks = tokenize(raw), p = " " + (kb ? correct(toks, vocab(kb, brain)) : toks).join(" ") + " ", full = phrase(raw);
     var c = lookup(syn.countries, full) || lookup(syn.countries, p);
-    if (c) { e.country = c.value[0]; e.country_code = c.value[1]; }
-    var cat = lookup(syn.categories, full) || lookup(syn.categories, p); if (cat) e.category = cat.value;
-    var sec = lookup(syn.sectors, full) || lookup(syn.sectors, p); if (sec) e.sector = sec.value;
+    var used = [];
+    if (c) { e.country = c.value[0]; e.country_code = c.value[1]; used.push(c.key); }
+    var cat = lookup(syn.categories, full) || lookup(syn.categories, p); if (cat) { e.category = cat.value; used.push(cat.key); }
+    var sec = lookup(syn.sectors, full) || lookup(syn.sectors, p); if (sec) { e.sector = sec.value; used.push(sec.key); }
     var pg = lookup(syn.pages, full); if (pg) e.page = pg.value;
     if (kb) { var al = actorNames(kb); for (var i = 0; i < al.length; i++) { if (full.indexOf(" " + al[i][0] + " ") >= 0) { e.actor = al[i][1]; break; } } }
     if (/\btoday\b|\bright now\b|\blast 24 hours\b|\bthis morning\b|\btonight\b/.test(full)) e.window = { days: 1, label: "today" };
     else if (/\byesterday\b/.test(full)) e.window = { days: 2, label: "since yesterday" };
     else if (/\bthis week\b|\blast 7 days\b|\bpast week\b|\blast week\b|\bthe week\b/.test(full)) e.window = { days: 7, label: "this week" };
     else if (/\bthis month\b|\blast 30 days\b|\bpast month\b|\blast month\b/.test(full)) e.window = { days: 30, label: "this month" };
+    if (e.window) used.push("today yesterday week month last days past hours morning tonight right now");
+    Object.defineProperty(e, "used", { value: used, enumerable: false });
     return e;
   }
 
@@ -112,7 +115,10 @@
     if (f.country) { var dc = (d.country || "").toLowerCase(); if (dc !== String(f.country).toLowerCase() && dc !== String(f.country_code || "").toLowerCase()) return false; }
     if (f.category && (d.tags || [])[0] !== f.category) return false;
     if (f.sector && (d.tags || []).indexOf(f.sector) < 0) return false;
-    if (f.actor && d.actor !== f.actor && d.title !== f.actor) return false;
+    if (f.actor) {
+      var fa = String(f.actor).toLowerCase(), da = String(d.actor || "").toLowerCase(), dt = String(d.title || "").toLowerCase();
+      if (da !== fa && dt !== fa && da.indexOf(fa + " ") !== 0 && da.indexOf(fa + ",") !== 0 && da.indexOf(fa + "(") !== 0) return false;
+    }
     if (f.cve && (d.cves || []).indexOf(f.cve) < 0) return false;
     if (f.window && f.now && (d.date || "") < dayMinus(f.now, f.window.days)) return false;
     if (f.minSev && (d.sev || 0) < f.minSev) return false;
@@ -170,7 +176,7 @@
   }
   function fill(tpl, vars) {
     var missing = false;
-    var s = String(tpl).replace(/\{([a-z_]+)\}/g, function (m, k) { var v = vars[k]; if (v === undefined || v === null || v === "") { missing = true; return ""; } return String(v); });
+    var s = String(tpl).replace(/\{([a-z0-9_]+)\}/g, function (m, k) { var v = vars[k]; if (v === undefined || v === null || v === "") { missing = true; return ""; } return String(v); });
     return missing ? null : s;
   }
   function pick(pool, seed, key, mood, brain) {
@@ -244,6 +250,10 @@
     return { kind: "links", links: (by[code] || []).concat(r.everywhere || []).slice(0, 6) };
   }
 
+  function pageName(brain, url) {
+    var n = ((brain.synonyms || {}).page_names || {})[url];
+    return n || "Open the page";
+  }
   function answer(kb, brain, q, opts) {
     opts = opts || {}; brain = brain || {};
     var now = opts.now || Date.now(), seed = Math.floor(now / 6e4) + String(q || "").length, persona = brain.persona || {};
@@ -252,7 +262,10 @@
     q = clip(q);
     var mood = moodOf(kb, opts.hour), ents = entities(q, kb, brain), it = q ? matchIntent(q, ents, brain) : null, parts = [], chips = null;
     function say(t) { if (t) parts.push({ kind: "text", text: t }); }
-    var tokens = correct(tokenize(q), vocab(kb, brain));
+    var tokens = correct(tokenize(q), vocab(kb, brain)), spent = {};
+    (ents.used || []).forEach(function (u) { tokenize(u).forEach(function (t) { spent[t] = 1; }); });
+    // the words left once the entities have taken theirs (a filter already covers "canada", "this week")
+    var rest = tokens.filter(function (t) { return !spent[t]; });
 
     function run(a) {
       var pool = a.pool;
@@ -260,10 +273,11 @@
       var res = null;
       if (a.query) {
         var f = filtersOf(ents, a.query.use, opts); if (a.query.t) f.t = a.query.t; if (a.query.min_sev) f.minSev = a.query.min_sev;
-        var lim = a.query.limit || 5, words = a.query.words === false ? [] : tokens, want = lim;
+        var lim = a.query.limit || 5, words = a.query.words === false ? [] : rest, want = lim;
         if (a.query.sort) lim = lim * 6;   // sort the wider set, then keep the top few
         res = search(kb, words, f, lim);
-        if (!res.length && (f.country || f.category || f.sector || f.actor || f.cve || f.window || f.t)) res = search(kb, [], f, lim);
+        // with no words to rank by, list the filtered records; with words that matched nothing, say so rather than pad
+        if (!res.length && !words.length && (f.country || f.category || f.sector || f.actor || f.cve || f.window || f.t)) res = search(kb, [], f, lim);
         if (a.query.sort === "date") res.sort(function (x, y) { return (y.doc.date || "") < (x.doc.date || "") ? -1 : (y.doc.date || "") > (x.doc.date || "") ? 1 : 0; });
         if (a.query.sort === "type" && f.t) res.sort(function (x, y) { return f.t.indexOf(x.doc.t) - f.t.indexOf(y.doc.t) || ((y.doc.date || "") < (x.doc.date || "") ? -1 : 1); });
         if (a.query.sort === "sev") res.sort(function (x, y) { return (y.doc.sev || 0) - (x.doc.sev || 0); });
@@ -281,14 +295,15 @@
       }
       if (a.links === "report_to") parts.push(reportLinks(brain, ents));
       if (a.links_static) parts.push({ kind: "links", links: a.links_static });
+      if (a.links === "page" && ents.page) parts.push({ kind: "links", links: [{ label: pageName(brain, ents.page), url: ents.page }] });
       if (a.chips) chips = a.chips.slice();
     }
 
     if (it) run(it.def.answer || {});
     else {
       var f = filtersOf(ents, ["country", "category", "sector", "actor", "cve", "window"], opts), hasF = !!(f.country || f.category || f.sector || f.actor || f.cve || f.window);
-      var res = search(kb, tokens, f, 5);
-      if (!res.length && hasF) res = search(kb, [], f, 5);
+      var res = search(kb, rest, f, 5);
+      if (!res.length && hasF && !rest.filter(function (t) { return kb.index[t]; }).length) res = search(kb, [], f, 5);
       if (res.length && (res[0].score >= (persona.min_score || 2) || (hasF && res[0].score === 0) || hasF)) {
         say(fill(pick(poolFor(brain, "found", mood), seed, "found", mood, brain) || "", vars(kb, ents, res, opts, brain)));
         parts.push({ kind: "cards", cards: res.map(function (r) { return card(r.doc); }) });

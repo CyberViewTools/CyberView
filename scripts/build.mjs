@@ -606,6 +606,14 @@ console.log(`Archive: ${live.length} events in ${index.months.length} month(s), 
 // legal pages and security.txt from legal/ and config/site.json
 console.log("Pages: " + (await buildPages()).join(", "));
 
+// Hoot's knowledge file (scripts/hoot-build.mjs, no AI model): built from what was just written, so he knows everything
+// published the moment it goes live. Optional: a fault here is a warning and never holds back the deploy.
+try {
+  const r = (await import("./hoot-build.mjs")).writeHoot(ROOT);
+  r.warnings.forEach((w) => console.warn("warning: hoot: " + w));
+  console.log(`Hoot: ${r.gz_bytes} bytes gzipped.`);
+} catch (e) { console.warn("warning: hoot: " + String((e && e.message) || e).slice(0, 160)); }
+
 /** data/quality.json (scripts/pipecheck.mjs), cut to what the status page and the guard show; null when missing or broken.
  *  A late stage that is a routine is left out: the routines table already lists it (and its attention line). */
 function pipelineQuality() {

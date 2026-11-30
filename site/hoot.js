@@ -107,8 +107,10 @@
     return null;
   }
   function say(text) {
+    // never over the chat panel: no new line while it is open, and an open panel hides any line already showing (hoot.css)
+    if (document.body.classList.contains("hoot-open")) return;
     var v = visibleHoot(); if (!v) return;
-    var p = document.createElement("div"), s = p.style;
+    var p = document.createElement("div"), s = p.style; p.className = "hootsay";
     p.setAttribute("role", "status"); p.textContent = text;
     s.position = "fixed"; s.zIndex = "30"; s.left = Math.min(innerWidth - 250, v.r.right + 10) + "px"; s.top = Math.max(6, v.r.top + v.r.height / 2 - 17) + "px";
     s.maxWidth = "240px"; s.padding = "8px 14px"; s.borderRadius = "18px 18px 18px 4px"; s.pointerEvents = "none";

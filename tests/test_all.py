@@ -2317,6 +2317,11 @@ async def main():
             await pg.context.close()
         await serve(make_site(bundle), vtools)
 
+        # Hoot: the Ask Hoot bubble and chat panel (tests/hoot_browser.py)
+        sys.path.insert(0, os.path.join(ROOT, "tests"))
+        import hoot_browser
+        await hoot_browser.run(browser, ok, serve, make_site, open_page, bundle)
+
         await browser.close()
 
 

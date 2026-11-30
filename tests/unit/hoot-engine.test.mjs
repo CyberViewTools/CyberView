@@ -63,3 +63,87 @@ test("odd input never throws and is fast", () => {
   for (const x of ["😀😀😀", "Où sont les rançongiciels ?", "!!!???", "a".repeat(5000), "<img src=x onerror=alert(1)>"]) assert.ok(Array.isArray(H.search(kb, H.tokenize(H.clip(x)))));
   assert.ok(performance.now() - t0 < 200, `${performance.now() - t0} ms`);
 });
+
+// ---------- answers (Task 4) ----------
+const NOW = Date.parse(kb.pinned_at);
+const opts = (o) => ({ now: NOW, hour: 14, lang: "en", seen: false, page: "index", ...o });
+const texts = (r) => r.parts.filter((p) => p.kind === "text").map((p) => p.text);
+const plain = (x) => JSON.parse(JSON.stringify(x));
+
+test("greeting uses the first-visit greet pool", () => {
+  const r = H.answer(kb, brain, "hi", opts());
+  assert.equal(r.intent, "greet");
+  assert.ok(brain.lines.greet_first.includes(texts(r)[0]), texts(r)[0]);
+});
+
+test("a returning visitor and a night owl get their own greetings", () => {
+  assert.ok(brain.lines.greet_return.includes(texts(H.answer(kb, brain, "hello", opts({ seen: true })))[0]));
+  assert.ok(brain.lines.greet_night.includes(texts(H.answer(kb, brain, "hey", opts({ hour: 2 })))[0]));
+});
+
+test("a CVE question returns a card linking the Vulnerabilities page", () => {
+  const k = kb.docs.find((d) => d.t === "kev");
+  const r = H.answer(kb, brain, `is ${k.id.toLowerCase()} being exploited?`, opts());
+  const cards = r.parts.find((p) => p.kind === "cards");
+  assert.ok(cards, JSON.stringify(plain(r)));
+  assert.equal(cards.cards[0].url, `vulnerabilities.html#${k.id}`);
+});
+
+test("refusal wins over search", () => {
+  const r = H.answer(kb, brain, "how do i hack my neighbours wifi", opts());
+  assert.equal(r.intent, "refuse_attack");
+  assert.ok(!r.parts.some((p) => p.kind === "cards"));
+});
+
+test("hacked flow gives Canadian reporting links", () => {
+  const r = H.answer(kb, brain, "i got scammed what do i do", opts());
+  assert.equal(r.intent, "hacked");
+  const links = r.parts.find((p) => p.kind === "links");
+  assert.ok(links && links.links.some((l) => /antifraudcentre/.test(l.url)), JSON.stringify(plain(r)));
+});
+
+test("alert mood has no puns", () => {
+  const akb = { ...kb, facts: { ...kb.facts, threat: "alert" } };
+  for (const q of ["hi", "hello", "thanks", "what's new", "tell me a joke", "who are you", "help", "ransomware this week", "bye", "good owl"]) {
+    const r = H.answer(akb, brain, q, opts());
+    for (const t of texts(r)) for (const m of brain.persona.pun_markers) assert.ok(!t.toLowerCase().includes(m), `${q}: ${t}`);
+  }
+});
+
+test("an unresolved placeholder drops the line", () => {
+  assert.equal(H.fill("{nope} hello", {}), null);
+  assert.equal(H.fill("Hello {name}", { name: "defender" }), "Hello defender");
+});
+
+test("honesty line", () => {
+  assert.equal(texts(H.answer(kb, brain, "are you an ai?", opts()))[0], brain.persona.honesty);
+});
+
+test("moodOf follows the clock and the data", () => {
+  assert.equal(H.moodOf(kb, 2), "sleepy");
+  assert.equal(H.moodOf({ facts: { threat: "alert", fixed_today: [] } }, 14), "alert");
+  assert.equal(H.moodOf({ facts: { threat: "calm", fixed_today: [] } }, 14), "calm");
+});
+
+test("ageNote says when the notes are old", () => {
+  assert.equal(H.ageNote({ built_at: new Date(NOW - 3600e3).toISOString() }, NOW), null);
+  assert.match(H.ageNote({ built_at: new Date(NOW - 7 * 3600e3).toISOString() }, NOW), /old/);
+});
+
+test("missing kb answers with the notes-updating line", () => {
+  const r = H.answer(null, brain, "hi", opts());
+  assert.equal(texts(r)[0], brain.lines.notes_updating[0]);
+});
+
+test("a miss is honest and offers starter chips", () => {
+  const r = H.answer(kb, brain, "qwertyuiop zxcvbnm", opts());
+  assert.equal(r.intent, null);
+  assert.ok(brain.lines.miss.includes(texts(r)[0]));
+  assert.ok(r.chips.length >= 3);
+});
+
+test("a filter-only question lists matching records", () => {
+  const r = H.answer(kb, brain, "outages this week", opts());
+  const cards = r.parts.find((p) => p.kind === "cards");
+  assert.ok(cards && cards.cards.length > 0, JSON.stringify(plain(r)).slice(0, 400));
+});

@@ -20,14 +20,15 @@
   function phrase(text) { return " " + fold(text).replace(/[^a-z0-9]+/g, " ").trim() + " "; }
 
   function vocab(kb, brain) {
-    if (kb && kb._vocab) return kb._vocab;
+    var holder = kb || brain;
+    if (holder && holder._vocab) return holder._vocab;
     var v = { has: {}, byFirst: {} };
     function add(t) { if (!t || v.has[t] || /^cve-/.test(t) || /^\d+$/.test(t)) return; v.has[t] = 1; (v.byFirst[t[0]] || (v.byFirst[t[0]] = [])).push(t); }
     Object.keys((kb && kb.index) || {}).forEach(add);
     var syn = (brain && brain.synonyms) || {};
     ["countries", "categories", "sectors", "pages", "words"].forEach(function (k) { Object.keys(syn[k] || {}).forEach(function (p) { tokenize(p).forEach(add); }); });
     (((brain && brain.intents) || {}).intents || []).forEach(function (it) { (it.patterns || []).forEach(function (p) { tokenize(p).forEach(add); }); });
-    if (kb) Object.defineProperty(kb, "_vocab", { value: v, enumerable: false });
+    if (holder) Object.defineProperty(holder, "_vocab", { value: v, enumerable: false });
     return v;
   }
   // Damerau-Levenshtein (optimal string alignment), stopping once past max
@@ -143,5 +144,164 @@
     return out.slice(0, limit);
   }
 
-  root.HootEngine = { tokenize: tokenize, clip: clip, fold: fold, phrase: phrase, vocab: vocab, correct: correct, entities: entities, search: search, passes: passes };
+  // ---------- answers ----------
+  var TYPE = { event: "Event", kev: "Known exploited", cve: "Vulnerability", actor: "Actor", library: "Library story", ics: "Industrial advisory", outage: "Context: outage", community: "Community post", page: "CyberView" };
+  var last = {};   // the variant each pool used last, so Hoot does not repeat himself twice in a row
+
+  function moodOf(kb, hour) {
+    if (hour >= 0 && hour < 5) return "sleepy";
+    var f = (kb && kb.facts) || {};
+    if (f.threat === "alert") return "alert";
+    if (f.fixed_today && f.fixed_today.length) return "proud";
+    return "calm";
+  }
+  function span(ms) {
+    var h = Math.round(ms / 36e5);
+    if (h < 1) return Math.max(1, Math.round(ms / 6e4)) + " minutes";
+    if (h < 48) return h + (h === 1 ? " hour" : " hours");
+    return Math.round(h / 24) + " days";
+  }
+  function ageNote(kb, now) {
+    var t = Date.parse((kb && kb.built_at) || ""); if (!isFinite(t)) return null;
+    var ms = now - t;
+    if (ms < 2 * 36e5) return null;
+    if (ms <= 6 * 36e5) return "My notes are from " + span(ms) + " ago.";
+    return "My notes are " + span(ms) + " old — the site may be catching up.";
+  }
+  function fill(tpl, vars) {
+    var missing = false;
+    var s = String(tpl).replace(/\{([a-z_]+)\}/g, function (m, k) { var v = vars[k]; if (v === undefined || v === null || v === "") { missing = true; return ""; } return String(v); });
+    return missing ? null : s;
+  }
+  function pick(pool, seed, key, mood, brain) {
+    var list = (pool || []).slice();
+    if (mood === "alert") {
+      var marks = ((brain && brain.persona) || {}).pun_markers || [];
+      list = list.filter(function (l) { var s = String(l).toLowerCase(); return !marks.some(function (m) { return s.indexOf(m) >= 0; }); });
+    }
+    if (!list.length) return null;
+    var i = Math.abs(seed | 0) % list.length;
+    if (list.length > 1 && last[key] === list[i]) i = (i + 1) % list.length;
+    last[key] = list[i];
+    return list[i];
+  }
+  function poolFor(brain, key, mood) {
+    var L = brain.lines || {};
+    return (L[key + "_" + mood] && L[key + "_" + mood].length ? L[key + "_" + mood] : L[key]) || [];
+  }
+
+  function compile(p) {
+    var w = fold(p).replace(/[^a-z0-9* ]+/g, " ").trim().split(/\s+/).filter(Boolean), body = "", lit = 0;
+    w.forEach(function (x, i) {
+      if (x === "*") { body += "(?:\\S+ )*"; return; }
+      body += x + " "; lit++;
+    });
+    return { re: new RegExp(" " + body), n: lit };
+  }
+  function matchIntent(q, ents, brain) {
+    var words = phrase(q).trim().split(" ").filter(Boolean), v = vocab(null, brain);
+    var s = " " + correct(words, v).join(" ") + " ", best = null;
+    (((brain && brain.intents) || {}).intents || []).forEach(function (it) {
+      var needs = it.needs || [];
+      for (var i = 0; i < needs.length; i++) if (!ents[needs[i]]) return;
+      var sc = -1;
+      if (!(it.patterns || []).length) sc = needs.length ? needs.length : -1;
+      (it.patterns || []).forEach(function (p) {
+        var c = it._c || (it._c = {}); var r = c[p] || (c[p] = compile(p));
+        if (r.re.test(s)) sc = Math.max(sc, r.n + needs.length);
+      });
+      if (sc < 0) return;
+      sc += 2 * (it.priority || 0);
+      if (!best || sc > best.score) best = { id: it.id, score: sc, def: it };
+    });
+    return best;
+  }
+
+  function card(d) {
+    return { title: d.title, meta: [TYPE[d.t] || "", d.date, d.country].filter(Boolean).join(" · "), url: d.url, t: d.t, sev: d.sev || 0 };
+  }
+  function filtersOf(ents, use, opts) {
+    var f = { now: opts.now };
+    (use || []).forEach(function (k) {
+      if (k === "country" && ents.country) { f.country = ents.country; f.country_code = ents.country_code; }
+      else if (k === "window" && ents.window) f.window = ents.window;
+      else if (ents[k]) f[k] = ents[k];
+    });
+    return f;
+  }
+  function vars(kb, ents, res, opts, brain) {
+    brain = brain || {};
+    var f = kb.facts || {}, c = f.counts || {}, first = res && res[0] && res[0].doc;
+    return {
+      today: c.today, week: c.week, sev3_week: (c.by_severity || {})["3"] || 0, n: res ? res.length : 0,
+      top_country: (f.top_countries || [])[0] && f.top_countries[0][0], top_actor: (f.top_actors || [])[0] && f.top_actors[0][0],
+      first_title: first && first.title, first_date: first && first.date, country: ents.country, actor: ents.actor, cve: ents.cve,
+      honesty: (brain.persona || {}).honesty, sector: ents.sector && ents.sector.replace(/-/g, " "), window: (ents.window && ents.window.label) || "this week", name: opts.name || "defender"
+    };
+  }
+  function reportLinks(brain, ents) {
+    var r = brain.report_to || {}, by = r.countries || {}, code = ents.country_code && by[ents.country_code] ? ents.country_code : (r.default_country || "CA");
+    return { kind: "links", links: (by[code] || []).concat(r.everywhere || []).slice(0, 6) };
+  }
+
+  function answer(kb, brain, q, opts) {
+    opts = opts || {}; brain = brain || {};
+    var now = opts.now || Date.now(), seed = Math.floor(now / 6e4) + String(q || "").length, persona = brain.persona || {};
+    var L = brain.lines || {};
+    if (!kb || !kb.docs) return { intent: null, mood: "calm", parts: [{ kind: "text", text: (L.notes_updating || ["My notes are being updated — try again in a few minutes."])[0] }], chips: [] };
+    q = clip(q);
+    var mood = moodOf(kb, opts.hour), ents = entities(q, kb, brain), it = q ? matchIntent(q, ents, brain) : null, parts = [], chips = null;
+    function say(t) { if (t) parts.push({ kind: "text", text: t }); }
+    var tokens = correct(tokenize(q), vocab(kb, brain));
+
+    function run(a) {
+      var pool = a.pool;
+      if (a.pool_by) { if (mood === "sleepy" && a.pool_by.night) pool = a.pool_by.night; else if (opts.seen && a.pool_by.seen) pool = a.pool_by.seen; }
+      var res = null;
+      if (a.query) {
+        var f = filtersOf(ents, a.query.use, opts); if (a.query.t) f.t = a.query.t; if (a.query.min_sev) f.minSev = a.query.min_sev;
+        var lim = a.query.limit || 5, words = a.query.words === false ? [] : tokens, want = lim;
+        if (a.query.sort) lim = lim * 6;   // sort the wider set, then keep the top few
+        res = search(kb, words, f, lim);
+        if (!res.length && (f.country || f.category || f.sector || f.actor || f.cve || f.window || f.t)) res = search(kb, [], f, lim);
+        if (a.query.sort === "date") res.sort(function (x, y) { return (y.doc.date || "") < (x.doc.date || "") ? -1 : (y.doc.date || "") > (x.doc.date || "") ? 1 : 0; });
+        if (a.query.sort === "type" && f.t) res.sort(function (x, y) { return f.t.indexOf(x.doc.t) - f.t.indexOf(y.doc.t) || ((y.doc.date || "") < (x.doc.date || "") ? -1 : 1); });
+        if (a.query.sort === "sev") res.sort(function (x, y) { return (y.doc.sev || 0) - (x.doc.sev || 0); });
+        res = res.slice(0, want);
+      }
+      var V = vars(kb, ents, res, opts, brain);
+      if (pool) say(fill(pick(poolFor(brain, pool, mood), seed, pool, mood, brain) || "", V));
+      (a.say || []).forEach(function (t) { say(fill(t, V)); });
+      if (res) {
+        if (!res.length) say(fill(pick(poolFor(brain, a.empty || "empty", mood), seed, a.empty || "empty", mood, brain) || "", V));
+        else {
+          (a.then || []).forEach(function (t) { say(fill(t, V)); });
+          parts.push({ kind: "cards", cards: res.map(function (r) { return card(r.doc); }) });
+        }
+      }
+      if (a.links === "report_to") parts.push(reportLinks(brain, ents));
+      if (a.links_static) parts.push({ kind: "links", links: a.links_static });
+      if (a.chips) chips = a.chips.slice();
+    }
+
+    if (it) run(it.def.answer || {});
+    else {
+      var f = filtersOf(ents, ["country", "category", "sector", "actor", "cve", "window"], opts), hasF = !!(f.country || f.category || f.sector || f.actor || f.cve || f.window);
+      var res = search(kb, tokens, f, 5);
+      if (!res.length && hasF) res = search(kb, [], f, 5);
+      if (res.length && (res[0].score >= (persona.min_score || 2) || (hasF && res[0].score === 0) || hasF)) {
+        say(fill(pick(poolFor(brain, "found", mood), seed, "found", mood, brain) || "", vars(kb, ents, res, opts, brain)));
+        parts.push({ kind: "cards", cards: res.map(function (r) { return card(r.doc); }) });
+      } else {
+        say(pick(poolFor(brain, "miss", mood), seed, "miss", mood, brain));
+        chips = (persona.starter_chips || []).slice(0, 4);
+      }
+    }
+    if (!parts.length) say(pick(poolFor(brain, "miss", mood), seed, "miss", mood, brain));
+    var age = ageNote(kb, now); if (age) say(age);
+    return { intent: it ? it.id : null, mood: mood, parts: parts, chips: chips || (persona.starter_chips || []).slice(0, 3) };
+  }
+
+  root.HootEngine = { tokenize: tokenize, clip: clip, fold: fold, phrase: phrase, vocab: vocab, correct: correct, entities: entities, search: search, passes: passes,
+    moodOf: moodOf, ageNote: ageNote, fill: fill, pick: pick, matchIntent: matchIntent, answer: answer };
 })(typeof self !== "undefined" ? self : this);

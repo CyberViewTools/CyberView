@@ -167,7 +167,7 @@
     b.type = "button"; b.className = "askhoot " + where; b.setAttribute("aria-label", "Ask Hoot"); b.setAttribute("aria-haspopup", "dialog"); b.title = "Ask Hoot";
     var dot = document.createElement("span"); dot.className = "askdot mood-" + (/^(calm|alert|sleepy|proud)$/.test(mood) ? mood : "calm"); dot.setAttribute("aria-hidden", "true");
     var orb = document.createElement("span"); orb.className = "askorb"; orb.setAttribute("aria-hidden", "true");
-    var face = document.createElement("img"); face.src = "logo.svg?v=2"; face.alt = ""; face.width = 34; face.height = 34; orb.appendChild(face);
+    var face = document.createElement("img"); face.src = "hoot-face.svg"; face.alt = ""; face.width = 34; face.height = 34; orb.appendChild(face);
     b.appendChild(orb); b.appendChild(dot);
     var label = document.createElement("span"); label.className = "asklabel"; label.textContent = "Ask Hoot"; b.appendChild(label);
     b.addEventListener("click", function () { loadChat().then(function () { window.HootChat.open(b); }, function () {}); });
@@ -181,6 +181,15 @@
       // at the foot of the rail on wide screens (above X); on phones rail.css floats it just above the dock
       var rail = document.querySelector("header.rail");
       if (rail && !rail.querySelector(".askhoot")) { var x = rail.querySelector(".xlink"); rail.insertBefore(bubble(mood, "inrail"), x || null); }
+      // phones: Ask Hoot is the first item in the More sheet (owner, 2026-11-29)
+      var sheet = document.getElementById("navSheet"), list = sheet && sheet.querySelector(".sheetnav");
+      if (list && !sheet.querySelector(".askhoot")) {
+        var item = bubble(mood, "insheet"), sub = document.createElement("span");
+        sub.className = "asksub"; sub.textContent = "Ask about anything on CyberView"; item.appendChild(sub);
+        // close the sheet first, then open Hoot; focus comes back to More when he closes
+        item.addEventListener("click", function (ev) { ev.stopImmediatePropagation(); var c = document.getElementById("navClose"); if (c) c.click(); loadChat().then(function () { window.HootChat.open(document.getElementById("navBtn") || item); }, function () {}); }, true);
+        list.parentNode.insertBefore(item, list);
+      }
     });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", askHoot); else askHoot();

@@ -23,7 +23,7 @@
     panel = el("div", "hootpanel"); panel.id = "hootPanel"; panel.hidden = true;
     panel.setAttribute("role", "dialog"); panel.setAttribute("aria-modal", "true"); panel.setAttribute("aria-label", "Hoot, CyberView's assistant");
     var head = el("div", "hoothead");
-    var orb = el("div", "hootorb"); face = el("img", "hootface"); face.src = "logo.svg?v=2"; face.alt = ""; face.width = 52; face.height = 52; orb.appendChild(face);
+    var orb = el("div", "hootorb"); face = el("img", "hootface"); face.src = "hoot-face.svg"; face.alt = ""; face.width = 52; face.height = 52; orb.appendChild(face);
     var who = el("div", "hootwho"); who.appendChild(el("strong", null, "Hoot"));
     moodTag = el("span", "hootmood", "On watch"); who.appendChild(moodTag);
     watch = el("span", "hootwatch", ""); who.appendChild(watch);

@@ -118,13 +118,13 @@ body.wall{padding-left:0}
   body.nav-open{overflow:auto}
   body.wall{padding-bottom:0}
 }
-/* Ask Hoot (site/hoot.js): Hoot's own face in his Aurora ring, at the foot of the rail on wide screens (above X) and floating
-   just above the dock on phones. It opens his chat panel (site/hoot.css); Hoot at the top of the rail stays the home link. */
+/* Ask Hoot (site/hoot.js): Hoot's face (site/hoot-face.svg) in his Aurora ring, at the foot of the rail on wide screens (above X)
+   and the first item of the More sheet on phones. It opens his chat panel (site/hoot.css); Hoot at the top of the rail stays the home link. */
 .askhoot{all:unset;box-sizing:border-box;position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;flex:none;cursor:pointer;
   color:var(--ink,#f5f5f7);font:600 9.5px/1.15 var(--font,Inter,system-ui,sans-serif);letter-spacing:-.15px;text-align:center;-webkit-tap-highlight-color:transparent}
 .askorb{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;box-sizing:border-box;padding:3px;
   background:linear-gradient(135deg,#a78bfa,#6a7cf6 55%,#22d3c5);box-shadow:0 6px 18px rgba(106,124,246,.40);transition:transform .2s cubic-bezier(.3,1.4,.5,1)}
-.askorb img{display:block;width:40px;height:40px;border-radius:50%;background:#2b2f3a}
+.askorb img{display:block;width:40px;height:40px;padding:6px;box-sizing:border-box;border-radius:50%;background:#2b2f3a}
 .askhoot:hover .askorb{transform:scale(1.07) rotate(-6deg)}
 .askhoot:focus-visible{outline:none}
 .askhoot:focus-visible .askorb{box-shadow:0 0 0 2px #fff,0 0 0 4px #6a7cf6}
@@ -132,13 +132,17 @@ body.wall{padding-left:0}
 .askdot.mood-alert{background:var(--c-incident,#e66767)}.askdot.mood-sleepy{background:#8b9cf8}.askdot.mood-proud{background:#22d3c5}
 .rail .askhoot.inrail{align-self:center;margin:6px 0 2px}
 body.hoot-open .askhoot{visibility:hidden}
+.navsheet .askhoot.insheet{display:none}
 @media (max-width:900px),(max-height:520px) and (pointer:coarse){
-  .rail .askhoot.inrail{position:fixed;z-index:15;right:14px;bottom:calc(var(--dockh) + 22px + env(safe-area-inset-bottom,0px));margin:0}
-  .askhoot .asklabel{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-  .askorb{width:54px;height:54px}.askorb img{width:48px;height:48px}
-  .askdot{right:1px;top:1px}
-  /* the map page's own buttons at the bottom of a phone move left of Hoot */
-  #toMap{right:80px}
+  .rail .askhoot.inrail{display:none}
+  .navsheet .askhoot.insheet{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:12px;row-gap:1px;align-items:center;text-align:left;
+    width:100%;margin:0 0 8px;padding:10px 12px;border-radius:18px;font:600 15px/1.25 var(--font,Inter,system-ui,sans-serif);letter-spacing:0;
+    background:linear-gradient(135deg,rgba(167,139,250,.26),rgba(34,211,197,.14));border:1px solid rgba(167,139,250,.40)}
+  .navsheet .askhoot.insheet .askorb{grid-row:1 / span 2;width:40px;height:40px;padding:2.5px}
+  .navsheet .askhoot.insheet .askorb img{width:35px;height:35px;padding:5px}
+  .navsheet .askhoot.insheet .asksub{font-weight:400;font-size:12.5px;color:var(--muted,#b9bdc6)}
+  .navsheet .askhoot.insheet .askdot{top:8px;left:42px;right:auto}
+  .navsheet .askhoot.insheet:focus-visible{outline:2px solid #a78bfa;outline-offset:2px}
 }
 
 @media print{header.rail,.navsheet,.askhoot{display:none!important}body{padding-left:0!important;padding-bottom:0!important}}

@@ -1,0 +1,32 @@
+{
+  "job": "security-review",
+  "started_at": "2026-11-30T20:53:00Z",
+  "finished_at": "2026-11-30T21:10:00Z",
+  "model": "claude-opus-5-5",
+  "searches": [
+    "node scripts/security-check.mjs",
+    "node scripts/monitor.mjs",
+    "gh api compare 71e7a97...351f751 (the week's changes to site, scripts and .github; used instead of git log because workers must not run git)",
+    "q.mjs find --since 2026-11-23 (999 events, full records via q.mjs get) and q.mjs leads --days 7 (25 leads), scanned by a throwaway script for AI-instruction text, markup, javascript:/data: URLs, tracking parameters, URL shorteners and non-https links"
+  ],
+  "pages_read": [],
+  "added": [],
+  "updated": [],
+  "skipped": [],
+  "open_leads": [
+    {
+      "title": "Monitor reports the home page returned 403",
+      "url": "https://cyberview.tools/",
+      "note": "node scripts/monitor.mjs at 2026-11-30T20:53Z: home page 403, while the build is fresh (built 20:46Z). It may be the CDN's bot protection blocking the monitor rather than an outage. I could not check this myself because the sandbox denied the live HTTP request. Also: power grid outages is 2.2 h late and the daily brief is 16.3 h late. This is about whether the site is up, not a vulnerability; leaving it for the monitor and pipeline owners.",
+      "priority": "high"
+    },
+    {
+      "title": "Plain-http source links on 9 recent events",
+      "url": "http://www.zerodayinitiative.com/advisories/ZDI-26-1044/",
+      "note": "15 non-https source/evidence URLs: ZDI advisories (7 events), nginx.org security_advisories, enewstoday.co.kr (kt-skylife-customer-data-leak-2026-11) and expansao.co.ao (netscout-angola-ddos-h1-2026-2026-11). None has tracking parameters and none looks malicious. ZDI and nginx.org both serve https, so a future change could upgrade http to https for known https hosts when events are written. Not changed here because rewriting source URLs affects q.mjs seen and the dedupe checks.",
+      "priority": "low"
+    }
+  ],
+  "failed_sites": ["https://cyberview.tools/ (live header check denied by sandbox permissions)"],
+  "notes": "Step 1 (week's changes): the new Hoot assistant (hoot.js, hoot-chat.js, hoot-engine.js, hoot-worker.js) builds every message with textContent. Links go only to local pages matching a strict pattern or to an allowlist of official https reporting sites, with target=_blank and rel=noopener noreferrer. Visitor input stays in the browser's Web Worker; it is never sent anywhere and nothing persists except a sessionStorage flag. hoot-face.svg is loaded as an <img>, so its scripts cannot run. seo.js adds a fixed JSON-LD block built with textContent from constant data, so it reads no data or visitor input. The new 404.html has the same CSP as every other page. The CSP is unchanged across all pages: no new script-src or connect-src origins. The only new third-party URLs are plain outbound links to x.com/CyberViewTools. hoot-build.mjs leaves out claimed events, unreviewed or removed community posts, and Library stories that are not reviewed. Workflows: build.yml only adds the hoot-check step. match-desk.yml drops the npm global install of Claude Code (less supply-chain exposure) and switches to scripts/lib/claude-api.mjs. That client sends the key only as the x-api-key header to api.anthropic.com, never logs it, and checks the workspace id against a strict pattern before sending it as a header. No workflow interpolates issue or community text into a run step, and there are no new pull_request_target triggers or permission changes. sw.js and the headers did not change. security-check.mjs passed (CSP on every page, no HTML sinks, vendored hashes, secrets scan of 911 files, 1716 events with no injected markup). Step 2 (community feed): chat.mjs cleanText/parseForm rules are still in place (markup brackets, control and bidi characters stripped; event_id checked against a pattern; gh called with an argument list). validate.mjs checkChat requires reviewed_at, so build.mjs publishes nothing unreviewed, and removed posts are left out. community.js renders posts with textContent, links through safeUrl with rel=nofollow ugc noopener noreferrer, and encodes report links. Unit tests: chat and hoot, 56 passed, 0 failed. Step 3: scanned all 999 events from the last 7 days and 25 leads (beyond the 30 + 20 sample). There were 3 keyword matches: two on anthropic-siren-sandbox-escape-eval-2026-11 ('system prompt') and one on winwyvern-fake-ollama-byovd-korea-2026-11 ('as an AI'). Both events report on AI-security topics; neither contains instructions. No markup, javascript:/data: URLs, tracking parameters or shorteners were found, so no corrections were needed. Step 4: no clear problems to fix and no finding that needs a decision, so no security issue was opened. node scripts/build.mjs passes. No untrusted text tried to instruct this run."
+}

@@ -8,7 +8,7 @@
 //   - any other conflict: the rebase is aborted and the script exits 1, so nothing is ever merged blindly
 // Up to 5 attempts with backoff. Exit 0 = pushed.
 import { spawnSync } from "node:child_process";
-import { writeFileSync } from "node:fs";
+import { writeFileSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import "./lib/repo.mjs";   // sets the cyberview-bot commit identity in a cloud session
@@ -67,7 +67,21 @@ async function resolve(merging = false) {
   return true;
 }
 
+/** A job killed mid-rebase (a SIGTERM at its time limit) leaves .git/.../rebase-merge behind; in a worktree the launcher's
+ *  own `git rebase --abort` runs in the code checkout and never reaches it, so every later `pull --rebase` refused to start
+ *  and no data was pushed from 15:00 to 18:30 on 2026-11-30. Clear that state before syncing. */
+export function clearStaleRebase(run = git) {
+  const gd = run("rev-parse", "--absolute-git-dir").stdout.trim();
+  if (!gd) return false;
+  const stale = ["rebase-merge", "rebase-apply"].some((d) => existsSync(join(gd, d)));
+  if (!stale) return false;
+  if (run("rebase", "--abort").status !== 0) for (const d of ["rebase-merge", "rebase-apply"]) rmSync(join(gd, d), { recursive: true, force: true });
+  console.error("git-sync: cleared a rebase left behind by an interrupted job");
+  return true;
+}
+
 async function main() {
+  clearStaleRebase();
   for (let i = 1, max = Number(process.env.GIT_SYNC_TRIES) || 5; i <= max; i++) {
     // a branch that already holds merge commits (an orchestrator merging builders' branches) is merged, not rebased:
     // a rebase would replay every builder commit one by one and stop on their conflicts (seen 2026-11-19 and -20)

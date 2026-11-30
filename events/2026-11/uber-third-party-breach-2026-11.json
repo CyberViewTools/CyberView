@@ -1,5 +1,5 @@
 {
-  "action": "If Uber notifies you, follow its instructions, consider a fraud alert or credit freeze because licence numbers were taken, and be wary of messages asking you to confirm personal details.",
+  "action": "General advice: if Uber notifies you, follow its instructions and be wary of messages asking you to confirm personal details.",
   "actor": "",
   "attack": [
     "T1199 Trusted Relationship"
@@ -8,7 +8,7 @@
   "country": "United States",
   "cves": [],
   "date": "2026-11-16",
-  "exec": "A supplier breach exposed identity data for about 150,000 people, bringing notification duties and fraud risk.",
+  "exec": "A supplier breach exposed identity data for 149,346 people, per Uber’s Oregon filing, bringing notification duties and fraud risk.",
   "first_seen": "2026-11-17T22:50:00Z",
   "geo_basis": "victim HQ",
   "lat": 37.776,
@@ -16,7 +16,7 @@
   "org": "Uber",
   "pin_type": "victim",
   "place": "San Francisco, CA",
-  "plain": "Names, addresses and driver's licence details of about 149,000 people were stolen from Uber through Fireworks AI, an outside company that provides services to it.",
+  "plain": "Names, addresses and driver’s licence details of 149,346 people were taken from Uber through Fireworks AI, an outside company that provides services to it, per Uber’s Oregon filing.",
   "products": [
     "Uber"
   ],
@@ -27,11 +27,13 @@
   "sources": [
     {
       "name": "SecurityWeek",
-      "url": "https://www.securityweek.com/uber-data-breach-impacts-150000-people/"
+      "url": "https://www.securityweek.com/uber-data-breach-impacts-150000-people/",
+      "published": "2026-11-16"
     },
     {
       "name": "Security Affairs",
-      "url": "https://securityaffairs.com/203339/data-breach/fireworks-ai-breach-exposes-uber-data-and-highlights-supply-chain-risks.html"
+      "url": "https://securityaffairs.com/203339/data-breach/fireworks-ai-breach-exposes-uber-data-and-highlights-supply-chain-risks.html",
+      "published": "2026-11-17"
     },
     {
       "name": "Top Class Actions",
@@ -41,13 +43,13 @@
     }
   ],
   "status": "confirmed",
-  "summary": "Uber is notifying 149,346 people (per its Oregon filing) after attackers used stolen credentials of Fireworks AI, a service provider, to reach Uber data there on October 7. Data includes names, addresses, dates of birth, licence numbers and images of driver’s licences. Top Class Actions reports two class actions against Uber and Fireworks.ai filed in a California federal court on 16 and 17 November.",
+  "summary": "Uber is notifying 149,346 people (per its Oregon filing) after attackers used stolen credentials of Fireworks AI, a service provider, to reach Uber data there on October 7. Data includes names, addresses, dates of birth, licence numbers and images of driver’s licences. Top Class Actions reports two class actions against Uber and Fireworks.ai filed in a California federal court.",
   "tags": [
     "data-breach",
     "third-party"
   ],
-  "title": "Uber data breach affects 150,000 people through a third-party provider",
-  "updated_at": "2026-11-30T21:00:30Z",
+  "title": "Uber data breach: 149,346 people notified after Fireworks AI credentials stolen",
+  "updated_at": "2026-11-30T21:08:48Z",
   "validation": {
     "state": "corroborated",
     "checked_at": "2026-11-19T03:46:02Z",
@@ -61,12 +63,19 @@
     }
   ],
   "review": {
-    "state": "passed",
-    "at": "2026-11-19T05:13:06Z",
-    "note": "SecurityWeek and Security Affairs: 149,346, Fireworks AI via TechCrunch, Oct 7 access, Oct 9 notice, data types match; state filings unread.",
-    "flags": []
+    "state": "corrected",
+    "at": "2026-11-30T21:08:51Z",
+    "first_at": "2026-11-19T05:13:06Z",
+    "note": "figure: rounded 150,000 in title/exec/plain replaced by 149,346 per Oregon filing with evidence; action advice unsourced now General advice; added published days and date_note; removed unverified class-action dates. Checked SecurityWeek, Security Affairs, Top Class Actions",
+    "flags": [],
+    "categories": [
+      "unsourced",
+      "action",
+      "figure",
+      "date"
+    ]
   },
-  "qa_checked_at": "2026-11-19T05:13:06Z",
+  "qa_checked_at": "2026-11-30T21:08:51Z",
   "sectors": {
     "values": [
       "transportation-systems",
@@ -77,5 +86,16 @@
   "surface": {
     "value": "supply-chain",
     "basis": "stated"
-  }
+  },
+  "evidence": [
+    {
+      "url": "https://securityaffairs.com/203339/data-breach/fireworks-ai-breach-exposes-uber-data-and-highlights-supply-chain-risks.html",
+      "quote": "Uber filed a notification with Oregon authorities, reporting that 149,346 individuals had been affected."
+    },
+    {
+      "url": "https://securityaffairs.com/203339/data-breach/fireworks-ai-breach-exposes-uber-data-and-highlights-supply-chain-risks.html",
+      "quote": "Uber found that attackers had accessed the data on October 7, two days before the company was notified."
+    }
+  ],
+  "date_note": "The earliest page read, SecurityWeek, was published on 2026-11-16 and gives no earlier disclosure day; the access itself was on 7 October per Security Affairs."
 }

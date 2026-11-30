@@ -1,0 +1,97 @@
+{
+  "title": "Ubuntu USN-9222-1 fixes multiple rsync vulnerabilities, including a heap write flaw reachable by unauthenticated remote attackers",
+  "category": "vuln",
+  "date": "2026-11-30",
+  "date_note": "Date is the notice's publication day; the page gives no earlier disclosure day.",
+  "country": "Global",
+  "place": "Global",
+  "lat": null,
+  "lng": null,
+  "geo_basis": "software flaw, no location",
+  "pin_type": "none",
+  "org": "Ubuntu (Canonical)",
+  "actor": "",
+  "attack": [
+    "path traversal",
+    "out-of-bounds write",
+    "command injection"
+  ],
+  "cves": [
+    "CVE-2026-53783",
+    "CVE-2026-53784",
+    "CVE-2026-53785",
+    "CVE-2026-53786",
+    "CVE-2026-53788",
+    "CVE-2026-53789",
+    "CVE-2026-53790",
+    "CVE-2026-53791",
+    "CVE-2026-53792",
+    "CVE-2026-53793",
+    "CVE-2026-53794",
+    "CVE-2026-53795",
+    "CVE-2026-53796",
+    "CVE-2026-53797",
+    "CVE-2026-53798",
+    "CVE-2026-53799",
+    "CVE-2026-53800",
+    "CVE-2026-53801",
+    "CVE-2026-53802",
+    "CVE-2026-53803",
+    "CVE-2026-70452",
+    "CVE-2026-70453",
+    "CVE-2026-70454",
+    "CVE-2026-70455",
+    "CVE-2026-70456",
+    "CVE-2026-70457",
+    "CVE-2026-70458",
+    "CVE-2026-70459",
+    "CVE-2026-70460",
+    "CVE-2026-70461",
+    "CVE-2026-70462",
+    "CVE-2026-70463",
+    "CVE-2026-70464",
+    "CVE-2026-119741"
+  ],
+  "products": [
+    "rsync (Ubuntu 26.10, 26.04 LTS, 24.04 LTS, 22.04 LTS)"
+  ],
+  "tags": [],
+  "severity": 2,
+  "status": "official",
+  "source_tier": "primary",
+  "sources": [
+    {
+      "name": "Ubuntu Security Notices (USN-9222-1)",
+      "url": "https://ubuntu.com/security/notices/USN-9222-1",
+      "published": "2026-11-30",
+      "read_depth": "full"
+    }
+  ],
+  "summary": "Ubuntu's notice USN-9222-1 lists many rsync vulnerabilities, covering path traversal, symlink races, out-of-bounds writes and denial of service. It says CVE-2026-70461 is a heap out-of-bounds write that unauthenticated remote attackers could trigger, and that CVE-2026-53790 allows arbitrary command execution on only some of the affected releases. The notice says a standard system update applies the fixes.",
+  "plain": "Ubuntu published fixes for a large set of flaws in rsync, a common file-copying tool. One lets unauthenticated remote attackers corrupt memory, per Ubuntu. A normal system update applies the fixes.",
+  "exec": "Ubuntu lists many rsync flaws across four supported releases, including one reachable without authentication, and says a standard update fixes them.",
+  "action": "Ubuntu advises a standard system update to the fixed rsync package for your release.",
+  "evidence": [
+    {
+      "url": "https://ubuntu.com/security/notices/USN-9222-1",
+      "quote": "CVE-2026-70461 Heap out-of-bounds write from crafted files-from entries; unauthenticated remote attackers"
+    }
+  ],
+  "validation": {
+    "state": "single_source",
+    "note": "Only Ubuntu's own notice was read (vendor primary); no second publisher and no evidence of exploitation found.",
+    "checked_at": "2026-11-30T20:01:12Z"
+  },
+  "sectors": {
+    "values": [
+      "cross-sector"
+    ],
+    "basis": "inferred"
+  },
+  "surface": {
+    "value": "endpoint",
+    "basis": "inferred"
+  },
+  "first_seen": "2026-11-30T20:01:12Z",
+  "updated_at": "2026-11-30T20:01:12Z"
+}

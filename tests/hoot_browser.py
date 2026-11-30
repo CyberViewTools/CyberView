@@ -54,7 +54,7 @@ async def run(browser, ok, serve, make_site, open_page, bundle):
         await pg.keyboard.press("Escape"); await pg.wait_for_timeout(300)
         ok("hoot: Escape closes the panel", await pg.locator("#hootPanel").is_hidden())
         ok("hoot: focus returns to the bubble", await pg.evaluate("document.activeElement && document.activeElement.classList.contains('askhoot')"))
-        ok("hoot: nothing typed was stored", await pg.evaluate("Object.keys(localStorage).every(k => !/hoot/i.test(k)) && Object.keys(sessionStorage).every(k => k === 'hoot.seen')"))
+        ok("hoot: nothing typed was stored", await pg.evaluate("Object.keys(localStorage).every(k => !/hoot/i.test(k) || k === 'hoot.secday') && Object.keys(sessionStorage).every(k => k === 'hoot.seen')"))
         ok("hoot: no script errors (desktop)", not errs, errs)
         await pg.context.close()
     await serve(hoot_files(make_site(bundle)), desktop)
@@ -90,6 +90,20 @@ async def run(browser, ok, serve, make_site, open_page, bundle):
         ok("hoot: the map still renders without hoot.json", await pg.locator("#stage, canvas, svg").count() > 0)
         await pg.context.close()
     await serve(hoot_files(make_site(bundle), kb=False), missing)
+
+    async def secday(url):
+        ctx = await browser.new_context(viewport={"width": 1440, "height": 860})
+        pg = await ctx.new_page()
+        await pg.clock.set_fixed_time(datetime.datetime(2026, 11, 30, 12, 0, 0))
+        said = lambda: pg.locator("div[role=status]", has_text="Computer Security Day").count()
+        await pg.goto(url); await pg.wait_for_timeout(1800)
+        ok("hoot: on Computer Security Day Hoot says it on the first visit", await said() == 1)
+        await pg.goto(url.replace("index.html", "about.html")); await pg.wait_for_timeout(1800)
+        ok("hoot: the Computer Security Day line pops up only once", await said() == 0)
+        await pg.reload(); await pg.wait_for_timeout(1800)
+        ok("hoot: not again after a reload either", await said() == 0)
+        await ctx.close()
+    await serve(hoot_files(make_site(bundle)), secday)
 
     async def off(url):
         pg, errs = await open_page(browser, url, wait=1200)

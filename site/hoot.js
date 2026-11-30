@@ -1,4 +1,5 @@
-// Hoot's little extras on every page (owner, 2026-11-29). Nothing here stores anything, sends anything or changes data:
+// Hoot's little extras on every page (owner, 2026-11-29). Nothing here sends anything or changes data; the only thing kept is
+// a note that this year's Computer Security Day line was already said (localStorage "hoot.secday", the year), so it pops up once:
 //  - Ask Hoot: the chat bubble beside Hoot that opens his panel (hoot-chat.js)
 //  - night owl: between midnight and 5 a.m. local time Hoot wears a night cap and says "Up late, defender?"
 //  - owl neck: tap or click Hoot five times quickly and he turns his head almost all the way round, then blinks
@@ -98,8 +99,12 @@
     window.addEventListener("load", placeAll);
     setTimeout(placeAll, 800);
     if (night && !dress) setTimeout(nightLine, 1200);
-    else if (dress === padlock) setTimeout(function () { say("Happy International Computer Security Day. Patch something today."); }, 1200);
+    else if (dress === padlock && !saidThisYear()) setTimeout(function () { say("Happy International Computer Security Day. Patch something today."); markSaid(); }, 1200);
   }
+
+  // the Computer Security Day line pops up once a year per visitor (owner, 2026-11-30); the padlock stays all day
+  function saidThisYear() { try { return localStorage.getItem("hoot.secday") === String(new Date().getFullYear()); } catch (e) { return false; } }
+  function markSaid() { try { localStorage.setItem("hoot.secday", String(new Date().getFullYear())); } catch (e) {} }
 
   // ---- a small speech pill beside the first Hoot that can be seen ----
   function visibleHoot() {

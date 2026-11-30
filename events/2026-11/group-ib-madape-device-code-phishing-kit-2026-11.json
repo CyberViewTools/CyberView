@@ -13,37 +13,89 @@
   "geo_basis": "no victim location stated; the report is global",
   "lat": null,
   "lng": null,
-  "attack": ["Device Code phishing"],
-  "products": ["Microsoft 365", "Microsoft Entra"],
+  "attack": [
+    "Device Code phishing"
+  ],
+  "products": [
+    "Microsoft 365",
+    "Microsoft Entra"
+  ],
   "cves": [],
-  "tags": ["phishing", "identity", "malware"],
+  "tags": [
+    "phishing",
+    "identity"
+  ],
   "summary": "Group-IB describes MadApe as a previously undocumented Microsoft Device Code phishing kit that uses business-themed PDF lures. Group-IB says phishing components were seen on infrastructure tied to 97 root domains in a dataset of 155. It did not link the campaign to a known threat actor, and advises restricting Device Code authentication through Conditional Access.",
   "plain": "Group-IB found a phishing kit that sends victims to Microsoft's real device sign-in page instead of a fake password page. It advises blocking Device Code sign-in where it is not needed.",
   "exec": "Group-IB's report says the kit tricks users into authorising access to Microsoft accounts without a stolen password.",
   "action": "Group-IB advises restricting Device Code authentication through Conditional Access and reviewing Microsoft Entra sign-in logs for Device Code activity.",
   "sources": [
-    {"name": "Group-IB", "url": "https://www.group-ib.com/blog/madape-microsoft-device-code-phishing-kit/", "published": "2026-11-25"},
-    {"name": "Help Net Security", "url": "https://www.helpnetsecurity.com/2026/11/30/madape-phishing-kit-microsoft-365-device-code/", "published": "2026-11-30"}
+    {
+      "name": "Group-IB",
+      "url": "https://www.group-ib.com/blog/madape-microsoft-device-code-phishing-kit/",
+      "published": "2026-11-25"
+    },
+    {
+      "name": "Help Net Security",
+      "url": "https://www.helpnetsecurity.com/2026/11/30/madape-phishing-kit-microsoft-365-device-code/",
+      "published": "2026-11-30"
+    }
   ],
   "evidence": [
-    {"url": "https://www.group-ib.com/blog/madape-microsoft-device-code-phishing-kit/", "quote": "phishing components were observed on infrastructure associated with 97 root domains."},
-    {"url": "https://www.group-ib.com/blog/madape-microsoft-device-code-phishing-kit/", "quote": "155 root domains in the expanded infrastructure dataset."}
+    {
+      "url": "https://www.group-ib.com/blog/madape-microsoft-device-code-phishing-kit/",
+      "quote": "phishing components were observed on infrastructure associated with 97 root domains."
+    },
+    {
+      "url": "https://www.group-ib.com/blog/madape-microsoft-device-code-phishing-kit/",
+      "quote": "155 root domains in the expanded infrastructure dataset."
+    }
   ],
   "report": {
     "publisher": "Group-IB",
     "publisher_type": "vendor",
     "doc_id": "MadApe: The Code That Opens the Door",
     "published": "2026-11-25",
-    "key_findings": ["Previously undocumented Microsoft Device Code phishing kit", "Phishing components on infrastructure tied to 97 of 155 root domains", "No link to a known threat actor"],
-    "recommendations": ["Restrict Device Code authentication through Conditional Access", "Review Microsoft Entra sign-in logs using the Authentication Protocol filter"],
+    "key_findings": [
+      "Previously undocumented Microsoft Device Code phishing kit",
+      "Phishing components on infrastructure tied to 97 of 155 root domains",
+      "No link to a known threat actor"
+    ],
+    "recommendations": [
+      "Restrict Device Code authentication through Conditional Access",
+      "Review Microsoft Entra sign-in logs using the Authentication Protocol filter"
+    ],
     "iocs_available": true,
     "read_depth": "full",
     "url": "https://www.group-ib.com/blog/madape-microsoft-device-code-phishing-kit/"
   },
-  "validation": {"state": "corroborated", "checked_at": "2026-11-30T12:17:10Z", "note": "Group-IB's own report (primary) and Help Net Security's coverage both state the kit's Device Code mechanism and no actor attribution."},
+  "validation": {
+    "state": "corroborated",
+    "checked_at": "2026-11-30T12:17:10Z",
+    "note": "Group-IB's own report (primary) and Help Net Security's coverage both state the kit's Device Code mechanism and no actor attribution."
+  },
   "source_tier": "primary",
-  "sectors": {"values": ["cross-sector"], "basis": "inferred"},
-  "surface": {"value": "email-phishing", "basis": "stated"},
+  "sectors": {
+    "values": [
+      "cross-sector"
+    ],
+    "basis": "inferred"
+  },
+  "surface": {
+    "value": "email-phishing",
+    "basis": "stated"
+  },
   "first_seen": "2026-11-30T12:17:10Z",
-  "updated_at": "2026-11-30T12:17:10Z"
+  "updated_at": "2026-11-30T12:25:56Z",
+  "review": {
+    "state": "corrected",
+    "at": "2026-11-30T12:25:57Z",
+    "first_at": "2026-11-30T12:25:57Z",
+    "note": "tag: removed malware tag, report describes no malware",
+    "flags": [],
+    "categories": [
+      "tags"
+    ]
+  },
+  "qa_checked_at": "2026-11-30T12:25:57Z"
 }

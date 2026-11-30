@@ -1,43 +1,77 @@
 {
- "action": "The registry's advisory, as relayed by The Hacker News, says users of the hosted service need do nothing; operators who self-host the RubyGems.org software should update to a commit containing the fix.",
- "actor": "",
- "attack": [],
- "category": "vuln",
- "country": "United States",
- "cves": [],
- "date": "2026-11-26",
- "date_note": "GBHackers gives 26 November 2026 as the advisory's publication day; the pages give no earlier day.",
- "evidence": [
-  {"url": "https://thehackernews.com/2026/11/critical-rubygems-flaw-could-have-let.html", "quote": "A review of production telemetry and 29,100 gems published between October 5 and November 4 found \"no direct evidence of exploitation,\" the advisory says."},
-  {"url": "https://gbhackers.com/critical-rubygems-registry-vulnerability/", "quote": "The security advisory , published November 26, 2026, assigns the flaw a CVSS v4 score of 9.0 and tracks it as GHSA-7h7w-m82c-x2xg. No CVE is listed."}
- ],
- "exec": "The RubyGems.org maintainers fixed a flaw rated 9.0 in the registry's upload path; self-hosted operators must update, hosted users need do nothing.",
- "first_seen": "2026-11-30T12:14:58Z",
- "geo_basis": "country",
- "lat": 39.83,
- "lng": -98.58,
- "org": "RubyGems.org",
- "pin_type": "country",
- "place": "United States",
- "plain": "RubyGems.org fixed a serious flaw in how it reads gem upload metadata. Its maintainers say they reached code execution only in local testing, and a review of 29,100 gems found no direct evidence of exploitation.",
- "products": ["RubyGems.org"],
- "sector": "Software supply chain",
- "sectors": {"values": ["information-technology"], "basis": "inferred"},
- "severity": 2,
- "source_tier": "established",
- "sources": [
-  {"name": "The Hacker News: Critical RubyGems Flaw Could Have Let Any Gem Publisher Run Code on the Registry", "url": "https://thehackernews.com/2026/11/critical-rubygems-flaw-could-have-let.html", "published": "2026-11-30"},
-  {"name": "GBHackers: Critical RubyGems Registry Vulnerability Enables Remote Code Execution via YAML Deserialization", "url": "https://gbhackers.com/critical-rubygems-registry-vulnerability/", "published": "2026-11-30"}
- ],
- "status": "confirmed",
- "summary": "RubyGems.org's security advisory GHSA-7h7w-m82c-x2xg, tracked with no CVE and a CVSS score of 9.0 (GBHackers, The Hacker News), covers a flaw in its gem upload metadata parsing that let an account with a push-capable API key feed in an attacker-controlled regular expression. The Hacker News says the maintainers reached code execution only in local testing; a review of 29,100 gems found no direct evidence of exploitation. The hosted service is fixed.",
- "surface": {"value": "supply-chain", "basis": "inferred"},
- "tags": ["rce"],
- "title": "RubyGems.org fixes critical upload flaw that could allow code execution on registry servers",
- "updated_at": "2026-11-30T12:14:58Z",
- "validation": {
-  "state": "corroborated",
-  "checked_at": "2026-11-30T12:14:58Z",
-  "note": "Corroborated by two independent publishers, thehackernews.com (The Hacker News) and gbhackers.com (GBHackers), which each state the flaw, its identifier GHSA-7h7w-m82c-x2xg, the fix and that no CVE was assigned. The advisory itself could not be opened in this run."
- }
+  "action": "The registry's advisory, as relayed by The Hacker News, says users of the hosted service need do nothing; operators who self-host the RubyGems.org software should update to a commit containing the fix.",
+  "actor": "",
+  "attack": [],
+  "category": "vuln",
+  "country": "United States",
+  "cves": [],
+  "date": "2026-11-26",
+  "date_note": "GBHackers gives 26 November 2026 as the advisory's publication day; the pages give no earlier day.",
+  "evidence": [
+    {
+      "url": "https://thehackernews.com/2026/11/critical-rubygems-flaw-could-have-let.html",
+      "quote": "A review of production telemetry and 29,100 gems published between October 5 and November 4 found \"no direct evidence of exploitation,\" the advisory says."
+    },
+    {
+      "url": "https://gbhackers.com/critical-rubygems-registry-vulnerability/",
+      "quote": "The security advisory , published November 26, 2026, assigns the flaw a CVSS v4 score of 9.0 and tracks it as GHSA-7h7w-m82c-x2xg. No CVE is listed."
+    }
+  ],
+  "exec": "The RubyGems.org maintainers fixed a flaw rated 9.0 in the registry's upload path; self-hosted operators must update, hosted users need do nothing.",
+  "first_seen": "2026-11-30T12:14:58Z",
+  "geo_basis": "country",
+  "lat": 39.83,
+  "lng": -98.58,
+  "org": "RubyGems.org",
+  "pin_type": "country",
+  "place": "United States",
+  "plain": "RubyGems.org fixed a serious flaw in how it reads gem upload metadata. Its maintainers say they reached code execution only in local testing, and a review of 29,100 gems found no direct evidence of exploitation.",
+  "products": [
+    "RubyGems.org"
+  ],
+  "sector": "Software supply chain",
+  "sectors": {
+    "values": [
+      "information-technology"
+    ],
+    "basis": "inferred"
+  },
+  "severity": 2,
+  "source_tier": "established",
+  "sources": [
+    {
+      "name": "The Hacker News: Critical RubyGems Flaw Could Have Let Any Gem Publisher Run Code on the Registry",
+      "url": "https://thehackernews.com/2026/11/critical-rubygems-flaw-could-have-let.html",
+      "published": "2026-11-30"
+    },
+    {
+      "name": "GBHackers: Critical RubyGems Registry Vulnerability Enables Remote Code Execution via YAML Deserialization",
+      "url": "https://gbhackers.com/critical-rubygems-registry-vulnerability/",
+      "published": "2026-11-30"
+    }
+  ],
+  "status": "confirmed",
+  "summary": "RubyGems.org's security advisory GHSA-7h7w-m82c-x2xg, tracked with no CVE and a CVSS score of 9.0 (GBHackers, The Hacker News), covers a flaw in its gem upload metadata parsing that let an account with a push-capable API key feed in an attacker-controlled regular expression. The Hacker News says the maintainers reached code execution only in local testing; a review of 29,100 gems found no direct evidence of exploitation. The hosted service is fixed.",
+  "surface": {
+    "value": "supply-chain",
+    "basis": "inferred"
+  },
+  "tags": [
+    "rce"
+  ],
+  "title": "RubyGems.org fixes critical upload flaw that could allow code execution on registry servers",
+  "updated_at": "2026-11-30T12:14:58Z",
+  "validation": {
+    "state": "corroborated",
+    "checked_at": "2026-11-30T12:14:58Z",
+    "note": "Corroborated by two independent publishers, thehackernews.com (The Hacker News) and gbhackers.com (GBHackers), which each state the flaw, its identifier GHSA-7h7w-m82c-x2xg, the fix and that no CVE was assigned. The advisory itself could not be opened in this run."
+  },
+  "review": {
+    "state": "passed",
+    "at": "2026-11-30T12:25:57Z",
+    "first_at": "2026-11-30T12:25:57Z",
+    "note": "checked title, GHSA id, CVSS, 29,100 gems, advice against THN and GBHackers",
+    "flags": []
+  },
+  "qa_checked_at": "2026-11-30T12:25:57Z"
 }

@@ -34,7 +34,9 @@ async def ask(pg, q):
 async def run(browser, ok, serve, make_site, open_page, bundle):
     async def desktop(url):
         pg, errs = await open_page(browser, url, wait=1200)
-        ok("hoot: Ask Hoot bubble sits next to the rail's Hoot", await pg.locator("header.rail .askhoot").is_visible())
+        ok("hoot: Ask Hoot sits at the foot of the rail", await pg.locator("header.rail .askhoot").is_visible())
+        bx, xl = await pg.locator("header.rail .askhoot").bounding_box(), await pg.locator("header.rail .xlink").bounding_box()
+        ok("hoot: Ask Hoot is at the bottom of the rail, above X", bx["y"] > 500 and bx["y"] < xl["y"], (bx, xl))
         ok("hoot: the rail's Hoot is still the home link", await pg.get_attribute("header.rail a.brand", "href") == "./")
         await pg.click("header.rail .askhoot")
         await pg.wait_for_selector("#hootPanel[role=dialog]", state="visible", timeout=4000)
@@ -57,10 +59,13 @@ async def run(browser, ok, serve, make_site, open_page, bundle):
 
     async def phone(url):
         pg, errs = await open_page(browser, url.replace("index.html", "vulnerabilities.html"), w=390, h=844, wait=1200)
-        ok("hoot: phone shows the bubble in the top bar", await pg.locator(".askhoot:visible").count() == 1)
+        ok("hoot: phone shows Ask Hoot once", await pg.locator(".askhoot:visible").count() == 1)
+        bb, dk = await pg.locator(".askhoot:visible").bounding_box(), await pg.locator("header.rail .sitenav").bounding_box()
+        ok("hoot: on a phone Ask Hoot floats just above the dock", bb["y"] + bb["height"] <= dk["y"] and dk["y"] - (bb["y"] + bb["height"]) < 40, (bb, dk))
         await pg.locator(".askhoot:visible").click()
         await pg.wait_for_selector("#hootPanel", state="visible", timeout=4000)
         sheet, dock = await pg.locator("#hootPanel").bounding_box(), await pg.locator("header.rail .sitenav").bounding_box()
+        ok("hoot: on a phone Ask Hoot is hidden while the panel is open", await pg.locator(".askhoot:visible").count() == 0)
         ok("hoot: phone sheet sits above the dock", sheet["y"] + sheet["height"] <= dock["y"] + 1, (sheet, dock))
         ok("hoot: phone has no sideways scroll", await pg.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"))
         ok("hoot: no script errors (phone)", not errs, errs)

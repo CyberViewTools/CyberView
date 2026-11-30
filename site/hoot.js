@@ -166,7 +166,9 @@
     var b = document.createElement("button");
     b.type = "button"; b.className = "askhoot " + where; b.setAttribute("aria-label", "Ask Hoot"); b.setAttribute("aria-haspopup", "dialog"); b.title = "Ask Hoot";
     var dot = document.createElement("span"); dot.className = "askdot mood-" + (/^(calm|alert|sleepy|proud)$/.test(mood) ? mood : "calm"); dot.setAttribute("aria-hidden", "true");
-    b.appendChild(dot);
+    var orb = document.createElement("span"); orb.className = "askorb"; orb.setAttribute("aria-hidden", "true");
+    var face = document.createElement("img"); face.src = "logo.svg?v=2"; face.alt = ""; face.width = 34; face.height = 34; orb.appendChild(face);
+    b.appendChild(orb); b.appendChild(dot);
     var label = document.createElement("span"); label.className = "asklabel"; label.textContent = "Ask Hoot"; b.appendChild(label);
     b.addEventListener("click", function () { loadChat().then(function () { window.HootChat.open(b); }, function () {}); });
     return b;
@@ -176,11 +178,9 @@
     fetch("data/hoot-mood.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(function (m) {
       if (!m || m.enabled === false) return;
       var mood = hour < 5 ? "sleepy" : String(m.mood || "calm");
-      var brand = document.querySelector("header.rail a.brand");
-      if (brand && !document.querySelector("header.rail .askhoot")) brand.parentNode.insertBefore(bubble(mood, "inrail"), brand.nextSibling);
-      // the map page on a phone hides the rail's Hoot and shows its own in the page bar: the bubble goes beside that one
-      var own = document.querySelector("header.glass h1 .logo");
-      if (own && !document.querySelector("header.glass .askhoot")) own.parentNode.insertBefore(bubble(mood, "inbar"), own.nextSibling);
+      // at the foot of the rail on wide screens (above X); on phones rail.css floats it just above the dock
+      var rail = document.querySelector("header.rail");
+      if (rail && !rail.querySelector(".askhoot")) { var x = rail.querySelector(".xlink"); rail.insertBefore(bubble(mood, "inrail"), x || null); }
     });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", askHoot); else askHoot();

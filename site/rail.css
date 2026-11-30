@@ -118,28 +118,27 @@ body.wall{padding-left:0}
   body.nav-open{overflow:auto}
   body.wall{padding-bottom:0}
 }
-/* Ask Hoot (site/hoot.js): opens Hoot's chat panel (site/hoot.css). Hoot himself stays the home link. On wide screens it is
-   a bubble in the rail like the sections, in Hoot's Aurora colours with its name under it; on phones a small pill beside Hoot. */
+/* Ask Hoot (site/hoot.js): Hoot's own face in his Aurora ring, at the foot of the rail on wide screens (above X) and floating
+   just above the dock on phones. It opens his chat panel (site/hoot.css); Hoot at the top of the rail stays the home link. */
 .askhoot{all:unset;box-sizing:border-box;position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;flex:none;cursor:pointer;
   color:var(--ink,#f5f5f7);font:600 9.5px/1.15 var(--font,Inter,system-ui,sans-serif);letter-spacing:-.15px;text-align:center;-webkit-tap-highlight-color:transparent}
-.askhoot::before{content:"";flex:none;width:42px;height:42px;border-radius:50%;box-sizing:border-box;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='8.5' cy='11' r='3'/%3E%3Ccircle cx='15.5' cy='11' r='3'/%3E%3Cpath d='M11 15.5l1 1.5 1-1.5M5 6.5l2.5 1.6M19 6.5l-2.5 1.6'/%3E%3C/svg%3E") center/22px no-repeat,
-    linear-gradient(135deg,#a78bfa,#6a7cf6 55%,#22d3c5);box-shadow:0 6px 18px rgba(106,124,246,.38),inset 0 1px 0 rgba(255,255,255,.35)}
-.askhoot:hover::before{transform:scale(1.06)}
+.askorb{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;box-sizing:border-box;padding:3px;
+  background:linear-gradient(135deg,#a78bfa,#6a7cf6 55%,#22d3c5);box-shadow:0 6px 18px rgba(106,124,246,.40);transition:transform .2s cubic-bezier(.3,1.4,.5,1)}
+.askorb img{display:block;width:40px;height:40px;border-radius:50%;background:#2b2f3a}
+.askhoot:hover .askorb{transform:scale(1.07) rotate(-6deg)}
 .askhoot:focus-visible{outline:none}
-.askhoot:focus-visible::before{box-shadow:0 0 0 2px #fff,0 0 0 4px #6a7cf6}
-.askdot{position:absolute;top:0;right:calc(50% - 22px);width:10px;height:10px;border-radius:50%;background:#22d3c5;box-shadow:0 0 0 2px rgba(26,28,36,.95)}
+.askhoot:focus-visible .askorb{box-shadow:0 0 0 2px #fff,0 0 0 4px #6a7cf6}
+.askdot{position:absolute;top:1px;right:calc(50% - 23px);width:11px;height:11px;border-radius:50%;background:#22d3c5;box-shadow:0 0 0 2px rgba(40,44,54,.95)}
 .askdot.mood-alert{background:var(--c-incident,#e66767)}.askdot.mood-sleepy{background:#8b9cf8}.askdot.mood-proud{background:#22d3c5}
-.rail .askhoot.inrail{align-self:center;margin:-2px 0 12px}
-header.glass .askhoot.inbar{display:none}
+.rail .askhoot.inrail{align-self:center;margin:6px 0 2px}
+body.hoot-open .askhoot{visibility:hidden}
 @media (max-width:900px),(max-height:520px) and (pointer:coarse){
-  .askhoot{flex-direction:row;gap:7px;height:34px;padding:0 13px 0 5px;border-radius:999px;font-size:13px;letter-spacing:0;
-    background:linear-gradient(135deg,rgba(167,139,250,.30),rgba(34,211,197,.18));border:1px solid rgba(167,139,250,.45)}
-  .askhoot::before{width:24px;height:24px;background-size:15px,auto;box-shadow:none}
-  .askdot{top:-2px;right:-2px}
-  .rail .askhoot.inrail{margin:0 0 0 10px}
-  header.rail.onmap .askhoot.inrail{display:none}
-  header.glass h1 .askhoot.inbar{display:inline-flex;margin-left:8px;vertical-align:middle}
+  .rail .askhoot.inrail{position:fixed;z-index:15;right:14px;bottom:calc(var(--dockh) + 22px + env(safe-area-inset-bottom,0px));margin:0}
+  .askhoot .asklabel{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .askorb{width:54px;height:54px}.askorb img{width:48px;height:48px}
+  .askdot{right:1px;top:1px}
+  /* the map page's own buttons at the bottom of a phone move left of Hoot */
+  #toMap{right:80px}
 }
 
 @media print{header.rail,.navsheet,.askhoot{display:none!important}body{padding-left:0!important;padding-bottom:0!important}}

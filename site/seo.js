@@ -16,6 +16,11 @@
       { "@type": "WebSite", "@id": "https://cyberview.tools/#site", "name": "CyberView",
         "alternateName": ["CyberView Tools", "CyberView AI", "cyberview.tools"], "url": "https://cyberview.tools/", "inLanguage": "en",
         "about": "Cyber threats, exploited vulnerabilities and infrastructure outages worldwide",
+        "publisher": { "@id": "https://cyberview.tools/#org" } },
+      { "@type": "SoftwareApplication", "@id": "https://cyberview.tools/#hoot", "name": "Hoot",
+        "alternateName": ["Ask Hoot", "Hoot the owl", "CyberView owl", "CyberView Hoot", "Cyber owl"], "url": "https://cyberview.tools/about.html#meet-hoot",
+        "applicationCategory": "SecurityApplication", "operatingSystem": "Web browser", "isAccessibleForFree": true,
+        "description": "Hoot, the CyberView owl, answers questions about cyber threats, exploited flaws, threat actors and outages from CyberView's published records, in the browser, with no AI model and nothing stored.",
         "publisher": { "@id": "https://cyberview.tools/#org" } }
     ]
   };

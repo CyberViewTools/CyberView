@@ -22,7 +22,8 @@ self.onmessage = function (ev) {
     } catch (e) {
       reply = { intent: null, mood: "calm", parts: [{ kind: "text", text: "Something went wrong on my perch. Try that again?" }], chips: [] };
     }
-    self.postMessage({ id: m.id, reply: reply, built_at: d ? d.built_at : "" });
+    var st = null; try { st = d ? self.HootEngine.stats(d.kb, Date.now()) : null; } catch (e) { st = null; }
+    self.postMessage({ id: m.id, reply: reply, built_at: d ? d.built_at : "", stats: st });
   });
 };
 load();

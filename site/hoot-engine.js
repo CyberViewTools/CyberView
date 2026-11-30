@@ -224,7 +224,8 @@
   }
 
   function card(d) {
-    return { title: d.title, meta: [TYPE[d.t] || "", d.date, d.country].filter(Boolean).join(" · "), url: d.url, t: d.t, sev: d.sev || 0 };
+    return { title: d.title, meta: [TYPE[d.t] || "", d.date, d.country].filter(Boolean).join(" · "), url: d.url, t: d.t, sev: d.sev || 0,
+      kind: TYPE[d.t] || "", cat: d.t === "event" ? (d.tags || [])[0] || "" : d.t, date: d.date || "", country: d.country || "" };
   }
   function filtersOf(ents, use, opts) {
     var f = { now: opts.now };
@@ -317,6 +318,13 @@
     return { intent: it ? it.id : null, mood: mood, parts: parts, chips: chips || (persona.starter_chips || []).slice(0, 3) };
   }
 
-  root.HootEngine = { tokenize: tokenize, clip: clip, fold: fold, phrase: phrase, vocab: vocab, correct: correct, entities: entities, search: search, passes: passes,
+  // the week in three numbers, for the panel's header
+  function weekStats(kb, now) {
+    var f = (kb && kb.facts) || {}, c = f.counts || {}, cut = dayMinus(now || Date.now(), 7), ex = 0;
+    ((kb && kb.docs) || []).forEach(function (d) { if (d.t === "kev" && (d.date || "") >= cut) ex++; });
+    return { week: c.week || 0, high: (c.by_severity || {})["3"] || 0, exploited: ex, threat: f.threat || "calm" };
+  }
+
+  root.HootEngine = { stats: weekStats, tokenize: tokenize, clip: clip, fold: fold, phrase: phrase, vocab: vocab, correct: correct, entities: entities, search: search, passes: passes,
     moodOf: moodOf, ageNote: ageNote, fill: fill, pick: pick, matchIntent: matchIntent, answer: answer };
 })(typeof self !== "undefined" ? self : this);

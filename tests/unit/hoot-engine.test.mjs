@@ -174,3 +174,15 @@ test("an actor answer includes events that name the actor with extra words", () 
   const name = kb.docs.find((a) => a.t === "actor" && ev.actor.toLowerCase().startsWith(a.title.toLowerCase() + " ")).title;
   assert.ok(H.passes(ev, { actor: name }));
 });
+
+test("cards carry the record's category, kind and date for the panel", () => {
+  const r = H.answer(kb, brain, "what's new", opts());
+  const c = r.parts.find((p) => p.kind === "cards").cards[0];
+  assert.ok(c.cat && c.kind === "Event" && /^\d{4}-\d{2}-\d{2}$/.test(c.date), JSON.stringify(plain(c)));
+});
+
+test("stats summarise the week for the panel header", () => {
+  const s = H.stats(kb, NOW);
+  assert.equal(s.week, kb.facts.counts.week);
+  assert.ok(typeof s.high === "number" && typeof s.exploited === "number");
+});

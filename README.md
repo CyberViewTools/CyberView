@@ -55,3 +55,7 @@ Context data: [IODA](https://ioda.inetintel.cc.gatech.edu/) (Georgia Tech Intern
 ## Licence
 
 CyberView is **proprietary** — copyright (c) 2026 the CyberView maintainer (cyberview.tools), all rights reserved (`LICENSE`). The source is public to be read and audited, but may not be copied, redistributed, modified, hosted or run as a service without written permission. Two exceptions: the third-party libraries in `site/vendor/` keep their own licences (`THIRD_PARTY_NOTICES`), and the downloadable scanner in `scanner/` has its own end-user terms (`scanner/LICENSE`). Files obtained before this change remain under the MIT licence they were released under. Permissions: cyberviewthreats@gmail.com.
+
+## Ask Hoot
+
+Hoot, the owl in the logo, is CyberView's assistant: tap the bubble beside him and ask in plain words. He answers in the visitor's browser from `site/data/hoot.json`, rebuilt by `scripts/hoot-build.mjs` at every deploy, with no AI model and no server: nothing typed is sent or stored. His character, lines, understanding and test set live in `config/hoot/`; `npm run hoot` lints them and runs the test set against a pinned real-data fixture. `config/site.json` `hoot.enabled: false` switches him off site-wide at the next build.

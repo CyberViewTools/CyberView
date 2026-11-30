@@ -167,6 +167,7 @@
     b.type = "button"; b.className = "askhoot " + where; b.setAttribute("aria-label", "Ask Hoot"); b.setAttribute("aria-haspopup", "dialog"); b.title = "Ask Hoot";
     var dot = document.createElement("span"); dot.className = "askdot mood-" + (/^(calm|alert|sleepy|proud)$/.test(mood) ? mood : "calm"); dot.setAttribute("aria-hidden", "true");
     b.appendChild(dot);
+    var label = document.createElement("span"); label.className = "asklabel"; label.textContent = "Ask Hoot"; b.appendChild(label);
     b.addEventListener("click", function () { loadChat().then(function () { window.HootChat.open(b); }, function () {}); });
     return b;
   }

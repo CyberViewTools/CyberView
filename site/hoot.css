@@ -1,65 +1,118 @@
-/* Hoot's chat panel (site/hoot-chat.js), loaded the first time the Ask Hoot bubble is tapped. Glass like the rest of the site.
-   Wide screens: a rounded panel beside the rail, never over it. Phones: a sheet above the dock, the page dimmed behind it.
+/* Hoot's chat panel (site/hoot-chat.js), loaded the first time Ask Hoot is tapped.
+   It uses the site's own glass (the rail's) and colours: Hoot's Aurora (the logo's violet, indigo and teal) for Hoot
+   himself and the Ask button, and the map's validated category colours for the records he finds (severity is said in
+   words, as on the map). Wide screens: a full-height drawer beside the rail, never over it. Phones: a sheet above the dock.
    It sits above the rail and dock (z-index 16) as dialogs do (rule 17). */
-.hootdim{position:fixed;inset:0;z-index:14;background:rgba(8,10,14,.28)}
+.hootpanel{--hv:#a78bfa;--hi:#6a7cf6;--ht:#22d3c5;--aurora:linear-gradient(135deg,var(--hv),var(--hi) 55%,var(--ht));
+  position:fixed;z-index:16;top:12px;bottom:12px;left:calc(var(--railw,96px) + 4px);width:404px;max-width:calc(100vw - var(--railw,96px) - 20px);
+  display:flex;flex-direction:column;box-sizing:border-box;border-radius:30px;overflow:hidden;
+  color:var(--ink,#f5f5f7);font:14.5px/1.5 var(--font,Inter,system-ui,sans-serif);
+  background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.02) 45%),rgba(26,28,36,.78);
+  -webkit-backdrop-filter:blur(28px) saturate(185%);backdrop-filter:blur(28px) saturate(185%);
+  border:1px solid rgba(255,255,255,.14);box-shadow:0 18px 50px rgba(0,0,0,.40),inset 0 1px 0 rgba(255,255,255,.16)}
+.hootpanel[hidden]{display:none}
+.hootdim{position:fixed;inset:0;z-index:14;background:rgba(8,10,16,.30)}
 .hootdim[hidden]{display:none}
 @media (min-width:901px) and (min-height:521px),(min-width:901px) and (pointer:fine){.hootdim{background:transparent}}
-.hootpanel{position:fixed;z-index:16;left:calc(var(--railw,96px) + 8px);bottom:14px;width:380px;max-width:calc(100vw - var(--railw,96px) - 24px);
-  height:min(620px,calc(100vh - 28px));display:flex;flex-direction:column;box-sizing:border-box;padding:12px 12px 10px;border-radius:26px;
-  color:var(--ink,#f5f5f7);font:14px/1.45 var(--font,Inter,system-ui,sans-serif);
-  background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.02) 40%),rgba(24,26,34,.84);
-  -webkit-backdrop-filter:blur(28px) saturate(180%);backdrop-filter:blur(28px) saturate(180%);
-  border:1px solid rgba(255,255,255,.16);box-shadow:0 22px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.16)}
-.hootpanel[hidden]{display:none}
-@media (prefers-reduced-motion:no-preference){.hootpanel:not([hidden]){animation:hootin .22s cubic-bezier(.2,.8,.2,1)}}
-@keyframes hootin{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
-.hoothead{display:flex;align-items:center;gap:10px;padding:2px 4px 10px;border-bottom:1px solid rgba(255,255,255,.10)}
-.hootface{width:40px;height:40px;border-radius:50%;padding:3px;box-sizing:border-box;background:rgba(255,255,255,.06);box-shadow:0 0 0 1.5px rgba(108,182,255,.35);transition:box-shadow .3s,transform .3s}
-.hootwho{display:flex;flex-direction:column;flex:1;min-width:0}
-.hootwho strong{font:700 16px var(--font-display,var(--font,system-ui))}
-.hootmood{font-size:12px;color:var(--muted,#b9bdc6)}
-.hootclose{all:unset;cursor:pointer;width:34px;height:34px;border-radius:50%;text-align:center;font-size:22px;line-height:34px;color:var(--muted,#b9bdc6);background:rgba(255,255,255,.06)}
-.hootclose:hover{color:var(--ink,#f5f5f7);background:rgba(255,255,255,.14)}
-.hootclose:focus-visible,.hchip:focus-visible,.hootsend:focus-visible{outline:2px solid var(--accent,#6cb6ff);outline-offset:1px}
-/* moods: the face's ring and a small lift */
-.mood-alert .hootface{box-shadow:0 0 0 2px #f59e0b,0 0 14px rgba(245,158,11,.45)}
-.mood-alert .hootmood{color:#fbbf24}
-.mood-sleepy .hootface{box-shadow:0 0 0 1.5px rgba(139,156,248,.55);transform:rotate(-6deg)}
-.mood-proud .hootface{box-shadow:0 0 0 2px #22d3c5,0 0 14px rgba(34,211,197,.4)}
-@media (prefers-reduced-motion:no-preference){.thinking .hootface{animation:hoottilt .9s ease-in-out infinite}}
-@keyframes hoottilt{0%,100%{transform:rotate(0)}50%{transform:rotate(-12deg)}}
-.hootlog{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:10px 2px;display:flex;flex-direction:column;gap:8px;scrollbar-width:thin;scroll-behavior:smooth}
-.hmsg{max-width:92%;padding:9px 12px;border-radius:18px;word-wrap:break-word;overflow-wrap:anywhere}
-.hmsg p{margin:0}.hmsg p+p{margin-top:6px}
-.hmsg.you{align-self:flex-end;background:rgba(108,182,255,.22);border:1px solid rgba(108,182,255,.28);border-bottom-right-radius:6px;white-space:pre-wrap}
-.hmsg.hoot{align-self:flex-start;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.10);border-bottom-left-radius:6px}
-.typing{display:flex;gap:4px;padding:12px 14px}
-.typing span{width:6px;height:6px;border-radius:50%;background:var(--muted,#b9bdc6);opacity:.5}
+@media (prefers-reduced-motion:no-preference){.hootpanel:not([hidden]){animation:hootin .24s cubic-bezier(.2,.8,.2,1)}}
+@keyframes hootin{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:none}}
+
+/* Hoot himself: the one bold thing. His face sits in an Aurora ring that turns while he thinks and changes with his mood. */
+.hoothead{display:flex;align-items:center;gap:12px;padding:16px 14px 14px 16px}
+.hootorb{position:relative;flex:none;width:58px;height:58px;border-radius:50%;padding:3px;box-sizing:border-box;background:var(--aurora)}
+.hootorb::after{content:"";position:absolute;inset:-6px;border-radius:50%;background:var(--aurora);filter:blur(12px);opacity:.35;z-index:-1}
+.hootface{display:block;width:52px;height:52px;border-radius:50%;background:#141620;transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+@media (prefers-reduced-motion:no-preference){
+  .thinking .hootorb{animation:hootspin 1.6s linear infinite}
+  .thinking .hootface{animation:hootcounter 1.6s linear infinite}
+  .thinking .hootorb .hootface{transform:rotate(-14deg)}
+}
+@keyframes hootspin{to{filter:hue-rotate(360deg)}}
+@keyframes hootcounter{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(10deg)}}
+.mood-alert .hootorb{background:linear-gradient(135deg,var(--c-incident,#e66767),var(--hv) 70%)}
+.mood-alert .hootorb::after{opacity:.55}
+.mood-sleepy .hootorb{filter:saturate(.55) brightness(.9)}
+.mood-sleepy .hootface{transform:rotate(-8deg)}
+.mood-proud .hootorb{background:linear-gradient(135deg,var(--ht),var(--hi))}
+.hootwho{display:flex;flex-direction:column;flex:1;min-width:0;line-height:1.3}
+.hootwho strong{font:700 20px/1.1 var(--font-display,var(--font,system-ui));letter-spacing:-.01em}
+.hootmood{font-size:12.5px;color:var(--ink,#f5f5f7);opacity:.85}
+.mood-alert .hootmood{color:#ffb4a8}
+.hootwatch{font-size:11.5px;color:var(--muted,#b9bdc6)}
+.hootwatch:empty{display:none}
+.hooticon{all:unset;box-sizing:border-box;flex:none;width:36px;height:36px;border-radius:50%;cursor:pointer;display:grid;place-items:center;color:var(--muted,#b9bdc6);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.10)}
+.hooticon::before{content:"";width:16px;height:16px;background:currentColor;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+.hooticon:hover{color:var(--ink,#f5f5f7);background:rgba(255,255,255,.15)}
+.hootclose{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E")}
+.hootagain{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12a8 8 0 1 0 2.4-5.7L4 8.5'/%3E%3Cpath d='M4 3.5v5h5'/%3E%3C/svg%3E")}
+.hooticon:focus-visible,.htile:focus-visible,.hchip:focus-visible,.hootsend:focus-visible,.hmore:focus-visible,.hrow:focus-visible,.hlink:focus-visible{outline:2px solid var(--hi);outline-offset:2px}
+
+/* the conversation */
+.hootlog{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:6px 16px 12px;display:flex;flex-direction:column;gap:12px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.2) transparent;border-top:1px solid rgba(255,255,255,.08)}
+.hmsg{max-width:100%;overflow-wrap:anywhere}
+.hmsg p{margin:0}.hmsg p+p{margin-top:8px}
+.hmsg.hoot{align-self:stretch;padding:8px 2px 2px}
+.hmsg.hoot.welcome p:first-child{font:600 17px/1.4 var(--font-display,var(--font,system-ui))}
+.hmsg.you{align-self:flex-end;max-width:85%;padding:8px 14px;border-radius:20px 20px 6px 20px;color:#fff;white-space:pre-wrap;
+  background:linear-gradient(135deg,rgba(167,139,250,.42),rgba(106,124,246,.42));border:1px solid rgba(167,139,250,.45)}
+.typing{display:flex;gap:5px;padding:12px 4px}
+.typing span{width:7px;height:7px;border-radius:50%;background:var(--aurora);opacity:.45}
 @media (prefers-reduced-motion:no-preference){.typing span{animation:hootdot 1s infinite}.typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}}
-@keyframes hootdot{0%,100%{opacity:.3;transform:none}50%{opacity:1;transform:translateY(-2px)}}
-.hcards{display:flex;flex-direction:column;gap:6px;margin-top:8px}
-.hcard{display:flex;flex-direction:column;gap:2px;padding:8px 10px;border-radius:14px;text-decoration:none;color:var(--ink,#f5f5f7);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.10);border-left:3px solid rgba(255,255,255,.25)}
-a.hcard:hover{background:rgba(255,255,255,.12)}
-.hcard.sev3{border-left-color:#f87171}.hcard.sev2{border-left-color:#fbbf24}
-.hct{font-weight:600;font-size:13px;line-height:1.35}
-.hcm{font-size:11.5px;color:var(--muted,#b9bdc6)}
-.hlinks{margin:8px 0 0;padding:0 0 0 18px}
-.hlinks li{margin:3px 0}
-.hlink{color:var(--accent,#6cb6ff)}
-.hootchips{display:flex;flex-wrap:wrap;gap:6px;padding:6px 0 8px}
+@keyframes hootdot{0%,100%{opacity:.3;transform:none}50%{opacity:1;transform:translateY(-3px)}}
+
+/* four ways in, on the greeting */
+.htiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.htile{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:3px;padding:12px 13px;border-radius:18px;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.11);transition:background .15s,border-color .15s}
+.htile strong{font:600 14px/1.25 var(--font-display,var(--font,system-ui))}
+.htile span{font-size:12px;line-height:1.35;color:var(--muted,#b9bdc6)}
+.htile:hover{background:rgba(255,255,255,.11);border-color:rgba(167,139,250,.5)}
+
+/* what he found: quiet rows, each with the map's colour for its kind of record */
+.hresults{display:flex;flex-direction:column;margin-top:10px;border-radius:18px;overflow:hidden;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09)}
+.hrow{display:flex;gap:11px;align-items:flex-start;padding:10px 12px;text-decoration:none;color:var(--ink,#f5f5f7)}
+.hrow+.hrow{border-top:1px solid rgba(255,255,255,.07)}
+a.hrow:hover{background:rgba(255,255,255,.07)}
+.hrow[hidden]{display:none}
+.hdot{flex:none;width:9px;height:9px;margin-top:6px;border-radius:50%;background:var(--muted,#b9bdc6)}
+.c-incident .hdot{background:var(--c-incident,#e66767)}.c-report .hdot{background:var(--c-report,#9085e9)}.c-vuln .hdot,.c-kev .hdot,.c-cve .hdot,.c-ics .hdot{background:var(--c-vuln,#c98500)}
+.c-policy .hdot,.c-community .hdot{background:var(--c-policy,#199e70)}.c-enforcement .hdot{background:var(--c-enforcement,#3987e5)}.c-investment .hdot{background:var(--c-investment,#0ca30c)}
+.c-outage .hdot{background:var(--c-outage,#d55181)}.c-actor .hdot,.c-library .hdot{background:var(--hv)}.c-page .hdot{background:var(--ht)}
+.hrbody{display:flex;flex-direction:column;gap:2px;min-width:0}
+.hct{font-weight:600;font-size:13.5px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hcm{font-size:12px;color:var(--muted,#b9bdc6)}
+.hhigh{margin-left:8px;font-weight:600;color:#ffb4a8}
+.hmore{all:unset;cursor:pointer;padding:9px 12px;font-size:12.5px;font-weight:600;color:var(--hv);border-top:1px solid rgba(255,255,255,.07)}
+.hmore:hover{background:rgba(255,255,255,.06)}
+.hlinks{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.hlink{display:block;padding:9px 12px;border-radius:14px;font-weight:600;font-size:13.5px;text-decoration:none;color:var(--ink,#f5f5f7);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.11)}
+a.hlink:hover{background:rgba(255,255,255,.12)}
+a.hlink.out::after{content:" (opens the official site)";font-weight:400;color:var(--muted,#b9bdc6)}
+span.hlink{font-weight:400;color:var(--muted,#b9bdc6)}
+
+/* next questions, the box, the footer */
+.hootchips{display:flex;gap:6px;padding:8px 16px 4px;overflow-x:auto;scrollbar-width:none}
 .hootchips:empty{display:none}
-.hchip{all:unset;cursor:pointer;padding:6px 11px;border-radius:999px;font-size:12.5px;color:var(--ink,#f5f5f7);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14)}
-.hchip:hover{background:rgba(255,255,255,.16)}
-.hootform{display:flex;gap:6px;padding:4px;border-radius:999px;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.14)}
-.hootform:focus-within{border-color:var(--accent,#6cb6ff)}
-#hootInput{all:unset;flex:1;min-width:0;padding:8px 12px;font-size:15px;color:var(--ink,#f5f5f7)}
+.hchip{all:unset;flex:none;cursor:pointer;padding:7px 12px;border-radius:999px;font-size:12.5px;color:var(--ink,#f5f5f7);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13)}
+.hchip:hover{border-color:rgba(167,139,250,.6);background:rgba(167,139,250,.14)}
+.hootform{display:flex;align-items:center;gap:6px;margin:8px 12px 0;padding:5px 5px 5px 6px;border-radius:999px;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.14)}
+.hootform:focus-within{border-color:var(--hv);box-shadow:0 0 0 3px rgba(167,139,250,.18)}
+#hootInput{all:unset;flex:1;min-width:0;padding:8px 10px;font-size:15px;color:var(--ink,#f5f5f7)}
 #hootInput::placeholder{color:var(--muted,#b9bdc6)}
-.hootsend{all:unset;cursor:pointer;padding:7px 14px;border-radius:999px;font-weight:600;font-size:13.5px;color:#0b1220;background:var(--accent,#6cb6ff)}
-.hootfoot{margin:8px 4px 0;font-size:10.5px;line-height:1.35;color:var(--muted,#b9bdc6);text-align:center}
+.hootsend{all:unset;cursor:pointer;flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--aurora);box-shadow:0 4px 14px rgba(106,124,246,.4)}
+.hootsend::before{content:"";width:18px;height:18px;background:#fff;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 19V5M6 11l6-6 6 6'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 19V5M6 11l6-6 6 6'/%3E%3C/svg%3E") center/contain no-repeat}
+.hootfoot{margin:8px 16px 12px;font-size:10.5px;line-height:1.35;color:var(--muted,#b9bdc6);opacity:.8;text-align:center}
+
 /* phones: a sheet above the dock */
 @media (max-width:900px),(max-height:520px) and (pointer:coarse){
-  .hootpanel{left:10px;right:10px;width:auto;max-width:none;bottom:calc(var(--dockh,66px) + 20px + env(safe-area-inset-bottom,0px));
-    height:min(72vh,calc(100vh - var(--dockh,66px) - 60px));border-radius:26px}
+  .hootpanel{top:auto;left:10px;right:10px;width:auto;max-width:none;bottom:calc(var(--dockh,66px) + 20px + env(safe-area-inset-bottom,0px));
+    height:min(78vh,calc(100vh - var(--dockh,66px) - 56px));border-radius:28px;background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.02) 45%),rgba(26,28,36,.92)}
+  @media (prefers-reduced-motion:no-preference){.hootpanel:not([hidden]){animation:hootup .24s cubic-bezier(.2,.8,.2,1)}}
+  .hoothead{padding:14px 12px 12px 14px}
+  .hootorb{width:50px;height:50px}.hootface{width:44px;height:44px}
   #hootInput{font-size:16px}   /* 16px stops phones zooming in on the field */
 }
+@keyframes hootup{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @media print{.hootpanel,.hootdim{display:none!important}}

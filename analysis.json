@@ -1,762 +1,833 @@
 {
-  "generated_at": "2026-11-29T18:58:53Z",
-  "summary": "Supplier breaches keep spreading: PLAID KARTE notices continue in Japan, Douzone Bizon's backup service adds a Seoul public centre, and an attack on German IT provider Planet IC took NRW.Bank's and Greifswald's websites offline (each stated by the victim). Refrigeration controls tampered with in Slovenia, Switzerland and Italy remain unexplained; the Danfoss KEV connection is an inference. Hong Kong adds Bupa, Prudential, AEON Credit and CIC to its run of breaches while Korea's privacy regulator stays in emergency mode. Kaspersky reports the CyberStrikeAI framework used against schools in Latin America and Africa, the same public tool Wiz saw, which is not proof of one actor. Andorra's police and main newspaper were defaced under one signature, and Ghana's central bank cut transfer limits after attacks disrupted payments. Crypto apps now warn users on iOS 18.4 to 18.7 about exploit kits. Drupal SA-CORE-2026-019 remains the most urgent patch.",
-  "patterns": [
+ "generated_at": "2026-11-30T23:53:07Z",
+ "summary": "Suppliers carried the week's widest breaches: Planet IC now confirms the data-centre intrusion behind the German outages, call-centre contractor MetaM reaches a second Korean customer, and Deichmann's shop breach reaches Dosenbach (each stated by the victim or the supplier). Portugal and Sweden joined the national warnings about ARTEX-style AI attack tools, while a Rhysida affiliate and a payment-card thief were found running agents. Hong Kong answered its breach wave with 18 measures and planned fines; Korean market bodies and Taiwanese banks reported intrusions. Patch Shibboleth SP now. Inferred links are labelled as such; timing alone is never treated as cause.",
+ "patterns": [
+  {
+   "id": "supplier-cascades",
+   "title": "One supplier, many victims: Planet IC's attack now confirmed by the provider, MetaM hits Creverse after Air Premia, Deichmann's shop breach reaches Dosenbach, PLAID KARTE and Douzone notices continue",
+   "kind": "stated",
+   "confidence": 3,
+   "narrative": "The week's largest breaches ran through a supplier, and each link below is stated by a victim or the supplier itself. Germany: Schwerin IT provider Planet IC now says intruders reached servers in its data centre on the evening of Nov 21; websites of towns, offices and firms in Mecklenburg-Vorpommern have been offline since, and NRW.Bank (Nov 26) and Greifswald (Nov 28) had already taken their sites down. The prosecutor says there is no evidence yet that data was taken, while all-about-security reports a data outflow at one customer. Korea: call-centre contractor MetaM, already named by Air Premia (Nov 26), is now named by academy operator Creverse, which says only 16 phone numbers leaked. Retail: Dosenbach-Ochsner writes that data from purchases in the Deichmann Group online shop was accessed, the same incident Deichmann and Ochsner Sport reported; dm says its product-review provider (Bazaarvoice, per BleepingComputer) was breached in October. Japan: PLAID KARTE notices continue, with Nikkei counting about 5.4 million Nikkei ID records, and IIJ says its ISP mail SaaS exposed up to 309,342 addresses across up to 13 operators. Korea's Douzone Bizon backup-service cascade adds a Seoul public centre. For defenders: list which providers host your website, run your call centre, store your backups or collect your reviews, and ask each how and how fast it will tell you.",
+   "caveat": "Each supplier link is stated by the victim or the supplier, but victim counts and data types are each company's own and KARTE counts are often record counts, not people. It is not confirmed that the Planet IC intrusion is one event rather than several. The PLAID (Nov 13), Arara (Nov 16) and Damyang Douzone (Nov 20) notices predate this window and are kept as anchors. The Bazaarvoice name for dm's provider comes from BleepingComputer, not from dm's own notice.",
+   "event_ids": [
+    "plaid-karte-unauthorized-access-2026-11",
+    "peach-aviation-karte-9-44-million-records-2026-11",
+    "new-balance-japan-karte-374-million-records-2026-11",
+    "shueisha-karte-jump-characters-store-leak-2026-11",
+    "athenia-karte-customer-data-leak-2026-11",
+    "kokubu-roji-nihonbashi-karte-leak-2026-11",
+    "jcb-karte-myjcb-management-codes-leak-2026-11",
+    "shikoku-bank-mikatano-karte-email-leak-2026-11",
+    "kaunet-karte-300525-records-leak-2026-11",
+    "damyang-cultural-foundation-douzone-bizon-breach-2026-11",
+    "douzone-bizon-backup-breach-genesis-lab-incheon-airport-facilities-2026-11",
+    "east-security-douzone-bizon-backup-breach-2026-11",
+    "seoul-public-interest-center-douzone-bizon-breach-2026-11",
+    "nrw-bank-website-offline-planet-ic-attack-2026-11",
+    "greifswald-website-offline-planet-ic-attack-2026-11",
+    "planet-ic-schwerin-provider-attack-websites-offline-2026-11",
+    "air-premia-callcenter-contractor-metam-breach-2026-11",
+    "creverse-metam-contractor-breach-2026-11",
+    "osaka-arara-email-leak-2026-11",
+    "osaka-university-arara-email-leak-2026-11",
+    "deichmann-online-store-data-theft-2026-11",
+    "ochsner-sport-online-store-data-access-2026-11",
+    "dosenbach-customer-data-incident-2026-11",
+    "dm-review-provider-breach-2026-11",
+    "iij-mail-saas-unauthorized-access-2026-11",
+    "nikkei-id-karte-5-4-million-records-leak-2026-11"
+   ],
+   "chain": [
+    "plaid-karte-unauthorized-access-2026-11",
+    "jcb-karte-myjcb-management-codes-leak-2026-11",
+    "peach-aviation-karte-9-44-million-records-2026-11",
+    "nikkei-id-karte-5-4-million-records-leak-2026-11"
+   ],
+   "edges": [
     {
-      "id": "refrigeration-ot",
-      "title": "Freezers and cooling controls tampered with in Slovenia, Switzerland and Italy, as Danfoss refrigeration controllers enter KEV",
-      "kind": "inferred",
-      "confidence": 2,
-      "narrative": "Within two days, three countries reported attackers changing the settings of refrigeration systems over the internet. In Tolmin, Slovenia, someone set a freezer chamber at the Salamerija Alpija meat plant to 100°C and locked a technician out of the cooling controls; staff caught it in time, and the cooperative disconnected all cooling systems from the network (STA; Cyber Security News). Watson reports a Bern butcher's freezer was raised to 50-70°C and calls it the first publicly known attack of this kind in Switzerland; it also reports attacks on three Volg branches and failed attempts at Coop. In Graffignana (Lodi), Il Cittadino reports the units at a supermarket were switched to 'off' and 'defrost', and technicians said they were handling about thirty similar cases. Belgian police had already advised removing default 'admin' users after attacks on internet-reachable supermarket cooling systems. On the vendor side, INCIBE-CERT says older Danfoss AK-SC and AK-SM controllers ship with documented default credentials (no fix), CISA published an unpatched critical flaw in the Danfoss AK-SM 8xxA, and on Nov 25 CISA added three Danfoss AK-SM 800A flaws to KEV, which means exploitation is known. Elsewhere in operational settings, ThreatDown describes ransomware spreading from a US water plant's network to its local government, Bolivia's YPFB halted fuel sales after a breach, and Eneco says customer data was stolen. Any shop, warehouse or plant with a cooling or building controller reachable from the internet should take it off the internet or put it behind a VPN, and remove default accounts, today.",
-      "caveat": "No source on file names the controller make or the attacker in the Slovenian, Swiss or Italian cases, and none says they are one campaign; the link to Danfoss is our inference from the timing and the KEV entry. The Italian case is reported as a 'probable' attack. The two Tolmin records describe the same incident. The water, fuel and energy items are separate incidents grouped by sector only.",
-      "event_ids": [
-        "tolmin-cooperative-fridges-cyberattack-2026-11",
-        "slovenia-tolmin-meat-plant-freezer-setting-2026-11",
-        "bern-butcher-freezer-attack-watson-2026-11",
-        "graffignana-supermarket-fridges-probable-hack-2026-11",
-        "belgian-police-advice-disable-admin-smart-devices-2026-11",
-        "cisa-kev-ten-additions-2026-11-25",
-        "danfoss-aksm8xxa-cve-2026-129713-2026-11",
-        "incibe-danfoss-ak-sc355-default-credentials-cve-2026-127057-2026-11",
-        "threatdown-booba-water-plant-local-government-2026-11",
-        "ypfb-bolivia-computer-breach-fuel-sales-2026-11",
-        "eneco-belgium-customer-data-theft-2026-11",
-        "pro-doma-cyberattack-manual-operations-2026-11",
-        "kyoei-steel-us-subsidiary-cyberattack-2026-11",
-        "wago-vde-2026-096-privilege-escalation-2026-11"
-      ],
-      "chain": [
-        "incibe-danfoss-ak-sc355-default-credentials-cve-2026-127057-2026-11",
-        "belgian-police-advice-disable-admin-smart-devices-2026-11",
-        "cisa-kev-ten-additions-2026-11-25",
-        "tolmin-cooperative-fridges-cyberattack-2026-11",
-        "graffignana-supermarket-fridges-probable-hack-2026-11",
-        "bern-butcher-freezer-attack-watson-2026-11"
-      ],
-      "edges": [
-        {
-          "from": "tolmin-cooperative-fridges-cyberattack-2026-11",
-          "to": "slovenia-tolmin-meat-plant-freezer-setting-2026-11",
-          "rel": "same incident at Salamerija Alpija, with more detail",
-          "basis": "stated",
-          "url": "https://cybersecuritynews.com/freezer-control-cyberattack/"
-        },
-        {
-          "from": "tolmin-cooperative-fridges-cyberattack-2026-11",
-          "to": "bern-butcher-freezer-attack-watson-2026-11",
-          "rel": "freezer settings changed over the internet in both; no shared attacker or product stated",
-          "basis": "inferred"
-        },
-        {
-          "from": "tolmin-cooperative-fridges-cyberattack-2026-11",
-          "to": "graffignana-supermarket-fridges-probable-hack-2026-11",
-          "rel": "same day, cooling units remotely changed; no stated link",
-          "basis": "timing"
-        },
-        {
-          "from": "belgian-police-advice-disable-admin-smart-devices-2026-11",
-          "to": "tolmin-cooperative-fridges-cyberattack-2026-11",
-          "rel": "Belgian warning after supermarket cooling attacks precedes the Slovenian case; no stated link",
-          "basis": "timing"
-        },
-        {
-          "from": "cisa-kev-ten-additions-2026-11-25",
-          "to": "bern-butcher-freezer-attack-watson-2026-11",
-          "rel": "Danfoss refrigeration flaws known exploited; the Bern source names no product",
-          "basis": "inferred"
-        },
-        {
-          "from": "danfoss-aksm8xxa-cve-2026-129713-2026-11",
-          "to": "incibe-danfoss-ak-sc355-default-credentials-cve-2026-127057-2026-11",
-          "rel": "same vendor's controllers, different flaws",
-          "basis": "inferred"
-        }
-      ]
+     "from": "plaid-karte-unauthorized-access-2026-11",
+     "to": "peach-aviation-karte-9-44-million-records-2026-11",
+     "rel": "Peach data leaked via KARTE, kept after contract end",
+     "basis": "stated",
+     "url": "https://www.itmedia.co.jp/news/article/2611/27/2000003509/"
     },
     {
-      "id": "exploited-now",
-      "title": "Exploited now: Drupal core twice in a week, Danfoss and Mitel in KEV, GeoServer, VirtueMart, PAN-OS management",
-      "kind": "stated",
-      "confidence": 3,
-      "narrative": "Each item here is stated as exploited by the vendor, an agency or the researchers who saw it. Drupal says SA-CORE-2026-019 (CVE-2026-136716, access bypass) is exploited, a week after SA-CORE-2026-017 (install.php reinstall), and that sites whose installer was reachable after 017 may already be compromised, so patching 019 alone is not enough. CISA added ten flaws to KEV on Nov 25: five in Mitel MiCollab (Accenture says used as zero-days in a suspected extortion campaign), Xen Orchestra, Juniper Session Smart and three in Danfoss AK-SM 800A refrigeration controllers, with federal due dates from Nov 28. watchTowr reports exploitation of two GeoServer flaws, the CVE record for VirtueMart (Joomla) CVE-2026-133335 says it is exploited, and Palo Alto Networks says PAN-OS management interfaces were reached through PHP2Shell then Fragnesia (CVE-2026-46300). Exploit code is now public for the April Microsoft Defender flaw CVE-2026-33825. Internet-facing CMS installers and appliance management planes remain the main entry points.",
-      "caveat": "Exploitation is as reported by each vendor, agency or researcher; scale is mostly unknown. The GeoServer item relies on watchTowr via The Hacker News. F5 Labs' Ivanti Connect Secure data are exploitation attempts in a honeynet, not confirmed compromises. Grouping these flaws together is ours; apart from the edges marked stated they are separate campaigns. The Drupal 017 advisory (Nov 18) is older than this window and is kept as the start of the 019 sequence.",
-      "event_ids": [
-        "drupal-core-installer-rce-sa-core-2026-017-2026-11",
-        "drupal-core-sa-core-2026-019-access-bypass-exploited-2026-11",
-        "cisa-kev-ten-additions-2026-11-25",
-        "geoserver-exploited-wfs-ows-flaws-rce-chain-2026-11",
-        "virtuemart-joomla-lfi-cve-2026-133335",
-        "palo-alto-pan-os-fragnesia-cve-2026-46300-exploited-2026-11",
-        "greynoise-gt13-check-point-management-intrusions-2026-11",
-        "ivanti-connect-secure-cve-2026-104935-f5-scanning-2026-11",
-        "hexpm-registry-rce-exploited-2026-11",
-        "vite-dev-server-exploit-attempts-honeylabs-2026-11",
-        "vulncheck-credential-harvesting-cve-exploitation-report-2026-11",
-        "cve-2026-33825-defender-exploit-code-published-2026-11",
-        "divd-forensic-report-zammad-arp-spoofing-2026-11"
-      ],
-      "chain": [
-        "drupal-core-installer-rce-sa-core-2026-017-2026-11",
-        "drupal-core-sa-core-2026-019-access-bypass-exploited-2026-11"
-      ],
-      "edges": [
-        {
-          "from": "drupal-core-installer-rce-sa-core-2026-017-2026-11",
-          "to": "drupal-core-sa-core-2026-019-access-bypass-exploited-2026-11",
-          "rel": "follow-up advisory; 017 sites may be compromised",
-          "basis": "stated",
-          "url": "https://www.drupal.org/sa-core-2026-019"
-        },
-        {
-          "from": "greynoise-gt13-check-point-management-intrusions-2026-11",
-          "to": "palo-alto-pan-os-fragnesia-cve-2026-46300-exploited-2026-11",
-          "rel": "both target firewall management planes; different products, no shared actor stated",
-          "basis": "inferred"
-        },
-        {
-          "from": "geoserver-exploited-wfs-ows-flaws-rce-chain-2026-11",
-          "to": "virtuemart-joomla-lfi-cve-2026-133335",
-          "rel": "both unauthenticated file read or inclusion flaws in web platforms exploited the same week; no shared actor stated",
-          "basis": "inferred"
-        }
-      ]
+     "from": "plaid-karte-unauthorized-access-2026-11",
+     "to": "new-balance-japan-karte-374-million-records-2026-11",
+     "rel": "store member data affected via contractor PLAID KARTE",
+     "basis": "stated",
+     "url": "https://company.newbalance.jp/press/2026/p-74134"
     },
     {
-      "id": "patch-pressure",
-      "title": "Patch before attacks: Linux NFS2ROOT, Visio via Exchange indexing, HPE AirWave, Cacti chain without a CVE, W3 Total Cache",
-      "kind": "inferred",
-      "confidence": 2,
-      "narrative": "None of these is reported exploited yet, but each is critical or has public exploit details. New: OpenSec's NFS2ROOT (CVE-2026-99362) is a heap overflow in the Linux kernel NFS server reachable over the network where nfsd is exposed; fixed kernels exist. A researcher published an unauthenticated Cacti chain ('4HTTP2ROOT') that securitylab.ru says has no CVE and no official fix yet. W3 Total Cache up to 2.11.0 has a PHP object-injection flaw, Apache Shiro's ActiveDirectoryRealm can be bypassed with an empty username, Siemens fixed token verification in the Mendix OIDC module, and Italy's CSIRT reports a public proof of concept for FreeRDP CVE-2026-137077. Carried over: Microsoft's Visio flaw CVE-2026-112732 can fire when Exchange indexes a crafted attachment, HPE AirWave and Silverstripe have unauthenticated RCE fixes, and ZDI published 0-day advisories in PyTorch, pip, LiteLLM and BusyBox. Exposed NFS servers, Exchange and Cacti instances are where a fix closes the most exposure. Added Nov 27 to 29: RealVNC's critical unauthenticated remote-code flaw, and new CVE records for Tenda and D-Link home routers, several said to have public exploits; some D-Link models named are end-of-life and will not be fixed, so replace them.",
-      "caveat": "No exploitation is stated for these items as of this run; that can change quickly, as Drupal's installer flaw did within a day. Grouping them is ours: these are unrelated vendors and flaws. The Cacti chain is reported by securitylab.ru and the researcher, not confirmed by Cacti. \"Public exploit\" for the router records comes from the CVE entries; we have not seen exploitation reported.",
-      "event_ids": [
-        "linux-nfs2root-nfsd-cve-2026-99362-2026-11",
-        "cacti-4http2root-sqli-rce-no-cve-2026-11",
-        "w3-total-cache-cve-2026-135616-object-injection-2026-11",
-        "apache-shiro-cve-2026-137686-adrealm-auth-bypass",
-        "siemens-mendix-oidc-provider-cve-2026-124981-2026-11",
-        "freerdp-cve-2026-137077-h264-poc-2026-11",
-        "govcert-hk-microsoft-office-rce-cve-2026-112732-2026-11",
-        "hpe-airwave-critical-flaws-cve-2026-133973",
-        "silverstripe-critical-rce-auth-bypass-ss-2026-008-009",
-        "hkcert-f5-big-ip-php-rce-cve-2026-126714-2026-11",
-        "broadcom-vmsa-2026-0011-vmware-23-flaws-2026-11",
-        "zdi-26-1044-gnu-inetutils-ftp-client-cve-2026-136613-2026-11",
-        "busybox-ftpd-zdi-26-1069-0day-2026-11",
-        "pytorch-pt2-zdi-26-1056-2026-11",
-        "pypa-pip-zdi-26-1066-2026-11",
-        "litellm-passthrough-rce-zdi-26-1084-2026-11",
-        "powerdns-authoritative-server-advisory-2026-14-2026-11",
-        "tor-browser-one-click-ip-leak-calif-2026-11",
-        "tenda-w12-cve-2026-138274-httpd-logincheck-auth-2026-11",
-        "d-link-r15-cve-2026-138165-nodered-command-injection-2026-11",
-        "d-link-dir-629-cve-2026-138200-hedwig-cgi-injection-2026-11",
-        "tenda-ac10u-cve-2026-138091-telnet-missing-auth-2026-11",
-        "realvnc-udp-rce-cve-2026-137738-2026-11"
-      ],
-      "chain": [],
-      "edges": [
-        {
-          "from": "linux-nfs2root-nfsd-cve-2026-99362-2026-11",
-          "to": "cacti-4http2root-sqli-rce-no-cve-2026-11",
-          "rel": "both published remote-root chains on Linux services this week; unrelated software",
-          "basis": "timing"
-        },
-        {
-          "from": "govcert-hk-microsoft-office-rce-cve-2026-112732-2026-11",
-          "to": "broadcom-vmsa-2026-0011-vmware-23-flaws-2026-11",
-          "rel": "both server-side platforms where one flaw reaches many users; unrelated vendors",
-          "basis": "inferred"
-        }
-      ]
+     "from": "plaid-karte-unauthorized-access-2026-11",
+     "to": "shueisha-karte-jump-characters-store-leak-2026-11",
+     "rel": "customer of breached supplier PLAID",
+     "basis": "stated",
+     "url": "https://cybersecurity-jp.com/news/119100"
     },
     {
-      "id": "supplier-cascades",
-      "title": "One platform, many victims: PLAID KARTE notices keep coming in Japan, and Douzone Bizon's backup service adds a Seoul public centre",
-      "kind": "stated",
-      "confidence": 3,
-      "narrative": "PLAID says a vulnerability in its KARTE customer-experience platform was exploited on Nov 13, and since then customer companies have published their own counts, each saying the data was taken from KARTE rather than their own systems. New on Nov 26: Peach Aviation gives up to about 9.44 million records (a cumulative record count, not people) and ITmedia says the data was still held after Peach's contract ended; New Balance Japan gives up to about 3.74 million records plus about 120,000 hashed email addresses; Shueisha says birth dates and gender of 707,852 Jump Characters Store members leaked; Athenia gives up to 663,481 records; and Kokubu up to 8,590 for its ROJI Nihonbashi store. Earlier this week JCB, Shikoku Bank and Kaunet published notices, after ZOZO, SMBC, Marui and others last week. In Korea a smaller cascade runs through Douzone Bizon's outsourced backup service (APO): Genesis Lab, Incheon Airport Facilities Management and East Security, and on Nov 27 the Seoul Public Interest Activity Support Center, which says withholding-tax filers' resident registration numbers and IRP account numbers may have leaked. Backup copies hold the most sensitive records an organisation has, so a backup supplier breach is a full-data breach. Peach's case adds a question every customer of a SaaS should ask: does the supplier delete your data when the contract ends? Expect phishing in Japanese that names these brands.",
-      "caveat": "Each KARTE link is stated by the customer; counts are each company's own and many are record counts that include duplicates. The claim that Peach's data was retained after the contract ended comes from ITmedia's report of Peach's notice; Peach's notice itself could not be loaded. The PLAID announcement (Nov 13) and the Damyang Douzone notice (Nov 20) are older than this window and kept as anchors. East Security says an actual leak is not yet confirmed.",
-      "event_ids": [
-        "plaid-karte-unauthorized-access-2026-11",
-        "peach-aviation-karte-9-44-million-records-2026-11",
-        "new-balance-japan-karte-374-million-records-2026-11",
-        "shueisha-karte-jump-characters-store-leak-2026-11",
-        "athenia-karte-customer-data-leak-2026-11",
-        "kokubu-roji-nihonbashi-karte-leak-2026-11",
-        "jcb-karte-myjcb-management-codes-leak-2026-11",
-        "shikoku-bank-mikatano-karte-email-leak-2026-11",
-        "kaunet-karte-300525-records-leak-2026-11",
-        "damyang-cultural-foundation-douzone-bizon-breach-2026-11",
-        "douzone-bizon-backup-breach-genesis-lab-incheon-airport-facilities-2026-11",
-        "east-security-douzone-bizon-backup-breach-2026-11",
-        "seoul-public-interest-center-douzone-bizon-breach-2026-11"
-      ],
-      "chain": [
-        "plaid-karte-unauthorized-access-2026-11",
-        "jcb-karte-myjcb-management-codes-leak-2026-11",
-        "peach-aviation-karte-9-44-million-records-2026-11",
-        "new-balance-japan-karte-374-million-records-2026-11"
-      ],
-      "edges": [
-        {
-          "from": "plaid-karte-unauthorized-access-2026-11",
-          "to": "peach-aviation-karte-9-44-million-records-2026-11",
-          "rel": "Peach data leaked via KARTE, kept after contract end",
-          "basis": "stated",
-          "url": "https://www.itmedia.co.jp/news/article/2611/27/2000003509/"
-        },
-        {
-          "from": "plaid-karte-unauthorized-access-2026-11",
-          "to": "new-balance-japan-karte-374-million-records-2026-11",
-          "rel": "store member data affected via contractor PLAID KARTE",
-          "basis": "stated",
-          "url": "https://company.newbalance.jp/press/2026/p-74134"
-        },
-        {
-          "from": "plaid-karte-unauthorized-access-2026-11",
-          "to": "shueisha-karte-jump-characters-store-leak-2026-11",
-          "rel": "customer of breached supplier PLAID",
-          "basis": "stated",
-          "url": "https://cybersecurity-jp.com/news/119100"
-        },
-        {
-          "from": "plaid-karte-unauthorized-access-2026-11",
-          "to": "athenia-karte-customer-data-leak-2026-11",
-          "rel": "customer of breached supplier PLAID",
-          "basis": "stated",
-          "url": "https://cybersecurity-jp.com/news/119099"
-        },
-        {
-          "from": "plaid-karte-unauthorized-access-2026-11",
-          "to": "kokubu-roji-nihonbashi-karte-leak-2026-11",
-          "rel": "customer of breached supplier PLAID",
-          "basis": "stated",
-          "url": "https://www.kokubu.co.jp/news/2026/detail/1126170000.html"
-        },
-        {
-          "from": "plaid-karte-unauthorized-access-2026-11",
-          "to": "jcb-karte-myjcb-management-codes-leak-2026-11",
-          "rel": "JCB says codes leaked via its contractor Plaid's KARTE",
-          "basis": "stated",
-          "url": "https://www.jcb.co.jp/release/pdf/oshirase_20261125.pdf"
-        },
-        {
-          "from": "plaid-karte-unauthorized-access-2026-11",
-          "to": "shikoku-bank-mikatano-karte-email-leak-2026-11",
-          "rel": "Mikatano user emails leaked via KARTE",
-          "basis": "stated",
-          "url": "https://cybersecurity-jp.com/news/118924"
-        },
-        {
-          "from": "plaid-karte-unauthorized-access-2026-11",
-          "to": "kaunet-karte-300525-records-leak-2026-11",
-          "rel": "customer of breached supplier PLAID",
-          "basis": "stated",
-          "url": "https://cybersecurity-jp.com/news/118877"
-        },
-        {
-          "from": "damyang-cultural-foundation-douzone-bizon-breach-2026-11",
-          "to": "douzone-bizon-backup-breach-genesis-lab-incheon-airport-facilities-2026-11",
-          "rel": "both name Douzone Bizon's backup service; no source ties them to one intrusion",
-          "basis": "inferred"
-        },
-        {
-          "from": "douzone-bizon-backup-breach-genesis-lab-incheon-airport-facilities-2026-11",
-          "to": "east-security-douzone-bizon-backup-breach-2026-11",
-          "rel": "another victim of Douzone Bizon backup breach",
-          "basis": "stated",
-          "url": "https://www.boannews.com/news/articleView.html?idxno=147544"
-        },
-        {
-          "from": "douzone-bizon-backup-breach-genesis-lab-incheon-airport-facilities-2026-11",
-          "to": "seoul-public-interest-center-douzone-bizon-breach-2026-11",
-          "rel": "centre says it was told the Douzone Bizon backup service (APO) servers it used were accessed",
-          "basis": "stated",
-          "url": "https://www.boannews.com/news/articleView.html?idxno=147607"
-        }
-      ]
+     "from": "plaid-karte-unauthorized-access-2026-11",
+     "to": "athenia-karte-customer-data-leak-2026-11",
+     "rel": "customer of breached supplier PLAID",
+     "basis": "stated",
+     "url": "https://cybersecurity-jp.com/news/119099"
     },
     {
-      "id": "one-vendor-many-victims",
-      "title": "Breaches through a contractor: Planet IC takes NRW.Bank and Greifswald offline, Manex via its account-opening vendor, PX Mart, dm, Osaka University via Arara",
-      "kind": "inferred",
-      "confidence": 3,
-      "narrative": "Many of this week's notices name a contractor, not the victim's own network. The attack on German IT provider Planet IC in Schwerin led NRW.Bank (Nov 26) and the city of Greifswald (Nov 28) to take their websites offline; both say their own systems are not affected. Japan's Manex Securities says an account-opening system run by an outsourced vendor exposed about 1.13 million email addresses and identity-document images of 462 people; Taiwan's PX Mart says its outsourced shop vendor was attacked; dm says its product-review provider was breached; Revolut cancelled cards after a leak at an external party; Osaka University joins the Arara mail-delivery breach; Persol via TONARIWA, Air Premia via its call-centre contractor. Apart from the Planet IC and Arara pairs, these are different contractors: the shared lesson is an inference, not a common attacker. Ask each provider what of yours it holds and how fast it will tell you.",
-      "caveat": "Only the Planet IC pair and the Arara pair share a named supplier. Greifswald dates the intrusion to Nov 21 and NRW.Bank's report is from Nov 26; no source confirms it is one intrusion rather than two at the same provider. All other cases involve different contractors and are grouped by method only.",
-      "event_ids": [
-        "persol-career-doda-tonariwa-616329-leak-2026-11",
-        "air-premia-callcenter-contractor-metam-breach-2026-11",
-        "nrw-bank-website-offline-planet-ic-attack-2026-11",
-        "buffalo-grill-brevo-data-exposure-2026-11",
-        "pages-online-shop-script-injection-2026-11",
-        "fuji-united-holdings-server-data-leak-2026-11",
-        "planzer-digitec-galaxus-data-theft-2026-11",
-        "yamato-holdings-chatplus-possible-leak-2026-11",
-        "sapporo-drug-store-cyberagent-line-data-exposure-2026-11",
-        "flight-centre-accommodation-booking-system-breach-2026-11",
-        "halfords-third-party-n0n-listing-2026-11",
-        "next-third-party-provider-cyber-incident-2026-11",
-        "gatwick-autopay-third-party-unauthorised-access-2026-11",
-        "adire-law-emz-mail-service-breach-1828-2026-11",
-        "yebyeol-lk-brokerage-kdic-oversight-2026-11",
-        "osaka-arara-email-leak-2026-11",
-        "osaka-university-arara-email-leak-2026-11",
-        "tokio-marine-direct-mypage-unauthorized-access-2026-11",
-        "greifswald-website-offline-planet-ic-attack-2026-11",
-        "manex-securities-outsourced-account-opening-breach-2026-11",
-        "px-mart-online-shopping-system-attack-2026-11",
-        "dm-review-provider-breach-2026-11",
-        "revolut-cards-cancelled-third-party-leak-hu-2026-11"
-      ],
-      "chain": [
-        "nrw-bank-website-offline-planet-ic-attack-2026-11",
-        "greifswald-website-offline-planet-ic-attack-2026-11"
-      ],
-      "edges": [
-        {
-          "from": "osaka-arara-email-leak-2026-11",
-          "to": "osaka-university-arara-email-leak-2026-11",
-          "rel": "same Arara mail-delivery breach",
-          "basis": "stated",
-          "url": "https://www.nikkei.com/article/DGXZQOUF272NY0X21C26A1000000/"
-        },
-        {
-          "from": "persol-career-doda-tonariwa-616329-leak-2026-11",
-          "to": "yamato-holdings-chatplus-possible-leak-2026-11",
-          "rel": "Japanese firms exposed through a customer-messaging contractor; different contractors",
-          "basis": "inferred"
-        },
-        {
-          "from": "air-premia-callcenter-contractor-metam-breach-2026-11",
-          "to": "yamato-holdings-chatplus-possible-leak-2026-11",
-          "rel": "customer-service contractors hacked in the same weeks; different contractors, no stated link",
-          "basis": "inferred"
-        },
-        {
-          "from": "buffalo-grill-brevo-data-exposure-2026-11",
-          "to": "pages-online-shop-script-injection-2026-11",
-          "rel": "French firms both name a technical provider; different providers",
-          "basis": "inferred"
-        },
-        {
-          "from": "nrw-bank-website-offline-planet-ic-attack-2026-11",
-          "to": "greifswald-website-offline-planet-ic-attack-2026-11",
-          "rel": "both took their websites offline after the attack on IT provider Planet IC",
-          "basis": "stated",
-          "url": "https://www.it-daily.net/shortnews/hackerangriff-greifswald-website"
-        },
-        {
-          "from": "manex-securities-outsourced-account-opening-breach-2026-11",
-          "to": "px-mart-online-shopping-system-attack-2026-11",
-          "rel": "both breached through a system run by an outsourced vendor; different vendors, no link stated",
-          "basis": "inferred"
-        }
-      ]
+     "from": "plaid-karte-unauthorized-access-2026-11",
+     "to": "kokubu-roji-nihonbashi-karte-leak-2026-11",
+     "rel": "customer of breached supplier PLAID",
+     "basis": "stated",
+     "url": "https://www.kokubu.co.jp/news/2026/detail/1126170000.html"
     },
     {
-      "id": "ai-run-intrusions",
-      "title": "AI-run intrusions: Switzerland counts five, four successful; LostTrust operators use an agent; Flemish municipalities and ARTEX",
-      "kind": "inferred",
-      "confidence": 3,
-      "narrative": "Several independent sources now describe completed intrusions in which AI agents did most of the work. Switzerland's BACS says five attacks in recent days used AI agents, four compromised systems, and three targets were critical-infrastructure operators (SRF names electricity, water and telecoms providers); BACS says the agents searched for vulnerabilities on their own and urges fast patching. SOCRadar ties LostTrust ransomware infrastructure to the Eclipse operation and says the operators run intrusion steps through an AI agent over MCP. Earlier this week Secutec and SOCRadar said BabidiGhost used a DeepSeek-driven agent to take identity data of about 1.2 million people from 82 Flemish municipalities, Beazley and Unit 42 described agent-run intrusions after web-shell access, and Microsoft named Salt Typhoon and Crystal Typhoon among ARTEX users; Shadowserver counts about 4,200 exposed AI attack-framework instances. HKCERT also says attackers use AI to find flaws. All sources say the agents use familiar weaknesses, so the answer is the usual one done faster: patch, remove default passwords, and watch for high-volume command bursts from one source. New on Nov 29: Kaspersky says attackers used the open-source CyberStrikeAI framework against schools and universities in Latin America and Africa in September and October, taking administrator accounts; it could not tie the activity to a known group. Hong Kong's Digital Policy Office tightened checks on government systems citing AI-assisted attacks, and a survey reported by Kyodo counts about 2.5 times as many zero-day attacks in January to August as a year earlier, with AI misuse feared (a fear, not a finding).",
-      "caveat": "Grouping these is ours: apart from BabidiGhost (SOCRadar and the Flemish case) and Wiz's two findings, no source ties these incidents to one actor. The Swiss records likely describe one BACS statement reported by several outlets. The Flemish attribution comes from private firms; Belgium's CCB says it cannot confirm all details. Shadowserver counts exposed instances, not proven attackers. No source says any of the freezer attacks in Switzerland used AI agents. The Wiz and Kaspersky CyberStrikeAI cases share a public tool, which anyone can download; that is not evidence of one actor.",
-      "event_ids": [
-        "switzerland-bacs-five-ai-agent-attacks-2026-11",
-        "switzerland-bacs-first-ai-agent-attacks-2026-11",
-        "switzerland-bacs-ai-agent-attacks-critical-infrastructure-2026-11",
-        "socradar-losttrust-eclipse-infrastructure-2026-11",
-        "babidighost-deepseek-flemish-municipalities-2026-11",
-        "beazley-security-ai-agent-intrusion-2026-11",
-        "unit42-autonomous-ai-agent-campaigns-2026-11",
-        "jesta-opencode-agent-decoy-key-2026-11",
-        "microsoft-salt-typhoon-artex-2026-11",
-        "shadowserver-ai-attack-framework-exposure-2026-11",
-        "wiz-agentic-attacks-artex-in-the-wild-2026-11",
-        "wiz-cyberstrikeai-eks-intrusion-3392-users-2026-11",
-        "radware-technion-hidden-ai-text-github-2026-11",
-        "hkcert-ai-vulnerability-hunting-incident-rise-2026-11",
-        "kaspersky-cyberstrikeai-education-latam-africa-2026-11",
-        "hk-digital-policy-office-ai-attack-measures-2026-11",
-        "kyodo-yoshioka-zero-day-attacks-2-5-times-2026-11"
-      ],
-      "chain": [
-        "switzerland-bacs-first-ai-agent-attacks-2026-11",
-        "switzerland-bacs-five-ai-agent-attacks-2026-11"
-      ],
-      "edges": [
-        {
-          "from": "switzerland-bacs-first-ai-agent-attacks-2026-11",
-          "to": "switzerland-bacs-five-ai-agent-attacks-2026-11",
-          "rel": "same BACS report of five AI-agent attacks, carried later by Reuters; likely one statement",
-          "basis": "inferred"
-        },
-        {
-          "from": "wiz-cyberstrikeai-eks-intrusion-3392-users-2026-11",
-          "to": "wiz-agentic-attacks-artex-in-the-wild-2026-11",
-          "rel": "same Wiz post",
-          "basis": "stated",
-          "url": "https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks"
-        },
-        {
-          "from": "microsoft-salt-typhoon-artex-2026-11",
-          "to": "wiz-agentic-attacks-artex-in-the-wild-2026-11",
-          "rel": "same framework (ARTEX); Microsoft names state actors, Wiz does not; no shared intrusion stated",
-          "basis": "inferred"
-        },
-        {
-          "from": "babidighost-deepseek-flemish-municipalities-2026-11",
-          "to": "socradar-losttrust-eclipse-infrastructure-2026-11",
-          "rel": "SOCRadar describes agent-driven intrusions in both; different operators",
-          "basis": "inferred"
-        },
-        {
-          "from": "wiz-cyberstrikeai-eks-intrusion-3392-users-2026-11",
-          "to": "kaspersky-cyberstrikeai-education-latam-africa-2026-11",
-          "rel": "same open-source framework (CyberStrikeAI) named; different victims, no shared operator stated",
-          "basis": "inferred"
-        }
-      ]
+     "from": "plaid-karte-unauthorized-access-2026-11",
+     "to": "jcb-karte-myjcb-management-codes-leak-2026-11",
+     "rel": "JCB says codes leaked via its contractor Plaid's KARTE",
+     "basis": "stated",
+     "url": "https://www.jcb.co.jp/release/pdf/oshirase_20261125.pdf"
     },
     {
-      "id": "identity-and-developer-access",
-      "title": "Access through people and developers: SAP's GitHub tokens, PolinRider in 7,600 repos, Boston Scientific vishing, MFA-bypass phishing",
-      "kind": "inferred",
-      "confidence": 2,
-      "narrative": "SAP confirmed suspicious activity and says it has no evidence so far that customer business data was accessed; Der Spiegel reports attackers took employee authentication tokens that let them copy and modify source code in SAP's GitHub environment. In the same week 1Password said an attacker used an employee's GitHub account to reach backend services, and Todoist that a stolen development credential reached production. Apiiro counts at least 7,609 GitHub repositories carrying the PolinRider loader, which The Hacker News links to North Korean actors, and StepSecurity saw it force-pushed into open pull requests. AhnLab found Q-Dir and DesktopOK installers on SoftwareOK's official site replaced with versions that install a Python RAT. Binance says its theft began with a malicious coding test given to an engineer. On the user side, Unit 42 and others describe help-desk vishing, device-code phishing and Barracuda's Sneaky 2FA session-cookie theft, all getting a valid session without breaking MFA. Short-lived, scoped tokens for developers, signed builds, phishing-resistant sign-in and call-back checks at the help desk address most of this list. Added Nov 27: BleepingComputer, citing a sample of Boston Scientific's breach notice, reports a voice-phishing call gave access to its cloud infrastructure in May, exposing Social Security numbers and health insurance data; and pCloud Pass users got new-device login alerts despite two-factor authentication before pCloud said it contained an attack that exposed some email addresses.",
-      "caveat": "No source links SAP, 1Password and Todoist to each other or to PolinRider; SAP has not confirmed Der Spiegel's details. The North Korea link for PolinRider is The Hacker News's reading of Apiiro; SafeDep names no actor. The phishing reports describe separate kits and actors grouped by technique. The pCloud account comes from Clubic citing pCloud's Reddit post; how the logins happened is not stated, so its place here is an inference.",
-      "event_ids": [
-        "sap-suspicious-activity-spiegel-report-2026-11",
-        "1password-github-account-breach-2026-11",
-        "todoist-security-incident-stolen-credential-2026-11",
-        "polinrider-malware-github-pull-requests-2026-11",
-        "polinrider-github-repositories-malware-2026-11",
-        "softwareok-q-dir-desktopok-installers-tampered-2026-11",
-        "socket-malicious-nuget-fake-job-assessments-2026-11",
-        "binance-co-ceos-describe-october-29-theft-2026-11",
-        "vinci-rat-microsoft-store-setup-assistant-2026-11",
-        "wp-connect-plugins-backdoored-releases-held-2026-11",
-        "barracuda-sneaky-2fa-session-cookie-phishing-2026-11",
-        "vortex-cinder-m365-mfa-bypass-unit42-2026-11",
-        "reversinglabs-inception-sso-vishing-2026-11",
-        "cofense-black-friday-device-code-phishing-2026-11",
-        "huntress-three-m365-attacks-no-exploits-2026-11",
-        "boston-scientific-vishing-cloud-breach-notice-2026-11",
-        "pcloud-pass-cyberattack-email-addresses-2026-11"
-      ],
-      "chain": [
-        "polinrider-malware-github-pull-requests-2026-11",
-        "polinrider-github-repositories-malware-2026-11"
-      ],
-      "edges": [
-        {
-          "from": "polinrider-malware-github-pull-requests-2026-11",
-          "to": "polinrider-github-repositories-malware-2026-11",
-          "rel": "same PolinRider loader; wider repository count",
-          "basis": "stated",
-          "url": "https://cybersecuritynews.com/password-stealing-malware/"
-        },
-        {
-          "from": "1password-github-account-breach-2026-11",
-          "to": "sap-suspicious-activity-spiegel-report-2026-11",
-          "rel": "both reached through employee GitHub access; no stated link",
-          "basis": "inferred"
-        },
-        {
-          "from": "socket-malicious-nuget-fake-job-assessments-2026-11",
-          "to": "binance-co-ceos-describe-october-29-theft-2026-11",
-          "rel": "same lure (malicious coding assessment for a job); no shared actor stated",
-          "basis": "inferred"
-        },
-        {
-          "from": "barracuda-sneaky-2fa-session-cookie-phishing-2026-11",
-          "to": "vortex-cinder-m365-mfa-bypass-unit42-2026-11",
-          "rel": "both get a session past MFA; different kits",
-          "basis": "inferred"
-        },
-        {
-          "from": "boston-scientific-vishing-cloud-breach-notice-2026-11",
-          "to": "vortex-cinder-m365-mfa-bypass-unit42-2026-11",
-          "rel": "both describe voice phishing to obtain cloud access; no shared actor stated",
-          "basis": "inferred"
-        }
-      ]
+     "from": "plaid-karte-unauthorized-access-2026-11",
+     "to": "shikoku-bank-mikatano-karte-email-leak-2026-11",
+     "rel": "Mikatano user emails leaked via KARTE",
+     "basis": "stated",
+     "url": "https://cybersecurity-jp.com/news/118924"
     },
     {
-      "id": "retail-web-shops",
-      "title": "Black Friday week: Deichmann-group shops, vanHaren, Weleda Japan, Pagès breached while fake shops and lures rise",
-      "kind": "inferred",
-      "confidence": 2,
-      "narrative": "Deichmann says hackers accessed customer data in its online shop and dpa says Snipes was also affected; Ochsner Sport says the same for its store and bluewin reports Dosenbach and parent Deichmann are affected (stated). Dutch shoe chain vanHaren reports a cyberattack listing the same data fields; Weleda's Japanese shop says card data including security codes may have leaked; Pagès says a technical provider's flaw exposed shop customer data; and New Balance Japan's store members were exposed through KARTE. Check Point counts 28% more attacks on consumer goods before Black Friday, CloudSEK and Doppel describe fake-shop networks, and Push Security warns of fake invitation phishing using big brands. Customers of these shops will get convincing order and delivery phishing in the coming weeks.",
-      "caveat": "Only Deichmann, Ochsner Sport, Dosenbach and Snipes are stated to be one incident. vanHaren's notice does not mention Deichmann; we group it because the data fields match, which is an inference. The other shops are separate incidents; the Black Friday timing does not show they are connected.",
-      "event_ids": [
-        "deichmann-online-store-data-theft-2026-11",
-        "ochsner-sport-online-store-data-access-2026-11",
-        "vanharen-cyberattack-customer-data-leak-2026-11",
-        "weleda-japan-online-shop-breach-2026-11",
-        "pages-online-shop-script-injection-2026-11",
-        "inmac-wstore-cyberattack-orders-disrupted-2026-11",
-        "checkpoint-retail-attacks-28pct-black-friday-2026-11",
-        "cloudsek-fake-shop-network-black-friday-2026-11",
-        "doppel-black-friday-fake-deals-report-2026-11",
-        "fortinet-holiday-shopping-scam-domains-2026-11",
-        "push-security-fake-invitation-phishing-brands-2026-11"
-      ],
-      "chain": [
-        "deichmann-online-store-data-theft-2026-11",
-        "ochsner-sport-online-store-data-access-2026-11"
-      ],
-      "edges": [
-        {
-          "from": "deichmann-online-store-data-theft-2026-11",
-          "to": "ochsner-sport-online-store-data-access-2026-11",
-          "rel": "same incident hits Deichmann group shops",
-          "basis": "stated",
-          "url": "https://www.bluewin.ch/en/digital/hacker-attack-on-ochsner-sport-and-dosenbach-what-customers-need-to-know-li.3687264"
-        },
-        {
-          "from": "deichmann-online-store-data-theft-2026-11",
-          "to": "vanharen-cyberattack-customer-data-leak-2026-11",
-          "rel": "same week, same data fields listed; group link not stated in the vanHaren source",
-          "basis": "inferred"
-        },
-        {
-          "from": "weleda-japan-online-shop-breach-2026-11",
-          "to": "checkpoint-retail-attacks-28pct-black-friday-2026-11",
-          "rel": "shop breaches in the pre-Black Friday period; no causal link",
-          "basis": "timing"
-        }
-      ]
+     "from": "plaid-karte-unauthorized-access-2026-11",
+     "to": "kaunet-karte-300525-records-leak-2026-11",
+     "rel": "customer of breached supplier PLAID",
+     "basis": "stated",
+     "url": "https://cybersecurity-jp.com/news/118877"
     },
     {
-      "id": "asia-breach-waves",
-      "title": "Breach waves push regulators: Korea's PIPC in emergency mode after 1,019 reports; Hong Kong insurers Bupa and Prudential, AEON Credit and CIC follow Octopus and SmartPLAY",
-      "kind": "inferred",
-      "confidence": 2,
-      "narrative": "Two places are seeing more breach notices than usual and regulators are reacting. In South Korea the privacy commission (PIPC) activated an emergency response after 1,019 leak reports from January to October; Korea Post, Olive Young, Suhyup Bank and universities' research administration systems added notices this week, and the financial supervisor is inspecting a small remittance firm reported as E9Pay, Eninepay and Inainpay (these appear to be romanisations of one company, 이나인페이, with about 2.5 billion won lost; our three records are being merged). In Hong Kong the privacy commissioner reported 330 breach notifications, police counted 30 incidents including ransomware against retail, and after Octopus and the LCSD's SmartPLAY and ticketing systems, insurers Bupa (about 7,252 people) and Prudential (customer-service platform), AEON Credit and the Construction Industry Council reported unauthorised access. Treat this as more reporting and more attacks together: the counts do not say which.",
-      "caveat": "Grouped by place and time. No source ties the Hong Kong cases to one attacker or one supplier, and none of the Korean cases is stated to share a cause. Higher counts may partly reflect stricter reporting. That E9Pay, Eninepay and Inainpay are one company is our reading of the Korean name and matching figures, not stated in a single source.",
-      "event_ids": [
-        "korea-pipc-emergency-response-breach-reports-2026-11",
-        "korea-post-internet-post-office-breach-113855-2026-11",
-        "e9pay-fss-inspection-hacking-losses-2026-11",
-        "danawa-connectwave-security-incident-2026-11",
-        "olive-young-internal-system-unauthorized-access-2026-11",
-        "suhyup-bank-customer-data-leak-2026-11",
-        "korea-investment-savings-bank-mobile-homepage-leak-2026-11",
-        "kr-science-tech-mutual-aid-association-member-data-leak-2026-11",
-        "hk-dab-17-organisations-hacked-3-12-million-2026-11",
-        "hk-lcsd-city-ticketing-hacked-1-3m-users-2026-11",
-        "hk-lcsd-smartplay-leisure-link-breach-90000-2026-11",
-        "octopus-hk-customer-merchant-data-breach-2026-11",
-        "gmo-pepabo-lolipop-customer-data-breach-2026-11",
-        "prudential-hong-kong-customer-service-platform-data-leak-2026-11",
-        "hk-insurer-bupa-hk-data-leak-7252-2026-11",
-        "hk-cic-app-server-unauthorized-access-2026-11",
-        "aeon-credit-asia-hk-unauthorised-access-card-limits-2026-11",
-        "hk-pcpd-330-breach-notifications-2026-11",
-        "hk-police-30-cyberattacks-ransomware-retail-2026-11",
-        "korean-universities-research-admin-systems-breaches-2026-11"
-      ],
-      "chain": [
-        "hk-lcsd-city-ticketing-hacked-1-3m-users-2026-11",
-        "hk-lcsd-smartplay-leisure-link-breach-90000-2026-11",
-        "hk-dab-17-organisations-hacked-3-12-million-2026-11"
-      ],
-      "edges": [
-        {
-          "from": "hk-lcsd-city-ticketing-hacked-1-3m-users-2026-11",
-          "to": "hk-lcsd-smartplay-leisure-link-breach-90000-2026-11",
-          "rel": "second LCSD contractor-run system hacked; shared contractor not stated",
-          "basis": "inferred"
-        },
-        {
-          "from": "hk-lcsd-smartplay-leisure-link-breach-90000-2026-11",
-          "to": "hk-dab-17-organisations-hacked-3-12-million-2026-11",
-          "rel": "DAB counts the run of Hong Kong breaches and calls for contractor rules; which cases it counts is not listed",
-          "basis": "inferred"
-        },
-        {
-          "from": "korea-post-internet-post-office-breach-113855-2026-11",
-          "to": "korea-pipc-emergency-response-breach-reports-2026-11",
-          "rel": "announced the same day; no stated link",
-          "basis": "timing"
-        },
-        {
-          "from": "hk-pcpd-330-breach-notifications-2026-11",
-          "to": "prudential-hong-kong-customer-service-platform-data-leak-2026-11",
-          "rel": "another Hong Kong insurer breach after the PCPD count; the count predates it and does not include it",
-          "basis": "timing"
-        },
-        {
-          "from": "hk-insurer-bupa-hk-data-leak-7252-2026-11",
-          "to": "prudential-hong-kong-customer-service-platform-data-leak-2026-11",
-          "rel": "Hong Kong insurers reporting customer-data leaks days apart (with FWD and OneDegree earlier); no shared cause stated",
-          "basis": "timing"
-        }
-      ]
+     "from": "damyang-cultural-foundation-douzone-bizon-breach-2026-11",
+     "to": "douzone-bizon-backup-breach-genesis-lab-incheon-airport-facilities-2026-11",
+     "rel": "both name Douzone Bizon's backup service; no source ties them to one intrusion",
+     "basis": "inferred"
     },
     {
-      "id": "public-services-hit",
-      "title": "Public services hit: Andorra's police and main newspaper defaced under one signature, Ghana limits transfers after attacks, US Air Force Cloud One, UK DWP",
-      "kind": "timing",
-      "confidence": 1,
-      "narrative": "Public-facing services were hit in several countries this week. In Andorra the police website (Nov 28) and Diari d'Andorra (Nov 29) were defaced with the same \"Gothic Panda Enterprises\" signature; the national cybersecurity agency asked organisations to review credentials and third-party access. In Ghana the central bank said recent cyber attacks disrupted some banking and digital payment services and temporarily cut daily limits on mobile money and bank accounts, after apps and USSD services at several banks, including Fidelity, went down on Nov 27. Separately, Reuters reported a breach of the US Air Force Cloud One platform, the UK DWP took services offline, and CIA/ODNI, FinCEN, Luxembourg's ADEM, the Czech citizen portal (an attempt) and the Cook County court clerk reported incidents. Apart from Andorra, these are grouped only because they happened the same week.",
-      "caveat": "The Andorra pair shares a signature, which Diari d'Andorra itself says does not prove the same people did both. Fidelity Bank Ghana attributed its outage to technical issues; no source says the attacks the Bank of Ghana describes caused Fidelity's outage. All US, UK, Czech and Luxembourg cases are linked by timing only.",
-      "event_ids": [
-        "usaf-cloud-one-breach-reuters-2026-11",
-        "dwp-cyber-incident-services-offline-2026-11",
-        "cia-odni-osint-network-breach-2026-11",
-        "fincen-cybersecurity-incident-unauthorized-access-2026-11",
-        "adem-luxembourg-jobboard-breach-2026-11",
-        "md-age-citizen-data-access-check-after-cyberattack-2026-11",
-        "andorra-police-website-defacement-2026-11",
-        "diari-andorra-website-defacement-gothic-panda-2026-11",
-        "bank-of-ghana-cyber-attacks-payment-disruptions-limits-2026-11",
-        "fidelity-bank-ghana-digital-services-outage-2026-11",
-        "czech-citizen-portal-cyberattack-attempt-2026-11",
-        "cook-county-circuit-clerk-portal-incident-2026-11"
-      ],
-      "chain": [
-        "andorra-police-website-defacement-2026-11",
-        "diari-andorra-website-defacement-gothic-panda-2026-11"
-      ],
-      "edges": [
-        {
-          "from": "andorra-police-website-defacement-2026-11",
-          "to": "diari-andorra-website-defacement-gothic-panda-2026-11",
-          "rel": "same \"Gothic Panda Enterprises\" signature; the source says it cannot confirm the same people did both",
-          "basis": "stated",
-          "url": "https://www.diariandorra.ad/nacional/261129/web-diari-recupera-normalitat-despres-l-atac-hacker-gothic-panda_209924.html"
-        },
-        {
-          "from": "fidelity-bank-ghana-digital-services-outage-2026-11",
-          "to": "bank-of-ghana-cyber-attacks-payment-disruptions-limits-2026-11",
-          "rel": "Graphic Online lists Fidelity among banks whose services went down; Fidelity cited technical issues, the central bank cites attacks without naming banks",
-          "basis": "inferred"
-        },
-        {
-          "from": "cia-odni-osint-network-breach-2026-11",
-          "to": "usaf-cloud-one-breach-reuters-2026-11",
-          "rel": "US national-security systems reported breached days apart; no stated link",
-          "basis": "timing"
-        },
-        {
-          "from": "cia-odni-osint-network-breach-2026-11",
-          "to": "fincen-cybersecurity-incident-unauthorized-access-2026-11",
-          "rel": "reported the same week; no stated link",
-          "basis": "timing"
-        }
-      ]
+     "from": "douzone-bizon-backup-breach-genesis-lab-incheon-airport-facilities-2026-11",
+     "to": "east-security-douzone-bizon-backup-breach-2026-11",
+     "rel": "another victim of Douzone Bizon backup breach",
+     "basis": "stated",
+     "url": "https://www.boannews.com/news/articleView.html?idxno=147544"
     },
     {
-      "id": "state-pressure",
-      "title": "State pressure: Vietnam-linked RedOps in Thailand and the Philippines, Iran-nexus espionage, tanker attacks, Russian sabotage warnings, Taiwan before elections",
-      "kind": "inferred",
-      "confidence": 2,
-      "narrative": "SOCRadar describes WeaveLotus, a suspected Vietnam-linked cluster whose RedOps campaign made five confirmed intrusions into Thai and Philippine government and military-affiliated networks in August and September, in one case pulling 349,782 records from a downstream system. Taiwan's Mainland Affairs Council says Chinese cyberattacks occur almost daily before local elections and the premier told agencies to stay alert. Check Point describes Volant Manticore, an Iran-nexus group targeting a Cyprus airline and Saudi organisations, and Albania's security chief says Iranian operations continue. ThaiCERT, citing the WSJ, says US authorities are examining attacks on up to 50 commercial ships carrying oil, LPG and chemicals, with Iran and Russia both considered. UK agencies warned Ukraine suppliers of Russian sabotage via recruited proxies, and Turkey's MİT detained two people accused of mapping critical institutions' Wi-Fi for a foreign service after recruitment through social-media job ads. Group-IB (relayed by GBHackers) tracked 88 Telegram accounts posting 3,089 job ads since August 2024, some claiming to act for an \"Iranian Intelligence Service\" and one offering money to burn a car; recruiting paid proxies through job ads is the method UK agencies and the Turkish case describe, a shared method we infer, not a stated link.",
-      "caveat": "Each item names one state at most and these are separate operations; grouping them is our inference. The Vietnam link for WeaveLotus rests on Vietnamese-language code comments, and SOCRadar does not establish state sponsorship. The ship attacks' attribution is under investigation. The Turkish case names no foreign service. Group-IB has not attributed the Telegram ads to a state; the ads' own claim of Iranian intelligence is unverified.",
-      "event_ids": [
-        "weavelotus-redops-southeast-asia-espionage-socradar-2026-11",
-        "socradar-redops-weavelotus-thailand-philippines-2026-11",
-        "taiwan-mac-china-cyberattacks-almost-daily-258m-2026-11",
-        "taiwan-premier-cho-vigilance-cyberattacks-elections-2026-11",
-        "check-point-volant-manticore-iran-espionage-2026-11",
-        "albania-state-security-chief-iran-cyber-warning-2026-11",
-        "thaicert-us-probe-attacks-commercial-ships-up-to-50-2026-11",
-        "us-investigates-iran-ship-cyberattacks-bomb-threats-2026-11",
-        "uk-npsa-mod-alert-ukraine-suppliers-sabotage-2026-11",
-        "uk-government-alert-russia-threat-defence-suppliers-2026-11",
-        "mit-wifi-espionage-two-detained-2026-11",
-        "seqrite-azalea-agent-ukraine-government-phishing-2026-11",
-        "group-ib-telegram-fake-job-ads-recruitment-2026-11"
-      ],
-      "chain": [],
-      "edges": [
-        {
-          "from": "socradar-redops-weavelotus-thailand-philippines-2026-11",
-          "to": "weavelotus-redops-southeast-asia-espionage-socradar-2026-11",
-          "rel": "same SOCRadar RedOps/WeaveLotus research, reported from two angles",
-          "basis": "inferred"
-        },
-        {
-          "from": "us-investigates-iran-ship-cyberattacks-bomb-threats-2026-11",
-          "to": "thaicert-us-probe-attacks-commercial-ships-up-to-50-2026-11",
-          "rel": "same US investigation of ship attacks; ThaiCERT relays the WSJ report",
-          "basis": "inferred"
-        },
-        {
-          "from": "uk-government-alert-russia-threat-defence-suppliers-2026-11",
-          "to": "mit-wifi-espionage-two-detained-2026-11",
-          "rel": "both describe locals recruited to target defence-sector sites; different countries, no stated link",
-          "basis": "inferred"
-        },
-        {
-          "from": "uk-npsa-mod-alert-ukraine-suppliers-sabotage-2026-11",
-          "to": "group-ib-telegram-fake-job-ads-recruitment-2026-11",
-          "rel": "both describe sabotage recruited through paid online job ads; different states named, no stated link",
-          "basis": "inferred"
-        }
-      ]
+     "from": "douzone-bizon-backup-breach-genesis-lab-incheon-airport-facilities-2026-11",
+     "to": "seoul-public-interest-center-douzone-bizon-breach-2026-11",
+     "rel": "centre says it was told the Douzone Bizon backup service (APO) servers it used were accessed",
+     "basis": "stated",
+     "url": "https://www.boannews.com/news/articleView.html?idxno=147607"
     },
     {
-      "id": "binance-laundering-crypto-thefts",
-      "title": "Binance theft laundering, Liquid Network funds moving, POTS Money and Atoshi drained, and wallet warnings for older iPhones",
-      "kind": "stated",
-      "confidence": 3,
-      "narrative": "The Binance theft still frames the week: executives give about $6.34 billion, Reuters and Elliptic describe laundering through THORChain and coinjoin, withdrawals are restored, and the UK FCA cites it when pressing DeFi rules. Smaller thefts continued: 598.5 BTC from the Liquid Network exploit moved on Nov 28, POTS Money on BNB Chain lost about $5.71 million on Nov 29, Atoshi says a bridge wallet was compromised, xrp cafe's launchpad was exploited and SafePal widened its order-record breach. On Nov 28 Binance-ecosystem apps (Trust Wallet, CoinMarketCap, PancakeSwap and others) began warning users on iOS 18.4 to 18.7, saying exploit kits such as DarkSword target old iOS flaws to steal wallet data, and Telegram's Durov separately claimed iPhones are being hacked at scale. For defenders: update phones that hold wallets or signing apps, and watch for the Binance-related laundering addresses.",
-      "caveat": "The Binance laundering edges are stated by Reuters/Infobae and Elliptic. The smaller thefts are separate incidents with no stated link to Binance or to each other. Durov's claim is unverified and names no exploit; connecting it to DarkSword is timing only.",
-      "event_ids": [
-        "binance-co-ceos-describe-october-29-theft-2026-11",
-        "binance-laundering-thorchain-coinjoin-reuters-infobae-2026-11",
-        "elliptic-binance-theft-coinjoin-laundering-2026-11",
-        "binance-withdrawal-recovery-complete-2026-11",
-        "uk-fca-defi-authorization-rules-ft-report-2026-11",
-        "tether-20-percent-reissuance-fee-hack-victims-2026-11",
-        "fusionist-ace-bridge-exploit-2026-11",
-        "sinegy-hot-wallet-breach-rm131780-2026-11",
-        "arcblock-cyberattack-disclosure-2026-11",
-        "liquid-network-attackers-move-598-5-btc-2026-11",
-        "pots-money-ibs-exploit-bnb-chain-2026-11",
-        "atoshi-bridge-router-ato-theft-2026-11",
-        "xrp-cafe-nft-launchpad-exploit-2026-11",
-        "safepal-order-records-breach-expanded-2026-11",
-        "binance-ecosystem-ios-18-4-18-7-darksword-warning-2026-11",
-        "telegram-durov-iphone-ios-warning-2026-11"
-      ],
-      "chain": [
-        "elliptic-binance-theft-coinjoin-laundering-2026-11",
-        "binance-co-ceos-describe-october-29-theft-2026-11",
-        "binance-laundering-thorchain-coinjoin-reuters-infobae-2026-11",
-        "uk-fca-defi-authorization-rules-ft-report-2026-11"
-      ],
-      "edges": [
-        {
-          "from": "binance-co-ceos-describe-october-29-theft-2026-11",
-          "to": "binance-laundering-thorchain-coinjoin-reuters-infobae-2026-11",
-          "rel": "same theft; loot laundered via THORChain and coinjoin",
-          "basis": "stated",
-          "url": "https://www.infobae.com/tecno/2026/11/27/hackers-norcoreanos-usan-plataformas-cripto-poco-conocidas-para-lavar-parte-de-los-usd-6300-millones-robados-a-binance/"
-        },
-        {
-          "from": "binance-co-ceos-describe-october-29-theft-2026-11",
-          "to": "uk-fca-defi-authorization-rules-ft-report-2026-11",
-          "rel": "FCA cites the Binance theft when pressing DeFi rules",
-          "basis": "stated",
-          "url": "https://cointelegraph.com/news/uk-fca-defi-regulation-binance-hack"
-        },
-        {
-          "from": "elliptic-binance-theft-coinjoin-laundering-2026-11",
-          "to": "binance-laundering-thorchain-coinjoin-reuters-infobae-2026-11",
-          "rel": "Elliptic's coinjoin tracing cited in the Reuters report",
-          "basis": "stated",
-          "url": "https://www.infobae.com/tecno/2026/11/27/hackers-norcoreanos-usan-plataformas-cripto-poco-conocidas-para-lavar-parte-de-los-usd-6300-millones-robados-a-binance/"
-        },
-        {
-          "from": "telegram-durov-iphone-ios-warning-2026-11",
-          "to": "binance-ecosystem-ios-18-4-18-7-darksword-warning-2026-11",
-          "rel": "both warn users of older iOS versions within a day; Durov names no exploit, so a shared cause is not established",
-          "basis": "timing"
-        }
-      ]
+     "from": "nrw-bank-website-offline-planet-ic-attack-2026-11",
+     "to": "greifswald-website-offline-planet-ic-attack-2026-11",
+     "rel": "both took their websites offline after the attack on IT provider Planet IC",
+     "basis": "stated",
+     "url": "https://www.it-daily.net/shortnews/hackerangriff-greifswald-website"
+    },
+    {
+     "from": "nrw-bank-website-offline-planet-ic-attack-2026-11",
+     "to": "planet-ic-schwerin-provider-attack-websites-offline-2026-11",
+     "rel": "Planet IC itself confirms the data-centre intrusion behind the outages",
+     "basis": "stated",
+     "url": "https://www.all-about-security.de/cyberangriff-auf-planet-ic-webseiten-von-kommunen-und-unternehmen-in-mecklenburg-vorpommern-nicht-erreichbar/"
+    },
+    {
+     "from": "air-premia-callcenter-contractor-metam-breach-2026-11",
+     "to": "creverse-metam-contractor-breach-2026-11",
+     "rel": "second customer of hacked call-centre contractor MetaM",
+     "basis": "stated",
+     "url": "https://www.dailysecu.com/news/articleView.html?idxno=209861"
+    },
+    {
+     "from": "deichmann-online-store-data-theft-2026-11",
+     "to": "ochsner-sport-online-store-data-access-2026-11",
+     "rel": "same incident hits Deichmann group shops",
+     "basis": "stated",
+     "url": "https://www.bluewin.ch/en/digital/hacker-attack-on-ochsner-sport-and-dosenbach-what-customers-need-to-know-li.3687264"
+    },
+    {
+     "from": "deichmann-online-store-data-theft-2026-11",
+     "to": "dosenbach-customer-data-incident-2026-11",
+     "rel": "Dosenbach says data from purchases in the Deichmann Group online shop was accessed",
+     "basis": "stated",
+     "url": "https://www.moneycab.com/schweiz/dosenbach-von-hackerangriff-betroffen/"
+    },
+    {
+     "from": "osaka-arara-email-leak-2026-11",
+     "to": "osaka-university-arara-email-leak-2026-11",
+     "rel": "same Arara mail-delivery breach",
+     "basis": "stated",
+     "url": "https://www.nikkei.com/article/DGXZQOUF272NY0X21C26A1000000/"
+    },
+    {
+     "from": "plaid-karte-unauthorized-access-2026-11",
+     "to": "nikkei-id-karte-5-4-million-records-leak-2026-11",
+     "rel": "Nikkei ID records leaked via PLAID KARTE",
+     "basis": "stated",
+     "url": "https://www.itmedia.co.jp/news/article/2611/30/2000003539/"
     }
-  ]
+   ]
+  },
+  {
+   "id": "exploited-now",
+   "title": "Exploited now: Drupal core, Danfoss and Mitel in KEV, the Brotli flaw in Siemens and Wireshark, React2Shell credential theft, PAN-OS management",
+   "kind": "stated",
+   "confidence": 3,
+   "narrative": "Each item here is stated as exploited by the vendor, an agency or the researchers who saw it. Drupal says SA-CORE-2026-019 (CVE-2026-136716, access bypass) is exploited, a week after SA-CORE-2026-017 (install.php reinstall), and that sites whose installer was reachable after 017 may already be compromised, so patching 019 alone is not enough. CISA added ten flaws to KEV on Nov 25: five in Mitel MiCollab (Accenture says used as zero-days in a suspected extortion campaign), Xen Orchestra, Juniper Session Smart and three in Danfoss AK-SM 800A refrigeration controllers, with federal due dates from Nov 28. watchTowr reports exploitation of two GeoServer flaws, the CVE record for VirtueMart (Joomla) CVE-2026-133335 says it is exploited, and Palo Alto Networks says PAN-OS management interfaces were reached through PHP2Shell then Fragnesia (CVE-2026-46300). Exploit code is now public for the April Microsoft Defender flaw CVE-2026-33825. Internet-facing CMS installers and appliance management planes remain the main entry points. New by Nov 30: the Brotli decoder overflow CVE-2026-111497 ('Node2Shell'), which heise says CISA reports as exploited in other products, is bundled in more software than first thought: Siemens lists Industrial Edge apps (one still without a fix) and Wireshark 4.6.10 fixes it among 39 advisories, with no exploitation against Wireshark reported. CloudSEK's React2Keys report says an automated campaign used React2Shell (CVE-2025-55182) in Next.js to take over 50,000 credentials from more than 19,000 victims, reaching CI/CD and cloud systems at over 400 organisations. The Dutch NCSC says time-to-exploit has fallen to about two days, so the window between advisory and attack is now shorter than most patch cycles.",
+   "caveat": "Exploitation is as reported by each vendor, agency or researcher; scale is mostly unknown. The GeoServer item relies on watchTowr via The Hacker News. F5 Labs' Ivanti Connect Secure data are exploitation attempts in a honeynet, not confirmed compromises. Grouping these flaws together is ours; apart from the edges marked stated they are separate campaigns. The Drupal 017 advisory (Nov 18) is older than this window and is kept as the start of the 019 sequence. Exploitation of CVE-2026-111497 is reported second-hand (heise citing CISA); we have not seen the KEV entry on file. React2Keys counts are CloudSEK's own and name no actor.",
+   "event_ids": [
+    "drupal-core-installer-rce-sa-core-2026-017-2026-11",
+    "drupal-core-sa-core-2026-019-access-bypass-exploited-2026-11",
+    "cisa-kev-ten-additions-2026-11-25",
+    "geoserver-exploited-wfs-ows-flaws-rce-chain-2026-11",
+    "virtuemart-joomla-lfi-cve-2026-133335",
+    "palo-alto-pan-os-fragnesia-cve-2026-46300-exploited-2026-11",
+    "greynoise-gt13-check-point-management-intrusions-2026-11",
+    "ivanti-connect-secure-cve-2026-104935-f5-scanning-2026-11",
+    "hexpm-registry-rce-exploited-2026-11",
+    "vite-dev-server-exploit-attempts-honeylabs-2026-11",
+    "vulncheck-credential-harvesting-cve-exploitation-report-2026-11",
+    "cve-2026-33825-defender-exploit-code-published-2026-11",
+    "divd-forensic-report-zammad-arp-spoofing-2026-11",
+    "siemens-ssa-443410-node2shell-industrial-edge-2026-11",
+    "wireshark-4-6-10-39-advisories-brotli-2026-11",
+    "react2keys-react2shell-credential-theft-2026-11",
+    "ncsc-nl-analysis-cve-count-time-to-exploit-2026-11"
+   ],
+   "chain": [
+    "drupal-core-installer-rce-sa-core-2026-017-2026-11",
+    "drupal-core-sa-core-2026-019-access-bypass-exploited-2026-11"
+   ],
+   "edges": [
+    {
+     "from": "drupal-core-installer-rce-sa-core-2026-017-2026-11",
+     "to": "drupal-core-sa-core-2026-019-access-bypass-exploited-2026-11",
+     "rel": "follow-up advisory; 017 sites may be compromised",
+     "basis": "stated",
+     "url": "https://www.drupal.org/sa-core-2026-019"
+    },
+    {
+     "from": "greynoise-gt13-check-point-management-intrusions-2026-11",
+     "to": "palo-alto-pan-os-fragnesia-cve-2026-46300-exploited-2026-11",
+     "rel": "both target firewall management planes; different products, no shared actor stated",
+     "basis": "inferred"
+    },
+    {
+     "from": "geoserver-exploited-wfs-ows-flaws-rce-chain-2026-11",
+     "to": "virtuemart-joomla-lfi-cve-2026-133335",
+     "rel": "both unauthenticated file read or inclusion flaws in web platforms exploited the same week; no shared actor stated",
+     "basis": "inferred"
+    },
+    {
+     "from": "siemens-ssa-443410-node2shell-industrial-edge-2026-11",
+     "to": "wireshark-4-6-10-39-advisories-brotli-2026-11",
+     "rel": "same Brotli decoder flaw CVE-2026-111497, bundled in both products",
+     "basis": "stated",
+     "url": "https://www.heise.de/news/Dutzende-Sicherheitsprobleme-in-Wireshark-4-6-10-geloest-11542058.html"
+    }
+   ]
+  },
+  {
+   "id": "patch-pressure",
+   "title": "Patch before attacks: Shibboleth SP's 'worst ever' flaw, EDK II PXE boot RCE, Struts, N-able N-central, NFS2ROOT, RealVNC",
+   "kind": "inferred",
+   "confidence": 2,
+   "narrative": "None of these is reported exploited yet, but each is critical, widely deployed or has public details. New on Nov 30: the Shibboleth Project says a flaw in the Service Provider lets an unauthenticated attacker forge sessions through the SAML 2 ECP endpoint, enabled by default, and calls it the worst in the project's history; every university and research service behind Shibboleth SP is in scope. Anthropic says one of its models found CVE-2026-97631, remote code execution in TianoCore EDK II's PXE network-boot code (CVSS 4.0 9.5); the fix is on EDK II master but in no stable tag, so it reaches devices only as firmware vendors ship it. Apache Struts fixed CVE-2026-133637 (Bean Validation, possible RCE) and CVE-2026-133638; Rapid7 published N-able N-central CVE-2026-125958, which gives an admin root via unsigned upgrade packages, with no fix listed; Ubuntu fixed rsync flaws including a remotely reachable heap write; CERT@VDE published CODESYS Control RTE flaws; and a proof of concept is listed for the Linux PAGEMAP_SCAN use-after-free. Carried over: Linux NFS2ROOT (CVE-2026-99362), the Cacti '4HTTP2ROOT' chain without a CVE, RealVNC's critical unauthenticated flaw, W3 Total Cache object injection, HPE AirWave and the Visio-via-Exchange flaw, plus a stream of D-Link and Tenda router CVEs with public exploits for devices that will never be fixed. With the Dutch NCSC putting time-to-exploit at about two days, internet-facing SSO, remote-access and router flaws are the ones to close first.",
+   "caveat": "Severity and impact are as stated by each vendor or researcher; none is reported exploited on file. The EDK II exposure depends on PXE boot being enabled and on firmware vendors' release timing, which we do not know. Ranking which to patch first is our inference from exposure, not from any source.",
+   "event_ids": [
+    "shibboleth-sp-opensaml-forged-sessions-2026-11",
+    "edk2-pxe-cve-2026-97631-anthropic-2026-11",
+    "apache-struts-cve-2026-133637",
+    "apache-struts-cve-2026-133638",
+    "nable-n-central-cve-2026-125958-unsigned-upgrade-2026-11",
+    "ubuntu-usn-9222-1-rsync-vulnerabilities-2026-11",
+    "codesys-vde-2026-169-171-control-rte-2026-11",
+    "linux-pagemap-scan-uaf-cve-2026-99477-poc-2026-11",
+    "linux-nfs2root-nfsd-cve-2026-99362-2026-11",
+    "cacti-4http2root-sqli-rce-no-cve-2026-11",
+    "realvnc-udp-rce-cve-2026-137738-2026-11",
+    "w3-total-cache-cve-2026-135616-object-injection-2026-11",
+    "hpe-airwave-critical-flaws-cve-2026-133973",
+    "govcert-hk-microsoft-office-rce-cve-2026-112732-2026-11",
+    "tenda-w12-cve-2026-138274-httpd-logincheck-auth-2026-11",
+    "d-link-dir-629-cve-2026-138200-hedwig-cgi-injection-2026-11",
+    "d-link-r15-cve-2026-138416-save-csid-command-injection-2026-11",
+    "ncsc-nl-analysis-cve-count-time-to-exploit-2026-11"
+   ],
+   "edges": [
+    {
+     "from": "apache-struts-cve-2026-133637",
+     "to": "apache-struts-cve-2026-133638",
+     "rel": "two Struts advisories published together; different flaws",
+     "basis": "inferred"
+    },
+    {
+     "from": "d-link-dir-629-cve-2026-138200-hedwig-cgi-injection-2026-11",
+     "to": "d-link-r15-cve-2026-138416-save-csid-command-injection-2026-11",
+     "rel": "same vendor's routers, public exploit CVE records days apart; different flaws",
+     "basis": "inferred"
+    }
+   ]
+  },
+  {
+   "id": "ai-run-intrusions",
+   "title": "AI-run intrusions: Portugal and Sweden join the ARTEX warnings, a Rhysida affiliate runs OpenCode, agents loot payment processors",
+   "kind": "inferred",
+   "confidence": 3,
+   "narrative": "More agencies now say AI agents are carrying out real intrusions, and more of the operators' own infrastructure is being found. On Nov 30 Portugal's SIS said tools such as ARTEX, which finds and exploits flaws in internet-exposed systems with little human input, have already been used against Portuguese victims and rated a significant increase over six months as very likely; Sweden's CERT-SE says reports from several countries describe ARTEX in attacks on energy, finance and health care. They follow Switzerland's BACS (five agent attacks, four successful), Germany's BSI and Microsoft, which named Salt Typhoon among ARTEX users. Infrawatch counted 8,105 hosts running AI hacking frameworks on Nov 24, 5,083 of them ARTEX, which measures infrastructure, not victims. On the criminal side, CloudSEK says a Rhysida ransomware affiliate ran live intrusions through the OpenCode coding agent and deleted backups before encrypting (Jesta separately described OpenCode against a financial firm), SOCRadar says an operator using open-source agent frameworks took 737,793 cards from three payment processors, and Chunghwa Telecom says hackers using AI automation tools reached a non-core system holding about 46,000 prize-draw records. Baldur showed the ARTEX panel can itself be tricked into running attacker code. Every source says the agents exploit known weaknesses: the defence is the usual one, done faster.",
+   "caveat": "Agency warnings mostly name no victim, and the counts (BACS's five, Infrawatch's hosts, SOCRadar's cards) are each source's own. That the Rhysida affiliate and the Jesta case used the same OpenCode agent does not mean the same operator. Chunghwa's 'AI automation tools' is the company's description, not independently shown. Grouping these as one trend is our inference.",
+   "event_ids": [
+    "sis-portugal-ai-automated-cyberattacks-artex-warning-2026-11",
+    "cert-se-ncsc-sweden-ai-assisted-attacks-artex-2026-11",
+    "switzerland-bacs-first-ai-agent-attacks-2026-11",
+    "switzerland-bacs-five-ai-agent-attacks-2026-11",
+    "bsi-warns-agentic-offensive-frameworks-artex-2026-11",
+    "microsoft-salt-typhoon-artex-2026-11",
+    "infrawatch-8105-hosts-ai-hacking-frameworks-2026-11",
+    "shadowserver-ai-attack-framework-exposure-2026-11",
+    "cloudsek-rhysida-affiliate-ai-agent-report-2026-11",
+    "jesta-opencode-agent-decoy-key-2026-11",
+    "socradar-ai-agents-payment-processors-737793-cards-2026-11",
+    "chunghwa-telecom-ai-attack-prize-data-2026-11",
+    "baldur-artex-pentest-agent-reverse-shell-2026-11",
+    "babidighost-deepseek-flemish-municipalities-2026-11",
+    "socradar-losttrust-eclipse-infrastructure-2026-11",
+    "infrawatch-ai-coding-agents-hijacked-77-credentials-2026-11"
+   ],
+   "chain": [
+    "microsoft-salt-typhoon-artex-2026-11",
+    "switzerland-bacs-first-ai-agent-attacks-2026-11",
+    "bsi-warns-agentic-offensive-frameworks-artex-2026-11",
+    "sis-portugal-ai-automated-cyberattacks-artex-warning-2026-11"
+   ],
+   "edges": [
+    {
+     "from": "switzerland-bacs-first-ai-agent-attacks-2026-11",
+     "to": "switzerland-bacs-five-ai-agent-attacks-2026-11",
+     "rel": "same BACS report of five AI-agent attacks, carried later; likely one event",
+     "basis": "inferred"
+    },
+    {
+     "from": "microsoft-salt-typhoon-artex-2026-11",
+     "to": "sis-portugal-ai-automated-cyberattacks-artex-warning-2026-11",
+     "rel": "same framework (ARTEX) named; Portugal names no actor",
+     "basis": "inferred"
+    },
+    {
+     "from": "bsi-warns-agentic-offensive-frameworks-artex-2026-11",
+     "to": "cert-se-ncsc-sweden-ai-assisted-attacks-artex-2026-11",
+     "rel": "national agencies warn about ARTEX days apart; no shared incident stated",
+     "basis": "timing"
+    },
+    {
+     "from": "shadowserver-ai-attack-framework-exposure-2026-11",
+     "to": "infrawatch-8105-hosts-ai-hacking-frameworks-2026-11",
+     "rel": "two counts of exposed AI attack-framework hosts with different methods",
+     "basis": "inferred"
+    },
+    {
+     "from": "jesta-opencode-agent-decoy-key-2026-11",
+     "to": "cloudsek-rhysida-affiliate-ai-agent-report-2026-11",
+     "rel": "same OpenCode agent used in intrusions; no shared operator stated",
+     "basis": "inferred"
+    },
+    {
+     "from": "babidighost-deepseek-flemish-municipalities-2026-11",
+     "to": "socradar-ai-agents-payment-processors-737793-cards-2026-11",
+     "rel": "SOCRadar found agent logs on exposed attacker servers in both; different operators",
+     "basis": "inferred"
+    }
+   ]
+  },
+  {
+   "id": "identity-and-developer-access",
+   "title": "Access through people and developers: SAP's GitHub tokens, PolinRider in 7,600 repos, Boston Scientific vishing, MFA-bypass phishing",
+   "kind": "inferred",
+   "confidence": 2,
+   "narrative": "SAP confirmed suspicious activity and says it has no evidence so far that customer business data was accessed; Der Spiegel reports attackers took employee authentication tokens that let them copy and modify source code in SAP's GitHub environment. In the same week 1Password said an attacker used an employee's GitHub account to reach backend services, and Todoist that a stolen development credential reached production. Apiiro counts at least 7,609 GitHub repositories carrying the PolinRider loader, which The Hacker News links to North Korean actors, and StepSecurity saw it force-pushed into open pull requests. AhnLab found Q-Dir and DesktopOK installers on SoftwareOK's official site replaced with versions that install a Python RAT. Binance says its theft began with a malicious coding test given to an engineer. On the user side, Unit 42 and others describe help-desk vishing, device-code phishing and Barracuda's Sneaky 2FA session-cookie theft, all getting a valid session without breaking MFA. Short-lived, scoped tokens for developers, signed builds, phishing-resistant sign-in and call-back checks at the help desk address most of this list. Added Nov 27: BleepingComputer, citing a sample of Boston Scientific's breach notice, reports a voice-phishing call gave access to its cloud infrastructure in May, exposing Social Security numbers and health insurance data; and pCloud Pass users got new-device login alerts despite two-factor authentication before pCloud said it contained an attack that exposed some email addresses. Added Nov 27 to 30: Okinawa General Bureau says a third party misused its cloud mail credentials to send 68,091 emails, and Nikkei says 6,353 personal records sat in one employee's Microsoft 365 account that someone else logged into. Researchers report 14 web services where an attacker keeps access after the victim changes the password, so a password reset alone does not end a takeover: revoke sessions and tokens too.",
+   "caveat": "No source links SAP, 1Password and Todoist to each other or to PolinRider; SAP has not confirmed Der Spiegel's details. The North Korea link for PolinRider is The Hacker News's reading of Apiiro; SafeDep names no actor. The phishing reports describe separate kits and actors grouped by technique. The pCloud account comes from Clubic citing pCloud's Reddit post; how the logins happened is not stated, so its place here is an inference. The Okinawa and Nikkei cases are grouped by method (cloud mail account takeover) only.",
+   "event_ids": [
+    "sap-suspicious-activity-spiegel-report-2026-11",
+    "1password-github-account-breach-2026-11",
+    "todoist-security-incident-stolen-credential-2026-11",
+    "polinrider-malware-github-pull-requests-2026-11",
+    "polinrider-github-repositories-malware-2026-11",
+    "softwareok-q-dir-desktopok-installers-tampered-2026-11",
+    "socket-malicious-nuget-fake-job-assessments-2026-11",
+    "binance-co-ceos-describe-october-29-theft-2026-11",
+    "vinci-rat-microsoft-store-setup-assistant-2026-11",
+    "wp-connect-plugins-backdoored-releases-held-2026-11",
+    "barracuda-sneaky-2fa-session-cookie-phishing-2026-11",
+    "vortex-cinder-m365-mfa-bypass-unit42-2026-11",
+    "reversinglabs-inception-sso-vishing-2026-11",
+    "cofense-black-friday-device-code-phishing-2026-11",
+    "huntress-three-m365-attacks-no-exploits-2026-11",
+    "boston-scientific-vishing-cloud-breach-notice-2026-11",
+    "pcloud-pass-cyberattack-email-addresses-2026-11",
+    "nikkei-m365-account-6353-personal-records-2026-11",
+    "okinawa-general-bureau-m365-68091-emails-2026-11",
+    "ongoing-access-attacks-14-services-ccs-2026-11",
+    "instagram-age-verification-phishing-kaspersky-2026-11"
+   ],
+   "chain": [
+    "polinrider-malware-github-pull-requests-2026-11",
+    "polinrider-github-repositories-malware-2026-11"
+   ],
+   "edges": [
+    {
+     "from": "polinrider-malware-github-pull-requests-2026-11",
+     "to": "polinrider-github-repositories-malware-2026-11",
+     "rel": "same PolinRider loader; wider repository count",
+     "basis": "stated",
+     "url": "https://cybersecuritynews.com/password-stealing-malware/"
+    },
+    {
+     "from": "1password-github-account-breach-2026-11",
+     "to": "sap-suspicious-activity-spiegel-report-2026-11",
+     "rel": "both reached through employee GitHub access; no stated link",
+     "basis": "inferred"
+    },
+    {
+     "from": "socket-malicious-nuget-fake-job-assessments-2026-11",
+     "to": "binance-co-ceos-describe-october-29-theft-2026-11",
+     "rel": "same lure (malicious coding assessment for a job); no shared actor stated",
+     "basis": "inferred"
+    },
+    {
+     "from": "barracuda-sneaky-2fa-session-cookie-phishing-2026-11",
+     "to": "vortex-cinder-m365-mfa-bypass-unit42-2026-11",
+     "rel": "both get a session past MFA; different kits",
+     "basis": "inferred"
+    },
+    {
+     "from": "boston-scientific-vishing-cloud-breach-notice-2026-11",
+     "to": "vortex-cinder-m365-mfa-bypass-unit42-2026-11",
+     "rel": "both describe voice phishing to obtain cloud access; no shared actor stated",
+     "basis": "inferred"
+    },
+    {
+     "from": "okinawa-general-bureau-m365-68091-emails-2026-11",
+     "to": "nikkei-m365-account-6353-personal-records-2026-11",
+     "rel": "both report a third party logging into a Microsoft 365 account; no shared actor stated",
+     "basis": "inferred"
+    }
+   ]
+  },
+  {
+   "id": "asia-breach-waves",
+   "title": "Breach waves push regulators: Hong Kong announces 18 measures and fines, Macau queries insurers, Korea's PIPC in emergency mode after 1,019 reports",
+   "kind": "inferred",
+   "confidence": 2,
+   "narrative": "Two places are seeing more breach notices than usual and regulators are reacting. In South Korea the privacy commission (PIPC) activated an emergency response after 1,019 leak reports from January to October; Korea Post, Olive Young, Suhyup Bank and universities' research administration systems added notices this week, and the financial supervisor is inspecting a small remittance firm reported as E9Pay, Eninepay and Inainpay (these appear to be romanisations of one company, 이나인페이, with about 2.5 billion won lost; our three records are being merged). In Hong Kong the privacy commissioner reported 330 breach notifications, police counted 30 incidents including ransomware against retail, and after Octopus and the LCSD's SmartPLAY and ticketing systems, insurers Bupa (about 7,252 people) and Prudential (customer-service platform), AEON Credit and the Construction Industry Council reported unauthorised access. Treat this as more reporting and more attacks together: the counts do not say which. On Nov 30 the Hong Kong government answered with 18 measures, including administrative fines and mandatory breach reporting in a Privacy Ordinance amendment, AI security scans of department systems from December and compulsory drills for government IT contractors; two medical groups (Quality HealthCare and Cordant Health) reported database access the same day, and Macau's monetary authority asked its insurers for reports after the Hong Kong insurer breaches. In Korea, Daily SECU says about 30 universities were hit through research-administration systems. Korean and Taiwanese financial firms are now in a separate pattern.",
+   "caveat": "Grouped by place and time. No source ties the Hong Kong cases to one attacker or one supplier, and none of the Korean cases is stated to share a cause. Higher counts may partly reflect stricter reporting. That E9Pay, Eninepay and Inainpay are one company is our reading of the Korean name and matching figures, not stated in a single source. The Hong Kong measures respond to the wave in general; the government does not tie them to a named incident.",
+   "event_ids": [
+    "korea-pipc-emergency-response-breach-reports-2026-11",
+    "korea-post-internet-post-office-breach-113855-2026-11",
+    "e9pay-fss-inspection-hacking-losses-2026-11",
+    "danawa-connectwave-security-incident-2026-11",
+    "olive-young-internal-system-unauthorized-access-2026-11",
+    "suhyup-bank-customer-data-leak-2026-11",
+    "korea-investment-savings-bank-mobile-homepage-leak-2026-11",
+    "kr-science-tech-mutual-aid-association-member-data-leak-2026-11",
+    "hk-dab-17-organisations-hacked-3-12-million-2026-11",
+    "hk-lcsd-city-ticketing-hacked-1-3m-users-2026-11",
+    "hk-lcsd-smartplay-leisure-link-breach-90000-2026-11",
+    "octopus-hk-customer-merchant-data-breach-2026-11",
+    "gmo-pepabo-lolipop-customer-data-breach-2026-11",
+    "prudential-hong-kong-customer-service-platform-data-leak-2026-11",
+    "hk-insurer-bupa-hk-data-leak-7252-2026-11",
+    "hk-cic-app-server-unauthorized-access-2026-11",
+    "aeon-credit-asia-hk-unauthorised-access-card-limits-2026-11",
+    "hk-pcpd-330-breach-notifications-2026-11",
+    "hk-police-30-cyberattacks-ransomware-retail-2026-11",
+    "korean-universities-research-admin-systems-breaches-2026-11",
+    "hong-kong-18-measures-cybersecurity-data-breach-fines-2026-11",
+    "hk-pdpo-amendment-privacy-commissioner-breach-reporting-2026-11",
+    "amcm-macau-asks-insurers-reports-hk-insurer-breaches-2026-11",
+    "qhms-hk-database-unauthorised-access-dh-2026-11",
+    "cordant-health-hong-kong-database-unauthorised-access-2026-11",
+    "publog-photo-printing-member-data-breach-2026-11"
+   ],
+   "chain": [
+    "hk-lcsd-city-ticketing-hacked-1-3m-users-2026-11",
+    "hk-lcsd-smartplay-leisure-link-breach-90000-2026-11",
+    "hk-dab-17-organisations-hacked-3-12-million-2026-11"
+   ],
+   "edges": [
+    {
+     "from": "hk-lcsd-city-ticketing-hacked-1-3m-users-2026-11",
+     "to": "hk-lcsd-smartplay-leisure-link-breach-90000-2026-11",
+     "rel": "second LCSD contractor-run system hacked; shared contractor not stated",
+     "basis": "inferred"
+    },
+    {
+     "from": "hk-lcsd-smartplay-leisure-link-breach-90000-2026-11",
+     "to": "hk-dab-17-organisations-hacked-3-12-million-2026-11",
+     "rel": "DAB counts the run of Hong Kong breaches and calls for contractor rules; which cases it counts is not listed",
+     "basis": "inferred"
+    },
+    {
+     "from": "korea-post-internet-post-office-breach-113855-2026-11",
+     "to": "korea-pipc-emergency-response-breach-reports-2026-11",
+     "rel": "announced the same day; no stated link",
+     "basis": "timing"
+    },
+    {
+     "from": "hk-pcpd-330-breach-notifications-2026-11",
+     "to": "prudential-hong-kong-customer-service-platform-data-leak-2026-11",
+     "rel": "another Hong Kong insurer breach after the PCPD count; the count predates it and does not include it",
+     "basis": "timing"
+    },
+    {
+     "from": "hk-insurer-bupa-hk-data-leak-7252-2026-11",
+     "to": "prudential-hong-kong-customer-service-platform-data-leak-2026-11",
+     "rel": "Hong Kong insurers reporting customer-data leaks days apart (with FWD and OneDegree earlier); no shared cause stated",
+     "basis": "timing"
+    },
+    {
+     "from": "hk-dab-17-organisations-hacked-3-12-million-2026-11",
+     "to": "hong-kong-18-measures-cybersecurity-data-breach-fines-2026-11",
+     "rel": "government cites repeated intrusions into government and corporate systems; it does not list which",
+     "basis": "inferred"
+    },
+    {
+     "from": "prudential-hong-kong-customer-service-platform-data-leak-2026-11",
+     "to": "amcm-macau-asks-insurers-reports-hk-insurer-breaches-2026-11",
+     "rel": "Macau regulator responds to breaches at Hong Kong insurers; which insurers is not given in our record",
+     "basis": "inferred"
+    },
+    {
+     "from": "qhms-hk-database-unauthorised-access-dh-2026-11",
+     "to": "cordant-health-hong-kong-database-unauthorised-access-2026-11",
+     "rel": "two Hong Kong medical groups report database access the same day; no shared supplier stated",
+     "basis": "timing"
+    }
+   ]
+  },
+  {
+   "id": "asia-finance-hits",
+   "title": "Korean and Taiwanese finance under attack: Korea Exchange disclosure system, KOFIA, Jeju Bank, FnGuide; Taiwan's banking-theft wave pushes biometrics",
+   "kind": "inferred",
+   "confidence": 2,
+   "narrative": "In the same week, Korean financial-market bodies and Taiwanese banks reported intrusions. The Korea Exchange says malware was inserted into its listed-company disclosure system around Nov 27 and leaked names and phone numbers of 138 people; regulators began an on-site inspection. The Korea Financial Investment Association says its system for member-firm statistics was hacked and blocked within ten minutes of a Financial Security Institute alert (16 people's data), FnGuide says four data services leaked member information, Jeju Bank (Shinhan group) says its corporate online sign-up system was hacked over Nov 28-29, and the FSS is inspecting remittance firm Inainpay after about 2.5 billion won was taken. In Taiwan the Criminal Investigation Bureau counts more than 100 online-banking theft cases across 22 institutions (NT$17.42 million), far more than the eight institutions that reported to the FSC; the FSC chair says the eight state-held banks will move first from SMS one-time passwords to biometrics, and says the sector's cyber-defence alliance should extend to critical suppliers. For banks and brokers in the region: expect supervisors to ask about OTP interception and supplier systems.",
+   "caveat": "No source links the Korean incidents to each other or to one actor; they are grouped because they hit financial-market bodies the same week. Jeju Bank and Shinhan Bank Vietnam share a parent group, but no link between their incidents is stated. The Taiwan FSC response is stated in the same reports as the theft count.",
+   "event_ids": [
+    "korea-exchange-listing-disclosure-malware-138-2026-11",
+    "kofia-business-system-hacking-16-contacts-data-leak-2026-11",
+    "fnguide-abnormal-access-member-data-2026-11",
+    "jeju-bank-hacking-corporate-signup-one-customer-2026-11",
+    "inainpay-hack-fss-inspection-2026-11",
+    "shinhan-bank-vietnam-online-banking-suspended-2026-11",
+    "taiwan-online-banking-theft-wave-biometrics-2026-11",
+    "taiwan-fsc-sms-otp-biometric-replacement-2026-11",
+    "taiwan-fsc-chair-cyber-defence-alliance-critical-suppliers-2026-11"
+   ],
+   "chain": [
+    "taiwan-online-banking-theft-wave-biometrics-2026-11",
+    "taiwan-fsc-sms-otp-biometric-replacement-2026-11"
+   ],
+   "edges": [
+    {
+     "from": "taiwan-online-banking-theft-wave-biometrics-2026-11",
+     "to": "taiwan-fsc-sms-otp-biometric-replacement-2026-11",
+     "rel": "FSC moves banks from SMS OTP to biometrics in response to the theft cases",
+     "basis": "stated",
+     "url": "https://www.chinatimes.com/realtimenews/20261130002129-260410"
+    },
+    {
+     "from": "korea-exchange-listing-disclosure-malware-138-2026-11",
+     "to": "kofia-business-system-hacking-16-contacts-data-leak-2026-11",
+     "rel": "Korean financial-market bodies report intrusions the same day; no link stated",
+     "basis": "timing"
+    },
+    {
+     "from": "shinhan-bank-vietnam-online-banking-suspended-2026-11",
+     "to": "jeju-bank-hacking-corporate-signup-one-customer-2026-11",
+     "rel": "both Shinhan Financial Group affiliates; no link between the incidents stated",
+     "basis": "inferred"
+    }
+   ]
+  },
+  {
+   "id": "refrigeration-ot",
+   "title": "Freezers and cooling controls tampered with in Slovenia, Switzerland and Italy, as Danfoss refrigeration controllers enter KEV",
+   "kind": "inferred",
+   "confidence": 2,
+   "narrative": "Within two days, three countries reported attackers changing the settings of refrigeration systems over the internet. In Tolmin, Slovenia, someone set a freezer chamber at the Salamerija Alpija meat plant to 100°C and locked a technician out of the cooling controls; staff caught it in time, and the cooperative disconnected all cooling systems from the network (STA; Cyber Security News). Watson reports a Bern butcher's freezer was raised to 50-70°C and calls it the first publicly known attack of this kind in Switzerland; it also reports attacks on three Volg branches and failed attempts at Coop. In Graffignana (Lodi), Il Cittadino reports the units at a supermarket were switched to 'off' and 'defrost', and technicians said they were handling about thirty similar cases. Belgian police had already advised removing default 'admin' users after attacks on internet-reachable supermarket cooling systems. On the vendor side, INCIBE-CERT says older Danfoss AK-SC and AK-SM controllers ship with documented default credentials (no fix), CISA published an unpatched critical flaw in the Danfoss AK-SM 8xxA, and on Nov 25 CISA added three Danfoss AK-SM 800A flaws to KEV, which means exploitation is known. Elsewhere in operational settings, ThreatDown describes ransomware spreading from a US water plant's network to its local government, Bolivia's YPFB halted fuel sales after a breach, and Eneco says customer data was stolen. Any shop, warehouse or plant with a cooling or building controller reachable from the internet should take it off the internet or put it behind a VPN, and remove default accounts, today.",
+   "caveat": "No source on file names the controller make or the attacker in the Slovenian, Swiss or Italian cases, and none says they are one campaign; the link to Danfoss is our inference from the timing and the KEV entry. The Italian case is reported as a 'probable' attack. The two Tolmin records describe the same incident. The water, fuel and energy items are separate incidents grouped by sector only.",
+   "event_ids": [
+    "tolmin-cooperative-fridges-cyberattack-2026-11",
+    "slovenia-tolmin-meat-plant-freezer-setting-2026-11",
+    "bern-butcher-freezer-attack-watson-2026-11",
+    "graffignana-supermarket-fridges-probable-hack-2026-11",
+    "belgian-police-advice-disable-admin-smart-devices-2026-11",
+    "cisa-kev-ten-additions-2026-11-25",
+    "danfoss-aksm8xxa-cve-2026-129713-2026-11",
+    "incibe-danfoss-ak-sc355-default-credentials-cve-2026-127057-2026-11",
+    "threatdown-booba-water-plant-local-government-2026-11",
+    "ypfb-bolivia-computer-breach-fuel-sales-2026-11",
+    "eneco-belgium-customer-data-theft-2026-11",
+    "pro-doma-cyberattack-manual-operations-2026-11",
+    "kyoei-steel-us-subsidiary-cyberattack-2026-11",
+    "wago-vde-2026-096-privilege-escalation-2026-11"
+   ],
+   "chain": [
+    "incibe-danfoss-ak-sc355-default-credentials-cve-2026-127057-2026-11",
+    "belgian-police-advice-disable-admin-smart-devices-2026-11",
+    "cisa-kev-ten-additions-2026-11-25",
+    "tolmin-cooperative-fridges-cyberattack-2026-11",
+    "graffignana-supermarket-fridges-probable-hack-2026-11",
+    "bern-butcher-freezer-attack-watson-2026-11"
+   ],
+   "edges": [
+    {
+     "from": "tolmin-cooperative-fridges-cyberattack-2026-11",
+     "to": "slovenia-tolmin-meat-plant-freezer-setting-2026-11",
+     "rel": "same incident at Salamerija Alpija, with more detail",
+     "basis": "stated",
+     "url": "https://cybersecuritynews.com/freezer-control-cyberattack/"
+    },
+    {
+     "from": "tolmin-cooperative-fridges-cyberattack-2026-11",
+     "to": "bern-butcher-freezer-attack-watson-2026-11",
+     "rel": "freezer settings changed over the internet in both; no shared attacker or product stated",
+     "basis": "inferred"
+    },
+    {
+     "from": "tolmin-cooperative-fridges-cyberattack-2026-11",
+     "to": "graffignana-supermarket-fridges-probable-hack-2026-11",
+     "rel": "same day, cooling units remotely changed; no stated link",
+     "basis": "timing"
+    },
+    {
+     "from": "belgian-police-advice-disable-admin-smart-devices-2026-11",
+     "to": "tolmin-cooperative-fridges-cyberattack-2026-11",
+     "rel": "Belgian warning after supermarket cooling attacks precedes the Slovenian case; no stated link",
+     "basis": "timing"
+    },
+    {
+     "from": "cisa-kev-ten-additions-2026-11-25",
+     "to": "bern-butcher-freezer-attack-watson-2026-11",
+     "rel": "Danfoss refrigeration flaws known exploited; the Bern source names no product",
+     "basis": "inferred"
+    },
+    {
+     "from": "danfoss-aksm8xxa-cve-2026-129713-2026-11",
+     "to": "incibe-danfoss-ak-sc355-default-credentials-cve-2026-127057-2026-11",
+     "rel": "same vendor's controllers, different flaws",
+     "basis": "inferred"
+    }
+   ]
+  },
+  {
+   "id": "public-services-hit",
+   "title": "Public services hit: Czech citizen portal and eDoklady still down, Reykjavík City, Alabama retirement system offline, Andorra defacements",
+   "kind": "timing",
+   "confidence": 1,
+   "narrative": "Several governments lost public-facing services in the last days of November. The Czech Digital and Information Agency says an attacker reached the editing system of the Portál občana on Nov 29 and changed its header; the citizen portal, the public-administration portal and the eDoklady digital ID app were still unavailable on Monday, and DIA says data most likely did not leak. Reykjavík City disconnected digital services after an attack that experts cited by RÚV believe aimed to deploy ransomware. The Retirement Systems of Alabama took its system offline after an attempted attack. Greek media report attacks on the foreign and justice ministries. In Andorra the police website and Diari d'Andorra were defaced with the same 'Gothic Panda Enterprises' signature, a name also reported on Porto's council website on Nov 21. Earlier in the week Ghana's central bank cut transfer limits after attacks on banks, and Reuters reported a breach of the US Air Force's Cloud One. For public bodies: a defaced or taken-down portal often means a content-management or editing account was reached, so review those accounts and third-party access first.",
+   "caveat": "Apart from the Andorra pair (shared signature, which Diari d'Andorra says does not prove the same people) and the two Czech records of one DIA incident, these are grouped only because they happened in the same week; no shared attacker is stated. Reykjavík's ransomware aim is experts' assessment, not confirmed.",
+   "event_ids": [
+    "czech-citizen-portal-cyberattack-attempt-2026-11",
+    "czech-citizen-portal-edoklady-cyberattack-2026-11-29",
+    "reykjavik-city-cyberattack-ransomware-likely-2026-11",
+    "retirement-systems-alabama-attempted-cyberattack-offline-2026-11",
+    "greece-foreign-justice-ministries-cyberattacks-kathimerini-2026-11",
+    "andorra-police-website-defacement-2026-11",
+    "diari-andorra-website-defacement-gothic-panda-2026-11",
+    "bank-of-ghana-cyber-attacks-payment-disruptions-limits-2026-11",
+    "usaf-cloud-one-breach-reuters-2026-11",
+    "yekaterinburg-sverdlovsk-school-websites-defaced-2026-11"
+   ],
+   "chain": [
+    "andorra-police-website-defacement-2026-11",
+    "diari-andorra-website-defacement-gothic-panda-2026-11"
+   ],
+   "edges": [
+    {
+     "from": "czech-citizen-portal-cyberattack-attempt-2026-11",
+     "to": "czech-citizen-portal-edoklady-cyberattack-2026-11-29",
+     "rel": "same DIA incident; portals still down on Monday",
+     "basis": "stated",
+     "url": "https://www.lupa.cz/aktuality/dulezite-statni-online-sluzby-nefunguji-resi-se-pokus-o-kyberneticky-utok/"
+    },
+    {
+     "from": "andorra-police-website-defacement-2026-11",
+     "to": "diari-andorra-website-defacement-gothic-panda-2026-11",
+     "rel": "same 'Gothic Panda Enterprises' signature; the source says it cannot confirm the same authors",
+     "basis": "stated",
+     "url": "https://www.diariandorra.ad/nacional/261129/web-diari-recupera-normalitat-despres-l-atac-hacker-gothic-panda_209924.html"
+    },
+    {
+     "from": "czech-citizen-portal-edoklady-cyberattack-2026-11-29",
+     "to": "reykjavik-city-cyberattack-ransomware-likely-2026-11",
+     "rel": "European public portals taken down days apart; no stated link",
+     "basis": "timing"
+    }
+   ]
+  },
+  {
+   "id": "state-pressure",
+   "title": "State pressure: Poland says the GRU hit over 100 water utilities, SideWinder fakes Bangladeshi ministries, Greek ministries breached, Russian sabotage recruitment",
+   "kind": "inferred",
+   "confidence": 2,
+   "narrative": "SOCRadar describes WeaveLotus, a suspected Vietnam-linked cluster whose RedOps campaign made five confirmed intrusions into Thai and Philippine government and military-affiliated networks in August and September, in one case pulling 349,782 records from a downstream system. Taiwan's Mainland Affairs Council says Chinese cyberattacks occur almost daily before local elections and the premier told agencies to stay alert. Check Point describes Volant Manticore, an Iran-nexus group targeting a Cyprus airline and Saudi organisations, and Albania's security chief says Iranian operations continue. ThaiCERT, citing the WSJ, says US authorities are examining attacks on up to 50 commercial ships carrying oil, LPG and chemicals, with Iran and Russia both considered. UK agencies warned Ukraine suppliers of Russian sabotage via recruited proxies, and Turkey's MİT detained two people accused of mapping critical institutions' Wi-Fi for a foreign service after recruitment through social-media job ads. Group-IB (relayed by GBHackers) tracked 88 Telegram accounts posting 3,089 job ads since August 2024, some claiming to act for an \"Iranian Intelligence Service\" and one offering money to burn a car; recruiting paid proxies through job ads is the method UK agencies and the Turkish case describe, a shared method we infer, not a stated link. New by Nov 30: Poland's deputy prime minister says more than one hundred water and sewage entities were attacked this year, most by Russia's GRU, and presented sector recommendations for water, transport and health the same day. Bangladesh's e-GOV CIRT links fake foreign-ministry and education-directorate sites to SideWinder with high confidence; Greek media report the foreign and justice ministries' networks were reached, with traces said to point to China; BI.ZONE says Rare Werewolf compromised more than 250 Russian organisations. South Korea's foreign ministry says attachments from its mail system appeared on VirusTotal, which is an exposure through a malware-scanning service, not a stated state attack.",
+   "caveat": "Each item names one state at most and these are separate operations; grouping them is our inference. The Vietnam link for WeaveLotus rests on Vietnamese-language code comments, and SOCRadar does not establish state sponsorship. The ship attacks' attribution is under investigation. The Turkish case names no foreign service. Group-IB has not attributed the Telegram ads to a state; the ads' own claim of Iranian intelligence is unverified. The GRU attribution for Polish water entities is the minister's statement as reported by CyberDefence24, without published technical evidence; the Greek China lead is from media, which say traces alone do not identify the attacker.",
+   "event_ids": [
+    "weavelotus-redops-southeast-asia-espionage-socradar-2026-11",
+    "socradar-redops-weavelotus-thailand-philippines-2026-11",
+    "taiwan-mac-china-cyberattacks-almost-daily-258m-2026-11",
+    "taiwan-premier-cho-vigilance-cyberattacks-elections-2026-11",
+    "check-point-volant-manticore-iran-espionage-2026-11",
+    "albania-state-security-chief-iran-cyber-warning-2026-11",
+    "thaicert-us-probe-attacks-commercial-ships-up-to-50-2026-11",
+    "us-investigates-iran-ship-cyberattacks-bomb-threats-2026-11",
+    "uk-npsa-mod-alert-ukraine-suppliers-sabotage-2026-11",
+    "uk-government-alert-russia-threat-defence-suppliers-2026-11",
+    "mit-wifi-espionage-two-detained-2026-11",
+    "seqrite-azalea-agent-ukraine-government-phishing-2026-11",
+    "group-ib-telegram-fake-job-ads-recruitment-2026-11",
+    "pl-gawkowski-100-water-entities-attacked-gru-2026-11",
+    "pl-cyber-recommendations-transport-water-health-2026-11",
+    "bangladesh-fake-gov-sites-sidewinder-cirt-2026-11",
+    "seqrite-azalea-fake-military-document-ukraine-2026-11",
+    "rare-werewolf-250-russian-organisations-bizone-2026-11",
+    "south-korea-foreign-ministry-email-attachments-virustotal-2026-11",
+    "greece-foreign-justice-ministries-cyberattacks-kathimerini-2026-11"
+   ],
+   "edges": [
+    {
+     "from": "socradar-redops-weavelotus-thailand-philippines-2026-11",
+     "to": "weavelotus-redops-southeast-asia-espionage-socradar-2026-11",
+     "rel": "same SOCRadar RedOps/WeaveLotus research, reported from two angles",
+     "basis": "inferred"
+    },
+    {
+     "from": "us-investigates-iran-ship-cyberattacks-bomb-threats-2026-11",
+     "to": "thaicert-us-probe-attacks-commercial-ships-up-to-50-2026-11",
+     "rel": "same US investigation of ship attacks; ThaiCERT relays the WSJ report",
+     "basis": "inferred"
+    },
+    {
+     "from": "uk-government-alert-russia-threat-defence-suppliers-2026-11",
+     "to": "mit-wifi-espionage-two-detained-2026-11",
+     "rel": "both describe locals recruited to target defence-sector sites; different countries, no stated link",
+     "basis": "inferred"
+    },
+    {
+     "from": "uk-npsa-mod-alert-ukraine-suppliers-sabotage-2026-11",
+     "to": "group-ib-telegram-fake-job-ads-recruitment-2026-11",
+     "rel": "both describe sabotage recruited through paid online job ads; different states named, no stated link",
+     "basis": "inferred"
+    },
+    {
+     "from": "pl-gawkowski-100-water-entities-attacked-gru-2026-11",
+     "to": "pl-cyber-recommendations-transport-water-health-2026-11",
+     "rel": "Gawkowski announced the sector recommendations he presented on Nov 30",
+     "basis": "stated",
+     "url": "https://cyberdefence24.pl/cyberbezpieczenstwo/cyberataki/gawkowski-ostrzega-przed-atakami-gru-chca-odciac-polakom-wode"
+    },
+    {
+     "from": "seqrite-azalea-agent-ukraine-government-phishing-2026-11",
+     "to": "seqrite-azalea-fake-military-document-ukraine-2026-11",
+     "rel": "same Seqrite research on Azalea phishing against Ukrainian officials",
+     "basis": "stated",
+     "url": "https://24tv.ua/troyanskiy-virus-atakuvav-derzhsluzhbovtsiv-ukrayini-cherez-falshiviy_n3217004"
+    }
+   ]
+  },
+  {
+   "id": "crypto-thefts",
+   "title": "Crypto thefts: Mercado Bitcoin's ~$49 million hack, Binance loot laundered, Krystal and POTS Money drained; CertiK counts $265.8 million in November",
+   "kind": "stated",
+   "confidence": 3,
+   "narrative": "CertiK puts November's confirmed losses from exploits and phishing at about $265.8 million (per PANews), with one incident, at Crédit Mutuel Arkéa, near half. Brazil's Mercado Bitcoin resumed order-book trading after a hack Chainalysis estimates at about $49 million, with crypto deposits and withdrawals still suspended and $11 million frozen. The October Binance theft still frames the month: Reuters and Elliptic describe laundering through THORChain and coinjoin, and the UK FCA cites it when pressing DeFi rules. Smaller cases continued: Krystal says a compromised internal service let attackers reroute automated positions (about $310,000), POTS Money on BNB Chain lost about $5.71 million, Neoxa Exchange closed deposits after a breach, 598.5 BTC from the Liquid Network exploit moved and xrp cafe's launchpad was exploited. Several of these (Krystal, Mercado Bitcoin) went through an operator's own systems rather than a smart-contract bug, so exchange and wallet operators should treat their back-office services as the attack surface.",
+   "caveat": "Only the Binance laundering edges and the FCA reference are stated (Reuters/Infobae, Elliptic, FT). The other thefts are separate incidents with no stated link to Binance or to each other. Loss figures are estimates by the firm or by analytics companies; the CertiK total is relayed by PANews.",
+   "event_ids": [
+    "binance-co-ceos-describe-october-29-theft-2026-11",
+    "binance-laundering-thorchain-coinjoin-reuters-infobae-2026-11",
+    "elliptic-binance-theft-coinjoin-laundering-2026-11",
+    "uk-fca-defi-authorization-rules-ft-report-2026-11",
+    "mercado-bitcoin-hack-order-book-resumes-2026-11",
+    "certik-november-2026-crypto-losses-panews-2026-11",
+    "krystal-defi-automated-positions-theft-310k-2026-11",
+    "pots-money-ibs-exploit-bnb-chain-2026-11",
+    "neoxa-exchange-breach-2026-11",
+    "liquid-network-attackers-move-598-5-btc-2026-11",
+    "xrp-cafe-nft-launchpad-exploit-2026-11"
+   ],
+   "chain": [
+    "elliptic-binance-theft-coinjoin-laundering-2026-11",
+    "binance-co-ceos-describe-october-29-theft-2026-11",
+    "binance-laundering-thorchain-coinjoin-reuters-infobae-2026-11",
+    "uk-fca-defi-authorization-rules-ft-report-2026-11"
+   ],
+   "edges": [
+    {
+     "from": "binance-co-ceos-describe-october-29-theft-2026-11",
+     "to": "binance-laundering-thorchain-coinjoin-reuters-infobae-2026-11",
+     "rel": "same theft; loot laundered via THORChain and coinjoin",
+     "basis": "stated",
+     "url": "https://www.infobae.com/tecno/2026/11/27/hackers-norcoreanos-usan-plataformas-cripto-poco-conocidas-para-lavar-parte-de-los-usd-6300-millones-robados-a-binance/"
+    },
+    {
+     "from": "binance-co-ceos-describe-october-29-theft-2026-11",
+     "to": "uk-fca-defi-authorization-rules-ft-report-2026-11",
+     "rel": "FCA cites the Binance theft when pressing DeFi rules",
+     "basis": "stated",
+     "url": "https://cointelegraph.com/news/uk-fca-defi-regulation-binance-hack"
+    },
+    {
+     "from": "elliptic-binance-theft-coinjoin-laundering-2026-11",
+     "to": "binance-laundering-thorchain-coinjoin-reuters-infobae-2026-11",
+     "rel": "Elliptic's coinjoin tracing cited in the Reuters report",
+     "basis": "stated",
+     "url": "https://www.infobae.com/tecno/2026/11/27/hackers-norcoreanos-usan-plataformas-cripto-poco-conocidas-para-lavar-parte-de-los-usd-6300-millones-robados-a-binance/"
+    }
+   ]
+  },
+  {
+   "id": "older-iphones-spyware",
+   "title": "Older iPhones and spyware: WhatsApp sees malware on old iOS, Binance apps warn about DarkSword, Italian spyware sat on the App Store",
+   "kind": "inferred",
+   "confidence": 2,
+   "narrative": "Within four days, three large app operators warned that iPhones on older iOS versions are being compromised. On Nov 27 Telegram's Pavel Durov claimed iPhones are being hacked at scale and Telegram sends alerts; on Nov 28 Binance-ecosystem apps (Trust Wallet, CoinMarketCap and others) began warning users on iOS 18.4 to 18.7, naming exploit kits such as DarkSword; and on Nov 30 WhatsApp said its teams detected malware infecting vulnerable iPhones on older iOS, raised its minimum iOS version and logs out accounts it flags as compromised until the user updates. Separately, Osservatorio Nessuno says spyware it calls UltraMob, attributed to Italy's Robco, sat on Apple's App Store as a network utility from April to late September; Italian researchers also reported a fake FirmaDigitale app aimed at asylum seekers that was spyware, and Azerbaijan's security service says a man installed spyware on phones left for repair. For organisations: phones that cannot update past the affected iOS versions should lose access to messaging, wallets and corporate mail.",
+   "caveat": "No source says WhatsApp, Binance and Telegram are seeing the same exploit; DarkSword is named only by Binance, and Durov's claim is unverified. The App Store, repair-shop and FirmaDigitale cases are separate. Grouping them is our inference from the shared target (phones that are not up to date or carry untrusted apps).",
+   "event_ids": [
+    "telegram-durov-iphone-ios-warning-2026-11",
+    "binance-ecosystem-ios-18-4-18-7-darksword-warning-2026-11",
+    "whatsapp-malware-older-ios-minimum-15-5-2026-11",
+    "ultramob-spyware-robco-app-store-2026-11",
+    "italy-firmadigitale-morpheus-spyware-2026-11",
+    "azerbaijan-dtx-phone-repair-spyware-2026-11"
+   ],
+   "chain": [
+    "telegram-durov-iphone-ios-warning-2026-11",
+    "binance-ecosystem-ios-18-4-18-7-darksword-warning-2026-11",
+    "whatsapp-malware-older-ios-minimum-15-5-2026-11"
+   ],
+   "edges": [
+    {
+     "from": "telegram-durov-iphone-ios-warning-2026-11",
+     "to": "binance-ecosystem-ios-18-4-18-7-darksword-warning-2026-11",
+     "rel": "both warn about older iOS within a day; Durov names no exploit",
+     "basis": "timing"
+    },
+    {
+     "from": "binance-ecosystem-ios-18-4-18-7-darksword-warning-2026-11",
+     "to": "whatsapp-malware-older-ios-minimum-15-5-2026-11",
+     "rel": "both say older iOS versions are being exploited; no shared exploit named",
+     "basis": "inferred"
+    },
+    {
+     "from": "ultramob-spyware-robco-app-store-2026-11",
+     "to": "italy-firmadigitale-morpheus-spyware-2026-11",
+     "rel": "Italian spyware cases reported days apart; no shared vendor stated",
+     "basis": "timing"
+    }
+   ]
+  }
+ ]
 }

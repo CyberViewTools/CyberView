@@ -1,5 +1,5 @@
 {
-  "title": "Ubuntu USN-9222-1 fixes multiple rsync vulnerabilities, including a heap write flaw reachable by unauthenticated remote attackers",
+  "title": "Ubuntu USN-9222-1 fixes multiple rsync vulnerabilities, including a heap write flaw a remote unauthenticated attacker could possibly use",
   "category": "vuln",
   "date": "2026-11-30",
   "date_note": "Date is the notice's publication day; the page gives no earlier disclosure day.",
@@ -67,14 +67,14 @@
       "read_depth": "full"
     }
   ],
-  "summary": "Ubuntu's notice USN-9222-1 lists many rsync vulnerabilities, covering path traversal, symlink races, out-of-bounds writes and denial of service. It says CVE-2026-70461 is a heap out-of-bounds write that unauthenticated remote attackers could trigger, and that CVE-2026-53790 allows arbitrary command execution on only some of the affected releases. The notice says a standard system update applies the fixes.",
-  "plain": "Ubuntu published fixes for a large set of flaws in rsync, a common file-copying tool. One lets unauthenticated remote attackers corrupt memory, per Ubuntu. A normal system update applies the fixes.",
-  "exec": "Ubuntu lists many rsync flaws across four supported releases, including one reachable without authentication, and says a standard update fixes them.",
+  "summary": "Ubuntu's notice USN-9222-1 lists many rsync vulnerabilities, covering path traversal, symlink races, out-of-bounds writes and denial of service. It says a remote unauthenticated attacker could possibly use CVE-2026-70461, a heap out-of-bounds write, to corrupt heap memory. CVE-2026-53790, which could let an attacker execute arbitrary commands, affected only some of the releases. The notice says a standard system update applies the fixes.",
+  "plain": "Ubuntu published fixes for a large set of flaws in rsync, a common file-copying tool. Ubuntu says one could possibly let a remote unauthenticated attacker corrupt memory. A normal system update applies the fixes.",
+  "exec": "Ubuntu lists many rsync flaws across four supported releases, including one a remote unauthenticated attacker could possibly use, and says a standard update fixes them.",
   "action": "Ubuntu advises a standard system update to the fixed rsync package for your release.",
   "evidence": [
     {
       "url": "https://ubuntu.com/security/notices/USN-9222-1",
-      "quote": "CVE-2026-70461 Heap out-of-bounds write from crafted files-from entries; unauthenticated remote attackers"
+      "quote": "A remote unauthenticated attacker could possibly use this issue to corrupt heap memory."
     }
   ],
   "validation": {
@@ -93,17 +93,19 @@
     "basis": "inferred"
   },
   "first_seen": "2026-11-30T20:01:12Z",
-  "updated_at": "2026-11-30T20:26:16Z",
+  "updated_at": "2026-11-30T20:38:28Z",
   "review": {
-    "state": "passed",
-    "at": "2026-11-30T20:10:59Z",
+    "state": "corrected",
+    "at": "2026-11-30T20:38:51Z",
     "first_at": "2026-11-30T20:10:59Z",
-    "note": "Compared date, releases, CVE-2026-70461, CVE-2026-53790 scope and update advice with USN-9222-1",
-    "flags": [
-      "no-cve-meta"
+    "note": "stronger than the source and evidence: notice says an attacker could possibly corrupt heap memory; old evidence quote was not on the page; title, summary, plain, exec now keep possibly; quote replaced",
+    "flags": [],
+    "categories": [
+      "overstated",
+      "unsourced"
     ]
   },
-  "qa_checked_at": "2026-11-30T20:10:59Z",
+  "qa_checked_at": "2026-11-30T20:38:51Z",
   "cve_meta": [
     {
       "id": "CVE-2026-53783",

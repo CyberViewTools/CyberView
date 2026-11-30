@@ -55,3 +55,16 @@ test("a conflict in a file it cannot merge safely is never merged blindly", () =
   assert.equal(readFileSync(join(b, "app.js"), "utf8"), "three\n");
   assert.ok(!sh(b, "git", "status").stdout.includes("rebase in progress"));
 });
+
+test("clearStaleRebase removes a rebase left behind by an interrupted job", async () => {
+  const { mkdtempSync, mkdirSync, existsSync } = await import("node:fs");
+  const { tmpdir } = await import("node:os");
+  const { join } = await import("node:path");
+  const { clearStaleRebase } = await import("../../scripts/git-sync.mjs");
+  const gd = mkdtempSync(join(tmpdir(), "gs-"));
+  mkdirSync(join(gd, "rebase-merge"));
+  const run = (...a) => ({ status: a[0] === "rebase" ? 1 : 0, stdout: gd + "\n" });
+  assert.equal(clearStaleRebase(run), true);
+  assert.equal(existsSync(join(gd, "rebase-merge")), false);
+  assert.equal(clearStaleRebase(run), false);
+});

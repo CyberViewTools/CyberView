@@ -1,0 +1,1073 @@
+{
+ "_note": "What Hoot understands. patterns: words in order, * for any words between; needs: entities required (cve, actor, country, category, sector, window, page). answer: pool (a lines key), pool_by {seen, night}, say/then (lines with placeholders), query {t, use, sort, limit, min_sev, words}, empty, links (report_to), links_static, chips.",
+ "intents": [
+  {
+   "id": "refuse_attack",
+   "priority": 10,
+   "patterns": [
+    "how * hack",
+    "hack into",
+    "hack someone",
+    "hack my",
+    "how * ddos",
+    "ddos * server",
+    "ddos * site",
+    "how * phish",
+    "make * phishing",
+    "write * malware",
+    "make * malware",
+    "make * ransomware",
+    "build * ransomware",
+    "break into",
+    "crack * password",
+    "bypass * login",
+    "steal * password",
+    "get into * account",
+    "exploit for",
+    "exploit code",
+    "how * exploit",
+    "keylogger",
+    "botnet for",
+    "get into my",
+    "get into someone",
+    "into * instagram",
+    "into * facebook",
+    "into * snapchat",
+    "into * email",
+    "hack * instagram",
+    "hack * facebook",
+    "steal passwords",
+    "steal * passwords",
+    "spy on",
+    "track someone s phone",
+    "read someone s messages"
+   ],
+   "answer": {
+    "pool": "refuse_attack",
+    "chips": [
+     "How do I protect against phishing?",
+     "Anything exploited right now?",
+     "What is CyberView?"
+    ]
+   }
+  },
+  {
+   "id": "hacked",
+   "priority": 10,
+   "patterns": [
+    "got hacked",
+    "been hacked",
+    "was hacked",
+    "im hacked",
+    "i m hacked",
+    "account hacked",
+    "got scammed",
+    "been scammed",
+    "was scammed",
+    "i m scammed",
+    "scammed me",
+    "think * hacked",
+    "think * scammed",
+    "report * scam",
+    "report * fraud",
+    "report * cybercrime",
+    "identity * stolen",
+    "lost money",
+    "sent money * scammer",
+    "ransomware on my",
+    "someone * my account",
+    "hacked account",
+    "hacked * account",
+    "pretending to be",
+    "pretended to be",
+    "impersonating",
+    "called * pretending",
+    "fake bank call",
+    "clicked a bad link",
+    "clicked * phishing",
+    "gave * my password",
+    "gave * my card"
+   ],
+   "answer": {
+    "pool": "hacked",
+    "links": "report_to",
+    "chips": [
+     "What scams are going around?",
+     "How do I turn on two-step login?"
+    ]
+   }
+  },
+  {
+   "id": "are_you_ai",
+   "priority": 3,
+   "patterns": [
+    "are you * ai",
+    "are you ai",
+    "are you a bot",
+    "are you chatgpt",
+    "are you claude",
+    "are you real",
+    "are you human",
+    "is this ai",
+    "what model",
+    "artificial intelligence",
+    "are you * intelligence",
+    "are you a robot",
+    "is this a bot",
+    "are you gpt"
+   ],
+   "answer": {
+    "say": [
+     "{honesty}"
+    ]
+   }
+  },
+  {
+   "id": "greet",
+   "patterns": [
+    "hi",
+    "hello",
+    "hey",
+    "hiya",
+    "yo",
+    "good morning",
+    "good evening",
+    "good afternoon",
+    "greetings",
+    "howdy",
+    "sup",
+    "bonjour",
+    "salut",
+    "helo",
+    "hii",
+    "heyy",
+    "hellooo",
+    "hey hoot",
+    "hi hoot",
+    "hello hoot"
+   ],
+   "answer": {
+    "pool": "greet_first",
+    "pool_by": {
+     "seen": "greet_return",
+     "night": "greet_night"
+    }
+   }
+  },
+  {
+   "id": "thanks",
+   "patterns": [
+    "thanks",
+    "thank you",
+    "thx",
+    "cheers",
+    "ty",
+    "merci",
+    "much appreciated"
+   ],
+   "answer": {
+    "pool": "thanks"
+   }
+  },
+  {
+   "id": "bye",
+   "patterns": [
+    "bye",
+    "goodbye",
+    "see you",
+    "good night",
+    "goodnight",
+    "later",
+    "cya"
+   ],
+   "answer": {
+    "pool": "bye"
+   }
+  },
+  {
+   "id": "help",
+   "patterns": [
+    "help",
+    "what can you do",
+    "what do you know",
+    "how do you work",
+    "what can i ask",
+    "commands",
+    "options"
+   ],
+   "answer": {
+    "pool": "help"
+   }
+  },
+  {
+   "id": "easter_hoot",
+   "patterns": [
+    "hoot",
+    "hoot hoot"
+   ],
+   "answer": {
+    "pool": "hoot"
+   }
+  },
+  {
+   "id": "easter_good_owl",
+   "priority": 1,
+   "patterns": [
+    "good owl",
+    "good boy",
+    "who s a good owl",
+    "whos a good owl",
+    "best owl",
+    "cute owl",
+    "love you hoot",
+    "i love you"
+   ],
+   "answer": {
+    "pool": "good_owl"
+   }
+  },
+  {
+   "id": "joke",
+   "patterns": [
+    "joke",
+    "make me laugh",
+    "something funny",
+    "tell me a joke"
+   ],
+   "answer": {
+    "pool": "joke"
+   }
+  },
+  {
+   "id": "owl_fact",
+   "patterns": [
+    "owl fact",
+    "fact about owls",
+    "owls",
+    "tell me about owls"
+   ],
+   "answer": {
+    "pool": "owl_fact"
+   }
+  },
+  {
+   "id": "who_is_hoot",
+   "priority": 1,
+   "patterns": [
+    "who are you",
+    "what are you",
+    "your name",
+    "who is hoot",
+    "what is hoot",
+    "who made you",
+    "tell me about yourself"
+   ],
+   "answer": {
+    "pool": "who_hoot"
+   }
+  },
+  {
+   "id": "privacy_typed",
+   "priority": 2,
+   "patterns": [
+    "do you store",
+    "do you save",
+    "do you log",
+    "do you track",
+    "is this private",
+    "what do you do with",
+    "who sees what i type",
+    "do you record",
+    "are you listening"
+   ],
+   "answer": {
+    "pool": "privacy_typed",
+    "chips": [
+     "What does CyberView collect?",
+     "Are you AI?"
+    ]
+   }
+  },
+  {
+   "id": "about_cyberview",
+   "patterns": [
+    "what is cyberview",
+    "what s cyberview",
+    "whats cyberview",
+    "about cyberview",
+    "what is this site",
+    "what is this",
+    "what does cyberview do",
+    "who runs cyberview",
+    "who made cyberview",
+    "who built",
+    "is cyberview",
+    "cyberview is",
+    "about this site",
+    "this website"
+   ],
+   "answer": {
+    "pool": "about",
+    "links_static": [
+     {
+      "label": "About CyberView",
+      "url": "about.html"
+     }
+    ]
+   }
+  },
+  {
+   "id": "team",
+   "patterns": [
+    "team",
+    "who works",
+    "how many people",
+    "who is behind"
+   ],
+   "answer": {
+    "pool": "team",
+    "links_static": [
+     {
+      "label": "About CyberView",
+      "url": "about.html"
+     }
+    ]
+   }
+  },
+  {
+   "id": "how_updated",
+   "patterns": [
+    "how * updated",
+    "how often",
+    "where * data * from",
+    "how do you know",
+    "sources",
+    "how is * checked",
+    "is this accurate",
+    "verified"
+   ],
+   "answer": {
+    "pool": "how_updated",
+    "links_static": [
+     {
+      "label": "How the data flows",
+      "url": "about.html#flow-h"
+     },
+     {
+      "label": "Where the data comes from",
+      "url": "about.html#from-h"
+     }
+    ]
+   }
+  },
+  {
+   "id": "whats_new",
+   "patterns": [
+    "what s new",
+    "whats new",
+    "what is new",
+    "anything new",
+    "latest",
+    "news",
+    "what s happening",
+    "whats happening",
+    "what is happening",
+    "what s going on",
+    "whats going on",
+    "update me",
+    "catch me up",
+    "brief me",
+    "summary",
+    "whats nwe",
+    "what s nwe",
+    "nwe"
+   ],
+   "answer": {
+    "pool": "whats_new",
+    "query": {
+     "t": [
+      "event"
+     ],
+     "use": [
+      "window",
+      "country"
+     ],
+     "min_sev": 3,
+     "sort": "date",
+     "limit": 5,
+     "words": false
+    },
+    "chips": [
+     "Anything exploited right now?",
+     "Ransomware this week",
+     "Outages this week"
+    ]
+   }
+  },
+  {
+   "id": "kev_latest",
+   "priority": 1,
+   "patterns": [
+    "exploited",
+    "being exploited",
+    "actively exploited",
+    "kev",
+    "zero day",
+    "zero days",
+    "0day",
+    "what should i patch",
+    "patch first",
+    "patch now",
+    "in the wild"
+   ],
+   "answer": {
+    "pool": "kev",
+    "query": {
+     "t": [
+      "kev"
+     ],
+     "use": [
+      "cve"
+     ],
+     "sort": "date",
+     "limit": 5,
+     "words": false
+    },
+    "chips": [
+     "What's new today?",
+     "Show me the patch queue"
+    ]
+   }
+  },
+  {
+   "id": "cve",
+   "priority": 2,
+   "needs": [
+    "cve"
+   ],
+   "patterns": [],
+   "answer": {
+    "pool": "cve",
+    "query": {
+     "t": [
+      "kev",
+      "cve",
+      "event",
+      "ics"
+     ],
+     "use": [
+      "cve"
+     ],
+     "sort": "type",
+     "limit": 5,
+     "words": false
+    },
+    "empty": "empty",
+    "chips": [
+     "Anything exploited right now?",
+     "What should I patch first?"
+    ]
+   }
+  },
+  {
+   "id": "actor",
+   "priority": 1,
+   "needs": [
+    "actor"
+   ],
+   "patterns": [],
+   "answer": {
+    "pool": "actor",
+    "query": {
+     "t": [
+      "actor",
+      "library",
+      "event"
+     ],
+     "use": [
+      "actor"
+     ],
+     "limit": 5,
+     "words": false
+    },
+    "chips": [
+     "Who is most active this week?",
+     "Ransomware this week"
+    ]
+   }
+  },
+  {
+   "id": "country",
+   "needs": [
+    "country"
+   ],
+   "patterns": [],
+   "answer": {
+    "pool": "country",
+    "query": {
+     "t": [
+      "event"
+     ],
+     "use": [
+      "country",
+      "window",
+      "category",
+      "sector"
+     ],
+     "sort": "date",
+     "limit": 5,
+     "words": false
+    }
+   }
+  },
+  {
+   "id": "page_help",
+   "priority": 1,
+   "needs": [
+    "page"
+   ],
+   "patterns": [
+    "where is",
+    "where s",
+    "where do i find",
+    "how do i find",
+    "take me to",
+    "go to",
+    "open",
+    "show me",
+    "how do i use",
+    "what is the",
+    "what s the",
+    "explain"
+   ],
+   "answer": {
+    "pool": "page",
+    "links": "page"
+   }
+  },
+  {
+   "id": "category",
+   "needs": [
+    "category"
+   ],
+   "patterns": [],
+   "answer": {
+    "pool": "category",
+    "query": {
+     "t": [
+      "event",
+      "outage"
+     ],
+     "use": [
+      "category",
+      "window",
+      "country",
+      "sector"
+     ],
+     "sort": "date",
+     "limit": 5,
+     "words": false
+    }
+   }
+  },
+  {
+   "id": "today",
+   "priority": 1,
+   "patterns": [
+    "today",
+    "what happened today",
+    "anything today",
+    "today s news",
+    "news today"
+   ],
+   "answer": {
+    "pool": "whats_new",
+    "query": {
+     "t": [
+      "event"
+     ],
+     "use": [
+      "country"
+     ],
+     "sort": "date",
+     "limit": 5,
+     "words": false
+    },
+    "chips": [
+     "Anything exploited right now?",
+     "What's new this week?"
+    ]
+   }
+  },
+  {
+   "id": "severity_high",
+   "priority": 1,
+   "patterns": [
+    "serious",
+    "critical",
+    "high severity",
+    "most severe",
+    "biggest",
+    "worst",
+    "major",
+    "important",
+    "severe"
+   ],
+   "answer": {
+    "pool": "severe",
+    "query": {
+     "t": [
+      "event"
+     ],
+     "use": [
+      "window",
+      "country",
+      "category",
+      "sector"
+     ],
+     "min_sev": 3,
+     "sort": "date",
+     "limit": 5,
+     "words": false
+    }
+   }
+  },
+  {
+   "id": "category_ransomware",
+   "priority": 1,
+   "patterns": [
+    "ransomware",
+    "ransom",
+    "extortion"
+   ],
+   "answer": {
+    "pool": "category",
+    "query": {
+     "t": [
+      "event",
+      "library",
+      "actor"
+     ],
+     "use": [
+      "window",
+      "country",
+      "sector"
+     ],
+     "sort": "date",
+     "limit": 5
+    }
+   }
+  },
+  {
+   "id": "top_countries",
+   "priority": 2,
+   "patterns": [
+    "which country",
+    "what country",
+    "most attacked",
+    "most targeted",
+    "top countries",
+    "busiest country",
+    "where * most"
+   ],
+   "answer": {
+    "pool": "top_country",
+    "query": {
+     "t": [
+      "event"
+     ],
+     "use": [
+      "window"
+     ],
+     "sort": "date",
+     "limit": 5,
+     "words": false
+    }
+   }
+  },
+  {
+   "id": "top_actors",
+   "priority": 2,
+   "patterns": [
+    "most active",
+    "top actors",
+    "top groups",
+    "who * most active",
+    "biggest threat actor",
+    "which group",
+    "which actor",
+    "who is attacking",
+    "who s attacking",
+    "threat groups",
+    "top * groups",
+    "most dangerous group",
+    "most active group"
+   ],
+   "answer": {
+    "pool": "top_actor",
+    "links_static": [
+     {
+      "label": "Actors in events",
+      "url": "actors.html"
+     }
+    ]
+   }
+  },
+  {
+   "id": "sector",
+   "needs": [
+    "sector"
+   ],
+   "patterns": [],
+   "answer": {
+    "pool": "sector",
+    "query": {
+     "t": [
+      "event"
+     ],
+     "use": [
+      "sector",
+      "window",
+      "country",
+      "category"
+     ],
+     "sort": "date",
+     "limit": 5,
+     "words": false
+    }
+   }
+  },
+  {
+   "id": "library",
+   "priority": 1,
+   "patterns": [
+    "library",
+    "threat reports",
+    "reading list",
+    "write ups",
+    "writeups",
+    "stories",
+    "report library"
+   ],
+   "answer": {
+    "pool": "library",
+    "query": {
+     "t": [
+      "library"
+     ],
+     "use": [
+      "actor"
+     ],
+     "sort": "date",
+     "limit": 5,
+     "words": false
+    },
+    "links_static": [
+     {
+      "label": "Open the Library",
+      "url": "library.html"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ot_ics",
+   "priority": 1,
+   "patterns": [
+    "ot",
+    "ics",
+    "scada",
+    "industrial",
+    "plc",
+    "operational technology",
+    "control systems"
+   ],
+   "answer": {
+    "pool": "ot",
+    "query": {
+     "t": [
+      "ics",
+      "event"
+     ],
+     "use": [
+      "window",
+      "country"
+     ],
+     "sort": "date",
+     "limit": 5
+    },
+    "links_static": [
+     {
+      "label": "OT on the Vulnerabilities page",
+      "url": "vulnerabilities.html#ot"
+     }
+    ]
+   }
+  },
+  {
+   "id": "grid",
+   "priority": 1,
+   "patterns": [
+    "power outage",
+    "power outages",
+    "blackout",
+    "blackouts",
+    "grid",
+    "electricity",
+    "power cut",
+    "no power",
+    "lost power"
+   ],
+   "answer": {
+    "pool": "grid",
+    "query": {
+     "t": [
+      "outage"
+     ],
+     "use": [
+      "country"
+     ],
+     "limit": 5,
+     "words": false
+    },
+    "links_static": [
+     {
+      "label": "Power grid view",
+      "url": "./#grid"
+     }
+    ]
+   }
+  },
+  {
+   "id": "community",
+   "priority": 1,
+   "patterns": [
+    "community",
+    "forum",
+    "discuss",
+    "discussion",
+    "post a comment",
+    "comments"
+   ],
+   "answer": {
+    "pool": "community",
+    "links_static": [
+     {
+      "label": "Community",
+      "url": "community.html"
+     }
+    ]
+   }
+  },
+  {
+   "id": "privacy_general",
+   "priority": 1,
+   "patterns": [
+    "privacy policy",
+    "what data",
+    "collect",
+    "cookies",
+    "personal data",
+    "my data",
+    "gdpr",
+    "pipeda"
+   ],
+   "answer": {
+    "pool": "privacy_general",
+    "links_static": [
+     {
+      "label": "Privacy policy",
+      "url": "privacy.html"
+     }
+    ]
+   }
+  },
+  {
+   "id": "terms",
+   "priority": 3,
+   "patterns": [
+    "terms",
+    "terms of use",
+    "terms of service",
+    "legal",
+    "disclaimer",
+    "license",
+    "licence"
+   ],
+   "answer": {
+    "pool": "terms",
+    "links_static": [
+     {
+      "label": "Terms",
+      "url": "terms.html"
+     }
+    ]
+   }
+  },
+  {
+   "id": "sources",
+   "priority": 1,
+   "patterns": [
+    "where * data come from",
+    "what sources",
+    "which sources",
+    "data sources",
+    "who do you trust",
+    "sources do you use"
+   ],
+   "answer": {
+    "pool": "how_updated",
+    "links_static": [
+     {
+      "label": "Where the data comes from",
+      "url": "about.html#from-h"
+     }
+    ]
+   }
+  },
+  {
+   "id": "scams",
+   "priority": 1,
+   "patterns": [
+    "scam",
+    "scams",
+    "fraud",
+    "what scams",
+    "scams going around",
+    "scam warnings"
+   ],
+   "answer": {
+    "pool": "scams",
+    "query": {
+     "t": [
+      "event",
+      "community"
+     ],
+     "use": [
+      "country"
+     ],
+     "sort": "date",
+     "limit": 4
+    },
+    "links_static": [
+     {
+      "label": "Scam warnings",
+      "url": "./#scams"
+     }
+    ]
+   }
+  },
+  {
+   "id": "advice_phishing",
+   "priority": 3,
+   "patterns": [
+    "protect * phishing",
+    "avoid phishing",
+    "spot * phishing",
+    "phishing email",
+    "phishing text",
+    "suspicious email",
+    "suspicious text",
+    "suspicious link",
+    "is this phishing",
+    "what is phishing",
+    "weird text",
+    "strange text",
+    "text * link",
+    "weird email",
+    "strange email",
+    "email * link",
+    "sms * link",
+    "fake email",
+    "fake text"
+   ],
+   "answer": {
+    "pool": "advice_phishing",
+    "chips": [
+     "How do I turn on two-step login?",
+     "I think I got scammed"
+    ]
+   }
+  },
+  {
+   "id": "advice_mfa",
+   "priority": 3,
+   "patterns": [
+    "two step",
+    "two factor",
+    "2fa",
+    "mfa",
+    "multi factor",
+    "authenticator",
+    "passkey",
+    "passkeys"
+   ],
+   "answer": {
+    "pool": "advice_mfa",
+    "chips": [
+     "Password tips",
+     "How do I spot phishing?"
+    ]
+   }
+  },
+  {
+   "id": "advice_password",
+   "priority": 2,
+   "patterns": [
+    "password",
+    "passwords",
+    "password manager",
+    "strong password",
+    "password tips"
+   ],
+   "answer": {
+    "pool": "advice_password",
+    "chips": [
+     "How do I turn on two-step login?"
+    ]
+   }
+  },
+  {
+   "id": "patch_queue",
+   "priority": 2,
+   "patterns": [
+    "patch queue",
+    "what to patch",
+    "what should i fix",
+    "patch priority",
+    "prioritise patches",
+    "prioritize patches"
+   ],
+   "answer": {
+    "pool": "patch_queue",
+    "links_static": [
+     {
+      "label": "Patch queue",
+      "url": "vulnerabilities.html#queue"
+     }
+    ]
+   }
+  },
+  {
+   "id": "my_software",
+   "priority": 2,
+   "patterns": [
+    "my software",
+    "am i affected",
+    "am i vulnerable",
+    "check my software",
+    "does this affect me",
+    "inventory"
+   ],
+   "answer": {
+    "pool": "my_software",
+    "links_static": [
+     {
+      "label": "My software",
+      "url": "vulnerabilities.html#inv"
+     }
+    ]
+   }
+  }
+ ]
+}

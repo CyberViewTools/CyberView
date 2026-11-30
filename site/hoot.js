@@ -1,4 +1,5 @@
 // Hoot's little extras on every page (owner, 2026-11-29). Nothing here stores anything, sends anything or changes data:
+//  - Ask Hoot: the chat bubble beside Hoot that opens his panel (hoot-chat.js)
 //  - night owl: between midnight and 5 a.m. local time Hoot wears a night cap and says "Up late, defender?"
 //  - owl neck: tap or click Hoot five times quickly and he turns his head almost all the way round, then blinks
 //  - special days: a witch hat on Halloween, a Santa hat from 20 to 26 December, a padlock badge on
@@ -147,6 +148,51 @@
     var t = Date.now(); taps = taps.filter(function (v) { return t - v < 1600; }); taps.push(t);
     if (taps.length >= 5) { taps = []; neck(x); }
   }, true);
+
+  // ---- Ask Hoot: the chat bubble (owner, 2026-11-29) ----
+  // Hoot in the rail stays the home link and keeps his five-tap trick; chat opens from this separate bubble beside him.
+  // The panel (hoot-chat.js, hoot.css) loads only when someone opens it. data/hoot-mood.json carries the off switch
+  // (config/site.json hoot.enabled) and Hoot's mood for the bubble's dot.
+  var chatLoading = null;
+  function loadChat() {
+    if (window.HootChat) return Promise.resolve();
+    if (!chatLoading) chatLoading = new Promise(function (ok, no) {
+      var css = document.createElement("link"); css.rel = "stylesheet"; css.href = "hoot.css"; document.head.appendChild(css);
+      var s = document.createElement("script"); s.src = "hoot-chat.js"; s.onload = ok; s.onerror = function () { chatLoading = null; no(); }; document.head.appendChild(s);
+    });
+    return chatLoading;
+  }
+  function bubble(mood, where) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "askhoot " + where; b.setAttribute("aria-label", "Ask Hoot"); b.setAttribute("aria-haspopup", "dialog"); b.title = "Ask Hoot";
+    var dot = document.createElement("span"); dot.className = "askdot mood-" + (/^(calm|alert|sleepy|proud)$/.test(mood) ? mood : "calm"); dot.setAttribute("aria-hidden", "true");
+    var orb = document.createElement("span"); orb.className = "askorb"; orb.setAttribute("aria-hidden", "true");
+    var face = document.createElement("img"); face.src = "hoot-face.svg"; face.alt = ""; face.width = 34; face.height = 34; orb.appendChild(face);
+    b.appendChild(orb); b.appendChild(dot);
+    var label = document.createElement("span"); label.className = "asklabel"; label.textContent = "Ask Hoot"; b.appendChild(label);
+    b.addEventListener("click", function () { loadChat().then(function () { window.HootChat.open(b); }, function () {}); });
+    return b;
+  }
+  function askHoot() {
+    var hour = new Date().getHours();
+    fetch("data/hoot-mood.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(function (m) {
+      if (!m || m.enabled === false) return;
+      var mood = hour < 5 ? "sleepy" : String(m.mood || "calm");
+      // at the foot of the rail on wide screens (above X); on phones rail.css floats it just above the dock
+      var rail = document.querySelector("header.rail");
+      if (rail && !rail.querySelector(".askhoot")) { var x = rail.querySelector(".xlink"); rail.insertBefore(bubble(mood, "inrail"), x || null); }
+      // phones: Ask Hoot is the first item in the More sheet (owner, 2026-11-29)
+      var sheet = document.getElementById("navSheet"), list = sheet && sheet.querySelector(".sheetnav");
+      if (list && !sheet.querySelector(".askhoot")) {
+        var item = bubble(mood, "insheet"), sub = document.createElement("span");
+        sub.className = "asksub"; sub.textContent = "Ask about anything on CyberView"; item.appendChild(sub);
+        // close the sheet first, then open Hoot; focus comes back to More when he closes
+        item.addEventListener("click", function (ev) { ev.stopImmediatePropagation(); var c = document.getElementById("navClose"); if (c) c.click(); loadChat().then(function () { window.HootChat.open(document.getElementById("navBtn") || item); }, function () {}); }, true);
+        list.parentNode.insertBefore(item, list);
+      }
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", askHoot); else askHoot();
 
   // ---- console Hoot ----
   try {

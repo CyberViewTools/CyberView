@@ -70,6 +70,8 @@ jobs:
         run: node scripts/docs-check.mjs
       - name: Unit tests
         run: node --test tests/unit/*.test.mjs
+      - name: Hoot's content rules and test set (config/hoot/, against the pinned fixture)
+        run: node scripts/hoot-check.mjs lint && node scripts/hoot-check.mjs test
 
   sql-security-tests:
     # the accounts schema, attacked from every role on a fresh Postgres (tests/sql/rls_test.sql)

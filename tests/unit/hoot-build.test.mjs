@@ -91,3 +91,11 @@ test("top actors leave out unknown", () => {
   const kb = buildKb({ bundle: { events: [ev({ id: "a", actor: "unknown" }), ev({ id: "b", actor: "Akira" })], kev: [] } }, NOW);
   assert.deepEqual(kb.facts.top_actors.map((a) => a[0]), ["Akira"]);
 });
+
+test("fixture is real and pinned", () => {
+  const f = JSON.parse(readFileSync(new URL("../fixtures/hoot/kb.json", import.meta.url), "utf8"));
+  assert.ok(f.pinned_at && /^[0-9a-f]{40}$/.test(f.data_commit));
+  for (const t of ["event", "kev", "actor", "page"]) assert.ok(f.docs.some((d) => d.t === t), t);
+  assert.ok(f.docs.length > 500);
+  assert.ok(!f.docs.some((d) => d.tags.includes("claimed")));
+});

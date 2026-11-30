@@ -1,0 +1,77 @@
+{
+ "id": "rabbitmq-management-oauth2-token-proxy-auth-bypass-2026-11",
+ "title": "RabbitMQ advisory: unauthenticated OAuth2 token proxy in management plugin allows privileged token minting",
+ "category": "vuln",
+ "status": "confirmed",
+ "severity": 2,
+ "date": "2026-11-27",
+ "date_note": "Date of the RabbitMQ project advisory, as published on GitHub.",
+ "org": "RabbitMQ (rabbitmq-server project)",
+ "sector": "Software / messaging",
+ "country": "Global",
+ "place": "Global (software flaw)",
+ "pin_type": "country",
+ "geo_basis": "vendor advisory; no victim location",
+ "lat": 0,
+ "lng": 0,
+ "attack": [],
+ "products": [
+  "RabbitMQ 4.4.0",
+  "RabbitMQ 4.3.3 to before 4.3.8",
+  "RabbitMQ 4.2.9 to before 4.2.13"
+ ],
+ "cves": [],
+ "tags": [
+  "identity"
+ ],
+ "summary": "The RabbitMQ project advisory GHSA-cfvg-5q96-8mhm (no CVE assigned) says the management plugin exposes the OAuth2 token-endpoint proxy without caller authentication, so an anonymous request can obtain a signed token with attacker-chosen scope. It rates the flaw Critical, CVSS v4 9.1, and lists fixes in 4.4.1, 4.3.8 and 4.2.13. GBHackers says the advisory does not report exploitation in the wild.",
+ "plain": "RabbitMQ says a flaw in its management plugin lets an anonymous request get a privileged token. Fixed versions are 4.4.1, 4.3.8 and 4.2.13.",
+ "exec": "RabbitMQ rates the flaw Critical, CVSS v4 9.1; its advisory says a token can allow management and AMQP access.",
+ "action": "RabbitMQ advises upgrading to 4.4.1, 4.3.8 or 4.2.13; as an interim measure it advises removing management.oauth_client_secret or placing authentication in front of the management port.",
+ "sources": [
+  {
+   "name": "RabbitMQ GitHub security advisory",
+   "url": "https://github.com/rabbitmq/rabbitmq-server/security/advisories/GHSA-cfvg-5q96-8mhm",
+   "published": "2026-11-27",
+   "read_depth": "full"
+  },
+  {
+   "name": "GBHackers",
+   "url": "https://gbhackers.com/critical-rabbitmq-vulnerability/",
+   "published": "2026-11-30",
+   "read_depth": "full"
+  }
+ ],
+ "evidence": [
+  {
+   "url": "https://github.com/rabbitmq/rabbitmq-server/security/advisories/GHSA-cfvg-5q96-8mhm",
+   "quote": "CVSS v4 base score: 9.1"
+  },
+  {
+   "url": "https://github.com/rabbitmq/rabbitmq-server/security/advisories/GHSA-cfvg-5q96-8mhm",
+   "quote": "Patched versions: 4.4.1, 4.3.8, 4.2.13"
+  },
+  {
+   "url": "https://gbhackers.com/critical-rabbitmq-vulnerability/",
+   "quote": "The advisory describes controlled testing but does not report exploitation in the wild."
+  }
+ ],
+ "validation": {
+  "state": "corroborated",
+  "checked_at": "2026-11-30T11:53:07Z",
+  "note": "The RabbitMQ project advisory (primary) and GBHackers both state the flaw and fixed versions."
+ },
+ "source_tier": "primary",
+ "sectors": {
+  "values": [
+   "cross-sector"
+  ],
+  "basis": "inferred"
+ },
+ "surface": {
+  "value": "identity",
+  "basis": "inferred"
+ },
+ "first_seen": "2026-11-30T11:53:07Z",
+ "updated_at": "2026-11-30T11:53:07Z"
+}

@@ -7,6 +7,7 @@
 // Planning, counting and committing stay in scripts (sweep-plan, review, backlog, analyst, finish). Every worker's turns,
 // tokens, cost and outcome go to data/usage/<YYYY-MM>.jsonl, which scripts/improve.mjs reads for continuous improvement.
 // If `claude` cannot start a worker at all, it prints HEADLESS UNAVAILABLE and exits 3 so the dispatcher can fall back.
+import { hookSettings } from "./lib/worker-guard.mjs";
 import { heal } from "./lib/conflicts.mjs";
 import { commitData, pullAll, dataGitDir, dataRel } from "./lib/repo.mjs";
 import { spawn, spawnSync } from "node:child_process";
@@ -61,7 +62,7 @@ export function workerArgs(role, prompt, models = MODELS) {
   const r = { model: "sonnet", max_turns: 40, tools: "research", ...(models.roles[role] || {}) };
   const tools = models.toolsets[r.tools] || models.toolsets.research || [];
   return { model: r.model, timeoutMs: (r.timeout_min || 20) * 60000,
-    args: ["-p", prompt, "--model", r.model, "--max-turns", String(r.max_turns), "--output-format", "json", "--tools", builtinTools(tools).join(","), "--strict-mcp-config", "--allowedTools", ...tools, "--disallowedTools", ...(models.deny || ["Bash(git:*)"])] };
+    args: ["-p", prompt, "--model", r.model, "--max-turns", String(r.max_turns), "--output-format", "json", "--tools", builtinTools(tools).join(","), "--strict-mcp-config", "--allowedTools", ...tools, "--disallowedTools", ...(models.deny || ["Bash(git:*)"]), "--settings", hookSettings()] };
 }
 /** Pure: one usage-ledger line from claude's JSON result. Two ways of ending are marked, so nothing reads them as a
  *  generic failure: `capped` (the worker reached its turn cap, config/models.json max_turns, before it finished: claude's

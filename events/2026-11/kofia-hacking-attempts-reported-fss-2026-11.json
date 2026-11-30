@@ -1,13 +1,15 @@
 {
   "actor": "",
   "impact": "",
-  "tags": [],
+  "tags": [
+    "data-breach"
+  ],
   "cves": [],
   "cve_meta": [],
   "products": [],
   "time_basis": "published",
   "first_seen": "2026-11-30T06:22:00Z",
-  "updated_at": "2026-11-30T06:32:59Z",
+  "updated_at": "2026-11-30T07:55:00Z",
   "category": "incident",
   "status": "developing",
   "attack": [],
@@ -24,22 +26,34 @@
   "pin_type": "hq",
   "severity": 2,
   "source_tier": "established",
-  "summary": "Money Today reports that the Korea Financial Investment Association identified an external hacking attempt around the 27th and reported it to the Financial Supervisory Service. Citing financial industry sources, the paper says it reportedly led to an actual intrusion. The article says the extent of damage and the attack form are not confirmed, and it carries no on-the-record statement from the association.",
-  "plain": "Money Today reports that Korea's financial investment association was hacked and told the regulator. Damage and the attack form are not confirmed.",
-  "exec": "Money Today reports, citing industry sources, a reported intrusion at a Korean financial body; damage is unconfirmed.",
+  "summary": "Etnews reports that the Korea Financial Investment Association detected hacking attempts from the 27th and reported them to the Financial Supervisory Service on the 30th, and that personal information of 16 people was confirmed leaked from the system member firms use to submit statistics. Etnews lists names, mobile numbers, email addresses and company phone numbers, and says resident registration numbers and passwords were not included. Money Today earlier reported the intrusion citing industry sources.",
+  "plain": "Etnews reports that Korea's financial investment association was hacked and personal information of 16 people was confirmed leaked, without ID numbers or passwords.",
+  "exec": "Etnews reports a confirmed leak of personal information of 16 people at a Korean financial industry body.",
   "action": "No action needed; for awareness.",
   "sources": [
+    {
+      "name": "Etnews",
+      "url": "https://www.etnews.com/20261130000429",
+      "published": "2026-11-30",
+      "read_depth": "full"
+    },
     {
       "name": "Money Today Korea",
       "url": "https://www.mt.co.kr/stock/2026/11/30/2026113014134187144",
       "published": "2026-11-30",
       "read_depth": "full"
+    },
+    {
+      "name": "SBS News Korea",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008870342",
+      "published": "2026-11-30",
+      "read_depth": "full"
     }
   ],
   "validation": {
-    "state": "single_source",
-    "checked_at": "2026-11-30T06:32:59Z",
-    "note": "Only Money Today was read. Dailysecu (idxno=209841) answered 403 and could not be read, so it is not cited. No statement from the association was read."
+    "state": "corroborated",
+    "checked_at": "2026-11-30T07:55:00Z",
+    "note": "Etnews, Money Today and SBS each report the hacking and the report to the Financial Supervisory Service; Etnews and SBS state the 16 people. SBS says the association itself confirmed the attempts and the leak; no direct association statement was read."
   },
   "sectors": {
     "values": [
@@ -51,19 +65,14 @@
     "value": "unknown",
     "basis": "inferred"
   },
-  "review": {
-    "state": "corrected",
-    "at": "2026-11-30T06:33:03Z",
-    "first_at": "2026-11-30T06:33:03Z",
-    "note": "source not read/validation: Dailysecu 403 removed, corroborated->single_source; stronger than source: now Money Today citing industry sources, damage unconfirmed; removed unsourced Korea Exchange link, data-breach tag",
-    "flags": [],
-    "categories": [
-      "overstated",
-      "unsourced",
-      "validation",
-      "source",
-      "tags"
-    ]
-  },
-  "qa_checked_at": "2026-11-30T06:33:03Z"
+  "evidence": [
+    {
+      "url": "https://www.etnews.com/20261130000429",
+      "quote": "16명의 개인정보"
+    },
+    {
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008870342",
+      "quote": "금투협은 공격 범위와 피해 규모를 파악하기 위해 시스템 전반을 점검하는 과정에서 16명의 개인정보가 유출된 사실을 확인했습니다."
+    }
+  ]
 }

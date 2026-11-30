@@ -1,10 +1,11 @@
-// Hoot's little extras on every page (owner, 2026-11-29). Nothing here stores anything, sends anything or changes data:
+// Hoot's little extras on every page (owner, 2026-11-29). Nothing here sends anything or changes data:
 //  - Ask Hoot: the chat bubble beside Hoot that opens his panel (hoot-chat.js)
 //  - night owl: between midnight and 5 a.m. local time Hoot wears a night cap and says "Up late, defender?"
 //  - owl neck: tap or click Hoot five times quickly and he turns his head almost all the way round, then blinks
 //  - special days: a witch hat on Halloween, a Santa hat from 20 to 26 December, a padlock badge on
 //    International Computer Security Day (30 November)
 //  - console Hoot: a hello for anyone who opens the browser's developer tools
+// The night and Computer Security Day greetings show once a day per browser (localStorage "hoot.greeted").
 // The hats and eyelids are drawn over the logo in the logo's own coordinates (viewBox 19 20 162 162), built as nodes.
 (function () {
   "use strict";
@@ -97,8 +98,18 @@
     window.addEventListener("resize", placeAll);
     window.addEventListener("load", placeAll);
     setTimeout(placeAll, 800);
-    if (night && !dress) setTimeout(nightLine, 1200);
-    else if (dress === padlock) setTimeout(function () { say("Happy International Computer Security Day. Patch something today."); }, 1200);
+    // each greeting shows once a day per browser, not on every page you open (owner, 2026-11-30)
+    if (night && !dress) { if (firstToday("night")) setTimeout(nightLine, 1200); }
+    else if (dress === padlock && firstToday("secday")) setTimeout(function () { say("Happy International Computer Security Day. Patch something today."); }, 1200);
+  }
+  // one local-storage key, "hoot.greeted", holding which greeting was shown and the local date; nothing else is kept
+  function firstToday(which) {
+    var stamp = which + ":" + now.getFullYear() + "-" + mo + "-" + day;
+    try {
+      if (localStorage.getItem("hoot.greeted") === stamp) return false;
+      localStorage.setItem("hoot.greeted", stamp);
+    } catch (e) {}
+    return true;
   }
 
   // ---- a small speech pill beside the first Hoot that can be seen ----

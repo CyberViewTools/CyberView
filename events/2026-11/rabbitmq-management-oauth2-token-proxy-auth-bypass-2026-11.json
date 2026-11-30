@@ -23,7 +23,7 @@
   "tags": [
     "identity"
   ],
-  "summary": "The RabbitMQ project advisory GHSA-cfvg-5q96-8mhm (no CVE assigned) says the management plugin exposes the OAuth2 token-endpoint proxy without caller authentication, so an anonymous request can obtain a signed token with attacker-chosen scope. It rates the flaw Critical, CVSS v4 9.1, and lists fixes in 4.4.1, 4.3.8 and 4.2.13. GBHackers and The Hacker News say no attacks have been reported.",
+  "summary": "Advisory GHSA-cfvg-5q96-8mhm (no CVE assigned) says RabbitMQ's management plugin exposes the OAuth2 token-endpoint proxy without authentication, letting an anonymous request obtain a signed token. It is rated Critical, CVSS v4 9.1; fixes are in 4.4.1, 4.3.8 and 4.2.13. The Hacker News says 4.2.13 is only available through Broadcom, with no community fix for 4.2. Both outlets say no attacks reported.",
   "plain": "RabbitMQ says a flaw in its management plugin lets an anonymous request get a privileged token. Fixed versions are 4.4.1, 4.3.8 and 4.2.13.",
   "exec": "RabbitMQ rates the flaw Critical, CVSS v4 9.1; its advisory says a token can allow management and AMQP access.",
   "action": "RabbitMQ advises upgrading to 4.4.1, 4.3.8 or 4.2.13; as an interim measure it advises removing management.oauth_client_secret or placing authentication in front of the management port.",
@@ -66,9 +66,9 @@
     }
   ],
   "validation": {
-    "state": "disputed",
-    "checked_at": "2026-11-30T15:03:50Z",
-    "note": "Second review: source unreachable: GitHub advisory (primary) returns 403, so CVSS 9.1, patched versions and workaround not checked on it; GBHackers matches; THN says 4.2.13 is only via Broadcom and community 4.2 has no fix, which the summar"
+    "state": "corroborated",
+    "checked_at": "2026-11-30T15:34:12Z",
+    "note": "GitHub advisory (primary) returned 403 to the reviewer; checked against GBHackers and The Hacker News (THN: 4.2.13 only via Broadcom, no community 4.2 fix; added to summary). Advisory not independently re-read in this run."
   },
   "source_tier": "primary",
   "sectors": {
@@ -82,7 +82,7 @@
     "basis": "inferred"
   },
   "first_seen": "2026-11-30T11:53:07Z",
-  "updated_at": "2026-11-30T14:38:42Z",
+  "updated_at": "2026-11-30T15:34:12Z",
   "review": {
     "state": "flagged",
     "at": "2026-11-30T15:03:50Z",

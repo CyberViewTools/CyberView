@@ -1,0 +1,52 @@
+{
+  "title": "ABB advisory: PHP and NTFS-3G flaws in MNS Digital Gateway/MLink HW2/3, no fix yet",
+  "category": "vuln",
+  "status": "confirmed",
+  "severity": 2,
+  "date": "2026-11-30",
+  "date_note": "Date of ABB's initial advisory (revision A); the page gives no earlier day.",
+  "org": "ABB",
+  "sector": "Industrial automation",
+  "country": "Global",
+  "place": "Global (vendor advisory)",
+  "pin_type": "country",
+  "geo_basis": "vendor advisory; no victim location",
+  "lat": 0,
+  "lng": 0,
+  "attack": [],
+  "products": ["MNS Digital Gateway/MLink HW2/3 (1TGE131172R0010 and older)"],
+  "cves": ["CVE-2026-109618", "CVE-2026-109619", "CVE-2026-40706", "CVE-2026-42616", "CVE-2026-42617", "CVE-2026-42618", "CVE-2026-46569", "CVE-2026-46570", "CVE-2026-46572", "CVE-2026-56135"],
+  "tags": ["ot-ics", "rce"],
+  "summary": "ABB's advisory says third-party PHP and NTFS-3G components in MNS Digital Gateway/MLink HW2/3 versions 1TGE131172R0010 and older carry vulnerabilities that could let an attacker run arbitrary code. ABB is still investigating and developing corrective measures. It says it has received no reports of exploitation in these products and advises keeping the devices off the internet and away from untrusted networks.",
+  "plain": "ABB says PHP and NTFS-3G flaws in its MNS Digital Gateway/MLink HW2/3 could let an attacker run code. It has no fix yet and says it knows of no attacks on these products.",
+  "exec": "ABB says the affected gateways link fieldbus devices to process control systems and has no corrective measure yet.",
+  "action": "ABB advises restricting HTTP(S) access to trusted networks and authorized personnel, keeping the devices off the internet, and not mounting untrusted NTFS storage devices.",
+  "sources": [
+    {
+      "name": "ABB Cyber Security Advisory 4TZ00000006088",
+      "url": "https://search.abb.com/library/Download.aspx?DocumentID=4TZ00000006088&LanguageCode=en&DocumentPartId=&Action=Launch",
+      "published": "2026-11-30",
+      "read_depth": "full"
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://search.abb.com/library/Download.aspx?DocumentID=4TZ00000006088&LanguageCode=en&DocumentPartId=&Action=Launch",
+      "quote": "MNS Digital Gateway/MLink HW2/3 1TGE131172R0010 and older"
+    },
+    {
+      "url": "https://search.abb.com/library/Download.aspx?DocumentID=4TZ00000006088&LanguageCode=en&DocumentPartId=&Action=Launch",
+      "quote": "At the time of publication, ABB has not received reports of exploitation affecting the ABB products covered by this advisory."
+    }
+  ],
+  "validation": {
+    "state": "single_source",
+    "checked_at": "2026-11-30T18:45:34Z",
+    "note": "Single source: ABB's own advisory (vendor primary), read in full."
+  },
+  "source_tier": "primary",
+  "sectors": {"values": ["cross-sector"], "basis": "inferred"},
+  "surface": {"value": "ot-ics", "basis": "inferred"},
+  "first_seen": "2026-11-30T18:45:34Z",
+  "updated_at": "2026-11-30T18:45:34Z"
+}

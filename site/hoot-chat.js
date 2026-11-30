@@ -106,11 +106,13 @@
 
   function render(reply, welcome) {
     var m = el("div", "hmsg hoot" + (welcome ? " welcome" : ""));
+    // screen readers wait until the whole answer is written, then read it once (not every word as it types)
+    m.setAttribute("aria-busy", "true");
     log.appendChild(m);
     var parts = (reply && reply.parts) || [], i = 0;
     setMood((reply && reply.mood) || "calm");
     function next() {
-      if (i >= parts.length) { if (welcome) tiles(m); busy = false; if (queue.length) { ask(queue.shift(), true); return; } if (!welcome) chips((reply && reply.chips) || []); scroll(); return; }
+      if (i >= parts.length) { m.setAttribute("aria-busy", "false"); if (welcome) tiles(m); busy = false; if (queue.length) { ask(queue.shift(), true); return; } if (!welcome) chips((reply && reply.chips) || []); scroll(); return; }
       var part = parts[i++];
       if (part.kind === "text") { var p = el("p"); m.appendChild(p); typeOut(p, String(part.text || ""), next); return; }
       if (part.kind === "cards") {

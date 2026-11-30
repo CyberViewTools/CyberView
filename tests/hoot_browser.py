@@ -44,6 +44,7 @@ async def run(browser, ok, serve, make_site, open_page, bundle):
         ok("hoot: panel opens with a greeting", await pg.locator("#hootLog .hmsg.hoot").count() >= 1)
         ok("hoot: footer says where answers come from", "Hoot answers from CyberView's published records. His lines are written by CyberView Tools AI." in await pg.text_content("#hootPanel"))
         await ask(pg, "what is cyberview")
+        ok("hoot: a finished answer is announced once (aria-busy false), never word by word", await pg.locator("#hootLog .hmsg.hoot").last.get_attribute("aria-busy") == "false")
         ok("hoot: an answer links the About page", await pg.locator("#hootLog a[href='about.html']").count() >= 1)
         box_p, box_r = await pg.locator("#hootPanel").bounding_box(), await pg.locator("header.rail").bounding_box()
         ok("hoot: the panel does not cover the rail", box_p["x"] >= box_r["x"] + box_r["width"] - 1, (box_p, box_r))

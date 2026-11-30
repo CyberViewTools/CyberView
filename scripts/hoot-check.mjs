@@ -57,6 +57,7 @@ export function judge(c, r, brain) {
   const e = c.expect || {}, texts = r.parts.filter((x) => x.kind === "text").map((x) => x.text), cards = (r.parts.find((x) => x.kind === "cards") || {}).cards || [];
   const links = (r.parts.find((x) => x.kind === "links") || {}).links || [];
   if ("intent" in e && r.intent !== e.intent) return `intent ${r.intent} (wanted ${e.intent})`;
+  if (e.not_intent && r.intent === e.not_intent) return `intent ${r.intent} (must not be)`;
   if (e.card_type && !cards.some((x) => x.t === e.card_type)) return `no ${e.card_type} card`;
   if (e.first_card_type && (!cards[0] || cards[0].t !== e.first_card_type)) return `first card ${cards[0] && cards[0].t} (wanted ${e.first_card_type})`;
   if (e.link_contains && ![...cards.map((x) => x.url), ...links.map((x) => x.url)].some((u) => String(u).includes(e.link_contains))) return `no link containing ${e.link_contains}`;

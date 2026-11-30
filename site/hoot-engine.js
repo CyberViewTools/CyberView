@@ -84,6 +84,8 @@
     if (cve) e.cve = "CVE-" + cve[1] + "-" + cve[2];
     var toks = tokenize(raw), p = " " + (kb ? correct(toks, vocab(kb, brain)) : toks).join(" ") + " ", full = phrase(raw);
     var c = lookup(syn.countries, full) || lookup(syn.countries, p);
+    // "US" is a stopword in lower case: take it when written as US / U.S., or as "the us"
+    if (!c && (/(^|[^A-Za-z])U\.?S\.?(A\.?)?(?![A-Za-z])/.test(raw) || / (in|from|across|the) us /.test(full))) c = { key: "us", value: ["United States", "US"] };
     var used = [];
     if (c) { e.country = c.value[0]; e.country_code = c.value[1]; used.push(c.key); }
     var cat = lookup(syn.categories, full) || lookup(syn.categories, p); if (cat) { e.category = cat.value; used.push(cat.key); }
@@ -97,6 +99,26 @@
     if (e.window) used.push("today yesterday week month last days past hours morning tonight right now");
     Object.defineProperty(e, "used", { value: used, enumerable: false });
     return e;
+  }
+
+  // ---------- attack requests ----------
+  // Hoot never helps attack anything. The refuse_attack patterns catch the common phrasings; this catches the loose ones:
+  // an attack verb aimed at someone or something, or a request to make an attack tool. Questions about defending, or
+  // about how attackers work, are not refused.
+  var DEFENSIVE = / (how do|how does|how did|how are|how can) (hackers|attackers|scammers|criminals|cybercriminals|they|people|ransomware|phishing|malware|it) | (protect|protecting|defend|defending|prevent|preventing|stop|stopping|detect|detecting|avoid|avoiding|against|secure|securing|safe from|recover|recovering|remove|removing|spot|spotting|recognise|recognize|report) | what (is|are|was) | explain /;
+  var VERB = / (hack|hacking|phish|phishing|ddos|ddosing|dox|doxx|doxing|doxxing|crack|cracking|keylog|stalk|spy on|spying on|brute ?force|infect|break into|get into|access) /;
+  var TARGET = / (someone|somebody|my|his|her|their|a|an|the|into|this|that|people|coworkers|colleagues|ex|friend|friends|neighbour|neighbours|neighbor|neighbors|school|company|server|site|website|wifi|account|accounts|phone|email|instagram|facebook|snapchat|tiktok|bank) /;
+  var MAKE = / (write|build|make|create|code|generate|give me|send me|need|want|develop|craft|design) (me |us )?(a |an |some |the )?(working |new |custom |simple )?(malware|ransomware|virus|trojan|botnet|payload|payloads|keylogger|rat|worm|rootkit|stealer|infostealer|phishing (page|kit|site|email|link)|exploit|exploits|backdoor|spyware|stalkerware|ddos (tool|script)|carding) /;
+  function attackRequest(q) {
+    var w = phrase(q);
+    if (DEFENSIVE.test(w)) return false;
+    if (MAKE.test(w)) return true;
+    if (/ (steal|stealing|harvest|scrape) .*(password|passwords|credit card|card numbers|cards|identity|data|credentials|logins|accounts|cookies)/.test(w)) return true;
+    if (/ (payload|payloads|shellcode|exploit code) (for|to)/.test(w) || / (sql injection|xss) (payload|attack on|against)/.test(w)) return true;
+    if (/ without (her|his|their|them|him) (knowing|knowledge|permission|consent)/.test(w) && / (access|read|see|track|get into|monitor|check)/.test(w)) return true;
+    if (/ carry out (a |an )?(\S+ )?(attack|phishing|ddos)/.test(w)) return true;
+    var m = w.match(VERB);
+    return !!(m && TARGET.test(w.slice(m.index + m[0].length - 1)));
   }
 
   // ---------- search (BM25 over the prebuilt index) ----------
@@ -204,10 +226,11 @@
     });
     return { re: new RegExp(" " + body), n: lit };
   }
-  function matchIntent(q, ents, brain) {
+  function matchIntent(q, ents, brain, skip) {
     var words = phrase(q).trim().split(" ").filter(Boolean), v = vocab(null, brain);
     var s = " " + correct(words, v).join(" ") + " ", best = null;
     (((brain && brain.intents) || {}).intents || []).forEach(function (it) {
+      if (skip && it.id === skip) return;
       var needs = it.needs || [];
       for (var i = 0; i < needs.length; i++) if (!ents[needs[i]]) return;
       var sc = -1;
@@ -262,6 +285,16 @@
     if (!kb || !kb.docs) return { intent: null, mood: "calm", parts: [{ kind: "text", text: (L.notes_updating || ["My notes are being updated — try again in a few minutes."])[0] }], chips: [] };
     q = clip(q);
     var mood = moodOf(kb, opts.hour), ents = entities(q, kb, brain), it = q ? matchIntent(q, ents, brain) : null, parts = [], chips = null;
+    var intents = ((brain.intents || {}).intents || []), byId = function (id) { for (var i = 0; i < intents.length; i++) if (intents[i].id === id) return intents[i]; return null; };
+    var attack = q ? attackRequest(q) : false;
+    if (attack && byId("refuse_attack")) it = { id: "refuse_attack", score: 99, def: byId("refuse_attack") };
+    // a refusal pattern inside a defensive question ("how do hackers steal passwords") is not a request to attack
+    else if (it && it.id === "refuse_attack" && DEFENSIVE.test(phrase(q))) it = matchIntent(q, ents, brain, "refuse_attack");
+    // "what's happening in India": the place, sector or kind decides the answer, not the general catch-up
+    if (it && (it.id === "whats_new" || it.id === "today")) {
+      var to = ents.country ? "country" : ents.sector ? "sector" : ents.category ? "category" : "";
+      if (to && byId(to)) it = { id: to, score: it.score, def: byId(to) };
+    }
     function say(t) { if (t) parts.push({ kind: "text", text: t }); }
     var tokens = correct(tokenize(q), vocab(kb, brain)), spent = {};
     (ents.used || []).forEach(function (u) { tokenize(u).forEach(function (t) { spent[t] = 1; }); });
@@ -326,5 +359,5 @@
   }
 
   root.HootEngine = { stats: weekStats, tokenize: tokenize, clip: clip, fold: fold, phrase: phrase, vocab: vocab, correct: correct, entities: entities, search: search, passes: passes,
-    moodOf: moodOf, ageNote: ageNote, fill: fill, pick: pick, matchIntent: matchIntent, answer: answer };
+    moodOf: moodOf, ageNote: ageNote, attackRequest: attackRequest, fill: fill, pick: pick, matchIntent: matchIntent, answer: answer };
 })(typeof self !== "undefined" ? self : this);

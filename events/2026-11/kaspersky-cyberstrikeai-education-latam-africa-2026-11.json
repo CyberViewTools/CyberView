@@ -1,14 +1,14 @@
 {
   "title": "Kaspersky reports AI-directed intrusions using CyberStrikeAI against educational institutions in Latin America and Africa",
   "category": "report",
-  "status": "developing",
+  "status": "official",
   "severity": 2,
-  "date": "2026-11-29",
-  "date_note": "The page (a Kaspersky press release) gives only its publication day; it says the activity was observed between September and October 2026.",
-  "summary": "According to a Kaspersky press release carried by Algérie Eco, Kaspersky Threat Research observed attackers using the open-source CyberStrikeAI framework, which pairs a command-and-control system with a large language model, against educational institutions in Latin America and Africa. Kaspersky says the activity, seen between September and October 2026, led to compromised high-privilege administrator accounts. Kaspersky could not link it to a known group.",
+  "date": "2026-11-02",
+  "date_note": "Kaspersky's own report and press release are dated 2 November 2026; Algérie Eco relayed the press release on 29 November. The report says the activity was observed between September and October 2026.",
+  "summary": "Kaspersky says its researchers observed attackers using the open-source CyberStrikeAI framework, which pairs a command-and-control system with a large language model, against educational institutions in Latin America and Africa. Kaspersky says the activity, seen between September and October 2026, led to compromised high-privilege administrator accounts. Kaspersky could not link it to a known group.",
   "plain": "Kaspersky says attackers used an AI-driven hacking framework against schools and universities in Latin America and Africa and took over administrator accounts. It could not tie the activity to a known group.",
   "exec": "Kaspersky says AI-directed intrusions reached administrator accounts at educational institutions; it could not link them to a known group.",
-  "action": "Kaspersky advises endpoint detection and response (EDR), network detection and response (NDR), threat intelligence for investigations, and continuous monitoring, including 24/7 managed detection where in-house coverage is limited.",
+  "action": "Kaspersky advises monitoring remote scheduled-task creation, LSASS access and WinRM/WMI execution, and using EDR and network detection to spot agent command traffic.",
   "actor": "",
   "attack": [],
   "products": [
@@ -27,6 +27,12 @@
   "org": "Kaspersky (research on educational institutions)",
   "sources": [
     {
+      "name": "Kaspersky (Securelist)",
+      "url": "https://securelist.com/tr/cyberstrikeai-attacks/121715/",
+      "published": "2026-11-02",
+      "read_depth": "full"
+    },
+    {
       "name": "Algérie Eco (Kaspersky press release)",
       "url": "https://algerie-eco.com/2026/11/29/kaspersky-revele-des-cyberattaques-pilotees-par-lia-contre-des-etablissements-denseignement-en-amerique-latine-et-en-afrique/",
       "published": "2026-11-29",
@@ -34,11 +40,11 @@
     }
   ],
   "evidence": [],
-  "source_tier": "established",
+  "source_tier": "primary",
   "validation": {
-    "state": "single_source",
-    "checked_at": "2026-11-29T16:00:50Z",
-    "note": "Only Algérie Eco, relaying a Kaspersky press release, was read; Kaspersky's own report page was not read."
+    "state": "primary",
+    "checked_at": "2026-11-30T14:15:49Z",
+    "note": "Kaspersky's own Securelist report and press release were read; Algérie Eco relayed the press release."
   },
   "sectors": {
     "values": [
@@ -51,8 +57,8 @@
     "basis": "inferred"
   },
   "first_seen": "2026-11-29T16:00:50Z",
-  "updated_at": "2026-11-29T16:00:50Z",
-  "checked_at": "2026-11-29T16:00:50Z",
+  "updated_at": "2026-11-30T14:15:49Z",
+  "checked_at": "2026-11-30T14:15:49Z",
   "review": {
     "state": "passed",
     "at": "2026-11-29T16:07:24Z",
@@ -60,5 +66,27 @@
     "note": "Compared title, summary, period, admin accounts, no attribution, advice against Algérie Eco page",
     "flags": []
   },
-  "qa_checked_at": "2026-11-29T16:07:24Z"
+  "qa_checked_at": "2026-11-29T16:07:24Z",
+  "report": {
+    "publisher": "Kaspersky (Securelist)",
+    "publisher_type": "vendor",
+    "doc_id": "",
+    "published": "2026-11-02",
+    "key_findings": [
+      "Kaspersky says an LLM on the attacker's command server plans actions and generates commands, which an implant runs on victim hosts.",
+      "CyberStrikeAI, an open-source framework, played a key role in post-exploitation.",
+      "Confirmed victims were education-sector organisations in several African and Latin American countries; the article gives no count.",
+      "In the detailed incident, the chain from agent deployment to domain administrator compromise took about 3-4 days, and the likely initial access was a compromised Microsoft SQL Server.",
+      "Attribution is inconclusive: Chinese-language script comments hint at a Chinese-speaking operator, but no known group is linked."
+    ],
+    "recommendations": [
+      "Monitor remote scheduled-task creation, LSASS memory access and WinRM/WMI remote execution.",
+      "Collect the Windows event logs and Linux auditd execve data the article lists.",
+      "Use network detection (IDS/NDR) to spot agent command traffic and LDAP reconnaissance.",
+      "Use EDR and network detection, and consider managed detection if no continuous in-house monitoring exists."
+    ],
+    "iocs_available": true,
+    "read_depth": "full",
+    "url": "https://securelist.com/tr/cyberstrikeai-attacks/121715/"
+  }
 }

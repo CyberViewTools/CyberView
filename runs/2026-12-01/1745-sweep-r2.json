@@ -1,0 +1,28 @@
+{
+  "job": "researcher",
+  "started_at": "2026-12-01T17:45:00Z",
+  "finished_at": "2026-12-01T18:10:00Z",
+  "model": "claude-sonnet-5-5",
+  "searches": [],
+  "pages_read": [
+    {"url": "https://vulnerability.circl.lu/vuln/cve-2026-138354", "title": "CIRCL: CVE-2026-138354", "used_in": "tenda-ac6-getvalue-stack-overflow-cve-2026-138354-2026-11"},
+    {"url": "https://zeropath.com/blog/cve-2026-138354-tenda-ac6-getvalue-stack-overflow", "title": "Zeropath: Tenda AC6 GetValue", "used_in": "tenda-ac6-getvalue-stack-overflow-cve-2026-138354-2026-11"},
+    {"url": "https://thehackernews.com/2026/12/google-and-anthropic-ai-found-18-year.html", "title": "The Hacker News: 18-year-old UEFI flaw", "used_in": "checked against edk2-pxe-cve-2026-97631-anthropic-2026-11 (not changed)"},
+    {"url": "https://tribunaonline.com.br/coluna/opiniaoeconomica/ciberseguranca-hackers-brecha-casa/", "title": "Hackers: brecha dentro de casa", "used_in": "skipped, opinion column"},
+    {"url": "https://www.alberta.ca/announcements.cfm?xID=98223F7BC31BC-B1E3-4DA5-FDCF52020DC8DC60", "title": "Building up supports for vulnerable youth", "used_in": "skipped, no cyber element"}
+  ],
+  "added": ["tenda-ac6-getvalue-stack-overflow-cve-2026-138354-2026-11"],
+  "updated": [],
+  "skipped": [
+    {"title": "Building up supports for vulnerable youth", "url": "https://www.alberta.ca/announcements.cfm?xID=98223F7BC31BC-B1E3-4DA5-FDCF52020DC8DC60", "reason": "Alberta youth centre funding announcement; no cyber element"},
+    {"title": "Hackers: brecha dentro de casa", "url": "https://tribunaonline.com.br/coluna/opiniaoeconomica/ciberseguranca-hackers-brecha-casa/", "reason": "opinion column, no specific incident"},
+    {"title": "Canada Government Flags AI Cyberattack- NEXCOL Breach (9ca420a2)", "url": "", "reason": "already on file: canada-nexcol-export-permit-system-intrusion-2026-11 (confirmed)"},
+    {"title": "Arabic story on Canada government networks (fa054641)", "url": "", "reason": "already on file: canada-federal-government-ai-enabled-intrusion-2026-11 (confirmed)"},
+    {"title": "Google and Anthropic AI Found an 18-Year-Old UEFI Flaw (408903d5)", "url": "https://thehackernews.com/2026/12/google-and-anthropic-ai-found-18-year.html", "reason": "already on file: edk2-pxe-cve-2026-97631-anthropic-2026-11 (corroborated)"}
+  ],
+  "open_leads": [
+    {"title": "edk2-pxe-cve-2026-97631-anthropic-2026-11 may be stale on fix status", "url": "https://thehackernews.com/2026/12/google-and-anthropic-ai-found-18-year.html", "note": "The 1 Dec Hacker News article reports the EDK II fix merged 15 October, HPE and Supermicro fixed BIOS builds and Google's separate discovery; the event on file says 'Not patched currently' as of 28 October. Left unchanged under the already-corroborated rule; a later cycle may update it.", "priority": "low"}
+  ],
+  "failed_sites": ["vuldb.com (403)"],
+  "notes": "Script calls were slow because several researchers ran at once. Tenda AC6 event: Tenda's own advisory was not read, so the absence of a fix is attributed to Zeropath."
+}

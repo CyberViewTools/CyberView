@@ -1,0 +1,40 @@
+{
+  "title": "Endor Labs reports prompt injection to remote code execution in the ARTEX AI pentest agent (GHSA-9fqx-7xv3-gj58)",
+  "date": "2026-12-01",
+  "date_note": "Date the Endor Labs post says BaaRai published the advisory and v0.7.1; the post is dated the same day.",
+  "category": "vuln",
+  "severity": 2,
+  "status": "developing",
+  "org": "BaaRai",
+  "sector": "AI security tooling",
+  "country": "",
+  "place": "",
+  "lat": null,
+  "lng": null,
+  "geo_basis": "the source names no location for BaaRai or the researcher",
+  "pin_type": "none",
+  "actor": "",
+  "summary": "Endor Labs says a hostile web page can make the open-source ARTEX AI penetration testing agent run shell commands on the ARTEX server, even with its prompt-injection defence enabled. It says versions v0.7.0 and earlier are affected and v0.7.1 fixes the issue. The post describes a working proof of concept reproduced in a lab; it states no CVE was assigned.",
+  "plain": "Endor Labs says a web page with hidden instructions can get the ARTEX AI pentest tool to run commands on its own server. It says v0.7.0 and earlier are affected and v0.7.1 fixes it.",
+  "exec": "Endor Labs says scanning an untrusted site with ARTEX v0.7.0 or earlier can lead to commands running on the ARTEX server; v0.7.1 is the fix.",
+  "action": "Endor Labs advises upgrading to ARTEX v0.7.1, rotating credentials declared on an instance that scanned untrusted targets, and requiring human approval for shell commands built from target content.",
+  "impact": "",
+  "tags": ["rce", "poc-public"],
+  "cves": [],
+  "products": ["ARTEX v0.7.0 and earlier"],
+  "attack": ["prompt injection", "remote code execution"],
+  "sources": [
+    {"name": "Endor Labs", "url": "https://www.endorlabs.com/learn/aartex-ai-pentest-agent-prompt-injection-rce-ghsa-9fqx-7xv3-gj58", "published": "2026-12-01"}
+  ],
+  "evidence": [],
+  "source_tier": "established",
+  "validation": {
+    "state": "single_source",
+    "checked_at": "2026-12-01T18:01:30Z",
+    "note": "Endor Labs, which found the flaw, is the only page read. The GitHub advisory page returned 404 and BaaRai's own advisory was not read."
+  },
+  "first_seen": "2026-12-01T18:01:30Z",
+  "updated_at": "2026-12-01T18:01:30Z",
+  "sectors": {"values": ["cross-sector"], "basis": "inferred"},
+  "surface": {"value": "web-app", "basis": "inferred"}
+}

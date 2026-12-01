@@ -207,5 +207,109 @@
       "note": "summary: Two claims go beyond the text. The text lists SOFACY under malware coding practices, VPS providers and passive DNS, not infrastructure; infrastructure ",
       "by": "auditor"
     }
+  },
+  "3a0f3f73911642c942c2c2037a9bcbed34f46b29": {
+    "sha1": "3a0f3f73911642c942c2c2037a9bcbed34f46b29",
+    "status": "read",
+    "partial": false,
+    "read_at": "2026-12-01T01:12:42Z",
+    "model": "sonnet",
+    "summary": "Intel 471 threat hunting case study on the Medusa ransomware-as-a-service group. It describes the group's affiliate model, targets and double extortion, and its use of living-off-the-land tools. It then walks through a hunt for UAC bypass via COM object abuse, using a free query in Intel 471's HUNTER platform run on CrowdStrike, which returned one suspicious but not necessarily malicious result.",
+    "kind": "actor-campaign",
+    "facts": {
+      "actors": [
+        {
+          "v": "Medusa",
+          "q": "The Medusa ransomware-as-a-service (RaaS) group appeared in 2021 and is one of the most active RaaS",
+          "by": "Intel 471"
+        },
+        {
+          "v": "MDS",
+          "q": "The program is led by a threat actor going by the monikers MDS and boss",
+          "by": "Intel 471"
+        }
+      ],
+      "sectors": [],
+      "countries": [],
+      "dates": [
+        {
+          "v": "2021",
+          "q": "The Medusa ransomware-as-a-service (RaaS) group appeared in 2021 and is one of the most active RaaS",
+          "what": "Medusa RaaS group appeared"
+        },
+        {
+          "v": "2023",
+          "q": "Medusa threatens to release data on its data leak blog, which it launched in 2023.",
+          "what": "Medusa launched its data leak blog"
+        },
+        {
+          "v": "March 2024",
+          "q": "Its attacks rose significantly in March 2024 at about the same time the ALPHV aka BlackCat RaaS terminated its",
+          "what": "Medusa attacks rose significantly"
+        },
+        {
+          "v": "February 2025",
+          "q": "Medusa has likely impacted more than 300 organizations as of February 2025.",
+          "what": "CISA-cited count of impacted organizations"
+        }
+      ],
+      "tools": [
+        {
+          "v": "PowerShell",
+          "q": "techniques and native Windows tools including PowerShell and Windows Management Instrumentation (WMI)."
+        }
+      ],
+      "techniques": [
+        {
+          "v": "bypassing user account control (UAC)",
+          "q": "One of Medusa’s documented TTPs involves bypassing user account control (UAC)"
+        },
+        {
+          "v": "Component Object Model (COM)",
+          "q": "One of the methods Medusa uses to bypass UAC is via the Component Object Model (COM)"
+        },
+        {
+          "v": "phishing campaigns",
+          "q": "These IABs gain access to organizations by executing phishing campaigns aimed at collecting login"
+        },
+        {
+          "v": "living-off-the-land (LOTL)",
+          "q": "often rely on using living-off-the-land (LOTL)"
+        }
+      ],
+      "cves": [],
+      "figures": [
+        {
+          "v": "more than 300 organizations",
+          "q": "Medusa has likely impacted more than 300 organizations as of February 2025."
+        },
+        {
+          "v": "90 entities",
+          "q": "Intel 471 has recorded 90 entities that have purportedly been"
+        },
+        {
+          "v": "70% to 90%",
+          "q": "offered higher shares of ransoms ranging from 70% to 90%, 24/7 support"
+        },
+        {
+          "v": "US $100 to US $1 million",
+          "q": "IAB affiliates can receive payments of US $100 to US $1 million to work exclusively"
+        },
+        {
+          "v": "US $5 million to US $50 million",
+          "q": "medium-sized entities with revenues ranging from US $5 million to US $50 million."
+        }
+      ]
+    },
+    "subject": {
+      "type": "campaign",
+      "name": "Medusa ransomware"
+    },
+    "hedges": [
+      "Medusa has \"likely\" impacted more than 300 organizations according to CISA",
+      "The 90 entities recorded were \"purportedly\" infected by Medusa or its affiliates",
+      "Law enforcement scrutiny \"likely\" forced affiliates to shift; Medusa's offers \"possibly\" attracted them",
+      "The hunt result \"is not necessarily malicious but it is suspicious\"; it may be business as usual"
+    ]
   }
 }

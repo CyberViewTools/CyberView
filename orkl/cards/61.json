@@ -128,5 +128,105 @@
       "note": "",
       "by": "auditor"
     }
+  },
+  "6140c3d4a9486b245b21d1171260e79a69291c79": {
+    "sha1": "6140c3d4a9486b245b21d1171260e79a69291c79",
+    "status": "read",
+    "partial": false,
+    "read_at": "2026-12-01T01:12:19Z",
+    "model": "sonnet",
+    "summary": "ESET analyses Bootkitty, described as the first UEFI bootkit for Linux, targeting a few Ubuntu versions. It disables kernel signature verification and preloads ELF binaries via init. ESET believes it is a proof of concept, not deployed in the wild. A possibly related kernel module, BCDropper, drops BCObserver, which loads another kernel module. The report includes detection and remediation tips.",
+    "kind": "malware-analysis",
+    "facts": {
+      "actors": [
+        {
+          "v": "Korea's Best of the Best (BoB) training program",
+          "q": "created by cybersecurity students participating in Korea's Best of the Best (BoB) training program",
+          "by": "the report's update, citing the students' own statement to ESET"
+        }
+      ],
+      "sectors": [],
+      "countries": [
+        {
+          "v": "Korea",
+          "q": "created by cybersecurity students participating in Korea's Best of the Best (BoB) training program"
+        }
+      ],
+      "dates": [
+        {
+          "v": "November 2024",
+          "q": "In November 2024, a previously unknown UEFI application, named bootkit.efi, was uploaded to",
+          "what": "bootkit.efi was uploaded to VirusTotal"
+        },
+        {
+          "v": "December 2nd, 2024",
+          "q": "UPDATE (December 2nd, 2024): The bootkit described in this report seems to be part of a project",
+          "what": "Update stating the bootkit seems to be part of a student project"
+        },
+        {
+          "v": "2023",
+          "q": "appeared (2023, ESET)",
+          "what": "BlackLotus, the first UEFI bootkit to bypass Secure Boot on up-to-date systems, appeared"
+        }
+      ],
+      "tools": [
+        {
+          "v": "Bootkitty",
+          "q": "the first UEFI bootkit designed for Linux systems, named Bootkitty by its creators"
+        },
+        {
+          "v": "BCDropper",
+          "q": "We discovered a possibly related kernel module, which we named BCDropper"
+        },
+        {
+          "v": "BCObserver",
+          "q": "an embedded ELF file we named BCObserver"
+        },
+        {
+          "v": "bootkit.efi",
+          "q": "a previously unknown UEFI application, named bootkit.efi, was uploaded to"
+        }
+      ],
+      "techniques": [
+        {
+          "v": "LD_PRELOAD",
+          "q": "It is a common technique used by attackers to load malicious binaries."
+        },
+        {
+          "v": "patches the module_sig_check function",
+          "q": "The function module_sig_check is patched to always return 0."
+        },
+        {
+          "v": "hardcoded byte patterns",
+          "q": "it uses hardcoded byte patterns"
+        },
+        {
+          "v": "self-signed certificate",
+          "q": "Bootkitty is signed by a self-signed certificate"
+        }
+      ],
+      "cves": [],
+      "figures": [
+        {
+          "v": "two",
+          "q": "preload two as yet unknown"
+        },
+        {
+          "v": "BoB13",
+          "q": "Rewrites the kernel version and Linux banner strings with the text BoB13"
+        }
+      ]
+    },
+    "subject": {
+      "type": "malware",
+      "name": "Bootkitty"
+    },
+    "hedges": [
+      "ESET believes the bootkit is an initial proof of concept and, based on its telemetry, has not been deployed in the wild",
+      "ESET cannot say for sure whether BCDropper is related to Bootkitty or created by the same developer",
+      "ESET can neither confirm nor deny authenticity of the names embedded in the bootkit",
+      "ESET believes there is no connection to the ALPHV/BlackCat ransomware group",
+      "The bootkit may instead be an initial not-production-ready version of malware by malicious actors"
+    ]
   }
 }

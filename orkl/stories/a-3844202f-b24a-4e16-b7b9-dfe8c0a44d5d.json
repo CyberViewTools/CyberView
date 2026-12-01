@@ -5,27 +5,34 @@
     "kind": "actor",
     "name": "Operation Windigo",
     "headline": "Operation Windigo: a Linux server campaign built around the Ebury OpenSSH backdoor",
-    "in_short": "ESET named Windigo in 2014. Its core tool, Ebury, stole credentials on tens of thousands of Linux servers. Later ESET work on OpenSSH backdoors drew on Windigo detection rules.",
+    "in_short": "ESET named Windigo in 2014. It centred on Ebury, an OpenSSH backdoor and credential stealer. Later ESET work on OpenSSH backdoors drew on its detection script.",
     "sections": [
       {
         "h": "who",
         "sentences": [
           {
-            "t": "Operation Windigo is the name in the catalogue record, which also lists the identifier G0124.",
+            "t": "The catalogue lists Operation Windigo under the identifier G0124.",
             "cites": [
               "catalogue"
             ]
           },
           {
-            "t": "ESET Research says it released a paper in March 2014 about a large-scale Linux malware operation it named Windigo.",
+            "t": "The catalogue lists these tools for it: CDorked, CDorked.A, Calfbot and Ebury.",
+            "cites": [
+              "catalogue"
+            ]
+          },
+          {
+            "t": "ESET Research says it released a paper in March 2014 on a large-scale Linux malware operation that it named Windigo.",
             "cites": [
               "b418f8a762ec974f7ad7a7d02f01d69e0f3db0dc"
             ]
           },
           {
-            "t": "The catalogue lists these tools for the operation: CDorked, CDorked.A, Calfbot and Ebury.",
+            "t": "ESET says Ebury was at the core of Windigo. It describes Ebury as an OpenSSH backdoor and credential stealer.",
             "cites": [
-              "catalogue"
+              "b418f8a762ec974f7ad7a7d02f01d69e0f3db0dc",
+              "dd292ad0fef27eff1a38732bf4629f566c3534f7"
             ]
           }
         ]
@@ -40,7 +47,7 @@
             ]
           },
           {
-            "t": "ESET also reports finding that more than 25,000 servers had been compromised and monetized via web.",
+            "t": "ESET says it found that more than 25,000 servers had been compromised and monetized via web traffic redirection.",
             "cites": [
               "b418f8a762ec974f7ad7a7d02f01d69e0f3db0dc"
             ]
@@ -51,28 +58,22 @@
         "h": "methods",
         "sentences": [
           {
-            "t": "ESET describes Ebury as an OpenSSH backdoor and credential stealer, and says it was at the core of Windigo.",
+            "t": "ESET says Ebury backdoors the OpenSSH server and client already installed on a machine.",
+            "cites": [
+              "dd292ad0fef27eff1a38732bf4629f566c3534f7"
+            ]
+          },
+          {
+            "t": "ESET says Kamino was used together with an Apache module called DarkLeech to redirect internet traffic.",
+            "cites": [
+              "b418f8a762ec974f7ad7a7d02f01d69e0f3db0dc"
+            ]
+          },
+          {
+            "t": "ESET found the original infection vectors hard to identify, because the samples came without context. It lists brute force or exploitation of an exposed service as possible vectors.",
             "cites": [
               "dd292ad0fef27eff1a38732bf4629f566c3534f7",
               "b418f8a762ec974f7ad7a7d02f01d69e0f3db0dc"
-            ]
-          },
-          {
-            "t": "ESET's later research covered 21 families of OpenSSH backdoors. It says 18 of them steal credentials and 17 have a backdoor mode.",
-            "cites": [
-              "dd292ad0fef27eff1a38732bf4629f566c3534f7"
-            ]
-          },
-          {
-            "t": "ESET says these backdoors are made by modifying and recompiling the original portable OpenSSH source.",
-            "cites": [
-              "b418f8a762ec974f7ad7a7d02f01d69e0f3db0dc"
-            ]
-          },
-          {
-            "t": "ESET says the original infection vectors are hard to identify, because the samples were taken out of context. It lists brute force or exploitation of an exposed service as possible vectors.",
-            "cites": [
-              "dd292ad0fef27eff1a38732bf4629f566c3534f7"
             ]
           }
         ]
@@ -81,57 +82,49 @@
         "h": "operations",
         "sentences": [
           {
-            "t": "ESET published its research on the 21 OpenSSH backdoor families on 5 December 2018.",
+            "t": "ESET published research on 5 December 2018 covering 21 Linux malware families that backdoor OpenSSH.",
             "cites": [
               "dd292ad0fef27eff1a38732bf4629f566c3534f7"
             ]
           },
           {
-            "t": "ESET says it found samples using YARA rules derived from an earlier Windigo detection script, plus a custom honeypot.",
+            "t": "ESET says it found the samples using YARA rules derived from an earlier Windigo detection script, plus a custom honeypot.",
             "cites": [
               "dd292ad0fef27eff1a38732bf4629f566c3534f7"
             ]
           },
           {
-            "t": "ESET says the script contained 47 signatures as of mid-2018.",
+            "t": "ESET says 18 of the 21 families can steal credentials and 17 have a backdoor mode.",
             "cites": [
-              "b418f8a762ec974f7ad7a7d02f01d69e0f3db0dc"
+              "dd292ad0fef27eff1a38732bf4629f566c3534f7"
             ]
           },
           {
-            "t": "ESET says one of the families, Kamino, was first used by a crimeware campaign known to use the DarkLeech malware. It was used together with an Apache module called DarkLeech to redirect internet traffic.",
+            "t": "ESET says the Kamino backdoor was first used by a crimeware campaign that relied on DarkLeech. It reports that the same backdoor was later used against Russian banks by a group commonly known as Carbanak, citing Group-IB.",
             "cites": [
               "dd292ad0fef27eff1a38732bf4629f566c3534f7",
               "b418f8a762ec974f7ad7a7d02f01d69e0f3db0dc"
             ]
           },
           {
-            "t": "According to Group-IB, as cited by ESET, the same backdoor was later used in attacks on Russian banks by a group called Carbanak. ESET says it is not settled whether this was one group or whether the code was sold to several crime groups.",
+            "t": "ESET says it is not settled whether the same group is behind both uses, or whether the code was sold to several crime groups.",
             "cites": [
-              "dd292ad0fef27eff1a38732bf4629f566c3534f7"
+              "dd292ad0fef27eff1a38732bf4629f566c3534f7",
+              "b418f8a762ec974f7ad7a7d02f01d69e0f3db0dc"
             ]
-          }
-        ]
-      },
-      {
-        "h": "takeaway",
-        "sentences": [
-          {
-            "t": "Administrators of Linux servers can check their OpenSSH binaries against known-clean builds and use published detection rules.",
-            "cites": []
           }
         ]
       }
     ],
-    "status": "rejected",
+    "status": "parked",
     "based_on": "7071bb846a90d103ed767efadf6dc340b5f3950f",
-    "tries": 1,
+    "tries": 2,
     "by": "CyberView Tools AI",
-    "written_at": "2026-12-01T01:01:17Z",
+    "written_at": "2026-12-01T01:11:36Z",
     "writer_model": "sonnet",
     "reasons": [
       "unbacked"
     ],
-    "written_run": "b0fa5532"
+    "written_run": "2b3377a2"
   }
 }

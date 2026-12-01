@@ -4,20 +4,20 @@
     "key": "a-0d07b30c-4393-4071-82fb-22f51f7749e0",
     "kind": "actor",
     "name": "RATicate",
-    "headline": "RATicate: a catalogued threat actor linked to many off-the-shelf stealers and remote access tools",
-    "in_short": "RATicate is listed in a threat actor catalogue with a long toolset, including LokiBot and Remcos. The sources here describe those tools, not the actor's own campaigns, victims or origin.",
+    "headline": "RATicate: a tracked threat actor known mainly by its long list of commodity malware tools",
+    "in_short": "The catalogue lists RATicate with no aliases and many tools, including LokiBot and Remcos. The sources give no campaign, target or attribution detail for the actor itself.",
     "sections": [
       {
         "h": "who",
         "sentences": [
           {
-            "t": "RATicate is a threat actor name recorded in the ETDA threat actor catalogue.",
+            "t": "The ETDA catalogue lists RATicate as a tracked threat actor with no known aliases.",
             "cites": [
               "catalogue"
             ]
           },
           {
-            "t": "The catalogue record lists no alternative names for RATicate.",
+            "t": "The same record attaches a long list of tool names to the actor, including AgentTesla, Formbook, GuLoader, NetWire, njRAT, LokiBot and Remcos.",
             "cites": [
               "catalogue"
             ]
@@ -28,37 +28,33 @@
         "h": "methods",
         "sentences": [
           {
-            "t": "The catalogue lists many tools for RATicate, including LokiBot, Remcos, Agent Tesla, NetWire, njRAT, Formbook and GuLoader.",
+            "t": "Two of the catalogued tools are LokiBot and Remcos, which are both described in Malpedia entries.",
             "cites": [
-              "catalogue"
+              "catalogue",
+              "3b9e03f8439363fdd67cb5cfbcc0f5c2f562410b",
+              "98deb617978df37908b1ed1a79baa0e3610c360a"
             ]
           },
           {
-            "t": "According to Malpedia, run by Fraunhofer FKIE, Loki is a password stealer. It sends stored passwords, browser credentials and cryptocurrency wallet data to a command server over HTTP POST.",
-            "cites": [
-              "3b9e03f8439363fdd67cb5cfbcc0f5c2f562410b"
-            ]
-          },
-          {
-            "t": "Malpedia also says Loki sends keylogger data, files and screenshots, and asks its server for commands every 10 minutes by default.",
+            "t": "According to Malpedia, run by Fraunhofer FKIE, Loki is an infostealer. It takes stored passwords, browser credentials and cryptocurrency wallet data, and sends them to a command server over HTTP POST.",
             "cites": [
               "3b9e03f8439363fdd67cb5cfbcc0f5c2f562410b"
             ]
           },
           {
-            "t": "Malpedia says Loki hashes its library functions to hide them and sets up persistence in the Windows registry.",
+            "t": "Malpedia also says Loki-Bot polls its server for commands every 10 minutes by default, and sets up registry persistence if the user is privileged.",
             "cites": [
               "3b9e03f8439363fdd67cb5cfbcc0f5c2f562410b"
             ]
           },
           {
-            "t": "Malpedia describes Remcos as a commercial remote access tool, advertised as surveillance and penetration-testing software.",
+            "t": "Malpedia describes Remcos as a commercial remote access tool. It is advertised as surveillance and penetration-testing software but has been used in many hacking campaigns.",
             "cites": [
               "98deb617978df37908b1ed1a79baa0e3610c360a"
             ]
           },
           {
-            "t": "According to Malpedia, Remcos has been used in numerous hacking campaigns. Once installed, it opens a backdoor that gives the remote user full access.",
+            "t": "Once installed, Remcos opens a backdoor that gives the remote user full access to the computer, according to the same entry.",
             "cites": [
               "98deb617978df37908b1ed1a79baa0e3610c360a"
             ]
@@ -69,21 +65,21 @@
         "h": "takeaway",
         "sentences": [
           {
-            "t": "Defenders can use the tool list as a starting point for detection work. They should not assume every campaign using these tools is the work of one actor.",
+            "t": "Defenders who track this actor may want to check their detection for the credential-stealing and remote access tools named above.",
             "cites": []
           }
         ]
       }
     ],
-    "status": "rejected",
+    "status": "parked",
     "based_on": "834c42174e5bc3da580b37c6b5d54e7b61a466e7",
-    "tries": 1,
+    "tries": 2,
     "by": "CyberView Tools AI",
-    "written_at": "2026-12-01T01:00:58Z",
+    "written_at": "2026-12-01T01:11:36Z",
     "writer_model": "sonnet",
     "reasons": [
       "missing-section"
     ],
-    "written_run": "a7dbc896"
+    "written_run": "2b3377a2"
   }
 }

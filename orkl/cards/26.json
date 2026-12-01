@@ -574,26 +574,82 @@
   },
   "26102c9b2e236dfa31af44975b637ac76d80a262": {
     "sha1": "26102c9b2e236dfa31af44975b637ac76d80a262",
-    "status": "unread",
+    "status": "read",
     "partial": false,
-    "read_at": "2026-12-01T01:01:28Z",
+    "read_at": "2026-12-01T01:12:17Z",
     "model": "sonnet",
-    "summary": "",
-    "kind": "",
+    "summary": "S-RM's incident response team observed a new variant of the Exmatter data exfiltration tool used by a LockBit affiliate before ransomware deployment. The variant reads mapped network drives from the registry and uses an open-source IPC module to move laterally and run itself remotely while exfiltrating data, with up to 1TB taken. The report gives five defensive recommendations.",
+    "kind": "malware-analysis",
     "facts": {
-      "actors": [],
+      "actors": [
+        {
+          "v": "Velvet Tempest",
+          "q": "The tool’s creation and use has been attributed to a ransomware affiliate tracked by Microsoft as Velvet Tempest",
+          "by": "Microsoft tracking name, as reported by S-RM"
+        },
+        {
+          "v": "LockBit affiliate",
+          "q": "S-RM identified a LockBit affiliate using a new variant of Exmatter malware",
+          "by": "S-RM"
+        }
+      ],
       "sectors": [],
       "countries": [],
-      "dates": [],
-      "tools": [],
-      "techniques": [],
+      "dates": [
+        {
+          "v": "August 2023",
+          "q": "S-RM has observed this affiliate deploying LockBit 3.0 payloads since August 2023.",
+          "what": "S-RM began observing the affiliate deploying LockBit 3.0 payloads"
+        },
+        {
+          "v": "2024-01-18 01:37:26",
+          "q": "2024-01-18 01:37:26",
+          "what": "Compile time of the Exmatter binary"
+        }
+      ],
+      "tools": [
+        {
+          "v": "Exmatter",
+          "q": "Exmatter is a custom-built data exfiltration tool"
+        },
+        {
+          "v": "TinyIPC",
+          "q": "through the use of an open-source module named TinyIPC"
+        },
+        {
+          "v": "LockBit 3.0",
+          "q": "S-RM has observed this affiliate deploying LockBit 3.0 payloads since August 2023."
+        }
+      ],
+      "techniques": [
+        {
+          "v": "inter-process communication for lateral movement",
+          "q": "The use of IPC allowed it to move laterally between network shares on the victim’s network"
+        },
+        {
+          "v": "WebDAV command and control",
+          "q": "WebDAV server controlled by the threat actor, which was used for command and control"
+        },
+        {
+          "v": "HTTP PUT exfiltration",
+          "q": "Exmatter then used the HTTP PUT method over port 80 to transfer data from the victim’s network"
+        }
+      ],
       "cves": [],
-      "figures": []
+      "figures": [
+        {
+          "v": "1TB",
+          "q": "ultimately resulting in the exfiltration of up to 1TB of data"
+        }
+      ]
     },
-    "subject": null,
-    "hedges": [],
-    "reason": "value-not-in-quote",
-    "tries": 1,
+    "subject": {
+      "type": "malware",
+      "name": "Exmatter"
+    },
+    "hedges": [
+      "Exmatter's creation and use is described as attributed to the affiliate tracked by Microsoft as Velvet Tempest, not stated as certain by S-RM itself."
+    ],
     "audit_history": [
       {
         "at": "2026-12-01T00:40:04Z",

@@ -235,25 +235,89 @@
   },
   "661f14ac630a85ab719102209d5a2a62c6010415": {
     "sha1": "661f14ac630a85ab719102209d5a2a62c6010415",
-    "status": "unread",
+    "status": "read",
     "partial": false,
-    "read_at": "2026-12-01T11:56:23Z",
+    "read_at": "2026-12-01T12:33:56Z",
     "model": "sonnet",
-    "summary": "",
-    "kind": "",
+    "summary": "AdvIntel describes a Conti ransomware intrusion in which the operators gained domain admin access, ran Cobalt Strike, found finance and insurance network shares, and used rclone with a MEGA configuration to copy data before encrypting the network. The case targeted a major US food and restaurant chain. The report gives mitigation and detection advice.",
+    "kind": "actor-campaign",
     "facts": {
-      "actors": [],
-      "sectors": [],
-      "countries": [],
-      "dates": [],
-      "tools": [],
-      "techniques": [],
+      "actors": [
+        {
+          "v": "Conti",
+          "q": "Conti infiltrates the victim’s network and obtains admin domain access",
+          "by": "AdvIntel (the report itself)"
+        }
+      ],
+      "sectors": [
+        {
+          "v": "food and restaurant chain",
+          "q": "targeting major food and restaurant chain in the United States"
+        },
+        {
+          "v": "Insurance",
+          "q": "Conti openly prioritized network shares with documentation related to:"
+        }
+      ],
+      "countries": [
+        {
+          "v": "United States",
+          "q": "targeting major food and restaurant chain in the United States"
+        }
+      ],
+      "dates": [
+        {
+          "v": "August 16, 2021",
+          "q": "AdvIntel August 16, 2021",
+          "what": "Publication date of the report"
+        }
+      ],
+      "tools": [
+        {
+          "v": "rclone",
+          "q": "rclone is a program that enables the transfer of content on the cloud and other storage."
+        },
+        {
+          "v": "Cobalt Strike",
+          "q": "Cobalt Strike beacon session initiated; network mapped and scanned and elevated"
+        },
+        {
+          "v": "MEGA",
+          "q": "an external location (MEGA in this case) for data synchronization (data cloning) is established"
+        },
+        {
+          "v": "serverlock.bat",
+          "q": "locks out the network via the \"serverlock.bat\" script"
+        },
+        {
+          "v": "Invoke-ShareFinder",
+          "q": "Look for detection for \"Invoke-ShareFinder\" execution preceding the execution of rclone:"
+        },
+        {
+          "v": "AppLocker",
+          "q": "whitelisting tools, like AppLocker or"
+        }
+      ],
+      "techniques": [
+        {
+          "v": "data exfiltration using rclone to cloud storage",
+          "q": "Conti ransomware weaponizes this program in order to perform data exfiltration operations."
+        },
+        {
+          "v": "network share discovery",
+          "q": "identify/map the network shares with these files."
+        },
+        {
+          "v": "T1059 Command and Scripting Interpreter",
+          "q": "Tactic: T1059 Command and Scripting Interpreter"
+        }
+      ],
       "cves": [],
       "figures": []
     },
     "subject": null,
-    "hedges": [],
-    "reason": "value-not-in-quote",
-    "tries": 1
+    "hedges": [
+      "The report is based on a single investigated case, with redacted logs and a redacted example command."
+    ]
   }
 }

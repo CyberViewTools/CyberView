@@ -777,5 +777,119 @@
       "Report says the MS-SQL account-adding malware was installed after dictionary attacks, but this is deduced from other malware found on those systems.",
       "The report says the added account \"appears\" to be intended for later RDP access."
     ]
+  },
+  "2616f9e6a6edc9ee2e656ed4fd892d1665ea90ef": {
+    "sha1": "2616f9e6a6edc9ee2e656ed4fd892d1665ea90ef",
+    "status": "read",
+    "partial": false,
+    "read_at": "2026-12-01T12:34:21Z",
+    "model": "sonnet",
+    "summary": "Threatray report (December 2021) analyzing malware from earlier attacks on South Korean entities reported by Malwarebytes, Kaspersky and KrCERT. Using code-reuse analysis, it ties the samples to two families, TigerDownloader and TigerRAT, names introduced by KrCERT. It finds a shared packer scheme, three variants of each family, and C2 command differences between RAT variants.",
+    "kind": "malware-analysis",
+    "facts": {
+      "actors": [
+        {
+          "v": "Lazarus",
+          "q": "The initial report by Malwarebytes attributes the attack to the Lazarus group.",
+          "by": "Malwarebytes, as reported by Threatray"
+        },
+        {
+          "v": "Andariel",
+          "q": "Kaspersky refines the attribution to the Andariel APT",
+          "by": "Kaspersky, as reported by Threatray"
+        },
+        {
+          "v": "Andariel",
+          "q": "campaign targeting South Korean entities which they have attributed to the Andariel APT group.",
+          "by": "KrCERT, as reported by Threatray"
+        }
+      ],
+      "sectors": [],
+      "countries": [
+        {
+          "v": "South Korea",
+          "q": "Malwarebytes has reported a recent attack targeting South Korea using a malicious"
+        },
+        {
+          "v": "North Korean",
+          "q": "considered one of the most sophisticated North Korean threat actors"
+        }
+      ],
+      "dates": [
+        {
+          "v": "April 19, 2021",
+          "q": "April 19, 2021: Malwarebytes has reported a recent attack targeting South Korea",
+          "what": "Malwarebytes reported the attack"
+        },
+        {
+          "v": "June 15, 2021",
+          "q": "June 15, 2021: Kaspersky released a blog post about the same attack",
+          "what": "Kaspersky published its blog post"
+        },
+        {
+          "v": "September, 2021",
+          "q": "September, 2021: KrCERT reports on an operation they call \"ByteTiger\"",
+          "what": "KrCERT reported the ByteTiger operation"
+        }
+      ],
+      "tools": [
+        {
+          "v": "TigerDownloader",
+          "q": "calls the malware tools seen in this attack TigerDownloader and TigerRAT"
+        },
+        {
+          "v": "TigerRAT",
+          "q": "calls the malware tools seen in this attack TigerDownloader and TigerRAT"
+        }
+      ],
+      "techniques": [
+        {
+          "v": "malicious Word document",
+          "q": "malicious documents have been used in the cases reported by Malwarebytes and Kaspersky"
+        },
+        {
+          "v": "compromised website",
+          "q": "whereas a compromised website was used in the KrCERT case"
+        },
+        {
+          "v": "XOR payload packing",
+          "q": "The decryption scheme is a simple XOR using a 16-byte key."
+        },
+        {
+          "v": "startup folder persistence",
+          "q": "creating a link in the current user startup folder"
+        }
+      ],
+      "cves": [],
+      "figures": [
+        {
+          "v": "27",
+          "q": "appears in 27 out of 27 the packed samples"
+        },
+        {
+          "v": "97.5%",
+          "q": "We have used a cluster threshold of 97.5%"
+        },
+        {
+          "v": "55%",
+          "q": "the two x64 variants only share 55% of their code"
+        },
+        {
+          "v": "17-byte",
+          "q": "The new function essentially sends a 17-byte length chunk to the C2."
+        }
+      ]
+    },
+    "subject": {
+      "type": "malware",
+      "name": "TigerRAT and TigerDownloader"
+    },
+    "hedges": [
+      "Whether the packer is under the attacker's exclusive control is not known to the authors",
+      "Link between the KrCERT downloader and the other downloaders is speculative; the KrCERT sample is unavailable",
+      "Absent command ids 0x08 and 0x09 lead the authors to speculate that unknown samples exist",
+      "Analysis is based on samples at hand; additional, not yet public variants may exist",
+      "Compilation dates of unpacked samples could still be false flags"
+    ]
   }
 }

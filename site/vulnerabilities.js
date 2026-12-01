@@ -739,7 +739,20 @@
   function lookup() {
     var out = $("cvResult"), msg = $("cvLookMsg"); paneFill("cvResult", "", null); paneSync("cvPane"); msg.textContent = "";
     var id = D.normId($("wbQ").value);
-    if (!id) { msg.textContent = "Type a full CVE id in the search box, for example CVE-2024-3400."; return Promise.resolve(); }
+    if (!id) {
+      var words = $("wbQ").value.trim();
+      if (!words) { msg.textContent = "Type a CVE id, for example CVE-2024-3400, or a vendor or product."; return Promise.resolve(); }
+      // a vendor or product search: with nothing loaded there is nothing to filter, so load the newest year first
+      // (the same files the Load button fetches; nothing typed is sent) and let the filter run over it
+      return ensureIndex().then(function (ix) {
+        if (!ix) return;
+        if (CV.pool.length) { msg.textContent = "Searching what is loaded. Load more years below to search further back."; renderAll(); return; }
+        var newest = CV.idx && CV.idx.years && CV.idx.years[0] ? String(CV.idx.years[0].year) : "";
+        if (!newest) return;
+        msg.textContent = "Searching " + newest + " for “" + words.slice(0, 40) + "”. Load more years below to search further back.";
+        $("cvYear").value = newest; loadSet(newest);
+      });
+    }
     return ensureIndex().then(function (ix) {
       if (!ix) return;
       msg.textContent = "Looking up " + id + "...";
@@ -891,7 +904,7 @@
     }
     $("wbSearchBar").hidden = t !== "queue" && t !== "all";
     ["wbPane", "cvPane", "otPane"].forEach(paneSync);
-    $("wbSearchHint").textContent = t === "all" ? "Filters the years you have loaded. To look up one CVE, type its id and press Enter. Nothing you type is sent anywhere." : "Filters the list below. Nothing you type is sent anywhere.";
+    $("wbSearchHint").textContent = t === "all" ? "Type a CVE id and press Enter to look it up, or a vendor or product and press Enter to search, newest year first. Nothing you type is sent anywhere." : "Filters the list below. Nothing you type is sent anywhere.";
     if (!keepHash) { try { history.replaceState(null, "", "#" + (t === "queue" ? "known" : t)); } catch (e) {} }
     if (t === "inv") renderInv(); if (t === "hunt") renderHunt();
     if (t === "all") ensureIndex().then(function () { renderAll(); });

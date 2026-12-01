@@ -329,6 +329,9 @@
       }
       if (a.links === "report_to") parts.push(reportLinks(brain, ents));
       if (a.links_static) parts.push({ kind: "links", links: a.links_static });
+      // a CVE question always ends with that CVE's full record (the Vulnerabilities page looks it up from the address's
+      // #fragment, which the browser never sends), so a flaw Hoot does not carry still gets an answer
+      if (a.links === "cve" && ents.cve) parts.push({ kind: "links", links: [{ label: "Full record for " + ents.cve, url: "vulnerabilities.html#" + ents.cve }] });
       if (a.links === "page" && ents.page) parts.push({ kind: "links", links: [{ label: pageName(brain, ents.page), url: ents.page }] });
       if (a.chips) chips = a.chips.slice();
     }

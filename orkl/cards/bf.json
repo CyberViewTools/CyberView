@@ -21,5 +21,86 @@
     "hedges": [],
     "reason": "quote-not-in-text",
     "tries": 2
+  },
+  "bf960788ade6af039d3696d8e638aef602c5b7ff": {
+    "sha1": "bf960788ade6af039d3696d8e638aef602c5b7ff",
+    "status": "read",
+    "partial": false,
+    "read_at": "2026-12-01T14:46:12Z",
+    "model": "sonnet",
+    "summary": "Anomali Threat Research detected a spear phishing email sent to government employees in Da Nang, Vietnam, carrying a malicious Excel lure that drops a DLL giving a CMD reverse shell over HTTP via DLL side-loading. The DLL resembles exile-RAT, linked to Pirate Panda, a China-backed APT. Anomali suspects the targets work in a government data center but could not determine what information the actors seek.",
+    "kind": "actor-campaign",
+    "facts": {
+      "actors": [
+        {
+          "v": "Pirate Panda",
+          "q": "Pirate Panda is an APT backed by China and known for targeting government and political organisations.",
+          "by": "Anomali Threat Research (the report)"
+        }
+      ],
+      "sectors": [
+        {
+          "v": "government",
+          "q": "Pirate Panda is an APT backed by China and known for targeting government and political organisations."
+        }
+      ],
+      "countries": [
+        {
+          "v": "Vietnam",
+          "q": "targeting government employees in the Municipality of Da Nang, Vietnam"
+        },
+        {
+          "v": "China",
+          "q": "Pirate Panda is an APT backed by China"
+        }
+      ],
+      "dates": [
+        {
+          "v": "April 20, 2020",
+          "q": "which was registered at IP address 185.244.150[.]4 on April 20, 2020",
+          "what": "Command and control domain registered"
+        },
+        {
+          "v": "22 April 2020",
+          "q": "The dll has a compilation date of 22 April 2020",
+          "what": "Malicious DLL compiled"
+        },
+        {
+          "v": "27 April 2020",
+          "q": "the phishing email was sent on 27 April 2020",
+          "what": "Phishing email sent"
+        }
+      ],
+      "tools": [
+        {
+          "v": "exile-RAT",
+          "q": "The DLL shares code similarities to exile-RAT, a tool associated with Pirate Panda."
+        },
+        {
+          "v": "keyboy",
+          "q": "was genetically similar to exile-RAT and keyboy; both are RATs Pirate Panda deploys"
+        }
+      ],
+      "techniques": [
+        {
+          "v": "spear phishing",
+          "q": "The Anomali Threat Research Team detected a spear phishing email"
+        },
+        {
+          "v": "DLL Side-Loading",
+          "q": "The attacker is employing a DLL Side-Loading technique using a legitimate security product to load a malicious dll"
+        }
+      ],
+      "cves": [],
+      "figures": []
+    },
+    "subject": null,
+    "hedges": [
+      "Anomali could not confirm that the national holiday theme was the lure's intent based on available data",
+      "Anomali was unable to determine what link exists between the listed government employees and the Software Park",
+      "If the originating account belonged to a real employee, that employee was likely compromised previously, or is pentesting",
+      "Anomali has not been able to figure out what information the threat actors are attempting to obtain",
+      "The long gap between the two domains on the same IP makes their relationship questionable"
+    ]
   }
 }

@@ -914,5 +914,87 @@
     "hedges": [],
     "reason": "value-not-in-quote",
     "tries": 2
+  },
+  "26bdb6296878e8406cc599e90b76f3ddfb991dc6": {
+    "sha1": "26bdb6296878e8406cc599e90b76f3ddfb991dc6",
+    "status": "read",
+    "partial": false,
+    "read_at": "2026-12-01T14:46:12Z",
+    "model": "sonnet",
+    "summary": "Team Cymru's S2 Research Team describes how the Iranian Cyber Security Agency (AFTA), with BitBaan, built tools to detect and remove HyperBro malware after Iran said it found APT27 spying malware on government servers in December 2019. The post lists HyperBro's registry, service and mutex artefacts and describes the detection and removal tools found in an archive.",
+    "kind": "actor-campaign",
+    "facts": {
+      "actors": [
+        {
+          "v": "Emissary Panda",
+          "q": "the Chinese-attributed threat group, Emissary Panda (aka APT27, TG-3390, BRONZE UNION, Iron Tiger and LuckyMouse)",
+          "by": "other threat intelligence groups, as cited by the report"
+        },
+        {
+          "v": "APT27",
+          "q": "they attributed to the “well-known APT27” (Figure 1).",
+          "by": "Iranian authorities"
+        }
+      ],
+      "sectors": [
+        {
+          "v": "government",
+          "q": "targeting various sectors in the Middle East, including government organisations."
+        }
+      ],
+      "countries": [
+        {
+          "v": "Iran",
+          "q": "Iran’s Minister of Communications and Information Technology, Mohammad"
+        }
+      ],
+      "dates": [
+        {
+          "v": "15 December 2019",
+          "q": "On 15 December 2019, Iran’s Minister of Communications and Information Technology",
+          "what": "Iranian minister announced detection of foreign spying malware on government servers attributed to APT27"
+        },
+        {
+          "v": "30 December 2019",
+          "q": "BitBaan even tweeted about their APT27 remediation tools on 30 December 2019.",
+          "what": "BitBaan tweeted about its APT27 remediation tools"
+        }
+      ],
+      "tools": [
+        {
+          "v": "HyperBro",
+          "q": "they are most often associated with HyperBro, an in-memory RAT."
+        },
+        {
+          "v": "AFTA-APT27-Detector.exe",
+          "q": "AFTA-APT27-Detector.exe f69ab51268efc334616dfe49c6ee8e3808a0674f HyperBro detection tool"
+        },
+        {
+          "v": "AFTA-APT27-Removal.exe",
+          "q": "The removal utility (AFTA-APT27-Removal.exe) will attempt to remove HyperBro"
+        }
+      ],
+      "techniques": [
+        {
+          "v": "DLL side-loading",
+          "q": "A legitimate executable used to side-load"
+        },
+        {
+          "v": "process injection into svchost.exe",
+          "q": "HyperBro installs itself to run as a service by injecting itself into a spawned svchost.exe process."
+        }
+      ],
+      "cves": [],
+      "figures": []
+    },
+    "subject": {
+      "type": "malware",
+      "name": "HyperBro"
+    },
+    "hedges": [
+      "The discovery of these tools does not confirm the full extent of the compromise of Iranian Government systems by Emissary Panda.",
+      "BitBaan may be a contractor for the Iranian government.",
+      "Iranian authorities attributed the malware to APT27; the report does not independently confirm this."
+    ]
   }
 }

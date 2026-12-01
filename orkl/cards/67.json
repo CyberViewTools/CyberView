@@ -1029,5 +1029,99 @@
       "note": "",
       "by": "auditor"
     }
+  },
+  "67d5b56d384ebc3eff678ca4a3544fcbcfd48e6e": {
+    "sha1": "67d5b56d384ebc3eff678ca4a3544fcbcfd48e6e",
+    "status": "read",
+    "partial": false,
+    "read_at": "2026-12-01T14:46:54Z",
+    "model": "sonnet",
+    "summary": "Bitdefender whitepaper on Operation PZCHAO, a malware campaign monitored since July 2017 that targeted government, technology, education and telecommunications organizations mainly in Asia and the USA. A spam-delivered VBS downloader leads to a self-extracting archive, a Bitcoin miner, Mimikatz and a modified Gh0st RAT. The report describes the multi-subdomain infrastructure and notes similarities to Iron Tiger APT.",
+    "kind": "actor-campaign",
+    "facts": {
+      "actors": [
+        {
+          "v": "Iron Tiger APT",
+          "q": "as well as other telltale signs about a possible return of the Iron Tiger APT.",
+          "by": "Bitdefender (the report itself)"
+        }
+      ],
+      "sectors": [
+        {
+          "v": "Government",
+          "q": "the victims being part of Government sector, Technology, Education and Telecommunications"
+        }
+      ],
+      "countries": [
+        {
+          "v": "South Korea",
+          "q": "The distribution server has been resolved to an IP address located in South Korea as of July 17 2017"
+        },
+        {
+          "v": "USA",
+          "q": "targeting important institutions, mainly in Asia and the USA"
+        }
+      ],
+      "dates": [
+        {
+          "v": "July 17 2017",
+          "q": "The distribution server has been resolved to an IP address located in South Korea as of July 17 2017",
+          "what": "Distribution server resolved to a South Korea IP when the initial payload was first isolated"
+        }
+      ],
+      "tools": [
+        {
+          "v": "Gh0st RAT",
+          "q": "we found variants of Gh0st RAT used in Iron Tiger APT operation"
+        },
+        {
+          "v": "Mimikatz",
+          "q": "Password achievement is done via a Mimikatz implementation downloaded along with the rest of the files."
+        },
+        {
+          "v": "curl.exe",
+          "q": "one legitimate application called curl.exe"
+        },
+        {
+          "v": "YPrat",
+          "q": "3.1.2. YPrat"
+        }
+      ],
+      "techniques": [
+        {
+          "v": "spam with malicious VBS attachment",
+          "q": "highly targeted spam messages with a malicious VBS file attached"
+        },
+        {
+          "v": "scheduled task disguised as Adobe Flash updates",
+          "q": "The task name disguise helps keep a low profile and evade scrutiny in case of an investigation"
+        },
+        {
+          "v": "Bitcoin mining",
+          "q": "drops a set of miner application tools for Bitcoin mining"
+        }
+      ],
+      "cves": [],
+      "figures": [
+        {
+          "v": "five subdomains",
+          "q": "have control over five subdomains of the “pzchao.com” domain"
+        },
+        {
+          "v": "five payloads",
+          "q": "The malware server also hosts five payloads that act as backdoors on the targeted systems."
+        }
+      ]
+    },
+    "subject": {
+      "type": "campaign",
+      "name": "Operation PZCHAO"
+    },
+    "hedges": [
+      "The initial point of compromise \"seems to be\" highly targeted spam with a malicious VBS attachment.",
+      "The report speaks of \"a possible return of the Iron Tiger APT\", not a confirmed one.",
+      "YPrat is presumed to be undergoing testing, judging by its small number of downloads.",
+      "The 360.bat name is \"most likely\" a resemblance to a popular Chinese security suite."
+    ]
   }
 }

@@ -4,8 +4,8 @@
     "key": "a-9ca6115a-51d4-48ee-9e32-567b442e85e1",
     "kind": "actor",
     "name": "JINX-0164",
-    "headline": "JINX-0164: a financially motivated actor targeting crypto developers with fake recruiter lures",
-    "in_short": "Wiz Research reports a previously unreported actor, JINX-0164, that targets cryptocurrency-industry developers. It steals credentials and wallet data and used a trojanized npm SDK. Wiz does not name a sponsor.",
+    "headline": "JINX-0164: financially motivated actor targets crypto developers with fake recruiter lures and a trojanized npm SDK",
+    "in_short": "Wiz Research reports JINX-0164 as a previously unreported actor that appears driven by financial gain. It targets cryptocurrency developers and used a trojanized npm SDK on April 7, 2026.",
     "sections": [
       {
         "h": "who",
@@ -17,19 +17,25 @@
             ]
           },
           {
-            "t": "According to Wiz, the group appears to be motivated by financial gain and has been active since at least mid-2025.",
+            "t": "According to Wiz, the actor has been active since at least mid-2025.",
             "cites": [
               "46f217c02a484ae652c43d874ab751e32bb2eaff"
             ]
           },
           {
-            "t": "Wiz says its research does not yet provide enough evidence to link the group to a sponsor.",
+            "t": "Wiz says JINX-0164 appears to be motivated by financial gain.",
             "cites": [
               "46f217c02a484ae652c43d874ab751e32bb2eaff"
             ]
           },
           {
-            "t": "Wiz describes similarities to North Korean groups that suggest some association. No infrastructure overlap has been identified, and the link is not confirmed.",
+            "t": "Wiz's research does not yet provide enough evidence to link the group to a sponsor.",
+            "cites": [
+              "46f217c02a484ae652c43d874ab751e32bb2eaff"
+            ]
+          },
+          {
+            "t": "Wiz describes similarities to North Korean groups as suggesting some association, but no infrastructure overlap has been identified, and the link is not confirmed.",
             "cites": [
               "46f217c02a484ae652c43d874ab751e32bb2eaff"
             ]
@@ -40,13 +46,19 @@
         "h": "targets",
         "sentences": [
           {
-            "t": "The campaign targets software developers in the cryptocurrency industry by posing as recruiters.",
+            "t": "The campaign targets software developers in the cryptocurrency industry. The attackers pose as recruiters.",
             "cites": [
               "46f217c02a484ae652c43d874ab751e32bb2eaff"
             ]
           },
           {
             "t": "Wiz describes cryptocurrency wallet theft as the most likely objective. It describes a supply-chain attack as another potential objective.",
+            "cites": [
+              "46f217c02a484ae652c43d874ab751e32bb2eaff"
+            ]
+          },
+          {
+            "t": "The stealer collects data from 51 wallet browser extensions, including MetaMask, Phantom and Coinbase Wallet, across seven browsers.",
             "cites": [
               "46f217c02a484ae652c43d874ab751e32bb2eaff"
             ]
@@ -57,43 +69,43 @@
         "h": "methods",
         "sentences": [
           {
-            "t": "The lures rely on social engineering. One example is a meeting that shows a fake technical error.",
+            "t": "The campaigns rely on social engineering. One lure is a meeting that shows a fake technical error.",
             "cites": [
               "46f217c02a484ae652c43d874ab751e32bb2eaff"
             ]
           },
           {
-            "t": "The macOS infostealer AUDIOFIX is written in Python. It uses a fake password dialog and a technique Wiz calls TCC clickjacking.",
+            "t": "The victim in the intrusion Wiz describes received AUDIOFIX, a Python-based macOS infostealer.",
             "cites": [
               "46f217c02a484ae652c43d874ab751e32bb2eaff"
             ]
           },
           {
-            "t": "It takes credentials from password managers and local stores. It also monitors the clipboard continuously.",
+            "t": "The malware shows a macOS dialog box that mimics a genuine prompt to phish the user's password. It also overlays the Transparency, Consent, and Control (TCC) prompt, a technique Wiz calls clickjacking.",
             "cites": [
               "46f217c02a484ae652c43d874ab751e32bb2eaff"
             ]
           },
           {
-            "t": "The malware targets 51 wallet browser extensions, including MetaMask, Phantom and Coinbase Wallet, across seven browsers.",
+            "t": "It takes credentials from password managers and local stores. A background thread continuously monitors the clipboard.",
             "cites": [
               "46f217c02a484ae652c43d874ab751e32bb2eaff"
             ]
           },
           {
-            "t": "The second tool, MINIRAT, is a lightweight backdoor written in Go. It includes anti-analysis checks for debuggers and virtual machines.",
+            "t": "The malware includes anti-analysis checks for debuggers and virtual machines. Its stealth mode uses randomized intervals of 10-30 minutes, against a normal polling interval of 5 seconds.",
             "cites": [
               "46f217c02a484ae652c43d874ab751e32bb2eaff"
             ]
           },
           {
-            "t": "MINIRAT polls every 5 seconds normally. A stealth mode uses randomized intervals of 10-30 minutes to evade detection.",
+            "t": "The attackers used the tool nord-stream and routed their connections through VPN services.",
             "cites": [
               "46f217c02a484ae652c43d874ab751e32bb2eaff"
             ]
           },
           {
-            "t": "The attackers also used nord-stream and routed their connections through VPN services.",
+            "t": "MINIRAT is a lightweight backdoor written in Go.",
             "cites": [
               "46f217c02a484ae652c43d874ab751e32bb2eaff"
             ]
@@ -110,13 +122,19 @@
         "h": "operations",
         "sentences": [
           {
-            "t": "Wiz describes one intrusion that unfolded over two weeks. AUDIOFIX stole credentials, which the attackers then used to reach internal code distribution systems.",
+            "t": "Wiz describes an intrusion that unfolded over a two-week period.",
             "cites": [
               "46f217c02a484ae652c43d874ab751e32bb2eaff"
             ]
           },
           {
-            "t": "The attackers injected malicious code into internal repositories. In unprotected repositories, it was pushed directly to the main branch, with the code's true origin concealed through developer impersonation.",
+            "t": "The attackers used stolen credentials to move laterally and reach internal code distribution systems. They injected the infostealer into internal code repositories.",
+            "cites": [
+              "46f217c02a484ae652c43d874ab751e32bb2eaff"
+            ]
+          },
+          {
+            "t": "In unprotected repositories, the malicious code was pushed directly to the main branch. The code's true origin was concealed through developer impersonation.",
             "cites": [
               "46f217c02a484ae652c43d874ab751e32bb2eaff"
             ]
@@ -128,29 +146,48 @@
             ]
           },
           {
-            "t": "The GitHub source code was not modified. Wiz says this suggests the attackers only had access to npm credentials.",
+            "t": "Wiz notes the GitHub source code was not modified. It says this suggests the attackers only had access to npm credentials.",
             "cites": [
               "46f217c02a484ae652c43d874ab751e32bb2eaff"
             ]
           },
           {
-            "t": "A modified MINIRAT sample was uploaded to VirusTotal on May 8, 2026, which Wiz says indicates continued use. Wiz published its report on May 27, 2026.",
+            "t": "A modified MINIRAT sample was uploaded to VirusTotal on May 8, 2026, which Wiz says indicates the tool continues to be used.",
+            "cites": [
+              "46f217c02a484ae652c43d874ab751e32bb2eaff"
+            ]
+          },
+          {
+            "t": "Wiz published its report on May 27, 2026. It says that at that time only the primary command-and-control domain had been identified as resolving.",
             "cites": [
               "46f217c02a484ae652c43d874ab751e32bb2eaff"
             ]
           }
         ]
+      },
+      {
+        "h": "takeaway",
+        "sentences": [
+          {
+            "t": "Developers who take recruiter or meeting invitations should verify the sender through a separate channel before running anything they are asked to run.",
+            "cites": []
+          },
+          {
+            "t": "Protect main branches in code repositories and keep package-publishing credentials tightly controlled.",
+            "cites": []
+          }
+        ]
       }
     ],
-    "status": "rejected",
+    "status": "parked",
     "based_on": "2988e081901c08ad72035de781e8194ecf35175e",
-    "tries": 1,
+    "tries": 2,
     "by": "CyberView Tools AI",
-    "written_at": "2026-12-01T03:47:12Z",
+    "written_at": "2026-12-01T04:06:11Z",
     "writer_model": "sonnet",
     "reasons": [
       "unbacked"
     ],
-    "written_run": "8763694d"
+    "written_run": "50db97cd"
   }
 }

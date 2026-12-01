@@ -532,11 +532,11 @@
   },
   "e2d884194e8cf1f873b62c68b5bf40b7bcc1f816": {
     "sha1": "e2d884194e8cf1f873b62c68b5bf40b7bcc1f816",
-    "status": "unread",
+    "status": "read",
     "partial": false,
-    "read_at": "2026-12-01T03:29:08Z",
+    "read_at": "2026-12-01T04:06:42Z",
     "model": "sonnet",
-    "summary": "News report that Netwalker ransomware-as-a-service operators set a payment deadline for Michigan State University, threatening to leak allegedly stolen files. It also covers Sophos findings on Netwalker's use of legitimate antivirus removal tools, remote access programs, a privilege escalation vulnerability, and its affiliate recruitment offering 80-84% of ransoms.",
+    "summary": "Michigan State University was given a payment deadline by Netwalker ransomware-as-a-service operators, who threatened to leak allegedly stolen files. The report also covers Sophos findings on Netwalker tooling, including remote access programs, antivirus removal tools, a privilege escalation vulnerability, and the group's affiliate recruitment offering 80-84% of ransoms.",
     "kind": "incident",
     "facts": {
       "actors": [
@@ -557,21 +557,21 @@
         {
           "v": "May 28, 2020",
           "q": "May 28, 2020",
-          "what": "publication date of the report"
+          "what": "Publication date of the report"
         }
       ],
       "tools": [
         {
           "v": "Team Viewer",
-          "q": "Netwalker ransomware relies on multiple programs for remote access (Team Viewer,"
+          "q": "Team Viewer, AnyDesk"
         },
         {
           "v": "AnyDesk",
-          "q": "AnyDesk), files from public code repositories, and custom PowerShell scripts."
+          "q": "Team Viewer, AnyDesk"
         },
         {
           "v": "PowerShell",
-          "q": "AnyDesk), files from public code repositories, and custom PowerShell scripts."
+          "q": "custom PowerShell scripts"
         },
         {
           "v": "Zeppelin",
@@ -584,22 +584,18 @@
       ],
       "techniques": [
         {
-          "v": "uninstall security software",
-          "q": "they also use at least three legitimate tools to uninstall security software on a"
+          "v": "uninstalling security software with legitimate removal tools",
+          "q": "at least three legitimate tools to uninstall security software on a"
         },
         {
           "v": "privilege escalation",
-          "q": "the attacker also leveraged several vulnerabilities"
-        },
-        {
-          "v": "ransomware-as-a-service",
-          "q": "The demand is from Netwalker ransomware-as-a-service (RaaS) operators"
+          "q": "leveraged several vulnerabilities"
         }
       ],
       "cves": [
         {
           "v": "CVE-2020-0796",
-          "q": "One of them is CVE-2020-0796, for which there is proof-of-concept exploit code released for"
+          "q": "One of them is CVE-2020-0796, for which there is proof-of-concept exploit code released"
         }
       ],
       "figures": [
@@ -610,29 +606,26 @@
         {
           "v": "70%",
           "q": "Other ransomware operators typically offer up to 70% from the ransom"
-        },
-        {
-          "v": "six days",
-          "q": "A countdown timer on the attacker’s website shows that the university has about six days to"
         }
       ]
     },
     "subject": {
       "type": "incident",
-      "name": "Michigan State University ransomware attack"
+      "name": "Michigan State University network breached in ransomware attack"
     },
     "hedges": [
-      "Details of how and when the attack happened, its impact on MSU, and the ransom demand remain unknown.",
-      "The posted images of directories, a passport scan and financial documents were 'allegedly' stolen.",
-      "MSU did not reply to BleepingComputer at publishing time."
+      "The stolen data is described as 'allegedly stolen' from the university's network.",
+      "How and when the attack happened, its impact on MSU, and the ransom demand remain unknown.",
+      "MSU did not reply to BleepingComputer at publishing time.",
+      "The remote code execution exploit code for CVE-2020-0796 is not currently public."
     ],
-    "reason": "audit-wrong",
-    "tries": 0,
-    "audit": {
-      "at": "2026-12-01T03:46:43Z",
-      "ok": false,
-      "note": "summary: The text says the attacker leveraged several vulnerabilities for privilege escalation, not a single one; CVE-2020-0796 is only one of them. The remote ",
-      "by": "auditor"
-    }
+    "audit_history": [
+      {
+        "at": "2026-12-01T03:46:43Z",
+        "ok": false,
+        "note": "summary: The text says the attacker leveraged several vulnerabilities for privilege escalation, not a single one; CVE-2020-0796 is only one of them. The remote ",
+        "by": "auditor"
+      }
+    ]
   }
 }

@@ -598,25 +598,86 @@
   },
   "28987e455c154efb2f47af6d2b6ba19b8bd2d3f3": {
     "sha1": "28987e455c154efb2f47af6d2b6ba19b8bd2d3f3",
-    "status": "unread",
+    "status": "read",
     "partial": false,
-    "read_at": "2026-12-01T03:48:05Z",
+    "read_at": "2026-12-01T04:06:44Z",
     "model": "sonnet",
-    "summary": "",
-    "kind": "",
+    "summary": "Symantec's Threat Hunter Team describes Noberus (ALPHV/BlackCat), a Rust-based ransomware first seen by Symantec on a victim on November 18, 2021. In the observed attack, PsExec was used to disable defenses and deploy three variants, infecting at least 261 machines. ConnectWise was a likely infection vector. The report covers behavior such as shadow copy deletion, propagation, and the .sykffle extension.",
+    "kind": "malware-analysis",
     "facts": {
       "actors": [],
       "sectors": [],
       "countries": [],
-      "dates": [],
-      "tools": [],
-      "techniques": [],
+      "dates": [
+        {
+          "v": "November 18, 2021",
+          "q": "our researchers first spotted it on a victim organization on November 18, 2021",
+          "what": "Symantec first spotted Noberus on a victim organization"
+        },
+        {
+          "v": "November 21",
+          "q": "MalwareHunterTeam having told BleepingComputer they first saw this ransomware on November 21",
+          "what": "MalwareHunterTeam first saw the ransomware"
+        },
+        {
+          "v": "November 3",
+          "q": "The first suspicious activity observed by Symantec occurred on a victim’s network on November 3",
+          "what": "First suspicious activity on the victim network"
+        }
+      ],
+      "tools": [
+        {
+          "v": "Ransom.Noberus",
+          "q": "Symantec, a division of Broadcom Software, tracks this ransomware as Ransom.Noberus"
+        },
+        {
+          "v": "ALPHV/BlackCat",
+          "q": "new ALPHV/BlackCat ransomware that was first published about last week"
+        },
+        {
+          "v": "ConnectWise",
+          "q": "ConnectWise was also executed"
+        },
+        {
+          "v": "PsExec",
+          "q": "the first instance of Noberus ransomware was deployed via PsExec"
+        }
+      ],
+      "techniques": [
+        {
+          "v": "disable Windows Defender",
+          "q": "PowerShell commands to effectively disable Windows Defender"
+        },
+        {
+          "v": "shadow copies",
+          "q": "the ransomware first deletes any available shadow copies"
+        },
+        {
+          "v": "double extortion",
+          "q": "Noberus appears to carry out the now-typical double extortion ransomware attacks"
+        }
+      ],
       "cves": [],
-      "figures": []
+      "figures": [
+        {
+          "v": "261 machines",
+          "q": "leading to at least 261 machines on the network becoming infected with Noberus"
+        },
+        {
+          "v": "three variants",
+          "q": "with three variants of Noberus deployed by the attackers"
+        }
+      ]
     },
-    "subject": null,
-    "hedges": [],
-    "reason": "value-not-in-quote",
-    "tries": 1
+    "subject": {
+      "type": "malware",
+      "name": "Noberus"
+    },
+    "hedges": [
+      "ConnectWise was likely the infection vector; the attackers 'may have leveraged' it to deploy their payload",
+      "Attackers may have compromised another machine or added a new machine to the domain to dump credentials",
+      "Reported number of victims so far appears to be small",
+      "Developers are 'reported' to be seeking affiliates on Russian-speaking hacking forums"
+    ]
   }
 }

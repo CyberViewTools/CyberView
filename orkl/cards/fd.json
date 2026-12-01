@@ -1049,5 +1049,100 @@
     "hedges": [],
     "reason": "value-not-in-quote, quote-not-in-text",
     "tries": 2
+  },
+  "fdee54e45d61ef4b50bcb66c17bcfdfd335ad1aa": {
+    "sha1": "fdee54e45d61ef4b50bcb66c17bcfdfd335ad1aa",
+    "status": "read",
+    "partial": false,
+    "read_at": "2026-12-01T15:25:00Z",
+    "model": "sonnet",
+    "summary": "Conference slides by a Trend Micro researcher on pivoting from one malware sample to related samples using PE metadata. The worked example is a SysUpdate investigation tied to the Iron Tiger actor. Pivots covered are filenames, imphash, RICH header, stolen certificates and TLSH. One sample from 2020 led to 38 unpacked SysUpdate samples.",
+    "kind": "actor-campaign",
+    "facts": {
+      "actors": [
+        {
+          "v": "Iron Tiger",
+          "q": "SysUpdate is mentioned, and as far as we know, exclusive to the Iron Tiger threat actor",
+          "by": "the report (Trend Micro)"
+        },
+        {
+          "v": "BRONZE UNION",
+          "q": "The blogpost mentions multiple tools from the BRONZE UNION (Iron Tiger) threat actor",
+          "by": "the report, citing a Dell Secureworks blogpost"
+        }
+      ],
+      "sectors": [
+        {
+          "v": "gambling",
+          "q": "Sample was found in the same gambling company that was"
+        }
+      ],
+      "countries": [
+        {
+          "v": "Iran",
+          "q": "History of previous targets (Iran, UAE)"
+        },
+        {
+          "v": "UAE",
+          "q": "History of previous targets (Iran, UAE)"
+        }
+      ],
+      "dates": [
+        {
+          "v": "April 09, 2021",
+          "q": "published on April 09, 2021 in the Trend Micro blog",
+          "what": "Trend Micro blog on Iron Tiger and SysUpdate was published"
+        },
+        {
+          "v": "December 2020",
+          "q": "Investigation started in December 2020",
+          "what": "Investigation began"
+        },
+        {
+          "v": "March 2015",
+          "q": "The oldest one has a compilation timestamp of March 2015",
+          "what": "Compilation timestamp of the oldest SysUpdate sample"
+        }
+      ],
+      "tools": [
+        {
+          "v": "SysUpdate",
+          "q": "SysUpdate is mentioned, and as far as we know, exclusive to"
+        },
+        {
+          "v": "DESlock+",
+          "q": "legitimate signed file, part of the DESlock+ product"
+        }
+      ],
+      "techniques": [
+        {
+          "v": "side-loaded DLL",
+          "q": "malicious side-loaded DLL file loading DLPPREM32.bin"
+        },
+        {
+          "v": "stolen certificates",
+          "q": "Private keys are sometimes stolen, allowing threat actors to"
+        }
+      ],
+      "cves": [],
+      "figures": [
+        {
+          "v": "38 unpacked SysUpdate samples",
+          "q": "…ended with 38 unpacked SysUpdate samples"
+        }
+      ]
+    },
+    "subject": {
+      "type": "malware",
+      "name": "SysUpdate"
+    },
+    "hedges": [
+      "The RICH header can be removed, modified, copied or forged, so it can be used for false flags.",
+      "These techniques have flaws (collisions, based on forgeable fields) but are still useful.",
+      "Results from a stolen certificate search are not all malicious.",
+      "Imphash may give false positives, especially for small files.",
+      "TLSH gave mixed results; over 200 hits for one sample, most unrelated.",
+      "Confrontation with other sources is mandatory to avoid false flags."
+    ]
   }
 }

@@ -708,5 +708,72 @@
       "Unit 42 lacks insight into the totality of organizations exploited during the campaign.",
       "The CrossC2 path may be misdirection; Unit 42 has no reason to believe the payload is based on CrossC2."
     ]
+  },
+  "3e45a371a5d1ada49c0e193372e3e1fe12191049": {
+    "sha1": "3e45a371a5d1ada49c0e193372e3e1fe12191049",
+    "status": "read",
+    "partial": false,
+    "read_at": "2026-12-01T15:25:17Z",
+    "model": "sonnet",
+    "summary": "Appendix to a Trend Micro research paper on Operation Iron Tiger, a targeted attack campaign said to have stolen data from US defense contractors. It lists malware hashes with Trend Micro detection names, fraudulent domains, and YARA rules for tools used by the threat actors, including Gh0st RAT and PlugX variants, a DNS tunnel tool, password dumpers, and a WMI execution script.",
+    "kind": "actor-campaign",
+    "facts": {
+      "actors": [],
+      "sectors": [
+        {
+          "v": "defense contractors",
+          "q": "stolen emails, intellectual"
+        },
+        {
+          "v": "defense contractors",
+          "q": "Exploring Chinese Cyber-Espionage Attacks on United States Defense"
+        }
+      ],
+      "countries": [
+        {
+          "v": "United States",
+          "q": "Exploring Chinese Cyber-Espionage Attacks on United States Defense"
+        }
+      ],
+      "dates": [],
+      "tools": [
+        {
+          "v": "ASPXSpy",
+          "q": "comment=\"ASPXSpy detection. It might be used by other fraudsters\""
+        },
+        {
+          "v": "PlugX",
+          "q": "rule IronTiger_PlugX_DosEmulator"
+        },
+        {
+          "v": "Gh0stRAT",
+          "q": "rule IronTiger_Gh0stRAT_variant"
+        },
+        {
+          "v": "wmiexec",
+          "q": "rule IronTiger_wmiexec"
+        },
+        {
+          "v": "dllshellexc2010",
+          "q": "comment=\"dllshellexc2010 Exchange backdoor + remote shell\""
+        }
+      ],
+      "techniques": [
+        {
+          "v": "DNS tunnel",
+          "q": "comment=\"This rule detects a dns tunnel tool used in Operation Iron Tiger\""
+        }
+      ],
+      "cves": [],
+      "figures": []
+    },
+    "subject": {
+      "type": "campaign",
+      "name": "Operation Iron Tiger"
+    },
+    "hedges": [
+      "The appendix says it contains detection rules for only some of the malware used by the threat actors.",
+      "The ASPXSpy rule comment says the tool might be used by other fraudsters."
+    ]
   }
 }

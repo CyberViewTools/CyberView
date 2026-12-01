@@ -4,47 +4,41 @@
     "key": "a-e3492534-85a6-4c87-a754-5ae4a56d7c8c",
     "kind": "actor",
     "name": "Threat Group-3390",
-    "headline": "Threat Group-3390: a long-running group tracked as Emissary Panda, APT27 and Iron Tiger",
-    "in_short": "Threat Group-3390 goes by many names. Vendors and Germany's domestic intelligence agency describe it as a Chinese espionage group that has hit industry, government and gambling firms. Some campaign links remain tentative.",
+    "headline": "Threat Group-3390: a long-running espionage group tracked under many names",
+    "in_short": "Threat Group-3390, also called Emissary Panda or APT27, is described by researchers and Germany's BfV as a China-based espionage group. Reports tie it to watering holes, web server flaws and tools like PlugX and HyperBro.",
     "sections": [
       {
         "h": "who",
         "sentences": [
           {
-            "t": "Threat Group-3390 is also tracked as Earth Smilodon, TG-3390, Emissary Panda, BRONZE UNION, APT27, Iron Tiger, LuckyMouse and Linen Typhoon.",
+            "t": "The MITRE catalogue lists Threat Group-3390 under several other names: Earth Smilodon, TG-3390, Emissary Panda, BRONZE UNION, APT27, Iron Tiger, LuckyMouse and Linen Typhoon.",
             "cites": [
               "catalogue"
             ]
           },
           {
-            "t": "Dell SecureWorks researchers designated the group Threat Group 3390 and nicknamed it Emissary Panda. The report says the group is believed to be based in China.",
+            "t": "Dell SecureWorks researchers designated the group Threat Group 3390 and nicknamed it Emissary Panda. The article says the group is believed to be based in China.",
             "cites": [
               "4a50222f670f781ca703820d626b3a3bc659eb97",
               "96ceefd1027aca44cad0ada5de630d01bacfc012"
             ]
           },
           {
-            "t": "Trend Micro describes Emissary Panda as a Chinese group active since 2013. It says the group was active in 2010 against targets in East Asia, then shifted its focus in 2013 to the US. Trend Micro adds that its research has not shown an explicit state-sponsored connection to the Chinese government.",
+            "t": "Trend Micro attributes Operation Iron Tiger to a Chinese group it calls Emissary Panda or TG-3390, active since 2013. It says its research has not shown an explicit state-sponsored link to the Chinese government.",
             "cites": [
               "e2f67cea31f0b62737a836ef3f9278c11624d102"
+            ]
+          },
+          {
+            "t": "Symantec describes Budworm, which it lists as also known as LuckyMouse, Emissary Panda and APT27, as believed to have been active since at least 2013.",
+            "cites": [
+              "d6fdc69202fef1c0f4e171e9fcae238e25ab4bcf"
             ]
           },
           {
             "t": "Germany's Federal Office for the Protection of the Constitution (BfV) calls APT27, also known as Emissary Panda, a Chinese cyberespionage group.",
             "cites": [
               "56431f3e820e255605aa40ba4927121fff1ddd50"
-            ]
-          },
-          {
-            "t": "Symantec tracks the group as Budworm and believes it has been active since at least 2013. Symantec says its targeting points to intelligence gathering as the motive.",
-            "cites": [
-              "d6fdc69202fef1c0f4e171e9fcae238e25ab4bcf"
-            ]
-          },
-          {
-            "t": "Microsoft Threat Intelligence calls Linen Typhoon a Chinese nation-state actor and says it has focused on stealing intellectual property since 2012.",
-            "cites": [
-              "eeba7b963e4002b7f15df2dd6c4cef6df6d9f9e1"
             ]
           }
         ]
@@ -53,25 +47,26 @@
         "h": "targets",
         "sentences": [
           {
-            "t": "In its 2015 report, Dell SecureWorks said at least 50 organizations in the US and the United Kingdom had data stolen. Most were in the automotive, electronic, aerospace, energy and pharmaceutical industries.",
+            "t": "Dell SecureWorks says most targets were in the automotive, electronic, aerospace, energy and pharmaceutical industries. At least 50 organizations in the US and the United Kingdom had data stolen.",
             "cites": [
-              "4a50222f670f781ca703820d626b3a3bc659eb97"
+              "4a50222f670f781ca703820d626b3a3bc659eb97",
+              "96ceefd1027aca44cad0ada5de630d01bacfc012"
             ]
           },
           {
-            "t": "The same report lists defense contractors, universities, law firms and political organizations among the targets.",
+            "t": "The same research lists defense contractors, colleges and universities, law firms and political organizations among the targets.",
             "cites": [
               "96ceefd1027aca44cad0ada5de630d01bacfc012"
             ]
           },
           {
-            "t": "Trend Micro describes campaigns against US defense contractors and firms in the telecommunications, energy and nuclear engineering industries. It says one victim lost 58GB of data.",
+            "t": "Trend Micro says the group shifted from East Asian targets in 2010 to US targets in 2013. One victim lost 58GB of data.",
             "cites": [
               "e2f67cea31f0b62737a836ef3f9278c11624d102"
             ]
           },
           {
-            "t": "Symantec says Budworm often focuses on government, technology and defense organizations. In August 2023 it hit a Middle Eastern telecommunications organization and an Asian government.",
+            "t": "Symantec says Budworm often focuses on government, technology and defense organizations. In August 2023 it targeted a Middle Eastern telecommunications organization and an Asian government.",
             "cites": [
               "d6fdc69202fef1c0f4e171e9fcae238e25ab4bcf"
             ]
@@ -81,13 +76,6 @@
             "cites": [
               "56431f3e820e255605aa40ba4927121fff1ddd50"
             ]
-          },
-          {
-            "t": "Profero and Security Joes found strong evidence linking APT27 to ransomware attacks in 2020 on at least five online gambling companies. A malware catalogue entry also says HyperBro has been seen mainly against gambling industries.",
-            "cites": [
-              "96e1c6d0615921f46aa67c0c9a3158260b5e9c3b",
-              "8e3cb1df4bfe919159e8adeff374e65f8a3d913c"
-            ]
           }
         ]
       },
@@ -95,45 +83,34 @@
         "h": "methods",
         "sentences": [
           {
-            "t": "In 2015, Dell SecureWorks said the group mostly broke in through watering hole attacks launched from over 100 compromised websites. It relied on old vulnerabilities, including CVE-2011-3544 and CVE-2010-0738, and used the PlugX remote access tool.",
+            "t": "Dell SecureWorks says the group broke into networks largely through watering hole attacks launched from over 100 compromised websites. It relied on old vulnerabilities, not zero-days, and used the PlugX remote access tool.",
             "cites": [
+              "4a50222f670f781ca703820d626b3a3bc659eb97",
               "96ceefd1027aca44cad0ada5de630d01bacfc012"
             ]
           },
           {
-            "t": "Trend Micro says its campaigns began with spearphishing emails. It describes a mix of off-the-shelf and custom tools.",
+            "t": "Trend Micro describes spearphishing emails and a mix of off-the-shelf and custom tools in Operation Iron Tiger.",
             "cites": [
               "e2f67cea31f0b62737a836ef3f9278c11624d102"
             ]
           },
           {
-            "t": "The catalogue lists many tools for the group, including PlugX, HyperBro, SysUpdate, ZxShell, China Chopper, Cobalt Strike and Mimikatz.",
-            "cites": [
-              "catalogue"
-            ]
-          },
-          {
-            "t": "Symantec says Budworm runs its SysUpdate backdoor through DLL sideloading. It also uses living-off-the-land and publicly available tools, such as AdFind and SecretsDump, to map networks and dump credentials.",
+            "t": "Symantec reports that Budworm ran its SysUpdate backdoor through DLL sideloading. It also used living-off-the-land and publicly available tools such as AdFind and SecretsDump to map networks and dump credentials.",
             "cites": [
               "d6fdc69202fef1c0f4e171e9fcae238e25ab4bcf"
             ]
           },
           {
-            "t": "A malware catalogue entry says HyperBro typically has three or more components. These include a genuine loader and an encrypted, compressed payload with its command-and-control details built in.",
+            "t": "The BfV says APT27 used flaws in Microsoft Exchange and Zoho ManageEngine ADSelfService Plus on unpatched, internet-exposed servers. The final payload was HyperBro. The BfV says it cannot rule out supply chain attacks.",
             "cites": [
-              "8e3cb1df4bfe919159e8adeff374e65f8a3d913c"
+              "56431f3e820e255605aa40ba4927121fff1ddd50"
             ]
           },
           {
-            "t": "Trend Micro reports an updated SysUpdate with Linux variants. It communicates with its command servers through DNS TXT requests.",
+            "t": "The catalogue lists many tools for the group, including PlugX, HyperBro, China Chopper, Cobalt Strike, Mimikatz, Impacket and SysUpdate.",
             "cites": [
-              "00b60f5a1b841b212a0efe07621e0dfedfb091b0"
-            ]
-          },
-          {
-            "t": "A test-case reference page cites Threat Group 3390 as disabling HTTP logging on a Windows IIS web server.",
-            "cites": [
-              "35133d4a5776cdd31b605dbf66355e9e7b352016"
+              "catalogue"
             ]
           }
         ]
@@ -142,39 +119,33 @@
         "h": "operations",
         "sentences": [
           {
-            "t": "Dell SecureWorks unveiled its report on the group at the Black Hat conference in August 2015.",
+            "t": "Dell SecureWorks unveiled its report on the group at the Black Hat conference. The article was published on 2015-08-05.",
             "cites": [
-              "96ceefd1027aca44cad0ada5de630d01bacfc012"
+              "4a50222f670f781ca703820d626b3a3bc659eb97"
             ]
           },
           {
-            "t": "In September 2021, Unit 42 saw attackers exploit a ManageEngine ADSelfService Plus flaw to compromise at least nine entities. Unit 42 says it could not validate the actor and saw only some correlations in tactics and tooling with TG-3390.",
+            "t": "Profero and Security Joes investigated 2020 ransomware attacks on at least five online gambling companies. They found malware, including Clambling, ASPXSpy and PlugX, that they say points strongly to APT27.",
             "cites": [
-              "3e6e46b30e46567b378036fac63462980a659038"
+              "96e1c6d0615921f46aa67c0c9a3158260b5e9c3b"
             ]
           },
           {
-            "t": "Unit 42 later described a follow-on campaign, TiltedTemple, that compromised at least 13 organizations. Attribution there also remains ongoing, with the same noted correlation to TG-3390.",
+            "t": "Trend Micro describes an updated SysUpdate used by Iron Tiger, with Linux variants and command traffic over DNS TXT requests. It identified one gambling company in the Philippines as compromised.",
+            "cites": [
+              "00b60f5a1b841b212a0efe07621e0dfedfb091b0"
+            ]
+          },
+          {
+            "t": "Unit 42 tracked the TiltedTemple campaign, which hit at least 13 organizations. It noted correlations with TG-3390 tactics and tooling but says attribution is ongoing and unconfirmed.",
             "cites": [
               "ed0e03a69e060c88274764ee298e993a1e6ecaff"
             ]
           },
           {
-            "t": "The BfV says the German intrusions exploited unpatched internet-exposed servers, using Microsoft Exchange and Zoho ManageEngine ADSelfService Plus flaws, to install HyperBro. The agency says it cannot rule out supply chain attacks.",
+            "t": "In a ransomware case at a product safety testing organization, eSentire says it has no strong evidence connecting Chinese espionage groups such as Emissary Panda to the Hello Ransomware group. It found only an overlap in techniques and tools.",
             "cites": [
-              "56431f3e820e255605aa40ba4927121fff1ddd50"
-            ]
-          },
-          {
-            "t": "Symantec reports that in August 2023 Budworm used an updated SysUpdate variant. It says only credential harvesting was seen on the infected machines.",
-            "cites": [
-              "d6fdc69202fef1c0f4e171e9fcae238e25ab4bcf"
-            ]
-          },
-          {
-            "t": "In July 2025, Microsoft said Linen Typhoon and Violet Typhoon were exploiting on-premises SharePoint server vulnerabilities.",
-            "cites": [
-              "eeba7b963e4002b7f15df2dd6c4cef6df6d9f9e1"
+              "1aa5a21d68cedb2cffb923a011be8e5cd7b1bb64"
             ]
           }
         ]
@@ -183,26 +154,25 @@
         "h": "takeaway",
         "sentences": [
           {
-            "t": "Patch internet-facing servers quickly, and watch for DLL sideloading and credential dumping on them.",
+            "t": "Patch internet-facing servers promptly, since several reports describe this group using known flaws.",
             "cites": []
           },
           {
-            "t": "Treat links between this group and a given campaign as tentative unless the reporting vendor states them firmly.",
+            "t": "Treat attribution to this group with care, because vendors disagree on how far the evidence goes.",
             "cites": []
           }
         ]
       }
     ],
     "status": "rejected",
-    "based_on": "a177a7f8feebacbaff08e43cc1eced1741c9884a",
+    "based_on": "b84b8fd18933a29b61a476bb2e02cdb444441a20",
     "tries": 1,
     "by": "CyberView Tools AI",
-    "written_at": "2026-12-01T14:45:38Z",
+    "written_at": "2026-12-01T15:24:25Z",
     "writer_model": "sonnet",
     "reasons": [
-      "unbacked",
-      "bare-attribution"
+      "unbacked"
     ],
-    "written_run": "b1e35c82"
+    "written_run": "03e64f8a"
   }
 }

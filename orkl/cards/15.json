@@ -1017,5 +1017,114 @@
     "hedges": [],
     "reason": "empty-summary, bad-kind",
     "tries": 2
+  },
+  "1503f513ad692362b121ac5e4d4e6bef12bccc03": {
+    "sha1": "1503f513ad692362b121ac5e4d4e6bef12bccc03",
+    "status": "read",
+    "partial": false,
+    "read_at": "2026-12-01T15:24:45Z",
+    "model": "sonnet",
+    "summary": "A Trend Micro paper describing how PE metadata pivots (filenames, imphash, RICH header, stolen certificates, TLSH) expanded one SysUpdate sample found in December 2020 into dozens of samples from the same malware family. SysUpdate has been attributed to Iron Tiger. The investigation yielded more than thirty samples and around 15 C&C IP addresses.",
+    "kind": "malware-analysis",
+    "facts": {
+      "actors": [
+        {
+          "v": "Iron Tiger",
+          "q": "SysUpdate is a malware family that has been attributed to the Iron Tiger threat actor in the past.",
+          "by": "the report (Trend Micro)"
+        },
+        {
+          "v": "Emissary Panda",
+          "q": "Bronze Union threat actor, also known as Emissary Panda,",
+          "by": "the report (Trend Micro)"
+        }
+      ],
+      "sectors": [
+        {
+          "v": "gambling",
+          "q": "a malware sample that they found in December 2020 in a gambling company"
+        }
+      ],
+      "countries": [
+        {
+          "v": "Iran",
+          "q": "our threat actor has targeted Middle-East countries in the past (Iran, UAE)"
+        },
+        {
+          "v": "UAE",
+          "q": "our threat actor has targeted Middle-East countries in the past (Iran, UAE)"
+        }
+      ],
+      "dates": [
+        {
+          "v": "December 2020",
+          "q": "a malware sample that they found in December 2020 in a gambling company",
+          "what": "SysUpdate sample found at a gambling company"
+        },
+        {
+          "v": "July 2019",
+          "q": "That gambling company had already been targeted in July 2019, in what",
+          "what": "earlier targeting of the same gambling company (Operation DRBControl)"
+        },
+        {
+          "v": "March 2015",
+          "q": "dozens of samples from the same malware family, dating back to March 2015",
+          "what": "earliest related SysUpdate samples"
+        }
+      ],
+      "tools": [
+        {
+          "v": "SysUpdate",
+          "q": "SysUpdate is a malware family that has been attributed to the Iron Tiger threat actor in the past."
+        },
+        {
+          "v": "HyperBro",
+          "q": "The article mentions two malware families, HyperBro [2] and SysUpdate."
+        },
+        {
+          "v": "HyperSSL",
+          "q": "a malware family named HyperSSL. After analysis, it turned out it was the same malware family,"
+        },
+        {
+          "v": "dlpumgr32.exe",
+          "q": "dlpumgr32.exe, a legitimate signed file that is part of the DESlock+"
+        }
+      ],
+      "techniques": [
+        {
+          "v": "sideloaded",
+          "q": "a malicious DLL sideloaded [1] by dlpumgr32.exe"
+        },
+        {
+          "v": "stolen certificate",
+          "q": "was signed by a certificate stolen from the company"
+        }
+      ],
+      "cves": [],
+      "figures": [
+        {
+          "v": "more than thirty samples",
+          "q": "found more than thirty samples from the same malware family, around 15 C&C IP addresses,"
+        },
+        {
+          "v": "around 15 C&C IP addresses",
+          "q": "found more than thirty samples from the same malware family, around 15 C&C IP addresses,"
+        },
+        {
+          "v": "223",
+          "q": "returned 223 results in Virus Total"
+        }
+      ]
+    },
+    "subject": {
+      "type": "malware",
+      "name": "SysUpdate"
+    },
+    "hedges": [
+      "SysUpdate is described as attributed to Iron Tiger 'in the past'",
+      "Fuzzy hash results should still be taken with caution",
+      "The RICH header can be altered without affecting execution",
+      "The config.res file was not directly available; C&C content was confirmed via a process dump"
+    ]
   }
 }

@@ -984,5 +984,141 @@
       "note": "",
       "by": "auditor"
     }
+  },
+  "ad2ea5b4d217a569389d450ff52aa167961484cb": {
+    "sha1": "ad2ea5b4d217a569389d450ff52aa167961484cb",
+    "status": "read",
+    "partial": false,
+    "read_at": "2026-12-01T15:25:21Z",
+    "model": "sonnet",
+    "summary": "Positive Technologies' incident response team investigated a ransomware infection at a media company that turned out to be a long-running intrusion dating to early 2018, starting at a foreign office. Attackers used web shells, credential theft and backdoors, mined cryptocurrency, then deployed Polar ransomware in April 2020. A flaw in its key generation let responders recover the files. The report links the activity to APT27 but admits the attribution is not conclusive.",
+    "kind": "incident",
+    "facts": {
+      "actors": [
+        {
+          "v": "APT27",
+          "q": "These are somewhat esoteric Remote Access Trojans used by the APT27 group (also known as Bronze Union, LuckyMouse, Emissary Panda, or Iron Tiger).",
+          "by": "Positive Technologies (the report itself)"
+        },
+        {
+          "v": "Bronze Union",
+          "q": "These are somewhat esoteric Remote Access Trojans used by the APT27 group (also known as Bronze Union, LuckyMouse, Emissary Panda, or Iron Tiger).",
+          "by": "Positive Technologies (the report itself)"
+        }
+      ],
+      "sectors": [
+        {
+          "v": "media company",
+          "q": "In this article, we have described an APT27 attack on a media company."
+        }
+      ],
+      "countries": [],
+      "dates": [
+        {
+          "v": "February 2018",
+          "q": "Exploitation in February 2018 enabled the attackers to gain initial access",
+          "what": "Initial access to the foreign office's network"
+        },
+        {
+          "v": "February 9, 2020",
+          "q": "We can see use of web shells on the foreign office's servers on February 9, 2020.",
+          "what": "Web shells used again on the foreign office's servers"
+        },
+        {
+          "v": "April 29, 2020",
+          "q": "on April 29, 2020, the account of the compromised domain admin was used to push Polar ransomware",
+          "what": "Polar ransomware pushed to computers and run"
+        }
+      ],
+      "tools": [
+        {
+          "v": "ChinaChopper",
+          "q": "with the help of the ChinaChopper and TwoFace web shells."
+        },
+        {
+          "v": "TwoFace",
+          "q": "with the help of the ChinaChopper and TwoFace web shells."
+        },
+        {
+          "v": "NBTScan",
+          "q": "The attackers used NBTScan for network reconnaissance and PsExec for lateral movement."
+        },
+        {
+          "v": "PsExec",
+          "q": "The attackers used NBTScan for network reconnaissance and PsExec for lateral movement."
+        },
+        {
+          "v": "Mimikatz",
+          "q": "They obtained credentials for pivoting with Mimikatz."
+        },
+        {
+          "v": "SMBTouch",
+          "q": "scan hosts for so-called Eternal* SMB vulnerabilities with SMBTouch"
+        },
+        {
+          "v": "EternalBlue",
+          "q": "run the EternalBlue exploit and infect the computer."
+        },
+        {
+          "v": "SysUpdate",
+          "q": "the SysUpdate and HyperBro backdoors were installed for reliable persistence and access."
+        },
+        {
+          "v": "HyperBro",
+          "q": "the SysUpdate and HyperBro backdoors were installed for reliable persistence and access."
+        },
+        {
+          "v": "Polar",
+          "q": "the account of the compromised domain admin was used to push Polar ransomware to computers and run it"
+        }
+      ],
+      "techniques": [
+        {
+          "v": "DLL hijacking",
+          "q": "This frequently used technique of loading malicious code in the context of a legitimate application is known as DLL hijacking."
+        },
+        {
+          "v": "cryptocurrency mining",
+          "q": "One unexpected result of the compromise was cryptocurrency mining at both the foreign office and headquarters."
+        },
+        {
+          "v": "deleted OS logs",
+          "q": "they deleted OS logs and stopped Shadow Copy services"
+        },
+        {
+          "v": "bruteforcing offline",
+          "q": "the attackers were forced to run bruteforcing offline."
+        }
+      ],
+      "cves": [],
+      "figures": [
+        {
+          "v": "one and a half years",
+          "q": "Such activity remained unnoticed for one and a half years."
+        },
+        {
+          "v": "64,052,000 bytes",
+          "q": "files with size less than 64,052,000 bytes"
+        },
+        {
+          "v": "1,000 iterations",
+          "q": "hard-coded salt and 1,000 iterations"
+        },
+        {
+          "v": "about a minute",
+          "q": "bruteforcing the exact value of the base encryption key in about a minute"
+        }
+      ]
+    },
+    "subject": {
+      "type": "malware",
+      "name": "Polar"
+    },
+    "hedges": [
+      "Report says the similarities point to APT27 but are \"not entirely conclusive\"",
+      "Some of the researchers are skeptical about attribution of the attacks to APT27",
+      "The ransomware's naming similarity to SysUpdate files could also be a false flag",
+      "Initial entry via a vulnerable perimeter server is stated as a belief, not confirmed"
+    ]
   }
 }

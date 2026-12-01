@@ -1115,25 +1115,68 @@
   },
   "441f48b969b4448c18c6382282db8ac548f8a3e5": {
     "sha1": "441f48b969b4448c18c6382282db8ac548f8a3e5",
-    "status": "unread",
+    "status": "read",
     "partial": false,
-    "read_at": "2026-12-01T14:46:53Z",
+    "read_at": "2026-12-01T15:24:43Z",
     "model": "sonnet",
-    "summary": "",
-    "kind": "",
+    "summary": "A Lab52 blog post compares a 2018 and a 2019 sample of the ZxShell RootKit driver used by Emissary Panda (APT27). The newer sample is signed and loads on the latest Windows 10. The three changes only obfuscate hardcoded strings and move code around, with no change in capabilities.",
+    "kind": "malware-analysis",
     "facts": {
-      "actors": [],
+      "actors": [
+        {
+          "v": "Emissary Panda",
+          "q": "RootKit module of ZxShell RAT used by Emissary Panda (APT27)",
+          "by": "the report (Lab52)"
+        }
+      ],
       "sectors": [],
       "countries": [],
-      "dates": [],
-      "tools": [],
-      "techniques": [],
+      "dates": [
+        {
+          "v": "2019-09-21 17:59:39",
+          "q": "Uploaded to Virustotal since 2019-09-21 17:59:39",
+          "what": "Newer signed ZxShell RootKit sample uploaded to VirusTotal"
+        }
+      ],
+      "tools": [
+        {
+          "v": "ZxShell",
+          "q": "RootKit module of ZxShell RAT used by Emissary Panda"
+        },
+        {
+          "v": "ObReferenceObjectByName",
+          "q": "undocumented Microsoft API “ObReferenceObjectByName”"
+        }
+      ],
+      "techniques": [
+        {
+          "v": "File Redirection",
+          "q": "File Redirection – Redirect malicious files to benign files."
+        },
+        {
+          "v": "Network Connection Hiding",
+          "q": "Network Connection Hiding – Hide network connections from tools like"
+        }
+      ],
       "cves": [],
-      "figures": []
+      "figures": [
+        {
+          "v": "5",
+          "q": "except for 5 of them (including the Driver’s entrypoint):"
+        },
+        {
+          "v": "three",
+          "q": "In total, there are three notable changes between the two versions:"
+        }
+      ]
     },
-    "subject": null,
-    "hedges": [],
-    "reason": "quote-not-in-text",
-    "tries": 1
+    "subject": {
+      "type": "malware",
+      "name": "ZxShell RootKit"
+    },
+    "hedges": [
+      "The report says the newer sample is functional only \"as far as we have been able to check\".",
+      "The report says the changes have no impact on the driver's capabilities, aimed at avoiding detections."
+    ]
   }
 }

@@ -543,5 +543,130 @@
       "A decrypter might possibly be released in the future; no known recovery method at time of writing.",
       "The builder is very basic and is not expected to help against real antivirus products."
     ]
+  },
+  "543a366fa1fa63ff8f723bacbdd87cc8fb645c15": {
+    "sha1": "543a366fa1fa63ff8f723bacbdd87cc8fb645c15",
+    "status": "read",
+    "partial": false,
+    "read_at": "2026-12-01T15:25:01Z",
+    "model": "sonnet",
+    "summary": "Mandiant (FireEye) describes post-compromise tradecraft of UNC215, a Chinese espionage group, focusing on intrusions at Israeli government, IT and telecom entities from 2019. The group exploited SharePoint, used web shells, FOCUSFJORD and HYPERBRO, cleaned up forensic traces, used trusted third parties, proxied C2, and planted false flags suggesting Iran. Link to APT27 is low confidence.",
+    "kind": "actor-campaign",
+    "facts": {
+      "actors": [
+        {
+          "v": "UNC215",
+          "q": "Chinese espionage group we track as UNC215",
+          "by": "Mandiant (FireEye)"
+        },
+        {
+          "v": "APT27",
+          "q": "we have low confidence that UNC215 is associated with APT27",
+          "by": "Mandiant (FireEye), low confidence"
+        }
+      ],
+      "sectors": [
+        {
+          "v": "telecommunications",
+          "q": "UNC215 has compromised organizations in the government, technology, telecommunications, defense, finance, entertainment,"
+        },
+        {
+          "v": "government",
+          "q": "UNC215 has compromised organizations in the government, technology, telecommunications, defense, finance, entertainment,"
+        },
+        {
+          "v": "finance",
+          "q": "UNC215 has compromised organizations in the government, technology, telecommunications, defense, finance, entertainment,"
+        }
+      ],
+      "countries": [
+        {
+          "v": "Israel",
+          "q": "this report focuses on intrusion activity primarily observed at Israeli entities"
+        },
+        {
+          "v": "Kazakhstan",
+          "q": "helen 6a9a4da3f7b2075984f79f67e4eb2f28 139.59.81.253 Kazakhstan"
+        }
+      ],
+      "dates": [
+        {
+          "v": "January 2019",
+          "q": "multiple, concurrent operations against Israeli government institutions, IT providers and telecommunications entities beginning in January 2019",
+          "what": "Start of concurrent operations against Israeli entities"
+        },
+        {
+          "v": "April 2019",
+          "q": "In April 2019, UNC215 deployed the SEASHARPEE web shell against financial and high-tech organizations in the Middle East and Asia.",
+          "what": "SEASHARPEE web shell deployed against financial and high-tech organizations"
+        }
+      ],
+      "tools": [
+        {
+          "v": "FOCUSFJORD",
+          "q": "deployed their signature malware FOCUSFJORD"
+        },
+        {
+          "v": "HYPERBRO",
+          "q": "later deploys HYPERBRO, which has more information collection capabilities such as screen capture and keylogging"
+        },
+        {
+          "v": "WHEATSCAN",
+          "q": "a non-public scanner we named WHEATSCAN"
+        },
+        {
+          "v": "FJORDOHELPER",
+          "q": "A newly identified utility dubbed FJORDOHELPER can update FOCUSFJORD configurations"
+        },
+        {
+          "v": "SEASHARPEE",
+          "q": "In April 2019, UNC215 deployed the SEASHARPEE web shell"
+        },
+        {
+          "v": "ADFind",
+          "q": "executing ADFind on the Active Directory"
+        }
+      ],
+      "techniques": [
+        {
+          "v": "exploited the Microsoft SharePoint vulnerability",
+          "q": "These intrusions exploited the Microsoft SharePoint vulnerability CVE-"
+        },
+        {
+          "v": "credential harvesting",
+          "q": "the operators conduct credential harvesting and extensive internal network reconnaissance"
+        },
+        {
+          "v": "trusted third parties",
+          "q": "UNC215 leveraged trusted third parties in a 2019 operation targeting an Israeli government network."
+        },
+        {
+          "v": "false flags",
+          "q": "Artifacts in UNC215 campaigns often contain foreign language strings that do not match the country being targeted"
+        }
+      ],
+      "cves": [
+        {
+          "v": "CVE-2019-0604",
+          "q": "Microsoft SharePoint vulnerability CVE-2019-0604 was used to deliver web shells"
+        }
+      ],
+      "figures": [
+        {
+          "v": "up to 13 unique registry values",
+          "q": "FOCUSFJORD samples can be configured with up to 13 unique registry values"
+        }
+      ]
+    },
+    "subject": {
+      "type": "campaign",
+      "name": "UNC215"
+    },
+    "hedges": [
+      "Link between UNC215 and APT27 is assessed with low confidence; no direct connection or shared tools seen.",
+      "Not enough information to determine if FOCUSFJORD and HYPERBRO are used exclusively by UNC215.",
+      "Not all listed indicators have been confirmed to be used by UNC215.",
+      "Entries marked * in Table 1 come from public reporting and were not verified by Mandiant."
+    ]
   }
 }

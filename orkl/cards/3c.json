@@ -532,5 +532,149 @@
     "hedges": [],
     "reason": "value-not-in-quote, quote-not-in-text",
     "tries": 2
+  },
+  "3cef77aed2d0be3eeacd1f63d421ece2656f7a93": {
+    "sha1": "3cef77aed2d0be3eeacd1f63d421ece2656f7a93",
+    "status": "read",
+    "partial": true,
+    "read_at": "2026-12-01T09:04:45Z",
+    "model": "sonnet",
+    "summary": "AhnLab ASEC analysis of Kimsuky group spear-phishing attacks that deliver the AppleSeed and PebbleDash backdoors via disguised script and PIF droppers. The report details the backdoors' behavior and C&C communication, and the follow-on tools installed for remote control, RDP abuse, privilege escalation and credential and keystroke theft.",
+    "kind": "actor-campaign",
+    "facts": {
+      "actors": [
+        {
+          "v": "Kimsuky",
+          "q": "This document is an analysis report on types of malware recently utilized by the Kimsuky group.",
+          "by": "AhnLab ASEC (the report itself)"
+        },
+        {
+          "v": "Lazarus",
+          "q": "PebbleDash is one of the NukeSped variants, known for having been used by the Lazarus group since the past.",
+          "by": "AhnLab ASEC (the report itself)"
+        }
+      ],
+      "sectors": [
+        {
+          "v": "IT",
+          "q": "records exist of them attacking IT, information and communications, and construction institutions as well."
+        },
+        {
+          "v": "construction",
+          "q": "records exist of them attacking IT, information and communications, and construction institutions as well."
+        },
+        {
+          "v": "public institutions",
+          "q": "but has also been continuously attacking public institutions and companies."
+        }
+      ],
+      "countries": [],
+      "dates": [
+        {
+          "v": "November 16th, 2021",
+          "q": "November 16th, 2021",
+          "what": "Report published (version 0.1)"
+        },
+        {
+          "v": "2019",
+          "q": "AppleSeed has been present since 2019",
+          "what": "AppleSeed first present"
+        },
+        {
+          "v": "2016",
+          "q": "PebbleDash, first found in 2016, is a backdoor malware",
+          "what": "PebbleDash first found"
+        }
+      ],
+      "tools": [
+        {
+          "v": "AppleSeed",
+          "q": "It installs additional malware strains at the same time, mainly AppleSeed and PebbleDash."
+        },
+        {
+          "v": "PebbleDash",
+          "q": "It installs additional malware strains at the same time, mainly AppleSeed and PebbleDash."
+        },
+        {
+          "v": "Meterpreter",
+          "q": "The attacker can use backdoor to install another remote control malware, such as Meterpreter and HVNC."
+        },
+        {
+          "v": "HVNC",
+          "q": "The attacker can use backdoor to install another remote control malware, such as Meterpreter and HVNC."
+        },
+        {
+          "v": "TinyNuke",
+          "q": "TinyNuke, also known as Nuclear Bot, is a banking malware discovered in 2016."
+        },
+        {
+          "v": "TightVNC",
+          "q": "Another VNC malware distributed via AppleSeed backdoor is TightVNC."
+        },
+        {
+          "v": "RDP Wrapper",
+          "q": "The Kimsuky group installs RDP Wrapper to multiple systems infected with AppleSeed."
+        },
+        {
+          "v": "UACMe",
+          "q": "After installing AppleSeed, the attacker used manually patched UACMe to disable UAC."
+        },
+        {
+          "v": "Mimikatz",
+          "q": "The attacker additionally installs Mimikatz, or Powerkatz, to be precise."
+        },
+        {
+          "v": "NukeSped",
+          "q": "PebbleDash is one of the NukeSped variants, known for having been used by the Lazarus group since the past."
+        }
+      ],
+      "techniques": [
+        {
+          "v": "spear phishing",
+          "q": "The Kimsuky group is mainly known for launching social engineering attacks, such as spear phishing."
+        },
+        {
+          "v": "DLL injection",
+          "q": "uses the DLL injection technique, shown in Figure 27, to make explorer.exe load AppleSeed."
+        },
+        {
+          "v": "DLL hijacking",
+          "q": "One sample type (8355964a47f248ed39caccb733aabc44) uses the DLL hijacking technique."
+        },
+        {
+          "v": "UAC bypass",
+          "q": "used the ICMLuaUtil interface among UACMe features to bypass UAC."
+        },
+        {
+          "v": "keylogging",
+          "q": "Keylogger malware uses GetAsyncKeyState() and GetKeyState() functions to steal the current user's keyboard input information"
+        },
+        {
+          "v": "Reflective DLL injection",
+          "q": "The file is created to be executed with the Reflective DLL injection method as shown below."
+        }
+      ],
+      "cves": [
+        {
+          "v": "CVE-2021-1675",
+          "q": "The malware installed through AppleSeed escalates privilege by using the CVE-2021-1675 vulnerability."
+        },
+        {
+          "v": "CVE-2021-34527",
+          "q": "the Kimsuky group is using the CVE-2021-34527 (PrintNightmare) vulnerability to launch their attacks"
+        }
+      ],
+      "figures": []
+    },
+    "subject": {
+      "type": "campaign",
+      "name": "Kimsuky Group's APT Attacks (AppleSeed, PebbleDash)"
+    },
+    "hedges": [
+      "The report contains analyst opinions based on information confirmed so far and may change without notice if new evidence is confirmed.",
+      "Judging by attached file names, the group seems to be targeting those working in fields related to North Korea and foreign affairs.",
+      "Some IOCs were taken from third-party analysis reports and were not verified because the sample could not be confirmed.",
+      "It seems that the Kimsuky group is using the CVE-2021-34527 (PrintNightmare) vulnerability, with the sample probably used for such attacks."
+    ]
   }
 }

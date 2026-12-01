@@ -936,25 +936,182 @@
   },
   "01cab90add7c95a0a98599d854af0f78f8688747": {
     "sha1": "01cab90add7c95a0a98599d854af0f78f8688747",
-    "status": "unread",
+    "status": "read",
     "partial": false,
-    "read_at": "2026-12-01T01:49:11Z",
+    "read_at": "2026-12-01T02:03:46Z",
     "model": "sonnet",
-    "summary": "",
-    "kind": "",
+    "summary": "A joint FBI, CISA and DC3 advisory says an Iran-based group, tracked in the private sector under several names, exploits internet-facing network devices to gain access and works with ransomware affiliates, taking a share of ransom payments. The FBI also assesses the group does separate state-supporting data theft. The advisory lists exploited CVEs, TTPs, indicators and mitigations.",
+    "kind": "actor-campaign",
     "facts": {
-      "actors": [],
-      "sectors": [],
-      "countries": [],
-      "dates": [],
-      "tools": [],
-      "techniques": [],
-      "cves": [],
+      "actors": [
+        {
+          "v": "Pioneer Kitten",
+          "q": "This group is known in the private sector by the names Pioneer Kitten, Fox Kitten, UNC757, Parisite, RUBIDIUM, and Lemon Sandstorm.",
+          "by": "FBI and CISA (the advisory)"
+        },
+        {
+          "v": "Br0k3r",
+          "q": "The actors also refer to themselves by the moniker Br0k3r",
+          "by": "FBI and CISA (the advisory)"
+        },
+        {
+          "v": "NoEscape",
+          "q": "These actors have collaborated with the ransomware affiliates NoEscape[3 ], Ransomhouse[4 ], and ALPHV (aka BlackCat)",
+          "by": "FBI and CISA (the advisory)"
+        },
+        {
+          "v": "Ransomhouse",
+          "q": "These actors have collaborated with the ransomware affiliates NoEscape[3 ], Ransomhouse[4 ], and ALPHV (aka BlackCat)",
+          "by": "FBI and CISA (the advisory)"
+        },
+        {
+          "v": "ALPHV (aka BlackCat)",
+          "q": "These actors have collaborated with the ransomware affiliates NoEscape[3 ], Ransomhouse[4 ], and ALPHV (aka BlackCat)",
+          "by": "FBI and CISA (the advisory)"
+        }
+      ],
+      "sectors": [
+        {
+          "v": "education",
+          "q": "including in the education, finance, healthcare, and defense sectors as well"
+        },
+        {
+          "v": "finance",
+          "q": "including in the education, finance, healthcare, and defense sectors as well"
+        },
+        {
+          "v": "healthcare",
+          "q": "including in the education, finance, healthcare, and defense sectors as well"
+        },
+        {
+          "v": "defense",
+          "q": "including in the education, finance, healthcare, and defense sectors as well"
+        },
+        {
+          "v": "local government",
+          "q": "as local government entities"
+        }
+      ],
+      "countries": [
+        {
+          "v": "Israel",
+          "q": "(including in Israel, Azerbaijan, and the United Arab Emirates)"
+        },
+        {
+          "v": "Azerbaijan",
+          "q": "(including in Israel, Azerbaijan, and the United Arab Emirates)"
+        },
+        {
+          "v": "United Arab Emirates",
+          "q": "(including in Israel, Azerbaijan, and the United Arab Emirates)"
+        }
+      ],
+      "dates": [
+        {
+          "v": "2017",
+          "q": "since 2017 and as recently as August 2024",
+          "what": "Start of the group's high-volume intrusion attempts against US organizations"
+        },
+        {
+          "v": "August 2024",
+          "q": "since 2017 and as recently as August 2024",
+          "what": "Most recent observed intrusion attempts"
+        },
+        {
+          "v": "July 2024",
+          "q": "As of July 2024, these actors have been observed scanning IP addresses hosting Check Point Security Gateways",
+          "what": "Scanning for Check Point gateways"
+        },
+        {
+          "v": "April 2024",
+          "q": "As of April 2024, these actors",
+          "what": "Mass scanning of Palo Alto Networks PAN-OS and GlobalProtect devices"
+        },
+        {
+          "v": "Sept. 15, 2020",
+          "q": "FBI and CISA published on Sept. 15, 2020",
+          "what": "Publication of the previous advisory on similar activity"
+        }
+      ],
+      "tools": [
+        {
+          "v": "Shodan",
+          "q": "The actors have been observed using the Shodan search engine to identify and enumerate IP addresses"
+        },
+        {
+          "v": "Meshcentral",
+          "q": "Deployment of Meshcentral to connect with compromised servers for remote access"
+        },
+        {
+          "v": "AnyDesk",
+          "q": "Install “AnyDesk” remote access program as a backup access method"
+        },
+        {
+          "v": "Ligolo",
+          "q": "Use the open source tunneling tool Ligolo (ligolo/ligolo-ng)"
+        },
+        {
+          "v": "NGROK",
+          "q": "Use NGROK (ngrok[.]io) deployment to create outbound connections to a random subdomain"
+        },
+        {
+          "v": "Pay2Key",
+          "q": "the late 2020 campaign known as Pay2Key"
+        }
+      ],
+      "techniques": [
+        {
+          "v": "webshells",
+          "q": "Capture login credentials using webshells on compromised Netscaler devices"
+        },
+        {
+          "v": "DLL side-loading",
+          "q": "This task uses a DLL side-loading technique against the signed Microsoft SysInternals executable"
+        },
+        {
+          "v": "hack-and-leak campaigns",
+          "q": "the FBI has historically observed this actor conduct hack-and-leak campaigns"
+        },
+        {
+          "v": "scheduled task",
+          "q": "Use a scheduled task to load malware through installed backdoors"
+        }
+      ],
+      "cves": [
+        {
+          "v": "CVE-2024-24919",
+          "q": "probing for devices potentially vulnerable to CVE-2024-24919"
+        },
+        {
+          "v": "CVE-2024-3400",
+          "q": "The actors were likely conducting reconnaissance and probing for devices vulnerable to CVE-2024-3400."
+        },
+        {
+          "v": "CVE-2019-19781",
+          "q": "Citrix Netscaler (CVE-2019-19781 and CVE-2023-3519)"
+        },
+        {
+          "v": "CVE-2023-3519",
+          "q": "Citrix Netscaler (CVE-2019-19781 and CVE-2023-3519)"
+        },
+        {
+          "v": "CVE-2022-1388",
+          "q": "F5 BIG-IP (CVE-2022-1388)"
+        },
+        {
+          "v": "CVE-2024-21887",
+          "q": "Pulse Secure/Ivanti VPNs (CVE-2024-21887)"
+        }
+      ],
       "figures": []
     },
     "subject": null,
-    "hedges": [],
-    "reason": "value-not-in-quote",
-    "tries": 1
+    "hedges": [
+      "The FBI assesses a significant percentage of operations are intended to obtain network access to collaborate with ransomware affiliates.",
+      "The group's ransomware activities are likely not sanctioned by the GOI.",
+      "The actors were likely conducting reconnaissance and probing for devices vulnerable to CVE-2024-3400.",
+      "The Danesh Novin Sahand company name is likely a cover IT entity for the group.",
+      "Patching the listed CVEs may be insufficient if the network was already compromised."
+    ]
   }
 }

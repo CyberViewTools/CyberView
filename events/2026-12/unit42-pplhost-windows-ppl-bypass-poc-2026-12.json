@@ -1,0 +1,64 @@
+{
+  "title": "Palo Alto Networks researchers publish PPLhost proof of concept that bypasses Windows PPL protections for EDR tampering, given admin access",
+  "category": "report",
+  "date": "2026-12-01",
+  "severity": 2,
+  "status": "confirmed",
+  "date_note": "Dated by Unit 42's publication day; the page gives no earlier day.",
+  "time_basis": "published",
+  "country": "United States",
+  "place": "Santa Clara (Palo Alto Networks)",
+  "lat": 37.39,
+  "lng": -121.96,
+  "pin_type": "researcher",
+  "geo_basis": "Palo Alto Networks, the publisher of the Unit 42 research; the flaw is in Windows generally",
+  "org": "Palo Alto Networks Unit 42",
+  "sector": "Endpoint security",
+  "actor": "",
+  "cves": [
+    "CVE-2024-26230"
+  ],
+  "attack": [
+    "Protected Process Light bypass",
+    "Bring Your Own Vulnerable Service DLL",
+    "LSASS memory dump"
+  ],
+  "products": [
+    "Windows Protected Process Light (PPL)",
+    "Windows Telephony Server service"
+  ],
+  "first_seen": "2026-12-01T23:45:19Z",
+  "updated_at": "2026-12-01T23:45:19Z",
+  "summary": "Palo Alto Networks researchers say they built PPLhost, a proof of concept with two techniques that bypass Protected Process Light protections when an attacker has administrator access. They report running shellcode as PPL, dumping LSASS memory and terminating protected processes. The researchers say they shared the findings with Microsoft, which reasoned that the techniques need admin rights and so do not cross a security servicing boundary. PPLhost is published on Palo Alto Networks' GitHub.",
+  "plain": "Palo Alto Networks researchers published a tool that, once an attacker already has administrator rights on Windows, can switch off protections guarding security software. Microsoft told them this is not a security boundary.",
+  "exec": "Palo Alto Networks researchers say an attacker with admin rights could tamper with EDR agents; Microsoft says the techniques do not cross a servicing boundary.",
+  "action": "General advice: treat administrator access as the line to defend, and check that endpoint protection alerts when its own processes are tampered with.",
+  "tags": [
+    "poc-public"
+  ],
+  "sources": [
+    {
+      "name": "Unit 42: Pushing the Boundaries of PPL: EDR Tampering via PPLhost",
+      "url": "https://unit42.paloaltonetworks.com/bypassing-windows-ppl-pplhost/",
+      "published": "2026-12-01",
+      "read_depth": "full"
+    }
+  ],
+  "evidence": [],
+  "source_tier": "primary",
+  "validation": {
+    "state": "single_source",
+    "checked_at": "2026-12-01T23:45:19Z",
+    "note": "One publisher, Palo Alto Networks researchers themselves, which states its own research and Microsoft's reply; no independent coverage or Microsoft page was read. The article assigns no new CVE and mentions no exploitation in the wild."
+  },
+  "sectors": {
+    "values": [
+      "cross-sector"
+    ],
+    "basis": "inferred"
+  },
+  "surface": {
+    "value": "endpoint",
+    "basis": "inferred"
+  }
+}

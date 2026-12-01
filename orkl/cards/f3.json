@@ -387,33 +387,29 @@
   },
   "f35239471372e39d1345e884974c27f67fb1aef0": {
     "sha1": "f35239471372e39d1345e884974c27f67fb1aef0",
-    "status": "unread",
+    "status": "read",
     "partial": false,
-    "read_at": "2026-12-01T01:01:38Z",
+    "read_at": "2026-12-01T01:21:16Z",
     "model": "sonnet",
-    "summary": "A security vendor blog analyzing the Qilin ransomware-as-a-service group, which emerged in July 2022 and is tied to the Synnovis attack. It walks through the group's tactics by MITRE stage: initial access via Fortinet devices and a Veeam flaw, token theft, log clearing, PsExec spread, backup and shadow copy destruction, encryption, and reboots. It ends with defense advice.",
+    "summary": "A Picus Security blog post analyzing the Qilin ransomware group, a Ransomware-as-a-Service operation that emerged in July 2022. It describes initial access via Fortinet devices and a Veeam vulnerability, execution, privilege escalation, defense evasion, discovery, lateral movement with PsExec, backup and recovery inhibition, encryption, and defensive recommendations.",
     "kind": "actor-campaign",
     "facts": {
       "actors": [
         {
           "v": "Qilin",
           "q": "Qilin is a ransomware group that emerged in July 2022 and operates under a Ransomware‑as‑a‑Service (RaaS)",
-          "by": "the report (Picus Security)"
+          "by": "Picus Security (the report itself)"
         },
         {
           "v": "Agenda",
           "q": "Originally an offshoot of the Agenda ransomware (developed in Go), Qilin has evolved",
-          "by": "the report (Picus Security)"
+          "by": "Picus Security (the report itself)"
         }
       ],
       "sectors": [
         {
           "v": "pathology services",
-          "q": "during an assault on Synnovis—a leading pathology services provider—which resulted in significant disruptions across key"
-        },
-        {
-          "v": "NHS hospitals",
-          "q": "NHS hospitals in London"
+          "q": "Synnovis—a leading pathology services provider—which resulted in significant disruptions across key"
         }
       ],
       "countries": [],
@@ -434,12 +430,8 @@
           "q": "it embeds a copy of Sysinternals PsExec (version 2.43) within its payload"
         },
         {
-          "v": "PowerShell",
-          "q": "This thread executes a PowerShell command designed to enumerate and clear all event logs"
-        },
-        {
-          "v": "vssadmin.exe",
-          "q": "vssadmin.exe Delete Shadows /all /quiet"
+          "v": "FortiGate",
+          "q": "Once a FortiGate device is compromised, attackers can exploit its SSL VPN functionality to pivot deeper into the network"
         }
       ],
       "techniques": [
@@ -490,17 +482,16 @@
       "name": "Qilin ransomware"
     },
     "hedges": [
-      "No confirmed evidence that Qilin operators used the specific public proof-of-concept exploit linked in the report for CVE-2023-27532.",
-      "Report says brute-force attempts on VPN endpoints are 'sometimes' used and logs are typically erased, complicating verification.",
-      "Report says the ransomware likely fails the first AD query due to a missing module or insufficient permissions."
+      "There is no confirmed evidence that Qilin operators have specifically used the exact exploit linked in the report.",
+      "Brute-force attacks on VPN endpoints are only sometimes deployed, and log erasure complicates forensic validation of them."
     ],
-    "reason": "audit-wrong",
-    "tries": 0,
-    "audit": {
-      "at": "2026-12-01T01:10:59Z",
-      "ok": false,
-      "note": "hedges[2]: The text says 'If the initial attempt fails—likely due to the absence of the ActiveDirectory module or insufficient permissions'. The 'likely' qualif",
-      "by": "auditor"
-    }
+    "audit_history": [
+      {
+        "at": "2026-12-01T01:10:59Z",
+        "ok": false,
+        "note": "hedges[2]: The text says 'If the initial attempt fails—likely due to the absence of the ActiveDirectory module or insufficient permissions'. The 'likely' qualif",
+        "by": "auditor"
+      }
+    ]
   }
 }

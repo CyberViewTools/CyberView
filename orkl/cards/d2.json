@@ -870,25 +870,119 @@
   },
   "d2f3594bc3abe99b58c93498d4a80b3a84308728": {
     "sha1": "d2f3594bc3abe99b58c93498d4a80b3a84308728",
-    "status": "unread",
+    "status": "read",
     "partial": false,
-    "read_at": "2026-12-01T01:33:43Z",
+    "read_at": "2026-12-01T01:48:49Z",
     "model": "sonnet",
-    "summary": "",
-    "kind": "",
+    "summary": "The DFIR Report describes an October 2023 intrusion that began with a spam email delivering a forked IcedID loader. The threat actor installed ScreenConnect, used Cobalt Strike and CSharp Streamer, moved laterally with Impacket wmiexec and RDP, dumped credentials, exfiltrated data with Rclone, and deployed ALPHV ransomware across domain-joined Windows hosts about eight days after initial access.",
+    "kind": "incident",
     "facts": {
       "actors": [],
       "sectors": [],
-      "countries": [],
-      "dates": [],
-      "tools": [],
-      "techniques": [],
+      "countries": [
+        {
+          "v": "Russia",
+          "q": "Technologies Co. 57523 Russia"
+        }
+      ],
+      "dates": [
+        {
+          "v": "October 2023",
+          "q": "In October 2023, we observed an intrusion that began with a spam campaign, distributing a forked IcedID loader.",
+          "what": "Intrusion began with a spam campaign distributing a forked IcedID loader"
+        },
+        {
+          "v": "February 2023",
+          "q": "First reported by ProofPoint in February 2023",
+          "what": "Forked IcedID variant first reported by ProofPoint"
+        },
+        {
+          "v": "2021",
+          "q": "CSharp Streamer is a multi-function remote access trojan that was first reported in 2021.",
+          "what": "CSharp Streamer first reported"
+        }
+      ],
+      "tools": [
+        {
+          "v": "IcedID",
+          "q": "In October 2023, we observed an intrusion that began with a spam campaign, distributing a forked IcedID loader."
+        },
+        {
+          "v": "ScreenConnect",
+          "q": "the threat actor used it to install the RMM tool ScreenConnect, renamed as toovey.exe."
+        },
+        {
+          "v": "Cobalt Strike",
+          "q": "Cobalt Strike beacons were used in this intrusion."
+        },
+        {
+          "v": "CSharp Streamer",
+          "q": "Their toolkit also included CSharp Streamer, a RAT written in CSharp with numerous functionalities"
+        },
+        {
+          "v": "Impacket",
+          "q": "As part of their toolkit, the threat actor used Impacket’s wmiexec.py script to perform actions."
+        },
+        {
+          "v": "Rclone",
+          "q": "The attacker used a custom tool to stage, and exfiltrate data, using Rclone."
+        },
+        {
+          "v": "ALPHV",
+          "q": "Eight days after initial access, ALPHV ransomware was deployed across all domain joined Windows systems."
+        },
+        {
+          "v": "SoftPerfect netscan",
+          "q": "the threat actor performed rounds of network discovery using SoftPerfect netscan."
+        },
+        {
+          "v": "confucius_cpp",
+          "q": "The following day, a custom tool named “confucius_cpp” was dropped on the file server."
+        }
+      ],
+      "techniques": [
+        {
+          "v": "spam campaign",
+          "q": "In October 2023, we observed an intrusion that began with a spam campaign, distributing a forked IcedID loader."
+        },
+        {
+          "v": "dcsync",
+          "q": "the threat actor performed a dcsync operation from the beachhead host to one of the domain controllers."
+        },
+        {
+          "v": "RDP",
+          "q": "RDP was used extensively during the intrusion by the threat actor to move laterally."
+        },
+        {
+          "v": "LSASS",
+          "q": "Credentials were extracted from LSASS (Local Security Authority Subsystem)"
+        },
+        {
+          "v": "scheduled task",
+          "q": "IcedID registered a scheduled task for persistence"
+        }
+      ],
       "cves": [],
-      "figures": []
+      "figures": [
+        {
+          "v": "around 180 hours",
+          "q": "The time to ransomware (TTR) was around 180 hours, over the course of 8 days."
+        },
+        {
+          "v": "210",
+          "q": "Stats uniques -> ips/hostnames: 210 publickey"
+        }
+      ]
     },
-    "subject": null,
-    "hedges": [],
-    "reason": "empty-summary, bad-kind",
-    "tries": 1
+    "subject": {
+      "type": "incident",
+      "name": "IcedID to ALPHV ransomware intrusion (DFIR Report case TB24952)"
+    },
+    "hedges": [
+      "The report assesses with high confidence that the initial email was part of a spam campaign delivering a forked IcedID variant.",
+      "The malicious spam campaign 'can be linked' to a publicly reported campaign.",
+      "The report says defenders can say 'with good confidence' that a dcsync operation was performed.",
+      "Network traffic review found 'potential Mimikatz dcsync activity' between the hosts."
+    ]
   }
 }

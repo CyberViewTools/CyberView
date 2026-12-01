@@ -4,26 +4,26 @@
     "key": "a-5bc89c36-f1dd-4152-ae19-59eb5d8d19c2",
     "kind": "actor",
     "name": "Storm-1113",
-    "headline": "Storm-1113: An Initial Access Broker Tied to Fake Installers and the EugenLoader Malware",
-    "in_short": "Microsoft tracks Storm-1113 as an initial access broker. According to a threat alert, it used fake MSIX installers posing as Zoom, and its EugenLoader (aka FakeBat) was used by Sangria Tempest to deliver Carbanak.",
+    "headline": "Storm-1113: an initial access broker tied to fake MSIX installers and the EugenLoader malware",
+    "in_short": "Storm-1113, also tracked as APOTHECARY SPIDER, is described as an initial access broker. A Rewterz alert says it used fake Zoom installers, and that FIN7-linked Sangria Tempest used its EugenLoader.",
     "sections": [
       {
         "h": "who",
         "sentences": [
           {
-            "t": "The catalogue lists Storm-1113 under the alias APOTHECARY SPIDER.",
+            "t": "The catalogue lists Storm-1113 with one alias, APOTHECARY SPIDER.",
             "cites": [
               "catalogue"
             ]
           },
           {
-            "t": "A Rewterz threat alert describes Storm-1113 as an initial access broker.",
+            "t": "According to a Rewterz threat alert, Storm-1113 is an initial access broker. That means it gets a foothold on victim systems for others to use.",
             "cites": [
               "2b92911dc1cad928ecfc8a42d00850cf737d8722"
             ]
           },
           {
-            "t": "The same alert names Storm-1113 among at least four financially motivated groups seen abusing the Windows App Installer service since November 2023. Four is a minimum count.",
+            "t": "The alert names Storm-1113 as one of at least four financially motivated groups that abused Microsoft's App Installer service. Four is a minimum count.",
             "cites": [
               "2b92911dc1cad928ecfc8a42d00850cf737d8722"
             ]
@@ -34,19 +34,25 @@
         "h": "methods",
         "sentences": [
           {
-            "t": "According to the Rewterz alert, Storm-1113 used fake MSIX installers that pretended to be Zoom.",
+            "t": "According to the Rewterz alert, Storm-1113 uses fake MSIX installers that pretend to be Zoom to spread its malware.",
             "cites": [
               "2b92911dc1cad928ecfc8a42d00850cf737d8722"
             ]
           },
           {
-            "t": "The alert says attacks of this kind used signed malicious MSIX packages. These spread through Microsoft Teams or through malvertising, and relied on the ms-appinstaller protocol handler.",
+            "t": "The alert ties Storm-1113 to EugenLoader, also called FakeBat. It describes the loader as a conduit for several remote access trojans and stealer malware.",
             "cites": [
               "2b92911dc1cad928ecfc8a42d00850cf737d8722"
             ]
           },
           {
-            "t": "The alert names EugenLoader, also called FakeBat, as a tool linked to Storm-1113. It describes the loader as a conduit for several remote access trojans and stealer malware.",
+            "t": "The alert says Sangria Tempest (aka FIN7 and Carbon Spider) uses Storm-1113's EugenLoader to distribute Carbanak.",
+            "cites": [
+              "2b92911dc1cad928ecfc8a42d00850cf737d8722"
+            ]
+          },
+          {
+            "t": "The alert says the wider wave of attacks used signed malicious MSIX packages. They were spread through Microsoft Teams or through malvertising of popular software on Google Search.",
             "cites": [
               "2b92911dc1cad928ecfc8a42d00850cf737d8722"
             ]
@@ -57,25 +63,13 @@
         "h": "operations",
         "sentences": [
           {
-            "t": "The Rewterz alert says Sangria Tempest, also known as FIN7 and Carbon Spider, uses Storm-1113's EugenLoader to distribute Carbanak.",
+            "t": "The Rewterz alert, published on 2023-12-30, says the groups it names had abused the App Installer service since November 2023 for initial access, which fed ransomware operations.",
             "cites": [
               "2b92911dc1cad928ecfc8a42d00850cf737d8722"
             ]
           },
           {
-            "t": "Recorded Future's Insikt Group reports that Microsoft, in November 2023, said Sangria Tempest had used EugenLoader to deliver Carbanak and GraceWire. Insikt says Sangria Tempest overlaps with GrayAlpha and FIN7.",
-            "cites": [
-              "764d71dadafd4fce8eaa4ce62e9a901b33bbcef8"
-            ]
-          },
-          {
-            "t": "Insikt Group also says GrayAlpha has traditionally relied on EugenLoader, which it notes is also known as FakeBat or PaykLoader.",
-            "cites": [
-              "764d71dadafd4fce8eaa4ce62e9a901b33bbcef8"
-            ]
-          },
-          {
-            "t": "According to the Rewterz alert, Microsoft disabled the ms-appinstaller protocol handler again after this abuse. It had done the same in February 2022 over Emotet.",
+            "t": "The alert reports that Microsoft again disabled the ms-appinstaller protocol handler after this abuse. It says Microsoft did the same in February 2022 to stop attackers from spreading Emotet.",
             "cites": [
               "2b92911dc1cad928ecfc8a42d00850cf737d8722"
             ]
@@ -86,21 +80,18 @@
         "h": "takeaway",
         "sentences": [
           {
-            "t": "Be wary of installers for popular software that arrive through chat messages or ads, and download software only from the vendor's official site.",
+            "t": "Download software only from the vendor's official site. Be wary of installer packages that arrive through chat messages or search ads.",
             "cites": []
           }
         ]
       }
     ],
-    "status": "rejected",
+    "status": "draft",
     "based_on": "794b50d3f78036e94f98355117b5c10207df8afc",
     "tries": 1,
     "by": "CyberView Tools AI",
-    "written_at": "2026-12-01T01:32:39Z",
+    "written_at": "2026-12-01T01:48:08Z",
     "writer_model": "sonnet",
-    "reasons": [
-      "missing-section"
-    ],
-    "written_run": "20e5bb04"
+    "written_run": "6f2a0e8d"
   }
 }

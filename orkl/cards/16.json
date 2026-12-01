@@ -109,5 +109,130 @@
     "hedges": [],
     "reason": "quote-not-in-text",
     "tries": 2
+  },
+  "16711c6fc4baba8b4fe7bc3140156e9895cf353b": {
+    "sha1": "16711c6fc4baba8b4fe7bc3140156e9895cf353b",
+    "status": "read",
+    "partial": false,
+    "read_at": "2026-12-01T01:49:16Z",
+    "model": "sonnet",
+    "summary": "Unit 42 assesses Repellent Scorpius as a new ransomware-as-a-service group distributing Cicada3301 ransomware, apparently active since May 2024 with double extortion. The report analyzes a Rust-based encryptor, incident-response TTPs (RDP access via likely stolen credentials, PsExec, Rclone exfiltration), a link to older stolen data, and an updated encryptor found in late July 2024.",
+    "kind": "actor-campaign",
+    "facts": {
+      "actors": [
+        {
+          "v": "Repellent Scorpius",
+          "q": "Repellent Scorpius is a new ransomware-as-a-service (RaaS) group that distributes Cicada3301 ransomware.",
+          "by": "Unit 42 (Palo Alto Networks)"
+        },
+        {
+          "v": "Bashful Scorpius",
+          "q": "potentially linked to other ransomware groups such as Bashful Scorpius (aka Nokoyawa)",
+          "by": "Unit 42 (Palo Alto Networks), as a potential link for an exfiltration IP address"
+        },
+        {
+          "v": "Ambitious Scorpius",
+          "q": "Ambitious Scorpius (aka ALPHV/BlackCat) in 2023",
+          "by": "Unit 42 (Palo Alto Networks), as a potential link for an exfiltration IP address"
+        }
+      ],
+      "sectors": [],
+      "countries": [
+        {
+          "v": "CIS countries",
+          "q": "“It is strictly prohibited to target the CIS countries.”"
+        }
+      ],
+      "dates": [
+        {
+          "v": "May 2024",
+          "q": "The ransomware group appears to have first emerged in May 2024, with a multi-extortion operation.",
+          "what": "Estimated emergence of the group"
+        },
+        {
+          "v": "June 19",
+          "q": "lack of activity on the leak site for around a month since June 19",
+          "what": "Last leak site activity before a roughly month-long pause"
+        },
+        {
+          "v": "late July 2024",
+          "q": "Unit 42 researchers found an updated Cicada3301 encryptor in late July 2024",
+          "what": "Updated encryptor found"
+        },
+        {
+          "v": "February 2024",
+          "q": "(CVE-2024-1708 and CVE-2024-1709) in February 2024.",
+          "what": "Exfiltration IP address observed trying to exploit ScreenConnect vulnerabilities"
+        },
+        {
+          "v": "March 2022",
+          "q": "reported in March 2022.",
+          "what": "Attack by an affiliate that deployed BlackCat ransomware, overlapping with the historical incident"
+        }
+      ],
+      "tools": [
+        {
+          "v": "PsExec",
+          "q": "PsExec is a legitimate tool that attackers leveraged to execute the ransomware payload against different hosts"
+        },
+        {
+          "v": "Rclone",
+          "q": "Unit 42 investigators identified Rclone (a legitimate open-source utility) as the tool used for exfiltration."
+        },
+        {
+          "v": "Mimikatz",
+          "q": "We observed the presence of tools such as Mimikatz and Impacket-based executables,"
+        },
+        {
+          "v": "ADRecon",
+          "q": "Execution of ADRecon PowerShell script to gather information and extract"
+        },
+        {
+          "v": "SoftPerfect Network Scanner",
+          "q": "ipconfig, net, quser, qwinsta and SoftPerfect Network Scanner."
+        },
+        {
+          "v": "Cobalt Strike",
+          "q": "The IP address in question has previously been flagged for Cobalt Strike activity (watermark: 674054486)"
+        }
+      ],
+      "techniques": [
+        {
+          "v": "stolen credentials",
+          "q": "we assess that attackers achieved initial access through stolen credentials, possibly purchased from an IAB."
+        },
+        {
+          "v": "double extortion",
+          "q": "Repellent Scorpius employs a double extortion scheme of encrypting systems."
+        }
+      ],
+      "cves": [
+        {
+          "v": "CVE-2024-1708",
+          "q": "(CVE-2024-1708 and CVE-2024-1709) in February 2024."
+        },
+        {
+          "v": "CVE-2024-1709",
+          "q": "(CVE-2024-1708 and CVE-2024-1709) in February 2024."
+        }
+      ],
+      "figures": [
+        {
+          "v": "ChaCha20",
+          "q": "The binary performs a key validation routine, in which it attempts to decrypt an embedded ransom note using the ChaCha20 stream cipher [PDF]."
+        }
+      ]
+    },
+    "subject": {
+      "type": "campaign",
+      "name": "Cicada3301 ransomware"
+    },
+    "hedges": [
+      "Attackers likely achieved initial access through stolen credentials, possibly purchased from an IAB.",
+      "Unclear whether the group previously used differently branded ransomware or purchased or inherited data from other groups.",
+      "Too early to say whether the group targets a particular sector or region given the limited number of victims.",
+      "The May 2024 start date is an estimate; it may be the beginning of their operations owing to the absence of other reports.",
+      "No substantial TTP overlaps were observed between the recent incident and the historical one."
+    ]
   }
 }

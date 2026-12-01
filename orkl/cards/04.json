@@ -709,25 +709,142 @@
   },
   "04e93f56c477c3c5e082072af0141e3050ccade7": {
     "sha1": "04e93f56c477c3c5e082072af0141e3050ccade7",
-    "status": "unread",
+    "status": "read",
     "partial": false,
-    "read_at": "2026-12-01T01:33:32Z",
+    "read_at": "2026-12-01T01:48:49Z",
     "model": "sonnet",
-    "summary": "",
-    "kind": "",
+    "summary": "FortiGuard Labs profiles the Cl0p ransomware group, active since early 2019 and typically associated with FIN11. It covers the group's shift from encrypting to pure data theft and extortion, its exploitation of MOVEit Transfer and other file-transfer and enterprise software flaws, associated tools, leak site activity, and victim statistics for the first half of 2023.",
+    "kind": "actor-campaign",
     "facts": {
-      "actors": [],
-      "sectors": [],
-      "countries": [],
-      "dates": [],
-      "tools": [],
-      "techniques": [],
-      "cves": [],
-      "figures": []
+      "actors": [
+        {
+          "v": "FIN11",
+          "q": "typically associated with financially motivated threat actor FIN11 (also known as TA505 and Snakefly)",
+          "by": "FortiGuard Labs"
+        }
+      ],
+      "sectors": [
+        {
+          "v": "business services",
+          "q": "with business services leading the way, followed by software and finance"
+        }
+      ],
+      "countries": [
+        {
+          "v": "United States",
+          "q": "the United States is in first place by a significant margin"
+        }
+      ],
+      "dates": [
+        {
+          "v": "early 2019",
+          "q": "The history of Cl0p ransomware goes back to early 2019",
+          "what": "Start of Cl0p ransomware activity"
+        },
+        {
+          "v": "2020",
+          "q": "set up a data leak site on TOR in 2020 called “CL0P^_-LEAKS”",
+          "what": "Cl0p set up its data leak site"
+        },
+        {
+          "v": "June 2021",
+          "q": "arrest of some Cl0p ransomware operators in June 2021",
+          "what": "Reported arrest of some Cl0p operators"
+        },
+        {
+          "v": "July 15th, 2023",
+          "q": "As of July 15th, 2023, Fortinet's FortiRecon service listed 419 victim organizations",
+          "what": "Date of victim count on the leak site"
+        }
+      ],
+      "tools": [
+        {
+          "v": "Cobalt Strike",
+          "q": "associated with the use of the Cobalt Strike post-exploitation tool"
+        },
+        {
+          "v": "DEWMODE",
+          "q": "web shells such as DEWMODE and LEMURLOOT"
+        },
+        {
+          "v": "LEMURLOOT",
+          "q": "web shells such as DEWMODE and LEMURLOOT"
+        },
+        {
+          "v": "SDBot",
+          "q": "LEMURLOOT, SDBot, and the FlawedAmmyy remote access trojan (RAT)"
+        },
+        {
+          "v": "FlawedAmmyy",
+          "q": "SDBot, and the FlawedAmmyy remote access trojan (RAT)"
+        }
+      ],
+      "techniques": [
+        {
+          "v": "spear-phishing",
+          "q": "FIN11 is also known to use spear-phishing to target victims."
+        },
+        {
+          "v": "SQL injection",
+          "q": "FIN11 recently leveraged the MOVEit Transfer SQL injection vulnerability"
+        },
+        {
+          "v": "data exfiltration and extortion",
+          "q": "simply \"exfiltrating data and extorting money,\""
+        }
+      ],
+      "cves": [
+        {
+          "v": "CVE-2023-34362",
+          "q": "MOVEit Transfer (CVE-2023-34362)"
+        },
+        {
+          "v": "CVE-2023-27350",
+          "q": "PaperCut MF/NG improper access control vulnerability (CVE-2023-27350, CVE-2023-27351)"
+        },
+        {
+          "v": "CVE-2023-27351",
+          "q": "PaperCut MF/NG improper access control vulnerability (CVE-2023-27350, CVE-2023-27351)"
+        },
+        {
+          "v": "CVE-2020-1472",
+          "q": "Windows Netlogon elevation of privilege vulnerability (aka. ZeroLogon) (CVE-2020-1472)"
+        },
+        {
+          "v": "CVE-2021-35211",
+          "q": "SolarWinds Serv-U remote memory escape vulnerability (CVE-2021-35211)"
+        },
+        {
+          "v": "CVE-2022-1388",
+          "q": "F5.BIG-IP iControl REST authentication bypass vulnerability (CVE-2022-1388)"
+        },
+        {
+          "v": "CVE-2021-44228",
+          "q": "Apache Log4J Remote Code Execution (RCE) vulnerability (CVE-2021-44228)"
+        }
+      ],
+      "figures": [
+        {
+          "v": "419",
+          "q": "Fortinet's FortiRecon service listed 419 victim organizations on the Cl0p ransomware data"
+        },
+        {
+          "v": "nearly three-quarters",
+          "q": "nearly three-quarters of victims are located in North America and Europe"
+        }
+      ]
     },
-    "subject": null,
-    "hedges": [],
-    "reason": "value-not-in-quote, quote-not-in-text",
-    "tries": 1
+    "subject": {
+      "type": "campaign",
+      "name": "Cl0p MOVEit Transfer exploitation"
+    },
+    "hedges": [
+      "Cl0p is typically associated with FIN11; the report does not state this as certain",
+      "CryptoMix lineage claim has not been independently verified by FortiGuard Labs",
+      "Exfiltration is only estimated to have begun around the time the leak site was set up",
+      "2021 inactivity could be due to arrests, but the report cannot verify this",
+      "The listed vulnerabilities were only potentially exploited by the group, per HC3",
+      "No evidence the encryptor was used in the MOVEit incident"
+    ]
   }
 }

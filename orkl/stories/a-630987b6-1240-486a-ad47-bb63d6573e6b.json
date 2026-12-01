@@ -4,46 +4,35 @@
     "key": "a-630987b6-1240-486a-ad47-bb63d6573e6b",
     "kind": "actor",
     "name": "UNC4536",
-    "headline": "UNC4536: a malware-as-a-service distributor using malvertising and trojanized installers, per Mandiant",
-    "in_short": "Mandiant tracks UNC4536 as a malware-as-a-service operator that spreads loaders through malvertising and trojanized MSIX installers. Sekoia links the activity to the FakeBat loader.",
+    "headline": "UNC4536: a malware-as-a-service operator that spreads loaders through malvertising",
+    "in_short": "Mandiant tracks UNC4536 as a malware-as-a-service operator. It uses malvertising and trojanized installers to deliver payloads to partners. Sekoia links the FakeBat loader to the same tracking name.",
     "sections": [
       {
         "h": "who",
         "sentences": [
           {
-            "t": "The catalogue lists UNC4536 as a tracked threat actor with no aliases and no listed tools.",
+            "t": "UNC4536 is a name in the catalogue record for a tracked threat actor. It lists no aliases and no tools.",
             "cites": [
               "catalogue"
             ]
           },
           {
-            "t": "Mandiant attributes distribution of a PowerShell script it calls NUMOZYLOD to UNC4536, a threat actor operating under the moniker \"eugenfest.\"",
+            "t": "Mandiant attributes distribution of the NUMOZYLOD script to UNC4536. It says the actor operates under the moniker \"eugenfest.\"",
             "cites": [
               "fc16fa5d5bbca92275d1e8e490574ba7cfd5f807"
             ]
           },
           {
-            "t": "According to Mandiant, the actor is part of a Malware-as-a-Service operation. Partners receive payloads such as CARBANAK and LUMMASTEALER.",
+            "t": "Mandiant says the actor is part of a Malware-as-a-Service operation. Its partners receive payloads such as CARBANAK and LUMMASTEALER.",
             "cites": [
               "fc16fa5d5bbca92275d1e8e490574ba7cfd5f807"
             ]
           },
           {
-            "t": "Sekoia says the threat actor Eugenfest, also known as Payk_34, has sold FakeBat as a loader-as-a-service since at least December 2022.",
+            "t": "Sekoia reports that a actor called Eugenfest, also known as Payk_34, has sold the FakeBat loader as a service since at least December 2022. Mandiant lists FakeBat, EugenLoader and PaykLoader as other names.",
             "cites": [
-              "adc3bbd04b39dfd993f8483a7b6dacf2c4304a65"
-            ]
-          },
-          {
-            "t": "Mandiant lists FakeBat, EugenLoader and PaykLoader as other names for the malware linked to this activity.",
-            "cites": [
+              "adc3bbd04b39dfd993f8483a7b6dacf2c4304a65",
               "fc16fa5d5bbca92275d1e8e490574ba7cfd5f807"
-            ]
-          },
-          {
-            "t": "Sekoia describes an alleged FIN7 campaign that Mandiant tracks as UNC4536 and UNC3319. It says the campaign was possibly followed by DiceLoader or Carbanak. The FIN7 link is presented as alleged.",
-            "cites": [
-              "adc3bbd04b39dfd993f8483a7b6dacf2c4304a65"
             ]
           }
         ]
@@ -52,13 +41,7 @@
         "h": "targets",
         "sentences": [
           {
-            "t": "Sekoia believes attackers targeted the web3 community, to steal data from the most valuable accounts. This was in a FakeBat campaign it uncovered on 15 May 2024.",
-            "cites": [
-              "adc3bbd04b39dfd993f8483a7b6dacf2c4304a65"
-            ]
-          },
-          {
-            "t": "Sekoia says it is highly likely that some Discord users were also targeted by this FakeBat campaign.",
+            "t": "Sekoia believes attackers targeted the web3 community to steal data from its most valuable accounts. It also says it is highly likely that some Discord users were targeted by a FakeBat campaign.",
             "cites": [
               "adc3bbd04b39dfd993f8483a7b6dacf2c4304a65"
             ]
@@ -69,43 +52,31 @@
         "h": "methods",
         "sentences": [
           {
-            "t": "Mandiant says UNC4536's modus operandi is to use malvertising to distribute trojanized MSIX installers disguised as legitimate software.",
+            "t": "According to Mandiant, UNC4536 uses malvertising to distribute trojanized MSIX installers that are disguised as legitimate software. It also says SEO poisoning was used to steer victims to download pages.",
             "cites": [
               "fc16fa5d5bbca92275d1e8e490574ba7cfd5f807"
             ]
           },
           {
-            "t": "The installer runs a PowerShell script that downloads the next stage. Mandiant says the script is heavily obfuscated and disables AMSI, a core Windows security feature.",
+            "t": "Mandiant says the trojanized installer runs a PowerShell script, which it tracks as NUMOZYLOD. The script is heavily obfuscated, disables AMSI, and collects system details such as operating system, domain membership and antivirus.",
             "cites": [
               "fc16fa5d5bbca92275d1e8e490574ba7cfd5f807"
             ]
           },
           {
-            "t": "Mandiant reports that NUMOZYLOD gathers system information, including operating system details, domain membership and antivirus. In some variants it keeps persistence with a shortcut in the StartUp folder.",
+            "t": "Mandiant reports that some NUMOZYLOD variants create a shortcut in the StartUp folder to persist. It also describes CARBANAK being loaded through DLL search order hijacking.",
             "cites": [
               "fc16fa5d5bbca92275d1e8e490574ba7cfd5f807"
             ]
           },
           {
-            "t": "Mandiant describes one campaign that used DLL search order hijacking to download and execute the CARBANAK malware.",
-            "cites": [
-              "fc16fa5d5bbca92275d1e8e490574ba7cfd5f807"
-            ]
-          },
-          {
-            "t": "Sekoia describes three FakeBat distribution routes: malvertising that impersonates software, fake browser updates on compromised websites, and a social engineering campaign against the web3 community.",
+            "t": "Sekoia describes other FakeBat distribution routes: fake browser updates on compromised websites and a social engineering campaign aimed at the web3 community. It believes the infrastructure likely includes several thousand WordPress sites.",
             "cites": [
               "adc3bbd04b39dfd993f8483a7b6dacf2c4304a65"
             ]
           },
           {
-            "t": "Sekoia says FakeBat mainly downloads and runs a next-stage payload, such as IcedID, Lumma, Redline, SmokeLoader, SectopRAT or Ursnif.",
-            "cites": [
-              "adc3bbd04b39dfd993f8483a7b6dacf2c4304a65"
-            ]
-          },
-          {
-            "t": "Sekoia says FakeBat operators almost certainly keep improving anti-detection and anti-analysis techniques and rotate their C2 infrastructure. It also reports that they added a digital signature with a valid certificate to the installer.",
+            "t": "Sekoia says FakeBat mainly downloads and runs a next-stage payload. Examples it lists include IcedID, Lumma, Redline, SmokeLoader, SectopRAT and Ursnif.",
             "cites": [
               "adc3bbd04b39dfd993f8483a7b6dacf2c4304a65"
             ]
@@ -122,47 +93,54 @@
             ]
           },
           {
-            "t": "In 2023, Mandiant observed a campaign that used UNC4536's distribution network to spread the CARBANAK backdoor.",
+            "t": "Mandiant says that in 2023 it observed a campaign using UNC4536's distribution network to spread the CARBANAK backdoor.",
             "cites": [
               "fc16fa5d5bbca92275d1e8e490574ba7cfd5f807"
             ]
           },
           {
-            "t": "Sekoia says FakeBat was one of the most widespread drive-by download loaders in the first half of 2024.",
+            "t": "Sekoia describes an alleged FIN7 campaign that Mandiant tracks as UNC4536 and UNC3319. Sekoia says it possibly was followed by DiceLoader or Carbanak.",
             "cites": [
               "adc3bbd04b39dfd993f8483a7b6dacf2c4304a65"
             ]
           },
           {
-            "t": "Sekoia reports that in September 2023 FakeBat was sold for $1,000 per week and $2,500 per month for the MSI format.",
+            "t": "Sekoia says FakeBat was one of the most widespread drive-by download loaders in the first half of 2024. It reports that it found more than 250 compromised websites using PublicWWW as of June 2024.",
             "cites": [
               "adc3bbd04b39dfd993f8483a7b6dacf2c4304a65"
             ]
           },
           {
-            "t": "As of June 2024, Sekoia found more than 250 compromised websites through PublicWWW. It believes the number of compromised sites is underestimated.",
-            "cites": [
-              "adc3bbd04b39dfd993f8483a7b6dacf2c4304a65"
-            ]
-          },
-          {
-            "t": "Sekoia says some activity was associated with the BlackCat affiliate UNC4696 and could have led to ransomware deployment.",
+            "t": "Sekoia reports that in September 2023 the FakeBat operators launched a new advertising campaign and introduced the MSIX format. It lists prices of $1,000 per week and $2,500 per month for the MSI format.",
             "cites": [
               "adc3bbd04b39dfd993f8483a7b6dacf2c4304a65"
             ]
           }
         ]
+      },
+      {
+        "h": "takeaway",
+        "sentences": [
+          {
+            "t": "Download software only from the vendor's own site, and treat sponsored search results with caution.",
+            "cites": []
+          },
+          {
+            "t": "Defenders can watch for installers that launch scripts and for unexpected tools running after an install.",
+            "cites": []
+          }
+        ]
       }
     ],
-    "status": "rejected",
+    "status": "parked",
     "based_on": "680e29b1f897fffc1f0779f6d77ccae8d7b72d91",
-    "tries": 1,
+    "tries": 2,
     "by": "CyberView Tools AI",
-    "written_at": "2026-12-01T01:32:45Z",
+    "written_at": "2026-12-01T01:48:26Z",
     "writer_model": "sonnet",
     "reasons": [
       "unbacked"
     ],
-    "written_run": "20e5bb04"
+    "written_run": "9bf45b69"
   }
 }

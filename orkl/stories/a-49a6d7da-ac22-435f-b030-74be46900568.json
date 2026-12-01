@@ -4,34 +4,34 @@
     "key": "a-49a6d7da-ac22-435f-b030-74be46900568",
     "kind": "actor",
     "name": "GOLD LOCUST",
-    "headline": "GOLD LOCUST (FIN7): a financially driven group that moved from card theft toward ransomware",
-    "in_short": "Researchers describe GOLD LOCUST, better known as FIN7, as a financially motivated group with origins in Russia. It has used phishing, USB mailings and custom tools, and from 2020 it moved toward ransomware, according to SentinelOne.",
+    "headline": "GOLD LOCUST (FIN7): a financially motivated group that moved from payment-card theft to ransomware",
+    "in_short": "GOLD LOCUST is tracked by Secureworks and also goes by FIN7 and Carbanak. Vendors describe a financially motivated group that went from point-of-sale and USB attacks to ransomware ties and tools that disable security software.",
     "sections": [
       {
         "h": "who",
         "sentences": [
           {
-            "t": "The catalogue record for GOLD LOCUST lists the aliases Anunak, Carbanak, Carbon Spider and FIN7.",
+            "t": "The catalogue lists Secureworks as the source for the name GOLD LOCUST. It records the aliases Anunak, Carbanak, Carbon Spider, FIN7 and Silicon, and names Carbanak as a tool.",
             "cites": [
               "catalogue"
             ]
           },
           {
-            "t": "SentinelOne describes FIN7 as an elusive, persistent and financially motivated threat group with origins in Russia.",
+            "t": "SentinelOne describes FIN7 as an elusive, persistent and financially motivated group with origins in Russia.",
             "cites": [
               "0434a411803905bad418971f437d75694530be03"
             ]
           },
           {
-            "t": "SentinelOne says that from 2020 the group shifted its focus to ransomware and affiliated with RaaS groups such as REvil and Conti. It also says the group launched its own RaaS programmes, Darkside and then BlackMatter.",
+            "t": "BleepingComputer reports that FIN7 has operated since 2013.",
             "cites": [
-              "0434a411803905bad418971f437d75694530be03"
+              "36306e003905c18244827376abe525ad46e1a655"
             ]
           },
           {
-            "t": "S2W also reports that Darkside, known to be used by FIN7, was rebranded to BlackMatter.",
+            "t": "The same article says three FIN7 members were sentenced in the U.S. Fedir Hladyr, described as a high-level manager, got ten years in April 2021. Andrii Kolpakov got seven years in June 2021. Denys Iarmak got five years in April 2022.",
             "cites": [
-              "02ddb0f91d9998840a475540ca2a07d9827e8613"
+              "36306e003905c18244827376abe525ad46e1a655"
             ]
           }
         ]
@@ -40,27 +40,21 @@
         "h": "targets",
         "sentences": [
           {
-            "t": "SentinelOne says the group caused substantial financial losses in industries such as hospitality, energy, finance, high-tech and retail.",
-            "cites": [
-              "0434a411803905bad418971f437d75694530be03"
-            ]
-          },
-          {
-            "t": "FireEye wrote in 2017 that FIN7 kept hitting the restaurant, hospitality and financial services sectors.",
+            "t": "In a 2017 blog post, FireEye said FIN7 had continued to hit the restaurant, hospitality and financial services sectors.",
             "cites": [
               "94cf359a01b554eb46edd83952e99930d114046c"
             ]
           },
           {
-            "t": "BleepingComputer reports that in 2018 the group hacked Saks Fifth Avenue and Lord & Taylor to steal payment card information.",
+            "t": "BleepingComputer reports that the group mainly targeted banks and the point-of-sale terminals of companies in Europe and the United States. These were predominantly restaurants, gambling and hospitality businesses.",
             "cites": [
-              "0862fc27df0a2f1e905022e214d6071621e9d315"
+              "36306e003905c18244827376abe525ad46e1a655"
             ]
           },
           {
-            "t": "The FBI said FIN7 mailed packages through USPS to retail, restaurant and hotel businesses.",
+            "t": "SentinelOne says the group has caused heavy financial losses in hospitality, energy, finance, high-tech and retail.",
             "cites": [
-              "2f159048db296cab9486e7a29595398e82453fb0"
+              "0434a411803905bad418971f437d75694530be03"
             ]
           }
         ]
@@ -69,46 +63,63 @@
         "h": "methods",
         "sentences": [
           {
-            "t": "In the FBI's account, the mailed USB drives were set up to type keystrokes. The report says they launched PowerShell commands that fetched GRIFFON malware. One package posed as a Best Buy gift-card offer.",
+            "t": "An FBI alert, as reported by BleepingComputer, said FIN7 mailed USB drives through USPS to retail, restaurant and hotel businesses. The drives were set up to emulate keystrokes and launch commands that fetched GRIFFON malware.",
             "cites": [
               "2f159048db296cab9486e7a29595398e82453fb0"
             ]
           },
           {
-            "t": "Malwarebytes attributes a late-June 2022 malspam campaign to FIN7. It dropped JSSLoader, which Malwarebytes describes as a rewrite with added data exfiltration, and a second .NET payload.",
+            "t": "According to the same BleepingComputer article on Microsoft's findings, FIN7 operators also posed as Best Buy in similar USB attacks. Some packages reportedly included teddy bears.",
             "cites": [
-              "34d1144c2183487f403172e7b3c629fdeeb9688a"
+              "36306e003905c18244827376abe525ad46e1a655"
             ]
           },
           {
-            "t": "Morphisec described a chain that began with a phishing invoice lure. VBScript stages ran in memory, and a script then loaded Carbanak reflectively.",
+            "t": "Malpedia lists FIN7 as the actor behind GRIFFON. It describes a lightweight JavaScript implant with no persistence mechanism that runs downloaded modules in memory.",
+            "cites": [
+              "b05e114fb83abe2200a05c5cfe7cb354c80f84a2"
+            ]
+          },
+          {
+            "t": "SentinelOne says FIN7 has historically used Carbanak, a privately developed and fully featured backdoor. It says Lizar 2.0, also called Diceloader, was found in the first quarter of 2021 as an evolution of Carbanak and replaced it.",
+            "cites": [
+              "0434a411803905bad418971f437d75694530be03"
+            ]
+          },
+          {
+            "t": "Morphisec describes a phishing chain it intercepted in December 2020 that led to JSSLoader. In that chain, VBScript stages ran in memory and a script then loaded Carbanak reflectively.",
             "cites": [
               "a8b545dfb59cd2f81cdbd75dda219aafd80b1a99"
             ]
           },
           {
-            "t": "SentinelOne says FIN7 has historically used Carbanak, a privately developed backdoor. NCC Group, as reported by The Hacker News, saw Carbanak in ransomware attacks. Compromised websites hosted installers posing as business software such as HubSpot, Veeam and Xero.",
+            "t": "Malwarebytes attributes a late-June malspam campaign that dropped JSSLoader to FIN7. It published its findings in August 2022.",
             "cites": [
-              "0434a411803905bad418971f437d75694530be03",
+              "34d1144c2183487f403172e7b3c629fdeeb9688a"
+            ]
+          },
+          {
+            "t": "The Hacker News, citing NCC Group, reported Carbanak turning up in ransomware attacks. The installers sat on compromised websites and impersonated business software such as HubSpot, Veeam and Xero.",
+            "cites": [
               "af5382a738e0ba6828563f846abc64453866376c"
             ]
           },
           {
-            "t": "SentinelOne assesses with high confidence that several forum sellers of AV-killer tools belong to the FIN7 cluster. Its AvNeutralizer tool uses a driver-based method to tamper with security products.",
+            "t": "SentinelOne says FIN7 began developing a tool to tamper with security products in April 2022, which it tracks as AvNeutralizer. It assesses with high confidence that several underground forum sellers of antivirus-killer tools belong to the FIN7 cluster.",
             "cites": [
               "0434a411803905bad418971f437d75694530be03"
             ]
           },
           {
-            "t": "SentinelOne attributes automated SQL injection intrusions, run through a platform called Checkmarks, to FIN7 with medium confidence.",
-            "cites": [
-              "0434a411803905bad418971f437d75694530be03"
-            ]
-          },
-          {
-            "t": "Harfanglab analysed PackXOR, a packer that Sentinel Labs linked to AvNeutralizer. Harfanglab says the packer appears to be used for activity unrelated to FIN7, including by ransomware operators.",
+            "t": "Harfanglab says the developers of the PackXOR packer, which wraps AvNeutralizer, might be connected to the FIN7 cluster. It adds that the packer appears to be used for activity unrelated to FIN7.",
             "cites": [
               "678ad058b3b1d73fd5e594432cb93c111a03ff26"
+            ]
+          },
+          {
+            "t": "SentinelOne attributes automated SQL injection intrusions to FIN7 with medium confidence.",
+            "cites": [
+              "0434a411803905bad418971f437d75694530be03"
             ]
           }
         ]
@@ -117,21 +128,39 @@
         "h": "operations",
         "sentences": [
           {
-            "t": "SentinelLABS reported in November 2022 that Black Basta ransomware attacks deployed custom EDR evasion tools it ties to FIN7.",
+            "t": "BleepingComputer reports that in 2018 FIN7 hacked Saks Fifth Avenue and Lord & Taylor to steal payment card information.",
+            "cites": [
+              "0862fc27df0a2f1e905022e214d6071621e9d315"
+            ]
+          },
+          {
+            "t": "SentinelOne says that from 2020 FIN7 shifted to ransomware. It says the group affiliated with RaaS groups such as REvil and Conti, then launched its own programs under the names Darkside and BlackMatter.",
+            "cites": [
+              "0434a411803905bad418971f437d75694530be03"
+            ]
+          },
+          {
+            "t": "S2W also reports that Darkside, which it says is known to be used by the FIN7 group, was rebranded as BlackMatter.",
+            "cites": [
+              "02ddb0f91d9998840a475540ca2a07d9827e8613"
+            ]
+          },
+          {
+            "t": "In November 2022, SentinelLABS reported Black Basta ransomware attacks that deployed custom EDR evasion tools it ties to FIN7.",
             "cites": [
               "88f5a8bd8832f5d326afca713c918e1c856afd18"
             ]
           },
           {
-            "t": "Rapid7 cites GData attributing a Python RAT to FIN7. Rapid7 also assesses that the developers of a Java malware family are likely initial access brokers who may have provided access to Black Basta and/or FIN7 affiliates.",
+            "t": "Microsoft linked FIN7, which it also tracks as Sangria Tempest, to opportunistic Clop ransomware attacks in April 2023. The attacks used the POWERTRASH dropper and the Lizar tool.",
             "cites": [
-              "276eef8e2d22f6e225440f49dfeb3de246f91df1"
+              "36306e003905c18244827376abe525ad46e1a655"
             ]
           },
           {
-            "t": "SentinelOne says it cannot conclusively determine whether LockBit intrusions involving AvNeutralizer were carried out by FIN7. It says no direct evidence links them to the group.",
+            "t": "A CSO Online article says the Evil Corp group collaborated with other cybercriminal groups, including Carbanak/FIN7 and TA505.",
             "cites": [
-              "0434a411803905bad418971f437d75694530be03"
+              "e5072675a32f56de310b431c2ef8f72944776c33"
             ]
           }
         ]
@@ -140,25 +169,21 @@
         "h": "takeaway",
         "sentences": [
           {
-            "t": "Treat unexpected USB drives, invoice attachments and software installers from unfamiliar sites as untrusted.",
-            "cites": []
-          },
-          {
-            "t": "Keep security tools protected against tampering, and review access to remote administration tools.",
+            "t": "Treat unexpected USB drives and unrequested software installers as untrusted, and protect security tools from tampering.",
             "cites": []
           }
         ]
       }
     ],
-    "status": "parked",
-    "based_on": "41c0041468a64058c13f1bfeeac21890ce9bc14b",
-    "tries": 2,
-    "by": "CyberView AI (a Claude model)",
-    "written_at": "2026-11-27T15:52:21Z",
+    "status": "rejected",
+    "based_on": "90505b1cb27dfd3c2b85432ab4041321ffb58845",
+    "tries": 1,
+    "by": "CyberView Tools AI",
+    "written_at": "2026-12-01T01:47:55Z",
     "writer_model": "sonnet",
     "reasons": [
       "unbacked"
     ],
-    "written_run": "5f1e7ea4"
+    "written_run": "bb122029"
   }
 }

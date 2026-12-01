@@ -6,12 +6,11 @@
   "severity": 2,
   "status": "official",
   "summary": "CERT@VDE advisory VDE-2026-120 lists three vulnerabilities in the Weidmueller u-link VPN-Client: CVE-2026-108044, CVE-2026-108043 and CVE-2026-108045. They include an unauthenticated routing service that lets a remote attacker change the Windows routing table, and a flaw that can lead to code execution in the logged-in user's context. The advisory says an update to 3.0.31 or later is strongly advised.",
-  "plain": "A German industrial CERT warns of flaws in Weidmueller's u-link VPN client that could let an attacker redirect network traffic or run code. A fixed version is available.",
+  "plain": "CERT@VDE warns of flaws in Weidmueller's u-link VPN client that could let an attacker redirect network traffic or run code. A fixed version is available.",
   "exec": "CERT@VDE says the u-link VPN-Client has flaws that allow traffic redirection and code execution; a fixed version is available.",
   "action": "CERT@VDE's advisory strongly advises updating the u-link VPN-Client to version 3.0.31 or later; it lists no other workarounds.",
   "attack": [],
   "tags": [
-    "ot-ics",
     "rce"
   ],
   "products": [
@@ -24,7 +23,7 @@
   ],
   "sectors": {
     "values": [
-      "critical-manufacturing"
+      "unknown"
     ],
     "basis": "inferred"
   },
@@ -57,7 +56,7 @@
   },
   "source_tier": "primary",
   "first_seen": "2026-12-01T15:53:00Z",
-  "updated_at": "2026-12-01T15:53:00Z",
+  "updated_at": "2026-12-01T16:20:56Z",
   "report": {
     "doc_id": "VDE-2026-120",
     "iocs_available": false,
@@ -71,5 +70,22 @@
     "recommendations": [
       "Update to 3.0.31 or later"
     ]
-  }
+  },
+  "review": {
+    "state": "corrected",
+    "at": "2026-12-01T16:21:43Z",
+    "first_at": "2026-12-01T16:21:43Z",
+    "note": "stronger than the source: removed ot-ics tag, critical-manufacturing sector and the word industrial, none of which the CERT@VDE advisory states; CVEs, fixed 3.0.31 and action match",
+    "flags": [
+      "no-cve-meta"
+    ],
+    "categories": [
+      "overstated",
+      "action",
+      "source",
+      "tags",
+      "place"
+    ]
+  },
+  "qa_checked_at": "2026-12-01T16:21:43Z"
 }

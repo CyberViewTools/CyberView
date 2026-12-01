@@ -15,7 +15,7 @@ export const LEGAL_PAGES = ["about", "privacy", "terms"];
 // search engines: the pages listed in site/sitemap.xml (written by buildPages), most important first, and the pages
 // kept out of search results (personal account pages; the two "this page moved" stubs carry their own noindex)
 export const SITEMAP = ["", "vulnerabilities.html", "tools.html", "library.html", "trends.html", "tabletop.html", "community.html", "actors.html", "archive.html", "about.html", "access.html", "privacy.html", "terms.html"];
-export const NOINDEX = ["account", "unsubscribe"];
+export const NOINDEX = [];
 /** Pure: the sitemap for the given day (YYYY-MM-DD). */
 export const sitemapXml = (day) => `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${SITEMAP.map((p) => `  <url><loc>https://cyberview.tools/${p}</loc><lastmod>${day}</lastmod></url>`).join("\n")}\n</urlset>\n`;
 // document pages: a search header, a contents rail and the sections as a full-width grid of glass panels (site/doc.js)
@@ -85,7 +85,7 @@ export const xLink = () => `<a class="xlink" href="${xUrl()}" target="_blank" re
 const xSheet = () => `<a class="sheetx" href="${xUrl()}" target="_blank" rel="noopener noreferrer"><span class="xmark" aria-hidden="true">X</span>Follow ${xHandle()}</a>`;
 
 export function footer() {
-  return `<footer class="foot"><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="about.html#corrections">Corrections</a><a href="about.html#security">Report a security issue</a><a href="account.html">Account</a><a href="${xUrl()}" target="_blank" rel="noopener noreferrer">X</a></footer>`;
+  return `<footer class="foot"><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="about.html#corrections">Corrections</a><a href="about.html#security">Report a security issue</a><a href="${xUrl()}" target="_blank" rel="noopener noreferrer">X</a></footer>`;
 }
 
 export function accountsConfig() {
@@ -207,16 +207,8 @@ export async function buildPages() {
     writeFileSync(join(ROOT, "site", `${name}.html`), render(name, body, cfg, page));
     out.push(`${name}.html`);
   }
-  // account pages: the only pages allowed to reach Supabase, and only when it is configured
-  const acct = accountsConfig();
-  for (const name of ["account", "unsubscribe"]) {
-    const page = acct.on
-      ? { connect: acct.url, meta: [["cv-supabase-url", acct.url], ["cv-supabase-key", acct.key], ["cv-region", acct.region], ["cv-github", acct.github ? "1" : "0"]],
-          scripts: ["vendor/supabase.min.js", `${name}.js`] }
-      : { meta: [["cv-supabase-url", ""]], scripts: [`${name}.js`] };
-    writeFileSync(join(ROOT, "site", `${name}.html`), render(name, readFileSync(join(ROOT, "pages", `${name}.html`), "utf8"), cfg, page));
-    out.push(`${name}.html`);
-  }
+  // the account and unsubscribe pages were removed on 2026-11-30 (owner: accounts are not offered; restore them from git
+  // history with docs/accounts.md when they launch)
   // RFC 9116: how to report security problems; expires within a year, refreshed on every build
   const wk = join(ROOT, "site", ".well-known");
   if (!existsSync(wk)) mkdirSync(wk, { recursive: true });

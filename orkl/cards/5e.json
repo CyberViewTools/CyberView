@@ -271,5 +271,96 @@
       "note": "summary: The packages do not carry a 'Linux ELF loader'. The bundled ELF is the RedShell Linux implant itself. The loader is the JavaScript entry file index.mjs",
       "by": "auditor"
     }
+  },
+  "5ef05322e80e612e44f2f70d37aab09d795b90f8": {
+    "sha1": "5ef05322e80e612e44f2f70d37aab09d795b90f8",
+    "status": "read",
+    "partial": false,
+    "read_at": "2026-12-01T05:43:02Z",
+    "model": "sonnet",
+    "summary": "SentinelLABS reports ScarCruft, a suspected North Korean APT group, targeted experts in North Korean affairs and a North Korea-focused news organization in November and December 2023 using oversized LNK files and malicious HWP documents that deliver the RokRAT backdoor. Test malware using a Kimsuky research report as a decoy suggests planned targeting of cybersecurity professionals. Infrastructure used Cherry Servers VPS hosting.",
+    "kind": "actor-campaign",
+    "facts": {
+      "actors": [
+        {
+          "v": "ScarCruft",
+          "q": "we assess with high confidence that the campaigns are orchestrated by ScarCruft.",
+          "by": "SentinelLABS"
+        },
+        {
+          "v": "APT37",
+          "q": "Also known as APT37 and InkySquid, ScarCruft is a suspected North Korean advanced persistent threat (APT)",
+          "by": "SentinelLABS"
+        },
+        {
+          "v": "Kimsuky",
+          "q": "Kimsuky is another suspected North Korean threat group observed to share operational characteristics with ScarCruft",
+          "by": "SentinelLABS"
+        }
+      ],
+      "sectors": [
+        {
+          "v": "media organizations",
+          "q": "targeting media"
+        }
+      ],
+      "countries": [
+        {
+          "v": "South Korea",
+          "q": "primarily in"
+        }
+      ],
+      "dates": [
+        {
+          "v": "December 13, 2023",
+          "q": "was sent from the email address kirnchi122[@]hanmail.net on December 13, 2023",
+          "what": "Phishing email impersonating a North Korea Research Institute member sent to an expert in North Korean affairs"
+        },
+        {
+          "v": "November 16, 2023",
+          "q": "also targeted approximately one month earlier on November 16, 2023",
+          "what": "Earlier overlapping campaign targeting some of the same individuals"
+        }
+      ],
+      "tools": [
+        {
+          "v": "RokRAT",
+          "q": "RokRAT, a custom-written backdoor associated with the threat group"
+        }
+      ],
+      "techniques": [
+        {
+          "v": "oversized Windows Shortcut (LNK) files",
+          "q": "We observed ScarCruft using oversized Windows Shortcut (LNK) files that initiate multi-stage infection chains"
+        },
+        {
+          "v": "phishing email",
+          "q": "A phishing email, impersonating a member of the North Korea Research Institute"
+        }
+      ],
+      "cves": [],
+      "figures": [
+        {
+          "v": "48 MB",
+          "q": "The LNK files exceed 48 MB and implement a multi-stage mechanism deploying the RokRAT backdoor."
+        },
+        {
+          "v": "nine files",
+          "q": "which includes nine files."
+        }
+      ]
+    },
+    "subject": {
+      "type": "campaign",
+      "name": "ScarCruft campaigns targeting North Korean affairs experts and threat intelligence consumers"
+    },
+    "hedges": [
+      "ScarCruft is described as a suspected North Korean APT group",
+      "Planned campaigns targeting cybersecurity professionals are suspected, not observed",
+      "news.lnk or its variants had not been observed in the wild at time of writing",
+      "C2 URLs were inactive at analysis time, so their functions and further payloads could not be examined",
+      "The bandi pseudonym overlap is not a strong technical link between ScarCruft and Kimsuky",
+      "Cherry Servers IP overlaps support only moderate-confidence infrastructure pivoting"
+    ]
   }
 }

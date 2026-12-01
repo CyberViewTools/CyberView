@@ -1,0 +1,100 @@
+{
+  "live": null,
+  "next": {
+    "key": "s-c85ad207ab21b041",
+    "kind": "subject",
+    "name": "IkonRAT",
+    "headline": "IkonRAT: a Node.js backdoor slipped into automotive-industry software through its supply chain",
+    "in_short": "Blackpoint Cyber reports IkonRAT reached endpoints via a compromised application used in the automotive industry. It gives remote command execution and persistence. Credential theft was not confirmed.",
+    "sections": [
+      {
+        "h": "targets",
+        "sentences": [
+          {
+            "t": "Blackpoint Cyber reports that the affected endpoints ran legitimate software used in the automotive industry.",
+            "cites": [
+              "8169044b5dfdfa8b016de9ace6703c3337be84e2"
+            ]
+          }
+        ]
+      },
+      {
+        "h": "methods",
+        "sentences": [
+          {
+            "t": "Blackpoint Cyber reports that malicious JavaScript was inserted into the application's document rendering bundle. This delivered a Node.js backdoor named IkonRAT.",
+            "cites": [
+              "8169044b5dfdfa8b016de9ace6703c3337be84e2"
+            ]
+          },
+          {
+            "t": "The report says the injected code was 6,438 bytes, placed at the beginning of the file server.bundle.js.",
+            "cites": [
+              "8169044b5dfdfa8b016de9ace6703c3337be84e2"
+            ]
+          },
+          {
+            "t": "IkonRAT uses the Node.js runtime already present on the machine. It tries to set up persistence through two Windows mechanisms.",
+            "cites": [
+              "8169044b5dfdfa8b016de9ace6703c3337be84e2"
+            ]
+          },
+          {
+            "t": "It does not keep a continuous connection. It polls for instructions about every 90 seconds.",
+            "cites": [
+              "8169044b5dfdfa8b016de9ace6703c3337be84e2"
+            ]
+          },
+          {
+            "t": "The backdoor contains three configured endpoints: HTTPS on ports 443 and 8443, and HTTP on port 8080.",
+            "cites": [
+              "8169044b5dfdfa8b016de9ace6703c3337be84e2"
+            ]
+          },
+          {
+            "t": "Commands are limited to a 90-second execution window. Up to 3,500 characters of output go back to the operator.",
+            "cites": [
+              "8169044b5dfdfa8b016de9ace6703c3337be84e2"
+            ]
+          },
+          {
+            "t": "Blackpoint Cyber also describes recovered scripts prepared to bypass UAC and export the Windows SAM, SECURITY and SYSTEM registry hives. The UAC bypass depends on the account's permissions and Windows configuration, so it does not guarantee elevation.",
+            "cites": [
+              "8169044b5dfdfa8b016de9ace6703c3337be84e2"
+            ]
+          }
+        ]
+      },
+      {
+        "h": "operations",
+        "sentences": [
+          {
+            "t": "Blackpoint Cyber investigated the compromise in November 2026 and says the activity was later linked to a software supply chain compromise.",
+            "cites": [
+              "8169044b5dfdfa8b016de9ace6703c3337be84e2"
+            ]
+          },
+          {
+            "t": "The report says the vendor removed the affected component.",
+            "cites": [
+              "8169044b5dfdfa8b016de9ace6703c3337be84e2"
+            ]
+          },
+          {
+            "t": "Blackpoint Cyber did not confirm successful credential theft on the affected endpoints. It did not observe successful privilege escalation, credential collection or exfiltration there.",
+            "cites": [
+              "8169044b5dfdfa8b016de9ace6703c3337be84e2"
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "draft",
+    "based_on": "f760643b31d83115410ca16d97e6c7ba2276f17e",
+    "tries": 0,
+    "by": "CyberView Tools AI",
+    "written_at": "2026-12-01T05:42:26Z",
+    "writer_model": "sonnet",
+    "written_run": "efab1be5"
+  }
+}

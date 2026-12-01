@@ -1,0 +1,109 @@
+{
+  "live": null,
+  "next": {
+    "key": "s-c99b44ab4694edd5",
+    "kind": "subject",
+    "name": "Andromeda",
+    "headline": "Andromeda: a modular botnet loader that fetches modules and spreads other malware",
+    "in_short": "Andromeda is a modular bot. Fortinet's 2014 analysis describes a loader that hides in trusted processes, adds plug-in modules, and can distribute other malware families.",
+    "sections": [
+      {
+        "h": "who",
+        "sentences": [
+          {
+            "t": "Andromeda is a modular bot. Fortinet's 2014 analysis, republished from Virus Bulletin, describes how it works.",
+            "cites": [
+              "9fe6716f7bff41b986c467afc82c6c357fb19baf"
+            ]
+          },
+          {
+            "t": "The analysis says the latest official build is version 2.06.",
+            "cites": [
+              "9fe6716f7bff41b986c467afc82c6c357fb19baf"
+            ]
+          },
+          {
+            "t": "The article lists prices of $500 for the form grabber module and $300 for the ring3 rootkit module. It does not name the currency.",
+            "cites": [
+              "9fe6716f7bff41b986c467afc82c6c357fb19baf"
+            ]
+          }
+        ]
+      },
+      {
+        "h": "methods",
+        "sentences": [
+          {
+            "t": "The loader fetches modules and updates from its command-and-control (C&C) server. It has both anti-VM and anti-debug checks.",
+            "cites": [
+              "9fe6716f7bff41b986c467afc82c6c357fb19baf"
+            ]
+          },
+          {
+            "t": "It injects into trusted processes to hide itself, then deletes the original bot. It also adds itself to the registry so it runs at the next system start-up.",
+            "cites": [
+              "9fe6716f7bff41b986c467afc82c6c357fb19baf"
+            ]
+          },
+          {
+            "t": "The packer contains a lot of redundant code, so the real code can be hidden amongst it. Modules are encrypted with the RC4 algorithm and carry a fake ZIP header.",
+            "cites": [
+              "9fe6716f7bff41b986c467afc82c6c357fb19baf"
+            ]
+          },
+          {
+            "t": "The analysis names three modules. One is a form grabber (f.pack), one is a ring3 rootkit (r.pack), and one is a SOCKS4 proxy (s.pack).",
+            "cites": [
+              "9fe6716f7bff41b986c467afc82c6c357fb19baf"
+            ]
+          },
+          {
+            "t": "The proxy module opens local port 1080 and waits for a remote connection. Fortinet notes it is useless if the compromised system is behind a firewall.",
+            "cites": [
+              "9fe6716f7bff41b986c467afc82c6c357fb19baf"
+            ]
+          },
+          {
+            "t": "The bot can also be used only to distribute other malware, such as ZeroAccess, Kelihos and FakeAV.",
+            "cites": [
+              "9fe6716f7bff41b986c467afc82c6c357fb19baf"
+            ]
+          }
+        ]
+      },
+      {
+        "h": "operations",
+        "sentences": [
+          {
+            "t": "The bot hibernates for long periods, more than six days each time. Fortinet says this makes it difficult to get information about traffic between an infected system and the C&C server.",
+            "cites": [
+              "9fe6716f7bff41b986c467afc82c6c357fb19baf"
+            ]
+          },
+          {
+            "t": "Fortinet also says that monitoring network traffic over a short period may not be enough to detect Andromeda.",
+            "cites": [
+              "9fe6716f7bff41b986c467afc82c6c357fb19baf"
+            ]
+          }
+        ]
+      },
+      {
+        "h": "takeaway",
+        "sentences": [
+          {
+            "t": "Defenders should not rely on short windows of network monitoring alone, since the bot can stay quiet for days.",
+            "cites": []
+          }
+        ]
+      }
+    ],
+    "status": "draft",
+    "based_on": "4289e22a2baeb90984e1efa4c2a7602dfb57d8db",
+    "tries": 0,
+    "by": "CyberView Tools AI",
+    "written_at": "2026-12-01T05:42:27Z",
+    "writer_model": "sonnet",
+    "written_run": "efab1be5"
+  }
+}

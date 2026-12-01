@@ -2214,6 +2214,7 @@ async def main():
         for k in ("sectors", "surface"): ev_k.pop(k, None)
         ev_k["title"] = "VPN gateway flaw exploited at a regional council"
         ev_k["sector"] = "Government"
+        ev_k["products"] = []; ev_k["tags"] = []  # placement from the title alone: a live event's own products or tags (an ICS advisory, say) would match an earlier layer
         tech[2]["sectors"] = {"values": ["bogus"], "basis": "stated"}  # off the list: ignored, the keyword rule places it
         tech[2]["surface"] = {"value": "web-app", "basis": "maybe"}
 

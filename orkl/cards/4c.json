@@ -1357,25 +1357,75 @@
   },
   "4c225be03cd3883a043c16727c16188af10fc630": {
     "sha1": "4c225be03cd3883a043c16727c16188af10fc630",
-    "status": "unread",
+    "status": "read",
     "partial": false,
-    "read_at": "2026-12-01T07:05:20Z",
+    "read_at": "2026-12-01T07:31:41Z",
     "model": "sonnet",
-    "summary": "",
-    "kind": "",
+    "summary": "ESRC (Alyac) analyzes a Word document with a Russian file name about the Korean peninsula and US-DPRK dialogue, found 16 August 2019. A macro launches a hidden object that downloads Base64-encoded files via a copied certutil, unpacks a CAB with a UPX-packed DLL, and contacts an FTP server. ESRC attributes it to the Konni series, compares it with a January 2019 sample, and notes a tampered variant and links to Kimsuky.",
+    "kind": "actor-campaign",
     "facts": {
-      "actors": [],
+      "actors": [
+        {
+          "v": "Konni",
+          "q": "ESRC는 공격벡터와 코드기법 등을 종합적으로 분석한 결과 코니(Konni) 시리즈로 분석을 완",
+          "by": "ESRC (Alyac)"
+        },
+        {
+          "v": "Kimsuky",
+          "q": "ESRC에서는 코니(Konni) 캠페인을 추적 조사하는 과정에서 최근까지 김수키(Kimsuky) APT",
+          "by": "ESRC (Alyac)"
+        }
+      ],
       "sectors": [],
-      "countries": [],
-      "dates": [],
-      "tools": [],
-      "techniques": [],
+      "countries": [
+        {
+          "v": "싱가폴",
+          "q": "2019년 06월 14일, 싱가폴 지역에서 바이러스토탈로 업로드된 코니 변종이 식별됩니다."
+        }
+      ],
+      "dates": [
+        {
+          "v": "2019년 01월 21일",
+          "q": "ESRC는 이러한 공격 흐름을 2019년 01월 21일 제작된 코니(Konni) 시리즈에서 목격한 바 있",
+          "what": "Earlier Konni sample with the same attack flow was created"
+        },
+        {
+          "v": "2019년 06월 14일",
+          "q": "2019년 06월 14일, 싱가폴 지역에서 바이러스토탈로 업로드된 코니 변종이 식별됩니다.",
+          "what": "Tampered Konni variant uploaded to VirusTotal from Singapore"
+        }
+      ],
+      "tools": [
+        {
+          "v": "certutil.exe",
+          "q": "시스템 경로에 존재하는 정상파일 'certutil.exe' 파일을 임시폴더(temp) 경로에"
+        },
+        {
+          "v": "UPX",
+          "q": "'mshlpsrvc.dll' 파일은 UPX 패커로 압축이 되어 있으며"
+        }
+      ],
+      "techniques": [
+        {
+          "v": "VBA 매크로",
+          "q": "문서파일 내부 코드를 보면, 'ObjectPool' 스트림과 VBA 매크로가 포함된 것을 알 수 있습니다."
+        },
+        {
+          "v": "Base64",
+          "q": "공격자가 사용한 C2 서버는 'handicap.eu5[.]org' 주소이며, '1.txt' 파일을 불러오고, '1.txt' 파일"
+        }
+      ],
       "cves": [],
       "figures": []
     },
-    "subject": null,
-    "hedges": [],
-    "reason": "quote-not-in-text",
-    "tries": 1
+    "subject": {
+      "type": "campaign",
+      "name": "Konni"
+    },
+    "hedges": [
+      "The document is Russian-language but built on a Korean code page, which is only a clue the author worked in a Korean environment.",
+      "The June 2019 variant may have been modified for testing and could confuse investigation of the threat actor.",
+      "The Konni and Kimsuky link is not yet mentioned elsewhere, but ESRC says it is hard to see it as coincidence."
+    ]
   }
 }

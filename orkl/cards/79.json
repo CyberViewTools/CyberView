@@ -417,5 +417,66 @@
       "note": "summary: The summary says the China-nexus adversary was 'installing PlugX'. The text says they only 'attempted to install a PlugX implant', so the summary state",
       "by": "auditor"
     }
+  },
+  "79b6c6482a4cfcfd66d360ddf36e325b6de77e46": {
+    "sha1": "79b6c6482a4cfcfd66d360ddf36e325b6de77e46",
+    "status": "read",
+    "partial": false,
+    "read_at": "2026-12-01T07:31:55Z",
+    "model": "sonnet",
+    "summary": "AhnLab's ASEC team reports AppleSeed backdoor malware being distributed as script files disguised as a purchase order and a request form. Running the file drops the backdoor and a decoy PDF, then downloads further scripts that steal system, account and network information and send it to a C2 server. AppleSeed is described as mainly used by the Kimsuky group.",
+    "kind": "malware-analysis",
+    "facts": {
+      "actors": [
+        {
+          "v": "Kimsuky",
+          "q": "AppleSeed is a backdoor malware mainly used by the Kimsuky group.",
+          "by": "ASEC (AhnLab) report"
+        }
+      ],
+      "sectors": [],
+      "countries": [],
+      "dates": [
+        {
+          "v": "July 11, 2022",
+          "q": "July 11, 2022",
+          "what": "Publication date of the report on the AppleSeed distribution"
+        }
+      ],
+      "tools": [
+        {
+          "v": "AppleSeed",
+          "q": "AppleSeed is a backdoor malware mainly used by the Kimsuky group."
+        },
+        {
+          "v": "regsvr32.exe",
+          "q": "The file uses regsvr32.exe to decode and run the backdoor file"
+        },
+        {
+          "v": "mshta.exe",
+          "q": "mshta.exe to download and run additional scripts"
+        }
+      ],
+      "techniques": [
+        {
+          "v": "JSE script file disguised as purchase order",
+          "q": "The JSE (JScript Encoded File) file consists of JavaScript"
+        },
+        {
+          "v": "decoy PDF bait file",
+          "q": "the purchase order PDF file that acts as bait"
+        }
+      ],
+      "cves": [],
+      "figures": []
+    },
+    "subject": {
+      "type": "malware",
+      "name": "AppleSeed"
+    },
+    "hedges": [
+      "The report says AppleSeed is 'mainly' used by the Kimsuky group, not exclusively.",
+      "The report says the files 'mainly target certain companies' without naming them."
+    ]
   }
 }

@@ -6,14 +6,14 @@
   "impact": "",
   "tags": [],
   "first_seen": "2026-11-20T10:58:30Z",
-  "updated_at": "2026-11-27T11:08:30Z",
+  "updated_at": "2026-12-01T14:07:11Z",
   "category": "vuln",
   "pin_type": "agency",
   "status": "official",
   "time_basis": "published",
   "date": "2026-11-16",
   "date_note": "Date of Mitel advisory MISA-2026-0012 (first issued 16 November 2026; revision 2.0 of 24 November updated the CVE numbers); Italy's CSIRT (ACN) relayed it on 17 November and updated on 20 November.",
-  "title": "Mitel fixes 5 MiCollab AWV flaws, two critical; Italy's CSIRT relays the advisory",
+  "title": "Mitel fixes 5 MiCollab AWV flaws, all on CISA's exploited list; Dutch NCSC warns updated systems may also be compromised",
   "org": "Mitel",
   "sector": "Technology / telecommunications",
   "country": "Italy",
@@ -34,11 +34,21 @@
     "Mitel MiCollab",
     "MiCollab Audio, Web and Video Conferencing (AWV)"
   ],
-  "summary": "Mitel advisory MISA-2026-0012 fixes 5 flaws in the AWV component of MiCollab release 10.3 (10.3.0.18) and earlier, and CISA added all five to its Known Exploited Vulnerabilities catalogue on 25 November. Securitylab.ru, relaying an Accenture APEX Labs investigation, says attacks began before fixes were available and in one case reached the domain controller 32 minutes after the attack began; it says experts suspect part of the attack was automated with AI.",
-  "plain": "Mitel fixed five flaws in its MiCollab conferencing software, two of them critical. CISA added all five to its Known Exploited Vulnerabilities catalogue on 25 November.",
-  "exec": "CISA lists all five MiCollab flaws as known exploited (25 November); Italy's CSIRT says exploitation could let an unauthenticated remote attacker run code.",
-  "action": "Mitel advises applying its patch for release 10.3 (10.3.0.18) per KB000129195 or upgrading, and restricting external access to AWV if it cannot be patched promptly; CISA requires vendor-instructed mitigations and evaluating internet exposure.",
+  "summary": "Mitel advisory MISA-2026-0012 fixes 5 flaws in the AWV component of MiCollab release 10.3 (10.3.0.18) and earlier, and CISA added all five to its Known Exploited Vulnerabilities catalogue on 25 November. On 1 December the Dutch NCSC said active exploitation of at least CVE-2026-133323 is known and it has received signals that already-updated systems may also be compromised; it is unknown whether other unpatched zero-days are involved.",
+  "plain": "Mitel fixed five flaws in its MiCollab conferencing software, and CISA lists all five as known exploited. The Dutch NCSC says systems that were already updated may also have been compromised.",
+  "exec": "The Dutch NCSC says active exploitation of at least CVE-2026-133323 is known and that already-updated MiCollab systems may also be compromised.",
+  "action": "Mitel advises applying its patch per KB000129195 and restricting external access to AWV if it cannot be patched promptly; the NCSC adds that updates may not be sufficient and points to Mitel's extra guidance, available to logged-in customers.",
   "sources": [
+    {
+      "name": "NCSC (Netherlands) advisory NCSC-2026-0514",
+      "url": "https://advisories.ncsc.nl/2026/ncsc-2026-0514.html",
+      "published": "2026-12-01"
+    },
+    {
+      "name": "Security.nl",
+      "url": "https://www.security.nl/posting/963817/NCSC+waarschuwt+voor+aanvallen+op+voip-platform+Mitel+MiCollab",
+      "published": "2026-12-01"
+    },
     {
       "name": "CISA Known Exploited Vulnerabilities catalog",
       "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
@@ -79,9 +89,9 @@
     "url": "https://www.acn.gov.it/portale/w/aggiornamenti-di-sicurezza-mitel"
   },
   "validation": {
-    "checked_at": "2026-11-27T11:08:30Z",
+    "checked_at": "2026-12-01T14:07:11Z",
     "state": "corroborated",
-    "note": "Mitel advisory MISA-2026-0012 (vendor original, revision 2.0 of 24 November, which lists the five CVE IDs) and the Italy CSIRT (ACN) alert both give five MiCollab AWV flaws, two critical (CVSS 10.0 and 9.0), in 10.3 (10.3.0.18) and earlier, patch per KB000129195. CISA KEV entries (25 November) mark all five as known exploited; ACN listed no known exploitation as of 20 November. Securitylab.ru (27 November) relays Accenture APEX Labs' account of attacks before the fixes and an AI-automation suspicion; the Accenture page itself was not read."
+    "note": "NCSC-2026-0514 (version of 1 December, read) and Security.nl (1 December) state the NCSC's warning of active exploitation of CVE-2026-133323 and possible compromise of updated systems. Mitel advisory MISA-2026-0012 (vendor original, revision 2.0 of 24 November, which lists the five CVE IDs) and the Italy CSIRT (ACN) alert both give five MiCollab AWV flaws, two critical (CVSS 10.0 and 9.0), in 10.3 (10.3.0.18) and earlier, patch per KB000129195. CISA KEV entries (25 November) mark all five as known exploited; ACN listed no known exploitation as of 20 November. Securitylab.ru (27 November) relays Accenture APEX Labs' account of attacks before the fixes and an AI-automation suspicion; the Accenture page itself was not read."
   },
   "review": {
     "state": "passed",

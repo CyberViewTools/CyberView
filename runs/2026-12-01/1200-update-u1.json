@@ -1,19 +1,30 @@
 {
-  "job": "updater",
-  "started_at": "2026-12-01",
-  "finished_at": "2026-12-01",
+  "job": "update-u1",
   "model": "claude-sonnet-5-5",
   "updated": [],
-  "unchanged": [],
-  "unrelated": [],
-  "unreachable": [
-    "https://www.ithome.com.tw/news/180918"
+  "unchanged": [
+    "ACN TYPO3 page",
+    "Daily Security Review KEV article",
+    "Daily Security Review Movable Type article (secondary; vendor post did not state exploitation)"
   ],
-  "pages_read": [],
-  "failed_sites": [
-    "ithome.com.tw (403)"
+  "unrelated": [
+    "4 TYPO3 extension advisories (different extensions, judged from titles)"
   ],
-  "notes": "iThome answered 403; not worked around. A first attempt to write this log with shell redirection was refused by the worker guard.",
+  "pages_read": [
+    {
+      "url": "https://www.acn.gov.it/portale/w/typo3-rilevato-sfruttamento-in-rete-della-cve-2026-125160",
+      "used_in": "unchanged"
+    },
+    {
+      "url": "https://dailysecurityreview.com/resources/cisa-adds-rejetto-hfs-and-typo3-flaws-to-known-exploited-list/",
+      "used_in": "unchanged"
+    },
+    {
+      "url": "https://dailysecurityreview.com/resources/six-apart-patches-exploited-movable-type-rce-cve-2026-125615/",
+      "used_in": "unchanged"
+    }
+  ],
+  "notes": "A shell redirection attempt was refused by the worker guard; log written with the Write tool instead.",
   "worker_role": "updater-deep",
   "worker_model": "sonnet"
 }

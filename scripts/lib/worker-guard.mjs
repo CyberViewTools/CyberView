@@ -82,6 +82,9 @@ const inside = (p, dir) => { const r = relative(dir, p); return r === "" || (!r.
 /** Pure: why reading this path is refused, or null. Workers read the checkout and /tmp; never a credential store. */
 export function readProblem(p, root) {
   if (!p) return null;
+  // Claude Code saves an oversized tool result (a long q.mjs list, a big page) to a file under ~/.claude/projects/ and the
+  // worker reads it back: that one place stays readable; the rest of ~/.claude (credentials, settings) does not
+  if (/\/\.claude\/projects\/[^/]+\/(?:[^/]+\/)*tool-results\/[^/]+$/.test(p) && !p.includes("/../")) return null;
   if (SECRET_PATHS.some((re) => re.test(p))) return "credential and process files are off limits for a worker";
   if (!inside(p, root) && !inside(p, "/tmp")) return "a worker reads only the CyberView checkout and /tmp";
   return null;

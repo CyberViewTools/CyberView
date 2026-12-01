@@ -50,6 +50,8 @@ test("credentials and process files are never read", () => {
   for (const f of ["/proc/self/environ", "/proc/1/environ", "~/.claude/.credentials.json", "~/.config/gh/hosts.yml", "~/.ssh/id_ed25519",
     "~/.git-credentials", "/repo/.git/config", "/etc/shadow", "~/.ccr/README.md", "/home/u/notes.txt"]) no("Read", { file_path: f });
   no("Grep", { pattern: "x", path: "/proc" });
+  ok("Read", { file_path: "~/.claude/projects/-home-u-cyberview/abc123/tool-results/toolu_01.txt" });
+  no("Read", { file_path: "~/.claude/projects/x/settings.json" });
   no("mcp__github__create_pull_request", {});
 });
 

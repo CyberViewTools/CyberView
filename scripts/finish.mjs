@@ -11,6 +11,7 @@ import { ROOT, DATA, readJson, writeJson, nowIso, readStatus } from "./lib/store
 import { heal, marked } from "./lib/conflicts.mjs";
 import { dataMode, protectDeletes } from "./lib/repo.mjs";
 import { fixNewEventNames } from "./lib/event-names.mjs";
+import { researcherHeartbeat } from "./lib/stages.mjs";
 // code and data on separate branches (scripts/lib/repo.mjs): data is committed to the data branch at ./data; anything a
 // job changed outside data/ (config/, docs/) is proposed to main as a pull request (scripts/propose.mjs), never pushed
 const BRANCH = dataMode(ROOT) === "branch", DDIR = BRANCH ? join(ROOT, "data") : ROOT;
@@ -22,11 +23,12 @@ const git = (...a) => run("git", a);
 const dgit = (...a) => spawnSync("git", a, { cwd: DDIR, encoding: "utf8", timeout: 300000 });
 
 const reg = readJson(join(ROOT, "routines.json"), { routines: [] }), r = reg.routines.find((x) => x.key === job);
-const st = readStatus(), key = (r && r.status_key) || `last_${job.replace(/-/g, "_")}_at`;
+let st = readStatus(); const key = (r && r.status_key) || `last_${job.replace(/-/g, "_")}_at`;
 const porcelain = dgit("status", "--porcelain", BRANCH ? "events" : "data/events").stdout.split("\n").filter(Boolean);
 const added = porcelain.filter((l) => l.startsWith("??") || l.startsWith("A ")).length, updated = porcelain.filter((l) => /^ ?M/.test(l)).length;
 st[key] = nowIso();
 if (job === "sweep") { st.last_sweep_added = added; st.last_sweep_updated = updated; }
+if (job === "sweep" || job === "backlog") st = researcherHeartbeat(st, dgit("status", "--porcelain", "--untracked-files=all", BRANCH ? "runs" : "data/runs").stdout.split("\n").filter(Boolean).map((l) => l.slice(3)), st[key]);
 writeJson(join(DATA, "status.json"), st);
 
 // a NEW event file whose name is not a valid id (capitals, spaces...) is renamed before the build, so a --force commit never

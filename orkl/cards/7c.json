@@ -241,11 +241,11 @@
   },
   "7ce18237f674f78572f56dfee89b3cf9d68233e2": {
     "sha1": "7ce18237f674f78572f56dfee89b3cf9d68233e2",
-    "status": "unread",
+    "status": "read",
     "partial": false,
-    "read_at": "2026-12-01T02:59:15Z",
+    "read_at": "2026-12-01T03:28:54Z",
     "model": "sonnet",
-    "summary": "News article reporting that about $7 million in Bitcoin from a wallet controlled by DarkSide ransomware operators was moved through multiple new wallets starting October 21, 2021, apparently to hinder tracing. It recounts DarkSide's Colonial Pipeline attack, the DoJ recovery of part of the ransom, and the group's rebrand as BlackMatter.",
+    "summary": "News article reporting that nearly $7 million in Bitcoin from a DarkSide ransomware wallet was moved through multiple new wallets from October 21, 2021, in what looks like money laundering. The timing coincides with the takedown of REvil infrastructure. It also recaps DarkSide's Colonial Pipeline attack, the FBI's recovery of part of the ransom, and the rebrand to BlackMatter.",
     "kind": "incident",
     "facts": {
       "actors": [
@@ -267,38 +267,33 @@
       ],
       "sectors": [
         {
-          "v": "fuel pipeline",
+          "v": "fuel",
           "q": "against the largest fuel pipeline in the"
         }
       ],
-      "countries": [
-        {
-          "v": "United States",
-          "q": "against the largest fuel pipeline in the United States, Colonial Pipeline."
-        }
-      ],
+      "countries": [],
       "dates": [
+        {
+          "v": "October 21, 2021",
+          "q": "the move started on October 21, 2021, at 7:05 AM (GMT)",
+          "what": "Start of the Bitcoin transfers from the DarkSide wallet"
+        },
+        {
+          "v": "June 7",
+          "q": "On June 7, the DoJ announced that it recovered 63.7 bitcoins",
+          "what": "DoJ announced recovery of part of the Colonial Pipeline ransom"
+        },
         {
           "v": "May 7",
           "q": "their most famous attack being on May 7, against the largest fuel pipeline in the",
           "what": "DarkSide attack on Colonial Pipeline"
-        },
-        {
-          "v": "June 7",
-          "q": "On June 7, the DoJ announced that it recovered 63.7 bitcoins of the ransom Colonial",
-          "what": "DoJ announced recovery of part of the Colonial Pipeline ransom"
-        },
-        {
-          "v": "October 21, 2021",
-          "q": "the move started on October 21, 2021, at 7:05 AM (GMT)",
-          "what": "DarkSide wallet funds began moving"
         }
       ],
       "tools": [],
       "techniques": [
         {
           "v": "money laundering",
-          "q": "Moving the funds this way is a typical money laundering technique that hinders tracing"
+          "q": "Moving the funds this way is a typical money laundering technique"
         }
       ],
       "cves": [],
@@ -308,35 +303,34 @@
           "q": "107 bitcoins from a DarkSide wallet were moved to a new wallet."
         },
         {
-          "v": "75 BTC",
-          "q": "Even if Colonial Pipeline paid the 75 BTC (around $5 million at the time) ransom,"
+          "v": "at least $90 million",
+          "q": "the ransomware gang had collected at least $90 million from its victims."
         },
         {
           "v": "63.7 bitcoins",
-          "q": "On June 7, the DoJ announced that it recovered 63.7 bitcoins of the ransom Colonial"
+          "q": "it recovered 63.7 bitcoins of the ransom Colonial"
         },
         {
-          "v": "$90 million",
-          "q": "the ransomware gang had collected at least $90 million from its victims."
+          "v": "75 BTC",
+          "q": "Colonial Pipeline paid the 75 BTC (around $5 million at the time) ransom,"
         }
       ]
     },
     "subject": {
       "type": "incident",
-      "name": "DarkSide Bitcoin wallet movement"
+      "name": "DarkSide Bitcoin cash-out"
     },
     "hedges": [
-      "The movement is described as 'what looks like a money laundering rollercoaster'.",
-      "The timing may be a result of the REvil takedown ('May be a result of what happened to the REvil ransomware operation').",
-      "Elliptic says the process continues still; the final destination of the funds is not stated."
+      "The wallet movement is described as 'what looks like a money laundering rollercoaster'",
+      "The timing 'aligns with' the REvil takedown; the report says the move 'may be a result' of it, not that it is confirmed"
     ],
-    "reason": "audit-wrong",
-    "tries": 0,
-    "audit": {
-      "at": "2026-12-01T03:15:18Z",
-      "ok": false,
-      "note": "hedges[2]: The text says Elliptic reports that small amounts have already been transferred to known exchanges. 'The final destination of the funds is not stated",
-      "by": "auditor"
-    }
+    "audit_history": [
+      {
+        "at": "2026-12-01T03:15:18Z",
+        "ok": false,
+        "note": "hedges[2]: The text says Elliptic reports that small amounts have already been transferred to known exchanges. 'The final destination of the funds is not stated",
+        "by": "auditor"
+      }
+    ]
   }
 }

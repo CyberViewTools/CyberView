@@ -469,25 +469,89 @@
   },
   "3becc93b313990606e6b4d68c06dc2c6639ceee0": {
     "sha1": "3becc93b313990606e6b4d68c06dc2c6639ceee0",
-    "status": "unread",
+    "status": "read",
     "partial": false,
-    "read_at": "2026-12-01T03:16:50Z",
+    "read_at": "2026-12-01T03:28:54Z",
     "model": "sonnet",
-    "summary": "",
-    "kind": "",
+    "summary": "BleepingComputer reports a new ransomware, Cr1ptT0r, built for embedded Linux systems, that encrypts data on internet-exposed D-Link DNS-320 NAS devices, likely via vulnerabilities in old firmware. Victims are directed to an OpenBazaar store to buy decryption keys. The operator also offers Synolocker keys. D-Link later issued an advisory.",
+    "kind": "malware-analysis",
     "facts": {
-      "actors": [],
-      "sectors": [],
+      "actors": [
+        {
+          "v": "Cr1ptT0r team",
+          "q": "Kind regards from the Cr1ptT0r team.",
+          "by": "the report (ransom note text)"
+        }
+      ],
+      "sectors": [
+        {
+          "v": "small businesses",
+          "q": "NAS devices, which are popular with small businesses to store and share data internally"
+        }
+      ],
       "countries": [],
-      "dates": [],
-      "tools": [],
-      "techniques": [],
+      "dates": [
+        {
+          "v": "2016",
+          "q": "the newest firmware revision came out in 2016",
+          "what": "Newest firmware revision for the D-Link DNS-320 was released"
+        },
+        {
+          "v": "2018",
+          "q": "a hard-coded backdoor was published in 2018",
+          "what": "Hard-coded backdoor published for ShareCenter DNS‑320L"
+        },
+        {
+          "v": "mid-2014",
+          "q": "The crew behind Synolocker shut down their website in mid-2014",
+          "what": "Synolocker crew shut down their website"
+        },
+        {
+          "v": "2/27/19",
+          "q": "Update 2/27/19: D-Link issued a security advisory for this ransomware.",
+          "what": "D-Link issued a security advisory"
+        }
+      ],
+      "tools": [
+        {
+          "v": "OpenBazaar",
+          "q": "Keys for unlocking files are sold via OpenBazaar marketplace"
+        },
+        {
+          "v": "Sodium crypto library",
+          "q": "this ransomware strain uses the Sodium crypto library"
+        }
+      ],
+      "techniques": [
+        {
+          "v": "brute-forcing",
+          "q": "matching the private key that unlocks the data in lack of a victim ID is possible via by brute-forcing"
+        }
+      ],
       "cves": [],
-      "figures": []
+      "figures": [
+        {
+          "v": "BTC 0.30672022",
+          "q": "for BTC 0.30672022 (about $1,200 at the current Bitcoin price)"
+        },
+        {
+          "v": "$19.99",
+          "q": "The cost for this is $19.99"
+        },
+        {
+          "v": "200 BTC",
+          "q": "all the unclaimed decryption key they had for 200 BTC"
+        }
+      ]
     },
-    "subject": null,
-    "hedges": [],
-    "reason": "value-not-in-quote",
-    "tries": 1
+    "subject": {
+      "type": "malware",
+      "name": "Cr1ptT0r"
+    },
+    "hedges": [
+      "Details are scarce at the moment; attack vector is described as most likely vulnerabilities in old firmware.",
+      "The Cr1ptT0r member says they are just interested in getting paid but cannot guarantee privacy.",
+      "The malware does not have a significant presence at the moment but it could turn into a nasty threat."
+    ]
   }
 }

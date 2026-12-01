@@ -161,7 +161,7 @@ Ruleset 1, for `main`:
 | Require deployments to succeed | off |
 | Require signed commits | off (the bots' commits are not signed) |
 | Require a pull request before merging | **on**; Required approvals **0** (GitHub does not let an author approve their own pull request, and job pull requests must merge by themselves); Dismiss stale pull request approvals, Require review from Code Owners, Require approval of the most recent reviewable push, Require conversation resolution: all off; Allowed merge methods: keep Squash allowed (`propose.mjs` uses it) |
-| Require status checks to pass | **on**; Add checks: `validate`, `browser-tests`, `sql-security-tests` (the jobs of `build.yml`, source GitHub Actions); Require branches to be up to date before merging: off (otherwise every job pull request needs a rebase before it can merge) |
+| Require status checks to pass | **on**; Add checks: `validate`, `browser-tests`, `sql-security-tests` (the jobs of `build.yml`) and `bot-guard` (`bot-guard.yml`, since 2026-11-30: a job's bot/* pull request merges by itself only inside what a job may change, scripts/lib/bot-guard.mjs), source GitHub Actions; Require branches to be up to date before merging: off (otherwise every job pull request needs a rebase before it can merge) |
 | Block force pushes | **on** |
 | Require code scanning results | off |
 

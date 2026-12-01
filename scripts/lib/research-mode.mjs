@@ -48,7 +48,7 @@ export function agentModel(role, models = {}) {
 export const researcherTask = (root, batch) =>
   `You are a CyberView researcher. In ${root} run \`node scripts/job-prompt.mjs researcher --batch ${batch}\` and carry out the printed instructions exactly and completely. Do not run any git command. End with the one line the instructions ask for.`;
 
-const AGENT = (m) => `Agent tool, subagent_type "general-purpose", model "${m}", run_in_background false`;
+const AGENT = (m) => `Agent tool, subagent_type "cv-worker", model "${m}", run_in_background false`;
 
 /** Pure: the DISPATCH lines for researcher subagents after a bounded flow span. plan: data/sweep-plan.json ({stories:
  *  [{batch}], deep: [batch...]}); flowTail: the flow's last line(s); fixer: the build-fixer task text. Returns the lines

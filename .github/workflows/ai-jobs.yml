@@ -124,8 +124,9 @@ jobs:
       # one step per sign-in method: a static credential must not sit next to the federation inputs
       - name: Run the job with Claude (identity federation)
         if: env.AUTH == 'wif'
-        uses: anthropics/claude-code-action@v1
+        uses: anthropics/claude-code-action@b316733c35db57a22f891345e735bf74e2ed4ac8 # v1.0.291
         env:
+          CYBERVIEW_GUARD_MODE: job
           GH_TOKEN: ${{ github.token }}
         with:
           github_token: ${{ github.token }}
@@ -135,6 +136,7 @@ jobs:
             --model ${{ steps.pick.outputs.model }}
             --max-turns ${{ steps.pick.outputs.turns }}
             --allowedTools "Bash,Read,Write,Edit,Glob,Grep,WebSearch,WebFetch,Task"
+            --settings '{"hooks":{"PreToolUse":[{"matcher":"*","hooks":[{"type":"command","command":"node scripts/worker-guard.mjs"}]}]}}' 
           anthropic_federation_rule_id: ${{ steps.auth.outputs.rule }}
           anthropic_organization_id: ${{ steps.auth.outputs.org }}
           anthropic_service_account_id: ${{ steps.auth.outputs.svac }}
@@ -142,8 +144,9 @@ jobs:
 
       - name: Run the job with Claude (API key)
         if: env.AUTH == 'apikey'
-        uses: anthropics/claude-code-action@v1
+        uses: anthropics/claude-code-action@b316733c35db57a22f891345e735bf74e2ed4ac8 # v1.0.291
         env:
+          CYBERVIEW_GUARD_MODE: job
           GH_TOKEN: ${{ github.token }}
         with:
           github_token: ${{ github.token }}
@@ -153,12 +156,14 @@ jobs:
             --model ${{ steps.pick.outputs.model }}
             --max-turns ${{ steps.pick.outputs.turns }}
             --allowedTools "Bash,Read,Write,Edit,Glob,Grep,WebSearch,WebFetch,Task"
+            --settings '{"hooks":{"PreToolUse":[{"matcher":"*","hooks":[{"type":"command","command":"node scripts/worker-guard.mjs"}]}]}}' 
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
 
       - name: Run the job with Claude (subscription token)
         if: env.AUTH == 'oauth'
-        uses: anthropics/claude-code-action@v1
+        uses: anthropics/claude-code-action@b316733c35db57a22f891345e735bf74e2ed4ac8 # v1.0.291
         env:
+          CYBERVIEW_GUARD_MODE: job
           GH_TOKEN: ${{ github.token }}
         with:
           github_token: ${{ github.token }}
@@ -168,6 +173,7 @@ jobs:
             --model ${{ steps.pick.outputs.model }}
             --max-turns ${{ steps.pick.outputs.turns }}
             --allowedTools "Bash,Read,Write,Edit,Glob,Grep,WebSearch,WebFetch,Task"
+            --settings '{"hooks":{"PreToolUse":[{"matcher":"*","hooks":[{"type":"command","command":"node scripts/worker-guard.mjs"}]}]}}' 
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
 
       - name: Check what was pushed

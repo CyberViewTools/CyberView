@@ -9,6 +9,7 @@
 //   node scripts/q.mjs seen <url>          was this URL already used as a source or read in a past run?
 //   node scripts/q.mjs leads [--days 3] [--tier gov|vendor|news] [--source X] [text]   new feed items and open leads, not yet used or rejected
 //   node scripts/q.mjs runs [--days 2]     what each job run did
+//   node scripts/q.mjs disputed [--since YYYY-MM-DD]   events the second review disputed, with its note
 //   node scripts/q.mjs kev [text] [--since YYYY-MM-DD]   known-exploited entries
 //   node scripts/q.mjs stats               counts by month and category
 //   add --json to find/kev/leads for machine-readable output
@@ -47,6 +48,12 @@ if (cmd === "find") {
   list.sort((a, b) => (a.date < b.date ? 1 : -1));
   if (flags.json) console.log(JSON.stringify(list.slice(0, limit)));
   else { list.slice(0, limit).forEach((e) => console.log(line(e))); console.log(`(${list.length} match${list.length === 1 ? "" : "es"}${list.length > limit ? `, first ${limit} shown` : ""})`); }
+} else if (cmd === "disputed") {
+  // the verify desk's disputed list (replaces a piped `node -e`, which workers may no longer run: 2026-11-30)
+  const list = events().filter((e) => (e.validation || {}).state === "disputed" && !e.duplicate_of && (!flags.since || e.date >= flags.since));
+  list.sort((a, b) => (a.date < b.date ? 1 : -1));
+  list.slice(0, flags.limit ? limit : 400).forEach((e) => console.log(e.id, "|", String((e.review || {}).note || "").slice(0, 160)));
+  console.log(`(${list.length} disputed)`);
 } else if (cmd === "dupes") {
   const q = tokens(text); if (!q.size) { console.log("give a title or description"); process.exit(1); }
   const scored = events().map((e) => {

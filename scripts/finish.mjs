@@ -12,6 +12,8 @@ import { heal, marked } from "./lib/conflicts.mjs";
 import { dataMode, protectDeletes } from "./lib/repo.mjs";
 import { fixNewEventNames } from "./lib/event-names.mjs";
 import { researcherHeartbeat } from "./lib/stages.mjs";
+import { unloggedAdded, unloggedLog } from "./lib/provenance.mjs";
+import { mkdirSync } from "node:fs";
 // code and data on separate branches (scripts/lib/repo.mjs): data is committed to the data branch at ./data; anything a
 // job changed outside data/ (config/, docs/) is proposed to main as a pull request (scripts/propose.mjs), never pushed
 const BRANCH = dataMode(ROOT) === "branch", DDIR = BRANCH ? join(ROOT, "data") : ROOT;
@@ -37,6 +39,23 @@ writeJson(join(DATA, "status.json"), st);
   const fresh = dgit("status", "--porcelain", "--untracked-files=all", "--", BRANCH ? "events" : "data/events").stdout.split("\n")
     .filter((l) => l.startsWith("??")).map((l) => l.slice(3).trim().replace(/^data\//, ""));
   for (const r of fixNewEventNames(DATA, fresh)) console.log(r.to ? `RENAMED ${r.from} -> ${r.to} (event file names are lowercase letters, digits and hyphens)` : `BAD NAME ${r.from}: no valid name could be made; the build reports it`);
+}
+// events no run log of this run lists: the researcher wrote them and left no log; record the job as their writer
+// (scripts/lib/provenance.mjs; 160 of 984 reviewed events had no writer on 2026-12-01)
+if (job === "sweep" || job === "backlog") {
+  try {
+    const rel = (l) => l.slice(3).trim().replace(/^data\//, "");
+    const runFiles = dgit("status", "--porcelain", "--untracked-files=all", "--", BRANCH ? "runs" : "data/runs").stdout.split("\n").filter((l) => l.startsWith("??")).map(rel).filter((f) => f.endsWith(".json"));
+    const logs = runFiles.map((f) => readJson(join(DATA, f), null)).filter(Boolean);
+    const evs = dgit("status", "--porcelain", "--untracked-files=all", "--", BRANCH ? "events" : "data/events").stdout.split("\n").filter(Boolean).map((l) => l.slice(0, 3) + rel(l));
+    const ids = unloggedAdded(evs, logs);
+    if (ids.length) {
+      const at = nowIso(), day = at.slice(0, 10), hm = at.slice(11, 13) + at.slice(14, 16);
+      mkdirSync(join(DATA, "runs", day), { recursive: true });
+      writeJson(join(DATA, "runs", day, `${hm}-${job}-unlogged.json`), unloggedLog(job, ids, at));
+      console.log(`UNLOGGED ${ids.length} event(s) no run log lists; recorded under ${job}-unlogged`);
+    }
+  } catch (e) { console.error(`finish: could not record unlogged events: ${e.message}`); }
 }
 const b = run("node", ["scripts/build.mjs"]);
 if (b.status !== 0) {

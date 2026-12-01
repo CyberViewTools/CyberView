@@ -4,38 +4,32 @@
     "key": "a-a6c351ea-01f1-4c9b-af75-cfbb3b269ed3",
     "kind": "actor",
     "name": "Kinsing",
-    "headline": "Kinsing: a Monero-mining Linux and cloud malware campaign active since 2019",
-    "in_short": "Kinsing is a cryptojacking campaign, also tracked as Money Libra, that hits exposed Docker, Redis and web applications to mine Monero. Vendors disagree on whether it is one actor or a malware name.",
+    "headline": "Kinsing: a Monero-mining campaign that preys on exposed cloud and container services",
+    "in_short": "Kinsing is a cryptojacking campaign seen since 2019. It breaks into misconfigured or unpatched cloud-native software, kills rival miners and runs a Monero miner. Aqua says it is unclear whether Kinsing is an actor or a malware name.",
     "sections": [
       {
         "h": "who",
         "sentences": [
           {
-            "t": "The catalogue lists Kinsing under the alias Money Libra.",
+            "t": "The catalogue record lists Kinsing under the alias Money Libra.",
             "cites": [
               "catalogue"
             ]
           },
           {
-            "t": "According to Aqua Nautilus, Kinsing first surfaced as a threat in 2019. Its first known attack hit the team's own misconfigured Docker API honeypot on December 15, 2019.",
+            "t": "Aqua Nautilus says Kinsing first surfaced as a threat in 2019. It says the first known attack hit its own misconfigured Docker API honeypot on December 15, 2019.",
             "cites": [
               "19fa8e4dfc650a5bcfcb504a8f38920f6061c863"
             ]
           },
           {
-            "t": "TrustedSec was first to report on it, on January 15, 2020. Alibaba Cloud reported it a day later as h2Miner. Aqua Nautilus says it gave the malware the name Kinsing in April 2020.",
+            "t": "Aqua says TrustedSec reported on Kinsing first, on January 15, 2020. Alibaba Cloud followed a day later and called it h2Miner. Aqua says it first named the malware Kinsing in April 2020.",
             "cites": [
               "19fa8e4dfc650a5bcfcb504a8f38920f6061c863"
             ]
           },
           {
-            "t": "Aqua Nautilus did not find a single answer on whether Kinsing is one threat actor, a malware name, or leaked source code.",
-            "cites": [
-              "19fa8e4dfc650a5bcfcb504a8f38920f6061c863"
-            ]
-          },
-          {
-            "t": "Aqua Nautilus says its infrastructure choices may suggest a connection to Russian-speaking countries, which could imply Russian origins. It frames this as speculation.",
+            "t": "Aqua says it found no single answer on whether Kinsing is one threat actor, a malware name or leaked source code. It says infrastructure choices may suggest a link to Russian-speaking countries, which could imply Russian origins.",
             "cites": [
               "19fa8e4dfc650a5bcfcb504a8f38920f6061c863"
             ]
@@ -46,33 +40,28 @@
         "h": "targets",
         "sentences": [
           {
-            "t": "Aqua Nautilus says the campaign targets 75 different applications. Most (91%) are open source, and 67% are runtime applications. It also reaches areas such as CI/CD tools like Jenkins.",
+            "t": "Aqua says the campaign targets 75 different applications. It says 91% are open source and 67% are runtime applications. It also reaches other cloud-native tools, such as the Jenkins CI/CD server. Aqua adds that its list is not exhaustive.",
             "cites": [
               "19fa8e4dfc650a5bcfcb504a8f38920f6061c863"
             ]
           },
           {
-            "t": "The same report says Kinsing adds new vulnerabilities after they are released. It lists flaws in Citrix NetScaler, Liferay, Oracle WebLogic, Log4Shell, Confluence, SaltStack and Openfire.",
-            "cites": [
-              "19fa8e4dfc650a5bcfcb504a8f38920f6061c863"
-            ]
-          },
-          {
-            "t": "Aqua Security described misconfigured, open Docker Daemon API ports as a target. Attempts were made nearly every day.",
+            "t": "Aqua reports that Kinsing exploits misconfigured open Docker Daemon API ports. It says the attacks ran for months, with thousands of attempts on nearly a daily basis.",
             "cites": [
               "ac19a28a330a89059e1e48bc2ec6f768c0ac1723"
             ]
           },
           {
-            "t": "Trend Micro showed Kinsing being installed through exposed Redis instances without authentication.",
+            "t": "Trend Micro captured Kinsing in honeypots running exposed Redis instances, which can be abused for remote code execution. It also reports Kinsing being deployed through the older Oracle WebLogic flaw CVE-2020-14882.",
             "cites": [
-              "00dcdb65370a0b56b2e7890e259ec8fb303d6924"
+              "00dcdb65370a0b56b2e7890e259ec8fb303d6924",
+              "78ccec1251c3e760af649e5f64e4bd6e0f3301be"
             ]
           },
           {
-            "t": "In 2022 Trend Micro saw attackers exploiting the older Oracle WebLogic flaw CVE-2020-14882 to deploy Kinsing.",
+            "t": "FortiGuard Labs lists Kinsing among several malware families delivered through the Apache ActiveMQ flaw CVE-2023-46604, in a report dated 2023-11-28. The report names no attacker group.",
             "cites": [
-              "78ccec1251c3e760af649e5f64e4bd6e0f3301be"
+              "15124cd241e97aea5ae626b15070f6ca8fe9d6a7"
             ]
           }
         ]
@@ -81,33 +70,27 @@
         "h": "methods",
         "sentences": [
           {
-            "t": "Aqua Nautilus says the main goal of Kinsing is to mine Monero. It runs an XMRIG miner under the name kdevtmpfsi.",
+            "t": "Aqua describes the typical chain. Kinsing exploits a vulnerable or misconfigured application, runs an infection script, and then runs a Monero miner. It says the main goal is to mine Monero.",
             "cites": [
               "19fa8e4dfc650a5bcfcb504a8f38920f6061c863"
             ]
           },
           {
-            "t": "In the Docker attacks, a container downloads the Go-based Kinsing malware. It disables security tools, kills rival miners and persists through cron. It then spreads over SSH using harvested credentials.",
-            "cites": [
-              "ac19a28a330a89059e1e48bc2ec6f768c0ac1723"
-            ]
-          },
-          {
-            "t": "Sysdig reports that the malware contacts command-and-control servers and downloads further scripts. It also uses SSH keys to move laterally.",
+            "t": "Sysdig describes a honeypot container that downloaded a shell script. The script turned off security services and killed other crypto-mining processes. It then installed Kinsing, which ran a miner called kdevtmpfsi.",
             "cites": [
               "c59a9712231310a14b27efe4a03041ca31f67049"
             ]
           },
           {
-            "t": "Aqua Nautilus says some scripts download a rootkit to hide the malware. It says Kinsing has used SSH for lateral movement.",
+            "t": "Aqua says Kinsing persists through a cron job and has used SSH for lateral movement. It says some scripts also download a rootkit to hide the malware.",
             "cites": [
               "19fa8e4dfc650a5bcfcb504a8f38920f6061c863"
             ]
           },
           {
-            "t": "Trend Micro describes a WebLogic chain in which a crafted HTTP request leads to a shell script. The script disables security features and cloud agents, removes rival miners and fetches Kinsing.",
+            "t": "Aqua's April 2020 alert describes the malware as a Golang Linux binary. It says a spreading script tries SSH with every user and key combination it finds.",
             "cites": [
-              "78ccec1251c3e760af649e5f64e4bd6e0f3301be"
+              "ac19a28a330a89059e1e48bc2ec6f768c0ac1723"
             ]
           }
         ]
@@ -116,27 +99,21 @@
         "h": "operations",
         "sentences": [
           {
-            "t": "Aqua Nautilus says its honeypots were targeted by Kinsing about eight times a day on average. It found 1,550 distinct binaries bearing the Kinsing name.",
+            "t": "Trend Micro published an analysis of the Kinsing rootkit in November 2020, according to Aqua. Aqua also reports that CyberArk compared Kinsing with the NSPPS malware in September 2021.",
             "cites": [
               "19fa8e4dfc650a5bcfcb504a8f38920f6061c863"
             ]
           },
           {
-            "t": "The same report estimates the mining take at about 18 XMR, or 3,100 USD, which it calls modest. It says it may have missed the full scope of the operation.",
+            "t": "Aqua reports finding 1,550 distinct binaries bearing the name kinsing. It says its honeypots were targeted by Kinsing about eight times a day on average. Aqua says it may not have understood the full scope of the mining operation.",
             "cites": [
               "19fa8e4dfc650a5bcfcb504a8f38920f6061c863"
             ]
           },
           {
-            "t": "Trend Micro reported in September 2022 that it had seen kdevtmpfsi miners as early as 2020.",
+            "t": "Aqua says Kinsing adds new vulnerabilities soon after they are released.",
             "cites": [
-              "6be938a17ffc04b412ca94eeaedd85c7d246b557"
-            ]
-          },
-          {
-            "t": "Other malware also seeks out Kinsing. A November 2022 attack that added the CHAOS remote access trojan killed competing malware such as Kinsing, according to the report.",
-            "cites": [
-              "00e4140ee83e4a98fd9cf2f4df2a4ee1082fadb7"
+              "19fa8e4dfc650a5bcfcb504a8f38920f6061c863"
             ]
           }
         ]
@@ -145,21 +122,21 @@
         "h": "takeaway",
         "sentences": [
           {
-            "t": "Keep Docker APIs, Redis and other services off the open internet, and require authentication on them. Patch internet-facing applications promptly.",
+            "t": "Keep Docker APIs, Redis and similar services off the open internet, or protect them with authentication. Patch exposed applications promptly, and watch for unexpected CPU use and new cron entries.",
             "cites": []
           }
         ]
       }
     ],
-    "status": "rejected",
+    "status": "parked",
     "based_on": "2309b360a63fc6fc003fa5347c3ec24074ebb72d",
-    "tries": 1,
+    "tries": 2,
     "by": "CyberView Tools AI",
-    "written_at": "2026-12-01T00:13:54Z",
+    "written_at": "2026-12-01T00:31:01Z",
     "writer_model": "sonnet",
     "reasons": [
       "unbacked"
     ],
-    "written_run": "9e42c74f"
+    "written_run": "61ae0845"
   }
 }

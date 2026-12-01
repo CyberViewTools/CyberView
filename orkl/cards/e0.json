@@ -309,25 +309,69 @@
   },
   "e03507dfb666e11df69ad415e99c32a6a85d3e28": {
     "sha1": "e03507dfb666e11df69ad415e99c32a6a85d3e28",
-    "status": "unread",
+    "status": "read",
     "partial": false,
-    "read_at": "2026-11-27T16:26:09Z",
-    "model": "haiku",
-    "summary": "",
-    "kind": "",
+    "read_at": "2026-12-01T00:31:43Z",
+    "model": "sonnet",
+    "summary": "Microsoft observed a new BlackCat (ALPHV) ransomware version, called Sphynx by the operators and BlackCat 3.0 by Microsoft, that embeds the Impacket framework and the RemCom tool to spread laterally and deploy the encryptor across a network. Microsoft saw affiliate Storm-0875 using it since July 2023. IBM X-Force also found Impacket strings in the encryptor.",
+    "kind": "malware-analysis",
     "facts": {
-      "actors": [],
+      "actors": [
+        {
+          "v": "Storm-0875",
+          "q": "Microsoft says they saw this new encrypted used by BlackCat affiliate 'Storm-0875' since July 2023.",
+          "by": "Microsoft"
+        },
+        {
+          "v": "DarkSide/BlackMatter",
+          "q": "is believed to be a rebrand of the DarkSide/BlackMatter gang, which was responsible for the attack on Colonial Pipeline.",
+          "by": "BleepingComputer (the report itself)"
+        }
+      ],
       "sectors": [],
       "countries": [],
-      "dates": [],
-      "tools": [],
-      "techniques": [],
+      "dates": [
+        {
+          "v": "July 2023",
+          "q": "Microsoft says they saw this new encrypted used by BlackCat affiliate 'Storm-0875' since July 2023.",
+          "what": "Microsoft first saw Storm-0875 using the new encryptor"
+        },
+        {
+          "v": "November 2021",
+          "q": "BlackCat, aka ALPHV, launched its operation in November 2021",
+          "what": "BlackCat operation launched"
+        }
+      ],
+      "tools": [
+        {
+          "v": "Impacket",
+          "q": "This version includes the open-source communication framework tool Impacket, which threat actors use to facilitate lateral"
+        },
+        {
+          "v": "Remcom",
+          "q": "Microsoft says that the encryptor embeds the Remcom hacking tool, which is a small remote shell"
+        }
+      ],
+      "techniques": [
+        {
+          "v": "lateral movement",
+          "q": "which threat actors use to facilitate lateral"
+        },
+        {
+          "v": "credential duping",
+          "q": "the BlackCat operation is using the Impacket framework for credential duping and remote service"
+        }
+      ],
       "cves": [],
       "figures": []
     },
-    "subject": null,
-    "hedges": [],
-    "reason": "value-not-in-quote",
-    "tries": 1
+    "subject": {
+      "type": "malware",
+      "name": "BlackCat Sphynx"
+    },
+    "hedges": [
+      "BlackCat is 'believed to be a rebrand of the DarkSide/BlackMatter gang'",
+      "Storm-0875 attribution comes from a private Microsoft advisory seen by BleepingComputer"
+    ]
   }
 }

@@ -142,11 +142,20 @@ export function matchEvent(title, evs, at = Date.now()) {
   return best || named();
 }
 
+/** Pure: when a lead became public. A regulator's breach register (kind "breach-notice", scripts/breaches.mjs) dates each
+ *  notice by its filing day, but posts it days later (California 1 to 14 days, Washington and Iowa about a week); the notice
+ *  is news on the day the register shows it, which the hourly collector's seen_at marks. Until 2026-12-01 these were aged by
+ *  the filing day and 30 of 56 US notices (Dexcom, Acadia Healthcare, Southwire, ICW Group...) closed unread as too old. */
+export function publicAt(l) {
+  const p = String((l && l.published) || ""), seen = String((l && l.seen_at) || "");
+  if (l && l.kind === "breach-notice" && seen && (!p || Date.parse(seen) > Date.parse(p))) return seen;
+  return p;
+}
 /** Reason to clear a lead, or "" to leave it open. */
 export function reason(lead, evs, today = new Date().toISOString().slice(0, 10)) {
   const t = String(lead.title || "");
   if (NOT_EVENT.test(t)) return "not an event (webinar, promotion, round-up or guide)";
-  const pub = String(lead.published || lead.seen_at || "").slice(0, 10);
+  const pub = String(publicAt(lead) || lead.seen_at || "").slice(0, 10);
   if (/^\d{4}-\d{2}-\d{2}$/.test(pub) && pub < new Date(Date.parse(today) - 6 * 864e5).toISOString().slice(0, 10)) return "expired: published more than 6 days ago";
   const m = matchEvent(t, evs, lead.published || lead.seen_at || Date.parse(today));
   return m ? `already on file as ${m.id}` : "";

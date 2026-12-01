@@ -13,7 +13,7 @@ import { createHash } from "node:crypto";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { DATA, readJson, writeJson, listEventFiles, dayAgo, nowIso, forEachSkipped, readStatus, runDays } from "./lib/store.mjs";
-import { tokens, matchEvent, NOT_EVENT } from "./triage.mjs";
+import { tokens, matchEvent, NOT_EVENT, publicAt } from "./triage.mjs";
 
 // words too common in this field to tell two stories apart
 const GENERIC = new Set(("cyber cyberattack cyberattacks attack attacks attacked attacker attackers hack hacked hacker hackers hacking breach breaches breached data security ransomware malware vulnerability vulnerabilities flaw flaws bug exploit exploited exploits exploitation " +
@@ -71,7 +71,7 @@ export function cluster(leads) {
   return [...groups.values()];
 }
 
-const INCIDENT = /\b(breach(ed|es)?|ransomware|hack(ed|ers?|ing)?|cyber[- ]?attacks?|attack(ed|s)?|stolen|leak(ed|s)?|data theft|extortion|outages?|disrupt(ed|ion|s)|interruptions?|shut ?down|compromised?|intrusion|espionage|malware|phishing campaign|backdoor|botnet|wiper|ddos)\b|ciberataque|ciberseguridad: ataque|ataque (hacker|cibern)|cyberangriff|hackerangriff|datenleck|cyberattaque|piratage|attacco (hacker|informatico)|siber sald|hacklendi|サイバー攻撃|不正アクセス|情報漏えい|流出|해킹|사이버 공격|유출|网络攻击|黑客|هجوم سيبراني|اختراق|кибератак|взлом/i;
+const INCIDENT = /\b(breach(ed|es)?|ransomware|hack(ed|ers?|ing)?|cyber[- ]?attacks?|attack(ed|s)?|stolen|leak(ed|s)?|data theft|extortion|outages?|disrupt(ed|ions?|s)|(cyber ?|cybersecurity |security |data )incidents?|data breach notifications?|systems? (went )?down|went offline|interruptions?|shut ?down|compromised?|intrusion|espionage|malware|phishing campaign|backdoor|botnet|wiper|ddos)\b|ciberataque|ciberseguridad: ataque|ataque (hacker|cibern)|cyberangriff|hackerangriff|datenleck|cyberattaque|piratage|attacco (hacker|informatico)|siber sald|hacklendi|サイバー攻撃|不正アクセス|情報漏えい|流出|해킹|사이버 공격|유출|网络攻击|黑客|هجوم سيبراني|اختراق|кибератак|взлом/i;
 export const ROUTINE = /weekly report|multiple vulnerabilit|mehrere schwachstellen|schwachstelle ermöglicht|security (update|advisory|bulletin|release)s?\b|patch tuesday|複数|脆弱性|vulnerabilità|vulnérabilités? dans|\[(neu|update)\]|vulnerabilidad(es)? en\b|vulnerabilidades? (no|na|em)\b|zaifliklar|zaiflik|уязвимост|ranjivost|ranljivost|sérülékenység|podatnoś|zranitelnost|güvenlik açığ|kwetsbaarhe|sårbarhe[dt]|haavoittuvuu|kerentanan|lỗ hổng|ثغرات|ثغرة|취약점|漏洞/i;
 // a routine bulletin about a critical flaw still goes to an agent, in any of these languages
 export const CRITICAL = /exploit|zero-day|0-day|actively|critical|kritisch|critique|kritik|kriti[čc]n|kritikus|cr[ií]tic|критич|krytycz|kritisk|kriittinen|nghiêm trọng|حرج|긴급|심각|緊急|严重/i;
@@ -121,7 +121,7 @@ export function story(group, evs = [], now = Date.now()) {
   add(vias.size >= 2 ? 3 : 0, `${vias.size} independent collectors`);
   // how new the report itself is (its publication time), not when a collector first happened to see it: an old bulletin
   // met for the first time is not news, and researchers were spending most of their slots rejecting those
-  const pubs = group.map((l) => Date.parse(l.published)).filter((t) => isFinite(t) && t <= now + 36e5), dated = pubs.length > 0, newest = dated ? Math.max(...pubs) : last;
+  const pubs = group.map((l) => Date.parse(publicAt(l))).filter((t) => isFinite(t) && t <= now + 36e5), dated = pubs.length > 0, newest = dated ? Math.max(...pubs) : last;
   const ageH = (now - newest) / 36e5;
   // a feed that gives no publication time earns nothing here: old posts met for the first time looked brand new
   add(!dated ? 0 : ageH < 6 ? 4 : ageH < 24 ? 2 : 0, ageH < 6 ? "published in the last 6 hours" : "published in the last day");

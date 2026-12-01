@@ -71,7 +71,7 @@ var BASIS={stated:"stated by the source",inferred:"inferred by "+AI_BY,keyword:"
 function basisNote(list,k){var b=k==="layer"?"layerBasis":"secgBasis",c={stated:0,inferred:0,keyword:0};list.forEach(function(e){if(own(c,e[b]))c[e[b]]++;});
   return (k==="layer"?"Attack surface":"Sector")+": "+c.stated+" "+BASIS.stated+", "+c.inferred+" "+BASIS.inferred+", "+c.keyword+" keyword-assigned from the wording (can be wrong).";}
 function basisEl(list,k){var p=el("p","cav basis",basisNote(list,k));p.dataset.basis=k;return p;}
-var BUILD={version:"2.08",date:"2026-12-01"};
+var BUILD={version:"2.09",date:"2026-12-01"};
 var viz={lane:"layer",mat:"layer"};
 var kev=[],ripples=null;
 function own(o,k){return typeof k==="string"&&Object.prototype.hasOwnProperty.call(o,k);}
@@ -2285,6 +2285,11 @@ function gridR(x){
   if(x.customers)return Math.min(20,5+Math.max(0,Math.log10(x.customers)-2)*3);
   return Math.min(16,8+(x.level||0)*1.5);
 }
+/* every grid ring gets an invisible hit disc: the drawn rings are thin dashed strokes, which a pointer or finger could not hit
+   (2026-12-01: none of 30 rings could be clicked at its centre). At least 11 px across the radius (22 px target), 16 on touch. */
+var gridTapped=null;
+function gridHit(g,r){g.append("circle").attr("class","hit").attr("r",Math.max(r+4,lastPointer==="touch"||!wide?16:11));}
+function gridRowInView(){var li=document.querySelector("#gRows li.on, #gNews li.on");if(li&&li.scrollIntoView)try{li.scrollIntoView({block:"nearest",behavior:reduced?"auto":"smooth"});}catch(z){li.scrollIntoView(false);}}
 /* news-reported outages: small hollow dotted rings in neutral ink, under the operators' rings; Grid view only */
 function gnR(x){return Math.min(5.5,3.5+(Math.min(x.count,4)-1)*0.6);}
 function drawGridNews(){
@@ -2294,9 +2299,9 @@ function drawGridNews(){
     var head="Reported in the news: "+x.place+(x.country?", "+gridCountry(x.country):""),body=gnTipBody(x);
     var g=gMarks.append("g").attr("class","gnews").attr("transform","translate("+px+","+py+")").attr("tabindex",0)
       .attr("aria-label",head+", "+x.count+" publisher"+(x.count===1?"":"s")+" ("+(x.verified?verifiedLabel(x.verified):"not checked by CyberView")+"; context, not a cyber event)");
-    g.append("circle").attr("r",r);
+    g.append("circle").attr("r",r);gridHit(g,r);
     var show=function(){tip(px,py,head,body);};
-    g.on("click",function(){gridUi.sel=x.id;gridMark();show();}).on("keydown",function(ev){if(ev.key==="Enter"){ev.preventDefault();gridUi.sel=x.id;gridMark();show();}});
+    g.on("click",function(){gridUi.sel=x.id;gridMark();gridRowInView();show();}).on("keydown",function(ev){if(ev.key==="Enter"){ev.preventDefault();gridUi.sel=x.id;gridMark();show();}});
     g.on("pointerenter",show).on("focus",show).on("pointerleave",hideTip).on("blur",hideTip);
     if(gridUi.sel===x.id){g.classed("gsel",true);g.insert("circle",":first-child").attr("class","gselr").attr("r",r+4);sel=show;}
   });
@@ -2312,10 +2317,17 @@ function drawGrid(){
     var g=gMarks.append("g").attr("class","gridm"+(x.scope==="outage"?" out":"")+(x.approx?" approx":"")).attr("transform","translate("+px+","+py+")").attr("tabindex",0)
       .attr("aria-label",x.name+", power grid "+GRID_KIND[x.kind]+" (context, not a cyber event)"+(x.url?" (opens the operator's page)":""));
     if(x.url)g.attr("role","link");
-    g.append("circle").attr("r",r);if(x.scope!=="outage")g.append("path").attr("d","M1.2,-4.2L-1.8,0.6H1.4L-0.8,4.4");
+    g.append("circle").attr("r",r);if(x.scope!=="outage")g.append("path").attr("d","M1.2,-4.2L-1.8,0.6H1.4L-0.8,4.4");gridHit(g,r);
     var show=function(){tip(px,py,head,body);};
-    if(x.url){var open=function(){var w=null;try{w=window.open(safeUrl(x.url),"_blank","noopener");}catch(z){}if(w)w.opener=null;};
-      g.on("click",open).on("keydown",function(ev){if(ev.key==="Enter"){ev.preventDefault();open();}});}
+    var open=function(){if(!x.url)return;var w=null;try{w=window.open(safeUrl(x.url),"_blank","noopener");}catch(z){}if(w)w.opener=null;};
+    /* Grid view: a tap or click picks the outage (tooltip, its row in the list); the operator's page opens from the row's link.
+       Map view: a click opens the operator's page; on touch the first tap shows the tooltip and a second tap on the same ring opens it. */
+    g.on("click",function(){
+      if(gv){gridUi.sel=x.id;gridMark();gridRowInView();show();return;}
+      if(lastPointer==="touch"&&gridTapped!==x.id){gridTapped=x.id;show();return;}
+      gridTapped=null;open();
+    }).on("keydown",function(ev){if(ev.key==="Enter"){ev.preventDefault();if(gv){gridUi.sel=x.id;gridMark();gridRowInView();show();}else open();}});
+    if(x.url||gv)g.style("cursor","pointer");
     g.on("pointerenter",show).on("focus",show).on("pointerleave",hideTip).on("blur",hideTip);
     if(gv&&gridUi.sel===x.id){g.classed("gsel",true);g.insert("circle",":first-child").attr("class","gselr").attr("r",r+5);selShow=show;}
   });
@@ -2997,8 +3009,10 @@ $("filtersBtn").addEventListener("click",function(){var on=!document.body.classL
 $("keysBtn").addEventListener("click",showKeys);
 document.addEventListener("fullscreenchange",fsSync);document.addEventListener("webkitfullscreenchange",fsSync);
 $("refresh").addEventListener("click",refresh);
-$("zin").addEventListener("click",function(){svg.transition().duration(reduced?0:250).call(zoom.scaleBy,1.8);});
-$("zout").addEventListener("click",function(){svg.transition().duration(reduced?0:250).call(zoom.scaleBy,1/1.8);});
+/* the + and - buttons zoom about the globe's centre (FX, FY), not the middle of the stage: on a wide screen the side panel puts
+   those apart, and every press slid what you were looking at towards the rail (2026-12-01) */
+$("zin").addEventListener("click",function(){svg.transition().duration(reduced?0:250).call(zoom.scaleBy,1.8,[FX,FY]);});
+$("zout").addEventListener("click",function(){svg.transition().duration(reduced?0:250).call(zoom.scaleBy,1/1.8,[FX,FY]);});
 $("zlayers").addEventListener("click",function(){layersToggle($("layers").hidden);});
 $("zreset").addEventListener("click",function(){state.spot=null;state.country=null;svg.transition().duration(reduced?0:350).call(zoom.transform,d3.zoomIdentity);render();});
 document.addEventListener("keydown",function(ev){

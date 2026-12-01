@@ -770,6 +770,11 @@ async def main():
             await g0.focus(); await pg.wait_for_timeout(150)
             tiptxt = await pg.text_content("#tip")
             ok("grid analysis: tooltip carries the notes", "seen also by: internet measurements (IODA) · news reports (2)" in tiptxt and "unusual for this hour of the week" in tiptxt and "context, not a cyber event" in tiptxt, tiptxt)
+            hit = await pg.evaluate("""(() => { const tp = document.getElementById('tip'); if (tp) tp.style.display = 'none'; const a = [...document.querySelectorAll('#svg g.gridm')].filter(g => g.getBoundingClientRect().width); if (!a.length) return 'none drawn';
+                return a.every(g => { const c = g.querySelector('circle.hit'), b = g.getBoundingClientRect(), t = document.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2);
+                  return c && +c.getAttribute('r') >= 11 && (!t || !t.closest('#svg') || !!t.closest('#svg [tabindex]')); }) || a.map(g => { const b = g.getBoundingClientRect(), t = document.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2); return t ? (t.id || t.tagName) : 'none'; }).join(','); })()""")
+            ok("grid: every ring can be clicked at its centre (invisible hit disc, at least 11 px; a ring stacked under another hits that one)", hit is True, hit)
+            await pg.evaluate("(() => { const tp = document.getElementById('tip'); if (tp) tp.style.display = ''; })()")
             hrefs = await pg.eval_on_selector_all("#layers a", "as => as.map(a => a.getAttribute('href'))")
             ok("grid: operator links kept, links off the allowlist dropped", "https://www.hydroquebec.com/outages/" in hrefs and not any(h and ("evil" in h or h.startswith("javascript")) for h in hrefs), hrefs)
             await chip.click(); await pg.wait_for_timeout(200)
@@ -848,9 +853,9 @@ async def main():
             ok("grid news: injected markup stays text", await pg.locator("#pwn5").count() == 0 and await pg.locator("#gNewsSec img").count() == 0)
             ok("grid news: never counted as incidents and never called an attack by CyberView", "5 incidents open" in await pg.inner_text("#gCount") and await pg.locator("#gRows li").count() == 7
                and "never counted as incidents" in ntxt and "an outage is not an attack" in ntxt)
-            ok("grid news: drawn as hollow dotted rings in neutral ink, under the operators' rings", await pg.locator("#svg g.gnews").count() == 3 and await pg.evaluate("""(() => { const cs = [...document.querySelectorAll('#svg g.gnews circle')]; return cs.length === 3 && cs.every(c => { const s = getComputedStyle(c); return s.fill === 'none' && s.strokeDasharray !== 'none' && !/--c-/.test(c.getAttribute('stroke') || ''); }); })()""")
+            ok("grid news: drawn as hollow dotted rings in neutral ink, under the operators' rings", await pg.locator("#svg g.gnews").count() == 3 and await pg.evaluate("""(() => { const cs = [...document.querySelectorAll('#svg g.gnews circle:not(.hit)')]; return cs.length === 3 && cs.every(c => { const s = getComputedStyle(c); return s.fill === 'none' && s.strokeDasharray !== 'none' && !/--c-/.test(c.getAttribute('stroke') || ''); }); })()""")
                and await pg.evaluate("(() => { const a = [...document.querySelectorAll('#svg g.gnews, #svg g.gridm')]; return a.findIndex(g => g.classList.contains('gridm')) > a.findIndex(g => g.classList.contains('gnews')) && a.filter(g => g.classList.contains('gnews')).every(g => a.indexOf(g) < a.findIndex(x => x.classList.contains('gridm'))); })()"))
-            nr = await pg.evaluate("(() => [Math.max(...[...document.querySelectorAll('#svg g.gnews > circle')].map(c => +c.getAttribute('r'))), Math.min(...[...document.querySelectorAll('#svg g.gridm:not(.out) > circle')].map(c => +c.getAttribute('r')))])()")
+            nr = await pg.evaluate("(() => [Math.max(...[...document.querySelectorAll('#svg g.gnews > circle:not(.hit)')].map(c => +c.getAttribute('r'))), Math.min(...[...document.querySelectorAll('#svg g.gridm:not(.out) > circle:not(.hit)')].map(c => +c.getAttribute('r')))])()")
             ok("grid news: rings smaller than the incidents'", nr[0] < nr[1], nr)
             await pg.locator("#svg g.gnews").first.focus(); await pg.wait_for_timeout(150)
             ntip = await pg.text_content("#tip") or ""

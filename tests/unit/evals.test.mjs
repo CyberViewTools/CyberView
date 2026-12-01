@@ -272,3 +272,17 @@ test("writerAt: the last writing run at or before the review; reviewers never co
   assert.equal(writerAt(idx, "acme-breach-2026-11", "2026-11-22T11:00:00Z").role, "updater");
   assert.equal(writerAt(idx, "nobody-knows", "2026-11-22T11:00:00Z").role, "unknown");
 });
+
+const rej = (code, e) => REJECTED[code].test(e);
+test("hedge-lost (rejected, kept measurable): a hedge in the evidence quote must survive into the summary sentence that reports it", () => {
+  const q = [{ url: A, quote: "The group claimed it stole 2 TB of customer records from Acme's servers." }];
+  assert.ok(rej("hedge-lost", ev({ evidence: q, summary: "The group stole 2 TB of customer records from Acme's servers, according to its leak site." })));
+  assert.ok(!rej("hedge-lost", ev({ evidence: q, summary: "The group claimed it stole 2 TB of customer records from Acme's servers." })));
+  assert.ok(!rej("hedge-lost", ev({ evidence: q, summary: "Acme said its web shop was offline for six hours on Friday." })), "a sentence about something else");
+});
+test("claim-no-evidence (rejected, kept measurable): exploitation, theft or an actor in the summary needs an evidence quote that says so", () => {
+  assert.ok(rej("claim-no-evidence", ev({ summary: "Acme said attackers exploited a flaw and copied 1,200 customer records on November 21." })));
+  assert.ok(!rej("claim-no-evidence", ev({ summary: "Acme said attackers exploited a flaw and copied 1,200 customer records on November 21.", evidence: [{ url: A, quote: "On 21 November attackers exploited a flaw and copied 1,200 customer records." }] })));
+  assert.ok(rej("claim-no-evidence", ev({ actor: "Scattered Spider", summary: "Acme said Scattered Spider copied 1,200 customer records on November 21." })));
+  assert.ok(!rej("claim-no-evidence", ev()), "the clean event");
+});

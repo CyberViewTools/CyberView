@@ -41,7 +41,7 @@ import { DATA, ROOT, readJson, writeJson, nowIso, readStatus } from "./lib/store
 import { get } from "./lib/net.mjs";
 import { nextHealth, due } from "./lib/backoff.mjs";
 import { regionOf } from "./metrics.mjs";
-import { CYBER, isAggregator, knownLeads } from "./osint.mjs";
+import { readsCyber, isAggregator, knownLeads } from "./osint.mjs";
 
 const BASE = "https://data.gdeltproject.org/gdeltv2/";
 export const STREAMS = { english: { name: "gdelt-gkg", last: "lastupdate.txt", suffix: ".gkg.csv.zip" },
@@ -182,7 +182,7 @@ export function themeHits(counts, themes) { let n = 0; for (const t of themes) n
 /** Pure: does this headline read as cyber? The feed filter's words (osint.mjs CYBER, many languages) plus config
  *  title_words (plain text, matched case-insensitively anywhere: words for languages the feed filter does not cover). */
 export function cyberTitle(title, words = []) {
-  if (CYBER.test(title)) return true;
+  if (readsCyber(title)) return true;
   const t = String(title).toLowerCase();
   return (Array.isArray(words) ? words : []).some((w) => typeof w === "string" && w.length >= 3 && t.includes(w.toLowerCase()));
 }

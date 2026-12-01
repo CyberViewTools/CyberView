@@ -29,7 +29,7 @@ import { pathToFileURL } from "node:url";
 import { DATA, ROOT, readJson, writeJson, listEventFiles, dayAgo, nowIso, readStatus } from "./lib/store.mjs";
 import { nextHealth, due } from "./lib/backoff.mjs";
 import { retryAfterMs } from "./lib/net.mjs";
-import { parseFeed, CYBER as FEED_CYBER } from "./collect.mjs";
+import { parseFeed, CYBER as FEED_CYBER, cyberTest } from "./collect.mjs";
 import { collect as collectStatusPages } from "./status-pages.mjs";
 
 const UA = "cyberview-collector/1.0 (+https://cyberview.tools)";
@@ -39,6 +39,8 @@ const iso = (d) => { const t = Date.parse(d); return isNaN(t) ? "" : new Date(t)
 const https = (u) => (/^https:\/\/[^\s"'<>]+$/.test(String(u || "")) ? String(u) : "");
 // plus the feed filter's words in every language the standing searches ask in ("vazamento de dados", "tấn công mạng", "網路攻擊")
 export const CYBER = new RegExp("cyber|hack|ransom|breach|malware|botnet|phish|ddos|vulnerab|exploit|intrusion|data (theft|leak)|spyware|zero-?day|cve-\\d|ciber|siber|サイバー|사이버|سيبران|outage|incident de sécurité|datenleck|angriff|tấn công mạng|" + FEED_CYBER.source, "i");
+/** Pure: does this text read as cyber to the search collectors? A product, place or shopping name ("Cybertruck", "Cyber Monday") does not count (collect.mjs CYBER_NAMES). */
+export const readsCyber = (text) => cyberTest(CYBER, text);
 
 async function get(url, as = "json") {
   const r = await fetch(url, { headers: { "user-agent": UA, accept: as === "json" ? "application/json" : "application/rss+xml, application/xml, text/xml, */*" }, signal: AbortSignal.timeout(25000) });
@@ -141,7 +143,7 @@ export function parseRansomwareLive(list, hours = 48, now = Date.now()) {
 }
 /** Hacker News (Algolia): stories with real discussion. */
 export function parseHn(d, minPoints = 40) {
-  return (d && Array.isArray(d.hits) ? d.hits : []).filter((h) => h && h.title && https(h.url) && (h.points || 0) >= minPoints && CYBER.test(h.title) && !/ransomware\.live/.test(h.url))
+  return (d && Array.isArray(d.hits) ? d.hits : []).filter((h) => h && h.title && https(h.url) && (h.points || 0) >= minPoints && readsCyber(h.title) && !/ransomware\.live/.test(h.url))
     .map((h) => ({ title: txt(h.title, 200), url: h.url, published: iso(h.created_at), summary: txt(`${h.points} points, ${h.num_comments || 0} comments on Hacker News.`, 300), source: "Hacker News" }));
 }
 /** Statuspage.io incidents (Cloudflare, GitHub): major and critical only. */
@@ -233,7 +235,7 @@ async function leads() {
         if (it.published && Date.parse(it.published) < cutoff && !it.status_id) continue;   // a long outage can have started earlier
         // search engines hand back the same story under changing redirect links: one lead per publisher and headline
         const tk = it.source + "|" + norm(it.title); if (knownTitle.has(tk)) continue;
-        if (SEARCH.has(name) && !CYBER.test(it.title + " " + (it.summary || ""))) continue;
+        if (SEARCH.has(name) && !readsCyber(it.title + " " + (it.summary || ""))) continue;
         known.add(it.url); knownTitle.add(tk); n++;
         out.push({ seen_at: now, source: txt(it.source, 80), tier: it.tier, via: name, title: it.title, url: it.url, published: it.published || "", summary: it.summary || "",
           ...(it.kind ? { kind: it.kind } : {}), ...(it.lang || name !== "gdelt" ? { lang: it.lang || "en" } : {}), ...(it.region ? { region: it.region } : {}), ...(it.country ? { country: it.country } : {}),

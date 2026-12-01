@@ -41,3 +41,22 @@ test("a page that would not load is retried once an hour later, then dropped; an
   assert.equal(handledFrom([{ at: "2026-11-19T14:00:00Z", outcome: "unreachable", urls: [u] }, { at: "2026-11-19T15:30:00Z", outcome: "unreachable", urls: [u] }], t).has(u), true, "two failures: dropped");
   assert.equal(handledFrom([{ at: "2026-11-18T10:00:00Z", outcome: "unchanged", urls: [u] }], t).has(u), true);
 });
+
+test("onFileLinks + candidates: a story closed already on file pins its pages to that event for the updater", async () => {
+  const { onFileLinks } = await import("../../scripts/updates.mjs");
+  const m = onFileLinks([
+    { reason: "already on file: buda-odoo-breach-2026-11 (triage)", urls: ["https://a.example/buda-190k", "http://insecure.example/x"] },
+    { reason: "triage: vendor blog", urls: ["https://b.example/blog"] },
+  ]);
+  assert.equal(m.get("https://a.example/buda-190k"), "buda-odoo-breach-2026-11");
+  assert.equal(m.has("http://insecure.example/x"), false);
+  assert.equal(m.has("https://b.example/blog"), false);
+  const ev = { id: "buda-odoo-breach-2026-11", title: "Latin American exchange Buda says an attacker reached its Odoo accounting system", date: "2026-11-27", first_seen: "2026-11-27T10:00:00Z", severity: 2, sources: [] };
+  const lead = { url: "https://a.example/buda-190k", title: "Buda suffers cyberattack, exposing data of 190K users across Latin America", kind: "news", source: "a.example", tier: "news", published: "2026-11-30T12:00:00Z" };
+  const now = Date.parse("2026-12-01T00:00:00Z");
+  assert.equal(candidates([lead], [ev], new Set(), now, 48).length, 0, "the title alone matches no event");
+  const c = candidates([lead], [ev], new Set(), now, 48, { onFile: m });
+  assert.equal(c.length, 1); assert.equal(c[0].id, ev.id); assert.equal(c[0].leads[0].url, lead.url);
+  const gone = candidates([lead], [], new Set(), now, 48, { onFile: m });
+  assert.equal(gone.length, 0, "a pin to an event that is not there gives nothing");
+});

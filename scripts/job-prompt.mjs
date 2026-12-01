@@ -72,7 +72,8 @@ if (job === "researcher") {
 } else if (job === "backlog-triager") {
   const plan = readJson(join(DATA, "backlog-plan.json"), { batches: [] }), mine = (plan.batches || [])[Number(batch) - 1] || [];
   assignment = `YOUR ASSIGNMENT (backlog triager ${batch}): ${mine.length} stories. Answers file: ${join(DATA, "backlog-triage-" + batch + ".json")}\n`
-    + mine.map((s) => `  ${s.id}  ${String(s.title).slice(0, 150)}  [${s.publishers} publisher${s.publishers === 1 ? "" : "s"}: ${(s.sources || []).join(", ").slice(0, 70)}${(s.kinds || []).includes("exploited") ? "; exploited" : ""}${(s.langs || []).some((l) => l && l !== "en") ? "; " + s.langs.join("/") : ""}; published ${String(s.published).slice(5, 16)}${s.dated ? "" : " (date not given)"}]`).join("\n");
+    + mine.map((s) => `  ${s.id}  ${String(s.title).slice(0, 150)}  [${s.publishers} publisher${s.publishers === 1 ? "" : "s"}: ${(s.sources || []).join(", ").slice(0, 70)}${(s.kinds || []).includes("exploited") ? "; exploited" : ""}${(s.langs || []).some((l) => l && l !== "en") ? "; " + s.langs.join("/") : ""}; published ${String(s.published).slice(5, 16)}${s.dated ? "" : " (date not given)"}]`).join("\n")
+    + onFileIds(10, 400);
 } else if (job === "updater") {
   const pf = /^update-plan(-[A-Za-z0-9-]+)?\.json$/.test(process.env.CYBERVIEW_UPDATE_PLAN || "") ? process.env.CYBERVIEW_UPDATE_PLAN : "update-plan.json";
   const plan = readJson(join(DATA, pf), { batches: [] }), mine = (plan.batches || [])[Number(batch) - 1] || [];
@@ -199,3 +200,11 @@ const parts = block("Shared preamble").split(/\n\s*\n/), want = new Set((PROFILE
 let pre = parts.filter((p) => want.has(KIND(p.trim().split("\n")[0]))).join("\n\n");
 if (worker) pre += "\n\nWORKER: you are one of several workers started by a script. Do NOT run any git command and do not edit data/status.json; the script commits after you. Finish with your run log and a passing `node scripts/build.mjs` where your instructions ask for it.";
 process.stdout.write(pre + "\n\n" + block(HEADINGS[job]) + "\n" + (assignment ? "\n" + assignment + "\n" : ""));
+
+/** The events on the map, newest first, by id (a descriptive slug), for the backlog triagers' "already on file" answers
+ *  (2026-12-01: about a quarter of what researchers skipped on 30 November and 1 December was already on file). */
+function onFileIds(days, max) {
+  const since = Date.now() - days * 864e5, ids = listEventFiles().map((x) => x.e).filter((e) => e && e.id && !e.duplicate_of && Date.parse(e.first_seen || 0) > since)
+    .sort((a, b) => String(b.first_seen).localeCompare(String(a.first_seen))).slice(0, max).map((e) => e.id);
+  return ids.length ? `\nEVENTS ALREADY ON THE MAP (filed in the last ${days} days, newest first; ids describe them):\n${ids.map((i) => "  " + i).join("\n")}` : "";
+}

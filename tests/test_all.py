@@ -715,11 +715,13 @@ async def main():
              "largest": {"id": "grid-hydroquebec-qc-202611190900", "name": "Hydro-Québec: 152,300 customers without power", "peak_customers": 152300, "checked": {"decision": "weather"}},
              "causes": [{"cause": "Vegetation", "customers": 120000}, {"cause": "Equipment failure", "customers": 30000}], "wow": {"cur": 700000, "prev": 112000}},
             {"source": "ukpn", "region": "<img src=x id=pwn4>London", "country": "GB", "incidents": 2, "customer_hours": 41000, "largest": None, "causes": {"Underground cable fault": 9000}},
-            {"source": "bchydro", "region": "British Columbia", "country": "CA", "incidents": 1, "customer_hours": 9000, "causes": []},
-            {"source": "eskom", "region": "South Africa", "customer_hours": "lots"}]}}
+            {"source": "eskom", "region": "South Africa", "customer_hours": "lots"},
+            {"source": "enre-edesur", "region": "Buenos Aires", "name": "Buenos Aires (Edesur area)", "country": "AR", "incidents": 1, "customer_hours": 9000, "causes": []}]},
+            "coverage": {"total": 57, "reporting": 54, "countries": 24, "names": {"enre-edesur": "ENRE (Edesur area)", "<b>": "x"}}}
         json.dump(tj, open(tp, "w"))
         # v1.47: the Grid view reads the same 30-day trends from the bundle (docs["grid/analysis"].trends)
         bg["docs"]["grid/analysis"]["trends"] = copy.deepcopy(tj["grid"]["trends"])
+        bg["docs"]["grid/analysis"]["coverage"] = copy.deepcopy(tj["grid"]["coverage"])
         # v1.50: outages reported in the news, not checked (shape of data/grid/news.json from scripts/grid-news.mjs)
         bg["docs"]["grid/news"] = {"updated_at": iso(0.1), "items": [
             {"id": "gn-ua-kyiv-2026111906", "country": "UA", "region": "", "place": "Kyiv", "lat": 50.45, "lng": 30.52, "approx": True, "figure": None,
@@ -827,7 +829,7 @@ async def main():
             fills = await pg.eval_on_selector_all("#gBars .gfill", "fs => [...new Set(fs.map(f => getComputedStyle(f).backgroundColor))]")
             widths = await pg.eval_on_selector_all("#gBars .gfill", "fs => fs.map(f => f.getBoundingClientRect().width)")
             ok("grid view: trend bars single colour, largest first", len(fills) == 1 and len(widths) == 3 and widths[0] > widths[1] > widths[2] > 0, [fills, widths])
-            ok("grid view: trend caveats underneath", await pg.evaluate("(() => { const b = document.getElementById('gBars'), c = document.querySelector('#gTrend .gcav'); return !!(b.compareDocumentPosition(c) & Node.DOCUMENT_POSITION_FOLLOWING) && /not cyber events/.test(c.textContent); })()"))
+            ok("grid view: trend caveats underneath", await pg.evaluate("(() => { const b = document.getElementById('gBars'), c = document.querySelector('#gTrend .gcav'); return !!(b.compareDocumentPosition(c) & Node.DOCUMENT_POSITION_FOLLOWING) && /not cyber events/.test(c.textContent) && /57 public grid operators and agencies in 24 countries/.test(c.textContent) && !/six operators/.test(c.textContent); })()"))
             ok("grid view: trend region names stay text", "<img src=x id=pwn4>London" in await pg.inner_text("#gTrend") and await pg.locator("#pwn4").count() == 0)
             # v1.50: third tier, outages reported in the news, not checked
             ntxt = await pg.inner_text("#gNewsSec")
@@ -929,9 +931,10 @@ async def main():
             widths = await pg.eval_on_selector_all("#gridBars .gfill", "fs => fs.map(f => f.getBoundingClientRect().width)")
             ok("grid trends: bars sorted largest first and scaled", len(widths) == 3 and widths[0] > widths[1] > widths[2] > 0, widths)
             cav = await pg.text_content("#grid .gcav")
-            ok("grid trends: caveats underneath", "operator-reported" in cav and "six operators only" in cav and "not cyber events" in cav and await pg.evaluate("(() => { const b = document.getElementById('gridBars'), c = document.querySelector('#grid .gcav'); return !!(b.compareDocumentPosition(c) & Node.DOCUMENT_POSITION_FOLLOWING); })()"), cav)
+            ok("grid trends: caveats underneath", "operator-reported" in cav and "57 public grid operators and agencies in 24 countries (54 answered in the latest run)" in cav and "six operators" not in cav and "not cyber events" in cav and await pg.evaluate("(() => { const b = document.getElementById('gridBars'), c = document.querySelector('#grid .gcav'); return !!(b.compareDocumentPosition(c) & Node.DOCUMENT_POSITION_FOLLOWING); })()"), cav)
             gtxt = await pg.inner_text("#grid")
             ok("grid trends: incidents opened and the largest shown", "4 incidents opened" in gtxt and "largest: Hydro-Québec: 152,300 customers without power" in gtxt and "this week 700K, week before 112K" in gtxt, gtxt[:600])
+            ok("grid trends: a newer source is labelled by its name, not its key", "ENRE (Edesur area), Buenos Aires (Edesur area)" in gtxt and "enre-edesur" not in gtxt, gtxt[:900])
             ok("grid trends: AI-checked cause labelled", "checked by CyberView Tools AI: weather" in gtxt)
             ok("grid trends: injected markup stays text", "<img src=x id=pwn4>London" in gtxt and await pg.locator("#pwn4").count() == 0 and await pg.locator("#grid img").count() == 0)
             tt = await pg.locator("#gridBars .gbar").first.get_attribute("title")
@@ -2222,9 +2225,7 @@ async def main():
         for k in ("sectors", "surface"): ev_k.pop(k, None)
         ev_k["title"] = "VPN gateway flaw exploited at a regional council"
         ev_k["sector"] = "Government"
-        # keyword placement reads the title, products, tags and sector (app.js `lh`): clear the live event's own products and
-        # tags, or a real event's words decide it (2026-11-30: an ABB advisory's "industrial" placed it under OT, not the edge)
-        ev_k["products"] = []; ev_k["tags"] = []
+        ev_k["products"] = []; ev_k["tags"] = []  # the keyword rule reads products and tags too: a live ICS advisory (ABB, 2026-11-30) placed it in OT
         tech[2]["sectors"] = {"values": ["bogus"], "basis": "stated"}  # off the list: ignored, the keyword rule places it
         tech[2]["surface"] = {"value": "web-app", "basis": "maybe"}
 

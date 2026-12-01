@@ -71,7 +71,7 @@ var BASIS={stated:"stated by the source",inferred:"inferred by "+AI_BY,keyword:"
 function basisNote(list,k){var b=k==="layer"?"layerBasis":"secgBasis",c={stated:0,inferred:0,keyword:0};list.forEach(function(e){if(own(c,e[b]))c[e[b]]++;});
   return (k==="layer"?"Attack surface":"Sector")+": "+c.stated+" "+BASIS.stated+", "+c.inferred+" "+BASIS.inferred+", "+c.keyword+" keyword-assigned from the wording (can be wrong).";}
 function basisEl(list,k){var p=el("p","cav basis",basisNote(list,k));p.dataset.basis=k;return p;}
-var BUILD={version:"2.09",date:"2026-11-30"};
+var BUILD={version:"2.09",date:"2026-12-01"};
 var viz={lane:"layer",mat:"layer"};
 var kev=[],ripples=null;
 function own(o,k){return typeof k==="string"&&Object.prototype.hasOwnProperty.call(o,k);}
@@ -479,18 +479,29 @@ function cleanGridTrendRow(key,r){
   var w=r.wow||r.week_over_week||r.week,wow=null;
   if(w&&typeof w==="object"){var a=numIn(w.cur!=null?w.cur:w.this_week!=null?w.this_week:w.customer_hours,0,1e12),b=numIn(w.prev!=null?w.prev:w.last_week!=null?w.last_week:w.prev_customer_hours,0,1e12);if(a!==null&&b!==null)wow={cur:a,prev:b};}
   var cov=numIn(r.coverage,0,1);
-  return {source:/^[a-z0-9_-]+$/.test(src)?src:"",country:/^[A-Z]{2}$/.test(cc)?cc:"",region:region,hours:ch,incidents:inc===null?null:Math.round(inc),largest:largest,causes:causes.slice(0,5),wow:wow,coverage:cov};
+  return {source:/^[a-z0-9_-]+$/.test(src)?src:"",country:/^[A-Z]{2}$/.test(cc)?cc:"",region:region,name:str(r.name,120),hours:ch,incidents:inc===null?null:Math.round(inc),largest:largest,causes:causes.slice(0,5),wow:wow,coverage:cov};
+}
+/* how much the grid figures cover (scripts/build.mjs gridCoverage, counted at every build) */
+function cleanGridCov(c){
+  if(!c||typeof c!=="object")return null;
+  var t=numIn(c.total,1,1e4),r=numIn(c.reporting,0,1e4),n=numIn(c.countries,0,300),names={};
+  if(t===null)return null;
+  if(c.names&&typeof c.names==="object")Object.keys(c.names).slice(0,300).forEach(function(k){if(/^[a-z0-9_-]{1,40}$/.test(k))names[k]=str(c.names[k],60);});
+  return {total:Math.round(t),reporting:r===null?null:Math.min(Math.round(r),Math.round(t)),countries:n===null?null:Math.round(n),names:names};
+}
+function gridCovText(c){
+  return c.total+" public grid operators and agencies"+(c.countries?" in "+c.countries+" countr"+(c.countries===1?"y":"ies"):"")+(c.reporting!==null&&c.reporting<c.total?" ("+c.reporting+" answered in the latest run)":"");
 }
 function cleanGridTrends(g){
   if(!g||typeof g!=="object"||!g.trends||typeof g.trends!=="object")return null;
   var t=g.trends,rows=[];
   var reg=t.regions&&typeof t.regions==="object"?t.regions:null;
-  if(Array.isArray(reg))reg.slice(0,60).forEach(function(r){rows.push(cleanGridTrendRow("",r));});
-  else if(reg)Object.keys(reg).slice(0,60).forEach(function(k){if(reg[k]&&typeof reg[k]==="object"&&!Array.isArray(reg[k]))rows.push(cleanGridTrendRow(k,reg[k]));});
+  if(Array.isArray(reg))reg.slice(0,600).forEach(function(r){rows.push(cleanGridTrendRow("",r));});
+  else if(reg)Object.keys(reg).slice(0,600).forEach(function(k){if(reg[k]&&typeof reg[k]==="object"&&!Array.isArray(reg[k]))rows.push(cleanGridTrendRow(k,reg[k]));});
   else Object.keys(t).slice(0,60).forEach(function(k){if(t[k]&&typeof t[k]==="object"&&!Array.isArray(t[k]))rows.push(cleanGridTrendRow(k,t[k]));});
   rows=rows.filter(Boolean).sort(function(a,b){return b.hours-a.hours;}).slice(0,20);
   var days=numIn(t.days!=null?t.days:t.window_days,1,365);
-  return {at:str(g.updated_at,30),days:days===null?30:Math.round(days),rows:rows};
+  return {at:str(g.updated_at,30),days:days===null?30:Math.round(days),rows:rows,cov:cleanGridCov(g.coverage)};
 }
 function gridReset(){
   gridUi.f="all";gridUi.cc="";gridUi.sel=null;gridUi.all=false;gridUi.nall=false;hideTip();gridControls();
@@ -677,13 +688,14 @@ function gridAnalysisPanel(){
 }
 function gridTrends(){
   var box=$("gBars"),sum=$("gTrendSum"),det=$("gTrendDet");if(!box)return;box.textContent="";det.textContent="";
-  var g=gridTr;
+  var g=gridTr,cv=$("gTrendCov");
+  if(cv&&g&&g.cov)cv.textContent=gridCovText(g.cov);
   if(!g||!g.rows.length){sum.textContent=g?"No operator reported unplanned outages in the last "+g.days+" days, or the first analysis has not run yet.":"No grid trends stored yet.";return;}
   $("gTrendH").textContent="Where were the most customer-hours without power in the last "+g.days+" days?";
   var tot=g.rows.reduce(function(s,r){return s+r.hours;},0),max=Math.max(1,g.rows[0].hours);
   sum.textContent=fmtNum(tot)+" customer-hours without power across "+g.rows.length+" operator region"+(g.rows.length===1?"":"s")+". Tap a bar for the causes as the operators reported them.";
   g.rows.forEach(function(r){
-    var op=GRID_OPS[r.source]||r.source||"",who=op&&r.region&&r.region!==op?op+", "+r.region:op||r.region,detail=[];
+    var op=GRID_OPS[r.source]||(g.cov&&own(g.cov.names,r.source)?g.cov.names[r.source]:"")||(own(gridSrcDoc,r.source)?gridSrcDoc[r.source].name:"")||r.source||"",reg=r.name||r.region,who=op&&reg&&reg!==op&&op.indexOf(reg)<0?op+", "+reg:op||reg,detail=[];
     if(r.incidents!==null)detail.push(r.incidents+" incident"+(r.incidents===1?"":"s")+" opened");
     if(r.wow)detail.push("this week "+fmtNum(r.wow.cur)+", week before "+fmtNum(r.wow.prev));
     if(r.coverage!==null&&r.coverage<0.9)detail.push("data for "+Math.round(r.coverage*100)+"% of the "+g.days+" days");

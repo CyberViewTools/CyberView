@@ -273,3 +273,10 @@ test("follow-up gate: a routine single-source event waits for a new lead (owner,
   assert.equal(followupGate(ss(), [], h(40), NOW, {}, false, 0, true).plan, false, "a lead older than the event is not new");
   assert.equal(followupGate(ss(), [], 0, NOW).plan, true, "without the flag: due as before");
 });
+
+test("follow-up pool: a date_note alone does not make an event due (97% of events carry one)", () => {
+  const e = (o) => ({ id: "x-" + Object.keys(o).join("-") + "-2026-11", date: "2026-11-22", status: "confirmed", severity: 2, validation: { state: "corroborated" }, ...o });
+  const ids = pool([e({ date_note: "The page gives only its publication day." }), e({ status: "developing", date_note: "x" }), e({ validation: { state: "single_source" }, date_note: "x" })], NOW).map((x) => x.id);
+  assert.deepEqual(ids, ["x-status-date_note-2026-11", "x-validation-date_note-2026-11"]);
+  assert.equal(followupLeadOnly({ status: "confirmed", severity: 2, validation: { state: "single_source" }, date_note: "x" }), true, "a date_note does not exempt a routine single-source event");
+});

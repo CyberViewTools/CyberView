@@ -58,7 +58,7 @@ export function noChangeRun(checks, updatedAt = 0) {
 /** A routine single-source event (confirmed or official, severity 1-2, not deep): followed up only when a new lead
  *  names it, never on a timer (owner, 2026-11-30: 923 events were due and the desk took 6 a run). */
 export function followupLeadOnly(e, deep = false) {
-  return !!e && !deep && !["developing", "claimed"].includes(e.status) && Number(e.severity || 1) < 3 && !!(e.validation && e.validation.state === "single_source") && !e.date_note;
+  return !!e && !deep && !["developing", "claimed"].includes(e.status) && Number(e.severity || 1) < 3 && !!(e.validation && e.validation.state === "single_source");
 }
 export function followupGate(e, checks = [], newLeadAt = 0, now = Date.now(), cfg = {}, urgent = followupUrgent(e), firstHours = 0, leadOnly = false) {
   const c = { ...FOLLOWUP_DEFAULTS, ...(cfg || {}) }, { n, last } = noChangeRun(checks, e && e.updated_at);

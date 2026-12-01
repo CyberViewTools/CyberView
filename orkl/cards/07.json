@@ -575,5 +575,102 @@
       "note": "summary: Says TeamTNT 'steals AWS credentials and targets Weave Scope'. The text only says the worm was 'designed to steal AWS credentials and target Weave Scop",
       "by": "auditor"
     }
+  },
+  "0731570b0255d1da2c600299db4eb521b08b30e9": {
+    "sha1": "0731570b0255d1da2c600299db4eb521b08b30e9",
+    "status": "read",
+    "partial": false,
+    "read_at": "2026-12-01T06:39:02Z",
+    "model": "sonnet",
+    "summary": "SentinelLabs reports an ongoing Kimsuky campaign against North Korea-focused information services, human rights activists and defector support organizations. Phishing emails deliver a CHM file that installs a VBScript-only RandomQuery variant, which enumerates files and exfiltrates system information to prepare precision attacks. The actor uses uncommon TLDs and domains mimicking .com, registered through a Japan-based registrar from May 2023.",
+    "kind": "actor-campaign",
+    "facts": {
+      "actors": [
+        {
+          "v": "Kimsuky",
+          "q": "we assess with high confidence that the campaign has been orchestrated by the Kimsuky threat actor",
+          "by": "SentinelLabs"
+        }
+      ],
+      "sectors": [
+        {
+          "v": "human rights activists",
+          "q": "targeting North Korea-focused information services, human rights activists, and"
+        },
+        {
+          "v": "information services",
+          "q": "SentinelLabs has been tracking a targeted campaign against information services"
+        }
+      ],
+      "countries": [
+        {
+          "v": "North Korea",
+          "q": "Kimsuky, a North Korean APT"
+        },
+        {
+          "v": "South Korea",
+          "q": "the South Korean email"
+        },
+        {
+          "v": "Japan",
+          "q": "the Japan-based domain registration service"
+        }
+      ],
+      "dates": [
+        {
+          "v": "May 5th 2023",
+          "q": "This particular cluster of activity began on May 5th 2023, and continues as of this report.",
+          "what": "Cluster of malicious domain registration activity began"
+        },
+        {
+          "v": "2012",
+          "q": "Active since at least 2012",
+          "what": "Kimsuky has been active since at least this year"
+        }
+      ],
+      "tools": [
+        {
+          "v": "RandomQuery",
+          "q": "RandomQuery is a constant staple in Kimsuky’s arsenal and comes in various flavors."
+        },
+        {
+          "v": "ReconShark",
+          "q": "we recently revealed the group’s distribution of ReconShark"
+        },
+        {
+          "v": "certutil",
+          "q": "Decodes the file using the certutil utility"
+        }
+      ],
+      "techniques": [
+        {
+          "v": "phishing emails",
+          "q": "Kimsuky makes use of specially crafted phishing emails to deploy RandomQuery."
+        },
+        {
+          "v": "Compiled HTML Help (CHM) files",
+          "q": "Kimsuky distributes RandomQuery using Microsoft Compiled HTML Help (CHM) files"
+        },
+        {
+          "v": "registry Run key persistence",
+          "q": "Establishes persistence by editing the"
+        },
+        {
+          "v": "file reconnaissance",
+          "q": "The campaign focuses on file reconnaissance and information exfiltration"
+        }
+      ],
+      "cves": [],
+      "figures": []
+    },
+    "subject": {
+      "type": "campaign",
+      "name": "Kimsuky ongoing campaign using tailored reconnaissance toolkit"
+    },
+    "hedges": [
+      "Kimsuky is described as a suspected North Korean APT group.",
+      "The second-stage payload being a VBScript RandomQuery variant is assessed from code overlaps in previous work.",
+      "Attribution to Kimsuky is an assessment with high confidence, not a stated certainty."
+    ]
   }
 }

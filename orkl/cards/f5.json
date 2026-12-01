@@ -655,5 +655,74 @@
         "by": "auditor"
       }
     ]
+  },
+  "f517a9839388fd410b07ff3002343bcea176f9ad": {
+    "sha1": "f517a9839388fd410b07ff3002343bcea176f9ad",
+    "status": "read",
+    "partial": false,
+    "read_at": "2026-12-01T08:28:18Z",
+    "model": "sonnet",
+    "summary": "AhnLab's ASEC team reports APT attacks discovered on March 23rd against certain Korean companies by a group presumed to be Kimsuky. A VBS script disguised as a PDF opens a decoy PDF while dropping a malicious DLL backdoor that leaks information and runs commands such as systeminfo and tasklist over a C&C channel. AhnLab advises disabling hiding of file extensions.",
+    "kind": "actor-campaign",
+    "facts": {
+      "actors": [
+        {
+          "v": "Kimsuky",
+          "q": "The team presumes this to be the work of the Kimsuky group due to the following evidence.",
+          "by": "AhnLab ASEC analysis team"
+        }
+      ],
+      "sectors": [
+        {
+          "v": "precise-refinement industries",
+          "q": "it seems the attacker is targeting precise-refinement industries"
+        }
+      ],
+      "countries": [
+        {
+          "v": "Korean",
+          "q": "they targeted certain Korean companies"
+        }
+      ],
+      "dates": [
+        {
+          "v": "March 23rd",
+          "q": "On March 23rd, the ASEC analysis team has discovered APT attacks",
+          "what": "ASEC discovered the APT attacks"
+        }
+      ],
+      "tools": [
+        {
+          "v": "regsvr32.exe",
+          "q": "Malware is run via ‘regsvr32.exe’ similar to the existing AppleSeed"
+        },
+        {
+          "v": "AppleSeed",
+          "q": "Malware is run via ‘regsvr32.exe’ similar to the existing AppleSeed"
+        },
+        {
+          "v": "cmd.exe",
+          "q": "The malicious DLL that is run at the end creates the cmd.exe process"
+        }
+      ],
+      "techniques": [
+        {
+          "v": "VBS script disguised as PDF",
+          "q": "The attacker also added ‘.pdf’ in front of the extension to trick users."
+        },
+        {
+          "v": "decoy PDF",
+          "q": "the malware runs the innocuous PDF file that exists"
+        }
+      ],
+      "cves": [],
+      "figures": []
+    },
+    "subject": null,
+    "hedges": [
+      "The attack group is described as 'presumed to be Kimsuky'.",
+      "The team 'presumes' this to be Kimsuky's work based on listed evidence.",
+      "Taking the PDF into consideration, 'it seems' the attacker is targeting precise-refinement industries."
+    ]
   }
 }

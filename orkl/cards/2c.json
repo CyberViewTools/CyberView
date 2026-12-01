@@ -670,5 +670,101 @@
       "note": "",
       "by": "auditor"
     }
+  },
+  "2c0373a3e9f626d12348299feb0b677643502739": {
+    "sha1": "2c0373a3e9f626d12348299feb0b677643502739",
+    "status": "read",
+    "partial": false,
+    "read_at": "2026-12-01T08:28:49Z",
+    "model": "sonnet",
+    "summary": "Inquest analyzes a JavaScript file disguised as a PDF that drops a decoy PDF (a Korean Foreign Ministry newsletter lure) and a UPX-packed DLL. The unpacked DLL is described as a Kimsuky espionage tool with document theft, keylogging, screen and USB monitoring, and RunOnce persistence. The report says the same attack was reported earlier by Malwarebytes in June.",
+    "kind": "actor-campaign",
+    "facts": {
+      "actors": [
+        {
+          "v": "Kimsuky",
+          "q": "The executable is a Kimsuky espionage tool.",
+          "by": "the report (Inquest)"
+        }
+      ],
+      "sectors": [
+        {
+          "v": "Korean Foreign Ministry",
+          "q": "The document is a lure for the Korean Foreign Ministry document and its newsletter."
+        }
+      ],
+      "countries": [],
+      "dates": [
+        {
+          "v": "May 27",
+          "q": "It was uploaded to VirusTotal on May 27 of this year.",
+          "what": "The decoy PDF was uploaded to VirusTotal"
+        }
+      ],
+      "tools": [
+        {
+          "v": "UPX",
+          "q": "Executable library packed with UPX."
+        },
+        {
+          "v": "Python",
+          "q": "the easiest way is to write a simple Python script to find Base64 encoded blocks and decode them."
+        }
+      ],
+      "techniques": [
+        {
+          "v": "Base64",
+          "q": "Opening the document in a Hex editor, we see that it is filled with data that is encoded in Base64."
+        },
+        {
+          "v": "keylogger",
+          "q": "Image 9: Keylogger Artifacts"
+        },
+        {
+          "v": "RunOnce",
+          "q": "Software\\Microsoft\\Windows\\CurrentVersion\\RunOnce"
+        }
+      ],
+      "cves": [],
+      "figures": [
+        {
+          "v": "3/58",
+          "q": "At the beginning of the check, the detection showed 3/58."
+        },
+        {
+          "v": "27.31 MB",
+          "q": "Size 27.31 MB (28634023 bytes)"
+        }
+      ]
+    },
+    "subject": {
+      "type": "campaign",
+      "name": "Kimsuky Espionage Campaign"
+    },
+    "hedges": [
+      "The report says the threat actor \"apparently\" is still using this infrastructure and infection technique."
+    ]
+  },
+  "2c521656d88a772b62194fd418e3290294825a72": {
+    "sha1": "2c521656d88a772b62194fd418e3290294825a72",
+    "status": "no-text",
+    "partial": false,
+    "read_at": "2026-12-01T08:28:13Z",
+    "model": "sonnet",
+    "summary": "",
+    "kind": "",
+    "facts": {
+      "actors": [],
+      "sectors": [],
+      "countries": [],
+      "dates": [],
+      "tools": [],
+      "techniques": [],
+      "cves": [],
+      "figures": []
+    },
+    "subject": null,
+    "hedges": [],
+    "reason": "text too short"
   }
 }

@@ -460,5 +460,88 @@
       "note": "",
       "by": "auditor"
     }
+  },
+  "522b1b9d8acb2f1f1856baa02ff2d2786aa86853": {
+    "sha1": "522b1b9d8acb2f1f1856baa02ff2d2786aa86853",
+    "status": "read",
+    "partial": false,
+    "read_at": "2026-12-01T17:03:45Z",
+    "model": "sonnet",
+    "summary": "Sucuri describes a web skimmer injected into a Magento database that generates a new domain name each month from the current date. The analyst predicted the 2020 domains, found them all registered on one day and hosted in Russia, and linked the skimmer to a Magecart group. Stolen card data is sent as encrypted GET parameters to a Google Tag Manager lookalike. An April 23, 2020 update lists a second variant.",
+    "kind": "actor-campaign",
+    "facts": {
+      "actors": [
+        {
+          "v": "Magecart",
+          "q": "web skimmers from this particular Magecart",
+          "by": "the report itself (Sucuri)"
+        }
+      ],
+      "sectors": [
+        {
+          "v": "e-commerce",
+          "q": "compromised e-commerce sites"
+        }
+      ],
+      "countries": [
+        {
+          "v": "Russia",
+          "q": "in Russia (same subnetwork)"
+        }
+      ],
+      "dates": [
+        {
+          "v": "March 18, 2020",
+          "q": "were registered on March 18, 2020 within one minute",
+          "what": "all ten generated domains were registered"
+        },
+        {
+          "v": "2012",
+          "q": "2012, we saw this same practice used by the massive runforestrun malware campaign.",
+          "what": "earlier website malware campaign used domain generating algorithms"
+        },
+        {
+          "v": "April 23rd, 2020",
+          "q": "Update – April 23rd, 2020",
+          "what": "update noting another variant of the malware"
+        }
+      ],
+      "tools": [
+        {
+          "v": "ant_cockroach",
+          "q": "some of the scripts used the ant_cockroach obfuscations"
+        }
+      ],
+      "techniques": [
+        {
+          "v": "domain generating algorithm",
+          "q": "while the domain generating algorithm is the same on all [known] compromised sites"
+        },
+        {
+          "v": "fake payment form",
+          "q": "All of these scripts inject a fake payment form"
+        },
+        {
+          "v": "Google Tag Manager impersonation",
+          "q": "a common Google Tag Manager impersonation trick"
+        }
+      ],
+      "cves": [],
+      "figures": [
+        {
+          "v": "26%",
+          "q": "MalwareBytes noticed a 26% increase in website malware trying to steal payment details"
+        }
+      ]
+    },
+    "subject": {
+      "type": "campaign",
+      "name": "Web skimmer with a domain name generator"
+    },
+    "hedges": [
+      "The list of skimmer script paths found on the server is described as not complete.",
+      "The authors say monthly domain generation is probably not very efficient.",
+      "The authors speculate the attackers either did not expect the script to last that long or wanted to register new domains later in the year."
+    ]
   }
 }

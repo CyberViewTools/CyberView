@@ -363,38 +363,65 @@
   },
   "cf997247b2af600f4efb29b88207e28afabbc6b7": {
     "sha1": "cf997247b2af600f4efb29b88207e28afabbc6b7",
-    "status": "unread",
+    "status": "read",
     "partial": true,
-    "read_at": "2026-11-27T05:54:05Z",
-    "model": "haiku",
-    "summary": "Index page on the Cobalt Strike malware family, archived on 2026-04-05 from a Malpedia entry maintained by Fraunhofer FKIE. It describes Cobalt Strike as a paid penetration testing product whose Beacon agent can run commands, log keys, transfer files, proxy traffic and move laterally, loading in memory without touching disk. Most of the page is a long list of third-party reports that mention Cobalt Strike. The page is an index, not a threat report, so no facts are recorded.",
-    "kind": "not-a-threat-report",
+    "read_at": "2026-12-01T17:03:33Z",
+    "model": "sonnet",
+    "summary": "Malpedia (Fraunhofer FKIE) entry for the Cobalt Strike malware family. It describes Cobalt Strike as a paid penetration testing product whose Beacon agent runs in memory and offers command execution, key logging, file transfer, proxying, lateral movement and more. The bulk of the page is a long dated list of third-party reports that reference Cobalt Strike.",
+    "kind": "overview",
     "facts": {
       "actors": [],
       "sectors": [],
       "countries": [],
       "dates": [],
-      "tools": [],
-      "techniques": [],
+      "tools": [
+        {
+          "v": "Beacon",
+          "q": "allows an attacker to deploy an agent named 'Beacon' on"
+        },
+        {
+          "v": "Artifact Kit",
+          "q": "toolkit for developing shellcode loaders, called Artifact Kit."
+        },
+        {
+          "v": "mimikatz",
+          "q": "privilege escalation, mimikatz, port scanning"
+        }
+      ],
+      "techniques": [
+        {
+          "v": "in-memory/file-less",
+          "q": "Beacon is in-memory/file-less, in that it consists of stageless or multi-stage shellcode that"
+        },
+        {
+          "v": "reflectively load itself into the",
+          "q": "will reflectively load itself into the"
+        },
+        {
+          "v": "SOCKS proxying",
+          "q": "command execution, key logging, file transfer, SOCKS proxying, privilege escalation, mimikatz, port scanning"
+        }
+      ],
       "cves": [],
       "figures": []
     },
-    "subject": null,
-    "hedges": [],
-    "audit": {
-      "at": "2026-12-01T02:58:13Z",
-      "ok": false,
-      "note": "Card lists no actors and says no facts are recorded, but the original text includes an entry naming Water Labbu (Trend Micro, 2022-10-03, 'Water Labbu Abuses Ma",
-      "by": "reviewer"
+    "subject": {
+      "type": "malware",
+      "name": "Cobalt Strike"
     },
-    "reason": "audit-wrong",
-    "tries": 0,
+    "hedges": [],
     "audit_history": [
       {
         "at": "2026-11-27T06:18:29Z",
         "ok": true,
         "note": "",
         "by": "auditor"
+      },
+      {
+        "at": "2026-12-01T02:58:13Z",
+        "ok": false,
+        "note": "Card lists no actors and says no facts are recorded, but the original text includes an entry naming Water Labbu (Trend Micro, 2022-10-03, 'Water Labbu Abuses Ma",
+        "by": "reviewer"
       }
     ]
   },

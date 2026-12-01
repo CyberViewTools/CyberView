@@ -149,3 +149,7 @@ test("shapeProblem: candidates must have a name, a tier, an ISO language, a know
   assert.match(shapeProblem({ name: "X", tier: "news", region: "mars" }), /region/);
   assert.match(shapeProblem({ name: "X", tier: "news", kind: "blog" }), /kind/);
 });
+
+test("every active feed is due again at the next 15-minute collection, with a little room for run jitter (owner, 2026-11-30)", () => {
+  for (const tier of ["gov", "vendor", "news"]) assert.ok(EVERY_MIN[tier] <= 13, `${tier}: ${EVERY_MIN[tier]} min would skip the next run`);
+});

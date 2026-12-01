@@ -473,5 +473,105 @@
     "hedges": [
       "The report notes that ransomware attacks are usually not targeted but rather opportunistic."
     ]
+  },
+  "00b60f5a1b841b212a0efe07621e0dfedfb091b0": {
+    "sha1": "00b60f5a1b841b212a0efe07621e0dfedfb091b0",
+    "status": "read",
+    "partial": false,
+    "read_at": "2026-12-01T12:55:11Z",
+    "model": "sonnet",
+    "summary": "Trend Micro describes an updated version of the SysUpdate malware used by the APT group Iron Tiger, now with Linux variants and C&C communication over DNS TXT requests. The campaign abused DLL side-loading in a Wazuh signed executable, used a stolen VMProtect-related code-signing certificate, and likely used a chat application as a lure. One gambling company in the Philippines was identified as compromised.",
+    "kind": "actor-campaign",
+    "facts": {
+      "actors": [
+        {
+          "v": "Iron Tiger",
+          "q": "Iron Tiger is an advanced persistent threat (APT) group that has been focused primarily on",
+          "by": "Trend Micro (the report itself)"
+        }
+      ],
+      "sectors": [
+        {
+          "v": "gambling",
+          "q": "We identified one gambling company in the Philippines as compromised by this campaign."
+        }
+      ],
+      "countries": [
+        {
+          "v": "Philippines",
+          "q": "We identified one gambling company in the Philippines as compromised by this campaign."
+        },
+        {
+          "v": "Taiwan",
+          "q": "In 2022, we discussed a campaign"
+        },
+        {
+          "v": "China",
+          "q": "apparently all located inside China."
+        }
+      ],
+      "dates": [
+        {
+          "v": "July 20, 2022",
+          "q": "July 20, 2022: Oldest Windows sample gets uploaded to Virus Total",
+          "what": "Oldest Windows SysUpdate sample uploaded to Virus Total"
+        },
+        {
+          "v": "Oct. 24, 2022",
+          "q": "Oct. 24, 2022: Oldest Linux sample gets uploaded to Virus Total",
+          "what": "Oldest Linux SysUpdate sample uploaded to Virus Total"
+        },
+        {
+          "v": "May 11, 2022",
+          "q": "May 11, 2022: The command and control (C&C) infrastructure was set up.",
+          "what": "C&C infrastructure set up"
+        }
+      ],
+      "tools": [
+        {
+          "v": "SysUpdate",
+          "q": "updated SysUpdate,"
+        },
+        {
+          "v": "Shikata Ga Nai",
+          "q": "The rc.bin file is a Shikata Ga Nai encoded shellcode"
+        },
+        {
+          "v": "HyperBro",
+          "q": "HyperBro samples (detected by Trend"
+        },
+        {
+          "v": "rshell",
+          "q": "with the rshell malware family running on Linux and Mac OS"
+        }
+      ],
+      "techniques": [
+        {
+          "v": "DLL side-loading",
+          "q": "which is vulnerable to a DLL side-loading vulnerability"
+        },
+        {
+          "v": "process hollowing",
+          "q": "calls Stage 1"
+        },
+        {
+          "v": "DNS TXT requests",
+          "q": "C&C communication through DNS TXT requests"
+        }
+      ],
+      "cves": [],
+      "figures": []
+    },
+    "subject": {
+      "type": "malware",
+      "name": "SysUpdate"
+    },
+    "hedges": [
+      "We did not find an infection vector.",
+      "The compilation date of the oldest Windows sample could have been tampered with.",
+      "It is possible that the change to domain-based C&C is a consequence of the DNS TXT feature.",
+      "We do not believe that the Redline stealer is linked to Iron Tiger.",
+      "The report suspects a chat application was used as a lure, but this is not confirmed."
+    ]
   }
 }

@@ -305,5 +305,133 @@
       "AdvIntel says it detected possible correlations between ransomware groups and interest in these vulnerabilities.",
       "Exposed endpoints are described as potentially vulnerable, not confirmed compromised."
     ]
+  },
+  "901161938c36f7b0988905ad178f0b6cc2addd82": {
+    "sha1": "901161938c36f7b0988905ad178f0b6cc2addd82",
+    "status": "read",
+    "partial": false,
+    "read_at": "2026-12-01T12:54:58Z",
+    "model": "sonnet",
+    "summary": "Conference presentation (FIRSTCON23, June 2023) on how threat actors abuse Electron-based desktop apps. It covers the Electron framework, abuse methods (exploiting vulnerabilities, patching app.asar archives) and three cases: Iron Tiger with the MiMi chat app, an unclassified actor with Comm100 and LiveHelp100 platforms, and Water Labbu with MeiQia live chat. The first two are described as espionage, Water Labbu as financial.",
+    "kind": "overview",
+    "facts": {
+      "actors": [
+        {
+          "v": "Iron Tiger",
+          "q": "− Iron Tiger (MiMi secure chat)",
+          "by": "the report (Trend Micro presentation)"
+        },
+        {
+          "v": "Water Labbu",
+          "q": "− Water Labbu (MeiQia live chat)",
+          "by": "the report (Trend Micro presentation)"
+        }
+      ],
+      "sectors": [],
+      "countries": [
+        {
+          "v": "Canada",
+          "q": "FIRSTCON23, Montreal, Canada"
+        }
+      ],
+      "dates": [
+        {
+          "v": "06 June 2023",
+          "q": "FIRSTCON23, Montreal, Canada 06 June 2023",
+          "what": "Date of the presentation"
+        },
+        {
+          "v": "Nov. 2021",
+          "q": "• Nov. 2021: Windows",
+          "what": "Trojanized Windows version of MiMi chat"
+        },
+        {
+          "v": "May 2022",
+          "q": "• May 2022: Mac OS",
+          "what": "Trojanized Mac OS version of MiMi chat"
+        },
+        {
+          "v": "February 2022",
+          "q": "compromised the web application since at least February 2022",
+          "what": "Actor compromised the Comm100/LiveHelp100 web application"
+        },
+        {
+          "v": "August 2022",
+          "q": "Client application downloading backdoor at least since August 2022",
+          "what": "Client application began downloading a backdoor"
+        },
+        {
+          "v": "end of October 2022",
+          "q": "• Observed activity until end of October 2022",
+          "what": "Last observed activity in the Comm100/LiveHelp100 campaign"
+        }
+      ],
+      "tools": [
+        {
+          "v": "HyperBro",
+          "q": "• HyperBro downloader"
+        },
+        {
+          "v": "Cobalt Strike",
+          "q": "Found Cobalt Strike sample associated with"
+        }
+      ],
+      "techniques": [
+        {
+          "v": "Patching existing application",
+          "q": "• Patching existing application"
+        },
+        {
+          "v": "Supply chain attacks",
+          "q": "• Supply chain attacks defeat even cautious targets"
+        },
+        {
+          "v": "Trojanized installer",
+          "q": "Trojanized versions:"
+        }
+      ],
+      "cves": [
+        {
+          "v": "CVE-2021-21220",
+          "q": "• CVE-2021-21220 (a vulnerability of Chromium before 89.0.4389.128)"
+        },
+        {
+          "v": "CVE-2021-43908",
+          "q": "• Visual Studio Code bypassing restricted mode (CVE-2021-43908)"
+        },
+        {
+          "v": "CVE-2021-44165",
+          "q": "• Local File Read in MS Teams (uses CVE-2021-44165)"
+        },
+        {
+          "v": "CVE-2022-23597",
+          "q": "• Element Desktop RCE (CVE-2022-23597)"
+        },
+        {
+          "v": "CVE-2021-39184",
+          "q": "• CVE-2021-39184 (allows a sandboxed renderer to request a \"thumbnail\" image of an arbitrary file)"
+        },
+        {
+          "v": "CVE-2022-29247",
+          "q": "• CVE-2022-29247 (Enabling Node Integration in SubFrames from compromised Renderer)"
+        }
+      ],
+      "figures": [
+        {
+          "v": "1h30",
+          "q": "• The modification time interval between both versions was very short (1h30)"
+        },
+        {
+          "v": "89.0.4389.128",
+          "q": "• Vulnerability in Chromium prior to 89.0.4389.128"
+        }
+      ]
+    },
+    "subject": null,
+    "hedges": [
+      "Threat actor likely sent the exploit through the live chat box (MeiQia case)",
+      "Attacker might have used credentials stolen this way to access developer's build environment",
+      "Users are described as 'likely' used to ignoring unsigned installer warnings"
+    ]
   }
 }

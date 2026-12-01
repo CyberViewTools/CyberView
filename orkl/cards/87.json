@@ -116,5 +116,71 @@
       "note": "summary: Drops hedges the text keeps. The text says samples 'seem to evolve quickly and frequently', but the summary states 'Samples evolve quickly' flatly. The",
       "by": "auditor"
     }
+  },
+  "876473bb96c566bcd42081adc142ab8dd02545ae": {
+    "sha1": "876473bb96c566bcd42081adc142ab8dd02545ae",
+    "status": "read",
+    "partial": false,
+    "read_at": "2026-12-01T06:53:23Z",
+    "model": "sonnet",
+    "summary": "AhnLab ASEC reports that a password-protected Word document disguised as a profile (biography) form, sent by email impersonating a professor, carries a malicious VBA macro. When enabled, the macro uses PowerShell to contact a C2 server and run further scripts that collect browser-stored data. This variant sends stolen data to a GitHub repository via the GitHub API instead of FTP. The activity is tied to Kimsuky.",
+    "kind": "actor-campaign",
+    "facts": {
+      "actors": [
+        {
+          "v": "Kimsuky",
+          "q": "Kimsuky 그룹, 약력 양식 파일로 위장한 악성코드 유포",
+          "by": "AhnLab Security Emergency response Center (ASEC)"
+        },
+        {
+          "v": "Red Eyes",
+          "q": "최근 Red Eyes 공격 그룹(also known as APT37, ScarCruft)도 GitHub를 악성코드 유포",
+          "by": "AhnLab Security Emergency response Center (ASEC)"
+        }
+      ],
+      "sectors": [],
+      "countries": [],
+      "dates": [
+        {
+          "v": "2023년 3월 23일",
+          "q": "By Vanish 2023년 3월 23일",
+          "what": "Publication date of the ASEC report"
+        }
+      ],
+      "tools": [
+        {
+          "v": "PowerShell",
+          "q": "매크로 활성화 시 PowerShell을 통해"
+        }
+      ],
+      "techniques": [
+        {
+          "v": "malicious VBA macro",
+          "q": "워드 문서 내에 악성 VBA 매크로가 포함되어 있으며"
+        },
+        {
+          "v": "phishing",
+          "q": "Tagged as:ASEC,북한,김수키,보안,Github,킴수키,피싱,악성코드,약력 양식,Kimsuky,phishing"
+        },
+        {
+          "v": "GitHub API",
+          "q": "GitHub API를 이용해"
+        }
+      ],
+      "cves": [],
+      "figures": [
+        {
+          "v": "[붙임] 약력 양식.doc",
+          "q": "확인된 워드 문서의 파일명은 ‘[붙임] 약력 양식.doc’이며"
+        }
+      ]
+    },
+    "subject": {
+      "type": "campaign",
+      "name": "Kimsuky profile form phishing document"
+    },
+    "hedges": [
+      "The information uploaded to the GitHub repository is described as presumed to be data collected from victims."
+    ]
   }
 }

@@ -392,25 +392,121 @@
   },
   "a224702fbdf785b482d562117dddf5d4fd848208": {
     "sha1": "a224702fbdf785b482d562117dddf5d4fd848208",
-    "status": "unread",
+    "status": "read",
     "partial": false,
-    "read_at": "2026-12-01T06:38:53Z",
+    "read_at": "2026-12-01T06:52:53Z",
     "model": "sonnet",
-    "summary": "",
-    "kind": "",
+    "summary": "AhnLab ASEC analysis of Kimsuky spear phishing campaigns in 2023 that deliver malicious LNK files inside compressed archives. The LNK scripts install remote control malware (XRat, Amadey, RftRAT), with recent Amadey and RftRAT variants built with AutoIt. Afterward the group installs keyloggers, infostealers, RDP tools and proxy malware to steal information.",
+    "kind": "actor-campaign",
     "facts": {
-      "actors": [],
-      "sectors": [],
-      "countries": [],
-      "dates": [],
-      "tools": [],
-      "techniques": [],
+      "actors": [
+        {
+          "v": "Kimsuky",
+          "q": "The Kimsuky threat group, deemed to be supported by North Korea, has been active since",
+          "by": "ASEC (AhnLab), the report itself"
+        }
+      ],
+      "sectors": [
+        {
+          "v": "national defense sector",
+          "q": "spear phishing attacks against the national defense sector, defense industries, the press, the"
+        },
+        {
+          "v": "energy corporation",
+          "q": "before attacking a South Korean energy corporation in 2014"
+        }
+      ],
+      "countries": [
+        {
+          "v": "South Korea",
+          "q": "The Kimsuky threat group is continuously launching spear phishing attacks against South"
+        },
+        {
+          "v": "North Korea",
+          "q": "The Kimsuky threat group, deemed to be supported by North Korea, has been active since"
+        }
+      ],
+      "dates": [
+        {
+          "v": "2013",
+          "q": "has been active since 2013",
+          "what": "Kimsuky began activity"
+        }
+      ],
+      "tools": [
+        {
+          "v": "Amadey",
+          "q": "The Kimsuky group also used Amadey Bot in their attacks."
+        },
+        {
+          "v": "RftRAT",
+          "q": "RftRAT is a backdoor that can receive commands from the C&C server and execute them."
+        },
+        {
+          "v": "XRat",
+          "q": "XRat is a RAT malware developed in .NET and was created based on QuasarRAT published"
+        },
+        {
+          "v": "AppleSeed",
+          "q": "AppleSeed, another malware used by the Kimsuky group"
+        },
+        {
+          "v": "Mimikatz",
+          "q": "The group also installs Mimikatz and RDP Wrapper"
+        },
+        {
+          "v": "AutoIt",
+          "q": "It was recently identified that the Kimsuky group has been using AutoIt to create malware."
+        }
+      ],
+      "techniques": [
+        {
+          "v": "spear phishing",
+          "q": "Kimsuky group was still mainly employing spear phishing attacks to"
+        },
+        {
+          "v": "LNK shortcut-type malware",
+          "q": "more LNK shortcut-type malware are being used instead of malware in Hangul Word"
+        },
+        {
+          "v": "Domain Generation Algorithms",
+          "q": "Kimsuky group’s Amadey uses Domain Generation Algorithms"
+        },
+        {
+          "v": "UAC bypass",
+          "q": "RftRAT uses the ICMLuaUtil interface of the CMSTPLUACOM component"
+        },
+        {
+          "v": "process injection",
+          "q": "goes through svchost.exe before being injected into the iexplore.exe process and run."
+        }
+      ],
       "cves": [],
-      "figures": []
+      "figures": [
+        {
+          "v": "300 MB",
+          "q": "exceeding 300 MB"
+        },
+        {
+          "v": "100 MB",
+          "q": "The compiled AutoIt script is 100 MB in size for the purpose of hindering analysis"
+        },
+        {
+          "v": "3389",
+          "q": "The port number 3389 configured in the default address indicates that it"
+        }
+      ]
     },
-    "subject": null,
-    "hedges": [],
-    "reason": "quote-not-in-text, value-not-in-quote",
-    "tries": 1
+    "subject": {
+      "type": "campaign",
+      "name": "Kimsuky AutoIt-based Amadey and RftRAT attacks"
+    },
+    "hedges": [
+      "Kimsuky is described as \"deemed to be supported by North Korea\"",
+      "The large file size of the Amadey archive is \"presumed\" to be an attempt to evade security products",
+      "The XRat encrypted payload method \"seems to be\" intended to bypass security products",
+      "The login-monitoring malware \"seems to be\" meant to learn when the user logs in over RDP",
+      "Port 3389 in the proxy malware indicates it is \"likely\" to establish an RDP connection to a private network"
+    ]
   }
 }

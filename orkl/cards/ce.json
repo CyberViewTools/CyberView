@@ -718,25 +718,74 @@
   },
   "ce8f234c7f931dbe1f9378e9cb75184c063f19dd": {
     "sha1": "ce8f234c7f931dbe1f9378e9cb75184c063f19dd",
-    "status": "unread",
+    "status": "read",
     "partial": false,
-    "read_at": "2026-12-01T06:38:50Z",
+    "read_at": "2026-12-01T06:52:50Z",
     "model": "sonnet",
-    "summary": "",
-    "kind": "",
+    "summary": "A researcher reports spear-phishing attempts on May 16, 2024 against organizations producing weapons components in western Europe, using a malicious script file posing as a General Dynamics job description. It drops a decoy PDF and a new espionage DLL that persists as a service and takes remote commands. The report attributes the activity to Kimsuky based on infrastructure overlap.",
+    "kind": "actor-campaign",
     "facts": {
-      "actors": [],
-      "sectors": [],
-      "countries": [],
-      "dates": [],
-      "tools": [],
-      "techniques": [],
+      "actors": [
+        {
+          "v": "Kimsuky",
+          "q": "We assess with high confidence that the state-sponsored group known as Kimsuky is behind these attacks.",
+          "by": "the report author"
+        }
+      ],
+      "sectors": [
+        {
+          "v": "weapons components",
+          "q": "attempted intrusions targeting organizations that produce weapons components in western Europe"
+        },
+        {
+          "v": "military production",
+          "q": "a military production facility located in western Europe"
+        }
+      ],
+      "countries": [
+        {
+          "v": "western Europe",
+          "q": "organizations that produce weapons components in western Europe"
+        }
+      ],
+      "dates": [
+        {
+          "v": "May 16, 2024",
+          "q": "On May 16, 2024, we discovered attempted intrusions",
+          "what": "Attempted intrusions discovered"
+        }
+      ],
+      "tools": [
+        {
+          "v": "CacheDB",
+          "q": "the program creates a new service called “CacheDB” with the start=auto"
+        }
+      ],
+      "techniques": [
+        {
+          "v": "spear-phishing email",
+          "q": "The attack vector is a spear-phishing email sent to the organization's employees."
+        },
+        {
+          "v": "double base64 encoding",
+          "q": "encoded with double base64"
+        }
+      ],
       "cves": [],
-      "figures": []
+      "figures": [
+        {
+          "v": "258.00 KB",
+          "q": "File Size :258.00 KB (264192 bytes)"
+        }
+      ]
     },
     "subject": null,
-    "hedges": [],
-    "reason": "value-not-in-quote",
-    "tries": 1
+    "hedges": [
+      "The report says it assesses with high confidence that Kimsuky is behind the attacks",
+      "Attribution rests on network infrastructure overlap with Kimsuky; described as highly likely",
+      "Overlap with *.r-e[.]kr gives at least low confidence that these are new Kimsuky C2",
+      "The author does not know why two identical executable libraries are in the data block",
+      "The primary target appears to be a western European weapons manufacturer"
+    ]
   }
 }

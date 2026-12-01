@@ -1315,5 +1315,100 @@
       "note": "",
       "by": "auditor"
     }
+  },
+  "b7b7062157a6f8a803a4c7b071cd543471080967": {
+    "sha1": "b7b7062157a6f8a803a4c7b071cd543471080967",
+    "status": "read",
+    "partial": false,
+    "read_at": "2026-12-01T06:53:12Z",
+    "model": "sonnet",
+    "summary": "Sekoia.io analysis of Bluenoroff's RustBucket malware, which has a macOS version (a fake PDF reader needing a key PDF) and a Windows .NET version. The report also covers related infrastructure, typosquatted finance and crypto domains, phishing and LinkedIn lures, and assesses the activity as part of the SnatchCrypto campaign.",
+    "kind": "actor-campaign",
+    "facts": {
+      "actors": [
+        {
+          "v": "Bluenoroff",
+          "q": "Bluenoroff is a North Korea-nexus intrusion set, allegedly subordinated to RGB’s Bureau",
+          "by": "Sekoia.io (the report itself)"
+        },
+        {
+          "v": "Lazarus",
+          "q": "While other DPRK-nexus intrusion sets, including Lazarus, Kimsuky and more",
+          "by": "Sekoia.io (the report itself)"
+        }
+      ],
+      "sectors": [
+        {
+          "v": "cryptocurrency exchanges",
+          "q": "targeting cryptocurrency exchanges and venture capital related entities"
+        }
+      ],
+      "countries": [
+        {
+          "v": "Laos",
+          "q": "We also retrieved domains indicating a targeting of Laos and Thailand."
+        },
+        {
+          "v": "Thailand",
+          "q": "We also retrieved domains indicating a targeting of Laos and Thailand."
+        }
+      ],
+      "dates": [
+        {
+          "v": "April 2023",
+          "q": "In April 2023, fellow security researchers at Jamf published a report on Bluenoroff’s",
+          "what": "Jamf published its report on RustBucket"
+        },
+        {
+          "v": "November 2022",
+          "q": "in November 2022, Bluenoroff temporarily used a server to transition to using MSI and CAB files",
+          "what": "Temporary server used to transition to MSI and CAB files"
+        },
+        {
+          "v": "December 2022",
+          "q": "experimenting with chm (Windows Helper) files (172.86.122[.]181) in December 2022.",
+          "what": "Server used when experimenting with chm files"
+        }
+      ],
+      "tools": [
+        {
+          "v": "RustBucket",
+          "q": "Bluenoroff was observed leveraging RustBucket, a Rust and Objective-C written malware targeting macOS running systems."
+        },
+        {
+          "v": "NukeSped",
+          "q": "Sekoia.io analysts consider NukeSped to be a Lazarus signature malware."
+        }
+      ],
+      "techniques": [
+        {
+          "v": "phishing emails",
+          "q": "Bluenoroff’s observed initial intrusion vector includes phishing emails"
+        },
+        {
+          "v": "typosquatting",
+          "q": "specific characteristics used to host a dozen domains notably typosquatting IT, financial and investment companies."
+        }
+      ],
+      "cves": [],
+      "figures": [
+        {
+          "v": "100-bytes XOR key",
+          "q": "The fake PDF reader uses a hardcoded 100-bytes XOR key to decrypt the new content of the document and the C2"
+        }
+      ]
+    },
+    "subject": {
+      "type": "malware",
+      "name": "RustBucket"
+    },
+    "hedges": [
+      "Bluenoroff is described as \"allegedly\" subordinated to RGB's Bureau 121",
+      "Whether Bluenoroff targeted the typosquatted entities or only masqueraded as them to target others remains an intelligence gap",
+      "The LinkedIn profile is described as one \"allegedly used by Bluenoroff\"; the report assesses it was likely used to engage targets",
+      "Sekoia.io did not retrieve the curl-agent at the time of writing",
+      "The next backdoor stage is assessed, not confirmed, to be provided by the C2",
+      "Samples tagged NukeSped in open source are likely a confusion between Lazarus and Bluenoroff activity"
+    ]
   }
 }

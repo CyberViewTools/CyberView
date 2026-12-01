@@ -192,5 +192,100 @@
       "The examples do not encompass every observed technique or all threat actors leveraging AI today.",
       "AI recommendation poisoning has so far been limited to enterprise marketing use cases."
     ]
+  },
+  "42e64ef541e3b330470343b914ca26fc8fc1538c": {
+    "sha1": "42e64ef541e3b330470343b914ca26fc8fc1538c",
+    "status": "read",
+    "partial": false,
+    "read_at": "2026-12-01T06:53:23Z",
+    "model": "sonnet",
+    "summary": "S2W TALON reports that the Kimsuky group appears to be distributing malware through a malicious OneNote file posing as a Korea University peace institute survey with a fake compensation form. A hidden VBS script behind a fake HWP image downloads further malware. The final payload was unavailable; attribution rests on URL format, theme and server reuse.",
+    "kind": "actor-campaign",
+    "facts": {
+      "actors": [
+        {
+          "v": "Kimsuky",
+          "q": "the Kimsuky group is believed to be behind this malicious OneNote campaign",
+          "by": "S2W TALON (the report)"
+        }
+      ],
+      "sectors": [
+        {
+          "v": "Institute for Peace and Democracy at Korea University",
+          "q": "impersonating the Institute for Peace and Democracy at Korea University"
+        }
+      ],
+      "countries": [
+        {
+          "v": "South Korea",
+          "q": "The file was submitted from South Korea."
+        },
+        {
+          "v": "North Korea",
+          "q": "utilized by an APT group from North Korea"
+        }
+      ],
+      "dates": [
+        {
+          "v": "March 17, 2023",
+          "q": "On March 17, 2023, a OneNote file containing a malicious script was uploaded on Virustotal",
+          "what": "Malicious OneNote file uploaded to VirusTotal"
+        },
+        {
+          "v": "March 10th",
+          "q": "Microsoft mentioned on March 10th that they will introduce an option for embedded",
+          "what": "Microsoft announced an option for embedded files to prevent OneNote malware infection"
+        }
+      ],
+      "tools": [
+        {
+          "v": "Babyshark",
+          "q": "the same as the address format used when distributing the Babyshark malware"
+        },
+        {
+          "v": "Qakbot",
+          "q": "cybercrime-related malware such as Qakbot,"
+        },
+        {
+          "v": "Redline Stealer",
+          "q": "Redline Stealer, and AsyncRAT being distributed by attaching malicious OneNote files"
+        },
+        {
+          "v": "AsyncRAT",
+          "q": "Redline Stealer, and AsyncRAT being distributed by attaching malicious OneNote files"
+        }
+      ],
+      "techniques": [
+        {
+          "v": "malicious OneNote file",
+          "q": "distributing malware using a malicious OneNote (.ONE) file"
+        },
+        {
+          "v": "phishing e-mails",
+          "q": "distributing malware by sending phishing e-mails containing false compensation"
+        },
+        {
+          "v": "hidden VBS script behind image",
+          "q": "executes a malicious VBS script hidden behind the image to download"
+        }
+      ],
+      "cves": [],
+      "figures": [
+        {
+          "v": "185.176.43[.]98",
+          "q": "the server that downloads the additional malware resolves to 185.176.43[.]98,"
+        }
+      ]
+    },
+    "subject": {
+      "type": "campaign",
+      "name": "Kimsuky malicious OneNote campaign"
+    },
+    "hedges": [
+      "The final payload is unavailable, so it could not be analyzed.",
+      "Kimsuky is \"believed to be behind\" the campaign based on distribution parameters and the fake compensation email.",
+      "The use may be a test stage before full-scale use.",
+      "No additional downloads were made at the time of analysis."
+    ]
   }
 }

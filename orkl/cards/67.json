@@ -921,5 +921,107 @@
       "The download URL is unavailable; the script is only \"assumed to have been downloaded from this address\"",
       "The Kimsuky group \"appears to be distributing\" phishing emails with malware in various forms"
     ]
+  },
+  "676ba99a51e3a510138df59e27dba1f0b99be71c": {
+    "sha1": "676ba99a51e3a510138df59e27dba1f0b99be71c",
+    "status": "read",
+    "partial": false,
+    "read_at": "2026-12-01T06:53:13Z",
+    "model": "sonnet",
+    "summary": "AhnLab ASEC's annual trend report on the Kimsuky group for 2022. It covers 297 identified FQDNs, with the PowerShell-based FlowerPower type most common, followed by AppleSeed. Highlights include exposed C2 server files, a Korean blog used as a waypoint, a browser infostealer variant, a customized xRAT (QuasarRAT), a Follina exploit file, and FlowerPower system changes. Includes AhnLab detection names, IOCs and MITRE ATT&CK mapping.",
+    "kind": "actor-campaign",
+    "facts": {
+      "actors": [
+        {
+          "v": "Kimsuky group",
+          "q": "The threat activities of the Kimsuky group are increasing over time",
+          "by": "AhnLab ASEC (the report itself)"
+        }
+      ],
+      "sectors": [
+        {
+          "v": "universities",
+          "q": "The targeted industries according to AnnLab Smart Defense (ASD), AnnLab's malware threat"
+        }
+      ],
+      "countries": [],
+      "dates": [
+        {
+          "v": "January 2022",
+          "q": "This has been identified in January 2022 in the distribution of GoldDragon, one of the Kimsuky",
+          "what": "Kimsuky's customized xRAT identified in GoldDragon distribution"
+        },
+        {
+          "v": "October 2022",
+          "q": "However, a new variant of xRAT was identified in October 2022 and was found to be distributed",
+          "what": "New xRAT variant identified, distributed in FlowerPower type attacks"
+        },
+        {
+          "v": "November 2022",
+          "q": "However, two new domains, \"kro.kr\" and \"r-e.kr\" were used since November 2022.",
+          "what": "New FlowerPower domains began to be used"
+        }
+      ],
+      "tools": [
+        {
+          "v": "FlowerPower",
+          "q": "FlowerPower is a PowerShell script-based keylogger that was introduced in the 2021 Trend"
+        },
+        {
+          "v": "AppleSeed",
+          "q": "As mentioned above, FlowerPower types were the most prevalent, followed by AppleSeed"
+        },
+        {
+          "v": "xRAT",
+          "q": "xRAT is a .NET-based open-source RAT published on GitHub in 2014."
+        },
+        {
+          "v": "QuasarRAT",
+          "q": "However, xRAT was renamed QuasarRAT in August 2015 and is still in use by many threat"
+        },
+        {
+          "v": "GoldDragon",
+          "q": "This has been identified in January 2022 in the distribution of GoldDragon, one of the Kimsuky"
+        }
+      ],
+      "techniques": [
+        {
+          "v": "process hollowing",
+          "q": "The sample with VMProtect applied executes xRAT using the process hollowing technique."
+        },
+        {
+          "v": "phishing emails",
+          "q": "Their initial attack method usually involves phishing emails."
+        },
+        {
+          "v": "fileless attacks",
+          "q": "Also, many attacks are being changed to fileless attacks, and because these do not distribute"
+        }
+      ],
+      "cves": [
+        {
+          "v": "CVE-2022-30190",
+          "q": "Meanwhile, an HTML file used for Follina (CVE-2022-30190), an MS Office Word RCE"
+        }
+      ],
+      "figures": [
+        {
+          "v": "297",
+          "q": "As a result, a total of 297 Fully Qualified Domain Names (FQDNs) were identified, but there"
+        },
+        {
+          "v": "4 blogs",
+          "q": "Moreover, a total of 4 blogs of this type were identified."
+        }
+      ]
+    },
+    "subject": null,
+    "hedges": [
+      "The report contains analyst opinions based on information confirmed so far and may change without notice if new evidence is confirmed.",
+      "There may be additional FQDNs that have not been identified.",
+      "Some IOCs are unverified because samples could not be obtained.",
+      "The Follina HTML file probably has not been used in attacks yet and is undergoing testing.",
+      "The removal of the keylogging feature is deemed to be in testing, or there may have been a strategy change."
+    ]
   }
 }

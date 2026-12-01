@@ -377,5 +377,75 @@
     "hedges": [],
     "reason": "value-not-in-quote, quote-not-in-text",
     "tries": 2
+  },
+  "3e5825f4dd32839e66007895319dd13f51c6137b": {
+    "sha1": "3e5825f4dd32839e66007895319dd13f51c6137b",
+    "status": "read",
+    "partial": false,
+    "read_at": "2026-12-01T07:49:14Z",
+    "model": "sonnet",
+    "summary": "AhnLab's ASEC team describes a Kimsuky APT case in which a spear phishing email delivered a dropper that installed the PebbleDash backdoor. Logs of AppleSeed, Meterpreter and a VBS downloader that sets up scheduled tasks were also found. The report covers the dropper behavior, PebbleDash changes versus earlier 2021 samples, and detection names and indicators.",
+    "kind": "actor-campaign",
+    "facts": {
+      "actors": [
+        {
+          "v": "Kimsuky",
+          "q": "The Kimsuky group uses the pif dropper that is similar to the dropper mentioned above when installing AppleSeed.",
+          "by": "the report (AhnLab ASEC)"
+        }
+      ],
+      "sectors": [],
+      "countries": [],
+      "dates": [
+        {
+          "v": "December 28, 2021",
+          "q": "December 28, 2021",
+          "what": "publication date of the report"
+        }
+      ],
+      "tools": [
+        {
+          "v": "PebbleDash",
+          "q": "PebbleDash backdoor was used in the attack, but logs of AppleSeed, Meterpreter, and other additional malware"
+        },
+        {
+          "v": "AppleSeed",
+          "q": "logs of AppleSeed, Meterpreter, and other additional malware"
+        },
+        {
+          "v": "Meterpreter",
+          "q": "There were also logs for Meterpreter of Metasploit that tends to be installed in the system"
+        },
+        {
+          "v": "mshta.exe",
+          "q": "The malware uses mshta.exe to download VBS from outside and runs it."
+        }
+      ],
+      "techniques": [
+        {
+          "v": "spear phishing email",
+          "q": "The attacker sent the following spear phishing email"
+        },
+        {
+          "v": "task scheduler persistence",
+          "q": "steals information and registers"
+        }
+      ],
+      "cves": [],
+      "figures": [
+        {
+          "v": "njXbxuRQyujZeUAGGYaH",
+          "q": "The current sample requires “njXbxuRQyujZeUAGGYaH”."
+        }
+      ]
+    },
+    "subject": {
+      "type": "malware",
+      "name": "PebbleDash"
+    },
+    "hedges": [
+      "The team could not find the pif dropper for the current case in the infected system.",
+      "AppleSeed and Meterpreter findings come from ASD infrastructure logs rather than collected files."
+    ]
   }
 }

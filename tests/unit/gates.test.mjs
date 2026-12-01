@@ -5,7 +5,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { backoffHours, waitText, noChangeRun, followupGate, followupUrgent, claimRecheck, outageRecheck, outageStronger, outageSeen, gapDryRun, gapEveryMinutes, lastRunOf, FOLLOWUP_DEFAULTS } from "../../scripts/lib/gates.mjs";
+import { backoffHours, waitText, noChangeRun, followupGate, followupUrgent, followupLeadOnly, claimRecheck, outageRecheck, outageStronger, outageSeen, gapDryRun, gapEveryMinutes, lastRunOf, FOLLOWUP_DEFAULTS } from "../../scripts/lib/gates.mjs";
 import { pool, historyFrom, gateAll, makePlan, planLine, cfgOf } from "../../scripts/followup-desk.mjs";
 
 const NOW = Date.parse("2026-11-23T12:00:00Z"), iso = (ms) => new Date(ms).toISOString().replace(/\.\d+Z$/, "Z"), h = (n) => iso(NOW - n * 36e5);
@@ -257,4 +257,19 @@ test("the gate's publisher helper stays in step with validate.mjs siteOf", async
     "https://lefaso.net/spip.php?page=backend", "https://habarileo.co.tz/feed/", "https://www.gob.mx/a", "https://x.gouv.fr/a",
     "not a url", "", "https://localhost/a"];
   for (const u of urls) assert.equal(ours(u), theirs(u), `siteOf disagrees for ${JSON.stringify(u)}`);
+});
+
+test("follow-up gate: a routine single-source event waits for a new lead (owner, 2026-11-30: narrow and raise)", () => {
+  const ss = (o) => ev({ status: "confirmed", severity: 2, validation: { state: "single_source" }, updated_at: h(30), ...o });
+  assert.equal(followupLeadOnly(ss()), true);
+  assert.equal(followupLeadOnly(ss({ severity: 3 })), false, "severity 3 keeps its timer");
+  assert.equal(followupLeadOnly(ss({ status: "developing" })), false, "developing keeps its timer");
+  assert.equal(followupLeadOnly(ss({ validation: { state: "corroborated" } })), false);
+  assert.equal(followupLeadOnly(ss(), true), false, "a deep event keeps its timer");
+  const quiet = followupGate(ss(), [], 0, NOW, {}, false, 0, true);
+  assert.deepEqual([quiet.plan, quiet.why], [false, "wait"]); assert.match(quiet.reason, /single source, waiting for a new lead/);
+  const lead = followupGate(ss(), [], h(1), NOW, {}, false, 0, true);
+  assert.deepEqual([lead.plan, lead.why], [true, "new-lead"]);
+  assert.equal(followupGate(ss(), [], h(40), NOW, {}, false, 0, true).plan, false, "a lead older than the event is not new");
+  assert.equal(followupGate(ss(), [], 0, NOW).plan, true, "without the flag: due as before");
 });

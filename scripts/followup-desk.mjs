@@ -11,7 +11,7 @@
 //     up to max_hours 168; severity 3, exploited and developing events never wait longer than urgent_max_hours 24)
 //   - every other candidate is skipped WITH its reason and the time it is due next (the plan file's `skipped`, the plan
 //     line, status.json followup_note, efficiency.json gates.followup): nothing is dropped
-//   - the planned events go out in small batches (per_worker 2, at most `workers` batches a run): a short run re-reads
+//   - the planned events go out in small batches (per_worker 4, at most `workers` (4) batches a run; 2 of 3 until 2026-11-30): a short run re-reads
 //     far less context than one long one; severity 3 and exploited events get their own batches, which run as
 //     followup-deep (scripts/lib/routing.mjs deepEvent), the rest as followup
 // What a look found comes from the workers' run logs (data/runs/<day>/<HHMM>-followup*.json: updated,
@@ -22,7 +22,7 @@ import { pathToFileURL } from "node:url";
 import { ROOT, DATA, readJson, writeJson, nowIso, dayAgo, listEventFiles } from "./lib/store.mjs";
 import { leased } from "./lib/lease.mjs";
 import { deepEvent } from "./lib/routing.mjs";
-import { FOLLOWUP_DEFAULTS, followupGate, followupUrgent } from "./lib/gates.mjs";
+import { FOLLOWUP_DEFAULTS, followupGate, followupUrgent, followupLeadOnly } from "./lib/gates.mjs";
 import { candidates, recentLeads } from "./updates.mjs";
 
 export const PLAN_FILE = /^followup-plan(-[A-Za-z0-9-]+)?\.json$/;
@@ -66,7 +66,7 @@ export function gateAll(events, history = new Map(), newLeads = new Map(), now =
     const deep = deepEvent(e), leads = newLeads.get(e.id) || [], newest = leads.map((l) => String(l.published || "")).sort().pop() || "";
     // in the pool only for its severity (a settled advisory or report): its first follow-up waits sev3_quiet_hours
     const onlySev = !["developing", "claimed"].includes(e.status) && !(e.validation && e.validation.state === "single_source") && !e.date_note;
-    const g = followupGate(e, history.get(e.id) || [], newest, now, cfg, followupUrgent(e, deep), onlySev ? cfgOf(cfg).sev3_quiet_hours : 0);
+    const g = followupGate(e, history.get(e.id) || [], newest, now, cfg, followupUrgent(e, deep), onlySev ? cfgOf(cfg).sev3_quiet_hours : 0, followupLeadOnly(e, deep));
     if (!g.plan) { skipped.push({ id: e.id, reason: g.reason, next_at: g.next_at }); continue; }
     if (held.has(e.id)) { skipped.push({ id: e.id, reason: "skipped: another worker holds this event in this cycle (an updater); the next run takes it", next_at: nowIsoOf(now) }); continue; }
     due.push({ id: e.id, title: String(e.title || "").slice(0, 160), severity: SEV(e), status: String(e.status || ""), deep, why: g.why, reason: g.reason, last_at: g.last_at, next_at: g.next_at,

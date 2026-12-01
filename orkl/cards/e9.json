@@ -393,25 +393,122 @@
   },
   "e93fbf3bc680023e383c1179424f054b94a7e86f": {
     "sha1": "e93fbf3bc680023e383c1179424f054b94a7e86f",
-    "status": "unread",
+    "status": "read",
     "partial": false,
-    "read_at": "2026-12-01T16:26:25Z",
+    "read_at": "2026-12-01T16:40:28Z",
     "model": "sonnet",
-    "summary": "",
-    "kind": "",
+    "summary": "Trend Micro reports that the group Iron Tiger compromised the servers hosting installers for the MiMi chat app in a supply chain attack. The Windows installers were altered to fetch the HyperBro backdoor. The macOS installers were altered to fetch a new backdoor, rshell, which also has Linux builds. Thirteen targets were seen, all in Taiwan and the Philippines. The report also notes links to the Earth Berberoka actor.",
+    "kind": "actor-campaign",
     "facts": {
-      "actors": [],
-      "sectors": [],
-      "countries": [],
-      "dates": [],
-      "tools": [],
-      "techniques": [],
+      "actors": [
+        {
+          "v": "Iron Tiger",
+          "q": "We attribute this campaign to Iron Tiger for multiple reasons.",
+          "by": "the report's authors (Trend Micro)"
+        },
+        {
+          "v": "Earth Berberoka",
+          "q": "Earth Berberoka is actually a subgroup of Iron Tiger",
+          "by": "the report's authors (Trend Micro), as one possibility"
+        }
+      ],
+      "sectors": [
+        {
+          "v": "gaming development",
+          "q": "a Taiwanese gaming development company"
+        },
+        {
+          "v": "IT development",
+          "q": "network requests from a Taiwanese IT development company"
+        }
+      ],
+      "countries": [
+        {
+          "v": "Taiwan",
+          "q": "six in Taiwan, one in the Philippines"
+        },
+        {
+          "v": "Philippines",
+          "q": "six in Taiwan, one in the Philippines"
+        }
+      ],
+      "dates": [
+        {
+          "v": "May 26, 2022",
+          "q": "version was 2.3.0, built on May 26, 2022",
+          "what": "first compromised MiMi installer version (2.3.0) was built"
+        },
+        {
+          "v": "November 23, 2021",
+          "q": "November 23, 2021), had similar additions to the electron-main.js file.",
+          "what": "Windows installer versions 2.2.0 and 2.2.1 were built with malicious additions"
+        },
+        {
+          "v": "June 2021",
+          "q": "June 2021: Oldest Linux rshell sample found",
+          "what": "oldest Linux rshell sample found"
+        },
+        {
+          "v": "mid-July 2021",
+          "q": "mid-July 2021",
+          "what": "first rshell victim reported"
+        },
+        {
+          "v": "May 6, 2022",
+          "q": "on May 6, 2022) was clean.",
+          "what": "clean version 2.2.10 published"
+        }
+      ],
+      "tools": [
+        {
+          "v": "HyperBro",
+          "q": "HyperBro is a malware family used by Iron Tiger"
+        },
+        {
+          "v": "rshell",
+          "q": "The rshell executable is a standard backdoor"
+        },
+        {
+          "v": "Reptile",
+          "q": "a binary belonging to the Reptile rootkit framework"
+        },
+        {
+          "v": "DESlock+",
+          "q": "executable belongs to the DESlock+ product"
+        }
+      ],
+      "techniques": [
+        {
+          "v": "supply chain attack",
+          "q": "in a supply chain attack."
+        },
+        {
+          "v": "DLL side-loading",
+          "q": "exploiting DLL side-loading"
+        }
+      ],
       "cves": [],
-      "figures": []
+      "figures": [
+        {
+          "v": "13",
+          "q": "We found 13 different targets while following"
+        },
+        {
+          "v": "an hour and a half",
+          "q": "it took an hour and a half for the attackers to modify the"
+        }
+      ]
     },
-    "subject": null,
-    "hedges": [],
-    "reason": "empty-summary, bad-kind",
-    "tries": 1
+    "subject": {
+      "type": "malware",
+      "name": "rshell"
+    },
+    "hedges": [
+      "While we were unable to identify all the targets",
+      "we initially did not find this correlation strong enough to attribute the rshellmalware family to Iron Tiger",
+      "this is not the case for HyperBro as far as we know",
+      "Both findings suggest that those victims could be compromised by both threat actors",
+      "This suggests the company could be compromised by the same threat actor."
+    ]
   }
 }

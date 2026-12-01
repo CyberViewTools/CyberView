@@ -439,25 +439,107 @@
   },
   "f6800cab68f7c1b95614a48cacd45ec079c32bd9": {
     "sha1": "f6800cab68f7c1b95614a48cacd45ec079c32bd9",
-    "status": "unread",
+    "status": "read",
     "partial": false,
-    "read_at": "2026-12-01T16:26:41Z",
+    "read_at": "2026-12-01T16:40:29Z",
     "model": "sonnet",
-    "summary": "",
-    "kind": "",
+    "summary": "McAfee Enterprise ATR describes Operation Harvest, a multi-year intrusion found during incident response. The adversary entered through a web server, used PlugX and a Winnti 4.0 backdoor, escalated privileges with Potato tools and Mimikatz, and moved laterally with a fake PsExec. Stolen data was staged as rar files on an internet-facing server. ATR links it to a 2019/2020 campaign and believes a Chinese actor is responsible, naming APT27 and APT41 as the most likely overlaps.",
+    "kind": "actor-campaign",
     "facts": {
-      "actors": [],
+      "actors": [
+        {
+          "v": "APT27",
+          "q": "The diagram reflecting our outcome insinuated that APT27 and APT41 are the most likely",
+          "by": "McAfee Enterprise ATR (the report)"
+        },
+        {
+          "v": "APT41",
+          "q": "The diagram reflecting our outcome insinuated that APT27 and APT41 are the most likely",
+          "by": "McAfee Enterprise ATR (the report)"
+        },
+        {
+          "v": "Chinese actor",
+          "q": "we strongly believe that we are dealing with a Chinese actor whose long-term objectives",
+          "by": "McAfee Enterprise ATR (the report)"
+        }
+      ],
       "sectors": [],
       "countries": [],
-      "dates": [],
-      "tools": [],
-      "techniques": [],
+      "dates": [
+        {
+          "v": "05/12/2020 08:23:47",
+          "q": "TimeDateStamp: 05/12/2020 08:23:47",
+          "what": "Compilation timestamp of the adversary's BadPotato build"
+        },
+        {
+          "v": "2019/2020",
+          "q": "In the 2019/2020 case we also observed the use of a malware sample that we would",
+          "what": "Earlier related campaign that included Winnti malware"
+        },
+        {
+          "v": "2016 to March 2021",
+          "q": "ranging from 2016 to March 2021.",
+          "what": "Period the shared indicators cover"
+        }
+      ],
+      "tools": [
+        {
+          "v": "PlugX",
+          "q": "evidence artifacts like PlugX and Winnti malware led to a link with another campaign"
+        },
+        {
+          "v": "Winnti",
+          "q": "The Winnti malware is known to be used by several actors."
+        },
+        {
+          "v": "PSexec",
+          "q": "Examples of the tools discovered are PSexec, Procdump, and Mimikatz."
+        },
+        {
+          "v": "Procdump",
+          "q": "Examples of the tools discovered are PSexec, Procdump, and Mimikatz."
+        },
+        {
+          "v": "Mimikatz",
+          "q": "Examples of the tools discovered are PSexec, Procdump, and Mimikatz."
+        },
+        {
+          "v": "RottenPotato",
+          "q": "Example of RottenPotato on elevating these rights:"
+        },
+        {
+          "v": "BadPotato",
+          "q": "The BadPotato code can be found on GitHub where it is offered as a Visual Studio project."
+        }
+      ],
+      "techniques": [
+        {
+          "v": "DNS tunneling",
+          "q": "Another clue that helped us was the use of DNS tunneling by Winnti which we discovered"
+        },
+        {
+          "v": "scheduled tasks",
+          "q": "From a persistence point of view, scheduled tasks [T1053.005] and the use of valid"
+        }
+      ],
       "cves": [],
-      "figures": []
+      "figures": [
+        {
+          "v": "9.6 MB",
+          "q": "executable had a file size of 9.6 MB where the original PsExec (depending on 32- or 64-bit"
+        }
+      ]
     },
-    "subject": null,
-    "hedges": [],
-    "reason": "value-not-in-quote",
-    "tries": 1
+    "subject": {
+      "type": "campaign",
+      "name": "Operation Harvest"
+    },
+    "hedges": [
+      "Attribution is not McAfee's main focus; the report says it prioritises protecting customers.",
+      "The diagram only insinuated APT27 and APT41 as the most likely overlapping candidates.",
+      "The Winnti malware is known to be used by several actors, so it is named as malware, not a group.",
+      "The adversary removed the Winnti payload file, so findings were rebuilt from memory traces.",
+      "Whether the actor is called 'X' or 'Y', the report says it strongly believes the actor is Chinese."
+    ]
   }
 }

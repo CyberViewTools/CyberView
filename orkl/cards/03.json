@@ -169,5 +169,104 @@
         "by": "auditor"
       }
     ]
+  },
+  "035f7ce343df0a51728acb98c5fd196fad498092": {
+    "sha1": "035f7ce343df0a51728acb98c5fd196fad498092",
+    "status": "read",
+    "partial": false,
+    "read_at": "2026-12-01T16:40:48Z",
+    "model": "sonnet",
+    "summary": "Kaspersky Lab reports a campaign detected in March 2018 against a national data center in Central Asia, believed active since autumn 2017. It attributes the campaign to the Chinese-speaking actor LuckyMouse. The operators used the HyperBro in-memory remote access Trojan with DLL side loading and encoded launchers. Government websites were redirected to ScanBox and BEeF instances, and a hacked Mikrotik router is suspected of relaying C2 traffic.",
+    "kind": "actor-campaign",
+    "facts": {
+      "actors": [
+        {
+          "v": "LuckyMouse",
+          "q": "we attribute the campaign to LuckyMouse Chinese-speaking actor",
+          "by": "Kaspersky Lab (the report authors)"
+        },
+        {
+          "v": "EmissaryPanda",
+          "q": "(also known as EmissaryPanda and APT 27)",
+          "by": "Kaspersky Lab (the report authors)"
+        },
+        {
+          "v": "APT 27",
+          "q": "(also known as EmissaryPanda and APT 27)",
+          "by": "Kaspersky Lab (the report authors)"
+        }
+      ],
+      "sectors": [
+        {
+          "v": "national data center",
+          "q": "targeting a national data center in the Central Asia"
+        },
+        {
+          "v": "Government entities",
+          "q": "Government entities, including the Central Asian ones also were a target for this actor before."
+        }
+      ],
+      "countries": [],
+      "dates": [
+        {
+          "v": "March 201 8",
+          "q": "In March 201 8 we detected an ongoing campaign targeting a national data center in the Central Asia",
+          "what": "Campaign detected by Kaspersky Lab"
+        },
+        {
+          "v": "autumn 201 7",
+          "q": "we believe has been active since autumn 201 7",
+          "what": "Believed start of campaign activity"
+        },
+        {
+          "v": "mid-November 201 7",
+          "q": "T here were traces of HyperBro in the infected data center from mid-November 201 7.",
+          "what": "Earliest traces of HyperBro in the data center"
+        }
+      ],
+      "tools": [
+        {
+          "v": "HyperBro",
+          "q": "T he operators used the HyperBro T rojan as their last-stage in-memory remote administration tool"
+        },
+        {
+          "v": "ScanBox",
+          "q": "redirect visitors to instances of both ScanBox and BEeF"
+        },
+        {
+          "v": "BEeF",
+          "q": "redirect visitors to instances of both ScanBox and BEeF"
+        },
+        {
+          "v": "shikata_ ga_ nai",
+          "q": "make extensive use of Metasploit’s shikata_ ga_ nai encoder"
+        }
+      ],
+      "techniques": [
+        {
+          "v": "DLL side loading",
+          "q": "a legit Symantec pcAnywhere (IntgStat.exe) for DLL side loading"
+        },
+        {
+          "v": "watering hole attacks",
+          "q": "in order to conduct watering hole attacks"
+        }
+      ],
+      "cves": [],
+      "figures": [
+        {
+          "v": "6.34.4",
+          "q": "held by a Mikrotik router using firmware version 6.34.4 (from March"
+        }
+      ]
+    },
+    "subject": null,
+    "hedges": [
+      "The initial infection vector used against the data center is unclear.",
+      "The authors cannot prove the weaponized documents they observed were related to this attack.",
+      "The authors only suspect the data center access was used to inject scripts into government websites.",
+      "The authors suspect, but do not confirm, that the Mikrotik router was hacked as part of the campaign.",
+      "The shikata_ga_nai encoder is available to everyone and cannot be the basis for attribution."
+    ]
   }
 }

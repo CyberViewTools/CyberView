@@ -1,28 +1,36 @@
 {
-  "title": "easyDNS says an unauthorized login to its AWS account exposed customer data and easyMail password hashes",
+  "title": "easyDNS says an unauthorized login to its AWS account may have exposed customer data and easyMail password hashes",
   "date": "2026-11-26",
-  "time_basis": "occurred",
+  "date_note": "26 November is the day easyDNS says it learned of the unauthorized access; the posts give no earlier day.",
   "category": "incident",
   "severity": 2,
   "status": "confirmed",
   "org": "easyDNS",
   "sector": "Technology",
-  "country": "",
-  "place": "",
-  "lat": null,
-  "lng": null,
-  "geo_basis": "the pages read do not state where easyDNS is based",
-  "pin_type": "none",
+  "country": "Canada",
+  "place": "Etobicoke, Ontario, Canada",
+  "lat": 43.62,
+  "lng": -79.51,
+  "geo_basis": "easyDNS's post gives its address as Etobicoke, ON, Canada",
+  "pin_type": "hq",
   "actor": "",
-  "summary": "easyDNS's CEO says the company learned on 26 November of an unauthorized login to its AWS account and of misuse of some customers' stored AWS keys. The post says the breach went beyond the keys: depending on the customer, names, contact details, limited billing data and, for easyMail users, unsalted SHA256 mailbox password hashes were exposed. easyDNS says no credit card numbers were obtained and names no attacker.",
-  "plain": "easyDNS says someone logged in to its AWS account without permission. Customer contact details and some billing data were exposed, and easyMail users' password hashes too. The company says no card numbers were taken.",
-  "exec": "A DNS and email provider says customer contact data and easyMail password hashes were exposed after an unauthorized AWS login.",
+  "summary": "easyDNS's CEO says the company learned on 26 November of an unauthorized login to its AWS account and of misuse of some customers' stored AWS keys. The post says the breach went beyond the keys: depending on the customer, names, contact details, limited billing data and, for easyMail users, unsalted SHA256 mailbox password hashes may have been exposed. easyDNS says no credit card numbers were obtained and names no attacker.",
+  "plain": "easyDNS says someone logged in to its AWS account without permission. Customer contact details and some billing data may have been exposed, and easyMail users' password hashes too. The company says no card numbers were taken.",
+  "exec": "A DNS and email provider says customer contact data and easyMail password hashes may have been exposed after an unauthorized AWS login.",
   "action": "easyDNS advises easyMail users to change their mailbox passwords, customers to watch for phishing, and customers who stored AWS keys in its control panel to rotate them immediately.",
   "impact": "easyDNS says domains, DNS, email, SSL certificates and web forwarding were not operationally impacted; easyRoute53 was taken offline.",
-  "tags": ["data-breach", "cloud"],
+  "tags": [
+    "data-breach",
+    "cloud"
+  ],
   "cves": [],
-  "products": ["easyRoute53", "easyMail"],
-  "attack": ["unauthorized login to AWS account"],
+  "products": [
+    "easyRoute53",
+    "easyMail"
+  ],
+  "attack": [
+    "unauthorized login to AWS account"
+  ],
   "sources": [
     {
       "name": "easyDNS blog: easyDNS Data Breach",
@@ -35,23 +43,19 @@
       "url": "https://easydns.com/blog/2026/11/26/urgent-rotate-aws-keys-stored-in-easydns-cp-immediately/",
       "published": "2026-11-26",
       "read_depth": "full"
-    },
-    {
-      "name": "Boannews",
-      "url": "https://www.boannews.com/news/articleView.html?idxno=147664",
-      "published": "2026-12-01",
-      "read_depth": "full"
     }
   ],
   "evidence": [],
   "validation": {
-    "state": "corroborated",
-    "note": "easyDNS's own blog posts (primary) and Boannews, which reports the same disclosure.",
+    "state": "primary",
+    "note": "easyDNS's own two blog posts (26 and 27 November) were read. Boannews returned 403 to the reviewer and was not read, so it is not cited.",
     "checked_at": "2026-12-01T06:12:17Z"
   },
   "source_tier": "primary",
   "sectors": {
-    "values": ["information-technology"],
+    "values": [
+      "information-technology"
+    ],
     "basis": "inferred"
   },
   "surface": {
@@ -59,5 +63,20 @@
     "basis": "inferred"
   },
   "first_seen": "2026-12-01T06:12:17Z",
-  "updated_at": "2026-12-01T06:12:17Z"
+  "updated_at": "2026-12-01T06:21:42Z",
+  "review": {
+    "state": "corrected",
+    "at": "2026-12-01T06:22:17Z",
+    "first_at": "2026-12-01T06:22:17Z",
+    "note": "source not read and stronger than source: removed Boannews (403), validation now primary; exposure now says may have been exposed as the post says possibly; place set to Etobicoke, Canada from the post; time_basis replaced by date_note",
+    "flags": [],
+    "categories": [
+      "overstated",
+      "date",
+      "validation",
+      "source",
+      "place"
+    ]
+  },
+  "qa_checked_at": "2026-12-01T06:22:17Z"
 }

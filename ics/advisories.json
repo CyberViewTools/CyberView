@@ -1,23 +1,23 @@
 {
-  "updated_at": "2026-12-01T15:40:12Z",
+  "updated_at": "2026-12-01T17:36:02Z",
   "window_days": 365,
   "sources": {
     "cisa": {
       "name": "CISA ICS advisories",
       "tier": "gov",
-      "at": "2026-12-01T15:40:12Z",
+      "at": "2026-12-01T17:36:02Z",
       "ok": true,
-      "count": 521,
+      "count": 524,
       "error": "",
-      "fetched": 19,
+      "fetched": 22,
       "failed": 0,
       "waiting": 0,
-      "listed": 521
+      "listed": 524
     },
     "siemens": {
       "name": "Siemens ProductCERT",
       "tier": "vendor",
-      "at": "2026-12-01T15:40:12Z",
+      "at": "2026-12-01T17:36:02Z",
       "ok": true,
       "count": 134,
       "error": "",
@@ -29,7 +29,7 @@
     "schneider": {
       "name": "Schneider Electric CPCERT",
       "tier": "vendor",
-      "at": "2026-12-01T15:40:12Z",
+      "at": "2026-12-01T17:36:02Z",
       "ok": true,
       "count": 38,
       "error": "",
@@ -41,7 +41,7 @@
     "abb": {
       "name": "ABB PSIRT",
       "tier": "vendor",
-      "at": "2026-12-01T15:40:12Z",
+      "at": "2026-12-01T17:36:02Z",
       "ok": true,
       "count": 56,
       "error": "",
@@ -53,7 +53,7 @@
     "phoenix": {
       "name": "Phoenix Contact PSIRT (CERT@VDE)",
       "tier": "vendor",
-      "at": "2026-12-01T15:40:12Z",
+      "at": "2026-12-01T17:36:02Z",
       "ok": true,
       "count": 30,
       "error": "",
@@ -65,7 +65,7 @@
     "certvde": {
       "name": "CERT@VDE",
       "tier": "gov",
-      "at": "2026-12-01T15:40:12Z",
+      "at": "2026-12-01T17:36:02Z",
       "ok": true,
       "count": 573,
       "error": ""
@@ -73,7 +73,7 @@
     "moxa": {
       "name": "Moxa security advisories",
       "tier": "vendor",
-      "at": "2026-12-01T15:40:12Z",
+      "at": "2026-12-01T17:36:02Z",
       "ok": true,
       "count": 96,
       "error": ""
@@ -81,13 +81,13 @@
     "mitsubishi": {
       "name": "Mitsubishi Electric PSIRT",
       "tier": "vendor",
-      "at": "2026-12-01T15:40:12Z",
+      "at": "2026-12-01T17:36:02Z",
       "ok": true,
       "count": 5,
       "error": ""
     }
   },
-  "count": 932,
+  "count": 935,
   "advisories": [
     {
       "products": [],
@@ -240,6 +240,166 @@
       "title": "Vulnerability in SevenExcellence pH meter line",
       "url": "https://certvde.com/en/advisories/VDE-2026-172/",
       "published": "2026-12-01T10:00:00Z"
+    },
+    {
+      "id": "ICSA-26-335-01",
+      "source": "cisa",
+      "vendor": "WAGO",
+      "title": "WAGO OS Linux",
+      "products": [
+        "wago_os_linux <4.10.0 (FW32) installed on TP600",
+        "custom wago_os_linux <4.10.0 (70) installed on CC100",
+        "custom wago_os_linux <4.10.0 (70) installed on Edge Controller",
+        "custom wago_os_linux <4.10.0 (70) installed on PFC100 G2",
+        "custom wago_os_linux <4.10.0 (70) installed on PFC200 G2",
+        "custom wago_os_linux <4.10.0 (70) installed on TP600",
+        "custom wago_os_linux <4.10.0 (70) installed on WP400",
+        "wago_os_linux <4.10.0 (FW32) installed on CC100",
+        "wago_os_linux <4.10.0 (FW32) installed on Edge Controller",
+        "wago_os_linux <4.10.0 (FW32) installed on PFC100 G2",
+        "wago_os_linux <4.10.0 (FW32) installed on PFC200 G2",
+        "wago_os_linux <4.10.0 (FW32) installed on WP400"
+      ],
+      "products_total": 12,
+      "cves": [
+        "CVE-2026-80466",
+        "CVE-2026-88850"
+      ],
+      "cve_cvss": {
+        "CVE-2026-80466": 8.8,
+        "CVE-2026-88850": 8.1
+      },
+      "cvss": 8.8,
+      "cvss_version": "3.1",
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "severity": "H",
+      "cwes": [
+        "CWE-78",
+        "CWE-862"
+      ],
+      "exploited": "none",
+      "exploit_note": "No known public exploitation specifically targeting these vulnerabilities has been reported to CISA at this time.",
+      "kev_cves": [],
+      "sectors": [
+        "Chemical",
+        "Critical Manufacturing",
+        "Commercial Facilities",
+        "Energy",
+        "Transportation Systems",
+        "Water and Wastewater Systems"
+      ],
+      "countries": "Worldwide",
+      "hq": "Germany",
+      "remediation": [
+        "vendor_fix"
+      ],
+      "fix": true,
+      "not_affected": false,
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-335-01",
+      "doc": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-335-01.json",
+      "summary": "Successful exploitation of these vulnerabilities could allow a low-privileged remote attacker to inject shell commands into routing parameters or to modify root-owned PROFIBUS parameters, including device addressing and SSA settings.",
+      "published": "2026-12-01T06:00:00Z",
+      "updated": "2026-12-01T06:00:00Z",
+      "src_at": "2026-12-01T06:00:00Z",
+      "v": 2
+    },
+    {
+      "id": "ICSMA-26-335-01",
+      "source": "cisa",
+      "vendor": "Nextgen Healthcare",
+      "title": "Nextgen Healthcare Mirth Connect",
+      "products": [
+        "Mirth Connect",
+        "BridgeLink",
+        "Open Integration Engine"
+      ],
+      "products_total": 3,
+      "cves": [
+        "CVE-2026-128050",
+        "CVE-2026-128061",
+        "CVE-2026-128062"
+      ],
+      "cve_cvss": {
+        "CVE-2026-128050": 9.8,
+        "CVE-2026-128061": 6.4,
+        "CVE-2026-128062": 6.5
+      },
+      "cvss": 9.8,
+      "cvss_version": "3.1",
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "severity": "C",
+      "cwes": [
+        "CWE-1392",
+        "CWE-522",
+        "CWE-521"
+      ],
+      "exploited": "none",
+      "exploit_note": "No known public exploitation specifically targeting these vulnerabilities has been reported to CISA at this time.",
+      "kev_cves": [],
+      "sectors": [
+        "Healthcare and Public Health"
+      ],
+      "countries": "Worldwide",
+      "hq": "Nextgen Healthcare - United States BridgeLink - United State",
+      "remediation": [
+        "mitigation",
+        "vendor_fix"
+      ],
+      "fix": true,
+      "not_affected": false,
+      "url": "https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-335-01",
+      "doc": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsma-26-335-01.json",
+      "summary": "Successful exploitation of these vulnerabilities could allow an attacker to execute arbitrary scripts, obtain credentials, and impersonate a server, which would result in a man-in-the-middle attack.",
+      "published": "2026-12-01T06:00:00Z",
+      "updated": "2026-12-01T06:00:00Z",
+      "src_at": "2026-12-01T06:00:00Z",
+      "v": 2
+    },
+    {
+      "id": "ICSMA-26-335-02",
+      "source": "cisa",
+      "vendor": "OFFIS DCMTK",
+      "title": "OFFIS DCMTK (DICOM Toolkit)",
+      "products": [
+        "Toolkit"
+      ],
+      "products_total": 1,
+      "cves": [
+        "CVE-2026-125130",
+        "CVE-2026-126500"
+      ],
+      "cve_cvss": {
+        "CVE-2026-125130": 9.1,
+        "CVE-2026-126500": 5.9
+      },
+      "cvss": 9.1,
+      "cvss_version": "3.1",
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:H",
+      "severity": "C",
+      "cwes": [
+        "CWE-862",
+        "CWE-187"
+      ],
+      "exploited": "none",
+      "exploit_note": "No known public exploitation specifically targeting these vulnerabilities has been reported to CISA at this time.",
+      "kev_cves": [],
+      "sectors": [
+        "Healthcare and Public Health"
+      ],
+      "countries": "Worldwide",
+      "hq": "Germany",
+      "remediation": [
+        "mitigation"
+      ],
+      "fix": false,
+      "not_affected": false,
+      "url": "https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-335-02",
+      "doc": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsma-26-335-02.json",
+      "summary": "Successful exploitation of these vulnerabilities could allow an attacker to make unauthorized changes, which would impact the integrity and availability of the product.",
+      "published": "2026-12-01T06:00:00Z",
+      "updated": "2026-12-01T06:00:00Z",
+      "src_at": "2026-12-01T06:00:00Z",
+      "v": 2
     },
     {
       "id": "SSA-272816",
@@ -49059,6 +49219,9 @@
     "cisa:ICSA-26-321-01": "2026-11-22T05:15:39Z",
     "abb:3KXG141034R4801": "2026-11-24T10:33:20Z",
     "cisa:ICSA-26-328-03": "2026-11-24T17:06:35Z",
-    "abb:4TZ00000006088": "2026-11-30T18:37:28Z"
+    "abb:4TZ00000006088": "2026-11-30T18:37:28Z",
+    "cisa:ICSA-26-335-01": "2026-12-01T17:36:02Z",
+    "cisa:ICSMA-26-335-01": "2026-12-01T17:36:02Z",
+    "cisa:ICSMA-26-335-02": "2026-12-01T17:36:02Z"
   }
 }

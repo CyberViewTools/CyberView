@@ -1,0 +1,63 @@
+{
+  "title": "rsyslog imuxsock can leak SCM_RIGHTS descriptors, enabling local file-descriptor exhaustion (GHSA-rj3v-jjhc-8vpf)",
+  "date": "2026-12-01",
+  "date_note": "Dated by the rsyslog advisory's own publication day; the page gives no earlier day.",
+  "category": "vuln",
+  "severity": 2,
+  "status": "confirmed",
+  "org": "rsyslog",
+  "sector": "Cross-sector",
+  "country": "Global",
+  "place": "Global (software project)",
+  "lat": 0,
+  "lng": 0,
+  "geo_basis": "no location: a flaw in open-source software",
+  "pin_type": "country",
+  "summary": "The rsyslog project published advisory GHSA-rj3v-jjhc-8vpf, which says the imuxsock plugin does not close descriptors delivered through SCM_RIGHTS. A local process that can write to the imuxsock Unix socket can repeatedly send datagrams to exhaust rsyslogd's file-descriptor limit. The advisory lists rsyslog >= 5.7.1, rates it CVSS 5.5 and lists no CVE.",
+  "plain": "A flaw in the Linux logging daemon rsyslog lets a local program use up its file handles, which can stop it opening new log files or connections. The advisory says no memory corruption is involved.",
+  "exec": "Local users able to write to the rsyslog socket can degrade log collection on affected hosts, according to the project's advisory.",
+  "action": "The rsyslog advisory says to upgrade to a build that includes the fix; its fixed-version information is contradictory, so confirm the version against the advisory.",
+  "impact": "According to the advisory, exhaustion can block opening or reopening output and queue files, accepting connections and reconnecting network outputs; already-open resources may keep working until they need a new descriptor.",
+  "tags": [],
+  "cves": [],
+  "products": [
+    "rsyslog imuxsock plugin"
+  ],
+  "attack": [],
+  "sources": [
+    {
+      "name": "rsyslog GitHub security advisory GHSA-rj3v-jjhc-8vpf",
+      "url": "https://github.com/rsyslog/rsyslog/security/advisories/GHSA-rj3v-jjhc-8vpf",
+      "published": "2026-12-01"
+    },
+    {
+      "name": "oss-security (rsyslog advisory)",
+      "url": "https://seclists.org/oss-sec/2026/q4/959",
+      "published": "2026-12-01"
+    }
+  ],
+  "source_tier": "primary",
+  "validation": {
+    "state": "primary",
+    "checked_at": "2026-12-01T18:50:35Z",
+    "note": "The rsyslog project's own advisory and its mailing-list posting were read; both come from the vendor."
+  },
+  "evidence": [
+    {
+      "url": "https://github.com/rsyslog/rsyslog/security/advisories/GHSA-rj3v-jjhc-8vpf",
+      "quote": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H"
+    }
+  ],
+  "first_seen": "2026-12-01T18:50:35Z",
+  "updated_at": "2026-12-01T18:50:35Z",
+  "sectors": {
+    "values": [
+      "cross-sector"
+    ],
+    "basis": "inferred"
+  },
+  "surface": {
+    "value": "endpoint",
+    "basis": "inferred"
+  }
+}

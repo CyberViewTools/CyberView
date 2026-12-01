@@ -1,0 +1,62 @@
+{
+  "title": "rsyslog gtls x509/name check can accept a certificate with no matching Common Name (GHSA-2j6x-gq6h-q426)",
+  "date": "2026-12-01",
+  "date_note": "Dated by the rsyslog advisory's own publication day; the page gives no earlier day.",
+  "category": "vuln",
+  "severity": 2,
+  "status": "confirmed",
+  "org": "rsyslog",
+  "sector": "Cross-sector",
+  "country": "Global",
+  "place": "Global (software project)",
+  "lat": 0,
+  "lng": 0,
+  "geo_basis": "no location: a flaw in open-source software",
+  "pin_type": "country",
+  "summary": "The rsyslog project published advisory GHSA-2j6x-gq6h-q426. It says the gtls driver with AuthMode x509/name matched any \"CN=\" text in the certificate subject, including inside OU or O, so a certificate with no real Common Name could be accepted as a PermittedPeer name. The advisory rates it moderate, lists no CVE, and says untrusted and self-signed certificates are still rejected.",
+  "plain": "A flaw in the rsyslog logging daemon's TLS peer-name check could let a certificate from a trusted authority pass as another permitted sender. The advisory says this can allow log injection as a trusted sender on imtcp receivers.",
+  "exec": "Log receivers using certificate-name authentication could accept forged log entries from a peer holding a trusted-CA certificate, according to the rsyslog advisory.",
+  "action": "The rsyslog advisory suggests x509/fingerprint authentication and a CA that does not let requesters set arbitrary subject attributes; the fix is in the 2026-12-01 daily stable build.",
+  "tags": [],
+  "cves": [],
+  "products": [
+    "rsyslog gtls driver"
+  ],
+  "attack": [],
+  "sources": [
+    {
+      "name": "rsyslog GitHub security advisory GHSA-2j6x-gq6h-q426",
+      "url": "https://github.com/rsyslog/rsyslog/security/advisories/GHSA-2j6x-gq6h-q426",
+      "published": "2026-12-01"
+    },
+    {
+      "name": "oss-security (rsyslog advisory)",
+      "url": "https://seclists.org/oss-sec/2026/q4/957",
+      "published": "2026-12-01"
+    }
+  ],
+  "source_tier": "primary",
+  "validation": {
+    "state": "primary",
+    "checked_at": "2026-12-01T18:54:38Z",
+    "note": "The rsyslog project's own advisory and its oss-security posting were read; both come from the vendor."
+  },
+  "evidence": [
+    {
+      "url": "https://seclists.org/oss-sec/2026/q4/957",
+      "quote": "through 8.2610.0"
+    }
+  ],
+  "first_seen": "2026-12-01T18:54:38Z",
+  "updated_at": "2026-12-01T18:54:38Z",
+  "sectors": {
+    "values": [
+      "cross-sector"
+    ],
+    "basis": "inferred"
+  },
+  "surface": {
+    "value": "endpoint",
+    "basis": "inferred"
+  }
+}

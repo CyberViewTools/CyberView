@@ -1,0 +1,70 @@
+{
+  "action": "The rsyslog security team says the fix is in the daily stable build of 2026-12-01 and later; its listed workarounds include using only IP addresses and networks in UDP allowed-sender lists and avoiding mmutf8fix mode=\"controlcharacters\" on inputs from untrusted senders.",
+  "actor": "",
+  "attack": [],
+  "category": "vuln",
+  "country": "",
+  "cves": [],
+  "date": "2026-12-01",
+  "date_note": "Date is the day the rsyslog security team posted the advisory to oss-security; the page gives no earlier day.",
+  "exec": "The rsyslog security team says rsyslog versions up to 8.2610.0 can process and write rejected messages, which can forge log entries and crash the daemon.",
+  "first_seen": "2026-12-01T18:51:16Z",
+  "geo_basis": "product flaw, no location",
+  "pin_type": "none",
+  "place": "Global",
+  "lat": null,
+  "lng": null,
+  "org": "rsyslog",
+  "plain": "The rsyslog logging software can wrongly process messages it should have rejected. The rsyslog team says this can let outsiders forge log entries or crash the service. A fix is in the daily stable build.",
+  "products": [
+    "rsyslog"
+  ],
+  "severity": 2,
+  "source_tier": "primary",
+  "sources": [
+    {
+      "name": "oss-security: rsyslog: Messages that rsyslog rejects (UDP sender ACL, parser errors) are still processed and written (GHSA-gp9m-f4cv-wxvg)",
+      "url": "https://seclists.org/oss-sec/2026/q4/958",
+      "published": "2026-12-01"
+    },
+    {
+      "name": "oss-security: Re: rsyslog advisory GHSA-gp9m-f4cv-wxvg (fix merged)",
+      "url": "https://seclists.org/oss-sec/2026/q4/969",
+      "published": "2026-12-01"
+    }
+  ],
+  "status": "confirmed",
+  "summary": "The rsyslog security team's advisory GHSA-gp9m-f4cv-wxvg says messages that rsyslog should reject are still processed and written. It says UDP allowed-sender lists with hostname or wildcard entries are not enforced, that this can be used to forge log entries, and that a crash of rsyslogd (denial of service) is possible. It rates the flaw Medium, CVSS 3.1 6.5, and no CVE is listed on the page.",
+  "tags": [],
+  "title": "rsyslog advisory: rejected messages still processed and written, allowing forged log entries and a crash",
+  "updated_at": "2026-12-01T18:51:16Z",
+  "validation": {
+    "state": "corroborated",
+    "note": "Primary source: the rsyslog security team's own advisory post on oss-security and its follow-up post saying the fix is merged; both are the vendor's own pages.",
+    "checked_at": "2026-12-01T18:51:16Z"
+  },
+  "evidence": [
+    {
+      "url": "https://seclists.org/oss-sec/2026/q4/958",
+      "quote": "Severity: Medium, CVSS 3.1 6.5 (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L)"
+    },
+    {
+      "url": "https://seclists.org/oss-sec/2026/q4/958",
+      "quote": "Affected: rsyslog >= 8.1.0, <= 8.2610.0"
+    },
+    {
+      "url": "https://seclists.org/oss-sec/2026/q4/958",
+      "quote": "The fix is available in the rsyslog daily stable build of 2026-12-01 and later"
+    }
+  ],
+  "sectors": {
+    "values": [
+      "cross-sector"
+    ],
+    "basis": "inferred"
+  },
+  "surface": {
+    "value": "endpoint",
+    "basis": "inferred"
+  }
+}

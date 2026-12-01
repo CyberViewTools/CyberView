@@ -2095,6 +2095,7 @@ async def main():
         for k in ("sectors", "surface"): ev_k.pop(k, None)
         ev_k["title"] = "VPN gateway flaw exploited at a regional council"
         ev_k["sector"] = "Government"
+        ev_k["products"] = []; ev_k["tags"] = []  # the keyword rule reads products and tags too: a live ICS advisory (ABB, 2026-11-30) placed it in OT
         tech[2]["sectors"] = {"values": ["bogus"], "basis": "stated"}  # off the list: ignored, the keyword rule places it
         tech[2]["surface"] = {"value": "web-app", "basis": "maybe"}
 

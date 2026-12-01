@@ -4,32 +4,26 @@
     "key": "a-28851008-77b4-47eb-abcd-1bb5b3f19fc2",
     "kind": "actor",
     "name": "Hagga",
-    "headline": "Hagga: Aggah-linked actor that used macro PowerPoint files and Pastebin stages to deliver Agent Tesla",
-    "in_short": "Hagga, also tracked as Aggah and TH-157, is tied to Agent Tesla. A 2020 Cybaze-Yoroi ZLAB report links the NIBBI campaign to Aggah and describes attacks on Italian manufacturers.",
+    "headline": "Hagga (Aggah): macro-armed Office lures, Pastebin stages and Agent Tesla, seen hitting Italian manufacturers in 2020",
+    "in_short": "Hagga, also tracked as Aggah and TH-157, uses macro-armed Office files and legitimate services to deliver Agent Tesla. Cybaze-Yoroi ZLAB described a 2020 campaign aimed at Italian manufacturers.",
     "sections": [
       {
         "h": "who",
         "sentences": [
           {
-            "t": "The catalogue lists Hagga under the aliases Aggah and TH-157.",
+            "t": "The catalogue lists Hagga under the aliases Aggah and TH-157 and names Agent Tesla among its tools.",
             "cites": [
               "catalogue"
             ]
           },
           {
-            "t": "The catalogue lists Agent Tesla as a tool of the group.",
-            "cites": [
-              "catalogue"
-            ]
-          },
-          {
-            "t": "According to the report, PaloAlto's UNIT42 first spotted this actor in 2018.",
+            "t": "The report says UNIT42 at Palo Alto first spotted this actor in 2018.",
             "cites": [
               "b0eeb4f27d695518aa8037b19e27cb6c6248f84f"
             ]
           },
           {
-            "t": "UNIT42 hypothesised a possible overlap with the Gorgon APT group. According to the Cybaze-Yoroi ZLAB report, no clear evidence confirmed it.",
+            "t": "UNIT42 hypothesised a possible overlap with the Gorgon APT group. The report says no clear evidence confirmed it.",
             "cites": [
               "b0eeb4f27d695518aa8037b19e27cb6c6248f84f"
             ]
@@ -40,13 +34,71 @@
         "h": "targets",
         "sentences": [
           {
-            "t": "Cybaze-Yoroi ZLAB reports that the NIBBI campaign, which it links to the Aggah campaigns, targeted Italian manufacturing firms. Some of them are part of the automotive production chain.",
+            "t": "Cybaze-Yoroi ZLAB reports a campaign it calls NIBBI, which it links to the Aggah campaigns. It targeted Italian manufacturing firms, some of them in the automotive production chain.",
             "cites": [
               "b0eeb4f27d695518aa8037b19e27cb6c6248f84f"
             ]
           },
           {
-            "t": "The report also describes wider operations against technology, retail, manufacturing and local government in the US, Europe and Asia.",
+            "t": "The report also describes wider operations against technology, retail, manufacturing and local government sectors in the US, Europe and Asia.",
+            "cites": [
+              "b0eeb4f27d695518aa8037b19e27cb6c6248f84f"
+            ]
+          }
+        ]
+      },
+      {
+        "h": "methods",
+        "sentences": [
+          {
+            "t": "The infection chain starts with an Office document, PowerPoint or Excel, armed with a macro. It abuses Mshta, a legitimate Microsoft tool.",
+            "cites": [
+              "b0eeb4f27d695518aa8037b19e27cb6c6248f84f"
+            ]
+          },
+          {
+            "t": "The report says legitimate sites such as Pastebin host later stages and give the attackers a significant amount of cover.",
+            "cites": [
+              "b0eeb4f27d695518aa8037b19e27cb6c6248f84f"
+            ]
+          },
+          {
+            "t": "Later stages use PowerShell, a CMSTP bypass and an AMSI bypass. They also add antivirus exclusions and lower the security settings of the infected machine.",
+            "cites": [
+              "b0eeb4f27d695518aa8037b19e27cb6c6248f84f"
+            ]
+          },
+          {
+            "t": "One script keeps checking the victim's clipboard for bitcoin addresses. The final payload in this campaign was Agent Tesla.",
+            "cites": [
+              "b0eeb4f27d695518aa8037b19e27cb6c6248f84f"
+            ]
+          },
+          {
+            "t": "For persistence, the report says scheduled tasks were used at first. In later infections, registry run keys were used.",
+            "cites": [
+              "b0eeb4f27d695518aa8037b19e27cb6c6248f84f"
+            ]
+          },
+          {
+            "t": "The report presents its view that the actor tests the latest disclosed exploits as an inference from the timing of CMSTP bypass malware.",
+            "cites": [
+              "b0eeb4f27d695518aa8037b19e27cb6c6248f84f"
+            ]
+          }
+        ]
+      },
+      {
+        "h": "operations",
+        "sentences": [
+          {
+            "t": "The report lists earlier operations named Roma225 (12/2018), Hagga (08/2019), Mana (09/2019) and YAKKA (01/2020). The NIBBI report was published on May 22, 2020.",
+            "cites": [
+              "b0eeb4f27d695518aa8037b19e27cb6c6248f84f"
+            ]
+          },
+          {
+            "t": "A delivery domain was registered in the last days of January and became active in the middle of April. The report says it was seen again on the 2nd of May.",
             "cites": [
               "b0eeb4f27d695518aa8037b19e27cb6c6248f84f"
             ]
@@ -60,88 +112,28 @@
         ]
       },
       {
-        "h": "methods",
-        "sentences": [
-          {
-            "t": "According to the report, the infection chain starts with a PowerPoint file armed with a macro. It abuses mshta, a legitimate Microsoft tool.",
-            "cites": [
-              "b0eeb4f27d695518aa8037b19e27cb6c6248f84f"
-            ]
-          },
-          {
-            "t": "The report says the attackers host later stages on Pastebin, which gives them a significant amount of cover.",
-            "cites": [
-              "b0eeb4f27d695518aa8037b19e27cb6c6248f84f"
-            ]
-          },
-          {
-            "t": "Later stages use PowerShell, a CMSTP bypass and an AMSI bypass. They also add antivirus exclusions and lower the security settings of the infected machine.",
-            "cites": [
-              "b0eeb4f27d695518aa8037b19e27cb6c6248f84f"
-            ]
-          },
-          {
-            "t": "A script watches the victim's clipboard for bitcoin addresses. The report says all threats use at least one obfuscation method.",
-            "cites": [
-              "b0eeb4f27d695518aa8037b19e27cb6c6248f84f"
-            ]
-          },
-          {
-            "t": "The report says persistence first used scheduled tasks, and later infections used registry run keys.",
-            "cites": [
-              "b0eeb4f27d695518aa8037b19e27cb6c6248f84f"
-            ]
-          },
-          {
-            "t": "The report names Agent Tesla as the last payload. It also mentions Revenge rat and AZORult in the wider activity.",
-            "cites": [
-              "b0eeb4f27d695518aa8037b19e27cb6c6248f84f"
-            ]
-          }
-        ]
-      },
-      {
-        "h": "operations",
-        "sentences": [
-          {
-            "t": "The report, published May 22, 2020, lists earlier operations: Roma225 (12/2018), Hagga (08/2019), Mana (09/2019) and YAKKA (01/2020).",
-            "cites": [
-              "b0eeb4f27d695518aa8037b19e27cb6c6248f84f"
-            ]
-          },
-          {
-            "t": "For NIBBI, the report says a delivery domain was registered in the last days of January and became active in the middle of April.",
-            "cites": [
-              "b0eeb4f27d695518aa8037b19e27cb6c6248f84f"
-            ]
-          },
-          {
-            "t": "The report infers from the timing of CMSTP bypass malware that the actor tests the latest disclosed exploits.",
-            "cites": [
-              "b0eeb4f27d695518aa8037b19e27cb6c6248f84f"
-            ]
-          }
-        ]
-      },
-      {
         "h": "takeaway",
         "sentences": [
           {
-            "t": "Treat unexpected Office files with macros as untrusted, and limit what script tools such as mshta and PowerShell can do on workstations.",
+            "t": "Treat unexpected Office files with macros as untrusted, and consider blocking macros from untrusted sources.",
+            "cites": []
+          },
+          {
+            "t": "Watch for Office applications launching script tools, and for unusual traffic to public text-sharing sites.",
             "cites": []
           }
         ]
       }
     ],
-    "status": "rejected",
+    "status": "parked",
     "based_on": "de20c4c19ebd883a9590df98a157f9a2fe3ab283",
-    "tries": 1,
+    "tries": 2,
     "by": "CyberView Tools AI",
-    "written_at": "2026-12-01T02:46:57Z",
+    "written_at": "2026-12-01T02:58:30Z",
     "writer_model": "sonnet",
     "reasons": [
       "unbacked"
     ],
-    "written_run": "b854a3a4"
+    "written_run": "856a3223"
   }
 }

@@ -1,0 +1,113 @@
+{
+  "live": null,
+  "next": {
+    "key": "a-46d3831f-5a59-4682-8f1d-5824ebb25289",
+    "kind": "actor",
+    "name": "BRONZE VINEYARD",
+    "headline": "BRONZE VINEYARD: a suspected China-nexus group tied to Ivanti VPN exploitation and the BRICKSTORM backdoor",
+    "in_short": "BRONZE VINEYARD is also tracked as UNC5221. Mandiant suspects it is China-nexus. It exploited Ivanti Connect Secure flaws before disclosure and moved on to VMware vCenter.",
+    "sections": [
+      {
+        "h": "who",
+        "sentences": [
+          {
+            "t": "BRONZE VINEYARD is the name Secureworks uses for this actor. Other names for it are ARMORY CASTLE, UNC5221 and Warp Panda.",
+            "cites": [
+              "catalogue"
+            ]
+          },
+          {
+            "t": "Mandiant describes UNC5221 as a suspected China-nexus actor.",
+            "cites": [
+              "b31bac9f3cd7bdeb0e4b79edacae72ca02ee357b"
+            ]
+          },
+          {
+            "t": "Mandiant suspects, with medium confidence, that another cluster it tracks, UNC5337, is UNC5221.",
+            "cites": [
+              "b31bac9f3cd7bdeb0e4b79edacae72ca02ee357b"
+            ]
+          }
+        ]
+      },
+      {
+        "h": "methods",
+        "sentences": [
+          {
+            "t": "The catalogue lists BRICKSTORM as a tool of this actor.",
+            "cites": [
+              "catalogue"
+            ]
+          },
+          {
+            "t": "Mandiant describes BRICKSTORM as a Go backdoor that targets VMware vCenter servers.",
+            "cites": [
+              "b31bac9f3cd7bdeb0e4b79edacae72ca02ee357b"
+            ]
+          },
+          {
+            "t": "Mandiant says BRICKSTORM communicates over WebSockets and appears to masquerade as something else.",
+            "cites": [
+              "b31bac9f3cd7bdeb0e4b79edacae72ca02ee357b"
+            ]
+          },
+          {
+            "t": "In one case, Mandiant found that UNC5221 first moved laterally using the vCenter web console, then later used SSH.",
+            "cites": [
+              "b31bac9f3cd7bdeb0e4b79edacae72ca02ee357b"
+            ]
+          },
+          {
+            "t": "Mandiant did not find evidence that UNC5221 successfully ran or used a virtual machine it had created.",
+            "cites": [
+              "b31bac9f3cd7bdeb0e4b79edacae72ca02ee357b"
+            ]
+          }
+        ]
+      },
+      {
+        "h": "operations",
+        "sentences": [
+          {
+            "t": "UNC5221 exploited Ivanti Connect Secure VPN flaws CVE-2023-46805 and CVE-2024-21887 before they were made public. Mandiant dates this activity to early December 2023.",
+            "cites": [
+              "b31bac9f3cd7bdeb0e4b79edacae72ca02ee357b"
+            ]
+          },
+          {
+            "t": "The two flaws were publicly disclosed on January 10, 2024. CVE-2023-46805 is an authentication bypass and CVE-2024-21887 is a command injection.",
+            "cites": [
+              "b31bac9f3cd7bdeb0e4b79edacae72ca02ee357b"
+            ]
+          },
+          {
+            "t": "Mandiant reports that, as of April 3, 2024, a patch was available for every supported affected version of Ivanti Connect Secure.",
+            "cites": [
+              "b31bac9f3cd7bdeb0e4b79edacae72ca02ee357b"
+            ]
+          }
+        ]
+      },
+      {
+        "h": "takeaway",
+        "sentences": [
+          {
+            "t": "Organizations that run Ivanti Connect Secure should apply the vendor's patches and check their appliances for signs of compromise.",
+            "cites": []
+          },
+          {
+            "t": "Teams that run VMware vCenter should monitor it closely, since it is a likely next step after a VPN breach.",
+            "cites": []
+          }
+        ]
+      }
+    ],
+    "status": "draft",
+    "based_on": "cd740d8e0e074268eebe3b499dc9ea90f715b257",
+    "tries": 0,
+    "by": "CyberView Tools AI",
+    "written_at": "2026-12-01T02:59:07Z",
+    "writer_model": "sonnet",
+    "written_run": "bc994d73"
+  }
+}

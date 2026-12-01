@@ -1,0 +1,103 @@
+{
+  "live": null,
+  "next": {
+    "key": "a-376d1479-0ddf-477c-96eb-afdd8f365fec",
+    "kind": "actor",
+    "name": "UNC5342",
+    "headline": "UNC5342: a DPRK-associated actor whose C2 technique shows up in a new Linux implant",
+    "in_short": "The catalogue lists UNC5342 with no aliases or tools. Sysdig describes EtherRAT, which uses Ethereum smart contracts for C2, and cites GTIG linking those techniques to UNC5342. Sysdig does not confirm the actor behind EtherRAT.",
+    "sections": [
+      {
+        "h": "who",
+        "sentences": [
+          {
+            "t": "The catalogue lists UNC5342 as a named threat actor. The record gives no aliases and no tools.",
+            "cites": [
+              "catalogue"
+            ]
+          },
+          {
+            "t": "According to Google Threat Intelligence Group (GTIG), UNC5342 is a DPRK-associated threat actor. Sysdig's report cites GTIG when it links C2 techniques to this actor.",
+            "cites": [
+              "5d2bba227ea31c26a295bca051517ab9d8c9d11e"
+            ]
+          }
+        ]
+      },
+      {
+        "h": "methods",
+        "sentences": [
+          {
+            "t": "Sysdig describes EtherRAT, a persistent Linux implant. It resolves its C2 address through Ethereum smart contracts and installs five independent persistence mechanisms.",
+            "cites": [
+              "5d2bba227ea31c26a295bca051517ab9d8c9d11e"
+            ]
+          },
+          {
+            "t": "EtherRAT queries nine endpoints in parallel and picks the URL that the majority returns. It checks the blockchain every five minutes, so operators can change C2 infrastructure by modifying the smart contract.",
+            "cites": [
+              "5d2bba227ea31c26a295bca051517ab9d8c9d11e"
+            ]
+          },
+          {
+            "t": "On first successful C2 contact, the implant sends its own source code to an endpoint and replaces itself with the response.",
+            "cites": [
+              "5d2bba227ea31c26a295bca051517ab9d8c9d11e"
+            ]
+          },
+          {
+            "t": "Sysdig says the encrypted loader pattern in EtherRAT closely matches BeaverTail, which it describes as DPRK-affiliated malware. It also notes that EtherRAT, unlike BeaverTail and InvisibleFerret, contains no cryptocurrency wallet code.",
+            "cites": [
+              "5d2bba227ea31c26a295bca051517ab9d8c9d11e"
+            ]
+          }
+        ]
+      },
+      {
+        "h": "operations",
+        "sentences": [
+          {
+            "t": "Sysdig recovered EtherRAT on December 5, 2025, from a compromised Next.js application. It links the intrusion to exploitation of CVE-2025-55182, known as React2Shell.",
+            "cites": [
+              "5d2bba227ea31c26a295bca051517ab9d8c9d11e"
+            ]
+          },
+          {
+            "t": "That was two days after the vulnerability was publicly disclosed on December 3, 2025. CISA added it to its Known Exploited Vulnerabilities catalog on December 5, 2025.",
+            "cites": [
+              "5d2bba227ea31c26a295bca051517ab9d8c9d11e"
+            ]
+          },
+          {
+            "t": "Sysdig says the overlap suggests either that DPRK actors have pivoted to exploiting React2Shell, or that tool-sharing is occurring between nation-state groups. It adds that another sophisticated actor may be combining documented techniques to complicate attribution.",
+            "cites": [
+              "5d2bba227ea31c26a295bca051517ab9d8c9d11e"
+            ]
+          },
+          {
+            "t": "Sysdig states that without direct code overlap, it cannot confirm the actor behind EtherRAT is the same as the one GTIG tracks. Attribution to a specific actor is unconfirmed.",
+            "cites": [
+              "5d2bba227ea31c26a295bca051517ab9d8c9d11e"
+            ]
+          }
+        ]
+      },
+      {
+        "h": "takeaway",
+        "sentences": [
+          {
+            "t": "Treat the file names in public reports as examples of a naming pattern, not as complete indicators of compromise.",
+            "cites": []
+          }
+        ]
+      }
+    ],
+    "status": "draft",
+    "based_on": "cf83f84c938130002dc4f74b2e772ac8bb093a71",
+    "tries": 0,
+    "by": "CyberView Tools AI",
+    "written_at": "2026-12-01T02:58:40Z",
+    "writer_model": "sonnet",
+    "written_run": "8e895f51"
+  }
+}

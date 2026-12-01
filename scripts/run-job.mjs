@@ -867,14 +867,14 @@ async function main() {
     const st = JSON.parse(sh("node", ["scripts/backlog.mjs", "status", "--json"]).stdout.trim() || "{}");
     // catch-up mode (config/pipeline.json catch_up, scripts/lib/research-mode.mjs): more triagers and researchers while the
     // backlog is over its threshold; the normal backlog.triagers / backlog.researchers below it
-    const { catchUp } = await import("./lib/research-mode.mjs"), cu = catchUp(PIPE, st.waiting), T = cu.triagers, R = cu.backlog_researchers;
+    const { catchUp, backlogPer } = await import("./lib/research-mode.mjs"), cu = catchUp(PIPE, st.waiting), T = cu.triagers, R = cu.backlog_researchers;
     if (cu.on) phase("catch-up", `${st.waiting} waiting, over ${cu.above}: ${T} triager(s), up to ${R} researcher(s)`);
     if (!(st.waiting > Number(bc.leave_for_sweep ?? 0))) phase("plan", `only ${st.waiting ?? 0} waiting: the research runs cover it`);
     else {
       phase("plan", sh("node", ["scripts/backlog.mjs", "plan", "--per", "40", "--max", String(T)]).out[0] || "");
       const nb = ((plan("backlog-plan.json").batches) || []).length;
       phase("work", `${nb} triager(s)`); await pool(job, Array.from({ length: nb }, (_, i) => ["backlog-triager", i + 1]));
-      const ap = sh("node", ["scripts/backlog.mjs", "apply", "--per", "8", "--max", String(R)]); phase("plan", ap.out[0] || "");
+      const ap = sh("node", ["scripts/backlog.mjs", "apply", "--per", String(backlogPer(PIPE)), "--max", String(R)]); phase("plan", ap.out[0] || "");
       ((ap.out.find((l) => /^RESEARCHER BATCHES:/.test(l)) || "").match(/\d+/g) || []).map(Number).forEach((b) => work.push([researcherRole(plan("sweep-plan.json"), b), b]));
     }
   } else if (job === "deep-sweep") {

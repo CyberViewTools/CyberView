@@ -65,3 +65,15 @@ test("closing a story logs every still-open link, not the first 40 links (closur
   // a story without open_urls (an older plan file) still closes by all its links
   assert.equal(closeLines([{ s: { id: "x", title: "t", urls: ["https://a.example/1"] }, why: "w" }]).length, 1);
 });
+
+test("triageVerdict: an on-file answer closes only against an event that exists", async () => {
+  const { triageVerdict } = await import("../../scripts/backlog.mjs");
+  const s = { kinds: ["news"], publishers: 1 }, ids = new Set(["dwp-online-services-offline-2026-11"]);
+  assert.deepEqual(triageVerdict("already on file: dwp-online-services-offline-2026-11", s, ids), { act: "close", why: "triage: already on file: dwp-online-services-offline-2026-11", event: "dwp-online-services-offline-2026-11" });
+  assert.equal(triageVerdict("already on file: made-up-event-2026-11", s, ids).act, "keep");
+  assert.equal(triageVerdict("vendor marketing, not an event", s, ids).act, "close");
+  assert.equal(triageVerdict("vendor marketing, not an event", s, ids).event, "");
+  assert.equal(triageVerdict("short", s, ids).act, "keep");
+  assert.equal(triageVerdict("already on file: dwp-online-services-offline-2026-11", { kinds: ["exploited"], publishers: 1 }, ids).act, "keep");
+  assert.equal(triageVerdict("already on file: dwp-online-services-offline-2026-11", { kinds: [], publishers: 3 }, ids).act, "keep");
+});

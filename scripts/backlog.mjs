@@ -9,10 +9,10 @@
 //                     (data/sweep-plan.json, the same file the sweep uses, so job-prompt.mjs researcher --batch N works)
 // Nothing here writes or changes an event: it only closes stories with a logged reason, or assigns them.
 import { deepReason } from "./lib/routing.mjs";
-import { existsSync, readdirSync } from "node:fs";
+import { existsSync, readdirSync, appendFileSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
-import { DATA, readJson, writeJson, writeRunLog, nowIso, readStatus } from "./lib/store.mjs";
+import { DATA, readJson, writeJson, writeRunLog, nowIso, readStatus, listEventFiles } from "./lib/store.mjs";
 import { build, isOpen } from "./fuse.mjs";
 
 // a regulator's breach notice (kind "breach-notice", scripts/breaches.mjs) is NOT a row: it is the official confirmation, read by an agent
@@ -39,6 +39,15 @@ export function autoReason(s, now = Date.now()) {
 }
 /** Pure: "already on file: <event id>" for a story fuse.mjs matched to an event while some of its leads are still unlogged, else "". */
 export const onFile = (s) => s.event && s.open > 0 && !s.claim_only ? `already on file: ${s.event}` : "";
+/** Pure: a triager's answer -> what apply does with it (2026-12-01). An answer "already on file: <event id>" closes the story
+ *  only when that event exists: a model can misremember an id, and a story closed against a missing event would be lost.
+ *  -> { act: "close" | "keep", why, event } */
+export function triageVerdict(why, s, eventIds) {
+  const w = String(why || ""), m = /already on file: ([a-z0-9][a-z0-9-]{2,119})/.exec(w.toLowerCase());
+  if (w.length < 8 || (s.kinds || []).includes("exploited") || s.publishers >= 3) return { act: "keep", why: "" };
+  if (m && !eventIds.has(m[1])) return { act: "keep", why: `on-file id not found: ${m[1]}` };
+  return { act: "close", why: "triage: " + w, event: m ? m[1] : "" };
+}
 /** Pure: the stories that still need a decision, strongest and newest first, incidents before everything else. */
 export function backlog(stories, now = Date.now()) {
   return stories.filter((s) => isOpen(s) && !s.claim_only && !autoReason(s, now))
@@ -104,11 +113,16 @@ function main() {
   if (cmd === "apply") {
     // answers are matched by story id from every answers file, so a re-plan or a late triager can never lose or misplace one
     const per = Math.max(1, Math.min(12, Number(opt("per", 2)))), maxB = process.argv.includes("--hold") ? 0 : (Number(opt("max", 0)) || Infinity);
-    const ans = answers(), close = [], keep = [], open = backlog(d.stories);
+    const ans = answers(), close = [], keep = [], open = backlog(d.stories), eventIds = new Set(listEventFiles().map((f) => f.e && f.e.id).filter(Boolean));
     open.forEach((s) => { if (!ans.has(s.id)) return;                               // nobody has looked at it yet: it stays in the queue
-      const why = ans.get(s.id);
-      if (why.length >= 8 && !s.kinds.includes("exploited") && s.publishers < 3) close.push({ s, why: "triage: " + why }); else keep.push(s); });
+      const v = triageVerdict(ans.get(s.id), s, eventIds);
+      if (v.act === "close") close.push({ s, why: v.why, event: v.event }); else keep.push(s); });
     closeAll("backlog-triage", close);
+    // a story the triager found on file is new reporting on that event: closures.jsonl records it, so the updater gets its
+    // pages (scripts/updates.mjs onFileLinks) and adds any new fact, instead of a researcher reading it and skipping it
+    const onf = close.filter((c) => c.event);
+    if (onf.length) { const day = nowIso().slice(0, 10), dir = join(DATA, "runs", day); mkdirSync(dir, { recursive: true });
+      appendFileSync(join(dir, "closures.jsonl"), onf.map((c) => JSON.stringify({ at: nowIso(), story: c.s.id, title: String(c.s.title).slice(0, 120), reason: `already on file: ${c.event} (triage)`, urls: c.s.urls })).join("\n") + "\n"); }
     const byId = new Map(d.stories.map((s) => [s.id, s]));
     const prev = (readJson(join(DATA, "backlog-kept.json"), { ids: [] }).ids || []).map((id) => byId.get(id)).filter((s) => s && isOpen(s) && !keep.includes(s) && !autoReason(s));
     const queue = prev.concat(keep).sort((a, b) => (b.incident - a.incident) || b.score - a.score), now = queue.slice(0, maxB * per), later = queue.slice(maxB * per);
@@ -117,7 +131,7 @@ function main() {
     writeJson(join(DATA, "backlog-kept.json"), { at: nowIso(), ids: later.map((s) => s.id) });
     for (const f of answerFiles()) writeJson(join(DATA, f), { keep: [], close: [], applied_at: nowIso() });   // used: never applied twice
     const untouched = open.length - close.length - keep.length;
-    console.log(`BACKLOG APPLY: ${close.length} closed on the triagers' reasons; ${queue.length} worth research, ${now.length} assigned now in ${nb} researcher batch(es) of up to ${per}${later.length ? `, ${later.length} held for the next step` : ""}; ${untouched} not sorted yet.`);
+    console.log(`BACKLOG APPLY: ${close.length} closed on the triagers' reasons (${close.filter((c) => c.event).length} already on file, handed to the updater); ${queue.length} worth research, ${now.length} assigned now in ${nb} researcher batch(es) of up to ${per}${later.length ? `, ${later.length} held for the next step` : ""}; ${untouched} not sorted yet.`);
     console.log(`RESEARCHER BATCHES: ${nb ? Array.from({ length: nb }, (_, i) => i + 1).join(" ") : "none"}`);
     return;
   }

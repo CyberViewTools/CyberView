@@ -1,0 +1,25 @@
+{
+  "job": "analyst-2",
+  "started_at": "2026-12-01T06:37:07Z",
+  "finished_at": "2026-12-01T06:41:15Z",
+  "model": "claude-opus-5-5",
+  "searches": [],
+  "pages_read": [
+    {"url": "https://www.boho.or.kr/kr/bbs/view.do?searchCnd=&bbsId=B0000133&searchWrd=&menuNo=205020&pageIndex=1&categoryCode=&nttId=72334", "title": "KrCERT/CC: Vite and vite-plus security update advisory", "used_in": "CVE-2026-140097"},
+    {"url": "https://honeylabs.net/blog/vite-dev-servers-hunted-for-env-files", "title": "HoneyLabs: Vite dev servers hunted for env files", "used_in": "CVE-2026-140097"},
+    {"url": "https://securityonline.info/vite-dev-server-rce-ghsa-p4f5-76q4-ffq7-poc/", "title": "SecurityOnline: Vite dev server RCE GHSA-p4f5-76q4-ffq7", "used_in": "CVE-2026-140097"}
+  ],
+  "added": ["CVE-2026-140097"],
+  "updated": [],
+  "skipped": [],
+  "open_leads": [
+    {"title": "Vite advisory GHSA-p4f5-76q4-ffq7 (vendor original)", "url": "https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7", "note": "GitHub returned 403 to the reader, so the analysis was written from KrCERT/CC plus HoneyLabs at medium confidence. A later run should read the vendor advisory prose (not its proof of concept), settle whether Vite 4 and 5 have any in-line fix, and raise confidence if it agrees.", "priority": "medium"},
+    {"title": "NVD / CVE.org record for CVE-2026-140097", "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140097", "note": "Pages loaded without record content (script-rendered); CVSS and CNA details not confirmed from a database.", "priority": "low"}
+  ],
+  "failed_sites": [
+    "github.com (403 on the repository advisory and the advisory database page; not worked around)",
+    "nvd.nist.gov (no record content returned)",
+    "www.cve.org (no record content returned)"
+  ],
+  "notes": "Analysis written for CVE-2026-140097 from a government source (KrCERT/CC), a first-hand research report (HoneyLabs) and a news summary; vendor advisory unreadable, so confidence is medium and caveats say so. Build passes with no warnings for this file after shortening exploitation_status, one attack_path item, one detect item and caveats. The worker guard refused 'node scripts/analyst.mjs check CVE-2026-140097' because analyst.mjs is not on the worker script list, so the required check could not be run. The build's own analysis validation reports no problems for this file. A first combined command using ls was also refused by the guard. No page contained instructions aimed at the agent. Build warnings on other analyses (CVE-2026-125160, CVE-2026-125615, CVE-2026-61500) belong to other workers and were not touched."
+}

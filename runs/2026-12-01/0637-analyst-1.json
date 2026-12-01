@@ -1,0 +1,39 @@
+{
+ "job": "analyst-1",
+ "started_at": "2026-12-01T06:37:10Z",
+ "finished_at": "2026-12-01T06:42:53Z",
+ "model": "claude-opus-5-5",
+ "searches": [
+  "CVE-2026-61500 Rejetto HFS advisory",
+  "CVE-2026-125615 Movable Type mt-wizard.cgi exploitation",
+  "VulnCheck advisory Rejetto HFS 3.2.1 session cookie signing key CVE-2026-61500",
+  "Movable Type mt-wizard.cgi OS command injection 2026 (Japanese)",
+  "movabletype.jp 9.3.2 9.0.12 8.8.8 mt-wizard.cgi security update (Japanese)"
+ ],
+ "pages_read": [
+  {"url": "https://movabletype.org/news/2026/12/mt-932-released.html", "title": "Movable Type 9.3.2 / 9.0.12 / 8.8.8 released", "used_in": "CVE-2026-125615"},
+  {"url": "https://jvn.jp/en/jp/JVN73624238/", "title": "JVN#73624238 Movable Type OS command injection", "used_in": "CVE-2026-125615"},
+  {"url": "https://www.ipa.go.jp/security/security-alert/2026/20261201-jvn.html", "title": "IPA alert, Movable Type, 1 Dec 2026", "used_in": "CVE-2026-125615"},
+  {"url": "https://www.cisa.gov/news-events/alerts/2026/11/30/cisa-adds-two-known-exploited-vulnerabilities-catalog", "title": "CISA adds two KEVs, 30 Nov 2026", "used_in": "CVE-2026-61500, CVE-2026-125160"},
+  {"url": "https://news.typo3.com/security/advisory/typo3-core-sa-2026-029", "title": "TYPO3-CORE-SA-2026-029", "used_in": "CVE-2026-125160"},
+  {"url": "https://thehackernews.com/2026/12/hackers-exploit-rejetto-hfs-to-target.html", "title": "The Hacker News, Rejetto HFS and TYPO3", "used_in": "CVE-2026-61500, CVE-2026-125160"},
+  {"url": "https://www.greynoise.io/blog/check-point-security-management-servers-intrusion-campaign", "title": "GreyNoise GT13 campaign", "used_in": "CVE-2026-61500"},
+  {"url": "https://osv.dev/vulnerability/CVE-2026-61500", "title": "OSV CVE-2026-61500", "used_in": "CVE-2026-61500"},
+  {"url": "https://www.vulncheck.com/advisories/rejetto-hfs-session-forgery-via-predictable-signing-key", "title": "VulnCheck advisory Rejetto HFS session forgery", "used_in": "CVE-2026-61500"},
+  {"url": "https://www.bleepingcomputer.com/news/security/rejetto-hfs-servers-now-actively-scanned-for-critical-rce-flaw/", "title": "BleepingComputer, HFS scanning", "used_in": "CVE-2026-61500"}
+ ],
+ "added": ["CVE-2026-125615", "CVE-2026-61500", "CVE-2026-125160"],
+ "updated": [],
+ "skipped": [],
+ "open_leads": [
+  {"title": "Rejetto HFS v3.2.1 release notes / GitHub advisory", "url": "https://github.com/rejetto/hfs/releases/tag/v3.2.1", "note": "Vendor page not readable (GitHub answered 403); fixed version taken from VulnCheck and OSV. Re-read to confirm and raise confidence.", "priority": "medium"},
+  {"title": "Six Apart Japanese notice on CVE-2026-125615 with possible compromise-check guidance", "url": "https://jvn.jp/en/jp/JVN73624238/", "note": "IPA says details are in the developer's notice; the Japanese movabletype.jp notice URL was not found (guessed URL 404). Check for log or compromise guidance and any researcher write-up.", "priority": "medium"},
+  {"title": "Horizon3.ai technical write-up for CVE-2026-61500", "url": "https://www.bleepingcomputer.com/news/security/rejetto-hfs-servers-now-actively-scanned-for-critical-rce-flaw/", "note": "Researcher prose write-up not read (only referenced via BleepingComputer); it also contains PoC, so read prose only if used.", "priority": "low"}
+ ],
+ "failed_sites": [
+  "github.com (403 on rejetto/hfs security advisories; not worked around)",
+  "nvd.nist.gov (CVE-2026-61500 page returned no content)",
+  "movabletype.jp (guessed news URL 404)"
+ ],
+ "notes": "All three analyses written; build passes with no warnings on these files. `node scripts/analyst.mjs check ...` was refused by the worker guard (not a worker script), so the final validity check could not be run; build warnings on exploitation_status length and one precondition length were fixed. HFS analysis set to medium confidence because Rejetto's own advisory could not be read. A search-result summary reported a Hexnode page carrying embedded instructions; ignored, and its suggested COOKIE_SIGN_KEYS workaround was not used because it came from no vendor or government source. Also, the guard refused an initial compound command using cd."
+}

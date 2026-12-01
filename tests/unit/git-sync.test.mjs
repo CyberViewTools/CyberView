@@ -68,3 +68,23 @@ test("clearStaleRebase removes a rebase left behind by an interrupted job", asyn
   assert.equal(existsSync(join(gd, "rebase-merge")), false);
   assert.equal(clearStaleRebase(run), false);
 });
+
+test("clearStaleRebase keeps the commit a job made on top of a left-behind rebase", async () => {
+  const { clearStaleRebase } = await import("../../scripts/git-sync.mjs");
+  const root = mkdtempSync(join(tmpdir(), "gs-real-")), g = (cwd, ...a) => spawnSync("git", ["-c", "user.name=t", "-c", "user.email=t@t", ...a], { cwd, encoding: "utf8", env: { ...process.env, GIT_SEQUENCE_EDITOR: "sed -i 1s/^pick/edit/", GIT_EDITOR: "true" } });
+  const o = join(root, "o.git"), w = join(root, "w"), u = join(root, "u");
+  g(root, "init", "-q", "--bare", "-b", "data", o); g(root, "clone", "-q", o, w); g(root, "clone", "-q", o, u);
+  writeFileSync(join(w, "base.txt"), "0\n"); g(w, "add", "."); g(w, "commit", "-qm", "base"); g(w, "push", "-q", "origin", "HEAD:data");
+  g(u, "pull", "-q", "origin", "data"); writeFileSync(join(u, "up.txt"), "u\n"); g(u, "add", "."); g(u, "commit", "-qm", "upstream"); g(u, "push", "-q", "origin", "HEAD:data");
+  writeFileSync(join(w, "a.txt"), "a\n"); g(w, "add", "."); g(w, "commit", "-qm", "job A");
+  g(w, "fetch", "-q", "origin"); g(w, "rebase", "-i", "origin/data");             // stops at "edit": job A killed here
+  assert.ok(g(w, "status").stdout.includes("rebase in progress"));
+  writeFileSync(join(w, "b.txt"), "b\n"); g(w, "add", "b.txt"); g(w, "commit", "-qm", "job B");   // the next job commits on top
+  const run = (...a) => g(w, ...a);
+  assert.equal(clearStaleRebase(run), true);
+  assert.ok(!g(w, "status").stdout.includes("rebase in progress"));
+  assert.equal(g(w, "symbolic-ref", "-q", "HEAD").status, 0, "back on a branch");
+  const log = g(w, "log", "--format=%s").stdout;
+  assert.match(log, /job B/); assert.match(log, /job A/);
+  assert.equal(readFileSync(join(w, "b.txt"), "utf8"), "b\n");
+});

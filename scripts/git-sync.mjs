@@ -8,7 +8,7 @@
 //   - any other conflict: the rebase is aborted and the script exits 1, so nothing is ever merged blindly
 // Up to 5 attempts with backoff. Exit 0 = pushed.
 import { spawnSync } from "node:child_process";
-import { writeFileSync, rmSync } from "node:fs";
+import { writeFileSync, rmSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import "./lib/repo.mjs";   // sets the cyberview-bot commit identity in a cloud session
@@ -73,10 +73,24 @@ async function resolve(merging = false) {
 export function clearStaleRebase(run = git) {
   const gd = run("rev-parse", "--absolute-git-dir").stdout.trim();
   if (!gd) return false;
-  const stale = ["rebase-merge", "rebase-apply"].some((d) => existsSync(join(gd, d)));
-  if (!stale) return false;
+  const dir = ["rebase-merge", "rebase-apply"].find((d) => existsSync(join(gd, d)));
+  if (!dir) return false;
+  // a job that ran after the interruption may have committed on top of the half-done rebase: its commits sit between the
+  // rebase's `onto` and HEAD, next to the replayed ones. `rebase --abort` resets to the old branch tip and would drop them,
+  // so remember them and put them back on the restored branch (review of 2026-11-30)
+  let onto = ""; try { onto = readFileSync(join(gd, dir, "onto"), "utf8").trim(); } catch {}
+  const head = run("rev-parse", "HEAD").stdout.trim();
   if (run("rebase", "--abort").status !== 0) for (const d of ["rebase-merge", "rebase-apply"]) rmSync(join(gd, d), { recursive: true, force: true });
   console.error("git-sync: cleared a rebase left behind by an interrupted job");
+  if (run("symbolic-ref", "-q", "HEAD").status !== 0) throw new Error(`git-sync: still on a detached HEAD after clearing a rebase (was ${head}); fix by hand`);
+  if (onto && head) {
+    // "+" lines: commits after onto with no equivalent on the restored branch (the replays of its own commits have one)
+    const keep = run("cherry", "HEAD", head, onto).stdout.split("\n").filter((l) => l.startsWith("+ ")).map((l) => l.slice(2).trim());
+    for (const c of keep) {
+      if (run("cherry-pick", "--allow-empty", c).status !== 0) { run("cherry-pick", "--abort"); throw new Error(`git-sync: could not restore commit ${c} made on top of an interrupted rebase (still in the reflog); fix by hand`); }
+    }
+    if (keep.length) console.error(`git-sync: restored ${keep.length} commit(s) made on top of it`);
+  }
   return true;
 }
 

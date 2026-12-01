@@ -493,5 +493,67 @@
       "The VBScript command \"likely runs the 1.ps1 PowerShell script\"",
       "The report was prompted by IOCs shared in a tweet, not by the vendor's own incident response"
     ]
+  },
+  "0c9440082ceee97956d66b6bc145114777a3ae7f": {
+    "sha1": "0c9440082ceee97956d66b6bc145114777a3ae7f",
+    "status": "read",
+    "partial": false,
+    "read_at": "2026-12-01T07:05:21Z",
+    "model": "sonnet",
+    "summary": "AhnLab's ASEC team reports that the Kimsuky group used xRAT, an open-source RAT based on Quasar RAT. The attacker first installed a Gold Dragon variant through a dedicated installer, then deployed xRAT for remote control and info-stealing, plus an uninstaller to remove traces of the attack. The report lists file hashes and detection names.",
+    "kind": "actor-campaign",
+    "facts": {
+      "actors": [
+        {
+          "v": "Kimsuky",
+          "q": "the ASEC analysis team has discovered that the Kimsuky group was using the xRAT",
+          "by": "ASEC analysis team (AhnLab)"
+        }
+      ],
+      "sectors": [],
+      "countries": [],
+      "dates": [
+        {
+          "v": "January 26th, 2022",
+          "q": "On January 26th, 2022, the ASEC analysis team has discovered",
+          "what": "ASEC discovered Kimsuky using xRAT"
+        },
+        {
+          "v": "January 24th",
+          "q": "installed a variant of Gold Dragon on the first infected PC on January 24th",
+          "what": "Attacker installed a Gold Dragon variant on the first infected PC"
+        }
+      ],
+      "tools": [
+        {
+          "v": "xRAT",
+          "q": "Kimsuky group was using the xRAT (Quasar RAT-based open-source RAT) malware"
+        },
+        {
+          "v": "Gold Dragon",
+          "q": "installed a variant of Gold Dragon on the first infected PC on January 24th"
+        },
+        {
+          "v": "cp1093.exe",
+          "q": "installs xRAT (Filename: cp1093.exe) that allows remote control of the system"
+        }
+      ],
+      "techniques": [
+        {
+          "v": "process hollowing",
+          "q": "executes xRAT via process hollowing technique"
+        }
+      ],
+      "cves": [],
+      "figures": []
+    },
+    "subject": {
+      "type": "campaign",
+      "name": "Kimsuky group's xRAT (Quasar RAT) distribution"
+    },
+    "hedges": [
+      "It is assumed that the info leaking feature of the variant that was discovered was modularized.",
+      "The basis for assuming that the obtained file is a variant of Gold Dragon is as follows"
+    ]
   }
 }

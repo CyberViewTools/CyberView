@@ -883,5 +883,117 @@
     "hedges": [
       "The group shifted focus to health-related verticals in 2021, 'likely' in support of pandemic response efforts."
     ]
+  },
+  "04e270b5e5d800b26ed2cd5ea94a9f673c22e637": {
+    "sha1": "04e270b5e5d800b26ed2cd5ea94a9f673c22e637",
+    "status": "read",
+    "partial": false,
+    "read_at": "2026-12-01T07:05:07Z",
+    "model": "sonnet",
+    "summary": "Interlab analyzes RambleOn, a multi-stage Android malware delivered to a South Korean journalist via WeChat as a fake secure messenger called Fizzle. A loader fetches a Dex payload from pCloud or Yandex storage, then a second APK that uses Firebase Cloud Messaging for command and control, enabling theft of contacts, SMS, calls, audio and location. Attribution is not firm; links to APT37 and Kimsuky are noted only as possible.",
+    "kind": "malware-analysis",
+    "facts": {
+      "actors": [
+        {
+          "v": "APT 37",
+          "q": "The victimology of this event fits very closely with the modus operandi of groups such as APT 37 & Kimsuky.",
+          "by": "Interlab (the report itself), as a possible fit only"
+        },
+        {
+          "v": "Kimsuky",
+          "q": "The victimology of this event fits very closely with the modus operandi of groups such as APT 37 & Kimsuky.",
+          "by": "Interlab (the report itself), as a possible fit only"
+        }
+      ],
+      "sectors": [
+        {
+          "v": "journalists",
+          "q": "Detailed analysis report of cyber threat targeting journalist in South Korea through APT phishing campaign with malicious APK"
+        }
+      ],
+      "countries": [
+        {
+          "v": "South Korea",
+          "q": "Detailed analysis report of cyber threat targeting journalist in South Korea through APT phishing campaign with malicious APK"
+        }
+      ],
+      "dates": [
+        {
+          "v": "December 7th",
+          "q": "On December 7th, a journalist received a message over WeChat messenger application",
+          "what": "Journalist received the lure message over WeChat"
+        },
+        {
+          "v": "2022/12/30",
+          "q": "Publishing Date : 2022/12/30",
+          "what": "Report published"
+        }
+      ],
+      "tools": [
+        {
+          "v": "RambleOn",
+          "q": "The malicious APK file named as RambleOn on this report"
+        },
+        {
+          "v": "Fizzle",
+          "q": "Adversary lures victim install installing malicious application (in this instance, this application is called Fizzle)"
+        },
+        {
+          "v": "com.data.WeCoin",
+          "q": "This second payload, is an APK that gets installed to the device named “com.data.WeCoin”."
+        },
+        {
+          "v": "pCloud",
+          "q": "using infrastructure of pCloud and"
+        },
+        {
+          "v": "Yandex",
+          "q": "Fizzle downloads a payload, a .Dex file, from either pCloud or Yandex cloud storage endpoints."
+        },
+        {
+          "v": "Firebase Cloud Messaging",
+          "q": "provides C2 mechanisms via Google’s Firebase Cloud Messaging."
+        },
+        {
+          "v": "Pushy.me",
+          "q": "the application registers the device for Pushy.me notifications using the Android SDK"
+        }
+      ],
+      "techniques": [
+        {
+          "v": "phishing",
+          "q": "through APT phishing campaign with malicious APK"
+        },
+        {
+          "v": "dynamic Dex class loading",
+          "q": "the class contains dynamic Dex class loading via module"
+        },
+        {
+          "v": "cloud storage for command and control",
+          "q": "the operators of RambleOn use authentication tokens to both pCloud and Yandex"
+        }
+      ],
+      "cves": [],
+      "figures": [
+        {
+          "v": "1_Fizzle.apk",
+          "q": "proceeding to send a copy of the file with the filename “1_Fizzle.apk”"
+        },
+        {
+          "v": "one vendor",
+          "q": "the application was only determined as malicious by one vendor"
+        }
+      ]
+    },
+    "subject": {
+      "type": "malware",
+      "name": "RambleOn"
+    },
+    "hedges": [
+      "Very few data points in Interlab's dataset support clear and direct attribution for this event.",
+      "Class and method name correlations are not enough alone to provide solid and direct attribution leads.",
+      "pCloud and Yandex use has been seen only 'somewhat consistently' for APT 37.",
+      "In the analysed sample, not all first-payload functionality was used; many methods appear unutilised."
+    ]
   }
 }

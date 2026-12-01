@@ -47,7 +47,7 @@
     "doc_id": "SCKit",
     "iocs_available": true,
     "key_findings": [
-      "Huntress saw rogue ScreenConnect clients pushed to at least 288 hosts at 48 organisations on November 11 and 205 hosts at 41 organisations in a second wave on November 13.",
+      "Huntress saw rogue ScreenConnect clients pushed to at least 288 hosts at 48 organizations on November 11 and 205 hosts at 41 organizations in a second wave on November 13.",
       "Operators used the Run Command feature on cloud-hosted ScreenConnect panels to run commands as SYSTEM; one panel alone reached 190 downstream clients.",
       "Entry appears tied to the third-party RMM+ extension, versions 1.0.31 and 1.0.32, which accepted a blank access key; ConnectWise disabled five extensions across about 400 partner environments.",
       "SCKit is 16 scripts and config files that install a rogue client, hijack the real client's connection and try to steal the technician's .aspxauth session cookie (and browser cookie stores) to replay against the panel. Huntress describes CVE-2026-84869 (client flaw before 26.6.5) as background, not as the method SCKit uses.",
@@ -59,7 +59,7 @@
     "read_depth": "full",
     "recommendations": [
       "Verify every technician client runs ScreenConnect 26.6.5 or later and disable the affected RMM+ extension versions.",
-      "Review Run Command and Toolbox history for unexpected mass activity and check endpoints for a second, unauthorised ScreenConnect client.",
+      "Review Run Command and Toolbox history for unexpected mass activity and check endpoints for a second, unauthorized ScreenConnect client.",
       "Do not connect to a suspected host through ScreenConnect; use WinRM or another out-of-band tool and isolate it until cleaned.",
       "Remove the rogue client service, the TrapWatch scheduled task and the RelayTrap folder, then rotate ScreenConnect credentials and end web sessions from a clean device."
     ],

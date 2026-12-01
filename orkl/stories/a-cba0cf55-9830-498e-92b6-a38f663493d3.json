@@ -4,47 +4,40 @@
     "key": "a-cba0cf55-9830-498e-92b6-a38f663493d3",
     "kind": "actor",
     "name": "GOLD PUMPKIN",
-    "headline": "GOLD PUMPKIN, also called HellCat: a ransomware brand tied to breaches in 2024 and 2025",
-    "in_short": "GOLD PUMPKIN is also known as HellCat. Researchers describe a ransomware-as-a-service brand that appeared in 2024, shares near-identical code with Morpheus, and has been linked to a Jira breach at Jaguar.",
+    "headline": "GOLD PUMPKIN, also tracked as HellCat: a ransomware brand that emerged in 2024",
+    "in_short": "GOLD PUMPKIN is also tracked as HellCat, a ransomware-as-a-service brand that emerged in 2024. Researchers describe code overlap with Morpheus and say it is affiliated with a wider extortion collective.",
     "sections": [
       {
         "h": "who",
         "sentences": [
           {
-            "t": "The catalogue lists GOLD PUMPKIN under the alias HellCat.",
+            "t": "The catalogue lists HellCat as another name for GOLD PUMPKIN.",
             "cites": [
               "catalogue"
             ]
           },
           {
-            "t": "SentinelOne says HellCat ransomware emerged in mid-2024. CYFIRMA says HellCat and Morpheus emerged in October and December 2024 respectively.",
-            "cites": [
-              "f8b56cdf8ac2641660351f4a0c587ecaa361564c",
-              "1c6f4e9cd95df2174b083e1eb9e0a67c68c9ee65"
-            ]
-          },
-          {
-            "t": "SentinelOne describes HellCat as a ransomware-as-a-service brand. It names Rey, Pryx, Grep and IntelBroker as personas tied to breaches of many high-value targets.",
+            "t": "SentinelOne describes HellCat as a ransomware-as-a-service brand. It says HellCat emerged in mid-2024.",
             "cites": [
               "f8b56cdf8ac2641660351f4a0c587ecaa361564c"
             ]
           },
           {
-            "t": "A report on the Scattered LAPSUS$ Hunters collective says Rey administered the Hellcat ransomware group's data leak site in 2024.",
+            "t": "CYFIRMA gives a later date. It says HellCat emerged in October 2024 and Morpheus, a related brand, in December 2024.",
+            "cites": [
+              "1c6f4e9cd95df2174b083e1eb9e0a67c68c9ee65"
+            ]
+          },
+          {
+            "t": "A report on the Scattered LAPSUS$ Hunters collective says the persona Rey administered the Hellcat leak site in 2024.",
             "cites": [
               "0882a35561cf45bfc3aaa61bed233ad64eef8806"
             ]
           },
           {
-            "t": "SentinelOne found the HellCat and Morpheus payloads almost identical. It believes it likely that one affiliate, working with both, uploaded samples of each in late December 2024.",
+            "t": "Push describes HellCat as affiliated with the Scattered Lapsus$ Hunters collective. It also says it is difficult to pin down who the individuals in that collective are.",
             "cites": [
-              "f8b56cdf8ac2641660351f4a0c587ecaa361564c"
-            ]
-          },
-          {
-            "t": "SentinelOne says there is not enough evidence of a shared codebase or partnership between Underground Team, HellCat and Morpheus. It adds that a shared builder may be in use, and that assuming a deeper link would be speculation.",
-            "cites": [
-              "f8b56cdf8ac2641660351f4a0c587ecaa361564c"
+              "6a7fbb5bbccc65506bd2aa9751f68b1ad1dc8f0a"
             ]
           }
         ]
@@ -53,15 +46,15 @@
         "h": "targets",
         "sentences": [
           {
-            "t": "SentinelOne reports that, by their own admission, HellCat operators focus on high-value \"big game\" targets and government entities.",
+            "t": "SentinelOne says HellCat operators, by their own admission, focus on high-value \"big game\" targets and government entities.",
             "cites": [
               "f8b56cdf8ac2641660351f4a0c587ecaa361564c"
             ]
           },
           {
-            "t": "A Push report says HellCat, which it describes as affiliated with Scattered Lapsus$ Hunters, breached Jaguar's Jira tenant earlier in 2025.",
+            "t": "SentinelOne also discusses an affiliate that currently targets Italian organizations, with a focus on virtual ESXi environments.",
             "cites": [
-              "6a7fbb5bbccc65506bd2aa9751f68b1ad1dc8f0a"
+              "f8b56cdf8ac2641660351f4a0c587ecaa361564c"
             ]
           }
         ]
@@ -70,19 +63,38 @@
         "h": "methods",
         "sentences": [
           {
-            "t": "SentinelOne says the HellCat samples encrypt files using the Windows Cryptographic API and skip a hard-coded list of file extensions and the Windows System32 folder.",
+            "t": "SentinelOne found the HellCat and Morpheus payloads almost identical. It believes it is likely that one affiliate uploaded samples for both in late December 2024.",
             "cites": [
               "f8b56cdf8ac2641660351f4a0c587ecaa361564c"
             ]
           },
           {
-            "t": "The samples leave file extensions unchanged and drop a text ransom note named _README_.txt. SentinelOne reports no persistence or other system changes beyond encryption and the note.",
+            "t": "SentinelOne says the samples use the Windows Cryptographic API to generate keys and encrypt files. They skip a hard-coded list of file extensions and the Windows System32 folder.",
             "cites": [
               "f8b56cdf8ac2641660351f4a0c587ecaa361564c"
             ]
           },
           {
-            "t": "According to Rey, the ShinySp1d3r ransomware-as-a-service is a modified version of the Hellcat ransomware.",
+            "t": "According to SentinelOne, the samples leave file extensions unchanged. They make no system changes beyond encrypting files and dropping a ransom note.",
+            "cites": [
+              "f8b56cdf8ac2641660351f4a0c587ecaa361564c"
+            ]
+          },
+          {
+            "t": "SentinelOne says the ransom notes follow the same template as those of Underground Team. It finds too little evidence to claim a shared codebase or partnership between that group and HellCat or Morpheus.",
+            "cites": [
+              "f8b56cdf8ac2641660351f4a0c587ecaa361564c"
+            ]
+          },
+          {
+            "t": "SentinelOne says a shared codebase, or possibly a shared builder application, appears to be used by affiliates tied to both HellCat and Morpheus. CYFIRMA also reports shared code between the two.",
+            "cites": [
+              "f8b56cdf8ac2641660351f4a0c587ecaa361564c",
+              "1c6f4e9cd95df2174b083e1eb9e0a67c68c9ee65"
+            ]
+          },
+          {
+            "t": "A report on the Scattered LAPSUS$ Hunters collective says Rey claims the collective's ShinySp1d3r ransomware-as-a-service is a modified version of the Hellcat ransomware.",
             "cites": [
               "0882a35561cf45bfc3aaa61bed233ad64eef8806"
             ]
@@ -93,23 +105,32 @@
         "h": "operations",
         "sentences": [
           {
-            "t": "Push reports that the Jira access gained at Jaguar was highly likely used in the later Jaguar Land Rover ransomware breach.",
+            "t": "Push says the HellCat group breached Jaguar's Jira tenant earlier in 2025. It says it is highly likely that information was used in the later Jaguar Land Rover ransomware breach.",
             "cites": [
               "6a7fbb5bbccc65506bd2aa9751f68b1ad1dc8f0a"
             ]
           }
         ]
+      },
+      {
+        "h": "takeaway",
+        "sentences": [
+          {
+            "t": "Treat the links between HellCat, Morpheus and the wider collective as assessments by individual vendors, not settled fact.",
+            "cites": []
+          }
+        ]
       }
     ],
-    "status": "rejected",
+    "status": "parked",
     "based_on": "4bce5fccd175e587170eb93a70af9a84bd6977ad",
-    "tries": 1,
+    "tries": 2,
     "by": "CyberView Tools AI",
-    "written_at": "2026-12-01T00:31:22Z",
+    "written_at": "2026-12-01T00:41:08Z",
     "writer_model": "sonnet",
     "reasons": [
       "unbacked"
     ],
-    "written_run": "24e6b7bb"
+    "written_run": "c0f7176a"
   }
 }

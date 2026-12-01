@@ -5,27 +5,21 @@
     "kind": "actor",
     "name": "Windigo",
     "headline": "Windigo: a Linux server operation built around the Ebury OpenSSH backdoor",
-    "in_short": "ESET named Windigo, a large Linux malware operation, in 2014. Its core was Ebury, an OpenSSH backdoor and credential stealer. ESET later documented 21 related OpenSSH backdoor families.",
+    "in_short": "ESET named Windigo in 2014. Its core tool, Ebury, is an OpenSSH backdoor and credential stealer that ESET says was installed on tens of thousands of Linux servers.",
     "sections": [
       {
         "h": "who",
         "sentences": [
           {
-            "t": "The MITRE catalogue lists Windigo as a threat actor, with Ebury as a known tool.",
+            "t": "Windigo is the name ESET Research gave to a large-scale Linux malware operation, described in a paper released in March 2014.",
+            "cites": [
+              "b418f8a762ec974f7ad7a7d02f01d69e0f3db0dc"
+            ]
+          },
+          {
+            "t": "The MITRE catalogue lists Ebury as the tool tied to Windigo.",
             "cites": [
               "catalogue"
-            ]
-          },
-          {
-            "t": "ESET Research says it released a paper in March 2014 about a large-scale Linux malware operation it named Windigo.",
-            "cites": [
-              "b418f8a762ec974f7ad7a7d02f01d69e0f3db0dc"
-            ]
-          },
-          {
-            "t": "According to ESET, the operation's core was Ebury, an OpenSSH backdoor and credential stealer.",
-            "cites": [
-              "b418f8a762ec974f7ad7a7d02f01d69e0f3db0dc"
             ]
           }
         ]
@@ -34,13 +28,13 @@
         "h": "targets",
         "sentences": [
           {
-            "t": "ESET describes Ebury as installed on tens of thousands of compromised Linux servers worldwide.",
+            "t": "ESET says Ebury was installed on tens of thousands of compromised Linux servers worldwide.",
             "cites": [
               "dd292ad0fef27eff1a38732bf4629f566c3534f7"
             ]
           },
           {
-            "t": "ESET says it found that more than 25,000 servers had been compromised and monetized via web activity.",
+            "t": "In its 2014 work, ESET discovered that more than 25,000 servers had been compromised.",
             "cites": [
               "b418f8a762ec974f7ad7a7d02f01d69e0f3db0dc"
             ]
@@ -51,34 +45,11 @@
         "h": "methods",
         "sentences": [
           {
-            "t": "Ebury works by backdooring the OpenSSH server and client already installed on a machine.",
+            "t": "At the core of Windigo was Ebury, which ESET describes as an OpenSSH backdoor and credential stealer.",
             "cites": [
-              "dd292ad0fef27eff1a38732bf4629f566c3534f7"
-            ]
-          },
-          {
-            "t": "In ESET's later study of 21 OpenSSH backdoor families, 18 had a credential-stealing feature and 17 had a backdoor mode.",
-            "cites": [
-              "dd292ad0fef27eff1a38732bf4629f566c3534f7"
-            ]
-          },
-          {
-            "t": "ESET reports that common features include hardcoded backdoor passwords, anti-logging and tampering with root access.",
-            "cites": [
-              "b418f8a762ec974f7ad7a7d02f01d69e0f3db0dc"
-            ]
-          },
-          {
-            "t": "ESET says the backdoors are modified and recompiled versions of the original portable OpenSSH source.",
-            "cites": [
-              "b418f8a762ec974f7ad7a7d02f01d69e0f3db0dc"
-            ]
-          },
-          {
-            "t": "ESET found it hard to tell how the servers were first infected, because the samples lacked context. It notes brute force or an exposed vulnerable service as possible routes.",
-            "cites": [
+              "b418f8a762ec974f7ad7a7d02f01d69e0f3db0dc",
               "dd292ad0fef27eff1a38732bf4629f566c3534f7",
-              "b418f8a762ec974f7ad7a7d02f01d69e0f3db0dc"
+              "catalogue"
             ]
           }
         ]
@@ -87,34 +58,9 @@
         "h": "operations",
         "sentences": [
           {
-            "t": "ESET published research on 21 previously undocumented Linux malware families that backdoor OpenSSH on 5 December 2018.",
+            "t": "In a December 2018 report, ESET said it found samples of 21 OpenSSH backdoor families using YARA rules derived from an earlier Windigo detection script, plus a custom honeypot.",
             "cites": [
               "dd292ad0fef27eff1a38732bf4629f566c3534f7"
-            ]
-          },
-          {
-            "t": "ESET says it found the samples using YARA rules derived from an earlier Windigo detection script, plus a custom honeypot.",
-            "cites": [
-              "dd292ad0fef27eff1a38732bf4629f566c3534f7"
-            ]
-          },
-          {
-            "t": "According to ESET, the Kamino backdoor was first used by a crimeware campaign linked to the DarkLeech malware.",
-            "cites": [
-              "dd292ad0fef27eff1a38732bf4629f566c3534f7"
-            ]
-          },
-          {
-            "t": "The ESET report cites Group-IB as saying the same backdoor was later used against Russian banks by a group known as Carbanak.",
-            "cites": [
-              "dd292ad0fef27eff1a38732bf4629f566c3534f7"
-            ]
-          },
-          {
-            "t": "ESET says it is not settled whether one group is behind both uses, or whether the code was sold to several crime groups.",
-            "cites": [
-              "dd292ad0fef27eff1a38732bf4629f566c3534f7",
-              "b418f8a762ec974f7ad7a7d02f01d69e0f3db0dc"
             ]
           }
         ]
@@ -123,21 +69,21 @@
         "h": "takeaway",
         "sentences": [
           {
-            "t": "Administrators of Linux servers can check their OpenSSH binaries against known-clean builds and scan with published detection rules.",
+            "t": "Administrators of Linux servers should check their OpenSSH installs for signs of tampering and watch for stolen credentials.",
             "cites": []
           }
         ]
       }
     ],
-    "status": "rejected",
+    "status": "parked",
     "based_on": "94f55c957647a40a1b54b5a3f641b0e1b62ff5f5",
-    "tries": 1,
+    "tries": 2,
     "by": "CyberView Tools AI",
-    "written_at": "2026-12-01T00:31:35Z",
+    "written_at": "2026-12-01T00:41:21Z",
     "writer_model": "sonnet",
     "reasons": [
       "unbacked"
     ],
-    "written_run": "7b5b3c8f"
+    "written_run": "b28d992e"
   }
 }

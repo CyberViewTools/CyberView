@@ -379,5 +379,85 @@
       "note": "",
       "by": "auditor"
     }
+  },
+  "e09362b4f79762939c2cd2e9002962dd4ec4d7b2": {
+    "sha1": "e09362b4f79762939c2cd2e9002962dd4ec4d7b2",
+    "status": "read",
+    "partial": false,
+    "read_at": "2026-12-01T10:28:54Z",
+    "model": "sonnet",
+    "summary": "AhnLab ASEC analysis of the NukeSped backdoor, which the report ties to attacks attributed to the Lazarus group against South Korean public institutions and companies. It covers initial access by malicious Word documents and a watering-hole attack, two downloaders, a shared packer, NukeSped's C&C protocol and modules, post-infection commands, and extra tools such as a password stealer, clipboard logger and port scanner.",
+    "kind": "malware-analysis",
+    "facts": {
+      "actors": [
+        {
+          "v": "Lazarus",
+          "q": "2020년경부터 최근까지 Lazarus로 알려",
+          "by": "AhnLab ASEC (the report itself)"
+        }
+      ],
+      "sectors": [
+        {
+          "v": "물류",
+          "q": "다수의 물류, IT, 제조업 기업들을 대상으로 공격을 수행하였다"
+        },
+        {
+          "v": "제조업",
+          "q": "다수의 물류, IT, 제조업 기업들을 대상으로 공격을 수행하였다"
+        }
+      ],
+      "countries": [],
+      "dates": [
+        {
+          "v": "2021년 4월",
+          "q": "2021년 4월 다수의 워드 문서 파일 악성코드들이 수집되었다",
+          "what": "Multiple malicious Word document samples were collected"
+        }
+      ],
+      "tools": [
+        {
+          "v": "NukeSped",
+          "q": "NukeSped는 Lazarus 그룹이 사용하는 대표적인 백도어 악성코드들로서"
+        },
+        {
+          "v": "TigerDownloader",
+          "q": "다운로더(TigerDownloader)가 최초로 설치되었고"
+        },
+        {
+          "v": "TigerRAT",
+          "q": "NukeSped(TigerRAT)가 실행되었다고 한다"
+        },
+        {
+          "v": "DarkComet RAT",
+          "q": "DarkComet RAT 악성코드도 확인된다"
+        }
+      ],
+      "techniques": [
+        {
+          "v": "watering-hole attack",
+          "q": "다른 하나는 KISA의 \"타겟형 워터링홀 공격전략 분석\"1 보고서에 언급된 워터링홀 공격을 이용한 방식이다"
+        },
+        {
+          "v": "malicious macro in Word document",
+          "q": "내부에는 매크로 사용을 유도하는 그림이 포함되어 있다"
+        },
+        {
+          "v": "keylogging",
+          "q": "키로깅은 GetAsyncKeyState() 함수를 이용하며"
+        }
+      ],
+      "cves": [],
+      "figures": []
+    },
+    "subject": {
+      "type": "malware",
+      "name": "NukeSped"
+    },
+    "hedges": [
+      "The report says it contains many analyst opinions based on what has been confirmed so far, and may change without notice.",
+      "The Word documents are presumed to have been spread by email.",
+      "The DarkComet RAT is presumed to have been used by Lazarus, but no direct link was confirmed.",
+      "Some variants may remain undetected despite ASEC tracking."
+    ]
   }
 }

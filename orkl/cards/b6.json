@@ -384,5 +384,110 @@
     "hedges": [],
     "reason": "quote-not-in-text",
     "tries": 2
+  },
+  "b677a3627fae4bbab0f1ff87deabeed64ed81699": {
+    "sha1": "b677a3627fae4bbab0f1ff87deabeed64ed81699",
+    "status": "read",
+    "partial": false,
+    "read_at": "2026-12-01T10:28:54Z",
+    "model": "sonnet",
+    "summary": "DCSO describes a small PureBasic loader called Jupiter, attributed to the Andariel group, which can download files and run shell commands. A sample compiled in January 2023 used a command server on a domain tied to India's National Institute of Virology, suggesting a possible web compromise, though no commands were received. The report covers the C2 infrastructure, the protocol, and motives for targeting the institute.",
+    "kind": "malware-analysis",
+    "facts": {
+      "actors": [
+        {
+          "v": "Andariel",
+          "q": "a publicly undocumented malware family attributed to the Andariel group, a subgroup of the infamous North Korean Lazarus Group",
+          "by": "DCSO"
+        },
+        {
+          "v": "Lazarus Group",
+          "q": "Andariel group, a subgroup of the infamous North Korean Lazarus Group",
+          "by": "DCSO"
+        }
+      ],
+      "sectors": [
+        {
+          "v": "medical/pharma",
+          "q": "a targeted attack attempt against a German medical/pharma company"
+        },
+        {
+          "v": "healthcare and medical research",
+          "q": "The healthcare and medical research sector has been continuously targeted by DPRK threat"
+        }
+      ],
+      "countries": [
+        {
+          "v": "India",
+          "q": "web presence of the National Institute of Virology in India"
+        },
+        {
+          "v": "Germany",
+          "q": "targeted attack attempt against a German"
+        }
+      ],
+      "dates": [
+        {
+          "v": "2020",
+          "q": "In 2020, DCSO first came across an unknown malware family uploaded to VirusTotal.",
+          "what": "DCSO first encountered the malware family"
+        },
+        {
+          "v": "February 2023",
+          "q": "In the beginning of February 2023 however, it resurfaced in CISA’s AA23–040A alert",
+          "what": "Malware family resurfaced in the CISA alert"
+        },
+        {
+          "v": "mid January 2023",
+          "q": "timestamps indicating a compile time in mid January 2023",
+          "what": "Compile time of the new sample"
+        }
+      ],
+      "tools": [
+        {
+          "v": "Jupiter",
+          "q": "we believe it to belong to the malware family dubbed “Jupiter” by BAE Systems"
+        },
+        {
+          "v": "PureBasic",
+          "q": "the malware is written in PureBasic, a programming language that’s rarely used"
+        },
+        {
+          "v": "H0lygh0st",
+          "q": "the IoCs related to the H0lygh0st ransomware, which is assessed"
+        }
+      ],
+      "techniques": [
+        {
+          "v": "download and shell command execution",
+          "q": "the malware itself only offers basic download and shell command"
+        },
+        {
+          "v": "rotating xor + base64",
+          "q": "encrypted using a simple rotating xor + base64"
+        },
+        {
+          "v": "timestamp copying",
+          "q": "copy Explorer.exe’s timestamps to it in order to disguise the file"
+        }
+      ],
+      "cves": [],
+      "figures": [
+        {
+          "v": "40,000,000",
+          "q": "pad the executable with 40,000,000"
+        }
+      ]
+    },
+    "subject": {
+      "type": "malware",
+      "name": "Jupiter"
+    },
+    "hedges": [
+      "At the time of finding the sample, DCSO was unable to receive actual commands from the configured C2, so it remains inconclusive if the compromise took place.",
+      "DCSO has no definite proof of a compromise of the National Institute of Virology web presence.",
+      "DCSO assesses 173.249.33[.]80 as likely being under control by Andariel.",
+      "The CISA sample is likely older, with timestamps dating it to 2021."
+    ]
   }
 }

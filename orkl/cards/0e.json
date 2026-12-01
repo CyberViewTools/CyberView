@@ -281,5 +281,106 @@
       "note": "summary: Says FIN7 is a criminal group 'said to' target sectors, which is fine, but the summary lists 'HTTP POST and DNS exfiltration' etc. correctly; the probl",
       "by": "auditor"
     }
+  },
+  "0ee14bd188922afd7aa56b2bced2e8ce344ecd61": {
+    "sha1": "0ee14bd188922afd7aa56b2bced2e8ce344ecd61",
+    "status": "read",
+    "partial": false,
+    "read_at": "2026-12-01T04:18:22Z",
+    "model": "sonnet",
+    "summary": "Gen Threat Labs describes two DPRK-linked toolsets. A new backdoor it calls HttpTroy, possibly tied to Kimsuky, hit one victim in South Korea via a fake VPN invoice archive, using a dropper, the MemLoad loader and the backdoor. Lazarus used a new Comebacker variant leading to a new BLINDINGCAN variant against two victims in Canada. The report details obfuscation, persistence and C2 behavior, and lists indicators.",
+    "kind": "actor-campaign",
+    "facts": {
+      "actors": [
+        {
+          "v": "Kimsuky",
+          "q": "We see several signs that possibly tie this activity to Kimsuky",
+          "by": "Gen Threat Labs (the report)"
+        },
+        {
+          "v": "Lazarus",
+          "q": "previously documented Comebacker malware, which is attributed to the Lazarus APT group",
+          "by": "Gen Threat Labs (the report)"
+        }
+      ],
+      "sectors": [],
+      "countries": [
+        {
+          "v": "KR",
+          "q": "The Kimsuky attack targeted a single victim in KR"
+        },
+        {
+          "v": "CA",
+          "q": "The Lazarus attack targeted two victims in CA"
+        }
+      ],
+      "dates": [],
+      "tools": [
+        {
+          "v": "HttpTroy",
+          "q": "a new backdoor we’ve named HttpTroy"
+        },
+        {
+          "v": "MemLoad",
+          "q": "a loader called MemLoad"
+        },
+        {
+          "v": "BLINDINGCAN",
+          "q": "Lazarus introduced an upgraded version of its BLINDINGCAN remote access"
+        },
+        {
+          "v": "Comebacker",
+          "q": "we observed a new version of the Comebacker malware"
+        },
+        {
+          "v": "Compcat_v1.dll",
+          "q": "internally named “Compcat_v1.dll”"
+        }
+      ],
+      "techniques": [
+        {
+          "v": "phishing email",
+          "q": "it is highly probable that the archive was distributed"
+        },
+        {
+          "v": "scheduled task",
+          "q": "re-creates a scheduled task named “AhnlabUpdate”"
+        },
+        {
+          "v": "dynamic API resolution",
+          "q": "the malware dynamically resolves API functions from system DLLs"
+        },
+        {
+          "v": "in-memory loading",
+          "q": "the payload is loaded directly into memory"
+        }
+      ],
+      "cves": [],
+      "figures": [
+        {
+          "v": "250908_A_HK이노션_SecuwaySSL VPN Manager",
+          "q": "250908_A_HK이노션_SecuwaySSL VPN Manager"
+        },
+        {
+          "v": "RSA-2048",
+          "q": "it proceeds to generate RSA-2048 keys for encryption"
+        },
+        {
+          "v": "AES-128-CBC",
+          "q": "we conclude that the encryption used is AES-128-CBC"
+        }
+      ]
+    },
+    "subject": {
+      "type": "campaign",
+      "name": "Kimsuky HttpTroy and Lazarus BLINDINGCAN variant"
+    },
+    "hedges": [
+      "Signs only 'possibly tie' the HttpTroy activity to Kimsuky.",
+      "Exact delivery mechanism of the Kimsuky attack remains unknown.",
+      "Phishing email as delivery is called 'highly probable', not confirmed.",
+      "Lazarus initial access vector is unclear; phishing assessed with moderate confidence.",
+      "The Lazarus attack was caught in the middle of the attack chain."
+    ]
   }
 }

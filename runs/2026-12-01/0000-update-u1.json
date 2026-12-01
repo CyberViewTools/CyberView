@@ -1,29 +1,31 @@
 {
-  "job": "update-u1",
+  "job": "updater",
   "started_at": "2026-12-01",
   "finished_at": "2026-12-01",
   "model": "claude-sonnet-5-5",
-  "updated": [],
-  "unchanged": [
-    "cacti-4http2root-sqli-rce-no-cve-2026-11"
-  ],
-  "unrelated": [],
+  "searches": [],
   "pages_read": [
     {
-      "url": "https://www.security-next.com/193556",
-      "title": "Security NEXT Cacti",
-      "used_in": "unchanged"
+      "url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-43505",
+      "title": "ENISA EUVD (app did not load)",
+      "used_in": "none"
     }
   ],
+  "added": [],
+  "updated": [],
+  "skipped": [],
   "open_leads": [
     {
-      "title": "Cacti affected versions 1.2.31 and earlier, fix due in 1.2.32, CVSS 8.8",
-      "url": "https://www.security-next.com/193556",
-      "note": "seen only via summarised read, no verbatim quotes; verify on GHSA-5x85-g4vc-gq53 before adding",
+      "title": "EUVD-2026-43505 (CVE-2026-61500 Rejetto HFS)",
+      "url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-43505",
+      "note": "page shows only an app-load error twice; retry later",
       "priority": "low"
     }
   ],
-  "notes": "Page largely repeats event. A shell redirect was refused by the worker guard; run log written with the Write tool instead.",
+  "failed_sites": [
+    "euvd.enisa.europa.eu"
+  ],
+  "notes": "No event changes. A compound shell command was refused by the worker guard (mkdir/redirection); run log written with the Write tool instead.",
   "worker_role": "updater-deep",
   "worker_model": "sonnet"
 }

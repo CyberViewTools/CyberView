@@ -1,0 +1,40 @@
+name: Bot guard
+
+# A job's pull request (bot/* branches, scripts/propose.mjs) merges by itself once CI passes. This check decides, with no AI
+# model, whether it stays inside what a job may change (scripts/lib/bot-guard.mjs); it must be a required status check on
+# main (docs/branches.md, ruleset 1). pull_request_target runs main's copy of the check: the pull request's code is read as
+# data through the API and never checked out or run.
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+    branches: [main]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: bot-guard-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  bot-guard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            scripts/
+            config/
+          sparse-checkout-cone-mode: true
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "22"
+      - name: Check the pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: node scripts/bot-guard.mjs

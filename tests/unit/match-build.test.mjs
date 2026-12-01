@@ -11,7 +11,7 @@ import * as G from "../../scripts/lib/match-gates.mjs";
 import * as P from "../../scripts/lib/products.mjs";
 import * as R from "../../scripts/lib/ranges.mjs";
 import { compact, nvdEntries, rangeRecords } from "../../scripts/lib/cve.mjs";
-import { build, referenceInputs, compactRange, idForRef, loadDict, LIMITS } from "../../scripts/match-build.mjs";
+import { build, referenceInputs, compactRange, idForRef, loadDict, LIMITS, cpeShard, cpeShardFiles } from "../../scripts/match-build.mjs";
 import { W, matchVerdict } from "../../scripts/lib/match-verdict.mjs";
 
 const F = new URL("../fixtures/", import.meta.url);
@@ -153,7 +153,8 @@ test("build: every source joined to its product, the lookup files of section 2 w
   assert.equal(m.clear_ok, false); assert.ok(Object.values(m.published_strata).every((s) => s.proven === false), "five gold cases prove nothing: every decisive verdict is published as check");
   assert.equal(m.coverage.cases.published_decisive_pct, 0); assert.equal(m.coverage.cases.raw_decisive_pct, 100);
   assert.ok(m.ground_truth.compared > 0);
-  for (const f of ["meta.json", "purl.json", "cpe.json", "schemes.json"]) assert.ok(existsSync(join(w.out, f)), f);
+  for (const f of ["meta.json", "purl.json", "schemes.json"]) assert.ok(existsSync(join(w.out, f)), f);
+  assert.ok(!existsSync(join(w.out, "cpe.json")), "the CPE lookup is sharded, never one file");
   assert.ok(m.files.product_shards.length > 0 && m.files.alias_shards.length > 0);
   for (const f of readdirSync(join(w.out, "p"))) assert.ok(readFileSync(join(w.out, "p", f)).length <= LIMITS.product_shard);
   // the browser's path: the product's shard, its stored ranges, the same verdict as from the full records
@@ -162,8 +163,12 @@ test("build: every source joined to its product, the lookup files of section 2 w
   assert.equal(shard.v, 1); assert.ok(prod.ranges.length >= 4);
   for (const ver of ["8.5p1", "9.8p1", "4.3p2"]) assert.equal(matchVerdict({ name: "openssh", version: ver }, "CVE-2024-6387", prod.ranges, { product: SSH }).state,
     matchVerdict({ name: "openssh", version: ver }, "CVE-2024-6387", SSH_RECS, { product: SSH }).state, ver);
-  const cpe = JSON.parse(readFileSync(join(w.out, "cpe.json"), "utf8"));
-  assert.equal(cpe.cpe["openbsd:openssh"], "openbsd:openssh");
+  assert.ok(m.files.cpe_shards.length > 0);
+  const found = m.files.cpe_shards.find((k) => k === cpeShard("openbsd:openssh", k.length));
+  const cpe = JSON.parse(readFileSync(join(w.out, "cpe", `${found}.json`), "utf8"));
+  assert.equal(cpe.v, 1); assert.equal(cpe.cpe["openbsd:openssh"], "openbsd:openssh");
+  const union = {}; for (const k of m.files.cpe_shards) { const f = readFileSync(join(w.out, "cpe", `${k}.json`)); assert.ok(f.length <= LIMITS.alias_shard, k); Object.assign(union, JSON.parse(f).cpe); }
+  assert.deepEqual(union, Object.fromEntries(loadDict(w.dict).cpe));
 });
 test("build: a failing gate refuses the build and keeps the last good lookup; a spent time budget writes nothing", async () => {
   const w = fixtureWorld(), { vectors, ref } = await referenceInputs();
@@ -194,4 +199,16 @@ test("a fixed build answers a not-affected label, and the reverse; affected neve
   assert.equal(sameAnswer("affected", "not_affected"), false);
   assert.equal(sameAnswer("not_affected", "affected"), false);
   assert.equal(sameAnswer("fixed_in_build", "affected"), false);
+});
+
+test("CPE shards: 60 000 CPEs never put a file over its limit, and each CPE is in the shard its key names", () => {
+  const m = new Map(); for (let i = 0; i < 60000; i++) m.set(`vendor${i % 900}x${"y".repeat(i % 7)}:product-name-${i}`, `vendor${i % 900}:product-name-${i}`);
+  const files = cpeShardFiles(m, LIMITS.alias_shard);
+  assert.ok(files.size > 1);
+  let n = 0;
+  for (const [k, obj] of files) {
+    assert.ok(JSON.stringify(obj).length <= LIMITS.alias_shard, k);
+    for (const c of Object.keys(obj.cpe)) { assert.equal(cpeShard(c, k.length), k); n++; }
+  }
+  assert.equal(n, 60000);
 });

@@ -71,7 +71,7 @@ var BASIS={stated:"stated by the source",inferred:"inferred by "+AI_BY,keyword:"
 function basisNote(list,k){var b=k==="layer"?"layerBasis":"secgBasis",c={stated:0,inferred:0,keyword:0};list.forEach(function(e){if(own(c,e[b]))c[e[b]]++;});
   return (k==="layer"?"Attack surface":"Sector")+": "+c.stated+" "+BASIS.stated+", "+c.inferred+" "+BASIS.inferred+", "+c.keyword+" keyword-assigned from the wording (can be wrong).";}
 function basisEl(list,k){var p=el("p","cav basis",basisNote(list,k));p.dataset.basis=k;return p;}
-var BUILD={version:"2.10",date:"2026-12-01"};
+var BUILD={version:"2.13",date:"2026-12-01"};
 var viz={lane:"layer",mat:"layer"};
 var kev=[],ripples=null;
 function own(o,k){return typeof k==="string"&&Object.prototype.hasOwnProperty.call(o,k);}
@@ -1590,9 +1590,47 @@ var svg=d3.select("#svg"),gMap=svg.append("g"),gArcs=svg.append("g").attr("class
 var globeProj=d3.geoOrthographic().clipAngle(90).precision(.4),globe=true,ROT0=[30,-28],rot=ROT0.slice(),spin=null,raf2=0;
 var projection=globeProj.rotate(rot),path=d3.geoPath(projection),T=d3.zoomIdentity,W=800,H=450,FX=400,FY=225,FW=600,FH=300,world=null,raf=0;
 var MAXK=60,R=17,wide=true;
-var zoom=d3.zoom().scaleExtent([.8,MAXK]).filter(function(ev){return state.view!=="time"&&(!ev.ctrlKey||ev.type==="wheel")&&!ev.button&&(!globe||ev.type==="wheel"||!!(ev.touches&&ev.touches.length>1));}).on("zoom",function(ev){T=ev.transform;
-  if(globe&&ev.sourceEvent){T=d3.zoomIdentity.translate(FX*(1-T.k),FY*(1-T.k)).scale(T.k);svg.node().__zoom=T;}
-  gMap.attr("transform",T);if(!raf)raf=requestAnimationFrame(function(){raf=0;drawMarks();});});
+/* The globe always zooms about its own centre (FX,FY) and turns to bring a place into the middle. The mouse wheel and a
+   trackpad pinch go through d3.zoom; touch never does (v2.13): d3.zoom only saw a pinch when both fingers landed in the
+   same instant, so on phones a pinch mostly did nothing, and a finger lifted mid-pinch left the gesture stuck. Touch is
+   handled by the one gesture handler further down (one finger turns, two fingers pinch and turn). */
+var TOUCH_K=1.15;   /* phones: zoomed in past this, a swipe in any direction moves the globe instead of scrolling the page */
+function zoomAt(k){k=Math.max(.8,Math.min(MAXK,k));return d3.zoomIdentity.translate(FX*(1-k),FY*(1-k)).scale(k);}
+var zoom=d3.zoom().scaleExtent([.8,MAXK]).filter(function(ev){return state.view!=="time"&&!ev.button&&(globe?ev.type==="wheel":(!ev.ctrlKey||ev.type==="wheel"));}).on("zoom",function(ev){var T0=T;T=ev.transform;
+  if(globe&&ev.sourceEvent){T=zoomAt(T.k);svg.node().__zoom=T;
+    var se=ev.sourceEvent;if(se.type==="wheel"&&T.k>T0.k)towards(se.clientX,se.clientY,T0,T.k);}   /* the wheel zooms in on the place under the pointer */
+  gMap.attr("transform",T);touchMode();if(!raf)raf=requestAnimationFrame(function(){raf=0;drawMarks();});});
+/* turn the globe part of the way toward the place under (cx,cy) as the zoom goes from T0.k to k1, so that place stays
+   under the pointer or the fingers instead of sliding away toward the edge */
+function towards(cx,cy,T0,k1){
+  if(!globe||!onGlobe()||!(k1>T0.k))return;
+  var p=d3.pointer({clientX:cx,clientY:cy},svg.node()),bx=T0.invertX(p[0]),by=T0.invertY(p[1]),ll=globeProj.invert&&globeProj.invert([bx,by]);
+  if(!ll||!isFinite(ll[0])||!isFinite(ll[1]))return;var back=globeProj(ll);
+  if(!back||Math.abs(back[0]-bx)>1.5||Math.abs(back[1]-by)>1.5)return;                       /* off the globe: zoom about the centre only */
+  /* solve for the turn that puts that place back under (cx,cy) at the new size: a few Newton steps on the two turn
+     angles, with the slopes measured numerically (near a pole a sideways turn moves a place far less than at the
+     equator, so a fixed drag step does not settle). Within half a pixel in two or three steps; the tilt limit can
+     stop it short right at a pole. */
+  var T1=zoomAt(k1);stopSpin();
+  var at=function(r){globeProj.rotate(r);var q=globeProj(ll);return q?[T1.applyX(q[0])-p[0],T1.applyY(q[1])-p[1]]:null;};
+  var r=rot.slice(),f=at(r),h=.01;
+  for(var i=0;i<8&&f&&Math.hypot(f[0],f[1])>.5;i++){
+    var fa=at([r[0]+h,r[1]]),fb=at([r[0],r[1]+h]);if(!fa||!fb)break;
+    var a11=(fa[0]-f[0])/h,a21=(fa[1]-f[1])/h,a12=(fb[0]-f[0])/h,a22=(fb[1]-f[1])/h,det=a11*a22-a12*a21;if(Math.abs(det)<1e-9)break;
+    var d0=(a22*f[0]-a12*f[1])/det,d1=(-a21*f[0]+a11*f[1])/det,sc=Math.min(1,20/Math.max(1e-9,Math.hypot(d0,d1)));   /* at most 20 degrees a step */
+    var r2=[r[0]-d0*sc,Math.max(-80,Math.min(80,r[1]-d1*sc))],f2=at(r2);if(!f2||Math.hypot(f2[0],f2[1])>=Math.hypot(f[0],f[1]))break;
+    r=r2;f=f2;}
+  /* a place near the rim would need a big swing to stay put; turn at most 10 degrees a step, so the globe eases
+     toward it instead of lurching (it gets there over the next few steps of the wheel or pinch) */
+  var c0=[-rot[0],-rot[1]],c1=[-r[0],-r[1]],dd=d3.geoDistance(c0,c1)*180/Math.PI;
+  if(dd>10){var cm=d3.geoInterpolate(c0,c1)(10/dd);r=[-cm[0],Math.max(-80,Math.min(80,-cm[1]))];}
+  rot=r;globeProj.rotate(rot);
+  frame();
+}
+/* phones: at the starting size an up or down swipe scrolls the page; zoomed in, the globe owns the finger */
+var touchModeV="",zoomHint=false;
+function touchMode(){var v=wide||wall.on||T.k>TOUCH_K?"none":"pan-y";if(v===touchModeV)return;touchModeV=v;svg.style("touch-action",v);
+  if(v==="none"&&!wide&&!wall.on&&!zoomHint&&coarse){zoomHint=true;toast("Zoomed in: drag in any direction to move the globe. Pinch out or tap \u2302 to scroll the page again.");}}
 svg.call(zoom).on("dblclick.zoom",null);
 /* double-click zooms in 2x on the spot clicked (the globe turns to it first); shift + double-click zooms out. d3's own
    double-click zoom stays off because it scales without turning the globe. The pair of clicks is detected here, not with
@@ -1625,7 +1663,7 @@ function layout(){
   svg.attr("viewBox","0 0 "+W+" "+H);
   gMarks.attr("filter",coarse||!wide?null:"url(#glow)");   /* the soft glow is costly to repaint on phones */
   /* d3.drag sets touch-action:none on the element itself; on the phone layout an up or down swipe must scroll the page */
-  svg.style("touch-action",wide||wall.on?"none":"pan-y");
+  touchModeV="";touchMode();
   projection.fitExtent([[x0,y0],[x1,y1]],{type:"Sphere"});
   zoom.translateExtent([[-W*.6,-H*.6],[W*1.6,H*1.6]]).extent([[0,0],[W,H]]);
   gMap.selectAll("*").remove();
@@ -1635,7 +1673,9 @@ function layout(){
   if(world)gMap.selectAll("path.country").data(world).join("path").attr("class","country").attr("d",path)
     .on("click",function(ev,f){var n=normC(f.properties.name);if(!f.__n||lastPointer==="touch")return;state.country=state.country===n?null:n;state.spot=null;render();})
     .append("title").text(function(f){return f.properties.name;});
-  svg.call(zoom.transform,d3.zoomIdentity);
+  /* a resize (a phone turning, the address bar, the filter rows opening) keeps the reader's zoom; views that start
+     fresh reset it themselves */
+  svg.call(zoom.transform,zoomAt(T.k));
   shade();
 }
 /* Redrawing the land is the expensive part of every frame. Two savings, both invisible:
@@ -1799,14 +1839,17 @@ function termMode(){var st=$("stage"),old=document.getElementById("termTxt");if(
 /* flick to spin: a fast swipe that lets go keeps the globe turning at the finger's speed (boosted, so one hard flick
    sends it round several times) and it slows down by itself. Runs on the spin timer, so the next touch catches it. */
 var flk=[];
-function flickNote(x){var n=performance.now();flk.push([n,x]);while(flk.length>1&&n-flk[0][0]>90)flk.shift();}
+function flickNote(x){var n=performance.now();flk.push([n,x]);while(flk.length>2&&n-flk[0][0]>220)flk.shift();}
 function flickGo(){
   var s=flk;flk=[];if(reduced||!globe||s.length<2)return;
-  var n=performance.now(),a=s[0],b=s[s.length-1];if(n-b[0]>60)return;      /* finger stopped before lifting: no flick */
-  var ms=Math.max(8,b[0]-a[0]),vx=(b[1]-a[1])/ms;                         /* px per ms */
-  if(Math.abs(vx)<.35)return;                                             /* a slow drag just stops where it is */
-  var d=180/(Math.PI*globeProj.scale()*T.k),v=vx*d*2.6;                   /* degrees per ms */
-  v=Math.max(-4.5,Math.min(4.5,v));                                       /* cap about 4500 degrees a second */
+  var n=performance.now(),b=s[s.length-1];if(n-b[0]>110)return;          /* finger held still before lifting: no flick */
+  /* the fastest stretch of the last 220 ms: a real swipe slows a little just before the finger lifts, so the average
+     right at the end undersells it */
+  var vx=0;[40,80,140,220].forEach(function(w){var a=null;for(var i=s.length-2;i>=0;i--){a=s[i];if(b[0]-s[i][0]>=w)break;}
+    if(!a)return;var ms=Math.max(8,b[0]-a[0]),v0=(b[1]-a[1])/ms;if(Math.abs(v0)>Math.abs(vx))vx=v0;});   /* px per ms */
+  if(Math.abs(vx)<.25)return;                                             /* a slow drag just stops where it is */
+  var d=180/(Math.PI*globeProj.scale()*T.k),v=vx*d*3.4;                   /* degrees per ms */
+  v=Math.max(-7,Math.min(7,v));                                           /* cap about 7000 degrees a second */
   stopSpin();var last=-1;
   spin=d3.timer(function(t){var dt=last<0?16:Math.min(64,t-last);last=t;
     if(!globe||document.hidden||!onGlobe()){stopSpin();settle();return;}
@@ -1814,22 +1857,67 @@ function flickGo(){
     if(Math.abs(v)<.004){stopSpin();settle();return;}
     globeProj.rotate(rot);frame();});
 }
-svg.call(d3.drag().filter(function(ev){var touch=/^touch/.test(ev.type)||ev.pointerType==="touch";return globe&&onGlobe()&&!ev.button&&!(ev.touches&&ev.touches.length>1)&&!(touch&&!wide);})
-  .on("start",function(ev){stopSpin();hideTip();flk=[];flickNote(ev.x);})
+/* mouse and pen: d3.drag (it follows the pointer on the window). Touch is handled below on every screen size. */
+svg.call(d3.drag().filter(function(ev){var touch=/^touch/.test(ev.type)||ev.pointerType==="touch";return globe&&onGlobe()&&!ev.button&&!touch;})
+  .on("start",function(ev){stopSpin();stopFly();svg.interrupt();hideTip();flk=[];flickNote(ev.x);})
   .on("drag",function(ev){turnBy(ev.dx,ev.dy);flickNote(ev.x);})
-  .on("end",function(ev){var se=ev.sourceEvent;if(se&&(se.pointerType==="touch"||/^touch/.test(se.type)))flickGo();else flk=[];}));
+  .on("end",function(){flk=[];}));
+/* Touch, one handler for every screen size (v2.13).
+   - One finger turns the globe. On the phone layout at the starting size a sideways swipe turns it and an up or down
+     swipe scrolls the page; zoomed in (or on a wide screen) a swipe in any direction turns it.
+   - Two fingers pinch to zoom about the globe's centre, turning toward the place between the fingers, and moving them
+     together turns the globe. The second finger can land any time after the first.
+   - Lifting one finger of a pinch carries on as a one-finger turn from where it is, with no jump; putting a second
+     finger back down starts a new pinch from the current size. Nothing is left half-way.
+   The browser sends every move of a touch to the element the finger first touched, and when that element is a marker
+   the globe redraws it as it turns: the moves then go to a node no longer in the page and never reach the globe, so a
+   gesture that began on a marker died after a few pixels. The move and end listeners are therefore put on each touched
+   element for the length of the gesture (each event is handled once, however many of them it passes through). */
 var tg=null;
-$("svg").addEventListener("touchstart",function(ev){tg=!wide&&globe&&onGlobe()&&ev.touches.length===1?{x:ev.touches[0].clientX,y:ev.touches[0].clientY,mode:""}:null;},{passive:true});
-$("svg").addEventListener("touchmove",function(ev){
-  if(!tg||ev.touches.length!==1){tg=null;return;}
-  var t=ev.touches[0],dx=t.clientX-tg.x,dy=t.clientY-tg.y;
-  if(!tg.mode){if(Math.abs(dx)<7&&Math.abs(dy)<7)return;tg.mode=Math.abs(dx)>=Math.abs(dy)?"turn":"scroll";if(tg.mode==="turn"){stopSpin();hideTip();flk=[];flickNote(tg.x);}}
+/* a turn the reader starts takes over from one the page started (a row or marker flying the globe to a place);
+   wall mode and campaign replay keep theirs */
+function stopFly(){if(flyT&&!rp.on&&!wall.on){flyT.stop();flyT=null;}}
+function tgPair(ts){var a=ts[0],b=ts[1];return {d:Math.max(12,Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)),x:(a.clientX+b.clientX)/2,y:(a.clientY+b.clientY)/2};}
+function tgListen(el){if(!el||!el.addEventListener||tg.els.indexOf(el)>=0)return;tg.els.push(el);
+  el.addEventListener("touchmove",tgMove,{passive:false});el.addEventListener("touchend",tgEnd,{passive:true});el.addEventListener("touchcancel",tgEnd,{passive:true});}
+/* start (or restart) the gesture from the fingers now down */
+function tgBase(ts){
+  if(ts.length>=2){var q=tgPair(ts);tg.pinch={d0:q.d,k0:T.k,x:q.x,y:q.y};tg.mode="pinch";stopSpin();hideTip();flk=[];return;}
+  if(ts.length===1){var was=tg.mode;tg.pinch=null;tg.x=ts[0].clientX;tg.y=ts[0].clientY;
+    tg.mode=was==="pinch"||was==="turn"?"turn":"";flk=[];if(tg.mode==="turn")flickNote(tg.x);}
+}
+function tgMove(ev){
+  if(!tg||ev.__cvg)return;ev.__cvg=1;var ts=ev.touches;
+  if(ts.length>=2){
+    if(!tg.pinch)tgBase(ts);
+    if(ev.cancelable)ev.preventDefault();
+    var q=tgPair(ts),p=tg.pinch,T0=T,k=Math.max(.8,Math.min(MAXK,p.k0*q.d/p.d0));
+    turnBy(q.x-p.x,q.y-p.y);p.x=q.x;p.y=q.y;
+    if(Math.abs(k-T.k)>T.k*.002){towards(q.x,q.y,T0,k);svg.call(zoom.transform,zoomAt(k));}
+    return;}
+  if(ts.length!==1)return;
+  var t=ts[0],dx=t.clientX-tg.x,dy=t.clientY-tg.y,free=wide||wall.on||T.k>TOUCH_K;
+  if(!tg.mode){var th=free?4:7;if(Math.abs(dx)<th&&Math.abs(dy)<th)return;
+    tg.mode=free||Math.abs(dx)>=Math.abs(dy)?"turn":"scroll";if(tg.mode==="turn"){stopSpin();hideTip();flk=[];flickNote(tg.x);}}
   if(tg.mode!=="turn")return;
   if(ev.cancelable)ev.preventDefault();
   tg.x=t.clientX;tg.y=t.clientY;turnBy(dx,dy);flickNote(t.clientX);
-},{passive:false});
-$("svg").addEventListener("touchend",function(){var f=tg&&tg.mode==="turn";tg=null;if(f)flickGo();else flk=[];},{passive:true});
-$("svg").addEventListener("touchcancel",function(){tg=null;flk=[];},{passive:true});
+}
+function tgEnd(ev){
+  if(!tg||ev.__cvg)return;ev.__cvg=1;var ts=ev.touches;
+  if(ts.length){tgBase(ts);return;}                                   /* a finger is still down: carry on from it */
+  var g=tg,f=ev.type==="touchend"&&g.mode==="turn";tg=null;
+  g.els.forEach(function(el){el.removeEventListener("touchmove",tgMove);el.removeEventListener("touchend",tgEnd);el.removeEventListener("touchcancel",tgEnd);});
+  if(f)flickGo();else flk=[];
+}
+$("svg").addEventListener("touchstart",function(ev){
+  if(!globe||!onGlobe()){return;}
+  if(!tg){svg.interrupt();stopFly();tg={els:[],mode:"",x:0,y:0,pinch:null};tgListen($("svg"));}   /* a zoom still easing in stops where it is */
+  for(var i=0;i<ev.changedTouches.length;i++)tgListen(ev.changedTouches[i].target);
+  tgBase(ev.touches);
+},{passive:true});
+/* older iOS Safari zooms the whole page on a pinch unless its own gesture events are refused */
+["gesturestart","gesturechange"].forEach(function(t){$("svg").addEventListener(t,function(ev){if(onGlobe())ev.preventDefault();},{passive:false});});
 $("svg").addEventListener("wheel",stopSpin,{passive:true,capture:true});
 /* While the globe moves, its markers are redrawn every frame, so a tap would land on a marker that is gone a moment later.
    The first touch or press freezes the globe exactly as it is; quality is restored after the tap has had time to finish. */
@@ -2264,7 +2352,7 @@ function notifyKev(){
   kevSeen=ids;
 }
 
-function showKeys(){toast("Keys: J/K next and previous · O open source · / search · 1 2 3 4 views · drag to turn the globe · double-click to zoom in (shift: out) · L layers · W wall mode · R refresh · F full screen · Esc back");}
+function showKeys(){toast("Keys: J/K next and previous · O open source · / search · 1 2 3 4 views · drag to turn the globe · scroll, + or − to zoom · double-click to zoom in (shift: out) · L layers · W wall mode · R refresh · F full screen · Esc back");}
 /* ---------- modal dialogs: backdrop, focus moved in and restored, Tab kept inside, Esc closes ---------- */
 var modalOpen=null,modalReturn=null;
 function modalShow(id,open,opener){
@@ -2610,7 +2698,7 @@ function wallStop(){
   try{if(wall.lock)wall.lock.release();}catch(x){}wall.lock=null;
   if(fsOn())try{(document.exitFullscreen||document.webkitExitFullscreen).call(document);}catch(x){}
   try{history.replaceState(null,"",location.pathname);}catch(x){}
-  layout();render();resetGlobe();$("wallBtn").focus();
+  layout();zoomHome();render();resetGlobe();$("wallBtn").focus();
 }
 function wallNext(){
   if(!wall.q.length)wall.q=wallQueue();
@@ -2997,8 +3085,11 @@ $("filtersBtn").addEventListener("click",function(){var on=!document.body.classL
 $("keysBtn").addEventListener("click",showKeys);
 document.addEventListener("fullscreenchange",fsSync);document.addEventListener("webkitfullscreenchange",fsSync);
 $("refresh").addEventListener("click",refresh);
-$("zin").addEventListener("click",function(){svg.transition().duration(reduced?0:250).call(zoom.scaleBy,1.8);});
-$("zout").addEventListener("click",function(){svg.transition().duration(reduced?0:250).call(zoom.scaleBy,1/1.8);});
+/* the buttons zoom about the globe's centre (zoom.scaleBy alone used the middle of the whole map area, which on wide
+   screens is not where the globe sits, so the globe slid sideways and jumped back on the next wheel turn) */
+function zoomStep(f){svg.interrupt();svg.transition().duration(reduced?0:250).call(zoom.scaleBy,f,[FX,FY]);}
+$("zin").addEventListener("click",function(){zoomStep(1.8);});
+$("zout").addEventListener("click",function(){zoomStep(1/1.8);});
 $("zlayers").addEventListener("click",function(){layersToggle($("layers").hidden);});
 $("zreset").addEventListener("click",function(){state.spot=null;state.country=null;svg.transition().duration(reduced?0:350).call(zoom.transform,d3.zoomIdentity);render();});
 document.addEventListener("keydown",function(ev){
@@ -3023,6 +3114,8 @@ document.addEventListener("keydown",function(ev){
   else if(!typing&&!ev.metaKey&&!ev.ctrlKey&&(ev.key==="r"||ev.key==="R")){refresh();}
   else if(!typing&&!ev.metaKey&&!ev.ctrlKey&&(ev.key==="f"||ev.key==="F")){toggleFs();}
   else if(!typing&&(ev.key==="l"||ev.key==="L")){layersToggle($("layers").hidden);}
+  else if(!typing&&onGlobe()&&(ev.key==="+"||ev.key==="=")){ev.preventDefault();zoomStep(1.8);}
+  else if(!typing&&onGlobe()&&(ev.key==="-"||ev.key==="_")){ev.preventDefault();zoomStep(1/1.8);}
   else if(!typing&&(ev.key==="w"||ev.key==="W")&&!modalOpen){wallStart();}
 });
 if(window.ResizeObserver){var rt=0;var rsz="";new ResizeObserver(function(){var r=$("stage").getBoundingClientRect(),k=Math.round(r.width)+"x"+Math.round(r.height)+"|"+(window.innerWidth>900);if(k===rsz)return;rsz=k;clearTimeout(rt);rt=setTimeout(function(){layout();render();},140);}).observe($("stage"));

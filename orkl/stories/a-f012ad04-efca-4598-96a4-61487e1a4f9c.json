@@ -5,13 +5,13 @@
     "kind": "actor",
     "name": "Kiss-a-Dog",
     "headline": "Kiss-a-dog: a cryptojacking campaign aimed at exposed Docker and Kubernetes environments",
-    "in_short": "CrowdStrike reports Kiss-a-dog, a cryptomining campaign against exposed Docker and Kubernetes. It says the tools and techniques were previously associated with TeamTNT.",
+    "in_short": "CrowdStrike reports a cryptomining campaign it calls Kiss-a-dog. It targets exposed container environments, hides its processes with rootkits, and uses tools CrowdStrike says were previously associated with TeamTNT.",
     "sections": [
       {
         "h": "who",
         "sentences": [
           {
-            "t": "Kiss-a-Dog is the name of a threat actor in the catalogue record, which lists no aliases and no tools.",
+            "t": "Kiss-a-Dog is the name of a threat actor entry in the catalogue.",
             "cites": [
               "catalogue"
             ]
@@ -23,7 +23,7 @@
             ]
           },
           {
-            "t": "According to CrowdStrike, Kiss-a-dog relies on tools and techniques previously associated with cryptojacking groups like TeamTNT.",
+            "t": "According to CrowdStrike, the campaign relies on tools and techniques previously associated with cryptojacking groups like TeamTNT.",
             "cites": [
               "b8de0e4d474e76c982a415968858fca44f1e540b"
             ]
@@ -46,13 +46,13 @@
             ]
           },
           {
-            "t": "The attackers scan IP ranges on the internet at random to look for vulnerable Docker and Redis servers.",
+            "t": "Attackers scan random internet IP ranges to look for vulnerable Docker and Redis servers.",
             "cites": [
               "b8de0e4d474e76c982a415968858fca44f1e540b"
             ]
           },
           {
-            "t": "The report cites Shodan as showing more than 10,000 Docker instances exposed to the internet.",
+            "t": "CrowdStrike cites Shodan as showing more than 10,000 Docker instances exposed to the internet.",
             "cites": [
               "b8de0e4d474e76c982a415968858fca44f1e540b"
             ]
@@ -63,43 +63,49 @@
         "h": "methods",
         "sentences": [
           {
-            "t": "The attackers use a host mount to escape from the container. CrowdStrike notes this technique is not new and seems common among cryptominers.",
+            "t": "The attackers use a host mount to escape from the container.",
             "cites": [
               "b8de0e4d474e76c982a415968858fca44f1e540b"
             ]
           },
           {
-            "t": "The entry point installs cURL with a package manager and adds a malicious payload as a cron job. The URL in the payload is obscured with backslashes to defeat automated analysis.",
+            "t": "CrowdStrike notes the container escape technique is not new and seems common among cryptominers.",
             "cites": [
               "b8de0e4d474e76c982a415968858fca44f1e540b"
             ]
           },
           {
-            "t": "The attackers mine with XMRig. They hide wallet addresses by creating anonymous pool servers.",
+            "t": "The entry point installs cURL with a package manager and adds a malicious payload as a cron job. The payload URL is obscured with backslashes to defeat automated detection.",
             "cites": [
               "b8de0e4d474e76c982a415968858fca44f1e540b"
             ]
           },
           {
-            "t": "Kernel and user-mode rootkits hide the activity. The campaign uses the Diamorphine and libprocesshide rootkits to hide the process from user space.",
+            "t": "The attackers download and compile scanning tools on the compromised container: pnscan, masscan and zgrab.",
             "cites": [
               "b8de0e4d474e76c982a415968858fca44f1e540b"
             ]
           },
           {
-            "t": "The attackers remove cloud monitoring services.",
+            "t": "They mine cryptocurrency with XMRig. They hide wallet addresses by creating anonymous pool servers.",
             "cites": [
               "b8de0e4d474e76c982a415968858fca44f1e540b"
             ]
           },
           {
-            "t": "They download and compile scanning tools such as pnscan, masscan and zgrab on the compromised container.",
+            "t": "The campaign uses the Diamorphine and libprocesshider rootkits, at kernel and user level, to hide its activity.",
             "cites": [
               "b8de0e4d474e76c982a415968858fca44f1e540b"
             ]
           },
           {
-            "t": "The campaign also installs a Redis server in the background that listens on port 6379 for incoming connections.",
+            "t": "The attackers also remove cloud monitoring services.",
+            "cites": [
+              "b8de0e4d474e76c982a415968858fca44f1e540b"
+            ]
+          },
+          {
+            "t": "The campaign installs a Redis server in the background that listens on port 6379 for incoming connections, which the report describes as a backdoor.",
             "cites": [
               "b8de0e4d474e76c982a415968858fca44f1e540b"
             ]
@@ -116,38 +122,29 @@
             ]
           },
           {
-            "t": "Multiple campaigns were launched in October to take advantage of a low competitive environment.",
+            "t": "According to the report, multiple campaigns were launched in October to take advantage of a low competitive environment.",
             "cites": [
               "b8de0e4d474e76c982a415968858fca44f1e540b"
             ]
           },
           {
-            "t": "According to CrowdStrike's research, the tactics, techniques and procedures are very similar in all of the campaigns.",
+            "t": "CrowdStrike says the tactics, techniques and procedures are very similar across all of the campaigns.",
             "cites": [
               "b8de0e4d474e76c982a415968858fca44f1e540b"
             ]
           }
         ]
-      },
-      {
-        "h": "takeaway",
-        "sentences": [
-          {
-            "t": "Keep Docker and Redis services off the open internet, and watch for monitoring agents that go missing.",
-            "cites": []
-          }
-        ]
       }
     ],
-    "status": "rejected",
+    "status": "parked",
     "based_on": "38148dd256ebfc33cc2c28bab9f6300f3eeb2403",
-    "tries": 1,
+    "tries": 2,
     "by": "CyberView Tools AI",
-    "written_at": "2026-12-01T04:48:04Z",
+    "written_at": "2026-12-01T05:06:28Z",
     "writer_model": "sonnet",
     "reasons": [
       "unbacked"
     ],
-    "written_run": "69eb2a21"
+    "written_run": "82d977a2"
   }
 }

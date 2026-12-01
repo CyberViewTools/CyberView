@@ -488,5 +488,66 @@
     "hedges": [],
     "reason": "quote-not-in-text",
     "tries": 2
+  },
+  "7e8e8ab47cddc9cc08e44bb46f777914b90667dd": {
+    "sha1": "7e8e8ab47cddc9cc08e44bb46f777914b90667dd",
+    "status": "read",
+    "partial": false,
+    "read_at": "2026-12-01T05:07:45Z",
+    "model": "sonnet",
+    "summary": "AhnLab's ASEC reports that the Kimsuky group exploited the MS Office equation editor vulnerability CVE-2017-11882 to run a malicious script page through mshta and distribute a PowerShell-based keylogger. The script downloads further malware, collects system and IP information, and the keylogger records keystrokes and clipboard data and sends them to a C2 server. The report urges patching and updated endpoint and sandbox protection.",
+    "kind": "actor-campaign",
+    "facts": {
+      "actors": [
+        {
+          "v": "Kimsuky",
+          "q": "AhnLab SEcurity intelligence Center (ASEC) has identified the details of the Kimsuky threat group recently",
+          "by": "AhnLab SEcurity intelligence Center (ASEC)"
+        }
+      ],
+      "sectors": [],
+      "countries": [],
+      "dates": [
+        {
+          "v": "2024-05-28",
+          "q": "Published: 2024-05-28",
+          "what": "Report published"
+        }
+      ],
+      "tools": [
+        {
+          "v": "mshta",
+          "q": "run a page with an embedded malicious script with the mshta process"
+        },
+        {
+          "v": "PowerShell",
+          "q": "downloading an additional malware strain from the C2 (Query=50) via a PowerShell command"
+        }
+      ],
+      "techniques": [
+        {
+          "v": "exploiting a vulnerability",
+          "q": "exploiting a vulnerability (CVE-2017-11882) in the equation editor included in MS Office"
+        },
+        {
+          "v": "Run key",
+          "q": "registering the desktop.ini.bak file in the Run key under HKLM with the name"
+        }
+      ],
+      "cves": [
+        {
+          "v": "CVE-2017-11882",
+          "q": "exploiting a vulnerability (CVE-2017-11882) in the equation editor included in MS Office (EQNEDT32.EXE)"
+        }
+      ],
+      "figures": []
+    },
+    "subject": {
+      "type": "campaign",
+      "name": "Keylogger Installed Using MS Office Equation Editor Vulnerability"
+    },
+    "hedges": [
+      "The attacker's erroneous coding in the wscript part caused failure to register to the Run key and create the file; behavior was seen after editing the script for replication."
+    ]
   }
 }

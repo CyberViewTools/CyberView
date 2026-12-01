@@ -1,0 +1,156 @@
+{
+  "live": null,
+  "next": {
+    "key": "s-239c3815b0063d4e",
+    "kind": "subject",
+    "name": "GreyNoise Threat 13 (GT13)",
+    "headline": "GreyNoise tracks GT13, an unattributed campaign against Check Point management servers",
+    "in_short": "GreyNoise tracks GT13, a campaign against Check Point Security Management Servers with at least 22 victims. It does not tie GT13 to any known group and suspects AI-assisted tooling.",
+    "sections": [
+      {
+        "h": "who",
+        "sentences": [
+          {
+            "t": "GreyNoise tracks this activity as GreyNoise Threat 13 (GT13).",
+            "cites": [
+              "848de7371104decdd0c19a77f65d193d88f4345a"
+            ]
+          },
+          {
+            "t": "GreyNoise does not attribute GT13 to any known or publicly tracked threat group at this time.",
+            "cites": [
+              "848de7371104decdd0c19a77f65d193d88f4345a"
+            ]
+          },
+          {
+            "t": "GreyNoise says it lacks enough information to assess the actor's motivation or nation of origin.",
+            "cites": [
+              "848de7371104decdd0c19a77f65d193d88f4345a"
+            ]
+          },
+          {
+            "t": "GreyNoise believes the actor used LLMs and agentic systems. It suspects a mature AI-enabled offensive apparatus.",
+            "cites": [
+              "848de7371104decdd0c19a77f65d193d88f4345a"
+            ]
+          }
+        ]
+      },
+      {
+        "h": "targets",
+        "sentences": [
+          {
+            "t": "GT13 went after Check Point Security Management Servers. GreyNoise confirmed attack activity between October 17th and November 2nd, 2026, affecting at least 22 victim organizations.",
+            "cites": [
+              "848de7371104decdd0c19a77f65d193d88f4345a"
+            ]
+          },
+          {
+            "t": "The victims sit in sectors including financial services, energy, government, transportation, mining, engineering, and manufacturing.",
+            "cites": [
+              "848de7371104decdd0c19a77f65d193d88f4345a"
+            ]
+          },
+          {
+            "t": "Victims have assets in the United Kingdom, Ireland, France, the Netherlands, Greece, Germany, Austria, Bulgaria, Poland, India, Thailand, Vietnam, South Korea, Hong Kong, China, Australia, and the United States.",
+            "cites": [
+              "848de7371104decdd0c19a77f65d193d88f4345a"
+            ]
+          }
+        ]
+      },
+      {
+        "h": "methods",
+        "sentences": [
+          {
+            "t": "The actor used an automated scanning and exploitation pipeline to compromise an HFS server. It sent admin requests with forged session cookies. GreyNoise believes this was CVE-2026-61500, a session forgery flaw that was not patched on that server.",
+            "cites": [
+              "848de7371104decdd0c19a77f65d193d88f4345a"
+            ]
+          },
+          {
+            "t": "That access let the attacker append an SSH key and build what GreyNoise calls an operational relay box, or \"hop\". A Chisel server was set up on it as a reverse proxy.",
+            "cites": [
+              "848de7371104decdd0c19a77f65d193d88f4345a"
+            ]
+          },
+          {
+            "t": "Against Check Point servers, the actor used exploit scripts, including one for CVE-2026-16232, a Check Point SmartConsole auth bypass.",
+            "cites": [
+              "848de7371104decdd0c19a77f65d193d88f4345a"
+            ]
+          },
+          {
+            "t": "The actor stole credentials, internal CA files, and firewall configuration. It also copied the firewall database and the Internal CA.",
+            "cites": [
+              "848de7371104decdd0c19a77f65d193d88f4345a"
+            ]
+          },
+          {
+            "t": "Tools named in the report include Nmap, Chisel, Impacket, Paramiko, and other Python tooling. The actor used at least 30 Python scripts.",
+            "cites": [
+              "848de7371104decdd0c19a77f65d193d88f4345a"
+            ]
+          },
+          {
+            "t": "The actor used 99 IP addresses, much of it disposable network infrastructure. GreyNoise inferred some egress IP attributions from a /24 range.",
+            "cites": [
+              "848de7371104decdd0c19a77f65d193d88f4345a"
+            ]
+          }
+        ]
+      },
+      {
+        "h": "operations",
+        "sentences": [
+          {
+            "t": "On 2026-10-02 the actor scanned and began exploiting the HFS server. On 2026-10-05 it used the same flow to install HFS middleware hooks that issue commands.",
+            "cites": [
+              "848de7371104decdd0c19a77f65d193d88f4345a"
+            ]
+          },
+          {
+            "t": "On 2026-10-20 the actor set up an unauthenticated HTTP server on the relay box and began uploading files. About six hours later it first used an exploit script against a victim's Check Point server.",
+            "cites": [
+              "848de7371104decdd0c19a77f65d193d88f4345a"
+            ]
+          },
+          {
+            "t": "On 2026-10-26 the actor issued a bulk certificate task to 24 compromised Check Point servers. The task failed. GreyNoise did not see the actor send it.",
+            "cites": [
+              "848de7371104decdd0c19a77f65d193d88f4345a"
+            ]
+          },
+          {
+            "t": "The actor launched over 100 management tasks on multiple Check Point Management Servers. GreyNoise logged 1400+ network sessions, 800+ command line artifacts, and 1200+ files.",
+            "cites": [
+              "848de7371104decdd0c19a77f65d193d88f4345a"
+            ]
+          },
+          {
+            "t": "GreyNoise's visibility stopped around November 2nd, 2026. It expects the campaign is ongoing, given the actor's persistent access to victim devices. It could not determine when or how the actor first gained access to the Check Point assets.",
+            "cites": [
+              "848de7371104decdd0c19a77f65d193d88f4345a"
+            ]
+          }
+        ]
+      },
+      {
+        "h": "takeaway",
+        "sentences": [
+          {
+            "t": "Organizations that run Check Point management servers should patch known flaws and review those servers for signs of compromise.",
+            "cites": []
+          }
+        ]
+      }
+    ],
+    "status": "draft",
+    "based_on": "e0f872235ff6e068c23c480f0cfe46cabad7733d",
+    "tries": 0,
+    "by": "CyberView Tools AI",
+    "written_at": "2026-12-01T05:06:54Z",
+    "writer_model": "sonnet",
+    "written_run": "c0800834"
+  }
+}

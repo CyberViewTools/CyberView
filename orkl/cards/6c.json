@@ -388,25 +388,70 @@
   },
   "6ccfbc9ad488bd5ec5718a6958d59f1a36b5fe22": {
     "sha1": "6ccfbc9ad488bd5ec5718a6958d59f1a36b5fe22",
-    "status": "unread",
+    "status": "read",
     "partial": false,
-    "read_at": "2026-12-01T04:48:20Z",
+    "read_at": "2026-12-01T05:07:09Z",
     "model": "sonnet",
-    "summary": "",
-    "kind": "",
+    "summary": "AhnLab ASEC reports that the Kimsuky group, tracked over May 2023, is distributing malicious CHM files under varied lures such as cryptocurrency, tax, and contract subjects. The CHM shows a normal help window while a hidden script runs, sets up persistence, collects user information, and downloads additional files only when the victim is a target.",
+    "kind": "actor-campaign",
     "facts": {
-      "actors": [],
+      "actors": [
+        {
+          "v": "Kimsuky",
+          "q": "AhnLab Security Emergency response Center (ASEC) has continuously been tracking the Kimsuky group’s APT",
+          "by": "AhnLab Security Emergency response Center (ASEC)"
+        }
+      ],
       "sectors": [],
-      "countries": [],
-      "dates": [],
-      "tools": [],
-      "techniques": [],
+      "countries": [
+        {
+          "v": "Korea",
+          "q": "The global income tax return season in Korea falls in May"
+        }
+      ],
+      "dates": [
+        {
+          "v": "May",
+          "q": "This post will cover the details confirmed during the past month of May.",
+          "what": "Period in which the Kimsuky CHM distribution cases were confirmed"
+        }
+      ],
+      "tools": [
+        {
+          "v": "certutil",
+          "q": "start /MIN certutil -decode"
+        },
+        {
+          "v": "curl",
+          "q": "oeirituttvv.bat downloads additional malicious files through curl."
+        }
+      ],
+      "techniques": [
+        {
+          "v": "CHM files",
+          "q": "there have been many recent cases where CHM files were used in"
+        },
+        {
+          "v": "RunKey",
+          "q": "Infected PCs continuously make attempts to"
+        }
+      ],
       "cves": [],
-      "figures": []
+      "figures": [
+        {
+          "v": "6 scripts",
+          "q": "The CAB file contains a total of 6 scripts."
+        }
+      ]
     },
-    "subject": null,
-    "hedges": [],
-    "reason": "value-not-in-quote",
-    "tries": 1
+    "subject": {
+      "type": "campaign",
+      "name": "Kimsuky CHM malware distribution"
+    },
+    "hedges": [
+      "The report says the personal data in the lures may have been stolen, but does not confirm it",
+      "The report assumes the additional downloaded file is also a CAB file",
+      "It seems the threat actor checks stolen information and uploads further files only for targeted systems"
+    ]
   }
 }

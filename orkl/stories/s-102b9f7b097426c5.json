@@ -1,0 +1,121 @@
+{
+  "live": null,
+  "next": {
+    "key": "s-102b9f7b097426c5",
+    "kind": "subject",
+    "name": "Cobalt Strike remote code execution (CVE-2022-42948)",
+    "headline": "Cobalt Strike flaw CVE-2022-42948: a patch that did not fully close a remote code execution hole",
+    "in_short": "IBM Security X-Force Red found that a September 2022 Cobalt Strike patch was not enough. The gap allowed remote code execution and was tracked as CVE-2022-42948.",
+    "sections": [
+      {
+        "h": "who",
+        "sentences": [
+          {
+            "t": "Cobalt Strike is a command-and-control (C2) framework used in red team operations.",
+            "cites": [
+              "35bf489476a86d10e9db778be16b5e0c018b5dc8"
+            ]
+          },
+          {
+            "t": "IBM Security X-Force Red says it uses Cobalt Strike, along with other third-party C2 frameworks, to simulate attacks.",
+            "cites": [
+              "35bf489476a86d10e9db778be16b5e0c018b5dc8"
+            ]
+          },
+          {
+            "t": "According to the IBM Security X-Force Red report, vulnerabilities in C2 frameworks are high-priority targets for threat actors.",
+            "cites": [
+              "35bf489476a86d10e9db778be16b5e0c018b5dc8"
+            ]
+          }
+        ]
+      },
+      {
+        "h": "methods",
+        "sentences": [
+          {
+            "t": "The flaw affects Cobalt Strike 4.7.1. X-Force Red's write-up covers patch analysis, root cause review and weaponization of the vulnerability.",
+            "cites": [
+              "35bf489476a86d10e9db778be16b5e0c018b5dc8"
+            ]
+          },
+          {
+            "t": "The research draws on how Java Swing handles HTML and on the Apache Batik library.",
+            "cites": [
+              "35bf489476a86d10e9db778be16b5e0c018b5dc8"
+            ]
+          },
+          {
+            "t": "The report explains that Apache Batik lets developers call Java code through a Java JAR file reference.",
+            "cites": [
+              "35bf489476a86d10e9db778be16b5e0c018b5dc8"
+            ]
+          },
+          {
+            "t": "For code analysis, X-Force chose an open-source tool called Tabby. To trigger the exploit, it used Fermion, a cross-platform Electron application.",
+            "cites": [
+              "35bf489476a86d10e9db778be16b5e0c018b5dc8"
+            ]
+          },
+          {
+            "t": "X-Force reports it found forty-eight functions that met its criteria. It also found two validator functions, potentialXSS and potentialUserNameXSS.",
+            "cites": [
+              "35bf489476a86d10e9db778be16b5e0c018b5dc8"
+            ]
+          },
+          {
+            "t": "The report says it is not clear why HelpSystems implemented two separate validators, since one would suffice for input sanitization.",
+            "cites": [
+              "35bf489476a86d10e9db778be16b5e0c018b5dc8"
+            ]
+          },
+          {
+            "t": "The report says a malicious actor would most likely try to trigger the flaw remotely, by manipulating a real beacon in memory or simulating one. It also says the flaw could be triggered through data from a real beacon.",
+            "cites": [
+              "35bf489476a86d10e9db778be16b5e0c018b5dc8"
+            ]
+          }
+        ]
+      },
+      {
+        "h": "operations",
+        "sentences": [
+          {
+            "t": "On September 20, 2022, HelpSystems published an out-of-band patch for Cobalt Strike. It was marked as cross-site scripting and identified as CVE-2022-39197.",
+            "cites": [
+              "35bf489476a86d10e9db778be16b5e0c018b5dc8"
+            ]
+          },
+          {
+            "t": "X-Force says its analysis proved that remote code execution was possible and that the update in version 4.7.1 was insufficient to mitigate it.",
+            "cites": [
+              "35bf489476a86d10e9db778be16b5e0c018b5dc8"
+            ]
+          },
+          {
+            "t": "X-Force requested a new CVE, CVE-2022-42948, and gave HelpSystems the technical details.",
+            "cites": [
+              "35bf489476a86d10e9db778be16b5e0c018b5dc8"
+            ]
+          }
+        ]
+      },
+      {
+        "h": "takeaway",
+        "sentences": [
+          {
+            "t": "Teams that run C2 frameworks should treat the frameworks themselves as software that needs patching and testing.",
+            "cites": []
+          }
+        ]
+      }
+    ],
+    "status": "draft",
+    "based_on": "608a17c82d7b353c231a82148efce2dab2ac4b67",
+    "tries": 0,
+    "by": "CyberView Tools AI",
+    "written_at": "2026-12-01T05:06:42Z",
+    "writer_model": "sonnet",
+    "written_run": "9f7f9e6d"
+  }
+}

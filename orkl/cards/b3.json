@@ -1282,5 +1282,102 @@
       "The web-line MEAE subdomain was unresponsive, so Anomali judges with moderate confidence it targeted MEAE.",
       "Many domains were inactive, possibly awaiting a future attack."
     ]
+  },
+  "b34d56654548ccdd3b99ba53dfdffceede3d1735": {
+    "sha1": "b34d56654548ccdd3b99ba53dfdffceede3d1735",
+    "status": "read",
+    "partial": false,
+    "read_at": "2026-12-01T05:07:26Z",
+    "model": "sonnet",
+    "summary": "S2W Talon analyzes AlphaSeed, a Go-language malware found on VirusTotal in May 2023 and assessed as a Go version of Kimsuky's AppleSeed. It logs into Naver Mail with embedded cookies via chromedp, then uses mailboxes for pings, commands and exfiltration of keylogging and screenshot data. The report notes the implementation looks unfinished.",
+    "kind": "malware-analysis",
+    "facts": {
+      "actors": [
+        {
+          "v": "Kimsuky",
+          "q": "Kimsuky 그룹이 AlphaSeed 악성코드의 배후 그룹일 것이라 High-",
+          "by": "S2W Talon (the report)"
+        }
+      ],
+      "sectors": [],
+      "countries": [],
+      "dates": [
+        {
+          "v": "2023년 5월 6일",
+          "q": "2023년 5월 6일, VirusTotal에서 확인된 샘플에서 Kimsuky 그룹의 새로운 악성코드로 추정되는 샘플이",
+          "what": "Sample identified on VirusTotal"
+        }
+      ],
+      "tools": [
+        {
+          "v": "AlphaSeed",
+          "q": "이 악성코드를 “AlphaSeed”으로 명명"
+        },
+        {
+          "v": "AppleSeed",
+          "q": "AppleSeed 악성코드와 파일 암호화 방식, 메일 전송 쓰레드, 활용하는 메일함 이름 등 유사점이 존"
+        },
+        {
+          "v": "NavRAT",
+          "q": "NavRAT 이라는 악성코드로 네이버 메일을 활용한 명령전달을 수행"
+        },
+        {
+          "v": "VMProtect",
+          "q": "해당 악성코드는 VMProtect로 패킹되어 있으며"
+        },
+        {
+          "v": "ChromeDP",
+          "q": "ChromeDP로 로그인을 수행"
+        },
+        {
+          "v": "Meterpreter",
+          "q": "Meterpreter를 로드하고 최종"
+        }
+      ],
+      "techniques": [
+        {
+          "v": "Keylogging",
+          "q": "Input Capture: Keylogging (T1056.001)"
+        },
+        {
+          "v": "Regsvr32",
+          "q": "System Binary Proxy Execution: Regsvr32 (T1218.010)"
+        },
+        {
+          "v": "Screen Capture",
+          "q": "Screen Capture (T1113)"
+        },
+        {
+          "v": "Registry Run Keys",
+          "q": "Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder (T1547.001)"
+        },
+        {
+          "v": "Exfiltration Over Web Service",
+          "q": "Exfiltration Over Web Service (T1567)"
+        }
+      ],
+      "cves": [],
+      "figures": [
+        {
+          "v": "5개의 명령",
+          "q": "AlphaSeed 내에는 5개의 명령이 확"
+        },
+        {
+          "v": "3개의 명령",
+          "q": "기존 AppleSeed에서는 3개의 명령이 확인되었지만"
+        }
+      ]
+    },
+    "subject": {
+      "type": "malware",
+      "name": "AlphaSeed"
+    },
+    "hedges": [
+      "AlphaSeed is presumed to be a Go-language version of AppleSeed",
+      "The cookie values in the malware were no longer valid at analysis time, so no further malicious behavior was identified",
+      "Unconfirmed whether the suspected Naver account belongs to the attacker or is a hijacked account",
+      "Code similarity with Kimsuky malware could not be compared because of the Go language",
+      "Feature implementation appears incomplete"
+    ]
   }
 }

@@ -336,6 +336,14 @@
       if (a.chips) chips = a.chips.slice();
     }
 
+    // a vendor or product question can also be put to the whole CVE list: a link to the Vulnerabilities page's search
+    // (vulnerabilities.html#q=..., read from the address's fragment, which the browser never sends); only plain words of
+    // one to three, so the link is never built from anything else the visitor typed
+    function searchLink(words) {
+      var w = (words || []).filter(function (t) { return /^[a-z0-9]{2,30}$/.test(t) && !/^\d+$/.test(t); }).slice(0, 4);
+      if (!w.length || w.length > 3) return;
+      parts.push({ kind: "links", links: [{ label: "Search every CVE for \u201c" + w.join(" ") + "\u201d", url: "vulnerabilities.html#q=" + w.join("%20") }] });
+    }
     if (it) run(it.def.answer || {});
     else {
       var f = filtersOf(ents, ["country", "category", "sector", "actor", "cve", "window"], opts), hasF = !!(f.country || f.category || f.sector || f.actor || f.cve || f.window);
@@ -344,8 +352,10 @@
       if (res.length && (res[0].score >= (persona.min_score || 2) || (hasF && res[0].score === 0) || hasF)) {
         say(fill(pick(poolFor(brain, "found", mood), seed, "found", mood, brain) || "", vars(kb, ents, res, opts, brain)));
         parts.push({ kind: "cards", cards: res.map(function (r) { return card(r.doc); }) });
+        if (res.some(function (r) { return r.doc.t === "kev" || r.doc.t === "cve" || r.doc.t === "ics"; })) searchLink(rest);
       } else {
         say(pick(poolFor(brain, "miss", mood), seed, "miss", mood, brain));
+        searchLink(rest);
         chips = (persona.starter_chips || []).slice(0, 4);
       }
     }

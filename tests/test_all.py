@@ -1759,9 +1759,19 @@ async def main():
             ok("v1.61: a known-exploited CVE keeps its CVSS score (Exploit Code Maturity High x 1.00)", await pg.locator("#cvResult .cvscorebox .cvbig").text_content() == "10.0" and "CyberView rating: 10.0 Critical" in res and "x 1.00 Exploit Code Maturity: High" in res, res[:600])
             await pg.fill("#wbQ", "CVE-2024-8000"); await pg.click("#cvLookup"); await pg.wait_for_timeout(300)
             ok("lookup: an id outside every file says so", "not in the CVE List" in await pg.locator("#cvLookMsg").text_content() and await pg.locator("#cvResult .cvrow").count() == 0)
-            await pg.fill("#wbQ", "log4shell"); await pg.click("#cvLookup"); await pg.wait_for_timeout(700)
-            ok("lookup: a vendor or product word searches the newest year instead of asking for an id", "Searching" in await pg.locator("#cvLookMsg").text_content() and "Loaded:" in await pg.locator("#cvLoaded").text_content(), await pg.locator("#cvLookMsg").text_content())
-            await pg.click("#cvClearYears"); await pg.wait_for_timeout(200)
+            await pg.fill("#wbQ", "log4shell"); await pg.click("#cvLookup"); await pg.wait_for_timeout(500)
+            ok("search: a name that is no vendor or product says so", "No vendor or product named" in await pg.locator("#cvLookMsg").text_content(), await pg.locator("#cvLookMsg").text_content())
+            # owner, 2026-11-30: search every CVE by vendor or product; only the name slice and that vendor's file are loaded
+            before = len([r for r in reqs if "/data/cve/" in r])
+            await pg.fill("#wbQ", "fortinet"); await pg.press("#wbQ", "Enter"); await pg.wait_for_timeout(800)
+            got = [r.split("/data/cve/")[1] for r in reqs if "/data/cve/" in r][before:]
+            ids = await pg.locator("#cvList .cvrow").all_text_contents()
+            ok("search: a vendor finds its CVEs in every year, loading only the name slice and that vendor's file", set(got) <= {"names/f.json", "v/fortinet.json"} and "v/fortinet.json" in got and any("CVE-2026-1001" in t for t in ids) and any("CVE-2024-" in t for t in ids) and all("Fortinet" in t or "FortiOS" in t for t in ids) and "CVEs match" in await pg.locator("#cvLookMsg").text_content(), (got, len(ids), await pg.locator("#cvLookMsg").text_content()))
+            await pg.fill("#wbQ", "fortios"); await pg.press("#wbQ", "Enter"); await pg.wait_for_timeout(600)
+            ok("search: a product name finds its vendor's CVEs", await pg.locator("#cvList .cvrow").count() > 0 and "FortiOS" in await pg.locator("#cvList").text_content())
+            await pg.evaluate("() => { location.hash = 'q=palo%20alto'; }"); await pg.wait_for_timeout(500)
+            ok("search: #q= in the address runs a search (Hoot links here)", await pg.locator("#wbQ").input_value() == "palo alto" and "No vendor or product named" in await pg.locator("#cvLookMsg").text_content())
+            await pg.fill("#wbQ", ""); await pg.click("#cvClearYears"); await pg.wait_for_timeout(200)
             await pg.fill("#wbQ", "CVE-2026-1001"); await pg.click("#cvLookup"); await pg.wait_for_timeout(400)
             res = await pg.locator("#cvResult").text_content()
             ok("lookup: a known-exploited CVE is flagged with a link to that view", "Known exploited" in res and "CISA's known-exploited list" in res)
@@ -2212,6 +2222,9 @@ async def main():
         for k in ("sectors", "surface"): ev_k.pop(k, None)
         ev_k["title"] = "VPN gateway flaw exploited at a regional council"
         ev_k["sector"] = "Government"
+        # keyword placement reads the title, products, tags and sector (app.js `lh`): clear the live event's own products and
+        # tags, or a real event's words decide it (2026-11-30: an ABB advisory's "industrial" placed it under OT, not the edge)
+        ev_k["products"] = []; ev_k["tags"] = []
         tech[2]["sectors"] = {"values": ["bogus"], "basis": "stated"}  # off the list: ignored, the keyword rule places it
         tech[2]["surface"] = {"value": "web-app", "basis": "maybe"}
 

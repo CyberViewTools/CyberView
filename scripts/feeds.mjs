@@ -1,6 +1,5 @@
 // Mechanical feeds, no AI model needed. Run: node scripts/feeds.mjs
-// 1. data/kev/<CVE>.json matches the CISA known-exploited catalog for entries added in the last 45 days, and for older
-//    entries whose CVE an event on file names (scripts/lib/kev.mjs).
+// 1. data/kev/<CVE>.json matches the CISA known-exploited catalog, every entry (owner, 2026-11-30; scripts/lib/kev.mjs).
 //    Old files are kept (they are the history); the build only publishes the last 45 days.
 // 2. EPSS scores from FIRST for every recent KEV entry and every CVE on a recent event.
 // 3. CVSS, attack vector and affected-version ranges from NVD for up to NVD_MAX entries that lack them
@@ -13,9 +12,12 @@ import { readdirSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { DATA, readJson, writeJson, listEventFiles, saveEvent, writeRunLog, readStatus } from "./lib/store.mjs";
 import { parseAffected, parseCvss } from "./lib/affected.mjs";
-import { kevToImport } from "./lib/kev.mjs";
+import { kevToImport, newerCatalog } from "./lib/kev.mjs";
 
-const KEV_URL = "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json";
+// CISA's own feed first; its GitHub mirror (cisagov/kev-data) lagged it by two entries and three days on 2026-11-30, so it is
+// only the fallback, and whichever copy is newer is used (scripts/lib/kev.mjs newerCatalog)
+const KEV_URL = "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json";
+const KEV_MIRROR = "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json";
 const KEV_DAYS = 45, EVENT_DAYS = 9, NVD_MAX = Number(process.env.NVD_MAX || 20);
 const now = new Date(), nowIso = now.toISOString().replace(/\.\d+Z$/, "Z");
 const day = (n) => new Date(Date.now() - n * 864e5).toISOString().slice(0, 10);
@@ -46,12 +48,11 @@ async function getJson(url, label, tries = 3) {
 
 // 1. KEV
 const kevDir = join(DATA, "kev");
-const catalog = await getJson(KEV_URL, "CISA KEV catalog");
-// every CVE an event on file names: an older catalog entry for one of them is imported too (it used to be skipped as
-// older than KEV_DAYS, so an event could cite a known-exploited flaw that q.mjs kev and the workbench did not know)
-const cvesOnFile = new Set(listEventFiles().filter((x) => x.e && !x.e.duplicate_of).flatMap((x) => (Array.isArray(x.e.cves) ? x.e.cves : [])));
+const catalog = newerCatalog(await getJson(KEV_URL, "CISA KEV catalog"), await getJson(KEV_MIRROR, "CISA KEV catalog (GitHub mirror)"));
+// every entry in CISA's catalog (owner, 2026-11-30), so the workbench, Hoot and q.mjs kev know all of them; a new entry
+// arrives on the next run
 if (catalog && Array.isArray(catalog.vulnerabilities)) {
-  for (const v of kevToImport(catalog.vulnerabilities, day(KEV_DAYS), cvesOnFile)) {
+  for (const v of kevToImport(catalog.vulnerabilities)) {
     const p = join(kevDir, `${v.cveID}.json`), old = readJson(p, {});
     const rec = sortKeys({
       ...old,

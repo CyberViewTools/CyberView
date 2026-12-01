@@ -1178,5 +1178,145 @@
       "The report says the newer sample is functional only \"as far as we have been able to check\".",
       "The report says the changes have no impact on the driver's capabilities, aimed at avoiding detections."
     ]
+  },
+  "449c50fa76fa2545a649262dfe8fff05b2fcedf3": {
+    "sha1": "449c50fa76fa2545a649262dfe8fff05b2fcedf3",
+    "status": "read",
+    "partial": false,
+    "read_at": "2026-12-01T15:41:18Z",
+    "model": "sonnet",
+    "summary": "Security Joes and Profero describe a ransomware incident in which core servers were encrypted with BitLocker. They found Clambling, PlugX, Mimikatz and the ASPXSpy webshell, linked to the DRBControl campaign. They see strong links to APT27 but also Winnti links, and say attribution is speculative given few samples. Initial access came through a chain of third-party providers.",
+    "kind": "incident",
+    "facts": {
+      "actors": [
+        {
+          "v": "APT27",
+          "q": "there are extremely strong links to APT27/Emissary Panda, in terms of code similarities, and TTPs.",
+          "by": "the report authors (Security Joes and Profero)"
+        },
+        {
+          "v": "Winnti",
+          "q": "Winnti had a much stronger link to the campaign, based on similar mutexes,",
+          "by": "the report authors, based on the TrendMicro report"
+        },
+        {
+          "v": "Emissary Panda",
+          "q": "there are extremely strong links to APT27/Emissary Panda, in terms of code similarities, and TTPs.",
+          "by": "the report authors (Security Joes and Profero)"
+        }
+      ],
+      "sectors": [
+        {
+          "v": "gaming companies",
+          "q": "This particular campaign revolves around attacks on major gaming companies, worldwide."
+        }
+      ],
+      "countries": [
+        {
+          "v": "China",
+          "q": "APT27 is believed to be a state-sponsored Chinese APT group, focused on"
+        },
+        {
+          "v": "South Korea",
+          "q": "that targeted SK Communications, a South Korean tech company."
+        }
+      ],
+      "dates": [
+        {
+          "v": "December 2020",
+          "q": "Published December 2020",
+          "what": "Publication of the report"
+        },
+        {
+          "v": "July 2019",
+          "q": "covered an incident they responded to back in July 2019.",
+          "what": "Incident covered by the original DRBControl report"
+        },
+        {
+          "v": "2011",
+          "q": "an incident that took place back in 2011, that targeted SK Communications",
+          "what": "SK Communications incident used for comparison"
+        }
+      ],
+      "tools": [
+        {
+          "v": "Clambling",
+          "q": "we were able to identify as a variant of Clambling,"
+        },
+        {
+          "v": "PlugX",
+          "q": "we located the ASPXSpy webshell, a sample of PlugX, and Mimikatz."
+        },
+        {
+          "v": "Mimikatz",
+          "q": "we located the ASPXSpy webshell, a sample of PlugX, and Mimikatz."
+        },
+        {
+          "v": "ASPXSpy",
+          "q": "we located the ASPXSpy webshell, a sample"
+        },
+        {
+          "v": "BitLocker",
+          "q": "encryption of core servers using BitLocker, which is a drive"
+        },
+        {
+          "v": "HyperBro",
+          "q": "APT27 was linked to the campaign due to the usage of the HyperBro backdoor in one of the incidents."
+        },
+        {
+          "v": "Polar ransomware",
+          "q": "the Polar ransomware was dropped to"
+        },
+        {
+          "v": "bitsadmin",
+          "q": "commands included a bitsadmin call, which reached out to an IP address"
+        }
+      ],
+      "techniques": [
+        {
+          "v": "DLL Side-Loading",
+          "q": "loaded into memory using a Google Updater executable vulnerable to DLL Side-Loading."
+        },
+        {
+          "v": "third-party compromise",
+          "q": "gained a foothold onto the company systems through a 3rd party compromise."
+        },
+        {
+          "v": "webshell for lateral movement",
+          "q": "An ASPXSpy webshell was also deployed, to assist in lateral movement."
+        },
+        {
+          "v": "process injection",
+          "q": "Figure 6 - Process injection"
+        },
+        {
+          "v": "privilege escalation",
+          "q": "a binary responsible for escalating privileges by"
+        }
+      ],
+      "cves": [
+        {
+          "v": "CVE-2017-0213",
+          "q": "exploiting CVE-2017-0213, for which the source code is publicly available."
+        }
+      ],
+      "figures": [
+        {
+          "v": "up to 35 million records",
+          "q": "theft of personal information of up to 35 million records"
+        }
+      ]
+    },
+    "subject": {
+      "type": "campaign",
+      "name": "DRBControl"
+    },
+    "hedges": [
+      "Attribution is not simple; with few samples the authors can only speculate",
+      "The code similarities were not enough to confirm APT27 was behind the campaign",
+      "The link between the SK Communications configuration block and Clambling is described as weak",
+      "It is not out of the question that Winnti is behind Clambling, or a sub-group under the Winnti umbrella",
+      "The sample lacking Dropbox capability could be an older variant or a different variant for a different use case"
+    ]
   }
 }

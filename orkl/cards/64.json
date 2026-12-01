@@ -350,5 +350,117 @@
         "by": "auditor"
       }
     ]
+  },
+  "6414a4f78cf5ce842d11dca9429ebafc9da64a18": {
+    "sha1": "6414a4f78cf5ce842d11dca9429ebafc9da64a18",
+    "status": "read",
+    "partial": false,
+    "read_at": "2026-12-01T15:41:33Z",
+    "model": "sonnet",
+    "summary": "Conference slides from a Trend Micro researcher on long-term monitoring of threat actors, using the Operation DRBControl investigation as the example. It covers malware analysis, pivoting on samples and infrastructure, telemetry, links to Winnti and EmissaryPanda/LuckyMouse, and exploiting the malware's Dropbox-based secondary C&C channel.",
+    "kind": "actor-campaign",
+    "facts": {
+      "actors": [
+        {
+          "v": "Winnti",
+          "q": "• Links with Winnti",
+          "by": "the report (Trend Micro researcher)"
+        },
+        {
+          "v": "EmissaryPanda/LuckyMouse",
+          "q": "• Links with EmissaryPanda/LuckyMouse",
+          "by": "the report (Trend Micro researcher)"
+        }
+      ],
+      "sectors": [
+        {
+          "v": "gambling",
+          "q": "• Also in gambling/betting industry"
+        }
+      ],
+      "countries": [
+        {
+          "v": "Philippines",
+          "q": "gambling company in Philippines"
+        },
+        {
+          "v": "South-East Asia",
+          "q": "• Different company, also in South-East Asia"
+        }
+      ],
+      "dates": [
+        {
+          "v": "February 18, 2020",
+          "q": "Examples are based on a Trend Micro investigation published on February 18, 2020",
+          "what": "Trend Micro published the Operation DRBControl investigation"
+        },
+        {
+          "v": "July 2019",
+          "q": "• Investigation started on July 2019, after Talent-Jump",
+          "what": "Investigation started"
+        },
+        {
+          "v": "May 2019",
+          "q": "• Spear-phishing emails sent on May 2019",
+          "what": "Spear-phishing emails sent to another gambling company"
+        }
+      ],
+      "tools": [
+        {
+          "v": "Trochilus",
+          "q": "SFX archive dropping Trochilus malware named “diskshawin.exe”"
+        },
+        {
+          "v": "BbsRAT",
+          "q": "A BbsRAT sample named “diskwinshadow.exe” found in a public"
+        },
+        {
+          "v": "HyperBro",
+          "q": "We found a sample from the HyperBro family, which is used"
+        },
+        {
+          "v": "Mimikatz",
+          "q": "• Mimikatz, Quarks PwDump"
+        },
+        {
+          "v": "Dropbox",
+          "q": "“bin.asc” is a new malware family using Dropbox as C&C"
+        }
+      ],
+      "techniques": [
+        {
+          "v": "DLL side-loading",
+          "q": "• Malware is packed and uses DLL side-loading"
+        },
+        {
+          "v": "spear-phishing",
+          "q": "• Spear-phishing emails sent on May 2019"
+        }
+      ],
+      "cves": [],
+      "figures": [
+        {
+          "v": "142 different directories",
+          "q": "• 142 different directories, of which 129 contain a “bin.asc” file"
+        },
+        {
+          "v": "~50 post-exploitation tools",
+          "q": "• ~50 post-exploitation tools found in the repository"
+        },
+        {
+          "v": "19 domain names, 9 IP addresses",
+          "q": "• 19 domain names, 9 IP addresses"
+        }
+      ]
+    },
+    "subject": {
+      "type": "campaign",
+      "name": "Operation DRBControl"
+    },
+    "hedges": [
+      "Passive DNS is prone to false positives and false negatives and needs to be handled with caution",
+      "The Yara rule on the substitution table is prone to false positives",
+      "Shared mutexes mean 'probably code sharing for a dropper' with Winnti"
+    ]
   }
 }

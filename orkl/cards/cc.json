@@ -341,25 +341,135 @@
   },
   "ccdbcbf9b76c8ee17ce0000dd743abae605af27c": {
     "sha1": "ccdbcbf9b76c8ee17ce0000dd743abae605af27c",
-    "status": "unread",
+    "status": "read",
     "partial": false,
-    "read_at": "2026-12-01T15:25:07Z",
+    "read_at": "2026-12-01T15:41:07Z",
     "model": "sonnet",
-    "summary": "",
-    "kind": "",
+    "summary": "NortonLifeLock and Avira researchers describe Operation Exorcist, long-running targeting of the Roman Catholic Church and the Holy See. Chapter 1 covers 2014-2016 PlugX and PoisonIvy campaigns using Vatican-style lure documents. Chapter 2 covers 2019-2020 intrusions on 17 Vatican computers using PlugX, Zupdax, NewBounce, Kogina, Server007, Sparkle and Gravy. The report links the activity to RedDelta and Mustang Panda and assesses a surveillance goal aligned with Chinese interests.",
+    "kind": "actor-campaign",
     "facts": {
-      "actors": [],
-      "sectors": [],
-      "countries": [],
-      "dates": [],
-      "tools": [],
-      "techniques": [],
+      "actors": [
+        {
+          "v": "RedDelta",
+          "q": "linked with previous reporting on the threat actors RedDelta and Mustang Panda",
+          "by": "NortonLifeLock (the report itself, high confidence)"
+        },
+        {
+          "v": "Mustang Panda",
+          "q": "linked with previous reporting on the threat actors RedDelta and Mustang Panda",
+          "by": "NortonLifeLock (the report itself, high confidence)"
+        },
+        {
+          "v": "Bronze President",
+          "q": "the threat group Mustang Panda aka Bronze President",
+          "by": "the report, citing prior vendor reporting"
+        }
+      ],
+      "sectors": [
+        {
+          "v": "Roman Catholic Church",
+          "q": "The targeting of persons connected to the Roman Catholic Church has been ongoing"
+        }
+      ],
+      "countries": [
+        {
+          "v": "France",
+          "q": "malicious DLL on a user machine in France. This turned out to be a PlugX malware."
+        },
+        {
+          "v": "Vietnam",
+          "q": "several separate branches going back to at least 2014 mainly targeting Vietnam."
+        },
+        {
+          "v": "Philippines",
+          "q": "FerryTrojan PoisonIvy samples were used in a campaign against Philippines Air"
+        }
+      ],
+      "dates": [
+        {
+          "v": "February 10, 2021",
+          "q": "On February 10, 2021, Norton antimalware technology detected the presence of a",
+          "what": "Norton detected a malicious PlugX DLL on a user machine in France"
+        },
+        {
+          "v": "2019",
+          "q": "Throughout 2019, Norton researchers detected abnormal activity in telemetry data",
+          "what": "Abnormal activity detected on computers located in the Vatican"
+        }
+      ],
+      "tools": [
+        {
+          "v": "PlugX",
+          "q": "PlugX is a well-known Chinese trojan used by a whole host of threat actors."
+        },
+        {
+          "v": "PoisonIvy",
+          "q": "PoisonIvy (PI) was originally a “remote administration tool”"
+        },
+        {
+          "v": "Zupdax",
+          "q": "Zupdax has historical connections to several other targeted operations"
+        },
+        {
+          "v": "NewBounce",
+          "q": "The name “NewBounce” is derived from the PDB path included in several"
+        },
+        {
+          "v": "Kogina",
+          "q": "The name “Kogina” is derived from the PDB path included in some samples:"
+        },
+        {
+          "v": "Sparkle",
+          "q": "Sparkle is another malware that has been in development for quite some time."
+        },
+        {
+          "v": "Gravy",
+          "q": "we have named this malware “Gravy”."
+        },
+        {
+          "v": "Rshell",
+          "q": "notably Rshell, another previously undocumented backdoor."
+        }
+      ],
+      "techniques": [
+        {
+          "v": "DLL search order hijacking",
+          "q": "DLL search order hijacking (also called sideloading)"
+        },
+        {
+          "v": "rootkit",
+          "q": "This malware is a backdoor that also includes rootkit components."
+        },
+        {
+          "v": "credential stealer",
+          "q": "This is a credential stealer with a loader component."
+        }
+      ],
       "cves": [],
-      "figures": []
+      "figures": [
+        {
+          "v": "17 computers",
+          "q": "A total of 17 computers showed signs of intrusion to varying degrees."
+        },
+        {
+          "v": "More than 100 malware samples",
+          "q": "More than 100 malware samples were found to belong to this cluster."
+        },
+        {
+          "v": "more than 60",
+          "q": "There are many sideloader configurations used by malware (more than 60 that we’ve"
+        }
+      ]
     },
-    "subject": null,
-    "hedges": [],
-    "reason": "value-not-in-quote",
-    "tries": 1
+    "subject": {
+      "type": "campaign",
+      "name": "Operation Exorcist"
+    },
+    "hedges": [
+      "Authors assess with high confidence that the actors align with Chinese strategic interests and aim at surveillance; this is an assessment, not proof.",
+      "Medium confidence that the 2014-2016 and 2018-2020 cases are linked and run by the same or cooperating groups.",
+      "The report says it is not evident which individuals were targeted by the Chapter 1 malware packages.",
+      "Some droppers and payloads were not recovered, so the specifics of certain malware cannot be confirmed."
+    ]
   }
 }

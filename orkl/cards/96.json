@@ -1168,11 +1168,11 @@
   },
   "966243ed23d2ed6443e3e87b51e74cf2474d3e8d": {
     "sha1": "966243ed23d2ed6443e3e87b51e74cf2474d3e8d",
-    "status": "unread",
+    "status": "read",
     "partial": false,
-    "read_at": "2026-12-01T14:46:17Z",
+    "read_at": "2026-12-01T15:40:47Z",
     "model": "sonnet",
-    "summary": "Avast reports a 2020 campaign against Mongolian government agencies and the National Data Center, assessed with moderate confidence as the work of Chinese-speaking group LuckyMouse. Attackers used a compromised service provider's email accounts and a weaponized document to deliver HyperBro, then deployed backdoors (Polpo, LuckyBack, BlueTraveller, Korplug), data collection helpers and public tools for credential dumping, scanning and tunneling.",
+    "summary": "Avast reports a 2020 espionage campaign against government agencies and the National Data Center of Mongolia, assessed with moderate confidence as the work of LuckyMouse. Entry was via a compromised service provider and spear-phishing with a weaponized document. The actors used HyperBro, Korplug, new Polpo and LuckyBack backdoors, BlueTraveller, and public tools for scanning, credential dumping and tunneling.",
     "kind": "actor-campaign",
     "facts": {
       "actors": [
@@ -1185,30 +1185,25 @@
       "sectors": [
         {
           "v": "government agencies",
-          "q": "This summer, Avast discovered a new APT campaign targeting government agencies and a National Data Center of Mongolia."
+          "q": "Avast discovered a new APT campaign targeting government agencies and a National Data Center of Mongolia."
         }
       ],
       "countries": [
         {
           "v": "Mongolia",
-          "q": "This summer, Avast discovered a new APT campaign targeting government agencies and a National Data Center of Mongolia."
+          "q": "a National Data Center of Mongolia"
         }
       ],
       "dates": [
         {
-          "v": "Sun, 28 Jun 2020",
+          "v": "Sun, 28 Jun 2020 20:43:08 +0800 (ULAT)",
           "q": "Date: Sun, 28 Jun 2020 20:43:08 +0800 (ULAT)",
-          "what": "Date of a recovered phishing email header asking the recipient to run a firmware update archive"
-        },
-        {
-          "v": "2018",
-          "q": "Polpo is a backdoor that we’ve been seeing in the wild since 2018.",
-          "what": "Polpo backdoor first seen in the wild"
+          "what": "Date of the recovered phishing email header"
         },
         {
           "v": "April 2019",
           "q": "In April 2019, PaloAlto Networks released a blogpost about LuckyMouse.",
-          "what": "Palo Alto Networks published a post about LuckyMouse using HyperBro against Middle East government SharePoint servers"
+          "what": "Palo Alto Networks published a blog post about LuckyMouse"
         }
       ],
       "tools": [
@@ -1218,107 +1213,69 @@
         },
         {
           "v": "Polpo",
-          "q": "we are also seeing some previously undocumented tactics indicating that the actors have updated their toolset with Polpo and LuckyBack backdoors"
+          "q": "Polpo is a backdoor that we’ve been seeing in the wild since 2018."
         },
         {
           "v": "LuckyBack",
-          "q": "we are also seeing some previously undocumented tactics indicating that the actors have updated their toolset with Polpo and LuckyBack backdoors"
+          "q": "LuckyBack collects the computer’s fingerprint"
         },
         {
           "v": "BlueTraveller",
-          "q": "Polpo also hits the National Data Center, and the two others, BlueTraveller and LuckyBack, only hit the government office network."
+          "q": "BlueTraveller and LuckyBack, only hit the government office network"
         },
         {
           "v": "Korplug",
-          "q": "Korplug (PlugX) is a well-known Remote Access Trojan associated with Chinese speaking attackers"
-        },
-        {
-          "v": "PlugX",
-          "q": "Korplug (PlugX) is a well-known Remote Access Trojan associated with Chinese speaking attackers"
+          "q": "Korplug (PlugX) is a well-known Remote Access Trojan"
         },
         {
           "v": "Earthworm",
-          "q": "We also observed more common tools, e.g. VMProtect-obfuscated Earthworm tunneler"
-        },
-        {
-          "v": "NDISProxy",
-          "q": "a custom installer dropping NDISProxy network filtering driver"
+          "q": "VMProtect-obfuscated Earthworm tunneler"
         },
         {
           "v": "Mimikatz",
           "q": "Mimikatz and Lazagne were seen on the infected computers."
-        },
-        {
-          "v": "Lazagne",
-          "q": "Mimikatz and Lazagne were seen on the infected computers."
-        },
-        {
-          "v": "Fast Reverse Proxy (FRP)",
-          "q": "Fast Reverse Proxy (FRP) is a tool that allows you to expose local services that are hidden behind the NAT or a firewall to the internet."
-        },
-        {
-          "v": "WinPwnage",
-          "q": "An open-source UAC bypass tool (https://github.com/vestjoe/WinPwnage) was detected on several compromised devices."
-        },
-        {
-          "v": "StartServiceTool",
-          "q": "Remote access: StartServiceTool, Korplug, LuckyBack, BlueTraveller, Polpo"
-        },
-        {
-          "v": "Nbtscan",
-          "q": "Nbtscan is a command-line NetBIOS scanner for Windows that scans for open NetBIOS name servers in the network."
         }
       ],
       "techniques": [
         {
-          "v": "spear-phishing with a malicious attachment",
-          "q": "the other was through an email spear-phishing with a malicious attachment"
-        },
-        {
           "v": "DLL sideloading",
-          "q": "They also described a DLL sideloading technique abusing legitimate applications from Symantec (IntgStat.exe)."
+          "q": "The APT attack we analyzed also used a DLL sideloading technique"
         },
         {
-          "v": "compromise of a service provider",
-          "q": "One was through a vulnerable company who is providing services for these agencies"
-        },
-        {
-          "v": "Dropbox for exfiltration",
-          "q": "StartServiceTool: Dropbox is used for exfiltration of collected data"
+          "v": "spear-phishing with a malicious attachment",
+          "q": "an email spear-phishing with a malicious attachment"
         }
       ],
       "cves": [
         {
           "v": "CVE-2017-11882",
-          "q": "a weaponized document using CVE-2017-11882."
+          "q": "a weaponized document using CVE-2017-11882"
         }
       ],
       "figures": [
         {
-          "v": "around 15 different commands",
-          "q": "It supports around 15 different commands including information collection and exfiltration, file transfer, and proxy connections."
+          "v": "every 20 minutes",
+          "q": "This scan is repeated every 20 minutes."
         }
       ]
     },
     "subject": {
       "type": "campaign",
-      "name": "LuckyMouse campaign against government agencies and National Data Center of Mongolia"
+      "name": "LuckyMouse campaign against East Asian government agencies and the National Data Center of Mongolia"
     },
     "hedges": [
-      "Attribution to LuckyMouse is made with moderate confidence",
-      "The attack vector used to infiltrate the service company could not be identified",
-      "Avast presumes the main aim was exfiltration of sensitive data",
-      "The whole phishing email could not be recovered, only its header",
-      "The original payload that dropped the Korplug files could not be traced",
-      "The script used to exfiltrate DataExtractor 1 archives could not be recovered"
+      "Attribution to LuckyMouse is made with moderate confidence.",
+      "The initial attack vector against the service-providing company could not be identified.",
+      "The full phishing email and the exfiltration script could not be recovered.",
+      "The main aim is presumed to be exfiltration of sensitive data, not confirmed."
     ],
-    "reason": "audit-wrong",
-    "tries": 0,
-    "audit": {
-      "at": "2026-12-01T15:23:50Z",
-      "ok": false,
-      "note": "summary: It says the attackers used the compromised provider's email accounts and a weaponized document to deliver HyperBro. The text describes two separate att",
-      "by": "auditor"
-    }
+    "audit_history": [
+      {
+        "at": "2026-12-01T15:23:50Z",
+        "ok": false,
+        "note": "summary: It says the attackers used the compromised provider's email accounts and a weaponized document to deliver HyperBro. The text describes two separate att",
+        "by": "auditor"
+      }
+    ]
   }
 }

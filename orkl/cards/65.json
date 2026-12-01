@@ -668,5 +668,128 @@
       "note": "",
       "by": "auditor"
     }
+  },
+  "653171288c2d534959efd7c9060e178593465be9": {
+    "sha1": "653171288c2d534959efd7c9060e178593465be9",
+    "status": "read",
+    "partial": false,
+    "read_at": "2026-12-01T15:41:18Z",
+    "model": "sonnet",
+    "summary": "Unit 42 reports unknown actors exploiting the SharePoint flaw CVE-2019-0604 in September 2019 to install Awen and AntSword webshells on a Middle East government organization's server, then dumping credentials with a custom Mimikatz variant and moving laterally with Impacket tools. The same Mimikatz variant appeared at a second government organization in another Middle Eastern country, along with the Dumpert tool. No strong link to Emissary Panda is found.",
+    "kind": "actor-campaign",
+    "facts": {
+      "actors": [
+        {
+          "v": "Emissary Panda",
+          "q": "Back in April 2019, we first observed the Emissary Panda threat group exploiting CVE-2019-0604",
+          "by": "Unit 42 (Palo Alto Networks), as a separate earlier campaign with no strong ties to the current one"
+        }
+      ],
+      "sectors": [
+        {
+          "v": "government",
+          "q": "install several webshells on the website of a Middle East government organization"
+        }
+      ],
+      "countries": [
+        {
+          "v": "Middle East",
+          "q": "install several webshells on the website of a Middle East government organization"
+        }
+      ],
+      "dates": [
+        {
+          "v": "September 10, 2019",
+          "q": "On September 10, 2019, we observed unknown threat actors exploiting a vulnerability in",
+          "what": "Exploitation of CVE-2019-0604 on a Middle East government SharePoint server observed"
+        },
+        {
+          "v": "September 19, 2019",
+          "q": "On September 19, 2019, we observed the same exact Mimikatz variant uploaded to a webshell",
+          "what": "Same Mimikatz variant uploaded to a webshell at a second government organization"
+        },
+        {
+          "v": "September 23, 2019",
+          "q": "it was uploaded to this related webshell on September 23, 2019",
+          "what": "Dumpert tool uploaded to the related webshell"
+        },
+        {
+          "v": "January 10, 2020",
+          "q": "On January 10, 2020, we used Shodan to search for Internet accessible servers running",
+          "what": "Shodan search for SharePoint servers advertising vulnerable versions"
+        }
+      ],
+      "tools": [
+        {
+          "v": "AntSword",
+          "q": "One of these webshells is the open source AntSword webshell freely available on Github"
+        },
+        {
+          "v": "Awen",
+          "q": "a variant of the Awen asp.net webshell"
+        },
+        {
+          "v": "Mimikatz",
+          "q": "dumping credentials with a variant of the notorious Mimikatz tool"
+        },
+        {
+          "v": "Impacket",
+          "q": "using Impacket’s atexec tool"
+        },
+        {
+          "v": "Dumpert",
+          "q": "One of the tools seen in Table 2 that caught our interest was the Dumpert tool"
+        },
+        {
+          "v": "China Chopper",
+          "q": "which is remarkably similar to the infamous China Chopper webshell"
+        },
+        {
+          "v": "cURL",
+          "q": "specifically cURL, a custom Mimikatz variant, and compiled"
+        }
+      ],
+      "techniques": [
+        {
+          "v": "exploiting a public-facing SharePoint server",
+          "q": "exploitation of CVE-2019-0604 in a publicly facing SharePoint server (T1190)"
+        },
+        {
+          "v": "credential dumping",
+          "q": "It appears the actors used Mimikatz to dump credentials from memory (T1003)"
+        },
+        {
+          "v": "pass the hash",
+          "q": "used the Impacket tools to use the pass the hash (T1075) technique"
+        },
+        {
+          "v": "webshell",
+          "q": "The result of this entire command saves a variant of the Awen asp.net webshell (T1100)"
+        }
+      ],
+      "cves": [
+        {
+          "v": "CVE-2019-0604",
+          "q": "exploiting a vulnerability in SharePoint described in CVE-2019-0604"
+        }
+      ],
+      "figures": [
+        {
+          "v": "28,881",
+          "q": "found 28,881 servers that advertised a vulnerable version of SharePoint"
+        }
+      ]
+    },
+    "subject": {
+      "type": "campaign",
+      "name": "Exploitation of SharePoint CVE-2019-0604 against Middle East government organizations"
+    },
+    "hedges": [
+      "Authors do not have any strong ties connecting these attacks to the April 2019 Emissary Panda attacks",
+      "Shodan count of 28,881 servers is based on advertised version numbers; many may not be vulnerable or may be patched",
+      "Authors did not have full visibility; tool uploads via AntSword are believed, not confirmed",
+      "Unknown whether the second organization's server is SharePoint or how the webshell was installed",
+      "Same-group conclusion for the two intrusions is a belief based on the unique Mimikatz loader"
+    ]
   }
 }

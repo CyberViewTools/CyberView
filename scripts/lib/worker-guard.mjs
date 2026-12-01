@@ -63,12 +63,19 @@ export function shellWords(cmd) {
       continue;
     }
     if (ch === "'" || ch === '"') { q = ch; inWord = true; continue; }
+    if (!inWord) {
+      // bash comments start at a word; a quote after # is not a quote to bash, so a comment could hide a second command
+      if (ch === "#") return { segments, problem: "comments are not allowed for a worker" };
+      const tok = ["2>&1", "2>/dev/null"].find((x) => s.startsWith(x, i) && (i + x.length === s.length || /[ \t\n;|&]/.test(s[i + x.length])));
+      if (tok) { i += tok.length - 1; continue; }   // stderr to stdout or nowhere: the only redirections a worker may use
+    }
     if ("`$<>()\\".includes(ch)) return { segments, problem: TRICK };
     if (ch === "&" && s[i + 1] === "&") { endSeg(); i++; continue; }
     if (ch === "|") { endSeg(); if (s[i + 1] === "|") i++; continue; }
     if (ch === "&") return { segments, problem: "background jobs are not allowed for a worker" };
     if (ch === ";" || ch === "\n") { endSeg(); continue; }
-    if (/\s/.test(ch)) { endWord(); continue; }
+    if (ch === " " || ch === "\t") { endWord(); continue; }
+    if (/[\s\u0000-\u001f\u007f\u200b\ufeff]/.test(ch)) return { segments, problem: "only spaces and tabs may separate a worker's words" };
     word += ch; inWord = true;
   }
   if (q) return { segments, problem: "unterminated quote" };
@@ -76,21 +83,34 @@ export function shellWords(cmd) {
   return { segments, problem: null };
 }
 
+// The filters a worker may pipe into and the exact options each may take: none that reads a file (grep -r/-f, date -f),
+// writes one (sort -o) or starts a program (sort --compress-program). grep takes one pattern, the others no operand.
+const FILTER_OPTS = {
+  head: /^-(\d+|n\d+|n)$/, tail: /^-(\d+|n\d+|n)$/, wc: /^-[lcwm]+$/, uniq: /^-[cdiu]+$/,
+  sort: /^-([bdfghinMrsuV]+|k[\d.,a-zA-Z]+|t.)$/, grep: /^-([iEFvwxcnoqshHlL]+|[mABC]\d+)$/, date: /^(-u|--utc|\+.*)$/,
+};
+function filterProblem(w) {
+  const re = FILTER_OPTS[w[0]], ops = [];
+  for (let i = 1; i < w.length; i++) {
+    const a = w[i];
+    if ((w[0] === "head" || w[0] === "tail") && a === "-n") { if (!/^\d+$/.test(w[i + 1] || "")) return `${w[0]} -n takes a number`; i++; continue; }
+    if (a.startsWith("-") || (w[0] === "date" && a.startsWith("+"))) { if (!re.test(a)) return `${w[0]} ${a} is not allowed for a worker`; continue; }
+    ops.push(a);
+  }
+  if (ops.length > (w[0] === "grep" ? 1 : 0)) return `${w[0]} may only filter piped output`;
+  return null;
+}
+
 /** Pure: why this shell command is refused, or null. One command per segment; each must be an allowed script or `date`. */
 export function bashProblem(cmd, mode = "") {
   const ALLOWED = scriptsFor(mode);
-  const c = String(cmd || "").replace(/\s+2>&1\b/g, "").replace(/\s+2>\s*\/dev\/null\b/g, "").trim();
+  const c = String(cmd || "").trim();
   if (!c) return "empty command";
   const { segments, problem } = shellWords(c);
   if (problem) return problem;
   for (const w of segments) {
     if (!w.length) continue;
-    if (w[0] === "date") continue;
-    if (w[0] === "head" || w[0] === "tail" || w[0] === "wc" || w[0] === "sort" || w[0] === "uniq") {
-      if (w.slice(1).some((a) => !a.startsWith("-"))) return `${w[0]} may only filter piped output`;
-      continue;
-    }
-    if (w[0] === "grep") { if (w.length > 1 && w.slice(1).filter((a) => !a.startsWith("-")).length > 1) return "grep may only filter piped output"; continue; }
+    if (FILTER_OPTS[w[0]]) { const bad = filterProblem(w); if (bad) return bad; continue; }
     if (w[0] !== "node") return `"${w[0]}" is not allowed for a worker (allowed: node <listed script>, date)`;
     const script = (w[1] || "").replace(/^\.\//, "");
     if (!script || script.startsWith("-")) return "node flags (-e, -p, --eval, --import, --require …) are not allowed for a worker";

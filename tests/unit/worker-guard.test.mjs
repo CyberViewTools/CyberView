@@ -107,3 +107,22 @@ test("expansion inside double quotes and broken quoting stay refused", () => {
 });
 
 test("single quotes are literal", () => assert.equal(bashProblem(`node scripts/q.mjs find '$(id)'`), null));
+
+test("review fixes: comments, quoted redirect tokens, odd whitespace and filter options that read or write files are refused", () => {
+  for (const c of [
+    "date #'\ntouch /tmp/pwned #'",
+    "node scripts/q.mjs list #'\nnode -e \"require('fs').writeFileSync('/tmp/pwned','x')\" #'",
+    "date # it's fine\ntouch /tmp/pwned # isn't it",
+    "node scripts/q.mjs '' #\"\ntouch /tmp/pwned\n: \"",
+    "date;#x",
+    `node scripts/issues.mjs "list 2>&1"`, "node scripts/issues.mjs li 2>&1'st'",
+    "node scripts/issues.mjs list\u00a0x", "node scripts/q.mjs find a\rx",
+    "node scripts/q.mjs x | sort -oscripts/evals.mjs", "node scripts/q.mjs x | sort --output=scripts/evals.mjs", "node scripts/q.mjs x | sort --compress-program=sh",
+    "date -f /etc/hostname", "node scripts/q.mjs x | grep -re. /home", "node scripts/q.mjs x | grep -f /etc/passwd", "node scripts/q.mjs x | grep --include=* -r a",
+  ]) assert.ok(bashProblem(c), JSON.stringify(c));
+});
+test("review fixes: ordinary filters, notes with # and redirect tokens keep working", () => {
+  for (const c of [`node scripts/fuse.mjs done a --note "issue #12; x"`, "node scripts/q.mjs find C#", "node scripts/q.mjs x | grep -v '#'",
+    "node scripts/q.mjs x 2>&1 | head -20", "node scripts/q.mjs x 2>/dev/null | tail -n 5", "node scripts/q.mjs x | wc -l", "node scripts/q.mjs x | sort -u | uniq -c",
+    "node scripts/q.mjs x | grep -i -E 'a|b'", "date -u +%Y-%m-%dT%H:%M:%SZ", "date +%s"]) assert.equal(bashProblem(c), null, c);
+});

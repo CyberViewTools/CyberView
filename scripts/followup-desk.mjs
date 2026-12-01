@@ -11,7 +11,7 @@
 //     up to max_hours 168; severity 3, exploited and developing events never wait longer than urgent_max_hours 24)
 //   - every other candidate is skipped WITH its reason and the time it is due next (the plan file's `skipped`, the plan
 //     line, status.json followup_note, efficiency.json gates.followup): nothing is dropped
-//   - the planned events go out in small batches (per_worker 4, at most `workers` (4) batches a run; 2 of 3 until 2026-11-30): a short run re-reads
+//   - the planned events go out in small batches (per_worker 2, at most `workers` (4) batches a run, every hour since 2026-11-30; 4 a worker overran the turn cap): a short run re-reads
 //     far less context than one long one; severity 3 and exploited events get their own batches, which run as
 //     followup-deep (scripts/lib/routing.mjs deepEvent), the rest as followup
 // What a look found comes from the workers' run logs (data/runs/<day>/<HHMM>-followup*.json: updated,
@@ -61,13 +61,13 @@ const SEV = (e) => Number(e.severity) || 1, ST = { developing: 0, claimed: 1 };
  *  -> { due: [{ id, title, severity, status, deep, why, reason, last_at, leads }], skipped: [{ id, reason, next_at }] }
  *  due order: something new to read first, then developing, claimed and the rest, each highest severity first, then
  *  the one that has been due longest. */
-export function gateAll(events, history = new Map(), newLeads = new Map(), now = Date.now(), cfg = {}, held = new Set()) {
+export function gateAll(events, history = new Map(), newLeads = new Map(), now = Date.now(), cfg = {}, held = new Set(), leadsOk = true) {
   const due = [], skipped = [];
   for (const e of pool(events, now, cfg)) {
     const deep = deepEvent(e), leads = newLeads.get(e.id) || [], newest = leads.map((l) => String(l.published || "")).sort().pop() || "";
     // in the pool only for its severity (a settled advisory or report): its first follow-up waits sev3_quiet_hours
     const onlySev = !["developing", "claimed"].includes(e.status) && !(e.validation && e.validation.state === "single_source");
-    const g = followupGate(e, history.get(e.id) || [], newest, now, cfg, followupUrgent(e, deep), onlySev ? cfgOf(cfg).sev3_quiet_hours : 0, followupLeadOnly(e, deep));
+    const g = followupGate(e, history.get(e.id) || [], newest, now, cfg, followupUrgent(e, deep), onlySev ? cfgOf(cfg).sev3_quiet_hours : 0, leadsOk && followupLeadOnly(e, deep));
     if (!g.plan) { skipped.push({ id: e.id, reason: g.reason, next_at: g.next_at }); continue; }
     if (held.has(e.id)) { skipped.push({ id: e.id, reason: "skipped: another worker holds this event in this cycle (an updater); the next run takes it", next_at: nowIsoOf(now) }); continue; }
     due.push({ id: e.id, title: String(e.title || "").slice(0, 160), severity: SEV(e), status: String(e.status || ""), deep, why: g.why, reason: g.reason, last_at: g.last_at, next_at: g.next_at,
@@ -93,7 +93,7 @@ export function makePlan(due, W = 2, per = 2) {
 /** Pure: the one line the loop logs and status.json keeps. */
 export function planLine(p, g) {
   const n = p.batches.reduce((s, b) => s + b.events.length, 0), next = g.skipped.map((s) => s.next_at).filter(Boolean).sort()[0];
-  return `FOLLOW-UP PLAN: ${n} event(s) for ${p.batches.length} worker(s), ${p.deep.length} on the deep model; ${p.left.length} due and left for the next run; ${g.skipped.length} skipped: nothing new since their last follow-up${next ? ` (the next is due ${next.slice(0, 16).replace("T", " ")} UTC)` : ""}.`;
+  return `FOLLOW-UP PLAN: ${n} event(s) for ${p.batches.length} worker(s), ${p.deep.length} on the deep model; ${p.left.length} due and left for the next run; ${g.skipped.length} skipped: nothing new since their last follow-up${next ? ` (the next is due ${next.slice(0, 16).replace("T", " ")} UTC)` : ""}.${g.leads_error ? ` WARNING: leads could not be matched (${g.leads_error}); routine single-source events used their timers this run.` : ""}`;
 }
 
 // ---------- files ----------
@@ -108,10 +108,11 @@ export function readLogs(days = 12) {
 /** Everything the desk needs from disk, through the gate. */
 export function load(now = Date.now(), held = null, extra = null) {
   const cfg = readCfg(), events = listEventFiles().map((f) => f.e).filter(Boolean), mine = pool(events, now, cfg);
-  let newLeads = new Map();
-  try { newLeads = new Map(candidates(recentLeads(3), events.filter((e) => e && e.date >= dayAgo(30)), new Set(), now, 72).map((c) => [c.id, c.leads])); } catch {}
+  let newLeads = new Map(), leadsError = null;
+  // if the leads cannot be matched, lead-only events fall back to their timers for this run rather than wait unseen
+  try { newLeads = new Map(candidates(recentLeads(3), events.filter((e) => e && e.date >= dayAgo(30)), new Set(), now, 72).map((c) => [c.id, c.leads])); } catch (err) { leadsError = String((err && err.message) || err).slice(0, 120); }
   const h = held instanceof Set && !extra ? held : new Set([...(held || leased("event", mine.map((e) => e.id), process.env.CYBERVIEW_RUN || "")), ...(extra || [])]);
-  return { cfg, ...gateAll(events, historyFrom(readLogs(cfg.window_days + 2)), newLeads, now, cfg, h), pool: mine.length };
+  return { cfg, ...gateAll(events, historyFrom(readLogs(cfg.window_days + 2)), newLeads, now, cfg, h, !leadsError), pool: mine.length, leads_error: leadsError };
 }
 /** The numbers for the status page and efficiency.json: { pool, due, skipped, next_due_at }. */
 export function stats(now = Date.now()) {

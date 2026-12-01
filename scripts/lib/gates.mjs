@@ -67,8 +67,10 @@ export function followupGate(e, checks = [], newLeadAt = 0, now = Date.now(), cf
   const wait = (!last ? Math.max(back, Number(firstHours) || 0) : back) * HOUR, next = touched + wait;
   const base = { n, last_at: last ? iso(last) : null, next_at: iso(next) };
   if (leadOnly) {
-    if (lead && lead > touched) return { ...base, plan: true, why: "new-lead", reason: `new reporting since ${iso(touched).slice(0, 16).replace("T", " ")} UTC` };
-    return { ...base, plan: false, why: "wait", reason: "skipped: single source, waiting for a new lead that names it" };
+    // a look that did not finish ("unfinished": handed out, never read) does not count as having read the lead
+    const read = Math.max(ms(e && (e.updated_at || e.first_seen)), ...(checks || []).filter((x) => x && x.outcome !== "unfinished").map((x) => ms(x.at)));
+    if (lead && lead > read) return { ...base, plan: true, why: "new-lead", reason: `new reporting since ${iso(read).slice(0, 16).replace("T", " ")} UTC` };
+    return { ...base, next_at: null, plan: false, why: "wait", reason: "skipped: single source, waiting for a new lead that names it" };
   }
   if (lead && lead > last && last) return { ...base, plan: true, why: "new-lead", reason: `new reporting since the last follow-up (${iso(last).slice(0, 16).replace("T", " ")} UTC)` };
   if (now >= next) return { ...base, plan: true, why: last ? "due" : "never", reason: last ? `last follow-up ${Math.round((now - last) / HOUR)} h ago, ${n} in a row without a change (wait ${wait / HOUR} h${urgent ? ", urgent" : ""})` : "never followed up" };

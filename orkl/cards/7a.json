@@ -729,5 +729,78 @@
     "hedges": [],
     "reason": "value-not-in-quote",
     "tries": 2
+  },
+  "7a4a2de5d5a268da12147648244971ce57316ce1": {
+    "sha1": "7a4a2de5d5a268da12147648244971ce57316ce1",
+    "status": "read",
+    "partial": false,
+    "read_at": "2026-12-01T02:35:22Z",
+    "model": "sonnet",
+    "summary": "A reverse engineering analysis of the Brute Ratel red team tool, specifically the 'Scandinavian Defence' version commonly abused by threat actors. It covers the shellcode loader, RC4-protected config, DoH and HTTP(S) command and control, a custom AES variant, the command set, copy-pasted open source code, sleep encryption, and a note on detecting DoH beaconing.",
+    "kind": "malware-analysis",
+    "facts": {
+      "actors": [
+        {
+          "v": "Blackcat / ALPHV",
+          "q": "abuse by Blackcat / ALPHV affiliates were reported by Sophos in private circles on July 1st 2022",
+          "by": "Sophos, as relayed by the report author"
+        }
+      ],
+      "sectors": [],
+      "countries": [],
+      "dates": [
+        {
+          "v": "July 1st 2022",
+          "q": "abuse by Blackcat / ALPHV affiliates were reported by Sophos in private circles on July 1st 2022",
+          "what": "Sophos reported Blackcat / ALPHV affiliate abuse of Brute Ratel in private circles"
+        },
+        {
+          "v": "27/01/2023",
+          "q": "which is 27/01/2023",
+          "what": "Date of the latest Brute Ratel version available to the author at time of writing"
+        }
+      ],
+      "tools": [
+        {
+          "v": "Brute Ratel",
+          "q": "Brute Ratel is a so-called \"red team\" malware created by some Twitter malware developer"
+        },
+        {
+          "v": "TrustedSec",
+          "q": "The COFF Loader is a bog-standard copy-paste of the implementation by TrustedSec with"
+        }
+      ],
+      "techniques": [
+        {
+          "v": "DoH",
+          "q": "Communication happens over either DoH or HTTP(s)."
+        },
+        {
+          "v": "sleep-encrypt",
+          "q": "Sleep-encrypt has two mode, one we will call \"apc-driven\" and the other \"timer-driven\"."
+        },
+        {
+          "v": "DCSync",
+          "q": "Likewise, the DCSync code is also copypasted, albeit this time from Github."
+        }
+      ],
+      "cves": [],
+      "figures": [
+        {
+          "v": "50",
+          "q": "A max of 50 concurrent"
+        }
+      ]
+    },
+    "subject": {
+      "type": "malware",
+      "name": "Brute Ratel"
+    },
+    "hedges": [
+      "Command names reflect the reverse engineer's view and likely differ from those used by a typical threat actor.",
+      "The author is not a cryptography expert and function names given may be inaccurate.",
+      "There could be other locations where code was pasted that were not recognised.",
+      "Endpoint detection methods were deliberately left out of the post."
+    ]
   }
 }

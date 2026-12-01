@@ -42,7 +42,7 @@ Rules for the page and the data: `CLAUDE.md`. Field reference: `docs/schema.md`.
 
 ## Limits
 
-Coverage reflects what public sources report and leans toward English-language and government sources. Dates are mostly publication dates. This is an information aid, not security advice for your organisation.
+Coverage reflects what public sources report and leans toward English-language and government sources. Dates are mostly publication dates. This is an information aid, not security advice for your organization.
 
 ## Report an error
 

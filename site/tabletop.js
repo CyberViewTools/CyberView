@@ -72,7 +72,7 @@
 
     var sc = el("section", "panel ttscenario");
     sc.appendChild(el("h2", null, "Your scenario"));
-    sc.appendChild(el("p", "note", "Hypothetical: read this aloud to start. It adapts the real event to an organisation like yours."));
+    sc.appendChild(el("p", "note", "Hypothetical: read this aloud to start. It adapts the real event to an organization like yours."));
     sc.appendChild(el("p", "ttlead", cur.scenario));
     if (cur.roles.length) { var rl = el("ul", "ttroles"); rl.setAttribute("aria-label", "Roles at the table"); cur.roles.forEach(function (r) { rl.appendChild(el("li", null, r)); }); sc.appendChild(el("h3", null, "Roles at the table")); sc.appendChild(rl); }
     b.appendChild(sc);
@@ -191,7 +191,7 @@
 
   function asText() {
     var L = ["TABLETOP EXERCISE: " + cur.title, (cur.date ? fmtDay(cur.date) + " · " : "") + cur.duration + " minutes" + (cur.roles.length ? " · " + cur.roles.join(", ") : ""),
-      "Exercise only. Built from a real, verified event; the scenario for your organisation is invented for practice.", "", "WHAT REALLY HAPPENED", cur.story];
+      "Exercise only. Built from a real, verified event; the scenario for your organization is invented for practice.", "", "WHAT REALLY HAPPENED", cur.story];
     cur.facts.forEach(function (f) { L.push("- " + f.text + " (" + f.url + ")"); });
     L.push("", "YOUR SCENARIO", cur.scenario, "", "TIMED UPDATES");
     cur.injects.forEach(function (x) { L.push("+" + x.at + " min  " + x.title, "  " + x.text); if (x.ask) L.push("  Ask: " + x.ask); });

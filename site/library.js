@@ -153,7 +153,7 @@
     var t = rt.toLocaleString("en") + " public threat-intelligence reports and " + at.toLocaleString("en") + " tracked threat actors, mirrored from ORKL. ";
     if (c && c.cards > 0 && c.stories > 0) t += "CyberView's AI has read " + c.cards.toLocaleString("en") + " of them and written " + plural(c.stories, "reviewed story").replace("storys", "stories") + "; every fact links to the report it came from.";
     else if (c && c.cards > 0) t += "CyberView's AI has read " + c.cards.toLocaleString("en") + " of them; every fact links to the report it came from.";
-    else t += "CyberView has not summarised these reports yet.";
+    else t += "CyberView has not summarized these reports yet.";
     $("summary").textContent = t;
   }
   // Featured reads: up to six of the most recently reviewed stories, above the section strip; hidden when there are none
@@ -279,7 +279,7 @@
 
   // what CyberView's AI read in one report: the summary and the facts it names, or the line saying it has not read it
   function cardBlock(box, r) {
-    if (!r.k) { box.appendChild(el("p", "note", "CyberView has not summarised this report.")); }
+    if (!r.k) { box.appendChild(el("p", "note", "CyberView has not summarized this report.")); }
     else {
       var host = el("div", "rcard"); box.appendChild(host);
       loadCard(r.s).then(function (c) { if (OPEN !== r.s) return; safe("summary", function () { drawCard(host, c, r); }); })
@@ -318,7 +318,7 @@
         row.appendChild(ln); host.appendChild(row);
       });
     }
-    host.appendChild(el("p", "note aiby", "Summarised by " + AI_BY + "." + (c.p ? " Read from part of the report." : "")));
+    host.appendChild(el("p", "note aiby", "Summarized by " + AI_BY + "." + (c.p ? " Read from part of the report." : "")));
     host.appendChild(errorLink("Library summary " + r.s, r.t || "Untitled report"));
   }
 

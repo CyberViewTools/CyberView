@@ -303,5 +303,86 @@
       "note": "",
       "by": "auditor"
     }
+  },
+  "8cd8841bca878595b459ade5e9631e2680af7b4d": {
+    "sha1": "8cd8841bca878595b459ade5e9631e2680af7b4d",
+    "status": "read",
+    "partial": false,
+    "read_at": "2026-12-01T06:24:38Z",
+    "model": "sonnet",
+    "summary": "AhnLab ASEC reports malware bundled into security program installers on a Korean construction-related association's website. The trojanized installers, signed with a certificate from a Korean defense company, install the TrollAgent infostealer and sometimes a backdoor. The report links the backdoor's command branching to earlier Kimsuky-related articles. Over 3,000 infections are estimated.",
+    "kind": "actor-campaign",
+    "facts": {
+      "actors": [
+        {
+          "v": "Kimsuky",
+          "q": "TrollAgent That Infects Systems Upon Security Program Installation Process (Kimsuky Group) - ASEC",
+          "by": "ASEC (AhnLab), in the report title"
+        }
+      ],
+      "sectors": [
+        {
+          "v": "construction",
+          "q": "downloaded into systems when users try to download security programs from a Korean construction-related association’s website"
+        }
+      ],
+      "countries": [],
+      "dates": [
+        {
+          "v": "December 12th, 2023",
+          "q": "It was a disguised malware created on December 12th, 2023",
+          "what": "TrustPKI disguised malware created"
+        },
+        {
+          "v": "January 11th, 2024",
+          "q": "the latest disguised malware is the “NX_PRNMAN” developed on January 11th, 2024",
+          "what": "NX_PRNMAN malicious installer developed"
+        }
+      ],
+      "tools": [
+        {
+          "v": "TrollAgent",
+          "q": "The TrollAgent Infostealer provides multiple features that not only steal system information"
+        },
+        {
+          "v": "Endoor",
+          "q": "the threat actor also utilized Endoor backdoor malware strains developed in GoLang"
+        },
+        {
+          "v": "VMProtect",
+          "q": "The installer is packed by VMProtect and is signed as a valid certificate"
+        },
+        {
+          "v": "rundll32.exe",
+          "q": "executed by the rundll32.exe process"
+        }
+      ],
+      "techniques": [
+        {
+          "v": "trojanized security program installer",
+          "q": "Among the programs that must be installed for login, one of the installers had malware strains inside."
+        },
+        {
+          "v": "stolen valid code-signing certificate",
+          "q": "It appears that the threat actor stole a valid certificate to bypass the anti-malware product’s detection"
+        }
+      ],
+      "cves": [],
+      "figures": [
+        {
+          "v": "over 3,000 cases of infection",
+          "q": "there have been over 3,000 cases of infection"
+        }
+      ]
+    },
+    "subject": {
+      "type": "malware",
+      "name": "TrollAgent"
+    },
+    "hedges": [
+      "It appears that the threat actor stole a valid certificate to bypass the anti-malware product's detection",
+      "The modified installer is uploaded only at specific time frames, based on internal test results",
+      "Infection count is judged from the number of modified installers AhnLab collected"
+    ]
   }
 }

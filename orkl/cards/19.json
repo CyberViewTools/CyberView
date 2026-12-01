@@ -377,5 +377,95 @@
         "by": "auditor"
       }
     ]
+  },
+  "1936e910e230f3531a0088bda6dd5b8cb768b9af": {
+    "sha1": "1936e910e230f3531a0088bda6dd5b8cb768b9af",
+    "status": "read",
+    "partial": false,
+    "read_at": "2026-12-01T06:24:38Z",
+    "model": "sonnet",
+    "summary": "AhnLab's ASEC describes Larva-24005, a sub-group of Kimsuky, breaching servers in Korea over RDP and building a phishing email infrastructure (XAMPP, PHPMailer, keylogger). The group uses it to target Japan and South Korea, mainly people and university professors involved with North Korea, using fake Zoom invitations and fake Microsoft login pages to steal credentials.",
+    "kind": "actor-campaign",
+    "facts": {
+      "actors": [
+        {
+          "v": "Larva-24005",
+          "q": "Larva-24005 is a sub-group of the Kimsuky threat group known to receive support from North Korea.",
+          "by": "AhnLab SEcurity intelligence Center (ASEC)"
+        },
+        {
+          "v": "Kimsuky",
+          "q": "Larva-24005 is a sub-group of the Kimsuky threat group known to receive support from North Korea.",
+          "by": "AhnLab SEcurity intelligence Center (ASEC)"
+        }
+      ],
+      "sectors": [
+        {
+          "v": "university professors",
+          "q": "university professors who are researching the North Korean regime"
+        },
+        {
+          "v": "non-profit organizations",
+          "q": "Their main targets are university professors and non-profit organizations in Japan that are involved in activities"
+        }
+      ],
+      "countries": [
+        {
+          "v": "Japan",
+          "q": "Larva-24005 is using the attack base to target not only South Korea but also Japan."
+        },
+        {
+          "v": "South Korea",
+          "q": "Larva-24005 is using the attack base to target not only South Korea but also Japan."
+        }
+      ],
+      "dates": [],
+      "tools": [
+        {
+          "v": "RDPWrap",
+          "q": "they install RDPWrap,"
+        },
+        {
+          "v": "XAMPP",
+          "q": "they installed XAMPP, an integration package that includes"
+        },
+        {
+          "v": "PHPMailer",
+          "q": "the threat actor installs PHPMailer to implement the phishing"
+        }
+      ],
+      "techniques": [
+        {
+          "v": "phishing emails",
+          "q": "disguising the email body as a ZOOM meeting link or a"
+        },
+        {
+          "v": "BlueKeep exploitation",
+          "q": "It was confirmed that Larva-24005 is exploiting the BlueKeep vulnerability"
+        },
+        {
+          "v": "keylogger",
+          "q": "a keylogger developed"
+        }
+      ],
+      "cves": [
+        {
+          "v": "CVE-2019-0708",
+          "q": "The BlueKeep vulnerability (CVE-2019-0708) is a remote code execution (RCE) vulnerability found in the"
+        }
+      ],
+      "figures": []
+    },
+    "subject": {
+      "type": "campaign",
+      "name": "Larva-24005 phishing email attacks targeting Japan"
+    },
+    "hedges": [
+      "The exact method used to obtain the credentials used in the breach is unknown",
+      "It is believed they either used brute force attacks or exploited previously obtained credentials",
+      "The group is believed to exploit the RDP vulnerability of poorly protected Windows systems for initial access",
+      "It is likely the Japanese IME was installed to send phishing emails targeting Japan or to search in Japanese",
+      "Phishing page files had already been deleted and could not be recovered"
+    ]
   }
 }

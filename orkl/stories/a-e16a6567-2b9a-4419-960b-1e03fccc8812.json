@@ -4,34 +4,27 @@
     "key": "a-e16a6567-2b9a-4419-960b-1e03fccc8812",
     "kind": "actor",
     "name": "NOTROBIN",
-    "headline": "NOTROBIN: a utility that locks out rival attackers on Citrix NetScaler devices while keeping its own backdoor",
-    "in_short": "FireEye described NOTROBIN in January 2020. An actor exploited a Citrix NetScaler flaw, removed rival malware, and kept a secret-key backdoor. FireEye believes the access may be saved for a later campaign.",
+    "headline": "NOTROBIN: A Citrix NetScaler exploit that locks out rival attackers while keeping its own backdoor",
+    "in_short": "FireEye reported in January 2020 on an actor exploiting CVE-2019-19781 on Citrix NetScaler devices. It removes other malware, blocks rival exploits and keeps a secret-key backdoor. FireEye believes the aim may be a later campaign.",
     "sections": [
       {
         "h": "who",
         "sentences": [
           {
-            "t": "NOTROBIN is the name of a utility, and FireEye used the same name for the hacking group behind it.",
+            "t": "NOTROBIN is the name given to a utility, and in some press coverage to the hacking group behind it.",
             "cites": [
               "a147a8909bbbed7c46e1d99107785f789845c224",
               "e82ccde24b5b3aca43b34b4bee23e8cb83b9cc91"
             ]
           },
           {
-            "t": "The catalogue lists no aliases and no other tools for NOTROBIN.",
+            "t": "Researchers at FireEye report finding a hacking group, dubbed NOTROBIN, that has been exploiting Citrix NetScaler VPN gateways.",
             "cites": [
-              "catalogue"
-            ]
-          },
-          {
-            "t": "FireEye believes the actor may be quietly collecting access to NetScaler devices for a later campaign.",
-            "cites": [
-              "a147a8909bbbed7c46e1d99107785f789845c224",
               "e82ccde24b5b3aca43b34b4bee23e8cb83b9cc91"
             ]
           },
           {
-            "t": "FireEye says it has not yet identified whether the actor has returned to NOTROBIN backdoors.",
+            "t": "FireEye Mandiant's report describes the operator as an unnamed actor and gives no country or sponsor.",
             "cites": [
               "a147a8909bbbed7c46e1d99107785f789845c224"
             ]
@@ -42,10 +35,16 @@
         "h": "targets",
         "sentences": [
           {
-            "t": "The actor goes after Citrix NetScaler devices, including VPN gateways, through the flaw tracked as CVE-2019-19781.",
+            "t": "The actor goes after Citrix NetScaler devices that are vulnerable to CVE-2019-19781.",
             "cites": [
               "a147a8909bbbed7c46e1d99107785f789845c224",
               "e82ccde24b5b3aca43b34b4bee23e8cb83b9cc91"
+            ]
+          },
+          {
+            "t": "The attacks reach shell command execution on the device.",
+            "cites": [
+              "a147a8909bbbed7c46e1d99107785f789845c224"
             ]
           }
         ]
@@ -54,42 +53,34 @@
         "h": "methods",
         "sentences": [
           {
-            "t": "The actor exploits CVE-2019-19781 to run shell commands on the device.",
+            "t": "In the exploitation FireEye observed, the request was an HTTP POST sent from a Tor exit node.",
             "cites": [
               "a147a8909bbbed7c46e1d99107785f789845c224"
             ]
           },
           {
-            "t": "FireEye's report says the exploitation request was sent as an HTTP POST from a Tor exit node.",
+            "t": "FireEye says it has not recovered the contents of the POST body, so how the exploitation request works is unknown.",
             "cites": [
               "a147a8909bbbed7c46e1d99107785f789845c224"
             ]
           },
           {
-            "t": "FireEye has not recovered the contents of the POST body, so how the request works is unknown.",
-            "cites": [
-              "a147a8909bbbed7c46e1d99107785f789845c224"
-            ]
-          },
-          {
-            "t": "Once in, the actor removes malware known to target NetScaler.",
+            "t": "After gaining access, the actor removes malware known to target NetScaler.",
             "cites": [
               "a147a8909bbbed7c46e1d99107785f789845c224",
               "e82ccde24b5b3aca43b34b4bee23e8cb83b9cc91"
             ]
           },
           {
-            "t": "It then deploys NOTROBIN, which deletes staged exploit code found within NetScaler templates, blocking later exploitation attempts by others.",
+            "t": "The NOTROBIN utility then deletes staged exploit code found in NetScaler templates, which blocks later exploitation attempts by others.",
             "cites": [
-              "a147a8909bbbed7c46e1d99107785f789845c224",
-              "e82ccde24b5b3aca43b34b4bee23e8cb83b9cc91"
+              "a147a8909bbbed7c46e1d99107785f789845c224"
             ]
           },
           {
             "t": "NOTROBIN keeps backdoor access open for anyone who knows a secret passphrase. It persists through the cron daemon.",
             "cites": [
-              "a147a8909bbbed7c46e1d99107785f789845c224",
-              "e82ccde24b5b3aca43b34b4bee23e8cb83b9cc91"
+              "a147a8909bbbed7c46e1d99107785f789845c224"
             ]
           },
           {
@@ -104,27 +95,34 @@
         "h": "operations",
         "sentences": [
           {
-            "t": "FireEye Mandiant published its report on 15 January 2020.",
+            "t": "FireEye's report was published on 15 January 2020.",
             "cites": [
               "a147a8909bbbed7c46e1d99107785f789845c224"
             ]
           },
           {
-            "t": "On the engagement device, before 12 January and before NOTROBIN was installed, FireEye identified successful attacks from multiple actors.",
+            "t": "On the engagement device, FireEye saw successful attacks from multiple actors before 12 January, when NOTROBIN was not yet installed.",
             "cites": [
               "a147a8909bbbed7c46e1d99107785f789845c224"
             ]
           },
           {
-            "t": "Over the following three days, NOTROBIN thwarted more than a dozen exploitation attempts.",
+            "t": "Over the following three days, more than a dozen exploitation attempts were thwarted by NOTROBIN.",
             "cites": [
               "a147a8909bbbed7c46e1d99107785f789845c224"
             ]
           },
           {
-            "t": "A news article on the findings appeared on 17 January 2020.",
+            "t": "FireEye believes the actor may be quietly collecting access to NetScaler devices for a later campaign.",
             "cites": [
+              "a147a8909bbbed7c46e1d99107785f789845c224",
               "e82ccde24b5b3aca43b34b4bee23e8cb83b9cc91"
+            ]
+          },
+          {
+            "t": "FireEye has not yet identified whether the actor has returned to the NOTROBIN backdoors.",
+            "cites": [
+              "a147a8909bbbed7c46e1d99107785f789845c224"
             ]
           }
         ]
@@ -133,27 +131,21 @@
         "h": "takeaway",
         "sentences": [
           {
-            "t": "A device that has been cleaned of rival malware may still hold a hidden backdoor, so defenders should check for one after patching.",
+            "t": "A device that looks clean after an attack may still hold a hidden backdoor, so defenders should check for one as well as patching.",
             "cites": []
-          },
-          {
-            "t": "Some devices need a firmware update before the mitigations work.",
-            "cites": [
-              "e82ccde24b5b3aca43b34b4bee23e8cb83b9cc91"
-            ]
           }
         ]
       }
     ],
-    "status": "rejected",
+    "status": "parked",
     "based_on": "0500aa8cf59e2ed97d4cbf4dc50230199d8f8d3b",
-    "tries": 1,
+    "tries": 2,
     "by": "CyberView Tools AI",
-    "written_at": "2026-12-01T01:20:53Z",
+    "written_at": "2026-12-01T01:31:33Z",
     "writer_model": "sonnet",
     "reasons": [
       "unbacked"
     ],
-    "written_run": "22fdbe31"
+    "written_run": "a1f48895"
   }
 }

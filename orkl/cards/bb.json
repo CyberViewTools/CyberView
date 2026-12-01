@@ -626,5 +626,112 @@
     "hedges": [],
     "reason": "quote-not-in-text",
     "tries": 2
+  },
+  "bb278f11ce63ffb92da1b87ac40c6bf7b59dfaf1": {
+    "sha1": "bb278f11ce63ffb92da1b87ac40c6bf7b59dfaf1",
+    "status": "read",
+    "partial": false,
+    "read_at": "2026-12-01T01:33:42Z",
+    "model": "sonnet",
+    "summary": "Trend Micro incident response report on an intrusion that began with malvertising: a Bing ad led to a cloned WinSCP download page that delivered an ISO with a loader and Cobalt Strike beacons. The actor used discovery, credential theft and remote management tools and tried to disable antivirus. The attacker was evicted before the final payload. A related investigation linked the same TTPs to a BlackCat (ALPHV) infection using SpyBoy Terminator.",
+    "kind": "incident",
+    "facts": {
+      "actors": [
+        {
+          "v": "BlackCat",
+          "q": "this activity led to a BlackCatnews article (aka ALPHV) infection",
+          "by": "Trend Micro (the report itself)"
+        },
+        {
+          "v": "Cl0p",
+          "q": "a possible related Cl0pnews article ransomware file",
+          "by": "Trend Micro (the report itself)"
+        }
+      ],
+      "sectors": [],
+      "countries": [],
+      "dates": [
+        {
+          "v": "2023-06-30",
+          "q": "Published: 2023-06-30",
+          "what": "Report publication date"
+        }
+      ],
+      "tools": [
+        {
+          "v": "Cobalt Strike",
+          "q": "responsible for downloading Cobalt Strike beacons"
+        },
+        {
+          "v": "AnyDesk",
+          "q": "remote management tools like AnyDesk"
+        },
+        {
+          "v": "AdFind",
+          "q": "they used AdFind, a tool designed"
+        },
+        {
+          "v": "AccessChk64",
+          "q": "the threat actor used AccessChk64, a command-line tool developed by Sysinternals"
+        },
+        {
+          "v": "PowerView",
+          "q": "Another PowerShell script used by the threat actor was PowerView."
+        },
+        {
+          "v": "LaZagne",
+          "q": "execute a pseudo-compiled code for LaZagneopen on a new tab"
+        },
+        {
+          "v": "PsExec",
+          "q": "PsExec, BitsAdmin, and curl were used to download additional tools"
+        },
+        {
+          "v": "BitsAdmin",
+          "q": "PsExec, BitsAdmin, and curl were used to download additional tools"
+        },
+        {
+          "v": "SpyBoy",
+          "q": "anti-endpoint detection and response (EDR) SpyBoyopen on a new tab"
+        },
+        {
+          "v": "PuTTY Secure Copy client (PSCP)",
+          "q": "the threat actor used PuTTY Secure Copy client (PSCP) to transfer the gathered"
+        }
+      ],
+      "techniques": [
+        {
+          "v": "malvertising",
+          "q": "malicious actors used malvertising to distribute a piece of malware"
+        },
+        {
+          "v": "cloned webpages of legitimate organizations",
+          "q": "via cloned webpages of legitimate organizations"
+        },
+        {
+          "v": "scheduled tasks for persistence",
+          "q": "Multiple scheduled tasks executing batch files for persistence were also created"
+        },
+        {
+          "v": "WMI",
+          "q": "WMI was used to launch CoBeacon remotely across the environment."
+        },
+        {
+          "v": "KillAV",
+          "q": "The threat actor dropped a detailed KillAV BAT script"
+        }
+      ],
+      "cves": [],
+      "figures": []
+    },
+    "subject": {
+      "type": "campaign",
+      "name": "Malvertising used as entry vector for BlackCat"
+    },
+    "hedges": [
+      "The report says the purpose of AccessChk64 use in this instance is not clear.",
+      "The report says the findstr command possibly aimed to find XML files containing cpassword.",
+      "The Cl0p ransomware file found while investigating a C&C domain is described only as possibly related."
+    ]
   }
 }

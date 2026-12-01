@@ -221,3 +221,46 @@ test("cleanIndex reads the CyberView rating band counts (rating_bands) and ignor
   assert.deepEqual(plain(ix.ratingBands), { Critical: 2, High: 3, Medium: 1, Low: 1, None: 1, "Not scored": 1 });
   assert.equal(D.cleanIndex({ total: 1, by_year: { 2024: 1 }, bands: { Critical: 1 } }).ratingBands, null);
 });
+
+test("vendor search: names, vendor keys, index slices and matching (owner, 2026-11-30)", async () => {
+  assert.equal(D.normName("Qualcomm, Inc."), "qualcomm inc");
+  assert.equal(D.normName("Société Générale"), "societe generale");
+  assert.equal(D.vendorKey("Oracle Corporation"), "oracle");
+  assert.equal(D.vendorKey("oracle"), "oracle");
+  assert.equal(D.vendorKey("The Apache Software Foundation"), "apache-software-foundation");
+  assert.equal(D.vendorKey("Palo Alto Networks, Inc."), "palo-alto-networks");
+  for (const junk of ["", "n/a", "N/A", "unknown", "-", "x"]) assert.equal(D.vendorKey(junk), "", junk);
+  assert.ok(D.isVendorKey("palo-alto-networks") && !D.isVendorKey("../etc") && !D.isVendorKey("A"));
+  assert.equal(D.shardOf("fortinet"), "f"); assert.equal(D.shardOf("7zip"), "0"); assert.equal(D.shardOf(""), "");
+  const names = D.cleanNames({ names: [["fortinet", ["fortinet"], 900], ["fortios", ["fortinet"], 400], ["palo alto networks", ["palo-alto-networks"], 300], ["fortiweb", ["fortinet"], 50], ["bad", ["../x"], 1], "junk"] });
+  assert.equal(names.length, 4, "an entry with no valid vendor file is dropped");
+  assert.deepEqual(plain(D.findNames(names, "fortios").map((e) => e.name)), ["fortios"]);
+  assert.deepEqual(plain(D.findNames(names, "Forti").map((e) => e.name)), ["fortinet", "fortios", "fortiweb"], "a prefix finds them all, biggest first");
+  assert.deepEqual(plain(D.findNames(names, "alto").map((e) => e.name)), ["palo alto networks"], "any word of the name");
+  assert.deepEqual(plain(D.findNames(names, "palo networks").map((e) => e.name)), ["palo alto networks"], "every word typed must match");
+  assert.deepEqual(plain(D.findNames(names, "log4shell")), []);
+  assert.deepEqual(plain(D.vendorFiles(D.findNames(names, "forti"), 6)), ["fortinet"], "one vendor file, not one per name");
+});
+
+test("vendor search: the build writes one file per vendor and the name slices the page reads", async () => {
+  const { mkdtempSync, readFileSync: rf, existsSync } = await import("node:fs");
+  const { tmpdir } = await import("node:os"); const { join } = await import("node:path");
+  const { vendorSearch } = await import("../../scripts/cve.mjs");
+  const out = mkdtempSync(join(tmpdir(), "cvs-"));
+  const rows = [
+    { id: "CVE-2024-0001", state: "P", vendor: "Fortinet, Inc.", product: "FortiOS" },
+    { id: "CVE-2025-0002", state: "P", vendor: "n/a", product: "n/a", rng: [{ vendor: "fortinet", product: "FortiProxy" }] },
+    { id: "CVE-2003-0003", state: "P", vendor: "", product: "", aff: [{ vendor: "palo_alto_networks", product: "pan-os" }] },
+    { id: "CVE-2024-0004", state: "R", vendor: "Fortinet", product: "FortiOS" },
+    { id: "CVE-2024-0005", state: "P", vendor: "n/a", product: "n/a" }
+  ];
+  const r = vendorSearch(out, rows);
+  assert.equal(r.vendors, 2); assert.equal(r.unmatched, 1);
+  const f = JSON.parse(rf(join(out, "v", "fortinet.json"), "utf8"));
+  assert.deepEqual(f.rows.map((x) => x[0]), ["CVE-2024-0001", "CVE-2025-0002"], "the assigner's n/a falls back to the record's affected entries; rejected left out");
+  assert.ok(existsSync(join(out, "v", "palo-alto-networks.json")), "NVD's ranges name the vendor of an old CVE");
+  const fs_ = D.cleanNames(JSON.parse(rf(join(out, "names", "f.json"), "utf8")));
+  assert.deepEqual(plain(D.vendorFiles(D.findNames(fs_, "fortiproxy"), 6)), ["fortinet"]);
+  const p = D.cleanNames(JSON.parse(rf(join(out, "names", "o.json"), "utf8")));
+  assert.deepEqual(plain(D.vendorFiles(D.findNames(p, "os"), 6)), ["palo-alto-networks"], "pan-os is under the o slice too");
+});

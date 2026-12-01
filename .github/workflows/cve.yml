@@ -7,7 +7,8 @@ name: CVE corpus (CVE List, EPSS)
 # research loop. For My software matching it also keeps the product dictionary (data/products) and the rules-only range
 # sources (vendor CSAF, OSV, KEV; scripts/ranges.mjs, ranges in cache/cve/ranges, counts in data/ranges/meta.json) and the
 # match build (scripts/match-build.mjs: lookup files in cache/cve/match, measurements and gates in data/match/meta.json).
-# Its commit starts a deploy, which publishes the lookup files.
+# Its commit starts a deploy, which publishes the lookup files and the vendor search files (scripts/cve.mjs site). Once a day
+# it also publishes the whole corpus as a dated, immutable GitHub release (scripts/cve-snapshot.sh).
 on:
   schedule:
     - cron: "41 * * * *"
@@ -30,6 +31,8 @@ permissions:
   contents: write
   actions: write
   issues: write
+  id-token: write       # signs the daily corpus copy's provenance (Sigstore, keyless)
+  attestations: write   # stores it with the repository's attestations
 
 concurrency:
   group: cve-corpus
@@ -150,6 +153,24 @@ jobs:
         with:
           path: cache/cve
           key: cve-corpus-${{ github.run_id }}-${{ github.run_attempt }}
+      # The daily immutable copy (owner, 2026-11-30): with the first run of each UTC day, the whole corpus as a dated GitHub
+      # release (cve-corpus-<day>: the year files and state.json, SHA256SUMS, a signed build provenance), published once and
+      # frozen by the repository's immutable releases setting. Optional: a failure never stops the commit below.
+      - name: Daily immutable copy of the corpus (prepare)
+        id: snap
+        if: steps.gate.outputs.go == '1'
+        continue-on-error: true
+        run: bash scripts/cve-snapshot.sh prepare
+      - name: Daily immutable copy of the corpus (sign)
+        if: steps.gate.outputs.go == '1' && steps.snap.outcome == 'success' && steps.snap.outputs.asset != ''
+        continue-on-error: true
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: ${{ steps.snap.outputs.asset }}
+      - name: Daily immutable copy of the corpus (publish)
+        if: steps.gate.outputs.go == '1' && steps.snap.outcome == 'success' && steps.snap.outputs.asset != ''
+        continue-on-error: true
+        run: bash scripts/cve-snapshot.sh publish
       - name: Commit new leads and the run time (starts a deploy)
         if: steps.gate.outputs.go == '1'
         env:

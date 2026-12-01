@@ -9,6 +9,7 @@ A live, verified picture of cyber threats worldwide for defenders: what happened
 CyberView is always growing; its full, current description is generated from [`config/about.json`](config/about.json) and published on the [About page](https://cyberview.tools/about.html#what), and CI fails if a new page, view, map layer or routine is added without an entry there.
 
 - **Map, Timeline and Correlation views**, a known-exploited feed with patch deadlines, and a daily brief.
+- **Every CVE, searchable.** Search all CVEs since 1999 by CVE id, vendor or product on the Vulnerabilities page (updated hourly), with every entry in CISA's known-exploited catalog. The whole corpus is also published once a day as a dated, immutable GitHub release (`cve-corpus-<day>`) with checksums and a signed provenance.
 - **Sources first.** Events are reviewed against original government and vendor documents where possible; corrections are logged; unverified attacker claims are hidden unless you ask for them.
 - **My environment.** Drop in a software or asset inventory (CSV), an SBOM (CycloneDX or SPDX), `package.json`, `requirements.txt` or a plain list, or tick common platforms. The file is read in your browser and never uploaded. Matching is whole-word, and the profile can be copied to another device or a colleague.
 - **Patch deadlines in your calendar.** One click saves the open deadlines for known-exploited flaws (only those matching your environment, if you set one) as a calendar file with a reminder 3 days before.

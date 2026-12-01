@@ -24,6 +24,63 @@
   L.isId = function (s) { return typeof s === "string" && s.length <= 24 && ID_RE.test(s); };
   L.normId = function (s) { var t = String(s || "").trim().toUpperCase().replace(/[‐-―−]/g, "-").replace(/\s+/g, ""); return L.isId(t) ? t : ""; };
   L.parseId = function (id) { return L.isId(id) ? { year: +id.slice(4, 8), seq: +id.slice(9) } : null; };
+  /* ---- vendor and product search over every CVE (owner, 2026-11-30). scripts/cve.mjs `site` writes, besides the lookup
+     files by id, one file per vendor (data/cve/v/<key>.json, the same { fields, rows }) and a name index split by the first
+     letter of each word (data/cve/names/<shard>.json = { names: [[name, [vendor keys], CVE count]] }). The page loads the
+     index slice for the first word typed, then only the matching vendors' files. These rules are shared by the build and
+     the page so the two cannot disagree. ---- */
+  var JUNK = { "": 1, "n a": 1, "na": 1, "unknown": 1, "none": 1, "not applicable": 1, "unspecified": 1, "various": 1, "multiple": 1, "vendor": 1, "product": 1 };
+  var LEGAL = { inc: 1, incorporated: 1, corporation: 1, corp: 1, co: 1, company: 1, ltd: 1, limited: 1, llc: 1, gmbh: 1, ag: 1, sa: 1, plc: 1, srl: 1, bv: 1, oy: 1, ab: 1, kk: 1, spa: 1, sas: 1, pty: 1, pte: 1, the: 1 };
+  /* "Qualcomm, Inc." -> "qualcomm inc"; accents dropped; anything not a letter or digit is a space */
+  L.normName = function (s) {
+    var t = String(s == null ? "" : s).slice(0, 200).toLowerCase();
+    try { t = t.normalize("NFKD").replace(/[̀-ͯ]/g, ""); } catch (e) {}
+    return t.replace(/[^a-z0-9]+/g, " ").trim().slice(0, 80).trim();
+  };
+  L.junkName = function (n) { return !n || n.length < 2 || !!JUNK[n]; };
+  /* the file key for a vendor name: legal suffixes and a leading "the" dropped ("Oracle Corporation" and "oracle" are one
+     vendor), words joined by "-"; "" when nothing is left */
+  L.vendorKey = function (s) {
+    var w = L.normName(s).split(" ").filter(Boolean);
+    while (w.length > 1 && LEGAL[w[w.length - 1]]) w.pop();
+    while (w.length > 1 && w[0] === "the") w.shift();
+    var k = w.join("-").slice(0, 60).replace(/-+$/, "");
+    return L.junkName(w.join(" ")) ? "" : k;
+  };
+  L.isVendorKey = function (k) { return typeof k === "string" && /^[a-z0-9][a-z0-9-]{0,59}$/.test(k); };
+  /* which index slice a word lives in: its first letter, "0" for a digit */
+  L.shardOf = function (w) { var c = String(w || "").charAt(0); return /[a-z]/.test(c) ? c : /[0-9]/.test(c) ? "0" : ""; };
+  L.SHARDS = "0abcdefghijklmnopqrstuvwxyz".split("");
+  /* the names in one index slice that a search matches: every word typed starts a word of the name (so "palo alto",
+     "forti" and "fortios" all work). Best first: the exact name, then names that start with the search, then by CVE count. */
+  L.cleanNames = function (x) {
+    var out = [];
+    ((x && Array.isArray(x.names)) ? x.names : []).slice(0, 400000).forEach(function (a) {
+      if (!Array.isArray(a) || typeof a[0] !== "string" || !Array.isArray(a[1])) return;
+      var keys = a[1].slice(0, 12).filter(L.isVendorKey), n = num(a[2], 0, 1e7);
+      if (keys.length) out.push({ name: a[0].slice(0, 80), keys: keys, n: n || 0 });
+    });
+    return out;
+  };
+  L.findNames = function (names, q) {
+    var qn = L.normName(q), qw = qn.split(" ").filter(Boolean);
+    if (!qw.length) return [];
+    var hits = [];
+    (names || []).forEach(function (e) {
+      var nw = e.name.split(" ");
+      for (var i = 0; i < qw.length; i++) { var ok = false; for (var j = 0; j < nw.length; j++) if (nw[j].indexOf(qw[i]) === 0) { ok = true; break; } if (!ok) return; }
+      hits.push({ e: e, rank: e.name === qn ? 0 : e.name.indexOf(qn) === 0 ? 1 : 2 });
+    });
+    hits.sort(function (a, b) { return a.rank - b.rank || b.e.n - a.e.n || (a.e.name < b.e.name ? -1 : 1); });
+    return hits.map(function (h) { return h.e; });
+  };
+  /* the vendor files to load for the matched names, best first, at most `max` */
+  L.vendorFiles = function (hits, max) {
+    var seen = {}, out = [];
+    (hits || []).forEach(function (e) { e.keys.forEach(function (k) { if (!seen[k] && out.length < (max || 8)) { seen[k] = 1; out.push(k); } }); });
+    return out;
+  };
+
   /* the lookup file that holds an id: CVE-2024-3400 -> "2024/3.json" (thousands, as scripts/lib/cve.mjs bucket()) */
   L.bucketFile = function (id) { var p = L.parseId(id); return p ? p.year + "/" + Math.floor(p.seq / 1000) + ".json" : ""; };
 

@@ -44,7 +44,7 @@ carries `v` (schema version) and `built_at`; the browser refuses a file whose `v
 | `meta.json` | schema version, counts, build time, source freshness (CVE List, NVD, CSAF, OSV, KEV), alias index shard list, product shard list, coverage figures (section 11) | always, first |
 | `alias/<k>.json` | alias index shard `k` (first character of the normalised key, `0` for digits, `_` for other) | per shard needed by the list |
 | `purl.json` | package-URL type and namespace/name to product id | when the list has purls or package lines |
-| `cpe.json` | CPE `vendor:product` to product id | when the list has CPEs |
+| `cpe/<k>.json` | CPE `vendor:product` to product id, sharded by SHA-1 prefix of the CPE (`cpeShard`, 2+ hex digits; `meta.files.cpe_shards`) | when the list has CPEs |
 | `p/<shard>.json` | product records and their ranges (section 4), shard = first 2 hex of SHA-1 of the product id | only shards of resolved products |
 | `cve/<year>/<n>.json` | existing corpus lookup files (scores, KEV, EPSS, CISA exploitation) | only for CVEs that produced a verdict |
 | `schemes.json` | per product: default scheme, platform vocabulary, edition vocabulary | with `meta.json` |
@@ -292,7 +292,7 @@ for the release), `pip freeze`, `npm ls --json`, `go version -m`, plain lines `n
 ### 6.3 Resolution order (first hit wins; strength carried to the verdict)
 
 1. **purl** on the item → `purl.json` (A).
-2. **CPE** on the item → `cpe.json` (A).
+2. **CPE** on the item → `cpe/<k>.json` (A), `k` the longest listed shard that prefixes the CPE's SHA-1.
 3. **Package line** (dpkg, rpm, pip, npm, go) → purl built from ecosystem + name → `purl.json` (A).
 4. **Alias with vendor**: normalised vendor + product key → alias shard entry whose `vendor_key` matches (B, or A when
    the alias itself is A).

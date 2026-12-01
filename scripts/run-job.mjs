@@ -874,8 +874,13 @@ async function main() {
       phase("plan", sh("node", ["scripts/backlog.mjs", "plan", "--per", "40", "--max", String(T)]).out[0] || "");
       const nb = ((plan("backlog-plan.json").batches) || []).length;
       phase("work", `${nb} triager(s)`); await pool(job, Array.from({ length: nb }, (_, i) => ["backlog-triager", i + 1]));
-      const ap = sh("node", ["scripts/backlog.mjs", "apply", "--per", String(backlogPer(PIPE)), "--max", String(R)]); phase("plan", ap.out[0] || "");
-      ((ap.out.find((l) => /^RESEARCHER BATCHES:/.test(l)) || "").match(/\d+/g) || []).map(Number).forEach((b) => work.push([researcherRole(plan("sweep-plan.json"), b), b]));
+      // research by subagents (scripts/dispatch.mjs sets BACKLOG_RESEARCH): this run only triages and plans, with the
+      // subagent batch size, and the launcher starts one researcher subagent per batch, which no shell cap cuts off
+      const subR = process.env.BACKLOG_RESEARCH === "subagents";
+      const ap = sh("node", ["scripts/backlog.mjs", "apply", "--per", String(subR ? cu.per : backlogPer(PIPE)), "--max", String(R)]); phase("plan", ap.out[0] || "");
+      const rbs = ((ap.out.find((l) => /^RESEARCHER BATCHES:/.test(l)) || "").match(/\d+/g) || []).map(Number);
+      if (subR) phase("plan", `research left to researcher subagents: ${rbs.length} batch(es)`);
+      else rbs.forEach((b) => work.push([researcherRole(plan("sweep-plan.json"), b), b]));
     }
   } else if (job === "deep-sweep") {
     sh("node", ["scripts/collect.mjs"]); sh("node", ["scripts/osint.mjs"]); sh("node", ["scripts/triage.mjs"]);

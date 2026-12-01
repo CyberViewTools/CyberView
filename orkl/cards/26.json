@@ -664,5 +664,118 @@
       "note": "",
       "by": "auditor"
     }
+  },
+  "26cd7f51e94c444b08a0b3bfb006dadff4b45a15": {
+    "sha1": "26cd7f51e94c444b08a0b3bfb006dadff4b45a15",
+    "status": "read",
+    "partial": false,
+    "read_at": "2026-12-01T04:36:59Z",
+    "model": "sonnet",
+    "summary": "AhnLab ASEC blog post describing how attackers abuse Windows Remote Desktop Protocol for initial compromise, persistence and lateral movement. It covers malware that adds hidden RDP user accounts (Kimsuky, MS-SQL server malware, a Go-based tool), reverse RDP via AveMaria, port forwarding with HTran, multi-session patching, credential theft with Mimikatz, RDP hijacking and pass-the-hash.",
+    "kind": "overview",
+    "facts": {
+      "actors": [
+        {
+          "v": "Kimsuky",
+          "q": "The Kimsuky group installs RDP Wrapper on multiple systems infected with AppleSeed.",
+          "by": "AhnLab ASEC (the report)"
+        },
+        {
+          "v": "Conti",
+          "q": "SSH and PsExec are used in various APT attacks by the Conti ransomware attack group[3]",
+          "by": "AhnLab ASEC (the report)"
+        },
+        {
+          "v": "DarkSide",
+          "q": "the DarkSide ransomware attack group.[4]",
+          "by": "AhnLab ASEC (the report)"
+        }
+      ],
+      "sectors": [],
+      "countries": [],
+      "dates": [
+        {
+          "v": "2022-10-11",
+          "q": "Published: 2022-10-11 · Archived: 2026-04-05 22:29:56 UTC",
+          "what": "Publication date of the report"
+        }
+      ],
+      "tools": [
+        {
+          "v": "RDP Wrapper",
+          "q": "RDP Wrapper is an open source utility that supports the remote desktop feature."
+        },
+        {
+          "v": "AppleSeed",
+          "q": "The Kimsuky group installs RDP Wrapper on multiple systems infected with AppleSeed."
+        },
+        {
+          "v": "AveMaria",
+          "q": "AveMaria uses RdpWrapper instead of the RDP provided by default in Windows."
+        },
+        {
+          "v": "HTran",
+          "q": "HTran will be the main example whose source code has been made public"
+        },
+        {
+          "v": "Mimikatz",
+          "q": "Mimikatz supports such a feature with the ts::multirdp command."
+        },
+        {
+          "v": "CreateHiddenAccount",
+          "q": "CreateHiddenAccount below is a tool developed with GoLang, which is published on"
+        },
+        {
+          "v": "Lockis",
+          "q": "installing the Lockis ransomware.[2]"
+        },
+        {
+          "v": "xfreerdp",
+          "q": "by using tools such as xfreerdp, the RDP protocol can also be used in Pass the Hash attacks"
+        },
+        {
+          "v": "bat2exe",
+          "q": "The malware in question is created with bat2exe"
+        }
+      ],
+      "techniques": [
+        {
+          "v": "adding user accounts",
+          "q": "a technique has been used to obtain control by adding user accounts"
+        },
+        {
+          "v": "RDP hijacking",
+          "q": "RDP hijacking is a technique of intercepting another user’s remote desktop session for lateral movement."
+        },
+        {
+          "v": "Reverse RDP",
+          "q": "AveMaria attempts to connect to the C&C server afterwards using the Reverse RDP method"
+        },
+        {
+          "v": "port forwarding",
+          "q": "Port forwarding is a feature where data transmitted from a certain port is forwarded to another port."
+        },
+        {
+          "v": "dictionary attacks",
+          "q": "after dominating the systems via dictionary attacks due to the systems having vulnerable account"
+        },
+        {
+          "v": "Pass the Hash",
+          "q": "the RDP protocol can also be used in Pass the Hash attacks where NT Hash is used"
+        }
+      ],
+      "cves": [],
+      "figures": [
+        {
+          "v": "3389",
+          "q": "it is forwarded to the 3389 port of the local system."
+        }
+      ]
+    },
+    "subject": null,
+    "hedges": [
+      "Report says the MS-SQL account-adding malware was installed after dictionary attacks, but this is deduced from other malware found on those systems.",
+      "The report says the added account \"appears\" to be intended for later RDP access."
+    ]
   }
 }

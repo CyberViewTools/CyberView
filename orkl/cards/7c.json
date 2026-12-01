@@ -338,5 +338,111 @@
       "note": "",
       "by": "auditor"
     }
+  },
+  "7cb3a6de237181a43b5609c14cf9e48733532d00": {
+    "sha1": "7cb3a6de237181a43b5609c14cf9e48733532d00",
+    "status": "read",
+    "partial": false,
+    "read_at": "2026-12-01T04:36:58Z",
+    "model": "sonnet",
+    "summary": "AhnLab ASEC reports that the Kimsuky group, described as North Korea-supported, still uses the AppleSeed backdoor, mostly delivered via JavaScript droppers, alongside its Golang variant AlphaSeed. The group also uses Meterpreter, customized TightVNC, HVNC from TinyNuke, and recently Chrome Remote Desktop to control infected systems. Targets are mainly South Korean users reached by spear phishing.",
+    "kind": "actor-campaign",
+    "facts": {
+      "actors": [
+        {
+          "v": "Kimsuky",
+          "q": "Known to be supported by North Korea, the Kimsuky threat group has been active since 2013.",
+          "by": "the report (AhnLab ASEC)"
+        }
+      ],
+      "sectors": [
+        {
+          "v": "national defense",
+          "q": "The group usually launches spear phishing attacks against national defense, defense industries, media, diplomacy,"
+        },
+        {
+          "v": "media",
+          "q": "The group usually launches spear phishing attacks against national defense, defense industries, media, diplomacy,"
+        },
+        {
+          "v": "diplomacy",
+          "q": "The group usually launches spear phishing attacks against national defense, defense industries, media, diplomacy,"
+        }
+      ],
+      "countries": [
+        {
+          "v": "South Korea",
+          "q": "The Kimsuky threat group is constantly launching spear phishing attacks against South Korean users."
+        }
+      ],
+      "dates": [
+        {
+          "v": "2013",
+          "q": "Known to be supported by North Korea, the Kimsuky threat group has been active since 2013.",
+          "what": "Kimsuky became active"
+        },
+        {
+          "v": "November 2021",
+          "q": "This report was published in November 2021, but the Kimsuky group is still using AppleSeed in their attacks.",
+          "what": "Earlier report on Kimsuky AppleSeed and PebbleDash attacks published"
+        },
+        {
+          "v": "October 2022",
+          "q": "AlphaSeed has been used in attacks since at least October 2022 if not before.",
+          "what": "AlphaSeed first seen in attacks"
+        }
+      ],
+      "tools": [
+        {
+          "v": "AppleSeed",
+          "q": "AppleSeed is a backdoor that can receive the threat actor’s commands from the C&C server and execute the"
+        },
+        {
+          "v": "AlphaSeed",
+          "q": "AlphaSeed is a malware developed in Golang and supports similar features to AppleSeed such as command"
+        },
+        {
+          "v": "Meterpreter",
+          "q": "The Kimsuky group has often used Meterpreter in attack processes involving AppleSeed."
+        },
+        {
+          "v": "TightVNC",
+          "q": "TightVNC is an open-source VNC utility, and the threat actor customizes it to use it."
+        },
+        {
+          "v": "TinyNuke",
+          "q": "TinyNuke, also known as Nuclear Bot, is a banking malware discovered in 2016."
+        },
+        {
+          "v": "Chrome Remote Desktop",
+          "q": "they are often observed installing Chrome Remote Desktop in recent cases."
+        }
+      ],
+      "techniques": [
+        {
+          "v": "spear phishing",
+          "q": "While the Kimsuky group typically uses spear phishing attacks for initial access, most of their recent attacks"
+        },
+        {
+          "v": "JavaScript dropper",
+          "q": "Like in past attack cases, AppleSeed is frequently distributed via a JavaScript dropper."
+        },
+        {
+          "v": "Regsvr32",
+          "q": "AppleSeed, which is in DLL format, is installed via the Regsvr32 process, during which the “/i” option is used to pass an argument."
+        }
+      ],
+      "cves": [],
+      "figures": []
+    },
+    "subject": {
+      "type": "malware",
+      "name": "AppleSeed"
+    },
+    "hedges": [
+      "Initial distribution stage in one AlphaSeed/AppleSeed case was not identified; the report says it 'seems' a JavaScript dropper was used.",
+      "AlphaSeed has been used since at least October 2022 'if not before'.",
+      "Kimsuky is described as 'Known to be supported by North Korea'."
+    ]
   }
 }

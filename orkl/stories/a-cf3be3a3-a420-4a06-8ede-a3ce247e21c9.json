@@ -4,32 +4,38 @@
     "key": "a-cf3be3a3-a420-4a06-8ede-a3ce247e21c9",
     "kind": "actor",
     "name": "UAT-6275",
-    "headline": "UAT-6275: a catalogue entry with no linked reporting; nearby Silent Lynx report is not tied to it",
-    "in_short": "The catalogue lists UAT-6275 with no aliases or tools. The one card supplied covers a cluster called Silent Lynx and never links it to UAT-6275, so those details are set out separately and should not be read as findings on UAT-6275.",
+    "headline": "UAT-6275: catalogue entry is thin; the one source card describes a Central Asia espionage cluster, Silent Lynx",
+    "in_short": "The catalogue lists UAT-6275 with no details. The only report available describes Silent Lynx, a Central Asia-focused espionage cluster, and does not name UAT-6275. This profile covers what that report says.",
     "sections": [
       {
         "h": "who",
         "sentences": [
           {
-            "t": "The catalogue lists UAT-6275 as a named threat actor, with no aliases and no tools recorded.",
+            "t": "The catalogue lists UAT-6275 with no aliases and no tools.",
             "cites": [
               "catalogue"
             ]
           },
           {
-            "t": "The only card supplied describes a cluster called Silent Lynx. It does not say that Silent Lynx and UAT-6275 are the same actor, so this profile does not equate them.",
+            "t": "The one source report describes a cluster called Silent Lynx and does not name UAT-6275, so this profile does not treat the two as the same actor.",
             "cites": [
               "c6152c541765698942ba8ca508aa2ce1c192c923"
             ]
           },
           {
-            "t": "CloudSEK describes Silent Lynx as a Central Asia-focused espionage cluster. It analyzed an exposed open directory that belonged to the group, covering operations through October 2026.",
+            "t": "CloudSEK describes Silent Lynx as a Central Asia-focused espionage cluster.",
             "cites": [
               "c6152c541765698942ba8ca508aa2ce1c192c923"
             ]
           },
           {
-            "t": "CloudSEK assesses with high confidence that the directory belongs to a Silent Lynx operator, based on implant code markers and build paths. It assesses a Kazakhstan nexus at medium confidence, because the operation runs in Russian and test traffic came from a Kazakh residential connection.",
+            "t": "CloudSEK assesses with high confidence that an exposed open directory it analyzed belongs to a Silent Lynx operator, based on implant code markers and build paths.",
+            "cites": [
+              "c6152c541765698942ba8ca508aa2ce1c192c923"
+            ]
+          },
+          {
+            "t": "CloudSEK assesses a Kazakhstan nexus at medium confidence, because the operation runs in Russian and the operator's test traffic came from a Kazakh residential connection.",
             "cites": [
               "c6152c541765698942ba8ca508aa2ce1c192c923"
             ]
@@ -40,13 +46,19 @@
         "h": "targets",
         "sentences": [
           {
-            "t": "According to CloudSEK, Silent Lynx targets Central Asian governments and critical infrastructure, including government, transport and defence-related material.",
+            "t": "According to CloudSEK, the cluster goes after Central Asian governments and critical infrastructure, including the transport sector.",
             "cites": [
               "c6152c541765698942ba8ca508aa2ce1c192c923"
             ]
           },
           {
-            "t": "The countries named in the report are Tajikistan, Uzbekistan, Turkmenistan and Kazakhstan.",
+            "t": "The report names Tajikistan's national railway network, Uzbekistan's Smart Forestry platform and Turkmenistan-themed lures.",
+            "cites": [
+              "c6152c541765698942ba8ca508aa2ce1c192c923"
+            ]
+          },
+          {
+            "t": "The directory held thousands of documents addressed to or routed through the Ministry of Defence, and a list of more than a hundred government organisations.",
             "cites": [
               "c6152c541765698942ba8ca508aa2ce1c192c923"
             ]
@@ -57,25 +69,37 @@
         "h": "methods",
         "sentences": [
           {
-            "t": "CloudSEK describes spear-phishing of Central Asian government bodies with shortcut and archive lures. Opening a shortcut loads a decoy PDF and starts a hidden PowerShell process.",
+            "t": "The report describes spear-phishing of Central Asian government bodies with shortcut (LNK) and archive lures that lead to lightweight reverse shells.",
             "cites": [
               "c6152c541765698942ba8ca508aa2ce1c192c923"
             ]
           },
           {
-            "t": "The lures lead to lightweight reverse shells. CloudSEK says the implants match the Laplas and Chvost families. Prior reporting also named PickleShell.",
+            "t": "Opening a shortcut loads a decoy PDF from the operator's server and starts a hidden PowerShell process.",
             "cites": [
               "c6152c541765698942ba8ca508aa2ce1c192c923"
             ]
           },
           {
-            "t": "The operator used a self-hosted AI agent, Hermes running DeepSeek models, for reconnaissance, collection and log cleanup. A Telegram bot served as the control channel.",
+            "t": "Prior reporting named Chvost, Laplas and PickleShell as the group's custom reverse shells.",
             "cites": [
               "c6152c541765698942ba8ca508aa2ce1c192c923"
             ]
           },
           {
-            "t": "Other items in the toolset include a Ligolo tunnel, an ASP.NET webshell, credential dumps, Tor and commercial VPN exits, and a self-hosted NetBird mesh.",
+            "t": "The operator used a self-hosted AI agent, Hermes running DeepSeek models, for reconnaissance, collection and log cleanup.",
+            "cites": [
+              "c6152c541765698942ba8ca508aa2ce1c192c923"
+            ]
+          },
+          {
+            "t": "Telegram served as the control channel for that agent.",
+            "cites": [
+              "c6152c541765698942ba8ca508aa2ce1c192c923"
+            ]
+          },
+          {
+            "t": "The operator also routed traffic through Tor exit nodes and two commercial VPN exits.",
             "cites": [
               "c6152c541765698942ba8ca508aa2ce1c192c923"
             ]
@@ -86,25 +110,49 @@
         "h": "operations",
         "sentences": [
           {
-            "t": "The report says the operator had domain-level access to Tajikistan's national railway network from mid-August to at least October 2026. It also describes command execution on an Uzbek forestry GeoServer.",
+            "t": "CloudSEK says the operator held domain-level access to Tajikistan's national railway network from mid-August 2026.",
             "cites": [
               "c6152c541765698942ba8ca508aa2ce1c192c923"
             ]
           },
           {
-            "t": "The directory held more than a dozen gigabytes of data. It included thousands of documents addressed to or routed through the Ministry of Defence and a listing of more than a hundred government organizations.",
+            "t": "A Ligolo tunnel through a railway host was recorded for nearly two months.",
             "cites": [
               "c6152c541765698942ba8ca508aa2ce1c192c923"
             ]
           },
           {
-            "t": "Lures impersonating Turkmenistan Railways and a Turkmen regional administration were built and tested in October 2026. CloudSEK describes this as pointing to an upcoming campaign.",
+            "t": "The report also describes command execution on an Uzbek forestry GeoServer.",
             "cites": [
               "c6152c541765698942ba8ca508aa2ce1c192c923"
             ]
           },
           {
-            "t": "CloudSEK could not confirm whether the Laplas and Chvost callback sources are victims, sandboxes or operator test hosts. Its timing sample covers only three working days.",
+            "t": "Laplas implant builds were compiled between April and September 2026, including one built for the railway intrusion.",
+            "cites": [
+              "c6152c541765698942ba8ca508aa2ce1c192c923"
+            ]
+          },
+          {
+            "t": "Lures impersonating Turkmenistan Railways and a Turkmen regional administration were built and tested in October 2026, which the report describes as pointing to an upcoming campaign.",
+            "cites": [
+              "c6152c541765698942ba8ca508aa2ce1c192c923"
+            ]
+          },
+          {
+            "t": "In early October 2026 the agent wiped logs, shell histories and login records.",
+            "cites": [
+              "c6152c541765698942ba8ca508aa2ce1c192c923"
+            ]
+          },
+          {
+            "t": "CloudSEK could not confirm whether the Laplas and Chvost callback sources are victims, sandboxes or operator test hosts.",
+            "cites": [
+              "c6152c541765698942ba8ca508aa2ce1c192c923"
+            ]
+          },
+          {
+            "t": "The report was published on November 11, 2026.",
             "cites": [
               "c6152c541765698942ba8ca508aa2ce1c192c923"
             ]
@@ -115,21 +163,25 @@
         "h": "takeaway",
         "sentences": [
           {
-            "t": "Readers should treat the Silent Lynx details as separate from UAT-6275 until a source states a link between the two.",
+            "t": "Treat any link between UAT-6275 and Silent Lynx as unconfirmed until a source states it.",
+            "cites": []
+          },
+          {
+            "t": "Defenders in the region can review how their mail systems handle shortcut files and archives.",
             "cites": []
           }
         ]
       }
     ],
-    "status": "rejected",
+    "status": "parked",
     "based_on": "83d1178266ac196e03dd09a8f29bb2e5e78a4059",
-    "tries": 1,
+    "tries": 2,
     "by": "CyberView Tools AI",
-    "written_at": "2026-12-01T04:17:23Z",
+    "written_at": "2026-12-01T04:35:38Z",
     "writer_model": "sonnet",
     "reasons": [
       "unbacked"
     ],
-    "written_run": "f9377131"
+    "written_run": "ee025b57"
   }
 }

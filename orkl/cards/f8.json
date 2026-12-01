@@ -1040,5 +1040,79 @@
       "note": "",
       "by": "auditor"
     }
+  },
+  "f81925c3c07bed117f722677f30006cc7cc29aec": {
+    "sha1": "f81925c3c07bed117f722677f30006cc7cc29aec",
+    "status": "read",
+    "partial": false,
+    "read_at": "2026-12-01T04:36:55Z",
+    "model": "sonnet",
+    "summary": "AhnLab's ASEC reports that the Kimsuky group is distributing a malicious JSE dropper disguised as an import declaration to research institutes in South Korea. The dropper runs obfuscated PowerShell, opens a decoy PDF, and installs a backdoor that persists through a scheduled task, collects system and network information, and accepts commands from a C2 server.",
+    "kind": "actor-campaign",
+    "facts": {
+      "actors": [
+        {
+          "v": "Kimsuky",
+          "q": "the Kimsuky threat group is",
+          "by": "AhnLab Security Emergency response Center (ASEC)"
+        }
+      ],
+      "sectors": [
+        {
+          "v": "research institutes",
+          "q": "research institutes in South Korea"
+        }
+      ],
+      "countries": [
+        {
+          "v": "South Korea",
+          "q": "research institutes in South Korea"
+        }
+      ],
+      "dates": [
+        {
+          "v": "2023-11-20",
+          "q": "Published: 2023-11-20",
+          "what": "Report publication date"
+        }
+      ],
+      "tools": [
+        {
+          "v": "rundll32.exe",
+          "q": "the malware is run using rundll32.exe"
+        },
+        {
+          "v": "curl",
+          "q": "the curl tool is used to upload information to the C2 server"
+        },
+        {
+          "v": "Backdoor/Win.Nikidoor",
+          "q": "Backdoor/Win.Nikidoor (2023.11.15.03)"
+        }
+      ],
+      "techniques": [
+        {
+          "v": "decoy PDF",
+          "q": "Creating and executing a legitimate PDF file"
+        },
+        {
+          "v": "scheduled task persistence",
+          "q": "before registering itself to the task scheduler"
+        },
+        {
+          "v": "obfuscated PowerShell script",
+          "q": "The file contains an obfuscated PowerShell script"
+        }
+      ],
+      "cves": [],
+      "figures": []
+    },
+    "subject": {
+      "type": "campaign",
+      "name": "Kimsuky fake import declaration JSE campaign"
+    },
+    "hedges": [
+      "Opening a legitimate PDF is described as \"likely\" done to keep users from noticing the backdoor running."
+    ]
   }
 }

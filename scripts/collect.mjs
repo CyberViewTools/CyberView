@@ -290,9 +290,10 @@ export function activeFeeds(cfg) {
 }
 
 // How often a feed is asked (2026-11-24, when the list grew from 280 to ~2,500 feeds): government and CERT feeds every
-// 10 minutes, vendors every 15, news every 20; a feed may set every_minutes. A feed that has filed no lead for 3 days is
+// 10 minutes, vendors and news every 13 (15 and 20 until 2026-11-30, when collect.yml went to every 15 minutes: a
+// longer interval made a feed skip every other run); a feed may set every_minutes. A feed that has filed no lead for 3 days is
 // asked three times less often (its next lead is found a little later, never lost: items stay in the 72-hour window).
-export const EVERY_MIN = { gov: 10, vendor: 15, news: 20 }, QUIET_DAYS = 3, QUIET_FACTOR = 3;
+export const EVERY_MIN = { gov: 10, vendor: 13, news: 13 }, QUIET_DAYS = 3, QUIET_FACTOR = 3;
 /** Pure: minutes between asks for feed f with health h. */
 export function intervalMin(f, h, now = Date.now()) {
   const base = Number(f.every_minutes) > 0 ? Number(f.every_minutes) : EVERY_MIN[f.tier] || 20;

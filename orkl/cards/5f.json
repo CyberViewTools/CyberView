@@ -892,5 +892,90 @@
       "The Czech incident was 'most likely carried out by Fancy Bear'.",
       "CrowdStrike's claim about Ukrainian howitzer losses was disputed and later revised downward."
     ]
+  },
+  "5fc19ff2dd153e8dd8e69740bb7f63a175986da7": {
+    "sha1": "5fc19ff2dd153e8dd8e69740bb7f63a175986da7",
+    "status": "read",
+    "partial": false,
+    "read_at": "2026-12-01T13:05:56Z",
+    "model": "sonnet",
+    "summary": "A researcher analyzes a suspicious binary posing as a Microsoft database utility but signed with a certificate of a Chinese software company. It installs a service DLL and a driver file and contacts a command server. The behavior is consistent with ZxShell RAT use by Emissary Panda, and related infrastructure was found through VirusTotal graphing.",
+    "kind": "actor-campaign",
+    "facts": {
+      "actors": [
+        {
+          "v": "Emissary Panda",
+          "q": "Emissary Panda, a group that goes by many names (APT27, IronTiger, BronzeUnion, TG-",
+          "by": "the report author (MELTX0R)"
+        }
+      ],
+      "sectors": [
+        {
+          "v": "aerospace",
+          "q": "This group has been known to target aerospace, government, defense, technology,"
+        },
+        {
+          "v": "energy",
+          "q": "energy, and manufacturing sectors."
+        }
+      ],
+      "countries": [
+        {
+          "v": "US",
+          "q": "Emissary Panda APT has been observed targeting Asia, Middle East, US, and UK based"
+        }
+      ],
+      "dates": [
+        {
+          "v": "2016",
+          "q": "conducted by PassCV APT group in 2016, although the subdomain utilized was different",
+          "what": "PassCV APT group campaign that used the dellrescue domain, as documented by Cylance"
+        },
+        {
+          "v": "September 19, 2019",
+          "q": "September 19, 2019",
+          "what": "Publication date of the report"
+        }
+      ],
+      "tools": [
+        {
+          "v": "ZxShell Remote Access Trojan (RAT)",
+          "q": "relation to the ZxShell Remote Access Trojan (RAT) which they have been observed using."
+        },
+        {
+          "v": "odbccx32.dll",
+          "q": "odbccx32.dll in the C:\\Windows\\system32\\ folder"
+        },
+        {
+          "v": "autochk.sys",
+          "q": "the file \"autochk.sys\" in the C:\\Windows\\system32\\drivers\\ folder"
+        }
+      ],
+      "techniques": [
+        {
+          "v": "signed with a certificate",
+          "q": "was not signed with a Microsoft certificate. Instead, this binary was signed with a certificate"
+        },
+        {
+          "v": "persistence via a new service",
+          "q": "it then establishes persistence via a new service."
+        }
+      ],
+      "cves": [],
+      "figures": [
+        {
+          "v": "80.85.153.176",
+          "q": "While this domain currently resolves to 80.85.153.176"
+        }
+      ]
+    },
+    "subject": null,
+    "hedges": [
+      "Emissary Panda is described as suspected of being active for nearly a decade",
+      "The researcher was unable to obtain evidence of target attribution",
+      "Four similar binaries are only suspected of being ZxShell RAT installers; the fourth could not be confirmed",
+      "No response was received from probing attempts and no secondary payload was observed",
+      "How the group obtained the valid signing certificate is left as an open question"
+    ]
   }
 }

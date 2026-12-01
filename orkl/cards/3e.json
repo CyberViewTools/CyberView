@@ -566,5 +566,147 @@
       "Enabled backups can likely lead to data recovery with zero payments, per the report",
       "Conti negotiation strategy is based on AdvIntel sensitive source intelligence"
     ]
+  },
+  "3e6e46b30e46567b378036fac63462980a659038": {
+    "sha1": "3e6e46b30e46567b378036fac63462980a659038",
+    "status": "read",
+    "partial": false,
+    "read_at": "2026-12-01T13:06:29Z",
+    "model": "sonnet",
+    "summary": "Unit 42 describes a September 2021 campaign exploiting a ManageEngine ADSelfService Plus vulnerability to compromise at least nine entities across several industries. Attackers installed Godzilla webshells, a custom NGLite backdoor using NKN for command and control, and a new credential stealer called KdcSponge on domain controllers. Files were staged in RAR archives and downloaded from web servers. Attribution is unconfirmed, with some overlap to TG-3390.",
+    "kind": "actor-campaign",
+    "facts": {
+      "actors": [
+        {
+          "v": "Threat Group 3390",
+          "q": "some correlations between the tactics and tooling used in the cases we analyzed and Threat Group 3390 (TG-3390, Emissary Panda, APT27)",
+          "by": "Unit 42 (Palo Alto Networks), as a tentative correlation only"
+        }
+      ],
+      "sectors": [
+        {
+          "v": "technology",
+          "q": "at least nine global entities across the technology, defense, healthcare, energy and education industries"
+        },
+        {
+          "v": "defense",
+          "q": "at least nine global entities across the technology, defense, healthcare, energy and education industries"
+        },
+        {
+          "v": "healthcare",
+          "q": "at least nine global entities across the technology, defense, healthcare, energy and education industries"
+        },
+        {
+          "v": "energy",
+          "q": "at least nine global entities across the technology, defense, healthcare, energy and education industries"
+        },
+        {
+          "v": "education",
+          "q": "at least nine global entities across the technology, defense, healthcare, energy and education industries"
+        }
+      ],
+      "countries": [
+        {
+          "v": "United States",
+          "q": "we believe that the actor targeted at least 370 Zoho ManageEngine servers in the United States alone"
+        }
+      ],
+      "dates": [
+        {
+          "v": "Sept. 16, 2021",
+          "q": "On Sept. 16, 2021, the US Cybersecurity and Infrastructure Security Agency (CISA) released an alert",
+          "what": "CISA alert about APT exploitation of ADSelfService Plus"
+        },
+        {
+          "v": "Sept. 22",
+          "q": "exploitation attempts began on Sept. 22",
+          "what": "Start of exploitation attempts by the actor"
+        },
+        {
+          "v": "Sept. 17",
+          "q": "As early as Sept. 17 the actor leveraged leased infrastructure in the United States",
+          "what": "Start of scanning of vulnerable organizations"
+        },
+        {
+          "v": "Aug. 11",
+          "q": "dating back to Aug. 11, which suggests that this threat actor has been using this tool for several months",
+          "what": "Earliest NGLite samples using the same source code path"
+        }
+      ],
+      "tools": [
+        {
+          "v": "Godzilla",
+          "q": "Following initial exploitation, a payload was uploaded to the victim network which installed a Godzilla webshell."
+        },
+        {
+          "v": "NGLite",
+          "q": "a modified version of a new backdoor called NGLite"
+        },
+        {
+          "v": "KdcSponge",
+          "q": "they installed a new credential-stealing tool that we track as KdcSponge"
+        },
+        {
+          "v": "ChinaChopper",
+          "q": "another popular Chinese webshell called ChinaChopper"
+        },
+        {
+          "v": "PwDump",
+          "q": "the threat actors used PwDump and the built-in comsvcs.dll"
+        },
+        {
+          "v": "WinRar",
+          "q": "SecureWorks stated the actors were using WinRar masquerading as a different application"
+        }
+      ],
+      "techniques": [
+        {
+          "v": "REST API authentication bypass with remote code execution",
+          "q": "which allows for REST API authentication bypass with resultant remote code execution in vulnerable devices"
+        },
+        {
+          "v": "decentralized NKN network for command and control",
+          "q": "It leverages New Kind of Network (NKN) infrastructure for its command and control (C2) communications"
+        },
+        {
+          "v": "hooking functions in LSASS to steal Kerberos credentials",
+          "q": "KdcSponge injects itself into the Local Security Authority Subsystem Service (LSASS) process"
+        },
+        {
+          "v": "staging data in password-protected multi-volume RAR archives",
+          "q": "created password-protected multi-volume RAR archives in the Recycler folder"
+        }
+      ],
+      "cves": [
+        {
+          "v": "CVE-2021-40539",
+          "q": "These attempts focused on CVE-2021-40539, which allows for REST API authentication bypass"
+        }
+      ],
+      "figures": [
+        {
+          "v": "at least nine",
+          "q": "the actor successfully compromised at least nine global entities across the technology"
+        },
+        {
+          "v": "at least 370",
+          "q": "the actor targeted at least 370 Zoho ManageEngine servers in the United States alone"
+        },
+        {
+          "v": "13 samples",
+          "q": "We have seen only 13 samples communicating with NKN altogether"
+        }
+      ]
+    },
+    "subject": {
+      "type": "campaign",
+      "name": "ManageEngine ADSelfService Plus attacks delivering Godzilla, NGLite and KdcSponge"
+    },
+    "hedges": [
+      "Attribution is still ongoing and Unit 42 has been unable to validate the actor behind the campaign.",
+      "Unit 42 only observed some correlations in tactics and tooling with TG-3390.",
+      "Unit 42 lacks insight into the totality of organizations exploited during the campaign.",
+      "The CrossC2 path may be misdirection; Unit 42 has no reason to believe the payload is based on CrossC2."
+    ]
   }
 }

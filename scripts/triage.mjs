@@ -15,7 +15,16 @@ import { forEachSkipped } from "./lib/store.mjs";
 
 const STOP = new Set("the a an of in on to for and or by with from at as is was are be its it this that new after over into says said us uk how why what".split(" "));
 export const tokens = (s) => new Set(String(s || "").toLowerCase().replace(/[^a-z0-9-]+/g, " ").split(" ").filter((w) => w.length > 2 && !STOP.has(w)));
-export const NOT_EVENT = /\b(\d+ (steps|ways|tips|things|lessons)|webinar|podcast|episode|sponsored|partner content|week in review|weekly recap|this week in|newsletter|round-?up|how to|tips for|best practices|buyer'?s guide|explained|what is|deal|discount|% off|hiring|job opening|career|interview with|q&a|book review|top \d+|ebook|whitepaper download|register now|save the date)\b/i;
+// Not an event: guides, promotions and round-ups, closed unread. Until 2026-12-01 one flat word list also closed real reports
+// whose headline merely contained a listed word: "state-sponsored", "deal with cyber attacks", a $44B acquisition "deal",
+// "FBI investigates reported NCIC breach: what is known", "Data breach of 11.25 million accounts at Rakuten | 3 things to
+// check". Guide phrasing now counts only at the start of a headline or a part of it, and a headline that also reports a
+// specific event (a breach at, hacked, confirms, investigates, arrested, exploited...) is not closed for guide phrasing.
+// Leak-site claims ("Claim: ...") are never closed by it.
+const GUIDE = /(^|[:|–—]\s*|\s-\s)(\d+ (steps|ways|tips|things|lessons)|how to|what is|tips for|top \d+)\b|(^|[:|,]\s*)explained\b|\bexplained\s*$|\bhere'?s how\b|\bhow to (protect|stay safe|avoid|secure|spot|tell|keep|check|find|choose|prepare)\b|\b\d+ (things|tips|ways|steps) (to|you|for)\b/i;
+const PROMO = /\b(webinar|podcast|episode|partner content|week in review|weekly recap|this week in|newsletter|round-?up|best practices|buyer'?s guide|discount|% off|hiring|job opening|careers?|interview with|q&a|book review|ebook|whitepaper download|register now|save the date|(black friday|cyber monday|holiday|best) deals?)\b|(?<!state[- ])(?<!state)\bsponsored\b/i;
+const HARD_EVENT = /\b(breach(es)? (at|of|on|hits?)|data breach of|hacked|hackers? (breach|stole|steal|hit)|ransomware attack (on|at|hits?)|cyber-?attack (on|at|hits?)|confirms?|investigat(es|ing|ion into)|arrest(ed|s)?|charged|sentenced|indicted|exploited|zero-day|leaked|stolen|to (buy|acquire)|acquires?|fined)\b/i;
+export const NOT_EVENT = { test(title) { const t = String(title || ""); if (/^Claim: /.test(t)) return false; if (PROMO.test(t)) return true; return GUIDE.test(t) && !HARD_EVENT.test(t); } };
 
 // vendors so large that their name alone says nothing about which story this is
 const COMMON_ORG = new Set(["microsoft", "google", "apple", "amazon", "meta", "cisco", "oracle", "adobe", "linux", "windows", "android", "chrome", "nvidia", "intel", "amd", "ibm", "samsung", "huawei", "sap", "vmware", "broadcom", "dell", "lenovo", "salesforce", "openai", "github", "gitlab", "cloudflare", "akamai", "fortinet", "ivanti", "citrix", "juniper", "sophos", "crowdstrike", "okta", "zoom", "atlassian", "wordpress", "mozilla", "firefox", "azure", "aws", "outlook", "exchange", "sharepoint", "falcon", "kernel", "facebook", "instagram", "whatsapp", "tiktok", "youtube", "telegram", "linkedin", "gmail", "iphone", "ipad", "chatgpt", "gemini", "copilot", "government", "ministry", "university", "hospital", "bank", "city", "county", "police", "group", "services", "systems", "technologies", "international", "national"]);

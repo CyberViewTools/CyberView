@@ -331,10 +331,10 @@ export async function runPolite(feeds, fetchOne, { width = 32, deadline = Infini
 }
 
 // cyber words in the languages the broad feeds are written in (a filter that knew only English kept nothing from El Pais)
-export const CYBER = new RegExp(["cyber|hack(?!athon)|ransom|breach|malware|botnet|phish|dark ?web|ddos|vulnerab|exploit|intrusion|data theft|stolen data|spyware|crypto(currency)? (fraud|theft|scam)|sim[- ]swap|extort|computer fraud|identity theft",
+export const CYBER = new RegExp(["cyber|hack(?!athon)|ransom|breach|malware|botnet|phish|dark ?web|ddos|vulnerab|exploit|intrusion|data theft|stolen data|spyware|crypto(currency)? (fraud|theft|scam)|sim[- ]swap|extort|computer fraud|identity theft|zero[- ]day|0-day|security (flaw|hole|bug|incident)s?|data (leak|exposure)s?|leaked data|credential (theft|stuffing)|account takeover|infostealer|stealer malware|wiper malware|cve-\\d{4}-\\d+",
   "ciberataque|ciberseguridad|cibern[eé]tic|ciberdelincuen|cibercrim|hackeo|filtraci[oó]n de datos|secuestro de datos|vazamento de dados|sequestro de dados|ataque hacker|invas[aã]o hacker",   // es, pt
   "piratage|ran[cç]ongiciel|fuite de donn[ée]es|attacco informatico|violazione dei dati|datenleck|sicherheitsl[uü]cke|schadsoftware|datalek|wyciek danych",   // fr, it, de, nl, pl
-  "\\bsiber\\b|fidye yaz[ıi]l[ıi]m|veri s[ıi]z[ıi]nt[ıi]s[ıi]|veri ihlal|g[üu]venlik a[çc][ıi][ğg][ıi]|kimlik av[ıi]|zararl[ıi] yaz[ıi]l[ıi]m|peretas|kebocoran data|diretas|tin tặc|mã độc|rò rỉ dữ liệu",   // tr, id/ms, vi
+  "\\bsiber\\b|fidye yaz[ıi]l[ıi]m|veri s[ıi]z[ıi]nt[ıi]s[ıi]|veri ihlal|g[üu]venlik a[çc][ıi][ğg][ıi]|kimlik av[ıi]|zararl[ıi] yaz[ıi]l[ıi]m|peretas|kebocoran data|diretas|tin tặc|mã độc|rò rỉ dữ liệu|tấn công mạng|an ninh mạng|lừa đảo (trực tuyến|qua mạng)|lỗ hổng bảo mật|kritik a[çc][ıi]k|sald[ıi]r[ıi]ya u[ğg]rad|serangan siber|keamanan siber",   // tr, id/ms, vi
   "سيبراني|اختراق|قرصنة|الفدية|تسريب بيانات|هجوم [إا]لكترون[يى]|هجمات [إا]لكترونية|برمجيات خبيثة|кибер|хакер|взлом|утечк|вымогател",   // ar, ru/uk
   "サイバー|不正アクセス|情報漏え?い|漏洩|ランサム|脆弱性|マルウェア|해킹|랜섬웨어|유출|취약점|사이버|악성코드|피싱|漏洞|駭客|黑客|勒索|資安|網路攻擊|网络攻击|外洩|泄露|ไซเบอร์|แฮ็ก|มัลแวร์|ช่องโหว่",   // ja, ko, zh, th
   // only words that mean nothing but an IT attack or leak: generic "vulnerability" words (sårbarhed, ranjivost, sebezhetőség) also

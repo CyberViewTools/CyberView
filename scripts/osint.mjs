@@ -156,7 +156,17 @@ export function parseGcp(list, hours = 48, now = Date.now()) {
 }
 
 /* ---------- collectors ---------- */
-const queries = () => (readJson(join(ROOT, "config", "queries.json"), {}).queries || []).filter((q) => q && typeof q.q === "string" && q.q.length <= 120).slice(0, 60);
+// Bing is asked at most PER_RUN searches a run (each takes 1 to 3 seconds). Until 2026-12-01 the list was simply cut at 60,
+// so any search past the 60th was never asked. Now each run asks the next PER_RUN of the list, wrapping round, by the
+// half-hour slot of the clock, so with N searches every one is asked every ceil(N / PER_RUN) half-hours.
+export const PER_RUN = 60;
+/** Pure: the searches one run asks, rotating through the whole list by half-hour slot. */
+export function rotation(all, now = Date.now(), per = PER_RUN) {
+  if (all.length <= per) return all.slice();
+  const start = (Math.floor(now / (30 * 60e3)) * per) % all.length;
+  return Array.from({ length: per }, (_, i) => all[(start + i) % all.length]);
+}
+const queries = () => rotation((readJson(join(ROOT, "config", "queries.json"), {}).queries || []).filter((q) => q && typeof q.q === "string" && q.q.length <= 120));
 let aggregatorCopies = 0;   // bing-news results dropped as aggregator copies in this run (shown in data/osint.json)
 const two = (d) => new Date(Date.now() - d * 864e5).toISOString().slice(0, 19) + ".000";
 const COLLECTORS = {

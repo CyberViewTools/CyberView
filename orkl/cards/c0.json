@@ -163,5 +163,150 @@
     "hedges": [],
     "reason": "value-not-in-quote",
     "tries": 2
+  },
+  "c02b1d8a1db188361bdbd4d36c65c451680883c8": {
+    "sha1": "c02b1d8a1db188361bdbd4d36c65c451680883c8",
+    "status": "read",
+    "partial": false,
+    "read_at": "2026-12-01T03:16:53Z",
+    "model": "sonnet",
+    "summary": "Varonis Threat Labs overview of ALPHV (BlackCat), a Rust-based ransomware-as-a-service operation seen since November 2021. It covers affiliate recruitment, triple extortion, victim-specific configuration, Windows and Linux/ESXi variants, privilege escalation, PsExec propagation, shadow copy deletion, and victimology across many sectors and countries.",
+    "kind": "malware-analysis",
+    "facts": {
+      "actors": [
+        {
+          "v": "REvil",
+          "q": "members of the infamous ‘big-game hunter’ ransomware group REvil have",
+          "by": "Varonis report (arrests by Russian law enforcement)"
+        },
+        {
+          "v": "BlackMatter",
+          "q": "ALPHV may even be an evolution or rebranding of BlackMatter",
+          "by": "cybercrime forum users, as reported by Varonis"
+        },
+        {
+          "v": "DarkSide",
+          "q": "The group is actively recruiting ex-REvil, BlackMatter, and DarkSide operators",
+          "by": "Varonis report"
+        }
+      ],
+      "sectors": [
+        {
+          "v": "Business services",
+          "q": "Business services, construction, energy, fashion, finance, logistics, manufacturing,"
+        },
+        {
+          "v": "pharmaceutical",
+          "q": "pharmaceutical, retail, and technology."
+        }
+      ],
+      "countries": [
+        {
+          "v": "Australia",
+          "q": "Australia, Bahamas, France, Germany, Italy, Netherlands, Philippines, Spain, United"
+        },
+        {
+          "v": "United Kingdom",
+          "q": "Kingdom, and the United States."
+        }
+      ],
+      "dates": [
+        {
+          "v": "November 2021",
+          "q": "First observed in November 2021, ALPHV, also known as ALPHV-ng, BlackCat, and Noberus",
+          "what": "ALPHV first observed"
+        },
+        {
+          "v": "November 4, 2021",
+          "q": "which was not released until November 4, 2021",
+          "what": "Release of Zeroize 1.4.3 used in ALPHV samples"
+        },
+        {
+          "v": "June 2020",
+          "q": "a Rust ransomware proof-of-concept was published on GitHub in June 2020",
+          "what": "Unrelated Rust ransomware proof-of-concept published"
+        },
+        {
+          "v": "January 26, 2022",
+          "q": "Last updated January 26, 2022",
+          "what": "Report last updated"
+        }
+      ],
+      "tools": [
+        {
+          "v": "PsExec",
+          "q": "Can propagate to remote hosts via PsExec"
+        },
+        {
+          "v": "PowerShell",
+          "q": "been observed as using PowerShell to"
+        },
+        {
+          "v": "vssadmin",
+          "q": "vssadmin.exe delete shadows /all /quiet"
+        },
+        {
+          "v": "wevtutil",
+          "q": "Using the Windows Event Log utility (wevtutil) to list and then clear all event logs:"
+        },
+        {
+          "v": "RustyBuer",
+          "q": "the updated ‘Buer’ downloader dubbed ‘RustyBuer’"
+        }
+      ],
+      "techniques": [
+        {
+          "v": "triple-extortion",
+          "q": "using the triple-extortion tactic"
+        },
+        {
+          "v": "UAC bypass",
+          "q": "User Account Control (UAC) bypass via an elevated COM interface"
+        },
+        {
+          "v": "credential misuse via exposed remote desktop protocol (RDP)",
+          "q": "credential misuse via exposed remote desktop protocol (RDP)"
+        },
+        {
+          "v": "Deletion of shadow copies",
+          "q": "Deletion of shadow copies using the Volume Shadow Copy Service (VSS) administrative"
+        }
+      ],
+      "cves": [
+        {
+          "v": "CVE-2016-0099",
+          "q": "CVE-2016-0099, a Secondary Logon Service exploit via the ‘CreateProcessWithLogonW’"
+        }
+      ],
+      "figures": [
+        {
+          "v": "up to 90%",
+          "q": "Lucrative affiliate pay-outs (up to 90%)"
+        },
+        {
+          "v": "over twenty",
+          "q": "has named over twenty victim"
+        },
+        {
+          "v": "US$400K",
+          "q": "demands have ranged from US$400K up to $3M payable in cryptocurrency."
+        },
+        {
+          "v": "four workers",
+          "q": "comprised of four workers that are used to open and modify each"
+        }
+      ]
+    },
+    "subject": {
+      "type": "malware",
+      "name": "ALPHV (BlackCat) ransomware"
+    },
+    "hedges": [
+      "The true number of victims is unknown; the total is likely greater than the twenty-plus named on the leak site.",
+      "ALPHV was likely created by a former ransomware group member rather than a newcomer.",
+      "Some forum users suggest ALPHV may be a rebranding or evolution of BlackMatter; this is a forum comment, not confirmed.",
+      "Ransom demands are based on reports suggesting a range of US$400K up to $3M.",
+      "Affiliates of the dismantled REvil are likely to migrate to other RaaS providers."
+    ]
   }
 }

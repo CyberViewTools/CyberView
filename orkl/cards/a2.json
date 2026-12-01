@@ -245,5 +245,149 @@
       "note": "",
       "by": "auditor"
     }
+  },
+  "a23ad151f2932915298a5b14067613b8552d14d1": {
+    "sha1": "a23ad151f2932915298a5b14067613b8552d14d1",
+    "status": "read",
+    "partial": false,
+    "read_at": "2026-12-01T03:16:33Z",
+    "model": "sonnet",
+    "summary": "Microsoft analysis of BlackCat (also called ALPHV), a Rust-written ransomware-as-a-service payload that targets Windows, Linux and VMWare. It describes payload capabilities, two incidents (entry via unpatched Exchange and via compromised credentials), and the affiliates DEV-0237 and DEV-0504 that adopted it, plus defensive guidance.",
+    "kind": "malware-analysis",
+    "facts": {
+      "actors": [
+        {
+          "v": "DEV-0237",
+          "q": "Microsoft tracks one of these affiliate groups as DEV-0237. Also known as FIN12",
+          "by": "Microsoft"
+        },
+        {
+          "v": "DEV-0504",
+          "q": "DEV-0504 is another active affiliate group that we’ve seen switching to BlackCat for their",
+          "by": "Microsoft"
+        },
+        {
+          "v": "FIN12",
+          "q": "Microsoft tracks one of these affiliate groups as DEV-0237. Also known as FIN12",
+          "by": "Microsoft"
+        }
+      ],
+      "sectors": [],
+      "countries": [],
+      "dates": [
+        {
+          "v": "November 2021",
+          "q": "First observed in November 2021, BlackCat initially made headlines",
+          "what": "BlackCat first observed"
+        },
+        {
+          "v": "March 2022",
+          "q": "added BlackCat to their list of distributed payloads beginning March 2022",
+          "what": "DEV-0237 began distributing BlackCat"
+        },
+        {
+          "v": "December 2021",
+          "q": "before their adoption of BlackCat beginning December 2021:",
+          "what": "DEV-0504 began adopting BlackCat"
+        }
+      ],
+      "tools": [
+        {
+          "v": "Mimikatz",
+          "q": "using tools like Mimikatz and PsExec to deploy the ransomware payload"
+        },
+        {
+          "v": "PsExec",
+          "q": "using tools like Mimikatz and PsExec to deploy the ransomware payload"
+        },
+        {
+          "v": "ADRecon",
+          "q": "a PowerShell script version of ADRecon (ADRecon.ps1)"
+        },
+        {
+          "v": "MEGAsync",
+          "q": "the attackers used both MEGAsync and Rclone, which"
+        },
+        {
+          "v": "Rclone",
+          "q": "the attackers used both MEGAsync and Rclone, which"
+        },
+        {
+          "v": "ADFind.exe",
+          "q": "the attackers dropped and used ADFind.exe commands to gather information"
+        },
+        {
+          "v": "ScreenConnect",
+          "q": "install ScreenConnect (now known as ConnectWise), a remote desktop software application."
+        },
+        {
+          "v": "Total Deployment Software",
+          "q": "launch the Total Deployment Software administrative tool"
+        },
+        {
+          "v": "StealBit",
+          "q": "using a malicious tool such as StealBit—often named “send.exe” or “sender.exe”."
+        },
+        {
+          "v": "Rubeus",
+          "q": "Credential theft with tools like Mimikatz and Rubeus"
+        }
+      ],
+      "techniques": [
+        {
+          "v": "double extortion",
+          "q": "used for “double extortion,” where attackers threaten to release"
+        },
+        {
+          "v": "unpatched Exchange server",
+          "q": "attackers took advantage of an unpatched Exchange server to enter the target organization."
+        },
+        {
+          "v": "compromised credentials",
+          "q": "internet-facing Remote Desktop server using compromised credentials to sign in."
+        },
+        {
+          "v": "dump of LSASS process",
+          "q": "created a dump file of the LSASS.exe process, and saved the file to a ZIP archive."
+        },
+        {
+          "v": "UAC bypass",
+          "q": "BlackCat can bypass UAC, which means the payload will successfully run even if it runs from"
+        },
+        {
+          "v": "deleting shadow copies",
+          "q": "vssadmin.exe Delete Shadows /all /quiet"
+        },
+        {
+          "v": "clearing event logs",
+          "q": "Clear Windows event logs"
+        }
+      ],
+      "cves": [],
+      "figures": [
+        {
+          "v": "two weeks",
+          "q": "It was a full two weeks from the initial compromise before the attackers progressed to"
+        },
+        {
+          "v": "Two and a half days",
+          "q": "Two and a half days later, the attackers signed into one of the target devices they found"
+        },
+        {
+          "v": "Eight hours",
+          "q": "Eight hours later, the attackers reconnected to the device and stole credentials again."
+        }
+      ]
+    },
+    "subject": {
+      "type": "malware",
+      "name": "BlackCat"
+    },
+    "hedges": [
+      "Intellectual property theft \"likely\" allowed the attackers to threaten release of information.",
+      "DEV-0237's switch to BlackCat from Hive is \"suspected\" to be due to public discourse around Hive's decryption methodologies.",
+      "Attackers likely used Mimikatz because it can grab credentials beyond those stored in LSASS.exe.",
+      "Entry vectors and TTPs vary with the affiliate deploying BlackCat, so no two deployments might look the same."
+    ]
   }
 }

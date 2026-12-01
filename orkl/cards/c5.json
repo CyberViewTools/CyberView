@@ -714,5 +714,206 @@
       "note": "",
       "by": "auditor"
     }
+  },
+  "c559e8d23a4ebecb9f3376d6ff3eebe04cb2d3de": {
+    "sha1": "c559e8d23a4ebecb9f3376d6ff3eebe04cb2d3de",
+    "status": "read",
+    "partial": false,
+    "read_at": "2026-12-01T03:16:49Z",
+    "model": "sonnet",
+    "summary": "CrowdStrike Falcon OverWatch describes a failed BlackCat/ALPHV ransomware attack on a technology-sector organization. The intrusion began on an unmanaged host without the Falcon sensor. The adversary used the sender2 (Exmatter) exfiltration tool and PsExec, and scheduled tasks via Group Policy. The Falcon sensor blocked shadow copy deletion and ransomware execution, and OverWatch gave the victim context to respond.",
+    "kind": "incident",
+    "facts": {
+      "actors": [
+        {
+          "v": "BlackCat/ALPHV",
+          "q": "One group — known as BlackCat/ALPHV —",
+          "by": "CrowdStrike Falcon OverWatch (the report itself)"
+        }
+      ],
+      "sectors": [
+        {
+          "v": "technology sector",
+          "q": "This blog details an unsuccessful BlackCat ransomware attack on an organization in the technology sector."
+        }
+      ],
+      "countries": [],
+      "dates": [
+        {
+          "v": "late 2021",
+          "q": "In late 2021, CrowdStrike Intelligence first became aware of BlackCat/ALPHV advertising to",
+          "what": "CrowdStrike Intelligence first became aware of BlackCat/ALPHV advertising to affiliates on underground forums"
+        },
+        {
+          "v": "end of January 2022",
+          "q": "By the end of January 2022, within weeks of launching, BlackCat/ALPHV had already gained",
+          "what": "BlackCat/ALPHV had gained notoriety for its expertise and aggressive approach to extorting victims"
+        }
+      ],
+      "tools": [
+        {
+          "v": "sender2",
+          "q": "OverWatch quickly uncovered the adversary’s use of “sender2” —"
+        },
+        {
+          "v": "Exmatter",
+          "q": "identified as a file exfiltration tool (also known as Exmatter)"
+        },
+        {
+          "v": "PsExec",
+          "q": "executed remotely with PsExec from an unmanaged host"
+        }
+      ],
+      "techniques": [
+        {
+          "v": "remote execution with PsExec",
+          "q": "executed remotely with PsExec from an unmanaged host"
+        },
+        {
+          "v": "scheduled tasks via Group Policy Object settings",
+          "q": "used the customer’s Microsoft Group Policy Object (GPO) settings to author scheduled tasks"
+        },
+        {
+          "v": "masquerading as a legitimate security provider",
+          "q": "The ransomware executable file was masquerading under the name of a"
+        },
+        {
+          "v": "worming functionality",
+          "q": "its worming functionality with"
+        }
+      ],
+      "cves": [],
+      "figures": [
+        {
+          "v": "80% to 90%",
+          "q": "affiliates to retain a relatively generous 80% to 90% compared to the more typical 30% to"
+        }
+      ]
+    },
+    "subject": {
+      "type": "campaign",
+      "name": "BlackCat ransomware attack on a technology-sector organization"
+    },
+    "hedges": [
+      "The report says the adversary likely compiled the sender2 executable specifically for this intrusion.",
+      "The report says the system UUID query was likely to gather information.",
+      "Full visibility would have enabled quicker identification and potentially could have prevented initial access."
+    ]
+  },
+  "c556a8fa36fba850f0e816e63368c89eaf65ea59": {
+    "sha1": "c556a8fa36fba850f0e816e63368c89eaf65ea59",
+    "status": "read",
+    "partial": false,
+    "read_at": "2026-12-01T03:17:01Z",
+    "model": "sonnet",
+    "summary": "Netskope Threat Labs analyzes a BlackCat (ALPHV/Noberus) ransomware incident in which attackers used a contractor's account captured by a malicious browser extension, deployed ExMatter for data theft and the ransomware to over 2,000 machines via PsExec, and encrypted files. The report details the payload's configuration, options, and commands, and gives defensive advice.",
+    "kind": "incident",
+    "facts": {
+      "actors": [
+        {
+          "v": "BlackCat",
+          "q": "BlackCat (a.k.a. ALPHV and Noberus) is a Ransomware-as-a-Service (RaaS) group",
+          "by": "Netskope Threat Labs (the report)"
+        },
+        {
+          "v": "DEV-0237",
+          "q": "DEV-0237 (previously associated with Ryuk, Conti, and Hive)",
+          "by": "Microsoft, as cited in the report"
+        },
+        {
+          "v": "DEV-0504",
+          "q": "DEV-0504 (previously associated with Ryuk, REvil, BlackMatter, and Conti)",
+          "by": "Microsoft, as cited in the report"
+        }
+      ],
+      "sectors": [
+        {
+          "v": "Department of Defense",
+          "q": "a contractor that provides services to the U.S. Department of Defense and other government agencies"
+        }
+      ],
+      "countries": [],
+      "dates": [
+        {
+          "v": "November 2021",
+          "q": "BlackCat (a.k.a. ALPHV and Noberus) is a Ransomware-as-a-Service (RaaS) group that emerged in November 2021",
+          "what": "BlackCat emerged"
+        },
+        {
+          "v": "September 2022",
+          "q": "Recently, in September 2022, BlackCat claimed to have breached a contractor",
+          "what": "BlackCat claimed a breach of a contractor"
+        },
+        {
+          "v": "July 2022",
+          "q": "the BlackCat payload was also compiled in July 2022",
+          "what": "BlackCat payload compiled"
+        }
+      ],
+      "tools": [
+        {
+          "v": "PsExec",
+          "q": "Then, they used PsExec and a compromised domain account to deploy ExMatter to more"
+        },
+        {
+          "v": "ExMatter",
+          "q": "the attackers used a .NET data exfiltration tool known as ExMatter"
+        },
+        {
+          "v": "Confuser",
+          "q": "contains a popular .NET protection named Confuser."
+        },
+        {
+          "v": "WebDav",
+          "q": "this specific sample is trying to communicate with an IP address via WebDav"
+        },
+        {
+          "v": "Microsoft LAPS",
+          "q": "Technologies such as Microsoft LAPS can help to generate"
+        }
+      ],
+      "techniques": [
+        {
+          "v": "malicious browser extension",
+          "q": "The attacker used a malicious browser extension to capture the contractor’s account."
+        },
+        {
+          "v": "double-extortion",
+          "q": "They work with a double-extortion scheme, where data is"
+        },
+        {
+          "v": "self propagation via PsExec",
+          "q": "Enable/disable self propagation via PsExec"
+        }
+      ],
+      "cves": [],
+      "figures": [
+        {
+          "v": "more than 2,000 machines",
+          "q": "deploy ExMatter to more than 2,000 machines in the network"
+        },
+        {
+          "v": "4 KB and 64 MB",
+          "q": "this tool is only stealing files between 4 KB and 64 MB."
+        },
+        {
+          "v": "23 fields",
+          "q": "BlackCat ransomware’s configuration contains 23 fields:"
+        },
+        {
+          "v": "AES-128",
+          "q": "decrypt the configuration in runtime, using AES-128."
+        }
+      ]
+    },
+    "subject": {
+      "type": "incident",
+      "name": "BlackCat ransomware targeted attack"
+    },
+    "hedges": [
+      "BlackCat is also believed to be the successor of the Darkside and BlackMatter ransomware groups.",
+      "Due to the diversity of affiliates and targets, BlackCat may present different TTPs across the attacks.",
+      "They are likely the first ransomware group that allows you to search leaked data through keywords."
+    ]
   }
 }

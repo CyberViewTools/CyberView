@@ -615,25 +615,88 @@
   },
   "0b31fdea7483b8e5816ee5a0c71a4daf5c49bd5a": {
     "sha1": "0b31fdea7483b8e5816ee5a0c71a4daf5c49bd5a",
-    "status": "unread",
+    "status": "read",
     "partial": false,
-    "read_at": "2026-12-01T02:59:41Z",
+    "read_at": "2026-12-01T03:16:30Z",
     "model": "sonnet",
-    "summary": "",
-    "kind": "",
+    "summary": "SecurityScorecard describes an incident response engagement involving a new version of the BlackCat/ALPHV ransomware, identified by new command line parameters. The attacker entered through an unpatched Microsoft Exchange server with webshells, used credential dumping, network scanning, remote access and exfiltration tools, then deployed the ransomware.",
+    "kind": "incident",
     "facts": {
-      "actors": [],
+      "actors": [
+        {
+          "v": "BlackCat/ALPHV",
+          "q": "The BlackCat/ALPHV ransomware is a complex threat written in Rust that appeared in",
+          "by": "SecurityScorecard (the report itself)"
+        }
+      ],
       "sectors": [],
       "countries": [],
-      "dates": [],
-      "tools": [],
-      "techniques": [],
+      "dates": [
+        {
+          "v": "November 2021",
+          "q": "written in Rust that appeared in November 2021",
+          "what": "BlackCat/ALPHV ransomware first appeared"
+        },
+        {
+          "v": "September 6th, 2022",
+          "q": "Posted on September 6th, 2022",
+          "what": "Report published"
+        }
+      ],
+      "tools": [
+        {
+          "v": "Mimikatz",
+          "q": "Mimikatz was utilized to dump the credentials"
+        },
+        {
+          "v": "MobaXterm",
+          "q": "the ransomware installed the legitimate tools MobaXterm and mottynew.exe"
+        },
+        {
+          "v": "Process Hacker",
+          "q": "Process Hacker was also installed by the malware"
+        },
+        {
+          "v": "rclone",
+          "q": "The ransomware installed a tool called rclone"
+        },
+        {
+          "v": "MEGAsync",
+          "q": "A second tool called MEGAsync is also installed by the process"
+        },
+        {
+          "v": "WinRAR",
+          "q": "the malware compressed them using WinRAR or 7zip"
+        },
+        {
+          "v": "FileZilla",
+          "q": "installing tools such as FileZilla and WinSCP"
+        },
+        {
+          "v": "cURL",
+          "q": "the ransomware installed the cURL tool to download"
+        }
+      ],
+      "techniques": [
+        {
+          "v": "webshells",
+          "q": "Multiple webshells have been identified"
+        },
+        {
+          "v": "Remote Desktop Protocol",
+          "q": "the malware pivots from one machine to another via Remote Desktop Protocol (RDP)"
+        }
+      ],
       "cves": [],
       "figures": []
     },
-    "subject": null,
-    "hedges": [],
-    "reason": "value-not-in-quote",
-    "tries": 1
+    "subject": {
+      "type": "malware",
+      "name": "BlackCat"
+    },
+    "hedges": [
+      "The new version is identified based on previously undocumented command line parameters.",
+      "Some installed tools are said only to be ones that 'could be used' for exfiltration or LSASS dumping."
+    ]
   }
 }

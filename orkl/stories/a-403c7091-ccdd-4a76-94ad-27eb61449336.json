@@ -4,38 +4,38 @@
     "key": "a-403c7091-ccdd-4a76-94ad-27eb61449336",
     "kind": "actor",
     "name": "Operation RusticWeb",
-    "headline": "Operation RusticWeb: Rust-based payloads aimed at Indian defence and port entities",
-    "in_short": "SEQRITE Labs links Operation RusticWeb to Pakistan-linked groups and reports targeting of Indian government bodies. It attributes the campaigns to APT36 and SideCopy with high confidence.",
+    "headline": "Operation RusticWeb: Rust-based attacks on Indian defence and port bodies, tied by SEQRITE to APT36",
+    "in_short": "SEQRITE Labs links Operation RusticWeb to Transparent Tribe (APT36) and SideCopy. The campaigns target Indian government bodies, including the Air Force, shipyards and ports.",
     "sections": [
       {
         "h": "who",
         "sentences": [
           {
-            "t": "The catalogue lists Operation RusticWeb as a named threat activity, with no aliases recorded.",
+            "t": "The catalogue lists Operation RusticWeb as a named threat actor, with no aliases recorded.",
             "cites": [
               "catalogue"
             ]
           },
           {
-            "t": "SEQRITE Labs says RusticWeb is directly linked to APT36 with medium to high confidence, in the same way it describes SideCopy as a sub-team of APT36.",
-            "cites": [
-              "6ad77b985f6bb09a34b6c121621cbbc727001a2a"
-            ]
-          },
-          {
-            "t": "SEQRITE Labs attributes the campaigns it describes to both APT36 and SideCopy with high confidence.",
-            "cites": [
-              "6ad77b985f6bb09a34b6c121621cbbc727001a2a"
-            ]
-          },
-          {
-            "t": "SEQRITE Labs reports overlaps between three Pakistan-linked APT groups.",
-            "cites": [
-              "6ad77b985f6bb09a34b6c121621cbbc727001a2a"
-            ]
-          },
-          {
             "t": "SEQRITE Labs says Operation RusticWeb has used Rust-based payloads.",
+            "cites": [
+              "6ad77b985f6bb09a34b6c121621cbbc727001a2a"
+            ]
+          },
+          {
+            "t": "SEQRITE Labs says it attributes RusticWeb to APT36 with medium to high confidence, much as SideCopy acts as a sub-team of APT36.",
+            "cites": [
+              "6ad77b985f6bb09a34b6c121621cbbc727001a2a"
+            ]
+          },
+          {
+            "t": "The report attributes the campaigns to both APT36 and SideCopy with high confidence. SEQRITE describes all three as Pakistan-linked groups with overlaps.",
+            "cites": [
+              "6ad77b985f6bb09a34b6c121621cbbc727001a2a"
+            ]
+          },
+          {
+            "t": "Volexity, quoted in the report, noted only weak infrastructure links to SideCopy for the DISGOMOJI payload.",
             "cites": [
               "6ad77b985f6bb09a34b6c121621cbbc727001a2a"
             ]
@@ -52,13 +52,13 @@
             ]
           },
           {
-            "t": "According to SEQRITE Labs, these entities are administered under India's Ministry of Defence and its Ministry of Ports, Shipping and Waterways.",
+            "t": "The report says these entities fall under India's Ministry of Defence and its Ministry of Ports, Shipping and Waterways.",
             "cites": [
               "6ad77b985f6bb09a34b6c121621cbbc727001a2a"
             ]
           },
           {
-            "t": "One decoy in the report held contract details of Cochin Shipyard Limited from January 2024.",
+            "t": "One decoy carried contract details of Cochin Shipyard Limited from January 2024.",
             "cites": [
               "6ad77b985f6bb09a34b6c121621cbbc727001a2a"
             ]
@@ -69,49 +69,31 @@
         "h": "methods",
         "sentences": [
           {
-            "t": "SEQRITE Labs describes infections that begin with an archived shortcut file, and HTA files that are run through the MSHTA process.",
+            "t": "SEQRITE describes infections that start with an archived shortcut file. Other lures were macro-enabled template documents and MSI packages with an Indian Air Force theme.",
             "cites": [
               "6ad77b985f6bb09a34b6c121621cbbc727001a2a"
             ]
           },
           {
-            "t": "The report names malware including DISGOMOJI, Reverse RAT, Geta RAT, Action RAT, Cheex, Poseidon and Crimson RAT.",
+            "t": "The report names several remote access tools, including Reverse RAT, Geta RAT, Action RAT and Crimson RAT. Geta RAT is described as including browser stealing.",
             "cites": [
               "6ad77b985f6bb09a34b6c121621cbbc727001a2a"
             ]
           },
           {
-            "t": "DISGOMOJI uses a Discord server as command and control and emojis for communication, according to the report.",
+            "t": "Cheex, a USB copier, was used to steal documents and images from attached drives.",
             "cites": [
               "6ad77b985f6bb09a34b6c121621cbbc727001a2a"
             ]
           },
           {
-            "t": "Cheex is described as a USB copier that steals files from attached drives.",
+            "t": "DISGOMOJI uses a Discord server as command-and-control and emojis for communication. A final payload was fetched from Google Drive.",
             "cites": [
               "6ad77b985f6bb09a34b6c121621cbbc727001a2a"
             ]
           },
           {
-            "t": "Geta RAT is described as a .NET-based payload that includes browser stealing.",
-            "cites": [
-              "6ad77b985f6bb09a34b6c121621cbbc727001a2a"
-            ]
-          },
-          {
-            "t": "SEQRITE Labs says the group keeps targeting Linux with Poseidon, delivered through desktop shortcuts.",
-            "cites": [
-              "6ad77b985f6bb09a34b6c121621cbbc727001a2a"
-            ]
-          },
-          {
-            "t": "The report describes persistence through a cron job, AutoStart desktop entries, a run registry key and scheduled tasks.",
-            "cites": [
-              "6ad77b985f6bb09a34b6c121621cbbc727001a2a"
-            ]
-          },
-          {
-            "t": "Volexity mentioned weak infrastructure links to SideCopy for DISGOMOJI, according to the report.",
+            "t": "SEQRITE says the group also targets Linux, using Poseidon and desktop shortcuts. Persistence was set up through AutoStart desktop entries and a cron job.",
             "cites": [
               "6ad77b985f6bb09a34b6c121621cbbc727001a2a"
             ]
@@ -122,7 +104,7 @@
         "h": "operations",
         "sentences": [
           {
-            "t": "SEQRITE Labs published its report on 2024-07-25 after finding open directories that held payloads.",
+            "t": "SEQRITE Labs published its report on 25 July 2024. It describes open directories hosting payloads linked to these groups.",
             "cites": [
               "6ad77b985f6bb09a34b6c121621cbbc727001a2a"
             ]
@@ -134,39 +116,24 @@
             ]
           },
           {
-            "t": "It says the internet usage survey lure had appeared in earlier SideCopy campaigns since February 2023.",
+            "t": "SEQRITE says an internet usage survey lure had appeared in SideCopy campaigns since February 2023.",
             "cites": [
               "6ad77b985f6bb09a34b6c121621cbbc727001a2a"
             ]
-          },
-          {
-            "t": "SEQRITE Labs says traffic from victims in India, normally seen going to command servers in Germany, was being routed through other infrastructure.",
-            "cites": [
-              "6ad77b985f6bb09a34b6c121621cbbc727001a2a"
-            ]
-          }
-        ]
-      },
-      {
-        "h": "takeaway",
-        "sentences": [
-          {
-            "t": "Organizations that handle defence, port or shipping work should be cautious with unexpected archives, shortcut files and documents that ask for macros to be enabled.",
-            "cites": []
           }
         ]
       }
     ],
-    "status": "rejected",
+    "status": "parked",
     "based_on": "5efcad0bdd025ac2450e1f7a24a4f7ea2145abc5",
-    "tries": 1,
+    "tries": 2,
     "by": "CyberView Tools AI",
-    "written_at": "2026-12-01T02:58:53Z",
+    "written_at": "2026-12-01T03:15:28Z",
     "writer_model": "sonnet",
     "reasons": [
       "unbacked",
       "bare-attribution"
     ],
-    "written_run": "e6b288dc"
+    "written_run": "b356c3e3"
   }
 }

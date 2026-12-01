@@ -1,7 +1,7 @@
 {
   "cve_meta": [],
   "first_seen": "2026-11-29T06:01:30Z",
-  "updated_at": "2026-11-29T06:22:00Z",
+  "updated_at": "2026-12-01T00:17:54Z",
   "attack": [],
   "cves": [],
   "evidence": [
@@ -17,12 +17,12 @@
     "Deutschlandticket app"
   ],
   "tags": [],
-  "category": "outage",
+  "category": "incident",
   "status": "developing",
   "date": "2026-11-26",
-  "date_note": "Born's blog (published 27 November) quotes a reader saying the fault has existed since the previous day, 26 November; Tag24, relayed by the blog, dates the Dresden ticket-shop failure to Thursday morning, 26 November.",
-  "title": "HandyTicket Deutschland and Deutschlandticket apps reported disrupted since 26 November; ticket purchase and display not possible, Born's blog reports",
-  "org": "HandyTicket Deutschland",
+  "date_note": "Born's blog (27 November) dates the fault to 26 November; heise (30 November) says Init detected irregularities on 25 November and the apps malfunctioned from Thursday.",
+  "title": "Deutschlandticket and HandyTicket apps offline since 26 November; heise reports indications of a cyberattack at provider Init",
+  "org": "Init Cloud Solutions",
   "sector": "Transport",
   "country": "Germany",
   "place": "Germany",
@@ -31,12 +31,17 @@
   "pin_type": "country",
   "geo_basis": "country: the blog describes apps used across regional transport associations; no city is given for the provider",
   "severity": 2,
-  "source_tier": "aggregator",
-  "summary": "Born's IT blog, citing a reader, reports a technical fault in the HandyTicket Deutschland and Deutschlandticket apps since 26 November: tickets cannot be bought and bought tickets cannot be shown. Relaying Tag24, it says the Dresden transport company DVB said its ticket shop and 'DVB Mobil' were unavailable and inspectors were told to be lenient. No cause is stated.",
-  "plain": "Born's blog reports that since 26 November, German HandyTicket and Deutschlandticket apps have not let people buy or show tickets. No cause has been given.",
-  "exec": "Born's blog reports German mobile ticket apps down since 26 November; Dresden's DVB told inspectors to be lenient. No cause stated.",
-  "action": "No action needed; for awareness.",
+  "source_tier": "established",
+  "summary": "heise reports that several independent sources point to a cyberattack and IT security incident at Init Cloud Solutions, whose services run the Deutschlandticket app, handyticket.de and some local transport apps; Init itself speaks only of irregularities on a subsystem. Born's blog reported the apps' disruption since 26 November.",
+  "plain": "German ticket apps run by provider Init have been offline since 26 November. heise reports signs of a cyberattack; Init has not confirmed one.",
+  "exec": "heise reports signs of a cyberattack at Init, whose services run several German ticket apps; Init has not confirmed it.",
+  "action": "heise advises carrying other proof of purchase such as an emailed receipt or screenshot; a printed receipt is the safest option.",
   "sources": [
+    {
+      "name": "heise online",
+      "url": "https://www.heise.de/news/Hinweise-auf-Cyberattacke-Deutschlandticket-App-und-weitere-noch-offline-11543495.html",
+      "published": "2026-11-30"
+    },
     {
       "name": "Borns IT- und Windows-Blog",
       "url": "https://borncity.com/blog/2026/11/27/stoerung-bei-handyticket-deutschland-app-und-deutschlandticket-app/",
@@ -44,9 +49,9 @@
     }
   ],
   "validation": {
-    "state": "single_source",
-    "checked_at": "2026-11-29T06:01:30Z",
-    "note": "Only Born's blog was read; it relays a reader report, a moBiel notice and a Tag24 article (Tag24 and the operators' own pages were not read). No cause stated."
+    "state": "corroborated",
+    "checked_at": "2026-12-01T00:17:54Z",
+    "note": "heise online and Borns IT- und Windows-Blog (two publishers) report the apps offline since 26 November; only heise online reports indications of a cyberattack, citing independent sources, and Init has not explicitly confirmed one."
   },
   "sectors": {
     "values": [
@@ -57,18 +62,5 @@
   "surface": {
     "value": "unknown",
     "basis": "inferred"
-  },
-  "review": {
-    "state": "corrected",
-    "at": "2026-11-29T06:21:49Z",
-    "first_at": "2026-11-29T06:21:49Z",
-    "note": "exec said multi-day outage, stronger than source (since 26 Nov, over 24 hours per reader); reworded",
-    "flags": [],
-    "categories": [
-      "overstated",
-      "figure",
-      "misstated"
-    ]
-  },
-  "qa_checked_at": "2026-11-29T06:21:49Z"
+  }
 }

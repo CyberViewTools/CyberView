@@ -4,32 +4,44 @@
     "key": "a-e9f7f836-b77f-4f95-aa02-9e99d32faf1d",
     "kind": "actor",
     "name": "UNC2465",
-    "headline": "UNC2465: a Russian-speaking group behind the SmokedHam malvertising backdoor",
-    "in_short": "Orange Cyberdefense CERT links 2026 malvertising intrusions, which delivered the SmokedHam backdoor, to UNC2465 with moderate confidence. In one case, Qilin ransomware followed.",
+    "headline": "UNC2465: Russian-speaking, financially motivated group tied to malvertising and ransomware, says Orange Cyberdefense",
+    "in_short": "Orange Cyberdefense CERT links, with moderate confidence, a 2026 malvertising and SmokedHam backdoor campaign to UNC2465, a financially motivated group. The report suspects ties to Qilin, LockBit and Hunters International.",
     "sections": [
       {
         "h": "who",
         "sentences": [
           {
-            "t": "According to Orange Cyberdefense CERT, UNC2465 is a Russian-speaking, financially motivated threat group. It is also known as Storm-0241 and has been active since at least mid-2019.",
+            "t": "The catalogue lists UNC2465 as a threat actor, with no aliases or tools recorded.",
+            "cites": [
+              "catalogue"
+            ]
+          },
+          {
+            "t": "Orange Cyberdefense CERT describes UNC2465, also known as Storm-0241, as a Russian-speaking, financially motivated group active since at least mid-2019.",
             "cites": [
               "151dc0a02c21288bbb1bc0ed38dba74591f65c4b"
             ]
           },
           {
-            "t": "The report says Mandiant first mentioned the cluster in May 2021. It was documented more extensively in June 2021 and 2022.",
+            "t": "According to the report, Mandiant first mentioned the cluster in May 2021. It was documented more fully in June 2021 and 2022.",
             "cites": [
               "151dc0a02c21288bbb1bc0ed38dba74591f65c4b"
             ]
           },
           {
-            "t": "The report suspects UNC2465 may also have been associated with the LockBit and Hunters International ransomware-as-a-service operations.",
+            "t": "The report says the group is historically tied to DarkSide, LockBit and Hunters International. It suspects UNC2465 may have been associated with the LockBit and Hunters International ransomware-as-a-service operations.",
             "cites": [
               "151dc0a02c21288bbb1bc0ed38dba74591f65c4b"
             ]
           },
           {
             "t": "The report believes UNC2465 possibly became a Qilin affiliate at some point in 2025.",
+            "cites": [
+              "151dc0a02c21288bbb1bc0ed38dba74591f65c4b"
+            ]
+          },
+          {
+            "t": "The report says UNC2465 highly likely outsources some malware distribution to traffers, who are paid per installation or by profit share.",
             "cites": [
               "151dc0a02c21288bbb1bc0ed38dba74591f65c4b"
             ]
@@ -40,19 +52,19 @@
         "h": "targets",
         "sentences": [
           {
-            "t": "Between early February and early April 2026, Orange Cyberdefense CERT worked on malvertising incidents affecting three European clients.",
+            "t": "Between early February and early April 2026, Orange Cyberdefense CERT handled malvertising incidents affecting three European clients.",
             "cites": [
               "151dc0a02c21288bbb1bc0ed38dba74591f65c4b"
             ]
           },
           {
-            "t": "The lure was a fake download page spoofing Dell's RVTools page. RVTools is a Windows tool that VMware administrators use to collect information about virtual machine infrastructure.",
+            "t": "The lures posed as installers for RVTools, a VMware administration tool, and for Remote Desktop Manager. In one case the attackers spoofed Dell's RVTools download page.",
             "cites": [
               "151dc0a02c21288bbb1bc0ed38dba74591f65c4b"
             ]
           },
           {
-            "t": "In one intrusion, the actor targeted multiple Veeam backup servers, likely with a further goal in mind.",
+            "t": "In one intrusion, the attackers targeted multiple Veeam backup servers, likely with the intent to undermine recovery.",
             "cites": [
               "151dc0a02c21288bbb1bc0ed38dba74591f65c4b"
             ]
@@ -63,37 +75,43 @@
         "h": "methods",
         "sentences": [
           {
-            "t": "The report says UNC2465 has used malvertising for malware distribution over the last years. It says the group highly likely outsources some distribution to traffers, who are paid per installation or by profit share.",
+            "t": "The report says UNC2465 has used malvertising to distribute malware over the last years.",
             "cites": [
               "151dc0a02c21288bbb1bc0ed38dba74591f65c4b"
             ]
           },
           {
-            "t": "The report suspects visitors are triaged by country and user-agent. It adds that these checks might not be systematic.",
+            "t": "The campaign delivered a backdoor the report calls SmokedHam. All three infection chains the analysts saw used it.",
             "cites": [
               "151dc0a02c21288bbb1bc0ed38dba74591f65c4b"
             ]
           },
           {
-            "t": "The actor abused employee monitoring tools, TeraMind and Controlio, to blend in. Both installers start automatically at system boot through dedicated services.",
+            "t": "The report describes abuse of employee monitoring tools, TeraMind and Controlio, which can give attackers remote access. Both were set to start automatically at boot.",
             "cites": [
               "151dc0a02c21288bbb1bc0ed38dba74591f65c4b"
             ]
           },
           {
-            "t": "The report describes domain fronting, including through Cloudflare Workers, to hide the real command servers. It also describes reverse SSH tunnels for lateral movement.",
+            "t": "The actor also used Zoho Assist remote access software, Advanced IP Scanner, and reverse SSH tunnels for lateral movement.",
             "cites": [
               "151dc0a02c21288bbb1bc0ed38dba74591f65c4b"
             ]
           },
           {
-            "t": "The report notes code-signing certificates issued to mid-sized Asian businesses were used. Data was exfiltrated to remote AWS EC2 servers and two Amazon S3 buckets.",
+            "t": "The malware used domain fronting, including through Cloudflare Workers, to hide its real command servers. It also used code-signing certificates issued to mid-sized Asian businesses.",
             "cites": [
               "151dc0a02c21288bbb1bc0ed38dba74591f65c4b"
             ]
           },
           {
-            "t": "Some SmokedHam samples check the OS install date and uptime. The report says this may be a development artifact from testing environments rather than sandbox evasion.",
+            "t": "The report notes a related Python backdoor it tracks as Cacciatore. It says the link to SmokedHam is reasonably inferred from the delivery chain, not directly proven.",
+            "cites": [
+              "151dc0a02c21288bbb1bc0ed38dba74591f65c4b"
+            ]
+          },
+          {
+            "t": "The report suspects visitors are triaged by country and user-agent, but says these checks might not be systematic.",
             "cites": [
               "151dc0a02c21288bbb1bc0ed38dba74591f65c4b"
             ]
@@ -104,60 +122,47 @@
         "h": "operations",
         "sentences": [
           {
-            "t": "In early February 2026, the CSIRT team analyzed an infection chain that began when a user searched for RVTools. All three chains the analysts observed used the SmokedHam backdoor.",
+            "t": "In one intrusion, SmokedHam was followed by Qilin ransomware deployment on ESXi virtual machines, and a ransom note claimed the attack for Qilin.",
             "cites": [
               "151dc0a02c21288bbb1bc0ed38dba74591f65c4b"
             ]
           },
           {
-            "t": "In one intrusion, a ransomware encryption routine hit virtual machines on ESXi. A ransom note claimed the attack on behalf of the Qilin ransomware group.",
+            "t": "The report says data was exfiltrated to remote AWS EC2 servers and transferred to two Amazon S3 buckets.",
             "cites": [
               "151dc0a02c21288bbb1bc0ed38dba74591f65c4b"
             ]
           },
           {
-            "t": "In a separate incident in late March 2026, a similar NSIS installer delivered a Python backdoor the report calls Cacciatore. The link between SmokedHam and Cacciatore is reasonably inferred from the delivery chain, not directly proven.",
+            "t": "Orange Cyberdefense CERT attributes the activity to UNC2465 with only moderate confidence.",
             "cites": [
               "151dc0a02c21288bbb1bc0ed38dba74591f65c4b"
             ]
           },
           {
-            "t": "The report says the activity resembles a case Synacktiv observed in March 2025, which delivered Hunters International. It calls this a resemblance, not an attribution.",
+            "t": "The report says its analysis resembles a March 2025 Synacktiv case that delivered Hunters International. It calls this a resemblance, not an attribution.",
             "cites": [
               "151dc0a02c21288bbb1bc0ed38dba74591f65c4b"
             ]
           },
           {
-            "t": "The report makes the UNC2465 attribution with only a moderate confidence level.",
+            "t": "The report says it compared more than 30 samples retrieved in 2025 and 2026. It notes SmokedHam installer variants circulated around late October and late November 2025, and in early December 2025.",
             "cites": [
               "151dc0a02c21288bbb1bc0ed38dba74591f65c4b"
             ]
-          }
-        ]
-      },
-      {
-        "h": "takeaway",
-        "sentences": [
-          {
-            "t": "Administrators should download tools such as RVTools only from the vendor's own site, not from search ads.",
-            "cites": []
-          },
-          {
-            "t": "Teams should also review any employee monitoring or remote access software they did not install themselves.",
-            "cites": []
           }
         ]
       }
     ],
-    "status": "rejected",
+    "status": "parked",
     "based_on": "5c625c3ed4ecfeeceb4f9a241fdb62bcd5b61891",
-    "tries": 1,
+    "tries": 2,
     "by": "CyberView Tools AI",
-    "written_at": "2026-12-01T04:36:36Z",
+    "written_at": "2026-12-01T04:47:54Z",
     "writer_model": "sonnet",
     "reasons": [
       "unbacked"
     ],
-    "written_run": "aec68712"
+    "written_run": "1026eb50"
   }
 }

@@ -543,5 +543,122 @@
       "Crytek says it is not aware of misuse of any potentially impacted information.",
       "BleepingComputer was not told how many Crytek systems were encrypted."
     ]
+  },
+  "1b5836c415d16a3f0538cec41ca39c11d0aed5e0": {
+    "sha1": "1b5836c415d16a3f0538cec41ca39c11d0aed5e0",
+    "status": "read",
+    "partial": false,
+    "read_at": "2026-12-01T04:49:03Z",
+    "model": "sonnet",
+    "summary": "AhnLab ASEC describes a long-running campaign against Windows IIS web servers of Korean corporations since at least 2019. The actor uploads web shells, escalates privileges with Potato tools and PrintSpoofer, keeps access through scheduled tasks and Guest account privilege copying, and steals credentials with Mimikatz. Early goal was ad insertion; shadow copy deletion hints at possible ransomware. Indicators are listed.",
+    "kind": "actor-campaign",
+    "facts": {
+      "actors": [],
+      "sectors": [
+        {
+          "v": "hotels",
+          "q": "The Korean corporations with confirmed attack cases include hotels, telecommunications equipment"
+        },
+        {
+          "v": "online shopping malls",
+          "q": "manufacturers, online shopping malls, and international manufacturing companies, etc."
+        }
+      ],
+      "countries": [
+        {
+          "v": "Korean",
+          "q": "APT attack cases where the web servers of Korean corporations were continuously targeted"
+        }
+      ],
+      "dates": [
+        {
+          "v": "2019",
+          "q": "ASEC has confirmed that the threat actor has been continuously targeting Korean corporations since at least 2019",
+          "what": "earliest confirmed attacks by the threat actor"
+        },
+        {
+          "v": "2021",
+          "q": "the Korea Internet & Security Agency (KISA) published a report in 2021",
+          "what": "KISA published a report on ad-insertion infiltration cases"
+        }
+      ],
+      "tools": [
+        {
+          "v": "Mimikatz",
+          "q": "Afterward, the threat actor installed Mimikatz to collect credential information present in the currently infected system."
+        },
+        {
+          "v": "UserClone",
+          "q": "UserClone is a tool that provides functionality to create accounts in the Administrator group"
+        },
+        {
+          "v": "Sy_Runas",
+          "q": "Furthermore, the tool Sy_Runas is employed in the attacks."
+        },
+        {
+          "v": "Ladon",
+          "q": "the threat actor utilized the open-source hacking tool Ladon during their attack process."
+        },
+        {
+          "v": "PrintSpoofer",
+          "q": "there have been instances where other tools like PrintSpoofer or vulnerability PoC malware were also identified"
+        },
+        {
+          "v": "NetCat",
+          "q": "they also installed NetCat and"
+        },
+        {
+          "v": "ProcDump",
+          "q": "Sysinternals’ ProcDump to evade detection by security"
+        },
+        {
+          "v": "RunasCs",
+          "q": "Such malware includes RunasCs and Sy_Runas, both of which are being used by"
+        }
+      ],
+      "techniques": [
+        {
+          "v": "web shell installation via file upload vulnerability",
+          "q": "the threat actor exploited a file upload vulnerability on the affected corporation’s website to"
+        },
+        {
+          "v": "privilege escalation",
+          "q": "Potato privilege escalation malware are"
+        },
+        {
+          "v": "scheduled tasks for persistence",
+          "q": "registered tasks named “CredentialTask” and “CertificateTask”"
+        },
+        {
+          "v": "deletion of volume shadow copies",
+          "q": "the threat actor used Sy_Runas to delete volume shadow copies in infected systems"
+        }
+      ],
+      "cves": [
+        {
+          "v": "CVE-2019-1405",
+          "q": "COMahawk (CVE-2019-1405, CVE-2019-1322)"
+        },
+        {
+          "v": "CVE-2019-1322",
+          "q": "COMahawk (CVE-2019-1405, CVE-2019-1322)"
+        },
+        {
+          "v": "CVE-2020-0787",
+          "q": "CVE-2020-0787 [10],"
+        }
+      ],
+      "figures": []
+    },
+    "subject": {
+      "type": "campaign",
+      "name": "APT attacks targeting web services of Korean corporations"
+    },
+    "hedges": [
+      "Identifying this specific threat actor remains challenging due to the use of commonly known malware and tools",
+      "Logs of different threat actors could potentially be mixed together",
+      "The threat actor is assumed to be at least familiar with the Chinese language",
+      "Shadow copy deletion only suggests the actor may have other objectives like ransomware"
+    ]
   }
 }

@@ -51,26 +51,20 @@
     "key": "a-4147279a-3c05-4684-8b77-1d2fae28b0b4",
     "kind": "actor",
     "name": "NICKEL FOXCROFT",
-    "headline": "NICKEL FOXCROFT (APT37, ScarCruft): espionage group focused on Korea",
-    "in_short": "NICKEL FOXCROFT, also tracked as APT37 and ScarCruft, is described by vendors as a North Korea-linked espionage group. It mostly targets South Korea and uses shortcut-file lures, cloud-based control channels and remote access tools.",
+    "headline": "NICKEL FOXCROFT (APT37, ScarCruft): espionage actor focused on South Korea",
+    "in_short": "Vendors attribute NICKEL FOXCROFT, also tracked as APT37 and ScarCruft, to North Korea. It mainly targets South Korea, using phishing, shortcut-file lures and cloud services for command and control.",
     "sections": [
       {
         "h": "who",
         "sentences": [
           {
-            "t": "NICKEL FOXCROFT is tracked under many other names, including APT37, ScarCruft, Reaper, InkySquid, Group 123 and RICOCHET CHOLLIMA.",
+            "t": "The catalogue lists APT37, ScarCruft, Reaper, RICOCHET CHOLLIMA, InkySquid, Group 123 and Venus 121 among the aliases of NICKEL FOXCROFT, a name tracked by Secureworks.",
             "cites": [
               "catalogue"
             ]
           },
           {
-            "t": "The catalogue lists these tools for the group: Bluelight, Chinotto, GOLDBACKDOOR, KevDroid, KoSpy, PoorWeb, ROKRAT and final1stpy.",
-            "cites": [
-              "catalogue"
-            ]
-          },
-          {
-            "t": "CrowdStrike describes RICOCHET CHOLLIMA as a DPRK-nexus targeted intrusion adversary involved in espionage operations since at least 2016.",
+            "t": "CrowdStrike describes RICOCHET CHOLLIMA as a DPRK-nexus targeted intrusion adversary that has been involved in espionage since at least 2016.",
             "cites": [
               "d05f74add08e022ef631c1d55dac87636f641e08"
             ]
@@ -83,12 +77,10 @@
           },
           {
             "t": "ESET says ScarCruft, also known as APT37 or Reaper, has operated since at least 2012 and is suspected to be a North Korean espionage group.",
-            "cites": [
-              "68b4b737b3c7a1f57bee8e279500eacaab3b2930"
-            ]
+            "cites": []
           },
           {
-            "t": "Genians says some researchers class KONNI, Kimsuky and APT37 as one group, because they overlap in targets and infrastructure. Genians cites the MSMT report, which assesses Kimsuky and KONNI as distinct groups.",
+            "t": "Genians says the KONNI activity overlaps with Kimsuky and APT37 in targets and infrastructure, and that some researchers classify them as one group. It cites the MSMT report, which assesses Kimsuky and KONNI as distinct groups.",
             "cites": [
               "d0a0a5f2b671b004318874f8d2683e3ce5bd42f3"
             ]
@@ -105,27 +97,19 @@
             ]
           },
           {
-            "t": "ESET says ScarCruft seems interested mainly in government and military organizations. It says the group primarily focuses on South Korea, though other Asian countries have also been targeted.",
-            "cites": [
-              "68b4b737b3c7a1f57bee8e279500eacaab3b2930"
-            ]
+            "t": "ESET says ScarCruft seems interested mainly in government and military organizations. It says the group focuses primarily on South Korea, though other Asian countries have also been targeted.",
+            "cites": []
           },
           {
-            "t": "AhnLab's ASEC says the group, which it calls RedEyes, targets individuals such as human rights activists, reporters and North Korean defectors.",
+            "t": "AhnLab's ASEC says the group targets individuals such as human rights activists, reporters and North Korean defectors.",
             "cites": [
               "5c7412f41750686d04fcdc582d97efff5b043a5b"
             ]
           },
           {
-            "t": "Genians reported a March 2025 spear phishing campaign it attributes to APT37. It targeted activists focused on North Korea, using lures that posed as a South Korean national security think tank.",
+            "t": "The 360 Advanced Threat Research Institute reports a campaign aimed at government personnel and corporations in South Korea and Asia.",
             "cites": [
-              "6bc8f6928136857afc21813e6ed5c27427f3d106"
-            ]
-          },
-          {
-            "t": "ESET reports a trojanized video game platform for Yanbian, China. It infers the main targets are ethnic Koreans there, most likely refugees or defectors.",
-            "cites": [
-              "68b4b737b3c7a1f57bee8e279500eacaab3b2930"
+              "28ca30af74645877c18b6ca1c60a9c8873987815"
             ]
           }
         ]
@@ -134,33 +118,33 @@
         "h": "methods",
         "sentences": [
           {
-            "t": "Zscaler ThreatLabz says APT37 has abused Windows shortcut (LNK) files as an initial vector for years.",
+            "t": "Zscaler ThreatLabz says APT37 has abused Windows shortcut (LNK) files as an initial attack vector for years.",
             "cites": [
               "d93d4e91ffcef2852aee0867f487dd1355f684c3"
             ]
           },
           {
-            "t": "A Zscaler analysis found that LNK and Windows help file (CHM) lures drop a decoy document and backdoors. One report describes a Rust backdoor, Rustonotto, and a PowerShell backdoor, Chinotto.",
-            "cites": [
-              "a7a66566cdd12df0b483f89b2d64103dffa4791e"
-            ]
-          },
-          {
-            "t": "A malware analysis says RokRat, the group's remote access tool, uses the cloud services pCloud, Yandex and Dropbox for command and control. Its infection starts with phishing emails that carry ZIP files with hidden LNK shortcuts.",
+            "t": "One RokRat analysis describes phishing emails with ZIP attachments that hide LNK shortcuts. These start a multi-stage PowerShell and batch chain that loads the payload in memory.",
             "cites": [
               "809d2511cc72fc1d1433cc2fa5d9736013637b33"
             ]
           },
           {
-            "t": "ASEC reported an attack that exploited the old Hangul word processor flaw CVE-2017-8291. A payload hidden in a JPEG image installed a backdoor named M2RAT, which sends keystrokes, documents and screenshots to its server.",
+            "t": "The same analysis says RokRat uses the cloud services pCloud, Yandex and Dropbox as command-and-control channels.",
+            "cites": [
+              "809d2511cc72fc1d1433cc2fa5d9736013637b33"
+            ]
+          },
+          {
+            "t": "ASEC reported that the group exploited an old Hangul word processor flaw, CVE-2017-8291. A payload hidden in a JPEG image, using steganography, then installed a new backdoor named M2RAT.",
             "cites": [
               "5c7412f41750686d04fcdc582d97efff5b043a5b"
             ]
           },
           {
-            "t": "360 Advanced Threat Research Institute says a 2024 RokRat variant adds anti-forensic cleanup and process hollowing.",
+            "t": "The catalogue lists these tools for the actor: Bluelight, Chinotto, GOLDBACKDOOR, KevDroid, KoSpy, PoorWeb, ROKRAT and final1stpy.",
             "cites": [
-              "28ca30af74645877c18b6ca1c60a9c8873987815"
+              "catalogue"
             ]
           }
         ]
@@ -169,33 +153,35 @@
         "h": "operations",
         "sentences": [
           {
-            "t": "Zscaler reported the Ruby Jumper campaign on 2026-02-26. It spreads through removable media to reach air-gapped networks, using tools named RESTLEAF, SNAKEDROPPER and THUMBSBD.",
+            "t": "Genians attributes Operation ToyBox Story to APT37. In March 2025, spear phishing lures impersonated a South Korean national security think tank and targeted activists focused on North Korea. Malicious LNK files in ZIP archives delivered RoKRAT.",
+            "cites": [
+              "6bc8f6928136857afc21813e6ed5c27427f3d106"
+            ]
+          },
+          {
+            "t": "ESET reports that ScarCruft trojanized Windows and Android components of a video game platform for Yanbian, China, delivering an Android version of its BirdCall backdoor. The attack was probably ongoing since late 2024.",
+            "cites": []
+          },
+          {
+            "t": "ESET infers the primary targets are ethnic Koreans in Yanbian, most likely refugees or defectors.",
+            "cites": []
+          },
+          {
+            "t": "Zscaler's report, published on 2026-02-26, describes the Ruby Jumper campaign by APT37. It spreads through removable media to reach air-gapped networks. The report says that, to its knowledge, this is the first time APT37 has abused Zoho WorkDrive.",
             "cites": [
               "d93d4e91ffcef2852aee0867f487dd1355f684c3"
             ]
           },
           {
-            "t": "Zscaler says that, to its knowledge, this was the first time APT37 had abused Zoho WorkDrive.",
+            "t": "A September 2025 ThreatLabz report on APT37 describes chains that start with a shortcut file or a Windows help file. They drop the Rust backdoor Rustonotto and the PowerShell backdoor Chinotto, and later deliver the FadeStealer data-theft tool.",
             "cites": [
-              "d93d4e91ffcef2852aee0867f487dd1355f684c3"
+              "a7a66566cdd12df0b483f89b2d64103dffa4791e"
             ]
           },
           {
-            "t": "ESET reports that ScarCruft trojanized Windows and Android components of a game platform, delivering an Android version of its BirdCall backdoor. The attack was probably ongoing since late 2024.",
-            "cites": [
-              "68b4b737b3c7a1f57bee8e279500eacaab3b2930"
-            ]
-          },
-          {
-            "t": "Lookout attributes the KoSpy Android spyware to APT37 with medium confidence. It says the samples date from March 2022 to March 2024 and that North Korean groups share infrastructure and techniques, which makes attribution harder.",
+            "t": "Lookout attributes the KoSpy Android spyware to APT37 with medium confidence. Samples date from March 2022 to March 2024. Lookout notes that North Korean groups share infrastructure, targeting and techniques, which makes attribution harder.",
             "cites": [
               "70e6aaa207a65eed4b4833d0696a7d4e130bda33"
-            ]
-          },
-          {
-            "t": "S2W judged that a December 2020 watering-hole attack, which delivered a ROKRAT variant, related to Scarcruft. It called this a judgement, not a confirmed attribution.",
-            "cites": [
-              "86e496f986f55f6c0b0191ce30111a6769ca7696"
             ]
           }
         ]
@@ -204,22 +190,29 @@
         "h": "takeaway",
         "sentences": [
           {
-            "t": "Treat shortcut files inside archives, and unexpected document attachments, as suspect. Keep Hangul word processor software up to date, and monitor for PowerShell activity and unusual traffic to cloud storage services.",
+            "t": "Treat unexpected shortcut files and archives that arrive by email with caution, especially if you work on Korea-related topics.",
             "cites": []
+          },
+          {
+            "t": "The 360 Advanced Threat Research Institute advises email filtering, PowerShell monitoring and application allowlisting.",
+            "cites": [
+              "28ca30af74645877c18b6ca1c60a9c8873987815"
+            ]
           }
         ]
       }
     ],
-    "status": "rejected",
+    "status": "parked",
     "based_on": "7604088d02ad19d1df166232aa6cc8160db07217",
-    "tries": 1,
+    "tries": 2,
     "by": "CyberView Tools AI",
-    "written_at": "2026-12-01T04:35:51Z",
+    "written_at": "2026-12-01T04:47:41Z",
     "writer_model": "sonnet",
     "reasons": [
       "unbacked",
-      "bare-attribution"
+      "bare-attribution",
+      "uncited"
     ],
-    "written_run": "ee025b57"
+    "written_run": "326f15d2"
   }
 }

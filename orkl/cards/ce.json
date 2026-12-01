@@ -790,25 +790,82 @@
   },
   "cea240bf3c483f330a26156a27549192f4ae052e": {
     "sha1": "cea240bf3c483f330a26156a27549192f4ae052e",
-    "status": "unread",
+    "status": "read",
     "partial": false,
-    "read_at": "2026-12-01T08:28:21Z",
+    "read_at": "2026-12-01T08:53:43Z",
     "model": "sonnet",
-    "summary": "",
-    "kind": "",
+    "summary": "Kaspersky analysis of a long-running cyber-espionage campaign dubbed Kimsuky against South Korean think-tanks and related organizations. Malware uses a Bulgarian free email service for command and control, with single-function modules for keylogging, directory listing, HWP document theft and a modified TeamViewer remote-control tool. The report suggests a North Korean origin based on registration names and Chinese IP ranges, but concedes this is not conclusive.",
+    "kind": "actor-campaign",
     "facts": {
-      "actors": [],
-      "sectors": [],
-      "countries": [],
+      "actors": [
+        {
+          "v": "North Korea",
+          "q": "Finally, this geo-location supports the likely theory that the attackers behind Kimsuky are based in North Korea.",
+          "by": "the report (Kaspersky), as a likely theory and not a confirmed finding"
+        }
+      ],
+      "sectors": [
+        {
+          "v": "think-tanks",
+          "q": "we have been monitoring an ongoing cyber-espionage campaign"
+        }
+      ],
+      "countries": [
+        {
+          "v": "South Korea",
+          "q": "The Sejong Institute is a non-profit private organization for public interest and a leading think tank in South Korea"
+        },
+        {
+          "v": "China",
+          "q": "Among the organizations we counted, 11 are based in South Korea and two entities reside in China."
+        }
+      ],
       "dates": [],
-      "tools": [],
-      "techniques": [],
+      "tools": [
+        {
+          "v": "TeamViewer",
+          "q": "Instead, the author modified TeamViewer client version 5.0.9104."
+        },
+        {
+          "v": "Win7Elevate",
+          "q": "the malicious library uses the Metasploit Framework’s open-source code Win7Elevate to inject malicious code into explorer.exe"
+        }
+      ],
+      "techniques": [
+        {
+          "v": "spear-phishing",
+          "q": "The malicious samples we found are the early stage malware most often delivered by spear-phishing e-mails."
+        },
+        {
+          "v": "keystroke logging",
+          "q": "Keystroke logging"
+        },
+        {
+          "v": "disabling firewall",
+          "q": "At system startup, the basic library disables the system firewall and any AhnLab firewall"
+        }
+      ],
       "cves": [],
-      "figures": []
+      "figures": [
+        {
+          "v": "ten IP-addresses",
+          "q": "During our analysis, we observed ten IP-addresses used by the Kimsuky operators."
+        },
+        {
+          "v": "11 are based in South Korea",
+          "q": "Among the organizations we counted, 11 are based in South Korea and two entities reside in China."
+        }
+      ]
     },
-    "subject": null,
-    "hedges": [],
-    "reason": "quote-not-in-text",
-    "tries": 1
+    "subject": {
+      "type": "campaign",
+      "name": "Kimsuky"
+    },
+    "hedges": [
+      "we can't be certain that these are the real names of the attackers",
+      "We concede that this registration data does not provide concrete, indisputable information about the attackers",
+      "Full list of victims remains unknown",
+      "The report has not identified how the malware is distributed; spear-phishing is only suggested as the likely vector"
+    ]
   }
 }

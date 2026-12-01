@@ -470,5 +470,101 @@
     "hedges": [],
     "reason": "value-not-in-quote",
     "tries": 2
+  },
+  "3ec43dbf769f6105b906dce74315b7f041d49317": {
+    "sha1": "3ec43dbf769f6105b906dce74315b7f041d49317",
+    "status": "read",
+    "partial": false,
+    "read_at": "2026-12-01T10:42:21Z",
+    "model": "sonnet",
+    "summary": "AdvIntel describes how the Conti ransomware group removes victims' backups, especially Veeam, to force ransom payment. Conti starts with targeted spam delivering Cobalt Strike, then uses Atera and Ngrok for persistence and Rclone for exfiltration. It compromises Veeam accounts, steals and deletes backups, then encrypts. The report lists mitigations and Veeam hardening advice.",
+    "kind": "actor-campaign",
+    "facts": {
+      "actors": [
+        {
+          "v": "Conti",
+          "q": "Conti is a top-tier Russian-speaking ransomware group",
+          "by": "AdvIntel (the report itself)"
+        }
+      ],
+      "sectors": [],
+      "countries": [],
+      "dates": [
+        {
+          "v": "September 29, 2021",
+          "q": "AdvIntel September 29, 2021",
+          "what": "Report publication date"
+        },
+        {
+          "v": "2021",
+          "q": "This can be illustrated by the 2021 Cobalt Strike Beacon Backdoor campaign which AdvIntel observed.",
+          "what": "Cobalt Strike campaign observed by AdvIntel illustrating backup removal"
+        }
+      ],
+      "tools": [
+        {
+          "v": "Cobalt Strike",
+          "q": "Routinely, Conti initiates their attacks via spam messages with direct Cobalt Strike beacon backdoor delivery."
+        },
+        {
+          "v": "Atera",
+          "q": "Conti is leveraging a legitimate remote management agent Atera to"
+        },
+        {
+          "v": "Ngrok",
+          "q": "The same can be applied to Ngrok, which Conti leverages in order to"
+        },
+        {
+          "v": "Rclone",
+          "q": "The data exfiltration itself is typically done via Rclone weaponization."
+        },
+        {
+          "v": "Mimikatz",
+          "q": "I. Mimikatz and DCsync of Veeam users"
+        },
+        {
+          "v": "TrickBot",
+          "q": "Sometimes Conti uses corporate VPN compromise and TrickBot delivery as an alternative means for attack initiation."
+        }
+      ],
+      "techniques": [
+        {
+          "v": "spam messages",
+          "q": "Routinely, Conti initiates their attacks via spam messages with direct Cobalt Strike beacon backdoor delivery."
+        },
+        {
+          "v": "Rclone weaponization",
+          "q": "The data exfiltration itself is typically done via Rclone weaponization."
+        },
+        {
+          "v": "DCsync",
+          "q": "I. Mimikatz and DCsync of Veeam users"
+        },
+        {
+          "v": "Pass-The-Hash",
+          "q": "b. Pass-The-Hash technnque:"
+        },
+        {
+          "v": "corporate VPN compromise",
+          "q": "Sometimes Conti uses corporate VPN compromise and TrickBot delivery as an alternative means for attack initiation."
+        },
+        {
+          "v": "Backup Removal",
+          "q": "Cobalt Strike Backup Removal Sequence"
+        }
+      ],
+      "cves": [],
+      "figures": []
+    },
+    "subject": {
+      "type": "campaign",
+      "name": "Conti backup removal"
+    },
+    "hedges": [
+      "Veeam says there is little it can do to protect an installation once attackers hold domain admin access",
+      "Immutable repositories are considered safe only if configured correctly",
+      "Enabled backups can likely lead to data recovery with zero payments, per the report",
+      "Conti negotiation strategy is based on AdvIntel sensitive source intelligence"
+    ]
   }
 }

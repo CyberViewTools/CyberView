@@ -741,7 +741,7 @@
   },
   "b76743a97db3664476bc8d8a49b64aecb30e6d28": {
     "sha1": "b76743a97db3664476bc8d8a49b64aecb30e6d28",
-    "status": "read",
+    "status": "unread",
     "partial": false,
     "read_at": "2026-11-28T00:06:00Z",
     "model": "sonnet",
@@ -830,7 +830,15 @@
         "note": "summary: The claim that the title field names an unrelated 2016 CrowdStrike piece is not in the report text. The text's title is 'Field Device Ethernet Card Vul",
         "by": "auditor"
       }
-    ]
+    ],
+    "reason": "audit-wrong",
+    "tries": 2,
+    "audit": {
+      "at": "2026-12-01T00:11:50Z",
+      "ok": false,
+      "note": "summary: States flatly that Ethernet cards in field devices accept firmware uploads without authentication. The text hedges this: 'in most cases' there is no ef",
+      "by": "auditor"
+    }
   },
   "b7a30e31147edc126c459afbc50c59cabc8e9836": {
     "sha1": "b7a30e31147edc126c459afbc50c59cabc8e9836",
@@ -1067,25 +1075,86 @@
   },
   "b72dbf34d19c2e81a6423b47899157bb1015add8": {
     "sha1": "b72dbf34d19c2e81a6423b47899157bb1015add8",
-    "status": "unread",
+    "status": "read",
     "partial": false,
-    "read_at": "2026-11-27T16:24:33Z",
-    "model": "haiku",
-    "summary": "",
-    "kind": "",
+    "read_at": "2026-12-01T00:15:36Z",
+    "model": "sonnet",
+    "summary": "BleepingComputer reports that LockBit ransomware's Tor data leak sites were knocked offline by a DDoS attack after the group leaked data allegedly stolen from Entrust. LockBit's representative blamed Entrust and said Accenture had tried something similar. The report says it is unclear who is behind the attacks, and that ALPHV's leak sites were also down.",
+    "kind": "incident",
     "facts": {
-      "actors": [],
-      "sectors": [],
+      "actors": [
+        {
+          "v": "LockBit",
+          "q": "Last week, LockBit claimed responsibility for the attack and began leaking data Friday evening.",
+          "by": "LockBit's own claim, as reported by BleepingComputer"
+        },
+        {
+          "v": "ALPHV",
+          "q": "The ALPHV ransomware operation's data leak sites were also down this weekend in what is believed to be a DDoS attack.",
+          "by": "BleepingComputer"
+        }
+      ],
+      "sectors": [
+        {
+          "v": "digital security",
+          "q": "In late July, digital security giant Entrust confirmed a cyberattack disclosing that threat actors had stolen data from its"
+        }
+      ],
       "countries": [],
-      "dates": [],
+      "dates": [
+        {
+          "v": "2022-08-22",
+          "q": "Published: 2022-08-22",
+          "what": "Publication date of the report"
+        },
+        {
+          "v": "June",
+          "q": "network during an intrusion in June.",
+          "what": "Intrusion into Entrust's network"
+        },
+        {
+          "v": "late July",
+          "q": "In late July, digital security giant Entrust confirmed a cyberattack",
+          "what": "Entrust confirmed the cyberattack"
+        }
+      ],
       "tools": [],
-      "techniques": [],
+      "techniques": [
+        {
+          "v": "DDoS",
+          "q": "The LockBit ransomware operation's data leak sites have been shut down over the weekend due to a DDoS attack telling"
+        }
+      ],
       "cves": [],
-      "figures": []
+      "figures": [
+        {
+          "v": "30 screenshots",
+          "q": "This leak consisted of 30 screenshots of data allegedly stolen from Entrust"
+        },
+        {
+          "v": "$8 million",
+          "q": "This chat indicates that the initial ransom demand was $8 million and dropped to $6.8 million"
+        },
+        {
+          "v": "$6.8 million",
+          "q": "This chat indicates that the initial ransom demand was $8 million and dropped to $6.8 million"
+        },
+        {
+          "v": "400 requests a second",
+          "q": "\"400 requests a second"
+        }
+      ]
     },
-    "subject": null,
-    "hedges": [],
-    "reason": "value-not-in-quote",
-    "tries": 1
+    "subject": {
+      "type": "incident",
+      "name": "DDoS attack on LockBit leak sites after Entrust data leak"
+    },
+    "hedges": [
+      "BleepingComputer could not independently confirm which group was behind the Entrust ransomware attack",
+      "BleepingComputer has been unable to confirm if LockBitSupp's Accenture statement is true",
+      "It is unclear if Entrust, an affiliated cybersecurity company, or a rival threat actor is conducting the attacks",
+      "It is not known if the ALPHV and LockBit DDoS attacks are related",
+      "The Entrust data shown was described as allegedly stolen"
+    ]
   }
 }

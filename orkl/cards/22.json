@@ -79,5 +79,116 @@
         "by": "auditor"
       }
     ]
+  },
+  "225eae6e0b599c15e699a9f5eea54b0a47296544": {
+    "sha1": "225eae6e0b599c15e699a9f5eea54b0a47296544",
+    "status": "read",
+    "partial": false,
+    "read_at": "2026-12-01T00:15:03Z",
+    "model": "sonnet",
+    "summary": "SOCRadar describes an exposed staging server belonging to an extortion operator who compromised a Japanese real estate services company, then used a stored SSH key and a reused database password to reach nearly 20 other sites on shared hosting between October 9 and 11, 2026. Member data, a Taiwanese company's databases and email were taken. A weaponized PHP2Shell reproducer package was added October 21, after the extortion wave. The files show no successful PHP2Shell exploitation.",
+    "kind": "actor-campaign",
+    "facts": {
+      "actors": [
+        {
+          "v": "kkkkevin777",
+          "q": "The ransom pages and contact addresses use the handle kkkkevin777.",
+          "by": "SOCRadar Threat Research Unit (the report itself)"
+        }
+      ],
+      "sectors": [
+        {
+          "v": "real estate",
+          "q": "The campaign focused on Japanese real estate and property-buying websites in October 2026."
+        }
+      ],
+      "countries": [
+        {
+          "v": "Japanese",
+          "q": "The campaign focused on Japanese real estate and property-buying websites in October 2026."
+        },
+        {
+          "v": "Taiwanese",
+          "q": "A Taiwanese company’s Windows server was also accessed later in October"
+        }
+      ],
+      "dates": [
+        {
+          "v": "October 21",
+          "q": "The PHP2Shell tooling only arrived on the server on October 21",
+          "what": "PHP2Shell tooling arrived on the operator's server"
+        },
+        {
+          "v": "October 22 and 23, 2026",
+          "q": "On October 22 and 23, 2026, the operator pulled data from a Windows server hosted in Taiwan through a web",
+          "what": "Data pulled from a Windows server in Taiwan"
+        },
+        {
+          "v": "October 11, 2026, 04:00 JST",
+          "q": "shows a countdown to October 11, 2026, 04:00 JST",
+          "what": "Ransom negotiation deadline shown on admin panel page"
+        }
+      ],
+      "tools": [
+        {
+          "v": "PHP2Shell",
+          "q": "and then turned to PHP2Shell,"
+        },
+        {
+          "v": "PowerShell",
+          "q": "paired with a PowerShell agent that polls for commands every 30 seconds"
+        }
+      ],
+      "techniques": [
+        {
+          "v": "PHP web shells",
+          "q": "Placed PHP web shells under an image upload directory, using random 32-character file names"
+        },
+        {
+          "v": "cron job",
+          "q": "installed a cron job that rewrote them every minute"
+        },
+        {
+          "v": "stored SSH key",
+          "q": "Shared hosting accounts were reached with a stored SSH key and a database password reused across sites,"
+        }
+      ],
+      "cves": [
+        {
+          "v": "CVE-2026-109618",
+          "q": "the pair of unauthenticated PHP flaws tracked as CVE-2026-109618 and CVE-2026-109619"
+        },
+        {
+          "v": "CVE-2026-109619",
+          "q": "the pair of unauthenticated PHP flaws tracked as CVE-2026-109618 and CVE-2026-109619"
+        }
+      ],
+      "figures": [
+        {
+          "v": "16,061 member records",
+          "q": "Stolen data on the server includes 16,061 member records with plaintext passwords, income and savings"
+        },
+        {
+          "v": "more than 3,800 files",
+          "q": "more than 3,800 files, including a weaponized copy of the PHP2Shell reproducer package"
+        },
+        {
+          "v": "730 emails",
+          "q": "730 emails from a company mailbox dated 2024 to 2026"
+        }
+      ]
+    },
+    "subject": {
+      "type": "campaign",
+      "name": "PHP2Shell Weaponized After Japanese Real Estate Extortion"
+    },
+    "hedges": [
+      "The server does not show how the operator first got into the real estate sites.",
+      "The files contain no saved output showing a successful PHP2Shell exploitation of a live site.",
+      "The identity leads are not a confirmed identity.",
+      "Publication of the forum post is not confirmed.",
+      "Whether the second contact address belongs to the same person, a partner or a buyer of access is not established.",
+      "The 167,000 member figure is the operator's claim; the server holds a member export of more than 16,000 records."
+    ]
   }
 }

@@ -646,5 +646,85 @@
       "It is unclear how much total data was stolen.",
       "EPM had not yet responded to BleepingComputer's request for comment."
     ]
+  },
+  "f949c06eee3dd00c646c5e9329d1efff475547bf": {
+    "sha1": "f949c06eee3dd00c646c5e9329d1efff475547bf",
+    "status": "read",
+    "partial": false,
+    "read_at": "2026-12-01T02:47:39Z",
+    "model": "sonnet",
+    "summary": "BleepingComputer reports that Black Kingdom ransomware operators are targeting organizations with unpatched Pulse Secure VPN software. A honeypot caught the malware, and the Polish firm REDTEAM.PL analyzed it. It persists via a scheduled task mimicking a Google Chrome task and contacts an attacker-controlled server. A ransom note demanded $10,000 in bitcoin; the wallet showed two incoming transactions.",
+    "kind": "malware-analysis",
+    "facts": {
+      "actors": [],
+      "sectors": [
+        {
+          "v": "enterprises",
+          "q": "Operators of Black Kingdom ransomware are targeting enterprises with unpatched Pulse"
+        }
+      ],
+      "countries": [
+        {
+          "v": "Poland",
+          "q": "REDTEAM.PL, a company offering cybersecurity services based in Poland"
+        }
+      ],
+      "dates": [
+        {
+          "v": "April 2019",
+          "q": "a critical vulnerability affecting earlier versions of Pulse Secure VPN that was patched in April 2019",
+          "what": "CVE-2019-11510 was patched"
+        },
+        {
+          "v": "late February",
+          "q": "Black Kingdom ransomware was first spotted in late February by security",
+          "what": "Black Kingdom ransomware first spotted"
+        }
+      ],
+      "tools": [
+        {
+          "v": "PowerShell",
+          "q": "runs a Base64-encoded string code in a hidden PowerShell window"
+        },
+        {
+          "v": "reverse.ps1",
+          "q": "fetch a script named “reverse.ps1” that is likely used"
+        }
+      ],
+      "techniques": [
+        {
+          "v": "scheduled task",
+          "q": "impersonating a legitimate scheduled task for Google Chrome"
+        }
+      ],
+      "cves": [
+        {
+          "v": "CVE-2019-11510",
+          "q": "They’re exploiting CVE-2019-11510, a critical vulnerability affecting earlier versions of Pulse"
+        }
+      ],
+      "figures": [
+        {
+          "v": "$10,000",
+          "q": "It dropped the following ransom note asking for $10,000 to be deposited to a bitcoin wallet"
+        },
+        {
+          "v": "0.55BTC",
+          "q": "two incoming transactions totaling 0.55BTC, converted to $5,200 at the moment of writing."
+        },
+        {
+          "v": ".DEMON",
+          "q": "found that it appended the .DEMON extension to encrypted files."
+        }
+      ]
+    },
+    "subject": {
+      "type": "malware",
+      "name": "Black Kingdom ransomware"
+    },
+    "hedges": [
+      "The reverse.ps1 script is described as 'likely used to open a reverse shell' on the compromised host.",
+      "The script could not be retrieved, 'probably because the server hosting it was blocked before the payload could be delivered'."
+    ]
   }
 }

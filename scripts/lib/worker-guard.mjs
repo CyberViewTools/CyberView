@@ -43,17 +43,47 @@ const scriptsFor = (mode) => (mode === "job" ? { ...WORKER_SCRIPTS, ...JOB_SCRIP
 export const workerBashRules = () => [...Object.keys(WORKER_SCRIPTS).map((s) => `Bash(node ${s}:*)`), "Bash(date:*)"];
 
 // shell syntax that can run something other than the command it starts with, or write a file behind the Write tool's back
-const SHELL_TRICKS = /[`$<>]|\(\)|\\\n/;
-const SPLIT = /\s*(?:&&|\|\||;|\||\n)\s*/;
+const TRICK = "redirection, substitution and subshells are not allowed for a worker";
+
+/** Pure: split a command the way the shell would, without running anything. Quotes are honoured: inside '...' every
+ *  character is literal; inside "..." the shell still expands $, ` and \, so those are refused; outside quotes
+ *  `, $, <, >, ( and ) are refused, and &&, ||, ;, | and newlines separate commands. -> {segments: string[][], problem} */
+export function shellWords(cmd) {
+  const s = String(cmd || ""), segments = [];
+  let words = [], word = "", inWord = false, q = "";
+  const endWord = () => { if (inWord) words.push(word); word = ""; inWord = false; };
+  const endSeg = () => { endWord(); if (words.length) segments.push(words); words = []; };
+  for (let i = 0; i < s.length; i++) {
+    const ch = s[i];
+    if (q === "'") { if (ch === "'") q = ""; else word += ch; continue; }
+    if (q === '"') {
+      if (ch === '"') q = "";
+      else if (ch === "$" || ch === "`" || ch === "\\") return { segments, problem: "expansion inside double quotes is not allowed for a worker" };
+      else word += ch;
+      continue;
+    }
+    if (ch === "'" || ch === '"') { q = ch; inWord = true; continue; }
+    if ("`$<>()\\".includes(ch)) return { segments, problem: TRICK };
+    if (ch === "&" && s[i + 1] === "&") { endSeg(); i++; continue; }
+    if (ch === "|") { endSeg(); if (s[i + 1] === "|") i++; continue; }
+    if (ch === "&") return { segments, problem: "background jobs are not allowed for a worker" };
+    if (ch === ";" || ch === "\n") { endSeg(); continue; }
+    if (/\s/.test(ch)) { endWord(); continue; }
+    word += ch; inWord = true;
+  }
+  if (q) return { segments, problem: "unterminated quote" };
+  endSeg();
+  return { segments, problem: null };
+}
 
 /** Pure: why this shell command is refused, or null. One command per segment; each must be an allowed script or `date`. */
 export function bashProblem(cmd, mode = "") {
   const ALLOWED = scriptsFor(mode);
   const c = String(cmd || "").replace(/\s+2>&1\b/g, "").replace(/\s+2>\s*\/dev\/null\b/g, "").trim();
   if (!c) return "empty command";
-  if (SHELL_TRICKS.test(c)) return "redirection, substitution and subshells are not allowed for a worker";
-  for (const seg of c.split(SPLIT)) {
-    const w = seg.trim().split(/\s+/).filter(Boolean);
+  const { segments, problem } = shellWords(c);
+  if (problem) return problem;
+  for (const w of segments) {
     if (!w.length) continue;
     if (w[0] === "date") continue;
     if (w[0] === "head" || w[0] === "tail" || w[0] === "wc" || w[0] === "sort" || w[0] === "uniq") {

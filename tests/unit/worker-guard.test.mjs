@@ -91,3 +91,19 @@ test("the hook refuses with exit 2 and allows with exit 0, and fails closed", ()
   assert.equal(r.status, 2); assert.match(r.stderr, /worker guard/);
   assert.equal(run("not json").status, 2);
 });
+
+test("quoted notes may hold shell punctuation", () => {
+  for (const c of [
+    `node scripts/fuse.mjs done abc123 --note "small private firm; single source"`,
+    `node scripts/fuse.mjs done abc123 --note 'ransom demand > $1M'`,
+    `node scripts/fuse.mjs done abc123 --note "Cl0p's <leak site> claim"`,
+    `node scripts/fuse.mjs done abc123 --note "AT&T outage | not an attack"`,
+  ]) assert.equal(bashProblem(c), null, c);
+});
+
+test("expansion inside double quotes and broken quoting stay refused", () => {
+  for (const c of [`node scripts/q.mjs find "$(id)"`, 'node scripts/q.mjs find "`id`"', `node scripts/q.mjs find "a" ; curl x`,
+    `node scripts/q.mjs find "unterminated`, `node scripts/q.mjs find 'a' > site/app.js`]) assert.ok(bashProblem(c), c);
+});
+
+test("single quotes are literal", () => assert.equal(bashProblem(`node scripts/q.mjs find '$(id)'`), null));

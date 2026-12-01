@@ -137,6 +137,16 @@ test("duplicates: same words or same CVEs and organisation, not two victims of o
   assert.deepEqual(d.map((x) => x.a + x.b).sort(), ["ab", "ef"]);
   assert.deepEqual(missedDuplicates([ev("a", { title: "Infoblox confirms breach via SharePoint migration vendor", date: "2026-10-01" }), ev("b", { title: "Infoblox confirms breach via SharePoint migration vendor", date: "2026-10-01" })], NOW), [], "older than 14 days");
 });
+test("duplicates: one vendor's different CVEs are different stories; a shared CVE or no CVEs still compare", () => {
+  const ev = (id, o) => ({ id, category: "vuln", date: "2026-11-20", title: "", org: "D-Link", ...o });
+  const a = ev("a", { title: "CVE record: remote OS command injection in D-Link DSL-2640B IP Filter, exploit said to be public", cves: ["CVE-2026-138290"] });
+  const b = ev("b", { title: "CVE record: remote OS command injection in D-Link R15 upload handler, exploit said to be public", cves: ["CVE-2026-138165"] });
+  assert.deepEqual(missedDuplicates([a, b], NOW), []);
+  const c = ev("c", { title: "D-Link R15 router command injection flaw", cves: ["CVE-2026-138290"] });
+  assert.deepEqual(missedDuplicates([a, { ...c, title: a.title }], NOW).map((x) => x.why), ["same words"]);
+  const n1 = ev("n1", { title: "D-Link routers hit by botnet command injection wave" }), n2 = ev("n2", { title: "D-Link routers hit by botnet command injection wave again" });
+  assert.equal(missedDuplicates([n1, n2], NOW).length, 1, "no CVEs: words still compare");
+});
 test("unreviewed: events past 2 hours without a second review, oldest first; reviewed and duplicates left out", () => {
   const r = unreviewed([{ id: "a", first_seen: ago(300) }, { id: "b", first_seen: ago(30) }, { id: "c", first_seen: ago(500), review: { at: ago(400) }, updated_at: ago(450) },
     { id: "d", first_seen: ago(900), duplicate_of: "a" }, { id: "e", first_seen: ago(200) }], NOW);

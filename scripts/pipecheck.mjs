@@ -85,6 +85,8 @@ export function missedDuplicates(events, now = Date.now(), days = 14) {
     if (a.category !== b.category || Math.abs(Date.parse(a.date) - Date.parse(b.date)) > 3 * 864e5) continue;
     // two named organisations that differ are two stories (one gang's claims against many victims read alike)
     if (a.org && b.org && a.org.toLowerCase() !== b.org.toLowerCase()) continue;
+    // one vendor's different CVEs are different flaws, however alike the CVE-record titles read (D-Link, 2026-11-30)
+    if ((a.cves || []).length && (b.cves || []).length && !a.cves.some((c) => b.cves.includes(c))) continue;
     const ta = tok.get(a.id), tb = tok.get(b.id); let inter = 0; ta.forEach((w) => tb.has(w) && inter++);
     const words = Math.min(ta.size, tb.size) >= 4 && inter / Math.min(ta.size, tb.size) >= 0.8;
     const cves = (a.cves || []).length && (a.cves || []).length === (b.cves || []).length && a.cves.every((c) => b.cves.includes(c)) && (a.org || "").toLowerCase() === (b.org || "").toLowerCase();

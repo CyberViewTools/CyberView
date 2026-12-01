@@ -549,5 +549,110 @@
     "hedges": [],
     "reason": "value-not-in-quote",
     "tries": 2
+  },
+  "e190c4bbbdab4ccfc843997a3940e6d401d06878": {
+    "sha1": "e190c4bbbdab4ccfc843997a3940e6d401d06878",
+    "status": "read",
+    "partial": false,
+    "read_at": "2026-12-01T13:46:00Z",
+    "model": "sonnet",
+    "summary": "Unit 42 reported a custom Windows backdoor, SockDetour, found on systems of US defense contractors and used as a backup backdoor. It operates filelessly and socketlessly by hijacking network connections with the Microsoft Detours library. It has been in use since at least July 2019. The report links it to the TiltedTemple cluster, which Unit 42 suspected was the work of APT27.",
+    "kind": "malware-analysis",
+    "facts": {
+      "actors": [
+        {
+          "v": "TiltedTemple",
+          "q": "an APT activity cluster tracked by Unit 42 as TiltedTemple",
+          "by": "Unit 42"
+        },
+        {
+          "v": "APT27",
+          "q": "Chinese-sponsored threat group tracked as APT27",
+          "by": "Unit 42 researchers (suspected, partial attribution)"
+        }
+      ],
+      "sectors": [
+        {
+          "v": "defense",
+          "q": "US defense contractors hit by stealthy SockDetour"
+        },
+        {
+          "v": "critical infrastructure",
+          "q": "breach of networks belonging to critical infrastructure orgs"
+        }
+      ],
+      "countries": [
+        {
+          "v": "US",
+          "q": "US defense contractors hit by stealthy SockDetour"
+        }
+      ],
+      "dates": [
+        {
+          "v": "July 2019",
+          "q": "it has been used in the wild since at least July 2019",
+          "what": "SockDetour in use in the wild since at least this date"
+        },
+        {
+          "v": "July 27, 2021",
+          "q": "on July 27, 2021",
+          "what": "Researchers first spotted the malware deployed on a US defense contractor's Windows server"
+        },
+        {
+          "v": "October 25",
+          "q": "a ServiceDesk one starting with October 25",
+          "what": "Start of TiltedTemple's ServiceDesk exploit campaign in 2021"
+        }
+      ],
+      "tools": [
+        {
+          "v": "SockDetour",
+          "q": "A new custom malware dubbed SockDetour"
+        },
+        {
+          "v": "Microsoft Detours",
+          "q": "legitimate Microsoft Detours library package"
+        },
+        {
+          "v": "QLocker",
+          "q": "previously infected with QLocker ransomware"
+        }
+      ],
+      "techniques": [
+        {
+          "v": "hijacking network connections",
+          "q": "by hijacking network connections"
+        },
+        {
+          "v": "backup backdoor",
+          "q": "serves as a backup backdoor"
+        }
+      ],
+      "cves": [
+        {
+          "v": "CVE-2021-40539",
+          "q": "ManageEngine ADSelfService Plus (CVE-2021-40539)"
+        },
+        {
+          "v": "CVE-2021-44077",
+          "q": "ServiceDesk Plus (CVE-2021-44077)"
+        }
+      ],
+      "figures": [
+        {
+          "v": "at least four defense contractors",
+          "q": "Unit 42 has evidence of at least four defense contractors being targeted by this campaign"
+        }
+      ]
+    },
+    "subject": {
+      "type": "malware",
+      "name": "SockDetour"
+    },
+    "hedges": [
+      "The company did not attribute the SockDetour malware to a specific hacking group.",
+      "Unit 42 researchers suspected in November that TiltedTemple is the work of APT27; the attribution is partial.",
+      "The delivery server operators likely exploited the same security flaw used to infect it with QLocker ransomware."
+    ]
   }
 }

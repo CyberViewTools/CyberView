@@ -379,25 +379,114 @@
   },
   "1e1e7fa9bf66de23ea7b3c3134254762183fac04": {
     "sha1": "1e1e7fa9bf66de23ea7b3c3134254762183fac04",
-    "status": "unread",
+    "status": "read",
     "partial": false,
-    "read_at": "2026-12-01T13:06:26Z",
+    "read_at": "2026-12-01T13:45:49Z",
     "model": "sonnet",
-    "summary": "",
-    "kind": "",
+    "summary": "Unit 42 timeline of the March 2021 Microsoft Exchange Server zero-day attacks. Four vulnerabilities were disclosed and patched on March 2, 2021. Exploitation began at least by Jan. 3, and multiple threat groups, not only HAFNIUM, exploited them. The report estimates over 125,000 unpatched servers and says patching does not remove prior access.",
+    "kind": "incident",
     "facts": {
-      "actors": [],
+      "actors": [
+        {
+          "v": "HAFNIUM",
+          "q": "a group they named HAFNIUM and further described as a state-sponsored APT operating out of China",
+          "by": "Microsoft, as reported by Unit 42"
+        },
+        {
+          "v": "Tick",
+          "q": "ESET reported three separate groups (Tick, LuckyMouse and Calypso)",
+          "by": "ESET, as reported by Unit 42"
+        },
+        {
+          "v": "LuckyMouse",
+          "q": "ESET reported three separate groups (Tick, LuckyMouse and Calypso)",
+          "by": "ESET, as reported by Unit 42"
+        },
+        {
+          "v": "Calypso",
+          "q": "ESET reported three separate groups (Tick, LuckyMouse and Calypso)",
+          "by": "ESET, as reported by Unit 42"
+        }
+      ],
       "sectors": [],
-      "countries": [],
-      "dates": [],
+      "countries": [
+        {
+          "v": "China",
+          "q": "a group they named HAFNIUM and further described as a state-sponsored APT operating out of China"
+        }
+      ],
+      "dates": [
+        {
+          "v": "Jan. 3",
+          "q": "Volexity, a US-based security firm, reported attacks involving the ProxyLogon vulnerability as early as Jan. 3.",
+          "what": "Earliest known exploitation of ProxyLogon reported by Volexity"
+        },
+        {
+          "v": "March 2, 2021",
+          "q": "On March 2, 2021, a week earlier than initially planned, Microsoft published security updates for the four vulnerabilities.",
+          "what": "Microsoft published security updates for the four vulnerabilities"
+        },
+        {
+          "v": "Dec. 10, 2020",
+          "q": "discovery of a pre-authentication proxy vulnerability on Dec. 10, 2020",
+          "what": "DevCore discovered the pre-authentication proxy vulnerability"
+        },
+        {
+          "v": "Jan. 5, 2021",
+          "q": "the following Tuesday (Jan. 5, 2021)",
+          "what": "DevCore notified Microsoft of the vulnerabilities"
+        },
+        {
+          "v": "Jan. 18, 2021",
+          "q": "first noted active exploitation of the Microsoft Exchange UMWorkerProcess on Jan. 18, 2021",
+          "what": "Dubex first noted exploitation"
+        }
+      ],
       "tools": [],
-      "techniques": [],
-      "cves": [],
-      "figures": []
+      "techniques": [
+        {
+          "v": "webshells",
+          "q": "It was used by an adversary to install webshells on vulnerable servers"
+        },
+        {
+          "v": "authentication bypass",
+          "q": "the ways in which these attacks are conducted to bypass authentication"
+        }
+      ],
+      "cves": [
+        {
+          "v": "CVE-2021-26855",
+          "q": "is now known publicly as CVE-2021-26855"
+        },
+        {
+          "v": "CVE-2021-27065",
+          "q": "This second vulnerability is now known publicly as CVE-2021-27065."
+        },
+        {
+          "v": "CVE-2021-26857",
+          "q": "This vulnerability is now known as CVE-2021-26857."
+        }
+      ],
+      "figures": [
+        {
+          "v": "over 125,000",
+          "q": "we estimated there remained over 125,000 unpatched Exchange Servers in the world"
+        },
+        {
+          "v": "at least 58 days",
+          "q": "there were at least 58 days between the first known exploitation"
+        }
+      ]
     },
-    "subject": null,
-    "hedges": [],
-    "reason": "value-not-in-quote",
-    "tries": 1
+    "subject": {
+      "type": "campaign",
+      "name": "Microsoft Exchange Server attacks (ProxyLogon)"
+    },
+    "hedges": [
+      "Dubex is described as having first noted exploitation of CVE-2021-26857 on Jan. 18 as something that \"is now believed\"",
+      "Lack of evidence of exploitation before January should not be read as a lack of adversary activity",
+      "Unit 42 says it \"currently assess[es]\" several additional threat actors with varying motives are exploiting the vulnerabilities",
+      "Initial estimates place the number of compromised organizations in the tens of thousands"
+    ]
   }
 }

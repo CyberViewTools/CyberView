@@ -265,25 +265,105 @@
   },
   "78aebb86a5aeacd70d5c49ef7c4b915db651a44f": {
     "sha1": "78aebb86a5aeacd70d5c49ef7c4b915db651a44f",
-    "status": "unread",
+    "status": "read",
     "partial": false,
-    "read_at": "2026-12-01T13:05:56Z",
+    "read_at": "2026-12-01T13:45:25Z",
     "model": "sonnet",
-    "summary": "",
-    "kind": "",
+    "summary": "Kaspersky's GReAT describes a LuckyMouse campaign since March 2018 using a new signed network filtering driver, NDISProxy, to inject a C++ remote access Trojan into the lsass.exe process. The driver was signed with a certificate of Chinese firm LeagSoft. Targets were Central Asian government entities around a high-level meeting. The operators used Earthworm tunneling and Scanline scanning for lateral movement.",
+    "kind": "actor-campaign",
     "facts": {
-      "actors": [],
-      "sectors": [],
-      "countries": [],
-      "dates": [],
-      "tools": [],
-      "techniques": [],
+      "actors": [
+        {
+          "v": "LuckyMouse",
+          "q": "We assess with high confidence that the Chinese-speaking LuckyMouse actor is responsible for this new",
+          "by": "Kaspersky Lab (GReAT), the report's authors"
+        }
+      ],
+      "sectors": [
+        {
+          "v": "governments",
+          "q": "We found that this campaign targeted Middle Asian governments’ entities."
+        },
+        {
+          "v": "information security software",
+          "q": "a developer of information security software based in Shenzhen, Guangdong"
+        }
+      ],
+      "countries": [
+        {
+          "v": "Central Asian",
+          "q": "The campaign described in this report was active immediately prior to Central Asian high-"
+        },
+        {
+          "v": "Middle Asian",
+          "q": "We found that this campaign targeted Middle Asian governments’ entities."
+        }
+      ],
+      "dates": [
+        {
+          "v": "March 2018",
+          "q": "Since March 2018 we have discovered several infections where a previously unknown Trojan",
+          "what": "Infections began to be discovered"
+        },
+        {
+          "v": "2018.03.29 07:35:55",
+          "q": "dacedff98035f80711c61bc47e83b61d 2018.03.29 07:35:55 572 244 32",
+          "what": "Timestamp of one installer sample"
+        }
+      ],
+      "tools": [
+        {
+          "v": "NDISProxy",
+          "q": "digitally signed 32- and 64-bit network filtering driver NDISProxy"
+        },
+        {
+          "v": "Earthworm",
+          "q": "the operators used an Earthworm SOCKS tunneler in order to connect"
+        },
+        {
+          "v": "Scanline",
+          "q": "They also used the Scanline network"
+        },
+        {
+          "v": "Blackbone",
+          "q": "including from the Blackbone repository available at GitHub."
+        }
+      ],
+      "techniques": [
+        {
+          "v": "code injection into lsass.exe",
+          "q": "was injected into the lsass.exe system process memory"
+        },
+        {
+          "v": "SOCKS tunneling",
+          "q": "create SOCKS tunnels to their C2 using the Earthworm tunneler"
+        },
+        {
+          "v": "RDP port traffic filtering",
+          "q": "filters port 3389 (Remote Desktop Protocol, RDP) traffic in order to insert the"
+        }
+      ],
       "cves": [],
-      "figures": []
+      "figures": [
+        {
+          "v": "port 3389",
+          "q": "filters port 3389 (Remote Desktop Protocol, RDP) traffic in order to insert the"
+        },
+        {
+          "v": "321 000",
+          "q": "is set to 321 000, which means “FSFilter"
+        }
+      ]
     },
-    "subject": null,
-    "hedges": [],
-    "reason": "value-not-in-quote",
-    "tries": 1
+    "subject": {
+      "type": "campaign",
+      "name": "NDISProxy"
+    },
+    "hedges": [
+      "The report says the actor behind the campaign \"still follows regional political agenda\" only as a supposition (\"we suppose\").",
+      "No spear phishing or watering hole activity was observed; operators are believed to spread via already compromised networks.",
+      "The report believes the SOCKS tunnel is used for targets without an external IP.",
+      "The installer's unused configuration and \"[test]\" strings suggest the malware is still under development."
+    ]
   }
 }

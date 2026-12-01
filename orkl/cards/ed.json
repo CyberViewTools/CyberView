@@ -460,5 +460,135 @@
     "hedges": [],
     "reason": "value-not-in-quote, quote-not-in-text",
     "tries": 2
+  },
+  "ed0e03a69e060c88274764ee298e993a1e6ecaff": {
+    "sha1": "ed0e03a69e060c88274764ee298e993a1e6ecaff",
+    "status": "read",
+    "partial": false,
+    "read_at": "2026-12-01T13:46:02Z",
+    "model": "sonnet",
+    "summary": "Unit 42 reports that an APT actor, tracked as the TiltedTemple campaign, has compromised at least 13 organizations over three months. After exploiting ManageEngine ADSelfService Plus, the actor moved to ServiceDesk Plus (CVE-2021-44077), dropping a Godzilla webshell installed as a Tomcat filter. The report gives scan figures on vulnerable systems and mitigation advice. Attribution is ongoing.",
+    "kind": "actor-campaign",
+    "facts": {
+      "actors": [
+        {
+          "v": "TG-3390",
+          "q": "we did observe some correlations between the tactics and tooling used in the cases we analyzed and Threat Group 3390 (TG-3390, Emissary Panda, APT27)",
+          "by": "Unit 42 (Palo Alto Networks)"
+        },
+        {
+          "v": "DEV-0322",
+          "q": "overlaps with activity associated with DEV-0322, which according to",
+          "by": "Microsoft Threat Intelligence Center (MSTIC), as cited by Unit 42"
+        }
+      ],
+      "sectors": [
+        {
+          "v": "healthcare",
+          "q": "at least 13 organizations across the technology, energy, healthcare, education, finance and defense"
+        },
+        {
+          "v": "defense",
+          "q": "including defense, transportation, healthcare and energy"
+        },
+        {
+          "v": "transportation",
+          "q": "including defense, transportation, healthcare and energy"
+        }
+      ],
+      "countries": [
+        {
+          "v": "China",
+          "q": "a group operating out of China, based on observed infrastructure, victimology,"
+        },
+        {
+          "v": "India",
+          "q": "followed by India, Russia, Great Britain and Turkey"
+        }
+      ],
+      "dates": [
+        {
+          "v": "Nov. 22",
+          "q": "On Nov. 22, Zoho",
+          "what": "Zoho released a security advisory about active exploitation of CVE-2021-44077"
+        },
+        {
+          "v": "Oct. 31",
+          "q": "it was compiled a few days earlier on Oct. 31",
+          "what": "Compile date of the malicious msiexec.exe dropper"
+        },
+        {
+          "v": "Nov. 3",
+          "q": "on Nov. 3, the",
+          "what": "Actor uploaded and attempted to run the malicious dropper after exploiting ServiceDesk Plus"
+        }
+      ],
+      "tools": [
+        {
+          "v": "Godzilla webshell",
+          "q": "this dropper deploys a Godzilla webshell which"
+        },
+        {
+          "v": "tomcat-backdoor",
+          "q": "publicly available code called tomcat-backdoor"
+        },
+        {
+          "v": "NGLite",
+          "q": "the Godzilla and NGLite"
+        },
+        {
+          "v": "ME_ADManager.exe",
+          "q": "the ME_ADManager.exe dropper delivered in the attacks on ADSelfService Plus"
+        }
+      ],
+      "techniques": [
+        {
+          "v": "Tomcat Java Servlet Filter",
+          "q": "the webshell was installed as an Apache Tomcat Java Servlet Filter"
+        },
+        {
+          "v": "msiexec.exe",
+          "q": "uploads the malicious msiexec.exe payload and tricks ServiceDesk into"
+        }
+      ],
+      "cves": [
+        {
+          "v": "CVE-2021-44077",
+          "q": "newly registered CVE-2021-44077"
+        },
+        {
+          "v": "CVE-2021-33617",
+          "q": "Zoho released a patch for CVE-2021-33617 affecting this product"
+        },
+        {
+          "v": "CVE-2021-37415",
+          "q": "as well as an older CVE-2021-37415"
+        }
+      ],
+      "figures": [
+        {
+          "v": "at least 13 organizations",
+          "q": "at least 13 organizations across the technology, energy, healthcare, education, finance and defense"
+        },
+        {
+          "v": "over 4,700",
+          "q": "there are currently over 4,700 internet-facing instances of ServiceDesk Plus globally"
+        },
+        {
+          "v": "62%",
+          "q": "2,900 – or 62% – are assessed to be vulnerable to exploitation"
+        }
+      ]
+    },
+    "subject": {
+      "type": "campaign",
+      "name": "TiltedTemple"
+    },
+    "hedges": [
+      "Attribution remains ongoing; Unit 42 has been unable to validate the actor behind the campaign",
+      "Correlation to TG-3390 tactics and tooling is noted, but attribution is not confirmed",
+      "We believe the actor may have used the archive portal to request older vulnerable software versions",
+      "We assess that the actor independently developed exploit code, as no public proof of concept is known"
+    ]
   }
 }

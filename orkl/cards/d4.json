@@ -652,5 +652,43 @@
     "hedges": [],
     "reason": "value-not-in-quote",
     "tries": 2
+  },
+  "d48ff517b5cdcae4a0e277affe9bb9ddad5d85cd": {
+    "sha1": "d48ff517b5cdcae4a0e277affe9bb9ddad5d85cd",
+    "status": "read",
+    "partial": false,
+    "read_at": "2026-12-01T13:45:58Z",
+    "model": "sonnet",
+    "summary": "Lab52 describes a recent malware sample that uses DLL sideloading with a legitimate Adobe binary to load an encrypted PlugX trojan. The small loader decodes a data file with an XOR key, and the final payload decrypts a configuration listing up to four command and control servers. Lab52 compares it to earlier samples and judges it likely a new Mustang Panda campaign. The C2 domains resolve to localhost most of the day and to a real IP only during certain hours on weekdays.",
+    "kind": "actor-campaign",
+    "facts": {
+      "actors": [
+        {
+          "v": "Mustang Panda",
+          "q": "the samples of the “Mustang Panda” group",
+          "by": "Lab52"
+        }
+      ],
+      "sectors": [],
+      "countries": [],
+      "dates": [],
+      "tools": [
+        {
+          "v": "PlugX",
+          "q": "which after being decrypted consists of a sample of the PlugX Trojan"
+        }
+      ],
+      "techniques": [],
+      "cves": [],
+      "figures": []
+    },
+    "subject": {
+      "type": "campaign",
+      "name": "Mustang Panda DLL-sideloading PlugX campaign"
+    },
+    "hedges": [
+      "Lab52 says there is a high probability that it is a new campaign from this same group.",
+      "The time-limited resolution of C2 domains could indicate a campaign focused on a time zone where those hours are working hours."
+    ]
   }
 }

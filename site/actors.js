@@ -132,7 +132,7 @@
     }
     if (p.claimed.length) {
       var sk = section(body, "Claimed by the group, not confirmed", "aclaims"), uk = el("ul", "aev");
-      p.claimed.forEach(function (r) { var li = el("li"); li.appendChild(el("span", "date", fmt(r.date))); li.appendChild(evLink(r)); li.appendChild(el("span", "awho", (r.org ? r.org + ": " : "") + "the group's claim; the organisation has not confirmed it.")); uk.appendChild(li); });
+      p.claimed.forEach(function (r) { var li = el("li"); li.appendChild(el("span", "date", fmt(r.date))); li.appendChild(evLink(r)); li.appendChild(el("span", "awho", (r.org ? r.org + ": " : "") + "the group's claim; the organization has not confirmed it.")); uk.appendChild(li); });
       sk.appendChild(uk);
       sk.appendChild(el("p", "note", "Leak-site claims are the attackers' own statements and are often false or exaggerated."));
     }

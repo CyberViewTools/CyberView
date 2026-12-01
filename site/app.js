@@ -71,7 +71,7 @@ var BASIS={stated:"stated by the source",inferred:"inferred by "+AI_BY,keyword:"
 function basisNote(list,k){var b=k==="layer"?"layerBasis":"secgBasis",c={stated:0,inferred:0,keyword:0};list.forEach(function(e){if(own(c,e[b]))c[e[b]]++;});
   return (k==="layer"?"Attack surface":"Sector")+": "+c.stated+" "+BASIS.stated+", "+c.inferred+" "+BASIS.inferred+", "+c.keyword+" keyword-assigned from the wording (can be wrong).";}
 function basisEl(list,k){var p=el("p","cav basis",basisNote(list,k));p.dataset.basis=k;return p;}
-var BUILD={version:"2.08",date:"2026-12-01"};
+var BUILD={version:"2.09",date:"2026-12-01"};
 var viz={lane:"layer",mat:"layer"};
 var kev=[],ripples=null;
 function own(o,k){return typeof k==="string"&&Object.prototype.hasOwnProperty.call(o,k);}
@@ -254,7 +254,7 @@ function servicesBlock(box){
   box.appendChild(el("p","lsrc","Source: "+services.ok+" of "+services.pages+" providers' status pages read"));
 }
 /* the claims desk's check of a leak-site claim (scripts/claims-desk.mjs; v1.63), shown on the event it names. The claim is the
-   group's word; "confirmed" names who confirmed it (the organisation, a regulator or a government); the link is the page that
+   group's word; "confirmed" names who confirmed it (the organization, a regulator or a government); the link is the page that
    says so, never a leak site or a claim tracker. Unknown decisions are dropped and the event shows no check. */
 var CLAIM_DEC={confirmed_by_victim:1,reported:1,denied:1,unconfirmed:1,not_found:1};
 var LEAK_HOST=/(^|\.)(onion|ransomware\.live|ransomlook\.io|ransomwatch\.telemetry\.ltd|ransomfeed\.it|ransom-db\.com|ransomdb\.io|t\.me|x\.com|twitter\.com)$/;
@@ -266,8 +266,8 @@ function cleanClaimCheck(c){
 }
 function claimLabel(c){
   var g=c.group+"\u2019s leak-site claim"+(c.claimed?" of "+fmtDay(c.claimed):"");
-  return "Checked by "+c.ai+": "+({confirmed_by_victim:"confirmed by "+c.by+" \u2014 "+g,reported:"reported by publishers, not confirmed by the organisation \u2014 "+g,
-    denied:"the organisation denies "+g,unconfirmed:"nothing beyond "+g+" was found; it will be checked again",not_found:"the organisation in "+g+" could not be identified"})[c.decision];
+  return "Checked by "+c.ai+": "+({confirmed_by_victim:"confirmed by "+c.by+" \u2014 "+g,reported:"reported by publishers, not confirmed by the organization \u2014 "+g,
+    denied:"the organization denies "+g,unconfirmed:"nothing beyond "+g+" was found; it will be checked again",not_found:"the organization in "+g+" could not be identified"})[c.decision];
 }
 function claimNode(c){
   var sm=el("small","aiby ccheck");sm.dataset.decision=c.decision;
@@ -1169,7 +1169,7 @@ function card(e,open){
 }
 /* Every CVE a write-up calls out, from its CVE list and from the text itself (title, summary, impact, advice, the reviewed
    report's findings and recommendations), each with its records: the CVE.org record, the NVD record, CISA's known-exploited
-   catalog when CISA lists it, and CyberView's own "am I affected, how do I fix" check. Ids are validated before any link is
+   catalogue when CISA lists it, and CyberView's own "am I affected, how do I fix" check. Ids are validated before any link is
    built; nothing from the record is used as a URL. */
 var CVE_RE=/\bCVE-\d{4}-\d{4,7}\b/gi;
 function cvesOf(e){
@@ -1450,13 +1450,13 @@ function renderInsights(list){
   ab.appendChild(el("summary",null,"About this map: sources, method and limits"));
   var au=el("ul");
   ["What it is: a rolling seven-day picture of publicly reported cyber events, kept current by scheduled research tasks. It is not a complete record of everything that happened.",
-   "Sources: government agencies (CISA, FBI, NSA and counterparts abroad), security vendors' own reports, CISA's known-exploited catalog, NVD and EPSS scores, and established news outlets. Each event lists the sources it rests on.",
-   "Verification: a validation pass re-checks events against their sources. Events reviewed against an original government or vendor report carry a report badge. Attacker claims that the named organisation has not confirmed are hidden unless you turn them on.",
+   "Sources: government agencies (CISA, FBI, NSA and counterparts abroad), security vendors' own reports, CISA's known-exploited catalogue, NVD and EPSS scores, and established news outlets. Each event lists the sources it rests on.",
+   "Verification: a validation pass re-checks events against their sources. Events reviewed against an original government or vendor report carry a report badge. Attacker claims that the named organization has not confirmed are hidden unless you turn them on.",
    "Outages are recorded as outages and are never described as attacks unless an official source says so.",
    "Corrections: when an original source contradicts an entry, the entry is fixed and the change is listed under Corrections.",
    "Analysis views: patterns, chains and ripple effects are assembled by an analysis pass. Anything marked inferred or reasoned is a judgement, not a reported fact.",
    "Limits: coverage leans toward English-language and government sources; dates are mostly publication dates; counts reflect what was collected. Check the linked source before acting on any single entry.",
-   "This is an information aid, not professional security advice for your organisation."].forEach(function(t){au.appendChild(el("li",null,t));});
+   "This is an information aid, not professional security advice for your organization."].forEach(function(t){au.appendChild(el("li",null,t));});
   ab.appendChild(au);
   box.appendChild(ab);
   box.appendChild(el("div","empty","CyberView version "+BUILD.version+" · built "+fmtDay(BUILD.date)+(sweep&&sweep.data_version?" · data rules "+str(sweep.data_version,20):"")));
@@ -2065,7 +2065,7 @@ function vizTime(v,list){
   var openDl=kev.filter(function(k){var n=kevLeft(k);return n!==null&&n>=0;}).length,lateDl=kev.filter(function(k){var n=kevLeft(k);return n!==null&&n<0&&n>=-14;}).length;
   s3.appendChild(el("p",openDl||lateDl?null:"vnone",openDl||lateDl?openDl+(openDl===1?" known-exploited flaw has":" known-exploited flaws have")+" a federal deadline ahead and "+lateDl+" passed in the last two weeks. The full deadline chart, a calendar file and the fix steps are on the Vulnerabilities page.":"No known-exploited flaws with a deadline in the last two weeks or ahead."));
   var s3a=el("a","btn ghost sm","Open the deadline chart");s3a.href="vulnerabilities.html#known";s3.appendChild(s3a);
-  s3.appendChild(el("p","cav","Source: CISA Known Exploited Vulnerabilities catalog. The deadline binds US federal agencies only."));
+  s3.appendChild(el("p","cav","Source: CISA Known Exploited Vulnerabilities catalogue. The deadline binds US federal agencies only."));
   v.appendChild(s3);
 }
 function vizCorr(v,list){
@@ -2078,7 +2078,7 @@ function vizCorr(v,list){
   var sr=el("div","vsec");sr.appendChild(el("h3",null,"Ripple effects: if this is real, what follows?"));
   sr.appendChild(el("p","q","For the events with the widest reach, the analysis pass sets out the direct effect, what it can lead to downstream, and what to watch for. These are reasoned consequences, not reports that they have happened."));
   var rp=ripples?ripples.items.filter(function(r){return byId[r.id];}).slice(0,6):[];
-  if(!rp.length)sr.appendChild(el("p","vnone",ripples?"None of the analysed events are in this view.":"The analysis pass has not written ripple effects yet."));
+  if(!rp.length)sr.appendChild(el("p","vnone",ripples?"None of the analyzed events are in this view.":"The analysis pass has not written ripple effects yet."));
   else{var rw=el("div","rips");rp.forEach(function(r){var e=byId[r.id],c=el("div","rip"),rh=el("div","rh");
     var tb=el("button",null,e.title);tb.type="button";tb.addEventListener("click",function(){select(e.id,false);});rh.appendChild(tb);
     rh.appendChild(el("span","badge "+(r.basis==="stated"?"stated":"timing"),r.basis==="stated"?"Stated by sources":"Reasoned, not observed"));
@@ -2151,7 +2151,7 @@ function vizCorr(v,list){
       var hit=sg.append("g").attr("class","ev").attr("tabindex",0).attr("role","button").attr("aria-label",lab+", "+g.evs.length+" events");
       hit.append("rect").attr("class","lane").attr("x",0).attr("y",yy).attr("width",W0).attr("height",RH-4).attr("rx",8);
       hit.append("text").attr("class","lbl").attr("x",10).attr("y",yy+12).attr("font-size",11.5).text(lab.length>36?lab.slice(0,35)+"…":lab);
-      hit.append("text").attr("class","sublbl").attr("x",10).attr("y",yy+23).text(g.evs.length+" events · "+g.orgs+(g.orgs===1?" organisation":" organisations"));
+      hit.append("text").attr("class","sublbl").attr("x",10).attr("y",yy+23).text(g.evs.length+" events · "+g.orgs+(g.orgs===1?" organization":" organizations"));
       var go=function(){pickSet(g.evs.map(function(e){return e.id;}),lab);};
       hit.on("click",go).on("keydown",function(ev){if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();go();}});
       days.forEach(function(d){var c=g.evs.filter(function(e){return e.date===d;});var x0=X(d)+CW/2-(c.length-1)*7.5;
@@ -2230,7 +2230,7 @@ function renderKev(){
     var acts=el("div","acts"),a=el("a",null,"Check and fix steps");a.href="vulnerabilities.html#"+encodeURIComponent(k.cve);acts.appendChild(a);
     c.appendChild(acts);p.appendChild(c);
   });
-  p.appendChild(el("p","khead","Source: CISA Known Exploited Vulnerabilities catalog. Deadlines bind US federal agencies only; treat them as a sensible upper limit. A flaw that is not listed here can still be exploited."));
+  p.appendChild(el("p","khead","Source: CISA Known Exploited Vulnerabilities catalogue. Deadlines bind US federal agencies only; treat them as a sensible upper limit. A flaw that is not listed here can still be exploited."));
   p.scrollTop=st;
 }
 
@@ -2521,7 +2521,7 @@ function replaySteps(p){
   var cves={};evs.forEach(function(e){e.cves.forEach(function(c){cves[c]=1;});});
   kev.filter(function(k){return cves[k.cve];}).forEach(function(k){
     var s={e:null,id:"kev:"+k.cve,lng:CISA_PT.lng,lat:CISA_PT.lat,t:parseDay(k.added).getTime(),date:k.added,stage:"Listed as known exploited",
-      title:"CISA adds "+k.cve+([k.vendor,k.product].filter(Boolean).length?" ("+[k.vendor,k.product].filter(Boolean).join(" ")+")":"")+" to its known-exploited catalog",where:"CISA, United States (agency location)",kev:k};
+      title:"CISA adds "+k.cve+([k.vendor,k.product].filter(Boolean).length?" ("+[k.vendor,k.product].filter(Boolean).join(" ")+")":"")+" to its known-exploited catalogue",where:"CISA, United States (agency location)",kev:k};
     var at=steps.findIndex(function(x){return x.t>s.t;});if(at<0)steps.push(s);else steps.splice(at,0,s);
   });
   return steps.slice(0,24);
@@ -2906,7 +2906,7 @@ function wlReport(){
   var kh=kev.filter(kevWl).sort(function(a,b){return (a.due||"9")<(b.due||"9")?-1:1;});
   var sec=el("section");sec.appendChild(el("h3",null,"Known-exploited flaws in your list ("+kh.length+")"));
   lines.push("Known-exploited flaws ("+kh.length+"):");
-  if(!kh.length)sec.appendChild(el("p","xr-none","None in the last 45 days of CISA's catalog."));
+  if(!kh.length)sec.appendChild(el("p","xr-none","None in the last 45 days of CISA's catalogue."));
   else{var ul=el("ul");kh.slice(0,12).forEach(function(k){
     var li=el("li"),over=k.due&&k.due<today;
     li.appendChild(document.createTextNode(k.cve+" · "+k.vendor+" "+k.product+" "));

@@ -87,7 +87,7 @@
     return (Array.isArray(d && d.rows) ? d.rows : []).slice(0, 6000).map(function (a) { return L.cleanRow(f, a); }).filter(Boolean);
   };
 
-  /* filter: { q, sev, minEpss (0..1), cwe, vendor, status: "live" (default: not rejected) | "all" | "R", exploited } ; kev: object keyed by CVE id (CISA catalog as CyberView holds it) */
+  /* filter: { q, sev, minEpss (0..1), cwe, vendor, status: "live" (default: not rejected) | "all" | "R", exploited } ; kev: object keyed by CVE id (CISA catalogue as CyberView holds it) */
   L.isExploited = function (r, kev) { return !!(r.kev || r.expl === "active" || (kev && Object.prototype.hasOwnProperty.call(kev, r.id))); };
   L.matches = function (r, f, kev) {
     f = f || {};
@@ -194,13 +194,13 @@
   };
   L.WILD = /exploited in the wild|actively exploited|exploitation evidence (?:was )?(?:first )?observed|exploitation (?:was |has been )?(?:observed|detected|seen)|observed (?:being )?exploit|under active exploitation/i;
   L.POC = /proof[- ]of[- ]concept|public(?:ly available)? exploit|exploit has been (?:published|disclosed|made public)|exploit (?:code )?is (?:publicly )?available|PoC (?:is )?(?:publicly )?available/i;
-  /** exploitation evidence for one CVE -> { value: "active" | "poc" | "none", basis, source }: CISA's KEV catalog, then CISA's
+  /** exploitation evidence for one CVE -> { value: "active" | "poc" | "none", basis, source }: CISA's KEV catalogue, then CISA's
    *  SSVC assessment. The vendor's own advisory ("exploited in the wild", source "vendor") and the assigner's own record
    *  ("exploitation evidence was observed", "the exploit has been published") can say more; each is used, and labelled, only
    *  when it raises the answer. Shared by the SSVC priority and the CyberView rating. */
   L.exploitation = function (r) {
     var ex = "none", exB = "No exploitation reported to CISA", exS = "unassessed";
-    if (r.kev) { ex = "active"; exB = "On CISA's Known Exploited Vulnerabilities catalog" + (r.kev !== "yes" ? " since " + r.kev : ""); exS = "cisa-kev"; }
+    if (r.kev) { ex = "active"; exB = "On CISA's Known Exploited Vulnerabilities catalogue" + (r.kev !== "yes" ? " since " + r.kev : ""); exS = "cisa-kev"; }
     else if (r.expl === "active") { ex = "active"; exB = "CISA reports active exploitation (SSVC)"; exS = "cisa"; }
     else if (r.expl === "poc") { ex = "poc"; exB = "CISA: public proof of concept or exploit code (SSVC)"; exS = "cisa"; }
     else if (r.expl === "none") { exB = "CISA has seen no exploitation (SSVC)"; exS = "cisa"; }
@@ -227,7 +227,7 @@
     if (!ti) { ti = L.impactFromVector(vec); tiB = ti ? "Estimated from the CVSS vector (" + (ti === "total" ? "high confidentiality and integrity impact" : "limited confidentiality or integrity impact") + ")" : "Unknown: no CISA assessment or CVSS vector; assumed partial"; tiS = ti ? "estimate" : "default"; ti = ti || "partial"; }
     inputs.push({ name: "Technical impact", value: ti, basis: tiB, source: tiS });
     var mi = MI[opts.mission] != null ? opts.mission : "medium";
-    inputs.push({ name: "Mission and well-being", value: mi, basis: MI[opts.mission] != null ? "Your setting for this kind of system" : "Default for an organisation's ordinary systems; set yours", source: MI[opts.mission] != null ? "you" : "default" });
+    inputs.push({ name: "Mission and well-being", value: mi, basis: MI[opts.mission] != null ? "Your setting for this kind of system" : "Default for an organization's ordinary systems; set yours", source: MI[opts.mission] != null ? "you" : "default" });
     var d = L.ssvcDecision(ex, au, ti, mi);
     var score = r.cvss != null ? r.cvss : (r.ncvss != null ? r.ncvss : null), scoreFrom = r.cvss != null ? "the assigner or CISA" : "NVD";
     /* CyberView's one addition to the CISA tree, following FIRST's EPSS guidance: a flaw nobody exploits yet but that EPSS puts in
@@ -243,12 +243,12 @@
     /* BOD 26-04 Table 1 for both exposure answers; opts.exposed picks one when the visitor has said */
     out.fixBy = { exposed: L.bodTimeline(true, !!r.kev, au, ti), internal: L.bodTimeline(false, !!r.kev, au, ti) };
     out.fixFor = opts.exposed === true ? "exposed" : opts.exposed === false ? "internal" : "";
-    /* policy floor: a flaw in CISA's KEV catalog is never rated below what BOD 26-04 demands of it (3 days: Act; 14 days: Attend),
+    /* policy floor: a flaw in CISA's KEV catalogue is never rated below what BOD 26-04 demands of it (3 days: Act; 14 days: Attend),
        using the visitor's exposure answer, or internal when they have not said */
     if (r.kev) {
       var fl = out.fixBy[out.fixFor || "internal"], want = fl && fl.days === 3 ? AC : fl && fl.days === 14 ? AT : null;
       if (want && L.DECISIONS[want].rank > out.rank) {
-        signals.unshift({ text: "In CISA's KEV catalog: BOD 26-04 requires a fix " + fl.text + (out.fixFor ? "" : " even on internal systems") + ", so the priority is raised from " + out.label + " to " + L.DECISIONS[want].label, kind: "raise" });
+        signals.unshift({ text: "In CISA's KEV catalogue: BOD 26-04 requires a fix " + fl.text + (out.fixFor ? "" : " even on internal systems") + ", so the priority is raised from " + out.label + " to " + L.DECISIONS[want].label, kind: "raise" });
         out.decision = want; out.label = L.DECISIONS[want].label; out.does = L.DECISIONS[want].does; out.rank = L.DECISIONS[want].rank;
       }
     }
@@ -260,7 +260,7 @@
      metric, set from the evidence CyberView holds, and rounded with CVSS's own Roundup. This is the CVSS v3.1 temporal
      equation (FIRST CVSS v3.1 specification, sections 3.1 and 7.2: Roundup(Base x E x RL x RC)) with Remediation Level and
      Report Confidence Not Defined (x 1), the adjustment often called CVSS-BT. CVSS v4's Exploit Maturity follows the same idea.
-       Exploit Code Maturity High              x 1.00  exploited in the wild: CISA's KEV catalog, CISA reports active
+       Exploit Code Maturity High              x 1.00  exploited in the wild: CISA's KEV catalogue, CISA reports active
                                                        exploitation, the vendor's own advisory says so (scripts/psirt.mjs),
                                                        or the CVE record states exploitation in the wild
        Exploit Code Maturity Proof-of-Concept  x 0.94  public exploit code (CISA, or the CVE record says so)
@@ -289,7 +289,7 @@
     var ex = L.exploitation(r), base = L.baseOf(r), e = L.E[ex.value] || L.E.none;
     var eWhy = ex.value !== "none" ? ex.basis.replace(/^(On|The) /, function (m) { return m.toLowerCase(); }) :r.expl === "none" ? "CISA has seen no exploitation" : e.why;
     var conf = r.kev || r.expl ? "High" : "Medium";
-    var confWhy = r.kev ? "the exploitation evidence is CISA's KEV catalog" : r.expl ? "CISA has assessed exploitation for this CVE" : ex.source === "vendor" ? "the exploitation evidence is the vendor's own advisory; CISA has not assessed it" : ex.source === "description" ? "the exploitation evidence is the assigner's own statement; CISA has not assessed it" : "CISA has not assessed exploitation, so Unproven means none reported to CyberView's sources, not proof that nobody exploits it";
+    var confWhy = r.kev ? "the exploitation evidence is CISA's KEV catalogue" : r.expl ? "CISA has assessed exploitation for this CVE" : ex.source === "vendor" ? "the exploitation evidence is the vendor's own advisory; CISA has not assessed it" : ex.source === "description" ? "the exploitation evidence is the assigner's own statement; CISA has not assessed it" : "CISA has not assessed exploitation, so Unproven means none reported to CyberView's sources, not proof that nobody exploits it";
     if (!base) return { score: null, band: "Not scored", tone: "info", base: null, baseBand: "", e: e, eWhy: eWhy, notes: [], confidence: "", confidenceWhy: "",
       text: "Not scored: neither the assigner, CISA nor NVD has published a CVSS base score, so there is nothing to adjust. CyberView never invents one; use the priority (CISA SSVC) and the signals shown with it." };
     var score = Math.min(base.score, L.roundup(base.score * e.value)), b = L.band(score), bb = L.band(base.score), notes = [];

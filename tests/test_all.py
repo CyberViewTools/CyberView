@@ -919,7 +919,7 @@ async def main():
             ok("grid sources: a failing public source is a fault with its error", any(r.startswith("Not loading") and "UK Power Networks" in r and "HTTP 503" in r for r in src) and sum(1 for r in src if r.startswith("Working")) == 4, src)
             ok("grid sources: injected markup stays out", await pg.locator("#pwn3").count() == 0)
             ok("outage desk: status page row with the queue and the day's checks", any(r.startswith("OK") and "Outage desk (CyberView Tools AI): 3 outage reports waiting for a check; 5 checked in 24 h (2 confirmed, 1 cyber lead passed to research)" in r and "last run" in r for r in rows), rows)
-            ok("claims desk: status page row with the queue and the day's checks", any(r.startswith("OK") and "Claims desk (CyberView Tools AI): 40 leak-site claims waiting for a check; 9 checked in 24 h (2 confirmed by the organisation, 3 reported, 1 denied)" in r and "last run" in r for r in rows), rows)
+            ok("claims desk: status page row with the queue and the day's checks", any(r.startswith("OK") and "Claims desk (CyberView Tools AI): 40 leak-site claims waiting for a check; 9 checked in 24 h (2 confirmed by the organization, 3 reported, 1 denied)" in r and "last run" in r for r in rows), rows)
             ok("grid: status page without script errors", not errs, errs)
             await pg.context.close()
             pg, errs = await open_page(browser, url.replace("index.html", "trends.html"), wait=1000)
@@ -1330,7 +1330,7 @@ async def main():
             ok("claims desk: the check links the confirming page", await pg.eval_on_selector_all("#dcard .ccheck a", "as => as.map(a => a.getAttribute('href'))") == ["https://www.riversidegeneral.org/notice/cyber-incident"])
             await pg.evaluate(f"location.hash='e={clv['id']}'"); await pg.wait_for_timeout(1200)
             ct2 = await pg.inner_text("#dcard")
-            ok("claims desk: a claimed event shows the check; a leak site or claim tracker is never linked", "Checked by CyberView Tools AI: reported by publishers, not confirmed by the organisation" in ct2
+            ok("claims desk: a claimed event shows the check; a leak site or claim tracker is never linked", "Checked by CyberView Tools AI: reported by publishers, not confirmed by the organization" in ct2
                and "Qilin\u2019s leak-site claim" in ct2 and await pg.locator("#dcard .ccheck a").count() == 0 and await pg.locator("#dcard a[href*='ransomware.live']").count() == 0, ct2[-700:])
             await pg.evaluate(f"location.hash='e={unk['id']}'"); await pg.wait_for_timeout(1200)
             ok("claims desk: an unknown decision shows no check", await pg.locator("#dcard .ccheck").count() == 0 and "stolen" not in await pg.inner_text("#dcard"))
@@ -2012,7 +2012,7 @@ async def main():
             ok("actors: injected markup stays text", "<img src=x id=pwnA>" in body and await pg.locator("#pwnA").count() == 0)
             ok("actors: unsafe ATT&CK url never used", await pg.locator("a[href^='javascript']").count() == 0 and await pg.locator("#a-g0094-kimsuky a[href='https://attack.mitre.org/groups/G0094/']").count() >= 1)
             ok("actors: named is labelled as the sources' words", "not an attribution by CyberView" in body)
-            ok("actors: a claim is labelled as a claim, apart from the facts", "Claimed by the group, not confirmed" in body and "Acme: the group's claim; the organisation has not confirmed it." in body)
+            ok("actors: a claim is labelled as a claim, apart from the facts", "Claimed by the group, not confirmed" in body and "Acme: the group's claim; the organization has not confirmed it." in body)
             ok("actors: links to the event and the archive", await pg.locator("#a-g0094-kimsuky a[href='archive.html#q=fixture-event-2026-11']").count() >= 1 and await pg.locator("#a-g0094-kimsuky a[href='archive.html#q=Kimsuky']").count() == 1)
             ok("actors: CVEs link to the Vulnerabilities page, bad ids dropped", await pg.locator("#a-g0094-kimsuky a[href='vulnerabilities.html#CVE-2026-1234']").count() == 1 and "not-a-cve" not in body)
             await pg.check("#claims"); await pg.wait_for_timeout(150)
@@ -2122,7 +2122,7 @@ async def main():
             ok("library: the catalogue note next to a summary does not say only the title is kept", "title, source and links only" not in det and "mirrored from ORKL" in det, det[-300:])
             await pg.goto(url.replace("index.html", "library.html#r=" + sh(8))); await pg.wait_for_timeout(700)
             det = await pg.inner_text("#det")
-            ok("library: an unread report says it has not been summarised and shows no empty panel", "CyberView has not summarised this report." in det and "What this report says" not in det
+            ok("library: an unread report says it has not been summarised and shows no empty panel", "CyberView has not summarized this report." in det and "What this report says" not in det
                and await pg.locator("#det .summary").count() == 0, det[:300])
             await pg.goto(url.replace("index.html", "library.html#tab=actors&ta=aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee")); await pg.wait_for_timeout(1000)
             ok("library: an actor story renders its sections, and citation [1] opens the cited report's record",
@@ -2198,8 +2198,8 @@ async def main():
             pg, errs = await open_page(browser, url.replace("index.html", "library.html#r=" + reps[7]["s"]), wait=1200)
             summ = await pg.inner_text("#summary"); det = await pg.inner_text("#det")
             ok("library zero state: Featured hidden, the intro says nothing is summarised yet, no empty panels",
-               await pg.locator("#featured").is_hidden() and "CyberView has not summarised these reports yet." in summ
-               and "CyberView has not summarised this report." in det and await pg.locator("#det .rcard, #det .story, #det .storylink").count() == 0 and "can't be loaded" not in det, summ + " | " + det[:300])
+               await pg.locator("#featured").is_hidden() and "CyberView has not summarized these reports yet." in summ
+               and "CyberView has not summarized this report." in det and await pg.locator("#det .rcard, #det .story, #det .storylink").count() == 0 and "can't be loaded" not in det, summ + " | " + det[:300])
             ok("library zero state: no script errors", not errs, errs)
             await pg.context.close()
         await serve(site_lib0, vlib0)

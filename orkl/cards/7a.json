@@ -895,5 +895,113 @@
       "Blackcat has potentially been attributed to a spate of recent attacks across critical sectors",
       "Embedded credentials are potentially gathered from previous breaches or bought password dumps"
     ]
+  },
+  "7ac96b19ba20f1a7979195a876b39863f7f4ac1c": {
+    "sha1": "7ac96b19ba20f1a7979195a876b39863f7f4ac1c",
+    "status": "read",
+    "partial": false,
+    "read_at": "2026-12-01T03:47:44Z",
+    "model": "sonnet",
+    "summary": "AdvIntel reports that the Karakurt data-extortion group is a side-operation of the Conti ransomware syndicate. Conti created it to monetize stolen data when its own locker-centric model failed. Initial access often came from Conti's Cobalt Strike beacons and BazarBackdoor. The report gives mitigation advice focused on detecting abnormal network activity and Rclone exfiltration, plus an assessment summary with ransom figures.",
+    "kind": "actor-campaign",
+    "facts": {
+      "actors": [
+        {
+          "v": "Karakurt",
+          "q": "AdvIntel publicly confirmed the Karakurt-Conti liaison on April 13, 2022, after extensively",
+          "by": "AdvIntel"
+        },
+        {
+          "v": "Conti",
+          "q": "AdvIntel publicly confirmed the Karakurt-Conti liaison on April 13, 2022, after extensively",
+          "by": "AdvIntel"
+        }
+      ],
+      "sectors": [],
+      "countries": [],
+      "dates": [
+        {
+          "v": "January 27, 2022",
+          "q": "On January 27, 2022, AdvIntel utilized its adversarial visibility into Conti ransomware to",
+          "what": "AdvIntel began alerting customers and partners that Karakurt was a side-operation of Conti"
+        },
+        {
+          "v": "April 13, 2022",
+          "q": "AdvIntel publicly confirmed the Karakurt-Conti liaison on April 13, 2022, after extensively",
+          "what": "AdvIntel publicly confirmed the Karakurt-Conti link"
+        },
+        {
+          "v": "July 2021",
+          "q": "monetization. In July 2021, Conti created an entire division to process, investigate, and",
+          "what": "Conti created a division to process and weaponize stolen files"
+        },
+        {
+          "v": "December 2021",
+          "q": "In December 2021, Karakurt quickly amassed record numbers, with over forty victims to its name.",
+          "what": "Karakurt amassed record victim numbers"
+        }
+      ],
+      "tools": [
+        {
+          "v": "BazarLoader",
+          "q": "BazarLoader -> BazarBackdoor -> Cobalt Strike -> Karakurt Extortion"
+        },
+        {
+          "v": "BazarBackdoor",
+          "q": "BazarLoader -> BazarBackdoor -> Cobalt Strike -> Karakurt Extortion"
+        },
+        {
+          "v": "Cobalt Strike",
+          "q": "BazarLoader -> BazarBackdoor -> Cobalt Strike -> Karakurt Extortion"
+        },
+        {
+          "v": "Rclone",
+          "q": "Rclone is Karakurt’s main data exfiltration command-line interface."
+        },
+        {
+          "v": "Metasploit",
+          "q": "Metasploit, and customized PowerShell commands since all these tools are"
+        },
+        {
+          "v": "AnyDesk",
+          "q": "remote desktop software (RDS) such as AnyDesk and Zoho."
+        }
+      ],
+      "techniques": [
+        {
+          "v": "data exfiltration",
+          "q": "Rclone is Karakurt’s main data exfiltration command-line interface."
+        },
+        {
+          "v": "lateral movement",
+          "q": "Karakurt focuses on extensive lateral movement to be able to"
+        }
+      ],
+      "cves": [],
+      "figures": [
+        {
+          "v": "over forty victims",
+          "q": "In December 2021, Karakurt quickly amassed record numbers, with over forty victims to its name."
+        },
+        {
+          "v": "$500,000 - $1,000,000 USD",
+          "q": "Avg Ransom Demand: $500,000 - $1,000,000 USD (⅔ of Conti payment if the operation is a"
+        },
+        {
+          "v": "$500,000 USD",
+          "q": "Avg Ransom Payment: $500,000 USD"
+        },
+        {
+          "v": "3-5 days",
+          "q": "Avg Operation Time: 3-5 days"
+        }
+      ]
+    },
+    "subject": null,
+    "hedges": [
+      "Karakurt likely actually specializes in larger entities, and the reported small-business victims are likely the ones that failed to pay",
+      "The use of BazarBackdoor likely explains Karakurt's pattern of targeting small entities",
+      "Karakurt will most likely utilize legitimate tools, including RMM and remote desktop software"
+    ]
   }
 }

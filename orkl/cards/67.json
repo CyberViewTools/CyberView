@@ -720,25 +720,144 @@
   },
   "67cf4566f3daa4961cbf4687802465a0ab31ea15": {
     "sha1": "67cf4566f3daa4961cbf4687802465a0ab31ea15",
-    "status": "unread",
+    "status": "read",
     "partial": false,
-    "read_at": "2026-12-01T03:28:57Z",
+    "read_at": "2026-12-01T03:47:34Z",
     "model": "sonnet",
-    "summary": "",
-    "kind": "",
+    "summary": "Cybereason Nocturnus analysis of BlackCat (aka ALPHV), a Rust-written ransomware-as-a-service first seen in November 2021, with Windows and Linux variants. It covers double and sometimes triple extortion, privilege escalation, shadow copy deletion, spread via PsExec, ESXi VM shutdown, and tool and infrastructure overlaps with LockBit. Cybereason rates the threat level high and lists detection and mitigation advice.",
+    "kind": "malware-analysis",
     "facts": {
-      "actors": [],
-      "sectors": [],
-      "countries": [],
-      "dates": [],
-      "tools": [],
-      "techniques": [],
-      "cves": [],
-      "figures": []
+      "actors": [
+        {
+          "v": "BlackCat",
+          "q": "the Cybereason Nocturnus team has been tracking the BlackCat Ransomware (aka ALPHV)",
+          "by": "Cybereason Nocturnus"
+        },
+        {
+          "v": "DarkSide/BlackMatter",
+          "q": "The operators of BlackCat confirmed that they are affiliates of DarkSide/BlackMatter ransomware",
+          "by": "the BlackCat operators, as reported by Cybereason"
+        },
+        {
+          "v": "LockBit",
+          "q": "BlackCat has shared infrastructure, and used similar tools and naming conventions as the LockBit ransomware.",
+          "by": "Cybereason Nocturnus"
+        }
+      ],
+      "sectors": [
+        {
+          "v": "telecommunication",
+          "q": "including telecommunication, commercial services, insurance, retail, machinery, pharmaceuticals,"
+        },
+        {
+          "v": "insurance",
+          "q": "including telecommunication, commercial services, insurance, retail, machinery, pharmaceuticals,"
+        },
+        {
+          "v": "pharmaceuticals",
+          "q": "insurance, retail, machinery, pharmaceuticals,"
+        },
+        {
+          "v": "construction",
+          "q": "transportation, and construction industries"
+        }
+      ],
+      "countries": [
+        {
+          "v": "Germany",
+          "q": "Among the affected regions are Germany, France,"
+        },
+        {
+          "v": "France",
+          "q": "Among the affected regions are Germany, France,"
+        },
+        {
+          "v": "Spain",
+          "q": "Spain, the Philippines, and the Netherlands, with the most victims being located in the US."
+        },
+        {
+          "v": "Philippines",
+          "q": "Spain, the Philippines, and the Netherlands, with the most victims being located in the US."
+        },
+        {
+          "v": "Netherlands",
+          "q": "Spain, the Philippines, and the Netherlands, with the most victims being located in the US."
+        },
+        {
+          "v": "US",
+          "q": "with the most victims being located in the US."
+        }
+      ],
+      "dates": [
+        {
+          "v": "November 2021",
+          "q": "Since its first emergence in November 2021",
+          "what": "First emergence of BlackCat ransomware"
+        },
+        {
+          "v": "March 1, 2022",
+          "q": "March 1, 2022 | 7 minute read",
+          "what": "Publication date of the Cybereason report"
+        }
+      ],
+      "tools": [
+        {
+          "v": "PsExec",
+          "q": "propagate through the network via the use of the “net use” command and PsExec which is embedded inside the BlackCat executable"
+        },
+        {
+          "v": "setup.exe",
+          "q": "a .NET written launcher named “setup.exe” that is used to download and execute BlackCat ransomware."
+        },
+        {
+          "v": "Rust",
+          "q": "it is written in Rust, which is not a common coding language for malware and ransomware."
+        },
+        {
+          "v": "ChaCha20",
+          "q": "BlackCat may use AES or ChaCha20 for encryption, based on the configuration."
+        }
+      ],
+      "techniques": [
+        {
+          "v": "double extortion",
+          "q": "The group has adopted the popular double extortion paradigm"
+        },
+        {
+          "v": "triple extortion",
+          "q": "In some cases even, triple extortion is used - threatening to perform DDOS attacks."
+        },
+        {
+          "v": "Privilege escalation",
+          "q": "BlackCat may attempt to perform Privilege escalation in the following manners:"
+        },
+        {
+          "v": "delete shadow copies",
+          "q": "Then, it deletes the shadow copies from the infected machine"
+        }
+      ],
+      "cves": [
+        {
+          "v": "CVE-2016-0099",
+          "q": "Abusing CVE-2016-0099 (Secondary Logon Service exploit)"
+        }
+      ],
+      "figures": [
+        {
+          "v": "80-90%",
+          "q": "Affiliates of BlackCat are offered between 80-90% of the ransom payment"
+        }
+      ]
     },
-    "subject": null,
-    "hedges": [],
-    "reason": "value-not-in-quote",
-    "tries": 1
+    "subject": {
+      "type": "malware",
+      "name": "BlackCat"
+    },
+    "hedges": [
+      "The BlackCat-LockBit overlaps \"might indicate sharing of code and tools between cybercriminals, or there could be individuals that worked for both\"",
+      "The operators \"appear to be from Russian speaking regions\"",
+      "Symbolic link enabling is \"probably done\" so the ransomware can follow shortcuts to original files",
+      "The MaxMpxCt change is \"probably done\" to raise the possible number of PsExec requests"
+    ]
   }
 }

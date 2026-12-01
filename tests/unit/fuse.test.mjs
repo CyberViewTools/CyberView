@@ -72,3 +72,22 @@ test("donePairs: one or many closures per call (triage timed out closing 120 sto
   assert.equal(donePairs(["1720914f", "x".repeat(500)])[0].why.length, 200);
   assert.deepEqual(donePairs([]), []);
 });
+
+test("could not confirm: a lead comes back after the wait, at most three closures", async () => {
+  const { retryDue, CNC } = await import("../../scripts/fuse.mjs");
+  const t = (m) => new Date(NOW - m * 6e4).toISOString();
+  assert.ok(CNC.test("could not confirm: PR Newswire copies not readable"));
+  assert.ok(CNC.test("story a1ac9bd6: could not confirm: pages refused to load"));
+  assert.ok(!CNC.test("not an event: commentary"));
+  assert.equal(retryDue([t(12)], NOW), false, "too soon after the closure");
+  assert.equal(retryDue([t(50)], NOW), true, "45 minutes passed: back in the queue");
+  assert.equal(retryDue([t(300), t(50)], NOW), true, "the last closure counts");
+  assert.equal(retryDue([t(300), t(200), t(100)], NOW), false, "three closures: it stands");
+  assert.equal(retryDue([], NOW), true);
+});
+
+test("could not confirm: a closure from more than 12 hours ago stands", async () => {
+  const { retryDue } = await import("../../scripts/fuse.mjs");
+  assert.equal(retryDue([new Date(NOW - 13 * 36e5).toISOString()], NOW), false);
+  assert.equal(retryDue([new Date(NOW - 11 * 36e5).toISOString()], NOW), true);
+});

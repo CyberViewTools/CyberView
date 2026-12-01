@@ -144,11 +144,26 @@ export function story(group, evs = [], now = Date.now()) {
   };
 }
 
+/* "could not confirm" is not a decision (2026-12-01): on 30 November at 21:47 ET a researcher closed the Government of
+   Canada's own statement on an AI-assisted intrusion as "could not confirm" 12 minutes after it was issued (only press-wire
+   copies were in, and they would not load), and the story sat off the map until new reporting reopened it. A lead closed
+   that way now comes back to the queue once CNC_WAIT_MIN have passed since its last such closure, up to CNC_TRIES closures
+   in all, and only while its first such closure is under CNC_WINDOW_H old; after that the closure stands. Any other closure (an event, not an event, part of another) is final as before. */
+export const CNC = /^\s*(story [0-9a-f]+: )?could not confirm/i, CNC_TRIES = 3, CNC_WAIT_MIN = 45, CNC_WINDOW_H = 12;
+/** Pure: is a lead closed as "could not confirm" at these times due for another look? */
+export function retryDue(ats, now = Date.now(), tries = CNC_TRIES, waitMin = CNC_WAIT_MIN, windowH = CNC_WINDOW_H) {
+  const ts = (ats || []).map((a) => Date.parse(a)).filter(isFinite);
+  if (ts.length >= tries || (ts.length && now - Math.min(...ts) > windowH * 36e5)) return false;
+  return !ts.length || now - Math.max(...ts) >= waitMin * 6e4;
+}
+
 export function build() {
   const used = new Set(), rejected = new Set();
   const evs = listEventFiles().map((f) => f.e).filter((e) => e && !e.duplicate_of);
   evs.forEach((e) => (e.sources || []).forEach((s) => used.add(s.url)));
-  forEachSkipped(14, (u) => rejected.add(u));
+  const cnc = new Map();   // url -> the times a researcher closed it as "could not confirm"
+  forEachSkipped(14, (u, why, at) => { if (CNC.test(why)) cnc.set(u, [...(cnc.get(u) || []), at]); else rejected.add(u); });
+  for (const [u, ats] of cnc) if (!rejected.has(u) && !retryDue(ats)) rejected.add(u);
   const cutoff = Date.now() - 72 * 36e5, map = new Map(), dir = join(DATA, "leads");
   if (existsSync(dir)) for (const f of readdirSync(dir).filter((f) => f.endsWith(".jsonl") && f.slice(0, 10) >= dayAgo(4)))
     for (const line of readFileSync(join(dir, f), "utf8").split("\n")) {

@@ -121,12 +121,14 @@ export function runDays(dir, since = "") {
 
 /** Every lead URL a run log or a story closure has ruled out in the last `days` days. Run logs are <HHMM>-<job>.json with a
  *  "skipped" list; story closures are lines in each day's closures.jsonl ({story, reason, urls}). Calls fn(url, reason). */
+/** Every lead a run log or a story closure handled in the last `days` days: fn(url, reason, at), `at` the closure's or the
+ *  run's time (ISO, "" when the log has none). */
 export function forEachSkipped(days, fn) {
   const dir = join(DATA, "runs"); if (!existsSync(dir)) return;
   for (const d of runDays(dir, dayAgo(days)))
     for (const f of readdirSync(join(dir, d))) {
-      if (f.endsWith(".jsonl")) { for (const line of readFileSync(join(dir, d, f), "utf8").split("\n")) { if (!line) continue; try { const c = JSON.parse(line); (c.urls || []).forEach((u) => fn(u, c.reason || "")); } catch {} } }
-      else if (f.endsWith(".json")) (readJson(join(dir, d, f), {}).skipped || []).forEach((l) => l && l.url && fn(l.url, l.reason || ""));
+      if (f.endsWith(".jsonl")) { for (const line of readFileSync(join(dir, d, f), "utf8").split("\n")) { if (!line) continue; try { const c = JSON.parse(line); (c.urls || []).forEach((u) => fn(u, c.reason || "", c.at || "")); } catch {} } }
+      else if (f.endsWith(".json")) { const r = readJson(join(dir, d, f), {}), at = r.finished_at || r.started_at || ""; (r.skipped || []).forEach((l) => l && l.url && fn(l.url, l.reason || "", at)); }
     }
 }
 

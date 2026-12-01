@@ -387,25 +387,112 @@
   },
   "f35239471372e39d1345e884974c27f67fb1aef0": {
     "sha1": "f35239471372e39d1345e884974c27f67fb1aef0",
-    "status": "unread",
+    "status": "read",
     "partial": false,
-    "read_at": "2026-12-01T00:41:59Z",
+    "read_at": "2026-12-01T01:01:38Z",
     "model": "sonnet",
-    "summary": "",
-    "kind": "",
+    "summary": "A security vendor blog analyzing the Qilin ransomware-as-a-service group, which emerged in July 2022 and is tied to the Synnovis attack. It walks through the group's tactics by MITRE stage: initial access via Fortinet devices and a Veeam flaw, token theft, log clearing, PsExec spread, backup and shadow copy destruction, encryption, and reboots. It ends with defense advice.",
+    "kind": "actor-campaign",
     "facts": {
-      "actors": [],
-      "sectors": [],
+      "actors": [
+        {
+          "v": "Qilin",
+          "q": "Qilin is a ransomware group that emerged in July 2022 and operates under a Ransomware‑as‑a‑Service (RaaS)",
+          "by": "the report (Picus Security)"
+        },
+        {
+          "v": "Agenda",
+          "q": "Originally an offshoot of the Agenda ransomware (developed in Go), Qilin has evolved",
+          "by": "the report (Picus Security)"
+        }
+      ],
+      "sectors": [
+        {
+          "v": "pathology services",
+          "q": "during an assault on Synnovis—a leading pathology services provider—which resulted in significant disruptions across key"
+        },
+        {
+          "v": "NHS hospitals",
+          "q": "NHS hospitals in London"
+        }
+      ],
       "countries": [],
-      "dates": [],
-      "tools": [],
-      "techniques": [],
-      "cves": [],
-      "figures": []
+      "dates": [
+        {
+          "v": "July 2022",
+          "q": "Qilin is a ransomware group that emerged in July 2022 and operates under a Ransomware‑as‑a‑Service (RaaS)",
+          "what": "Qilin group emerged"
+        }
+      ],
+      "tools": [
+        {
+          "v": "Mimikatz",
+          "q": "This is accomplished through the use of an embedded Mimikatz module, a well-known tool for credential dumping and token manipulation."
+        },
+        {
+          "v": "PsExec",
+          "q": "it embeds a copy of Sysinternals PsExec (version 2.43) within its payload"
+        },
+        {
+          "v": "PowerShell",
+          "q": "This thread executes a PowerShell command designed to enumerate and clear all event logs"
+        },
+        {
+          "v": "vssadmin.exe",
+          "q": "vssadmin.exe Delete Shadows /all /quiet"
+        }
+      ],
+      "techniques": [
+        {
+          "v": "External Remote Services",
+          "q": "T1133 External Remote Services"
+        },
+        {
+          "v": "Exploit Public-Facing Application",
+          "q": "T1190 Exploit Public-Facing Application"
+        },
+        {
+          "v": "Access Token Manipulation",
+          "q": "T1134 Access Token Manipulation"
+        },
+        {
+          "v": "Indicator Removal",
+          "q": "T1070 Indicator Removal"
+        },
+        {
+          "v": "Inhibit System Recovery",
+          "q": "T1490 Inhibit System Recovery"
+        },
+        {
+          "v": "Data Encrypted for Impact",
+          "q": "T1486 Data Encrypted for Impact"
+        }
+      ],
+      "cves": [
+        {
+          "v": "CVE-2023-27532",
+          "q": "Exploited CVE: CVE-2023-27532"
+        }
+      ],
+      "figures": [
+        {
+          "v": "$50 million",
+          "q": "high‑profile $50 million ransom demand during an"
+        },
+        {
+          "v": "65535",
+          "q": "It sets the MaxMpxCt registry parameter to 65535"
+        }
+      ]
     },
-    "subject": null,
-    "hedges": [],
-    "reason": "empty-summary, bad-kind",
-    "tries": 1
+    "subject": {
+      "type": "campaign",
+      "name": "Qilin ransomware"
+    },
+    "hedges": [
+      "No confirmed evidence that Qilin operators used the specific public proof-of-concept exploit linked in the report for CVE-2023-27532.",
+      "Report says brute-force attempts on VPN endpoints are 'sometimes' used and logs are typically erased, complicating verification.",
+      "Report says the ransomware likely fails the first AD query due to a missing module or insufficient permissions."
+    ]
   }
 }

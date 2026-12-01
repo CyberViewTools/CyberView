@@ -576,110 +576,31 @@
     "sha1": "26102c9b2e236dfa31af44975b637ac76d80a262",
     "status": "unread",
     "partial": false,
-    "read_at": "2026-12-01T00:31:45Z",
+    "read_at": "2026-12-01T01:01:28Z",
     "model": "sonnet",
-    "summary": "S-RM's incident response team observed a new variant of the Exmatter data exfiltration tool used by a LockBit affiliate before ransomware deployment. The variant reads mapped network drives from the registry and uses an open-source IPC module to move laterally and run itself remotely while exfiltrating data via WebDAV over HTTP PUT, up to 1TB. The report gives five defensive recommendations and technical indicators.",
-    "kind": "malware-analysis",
+    "summary": "",
+    "kind": "",
     "facts": {
-      "actors": [
-        {
-          "v": "Velvet Tempest",
-          "q": "The tool’s creation and use has been attributed to a ransomware affiliate tracked by Microsoft as Velvet Tempest",
-          "by": "Microsoft tracking name, as reported by S-RM"
-        },
-        {
-          "v": "LockBit",
-          "q": "S-RM identified a LockBit affiliate using a new variant of Exmatter malware to exfiltrate",
-          "by": "S-RM"
-        },
-        {
-          "v": "DEV-0504",
-          "q": "Velvet Tempest (previously tracked as DEV-0504)",
-          "by": "Microsoft, as reported by S-RM"
-        }
-      ],
+      "actors": [],
       "sectors": [],
       "countries": [],
-      "dates": [
-        {
-          "v": "2024-06-04",
-          "q": "Published: 2024-06-04",
-          "what": "Report published"
-        },
-        {
-          "v": "August 2023",
-          "q": "S-RM has observed this affiliate deploying LockBit 3.0 payloads since August 2023.",
-          "what": "Affiliate began deploying LockBit 3.0 payloads"
-        },
-        {
-          "v": "2024-01-18",
-          "q": "2024-01-18 01:37:26",
-          "what": "Compile time of the Exmatter binary"
-        }
-      ],
-      "tools": [
-        {
-          "v": "Exmatter",
-          "q": "Exmatter is a custom-built data exfiltration tool"
-        },
-        {
-          "v": "TinyIPC",
-          "q": "through the use of an open-source module named TinyIPC"
-        },
-        {
-          "v": "SMSAgent.exe",
-          "q": "The Exmatter binary was discovered using the file names ‘SMSAgent.exe’"
-        },
-        {
-          "v": "LockBit 3.0",
-          "q": "S-RM has observed this affiliate deploying LockBit 3.0 payloads since August 2023."
-        }
-      ],
-      "techniques": [
-        {
-          "v": "reading mapped network drives from the registry",
-          "q": "its ability to read mapped network drives from the registry of the host system"
-        },
-        {
-          "v": "inter-process communication",
-          "q": "its facilitation of inter-process communication (‘IPC’) between"
-        },
-        {
-          "v": "WebDAV command and control",
-          "q": "WebDAV server controlled by the"
-        },
-        {
-          "v": "HTTP PUT exfiltration",
-          "q": "Exmatter then used the HTTP PUT method over port 80 to"
-        },
-        {
-          "v": "Base64 encoding",
-          "q": "encoding large sections of the malware in Base64"
-        }
-      ],
+      "dates": [],
+      "tools": [],
+      "techniques": [],
       "cves": [],
-      "figures": [
-        {
-          "v": "1TB",
-          "q": "ultimately resulting in the exfiltration of up to 1TB of data."
-        }
-      ]
+      "figures": []
     },
-    "subject": {
-      "type": "malware",
-      "name": "Exmatter"
-    },
-    "hedges": [
-      "Attribution of Exmatter's creation and use to Velvet Tempest is stated as 'attributed', not confirmed by S-RM itself.",
-      "Exfiltration is described as 'up to 1TB' of data."
-    ],
-    "reason": "audit-wrong",
-    "tries": 0,
-    "audit": {
-      "at": "2026-12-01T00:40:04Z",
-      "ok": false,
-      "note": "summary: It says data was exfiltrated 'via WebDAV over HTTP PUT'. The text says the WebDAV client was used for command and control, and that the HTTP PUT method",
-      "by": "auditor"
-    }
+    "subject": null,
+    "hedges": [],
+    "reason": "value-not-in-quote",
+    "tries": 1,
+    "audit_history": [
+      {
+        "at": "2026-12-01T00:40:04Z",
+        "ok": false,
+        "note": "summary: It says data was exfiltrated 'via WebDAV over HTTP PUT'. The text says the WebDAV client was used for command and control, and that the HTTP PUT method",
+        "by": "auditor"
+      }
+    ]
   }
 }

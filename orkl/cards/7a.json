@@ -715,33 +715,38 @@
   },
   "7a3295756780945d6ed101781bf2582f80aa8c34": {
     "sha1": "7a3295756780945d6ed101781bf2582f80aa8c34",
-    "status": "unread",
+    "status": "read",
     "partial": false,
-    "read_at": "2026-12-01T00:31:44Z",
+    "read_at": "2026-12-01T01:01:27Z",
     "model": "sonnet",
-    "summary": "SentinelOne blog describing a trend of ransomware affiliates re-monetizing stolen data outside their RaaS agreements, especially after the ALPHV exit scam. It covers the reported second extortion of Change Healthcare via RansomHub, the data-reposting service Dispossessor, and the Rabbit Hole leak blog platform. It concludes that re-extortion of victims is likely to grow.",
+    "summary": "SentinelOne blog describing ransomware affiliates re-monetizing stolen victim data through third parties after being cheated by RaaS operators. It uses the Change Healthcare attack, the ALPHV exit scam and re-extortion via RansomHub as its example, and also covers the Dispossessor and Rabbit Hole leak services that repost or host data from other groups.",
     "kind": "actor-campaign",
     "facts": {
       "actors": [
         {
-          "v": "RansomHub",
-          "q": "RansomHub, a new extortion group claiming to hold 4 terabytes of the victim’s",
-          "by": "SentinelOne (the report)"
+          "v": "BlackCat",
+          "q": "a cyberattack by a BlackCat (aka ALPHV) affiliate",
+          "by": "the report (SentinelOne)"
         },
         {
-          "v": "ALPHV",
-          "q": "a cyberattack by a BlackCat (aka ALPHV) affiliate",
-          "by": "SentinelOne (the report)"
+          "v": "RansomHub",
+          "q": "RansomHub, a new extortion group claiming to hold 4 terabytes of the victim’s",
+          "by": "the report (SentinelOne)"
         },
         {
           "v": "Dispossessor",
-          "q": "Dispossessor emerged in February of 2024, advertising the availability of previously-leaked data",
-          "by": "SentinelOne (the report)"
+          "q": "Dispossessor emerged in February of 2024",
+          "by": "the report (SentinelOne)"
+        },
+        {
+          "v": "Rabbit Hole",
+          "q": "Rabbit Hole DLS, first observed on March 13, 2024",
+          "by": "the report (SentinelOne)"
         },
         {
           "v": "LockBit",
-          "q": "Dispossessor initially announced the renewed availability of the data from some 330 LockBit victims.",
-          "by": "SentinelOne (the report)"
+          "q": "ransomware families, including ALPHV and LockBit",
+          "by": "the report (SentinelOne)"
         }
       ],
       "sectors": [
@@ -752,8 +757,8 @@
       ],
       "countries": [
         {
-          "v": "North Korea",
-          "q": "North Korea,"
+          "v": "Cuba",
+          "q": "Commonwealth of Independent States (CIS), Cuba, China, Romania, or"
         }
       ],
       "dates": [
@@ -763,20 +768,25 @@
           "what": "Subsidiary of UHG forced to take down IT systems after attack on Change Healthcare"
         },
         {
-          "v": "March 13, 2024",
-          "q": "first observed on March 13, 2024",
-          "what": "Rabbit Hole DLS first observed"
-        },
-        {
           "v": "April, 20, 2024",
           "q": "removed from RansomHub’s DLS on April, 20, 2024",
           "what": "Change Healthcare removed from RansomHub's leak site"
+        },
+        {
+          "v": "March 13, 2024",
+          "q": "Rabbit Hole DLS, first observed on March 13, 2024",
+          "what": "Rabbit Hole DLS first observed"
         }
       ],
-      "tools": [],
+      "tools": [
+        {
+          "v": "Telegram",
+          "q": "multiple, revolving Telegram groups"
+        }
+      ],
       "techniques": [
         {
-          "v": "re-extortion",
+          "v": "re-extortion of victims who already paid",
           "q": "re-extort victims who have already"
         }
       ],
@@ -792,27 +802,32 @@
         },
         {
           "v": "330",
-          "q": "the data from some 330 LockBit victims"
+          "q": "data from some 330 LockBit victims"
+        },
+        {
+          "v": "a dozen",
+          "q": "at least a dozen victims listed on Dispossessor"
         }
       ]
     },
     "subject": {
-      "type": "campaign",
-      "name": "Re-extortion of Change Healthcare by RansomHub"
+      "type": "incident",
+      "name": "Change Healthcare attack and re-extortion"
     },
     "hedges": [
-      "Change Healthcare reportedly paid the $22 million ransom ('Purportedly').",
-      "It is believed that the affiliate partnered with RansomHub and re-used data from the initial attack.",
-      "Change Healthcare's removal from RansomHub's leak site is presumed due to payment and cooperation.",
-      "ALPHV operators 'reportedly' took down their sites and failed to pay the affiliate."
+      "ALPHV operators \"reportedly\" took down their sites and failed to pay the affiliate",
+      "Change Healthcare \"purportedly\" paid the $22 million ransom",
+      "\"It is believed\" the affiliate partnered with RansomHub and reused the data",
+      "Removal from RansomHub's DLS is \"presumably\" due to payment and cooperation",
+      "Back-to-back attacks on Change Healthcare are described as \"ostensibly\" back-to-back"
     ],
-    "reason": "audit-wrong",
-    "tries": 0,
-    "audit": {
-      "at": "2026-12-01T00:40:04Z",
-      "ok": false,
-      "note": "countries[0]: North Korea appears only in RansomHub's rules as a country affiliates are not allowed to attack. The text does not tie it to the campaign as a tar",
-      "by": "auditor"
-    }
+    "audit_history": [
+      {
+        "at": "2026-12-01T00:40:04Z",
+        "ok": false,
+        "note": "countries[0]: North Korea appears only in RansomHub's rules as a country affiliates are not allowed to attack. The text does not tie it to the campaign as a tar",
+        "by": "auditor"
+      }
+    ]
   }
 }

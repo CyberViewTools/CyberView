@@ -4,22 +4,28 @@
     "key": "a-96ffdf43-1b53-4306-9805-d4bf161b7aa7",
     "kind": "actor",
     "name": "GOLD HUXLEY",
-    "headline": "GOLD HUXLEY (FIN8): phishing, hidden command lines and POS malware",
-    "in_short": "GOLD HUXLEY is also tracked as FIN8. Vendors describe phishing lures that hide command lines, plus a backdoor seen in 2019 at a hotel-entertainment firm. FireEye links the group to POS-scraping malware.",
+    "headline": "GOLD HUXLEY (FIN8): a point-of-sale threat group seen in hotel networks",
+    "in_short": "GOLD HUXLEY is also tracked as FIN8. FireEye ties it to POS-scraping malware and command-line obfuscation. Morphisec attributes a 2019 hotel-sector intrusion to it with high probability.",
     "sections": [
       {
         "h": "who",
         "sentences": [
           {
-            "t": "The Secureworks catalogue tracks GOLD HUXLEY and lists the aliases CTG-6969 and FIN8.",
+            "t": "Secureworks tracks this actor as GOLD HUXLEY. The catalogue record lists the aliases CTG-6969 and FIN8.",
             "cites": [
               "catalogue"
             ]
           },
           {
-            "t": "The catalogue lists Gozi ISFB and Powersniff as tools of the group.",
+            "t": "The catalogue record lists Gozi ISFB and Powersniff among its tools.",
             "cites": [
               "catalogue"
+            ]
+          },
+          {
+            "t": "FireEye links FIN8 to the PUNCHTRACK POS-scraping malware.",
+            "cites": [
+              "94cf359a01b554eb46edd83952e99930d114046c"
             ]
           }
         ]
@@ -28,13 +34,13 @@
         "h": "targets",
         "sentences": [
           {
-            "t": "Morphisec Labs saw a 2019 attack on a customer in the hotel-entertainment industry. Morphisec says the hospitality industry, especially its POS networks, remains one of the most targeted.",
+            "t": "Morphisec says the hospitality industry, and particularly its POS networks, continues to be one of the most targeted industries.",
             "cites": [
               "b5475b123d3e2147e54c417e7cbc08c1fb70a5e4"
             ]
           },
           {
-            "t": "Morphisec believes the malware arrived through several phishing attempts.",
+            "t": "In 2019 the activity it attributes to FIN8 reached a customer in the hotel-entertainment industry.",
             "cites": [
               "b5475b123d3e2147e54c417e7cbc08c1fb70a5e4"
             ]
@@ -45,31 +51,25 @@
         "h": "methods",
         "sentences": [
           {
-            "t": "FireEye says that in early 2017 FIN8 began pairing environment variables with PowerShell's ability to take commands from standard input. This hid command arguments.",
+            "t": "FireEye says FIN8 began using environment variables in early 2017. They were paired with PowerShell's ability to receive commands via standard input, which hid the command arguments.",
             "cites": [
               "94cf359a01b554eb46edd83952e99930d114046c"
             ]
           },
           {
-            "t": "FireEye describes a FIN8 phishing document from February 2017 with a macro. The macro used WMI to start commands, which helps avoid detections based on parent-child process relationships.",
+            "t": "FireEye also says FIN8 built a phishing macro that used WMI. The aim was to evade detections based on parent-child process relationships.",
             "cites": [
               "94cf359a01b554eb46edd83952e99930d114046c"
             ]
           },
           {
-            "t": "FireEye says such techniques often bypass static and dynamic analysis methods.",
-            "cites": [
-              "94cf359a01b554eb46edd83952e99930d114046c"
-            ]
-          },
-          {
-            "t": "Morphisec describes a fileless ShellTea (PunchBuggy) backdoor. It persists through the registry, injects into explorer.exe, checks for virtual or monitored environments, and talks to its server over HTTPS.",
+            "t": "Morphisec describes the 2019 ShellTea backdoor as fileless malware. It says the malware persists through the registry, injects into explorer.exe and checks whether it is running in a virtual or analysis environment.",
             "cites": [
               "b5475b123d3e2147e54c417e7cbc08c1fb70a5e4"
             ]
           },
           {
-            "t": "Morphisec says the backdoor runs PowerShell loaded reflectively, and that the script collects broad information on the user and the network.",
+            "t": "According to Morphisec, ShellTea communicates over HTTPS. It runs PowerShell through a reflectively loaded component taken from the Empire framework.",
             "cites": [
               "b5475b123d3e2147e54c417e7cbc08c1fb70a5e4"
             ]
@@ -80,25 +80,25 @@
         "h": "operations",
         "sentences": [
           {
-            "t": "FireEye links FIN8 to PUNCHTRACK, a POS-scraping malware.",
-            "cites": [
-              "94cf359a01b554eb46edd83952e99930d114046c"
-            ]
-          },
-          {
-            "t": "From March to May 2019, Morphisec Labs saw a new ShellTea variant try to infiltrate machines at a hotel-entertainment customer. The last documented version was from 2017, in a POS malware attack.",
+            "t": "From March to May 2019, Morphisec Labs saw a new ShellTea (PunchBuggy) variant try to infiltrate machines at a hotel-entertainment customer.",
             "cites": [
               "b5475b123d3e2147e54c417e7cbc08c1fb70a5e4"
             ]
           },
           {
-            "t": "Morphisec attributes the 2019 activity to FIN8 with high probability, not certainty. It says some indicators overlap with known FIN7 attacks and presents this as overlap, not attribution.",
+            "t": "Morphisec says it can attribute this to FIN8 with high probability, not certainty. It notes that some indicators overlap with known FIN7 attacks.",
             "cites": [
               "b5475b123d3e2147e54c417e7cbc08c1fb70a5e4"
             ]
           },
           {
-            "t": "Morphisec says the attack was blocked before POS malware could be downloaded. It assumes a POS attack was intended because the target was in hospitality.",
+            "t": "Morphisec believes several phishing attempts delivered the malware. It assumes this was also an attempted POS attack, given the hospitality target. The attack was blocked before POS malware could be downloaded.",
+            "cites": [
+              "b5475b123d3e2147e54c417e7cbc08c1fb70a5e4"
+            ]
+          },
+          {
+            "t": "Morphisec says the last documented ShellTea version before this was from 2017, in a POS malware attack.",
             "cites": [
               "b5475b123d3e2147e54c417e7cbc08c1fb70a5e4"
             ]
@@ -109,21 +109,23 @@
         "h": "takeaway",
         "sentences": [
           {
-            "t": "Defenders should layer several detection methods instead of trusting a single one, and should watch for hidden command lines in macros and phishing documents.",
-            "cites": []
+            "t": "FireEye urges defenders not to rely on a single detection method, since obfuscated command lines often bypass static and dynamic analysis.",
+            "cites": [
+              "94cf359a01b554eb46edd83952e99930d114046c"
+            ]
           }
         ]
       }
     ],
-    "status": "rejected",
+    "status": "parked",
     "based_on": "4ca1c78762d6b5b0c68d880b962a90da980cd194",
-    "tries": 1,
+    "tries": 2,
     "by": "CyberView Tools AI",
-    "written_at": "2026-12-01T00:41:37Z",
+    "written_at": "2026-12-01T01:00:19Z",
     "writer_model": "sonnet",
     "reasons": [
       "unbacked"
     ],
-    "written_run": "f29ebb7d"
+    "written_run": "f982ce9b"
   }
 }

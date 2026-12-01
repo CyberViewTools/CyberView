@@ -415,7 +415,7 @@
     "sha1": "9d46c6444f89f5778ceaadbcdc3206413b1a3005",
     "status": "unread",
     "partial": false,
-    "read_at": "2026-12-01T00:42:03Z",
+    "read_at": "2026-12-01T01:01:28Z",
     "model": "sonnet",
     "summary": "",
     "kind": "",
@@ -432,6 +432,79 @@
     "subject": null,
     "hedges": [],
     "reason": "value-not-in-quote",
-    "tries": 1
+    "tries": 2
+  },
+  "9d1290f611907c2228a753ac20bb4f26b1c9c812": {
+    "sha1": "9d1290f611907c2228a753ac20bb4f26b1c9c812",
+    "status": "read",
+    "partial": false,
+    "read_at": "2026-12-01T01:01:53Z",
+    "model": "sonnet",
+    "summary": "Huntress analysts describe two SafePay ransomware incidents seen in October 2024 at unrelated customers. The actor used valid credentials and RDP, ran a share-discovery script, archived data with WinRAR, likely exfiltrated via FTP, then encrypted files over network shares and deleted recovery options. Reverse engineering shows the binary resembles leaked LockBit code. The report gives detection ideas and ATT&CK mapping.",
+    "kind": "malware-analysis",
+    "facts": {
+      "actors": [],
+      "sectors": [],
+      "countries": [],
+      "dates": [
+        {
+          "v": "October 2024",
+          "q": "During October 2024, Huntress analysts observed two incidents involving the deployment of SafePay ransomware",
+          "what": "Two SafePay ransomware incidents observed by Huntress"
+        }
+      ],
+      "tools": [
+        {
+          "v": "ShareFinder.ps1",
+          "q": "an attempt to run ShareFinder.ps1, which was detected and blocked by Windows Defender"
+        },
+        {
+          "v": "WinRAR.exe",
+          "q": "the same user archived files from the host with WinRAR.exe"
+        },
+        {
+          "v": "FileZilla",
+          "q": "FileZilla was installed using FileZilla_3.67.1_win64_sponsored-setup.exe"
+        },
+        {
+          "v": "regsvr32.exe",
+          "q": "\"C:\\Windows\\SysWOW64\\regsvr32.exe\" /n \"/i:-pass=[REDACTED]"
+        }
+      ],
+      "techniques": [
+        {
+          "v": "Remote Desktop Protocol",
+          "q": "The threat actor had accessed the endpoint via the Remote Desktop Protocol (RDP)"
+        },
+        {
+          "v": "UAC bypass",
+          "q": "The adversary likely used a well-known UAC Bypass Privilege Escalation technique"
+        },
+        {
+          "v": "token impersonation",
+          "q": "One of the ways that this malware likes to privilege escalate is through token impersonation."
+        },
+        {
+          "v": "Data Encrypted for Impact",
+          "q": "T1486 Data Encrypted for Impact File encryption"
+        }
+      ],
+      "cves": [],
+      "figures": [
+        {
+          "v": "22 victims",
+          "q": "At the time of writing, there are 22 victims listed."
+        }
+      ]
+    },
+    "subject": {
+      "type": "malware",
+      "name": "SafePay ransomware"
+    },
+    "hedges": [
+      "Exfiltration via FTP is only suspected; no network evidence of it was collected.",
+      "The UAC bypass was described as one the adversary 'likely' used.",
+      "In incident 2 the ransomware was likely deployed from an endpoint without an agent, so no binary was recovered."
+    ]
   }
 }

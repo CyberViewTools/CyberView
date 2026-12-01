@@ -4,8 +4,8 @@
     "key": "a-cc1d2937-5276-42e3-a47f-6bfa01b982b1",
     "kind": "actor",
     "name": "GOLD CRESCENT",
-    "headline": "GOLD CRESCENT: the ransomware group behind Hunters International and World Leaks",
-    "in_short": "Secureworks tracks GOLD CRESCENT, also known as Hunters International and World Leaks. Reports describe a ransomware operation that uses fake software downloads and the SharpRhino remote access trojan.",
+    "headline": "GOLD CRESCENT (Hunters International): ransomware group tied to SharpRhino and malvertising-style delivery",
+    "in_short": "GOLD CRESCENT is also tracked as Hunters International and World Leaks. Researchers describe a ransomware-as-a-service group that used a fake-tool RAT called SharpRhino. One report suspects links to UNC2465.",
     "sections": [
       {
         "h": "who",
@@ -23,20 +23,15 @@
             ]
           },
           {
-            "t": "Orange Cyberdefense CERT suspects that a financially motivated group it tracks as UNC2465 may also have been associated with the Hunters International ransomware-as-a-service operation. It reports this with a hedge, not as a firm finding.",
-            "cites": [
-              "151dc0a02c21288bbb1bc0ed38dba74591f65c4b"
-            ]
-          }
-        ]
-      },
-      {
-        "h": "targets",
-        "sentences": [
-          {
             "t": "SecurityScorecard says Hunters International emerged as a significant threat in 2024 and was responsible for eight major breaches. It attributes the count to recent threat attribution data without naming the source.",
             "cites": [
               "5b958a4482f454dd88adb14e74a4d30fcdbee3ad"
+            ]
+          },
+          {
+            "t": "Orange Cyberdefense CERT links the UNC2465 cluster, with moderate confidence, to SmokedHam activity. It describes UNC2465 as a Russian-speaking, financially motivated group. The report suspects UNC2465 may also have been associated with the Hunters International RaaS.",
+            "cites": [
+              "151dc0a02c21288bbb1bc0ed38dba74591f65c4b"
             ]
           }
         ]
@@ -45,20 +40,19 @@
         "h": "methods",
         "sentences": [
           {
-            "t": "Quorum Cyber found a C# remote access trojan, which it named SharpRhino, during a ransomware incident it investigated. The catalogue lists SharpRhino among the group's tools.",
+            "t": "The catalogue lists SharpRhino among the group's tools.",
             "cites": [
-              "a4e52f3e2473b5e18b05be0dcde2019164f0c48e",
               "catalogue"
             ]
           },
           {
-            "t": "According to Quorum Cyber, the trojan is delivered through a typosquatting domain that impersonates the Angry IP Scanner tool. On execution it sets up persistence and gives the attacker a high level of permission on the device.",
+            "t": "Quorum Cyber describes SharpRhino as a C# remote access trojan. It says the malware is delivered through a typosquatting domain that impersonates the Angry IP Scanner tool.",
             "cites": [
               "a4e52f3e2473b5e18b05be0dcde2019164f0c48e"
             ]
           },
           {
-            "t": "Quorum Cyber says it is highly likely this was the first reported use of this trojan by Hunters International, because it found no signs of earlier use. It links the malware variant to the ThunderShell family.",
+            "t": "According to Quorum Cyber, SharpRhino sets up persistence on execution and gains a high level of permission on the device. It says a malware variant linked to the ThunderShell family was identified.",
             "cites": [
               "a4e52f3e2473b5e18b05be0dcde2019164f0c48e"
             ]
@@ -70,7 +64,7 @@
             ]
           },
           {
-            "t": "A report on malvertising says Hunters International recently repeated the tactic of using paid ads to spread malware. That tactic had been used by ALPHV/BlackCat affiliates.",
+            "t": "An article in the eSentire-related report says Hunters International recently repeated the malvertising tactic first used by ALPHV/BlackCat affiliates. The report is a news article and gives no further detail on the group's use of it.",
             "cites": [
               "45b3a2b13d89774c21f20c58ae99fdbc196af64a"
             ]
@@ -81,13 +75,25 @@
         "h": "operations",
         "sentences": [
           {
-            "t": "Quorum Cyber attributes the SharpRhino incident to Hunters International. It says the attribution rests on observed tactics and techniques and on the ransom note itself.",
+            "t": "Quorum Cyber attributes a ransomware incident it investigated to Hunters International. It says the attribution rests on observed tactics and on the ransom note itself.",
             "cites": [
               "a4e52f3e2473b5e18b05be0dcde2019164f0c48e"
             ]
           },
           {
-            "t": "Orange Cyberdefense CERT describes a resemblance between its SmokedHam findings and a case Synacktiv observed in March 2025, in which Hunters International was delivered. The report calls this a resemblance, not an attribution.",
+            "t": "Quorum Cyber says it is highly likely this was the first reported use of SharpRhino by the group, as it found no sign of earlier use.",
+            "cites": [
+              "a4e52f3e2473b5e18b05be0dcde2019164f0c48e"
+            ]
+          },
+          {
+            "t": "Orange Cyberdefense CERT says its analysis resembles a case Synacktiv saw in March 2025, in which Hunters International was delivered. The report calls this a resemblance, not an attribution.",
+            "cites": [
+              "151dc0a02c21288bbb1bc0ed38dba74591f65c4b"
+            ]
+          },
+          {
+            "t": "The same report lists SharpRhino among tools related to the SmokedHam activity it describes.",
             "cites": [
               "151dc0a02c21288bbb1bc0ed38dba74591f65c4b"
             ]
@@ -95,15 +101,16 @@
         ]
       }
     ],
-    "status": "rejected",
+    "status": "parked",
     "based_on": "6adcb53bc545e700b8c5dc4e8231c966ab4f13f8",
-    "tries": 1,
+    "tries": 2,
     "by": "CyberView Tools AI",
-    "written_at": "2026-12-01T00:41:21Z",
+    "written_at": "2026-12-01T01:00:35Z",
     "writer_model": "sonnet",
     "reasons": [
-      "unbacked"
+      "unbacked",
+      "missing-section"
     ],
-    "written_run": "b28d992e"
+    "written_run": "3ab763b1"
   }
 }

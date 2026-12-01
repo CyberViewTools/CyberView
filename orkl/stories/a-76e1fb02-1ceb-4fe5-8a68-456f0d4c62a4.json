@@ -4,22 +4,39 @@
     "key": "a-76e1fb02-1ceb-4fe5-8a68-456f0d4c62a4",
     "kind": "actor",
     "name": "Velvet Tempest",
-    "headline": "Velvet Tempest (ALPHA SPIDER): what the cards say about the ransomware-linked actor",
-    "in_short": "Velvet Tempest is also tracked as DEV-0504 and ALPHA SPIDER. CrowdStrike saw it use Cobalt Strike on ESXi servers in late 2022. Malpedia lists it among actors tied to BlackCat (ALPHV) ransomware.",
+    "headline": "Velvet Tempest, also tracked as ALPHA SPIDER: ESXi-focused ransomware activity",
+    "in_short": "Velvet Tempest is also catalogued as ALPHA SPIDER. CrowdStrike saw ALPHA SPIDER use Cobalt Strike on ESXi servers in late 2022. Malpedia links the name to BlackCat (ALPHV) ransomware.",
     "sections": [
       {
         "h": "who",
         "sentences": [
           {
-            "t": "Velvet Tempest is also known as DEV-0504 and ALPHA SPIDER.",
+            "t": "The catalogue record lists DEV-0504 and ALPHA SPIDER as aliases of Velvet Tempest.",
             "cites": [
               "catalogue"
             ]
           },
           {
-            "t": "Malpedia lists Alpha Spider among the actors tied to BlackCat, also called ALPHV. The other actors it names are RansomHub and Vanilla Tempest.",
+            "t": "Malpedia lists Alpha Spider among the actors tied to BlackCat, also called ALPHV, alongside RansomHub and Vanilla Tempest.",
             "cites": [
               "0e4caecb0c32c66e4af751b48bfe683e951501d6"
+            ]
+          },
+          {
+            "t": "A CrowdStrike Intelligence overview of ESXi threats names ALPHA SPIDER in a list that also includes Lockbit and Defray.",
+            "cites": [
+              "fcdc48050d4a7d14d7fb3a7d181e8691472925e4"
+            ]
+          }
+        ]
+      },
+      {
+        "h": "targets",
+        "sentences": [
+          {
+            "t": "CrowdStrike Intelligence observed ALPHA SPIDER carrying out post-exploitation activity on VMware ESXi servers in late 2022.",
+            "cites": [
+              "fcdc48050d4a7d14d7fb3a7d181e8691472925e4"
             ]
           }
         ]
@@ -28,19 +45,13 @@
         "h": "methods",
         "sentences": [
           {
-            "t": "In late 2022, CrowdStrike Intelligence observed ALPHA SPIDER use Cobalt Strike variants for post-exploitation activity on ESXi servers.",
+            "t": "In late 2022, CrowdStrike Intelligence observed ALPHA SPIDER use Cobalt Strike variants for post-exploitation. The same passage mentions SystemBC variants used to keep persistence in networks.",
             "cites": [
               "fcdc48050d4a7d14d7fb3a7d181e8691472925e4"
             ]
           },
           {
-            "t": "The same CrowdStrike overview mentions SystemBC variants used to keep a foothold in networks.",
-            "cites": [
-              "fcdc48050d4a7d14d7fb3a7d181e8691472925e4"
-            ]
-          },
-          {
-            "t": "CrowdStrike's Falcon OverWatch team reports that, since 2022, it has seen ALPHA SPIDER and SCATTERED SPIDER use the remote desktop tool RustDesk in intrusions. It saw other eCrime and nation-state adversaries use it too.",
+            "t": "CrowdStrike's Falcon OverWatch team says it has seen ALPHA SPIDER and SCATTERED SPIDER use the remote tool RustDesk in intrusions since 2022.",
             "cites": [
               "eb7a47f1bbd3a9eb7f9875bb718535aa20f53457"
             ]
@@ -51,45 +62,35 @@
         "h": "operations",
         "sentences": [
           {
-            "t": "BlackCat (ALPHV) is a Rust-based ransomware family sold as ransomware-as-a-service. Malpedia says it has been seen in attacks since November 18, 2021.",
+            "t": "Malpedia says BlackCat (ALPHV) is a Rust-based ransomware family sold as ransomware-as-a-service. It runs on Windows, Linux and VMware ESXi.",
             "cites": [
               "0e4caecb0c32c66e4af751b48bfe683e951501d6"
             ]
           },
           {
-            "t": "Malpedia says ALPHV can encrypt files with AES or ChaCha20 and delete volume shadow copies. It can also stop virtual machines on ESXi servers and spread to other hosts on a local network using PsExec.",
+            "t": "Malpedia says ALPHV has been seen in ransomware attacks since November 18, 2021.",
             "cites": [
               "0e4caecb0c32c66e4af751b48bfe683e951501d6"
             ]
           },
           {
-            "t": "CrowdStrike Intelligence says ransomware-as-a-service platforms, including Alphv, were used to target ESXi in the first quarter of 2023.",
+            "t": "According to Malpedia, ALPHV can delete volume shadow copies and stop processes, services and ESXi virtual machines. It can also spread to other hosts on a local network using PsExec.",
             "cites": [
-              "fcdc48050d4a7d14d7fb3a7d181e8691472925e4"
+              "0e4caecb0c32c66e4af751b48bfe683e951501d6"
             ]
-          }
-        ]
-      },
-      {
-        "h": "takeaway",
-        "sentences": [
-          {
-            "t": "Teams that run ESXi hosts should keep them patched and watch for remote access tools nobody approved.",
-            "cites": []
           }
         ]
       }
     ],
-    "status": "rejected",
+    "status": "parked",
     "based_on": "bcd4f1473441d8dd944e24562fa029422cf83843",
-    "tries": 1,
+    "tries": 2,
     "by": "CyberView Tools AI",
-    "written_at": "2026-12-01T00:41:39Z",
+    "written_at": "2026-12-01T01:00:37Z",
     "writer_model": "sonnet",
     "reasons": [
-      "unbacked",
-      "missing-section"
+      "unbacked"
     ],
-    "written_run": "f29ebb7d"
+    "written_run": "3ab763b1"
   }
 }

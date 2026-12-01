@@ -562,5 +562,158 @@
       "The rdpclip.dat file was not identified; it is believed to be a different version of Endoor.",
       "The loopback exfiltration address may signify a proxy already installed on the infected system."
     ]
+  },
+  "ce1c9aed40cb251890cac05f24f7bff10ee03d94": {
+    "sha1": "ce1c9aed40cb251890cac05f24f7bff10ee03d94",
+    "status": "read",
+    "partial": false,
+    "read_at": "2026-12-01T06:08:39Z",
+    "model": "sonnet",
+    "summary": "Proofpoint reports that between October 2024 and January 2025, state-sponsored groups from North Korea (TA427), Iran (TA450) and Russia (UNK_RemoteRogue, TA422) used the ClickFix social engineering technique for the first time. It replaced install and execution stages in existing infection chains. Most groups returned to standard campaigns afterward, and Proofpoint expects wider testing of the technique.",
+    "kind": "actor-campaign",
+    "facts": {
+      "actors": [
+        {
+          "v": "TA427",
+          "q": "TA427 overlaps with activity third parties refer to as Kimsuky or Emerald Sleet.",
+          "by": "Proofpoint"
+        },
+        {
+          "v": "TA450",
+          "q": "TA450 overlaps with groups third parties refer to as MuddyWater and Mango Sandstorm.",
+          "by": "Proofpoint"
+        },
+        {
+          "v": "UNK_RemoteRogue",
+          "q": "A suspected Russian group tracked as UNK_RemoteRogue was also seen using it at the end of 2024",
+          "by": "Proofpoint"
+        },
+        {
+          "v": "TA422",
+          "q": "TA422 overlaps with activity third parties call Sofacy and APT28.",
+          "by": "Proofpoint"
+        }
+      ],
+      "sectors": [
+        {
+          "v": "think tank",
+          "q": "targeting individuals in fewer than five organizations in the think tank sector"
+        },
+        {
+          "v": "finance",
+          "q": "finance and government organizations were among the more popular targets."
+        },
+        {
+          "v": "defense",
+          "q": "two organizations associated with a major arms manufacturer in the defense industry"
+        }
+      ],
+      "countries": [
+        {
+          "v": "North Korea",
+          "q": "groups from North Korea, Iran, and Russia were all seen using the ClickFix technique"
+        },
+        {
+          "v": "Iran",
+          "q": "groups from North Korea, Iran, and Russia were all seen using the ClickFix technique"
+        },
+        {
+          "v": "Russia",
+          "q": "groups from North Korea, Iran, and Russia were all seen using the ClickFix technique"
+        },
+        {
+          "v": "UAE",
+          "q": "with an emphasis on the UAE and Saudi Arabia"
+        },
+        {
+          "v": "Saudi Arabia",
+          "q": "with an emphasis on the UAE and Saudi Arabia"
+        }
+      ],
+      "dates": [
+        {
+          "v": "early March 2024",
+          "q": "the ClickFix technique was first seen in early March 2024",
+          "what": "First sighting of ClickFix by TA571 and the ClearFake cluster"
+        },
+        {
+          "v": "13 and 14 November 2024",
+          "q": "On 13 and 14 November 2024, TA450 used an attacker-controlled email address",
+          "what": "TA450 ClickFix phishing campaign against Middle East organizations"
+        },
+        {
+          "v": "9 December 2024",
+          "q": "Beginning on 9 December 2024, a targeted campaign used compromised infrastructure",
+          "what": "UNK_RemoteRogue ClickFix campaign began"
+        },
+        {
+          "v": "17 October 2024",
+          "q": "Another sighting of ClickFix came from an established Russian group on 17 October 2024.",
+          "what": "TA422 ClickFix phishing observed by CERT-UA"
+        }
+      ],
+      "tools": [
+        {
+          "v": "QuasarRAT",
+          "q": "which eventually led to a final payload – QuasarRAT, a"
+        },
+        {
+          "v": "Level",
+          "q": "in this case, Level – after which TA450 operators will abuse the RMM tool"
+        },
+        {
+          "v": "Empire",
+          "q": "executed PowerShell code linked to the Empire C2"
+        },
+        {
+          "v": "Metasploit",
+          "q": "The PowerShell creates an SSH tunnel and runs Metasploit."
+        }
+      ],
+      "techniques": [
+        {
+          "v": "ClickFix",
+          "q": "ClickFix is a social engineering technique that uses dialogue boxes with"
+        },
+        {
+          "v": "spoofed sender",
+          "q": "initial contact with the target through a meeting request from a spoofed sender"
+        },
+        {
+          "v": "dynamic DNS",
+          "q": "TA427 used Dynamic DNS (DDNS) services for this campaign"
+        },
+        {
+          "v": "compromised mailservers",
+          "q": "consistent abuse of compromised"
+        }
+      ],
+      "cves": [],
+      "figures": [
+        {
+          "v": "39 organizations",
+          "q": "phish to targets in at least 39 organizations in the Middle East."
+        },
+        {
+          "v": "10 messages",
+          "q": "used compromised infrastructure to send 10 messages to individuals in"
+        },
+        {
+          "v": "four years",
+          "q": "has been using QuasarRAT – a publicly available tool – for at least four years."
+        }
+      ]
+    },
+    "subject": {
+      "type": "campaign",
+      "name": "State-sponsored ClickFix campaigns"
+    },
+    "hedges": [
+      "UNK_RemoteRogue is described as a suspected Russian group",
+      "It is unclear why each actor was only observed with one ClickFix campaign or wave",
+      "The technique will likely become more widely tested or adopted by state-sponsored actors",
+      "Absence of a Chinese actor is likely due to visibility, not lack of activity",
+      "TA422 having no further observed campaigns is likely due to Proofpoint visibility"
+    ]
   }
 }

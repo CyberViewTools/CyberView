@@ -355,7 +355,11 @@ export const FIRST_RUN_H = 24;
 // system. A Cybertruck crash reached "Reported, being checked" on 2026-11-28 because the bare word "cyber" let it in. The name is
 // taken out before the text is read, so a real story that also carries one ("Cybertruck infotainment hacked") is still kept.
 export const CYBER_NAMES = /cyber-?(truck|cab|beast|quad|punk|abad|ghost|board|power|shot|libel|bully\w*|bullied|stalk\w*|harc[eè]lement|violences?|mobbing)|cyber[- ](monday|week(end)?|deals?|sales?|savings?)\b/gi;
-const noNames = (text) => String(text || "").replace(CYBER_NAMES, " ");
+// a text that also says scam, fraud, flaw, attack ... keeps its names: "Cyber Monday scams" is a consumer warning, and a
+// CyberPower flaw or a Cyberabad police arrest is security news (review, 2026-11-30: 45 scam warnings and a published
+// FBI event had been dropped)
+export const SAFETY_WORDS = /\b(scam\w*|fraud\w*|phish\w*|flaws?|vulnerab\w*|attack\w*|hack\w*|stolen|steal\w*|breach\w*|firmware|arrest\w*|malware|ransom\w*|exploit\w*|leak\w*|warn\w*|alert)\b/i;
+const noNames = (text) => { const t = String(text || ""); return SAFETY_WORDS.test(t) ? t : t.replace(CYBER_NAMES, " "); };
 /** Pure: does this text read as cyber only because of one of those names (nothing cyber is left once they are taken out)? */
 export function cyberNameOnly(text) { const t = String(text || ""); return CYBER.test(t) && !CYBER.test(noNames(t)); }
 /** Pure: `re` (a cyber word list) tested on the text with those names taken out. */

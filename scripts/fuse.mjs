@@ -16,7 +16,9 @@ import { DATA, readJson, writeJson, listEventFiles, dayAgo, nowIso, forEachSkipp
 import { tokens, matchEvent, NOT_EVENT } from "./triage.mjs";
 import { cyberNameOnly } from "./collect.mjs";
 // a lead that is "cyber" only by a product, place or shopping name (a Tesla Cybertruck crash) is not a cyber story
-const nameOnly = (l) => cyberNameOnly(`${l.title || ""} ${l.summary || ""}`);
+/** Pure: a lead that is cyber only by a product, place or shopping name. Government and vendor leads are never dropped. */
+export const leadNameOnly = (l) => !["gov", "vendor"].includes(l && l.tier) && cyberNameOnly(`${l.title || ""} ${l.summary || ""}`);
+const nameOnly = leadNameOnly;
 
 // words too common in this field to tell two stories apart
 const GENERIC = new Set(("cyber cyberattack cyberattacks attack attacks attacked attacker attackers hack hacked hacker hackers hacking breach breaches breached data security ransomware malware vulnerability vulnerabilities flaw flaws bug exploit exploited exploits exploitation " +

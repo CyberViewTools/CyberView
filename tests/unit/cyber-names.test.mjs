@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { isCyber, cyberNameOnly } from "../../scripts/collect.mjs";
 import { cyberTitle } from "../../scripts/gdelt-gkg.mjs";
 import { CYBER as SEARCH_CYBER, readsCyber } from "../../scripts/osint.mjs";
-import { cluster, story, developing } from "../../scripts/fuse.mjs";
+import { cluster, story, developing, leadNameOnly } from "../../scripts/fuse.mjs";
 
 const OFF = [
   "2 Chainz Updates Fans After Breaking Ribs in Tesla Cybertruck Crash",
@@ -59,4 +59,20 @@ test("a name-only story already filed never reaches 'Reported, being checked'", 
   assert.equal(stories.length, 1);
   assert.equal(stories[0].off_topic, true);
   assert.deepEqual(developing(stories, now), []);
+});
+
+test("review fixes: scam warnings and security news that carry such a name are kept", () => {
+  for (const t of ["FBI warns shoppers of Black Friday, Cyber Monday scams", "Attorney General issues consumer alert on Cyber Monday fraud",
+    "CyberPower PowerPanel flaws let attackers take over UPS units", "Cyberabad police bust OTP fraud gang, 12 arrested",
+    "Cyberpunk 2077 studio CD Projekt source code stolen", "Sony Cyber-shot firmware lets attackers run code"]) {
+    assert.equal(cyberNameOnly(t), false, t);
+    assert.equal(isCyber(t), true, "feed filter: " + t);
+  }
+});
+test("review fixes: a government or vendor lead is never dropped as name-only", () => {
+  const now = Date.parse("2026-11-29T02:30:00Z");
+  const lead = (tier, url) => ({ title: "Holiday shopping: Cyber Monday deals and what to watch", source: "x", url, tier, via: "rss", seen_at: "2026-11-29T01:00:00Z", published: "2026-11-29T01:00:00Z", _open: true });
+  assert.equal(leadNameOnly(lead("gov", "https://oag.ca.gov/a")), false);
+  assert.equal(leadNameOnly(lead("vendor", "https://vendor.example/b")), false);
+  assert.equal(leadNameOnly(lead("news", "https://news.example/c")), true);
 });

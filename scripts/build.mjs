@@ -304,6 +304,24 @@ const gridSources = (() => {
 })();
 // the grid pipeline's later stages, for the status page and the guard (ops-6): incidents waiting for a cause check, and
 // the audit's pipeline flags (collect_late, news_late, analysis_late, research_waiting_over_2h, series_large)
+// how much of the world the grid figures cover, for the captions under the grid charts (counted at every build, never
+// written by hand): the sources the collector reads (a source with no key saved is not counted), how many answered in
+// the latest run, their countries, and each one's name for the bar labels
+const gridCoverage = (() => {
+  const live = existsSync(join(DATA, "grid", "live.json")) ? readJson(join(DATA, "grid", "live.json")) : null;
+  const src = live && live.sources && typeof live.sources === "object" ? live.sources : null;
+  if (!src) return null;
+  const names = {}, cc = new Set(); let total = 0, reporting = 0;
+  for (const [k, v] of Object.entries(src)) {
+    if (!/^[a-z0-9_-]{1,40}$/.test(k) || !v || typeof v !== "object" || /^not connected/.test(String(v.error || ""))) continue;
+    total++;
+    if (v.ok === true && v.paused !== true) reporting++;
+    if (/^[A-Z]{2}$/.test(v.country || "")) cc.add(v.country);
+    if (v.name) names[k] = String(v.name).slice(0, 60);
+  }
+  return total ? { total, reporting, countries: cc.size, names } : null;
+})();
+if (gridAnalysis && gridCoverage) docs["grid/analysis"] = { ...gridAnalysis, coverage: gridCoverage };
 const gridStages = (() => {
   const inc = existsSync(join(DATA, "grid", "incidents.json")) ? readJson(join(DATA, "grid", "incidents.json")) || {} : {};
   const research = existsSync(join(DATA, "grid", "research.json")) ? readJson(join(DATA, "grid", "research.json")) || {} : {};
@@ -480,7 +498,7 @@ writeFileSync(join(ARCH, "kev.json"), JSON.stringify(kevAll.sort((a, b) => (a.ad
       }
       return b;
     })(),
-    grid: gridAnalysis ? { updated_at: gridAnalysis.updated_at, trends: gridAnalysis.trends, anomalies: gridAnalysis.anomalies.length, corroborated: gridAnalysis.corroboration.filter((c) => (c.score || 0) >= 2).length } : null,
+    grid: gridAnalysis ? { updated_at: gridAnalysis.updated_at, trends: gridAnalysis.trends, anomalies: gridAnalysis.anomalies.length, corroborated: gridAnalysis.corroboration.filter((c) => (c.score || 0) >= 2).length, coverage: gridCoverage } : null,
   };
   writeFileSync(join(OUT, "trends.json"), JSON.stringify(trends));
   console.log(`Trends: ${trends.cur.total} events this week, ${trends.prev.total} the week before${trends.prev.complete ? "" : " (partly recorded)"}.`);

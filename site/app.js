@@ -71,7 +71,7 @@ var BASIS={stated:"stated by the source",inferred:"inferred by "+AI_BY,keyword:"
 function basisNote(list,k){var b=k==="layer"?"layerBasis":"secgBasis",c={stated:0,inferred:0,keyword:0};list.forEach(function(e){if(own(c,e[b]))c[e[b]]++;});
   return (k==="layer"?"Attack surface":"Sector")+": "+c.stated+" "+BASIS.stated+", "+c.inferred+" "+BASIS.inferred+", "+c.keyword+" keyword-assigned from the wording (can be wrong).";}
 function basisEl(list,k){var p=el("p","cav basis",basisNote(list,k));p.dataset.basis=k;return p;}
-var BUILD={version:"2.10",date:"2026-12-01"};
+var BUILD={version:"2.12",date:"2026-12-01"};
 var viz={lane:"layer",mat:"layer"};
 var kev=[],ripples=null;
 function own(o,k){return typeof k==="string"&&Object.prototype.hasOwnProperty.call(o,k);}
@@ -419,7 +419,7 @@ var GRID_OPS={hydroquebec:"Hydro-Québec",bchydro:"BC Hydro",ukpn:"UK Power Netw
 var GRID_FEEDS=[["hydroquebec","outages in Quebec"],["bchydro","outages in British Columbia"],["ukpn","faults in London, the South East and East of England"],["eskom","load shedding in South Africa"],
   ["ercot","grid conditions in Texas"],["aemo","market notices in Australia"],["eia","US electricity demand"],["cfradar","internet outages with a power cause"],["entsoe","generation and transmission outages in Europe"],
   ["ioda","internet measurements, used only to corroborate"],["gdacs","disaster alerts, used only to corroborate"]];
-var gridUi={f:"all",cc:"",sel:null,all:false,nall:false,ccKey:""},gridHealth={data:null,at:0,busy:false,failed:false},gridTr=null,gridPrevUrl=null;
+var gridUi={f:"all",cc:"",sel:null,all:false,nall:false,ccKey:"",fan:null,fanK:0},gridHealth={data:null,at:0,busy:false,failed:false},gridTr=null,gridPrevUrl=null;
 var GRID_CC=null;try{GRID_CC=new Intl.DisplayNames(undefined,{type:"region"});}catch(x){GRID_CC=null;}
 function gridCountry(cc){if(!cc)return "";try{return GRID_CC?GRID_CC.of(cc)||cc:cc;}catch(x){return cc;}}
 function gridShown(x){
@@ -504,7 +504,7 @@ function cleanGridTrends(g){
   return {at:str(g.updated_at,30),days:days===null?30:Math.round(days),rows:rows,cov:cleanGridCov(g.coverage)};
 }
 function gridReset(){
-  gridUi.f="all";gridUi.cc="";gridUi.sel=null;gridUi.all=false;gridUi.nall=false;hideTip();gridControls();
+  gridUi.f="all";gridUi.cc="";gridUi.sel=null;gridUi.fan=null;gridUi.all=false;gridUi.nall=false;hideTip();gridControls();
   svg.call(zoom.transform,d3.zoomIdentity);resetGlobe();
   var p=$("gridp");if(p)p.scrollTop=0;
 }
@@ -2285,40 +2285,117 @@ function gridR(x){
   if(x.customers)return Math.min(20,5+Math.max(0,Math.log10(x.customers)-2)*3);
   return Math.min(16,8+(x.level||0)*1.5);
 }
+/* every grid ring gets an invisible hit disc: the drawn rings are thin dashed strokes, which a pointer or finger could not hit
+   (2026-12-01: none of 30 rings could be clicked at its centre). At least 11 px across the radius (22 px target), 16 on touch. */
+var gridTapped=null;
+function gridHit(g,r){g.append("circle").attr("class","hit").attr("r",Math.max(r+4,lastPointer==="touch"||!wide?16:11));}
+function gridRowInView(){var li=document.querySelector("#gRows li.on, #gNews li.on");if(li&&li.scrollIntoView)try{li.scrollIntoView({block:"nearest",behavior:reduced?"auto":"smooth"});}catch(z){li.scrollIntoView(false);}}
 /* news-reported outages: small hollow dotted rings in neutral ink, under the operators' rings; Grid view only */
 function gnR(x){return Math.min(5.5,3.5+(Math.min(x.count,4)-1)*0.6);}
-function drawGridNews(){
-  var sel=null;if(state.view!=="grid"||!gridNews)return null;
-  gridNews.items.slice().reverse().forEach(function(x){
-    if(!gnShown(x))return;var p=proj(x.lng,x.lat);if(!p)return;var px=T.applyX(p[0]),py=T.applyY(p[1]),r=gnR(x);
-    var head="Reported in the news: "+x.place+(x.country?", "+gridCountry(x.country):""),body=gnTipBody(x);
-    var g=gMarks.append("g").attr("class","gnews").attr("transform","translate("+px+","+py+")").attr("tabindex",0)
-      .attr("aria-label",head+", "+x.count+" publisher"+(x.count===1?"":"s")+" ("+(x.verified?verifiedLabel(x.verified):"not checked by CyberView")+"; context, not a cyber event)");
-    g.append("circle").attr("r",r);
-    var show=function(){tip(px,py,head,body);};
-    g.on("click",function(){gridUi.sel=x.id;gridMark();show();}).on("keydown",function(ev){if(ev.key==="Enter"){ev.preventDefault();gridUi.sel=x.id;gridMark();show();}});
-    g.on("pointerenter",show).on("focus",show).on("pointerleave",hideTip).on("blur",hideTip);
-    if(gridUi.sel===x.id){g.classed("gsel",true);g.insert("circle",":first-child").attr("class","gselr").attr("r",r+4);sel=show;}
-  });
-  return sel;
+/* one news-reported outage ring at (px,py) */
+function gridNewsRing(x,px,py){
+  var r=gnR(x),head="Reported in the news: "+x.place+(x.country?", "+gridCountry(x.country):""),body=gnTipBody(x);
+  var g=gMarks.append("g").attr("class","gnews").attr("transform","translate("+px+","+py+")").attr("tabindex",0)
+    .attr("aria-label",head+", "+x.count+" publisher"+(x.count===1?"":"s")+" ("+(x.verified?verifiedLabel(x.verified):"not checked by CyberView")+"; context, not a cyber event)");
+  g.append("circle").attr("r",r);gridHit(g,r);
+  var show=function(){tip(px,py,head,body);};
+  g.on("click",function(){gridUi.sel=x.id;gridMark();gridRowInView();show();}).on("keydown",function(ev){if(ev.key==="Enter"){ev.preventDefault();gridUi.sel=x.id;gridMark();gridRowInView();show();}});
+  g.on("pointerenter",show).on("focus",show).on("pointerleave",hideTip).on("blur",hideTip);
+  if(gridUi.sel===x.id){g.classed("gsel",true);g.insert("circle",":first-child").attr("class","gselr").attr("r",r+4);return show;}
+  return null;
+}
+/* one operator-reported outage or incident ring at (px,py) */
+function gridOpRing(x,px,py,gv){
+  var r=gridR(x),gn=gridNotes(x),head=x.name,body=gridLine(x)+(x.approx?" · drawn at the operator's area":"")+(gn.length?" · "+gn.join(" · "):"")+(x.checked?" · "+gridChecked(x):"")+" · context, not a cyber event";
+  var g=gMarks.append("g").attr("class","gridm"+(x.scope==="outage"?" out":"")+(x.approx?" approx":"")).attr("transform","translate("+px+","+py+")").attr("tabindex",0)
+    .attr("aria-label",x.name+", power grid "+GRID_KIND[x.kind]+" (context, not a cyber event)"+(x.url?" (opens the operator's page)":""));
+  if(x.url)g.attr("role","link");
+  g.append("circle").attr("r",r);if(x.scope!=="outage")g.append("path").attr("d","M1.2,-4.2L-1.8,0.6H1.4L-0.8,4.4");gridHit(g,r);
+  var show=function(){tip(px,py,head,body);};
+  var open=function(){if(!x.url)return;var w=null;try{w=window.open(safeUrl(x.url),"_blank","noopener");}catch(z){}if(w)w.opener=null;};
+  /* Grid view: a tap or click picks the outage (tooltip, its row in the list); the operator's page opens from the row's link.
+     Map view: a click opens the operator's page; on touch the first tap shows the tooltip and a second tap on the same ring opens it. */
+  g.on("click",function(){
+    if(gv){gridUi.sel=x.id;gridMark();gridRowInView();show();return;}
+    if(lastPointer==="touch"&&gridTapped!==x.id){gridTapped=x.id;show();return;}
+    gridTapped=null;open();
+  }).on("keydown",function(ev){if(ev.key==="Enter"){ev.preventDefault();if(gv){gridUi.sel=x.id;gridMark();gridRowInView();show();}else open();}});
+  if(x.url||gv)g.style("cursor","pointer");
+  g.on("pointerenter",show).on("focus",show).on("pointerleave",hideTip).on("blur",hideTip);
+  if(gv&&gridUi.sel===x.id){g.classed("gsel",true);g.insert("circle",":first-child").attr("class","gselr").attr("r",r+5);return show;}
+  return null;
+}
+/* Rings closer than GRID_STACK_PX on screen are drawn as one numbered bubble (owner, 2026-11-30: rings piled up in Quebec,
+   Pennsylvania and the Netherlands and could not be told apart or clicked). Clicking a bubble zooms in on it; once the rings
+   sit on (nearly) the same spot, or the globe is zoomed right in, it fans them out in a circle around the spot, each on a
+   thin line to where it is drawn. The selected outage is never folded into a bubble. Zooming or turning the globe closes a fan. */
+var GRID_STACK_PX=14;
+function gridStackR(n){return Math.min(15,8+Math.log2(n)*2);}
+/* greedy first (rings within GRID_STACK_PX), then bubbles and rings that would still touch are merged until none do,
+   so two bubbles never sit on top of each other */
+function gridStacks(items){
+  var grp=[],used=new Array(items.length);
+  for(var i=0;i<items.length;i++){if(used[i])continue;used[i]=true;var a=items[i],g=[a];
+    if(!a.sel)for(var j=i+1;j<items.length;j++){if(used[j]||items[j].sel)continue;var dx=items[j].px-a.px,dy=items[j].py-a.py;if(dx*dx+dy*dy<=GRID_STACK_PX*GRID_STACK_PX){used[j]=true;g.push(items[j]);}}
+    grp.push(g);}
+  var ctr=function(g){var x=0,y=0;g.forEach(function(m){x+=m.px;y+=m.py;});return [x/g.length,y/g.length,g.length>1?gridStackR(g.length):Math.min(8,m0r(g[0]))];};
+  var sel=function(g){return g.some(function(m){return m.sel;});};
+  for(var pass=0,changed=true;changed&&pass<200;pass++){changed=false;var cs=grp.map(ctr);
+    for(var p1=0;p1<grp.length&&!changed;p1++){if(grp[p1].length<2||sel(grp[p1]))continue;
+      for(var p2=0;p2<grp.length;p2++){if(p2===p1||sel(grp[p2]))continue;
+        var d=Math.hypot(cs[p1][0]-cs[p2][0],cs[p1][1]-cs[p2][1]);
+        if(d<cs[p1][2]+cs[p2][2]+2){grp[p1]=grp[p1].concat(grp[p2]);grp.splice(p2,1);changed=true;break;}}}}
+  return grp;
+}
+function m0r(m){return m.news?gnR(m.x):gridR(m.x);}
+function gridStackKey(grp){return grp.map(function(m){return m.x.id;}).sort().join("|").slice(0,400);}
+function gridBubble(grp,gv){
+  var cx=d3.mean(grp,function(m){return m.px;}),cy=d3.mean(grp,function(m){return m.py;}),n=grp.length,key=gridStackKey(grp);
+  var spread=d3.max(grp,function(m){return Math.hypot(m.px-cx,m.py-cy);})||0;
+  if(gridUi.fan===key){
+    var R=Math.max(26,Math.min(70,n*7)),sel=null;
+    gMarks.append("circle").attr("class","gfanc").attr("cx",cx).attr("cy",cy).attr("r",2.5);
+    grp.forEach(function(m,i){var t=-Math.PI/2+i*2*Math.PI/n,fx=cx+R*Math.cos(t),fy=cy+R*Math.sin(t);
+      gMarks.append("line").attr("class","gfanl").attr("x1",m.px).attr("y1",m.py).attr("x2",fx).attr("y2",fy);
+      var s=m.news?gridNewsRing(m.x,fx,fy):gridOpRing(m.x,fx,fy,gv);if(s)sel=s;});
+    return sel;
+  }
+  var ops=grp.filter(function(m){return !m.news;}).length,inc=grp.filter(function(m){return !m.news&&m.x.scope!=="outage";}).length;
+  var label=n+" grid reports here: "+(ops?ops+" from operators"+(inc?" ("+inc+" incident"+(inc===1?"":"s")+")":""):"")+(ops&&ops<n?", ":"")+(ops<n?(n-ops)+" in the news":"");
+  var r=gridStackR(n);
+  var g=gMarks.append("g").attr("class","gstack"+(inc?" inc":"")).attr("transform","translate("+cx+","+cy+")").attr("tabindex",0).attr("role","button")
+    .attr("aria-label",label+" (context, not cyber events). Opens them up.");
+  g.append("circle").attr("r",r);g.append("text").attr("dy","0.35em").text(n>99?"99+":String(n));gridHit(g,r);
+  var deep=T.k>=MAXK/3||spread<3;
+  var hint=deep?"Click to spread them out":"Click to zoom in";
+  var show=function(){tip(cx,cy,label,hint+" · context, not cyber events");};
+  var act=function(){hideTip();
+    if(deep){gridUi.fan=key;gridUi.fanK=T.k;drawMarks();return;}
+    /* turn the globe to the reports' middle and zoom in about the globe's centre, the way a list row does */
+    var lng=d3.mean(grp,function(m){return m.x.lng;}),lat=d3.mean(grp,function(m){return m.x.lat;}),k=Math.min(MAXK,T.k*3);
+    var tk=d3.zoomIdentity.translate(FX*(1-k),FY*(1-k)).scale(k);
+    flyGlobe(lng,lat,reduced?0:500,function(){drawMarks();});
+    (reduced?svg:svg.transition().duration(500)).call(zoom.transform,tk);};
+  g.on("click",act).on("keydown",function(ev){if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();act();}})
+   .on("pointerenter",show).on("focus",show).on("pointerleave",hideTip).on("blur",hideTip);
+  return null;
 }
 function drawGrid(){
-  var gv=state.view==="grid",selShow=null;
-  if(gv)selShow=drawGridNews();
-  if((!ctxOn.grid&&!gv)||!ctx.grid){if(selShow)selShow();return;}
-  ctx.grid.items.slice().reverse().forEach(function(x){
-    if(x.lat===null||(gv&&!gridShown(x)))return;var p=proj(x.lng,x.lat);if(!p)return;var px=T.applyX(p[0]),py=T.applyY(p[1]),r=gridR(x);
-    var gn=gridNotes(x),head=x.name,body=gridLine(x)+(x.approx?" \u00b7 drawn at the operator's area":"")+(gn.length?" \u00b7 "+gn.join(" \u00b7 "):"")+(x.checked?" \u00b7 "+gridChecked(x):"")+" \u00b7 context, not a cyber event";
-    var g=gMarks.append("g").attr("class","gridm"+(x.scope==="outage"?" out":"")+(x.approx?" approx":"")).attr("transform","translate("+px+","+py+")").attr("tabindex",0)
-      .attr("aria-label",x.name+", power grid "+GRID_KIND[x.kind]+" (context, not a cyber event)"+(x.url?" (opens the operator's page)":""));
-    if(x.url)g.attr("role","link");
-    g.append("circle").attr("r",r);if(x.scope!=="outage")g.append("path").attr("d","M1.2,-4.2L-1.8,0.6H1.4L-0.8,4.4");
-    var show=function(){tip(px,py,head,body);};
-    if(x.url){var open=function(){var w=null;try{w=window.open(safeUrl(x.url),"_blank","noopener");}catch(z){}if(w)w.opener=null;};
-      g.on("click",open).on("keydown",function(ev){if(ev.key==="Enter"){ev.preventDefault();open();}});}
-    g.on("pointerenter",show).on("focus",show).on("pointerleave",hideTip).on("blur",hideTip);
-    if(gv&&gridUi.sel===x.id){g.classed("gsel",true);g.insert("circle",":first-child").attr("class","gselr").attr("r",r+5);selShow=show;}
-  });
+  var gv=state.view==="grid",selShow=null,items=[];
+  var put=function(x,news){if(x.lat===null)return;var p=proj(x.lng,x.lat);if(!p)return;
+    items.push({x:x,news:news,px:T.applyX(p[0]),py:T.applyY(p[1]),sel:(news||gv)&&gridUi.sel===x.id&&!(fanIds&&fanIds[x.id])});};
+  /* a fan stays open while the zoom is the one it was opened at; a ring picked inside it stays in it */
+  if(gridUi.fan&&Math.abs(T.k-gridUi.fanK)>1e-3)gridUi.fan=null;
+  var fanIds=null;if(gridUi.fan){fanIds={};gridUi.fan.split("|").forEach(function(id){fanIds[id]=true;});}
+  /* news-reported outages first, under the operators' rings; Grid view only */
+  if(gv&&gridNews)gridNews.items.slice().reverse().forEach(function(x){if(gnShown(x))put(x,true);});
+  if((ctxOn.grid||gv)&&ctx.grid)ctx.grid.items.slice().reverse().forEach(function(x){if(!gv||gridShown(x))put(x,false);});
+  var stacks=gridStacks(items),fanKeep=false;
+  /* bubbles after the single rings of each kind, so the singles keep their order: news rings, then the operators' */
+  stacks.filter(function(g){return g.length===1&&g[0].news;}).forEach(function(g){var s=gridNewsRing(g[0].x,g[0].px,g[0].py);if(s)selShow=s;});
+  stacks.filter(function(g){return g.length===1&&!g[0].news;}).forEach(function(g){var s=gridOpRing(g[0].x,g[0].px,g[0].py,gv);if(s)selShow=s;});
+  stacks.filter(function(g){return g.length>1;}).forEach(function(g){if(gridUi.fan===gridStackKey(g))fanKeep=true;var s=gridBubble(g,gv);if(s)selShow=s;});
+  if(!fanKeep)gridUi.fan=null;
   if(selShow)selShow();
 }
 function drawMarks(){
@@ -2997,8 +3074,10 @@ $("filtersBtn").addEventListener("click",function(){var on=!document.body.classL
 $("keysBtn").addEventListener("click",showKeys);
 document.addEventListener("fullscreenchange",fsSync);document.addEventListener("webkitfullscreenchange",fsSync);
 $("refresh").addEventListener("click",refresh);
-$("zin").addEventListener("click",function(){svg.transition().duration(reduced?0:250).call(zoom.scaleBy,1.8);});
-$("zout").addEventListener("click",function(){svg.transition().duration(reduced?0:250).call(zoom.scaleBy,1/1.8);});
+/* the + and - buttons zoom about the globe's centre (FX, FY), not the middle of the stage: on a wide screen the side panel puts
+   those apart, and every press slid what you were looking at towards the rail (2026-12-01) */
+$("zin").addEventListener("click",function(){svg.transition().duration(reduced?0:250).call(zoom.scaleBy,1.8,[FX,FY]);});
+$("zout").addEventListener("click",function(){svg.transition().duration(reduced?0:250).call(zoom.scaleBy,1/1.8,[FX,FY]);});
 $("zlayers").addEventListener("click",function(){layersToggle($("layers").hidden);});
 $("zreset").addEventListener("click",function(){state.spot=null;state.country=null;svg.transition().duration(reduced?0:350).call(zoom.transform,d3.zoomIdentity);render();});
 document.addEventListener("keydown",function(ev){

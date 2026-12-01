@@ -13,7 +13,7 @@ import { createHash } from "node:crypto";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { DATA, readJson, writeJson, listEventFiles, dayAgo, nowIso, forEachSkipped, readStatus, runDays } from "./lib/store.mjs";
-import { tokens, matchEvent, NOT_EVENT } from "./triage.mjs";
+import { tokens, matchEvent, NOT_EVENT, publicAt } from "./triage.mjs";
 import { cyberNameOnly } from "./collect.mjs";
 // a lead that is "cyber" only by a product, place or shopping name (a Tesla Cybertruck crash) is not a cyber story
 /** Pure: a lead that is cyber only by a product, place or shopping name. Government and vendor leads are never dropped. */
@@ -48,8 +48,16 @@ export const keyTokens = (title) => new Set([...tokens(String(title).replace(/^C
 export function cluster(leads) {
   const n = leads.length, parent = leads.map((_, i) => i);
   const find = (i) => { while (parent[i] !== i) { parent[i] = parent[parent[i]]; i = parent[i]; } return i; };
-  const join2 = (a, b) => { a = find(a); b = find(b); if (a !== b) parent[Math.max(a, b)] = Math.min(a, b); };
+  const join2 = (a, b) => { a = find(a); b = find(b); if (a === b) return; const lo = Math.min(a, b), hi = Math.max(a, b); parent[hi] = lo; if (core[hi]) { core[hi].forEach((w) => core[lo].size < 60 && core[lo].add(w)); } };
+  const coreAgree = (a, b) => { const ra = core[find(a)], rb = core[find(b)]; let n = 0; for (const w of toks[b]) if (ra.has(w) && ++n >= 2) break; let m = 0; for (const w of toks[a]) if (rb.has(w) && ++m >= 2) break; return n >= 2 && m >= 2; };
   const toks = leads.map((l) => keyTokens(l.title)), byCve = new Map(), byTok = new Map();
+  // each group's core: the words of the leads that founded it, kept as their union with its CVEs. A word join must agree with
+  // BOTH groups' cores, not only with the one lead it touches. Without this, chains of weak links glued unrelated stories
+  // into one (2026-12-01: DWP's cyberattack inside a College Board story, the Pentagon inside pCloud, VulnCheck KEV rows inside
+  // GeoServer), and the whole chain was then closed as "already on file" against one event: 27% of English on-file closures
+  // shared no word at all with the event they were closed against.
+  const core = toks.map((t, i) => new Set([...t, ...cvesIn(leads[i].title).map((c) => c.toLowerCase())]));
+  const src = leads.map((l) => publisherKey(l.source) || String(l.via || ""));
   leads.forEach((l, i) => {
     cvesIn(l.title).forEach((c) => { if (byCve.has(c)) join2(byCve.get(c), i); else byCve.set(c, i); });
     // the same organisation's notices on several breach registers are one breach (corroboration, not new stories)
@@ -68,7 +76,11 @@ export function cluster(leads) {
       const claim = (leads[a].kind === "claim") !== (leads[b].kind === "claim"), claimTok = leads[a].kind === "claim" ? toks[a] : toks[b];
       const other = leads[a].kind === "claim" ? leads[b] : leads[a];
       const nameHit = claim && inter === claimTok.size && /ransom|attack|breach|hack|leak|extort|stolen|incident/i.test(other.title) && (inter >= 2 || [...claimTok][0].length >= 6);
-      if ((inter >= 2 && inter / union >= 0.4) || (inter >= 2 && small <= 5 && inter / small >= 0.5 && inter / union >= 0.25) || (inter >= 3 && inter / small >= 0.6) || nameHit) join2(a, b);
+      // two headlines from one source share its title template (VulnCheck "added to KEV", a CVE feed's "Unauthenticated
+      // Stored Cross-Site Scripting", Arctic Wolf product pages): from the same source, words alone never join them
+      if (!nameHit && src[a] && src[a] === src[b]) continue;
+      const words = (inter >= 2 && inter / union >= 0.4) || (inter >= 2 && small <= 5 && inter / small >= 0.5 && inter / union >= 0.25) || (inter >= 3 && inter / small >= 0.6);
+      if (nameHit || (words && coreAgree(a, b))) join2(a, b);
     }
   }
   const groups = new Map();
@@ -76,7 +88,7 @@ export function cluster(leads) {
   return [...groups.values()];
 }
 
-const INCIDENT = /\b(breach(ed|es)?|ransomware|hack(ed|ers?|ing)?|cyber[- ]?attacks?|attack(ed|s)?|stolen|leak(ed|s)?|data theft|extortion|outages?|disrupt(ed|ion|s)|interruptions?|shut ?down|compromised?|intrusion|espionage|malware|phishing campaign|backdoor|botnet|wiper|ddos)\b|ciberataque|ciberseguridad: ataque|ataque (hacker|cibern)|cyberangriff|hackerangriff|datenleck|cyberattaque|piratage|attacco (hacker|informatico)|siber sald|hacklendi|サイバー攻撃|不正アクセス|情報漏えい|流出|해킹|사이버 공격|유출|网络攻击|黑客|هجوم سيبراني|اختراق|кибератак|взлом/i;
+const INCIDENT = /\b(breach(ed|es)?|ransomware|hack(ed|ers?|ing)?|cyber[- ]?attacks?|attack(ed|s)?|stolen|leak(ed|s)?|data theft|extortion|outages?|disrupt(ed|ions?|s)|(cyber ?|cybersecurity |security |data )incidents?|data breach notifications?|systems? (went )?down|went offline|interruptions?|shut ?down|compromised?|intrusion|espionage|malware|phishing campaign|backdoor|botnet|wiper|ddos)\b|ciberataque|ciberseguridad: ataque|ataque (hacker|cibern)|cyberangriff|hackerangriff|datenleck|cyberattaque|piratage|attacco (hacker|informatico)|siber sald|hacklendi|サイバー攻撃|不正アクセス|情報漏えい|流出|해킹|사이버 공격|유출|网络攻击|黑客|هجوم سيبراني|اختراق|кибератак|взлом/i;
 export const ROUTINE = /weekly report|multiple vulnerabilit|mehrere schwachstellen|schwachstelle ermöglicht|security (update|advisory|bulletin|release)s?\b|patch tuesday|複数|脆弱性|vulnerabilità|vulnérabilités? dans|\[(neu|update)\]|vulnerabilidad(es)? en\b|vulnerabilidades? (no|na|em)\b|zaifliklar|zaiflik|уязвимост|ranjivost|ranljivost|sérülékenység|podatnoś|zranitelnost|güvenlik açığ|kwetsbaarhe|sårbarhe[dt]|haavoittuvuu|kerentanan|lỗ hổng|ثغرات|ثغرة|취약점|漏洞/i;
 // a routine bulletin about a critical flaw still goes to an agent, in any of these languages
 export const CRITICAL = /exploit|zero-day|0-day|actively|critical|kritisch|critique|kritik|kriti[čc]n|kritikus|cr[ií]tic|критич|krytycz|kritisk|kriittinen|nghiêm trọng|حرج|긴급|심각|緊急|严重/i;
@@ -113,7 +125,13 @@ export function story(group, evs = [], now = Date.now()) {
   const openTimes = group.filter((l) => l._open).map((l) => Date.parse(l.seen_at)).filter(isFinite), waitingSince = openTimes.length ? Math.min(...openTimes) : first;
   // a match by name alone (any language) needs the lead's own date near the event's: leadAt is when it was published
   const leadAt = (l) => l.published || l.seen_at || now;
-  const ev = matchEvent(best.title, evs, leadAt(best)) || group.slice(0, 8).map((l) => l !== best && matchEvent(l.title, evs, leadAt(l))).filter(Boolean).sort((a, b) => b.score - a.score)[0] || cves.map((c) => evs.find((e) => (e.cves || []).includes(c))).filter(Boolean).map((e) => ({ id: e.id }))[0] || null;
+  // the story is on file when its lead headline matches an event, it shares a CVE with one, or at least two of its other
+  // headlines independently match the SAME event. Until 2026-12-01 any one of eight members was enough, and one stray
+  // headline filed whole stories against the wrong event: SAP's confirmed source-code breach was closed as Hex.pm's.
+  const votes = new Map();
+  group.slice(0, 12).forEach((l) => { if (l === best) return; const m = matchEvent(l.title, evs, leadAt(l)); if (m) { const v = votes.get(m.id) || { id: m.id, n: 0, score: 0 }; v.n++; v.score = Math.max(v.score, m.score); votes.set(m.id, v); } });
+  const voted = [...votes.values()].filter((v) => v.n >= 2 || (group.length <= 2 && v.score >= 1.5)).sort((a, b) => b.n - a.n || b.score - a.score)[0] || null;
+  const ev = matchEvent(best.title, evs, leadAt(best)) || voted || cves.map((c) => evs.find((e) => (e.cves || []).includes(c))).filter(Boolean).map((e) => ({ id: e.id }))[0] || null;
   const pts = [];
   const add = (p, why) => { if (p) pts.push([p, why]); };
   const indep = [...publishers].filter((p) => p !== "ransomwarelive").length;
@@ -126,7 +144,7 @@ export function story(group, evs = [], now = Date.now()) {
   add(vias.size >= 2 ? 3 : 0, `${vias.size} independent collectors`);
   // how new the report itself is (its publication time), not when a collector first happened to see it: an old bulletin
   // met for the first time is not news, and researchers were spending most of their slots rejecting those
-  const pubs = group.map((l) => Date.parse(l.published)).filter((t) => isFinite(t) && t <= now + 36e5), dated = pubs.length > 0, newest = dated ? Math.max(...pubs) : last;
+  const pubs = group.map((l) => Date.parse(publicAt(l))).filter((t) => isFinite(t) && t <= now + 36e5), dated = pubs.length > 0, newest = dated ? Math.max(...pubs) : last;
   const ageH = (now - newest) / 36e5;
   // a feed that gives no publication time earns nothing here: old posts met for the first time looked brand new
   add(!dated ? 0 : ageH < 6 ? 4 : ageH < 24 ? 2 : 0, ageH < 6 ? "published in the last 6 hours" : "published in the last day");
@@ -153,15 +171,33 @@ export function build() {
   const used = new Set(), rejected = new Set();
   const evs = listEventFiles().map((f) => f.e).filter((e) => e && !e.duplicate_of);
   evs.forEach((e) => (e.sources || []).forEach((s) => used.add(s.url)));
-  forEachSkipped(14, (u) => rejected.add(u));
+  // a lead closed only because its story was matched to an event ("already on file") is reopened when its story no longer
+  // matches that event: a wrong match must not bury a story for good (2026-12-01: SAP's breach, filed as Hex.pm's)
+  const onFile = new Map(), other = new Set();
+  forEachSkipped(14, (u, why) => { const m = /^(?:story \S+: )?already on file(?: as|:)\s*([a-z0-9-]+)/.exec(String(why || "")); if (m && !other.has(u)) onFile.set(u, m[1]); else { other.add(u); onFile.delete(u); } rejected.add(u); });
   const cutoff = Date.now() - 72 * 36e5, map = new Map(), dir = join(DATA, "leads");
   if (existsSync(dir)) for (const f of readdirSync(dir).filter((f) => f.endsWith(".jsonl") && f.slice(0, 10) >= dayAgo(4)))
     for (const line of readFileSync(join(dir, f), "utf8").split("\n")) {
       try { const l = JSON.parse(line); if (!l.url || Date.parse(l.seen_at) < cutoff || NOT_EVENT.test(l.title || "") || nameOnly(l)) continue; l._open = !used.has(l.url) && !rejected.has(l.url); map.set(l.url, l); } catch {}
     }
-  const recent = evs.filter((e) => e.date >= dayAgo(30));
-  const stories = cluster([...map.values()]).map((g) => story(g, recent)).sort((a, b) => b.score - a.score || (a.last_seen < b.last_seen ? 1 : -1));
+  const recent = evs.filter((e) => e.date >= dayAgo(30)), byId = new Map(evs.map((e) => [e.id, e]));
+  const stories = cluster([...map.values()]).map((g) => {
+    let s = story(g, recent);
+    const back = g.filter((l) => !l._open && !used.has(l.url) && onFile.has(l.url) && onFile.get(l.url) !== s.event && unrelated(l, byId.get(onFile.get(l.url))));
+    if (back.length) { back.forEach((l) => { l._open = true; l._reopened = onFile.get(l.url); }); s = story(g, recent); s.reopened = back.length; }
+    return s;
+  }).sort((a, b) => b.score - a.score || (a.last_seen < b.last_seen ? 1 : -1));
   return { built_at: nowIso(), leads: map.size, stories };
+}
+/** Pure: a headline shares nothing with the event it was filed under (no CVE and no word of its title, organization,
+ *  products or actor). Only English headlines with at least three distinctive words are judged; others stay as filed. */
+export function unrelated(l, e) {
+  if (!e || (l.lang && l.lang !== "en")) return false;   // other languages share no English words with any event: not judged
+  const lt = keyTokens(l.title); if (lt.size < 3) return false;
+  if (cvesIn(l.title).some((c) => (e.cves || []).includes(c))) return false;
+  const et = tokens(`${e.title} ${e.org || ""} ${(e.cves || []).join(" ")} ${e.actor || ""} ${(e.products || []).join(" ")} ${e.id || ""}`.replace(/-/g, " "));
+  for (const w of lt) if (et.has(w)) return false;
+  return true;
 }
 export const isOpen = (s) => s.open > 0 && !s.event;
 

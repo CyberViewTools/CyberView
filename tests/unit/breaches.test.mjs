@@ -109,7 +109,10 @@ test("fuse and backlog: a breach notice is an official source agents read, never
   assert.equal(autoReason(s, NOW), "", "single source, but official: an agent reads it");
   const db = story([{ ...N("Hitachi Vantara LLC", "hibp", "Have I Been Pwned"), tier: "vendor", kind: "breach-db" }], [], NOW);
   assert.match(autoReason(db, NOW), /bare database row/, "the HIBP row next to it still is one");
-  const old = story([N("Old Filer LLC", "breach-wa", "Washington Attorney General", { published: "2026-11-10T00:00:00Z" })], [], NOW);
+  // aged from when the register posted it (seen_at), not the filing day (2026-12-01): filed on the 10th, posted today, is news
+  const late = story([N("Late Filer LLC", "breach-wa", "Washington Attorney General", { published: "2026-11-10T00:00:00Z", seen_at: "2026-11-21T10:00:00Z" })], [], NOW);
+  assert.equal(autoReason(late, NOW), "");
+  const old = story([N("Old Filer LLC", "breach-wa", "Washington Attorney General", { published: "2026-11-10T00:00:00Z", seen_at: "2026-11-11T00:00:00Z" })], [], NOW);
   assert.match(autoReason(old, NOW), /older than the map window/);
 });
 

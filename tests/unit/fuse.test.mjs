@@ -72,3 +72,21 @@ test("donePairs: one or many closures per call (triage timed out closing 120 sto
   assert.equal(donePairs(["1720914f", "x".repeat(500)])[0].why.length, 200);
   assert.deepEqual(donePairs([]), []);
 });
+
+test("breach registers: a notice is aged from when the register posted it, not its filing day (2026-12-01)", async () => {
+  const { publicAt, reason } = await import("../../scripts/triage.mjs");
+  const n = { kind: "breach-notice", title: "Dexcom, Inc.: data breach notification filed with California's Attorney General", published: "2026-11-13T00:00:00Z", seen_at: "2026-11-21T22:51:31Z" };
+  assert.equal(publicAt(n), "2026-11-21T22:51:31Z");
+  assert.equal(reason(n, [], "2026-11-22"), "");
+  assert.equal(publicAt({ ...n, kind: "news" }), n.published);                         // other leads keep their own date
+  assert.match(reason({ ...n, kind: "news" }, [], "2026-11-22"), /^expired/);
+  const s = story([lead({ ...n, tier: "gov", source: "California Attorney General", via: "breach-ca" })], [], Date.parse("2026-11-22T00:00:00Z"));
+  assert.equal(s.published, "2026-11-21T22:51:31Z");
+});
+
+test("headlines: security incidents, disruptions and systems down read as incidents", () => {
+  for (const t of ["Security Incidents Announced by Southwire, Kern Medical & UCHealth", "NSA resumes normal operations following internal network disruptions",
+    "Treasury's Financial Crimes Enforcement Network hit by 'cybersecurity incident'"])
+    assert.ok(story([lead({ title: t })], [], NOW).incident, t);
+  assert.ok(!story([lead({ title: "Cyber Monday could set a daily online spending record" })], [], NOW).incident);
+});

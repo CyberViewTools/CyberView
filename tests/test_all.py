@@ -643,7 +643,7 @@ async def main():
             {"id": "grid-o-bchydro-2869620", "scope": "outage", "source": "bchydro", "kind": "outage", "name": "BC Hydro: 1,399 customers without power (planned work)", "country": "CA", "region": "Bowen Island", "customers": 1399, "level": None,
              "lat": 49.38, "lng": -123.36, "approx": False, "since": iso(2), "cause": "Planned work being done on our equipment", "planned": True, "checked": None, "url": "https://www.bchydro.com/power-outages/app/outage-map.html"},
             {"id": "grid-o-hydroquebec-1", "scope": "outage", "source": "hydroquebec", "kind": "outage", "name": "Hydro-Québec: 158 customers without power", "country": "CA", "region": "Quebec", "customers": 158, "level": None,
-             "lat": 45.88, "lng": -72.55, "approx": False, "since": "", "cause": "Material wear and tear or breakdown", "planned": False, "checked": None, "url": ""},
+             "lat": 50.21, "lng": -66.38, "approx": False, "since": "", "cause": "Material wear and tear or breakdown", "planned": False, "checked": None, "url": ""},
         ]}
         # v1.53: operators from source files: links only on the item's OWN operator's hosts, licence credits shown (own site)
         bgs = copy.deepcopy(bg)
@@ -770,6 +770,11 @@ async def main():
             await g0.focus(); await pg.wait_for_timeout(150)
             tiptxt = await pg.text_content("#tip")
             ok("grid analysis: tooltip carries the notes", "seen also by: internet measurements (IODA) · news reports (2)" in tiptxt and "unusual for this hour of the week" in tiptxt and "context, not a cyber event" in tiptxt, tiptxt)
+            hit = await pg.evaluate("""(() => { const tp = document.getElementById('tip'); if (tp) tp.style.display = 'none'; const a = [...document.querySelectorAll('#svg g.gridm')].filter(g => g.getBoundingClientRect().width); if (!a.length) return 'none drawn';
+                return a.every(g => { const c = g.querySelector('circle.hit'), b = g.getBoundingClientRect(), t = document.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2);
+                  return c && +c.getAttribute('r') >= 11 && (!t || !t.closest('#svg') || !!t.closest('#svg [tabindex]')); }) || a.map(g => { const b = g.getBoundingClientRect(), t = document.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2); return t ? (t.id || t.tagName) : 'none'; }).join(','); })()""")
+            ok("grid: every ring can be clicked at its centre (invisible hit disc, at least 11 px; a ring stacked under another hits that one)", hit is True, hit)
+            await pg.evaluate("(() => { const tp = document.getElementById('tip'); if (tp) tp.style.display = ''; })()")
             hrefs = await pg.eval_on_selector_all("#layers a", "as => as.map(a => a.getAttribute('href'))")
             ok("grid: operator links kept, links off the allowlist dropped", "https://www.hydroquebec.com/outages/" in hrefs and not any(h and ("evil" in h or h.startswith("javascript")) for h in hrefs), hrefs)
             await chip.click(); await pg.wait_for_timeout(200)
@@ -848,9 +853,9 @@ async def main():
             ok("grid news: injected markup stays text", await pg.locator("#pwn5").count() == 0 and await pg.locator("#gNewsSec img").count() == 0)
             ok("grid news: never counted as incidents and never called an attack by CyberView", "5 incidents open" in await pg.inner_text("#gCount") and await pg.locator("#gRows li").count() == 7
                and "never counted as incidents" in ntxt and "an outage is not an attack" in ntxt)
-            ok("grid news: drawn as hollow dotted rings in neutral ink, under the operators' rings", await pg.locator("#svg g.gnews").count() == 3 and await pg.evaluate("""(() => { const cs = [...document.querySelectorAll('#svg g.gnews circle')]; return cs.length === 3 && cs.every(c => { const s = getComputedStyle(c); return s.fill === 'none' && s.strokeDasharray !== 'none' && !/--c-/.test(c.getAttribute('stroke') || ''); }); })()""")
+            ok("grid news: drawn as hollow dotted rings in neutral ink, under the operators' rings", await pg.locator("#svg g.gnews").count() == 3 and await pg.evaluate("""(() => { const cs = [...document.querySelectorAll('#svg g.gnews circle:not(.hit)')]; return cs.length === 3 && cs.every(c => { const s = getComputedStyle(c); return s.fill === 'none' && s.strokeDasharray !== 'none' && !/--c-/.test(c.getAttribute('stroke') || ''); }); })()""")
                and await pg.evaluate("(() => { const a = [...document.querySelectorAll('#svg g.gnews, #svg g.gridm')]; return a.findIndex(g => g.classList.contains('gridm')) > a.findIndex(g => g.classList.contains('gnews')) && a.filter(g => g.classList.contains('gnews')).every(g => a.indexOf(g) < a.findIndex(x => x.classList.contains('gridm'))); })()"))
-            nr = await pg.evaluate("(() => [Math.max(...[...document.querySelectorAll('#svg g.gnews > circle')].map(c => +c.getAttribute('r'))), Math.min(...[...document.querySelectorAll('#svg g.gridm:not(.out) > circle')].map(c => +c.getAttribute('r')))])()")
+            nr = await pg.evaluate("(() => [Math.max(...[...document.querySelectorAll('#svg g.gnews > circle:not(.hit)')].map(c => +c.getAttribute('r'))), Math.min(...[...document.querySelectorAll('#svg g.gridm:not(.out) > circle:not(.hit)')].map(c => +c.getAttribute('r')))])()")
             ok("grid news: rings smaller than the incidents'", nr[0] < nr[1], nr)
             await pg.locator("#svg g.gnews").first.focus(); await pg.wait_for_timeout(150)
             ntip = await pg.text_content("#tip") or ""
@@ -948,6 +953,35 @@ async def main():
             await pg.context.close()
 
         await serve(site_g, vgrid)
+
+        # 2.10: rings that pile up on screen become one numbered bubble; a click zooms in, then fans them out (owner, 2026-11-30)
+        bst = copy.deepcopy(bg)
+        near = [{"id": f"grid-o-ukpn-s{i}", "scope": "outage", "source": "ukpn", "kind": "outage", "name": f"UK Power Networks: {300 + i} customers without power",
+                 "country": "GB", "region": "London", "customers": 300 + i, "level": None, "lat": 51.5 + i * 0.001, "lng": -0.12 + i * 0.001, "approx": False,
+                 "since": iso(1), "cause": "", "planned": False, "checked": None, "url": ""} for i in range(4)]
+        bst["context"]["grid"] = dict(bst["context"]["grid"], items=[x for x in bst["context"]["grid"]["items"] if x["source"] != "ukpn"] + near)
+        site_st = make_site(bst)
+        async def vstack(url):
+            pg, errs = await open_page(browser, url + "#grid", wait=1800)
+            await pg.dispatch_event("#svg", "pointerdown"); await pg.wait_for_timeout(900)
+            st = pg.locator("g.gstack[aria-label^='4 grid reports here']")
+            ok("grid stacks: four rings on one spot drawn as one bubble saying how many", await st.count() == 1 and (await st.locator("text").text_content()) == "4", await pg.locator("g.gstack").count())
+            ok("grid stacks: bubble in neutral ink, says context", "context, not cyber events" in (await st.get_attribute("aria-label")) and await pg.evaluate("[...document.querySelectorAll('g.gstack circle')].every(c => !/--c-/.test(getComputedStyle(c).stroke))"))
+            ok("grid stacks: none of the stacked rings is drawn on its own", await pg.locator("g.gridm[aria-label^='UK Power Networks']").count() == 0)
+            for _ in range(8):
+                if await pg.locator(".gfanl").count(): break
+                b = pg.locator("g.gstack[aria-label^='4 grid reports here']")
+                if not await b.count(): break
+                await b.focus(); await pg.keyboard.press("Enter"); await pg.wait_for_timeout(900)
+            ok("grid stacks: Enter zooms in, then fans the four out on lines to their spot", await pg.locator(".gfanl").count() == 4 and await pg.locator("g.gridm[aria-label^='UK Power Networks']").count() == 4, await pg.locator(".gfanl").count())
+            r = pg.locator("g.gridm[aria-label^='UK Power Networks']").first
+            await r.focus(); await pg.keyboard.press("Enter"); await pg.wait_for_timeout(300)
+            ok("grid stacks: a fanned ring picks its row in the list", await pg.locator("#gRows li.on").count() == 1)
+            await pg.click("#zout"); await pg.wait_for_timeout(700)
+            ok("grid stacks: zooming closes the fan", await pg.locator(".gfanl").count() == 0)
+            ok("grid stacks: no script errors", not errs, errs)
+            await pg.context.close()
+        await serve(site_st, vstack)
 
         # v1.9: environment drop (file read in the browser), quick picks, whole-word matching
         fx = tempfile.mkdtemp(prefix="cv-env-")

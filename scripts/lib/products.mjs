@@ -725,7 +725,7 @@ export function writeDictionary(dir, d, { builtAt, identity = null, sources = {}
       by_basis: count(s.products.flatMap((p) => p.basis)), by_kind: count(s.products.map((p) => p.kind)), by_scheme: count(s.products.map((p) => p.scheme)), alias_strength: count(s.aliases.flatMap((a) => a.to.map((t) => t.strength))),
       ambiguous_keys: s.aliases.filter((a) => new Set(a.to.map((t) => t.id)).size > 1).length, families: s.products.filter((p) => p.family).length, successors: s.products.filter((p) => p.successor).length },
     stats: s.stats, identity, sources, limits: LIMITS, product_shards: [...pShards.keys()], alias_shards: [...aShards.keys()], unresolved_shards: [...uShards.keys()],
-    note: "The package-URL and CPE lookups the browser needs (match schema section 2: purl.json, cpe.json) are made from these records by the published-lookup step; here every product record carries its own cpe and purl lists." };
+    note: "The package-URL and CPE lookups the browser needs (match schema section 2: purl.json, cpe/<k>.json) are made from these records by the published-lookup step; here every product record carries its own cpe and purl lists." };
   put("meta.json", meta);
   const tmp = `${dir}.tmp-${process.pid}`, old = `${dir}.old-${process.pid}`;
   rmSync(tmp, { recursive: true, force: true });

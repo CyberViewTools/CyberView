@@ -32,6 +32,7 @@ import { advisory as psirtAdvisory, byCve as psirtByCve } from "./lib/psirt.mjs"
 import { checkAttribution, checkLinks, checkTabletop, checkHunt, checkGuide, checkChat, checkAnalysis, checkEventQuality, sharedSourceProblems, QUALITY_STRICT_FROM, TAGS } from "./lib/validate.mjs";
 import { runLogAt, stripCosts } from "./lib/runlog.mjs";
 import { SITE_URL } from "./lib/site-url.mjs";
+import { usdEvent, deepUsd } from "./lib/usd.mjs";
 
 
 const OUT = join(ROOT, "site", "data"), ARCH = join(OUT, "archive");
@@ -122,10 +123,17 @@ for (const f of files) {
   const bare = live.filter((f) => f.e.sectors == null || f.e.surface == null).length;
   if (bare) warnings.push(`classification: ${bare} of ${live.length} events have no sectors or surface yet; the analysis views place them by keyword (backfill: node scripts/classify.mjs plan)`);
 }
-const allEvents = files.filter((f) => f.e && !(quarantine && badEvents.has(f.path))).map((f) => f.e);
+// money is shown in US dollars (owner, 2026-11-30; scripts/lib/usd.mjs): the stored text keeps the source's own figures, the
+// pages show "about US$X (original)" at the rate of each event's day from data/fx/usd.json (scripts/fx.mjs); without a rate
+// on file an amount is shown as written
+const fx = readJson(join(DATA, "fx", "usd.json"));
+if (!fx || !fx.rates || !Object.keys(fx.rates).length) warnings.push("fx/usd.json: no exchange rates on file, amounts in other currencies are shown as written (node scripts/fx.mjs)");
+const BUILD_DAY = new Date().toISOString().slice(0, 10);
+const usdMap = (m) => new Map([...m].map(([k, v]) => [k, deepUsd(v, BUILD_DAY, fx)]));   // the Library: the rate of the build day
+const allEvents = files.filter((f) => f.e && !(quarantine && badEvents.has(f.path))).map((f) => usdEvent(f.e, fx));
 const kevAll = listDir("kev").filter((x) => x.r).map((x) => x.r);
 listDir("kev").filter((x) => !x.r).forEach((x) => errors.push(`kev/${x.id}.json: not valid JSON (${x.error})`));
-const corrAll = listDir("corrections").filter((x) => x.r).map((x) => x.r);
+const corrAll = listDir("corrections").filter((x) => x.r).map((x) => deepUsd(x.r, String(x.r.at || BUILD_DAY), fx));
 
 const events = allEvents.filter((e) => e.date >= dayAgo(WINDOW_DAYS) && !e.duplicate_of);
 const kev = kevAll.filter((k) => (k.added || "") >= dayAgo(KEV_DAYS));
@@ -134,7 +142,7 @@ const docs = {};
 for (const [path, file] of [["meta/status", "status.json"], ["analysis/latest", "analysis.json"], ["analysis/ripples", "ripples.json"], ["brief/latest", "brief.json"], ["stats/history", "history.json"]]) {
   const p = join(DATA, file);
   if (!existsSync(p)) continue;
-  const d = readJson(p); if (d) docs[path] = d; else errors.push(`${file}: not valid JSON`);
+  const d = readJson(p); if (d) docs[path] = path === "meta/status" || path === "stats/history" ? d : deepUsd(d, BUILD_DAY, fx); else errors.push(`${file}: not valid JSON`);
 }
 
 // community posts: only reviewed ones are on file; removed ones stay on file but are not published
@@ -415,7 +423,7 @@ try {
   try {
     const { reports, actors } = orkl.loadLibrary();
     const { loadCards } = await import("./library-read.mjs"), { loadStories } = await import("./library-write.mjs");
-    lib = orkl.publishLibrary({ reports, actors, loadCards: (bad) => loadCards(undefined, bad), loadStories: (bad) => loadStories(undefined, bad), outDir: OUT, builtAt: built_at, warn: (m) => warnings.push(m) });
+    lib = orkl.publishLibrary({ reports, actors, loadCards: (bad) => usdMap(loadCards(undefined, bad)), loadStories: (bad) => usdMap(loadStories(undefined, bad)), outDir: OUT, builtAt: built_at, warn: (m) => warnings.push(m) });
     if (!reports.length && d) warnings.push("orkl: no stored reports, the Library page is left empty");
   } catch (e) { warnings.push(`orkl index: ${String(e.message).slice(0, 80)}`); }
   const sd = d ? orkl.siteData(d, built_at, lib.counts) : null;

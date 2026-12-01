@@ -72,6 +72,8 @@ HOW EVERY JOB IS WRITTEN: GOAL (what a good run achieves), INPUTS (what to load 
 
 SPELLING: everything you write for the site is in Canadian English: -ize and -yze (organization, recognize, analyze), -our (colour, behaviour), -re (centre), defence, licence (the noun), catalogue. Names, titles and quotations keep their own spelling.
 
+MONEY: the site shows every amount in US dollars (owner, 2026-11-30). Write each amount exactly as the source states it, in the source's own currency, and name the currency every time: "€5,000", "EUR 11 million", "NT$17.42 million", "C$1.5 million", "A$22", "2.5 billion won". Never write a bare "$" for a currency other than the US dollar, and never convert an amount yourself: the build converts it at the rate of the event's date and keeps your amount in brackets ("about US$5,460 (26.649 lei)"), so your text and evidence quote must match the source.
+
 SETUP
 - If the repository is not checked out, stop and end with one line: "CyberView <job>: repository unavailable".
 - cd into it and read CLAUDE.md (the rules). The dispatcher has already switched the checkout (`node scripts/data-branch.mjs ensure`) and brought code and data up to date; if you run without it, run `node scripts/data-branch.mjs ensure`, then `git pull --ff-only origin main`, and `git -C data pull --rebase --autostash origin data` only when `node scripts/data-branch.mjs status` says the data branch is at ./data. Read docs/schema.md only when you write a field you are unsure of.

@@ -60,6 +60,7 @@ export function writerPrompt(subject, cards) {
     "- Keep the hedges. A sentence that rests on an assessment says whose: \"According to X\", \"Y assesses\". Never write a country or state link (sponsored, backed, linked to, works for) as a flat statement; always say who attributes it.",
     "- Voice: a magazine explainer. Short sentences, concrete detail, plain words. No dramatization, no jokes about victims, no hype.",
     "- Spelling: Canadian English (organization, analyze, colour, centre, defence, catalogue); names and quotations keep their own spelling.",
+    "- Money: write each amount as the card states it and name its currency (\"EUR 1 billion\", \"C$5 million\"); never a bare \"$\" for a non-US dollar and never convert it yourself: the site shows it in US dollars.",
     `- Sections, in this order, any of: ${SECTIONS.join(", ")}. Leave out a section nothing supports. No code, commands or payloads.`,
     none ? `- This actor has no cards. Write one "who" section from the catalogue record, citing "catalogue", and add the sentence "No public report in this library describes its operations." as its last sentence, also citing "catalogue". Nothing else.` : "",
     `- The byline "${BY}" is added by the system; do not write it.`,

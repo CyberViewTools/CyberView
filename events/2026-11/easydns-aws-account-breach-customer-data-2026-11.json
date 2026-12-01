@@ -1,0 +1,63 @@
+{
+  "title": "easyDNS says an unauthorized login to its AWS account exposed customer data and easyMail password hashes",
+  "date": "2026-11-26",
+  "time_basis": "occurred",
+  "category": "incident",
+  "severity": 2,
+  "status": "confirmed",
+  "org": "easyDNS",
+  "sector": "Technology",
+  "country": "",
+  "place": "",
+  "lat": null,
+  "lng": null,
+  "geo_basis": "the pages read do not state where easyDNS is based",
+  "pin_type": "none",
+  "actor": "",
+  "summary": "easyDNS's CEO says the company learned on 26 November of an unauthorized login to its AWS account and of misuse of some customers' stored AWS keys. The post says the breach went beyond the keys: depending on the customer, names, contact details, limited billing data and, for easyMail users, unsalted SHA256 mailbox password hashes were exposed. easyDNS says no credit card numbers were obtained and names no attacker.",
+  "plain": "easyDNS says someone logged in to its AWS account without permission. Customer contact details and some billing data were exposed, and easyMail users' password hashes too. The company says no card numbers were taken.",
+  "exec": "A DNS and email provider says customer contact data and easyMail password hashes were exposed after an unauthorized AWS login.",
+  "action": "easyDNS advises easyMail users to change their mailbox passwords, customers to watch for phishing, and customers who stored AWS keys in its control panel to rotate them immediately.",
+  "impact": "easyDNS says domains, DNS, email, SSL certificates and web forwarding were not operationally impacted; easyRoute53 was taken offline.",
+  "tags": ["data-breach", "cloud"],
+  "cves": [],
+  "products": ["easyRoute53", "easyMail"],
+  "attack": ["unauthorized login to AWS account"],
+  "sources": [
+    {
+      "name": "easyDNS blog: easyDNS Data Breach",
+      "url": "https://easydns.com/blog/2026/11/27/easydns-data-breach/",
+      "published": "2026-11-27",
+      "read_depth": "full"
+    },
+    {
+      "name": "easyDNS blog: URGENT: Rotate AWS Keys Stored in easyDNS CP Immediately",
+      "url": "https://easydns.com/blog/2026/11/26/urgent-rotate-aws-keys-stored-in-easydns-cp-immediately/",
+      "published": "2026-11-26",
+      "read_depth": "full"
+    },
+    {
+      "name": "Boannews",
+      "url": "https://www.boannews.com/news/articleView.html?idxno=147664",
+      "published": "2026-12-01",
+      "read_depth": "full"
+    }
+  ],
+  "evidence": [],
+  "validation": {
+    "state": "corroborated",
+    "note": "easyDNS's own blog posts (primary) and Boannews, which reports the same disclosure.",
+    "checked_at": "2026-12-01T06:12:17Z"
+  },
+  "source_tier": "primary",
+  "sectors": {
+    "values": ["information-technology"],
+    "basis": "inferred"
+  },
+  "surface": {
+    "value": "cloud-saas",
+    "basis": "inferred"
+  },
+  "first_seen": "2026-12-01T06:12:17Z",
+  "updated_at": "2026-12-01T06:12:17Z"
+}

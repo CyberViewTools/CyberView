@@ -221,24 +221,34 @@
     causes.sort(function (a, b) { return b.n - a.n; });
     var w = r.wow || r.week_over_week || r.week, wow = null;
     if (w && typeof w === "object") { var a = num(w.cur != null ? w.cur : w.this_week != null ? w.this_week : w.customer_hours, 0, 1e12), b = num(w.prev != null ? w.prev : w.last_week != null ? w.last_week : w.prev_customer_hours, 0, 1e12); if (a !== null && b !== null) wow = { cur: a, prev: b }; }
-    return { source: /^[a-z0-9_-]+$/.test(src) ? src : "", country: /^[A-Z]{2}$/.test(cc) ? cc : "", region: region, hours: ch, incidents: inc === null ? null : Math.round(inc), largest: largest, causes: causes.slice(0, 5), wow: wow, coverage: num(r.coverage, 0, 1) };
+    return { source: /^[a-z0-9_-]+$/.test(src) ? src : "", country: /^[A-Z]{2}$/.test(cc) ? cc : "", region: region, name: str(r.name, 120), hours: ch, incidents: inc === null ? null : Math.round(inc), largest: largest, causes: causes.slice(0, 5), wow: wow, coverage: num(r.coverage, 0, 1) };
+  }
+  // how much the grid figures cover (scripts/build.mjs gridCoverage, counted at every build, never written by hand)
+  function cleanGridCov(c) {
+    if (!c || typeof c !== "object") return null;
+    var t = num(c.total, 1, 1e4), r = num(c.reporting, 0, 1e4), n = num(c.countries, 0, 300), names = {};
+    if (t === null) return null;
+    if (c.names && typeof c.names === "object") Object.keys(c.names).slice(0, 300).forEach(function (k) { if (/^[a-z0-9_-]{1,40}$/.test(k)) names[k] = str(c.names[k], 60); });
+    return { total: Math.round(t), reporting: r === null ? null : Math.min(Math.round(r), Math.round(t)), countries: n === null ? null : Math.round(n), names: names };
   }
   function cleanGrid(g) {
     if (!g || typeof g !== "object" || !g.trends || typeof g.trends !== "object") return null;
     var t = g.trends, rows = [];
     var reg = t.regions && typeof t.regions === "object" ? t.regions : null;
-    if (Array.isArray(reg)) reg.slice(0, 60).forEach(function (r) { rows.push(cleanGridRow("", r)); });
-    else if (reg) Object.keys(reg).slice(0, 60).forEach(function (k) { if (reg[k] && typeof reg[k] === "object" && !Array.isArray(reg[k])) rows.push(cleanGridRow(k, reg[k])); });
+    if (Array.isArray(reg)) reg.slice(0, 600).forEach(function (r) { rows.push(cleanGridRow("", r)); });
+    else if (reg) Object.keys(reg).slice(0, 600).forEach(function (k) { if (reg[k] && typeof reg[k] === "object" && !Array.isArray(reg[k])) rows.push(cleanGridRow(k, reg[k])); });
     else Object.keys(t).slice(0, 60).forEach(function (k) { if (t[k] && typeof t[k] === "object" && !Array.isArray(t[k])) rows.push(cleanGridRow(k, t[k])); });
     rows = rows.filter(Boolean).sort(function (a, b) { return b.hours - a.hours; }).slice(0, 20);
     var days = num(t.days != null ? t.days : t.window_days, 1, 365);
-    return { at: str(g.updated_at, 30), days: days === null ? 30 : Math.round(days), rows: rows, anomalies: num(g.anomalies, 0, 1e4) };
+    return { at: str(g.updated_at, 30), days: days === null ? 30 : Math.round(days), rows: rows, anomalies: num(g.anomalies, 0, 1e4), cov: cleanGridCov(g.coverage) };
   }
   function grid(raw) {
     var sec = $("grid"); if (!sec) return;
     var g = cleanGrid(raw); if (!g) return;
     sec.hidden = false;
-    var sum = $("gridSum"), box = $("gridBars");
+    var sum = $("gridSum"), box = $("gridBars"), cv = $("gridCov");
+    if (cv && g.cov) cv.textContent = g.cov.total + " public grid operators and agencies" + (g.cov.countries ? " in " + g.cov.countries + " countr" + (g.cov.countries === 1 ? "y" : "ies") : "") +
+      (g.cov.reporting !== null && g.cov.reporting < g.cov.total ? " (" + g.cov.reporting + " answered in the latest run)" : "");
     if (!g.rows.length) { sum.textContent = "No operator reported unplanned outages in the last " + g.days + " days, or the first analysis has not run yet."; return; }
     var tot = g.rows.reduce(function (s, r) { return s + r.hours; }, 0);
     sum.textContent = fmtNum(tot) + " customer-hours without power across " + g.rows.length + " operator region" + (g.rows.length === 1 ? "" : "s") + " in the last " + g.days + " days" +
@@ -247,8 +257,8 @@
     var max = Math.max(1, g.rows[0].hours);
     var cap = el("p", "note daycap", "Tap a bar for the causes as the operators reported them."); cap.setAttribute("aria-live", "polite");
     g.rows.forEach(function (r) {
-      var op = GRID_OPS[r.source] || r.source || "";
-      var who = op && r.region && r.region !== op ? op + ", " + r.region : op || r.region;
+      var op = GRID_OPS[r.source] || (g.cov && own(g.cov.names, r.source) ? g.cov.names[r.source] : "") || r.source || "";
+      var reg = r.name || r.region, who = op && reg && reg !== op && op.indexOf(reg) < 0 ? op + ", " + reg : op || reg;
       var detail = [];
       if (r.incidents !== null) detail.push(r.incidents + " incident" + (r.incidents === 1 ? "" : "s") + " opened");
       if (r.wow) detail.push("this week " + fmtNum(r.wow.cur) + ", week before " + fmtNum(r.wow.prev));

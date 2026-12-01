@@ -5,7 +5,7 @@
 //   auto              closes what a rule can decide without reading anything: routine bulletins with no sign of exploitation,
 //                     commentary, bare database rows, and reports published more than six days ago. Safe to run every collection.
 //   plan [--per 40]   splits every remaining story into batches for the backlog triagers (data/backlog-plan.json, working file)
-//   apply [--per 8]   after the triagers: closes what they rejected (with their reasons) and writes the researchers' plan
+//   apply [--per 2]   after the triagers: closes what they rejected (with their reasons) and writes the researchers' plan
 //                     (data/sweep-plan.json, the same file the sweep uses, so job-prompt.mjs researcher --batch N works)
 // Nothing here writes or changes an event: it only closes stories with a logged reason, or assigns them.
 import { deepReason } from "./lib/routing.mjs";
@@ -103,7 +103,7 @@ function main() {
   }
   if (cmd === "apply") {
     // answers are matched by story id from every answers file, so a re-plan or a late triager can never lose or misplace one
-    const per = Math.max(3, Math.min(12, Number(opt("per", 8)))), maxB = process.argv.includes("--hold") ? 0 : (Number(opt("max", 0)) || Infinity);
+    const per = Math.max(1, Math.min(12, Number(opt("per", 2)))), maxB = process.argv.includes("--hold") ? 0 : (Number(opt("max", 0)) || Infinity);
     const ans = answers(), close = [], keep = [], open = backlog(d.stories);
     open.forEach((s) => { if (!ans.has(s.id)) return;                               // nobody has looked at it yet: it stays in the queue
       const why = ans.get(s.id);

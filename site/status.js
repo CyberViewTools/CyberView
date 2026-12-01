@@ -257,7 +257,7 @@
     // first; a long queue of minor claims is normal, so the row asks only that the desk keeps running while claims wait
     var cq = h.claims_queue, cAge = h.last_claims_at ? (Date.now() - Date.parse(h.last_claims_at)) / 36e5 : Infinity;
     if (cq) row(!(cq.waiting && cAge > 6), "Claims desk (" + AI_BY + "): " + plural(cq.waiting, "leak-site claim") + " waiting for a check; " + cq.checked_24h + " checked in 24 h" +
-      (cq.checked_24h ? " (" + cq.confirmed_24h + " confirmed by the organisation, " + cq.reported_24h + " reported, " + cq.denied_24h + " denied)" : "") +
+      (cq.checked_24h ? " (" + cq.confirmed_24h + " confirmed by the organization, " + cq.reported_24h + " reported, " + cq.denied_24h + " denied)" : "") +
       "; last run " + (h.last_claims_at ? ago(h.last_claims_at) : "not yet") + (cq.waiting && cAge > 6 ? " (expected every research cycle)" : ""));
     var bl = h.backlog;
     if (bl) row(bl.waiting <= 60 && !(bl.oldest_incident_hours > 2), "Research queue: " + plural(bl.waiting, "report") + " waiting for a decision" + (bl.incidents ? ", " + bl.incidents + " that read like incidents" : "") + (bl.waiting ? "; oldest " + bl.oldest_hours + " h" : "") + (bl.waiting > 60 ? " (expected under 60)" : ""));

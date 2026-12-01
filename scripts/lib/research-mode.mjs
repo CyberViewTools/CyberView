@@ -19,6 +19,12 @@ export const researchBy = (pipe = {}) => ((pipe.flow || {}).research_by === "sub
 /** Pure: stories per researcher for a subagent batch (sweep.subagent_stories_per_researcher, 1 to 12, default 5). */
 export const subagentPer = (pipe = {}) => Math.max(1, Math.min(12, Number((pipe.sweep || {}).subagent_stories_per_researcher) || 5));
 
+/** Pure: stories per headless researcher in the backlog desk (backlog.stories_per_researcher, 1 to 12, default 2).
+ *  The backlog job's workers run inside its span (about 6.5 minutes before they are stopped) and a story takes about
+ *  2.5 minutes (median; 4 at p75). It was fixed at 8: on 2026-11-30 at 21:55 and 23:56 UTC every one of the 8 catch-up
+ *  researchers timed out (0 of 8 finished, 64 stories leased and handed back), so the "being checked" list grew. */
+export const backlogPer = (pipe = {}) => Math.max(1, Math.min(12, Number((pipe.backlog || {}).stories_per_researcher) || 2));
+
 /** Pure: catch-up mode (owner, 2026-11-28: "do it all now and then go back to the schedule"). While more than
  *  catch_up.above stories wait for a decision (scripts/backlog.mjs status), research runs wider: catch_up.researchers
  *  researcher subagents of catch_up.subagent_stories_per_researcher stories each per sweep, and the backlog desk runs

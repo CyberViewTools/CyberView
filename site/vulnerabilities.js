@@ -184,7 +184,7 @@
       list(gb, "If you cannot patch yet", g.workaround);
       list(gb, "Signs of compromise to look for", g.signs);
       if (g.hunt.length) { gb.appendChild(el("h4", null, "Detection resources")); var hl = el("ul"); g.hunt.forEach(function (h) { var li = el("li"); li.appendChild(link(h.url, h.name)); li.appendChild(el("span", "note", " " + FORMATS[h.format] + (h.publisher ? " · " + h.publisher : ""))); hl.appendChild(li); }); gb.appendChild(hl); }
-      var src = el("p", "note", "Summarised by CyberView Tools AI from the advisory, " + (g.depth === "full" ? "read in full" : "from its summary page") + (g.readAt ? " on " + g.readAt : "") + ": "); src.appendChild(link(g.advisory.url, g.advisory.name)); gb.appendChild(src);
+      var src = el("p", "note", "Summarized by CyberView Tools AI from the advisory, " + (g.depth === "full" ? "read in full" : "from its summary page") + (g.readAt ? " on " + g.readAt : "") + ": "); src.appendChild(link(g.advisory.url, g.advisory.name)); gb.appendChild(src);
       d.appendChild(gb);
     } else {
       var fx = W.fixedIn(f);
@@ -443,7 +443,7 @@
   /* ---- All CVEs: the CVE List as static lookup files (data/cve/, written by scripts/cve.mjs site), read on demand ---- */
   var CV = { idx: null, state: "idle", waiting: null, files: {}, ready: {}, sets: {}, pool: [], list: [], page: 0, open: "", kev: {}, events: null };
   var PAGE = 200, SEV = { C: ["Critical", "bad"], H: ["High", "bad"], M: ["Medium", "warn"], L: ["Low", "info"], N: ["None", "info"] };
-  var CAVEAT = "What this is: every CVE published in the official CVE List (CVE Program), including CISA's enrichment: CVSS where the assigner gave none, the weakness (CWE), whether CISA has seen it exploited, and NVD's affected-version ranges where NVD has analysed the flaw (matched against your software list in this browser, never uploaded). Descriptions are trimmed, the first affected product is shown, and the list is rebuilt about every hour, so a very new change can be missing: the CVE record and NVD stay the authority. Exploit likelihood is FIRST EPSS, refreshed daily. \"Known exploited\" means listed in CISA's catalog (or seen exploited by CISA); it is also joined here from the catalog as CyberView holds it. A CVE is a database record, not an event on the map.";
+  var CAVEAT = "What this is: every CVE published in the official CVE List (CVE Program), including CISA's enrichment: CVSS where the assigner gave none, the weakness (CWE), whether CISA has seen it exploited, and NVD's affected-version ranges where NVD has analyzed the flaw (matched against your software list in this browser, never uploaded). Descriptions are trimmed, the first affected product is shown, and the list is rebuilt about every hour, so a very new change can be missing: the CVE record and NVD stay the authority. Exploit likelihood is FIRST EPSS, refreshed daily. \"Known exploited\" means listed in CISA's catalogue (or seen exploited by CISA); it is also joined here from the catalogue as CyberView holds it. A CVE is a database record, not an event on the map.";
   function fmtN(n) { try { return n.toLocaleString("en-US"); } catch (e) { return String(n); } }
   function fmtLong(d) { if (!d) return ""; try { return new Date(d + "T12:00:00Z").toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" }); } catch (e) { return d; } }
   function buildKev() { CV.kev = {}; flaws.forEach(function (f) { if (f.kev) CV.kev[f.cve] = f; }); }
@@ -491,7 +491,7 @@
     if (ix.total !== null) $("wbnAll").textContent = fmtN(ix.total);
     var age = ix.cvelist ? Math.round((Date.now() - Date.parse(ix.cvelist)) / 6e4) : null;
     $("cvSummary").textContent = (ix.total !== null ? fmtN(ix.total) + " CVEs on file, every one published since 1999" + (ix.rejected !== null ? " (" + fmtN(ix.rejected) + " of them rejected)" : "") + ". " : "") +
-      (ix.kev !== null ? fmtN(ix.kev) + " are in CISA's known-exploited catalog" + (ix.ransomware ? " (" + fmtN(ix.ransomware) + " used by ransomware)" : "") + (ix.criticalNvd ? "; " + fmtN(ix.criticalNvd) + " are rated Critical by NVD's CVSS v3 scores" + (ix.critical !== null ? " (" + fmtN(ix.critical) + " when the vendor's own score is used first)" : "") : ix.critical !== null ? "; " + fmtN(ix.critical) + " are rated Critical (CVSS v3 or v4)" : "") + ". " :
+      (ix.kev !== null ? fmtN(ix.kev) + " are in CISA's known-exploited catalogue" + (ix.ransomware ? " (" + fmtN(ix.ransomware) + " used by ransomware)" : "") + (ix.criticalNvd ? "; " + fmtN(ix.criticalNvd) + " are rated Critical by NVD's CVSS v3 scores" + (ix.critical !== null ? " (" + fmtN(ix.critical) + " when the vendor's own score is used first)" : "") : ix.critical !== null ? "; " + fmtN(ix.critical) + " are rated Critical (CVSS v3 or v4)" : "") + ". " :
         ix.exploited !== null ? fmtN(ix.exploited) + " are known or seen exploited. " : "") +
       (ix.withRanges ? fmtN(ix.withRanges) + " carry NVD affected-version ranges, so your software list can be matched by version. " : "") +
       (ix.ratingBands ? "CyberView rating (CVSS adjusted for exploitation): " + ["Critical", "High", "Medium"].map(function (b) { return fmtN(ix.ratingBands[b] || 0) + " " + b; }).join(", ") + ", " + fmtN((ix.ratingBands.Low || 0) + (ix.ratingBands.None || 0)) + " Low or None, " + fmtN(ix.ratingBands["Not scored"] || 0) + " not scored (no CVSS score). " : "") +
@@ -567,7 +567,7 @@
     var fx = rt.fixBy || {}, ul = el("ul");
     var line = function (k, label) { var t = fx[k]; if (!t || (rt.fixFor && rt.fixFor !== k)) return; var li = el("li"); li.appendChild(el("b", null, label + ": ")); li.appendChild(document.createTextNode(t.text)); ul.appendChild(li); };
     line("exposed", "Fix by, internet-facing systems (CISA BOD 26-04)"); line("internal", "Fix by, internal systems (CISA BOD 26-04)");
-    if (rt.deadline) { var li = el("li"); li.appendChild(el("b", null, "CISA catalog due date: ")); li.appendChild(document.createTextNode(fmtLong(rt.deadline) + (rt.overdue ? " (passed)" : ""))); ul.appendChild(li); }
+    if (rt.deadline) { var li = el("li"); li.appendChild(el("b", null, "CISA catalogue due date: ")); li.appendChild(document.createTextNode(fmtLong(rt.deadline) + (rt.overdue ? " (passed)" : ""))); ul.appendChild(li); }
     box.appendChild(ul);
     box.appendChild(el("h4", null, "How it was decided"));
     var il = el("ul"); rt.inputs.forEach(function (x) { var li = el("li"); li.appendChild(el("b", null, x.name + ": " + x.value)); li.appendChild(document.createTextNode(" · " + x.basis)); il.appendChild(li); }); box.appendChild(il);
@@ -635,7 +635,7 @@
       var gb = el("button", "linkbtn cvgo", "See it in Known exploited, with check and fix steps"); gb.type = "button"; gb.addEventListener("click", function () { goKnown(r.id); }); me.appendChild(gb); d.appendChild(me);
     }
     var ln = el("p", "wblinks"); ln.appendChild(link("https://www.cve.org/CVERecord?id=" + r.id, "CVE record")); ln.appendChild(link("https://nvd.nist.gov/vuln/detail/" + r.id, "NVD record"));
-    if (r.kev) ln.appendChild(link("https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=" + r.id, "CISA catalog entry"));
+    if (r.kev) ln.appendChild(link("https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=" + r.id, "CISA catalogue entry"));
     d.appendChild(otJoin(r.id));
     d.appendChild(ln);
     var ev = el("p", "note", "Checking the map and archive"); d.appendChild(ev);
@@ -781,7 +781,7 @@
     var ss = $("otSrc"); while (ss.options.length > 1) ss.remove(1);
     srcs.forEach(function (k) { var s = d.sources[k], o = el("option", null, s.name + " (" + s.count + ")"); o.value = k; ss.appendChild(o); });
     $("otCaveat").textContent = "What this is: advisories as CISA and each vendor publish them (CISA's ICS and ICS medical advisories, Siemens ProductCERT, Schneider Electric, ABB and Phoenix Contact as CSAF documents; CERT@VDE, Moxa and Mitsubishi Electric from their RSS feeds), read every two hours. " +
-      "CVSS is the highest base score the advisory gives; exploitation is what the advisory or CISA's known-exploited catalog says. RSS feeds carry less than CSAF documents: Mitsubishi Electric's names no CVEs and CERT@VDE's gives no scores, so open the advisory. " +
+      "CVSS is the highest base score the advisory gives; exploitation is what the advisory or CISA's known-exploited catalogue says. RSS feeds carry less than CSAF documents: Mitsubishi Electric's names no CVEs and CERT@VDE's gives no scores, so open the advisory. " +
       "Rockwell Automation is not read directly (its site refuses automated readers) and Honeywell publishes no machine-readable feed; CISA republishes many of their advisories. The advisory itself stays the authority.";
     otStatus("");
   }

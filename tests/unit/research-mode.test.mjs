@@ -75,3 +75,12 @@ test("dispatch lines: the commit step says to run it always", () => {
   const lines = researchDispatchLines({ root: "/r", plan: { stories: [{ id: "a", batch: 1 }] }, flowTail: "t" });
   assert.match(lines.find((l) => /finish\.mjs sweep/.test(l)), /ALWAYS run this/);
 });
+
+test("backlogPer: headless backlog researchers get a batch that fits the run's ~6.5 minute window (default 2)", async () => {
+  const { backlogPer } = await import("../../scripts/lib/research-mode.mjs");
+  assert.equal(backlogPer({}), 2);
+  assert.equal(backlogPer({ backlog: { stories_per_researcher: 3 } }), 3);
+  assert.equal(backlogPer({ backlog: { stories_per_researcher: 0 } }), 2);
+  assert.equal(backlogPer({ backlog: { stories_per_researcher: 99 } }), 12);
+  assert.equal(backlogPer({ backlog: { stories_per_researcher: 1 } }), 1);
+});

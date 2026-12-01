@@ -88,8 +88,8 @@
   }
   function claimNode(c) {
     var g = c.group + "\u2019s leak-site claim" + (c.claimed ? " of " + fmt(c.claimed) : "");
-    var t = { confirmed_by_victim: "confirmed by " + c.by + " \u2014 " + g, reported: "reported by publishers, not confirmed by the organisation \u2014 " + g,
-      denied: "the organisation denies " + g, unconfirmed: "nothing beyond " + g + " was found; it will be checked again", not_found: "the organisation in " + g + " could not be identified" }[c.decision];
+    var t = { confirmed_by_victim: "confirmed by " + c.by + " \u2014 " + g, reported: "reported by publishers, not confirmed by the organization \u2014 " + g,
+      denied: "the organization denies " + g, unconfirmed: "nothing beyond " + g + " was found; it will be checked again", not_found: "the organization in " + g + " could not be identified" }[c.decision];
     var p = el("p", "note ccheck", "Checked by CyberView Tools AI: " + t + (c.summary ? ". " + c.summary : ""));
     if (c.url) { p.appendChild(document.createTextNode(" ")); var a = el("a", null, "source"); a.href = safeUrl(c.url); a.target = "_blank"; a.rel = "noopener noreferrer"; p.appendChild(a); }
     if (c.at) { var w = ago(c.at); if (w) p.appendChild(document.createTextNode(" \u00b7 checked " + w)); }
@@ -140,7 +140,7 @@
     if (e.action) { var p = el("p", full ? "aract" : null); p.appendChild(el("strong", null, "What to do: ")); p.appendChild(document.createTextNode(e.action)); box.appendChild(p); }
     if (e.actor) box.appendChild(el("p", null, "Actor: " + e.actor));
     // every CVE the record names (its CVE list and the text), each with its records: CVE.org, NVD, CISA's known-exploited
-    // catalog when the record says CISA lists it, and CyberView's own check. Ids are validated before a link is built.
+    // catalogue when the record says CISA lists it, and CyberView's own check. Ids are validated before a link is built.
     var cves = [], seen = {}, kevd = {};
     function addCve(c) { c = String(c || "").toUpperCase(); if (/^CVE-\d{4}-\d{4,7}$/.test(c) && !seen[c]) { seen[c] = 1; cves.push(c); } }
     (r.cves || []).concat(e.cves || []).forEach(addCve);

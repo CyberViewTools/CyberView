@@ -16,7 +16,7 @@
   "summary": "The rsyslog project published advisory GHSA-rj3v-jjhc-8vpf, which says the imuxsock plugin does not close descriptors delivered through SCM_RIGHTS. A local process that can write to the imuxsock Unix socket can repeatedly send datagrams to exhaust rsyslogd's file-descriptor limit. The advisory lists rsyslog >= 5.7.1, rates it CVSS 5.5 and lists no CVE.",
   "plain": "A flaw in the Linux logging daemon rsyslog lets a local program use up its file handles, which can stop it opening new log files or connections. The advisory says no memory corruption is involved.",
   "exec": "Local users able to write to the rsyslog socket can degrade log collection on affected hosts, according to the project's advisory.",
-  "action": "The rsyslog advisory says to upgrade to a build that includes the fix; its fixed-version information is contradictory, so confirm the version against the advisory.",
+  "action": "The rsyslog advisory lists the fix as the '2026-12-01 daily stable' release but also says no fixed version has yet been assigned; check the upstream release notes to confirm.",
   "impact": "According to the advisory, exhaustion can block opening or reopening output and queue files, accepting connections and reconnecting network outputs; already-open resources may keep working until they need a new descriptor.",
   "tags": [],
   "cves": [],
@@ -49,7 +49,7 @@
     }
   ],
   "first_seen": "2026-12-01T18:50:35Z",
-  "updated_at": "2026-12-01T18:50:35Z",
+  "updated_at": "2026-12-01T19:16:56Z",
   "sectors": {
     "values": [
       "cross-sector"
@@ -59,5 +59,19 @@
   "surface": {
     "value": "endpoint",
     "basis": "inferred"
-  }
+  },
+  "review": {
+    "state": "corrected",
+    "at": "2026-12-01T19:17:07Z",
+    "first_at": "2026-12-01T19:17:07Z",
+    "note": "action advice: the advisory does not say to upgrade; it lists the 2026-12-01 daily stable as the fix while saying no fixed version is assigned. Rewritten to say that. Description, 5.7.1, CVSS 5.5 and no CVE match the oss-security posting; the GitHub page returned 403 to me.",
+    "flags": [],
+    "categories": [
+      "unsourced",
+      "action",
+      "figure",
+      "misstated"
+    ]
+  },
+  "qa_checked_at": "2026-12-01T19:17:07Z"
 }

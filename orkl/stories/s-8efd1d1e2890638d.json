@@ -1,0 +1,159 @@
+{
+  "live": null,
+  "next": {
+    "key": "s-8efd1d1e2890638d",
+    "kind": "subject",
+    "name": "testmetest",
+    "headline": "testmetest: an npm worm and hidden CI publisher that armed 42 GitHub repositories, per JFrog",
+    "in_short": "JFrog Security Research describes testmetest as an npm worm and hidden CI publisher that armed 42 GitHub repositories across 11 owners. Attribution to the original Miasma operators is not established.",
+    "sections": [
+      {
+        "h": "who",
+        "sentences": [
+          {
+            "t": "JFrog Security Research uses the name 'testmetest campaign' because its evidence shows shared tooling.",
+            "cites": [
+              "d0a311081328f2e0a769614c57c594afb47337f7"
+            ]
+          },
+          {
+            "t": "The report does not establish that the original Miasma operators are responsible.",
+            "cites": [
+              "d0a311081328f2e0a769614c57c594afb47337f7"
+            ]
+          },
+          {
+            "t": "SafeDep described the payload as Miasma-family, while noting uncertainty about it.",
+            "cites": [
+              "d0a311081328f2e0a769614c57c594afb47337f7"
+            ]
+          },
+          {
+            "t": "The account CementBeetleSteeple hosted 17 campaign repositories, according to JFrog Security Research.",
+            "cites": [
+              "d0a311081328f2e0a769614c57c594afb47337f7"
+            ]
+          }
+        ]
+      },
+      {
+        "h": "targets",
+        "sentences": [
+          {
+            "t": "JFrog Security Research identified 42 armed third-party GitHub repositories across 11 legitimate owners, including accounts of real developers and organizations.",
+            "cites": [
+              "d0a311081328f2e0a769614c57c594afb47337f7"
+            ]
+          },
+          {
+            "t": "The report links this infrastructure to shellpanel scanning of cPanel systems through CVE-2026-41940.",
+            "cites": [
+              "d0a311081328f2e0a769614c57c594afb47337f7"
+            ]
+          },
+          {
+            "t": "JFrog says no evidence confirms successful exploitation of downstream cPanel systems, so scanner targets are not counted as victims.",
+            "cites": [
+              "d0a311081328f2e0a769614c57c594afb47337f7"
+            ]
+          }
+        ]
+      },
+      {
+        "h": "methods",
+        "sentences": [
+          {
+            "t": "The campaign uses a native addon that decrypts a hidden file at runtime. JFrog describes the addon as a compiled camouflage that holds no payload of its own.",
+            "cites": [
+              "d0a311081328f2e0a769614c57c594afb47337f7"
+            ]
+          },
+          {
+            "t": "Polymorphic wrappers of 12.9 to 13.7 MB all decode to the same hidden CI-publisher payload. Across the 42 repositories, JFrog found 10 distinct wrapper blobs.",
+            "cites": [
+              "d0a311081328f2e0a769614c57c594afb47337f7"
+            ]
+          },
+          {
+            "t": "The payload stays asleep inside the CI runners, containers and sandboxes that automated package scanners use.",
+            "cites": [
+              "d0a311081328f2e0a769614c57c594afb47337f7"
+            ]
+          },
+          {
+            "t": "Other reported techniques include forged commit dates and execution hooks for AI coding assistants and IDEs.",
+            "cites": [
+              "d0a311081328f2e0a769614c57c594afb47337f7"
+            ]
+          },
+          {
+            "t": "The investigation also found account hijacks, short-lived publishing branches and smoke-test placeholders left in hijacked repositories.",
+            "cites": [
+              "d0a311081328f2e0a769614c57c594afb47337f7"
+            ]
+          },
+          {
+            "t": "The report says the most likely explanation for the Wedding repository infection is stolen collaborator access, not compromise of the ismahhaziq account itself.",
+            "cites": [
+              "d0a311081328f2e0a769614c57c594afb47337f7"
+            ]
+          },
+          {
+            "t": "Whether Git credentials were harvested after compromise is described as an inference that remains unproven.",
+            "cites": [
+              "d0a311081328f2e0a769614c57c594afb47337f7"
+            ]
+          }
+        ]
+      },
+      {
+        "h": "operations",
+        "sentences": [
+          {
+            "t": "JFrog says its scanners alerted on shai-hulud packages in the npm ecosystem on October 21. SafeDep's October 22 analysis first documented the npm side of the activity.",
+            "cites": [
+              "d0a311081328f2e0a769614c57c594afb47337f7"
+            ]
+          },
+          {
+            "t": "On September 28, the operator ran scripted arming batches across victim accounts, according to JFrog.",
+            "cites": [
+              "d0a311081328f2e0a769614c57c594afb47337f7"
+            ]
+          },
+          {
+            "t": "As of October 26, the registry inventory spans 25 package names and 82 known releases. Listing a package there does not make its benign releases malicious.",
+            "cites": [
+              "d0a311081328f2e0a769614c57c594afb47337f7"
+            ]
+          },
+          {
+            "t": "JFrog recovered 68 pushed branch heads and 16 distinct polymorphic wrappers. It captured 29 artifacts before expiry, and they contained three distinct, real-format npm access tokens.",
+            "cites": [
+              "d0a311081328f2e0a769614c57c594afb47337f7"
+            ]
+          },
+          {
+            "t": "The report says there is not one proven continuous execution chain from every npm infection to CVE exploitation.",
+            "cites": [
+              "d0a311081328f2e0a769614c57c594afb47337f7"
+            ]
+          },
+          {
+            "t": "Its metadata-only review cannot establish downstream victim identities, the number of affected systems, or the envelopes' plaintext contents.",
+            "cites": [
+              "d0a311081328f2e0a769614c57c594afb47337f7"
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "draft",
+    "based_on": "3ebcf8e0d6381c85f50d22eff8b671532ed227b4",
+    "tries": 0,
+    "by": "CyberView Tools AI",
+    "written_at": "2026-12-01T05:25:24Z",
+    "writer_model": "sonnet",
+    "written_run": "7ca899cb"
+  }
+}

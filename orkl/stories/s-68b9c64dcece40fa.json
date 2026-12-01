@@ -4,20 +4,20 @@
     "key": "s-68b9c64dcece40fa",
     "kind": "subject",
     "name": "N40",
-    "headline": "N40: A Banking Trojan Aimed at Chilean Banks, Built on Older Brazilian Malware",
-    "in_short": "ElvenPath reported on N40, a banking trojan used in a recent campaign against Chilean banks. It hides behind a legitimate app and a purchased certificate. The report does not say how it spreads.",
+    "headline": "N40 banking trojan used in a campaign against Chilean banks",
+    "in_short": "ElvenPath reported N40, a banking trojan used against Chilean banks. It is described as an evolved version of a Brazilian trojan. It uses DLL hijacking and a purchased certificate to avoid detection.",
     "sections": [
       {
         "h": "who",
         "sentences": [
           {
-            "t": "N40 is a banking trojan. ElvenPath describes it as an evolved version of a Brazilian banking trojan used in earlier attacks.",
+            "t": "N40 is a banking trojan. ElvenPath reported on it in a report published on 2018-05-11.",
             "cites": [
               "dae498ec13ecb33364d0afa7693879b09e5e47d2"
             ]
           },
           {
-            "t": "The report names no actor behind N40.",
+            "t": "The report describes N40 as an evolved version of a Brazilian banking trojan used in earlier attacks.",
             "cites": [
               "dae498ec13ecb33364d0afa7693879b09e5e47d2"
             ]
@@ -45,25 +45,19 @@
         "h": "methods",
         "sentences": [
           {
-            "t": "N40 relies on DLL Hijacking. A legitimate Windows application, WMnat.exe, is dropped alongside a renamed trojan DLL.",
+            "t": "N40 relies on DLL hijacking. A legitimate Windows application, WMnat.exe, is dropped alongside a renamed trojan DLL.",
             "cites": [
               "dae498ec13ecb33364d0afa7693879b09e5e47d2"
             ]
           },
           {
-            "t": "The DLL is signed with a digital certificate bought on the black market. ElvenPath says this means Windows SmartScreen only sees a legitimate app run.",
+            "t": "The DLL is signed with a digital certificate bought on the black market. The report says this lets the first stage get past Windows SmartScreen, which only sees a legitimate app run.",
             "cites": [
               "dae498ec13ecb33364d0afa7693879b09e5e47d2"
             ]
           },
           {
-            "t": "The malware decodes strings in real time to hide on the system. It also uses non-standard ports to talk to its command and control servers.",
-            "cites": [
-              "dae498ec13ecb33364d0afa7693879b09e5e47d2"
-            ]
-          },
-          {
-            "t": "The report says N40 bypasses many signature-based anti-virus solutions.",
+            "t": "The malware also decodes strings in real time to hide in the system and uses non-standard ports to talk to command and control servers. The report says it bypasses many signature-based anti-virus products.",
             "cites": [
               "dae498ec13ecb33364d0afa7693879b09e5e47d2"
             ]
@@ -81,37 +75,14 @@
             ]
           }
         ]
-      },
-      {
-        "h": "operations",
-        "sentences": [
-          {
-            "t": "ElvenPath's report on the Chilean bank campaign was published on 2018-05-11.",
-            "cites": [
-              "dae498ec13ecb33364d0afa7693879b09e5e47d2"
-            ]
-          }
-        ]
-      },
-      {
-        "h": "takeaway",
-        "sentences": [
-          {
-            "t": "Banks should not rely on signature-based anti-virus alone. Defenders should also watch for trusted applications that load unexpected DLLs.",
-            "cites": []
-          }
-        ]
       }
     ],
-    "status": "rejected",
+    "status": "draft",
     "based_on": "3b652b8734747ec8db0164c5dc3c7c67122bfaf5",
     "tries": 1,
     "by": "CyberView Tools AI",
-    "written_at": "2026-12-01T05:17:04Z",
+    "written_at": "2026-12-01T05:25:05Z",
     "writer_model": "sonnet",
-    "reasons": [
-      "unbacked"
-    ],
-    "written_run": "88922a88"
+    "written_run": "b044b2d8"
   }
 }

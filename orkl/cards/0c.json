@@ -400,5 +400,98 @@
     "hedges": [],
     "reason": "quote-not-in-text",
     "tries": 2
+  },
+  "0c64582643fe90dacdb8ed76a4724a523907621e": {
+    "sha1": "0c64582643fe90dacdb8ed76a4724a523907621e",
+    "status": "read",
+    "partial": false,
+    "read_at": "2026-12-01T05:26:23Z",
+    "model": "sonnet",
+    "summary": "K7 Labs analyzes a recent Kimsuky-linked infection chain delivered as a ZIP containing a VBScript, a PowerShell script and two encoded log files. The PowerShell stealer checks for virtual machines, collects system and network information, browser data and crypto wallet extension files, sets up persistence, uploads data to a C2 server, runs C2 commands and performs keylogging.",
+    "kind": "malware-analysis",
+    "facts": {
+      "actors": [
+        {
+          "v": "Kimsuky",
+          "q": "Kimsuky, also known as “Black Banshee,” a North Korean APT group active at least from 2012, is believed to be",
+          "by": "K7 Labs (the report itself)"
+        }
+      ],
+      "sectors": [],
+      "countries": [
+        {
+          "v": "South Korea",
+          "q": "Their cyber espionage targets countries like South Korea, Japan, and the U.S."
+        },
+        {
+          "v": "Japan",
+          "q": "Their cyber espionage targets countries like South Korea, Japan, and the U.S."
+        }
+      ],
+      "dates": [
+        {
+          "v": "2012",
+          "q": "a North Korean APT group active at least from 2012",
+          "what": "Kimsuky active at least since this year"
+        }
+      ],
+      "tools": [
+        {
+          "v": "1.vbs",
+          "q": "In the 1.vbs file, the obfuscated script uses the chr() and CLng() functions"
+        },
+        {
+          "v": "1.ps1",
+          "q": "In the 1.ps1 file, the script contains a function to decode base64-encoded data found in the 1.log file"
+        },
+        {
+          "v": "2.log",
+          "q": "that invokes the “2.log” file, which performs keylogging."
+        }
+      ],
+      "techniques": [
+        {
+          "v": "obfuscated script",
+          "q": "the obfuscated script uses the chr() and CLng() functions to dynamically generate characters"
+        },
+        {
+          "v": "keylogging",
+          "q": "which performs keylogging."
+        },
+        {
+          "v": "clipboard monitoring",
+          "q": "It performs actions such as clipboard monitoring, keystroke monitoring, and window title logging."
+        },
+        {
+          "v": "persistence",
+          "q": "It creates persistence for the files “1.log” and “1.vbs”."
+        },
+        {
+          "v": "VM detection",
+          "q": "Being a VMAware sample, the script determines if it is running in a VM"
+        }
+      ],
+      "cves": [],
+      "figures": [
+        {
+          "v": "11 functions",
+          "q": "This script contains 11 functions that outline the further steps in the malware’s operation"
+        },
+        {
+          "v": "1MB",
+          "q": "it uploads the data exfiltrated as a file to the server in chunks of 1MB"
+        },
+        {
+          "v": "600 seconds",
+          "q": "It enters an infinite loop, sleeping for 600 seconds (10 minutes)"
+        }
+      ]
+    },
+    "subject": null,
+    "hedges": [
+      "Kimsuky is \"believed to be state-sponsored\"",
+      "The VBScript command \"likely runs the 1.ps1 PowerShell script\"",
+      "The report was prompted by IOCs shared in a tweet, not by the vendor's own incident response"
+    ]
   }
 }

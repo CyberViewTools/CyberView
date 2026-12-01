@@ -4,38 +4,49 @@
     "key": "s-43227fe038804061",
     "kind": "subject",
     "name": "NanoCore",
-    "headline": "NanoCore: a malicious Word document that downloads its payload and runs it from disk",
-    "in_short": "A 2020 tutorial examined a NanoCore sample delivered as a Word macro document. The macro was lightly obfuscated, and it downloaded a payload into the Templates folder and ran it.",
+    "headline": "NanoCore: a Word macro sample that downloads its payload and runs it from disk",
+    "in_short": "A 2020 tutorial from the Zero2Automated Course Team takes apart a NanoCore Word macro document. The macro is padded with junk strings and names, and it downloads a payload to the Templates folder.",
     "sections": [
+      {
+        "h": "who",
+        "sentences": [
+          {
+            "t": "The only source here is a 2020 tutorial by the Zero2Automated Course Team. It reverses a malicious Word document that carries a NanoCore sample.",
+            "cites": [
+              "d0fc20efe406f4e563db7d82a7d9acb97b03f23b"
+            ]
+          },
+          {
+            "t": "The article names the MuddyWater group only as an example of heavier macro obfuscation. It does not tie that group to this sample.",
+            "cites": [
+              "d0fc20efe406f4e563db7d82a7d9acb97b03f23b"
+            ]
+          }
+        ]
+      },
       {
         "h": "methods",
         "sentences": [
           {
-            "t": "The Zero2Automated Course Team analyzed a malicious Word document that carried a NanoCore sample.",
+            "t": "The macro is set to run when the document is opened and when it is closed.",
             "cites": [
               "d0fc20efe406f4e563db7d82a7d9acb97b03f23b"
             ]
           },
           {
-            "t": "The macros are set to run when the document is opened and when it is closed.",
+            "t": "Its obfuscation is described as junk strings and function names added to the macros. The tutorial shows how to find the entry points, strip the junk and clean up the code.",
             "cites": [
               "d0fc20efe406f4e563db7d82a7d9acb97b03f23b"
             ]
           },
           {
-            "t": "The obfuscation in this sample is described as junk strings and function names added to the macros.",
+            "t": "The macro's job is to download a payload. It gets the path to the Templates folder, saves the payload there and executes the file from disk.",
             "cites": [
               "d0fc20efe406f4e563db7d82a7d9acb97b03f23b"
             ]
           },
           {
-            "t": "The macro only needs to download its payload. It gets the path to the Templates folder and saves the payload there.",
-            "cites": [
-              "d0fc20efe406f4e563db7d82a7d9acb97b03f23b"
-            ]
-          },
-          {
-            "t": "It then runs the file from disk.",
+            "t": "The authors note that how hard the obfuscation is to undo depends on how much effort the attackers put into it.",
             "cites": [
               "d0fc20efe406f4e563db7d82a7d9acb97b03f23b"
             ]
@@ -46,38 +57,20 @@
         "h": "operations",
         "sentences": [
           {
-            "t": "The tutorial was published on 2020-06-07. It walks through finding the auto-run entry points, removing the junk strings and function names, and cleaning up the code.",
+            "t": "The article was published on 2020-06-07. It mentions ISFB as one malware family pushed by various groups.",
             "cites": [
               "d0fc20efe406f4e563db7d82a7d9acb97b03f23b"
             ]
-          },
-          {
-            "t": "The authors name MuddyWater only as an example of heavier macro obfuscation. They also mention ISFB as a malware family pushed by various groups.",
-            "cites": [
-              "d0fc20efe406f4e563db7d82a7d9acb97b03f23b"
-            ]
-          }
-        ]
-      },
-      {
-        "h": "takeaway",
-        "sentences": [
-          {
-            "t": "Defenders reading this report should note that the tutorial covers one sample, so its details may not match every NanoCore document.",
-            "cites": []
           }
         ]
       }
     ],
-    "status": "rejected",
+    "status": "draft",
     "based_on": "30a9f4929bf89400a5720d58aff39ce20bd9cce7",
     "tries": 1,
     "by": "CyberView Tools AI",
-    "written_at": "2026-12-01T05:16:56Z",
+    "written_at": "2026-12-01T05:25:05Z",
     "writer_model": "sonnet",
-    "reasons": [
-      "unbacked"
-    ],
-    "written_run": "211dff9e"
+    "written_run": "b044b2d8"
   }
 }

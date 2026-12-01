@@ -643,7 +643,7 @@ async def main():
             {"id": "grid-o-bchydro-2869620", "scope": "outage", "source": "bchydro", "kind": "outage", "name": "BC Hydro: 1,399 customers without power (planned work)", "country": "CA", "region": "Bowen Island", "customers": 1399, "level": None,
              "lat": 49.38, "lng": -123.36, "approx": False, "since": iso(2), "cause": "Planned work being done on our equipment", "planned": True, "checked": None, "url": "https://www.bchydro.com/power-outages/app/outage-map.html"},
             {"id": "grid-o-hydroquebec-1", "scope": "outage", "source": "hydroquebec", "kind": "outage", "name": "Hydro-Québec: 158 customers without power", "country": "CA", "region": "Quebec", "customers": 158, "level": None,
-             "lat": 45.88, "lng": -72.55, "approx": False, "since": "", "cause": "Material wear and tear or breakdown", "planned": False, "checked": None, "url": ""},
+             "lat": 50.21, "lng": -66.38, "approx": False, "since": "", "cause": "Material wear and tear or breakdown", "planned": False, "checked": None, "url": ""},
         ]}
         # v1.53: operators from source files: links only on the item's OWN operator's hosts, licence credits shown (own site)
         bgs = copy.deepcopy(bg)
@@ -953,6 +953,35 @@ async def main():
             await pg.context.close()
 
         await serve(site_g, vgrid)
+
+        # 2.10: rings that pile up on screen become one numbered bubble; a click zooms in, then fans them out (owner, 2026-11-30)
+        bst = copy.deepcopy(bg)
+        near = [{"id": f"grid-o-ukpn-s{i}", "scope": "outage", "source": "ukpn", "kind": "outage", "name": f"UK Power Networks: {300 + i} customers without power",
+                 "country": "GB", "region": "London", "customers": 300 + i, "level": None, "lat": 51.5 + i * 0.001, "lng": -0.12 + i * 0.001, "approx": False,
+                 "since": iso(1), "cause": "", "planned": False, "checked": None, "url": ""} for i in range(4)]
+        bst["context"]["grid"] = dict(bst["context"]["grid"], items=[x for x in bst["context"]["grid"]["items"] if x["source"] != "ukpn"] + near)
+        site_st = make_site(bst)
+        async def vstack(url):
+            pg, errs = await open_page(browser, url + "#grid", wait=1800)
+            await pg.dispatch_event("#svg", "pointerdown"); await pg.wait_for_timeout(900)
+            st = pg.locator("g.gstack[aria-label^='4 grid reports here']")
+            ok("grid stacks: four rings on one spot drawn as one bubble saying how many", await st.count() == 1 and (await st.locator("text").text_content()) == "4", await pg.locator("g.gstack").count())
+            ok("grid stacks: bubble in neutral ink, says context", "context, not cyber events" in (await st.get_attribute("aria-label")) and await pg.evaluate("[...document.querySelectorAll('g.gstack circle')].every(c => !/--c-/.test(getComputedStyle(c).stroke))"))
+            ok("grid stacks: none of the stacked rings is drawn on its own", await pg.locator("g.gridm[aria-label^='UK Power Networks']").count() == 0)
+            for _ in range(8):
+                if await pg.locator(".gfanl").count(): break
+                b = pg.locator("g.gstack[aria-label^='4 grid reports here']")
+                if not await b.count(): break
+                await b.focus(); await pg.keyboard.press("Enter"); await pg.wait_for_timeout(900)
+            ok("grid stacks: Enter zooms in, then fans the four out on lines to their spot", await pg.locator(".gfanl").count() == 4 and await pg.locator("g.gridm[aria-label^='UK Power Networks']").count() == 4, await pg.locator(".gfanl").count())
+            r = pg.locator("g.gridm[aria-label^='UK Power Networks']").first
+            await r.focus(); await pg.keyboard.press("Enter"); await pg.wait_for_timeout(300)
+            ok("grid stacks: a fanned ring picks its row in the list", await pg.locator("#gRows li.on").count() == 1)
+            await pg.click("#zout"); await pg.wait_for_timeout(700)
+            ok("grid stacks: zooming closes the fan", await pg.locator(".gfanl").count() == 0)
+            ok("grid stacks: no script errors", not errs, errs)
+            await pg.context.close()
+        await serve(site_st, vstack)
 
         # v1.9: environment drop (file read in the browser), quick picks, whole-word matching
         fx = tempfile.mkdtemp(prefix="cv-env-")

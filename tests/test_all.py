@@ -1559,6 +1559,27 @@ async def main():
             await pg.context.close()
         await serve(make_site(old), v121)
 
+        # v2.13: desktop zoom: + and - keep the globe where it is; the wheel zooms in on the place under the pointer
+        async def vzoom(url):
+            pg, errs = await open_page(browser, url, wait=2500)
+            ctr = "(() => { const r = document.querySelector('#svg .sphere').getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()"
+            c0 = await pg.evaluate(ctr); await pg.click("#zin"); await pg.wait_for_timeout(500); c1 = await pg.evaluate(ctr)
+            ok("desktop: + zooms about the globe's centre (no sideways slide)", abs(c0[0] - c1[0]) < 2 and abs(c0[1] - c1[1]) < 2 and abs(await pg.evaluate("document.getElementById('svg').__zoom.k") - 1.8) < .01, [c0, c1])
+            await pg.keyboard.press("-"); await pg.wait_for_timeout(500)
+            ok("desktop: the - key zooms out", abs(await pg.evaluate("document.getElementById('svg').__zoom.k") - 1) < .01)
+            pt = await pg.evaluate("(() => { const sr = document.querySelector('#svg .sphere').getBoundingClientRect(), X = sr.x + sr.width / 2, Y = sr.y + sr.height / 2; for (let y = Y - 120; y < Y + 120; y += 17) for (let x = X - 120; x < X + 120; x += 17) { const e = document.elementFromPoint(x, y), r = e && e.getBoundingClientRect(); if (e && e.classList.contains('country') && r.width > 40 && r.height > 30) return [x, y, e.querySelector('title').textContent.split(':')[0]]; } return null; })()")
+            if pt:
+                await pg.mouse.move(pt[0], pt[1])
+                for _ in range(6): await pg.mouse.wheel(0, -120); await pg.wait_for_timeout(60)
+                await pg.wait_for_timeout(400)
+                under = await pg.evaluate(f"(() => {{ const e = document.elementFromPoint({pt[0]}, {pt[1]}); return e && e.classList.contains('country') ? e.querySelector('title').textContent.split(':')[0] : null; }})()")
+                ok("desktop: the wheel zooms in on the place under the pointer", await pg.evaluate("document.getElementById('svg').__zoom.k") > 1.5 and under == pt[2], [pt, under])
+            else:
+                ok("desktop: the wheel zooms in on the place under the pointer (no country near the centre in this data)", True)
+            ok("desktop zoom: no script errors", not errs, errs)
+            await pg.context.close()
+        await serve(make_site(old), vzoom)
+
         # v1.23: phone layout: globe on the first screen, filters folded, swipe gestures, lines drawn
         async def v123(url):
             ctx = await browser.new_context(viewport={"width": 390, "height": 664}, has_touch=True, is_mobile=True, device_scale_factor=2)
@@ -1595,6 +1616,36 @@ async def main():
             await cdp.send("Input.dispatchTouchEvent", {"type": "touchStart", "touchPoints": [{"x": cx, "y": cy}]}); await cdp.send("Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []})
             await pg.wait_for_timeout(1000); c1 = await pg.evaluate(land); await pg.wait_for_timeout(400)   # after the full-detail redraw (700 ms)
             ok("phone: a touch catches a flicked globe", c1 == await pg.evaluate(land))
+            # v2.13: pinch and zoomed-in touch (the globe got stuck after a zoom on phones)
+            await pg.evaluate("scrollTo(0,0)"); await pg.wait_for_timeout(1500)
+            pinch = await pg.evaluate("""async ([cx, cy]) => {
+              const svg = document.getElementById('svg'), k = () => svg.__zoom.k, w = ms => new Promise(r => setTimeout(r, ms));
+              const land = () => [...document.querySelectorAll('#svg path.country')].map(p => (p.getAttribute('d')||'').slice(0,24)).join('|');
+              const T = (id, x, y) => new Touch({identifier: id, target: svg, clientX: x, clientY: y});
+              const fire = (type, touches, changed) => svg.dispatchEvent(new TouchEvent(type, {touches, targetTouches: touches, changedTouches: changed, bubbles: true, cancelable: true}));
+              let a = T(0, cx - 20, cy); fire('touchstart', [a], [a]); await w(40);
+              let b = T(1, cx + 20, cy); fire('touchstart', [a, b], [b]);          // the second finger lands later
+              for (let i = 1; i <= 8; i++) { a = T(0, cx - 20 - 6 * i, cy); b = T(1, cx + 20 + 6 * i, cy); fire('touchmove', [a, b], [a, b]); await w(20); }
+              const k1 = k(); fire('touchend', [a], [b]); await w(20); const l0 = land();
+              for (let i = 1; i <= 8; i++) { a = T(0, cx - 68 + 10 * i, cy + 6 * i); fire('touchmove', [a], [a]); await w(25); }
+              await w(100); const l1 = land(), k2 = k();
+              b = T(1, cx + 60, cy); fire('touchstart', [a, b], [b]);
+              for (let i = 1; i <= 6; i++) { b = T(1, cx + 60 + 8 * i, cy); fire('touchmove', [a, b], [b]); await w(20); }
+              const k3 = k(); fire('touchend', [a], [b]); fire('touchend', [], [a]); await w(400);
+              return {k1, k2, k3, turned: l0 !== l1, ta: getComputedStyle(svg).touchAction};
+            }""", [cx, cy])
+            ok("phone: a pinch zooms in even when the second finger lands later", pinch["k1"] > 2, pinch)
+            ok("phone: lifting one finger of a pinch keeps the size and carries on turning", abs(pinch["k2"] - pinch["k1"]) < 1e-6 and pinch["turned"], pinch)
+            ok("phone: a second pinch starts from the current size", pinch["k3"] > pinch["k2"], pinch)
+            ok("phone: zoomed in, the globe takes every swipe", pinch["ta"] == "none", pinch)
+            a = await pg.evaluate(land)
+            await cdp.send("Input.dispatchTouchEvent", {"type": "touchStart", "touchPoints": [{"x": cx, "y": cy}]})
+            for i in range(1, 11):
+                await cdp.send("Input.dispatchTouchEvent", {"type": "touchMove", "touchPoints": [{"x": cx, "y": cy - 18 * i}]}); await pg.wait_for_timeout(16)
+            await pg.wait_for_timeout(150); await cdp.send("Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []}); await pg.wait_for_timeout(700)
+            ok("phone: zoomed in, an up or down swipe turns the globe instead of scrolling the page", await pg.evaluate(land) != a and await pg.evaluate("scrollY") < 5, await pg.evaluate("scrollY"))
+            await pg.locator("#zreset").tap(); await pg.wait_for_timeout(600)
+            ok("phone: Home goes back to the starting size and page scrolling", await pg.evaluate("document.getElementById('svg').__zoom.k") == 1 and await pg.evaluate("getComputedStyle(document.getElementById('svg')).touchAction") == "pan-y")
             await pg.evaluate("scrollTo(0,0)"); await pg.click("#filtersBtn"); await pg.wait_for_timeout(250)
             ok("phone: Filters opens the filter rows", await pg.locator("#chips").is_visible() and await pg.locator("#wlOpen").is_visible() and await pg.locator("#filtersBtn").get_attribute("aria-expanded") == "true")
             ok("phone: no sideways page scroll", await pg.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"))

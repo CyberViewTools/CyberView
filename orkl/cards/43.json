@@ -775,25 +775,120 @@
   },
   "431451747cdd5799ae04698559d1684613ff73b0": {
     "sha1": "431451747cdd5799ae04698559d1684613ff73b0",
-    "status": "unread",
+    "status": "read",
     "partial": false,
-    "read_at": "2026-12-01T13:45:49Z",
+    "read_at": "2026-12-01T14:26:01Z",
     "model": "sonnet",
-    "summary": "",
-    "kind": "",
+    "summary": "A network forensics walkthrough of two sandbox pcaps in which a malicious JS file led to a PowerShell-fetched DLL identified as IcedID, then periodic TLS C2 traffic, and after about 19 hours a Cobalt Strike beacon download. The report covers file extraction, certificate and JA3 observations, and later updates on the beacon's license-id being linked to other C2 servers and to a tracked actor.",
+    "kind": "malware-analysis",
     "facts": {
-      "actors": [],
+      "actors": [
+        {
+          "v": "LuckyMouse",
+          "q": "Security researcher Michael Koczwara is tracking Cobalt Strike license 1580103814 as APT actor LuckyMouse (a.k.a. Emissary Panda or APT 27).",
+          "by": "Michael Koczwara, security researcher (cited in the report's 8 May 2021 update)"
+        }
+      ],
       "sectors": [],
       "countries": [],
-      "dates": [],
-      "tools": [],
-      "techniques": [],
+      "dates": [
+        {
+          "v": "April 19, 2021",
+          "q": "April 19, 2021",
+          "what": "Publication date of the report"
+        },
+        {
+          "v": "Update 4 May 2021",
+          "q": "Update 4 May 2021",
+          "what": "Update re-scanning a Cobalt Strike C2 list for license-id 1580103814, finding 27 domains and IPs"
+        },
+        {
+          "v": "Update 8 May 2021",
+          "q": "Update 8 May 2021",
+          "what": "Update noting a researcher tracks the Cobalt Strike license as LuckyMouse"
+        },
+        {
+          "v": "December 2020",
+          "q": "Strike C2 servers using license-id 1580103814 discovered by Tek in December 2020:",
+          "what": "Tek discovered Cobalt Strike C2 servers using license-id 1580103814"
+        }
+      ],
+      "tools": [
+        {
+          "v": "IcedID",
+          "q": "a DLL that several AV vendors identify as \"Cerbu\" or \"IcedID\""
+        },
+        {
+          "v": "Cobalt Strike",
+          "q": "This turns out to be a Cobalt Strike beacon download"
+        },
+        {
+          "v": "NetworkMiner",
+          "q": "The downloaded file gets extracted from the pcap file by NetworkMiner"
+        },
+        {
+          "v": "CapLoader",
+          "q": "A nice overview of these connections can be seen in CapLoader's Flow tab."
+        },
+        {
+          "v": "1768.py",
+          "q": "which we can decode with Didier Stevens' fantastic 1768.py script"
+        },
+        {
+          "v": "PowerShell",
+          "q": "The following PowerShell oneliner is returned in the HTTP response from banusdona.top:"
+        },
+        {
+          "v": "rundll32.exe",
+          "q": "rundll32.exe %TEMP%\\JwWdx.dat,DllRegisterServer"
+        }
+      ],
+      "techniques": [
+        {
+          "v": "malicious JS file",
+          "q": "executing a malicious JS file called StolenImages_Evidence.js in a sandbox environment"
+        },
+        {
+          "v": "periodic C2 beaconing",
+          "q": "Periodic connection patterns like this is a typical indicator of C2 traffic"
+        },
+        {
+          "v": "self-signed certificate",
+          "q": "all these sites used the same self-signed certificate"
+        }
+      ],
       "cves": [],
-      "figures": []
+      "figures": [
+        {
+          "v": "1580103814",
+          "q": "We can also see that the Cobalt Strike license-id (a.k.a. watermark) is 1580103814."
+        },
+        {
+          "v": "every 5 minutes",
+          "q": "connects to the C2 server every 5 minutes (00:05:01)"
+        },
+        {
+          "v": "over 19 hours",
+          "q": "The IcedID C2 traffic continues for over 19 hours"
+        },
+        {
+          "v": "261703 byte",
+          "q": "download a 261703 byte file"
+        },
+        {
+          "v": "27 domains and IP's",
+          "q": "We found the following 27 domains and IP's running Cobalt Strike C2 servers on TCP 443 using that license-id."
+        }
+      ]
     },
-    "subject": null,
-    "hedges": [],
-    "reason": "value-not-in-quote",
-    "tries": 1
+    "subject": {
+      "type": "malware",
+      "name": "IcedID"
+    },
+    "hedges": [
+      "The host at 83.97.20.176 is described as \"most likely\" an IcedID C2 server; the traffic is encrypted and could not be inspected.",
+      "The JA3 hashes are shared with legitimate Windows applications, so they cannot uniquely identify IcedID agents.",
+      "The LuckyMouse attribution is made by an outside researcher, not by the report's author."
+    ]
   }
 }

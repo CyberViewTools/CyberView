@@ -223,5 +223,102 @@
     "hedges": [],
     "reason": "value-not-in-quote",
     "tries": 2
+  },
+  "6db413d7bc5930cfa8e6d5d843dce9d5ccaf00ac": {
+    "sha1": "6db413d7bc5930cfa8e6d5d843dce9d5ccaf00ac",
+    "status": "read",
+    "partial": false,
+    "read_at": "2026-12-01T14:26:14Z",
+    "model": "sonnet",
+    "summary": "Secureworks CTU describes a long-running intrusion found in April 2021 in one customer's environment. An older 2019 SharePoint compromise and a separate Exchange-led campaign using web shells were unrelated. CTU suggests the Exchange activity was by an Iranian group, possibly COBALT GYPSY, and names a new web shell, SheepTransportShell.",
+    "kind": "actor-campaign",
+    "facts": {
+      "actors": [
+        {
+          "v": "COBALT GYPSY",
+          "q": "CTU analysis suggests that an Iranian threat group, possibly COBALT GYPSY, was responsible for the activity",
+          "by": "Secureworks CTU"
+        },
+        {
+          "v": "COBALT LYCEUM",
+          "q": "Multiple threat groups have used this technique, including the Iranian COBALT LYCEUM threat group.",
+          "by": "Secureworks CTU"
+        },
+        {
+          "v": "BRONZE UNION",
+          "q": "Third-party reporting linked some of the exploitation activity to the China-based BRONZE UNION threat group",
+          "by": "third-party reporting cited by Secureworks"
+        }
+      ],
+      "sectors": [],
+      "countries": [],
+      "dates": [
+        {
+          "v": "April 2019",
+          "q": "In April 2019, a threat actor compromised several SharePoint servers in the customer's environment",
+          "what": "SharePoint servers compromised via CVE-2019-0604"
+        },
+        {
+          "v": "April 2021",
+          "q": "During a threat hunting engagement in April 2021, Secureworks incident responders",
+          "what": "Web shells and post-exploitation activity identified"
+        }
+      ],
+      "tools": [
+        {
+          "v": "China Chopper",
+          "q": "including simple China Chopper web shells (see Figure 1)"
+        },
+        {
+          "v": "SheepTransportShell",
+          "q": "led CTU researchers to name this web shell 'SheepTransportShell'."
+        },
+        {
+          "v": "Mimikatz",
+          "q": "After a dropped Mimikatz credential harvester binary (6.exe) was blocked by antivirus software"
+        },
+        {
+          "v": "RGDoor",
+          "q": "Appcmd.exe could reportedly be used to install the RGDoor IIS backdoor used by COBALT LYCEUM and COBALT GYPSY."
+        },
+        {
+          "v": "HighShell",
+          "q": "Services.aspx appears to borrow code (see Figure 7) from the HighShell and HyperShell web shells."
+        }
+      ],
+      "techniques": [
+        {
+          "v": "web shells",
+          "q": "Use of web shells ─ The web shells are generic but are stylistically similar to those"
+        },
+        {
+          "v": "timestamp modification",
+          "q": "The attacker then used PowerShell to modify the file metadata timestamps"
+        }
+      ],
+      "cves": [
+        {
+          "v": "CVE-2020-0688",
+          "q": "targeted organizations using CVE-2020-0688, a remote code execution vulnerability in"
+        },
+        {
+          "v": "CVE-2019-0604",
+          "q": "exploiting SharePoint remote code execution vulnerability CVE-2019-0604."
+        }
+      ],
+      "figures": []
+    },
+    "subject": {
+      "type": "campaign",
+      "name": "Ongoing Campaign Leveraging Exchange Vulnerability"
+    },
+    "hedges": [
+      "Initial access was likely achieved by exploiting CVE-2020-0688.",
+      "CTU analysis suggests an Iranian threat group, possibly COBALT GYPSY, was responsible.",
+      "Web shells are generic and borrowed code was leaked publicly, so not exclusive to COBALT GYPSY.",
+      "Same actor viewing the China Chopper web shell is likely, but CTU has no evidence to confirm it.",
+      "The PowerShell script potentially leveraged open-source code available from GitHub.",
+      "Activity continued to at least April 2021, and potentially ongoing as of June 2021."
+    ]
   }
 }

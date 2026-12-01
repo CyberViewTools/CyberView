@@ -67,5 +67,90 @@
     "hedges": [],
     "reason": "value-not-in-quote, quote-not-in-text",
     "tries": 2
+  },
+  "c374d7592129aeff542318d60a9a2fd321c54696": {
+    "sha1": "c374d7592129aeff542318d60a9a2fd321c54696",
+    "status": "read",
+    "partial": false,
+    "read_at": "2026-12-01T14:26:22Z",
+    "model": "sonnet",
+    "summary": "A researcher analyzes a multi-stage infection chain delivered as a fake PDF shortcut file that shows a genuine WHO COVID-19 situation report as a lure. The chain ends in a PlugX backdoor that beacons to a command server. The author notes PlugX has historically been tied to APT27 but is now public, so attribution is posed only as an open question.",
+    "kind": "malware-analysis",
+    "facts": {
+      "actors": [
+        {
+          "v": "APT27",
+          "q": "APT27 (aka Emissary Panda) are the mostly notable APT group that used it.",
+          "by": "the report author, citing MITRE and a social media contributor, as an open question only"
+        }
+      ],
+      "sectors": [],
+      "countries": [
+        {
+          "v": "China",
+          "q": "PlugX is a well known RAT attributed to China’s APT."
+        }
+      ],
+      "dates": [
+        {
+          "v": "March 19, 2020",
+          "q": "View all posts by marcoramilli March 19, 2020",
+          "what": "Publication date of the blog post"
+        }
+      ],
+      "tools": [
+        {
+          "v": "PlugX",
+          "q": "According with Trend Micro, the PlugX malware family is well known to researchers having samples dating back to"
+        },
+        {
+          "v": "OINFO12.OCX",
+          "q": "At the time of writing only three AVs detect OINFO12.OCX as a malicious file."
+        },
+        {
+          "v": "Wordcnvpxy.exe",
+          "q": "Finally we have Wordcnvpxy.exe which is run in the same stage (Stage 5) by OINFO12.OCX ."
+        },
+        {
+          "v": "MSOSTYLE.exe",
+          "q": "MSOSTYLE.EXE is an old Microsoft Office Data Provider for WBEM."
+        },
+        {
+          "v": "winrm.vbs",
+          "q": "A special thought goes to WINRM.VBS which helped the attacker to execute Signed Script Proxy Execution (T1216)."
+        }
+      ],
+      "techniques": [
+        {
+          "v": "Signed Script Proxy Execution (T1216)",
+          "q": "WINRM.VBS which helped the attacker to execute Signed Script Proxy Execution (T1216)"
+        },
+        {
+          "v": "fake PDF file",
+          "q": "The first stage is a fake PDF file."
+        },
+        {
+          "v": "hijacking old Office Parser",
+          "q": "classic method to hijacking old Office Parser"
+        }
+      ],
+      "cves": [],
+      "figures": [
+        {
+          "v": "three AVs",
+          "q": "At the time of writing only three AVs detect OINFO12.OCX as a malicious file."
+        }
+      ]
+    },
+    "subject": {
+      "type": "campaign",
+      "name": "COVID-19 themed PlugX infection chain"
+    },
+    "hedges": [
+      "The title puts APT27 attribution as a question, \"an Open question not a position\"",
+      "PlugX is now an open source RAT, so the author says this is not enough for attribution",
+      "The attacker shut down infrastructure within hours, so no more network or command information",
+      "Wordcnvpxy.exe only \"reminds me\" of PlugX RAT based on overall structure"
+    ]
   }
 }

@@ -103,7 +103,7 @@
     "sha1": "322d87a37a9bba60a406e1440cc009690b9eea36",
     "status": "unread",
     "partial": false,
-    "read_at": "2026-12-01T05:07:12Z",
+    "read_at": "2026-12-01T05:17:24Z",
     "model": "sonnet",
     "summary": "",
     "kind": "",
@@ -120,29 +120,141 @@
     "subject": null,
     "hedges": [],
     "reason": "quote-not-in-text, value-not-in-quote",
-    "tries": 1
+    "tries": 2
   },
   "32d74fbb81b1a6b50934dad65d9e0da3713af03b": {
     "sha1": "32d74fbb81b1a6b50934dad65d9e0da3713af03b",
-    "status": "unread",
+    "status": "read",
     "partial": false,
-    "read_at": "2026-12-01T05:07:47Z",
+    "read_at": "2026-12-01T05:17:28Z",
     "model": "sonnet",
-    "summary": "",
-    "kind": "",
+    "summary": "AhnLab's ASEC reports that the Kimsuky group, deemed North Korea-backed, uses its AppleSeed backdoor to install an infostealer, an RDP patcher, Ngrok and, in recent cases, Google's Chrome Remote Desktop to remotely control infected systems. Initial delivery is by spear phishing with disguised document files, targeting Korean users.",
+    "kind": "actor-campaign",
     "facts": {
-      "actors": [],
-      "sectors": [],
-      "countries": [],
-      "dates": [],
-      "tools": [],
-      "techniques": [],
+      "actors": [
+        {
+          "v": "Kimsuky",
+          "q": "The Kimsuky APT group is a threat group deemed to be supported by North Korea and has been active since 2013.",
+          "by": "ASEC (AhnLab)"
+        }
+      ],
+      "sectors": [
+        {
+          "v": "energy",
+          "q": "they attacked North Korea-related research institutes in South Korea before attacking a Korean energy corporation in 2014"
+        },
+        {
+          "v": "research institutes",
+          "q": "they attacked North Korea-related research institutes in South Korea before attacking a Korean energy corporation in 2014"
+        }
+      ],
+      "countries": [
+        {
+          "v": "South Korea",
+          "q": "they attacked North Korea-related research institutes in South Korea before attacking a Korean energy corporation in 2014"
+        },
+        {
+          "v": "North Korea",
+          "q": "The Kimsuky APT group is a threat group deemed to be supported by North Korea and has been active since 2013."
+        }
+      ],
+      "dates": [
+        {
+          "v": "2013",
+          "q": "The Kimsuky APT group is a threat group deemed to be supported by North Korea and has been active since 2013.",
+          "what": "Kimsuky became active"
+        },
+        {
+          "v": "2014",
+          "q": "they attacked North Korea-related research institutes in South Korea before attacking a Korean energy corporation in 2014",
+          "what": "Attack on a Korean energy corporation"
+        },
+        {
+          "v": "2017",
+          "q": "Since 2017, their attacks have been targeting countries other than South Korea as well.",
+          "what": "Attacks began targeting countries other than South Korea"
+        },
+        {
+          "v": "2019",
+          "q": "AppleSeed is a malware that is being detected since around 2019",
+          "what": "AppleSeed detections began"
+        }
+      ],
+      "tools": [
+        {
+          "v": "AppleSeed",
+          "q": "The Kimsuky threat group uses not only their privately developed AppleSeed malware"
+        },
+        {
+          "v": "Meterpreter",
+          "q": "remote control malware such as Meterpreter to gain control over infected systems"
+        },
+        {
+          "v": "RDP Wrapper",
+          "q": "using remote control tools such as RDP Wrapper also continue to be detected"
+        },
+        {
+          "v": "Ngrok",
+          "q": "Ngrok is a tunneling program that exposes systems within NAT environments so that they can be accessed externally."
+        },
+        {
+          "v": "Chrome Remote Desktop",
+          "q": "Recently, there have been identified cases where Google’s Chrome Remote Desktop was used."
+        },
+        {
+          "v": "RDP Patcher",
+          "q": "These include Infostealers steadily used by the Kimsuky group in the past, RDP Patcher and Ngrok."
+        },
+        {
+          "v": "TinyNuke",
+          "q": "developing VNC malware such as TinyNuke or TightVNC themselves"
+        },
+        {
+          "v": "TightVNC",
+          "q": "developing VNC malware such as TinyNuke or TightVNC themselves"
+        },
+        {
+          "v": "Mimikatz",
+          "q": "For instance, Mimikatz supports such a feature with the ts::multirdp command."
+        }
+      ],
+      "techniques": [
+        {
+          "v": "spear phishing",
+          "q": "Users who receive spear phishing emails with these malware attachments can open these thinking these"
+        },
+        {
+          "v": "credential theft from web browsers",
+          "q": "Infostealers were used to collect account credentials from the Google Chrome web browser"
+        },
+        {
+          "v": "patching Remote Desktop Service memory for multiple RDP sessions",
+          "q": "the attacker may patch the memory of Remote Desktop Service to allow the execution of multiple"
+        },
+        {
+          "v": "keylogging",
+          "q": "installing additional malware, keylogging, capturing screenshots, and stealing files in the user system"
+        }
+      ],
       "cves": [],
-      "figures": []
+      "figures": [
+        {
+          "v": "1 RDP per PC",
+          "q": "Only 1 RDP per PC is allowed in a normal Windows environment."
+        },
+        {
+          "v": "two versions",
+          "q": "Currently, two versions of AppleSeed are used in attacks, both of which use an HTTP protocol for communication with the"
+        }
+      ]
     },
     "subject": null,
-    "hedges": [],
-    "reason": "value-not-in-quote",
-    "tries": 1
+    "hedges": [
+      "The initial distribution method has not been identified as of yet",
+      "Kimsuky is described as a threat group deemed to be supported by North Korea",
+      "It is presumed that the threat actor exfiltrates the stolen credentials using AppleSeed or another malware",
+      "No cases involving direct use of Ngrok have been identified; its purpose seems to be a remote desktop connection",
+      "It is presumed that the Naver email URL was where Ngrok was uploaded"
+    ]
   }
 }

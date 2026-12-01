@@ -1,0 +1,103 @@
+{
+  "live": null,
+  "next": {
+    "key": "s-4f6c248032bb75ed",
+    "kind": "subject",
+    "name": "Insecure Handling of URL Schemes in Apple’s iOS",
+    "headline": "Blog writeup says iOS URL schemes let web pages launch apps without a prompt",
+    "in_short": "A blog author argues that iOS lets web pages start third-party apps through registered URL schemes with no user prompt. The author calls the risk significant and cites Skype. No CVE, threat actor or incident is named.",
+    "sections": [
+      {
+        "h": "targets",
+        "sentences": [
+          {
+            "t": "The writeup centres on Skype as its example. The author says that once Skype.app is installed, Safari throws no warning and pulls the user into Skype.",
+            "cites": [
+              "a6d6457f8411de5595f371100b5766ddbcb227d2"
+            ]
+          },
+          {
+            "t": "The author contrasts this with the tel: scheme, which prompts the user first.",
+            "cites": [
+              "a6d6457f8411de5595f371100b5766ddbcb227d2"
+            ]
+          },
+          {
+            "t": "The author also raises the concern for enterprises, saying it should be easier for them to figure out what third-party apps do.",
+            "cites": [
+              "a6d6457f8411de5595f371100b5766ddbcb227d2"
+            ]
+          }
+        ]
+      },
+      {
+        "h": "methods",
+        "sentences": [
+          {
+            "t": "The author argues that iOS lets a web page launch third-party apps through registered URL schemes without the user's authorization.",
+            "cites": [
+              "a6d6457f8411de5595f371100b5766ddbcb227d2"
+            ]
+          },
+          {
+            "t": "In the Skype example, a link starts a call. The author says this assumes the user has launched Skype before and that its credentials are cached, which the author says is most often the case.",
+            "cites": [
+              "a6d6457f8411de5595f371100b5766ddbcb227d2"
+            ]
+          },
+          {
+            "t": "The author also points to a website whose client code may have been compromised by a persistent XSS as a way such links could reach users.",
+            "cites": [
+              "a6d6457f8411de5595f371100b5766ddbcb227d2"
+            ]
+          },
+          {
+            "t": "The author notes that an app's Info.plist lists only the initial scheme string. The full set of accepted patterns sits in app code and cannot be read from the file.",
+            "cites": [
+              "a6d6457f8411de5595f371100b5766ddbcb227d2"
+            ]
+          }
+        ]
+      },
+      {
+        "h": "operations",
+        "sentences": [
+          {
+            "t": "No CVE, threat actor or incident is named in the writeup. It is the author's opinion that the risk is significant.",
+            "cites": [
+              "a6d6457f8411de5595f371100b5766ddbcb227d2"
+            ]
+          },
+          {
+            "t": "The author reports that Apple's security team puts the onus on third-party apps. This is second-hand, and the author says Skype did not reply.",
+            "cites": [
+              "a6d6457f8411de5595f371100b5766ddbcb227d2"
+            ]
+          }
+        ]
+      },
+      {
+        "h": "takeaway",
+        "sentences": [
+          {
+            "t": "The author recommends that Apple let apps register schemes that Safari prompts for, publish a registry of schemes, and audit apps for URL-scheme risks.",
+            "cites": [
+              "a6d6457f8411de5595f371100b5766ddbcb227d2"
+            ]
+          },
+          {
+            "t": "Treat links that open apps with caution, and review which apps on a device act on links without asking.",
+            "cites": []
+          }
+        ]
+      }
+    ],
+    "status": "draft",
+    "based_on": "0fbe9368861f24bd0de11f577e6cd413aba6ae7f",
+    "tries": 0,
+    "by": "CyberView Tools AI",
+    "written_at": "2026-12-01T05:16:57Z",
+    "writer_model": "sonnet",
+    "written_run": "211dff9e"
+  }
+}

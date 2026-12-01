@@ -1,0 +1,155 @@
+{
+  "live": null,
+  "next": {
+    "key": "s-656e288655a50d12",
+    "kind": "subject",
+    "name": "Vinci RAT",
+    "headline": "Vinci RAT: PowerShell backdoor delivered through a fake snipping-tool page and a Microsoft Store app",
+    "in_short": "eSentire's Threat Response Unit describes Vinci RAT, a PowerShell-based remote access tool. In the case it investigated, it arrived through a fake download page and an obfuscated store app.",
+    "sections": [
+      {
+        "h": "who",
+        "sentences": [
+          {
+            "t": "Vinci RAT is a feature-rich PowerShell-based remote access tool (RAT), according to eSentire's Threat Response Unit (TRU).",
+            "cites": [
+              "f8e29347aa6b5554c832b1aea18ef044a05b9ca9"
+            ]
+          },
+          {
+            "t": "The report puts it at around 800 lines of PowerShell.",
+            "cites": [
+              "f8e29347aa6b5554c832b1aea18ef044a05b9ca9"
+            ]
+          },
+          {
+            "t": "The TRU says the tool gave the threat actors extensive control over the system. The report does not name the actors.",
+            "cites": [
+              "f8e29347aa6b5554c832b1aea18ef044a05b9ca9"
+            ]
+          }
+        ]
+      },
+      {
+        "h": "methods",
+        "sentences": [
+          {
+            "t": "The TRU describes an infection chain that combined search-engine redirection with fake software download pages.",
+            "cites": [
+              "f8e29347aa6b5554c832b1aea18ef044a05b9ca9"
+            ]
+          },
+          {
+            "t": "The chain began with a fake snipping-tool download page. It led to a Microsoft-signed store installer named Snipping-Tool.exe.",
+            "cites": [
+              "f8e29347aa6b5554c832b1aea18ef044a05b9ca9"
+            ]
+          },
+          {
+            "t": "That installer led to \"Setup Assistant\", an obfuscated Electron app in the Microsoft Store. The TRU says it was not a benign utility.",
+            "cites": [
+              "f8e29347aa6b5554c832b1aea18ef044a05b9ca9"
+            ]
+          },
+          {
+            "t": "The app acted as a backdoor. It ran PowerShell and JavaScript supplied by its command-and-control (C2) server, and then deployed Vinci RAT.",
+            "cites": [
+              "f8e29347aa6b5554c832b1aea18ef044a05b9ca9"
+            ]
+          },
+          {
+            "t": "The app's main.js entry-point script was obfuscated with Obfuscator.io, a legitimate, free JavaScript obfuscator.",
+            "cites": [
+              "f8e29347aa6b5554c832b1aea18ef044a05b9ca9"
+            ]
+          },
+          {
+            "t": "The report says the stager's C2 communication closely resembles the Vinci RAT protocol, though there are notable differences.",
+            "cites": [
+              "f8e29347aa6b5554c832b1aea18ef044a05b9ca9"
+            ]
+          },
+          {
+            "t": "Vinci RAT offers remote and reverse shell access, file delivery, and both file-based and fileless EXE execution.",
+            "cites": [
+              "f8e29347aa6b5554c832b1aea18ef044a05b9ca9"
+            ]
+          },
+          {
+            "t": "It also runs shellcode, fingerprints the host, and discovers security software. Fingerprinting collects the computer name, username, Windows version and OS and process architecture.",
+            "cites": [
+              "f8e29347aa6b5554c832b1aea18ef044a05b9ca9"
+            ]
+          },
+          {
+            "t": "For persistence it creates a scheduled task. The task trigger is set to run every 10 minutes.",
+            "cites": [
+              "f8e29347aa6b5554c832b1aea18ef044a05b9ca9"
+            ]
+          },
+          {
+            "t": "The TRU observed an AMSI bypass, and notes that such bypasses continue to be used in PowerShell-based intrusions.",
+            "cites": [
+              "f8e29347aa6b5554c832b1aea18ef044a05b9ca9"
+            ]
+          }
+        ]
+      },
+      {
+        "h": "operations",
+        "sentences": [
+          {
+            "t": "In early November 2026, the TRU investigated an intrusion that used this chain.",
+            "cites": [
+              "f8e29347aa6b5554c832b1aea18ef044a05b9ca9"
+            ]
+          },
+          {
+            "t": "The root domain of the fake download site was registered on March 21, 2026. The Microsoft Store package indicates a release date of June 1, 2026.",
+            "cites": [
+              "f8e29347aa6b5554c832b1aea18ef044a05b9ca9"
+            ]
+          },
+          {
+            "t": "The report says these dates suggest the app stayed in the store for at least five months without detection. That is the report's inference.",
+            "cites": [
+              "f8e29347aa6b5554c832b1aea18ef044a05b9ca9"
+            ]
+          },
+          {
+            "t": "The report says repeated em dashes in the app's description likely indicate it was generated by an LLM. This is the report's inference, not a confirmed fact.",
+            "cites": [
+              "f8e29347aa6b5554c832b1aea18ef044a05b9ca9"
+            ]
+          },
+          {
+            "t": "The report says Microsoft found the app did not violate its terms despite the TRU's findings.",
+            "cites": [
+              "f8e29347aa6b5554c832b1aea18ef044a05b9ca9"
+            ]
+          }
+        ]
+      },
+      {
+        "h": "takeaway",
+        "sentences": [
+          {
+            "t": "Treat a software installer with caution even when it comes from a trusted store or carries a trusted signature.",
+            "cites": []
+          },
+          {
+            "t": "Download tools from the vendor's own site, not from search-result pages.",
+            "cites": []
+          }
+        ]
+      }
+    ],
+    "status": "draft",
+    "based_on": "e71d3d40987bb7676e383092a7c70a4d1232c7ee",
+    "tries": 0,
+    "by": "CyberView Tools AI",
+    "written_at": "2026-12-01T05:17:08Z",
+    "writer_model": "sonnet",
+    "written_run": "88922a88"
+  }
+}

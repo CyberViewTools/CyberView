@@ -464,5 +464,103 @@
       "note": "",
       "by": "auditor"
     }
+  },
+  "cef46a746c6ba178df7a2bbf0a4d0140b3e78070": {
+    "sha1": "cef46a746c6ba178df7a2bbf0a4d0140b3e78070",
+    "status": "read",
+    "partial": false,
+    "read_at": "2026-12-01T05:17:40Z",
+    "model": "sonnet",
+    "summary": "AhnLab ASEC reports the Kimsuky group distributing a dropper disguised as an installer from a Korean public institution and signed with a valid certificate from a Korean company. The dropper creates the Endoor backdoor, a Golang backdoor that persists via Task Scheduler. In one attack case, the actor used Mimikatz and a screenshot-capturing tool. Endoor shares C&C infrastructure with the Nikidoor backdoor.",
+    "kind": "malware-analysis",
+    "facts": {
+      "actors": [
+        {
+          "v": "Kimsuky",
+          "q": "ASEC) recently discovered the Kimsuky group distributing malware",
+          "by": "AhnLab SEcurity intelligence Center (ASEC)"
+        }
+      ],
+      "sectors": [
+        {
+          "v": "public institution",
+          "q": "disguised as an installer from a Korean public institution"
+        }
+      ],
+      "countries": [
+        {
+          "v": "South Korea",
+          "q": "The dropper was disguised as an installer for a certain public institution in South Korea."
+        }
+      ],
+      "dates": [
+        {
+          "v": "February 2024",
+          "q": "After the case above was identified in February 2024",
+          "what": "Attack case with Endoor was identified"
+        },
+        {
+          "v": "March 2024",
+          "q": "the version of Endoor that was additionally discovered in March 2024 also used the same arguments",
+          "what": "Additional Endoor version discovered using ngrok C&C"
+        }
+      ],
+      "tools": [
+        {
+          "v": "Endoor",
+          "q": "The malware in question is a dropper that creates the Endoor backdoor"
+        },
+        {
+          "v": "Nikidoor",
+          "q": "Nikidoor is a backdoor used by the Kimsuky group"
+        },
+        {
+          "v": "Mimikatz",
+          "q": "the threat actor installed Mimikatz in the \"%ALLUSERSPROFILE%\\cache.exe\" path"
+        },
+        {
+          "v": "WinRAR",
+          "q": "it creates a compressed file named \"src.rar\" and the tool WinRAR"
+        },
+        {
+          "v": "AppleSeed",
+          "q": "other malware such as AppleSeed and Endoor"
+        },
+        {
+          "v": "TrollAgent",
+          "q": "TrollAgent That Infects Systems Upon Security Program Installation Process"
+        }
+      ],
+      "techniques": [
+        {
+          "v": "Task Scheduler persistence",
+          "q": "registers itself to the Task Scheduler under the name \"Windows Backup\""
+        },
+        {
+          "v": "spear phishing",
+          "q": "Nikidoor, which is distributed via spear phishing attacks"
+        },
+        {
+          "v": "signed with valid certificate",
+          "q": "is also signed with a valid certificate from a Korean company"
+        },
+        {
+          "v": "Socks5 proxy",
+          "q": "file upload and download, process-related tasks, and Socks5 proxy"
+        }
+      ],
+      "cves": [],
+      "figures": []
+    },
+    "subject": {
+      "type": "malware",
+      "name": "Endoor"
+    },
+    "hedges": [
+      "There are no records of the dropper being used in actual attacks.",
+      "It is not certain whether the backdoor was installed using the dropper or through a different route.",
+      "The rdpclip.dat file was not identified; it is believed to be a different version of Endoor.",
+      "The loopback exfiltration address may signify a proxy already installed on the infected system."
+    ]
   }
 }

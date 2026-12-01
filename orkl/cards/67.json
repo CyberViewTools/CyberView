@@ -862,25 +862,64 @@
   },
   "67bdf2b2c8b53204d5535a5b26bdced50e8493a5": {
     "sha1": "67bdf2b2c8b53204d5535a5b26bdced50e8493a5",
-    "status": "unread",
+    "status": "read",
     "partial": false,
-    "read_at": "2026-12-01T05:07:09Z",
+    "read_at": "2026-12-01T05:17:24Z",
     "model": "sonnet",
-    "summary": "",
-    "kind": "",
+    "summary": "AhnLab's ASEC reports a CHM malware file assumed to be made by the Kimsuky group, spread by email posing as an interview request about North Korea. The CHM runs a script that sets up persistence and fetches a PowerShell script that logs keystrokes and clipboard contents and sends them to the attacker. It matches formats seen in earlier Kimsuky reports.",
+    "kind": "actor-campaign",
     "facts": {
-      "actors": [],
+      "actors": [
+        {
+          "v": "Kimsuky",
+          "q": "CHM malware which is assumed to have been created by the Kimsuky group",
+          "by": "AhnLab Security Emergency response Center (ASEC)"
+        }
+      ],
       "sectors": [],
       "countries": [],
-      "dates": [],
-      "tools": [],
-      "techniques": [],
+      "dates": [
+        {
+          "v": "2023-03-07",
+          "q": "Published: 2023-03-07",
+          "what": "Report publication date"
+        }
+      ],
+      "tools": [
+        {
+          "v": "certutil",
+          "q": "start /MIN certutil -decode"
+        },
+        {
+          "v": "PowerShell",
+          "q": "Document.vbs executes the PowerShell script"
+        }
+      ],
+      "techniques": [
+        {
+          "v": "phishing emails",
+          "q": "Kimsuky group appears to be distributing phishing emails with malware strains"
+        },
+        {
+          "v": "keylogging",
+          "q": "reading the caption of the currently running ForegroundWindow and keylogging"
+        },
+        {
+          "v": "Run key persistence",
+          "q": "registered Document.vbs to the Run key"
+        }
+      ],
       "cves": [],
       "figures": []
     },
-    "subject": null,
-    "hedges": [],
-    "reason": "value-not-in-quote",
-    "tries": 1
+    "subject": {
+      "type": "campaign",
+      "name": "CHM Malware Disguised as North Korea-related Questionnaire"
+    },
+    "hedges": [
+      "The CHM malware is \"assumed to have been created by the Kimsuky group\"",
+      "The download URL is unavailable; the script is only \"assumed to have been downloaded from this address\"",
+      "The Kimsuky group \"appears to be distributing\" phishing emails with malware in various forms"
+    ]
   }
 }

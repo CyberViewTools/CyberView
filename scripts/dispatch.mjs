@@ -107,6 +107,28 @@ if (job === "sweep" && (PL.flow || {}).enabled !== false && (PL.headless === tru
     `2. If the output contains "HEADLESS UNAVAILABLE", run \`CYBERVIEW_SUBAGENTS=1 node scripts/dispatch.mjs sweep\` and do what it prints instead. Otherwise end with exactly its last line.`].join("\n"));
   process.exit(0);
 }
+// The backlog desk's research by subagents too (2026-11-30): its headless researchers ran inside this 10-minute call and
+// were stopped after about 6.5 minutes; on 30 November at 21:55, 23:56 and 00:55 UTC all 8 of them timed out with nothing
+// written while the queue grew. With flow.research_by "subagents" the run only triages and plans (BACKLOG_RESEARCH), and
+// the launcher starts one researcher subagent per batch, exactly as for the sweep (scripts/lib/research-mode.mjs).
+if (job === "backlog" && EXEC && (PL.headless === true || (PL.headless_jobs || []).includes("backlog")) && process.env.CYBERVIEW_SUBAGENTS !== "1") {
+  const RM = await import("./lib/research-mode.mjs");
+  if (RM.researchBy(PL) === "subagents") {
+    const t0 = new Date().toISOString().slice(0, 19) + "Z", ms = execBudgetMs(Date.now()) - 120000;
+    const x = spawnSync("node", [join(ROOT, "scripts", "run-job.mjs"), "backlog"], { cwd: ROOT, encoding: "utf8", timeout: Math.max(60000, ms), env: { ...process.env, BACKLOG_RESEARCH: "subagents", FLOW_HARD_AT: String(Date.now() + Math.max(60000, ms) - 90000) } });
+    const fl = `${x.stdout || ""}${x.stderr || ""}`.split("\n").filter((l) => l.trim());
+    if (fl.some((l) => /HEADLESS UNAVAILABLE/.test(l))) {
+      const f = spawnSync("node", [join(ROOT, "scripts", "dispatch.mjs"), job], { cwd: ROOT, encoding: "utf8", env: { ...process.env, CYBERVIEW_SUBAGENTS: "1" } });
+      console.log(String(f.stdout || "").trim()); process.exit(0);
+    }
+    const tail = fl.filter((l) => l.startsWith("CyberView backlog:")).pop() || fl.pop() || `CyberView backlog: run ended (exit ${x.status})`;
+    const sp = readJson(join(DATA, "sweep-plan.json"), { stories: [] });
+    const mine = sp.backlog === true && String(sp.planned_at || "") >= t0 ? sp : { stories: [] };   // only the plan this run wrote
+    const models = readJson(join(ROOT, "config", "models.json"), {});
+    console.log(RM.researchDispatchLines({ root: ROOT, plan: mine, models, flowTail: tail, fixer, job: "backlog" }).join("\n"));
+    process.exit(0);
+  }
+}
 if ((PL.headless === true || (Array.isArray(PL.headless_jobs) && PL.headless_jobs.includes(job))) && process.env.CYBERVIEW_SUBAGENTS !== "1") {
   // Run the job in the FOREGROUND, not the background. run-job.mjs plans, then runs its headless worker pool (triagers,
   // researchers, reviewers...) which takes several minutes; a cloud session reaps a backgrounded process a few minutes

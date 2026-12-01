@@ -84,3 +84,16 @@ test("backlogPer: headless backlog researchers get a batch that fits the run's ~
   assert.equal(backlogPer({ backlog: { stories_per_researcher: 99 } }), 12);
   assert.equal(backlogPer({ backlog: { stories_per_researcher: 1 } }), 1);
 });
+
+test("researchDispatchLines: the backlog job gets its own name and finish step", () => {
+  const plan = { stories: [{ id: "a", batch: 1 }, { id: "b", batch: 2 }] };
+  const l = researchDispatchLines({ root: "/r", plan, models: {}, flowTail: "CyberView backlog: 2 planned", job: "backlog" }).join("\n");
+  assert.match(l, /^DISPATCH backlog \(research by subagents/);
+  assert.match(l, /node scripts\/finish\.mjs backlog/);
+  assert.match(l, /"CyberView backlog: "/);
+  assert.doesNotMatch(l, /finish\.mjs sweep/);
+  const empty = researchDispatchLines({ root: "/r", plan: {}, flowTail: "CyberView backlog: nothing", job: "backlog" });
+  assert.match(empty.at(-1), /CyberView backlog: nothing/);
+  const sw = researchDispatchLines({ root: "/r", plan, models: {}, flowTail: "x" }).join("\n");
+  assert.match(sw, /finish\.mjs sweep/);
+});

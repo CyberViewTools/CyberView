@@ -31,7 +31,7 @@ import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { ROOT, DATA, readJson, writeJson, listEventFiles, nowIso } from "./lib/store.mjs";
 import { classifyCorrection, writersFrom, ERROR_TYPES } from "./review.mjs";
-import { checkEventQuality, sharedSourceProblems, countables, proposedProblems, PROPOSED_CODES } from "./lib/validate.mjs";
+import { checkEventQuality, sharedSourceProblems, countables, proposedProblems, PROPOSED_CODES, hedgeLost, claimsWithoutEvidence } from "./lib/validate.mjs";
 
 // ---------- the record as written against the record as corrected ----------
 const TEXT = ["title", "summary", "plain", "exec", "action", "impact"];
@@ -309,6 +309,12 @@ const SCOPE = /\b(major|largest|biggest|massive|widespread|nationwide|worldwide|
  * better idea. These mistakes need a reader (the second review) or a change to the writer's instructions.
  */
 export const REJECTED = {
+  // 2026-11-30, measured on 200 corrected and 1248 passed records (chance 13.8%): claim-no-evidence 13.8% on 529 flagged
+  // (605 on file), hedge-lost 16.7% on 6 flagged and 1 of 12 overstated records caught
+  "claim-no-evidence": { mistake: "detail-not-in-source", rule: "the summary says something was exploited, stolen, leaked, encrypted or attributed, or names the actor, and no evidence quote says it",
+    test: (e) => claimsWithoutEvidence(e).length > 0 },
+  "hedge-lost": { mistake: "certainty-overstated", rule: "an evidence quote hedges (claimed, may, reportedly ...) and the summary sentence that reports the same thing does not",
+    test: (e) => hedgeLost(e).length > 0 },
   "action-part-unsourced": { mistake: "action-not-from-source", rule: "a sentence of the action names no source and is not after \"General advice:\"",
     test: (e) => { const a = String(e.action || ""); if (!a || /^\s*(general advice|no action)/i.test(a)) return false; let gen = false; return sentences(a).some((s) => { if (/\bgeneral advice\b/i.test(s)) { gen = true; return false; } return !gen && !NAMED.test(s); }); } },
   "action-after-no-action": { mistake: "action-not-from-source", rule: "\"No action needed\" followed by advice that is not marked \"General advice:\"",

@@ -23,7 +23,11 @@
  },
  "review": {
   "reviewers": 6,
-  "events_per_reviewer": 12
+  "events_per_reviewer": 12,
+  "overdue_share_every": 3
+ },
+ "report_review": {
+  "max_items": 10
  },
  "backlog": {
   "triagers": 3,
@@ -80,7 +84,7 @@
   "min_cycle_minutes": 4,
   "update_workers": 2,
   "updates_per_worker": 3,
-  "followup_every_minutes": 120,
+  "followup_every_minutes": 60,
   "grid_workers": 1,
   "grid_per_worker": 4,
   "outage_workers": 1,
@@ -94,13 +98,13 @@
   ]
  },
  "followup_desk": {
-  "_note": "The follow-up desk's planner (scripts/followup-desk.mjs, the gate in scripts/lib/gates.mjs followupGate; owner, 2026-11-23). Every flow.followup_every_minutes a script decides which events get a follow-up worker; no due event, no worker. Pool: events of the last window_days that are developing, claimed, single-source, carry a date_note or are severity 3. An event is planned when a lead that matches it from a page it does not cite is newer than its last follow-up (something new to read), or when nobody has updated or followed it up for base_hours, doubling with every follow-up in a row that changed nothing (6, 12, 24, 48 h ...), never more than max_hours; severity 3, exploited and developing events never wait longer than urgent_max_hours. An event that is in the pool only for its severity (a settled advisory) waits sev3_quiet_hours for its first follow-up. Everything else is skipped with its reason and the time it is due next (the plan line, status.json followup_note, efficiency.json gates). workers x per_worker: how many events one run of the desk hands out (3 x 2 every 2 hours = 72 looks a day; the desk was designed for 5 every 2 hours = 60, and ran 5 every 15 minutes by mistake on 22 November), in batches of per_worker (a short run re-reads far less context than one long one; config/models.json caps followup and followup-deep to match: about 9 turns an event). Severity 3 and exploited events go in their own batches, which run as followup-deep. The owner may change any of these.",
+  "_note": "The follow-up desk's planner (scripts/followup-desk.mjs, the gate in scripts/lib/gates.mjs followupGate; owner, 2026-11-23). Every flow.followup_every_minutes a script decides which events get a follow-up worker; no due event, no worker. Pool: events of the last window_days that are developing, claimed, single-source or severity 3 (a date_note no longer counts, 2026-11-30: 97% of events carry one). An event is planned when a lead that matches it from a page it does not cite is newer than its last follow-up (something new to read), or when nobody has updated or followed it up for base_hours, doubling with every follow-up in a row that changed nothing (6, 12, 24, 48 h ...), never more than max_hours; severity 3, exploited and developing events never wait longer than urgent_max_hours. An event that is in the pool only for its severity (a settled advisory) waits sev3_quiet_hours for its first follow-up. Everything else is skipped with its reason and the time it is due next (the plan line, status.json followup_note, efficiency.json gates). workers x per_worker: how many events one run of the desk hands out (3 x 2 every 2 hours = 72 looks a day; the desk was designed for 5 every 2 hours = 60, and ran 5 every 15 minutes by mistake on 22 November), in batches of per_worker (a short run re-reads far less context than one long one; config/models.json caps followup and followup-deep to match: about 9 turns an event). Severity 3 and exploited events go in their own batches, which run as followup-deep. The owner may change any of these. Owner, 2026-11-30 (\"narrow and raise\"): a routine single-source event (confirmed or official, severity 1-2, not deep; followupLeadOnly in scripts/lib/gates.mjs) is followed up only when a new lead names it, never on a timer, and the desk runs 4 workers of 2 events every hour (was 3 of 2 every 2 hours; 4 events a worker overran the 20-turn cap): 923 events were due and the desk took 6 a run.",
   "window_days": 10,
   "base_hours": 6,
   "max_hours": 168,
   "urgent_max_hours": 24,
   "sev3_quiet_hours": 72,
-  "workers": 3,
+  "workers": 4,
   "per_worker": 2
  },
  "outage_desk": {

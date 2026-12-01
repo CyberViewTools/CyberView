@@ -99,3 +99,9 @@ export function lastRuns(status, files = {}, stages = STAGES) {
   for (const s of stages) out[s.key] = s.status ? String((status && status[s.status]) || "") : String((files[s.file] && files[s.file][s.field]) || "");
   return out;
 }
+
+/** Pure: research by subagents (flow.research_by "subagents", 2026-11-28) runs outside run-job.mjs, which wrote
+ *  last_researcher_at; finish.mjs passes the run logs this run wrote, and a researcher's (sweep-rN, backlog-rN) sets it. */
+export function researcherHeartbeat(status, runFiles, nowIso) {
+  return (runFiles || []).some((f) => /-(sweep|backlog)-r\d+\.json$/.test(String(f).trim())) ? { ...status, last_researcher_at: nowIso } : status;
+}

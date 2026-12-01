@@ -432,6 +432,28 @@ export const PROPOSED_CODES = {
 };
 const WHO_SAYS = /\b(according to|said|says|told|stated|states|reported|reports?|confirmed|confirms|announced|announces|disclosed|discloses|notice|notified|advisory|statement|warned|warns|published|bulletin|filing|filed|attribut\w+|credits?|claims?|claimed)\b/i;
 const TIME_OF_DAY = /\b\d{1,2}[:.h]\d{2}\b|\b\d{1,2}\s?(am|pm|a\.m\.|p\.m\.)|\d{1,2}時|\b(midnight|noon)\b/i;
+export const HEDGES = /\b(may|might|could|reportedly|allegedly|claim(?:ed|s|ing)?|suspected|believed|likely|appears?|possibl[ey]|potentially|unconfirmed|unverified)\b/i;
+const CLAIMS = /\b(exploit(?:ed|ing|ation)?|in the wild|st(?:ole|olen|eal\w*)|exfiltrat\w*|leak(?:ed|s)?|encrypt(?:ed|ion)|attribut\w*|ransom\w*)\b/gi;
+const words5 = (s) => new Set((String(s || "").toLowerCase().match(/[a-z0-9][a-z0-9'-]{4,}/g) || []).filter((w) => !HEDGES.test(w)));
+const quotesOf = (e) => (Array.isArray(e.evidence) ? e.evidence : []).map((x) => String((x && x.quote) || "")).filter(Boolean);
+const stem = (w) => w.toLowerCase().replace(/^st(ole|olen|eal\w*)$/, "steal").replace(/(ed|ing|ion|s)$/, "").slice(0, 7);
+/** Pure: the summary sentences that drop a hedge an evidence quote carries (same thing: 3+ shared words of 5+ letters). */
+export function hedgeLost(e) {
+  const sents = String(e.summary || "").split(/(?<=[.!?])\s+/).filter(Boolean), out = [];
+  for (const q of quotesOf(e).filter((x) => HEDGES.test(x))) {
+    const qw = words5(q), same = sents.filter((s) => { let n = 0; for (const w of words5(s)) if (qw.has(w)) n++; return n >= 3; });
+    if (same.length && !same.some((s) => HEDGES.test(s))) out.push(...same.filter((s) => !out.includes(s)));
+  }
+  return out;
+}
+/** Pure: the claims of the summary (exploited, stolen, leaked, attributed ... and the actor) that no evidence quote states. */
+export function claimsWithoutEvidence(e) {
+  const qs = quotesOf(e).join(" ").toLowerCase(), qstems = new Set((qs.match(CLAIMS) || []).map(stem)), out = [];
+  for (const m of String(e.summary || "").match(CLAIMS) || []) if (!qstems.has(stem(m)) && !out.includes(m.toLowerCase())) out.push(m.toLowerCase());
+  const actor = String(e.actor || "").trim();
+  if (actor && !/claim|unattributed|unknown/i.test(actor) && String(e.summary || "").toLowerCase().includes(actor.toLowerCase()) && !qs.includes(actor.toLowerCase())) out.push(actor);
+  return out;
+}
 /** Pure: the proposed checks for one event: [{level, code, text}] (level "warn" until PROPOSED_STRICT_FROM). */
 export function proposedProblems(e) {
   const out = [];

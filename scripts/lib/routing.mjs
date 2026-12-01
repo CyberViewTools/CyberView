@@ -43,7 +43,7 @@ export function deepEvent(e) {
 export function followupCandidates(events, now = Date.now()) {
   const since = new Date(now - 10 * 864e5).toISOString().slice(0, 10), fresh = new Date(now - 864e5).toISOString();
   return (events || []).filter((e) => e && !e.duplicate_of && String(e.date || "") >= since && String(e.updated_at || "") < fresh
-    && (["developing", "claimed"].includes(e.status) || (e.validation && e.validation.state === "single_source") || e.date_note || Number(e.severity) >= 3));
+    && (["developing", "claimed"].includes(e.status) || (e.validation && e.validation.state === "single_source") || Number(e.severity) >= 3));
 }
 /** Pure: the follow-up desk's role this time. Its first pick is the highest severity, so when any candidate is a deep
  *  event the desk works on one: followup-deep. */

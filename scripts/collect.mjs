@@ -349,10 +349,26 @@ const MAX_AGE_H = 72;
 // a feed seen for the first time (no last_ok in osint.json) files only its last day: adding many feeds at once would
 // otherwise file up to three days of each one's items in a single run and flood the research queue
 export const FIRST_RUN_H = 24;
+// "cyber" inside a name is not a cyber story: products (Tesla's Cybertruck, Cybercab and Cyberbeast, Cyberpunk the game,
+// CyberGhost, Cyberboard, CyberPower, Cyber-shot), a place (Cyberabad, Hyderabad), the shopping days (Cyber Monday, Cyber Week,
+// "cyber deals") and online defamation or harassment (cyberlibel, cyberbullying, cyberstalking), which is not an attack on a
+// system. A Cybertruck crash reached "Reported, being checked" on 2026-11-28 because the bare word "cyber" let it in. The name is
+// taken out before the text is read, so a real story that also carries one ("Cybertruck infotainment hacked") is still kept.
+export const CYBER_NAMES = /cyber-?(truck|cab|beast|quad|punk|abad|ghost|board|power|shot|libel|bully\w*|bullied|stalk\w*|harc[eè]lement|violences?|mobbing)|cyber[- ](monday|week(end)?|deals?|sales?|savings?)\b/gi;
+// a text that also says scam, fraud, flaw, attack ... keeps its names: "Cyber Monday scams" is a consumer warning, and a
+// CyberPower flaw or a Cyberabad police arrest is security news (review, 2026-11-30: 45 scam warnings and a published
+// FBI event had been dropped)
+export const SAFETY_WORDS = /\b(scam\w*|fraud\w*|phish\w*|flaws?|vulnerab\w*|attack\w*|hack\w*|stolen|steal\w*|breach\w*|firmware|arrest\w*|malware|ransom\w*|exploit\w*|leak\w*|warn\w*|alert)\b/i;
+const noNames = (text) => { const t = String(text || ""); return SAFETY_WORDS.test(t) ? t : t.replace(CYBER_NAMES, " "); };
+/** Pure: does this text read as cyber only because of one of those names (nothing cyber is left once they are taken out)? */
+export function cyberNameOnly(text) { const t = String(text || ""); return CYBER.test(t) && !CYBER.test(noNames(t)); }
+/** Pure: `re` (a cyber word list) tested on the text with those names taken out. */
+export const cyberTest = (re, text) => re.test(noNames(text));
+
 /** Pure: is this text about cyber security? "exploit" alone means a feat in French, Spanish, Portuguese and Italian
  *  (a football "exploit"), so outside English it needs another cyber word next to it. */
 export function isCyber(text, lang = "en") {
-  const t = String(text || "");
+  const t = noNames(text);
   if (!CYBER.test(t)) return false;
   if (!/^(fr|es|pt|it)/.test(lang || "en")) return true;
   const re = new RegExp(CYBER.source, CYBER.flags.includes("g") ? CYBER.flags : CYBER.flags + "g");

@@ -43,7 +43,7 @@ The schedule below is `routines.json`; each AI job is a Claude Code scheduled ta
 | Analysis | 10:53 daily | `53 10 * * *` | Opus 5.5 (`claude-opus-5-5`) | Cross-event reasoning is where the stronger model pays off; once a day, before the brief |
 | Brief | 11:47 and 23:47 | `47 11,23 * * *` | Sonnet 5.5 | The day for defenders, morning in the Americas and in Asia |
 | Regional desk | 06:43 daily | `43 6 * * *` | Sonnet 5.5 | One thin region a day from its own institutions and languages (Africa, Middle East, Turkey, Latin America most) |
-| Follow-up desk | in the research loop every 2 h, for the events a script finds due (`followup_desk` in `config/pipeline.json`); no due event, no worker | none | Sonnet 5.5; Opus 5.5 for severity 3 and exploited events | What happened next on developing and claimed events |
+| Follow-up desk | in the research loop every hour (every 2 h until 2026-11-30), for the events a script finds due (`followup_desk` in `config/pipeline.json`); no due event, no worker | none | Sonnet 5.5; Opus 5.5 for severity 3 and exploited events | What happened next on developing and claimed events |
 | Outage checkers | in the research loop, every cycle with reports waiting (`flow.outage_workers` in `config/pipeline.json`) | none | Sonnet 5.5 | Check unchecked outage reports (power outages in the news, IODA internet disruptions, status-page outages): confirmed, not confirmed, or a cyber lead for the research loop |
 | Claims checkers | in the research loop, every cycle with claims waiting (`flow.claims_workers` in `config/pipeline.json`; also when usage is tight) | none | Sonnet 5.5 | Check ransomware and extortion leak-site claims, most notable victim first: confirmed by the victim, reported, denied, unconfirmed or not found |
 | Gap researchers | in the research loop, a gap pass every 60 min (`gap_every_minutes` in `config/pipeline.json`), the interval doubling with every four runs in a row that add nothing, up to `gap_max_every_minutes` | none | Sonnet 5.5 | Events no feed carried, in the region the data says is thinnest |
@@ -239,10 +239,11 @@ TIMESTAMP: last_validation_at, last_validation_checked, validation_note (one lin
 
 ## Report review (13:17 daily, Sonnet 5.5)
 
+
 ```
 JOB: report review.
 GOAL: the original documents from governments and security vendors are read in full and reviewed on the map, not just news coverage of them.
-INPUTS: existing events with report.read_depth "summary" or "secondary" (`q.mjs find --cat report --since <8 days ago>`, then get --fields report); stories from gov and vendor sources (`fuse.mjs list --limit 60`).
+INPUTS: `data/report-plan.json` first (the HOUSEKEEPING plan, written by `scripts/report-plan.mjs plan`: events whose report.read_depth is "summary" or "secondary" from the last 8 days, in tier order, Critical, then High, then Routine, newest first inside each tier, capped at config report_review.max_items; work down this list in order). Then stories from gov and vendor sources (`fuse.mjs list --limit 60`). Read-only: the plan changes no event.
 STEPS:
 1. Find original documents from the last 4 days by government agencies (FBI and IC3, CISA, NSA, DOJ, Treasury, HHS, UK NCSC, Canadian Cyber Centre, ASD, ENISA, CERT-EU, ANSSI, BSI, JPCERT, CSA Singapore, CERT-In, Europol) and security vendors (Microsoft, Google GTIG and Mandiant, Unit 42, Talos, CrowdStrike, ESET, Kaspersky, Check Point, Recorded Future, SentinelOne, Sophos, Trend Micro, Fortinet, Rapid7, Huntress, Amazon, Cloudflare, Proofpoint, Dragos, Claroty). Upgrade existing summary or secondary reviews first.
 2. Read each original as far as it will load. Write the "report" object: publisher, publisher_type (government or vendor), doc_id (the document's own number, else ""), published, key_findings (3 to 5, one sentence each: who is affected, what the actor or flaw does, scale, how it gets in, what is new), recommendations (2 to 5, each one direct instruction from the document's own guidance), iocs_available, read_depth (full, summary or secondary), url.
@@ -343,12 +344,12 @@ DONE WHEN: the region's open stories are handled, at least four institutions' pa
 TIMESTAMP: last_regional_at, regional_note (one line: region, added, institutions loaded, the thinnest country).
 ```
 
-## Follow-up desk (in the research loop every 2 hours, Sonnet 5.5)
+## Follow-up desk (in the research loop every hour, Sonnet 5.5)
 
 ```
 JOB: followup.
 GOAL: events keep up with what happened next: claims are confirmed or denied, numbers are corrected, attribution is added when an authority makes it. The updater already handles new reporting the collectors bring in; you go looking for what nobody sent.
-INPUTS: YOUR ASSIGNMENT at the end of these instructions: the events a script chose for you (`scripts/followup-desk.mjs`), each with the reason it is due and, where there is one, the new reporting to open first. The script takes events of the last 10 days that are developing, claimed, single-source, carry a date_note or are severity 3, and hands one out only when there is something new to read since its last follow-up or when nobody has touched it for a wait that doubles with every follow-up that changed nothing; you do not choose events yourself. `node scripts/q.mjs get <id> --fields status,validation,updated_at,sources` shows what is on file.
+INPUTS: YOUR ASSIGNMENT at the end of these instructions: the events a script chose for you (`scripts/followup-desk.mjs`), each with the reason it is due and, where there is one, the new reporting to open first. The script takes events of the last 10 days that are developing, claimed, single-source or severity 3 (a date_note no longer counts: nearly every event has one), and hands one out only when there is something new to read since its last follow-up or when nobody has touched it for a wait that doubles with every follow-up that changed nothing; you do not choose events yourself. `node scripts/q.mjs get <id> --fields status,validation,updated_at,sources` shows what is on file.
 STEPS:
 1. Take the events of your assignment, in the order given, and no others. A claim against an organization that is not of public importance (not critical infrastructure, government, health, education, a large or listed company) needs no research: list it in unchanged_checked with the url of its first source and go on.
 2. For each, look for what happened next: the organization's own statement, newsroom or status page first (open it), then a regulator filing or notice, numbers of people affected, attribution by a government or the investigating firm, arrests or charges, lawsuits, restored service, a denial. Check the stories first (`fuse.mjs list --limit 200 --json`), then at most two searches. OPEN the best page you find: a search snippet never changes a record, and a run that opens no page has not done its job (the nine follow-up runs of 19 and 20 November read snippets only and changed nothing).
@@ -956,7 +957,7 @@ Switched off on 2026-11-20 after the review of all 22 AI routines (`swarm/handof
 | Watchdog (Haiku, daily) | 1 run: guard healthy, one stale fallback issue, nothing fixed. The guardian runs the same guard every 2 hours from outside and heals; its "small code changes" broke the rule that jobs never push code. | Verify desk: quarantined records (step 1), event reports (step 2), comments on open issues (step 7), status.health (step 8). Guardian: stale data, late routines, failed deploys, restarts, alerts. |
 | Editor (Opus, Saturdays) | Had not run yet. Same evidence and goal as the daily improver (pipeline numbers, second-review results), and its feed and query work is the scout's. | Improver step 6 on Saturdays (three biggest problems, one precise instruction sentence per recurring correction, data/pipeline.json, enhancement issues); scout step 2 (noisy feeds and searches). |
 
-The follow-up desk keeps its key and section, but its own daily schedule was switched off: the research loop has run it every 2 hours since 19 November (`config/pipeline.json` flow.followup_every_minutes).
+The follow-up desk keeps its key and section, but its own daily schedule was switched off: the research loop has run it every 2 hours since 19 November and every hour since 30 November (`config/pipeline.json` flow.followup_every_minutes).
 
 ## No-result gates, turn caps and the usage reserve
 
@@ -964,7 +965,7 @@ Owner, 2026-11-23 ("make this highly efficient"; accuracy first; no event lost; 
 
 | Desk | Started only when | Otherwise | Dials (`config/pipeline.json`) |
 |---|---|---|---|
-| Follow-up desk (`scripts/followup-desk.mjs`) | a lead that matches the event, from a page it does not cite, is newer than its last follow-up; or nobody has updated or followed it up for 6 h, doubling with every follow-up in a row that changed nothing (12, 24, 48 h, at most 7 days; 24 h for severity 3, exploited and developing events) | skipped with the time it is due next; events go out in batches of two | `followup_desk.*`, `flow.followup_every_minutes` |
+| Follow-up desk (`scripts/followup-desk.mjs`) | a lead that matches the event, from a page it does not cite, is newer than its last follow-up; or nobody has updated or followed it up for 6 h, doubling with every follow-up in a row that changed nothing (12, 24, 48 h, at most 7 days; 24 h for severity 3, exploited and developing events); a routine single-source event (confirmed or official, severity 1-2, not deep) only on a new lead that names it (owner, 2026-11-30) | skipped with the time it is due next; events go out in batches of two, four workers a run, every hour | `followup_desk.*`, `flow.followup_every_minutes` |
 | Claims desk | the claim was never checked; or a report that names the victim (not a leak site) is newer than its last check, also after not_found or max_tries; or its last unconfirmed check is older than 24 h, doubling with every same result (48, 96 h, at most 7 days) | skipped until then | `claims_desk.recheck_hours`, `recheck_max_hours`, `max_tries`, `reopen_tries`, `recheck_min_score` |
 | Outage desk | the report's key was never checked; or the report is stronger than the last check saw (score or figure twice as high, one more publisher, a cyberattack headline); or the key's last check is older than 12 h, doubling with every not_confirmed check in a row on that key (at most 7 days) | skipped until then | `outage_desk.recheck_hours`, `recheck_max_hours`, `stronger_factor`, `max_tries` |
 | Updater (`scripts/updates.mjs`) | a page nobody has recorded yet names the event (read once; a page that would not load is tried once more an hour later) and it is a publisher's own page | an aggregator's redirect (news.google.com, bing.com/news, msn.com) never gets an updater; the event is left to the follow-up desk, counted in the plan line | none |

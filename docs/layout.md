@@ -31,7 +31,7 @@ site/vendor/             d3 7.9.0 and topojson 3.0.2, served locally, hashes pin
 site/account.js, unsubscribe.js   optional accounts (Supabase); the ONLY pages allowed to load vendor/supabase.min.js and reach the project
 legal/*.html, pages/*.html   sources for about/privacy/terms and account/unsubscribe; scripts/pages.mjs renders them into site/ (generated, not committed)
 config/site.json, accounts.json   public settings (contact, mailing address, Supabase URL and anon key); never a secret
-config/cams-sources.json  World cams layer sources (TfL JamCams, Caltrans CCTV; Ontario 511 and DriveBC listed off with the reason): list URLs, parser, the image host and path allowlist that the collector, the build and the cams Worker each check, attribution, refresh interval
+config/cams-sources.json  World cams layer sources (TfL JamCams, Caltrans CCTV, Fintraffic Digitraffic weather cameras, Hong Kong Transport Department snapshots; Ontario 511, DriveBC and Norway listed off with the reason): list URLs, parser, the image host and path allowlist that the collector, the build and the cams Worker each check, attribution, refresh interval
 supabase/migrations/     accounts schema with row-level security; tests/sql/ attacks it (CI job sql-security-tests)
 scripts/alerts.mjs       email alerts (alerts.yml; secrets in GitHub only); docs/accounts.md and docs/legal.md explain both
 site/logo.svg, *.png     logo (Hoot, the CyberView owl) and icons: favicon.ico/.svg, icon-48/192/512, apple-touch-icon,

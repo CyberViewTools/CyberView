@@ -7,8 +7,12 @@
       "operator": "Transport for London",
       "country": "United Kingdom",
       "parser": "tfl",
-      "urls": ["https://api.tfl.gov.uk/Place/Type/JamCam"],
-      "img_hosts": ["s3-eu-west-1.amazonaws.com"],
+      "urls": [
+        "https://api.tfl.gov.uk/Place/Type/JamCam"
+      ],
+      "img_hosts": [
+        "s3-eu-west-1.amazonaws.com"
+      ],
       "img_path": "^/jamcams\\.tfl\\.gov\\.uk/[0-9.]+\\.jpg$",
       "page": "https://tfl.gov.uk/traffic/status/",
       "attribution": "Powered by TfL Open Data. Contains OS data © Crown copyright and database rights.",
@@ -34,11 +38,47 @@
         "https://cwwp2.dot.ca.gov/data/d11/cctv/cctvStatusD11.json",
         "https://cwwp2.dot.ca.gov/data/d12/cctv/cctvStatusD12.json"
       ],
-      "img_hosts": ["cwwp2.dot.ca.gov"],
+      "img_hosts": [
+        "cwwp2.dot.ca.gov"
+      ],
       "img_path": "^/data/d[0-9]{1,2}/cctv/image/[a-z0-9]+/[a-z0-9]+\\.jpg$",
       "page": "https://cwwp2.dot.ca.gov/",
       "attribution": "Camera images: California Department of Transportation (Caltrans).",
       "refresh_s": 300
+    },
+    "digitraffic": {
+      "enabled": true,
+      "name": "Digitraffic weather cameras",
+      "operator": "Fintraffic",
+      "country": "Finland",
+      "parser": "digitraffic",
+      "urls": [
+        "https://tie.digitraffic.fi/api/weathercam/v1/stations"
+      ],
+      "img_hosts": [
+        "weathercam.digitraffic.fi"
+      ],
+      "img_path": "^/C[0-9]{7}\\.jpg$",
+      "page": "https://www.digitraffic.fi/en/road-traffic/",
+      "attribution": "Source: Fintraffic / Digitraffic, licence CC 4.0 BY",
+      "refresh_s": 600
+    },
+    "hktd": {
+      "enabled": true,
+      "name": "HK traffic snapshots",
+      "operator": "Transport Department, Hong Kong",
+      "country": "Hong Kong",
+      "parser": "hktd",
+      "urls": [
+        "https://static.data.gov.hk/td/traffic-snapshot-images/code/Traffic_Camera_Locations_En.xml"
+      ],
+      "img_hosts": [
+        "tdcctv.data.one.gov.hk"
+      ],
+      "img_path": "^/[A-Za-z0-9]{2,20}\\.JPG$",
+      "page": "https://data.gov.hk/en-data/dataset/hk-td-tis_2-traffic-snapshot-images",
+      "attribution": "Traffic snapshot images: Transport Department, HKSAR Government (DATA.GOV.HK).",
+      "refresh_s": 120
     },
     "ontario511": {
       "enabled": false,
@@ -53,6 +93,13 @@
       "name": "DriveBC",
       "operator": "BC Ministry of Transportation and Infrastructure",
       "country": "Canada"
+    },
+    "norway": {
+      "enabled": false,
+      "why_not": "Statens vegvesen's DATEX webcam publication needs a registered account (owner, 2026-12-02: free sources without a sign-up only).",
+      "name": "Statens vegvesen webcams",
+      "operator": "Norwegian Public Roads Administration",
+      "country": "Norway"
     }
   }
 }

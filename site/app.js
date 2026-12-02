@@ -71,7 +71,7 @@ var BASIS={stated:"stated by the source",inferred:"inferred by "+AI_BY,keyword:"
 function basisNote(list,k){var b=k==="layer"?"layerBasis":"secgBasis",c={stated:0,inferred:0,keyword:0};list.forEach(function(e){if(own(c,e[b]))c[e[b]]++;});
   return (k==="layer"?"Attack surface":"Sector")+": "+c.stated+" "+BASIS.stated+", "+c.inferred+" "+BASIS.inferred+", "+c.keyword+" keyword-assigned from the wording (can be wrong).";}
 function basisEl(list,k){var p=el("p","cav basis",basisNote(list,k));p.dataset.basis=k;return p;}
-var BUILD={version:"2.14",date:"2026-12-02"};
+var BUILD={version:"2.15",date:"2026-12-02"};
 var viz={lane:"layer",mat:"layer"};
 var kev=[],ripples=null;
 function own(o,k){return typeof k==="string"&&Object.prototype.hasOwnProperty.call(o,k);}
@@ -728,7 +728,7 @@ function ctxHealth(c){
   return h<=5?{k:"live",t:"Live · "+age}:{k:"stale",t:"Stale · "+age};
 }
 /* ---------- World cams (scripts/cams.mjs, no AI model; design docs/superpowers/specs/2026-12-01-world-cams-design.md) ----------
-   Agency traffic cameras published on purpose (TfL, Caltrans). Off by default; data/cams.json is fetched only when the
+   Agency traffic cameras published on purpose (London, California, Finland, Hong Kong). Off by default; data/cams.json is fetched only when the
    layer is first turned on and carries no image URLs. Images load only when a camera is opened, from cyberview.tools
    (/api/cams/img/<src>/<id>, the cams Worker), so camera operators never see the visitor. Neutral ink, dashed, never a
    category colour, always labelled context, not a cyber event. Grouped into screen cells so thousands never draw at once. */
@@ -802,7 +802,7 @@ function drawCams(){
 }
 function camsBlock(box){
   var r=el("div","lrow"),d=cams.data,b=el("button","chip tog","World cams ");b.type="button";b.dataset.layer="cams";
-  b.setAttribute("aria-pressed",cams.on?"true":"false");b.title="Public traffic cameras that agencies publish (TfL, Caltrans). Images come through CyberView, so camera operators never see you.";
+  b.setAttribute("aria-pressed",cams.on?"true":"false");b.title="Public traffic cameras that agencies publish (London, California, Finland, Hong Kong). Images come through CyberView, so camera operators never see you.";
   b.appendChild(el("span","n",cams.on?(d?fmtNum(d.items.length):"…"):"off"));
   b.addEventListener("click",function(){cams.on=!cams.on;if(cams.on)loadCams();else camClose();render();renderLayers();});
   r.appendChild(b);

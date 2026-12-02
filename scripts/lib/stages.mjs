@@ -39,7 +39,7 @@ export const STAGES = [
   { key: "feeds", label: "the vulnerability feeds", status: "last_feeds_at", routine: "feeds", heal: "feeds.yml" },
   { key: "kev", label: "CISA's known-exploited catalog", status: "last_kev_at", max_min: 8 * 60, heal: "feeds.yml" },
   { key: "context", label: "the map context layers (IODA, GDACS)", status: "last_context_at", max_min: 6 * 60, heal: "feeds.yml" },
-  { key: "cams", label: "the World cams camera list (TfL, Caltrans)", status: "last_cams_at", max_min: 36 * 60, heal: "feeds.yml" },
+  { key: "cams", label: "the World cams camera list (TfL, Caltrans, Fintraffic, Hong Kong TD)", status: "last_cams_at", max_min: 36 * 60, heal: "feeds.yml" },
   { key: "exploits", label: "the exploit watch", status: "last_exploits_at", routine: "exploit-watch", heal: "feeds.yml" },
   { key: "linkcheck", label: "the source link check", status: "last_linkcheck_at", routine: "link-check", heal: "linkcheck.yml" },
   { key: "pipecheck", label: "the pipeline check", status: "last_pipecheck_at", routine: "pipecheck", heal: "pipecheck.yml" },

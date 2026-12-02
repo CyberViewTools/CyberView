@@ -61,7 +61,32 @@ export function parseCaltrans(d) {
   }).filter(Boolean);
 }
 
-const PARSERS = { tfl: parseTfl, caltrans: parseCaltrans };
+/** Fintraffic Digitraffic /api/weathercam/v1/stations (GeoJSON) -> one cam per gathering station: its first preset in collection. */
+export function parseDigitraffic(d) {
+  if (!d || !Array.isArray(d.features)) throw badShape();
+  return d.features.map((f) => {
+    const p = f && f.properties, g = f && f.geometry && Array.isArray(f.geometry.coordinates) ? f.geometry.coordinates : [];
+    if (!p || p.collectionStatus !== "GATHERING" || !Array.isArray(p.presets)) return null;
+    const pre = p.presets.find((x) => x && x.inCollection === true && /^C\d{7}$/.test(String(x.id)));
+    if (!pre) return null;
+    return cam("digitraffic", pre.id, str(p.name, 80).replace(/_/g, " "), num(g[1], -90, 90), num(g[0], -180, 180), `https://weathercam.digitraffic.fi/${pre.id}.jpg`);
+  }).filter(Boolean);
+}
+
+const xmlText = (s) => String(s).replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&amp;/g, "&");
+/** Hong Kong Transport Department Traffic_Camera_Locations_En.xml -> cams. */
+export function parseHkTd(x) {
+  const t = String(x || "");
+  if (!/<image-list[\s>]/.test(t)) throw badShape();
+  const tag = (blk, n) => { const m = blk.match(new RegExp(`<${n}>([^<]*)</${n}>`)); return m ? xmlText(m[1]).trim() : ""; };
+  return (t.match(/<image>[\s\S]*?<\/image>/g) || []).map((b) => {
+    const key = tag(b, "key"), desc = tag(b, "description").replace(/\s*\[[^\]]*\]\s*$/, ""), dist = tag(b, "district");
+    return cam("hktd", key, desc + (dist ? " · " + dist : ""), num(tag(b, "latitude"), -90, 90), num(tag(b, "longitude"), -180, 180), tag(b, "url"));
+  }).filter(Boolean);
+}
+
+const PARSERS = { tfl: parseTfl, caltrans: parseCaltrans, digitraffic: parseDigitraffic, hktd: parseHkTd };
+const PARSE_AS = { hktd: "text" };
 
 /** A source's result (cams or an Error) against its previous cameras: an error keeps the old ones, marked not ok. */
 export function mergeSource(oldItems, res) {
@@ -107,7 +132,7 @@ async function main() {
     let res;
     try {
       res = [];
-      for (const u of def.urls) res.push(...PARSERS[def.parser](await get(u, { timeoutMs: 60000 })));
+      for (const u of def.urls) res.push(...PARSERS[def.parser](await get(u, { timeoutMs: 60000, as: PARSE_AS[def.parser] || "json" })));
       if (!res.length) throw Object.assign(new Error("empty"), { code: "empty" });
     } catch (e) { res = e; }
     const m = mergeSource((old.items || []).filter((c) => c && c.src === k), res);

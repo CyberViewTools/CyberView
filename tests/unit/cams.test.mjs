@@ -69,3 +69,32 @@ test("camsDue: once a day (20 hours), or when never fetched", async () => {
   assert.equal(camsDue({ fetched_at: "2026-12-01T15:59:00Z" }, now), true);
   assert.equal(camsDue({ fetched_at: "garbage" }, now), true);
 });
+
+test("Digitraffic (Finland): one cam per gathering station, first preset in collection", async () => {
+  const { parseDigitraffic } = await import("../../scripts/cams.mjs");
+  const d = JSON.parse(readFileSync(new URL("../fixtures/cams/digitraffic.json", import.meta.url), "utf8"));
+  const out = parseDigitraffic(d);
+  assert.deepEqual(out.map((c) => c.id), ["C0150301", "C0163100", "C0163202"]);
+  assert.equal(out[0].img, "https://weathercam.digitraffic.fi/C0150301.jpg");
+  assert.equal(out[0].name, "kt51 Inkoo");
+  assert.equal(out[0].lat, 60.05374); assert.equal(out[0].lng, 23.99616);
+  assert.equal(out[0].src, "digitraffic"); assert.equal(out[0].refresh_s, 600);
+  const mod = structuredClone(d);
+  mod.features[0].properties.collectionStatus = "REMOVED_TEMPORARILY";
+  mod.features[2].properties.presets.forEach((p) => { p.inCollection = false; });
+  assert.deepEqual(parseDigitraffic(mod).map((c) => c.id), ["C0163100"]);
+  assert.throws(() => parseDigitraffic([]), (e) => e.code === "bad_shape");
+});
+
+test("Hong Kong Transport Department: XML list to cams, entities decoded, off-host URLs dropped", async () => {
+  const { parseHkTd } = await import("../../scripts/cams.mjs");
+  const x = readFileSync(new URL("../fixtures/cams/hk-td.xml", import.meta.url), "utf8");
+  const out = parseHkTd(x);
+  assert.deepEqual(out.map((c) => c.id), ["H429F", "H422F2", "H107F"]);
+  assert.equal(out[0].img, "https://tdcctv.data.one.gov.hk/H429F.JPG");
+  assert.equal(out[0].name, "Aberdeen Praya Road near Fish Market · Southern");
+  assert.equal(out[2].name, "Pedder Street · Central & Western");
+  assert.equal(out[1].lat, 22.248255958); assert.equal(out[1].refresh_s, 120);
+  assert.equal(parseHkTd(x.replace("https://tdcctv.data.one.gov.hk/H107F.JPG", "https://evil.example/H107F.JPG")).length, 2);
+  assert.throws(() => parseHkTd("<html>nope</html>"), (e) => e.code === "bad_shape");
+});

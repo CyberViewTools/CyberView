@@ -2083,6 +2083,7 @@ function setView(v){
   var was=state.view,gl=v==="map"||sideView(v);
   if(sideView(v)&&rp.on)replayStop();
   state.view=v;document.querySelectorAll("[data-view]").forEach(function(x){x.setAttribute("aria-pressed",x.dataset.view===v?"true":"false");});
+  (function(){var sg=$("viewseg"),pb=sg&&sg.querySelector('[aria-pressed="true"]');if(pb&&sg.scrollWidth>sg.clientWidth){var l=Math.max(0,pb.offsetLeft-(sg.clientWidth-pb.offsetWidth)/2);if(sg.scrollTo)sg.scrollTo({left:l,behavior:"smooth"});else sg.scrollLeft=l;}})();
   gMap.style("display",gl?null:"none");
   document.querySelector(".zoomer").style.display=gl?"":"none";if(v!=="map"){if(!gl)stopSpin();if(!$("layers").hidden)layersToggle(false);}$("key").style.display=v==="map"?"":"none";
   $("viz").hidden=gl;$("viz").scrollTop=0;document.body.dataset.view=v;

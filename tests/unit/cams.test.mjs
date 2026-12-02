@@ -65,7 +65,7 @@ test("camsDue: once a day (20 hours), or when never fetched", async () => {
   const { camsDue } = await import("../../scripts/cams.mjs");
   const now = Date.parse("2026-12-02T12:00:00Z");
   assert.equal(camsDue({}, now), true);
-  assert.equal(camsDue({ fetched_at: "2026-12-02T00:00:00Z" }, now), false);
+  assert.equal(camsDue({ fetched_at: "2026-12-02T00:00:00Z" }, now, {}), false);
   assert.equal(camsDue({ fetched_at: "2026-12-01T15:59:00Z" }, now), true);
   assert.equal(camsDue({ fetched_at: "garbage" }, now), true);
 });
@@ -97,4 +97,13 @@ test("Hong Kong Transport Department: XML list to cams, entities decoded, off-ho
   assert.equal(out[1].lat, 22.248255958); assert.equal(out[1].refresh_s, 120);
   assert.equal(parseHkTd(x.replace("https://tdcctv.data.one.gov.hk/H107F.JPG", "https://evil.example/H107F.JPG")).length, 2);
   assert.throws(() => parseHkTd("<html>nope</html>"), (e) => e.code === "bad_shape");
+});
+
+test("camsDue: a newly enabled source that was never fetched makes the list due at once", async () => {
+  const { camsDue } = await import("../../scripts/cams.mjs");
+  const now = Date.parse("2026-12-02T16:00:00Z");
+  const fresh = { fetched_at: "2026-12-02T15:00:00Z", sources: { tfl: {}, caltrans: {} } };
+  assert.equal(camsDue(fresh, now, { tfl: { enabled: true }, caltrans: { enabled: true } }), false);
+  assert.equal(camsDue(fresh, now, { tfl: { enabled: true }, caltrans: { enabled: true }, hktd: { enabled: true } }), true);
+  assert.equal(camsDue(fresh, now, { tfl: { enabled: true }, caltrans: { enabled: true }, norway: { enabled: false } }), false);
 });

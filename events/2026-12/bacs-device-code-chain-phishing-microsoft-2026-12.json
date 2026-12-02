@@ -1,0 +1,85 @@
+{
+  "title": "Swiss BACS warns of device-code chain phishing that abuses Microsoft sign-in",
+  "category": "report",
+  "status": "confirmed",
+  "severity": 2,
+  "date": "2026-12-01",
+  "date_note": "Date of BACS's weekly review (week 48); the page gives no earlier day for the cases, which it says were seen in the past week.",
+  "org": "Swiss Federal Office for Cybersecurity (BACS)",
+  "sector": "Microsoft account users",
+  "country": "CH",
+  "place": "Switzerland (BACS, Bern)",
+  "pin_type": "agency",
+  "geo_basis": "BACS is the Swiss federal agency that published the warning; the page names no victim location",
+  "lat": 46.948,
+  "lng": 7.447,
+  "attack": [
+    "Device Code phishing",
+    "Chain phishing"
+  ],
+  "products": [
+    "Microsoft account"
+  ],
+  "cves": [],
+  "tags": [
+    "phishing",
+    "identity"
+  ],
+  "summary": "Switzerland's BACS says it saw several cases of device-code phishing in the past week, in which attackers misuse Microsoft's genuine sign-in to get an access token without the password. In the case BACS observed, the message was then sent from the compromised account to over a thousand contacts. BACS advises entering a device code only for sign-ins you started yourself.",
+  "plain": "Criminals trick people into typing a code on Microsoft's real sign-in page. That gives them access to the account, and they then send the same message to its contacts. BACS saw over a thousand contacts in one case.",
+  "exec": "BACS says messages sent from a compromised account look credible to contacts, so the attack can spread through companies and partner networks.",
+  "action": "BACS advises administrators to disable the Device Code Flow if it is not needed, or limit it to specific IP ranges or regions, and users to enter a device code only for sign-ins they started themselves.",
+  "sources": [
+    {
+      "name": "BACS (Swiss Federal Office for Cybersecurity): Woche 48, Device-Code-Phishing",
+      "url": "https://www.bacs.admin.ch/de/26w48-de",
+      "published": "2026-12-01"
+    },
+    {
+      "name": "Netzwoche",
+      "url": "https://www.netzwoche.ch/news/2026-12-02/betrueger-nutzen-microsoft-logins-fuer-schneeball-phishing",
+      "published": "2026-12-02"
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://www.bacs.admin.ch/de/26w48-de",
+      "quote": "Im beobachteten Fall wurde die Nachricht an über tausend Kontakte verschickt."
+    }
+  ],
+  "report": {
+    "publisher": "Swiss Federal Office for Cybersecurity (BACS)",
+    "publisher_type": "government",
+    "doc_id": "Woche 48: Device-Code-Phishing",
+    "published": "2026-12-01",
+    "key_findings": [
+      "Several cases of device-code phishing seen in the past week",
+      "Compromised account used to send the same message to over a thousand contacts in the observed case"
+    ],
+    "recommendations": [
+      "Enter a device code only for sign-ins you started yourself",
+      "Disable the Device Code Flow if not needed, or limit it to specific IP ranges or regions"
+    ],
+    "iocs_available": false,
+    "read_depth": "full",
+    "url": "https://www.bacs.admin.ch/de/26w48-de"
+  },
+  "validation": {
+    "state": "primary",
+    "checked_at": "2026-12-02T12:23:39Z",
+    "note": "BACS's own weekly review read in full; Netzwoche's article relays it (not independent)."
+  },
+  "source_tier": "primary",
+  "sectors": {
+    "values": [
+      "cross-sector"
+    ],
+    "basis": "inferred"
+  },
+  "surface": {
+    "value": "email-phishing",
+    "basis": "stated"
+  },
+  "first_seen": "2026-12-02T12:23:39Z",
+  "updated_at": "2026-12-02T12:23:39Z"
+}

@@ -1,0 +1,51 @@
+{
+  "cves": ["CVE-2026-76642", "CVE-2026-78408"],
+  "products": ["util-linux"],
+  "evidence": [],
+  "first_seen": "2026-12-02T22:26:45Z",
+  "updated_at": "2026-12-02T22:26:45Z",
+  "impact": "",
+  "actor": "",
+  "tags": [],
+  "time_basis": "published",
+  "category": "vuln",
+  "status": "confirmed",
+  "attack": [],
+  "geo_basis": "vendor (Canonical)",
+  "pin_type": "none",
+  "date": "2026-12-02",
+  "date_note": "The notice page gives only its publication day (2 December 2026).",
+  "title": "Ubuntu USN-9444-1 fixes util-linux flaws CVE-2026-76642 (libmount) and CVE-2026-78408 (nsenter)",
+  "org": "Canonical (Ubuntu)",
+  "sector": "Information technology",
+  "country": "",
+  "place": "",
+  "lat": null,
+  "lng": null,
+  "severity": 2,
+  "source_tier": "primary",
+  "summary": "Ubuntu notice USN-9444-1 says libmount in util-linux did not properly handle the failure of an external mount helper, so a local attacker could possibly escalate privileges (CVE-2026-76642). It also says nsenter leaked a file descriptor with the --join-cgroup option, so a local attacker could possibly terminate unrelated privileged processes (CVE-2026-78408, which the notice says affects only the newer of the two listed releases). Fixed packages are listed for the affected Ubuntu LTS releases.",
+  "plain": "Ubuntu says util-linux has two flaws that a local attacker could possibly use to gain higher privileges or to stop other privileged processes. Fixed packages are available.",
+  "exec": "Ubuntu's notice says a local attacker could possibly escalate privileges through libmount; fixed util-linux packages are listed.",
+  "action": "Ubuntu advises updating util-linux to the fixed version listed for your release in USN-9444-1.",
+  "sources": [
+    {
+      "name": "Ubuntu Security Notices",
+      "url": "https://ubuntu.com/security/notices/USN-9444-1",
+      "published": "2026-12-02"
+    }
+  ],
+  "validation": {
+    "state": "primary",
+    "checked_at": "2026-12-02T22:26:45Z",
+    "note": "Primary source: the vendor's own security notice (Ubuntu USN-9444-1)."
+  },
+  "sectors": {
+    "values": ["cross-sector"],
+    "basis": "inferred"
+  },
+  "surface": {
+    "value": "endpoint",
+    "basis": "inferred"
+  }
+}

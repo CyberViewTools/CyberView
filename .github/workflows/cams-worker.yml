@@ -1,0 +1,41 @@
+name: Deploy the World cams Worker
+
+# Deploys the World cams image relay (Cloudflare Worker "cyberview", route cyberview.tools/api/cams/*, config in
+# wrangler.toml at the repository root, code in workers/cams/) with wrangler, from GitHub, after its unit tests pass.
+# Runs on a push to main that changes the Worker or its camera sources, and on "Run workflow".
+# Needs the repository secret CLOUDFLARE_API_TOKEN (a Cloudflare API token with "Edit Cloudflare Workers" on the account
+# and the cyberview.tools zone). Without it the job says so and ends green: the site is never held back by the Worker.
+on:
+  push:
+    branches: [main]
+    paths: ["wrangler.toml", "workers/**", "config/cams-sources.json", ".github/workflows/cams-worker.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cams-worker
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: 6513df642e0dd5b0235664133af83cec
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Worker unit tests
+        run: node --test tests/unit/cams-worker.test.mjs
+      - name: Deploy
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "::notice::CLOUDFLARE_API_TOKEN is not set; the World cams Worker was not deployed. Add the secret, then Run workflow."
+            exit 0
+          fi
+          npx --yes wrangler@4 deploy

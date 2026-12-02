@@ -380,6 +380,16 @@ try {
 mkdirSync(OUT, { recursive: true });
 const built_at = new Date().toISOString();
 writeFileSync(join(OUT, "bundle.json"), JSON.stringify({ built_at, events, kev, corrections, docs, context }));
+// World cams (scripts/cams.mjs, no AI model): kept out of the bundle (thousands of cameras, loaded only when the layer is
+// turned on). cams.json is what the page draws (no image URLs); cams-img.json is the cams Worker's lookup table. Optional:
+// a fault here leaves the layer empty, never the build.
+try {
+  const { cleanCamsForSite } = await import("./cams.mjs");
+  const cp = join(DATA, "cams", "cameras.json"), c = cleanCamsForSite(existsSync(cp) ? readJson(cp) : { items: [] });
+  writeFileSync(join(OUT, "cams-img.json"), JSON.stringify({ built_at: c.built_at, img: c.img }));
+  delete c.img;
+  writeFileSync(join(OUT, "cams.json"), JSON.stringify(c));
+} catch (e) { warnings.push(`cams: ${String(e && e.message || e).slice(0, 120)}, layer left empty`); }
 
 // the workbench (site/data/workbench.json): every known-exploited entry on file with its affected-version ranges, recent
 // high-risk flaws that are not on CISA's list, the fix guides, and detection resources named by advisories and reports

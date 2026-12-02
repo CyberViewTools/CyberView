@@ -71,7 +71,7 @@ var BASIS={stated:"stated by the source",inferred:"inferred by "+AI_BY,keyword:"
 function basisNote(list,k){var b=k==="layer"?"layerBasis":"secgBasis",c={stated:0,inferred:0,keyword:0};list.forEach(function(e){if(own(c,e[b]))c[e[b]]++;});
   return (k==="layer"?"Attack surface":"Sector")+": "+c.stated+" "+BASIS.stated+", "+c.inferred+" "+BASIS.inferred+", "+c.keyword+" keyword-assigned from the wording (can be wrong).";}
 function basisEl(list,k){var p=el("p","cav basis",basisNote(list,k));p.dataset.basis=k;return p;}
-var BUILD={version:"2.13",date:"2026-12-01"};
+var BUILD={version:"2.14",date:"2026-12-02"};
 var viz={lane:"layer",mat:"layer"};
 var kev=[],ripples=null;
 function own(o,k){return typeof k==="string"&&Object.prototype.hasOwnProperty.call(o,k);}
@@ -727,6 +727,93 @@ function ctxHealth(c){
   if(!c.ok)return c.items.length?{k:"stale",t:"Stale"+(age?" · "+age:"")}:{k:"off",t:"Offline"};
   return h<=5?{k:"live",t:"Live · "+age}:{k:"stale",t:"Stale · "+age};
 }
+/* ---------- World cams (scripts/cams.mjs, no AI model; design docs/superpowers/specs/2026-12-01-world-cams-design.md) ----------
+   Agency traffic cameras published on purpose (TfL, Caltrans). Off by default; data/cams.json is fetched only when the
+   layer is first turned on and carries no image URLs. Images load only when a camera is opened, from cyberview.tools
+   (/api/cams/img/<src>/<id>, the cams Worker), so camera operators never see the visitor. Neutral ink, dashed, never a
+   category colour, always labelled context, not a cyber event. Grouped into screen cells so thousands never draw at once. */
+var cams={on:false,data:null,loading:false,failed:false,open:null,timer:0},CAM_ID=/^[A-Za-z0-9._-]{1,60}$/,CAM_SRC=/^[a-z0-9]{1,20}$/,CAM_CELL=34;
+function cleanCams(d){
+  if(!d||typeof d!=="object"||!Array.isArray(d.items))return null;
+  var srcs={};Object.keys(d.sources||{}).slice(0,20).forEach(function(k){var v=d.sources[k];if(!CAM_SRC.test(k)||!v||typeof v!=="object")return;
+    srcs[k]={name:str(v.name,60),operator:str(v.operator,80),country:str(v.country,60),page:/^https:\/\//.test(str(v.page,200))?str(v.page,200):"",ok:v.ok===true,at:str(v.fetched_at,30),count:numIn(v.count,0,1e6)||0,attribution:str(d.attributions&&d.attributions[k],300)};});
+  var items=d.items.slice(0,20000).map(function(x){
+    if(!x||typeof x!=="object"||!CAM_ID.test(str(x.id,60))||!own(srcs,str(x.src,20)))return null;
+    var lat=numIn(x.lat,-90,90),lng=numIn(x.lng,-180,180);if(lat===null||lng===null)return null;
+    return {id:x.id,src:x.src,name:str(x.name,120)||x.id,lat:lat,lng:lng,refresh:Math.max(60,numIn(x.refresh_s,60,86400)||300)};
+  }).filter(Boolean);
+  return {at:str(d.fetched_at,30),sources:srcs,items:items};
+}
+function loadCams(){
+  if(cams.data||cams.loading)return;cams.loading=true;cams.failed=false;
+  fetch("data/cams.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json();})
+    .then(function(d){cams.data=cleanCams(d);if(!cams.data)cams.failed=true;})
+    .catch(function(){cams.failed=true;})
+    .then(function(){cams.loading=false;renderLayers();if(onGlobe())renderSoon();});
+}
+function camImgUrl(c){return "/api/cams/img/"+encodeURIComponent(c.src)+"/"+encodeURIComponent(c.id)+"?t="+Math.floor(Date.now()/(c.refresh*1000));}
+function camClose(){clearInterval(cams.timer);cams.timer=0;cams.open=null;var k=$("camcard");if(k)k.remove();}
+/* the camera card: one camera (image, name, operator, attribution) or a group to pick from */
+function camCard(list){
+  camClose();if(!list.length||!cams.data)return;
+  var host=$("tip").parentNode,k=el("section","camcard glass");k.id="camcard";k.setAttribute("aria-label","World cams");
+  var x=el("button","camx","×");x.type="button";x.setAttribute("aria-label","Close camera");x.addEventListener("click",camClose);k.appendChild(x);
+  if(list.length>1){
+    k.appendChild(el("h3",null,fmtNum(list.length)+" cameras here"));
+    var ul=el("ul","camlist");
+    list.slice(0,12).forEach(function(c){var li=el("li"),b=el("button","camlink",c.name);b.type="button";b.addEventListener("click",function(){camCard([c]);});li.appendChild(b);
+      li.appendChild(el("span","muted"," · "+(cams.data.sources[c.src]||{}).name));ul.appendChild(li);});
+    k.appendChild(ul);
+    if(list.length>12)k.appendChild(el("p","lnote","and "+(list.length-12)+" more: zoom in to separate them."));
+    k.appendChild(el("p","lnote","Public cameras; context, not cyber events."));
+  }else{
+    var c=list[0],s=cams.data.sources[c.src]||{};cams.open=c;
+    k.appendChild(el("h3",null,c.name));
+    var fig=el("figure","camimg"),im=el("img");im.alt="Latest still image from "+c.name+" ("+(s.operator||s.name||"camera operator")+")";im.decoding="async";
+    var msg=el("figcaption","muted","Loading the latest image");
+    im.addEventListener("load",function(){msg.textContent="Updated about every "+Math.round(c.refresh/60)+" min · checked "+fmtTime(new Date().toISOString());});
+    im.addEventListener("error",function(){msg.textContent="The image is not available right now.";});
+    im.setAttribute("src",camImgUrl(c));fig.appendChild(im);fig.appendChild(msg);k.appendChild(fig);
+    var meta=el("p","lnote",(s.operator||s.name||"")+(s.country?" · "+s.country:"")+" · a public camera the operator publishes; context, not a cyber event.");k.appendChild(meta);
+    k.appendChild(el("p","lnote","The image comes through CyberView's own server, so the camera operator never sees you."));
+    if(s.attribution)k.appendChild(el("small","camattr",s.attribution));
+    if(s.page){var a=el("a",null,"Operator's page");a.href=safeUrl(s.page);a.target="_blank";a.rel="noopener noreferrer";var pa=el("p","lsrc");pa.appendChild(a);k.appendChild(pa);}
+    cams.timer=setInterval(function(){if(cams.open===c&&!document.hidden)im.setAttribute("src",camImgUrl(c));},c.refresh*1000);
+  }
+  host.appendChild(k);x.focus();
+}
+function drawCams(){
+  if(!cams.on||!cams.data||state.view!=="map")return;
+  var cells={};
+  cams.data.items.forEach(function(c){
+    var p=proj(c.lng,c.lat);if(!p)return;var px=T.applyX(p[0]),py=T.applyY(p[1]),key=Math.floor(px/CAM_CELL)+","+Math.floor(py/CAM_CELL);
+    var g=cells[key]||(cells[key]={x:0,y:0,items:[]});g.x+=px;g.y+=py;g.items.push(c);
+  });
+  Object.keys(cells).forEach(function(key){
+    var g=cells[key],n=g.items.length,px=g.x/n,py=g.y/n,one=n===1,c=g.items[0];
+    var label=one?c.name+", public camera (context, not a cyber event; opens the latest image)":fmtNum(n)+" public cameras here (context, not cyber events)";
+    var m=gMarks.append("g").attr("class","camm"+(one?"":" grp")).attr("transform","translate("+px+","+py+")").attr("tabindex",0).attr("role","button").attr("aria-label",label);
+    if(one){m.append("rect").attr("x",-4.5).attr("y",-3.2).attr("width",7).attr("height",6.4).attr("rx",1.4);m.append("path").attr("d","M2.5,-1.4L5.2,-2.8V2.8L2.5,1.4");}
+    else{m.append("circle").attr("r",Math.min(13,6+Math.log2(n)*1.3));m.append("text").attr("dy","0.35em").text(n>999?Math.round(n/1000)+"k":String(n));}
+    var open=function(){hideTip();camCard(g.items);};
+    m.on("click",open).on("keydown",function(ev){if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();open();}});
+    m.on("pointerenter",function(){tip(px,py,one?c.name:fmtNum(n)+" public cameras",(one?(cams.data.sources[c.src]||{}).operator+" · ":"")+"context, not a cyber event");}).on("pointerleave",hideTip);
+  });
+}
+function camsBlock(box){
+  var r=el("div","lrow"),d=cams.data,b=el("button","chip tog","World cams ");b.type="button";b.dataset.layer="cams";
+  b.setAttribute("aria-pressed",cams.on?"true":"false");b.title="Public traffic cameras that agencies publish (TfL, Caltrans). Images come through CyberView, so camera operators never see you.";
+  b.appendChild(el("span","n",cams.on?(d?fmtNum(d.items.length):"…"):"off"));
+  b.addEventListener("click",function(){cams.on=!cams.on;if(cams.on)loadCams();else camClose();render();renderLayers();});
+  r.appendChild(b);
+  var h=!cams.on?{k:"off",t:"Hidden"}:cams.loading?{k:"stale",t:"Loading"}:cams.failed?{k:"off",t:"Not available"}:ctxHealth(d?{ok:Object.keys(d.sources).some(function(k){return d.sources[k].ok;}),at:d.at,items:d.items}:null);
+  if(cams.on&&d&&!cams.failed&&h.k==="stale"&&d.items.length)h={k:"live",t:"List from "+ago(d.at)};
+  r.appendChild(el("span","lh h-"+h.k,h.t));box.appendChild(r);
+  box.appendChild(el("p","lnote","Public traffic cameras that agencies publish, shown as camera marks. Open one for its latest still image. Images come through CyberView's own server, so the camera operator never sees you. Context, not cyber events."));
+  if(cams.on&&d){var src=el("p","lsrc","Sources: ");Object.keys(d.sources).forEach(function(k,i){var s=d.sources[k];if(i)src.appendChild(document.createTextNode(" · "));
+    if(s.page){var a=el("a",null,s.name);a.href=safeUrl(s.page);a.target="_blank";a.rel="noopener noreferrer";src.appendChild(a);}else src.appendChild(document.createTextNode(s.name));
+    src.appendChild(document.createTextNode(" ("+fmtNum(s.count)+(s.ok?"":", last fetch failed")+")"));});box.appendChild(src);}
+}
 function renderLayers(){
   var box=$("layers");if(!box||box.hidden)return;box.textContent="";
   box.appendChild(el("h3",null,"Map layers"));
@@ -777,6 +864,7 @@ function renderLayers(){
     }
     if(c){var src=el("p","lsrc","Source: ");if(c.url){var sa=el("a",null,c.source);sa.href=safeUrl(c.url);sa.target="_blank";sa.rel="noopener noreferrer";src.appendChild(sa);}else src.appendChild(document.createTextNode(c.source));if(c.error)src.appendChild(document.createTextNode(" · last fetch failed ("+c.error+")"));box.appendChild(src);}
   });});
+  safe("world cams",function(){camsBlock(box);});
   safe("service status",function(){servicesBlock(box);});
 }
 function layersToggle(open){var b=$("layers");b.hidden=!open;$("zlayers").setAttribute("aria-expanded",open?"true":"false");if(open)renderLayers();}
@@ -2423,6 +2511,7 @@ function drawMarks(){
      .on("pointerenter",function(){tip(px,py,x.name,x.level+" disaster alert"+(x.country?" · "+x.country:"")+" · GDACS · context, not a cyber event");}).on("pointerleave",hideTip);
   });
   safe("grid layer",drawGrid);
+  safe("world cams",drawCams);
   var cs=clusters(lastList),recent=ymd(daysAgo(1));
   var cp=curPattern();
   if(cp&&cp.chain.length>1&&!rp.on){
@@ -3096,6 +3185,7 @@ document.addEventListener("keydown",function(ev){
   var typing=/INPUT|SELECT|TEXTAREA/.test(document.activeElement&&document.activeElement.tagName);
   if(wall.on){if(ev.key==="Escape"||ev.key==="w"||ev.key==="W"){ev.preventDefault();wallStop();}else if(ev.key==="f"||ev.key==="F")toggleFs();else if(ev.key===" "||ev.key==="ArrowRight"){ev.preventDefault();wallNext();}return;}
   if(rp.on&&!typing){if(ev.key==="Escape"){replayStop();return;}if(ev.key==="ArrowRight"){ev.preventDefault();replayPlay(false);replayGo(rp.i+1);return;}if(ev.key==="ArrowLeft"){ev.preventDefault();replayPlay(false);replayGo(rp.i-1);return;}if(ev.key===" "&&document.activeElement===document.body){ev.preventDefault();replayPlay(!rp.timer);return;}}
+  if(ev.key==="Escape"&&$("camcard")){camClose();return;}
   if(ev.key==="Escape"&&!$("wlDlg").hidden){wlToggle(false);$("wlOpen").focus();return;}
   if(ev.key==="Escape"&&!$("layers").hidden){layersToggle(false);$("zlayers").focus();return;}
   if(state.view==="grid"&&!typing&&!ev.metaKey&&!ev.ctrlKey&&!ev.altKey){

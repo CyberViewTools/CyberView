@@ -1,0 +1,71 @@
+{
+  "title": "Phoenix Contact advisory VDE-2026-151: PHP flaws in TC ROUTER, FL TIMESERVER NTP, TC EXTENDER and SCX xPOE devices",
+  "category": "vuln",
+  "status": "confirmed",
+  "severity": 2,
+  "date": "2026-12-02",
+  "date_note": "Date of the CERT@VDE advisory (version 1.0.0); the page gives no earlier day.",
+  "org": "Phoenix Contact",
+  "sector": "Industrial automation",
+  "country": "Germany",
+  "place": "Germany (vendor advisory)",
+  "pin_type": "country",
+  "geo_basis": "vendor advisory published by CERT@VDE; no victim location",
+  "lat": 51.0,
+  "lng": 10.0,
+  "attack": [],
+  "products": [
+    "TC ROUTER 4002T-4G EU",
+    "TC ROUTER 4102T-4G EU WLAN",
+    "TC ROUTER 4202T-4G EU WLAN",
+    "FL TIMESERVER NTP",
+    "TC EXTENDER 4001 ETH-1S",
+    "TC EXTENDER 6004 ETH-2S",
+    "SCX 2POE 2LX, SCX 2POE 2T, SCX 4POE 2LX, SCX 4POE 2T",
+    "CLOUD CLIENT 2002T-4G EU, 2002T-WLAN, 2102T-4G EU WLAN"
+  ],
+  "cves": [
+    "CVE-2026-109618",
+    "CVE-2026-109619"
+  ],
+  "tags": [
+    "ot-ics",
+    "rce"
+  ],
+  "summary": "CERT@VDE advisory VDE-2026-151 says two use-after-free flaws in the PHP component of several Phoenix Contact devices may let an unauthenticated remote attacker achieve remote code execution. Fixed firmware is listed only for TC ROUTER 4xxx (5.0.72.105) and FL TIMESERVER NTP (5.0.71.105). The advisory states no fix for the SCX, CLOUD CLIENT and TC EXTENDER products and does not say whether the flaws are exploited.",
+  "plain": "Phoenix Contact says PHP flaws in several of its routers, time servers and extenders may let a remote attacker run code. Fixes exist only for the TC ROUTER 4xxx and FL TIMESERVER NTP devices.",
+  "exec": "Industrial networking devices are affected; the advisory lists fixes for only two product lines.",
+  "action": "Phoenix Contact advises updating TC ROUTER 4xxx to firmware 5.0.72.105 and FL TIMESERVER NTP to 5.0.71.105, and running devices in closed industrial networks behind a suitable firewall.",
+  "sources": [
+    {
+      "name": "CERT@VDE VDE-2026-151 (Phoenix Contact)",
+      "url": "https://certvde.com/en/advisories/VDE-2026-151/",
+      "published": "2026-12-02",
+      "read_depth": "full"
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://certvde.com/en/advisories/VDE-2026-151/",
+      "quote": "updating affected TC ROUTER 4xxx devices to firmware version 5.0.72.105"
+    }
+  ],
+  "validation": {
+    "state": "single_source",
+    "checked_at": "2026-12-02T10:27:00Z",
+    "note": "Single publisher: CERT@VDE advisory on behalf of the vendor (primary). No independent publisher read."
+  },
+  "source_tier": "primary",
+  "sectors": {
+    "values": [
+      "critical-manufacturing"
+    ],
+    "basis": "inferred"
+  },
+  "surface": {
+    "value": "ot-ics",
+    "basis": "inferred"
+  },
+  "first_seen": "2026-12-02T10:27:00Z",
+  "updated_at": "2026-12-02T10:27:00Z"
+}

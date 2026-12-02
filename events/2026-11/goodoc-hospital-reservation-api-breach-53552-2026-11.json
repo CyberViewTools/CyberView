@@ -1,7 +1,7 @@
 {
-  "title": "Goodoc reportedly breached: users' personal data and hospital registration records leaked",
+  "title": "Goodoc breach: users' personal data and hospital registration records leaked; Boannews reports Goodoc's notice, with a larger count than Daily Security",
   "category": "incident",
-  "status": "developing",
+  "status": "confirmed",
   "severity": 2,
   "date": "2026-11-27",
   "date_note": "Daily Security (published 2 December, Korea time) says the incident occurred on 27 November; it gives no discovery date and no statement from Goodoc.",
@@ -32,11 +32,17 @@
   "tags": [
     "data-breach"
   ],
-  "summary": "Daily Security reports that personal data of 5만3,552 users of the medical platform Goodoc was leaked in an incident on 27 November. It says the data includes names, phone numbers, addresses, sex, dates of birth, hospital registration records and legal guardians' names and phone numbers. The article says the attacker exploited an authentication weakness in an API used by the hospital reservation system. It carries no statement from Goodoc.",
-  "plain": "A Korean news site reports that personal data of 5만3,552 users of the Goodoc medical app leaked, including hospital registration records. The article carries no statement from Goodoc.",
-  "exec": "Daily Security reports that data of 5만3,552 users of a Korean medical platform, including hospital registration records, leaked through an API authentication weakness; the company has not been quoted.",
-  "action": "General advice: as Daily Security warns, be alert to voice phishing and smishing messages that impersonate hospitals or medical platforms.",
+  "summary": "Boannews reports that Goodoc said in a 30 November notice that unauthorized access to its reservation management system occurred on 27 November through an API authentication vulnerability, and gives the scale as 9만3332 people in total. Daily Security reported 5만3,552 users. Both list names, phone numbers, addresses, sex, dates of birth, registration records and legal guardians' names and phone numbers.",
+  "plain": "Goodoc's notice, as reported by Boannews, says someone got unauthorized access to its hospital reservation system through an API weakness. Boannews gives 9만3332 people; Daily Security gave 5만3,552.",
+  "exec": "Boannews, relaying Goodoc's notice, says unauthorized access through an API authentication vulnerability affected 9만3332 people; Daily Security reported 5만3,552.",
+  "action": "General advice: as Daily Security warns, be alert to voice phishing and smishing messages that impersonate hospitals or medical platforms. Goodoc says it blocked the abnormal access path and strengthened security monitoring.",
   "sources": [
+    {
+      "name": "Boannews (reports Goodoc's 30 November notice)",
+      "url": "https://www.boannews.com/news/articleView.html?idxno=147703",
+      "published": "2026-12-02",
+      "read_depth": "full"
+    },
     {
       "name": "Daily Security (Korea)",
       "url": "https://www.dailysecu.com/news/articleView.html?idxno=209886",
@@ -46,6 +52,14 @@
   ],
   "evidence": [
     {
+      "url": "https://www.boannews.com/news/articleView.html?idxno=147703",
+      "quote": "유출 규모는 총 9만3332명이다."
+    },
+    {
+      "url": "https://www.boannews.com/news/articleView.html?idxno=147703",
+      "quote": "지난달 27일 API 인증 취약점을 통해 굿닥의 예약관리 서비스 시스템에 허가받지 않은 접근이 발생했다"
+    },
+    {
       "url": "https://www.dailysecu.com/news/articleView.html?idxno=209886",
       "quote": "이용자 5만3,552명의 개인정보가 유출된 것으로 파악됐다."
     }
@@ -53,11 +67,11 @@
   "source_tier": "established",
   "validation": {
     "state": "single_source",
-    "checked_at": "2026-12-01T23:42:03Z",
-    "note": "Only Daily Security (Korea) reported it; it quotes no statement from Goodoc and none from KISA or the Personal Information Protection Commission. Two further searches found no other report."
+    "checked_at": "2026-12-02T03:15:57Z",
+    "note": "Boannews and Daily Security (Korea) both report the breach but give different counts (9만3332 and 5만3,552); Boannews relays Goodoc's 30 November notice, which makes it confirmed, but Goodoc's own notice was not read, so validation stays single_source on the notice."
   },
   "first_seen": "2026-12-01T23:42:03Z",
-  "updated_at": "2026-12-01T23:42:03Z",
+  "updated_at": "2026-12-02T03:15:57Z",
   "review": {
     "state": "passed",
     "at": "2026-12-02T00:11:01Z",

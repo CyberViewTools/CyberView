@@ -39,10 +39,12 @@ test("routines: a retired routine says why, with evidence, and names an active r
   }
 });
 
-test("routines: the guardian, second review, moderator and the four research restarts stay active", () => {
+test("routines: the guardian, second review, moderator and the hourly research restart stay active", () => {
   const on = (k) => AI.find((r) => r.key === k).active !== false;
   for (const k of ["guardian", "review", "moderator", "sweep", "verify"]) assert.ok(on(k), `${k} must stay active`);
-  assert.equal(AI.find((r) => r.key === "sweep").cron.split(/\s+/)[0].split(",").length, 4, "the four research schedules restart the loop");
+  // owner, 2026-12-01: research restarts the loop once an hour (it was four times an hour), so leads are processed within about an hour
+  const sw = AI.find((r) => r.key === "sweep").cron.split(/\s+/);
+  assert.ok(sw[1] === "*" && sw[0].split(",").length >= 1, "research restarts the loop at least once every hour");
 });
 
 test("jobs.md: every active scheduled AI routine has a section in the standard format that prints", () => {

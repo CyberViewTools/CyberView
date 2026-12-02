@@ -33,10 +33,10 @@ The schedule below is `routines.json`; each AI job is a Claude Code scheduled ta
 
 | Job | When (UTC) | Cron | Model | What it is for |
 |---|---|---|---|---|
-| Sweep (research loop) | restart check every 15 min | `5,20,35,50 * * * *` | Sonnet 5.5 (`claude-sonnet-5-5`) | Restarts the continuous research loop when its heartbeat is stale; the loop researches, reviews, updates and follows up |
-| Review desk | every 2 h at :25 | `25 */2 * * *` | Sonnet 5.5 | Second review of whatever the loop's reviewers did not reach |
+| Sweep (research loop) | hourly at :05 | `5 * * * *` | Sonnet 5.5 (`claude-sonnet-5-5`) | Restarts the continuous research loop when its heartbeat is stale; the loop researches, reviews, updates and follows up |
+| Review desk | twice a day at 01:25 and 13:25 UTC | `25 1,13 * * *` | Sonnet 5.5 | Second review of whatever the loop's reviewers did not reach |
 | Library reports | three times an hour (:17, :37, :57) on GitHub Actions | `17,37,57 * * * *` | Sonnet 5.5 | Turns the mirrored ORKL threat reports into fact cards and stories (`scripts/library-desk.mjs`, run by `scripts/run-job.mjs library`; see "Library reports" below): pilot first, then the backlog (`library.backfill` is on, owner 2026-11-26); the workers have no tools, each report's text is read in passing and never stored, and only CyberView's own summary, facts and short evidence quotes are kept; a story is published only after a separate review run passes it. It runs on GitHub Actions (`.github/workflows/library.yml`, its own workflow: its schedule, and after every site deploy because GitHub skipped the schedule for hours, starting 5 minutes after the last run ended at the earliest), sends the repository variable `ANTHROPIC_WORKSPACE_ID` as the `anthropic-workspace-id` header when set (a key that belongs to no workspace is refused without it) and bills only the API key (repository secret `CYBERVIEW_FALLBACK_ANTHROPIC_API_KEY`), never the subscription, within its own monthly cap (`library.api.monthly_usd_cap`, $75; `library.api.month_caps` replaces it for one month: November 2026 was $88, owner 2026-11-27, parked at $0 the same day, then $80 for a $3 test, with reads cut to 20 a run); at the cap or without the key it starts nothing and says why. Set `"active": false` on the `library` routine to stop it. On since 2026-11-26 |
-| Backlog desk | hourly at :55 | `55 * * * *` | Sonnet 5.5 (Haiku triagers) | Drains the story queue when the loop falls behind |
+| Backlog desk | every 6 h at :55 | `55 */6 * * *` | Sonnet 5.5 (Haiku triagers) | Drains the story queue when the loop falls behind |
 | Triage desk | every 6 h at :13 | `13 */6 * * *` | Haiku 5.5 (`claude-haiku-5-5`) | Sorts leak-site claims and flags strong stories the loop keeps passing over |
 | Verify desk | 03:19 and 15:19 | `19 3,15 * * *` | Sonnet 5.5 | Settles disputed events, corroborates single-source ones, reader reports, record hygiene, duplicates, issue follow-up |
 | Report review | 13:17 daily | `17 13 * * *` | Sonnet 5.5 | Reading long primary documents: extraction, not invention |
@@ -48,13 +48,13 @@ The schedule below is `routines.json`; each AI job is a Claude Code scheduled ta
 | Claims checkers | in the research loop, every cycle with claims waiting (`flow.claims_workers` in `config/pipeline.json`; also when usage is tight) | none | Sonnet 5.5 | Check ransomware and extortion leak-site claims, most notable victim first: confirmed by the victim, reported, denied, unconfirmed or not found |
 | Gap researchers | in the research loop, a gap pass every 60 min (`gap_every_minutes` in `config/pipeline.json`), the interval doubling with every four runs in a row that add nothing, up to `gap_max_every_minutes` | none | Sonnet 5.5 | Events no feed carried, in the region the data says is thinnest |
 | Advisory desk | 04:27 and 16:27 | `27 4,16 * * *` | Sonnet 5.5 | The vendor's own check, fix and detection steps for exploited flaws |
-| Exploit analyst | every 3 h at :31 | `31 */3 * * *` | Opus 5.5 | How each workbench flaw is exploited and fixed (never code) |
+| Exploit analyst | twice a day at 00:31 and 12:31 UTC | `31 0,12 * * *` | Opus 5.5 | How each workbench flaw is exploited and fixed (never code) |
 | Moderator | in the research loop about every 25 min; backup every 3 h at :10 | `10 */3 * * *` | per config/models.json | Community posts before they appear |
 | Tabletop | Fridays 15:37 | `37 15 * * 5` | Opus 5.5 | One verified event of the week as a team exercise |
 | Security review | Mondays 08:05 | `5 8 * * 1` | Opus 5.5 | Reviewing code changes for vulnerabilities needs the strongest model |
 | Source scout | Sundays 05:13 | `13 5 * * 0` | Sonnet 5.5 | Repairs and widens sources, thin regions and critical infrastructure first |
 | Improver | 09:37 daily (weekly review on Saturdays) | `37 9 * * *` | Sonnet 5.5 | Small, bounded, logged changes to dials and models; the weekly editor's review |
-| Guardian | every 2 h at :47, own fresh session | `47 */2 * * *` | Haiku 5.5 | The outside check that a stuck ops session cannot hide |
+| Guardian | every 6 h at :47, own fresh session | `47 */6 * * *` | Haiku 5.5 | The outside check that a stuck ops session cannot hide |
 
 Every job's prompt is the **shared preamble** followed by its **job section**; `node scripts/job-prompt.mjs <job>` prints it, and the workflow uses exactly that.
 

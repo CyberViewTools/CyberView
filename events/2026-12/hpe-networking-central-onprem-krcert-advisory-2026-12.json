@@ -21,7 +21,7 @@
   ],
   "time_basis": "published",
   "first_seen": "2026-12-02T08:32:01Z",
-  "updated_at": "2026-12-02T14:56:07Z",
+  "updated_at": "2026-12-02T15:38:00Z",
   "category": "vuln",
   "status": "confirmed",
   "attack": [
@@ -40,21 +40,26 @@
   "place": "Seoul, South Korea",
   "severity": 2,
   "source_tier": "primary",
-  "summary": "KrCERT/CC (KISA) published a security notice on 2 December 2026 about HPE Networking Central On-Premises (COP) versions 2.5.8.0 or later but before 2.5.8.13. The notice lists CVE-2026-137285 to CVE-2026-137296, with weakness types including hard-coded credentials, authentication bypass, command injection, deserialization of untrusted data, SSRF and CSRF. It recommends updating to 2.5.8.13 or later and cites HPE advisory hpesbnw05189en_us. The notice gives no severity rating.",
-  "plain": "Korea's national CERT notice says HPE Networking Central On-Premises versions 2.5.8.0 or later but before 2.5.8.13 have several flaws, including hard-coded credentials and authentication bypass. Updating is recommended.",
-  "exec": "Organizations running affected HPE Networking Central On-Premises versions are urged by KrCERT/CC to update; the notice lists hard-coded credentials and authentication bypass among the flaws.",
-  "action": "KrCERT/CC advises users of affected versions to update to the latest version per the fix guidance (2.5.8.13 or later) and to check the HPE advisory hpesbnw05189en_us for update steps.",
+  "summary": "KrCERT/CC (KISA) published a notice on 2 December 2026 about HPE Networking Central On-Premises (COP) versions 2.5.8.0 or later but before 2.5.8.13, listing CVE-2026-137285 to CVE-2026-137296 and recommending an update. The Hacker News reports that HPE patched the flaws in version 2.5.8.13, two of them maximum-severity (hard-coded credentials), and that HPE said it is not aware of any being exploited in the wild.",
+  "plain": "Korea's national CERT notice says HPE Networking Central On-Premises versions 2.5.8.0 or later but before 2.5.8.13 have several flaws. The Hacker News reports two are maximum-severity and HPE says none is known to be exploited.",
+  "exec": "Organizations running affected HPE Networking Central On-Premises versions are urged by KrCERT/CC to update; The Hacker News reports two maximum-severity flaws.",
+  "action": "KrCERT/CC advises users of affected versions to update to 2.5.8.13 or later; The Hacker News reports HPE urged customers to patch as soon as possible.",
   "sources": [
     {
       "name": "KrCERT/CC (KISA) HPE 제품 보안 업데이트 권고",
       "url": "https://www.boho.or.kr/kr/bbs/view.do?searchCnd=&bbsId=B0000133&searchWrd=&menuNo=205020&pageIndex=1&categoryCode=&nttId=72339",
       "published": "2026-12-02"
+    },
+    {
+      "name": "The Hacker News: HPE Patches Two 10.0-Rated Flaws That Could Allow Full Appliance Takeover and Data Access",
+      "url": "https://thehackernews.com/2026/12/hpe-patches-two-100-rated-flaws-that.html",
+      "published": "2026-12-02"
     }
   ],
   "validation": {
-    "checked_at": "2026-12-02T08:32:01Z",
+    "checked_at": "2026-12-02T15:38:00Z",
     "state": "primary",
-    "note": "KrCERT/CC (a government CERT) notice read. HPE's own advisory hpesbnw05189en_us could not be loaded in this run, so the CVE details rest on the KrCERT/CC notice."
+    "note": "KrCERT/CC (a government CERT) notice and The Hacker News read. HPE's own advisory hpesbnw05189en_us could not be loaded in this run, so the CVE details rest on the KrCERT/CC notice and The Hacker News, which relays HPE's statements."
   },
   "sectors": {
     "values": [
@@ -74,6 +79,18 @@
     {
       "url": "https://www.boho.or.kr/kr/bbs/view.do?searchCnd=&bbsId=B0000133&searchWrd=&menuNo=205020&pageIndex=1&categoryCode=&nttId=72339",
       "quote": "영향을 받는 버전을 사용 중인 사용자는 해결 방안에 따라 최신 버전으로 업데이트 권고."
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/hpe-patches-two-100-rated-flaws-that.html",
+      "quote": "Patches for the shortcomings have been released in version 2.5.8.13."
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/hpe-patches-two-100-rated-flaws-that.html",
+      "quote": "The company said it's not aware of any of the flaws being exploited in the wild."
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/hpe-patches-two-100-rated-flaws-that.html",
+      "quote": "hard-coded credentials vulnerability that could allow an unauthenticated attacker with network access"
     }
   ],
   "review": {

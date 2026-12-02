@@ -1,0 +1,46 @@
+{
+  "title": "Palo Alto Networks researchers describe 'Neural Override', a Python RAT with an AI autopilot and an undetermined SCADA attack capability",
+  "category": "report",
+  "status": "confirmed",
+  "severity": 2,
+  "date": "2026-12-02",
+  "date_note": "The researchers' article gives only its publication day, 2 December 2026.",
+  "time_basis": "published",
+  "org": "Palo Alto Networks Unit 42",
+  "actor": "",
+  "attack": ["Python RAT", "Telegram command and control", "LLM-planned attacks"],
+  "products": ["Windows"],
+  "cves": [],
+  "tags": ["malware", "ai-enabled"],
+  "country": "",
+  "place": "",
+  "pin_type": "none",
+  "geo_basis": "malware research report, no place stated",
+  "lat": null,
+  "lng": null,
+  "sector": "Technology",
+  "summary": "Palo Alto Networks researchers describe Neural Override, a Python-based Windows RAT controlled through Telegram, with an AI autopilot that asks an LLM to plan attacks. The researchers say the code contains an undetermined capability to execute attacks against SCADA systems, but they did not find a sample of scada_commander.py in the wild and could not evaluate it. The article identifies no victims.",
+  "plain": "Palo Alto Networks researchers analyzed a Windows remote-access trojan that asks an AI model to choose its attacks. They could not evaluate its SCADA function and name no victims.",
+  "exec": "The researchers say the malware's SCADA capability is undetermined and they found no victims; they advise watching for Telegram and LLM API traffic from one host.",
+  "action": "Palo Alto Networks advises monitoring for outbound connections to api.telegram.org and openrouter.ai from the same host, especially from Python processes, and investigating a SystemHelper Registry key, scheduled tasks or a service that point to a Python script.",
+  "impact": "",
+  "source_tier": "primary",
+  "sources": [
+    {
+      "name": "Palo Alto Networks Unit 42: Neural Override: The Evolution of a Python RAT That Uses AI to Plan Its Own Attacks and Target SCADA Systems",
+      "url": "https://unit42.paloaltonetworks.com/neural-override-ai-telegram-rat/",
+      "published": "2026-12-02",
+      "read_depth": "full"
+    }
+  ],
+  "evidence": [],
+  "validation": {
+    "state": "primary",
+    "checked_at": "2026-12-02T15:40:30Z",
+    "note": "the researchers' own report is read (primary, single publisher): it is the researcher's analysis, not independently corroborated."
+  },
+  "sectors": {"values": ["unknown"], "basis": "inferred"},
+  "surface": {"value": "endpoint", "basis": "inferred"},
+  "first_seen": "2026-12-02T15:40:30Z",
+  "updated_at": "2026-12-02T15:40:30Z"
+}

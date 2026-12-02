@@ -37,7 +37,7 @@
   "geo_basis": "hq",
   "time_basis": "published",
   "first_seen": "2026-12-02T03:45:21Z",
-  "updated_at": "2026-12-02T05:01:47Z",
+  "updated_at": "2026-12-02T15:32:27Z",
   "category": "vuln",
   "date": "2026-12-01",
   "date_note": "Google's Chrome Releases post is dated 1 December 2026; the page gives no earlier day.",
@@ -52,8 +52,8 @@
   "severity": 2,
   "status": "confirmed",
   "source_tier": "primary",
-  "summary": "Google's Chrome Releases post of 1 December says the Stable channel was updated to 158.0.8127.107/.108 for Windows and Mac and 158.0.8127.107 for Linux, and that the update includes 229 security fixes. Critical entries include CVE-2026-141751 (use after free in Writing Assistance) and CVE-2026-141729 and CVE-2026-141885 (buffer overflows in ANGLE). The visible text makes no statement of exploitation in the wild.",
-  "plain": "Google released a Chrome update with 229 security fixes, several rated Critical. The post does not mention attacks.",
+  "summary": "Google's Chrome Releases post of 1 December says the Stable channel was updated to 158.0.8127.107/.108 for Windows and Mac and 158.0.8127.107 for Linux, with 229 security fixes. Malwarebytes writes that 21 of them are rated critical. Google's critical entries include CVE-2026-141751, CVE-2026-141729 and CVE-2026-141885. Neither page states exploitation in the wild.",
+  "plain": "Google released a Chrome update with 229 security fixes; Malwarebytes writes that 21 are rated critical. Neither page mentions attacks.",
   "exec": "A very large browser security update with 229 security fixes is rolling out on the Stable channel.",
   "action": "Google's post lists Chrome 158.0.8127.107/.108 for Windows and Mac and 158.0.8127.107 for Linux; update browsers to that version.",
   "sources": [
@@ -61,18 +61,27 @@
       "name": "Google Chrome Releases",
       "url": "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop.html",
       "published": "2026-12-01"
+    },
+    {
+      "name": "Malwarebytes",
+      "url": "https://www.malwarebytes.com/blog/bugs/2026/12/21-critical-vulnerabilities-in-the-latest-chrome-update",
+      "published": "2026-12-02"
     }
   ],
   "evidence": [
     {
       "url": "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop.html",
       "quote": "This update includes 229 security fixes."
+    },
+    {
+      "url": "https://www.malwarebytes.com/blog/bugs/2026/12/21-critical-vulnerabilities-in-the-latest-chrome-update",
+      "quote": "It includes 229 security fixes, 21 of which are rated critical."
     }
   ],
   "validation": {
     "checked_at": "2026-12-02T03:45:21Z",
     "state": "corroborated",
-    "note": "Primary source: Google's own Chrome Releases post (text read through Google's Chrome Releases feed, as the post page itself loaded without its body)."
+    "note": "Primary source: Google's own Chrome Releases post (text read through Google's Chrome Releases feed, as the post page itself loaded without its body); Malwarebytes also states the 229 fixes and that 21 are rated critical."
   },
   "sectors": {
     "values": [

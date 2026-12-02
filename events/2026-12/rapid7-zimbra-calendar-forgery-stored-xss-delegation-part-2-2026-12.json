@@ -1,20 +1,35 @@
 {
   "actor": "",
   "attack": [],
-  "cves": ["CVE-2026-93627","CVE-2026-93628","CVE-2026-93629","CVE-2026-93647","CVE-2026-93648","CVE-2026-93641","CVE-2026-93642","CVE-2026-50054","CVE-2026-137843"],
-  "products": ["Zimbra Collaboration Suite"],
+  "cves": [
+    "CVE-2026-93627",
+    "CVE-2026-93628",
+    "CVE-2026-93629",
+    "CVE-2026-93647",
+    "CVE-2026-93648",
+    "CVE-2026-93641",
+    "CVE-2026-93642",
+    "CVE-2026-50054",
+    "CVE-2026-137843"
+  ],
+  "products": [
+    "Zimbra Collaboration Suite"
+  ],
   "severity": 2,
   "status": "developing",
   "source_tier": "established",
   "first_seen": "2026-12-02T20:01:30Z",
-  "updated_at": "2026-12-02T20:01:30Z",
+  "updated_at": "2026-12-02T20:19:46Z",
   "pin_type": "none",
   "validation": {
     "state": "single_source",
     "checked_at": "2026-12-02T20:01:30Z",
     "note": "Only Rapid7's own research post read; Zimbra's advisory was not read."
   },
-  "surface": {"value": "web-app", "basis": "inferred"},
+  "surface": {
+    "value": "web-app",
+    "basis": "inferred"
+  },
   "category": "vuln",
   "country": "",
   "date": "2026-12-02",
@@ -24,14 +39,21 @@
   "lat": null,
   "lng": null,
   "geo_basis": "no location: a software flaw reported by Rapid7; the page states no place",
-  "title": "Rapid7 publishes Zimbra Collaboration Suite calendar forgery, stored XSS and mailbox delegation flaws with PoCs; some fixed, others awaiting vendor fixes",
-  "summary": "Rapid7's second Zimbra post covers nine vulnerabilities in Zimbra Collaboration Suite: three calendar forgery flaws, four stored XSS flaws and two affecting mailbox delegation. Rapid7 says it published full technical details and PoCs. Its post says ZCS 10.1.21 fixes CVE-2026-93641, CVE-2026-93642 and CVE-2026-93647, and that the remaining findings require further vendor fixes.",
-  "plain": "Rapid7 published details and proof-of-concept code for nine flaws in Zimbra Collaboration Suite. Three are fixed in ZCS 10.1.21; Rapid7 says the rest need further vendor fixes.",
-  "exec": "Rapid7 published PoCs for nine Zimbra Collaboration Suite flaws; it says the remaining findings after ZCS 10.1.21 require further vendor fixes.",
-  "action": "Rapid7's post says ZCS 10.1.21 fixes CVE-2026-93641, CVE-2026-93642 and CVE-2026-93647; it says the remaining findings require further vendor fixes.",
-  "tags": ["poc-public"],
+  "title": "Rapid7 publishes Zimbra Collaboration Suite calendar forgery, stored XSS and mailbox delegation flaws with PoCs; some fixed in 10.1.21, others with no public fix listed",
+  "summary": "Rapid7's second Zimbra post covers nine vulnerabilities in Zimbra Collaboration Suite: three calendar forgery flaws, four stored XSS flaws and two affecting mailbox delegation. Rapid7 says it published full technical details and PoCs. Its post says ZCS 10.1.21 fixes CVE-2026-93641, CVE-2026-93642 and CVE-2026-93647, and CVE-2026-50054 was fixed in 10.1.20 for the original path only; its table lists no public fix for the other findings.",
+  "plain": "Rapid7 published details and proof-of-concept code for nine flaws in Zimbra Collaboration Suite. Three are fixed in ZCS 10.1.21; Rapid7's table lists no public fix for most of the others.",
+  "exec": "Rapid7 published PoCs for nine Zimbra Collaboration Suite flaws; its table lists no public fix for most of the others.",
+  "action": "Rapid7's post says ZCS 10.1.21 fixes CVE-2026-93641, CVE-2026-93642 and CVE-2026-93647; its table lists no public fix for most of the others.",
+  "tags": [
+    "poc-public"
+  ],
   "sector": "Cross-sector",
-  "sectors": {"values": ["cross-sector"], "basis": "inferred"},
+  "sectors": {
+    "values": [
+      "cross-sector"
+    ],
+    "basis": "inferred"
+  },
   "sources": [
     {
       "name": "Rapid7 (vulnerability disclosures)",
@@ -57,5 +79,20 @@
     "publisher_type": "vendor",
     "read_depth": "full",
     "recommendations": []
-  }
+  },
+  "review": {
+    "state": "corrected",
+    "at": "2026-12-02T20:20:04Z",
+    "first_at": "2026-12-02T20:20:04Z",
+    "note": "stronger than the source / absence: said remaining findings require further vendor fixes; Rapid7 table shows 3 fixed in 10.1.21, CVE-2026-50054 fixed in 10.1.20 (original path only), others no public fix listed. Updated summary, plain, exec, action, title.",
+    "flags": [
+      "no-cve-meta"
+    ],
+    "categories": [
+      "overstated",
+      "action",
+      "figure"
+    ]
+  },
+  "qa_checked_at": "2026-12-02T20:20:04Z"
 }

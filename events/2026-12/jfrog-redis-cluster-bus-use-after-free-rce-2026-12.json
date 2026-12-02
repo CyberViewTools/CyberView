@@ -1,0 +1,68 @@
+{
+  "title": "JFrog details Redis Cluster Bus use-after-free it chained to remote code execution; fixed in Redis 8.12.0",
+  "category": "vuln",
+  "status": "developing",
+  "severity": 2,
+  "date": "2026-12-01",
+  "date_note": "Date of JFrog's blog post; the page gives no earlier day for the disclosure.",
+  "org": "Redis",
+  "sector": "Software",
+  "country": "Global",
+  "place": "Global (vendor research)",
+  "pin_type": "country",
+  "geo_basis": "researcher report on widely used software; no victim location",
+  "lat": 0,
+  "lng": 0,
+  "attack": [],
+  "products": [
+    "Redis"
+  ],
+  "cves": [],
+  "tags": [
+    "rce"
+  ],
+  "summary": "JFrog Security Research describes a use-after-free in the Redis Cluster Bus, in clusterProcessPingExtensions(), which it says it demonstrated as remote code execution. It says the affected versions run from Redis 7.2.0 through the releases before 8.12.0, fixed in 8.12.0, and that no CVE has been assigned yet. JFrog's post does not mention exploitation in the wild.",
+  "plain": "JFrog says a memory bug in Redis cluster mode can be turned into remote code execution. It says the fix is in Redis 8.12.0 and that no CVE has been assigned yet.",
+  "exec": "JFrog reports a Redis cluster-mode flaw it chained to remote code execution; it says Redis 8.12.0 fixes it.",
+  "action": "JFrog advises upgrading to Redis 8.12.0 or later, and if that is not possible, blocking external access to the cluster bus port so only cluster members can reach it.",
+  "sources": [
+    {
+      "name": "JFrog Security Research",
+      "url": "https://jfrog.com/blog/from-cluster-bus-bug-to-rce-in-redis/",
+      "published": "2026-12-01",
+      "read_depth": "full"
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://jfrog.com/blog/from-cluster-bus-bug-to-rce-in-redis/",
+      "quote": "The version is from Redis 7.2.0 through the releases before 8.12.0 (Fixed in 8.12.0 commit c779245, PR #15685)."
+    },
+    {
+      "url": "https://jfrog.com/blog/from-cluster-bus-bug-to-rce-in-redis/",
+      "quote": "Even though no CVE has been assigned yet"
+    },
+    {
+      "url": "https://jfrog.com/blog/from-cluster-bus-bug-to-rce-in-redis/",
+      "quote": "demonstrated remote code execution, which we explain in this post."
+    }
+  ],
+  "validation": {
+    "state": "single_source",
+    "checked_at": "2026-12-02T04:11:09Z",
+    "note": "Only JFrog's own research post was read; Redis's release notes or advisory were not opened."
+  },
+  "source_tier": "established",
+  "sectors": {
+    "values": [
+      "cross-sector"
+    ],
+    "basis": "inferred"
+  },
+  "surface": {
+    "value": "unknown",
+    "basis": "inferred"
+  },
+  "first_seen": "2026-12-02T04:11:09Z",
+  "updated_at": "2026-12-02T04:11:09Z"
+}

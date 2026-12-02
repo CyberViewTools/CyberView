@@ -1,0 +1,27 @@
+{
+  "job": "advisory",
+  "started_at": "2026-12-02T05:14:00Z",
+  "finished_at": "2026-12-02T05:22:00Z",
+  "model": "claude-sonnet-5-5",
+  "searches": [],
+  "pages_read": [],
+  "added": [],
+  "updated": [],
+  "skipped": [],
+  "open_leads": [
+    {"title": "CVE-2026-61500 Rejetto HFS", "url": "https://github.com/rejetto/hfs/releases/tag/v3.2.1", "note": "GitHub answered 403 to the automated reader; not worked around", "priority": "high"},
+    {"title": "CVE-2023-25914 and CVE-2023-25915 Danfoss AK-SM 800A", "url": "https://www.danfoss.com/en/service-and-support/coordinated-vulnerability-disclosure/danfoss-security-advisories/dsa-2023-08-01", "note": "403 to the automated reader", "priority": "medium"},
+    {"title": "CVE-2025-41450 Danfoss AK-SM 800A", "url": "https://www.danfoss.com/en/service-and-support/coordinated-vulnerability-disclosure/danfoss-security-advisories/dsa-2025-03-01", "note": "403 to the automated reader", "priority": "medium"},
+    {"title": "CVE-2026-103406 HPE Juniper Session Smart Router/Conductor", "url": "https://supportportal.juniper.net/s/article/2026-10-On-Demand-Security-Bulletin-Session-Smart-Router-and-Session-Smart-Conductor-Multiple-internally-discovered-vulnerabilities-resolved", "note": "page returned only a script-rendered CSS error screen, no advisory text", "priority": "high"},
+    {"title": "CVE-2026-133968 Project MONAI Label", "url": "https://github.com/Project-MONAI/MONAILabel/security/advisories/GHSA-qc22-rmgc-vg94", "note": "403 to the automated reader", "priority": "medium"},
+    {"title": "CVE-2026-134624 N-able MailAssure", "url": "https://me.n-able.com/s/security-advisory/aArVy0000002mrlKAA", "note": "page returned only a script-rendered error screen", "priority": "medium"},
+    {"title": "CVE-2026-129448 Apache Roller", "url": "https://lists.apache.org/thread/cc0jck13nb9vvcmzxzwotr6n16mx28z9", "note": "Pony Mail thread loads by script; no text returned. Try the roller.apache.org security page", "priority": "high"},
+    {"title": "CVE-2026-115731 Perforce Puppet", "url": "https://portal.perforce.com/s/cve/a91Qi000003IaHpIAK/report-deserialization-code-execution", "note": "script-rendered error screen, no advisory text", "priority": "high"},
+    {"title": "CVE-2026-114713 UnrealIRCd", "url": "https://forums.unrealircd.org/viewtopic.php?t=9487", "note": "403 to the automated reader", "priority": "medium"},
+    {"title": "CVE-2026-19868 SonicWall", "url": "https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0014", "note": "only a heading was returned, no advisory text", "priority": "medium"},
+    {"title": "CVE-2026-125350 Chrome", "url": "https://chromereleases.googleblog.com/2026/11/stable-channel-update-for-desktop_018223192.html", "note": "body text not returned and the CVE is not visible; the post is dated 2026-11-09", "priority": "medium"},
+    {"title": "Not attempted for lack of working vendor access: CVE-2025-42884 (SAP), CVE-2026-90817 (REDCap), CVE-2026-124194 (Microsoft), CVE-2026-111793 (GISOpenwave); severity 3 vuln events without guides were not checked", "url": "", "note": "left after the same page failures", "priority": "low"}
+  ],
+  "failed_sites": ["github.com (403)", "www.danfoss.com (403)", "forums.unrealircd.org (403)", "supportportal.juniper.net (script-rendered, no text)", "me.n-able.com (no text)", "lists.apache.org (no text)", "portal.perforce.com (no text)", "psirt.global.sonicwall.com (heading only)", "chromereleases.googleblog.com (no body text)"],
+  "notes": "No guide written. No vendor advisory could be read in full, and guides are not written from news or kev text alone. The worker guard refused a shell command combining cd and ls, so the kev and guide lists were read with Glob and Grep. No retry after 60 s or 120 s was possible (sleep is blocked) and 403 sites were not worked around."
+}

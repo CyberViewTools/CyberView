@@ -673,6 +673,38 @@ async def main():
             ok("cams: no script errors", not errs, errs)
             await ctx.close()
         await serve(dcam, camtest)
+        # v2.16: the Cams view (like Grid): globe shows only cameras, the side panel lists and searches them, a row opens one
+        async def camview(url):
+            ctx = await browser.new_context(viewport={"width": 1440, "height": 860})
+            pg = await ctx.new_page()
+            errs, reqs = [], []
+            pg.on("pageerror", lambda e: errs.append(str(e)[:160]))
+            pg.on("request", lambda r: reqs.append(r.url))
+            jpg = bytes.fromhex("ffd8ffe000104a46494600010100000100010000ffdb004300") + bytes(64) + bytes.fromhex("ffd9")
+            await pg.route("**/api/cams/**", lambda route: route.fulfill(status=200, content_type="image/jpeg", body=jpg))
+            await pg.goto(url); await pg.wait_for_timeout(1200)
+            await pg.click('button[data-view="cams"]'); await pg.wait_for_timeout(900)
+            ok("cams view: panel shown, events panel hidden, hash #cams", await pg.is_visible("#camp") and not await pg.is_visible("#gridp") and pg.url.endswith("#cams"), pg.url)
+            rows = await pg.locator("#cRows li").count()
+            ok("cams view: cameras listed (bad ids and unknown sources dropped)", rows == 2, rows)
+            ok("cams view: globe draws cameras without the layer toggle", await pg.locator("g.camm").count() >= 1)
+            ok("cams view: no event markers drawn", await pg.locator("#svg g.mk, #svg g.ev").count() == 0)
+            await pg.fill("#cQ", "victoria"); await pg.wait_for_timeout(200)
+            ok("cams view: search filters by name", await pg.locator("#cRows li").count() == 1 and "Victoria" in await pg.inner_text("#cRows"))
+            await pg.locator("#cRows li").first.click(); await pg.wait_for_timeout(900)
+            src = await pg.get_attribute("#camcard img", "src")
+            ok("cams view: a row opens the camera through /api/cams/img/", bool(src) and src.startswith("/api/cams/img/tfl/00001.06511"), src)
+            ok("cams view: sources listed with attribution", "Powered by TfL Open Data." in await pg.inner_text("#cSrcList"))
+            await pg.click('button[data-view="map"]'); await pg.wait_for_timeout(400)
+            ok("cams view: back to Globe closes the camera and clears the hash", await pg.locator("#camcard").count() == 0 and not pg.url.endswith("#cams") and not await pg.is_visible("#camp"))
+            await pg.goto(url.split("#")[0] + "#cams"); await pg.wait_for_timeout(1200)
+            ok("cams view: #cams opens the view", await pg.is_visible("#camp"))
+            host = url.split("/")[2]
+            off = [u for u in reqs if not u.startswith("data:") and u.split("/")[2] != host]
+            ok("cams view: no request leaves the site's own host", not off, off[:5])
+            ok("cams view: no script errors", not errs, errs)
+            await ctx.close()
+        await serve(dcam, camview)
 
         # v1.44: power grid context layer (fixture in the shape of data/context/grid.json; the real file is written by scripts/grid.mjs)
         bg = copy.deepcopy(bundle)

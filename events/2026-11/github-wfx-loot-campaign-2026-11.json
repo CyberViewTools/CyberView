@@ -7,7 +7,7 @@
   "category": "incident",
   "country": "",
   "cves": [],
-  "date": "2026-11-12",
+  "date": "2026-11-10",
   "exec": "Hijacked developer accounts are being used to plant key-stealing code in software projects, a risk for any team building on GitHub.",
   "first_seen": "2026-11-17T22:50:00Z",
   "geo_basis": "",
@@ -16,7 +16,7 @@
   "org": "GitHub repositories",
   "pin_type": "none",
   "place": "",
-  "plain": "Attackers used 4,837 taken-over GitHub accounts to probe 61,764 code projects and ran password-stealing code in the build systems of at least 1,835 of them.",
+  "plain": "Attackers used 4,837 taken-over GitHub accounts to probe 61,764 code projects and ran secrets-stealing code in the build systems of at least 1,835 of them.",
   "products": [
     "GitHub",
     "GitHub Actions",
@@ -57,26 +57,30 @@
     },
     {
       "name": "BleepingComputer",
+      "published": "2026-11-12",
       "url": "https://bleepingcomputer.com/news/security/hackers-compromise-4-800-github-accounts-to-steal-cloud-credentials"
     },
     {
       "name": "StepSecurity: WFX Phantom",
       "url": "https://www.stepsecurity.io/blog/wfx-phantom-the-github-actions-secret-stealer",
-      "published": "2026-12-01"
+      "published": "2026-11-12"
     }
   ],
   "status": "confirmed",
-  "summary": "Aikido reports that from November 10 an attacker used 4,837 compromised GitHub accounts to open probe pull requests in 61,764 repositories, then ran a secrets-stealing script in the build pipelines of at least 1,835. The script takes secrets and cloud credentials and erases its traces within about a minute. StepSecurity says some stolen tokens were issued to the Fly.io GitHub App; Fly.io says they leaked from build directories on some deployed apps.",
+  "summary": "Aikido reports that from November 10 an attacker used 4,837 compromised GitHub accounts to open probe pull requests in 61,764 repositories, then ran a secrets-stealing script in the build pipelines of at least 1,835. The script takes secrets and cloud credentials and erases its traces within about a minute. StepSecurity says some stolen tokens were issued to the Fly.io GitHub App, and relays Fly.io's explanation that they leaked from build directories on some deployed apps.",
   "tags": [
-    "supply-chain",
     "identity"
   ],
   "title": "wfx-loot campaign uses 4,837 hijacked GitHub accounts to push secrets-stealing malware",
-  "updated_at": "2026-12-02T12:10:24Z",
+  "updated_at": "2026-12-02T13:25:00Z",
   "evidence": [
     {
       "url": "https://www.aikido.dev/blog/compromised-github-accounts-push-ci-secret-stealer-to-tens-of-thousands-of-repositories",
       "quote": "From about 12:45 UTC on November 10, 4,837 compromised GitHub accounts opened probe pull requests in 61,764 repositories"
+    },
+    {
+      "url": "https://www.aikido.dev/blog/compromised-github-accounts-push-ci-secret-stealer-to-tens-of-thousands-of-repositories",
+      "quote": "At least 1,835 repositories ran the payload and have had credentials exfiltrated."
     }
   ],
   "validation": {
@@ -85,12 +89,18 @@
     "state": "corroborated"
   },
   "review": {
-    "state": "passed",
-    "at": "2026-11-19T05:12:30Z",
-    "note": "4,837 accounts, 61,764 repos, 1,835 pipelines, one-minute cleanup, package counts against Aikido and BleepingComputer (Aikido body also says 1,806)",
-    "flags": []
+    "state": "corrected",
+    "at": "2026-12-02T13:25:38Z",
+    "first_at": "2026-11-19T05:12:30Z",
+    "note": "date (start 10 Nov, not Aikido's publication day), unsupported supply-chain tag and surface (entry was stolen credentials; now identity), StepSecurity and BleepingComputer published days, missing evidence for 1,835, softened Fly.io wording to StepSecurity relaying Fly.io",
+    "flags": [],
+    "categories": [
+      "overstated",
+      "unsourced",
+      "tags"
+    ]
   },
-  "qa_checked_at": "2026-11-19T05:12:30Z",
+  "qa_checked_at": "2026-12-02T13:25:38Z",
   "sectors": {
     "values": [
       "information-technology"
@@ -98,7 +108,7 @@
     "basis": "stated"
   },
   "surface": {
-    "value": "supply-chain",
+    "value": "identity",
     "basis": "stated"
   }
 }

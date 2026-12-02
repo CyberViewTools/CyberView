@@ -1,0 +1,79 @@
+{
+  "title": "ReversingLabs describes MoggyDay Hub, a malware distribution operation behind fake GTA VI launchers",
+  "date": "2026-12-02",
+  "date_note": "The page gives only its publication day; the report says the operation had been active for months.",
+  "category": "report",
+  "severity": 2,
+  "status": "developing",
+  "org": "ReversingLabs",
+  "sector": "Gamers and general users",
+  "sectors": {
+    "values": [
+      "individuals"
+    ],
+    "basis": "inferred"
+  },
+  "surface": {
+    "value": "endpoint",
+    "basis": "inferred"
+  },
+  "country": "US",
+  "place": "Cambridge, Massachusetts",
+  "lat": 42.3736,
+  "lng": -71.1097,
+  "geo_basis": "ReversingLabs, the publisher of the report; place is its headquarters, not the location of any victim",
+  "pin_type": "headquarters",
+  "actor": "",
+  "summary": "ReversingLabs (RL) describes MoggyDay Hub as a much broader malware distribution operation than the fake GTA VI launcher alone. It says fake gaming clients, trainers, Minecraft launchers and utilities share hub infrastructure and credential-stealing malware. RL says it assesses with high confidence that one operator runs them, and names no group. RL says its hunt returned 116 unique files on November 30.",
+  "plain": "ReversingLabs says fake game launchers and tools are tied to one malware operation that steals credentials. It does not name who runs it.",
+  "exec": "ReversingLabs says credential-stealing malware from fake game tools can put enterprise resources at risk when personal or shared devices reach corporate applications.",
+  "action": "ReversingLabs advises blocking the hub, lure and C2 domains at DNS and proxy layers, and treating any infection as full credential exposure by revoking sessions and rotating API and cloud keys.",
+  "attack": [
+    "malware distribution via fake game launchers",
+    "credential stealer",
+    "DLL side-loading"
+  ],
+  "tags": [
+    "malware"
+  ],
+  "sources": [
+    {
+      "name": "ReversingLabs",
+      "url": "https://www.reversinglabs.com/blog/moggyday-hub-the-operation-behind-the-fake-gta-vi-launchers",
+      "published": "2026-12-02"
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://www.reversinglabs.com/blog/moggyday-hub-the-operation-behind-the-fake-gta-vi-launchers",
+      "quote": "returned 116 unique files on November 30"
+    }
+  ],
+  "source_tier": "primary",
+  "validation": {
+    "state": "single_source",
+    "checked_at": "2026-12-02T19:45:30Z",
+    "note": "Single source: ReversingLabs' own research blog post; no independent publisher read."
+  },
+  "report": {
+    "publisher": "ReversingLabs",
+    "publisher_type": "vendor",
+    "doc_id": "MoggyDay Hub: The Operation Behind the Fake GTA VI Launchers",
+    "published": "2026-12-02",
+    "key_findings": [
+      "MoggyDay Hub is a broader malware distribution operation than the fake GTA VI launcher",
+      "RL assesses with high confidence that one operator runs the trainer, ACGamerHub and GTA VI builds",
+      "Lures offer a ZIP download or a Win+R (ClickFix) command that runs a PowerShell installer"
+    ],
+    "recommendations": [
+      "Block the hub, lure and C2 domains at DNS and proxy layers.",
+      "Alert on waitfor.exe making network connections.",
+      "Treat any infection as full credential exposure: revoke sessions, rotate API and cloud keys."
+    ],
+    "iocs_available": true,
+    "read_depth": "full",
+    "url": "https://www.reversinglabs.com/blog/moggyday-hub-the-operation-behind-the-fake-gta-vi-launchers"
+  },
+  "first_seen": "2026-12-02T19:45:30Z",
+  "updated_at": "2026-12-02T19:45:30Z"
+}

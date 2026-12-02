@@ -1,0 +1,85 @@
+{
+  "title": "ABB advisory: four flaws, CVSS v3.1 up to 9.8, in ABB Ability AssetInsight hosted on OPTIMAX (kernel IPv4, Node2Shell, NGINX HTTP/2)",
+  "category": "vuln",
+  "status": "confirmed",
+  "severity": 2,
+  "date": "2026-11-27",
+  "date_note": "Date printed on ABB's advisory 4JDE001834 (revision A); the document gives no earlier day.",
+  "org": "ABB",
+  "sector": "Industrial automation",
+  "country": "Global",
+  "place": "Global (vendor advisory)",
+  "pin_type": "country",
+  "geo_basis": "vendor advisory; no victim location",
+  "lat": 0,
+  "lng": 0,
+  "attack": [],
+  "products": [
+    "ABB Ability AssetInsight 2.0",
+    "ABB Ability AssetInsight 2.1",
+    "ABB Ability AssetInsight 2.2",
+    "ABB Ability OPTIMAX"
+  ],
+  "cves": [
+    "CVE-2026-98432",
+    "CVE-2026-111497",
+    "CVE-2026-123007",
+    "CVE-2026-123633"
+  ],
+  "tags": [
+    "rce",
+    "ot-ics"
+  ],
+  "summary": "ABB's advisory 4JDE001834 lists four vulnerabilities in the ABB OPTIMAX platform that hosts ABB Ability AssetInsight 2.0, 2.1 and 2.2: a kernel IPv4 use-after-free, the Brotli flaw Node2Shell, and two NGINX HTTP/2 flaws. ABB says an attacker could stop the product, make it inaccessible, take remote control or run arbitrary code. ABB says updates are available.",
+  "plain": "ABB says four flaws in the platform that hosts its AssetInsight software could let an attacker stop the product, take remote control or run arbitrary code. ABB says updates are available.",
+  "exec": "ABB's advisory covers four flaws, scored up to CVSS v3.1 9.8, in the platform hosting AssetInsight; ABB says updates are available.",
+  "action": "ABB recommends customers apply the update at earliest convenience: OS patch don_osupdate_v6.3.1-261103 for AssetInsight 2.0 and 2.1 or don_osupdate_v6.4.1-261123 for 2.2, per instructions in 4JDE001835.",
+  "sources": [
+    {
+      "name": "ABB Cyber Security Advisory 4JDE001834 (AssetInsight)",
+      "url": "https://search.abb.com/library/Download.aspx?DocumentID=4JDE001834&LanguageCode=en&DocumentPartId=&Action=Launch",
+      "published": "2026-11-27",
+      "read_depth": "full"
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://search.abb.com/library/Download.aspx?DocumentID=4JDE001834&LanguageCode=en&DocumentPartId=&Action=Launch",
+      "quote": "CVSS v3.1 Base Score: 9.8"
+    },
+    {
+      "url": "https://search.abb.com/library/Download.aspx?DocumentID=4JDE001834&LanguageCode=en&DocumentPartId=&Action=Launch",
+      "quote": "An attacker who successfully exploited this vulnerability could cause the product to stop, make the product inaccessible, take remote control of the product or insert and run arbitrary code."
+    },
+    {
+      "url": "https://search.abb.com/library/Download.aspx?DocumentID=4JDE001834&LanguageCode=en&DocumentPartId=&Action=Launch",
+      "quote": "Updates are available that resolve the publicly reported vulnerabilities in the product versions listed above."
+    },
+    {
+      "url": "https://search.abb.com/library/Download.aspx?DocumentID=4JDE001834&LanguageCode=en&DocumentPartId=&Action=Launch",
+      "quote": "For immediate fix install available OS Patch: don_osupdate_v6.3.1-261103"
+    },
+    {
+      "url": "https://search.abb.com/library/Download.aspx?DocumentID=4JDE001834&LanguageCode=en&DocumentPartId=&Action=Launch",
+      "quote": "OS Patch: don_osupdate_v6.4.1-261123 (refer to update instructions in 4JDE001835)"
+    }
+  ],
+  "validation": {
+    "state": "single_source",
+    "checked_at": "2026-12-02T18:30:35Z",
+    "note": "ABB's own advisory PDF (read as rendered pages); no independent publisher read"
+  },
+  "source_tier": "primary",
+  "sectors": {
+    "values": [
+      "unknown"
+    ],
+    "basis": "inferred"
+  },
+  "surface": {
+    "value": "ot-ics",
+    "basis": "inferred"
+  },
+  "first_seen": "2026-12-02T18:30:35Z",
+  "updated_at": "2026-12-02T18:30:35Z"
+}

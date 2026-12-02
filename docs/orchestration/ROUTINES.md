@@ -7,6 +7,9 @@ All 18 jobs run as "CyberView L: ..." scheduled tasks into ONE new launcher sess
 ## Launcher v3 (2026-11-26)
 The jobs now run as "CyberView L: ..." scheduled tasks into the launcher session `session_013C7AZ7SVuQB322RaMRxSCb` ("CyberView launcher (scheduled jobs) v3"), attached to CyberViewTools/CyberView; the Guardian points at it. The v2 launcher (`session_013C7AZ7VRmTrwhkMH6wAr4J`) was attached to the repository's old address, xanderhutch/CyberView: after the move (about 02:00 UTC on 26 Nov) git pushes still followed the redirect but its deploy requests (`gh api .../dispatches`) did not, so no data commit started a deploy, the deploy-driven chain (feeds, pipeline check, collect restarts) stopped at 08:53 UTC, and GitHub's own crons barely fired. Its tasks are disabled and renamed "OLD v2 ...". `repoSlug()` (scripts/lib/repo.mjs) now names the canonical repository instead of reading the origin remote, and a failed deploy request shows on the job's summary line ("DEPLOY REQUEST FAILED"). A launcher session must be attached to the repository's current address; after any move or rename, start a new one and re-point the tasks.
 
+## Launcher wakes cut to about 42 a day (owner, 2026-12-01)
+To cut usage, the owner set research to one sweep an hour (:05; the :20, :35 and :50 tasks are disabled, not deleted), so each lead is researched within about an hour, the backlog desk to every 6 hours, the review desk and the exploit analyst to twice a day and the Guardian to every 6 hours. The guard's sweep limit is 75 minutes (one hourly sweep plus its span) and the analyst's 14 hours. The section below is the earlier schedule.
+
 ## Research schedule: 56 wakes a day where the leads are (owner, 2026-11-26)
 The owner keeps research at 56 launcher wakes a day (not 96) to hold subscription use. Until 26 Nov the extra wakes sat at 00, 01, 04, 05, 19, 22 and 23 UTC and :35 skipped 02, 03, 07, 09, 14 and 15: the quietest hours got the most research. A week of leads (19-25 Nov, 23,000 with a publication time) shows news and government reports peaking 08:00-17:00 UTC and lowest 00:00-05:00. Now :05 and :35 run every hour (48, so nothing waits more than 30 minutes) and :20 and :50 add the four busiest hours, 09-12 UTC (8), for a run every 15 minutes there. Each wake is a bounded span of about 7 minutes (`flow.foreground_minutes`). Re-check the peak hours with the lead files before moving the extra wakes again.
 
@@ -45,12 +48,9 @@ If the output starts with "DISPATCH", carry out exactly what it says (subagents 
 | Routine | JOB | Schedule (UTC cron) |
 |---|---|---|
 | Research :05 | sweep | `5 * * * *` |
-| Research :20 | sweep | `20 9,10,11,12 * * *` |
-| Research :35 | sweep | `35 * * * *` |
-| Research :50 | sweep | `50 9,10,11,12 * * *` |
-| Backlog desk | backlog | `55 * * * *` |
-| Review desk | review | `25 */2 * * *` |
-| Exploit analyst | analyst | `31 */3 * * *` |
+| Backlog desk | backlog | `55 */6 * * *` |
+| Review desk | review | `25 1,13 * * *` |
+| Exploit analyst | analyst | `31 0,12 * * *` |
 | Triage desk | triage | `13 */6 * * *` |
 | Daily brief | brief | `47 11,23 * * *` |
 | Verify | verify | `19 3,15 * * *` |

@@ -2,7 +2,7 @@
 // Looks at the LIVE site and the public GitHub API only, so it works from anywhere, with no access to the repository's
 // secrets or to the session that runs the jobs. It answers one question: is fresh, validated data reaching visitors?
 //   live data age            the site was rebuilt in the last 90 minutes
-//   sweep, collect, feeds    each ran within its limit (150 min, 120 min, 6 h)
+//   sweep, collect, feeds    each ran within its limit (75 min, 120 min, 6 h)
 //   power grid               the grid collector ran within 120 minutes, its analysis and the news within 60, and no
 //                            outage waited over 120 minutes for a cause check (warnings only: context, not cyber data)
 //   deploy                   the newest commit on main (code) and on the data branch (data) are live, each within 20 minutes
@@ -27,7 +27,7 @@ import { SITE_URL } from "./lib/site-url.mjs";
 const SITE = SITE_URL, REPO = "CyberViewTools/CyberView";
 // brief, analysis and analyst: the routines' own max_age_hours in routines.json (a unit test keeps them equal; until
 // 2026-11-21 the guard warned about the twice-daily brief after 7 hours and the daily analysis after 15)
-export const LIMITS = { build_min: 90, sweep_min: 45, collect_min: 120, feeds_min: 360, deploy_lag_min: 20, cve_min: 180, brief_min: 840, analysis_min: 1800, analyst_min: 420, grid_min: 120,
+export const LIMITS = { build_min: 90, sweep_min: 75, collect_min: 120, feeds_min: 360, deploy_lag_min: 20, cve_min: 180, brief_min: 840, analysis_min: 1800, analyst_min: 840, grid_min: 120,
   grid_analysis_min: 60, grid_news_min: 60, grid_wait_min: 120, forward_min: 30, monitor_min: 180 };
 // stages the checks above already judge (with tighter limits that FAIL); the stage table adds every other one as a warning
 const JUDGED = new Set(["collect", "feeds", "cve", "sweep", "grid", "grid-news", "grid-analysis"]);

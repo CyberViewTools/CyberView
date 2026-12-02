@@ -71,7 +71,7 @@ var BASIS={stated:"stated by the source",inferred:"inferred by "+AI_BY,keyword:"
 function basisNote(list,k){var b=k==="layer"?"layerBasis":"secgBasis",c={stated:0,inferred:0,keyword:0};list.forEach(function(e){if(own(c,e[b]))c[e[b]]++;});
   return (k==="layer"?"Attack surface":"Sector")+": "+c.stated+" "+BASIS.stated+", "+c.inferred+" "+BASIS.inferred+", "+c.keyword+" keyword-assigned from the wording (can be wrong).";}
 function basisEl(list,k){var p=el("p","cav basis",basisNote(list,k));p.dataset.basis=k;return p;}
-var BUILD={version:"2.16",date:"2026-12-02"};
+var BUILD={version:"2.17",date:"2026-12-02"};
 var viz={lane:"layer",mat:"layer"};
 var kev=[],ripples=null;
 function own(o,k){return typeof k==="string"&&Object.prototype.hasOwnProperty.call(o,k);}
@@ -2098,6 +2098,7 @@ function setView(v){
   var was=state.view,gl=v==="map"||sideView(v);
   if(sideView(v)&&rp.on)replayStop();
   state.view=v;document.querySelectorAll("[data-view]").forEach(function(x){x.setAttribute("aria-pressed",x.dataset.view===v?"true":"false");});
+  (function(){var sg=$("viewseg"),pb=sg&&sg.querySelector('[aria-pressed="true"]');if(pb&&sg.scrollWidth>sg.clientWidth){var l=Math.max(0,pb.offsetLeft-(sg.clientWidth-pb.offsetWidth)/2);if(sg.scrollTo)sg.scrollTo({left:l,behavior:"smooth"});else sg.scrollLeft=l;}})();
   gMap.style("display",gl?null:"none");
   document.querySelector(".zoomer").style.display=gl?"":"none";if(v!=="map"){if(!gl)stopSpin();if(!$("layers").hidden)layersToggle(false);}$("key").style.display=v==="map"?"":"none";
   $("viz").hidden=gl;$("viz").scrollTop=0;document.body.dataset.view=v;

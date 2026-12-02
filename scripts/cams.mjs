@@ -14,7 +14,7 @@ export const SOURCES = JSON.parse(readFileSync(join(ROOT, "config", "cams-source
 export const ID_RE = /^[A-Za-z0-9._-]{1,60}$/;
 export const MAX_CAMS = 20000;
 
-const str = (s, n) => String(s == null ? "" : s).replace(/[\u0000-\u001f<>]/g, " ").replace(/\s+/g, " ").trim().slice(0, n);
+const str = (s, n) => String(s == null ? "" : s).replace(/\\\//g, "/").replace(/[\u0000-\u001f<>]/g, " ").replace(/\s+/g, " ").trim().slice(0, n);
 const badShape = () => Object.assign(new Error("unexpected shape"), { code: "bad_shape" });
 const num = (v, lo, hi) => { const n = typeof v === "string" && v.trim() !== "" ? Number(v) : v; return typeof n === "number" && isFinite(n) && n >= lo && n <= hi ? n : null; };
 

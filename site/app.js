@@ -71,7 +71,7 @@ var BASIS={stated:"stated by the source",inferred:"inferred by "+AI_BY,keyword:"
 function basisNote(list,k){var b=k==="layer"?"layerBasis":"secgBasis",c={stated:0,inferred:0,keyword:0};list.forEach(function(e){if(own(c,e[b]))c[e[b]]++;});
   return (k==="layer"?"Attack surface":"Sector")+": "+c.stated+" "+BASIS.stated+", "+c.inferred+" "+BASIS.inferred+", "+c.keyword+" keyword-assigned from the wording (can be wrong).";}
 function basisEl(list,k){var p=el("p","cav basis",basisNote(list,k));p.dataset.basis=k;return p;}
-var BUILD={version:"2.16",date:"2026-12-02"};
+var BUILD={version:"2.17",date:"2026-12-02"};
 var viz={lane:"layer",mat:"layer"};
 var kev=[],ripples=null;
 function own(o,k){return typeof k==="string"&&Object.prototype.hasOwnProperty.call(o,k);}
@@ -728,11 +728,11 @@ function ctxHealth(c){
   return h<=5?{k:"live",t:"Live · "+age}:{k:"stale",t:"Stale · "+age};
 }
 /* ---------- World cams (scripts/cams.mjs, no AI model; design docs/superpowers/specs/2026-12-01-world-cams-design.md) ----------
-   Agency traffic cameras published on purpose (London, California, Finland, Hong Kong). Off by default; data/cams.json is fetched only when the
-   layer is first turned on and carries no image URLs. Images load only when a camera is opened, from cyberview.tools
+   Agency traffic cameras published on purpose (London, California, Finland, Hong Kong). Shown only in the Cams view (owner, 2026-12-02: not a Map layer); data/cams.json is fetched only when the
+   view is first opened and carries no image URLs. Images load only when a camera is opened, from cyberview.tools
    (/api/cams/img/<src>/<id>, the cams Worker), so camera operators never see the visitor. Neutral ink, dashed, never a
    category colour, always labelled context, not a cyber event. Grouped into screen cells so thousands never draw at once. */
-var cams={on:false,data:null,loading:false,failed:false,open:null,timer:0},CAM_ID=/^[A-Za-z0-9._-]{1,60}$/,CAM_SRC=/^[a-z0-9]{1,20}$/,CAM_CELL=34;
+var cams={data:null,loading:false,failed:false,open:null,timer:0},CAM_ID=/^[A-Za-z0-9._-]{1,60}$/,CAM_SRC=/^[a-z0-9]{1,20}$/,CAM_CELL=34;
 function cleanCams(d){
   if(!d||typeof d!=="object"||!Array.isArray(d.items))return null;
   var srcs={};Object.keys(d.sources||{}).slice(0,20).forEach(function(k){var v=d.sources[k];if(!CAM_SRC.test(k)||!v||typeof v!=="object")return;
@@ -783,7 +783,7 @@ function camCard(list){
   host.appendChild(k);x.focus();
 }
 function drawCams(){
-  if(!cams.data||!(state.view==="cams"||(cams.on&&state.view==="map")))return;
+  if(!cams.data||state.view!=="cams")return;
   var cells={};
   cams.data.items.forEach(function(c){
     var p=proj(c.lng,c.lat);if(!p)return;var px=T.applyX(p[0]),py=T.applyY(p[1]),key=Math.floor(px/CAM_CELL)+","+Math.floor(py/CAM_CELL);
@@ -845,20 +845,6 @@ function camPanel(){
 }
 $("cSrc").addEventListener("change",function(ev){camUi.src=CAM_SRC.test(ev.target.value)?ev.target.value:"";camUi.n=100;safe("cams panel",camPanel);});
 $("cQ").addEventListener("input",function(ev){camUi.q=str(ev.target.value,60);camUi.n=100;safe("cams panel",camPanel);});
-function camsBlock(box){
-  var r=el("div","lrow"),d=cams.data,b=el("button","chip tog","World cams ");b.type="button";b.dataset.layer="cams";
-  b.setAttribute("aria-pressed",cams.on?"true":"false");b.title="Public traffic cameras that agencies publish (London, California, Finland, Hong Kong). Images come through CyberView, so camera operators never see you.";
-  b.appendChild(el("span","n",cams.on?(d?fmtNum(d.items.length):"…"):"off"));
-  b.addEventListener("click",function(){cams.on=!cams.on;if(cams.on)loadCams();else camClose();render();renderLayers();});
-  r.appendChild(b);
-  var h=!cams.on?{k:"off",t:"Hidden"}:cams.loading?{k:"stale",t:"Loading"}:cams.failed?{k:"off",t:"Not available"}:ctxHealth(d?{ok:Object.keys(d.sources).some(function(k){return d.sources[k].ok;}),at:d.at,items:d.items}:null);
-  if(cams.on&&d&&!cams.failed&&h.k==="stale"&&d.items.length)h={k:"live",t:"List from "+ago(d.at)};
-  r.appendChild(el("span","lh h-"+h.k,h.t));box.appendChild(r);
-  box.appendChild(el("p","lnote","Public traffic cameras that agencies publish, shown as camera marks. Open one for its latest still image. Images come through CyberView's own server, so the camera operator never sees you. Context, not cyber events."));
-  if(cams.on&&d){var src=el("p","lsrc","Sources: ");Object.keys(d.sources).forEach(function(k,i){var s=d.sources[k];if(i)src.appendChild(document.createTextNode(" · "));
-    if(s.page){var a=el("a",null,s.name);a.href=safeUrl(s.page);a.target="_blank";a.rel="noopener noreferrer";src.appendChild(a);}else src.appendChild(document.createTextNode(s.name));
-    src.appendChild(document.createTextNode(" ("+fmtNum(s.count)+(s.ok?"":", last fetch failed")+")"));});box.appendChild(src);}
-}
 function renderLayers(){
   var box=$("layers");if(!box||box.hidden)return;box.textContent="";
   box.appendChild(el("h3",null,"Map layers"));
@@ -909,7 +895,6 @@ function renderLayers(){
     }
     if(c){var src=el("p","lsrc","Source: ");if(c.url){var sa=el("a",null,c.source);sa.href=safeUrl(c.url);sa.target="_blank";sa.rel="noopener noreferrer";src.appendChild(sa);}else src.appendChild(document.createTextNode(c.source));if(c.error)src.appendChild(document.createTextNode(" · last fetch failed ("+c.error+")"));box.appendChild(src);}
   });});
-  safe("world cams",function(){camsBlock(box);});
   safe("service status",function(){servicesBlock(box);});
 }
 function layersToggle(open){var b=$("layers");b.hidden=!open;$("zlayers").setAttribute("aria-expanded",open?"true":"false");if(open)renderLayers();}

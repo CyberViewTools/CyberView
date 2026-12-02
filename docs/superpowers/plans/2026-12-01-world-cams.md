@@ -48,7 +48,7 @@
 
 ### Task 3: Image Worker
 
-**Files:** Create `workers/cams/src/index.mjs`, `workers/cams/wrangler.toml` (route `cyberview.tools/api/cams/*`), `tests/unit/cams-worker.test.mjs`, `.github/workflows/cams-worker.yml` (deploy on main for `workers/cams/**`; skipped with a notice when `CLOUDFLARE_API_TOKEN` is not set).
+**Files:** Create `workers/cams/src/index.mjs`, `wrangler.toml` at the repository root, Worker `cyberview` (route `cyberview.tools/api/cams/*`), `tests/unit/cams-worker.test.mjs`, `.github/workflows/cams-worker.yml` (deploy on main for `workers/cams/**`; skipped with a notice when `CLOUDFLARE_API_TOKEN` is not set).
 
 **Interfaces:** `export default { fetch(req, env, ctx) }` plus pure exports `parsePath(pathname) -> {src,id}|null` and `lookup(list, src, id, cfg) -> url|null`. The list comes from `https://cyberview.tools/data/cams.json` (cache 1 h).
 

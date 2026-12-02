@@ -107,3 +107,13 @@ test("camsDue: a newly enabled source that was never fetched makes the list due 
   assert.equal(camsDue(fresh, now, { tfl: { enabled: true }, caltrans: { enabled: true }, hktd: { enabled: true } }), true);
   assert.equal(camsDue(fresh, now, { tfl: { enabled: true }, caltrans: { enabled: true }, norway: { enabled: false } }), false);
 });
+
+test("names: stray backslash escapes from the source (TfL's \"N\\/West\") are cleaned, in the parser and the site output", async () => {
+  const { parseTfl, cleanCamsForSite, SOURCES } = await import("../../scripts/cams.mjs");
+  const d = JSON.parse(readFileSync(new URL("../fixtures/cams/tfl.json", import.meta.url), "utf8"));
+  d[0].additionalProperties.find((p) => p.key === "view").value = "Kennington Oval - N\\/West";
+  const c = parseTfl(d)[0];
+  assert.equal(c.name, "A406 Billet Upass E · Kennington Oval - N/West");
+  const out = cleanCamsForSite({ items: [{ ...c, name: "E\\/B VMS 11\\/716" }] }, SOURCES);
+  assert.equal(out.items[0].name, "E/B VMS 11/716");
+});

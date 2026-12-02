@@ -624,6 +624,56 @@ async def main():
 
         await serve(make_site(b18), v18)
 
+        # v2.14: World cams (scripts/cams.mjs, workers/cams): off by default, list fetched only when turned on, grouped into
+        # cells, an opened camera's image comes from the site's own /api/cams/ path, and no request leaves the site's host
+        dcam = make_site(bundle)
+        json.dump({"built_at": iso(1), "fetched_at": iso(2), "attributions": {"tfl": "Powered by TfL Open Data."},
+                   "sources": {"tfl": {"name": "TfL JamCams", "operator": "Transport for London", "country": "United Kingdom", "page": "https://tfl.gov.uk/traffic/status/", "ok": True, "fetched_at": iso(2), "count": 3},
+                               "bad": {"name": "Bad", "page": "javascript:alert(1)", "ok": True}},
+                   "items": [{"id": "00001.07450", "src": "tfl", "name": "Piccadilly Circus<img src=x id=pwn20>", "lat": 51.5096, "lng": -0.13484, "refresh_s": 300},
+                             {"id": "00001.06511", "src": "tfl", "name": "Victoria St/Wilton Rd", "lat": 51.4963, "lng": -0.14243, "refresh_s": 300},
+                             {"id": "x/../y", "src": "tfl", "name": "bad id", "lat": 1, "lng": 1},
+                             {"id": "z", "src": "nosuch", "name": "unknown source", "lat": 1, "lng": 1}]},
+                  open(os.path.join(dcam, "data", "cams.json"), "w"))
+        async def camtest(url):
+            ctx = await browser.new_context(viewport={"width": 1440, "height": 860})
+            pg = await ctx.new_page()
+            errs, reqs = [], []
+            pg.on("pageerror", lambda e: errs.append(str(e)[:160]))
+            pg.on("request", lambda r: reqs.append(r.url))
+            jpg = bytes.fromhex("ffd8ffe000104a46494600010100000100010000ffdb004300") + bytes(64) + bytes.fromhex("ffd9")
+            await pg.route("**/api/cams/**", lambda route: route.fulfill(status=200, content_type="image/jpeg", body=jpg))
+            await pg.goto(url); await pg.wait_for_timeout(1500)
+            ok("cams: off by default, list not fetched", await pg.locator("g.camm").count() == 0 and not any("cams.json" in u for u in reqs))
+            await pg.click("#zlayers")
+            await pg.click('#layers button[data-layer="cams"]'); await pg.wait_for_timeout(800)
+            ok("cams: turning on fetches the list once", sum(1 for u in reqs if u.endswith("/data/cams.json")) == 1, [u for u in reqs if "cams" in u])
+            n = await pg.locator("g.camm").count()
+            ok("cams: drawn as marks (bad ids and unknown sources dropped, close cameras grouped)", n >= 1, n)
+            ltxt = await pg.inner_text("#layers")
+            ok("cams: layer says context and that operators never see you", "World cams" in ltxt and "never sees you" in ltxt and "Context, not cyber events" in ltxt, ltxt[-400:])
+            ok("cams: script links neutralised", "javascript:alert(1)" not in await pg.eval_on_selector_all("#layers a", "as => as.map(a => a.getAttribute('href'))"))
+            await pg.click('#layers button[data-layer="cams"]')            # close the panel route: toggle off and on again keeps one fetch
+            await pg.click('#layers button[data-layer="cams"]'); await pg.wait_for_timeout(300)
+            ok("cams: list fetched once per visit", sum(1 for u in reqs if u.endswith("/data/cams.json")) == 1)
+            await pg.keyboard.press("Escape")
+            await pg.locator("g.camm").first.dispatch_event("click"); await pg.wait_for_timeout(300)
+            if await pg.locator("#camcard .camlink").count():
+                await pg.locator("#camcard .camlink").first.click(); await pg.wait_for_timeout(300)
+            src = await pg.get_attribute("#camcard img", "src")
+            ok("cams: an opened camera loads its image from the site's own /api/cams/img/ path", bool(src) and src.startswith("/api/cams/img/tfl/00001."), src)
+            await pg.wait_for_timeout(400)
+            ctxt = await pg.inner_text("#camcard")
+            ok("cams: card names the operator, says context, and markup stays text", "Transport for London" in ctxt and "not a cyber event" in ctxt and await pg.locator("#pwn20").count() == 0, ctxt[:300])
+            host = url.split("/")[2]
+            off = [u for u in reqs if not u.startswith("data:") and u.split("/")[2] != host]
+            ok("cams: no request leaves the site's own host", not off, off[:5])
+            await pg.keyboard.press("Escape")
+            ok("cams: Esc closes the camera card", await pg.locator("#camcard").count() == 0)
+            ok("cams: no script errors", not errs, errs)
+            await ctx.close()
+        await serve(dcam, camtest)
+
         # v1.44: power grid context layer (fixture in the shape of data/context/grid.json; the real file is written by scripts/grid.mjs)
         bg = copy.deepcopy(bundle)
         bg.setdefault("docs", {}).pop("services/status", None)

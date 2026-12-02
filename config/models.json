@@ -1,430 +1,430 @@
 {
- "_note": "Which model, how many turns and which tools each worker role gets when scripts/run-job.mjs starts it. Haiku for sorting and mechanical checks, Sonnet for research, review and writing, Opus only where judgment errors are costly. The improver job may move a role one tier or max_turns by at most a quarter a day within the bounds in scripts/improve.mjs; roles listed in min_tier never drop below it. Every worker is denied git and file deletion; tools are the smallest set the role needs. Owner, 2026-11-21 (accuracy first: the second review corrected 34% of events against a target under 10%): Opus where it counts, as a routing rule, not a global switch. researcher-deep, updater-deep and followup-deep are the same jobs as researcher, updater and followup (same prompts); scripts/lib/routing.mjs sends incidents, exploited flaws, official reports and stories two or more publishers carry to researcher-deep, and severity 3 or exploited events to updater-deep and followup-deep; routine work stays on the base roles. Reviewers stay on Sonnet: `node scripts/review.mjs errors` counts corrections by the role and model that wrote the event, so the owner can see whether the writer or the reviewer is the weak point. Deleting a deep role sends its work back to the base role. Owner, 2026-11-23 (set directly, not via scripts/improve.mjs apply, which is refused while second-review corrections exceed 15%): make the pipeline cost-conscious, Opus ONLY where fully needed. The #127 accuracy evals showed the Opus deep roles were not corrected less often than Sonnet (followup-deep 64% corrected, updater 58%, researcher-deep 40% vs researcher 37%), so researcher-deep, updater-deep, followup-deep, editor and tabletop moved from Opus to Sonnet and classifier and moderator from Sonnet to Haiku; the demoted roles are compensated by detailed-harness prompts in docs/jobs.md (explicit numbered steps, the most-common-correction lessons inline, a required output shape and a turn-budget stop) so the cheaper model holds quality. Opus now runs only exploit-analyst, security-review and analysis, where judgment errors are costliest. The deep roles REMAIN (now Sonnet with more turns and a fuller prompt than the base role); routing.mjs roleFor/baseRole only check that the deep role exists. min_tier for the deep roles is now sonnet (they never drop to Haiku). Turn caps (owner, 2026-11-23, \"make this highly efficient\"): every turn re-reads the whole conversation (986 M cache-read tokens against 7.8 M written in three days), so max_turns of the twelve loop roles is set from the usage ledger of 19 to 22 November: the 90th percentile of the turns of successful runs that changed something, divided by 0.8, because every worker is told its budget and to stop researching and write its run log at 80% of it (scripts/run-job.mjs turnBudgetNote). researcher 60 -> 36 (p90 28), researcher-deep 70 -> 44 (35), reviewer 60 -> 36 (28), gap 45 -> 20 (15), updater 45 -> 24 (19), updater-deep 50 -> 30 (24, all successful runs: none changed anything yet), outage 40 -> 14 (10), claims 40 -> 14 (11), grid 40 -> 14 (9), fixer 30 -> 14 (9). followup 60 -> 20 and followup-deep 60 -> 18 are hard caps for the new batches of two events (config/pipeline.json followup_desk; measured about 8 turns an event at the median when one run took five). A worker that reaches its cap ends as `capped` in the ledger, the script logs what it had not finished as open leads (unfinishedLog) and the items stay in their queue. Roles with fewer than ten productive runs in the ledger keep their caps until there is data. Owner, 2026-11-25: the Library's four no-tools roles (library-reader on Haiku, library-writer, library-reviewer and library-auditor on Sonnet) run one turn with the empty `none` toolset through scripts/lib/oneshot.mjs, never with tools. They are listed in `frozen`: the improver cannot change their model or max_turns (scripts/improve.mjs checkChange refuses it); only the owner edits them, directly in this file. The reviewer and auditor are also in min_tier at sonnet. Owner, 2026-11-28: the matching desks' four no-tools roles (scripts/match-desk.mjs) are frozen too; the two proposers (match-alias-proposer, match-range-reader) run on `backfill_model` (Sonnet) until their desk's backfill queue first empties (data/match/desk.json backfill_done_at) and on `model` (Haiku) for the hourly runs after it; the two checkers stay on Sonnet always. Owner, 2026-11-27 (match schema 12.4): the gold set is labelled by two independent no-tools roles with different prompts, match-gold-labeller-1 on Sonnet and match-gold-labeller-2 on Opus (scripts/match-desk.mjs run match-gold); both are frozen, and neither has a backfill_model: the two models are the point of the check.",
- "api_models": {
-  "_note": "The Claude API model id behind each model alias, for the callers that use the API directly instead of the claude CLI (the matching desks, scripts/lib/claude-api.mjs; owner 2026-11-29). Ids from https://platform.claude.com/docs/en/about-claude/models.md (read 2026-11-29). A role's `model` stays the alias; change an id here when a newer model should take an alias.",
-  "sonnet": "claude-sonnet-5-5",
-  "haiku": "claude-haiku-5-5",
-  "opus": "claude-opus-5-5"
- },
- "toolsets": {
-  "research": [
-   "Bash(node scripts/q.mjs:*)",
-   "Bash(node scripts/review.mjs:*)",
-   "Bash(node scripts/fuse.mjs:*)",
-   "Bash(node scripts/build.mjs:*)",
-   "Bash(node scripts/lib/validate.mjs:*)",
-   "Bash(node scripts/evals.mjs:*)",
-   "Bash(node scripts/job-prompt.mjs:*)",
-   "Bash(node scripts/metrics.mjs:*)",
-   "Bash(node scripts/improve.mjs:*)",
-   "Bash(node scripts/updates.mjs:*)",
-   "Bash(node scripts/outage-desk.mjs:*)",
-   "Bash(node scripts/grid-desk.mjs:*)",
-   "Bash(node scripts/claims-desk.mjs:*)",
-   "Bash(node scripts/classify.mjs:*)",
-   "Bash(node scripts/security-check.mjs:*)",
-   "Bash(node scripts/feed-check.mjs:*)",
-   "Bash(node scripts/status-pages.mjs:*)",
-   "Bash(node scripts/issues.mjs:*)",
-   "Bash(node scripts/chat.mjs:*)",
-   "Bash(node scripts/budget.mjs:*)",
-   "Bash(node scripts/data-branch.mjs:*)",
-   "Bash(date:*)",
-   "Read",
-   "Write",
-   "Edit",
-   "Glob",
-   "Grep",
-   "WebFetch",
-   "WebSearch"
+  "_note": "Which model, how many turns and which tools each worker role gets when scripts/run-job.mjs starts it. Haiku for sorting and mechanical checks, Sonnet for research, review and writing, Opus only where judgment errors are costly. The improver job may move a role one tier or max_turns by at most a quarter a day within the bounds in scripts/improve.mjs; roles listed in min_tier never drop below it. Every worker is denied git and file deletion; tools are the smallest set the role needs. Owner, 2026-11-21 (accuracy first: the second review corrected 34% of events against a target under 10%): Opus where it counts, as a routing rule, not a global switch. researcher-deep, updater-deep and followup-deep are the same jobs as researcher, updater and followup (same prompts); scripts/lib/routing.mjs sends incidents, exploited flaws, official reports and stories two or more publishers carry to researcher-deep, and severity 3 or exploited events to updater-deep and followup-deep; routine work stays on the base roles. Reviewers stay on Sonnet: `node scripts/review.mjs errors` counts corrections by the role and model that wrote the event, so the owner can see whether the writer or the reviewer is the weak point. Deleting a deep role sends its work back to the base role. Owner, 2026-11-23 (set directly, not via scripts/improve.mjs apply, which is refused while second-review corrections exceed 15%): make the pipeline cost-conscious, Opus ONLY where fully needed. The #127 accuracy evals showed the Opus deep roles were not corrected less often than Sonnet (followup-deep 64% corrected, updater 58%, researcher-deep 40% vs researcher 37%), so researcher-deep, updater-deep, followup-deep, editor and tabletop moved from Opus to Sonnet and classifier and moderator from Sonnet to Haiku; the demoted roles are compensated by detailed-harness prompts in docs/jobs.md (explicit numbered steps, the most-common-correction lessons inline, a required output shape and a turn-budget stop) so the cheaper model holds quality. Opus now runs only exploit-analyst, security-review and analysis, where judgment errors are costliest. The deep roles REMAIN (now Sonnet with more turns and a fuller prompt than the base role); routing.mjs roleFor/baseRole only check that the deep role exists. min_tier for the deep roles is now sonnet (they never drop to Haiku). Turn caps (owner, 2026-11-23, \"make this highly efficient\"): every turn re-reads the whole conversation (986 M cache-read tokens against 7.8 M written in three days), so max_turns of the twelve loop roles is set from the usage ledger of 19 to 22 November: the 90th percentile of the turns of successful runs that changed something, divided by 0.8, because every worker is told its budget and to stop researching and write its run log at 80% of it (scripts/run-job.mjs turnBudgetNote). researcher 60 -> 36 (p90 28), researcher-deep 70 -> 44 (35), reviewer 60 -> 36 (28), gap 45 -> 20 (15), updater 45 -> 24 (19), updater-deep 50 -> 30 (24, all successful runs: none changed anything yet), outage 40 -> 14 (10), claims 40 -> 14 (11), grid 40 -> 14 (9), fixer 30 -> 14 (9). followup 60 -> 20 and followup-deep 60 -> 18 are hard caps for the new batches of two events (config/pipeline.json followup_desk; measured about 8 turns an event at the median when one run took five). A worker that reaches its cap ends as `capped` in the ledger, the script logs what it had not finished as open leads (unfinishedLog) and the items stay in their queue. Roles with fewer than ten productive runs in the ledger keep their caps until there is data. Owner, 2026-11-25: the Library's four no-tools roles (library-reader on Haiku, library-writer, library-reviewer and library-auditor on Sonnet) run one turn with the empty `none` toolset through scripts/lib/oneshot.mjs, never with tools. They are listed in `frozen`: the improver cannot change their model or max_turns (scripts/improve.mjs checkChange refuses it); only the owner edits them, directly in this file. The reviewer and auditor are also in min_tier at sonnet. Owner, 2026-11-28: the matching desks' four no-tools roles (scripts/match-desk.mjs) are frozen too; the two proposers (match-alias-proposer, match-range-reader) run on `backfill_model` (Sonnet) until their desk's backfill queue first empties (data/match/desk.json backfill_done_at) and on `model` (Haiku) for the hourly runs after it; the two checkers stay on Sonnet always. Owner, 2026-11-27 (match schema 12.4): the gold set is labelled by two independent no-tools roles with different prompts, match-gold-labeller-1 on Sonnet and match-gold-labeller-2 on Opus (scripts/match-desk.mjs run match-gold); both are frozen, and neither has a backfill_model: the two models are the point of the check.",
+  "api_models": {
+    "_note": "The Claude API model id behind each model alias, for the callers that use the API directly instead of the claude CLI (the matching desks, scripts/lib/claude-api.mjs; owner 2026-11-29). Ids from https://platform.claude.com/docs/en/about-claude/models.md (read 2026-11-29). A role's `model` stays the alias; change an id here when a newer model should take an alias.",
+    "sonnet": "claude-sonnet-5-5",
+    "haiku": "claude-haiku-5-5",
+    "opus": "claude-opus-5-5"
+  },
+  "toolsets": {
+    "research": [
+      "Bash(node scripts/q.mjs:*)",
+      "Bash(node scripts/review.mjs:*)",
+      "Bash(node scripts/fuse.mjs:*)",
+      "Bash(node scripts/build.mjs:*)",
+      "Bash(node scripts/lib/validate.mjs:*)",
+      "Bash(node scripts/evals.mjs:*)",
+      "Bash(node scripts/job-prompt.mjs:*)",
+      "Bash(node scripts/metrics.mjs:*)",
+      "Bash(node scripts/improve.mjs:*)",
+      "Bash(node scripts/updates.mjs:*)",
+      "Bash(node scripts/outage-desk.mjs:*)",
+      "Bash(node scripts/grid-desk.mjs:*)",
+      "Bash(node scripts/claims-desk.mjs:*)",
+      "Bash(node scripts/classify.mjs:*)",
+      "Bash(node scripts/security-check.mjs:*)",
+      "Bash(node scripts/feed-check.mjs:*)",
+      "Bash(node scripts/status-pages.mjs:*)",
+      "Bash(node scripts/issues.mjs:*)",
+      "Bash(node scripts/chat.mjs:*)",
+      "Bash(node scripts/budget.mjs:*)",
+      "Bash(node scripts/data-branch.mjs:*)",
+      "Bash(date:*)",
+      "Read",
+      "Write",
+      "Edit",
+      "Glob",
+      "Grep",
+      "WebFetch",
+      "WebSearch"
+    ],
+    "local": [
+      "Bash(node scripts/q.mjs:*)",
+      "Bash(node scripts/review.mjs:*)",
+      "Bash(node scripts/fuse.mjs:*)",
+      "Bash(node scripts/build.mjs:*)",
+      "Bash(node scripts/lib/validate.mjs:*)",
+      "Bash(node scripts/evals.mjs:*)",
+      "Bash(node scripts/job-prompt.mjs:*)",
+      "Bash(node scripts/metrics.mjs:*)",
+      "Bash(node scripts/improve.mjs:*)",
+      "Bash(node scripts/updates.mjs:*)",
+      "Bash(node scripts/outage-desk.mjs:*)",
+      "Bash(node scripts/grid-desk.mjs:*)",
+      "Bash(node scripts/claims-desk.mjs:*)",
+      "Bash(node scripts/classify.mjs:*)",
+      "Bash(node scripts/security-check.mjs:*)",
+      "Bash(node scripts/feed-check.mjs:*)",
+      "Bash(node scripts/status-pages.mjs:*)",
+      "Bash(node scripts/issues.mjs:*)",
+      "Bash(node scripts/chat.mjs:*)",
+      "Bash(node scripts/budget.mjs:*)",
+      "Bash(node scripts/data-branch.mjs:*)",
+      "Bash(date:*)",
+      "Read",
+      "Write",
+      "Edit",
+      "Glob",
+      "Grep"
+    ],
+    "research-noissues": [
+      "Bash(node scripts/q.mjs:*)",
+      "Bash(node scripts/review.mjs:*)",
+      "Bash(node scripts/fuse.mjs:*)",
+      "Bash(node scripts/build.mjs:*)",
+      "Bash(node scripts/lib/validate.mjs:*)",
+      "Bash(node scripts/evals.mjs:*)",
+      "Bash(node scripts/job-prompt.mjs:*)",
+      "Bash(node scripts/metrics.mjs:*)",
+      "Bash(node scripts/improve.mjs:*)",
+      "Bash(node scripts/updates.mjs:*)",
+      "Bash(node scripts/outage-desk.mjs:*)",
+      "Bash(node scripts/grid-desk.mjs:*)",
+      "Bash(node scripts/claims-desk.mjs:*)",
+      "Bash(node scripts/classify.mjs:*)",
+      "Bash(node scripts/security-check.mjs:*)",
+      "Bash(node scripts/feed-check.mjs:*)",
+      "Bash(node scripts/status-pages.mjs:*)",
+      "Bash(node scripts/issues.mjs:*)",
+      "Bash(node scripts/chat.mjs:*)",
+      "Bash(node scripts/budget.mjs:*)",
+      "Bash(node scripts/data-branch.mjs:*)",
+      "Bash(date:*)",
+      "Read",
+      "Write",
+      "Edit",
+      "Glob",
+      "Grep",
+      "WebFetch",
+      "WebSearch"
+    ],
+    "sort": [
+      "Bash(node scripts/q.mjs:*)",
+      "Bash(node scripts/review.mjs:*)",
+      "Bash(node scripts/fuse.mjs:*)",
+      "Bash(node scripts/build.mjs:*)",
+      "Bash(node scripts/lib/validate.mjs:*)",
+      "Bash(node scripts/evals.mjs:*)",
+      "Bash(node scripts/job-prompt.mjs:*)",
+      "Bash(node scripts/metrics.mjs:*)",
+      "Bash(node scripts/improve.mjs:*)",
+      "Bash(node scripts/updates.mjs:*)",
+      "Bash(node scripts/outage-desk.mjs:*)",
+      "Bash(node scripts/grid-desk.mjs:*)",
+      "Bash(node scripts/claims-desk.mjs:*)",
+      "Bash(node scripts/classify.mjs:*)",
+      "Bash(node scripts/security-check.mjs:*)",
+      "Bash(node scripts/feed-check.mjs:*)",
+      "Bash(node scripts/status-pages.mjs:*)",
+      "Bash(node scripts/issues.mjs:*)",
+      "Bash(node scripts/chat.mjs:*)",
+      "Bash(node scripts/budget.mjs:*)",
+      "Bash(node scripts/data-branch.mjs:*)",
+      "Bash(date:*)",
+      "Read",
+      "Write"
+    ],
+    "none": []
+  },
+  "deny": [
+    "Bash(git:*)",
+    "Bash(gh:*)",
+    "Bash(rm:*)",
+    "Bash(curl:*)",
+    "Bash(wget:*)",
+    "Bash(node -e:*)",
+    "Bash(node -p:*)",
+    "Bash(node --eval:*)",
+    "Bash(node --print:*)",
+    "Bash(node --import:*)",
+    "Bash(node --require:*)",
+    "Bash(node -r:*)",
+    "Read(//proc/**)",
+    "Read(~/.claude/**)",
+    "Read(~/.config/**)",
+    "Read(~/.ssh/**)",
+    "Read(~/.ccr/**)",
+    "Read(~/.git-credentials)",
+    "Edit(./scripts/**)",
+    "Edit(./site/**)",
+    "Edit(./.github/**)",
+    "Edit(./.claude/**)",
+    "Edit(./package.json)",
+    "Edit(./tests/**)",
+    "Edit(./config/models.json)"
   ],
-  "local": [
-   "Bash(node scripts/q.mjs:*)",
-   "Bash(node scripts/review.mjs:*)",
-   "Bash(node scripts/fuse.mjs:*)",
-   "Bash(node scripts/build.mjs:*)",
-   "Bash(node scripts/lib/validate.mjs:*)",
-   "Bash(node scripts/evals.mjs:*)",
-   "Bash(node scripts/job-prompt.mjs:*)",
-   "Bash(node scripts/metrics.mjs:*)",
-   "Bash(node scripts/improve.mjs:*)",
-   "Bash(node scripts/updates.mjs:*)",
-   "Bash(node scripts/outage-desk.mjs:*)",
-   "Bash(node scripts/grid-desk.mjs:*)",
-   "Bash(node scripts/claims-desk.mjs:*)",
-   "Bash(node scripts/classify.mjs:*)",
-   "Bash(node scripts/security-check.mjs:*)",
-   "Bash(node scripts/feed-check.mjs:*)",
-   "Bash(node scripts/status-pages.mjs:*)",
-   "Bash(node scripts/issues.mjs:*)",
-   "Bash(node scripts/chat.mjs:*)",
-   "Bash(node scripts/budget.mjs:*)",
-   "Bash(node scripts/data-branch.mjs:*)",
-   "Bash(date:*)",
-   "Read",
-   "Write",
-   "Edit",
-   "Glob",
-   "Grep"
+  "frozen": [
+    "library-reader",
+    "library-writer",
+    "library-reviewer",
+    "library-auditor",
+    "match-alias-proposer",
+    "match-alias-checker",
+    "match-range-reader",
+    "match-range-checker",
+    "match-gold-labeller-1",
+    "match-gold-labeller-2"
   ],
-  "research-noissues": [
-   "Bash(node scripts/q.mjs:*)",
-   "Bash(node scripts/review.mjs:*)",
-   "Bash(node scripts/fuse.mjs:*)",
-   "Bash(node scripts/build.mjs:*)",
-   "Bash(node scripts/lib/validate.mjs:*)",
-   "Bash(node scripts/evals.mjs:*)",
-   "Bash(node scripts/job-prompt.mjs:*)",
-   "Bash(node scripts/metrics.mjs:*)",
-   "Bash(node scripts/improve.mjs:*)",
-   "Bash(node scripts/updates.mjs:*)",
-   "Bash(node scripts/outage-desk.mjs:*)",
-   "Bash(node scripts/grid-desk.mjs:*)",
-   "Bash(node scripts/claims-desk.mjs:*)",
-   "Bash(node scripts/classify.mjs:*)",
-   "Bash(node scripts/security-check.mjs:*)",
-   "Bash(node scripts/feed-check.mjs:*)",
-   "Bash(node scripts/status-pages.mjs:*)",
-   "Bash(node scripts/issues.mjs:*)",
-   "Bash(node scripts/chat.mjs:*)",
-   "Bash(node scripts/budget.mjs:*)",
-   "Bash(node scripts/data-branch.mjs:*)",
-   "Bash(date:*)",
-   "Read",
-   "Write",
-   "Edit",
-   "Glob",
-   "Grep",
-   "WebFetch",
-   "WebSearch"
-  ],
-  "sort": [
-   "Bash(node scripts/q.mjs:*)",
-   "Bash(node scripts/review.mjs:*)",
-   "Bash(node scripts/fuse.mjs:*)",
-   "Bash(node scripts/build.mjs:*)",
-   "Bash(node scripts/lib/validate.mjs:*)",
-   "Bash(node scripts/evals.mjs:*)",
-   "Bash(node scripts/job-prompt.mjs:*)",
-   "Bash(node scripts/metrics.mjs:*)",
-   "Bash(node scripts/improve.mjs:*)",
-   "Bash(node scripts/updates.mjs:*)",
-   "Bash(node scripts/outage-desk.mjs:*)",
-   "Bash(node scripts/grid-desk.mjs:*)",
-   "Bash(node scripts/claims-desk.mjs:*)",
-   "Bash(node scripts/classify.mjs:*)",
-   "Bash(node scripts/security-check.mjs:*)",
-   "Bash(node scripts/feed-check.mjs:*)",
-   "Bash(node scripts/status-pages.mjs:*)",
-   "Bash(node scripts/issues.mjs:*)",
-   "Bash(node scripts/chat.mjs:*)",
-   "Bash(node scripts/budget.mjs:*)",
-   "Bash(node scripts/data-branch.mjs:*)",
-   "Bash(date:*)",
-   "Read",
-   "Write"
-  ],
-  "none": []
- },
- "deny": [
-  "Bash(git:*)",
-  "Bash(gh:*)",
-  "Bash(rm:*)",
-  "Bash(curl:*)",
-  "Bash(wget:*)",
-  "Bash(node -e:*)",
-  "Bash(node -p:*)",
-  "Bash(node --eval:*)",
-  "Bash(node --print:*)",
-  "Bash(node --import:*)",
-  "Bash(node --require:*)",
-  "Bash(node -r:*)",
-  "Read(//proc/**)",
-  "Read(~/.claude/**)",
-  "Read(~/.config/**)",
-  "Read(~/.ssh/**)",
-  "Read(~/.ccr/**)",
-  "Read(~/.git-credentials)",
-  "Edit(./scripts/**)",
-  "Edit(./site/**)",
-  "Edit(./.github/**)",
-  "Edit(./.claude/**)",
-  "Edit(./package.json)",
-  "Edit(./tests/**)",
-  "Edit(./config/models.json)"
- ],
- "frozen": [
-  "library-reader",
-  "library-writer",
-  "library-reviewer",
-  "library-auditor",
-  "match-alias-proposer",
-  "match-alias-checker",
-  "match-range-reader",
-  "match-range-checker",
-  "match-gold-labeller-1",
-  "match-gold-labeller-2"
- ],
- "min_tier": {
-  "exploit-analyst": "sonnet",
-  "analysis": "sonnet",
-  "security-review": "sonnet",
-  "reviewer": "sonnet",
-  "researcher-deep": "sonnet",
-  "updater-deep": "sonnet",
-  "followup-deep": "sonnet",
-  "library-reviewer": "sonnet",
-  "library-auditor": "sonnet"
- },
- "roles": {
-  "researcher": {
-   "model": "sonnet",
-   "max_turns": 36,
-   "tools": "research",
-   "timeout_min": 20
+  "min_tier": {
+    "exploit-analyst": "sonnet",
+    "analysis": "sonnet",
+    "security-review": "sonnet",
+    "reviewer": "sonnet",
+    "researcher-deep": "sonnet",
+    "updater-deep": "sonnet",
+    "followup-deep": "sonnet",
+    "library-reviewer": "sonnet",
+    "library-auditor": "sonnet"
   },
-  "researcher-deep": {
-   "model": "sonnet",
-   "max_turns": 44,
-   "tools": "research",
-   "timeout_min": 25
+  "roles": {
+    "researcher": {
+      "model": "sonnet",
+      "max_turns": 36,
+      "tools": "research",
+      "timeout_min": 20
+    },
+    "researcher-deep": {
+      "model": "sonnet",
+      "max_turns": 44,
+      "tools": "research",
+      "timeout_min": 25
+    },
+    "gap": {
+      "model": "sonnet",
+      "max_turns": 20,
+      "tools": "research",
+      "timeout_min": 20
+    },
+    "regional-researcher": {
+      "model": "sonnet",
+      "max_turns": 60,
+      "tools": "research",
+      "timeout_min": 25
+    },
+    "reviewer": {
+      "model": "sonnet",
+      "max_turns": 36,
+      "tools": "research",
+      "timeout_min": 20
+    },
+    "backlog-triager": {
+      "model": "haiku",
+      "max_turns": 15,
+      "tools": "sort",
+      "timeout_min": 8
+    },
+    "exploit-analyst": {
+      "model": "opus",
+      "max_turns": 50,
+      "tools": "research",
+      "timeout_min": 25
+    },
+    "fixer": {
+      "model": "sonnet",
+      "max_turns": 14,
+      "tools": "research",
+      "timeout_min": 15
+    },
+    "moderator": {
+      "model": "haiku",
+      "max_turns": 25,
+      "tools": "sort",
+      "timeout_min": 10
+    },
+    "triage": {
+      "model": "haiku",
+      "max_turns": 30,
+      "tools": "local",
+      "timeout_min": 10
+    },
+    "steward": {
+      "model": "haiku",
+      "max_turns": 40,
+      "tools": "local",
+      "timeout_min": 15
+    },
+    "watchdog": {
+      "model": "haiku",
+      "max_turns": 40,
+      "tools": "research",
+      "timeout_min": 15
+    },
+    "verify": {
+      "model": "sonnet",
+      "max_turns": 80,
+      "tools": "research-noissues",
+      "timeout_min": 35
+    },
+    "report-review": {
+      "model": "sonnet",
+      "max_turns": 60,
+      "tools": "research",
+      "timeout_min": 25
+    },
+    "followup": {
+      "model": "sonnet",
+      "max_turns": 20,
+      "tools": "research",
+      "timeout_min": 25
+    },
+    "followup-deep": {
+      "model": "sonnet",
+      "max_turns": 18,
+      "tools": "research",
+      "timeout_min": 30
+    },
+    "regional": {
+      "model": "sonnet",
+      "max_turns": 60,
+      "tools": "research",
+      "timeout_min": 25
+    },
+    "advisory": {
+      "model": "sonnet",
+      "max_turns": 60,
+      "tools": "research",
+      "timeout_min": 25
+    },
+    "scout": {
+      "model": "sonnet",
+      "max_turns": 50,
+      "tools": "research",
+      "timeout_min": 25
+    },
+    "brief": {
+      "model": "sonnet",
+      "max_turns": 30,
+      "tools": "local",
+      "timeout_min": 15
+    },
+    "improver": {
+      "model": "sonnet",
+      "max_turns": 40,
+      "tools": "local",
+      "timeout_min": 15
+    },
+    "analysis": {
+      "model": "opus",
+      "max_turns": 40,
+      "tools": "local",
+      "timeout_min": 25
+    },
+    "tabletop": {
+      "model": "sonnet",
+      "max_turns": 40,
+      "tools": "research",
+      "timeout_min": 25
+    },
+    "editor": {
+      "model": "sonnet",
+      "max_turns": 40,
+      "tools": "local",
+      "timeout_min": 25
+    },
+    "security-review": {
+      "model": "opus",
+      "max_turns": 50,
+      "tools": "local",
+      "timeout_min": 25
+    },
+    "updater": {
+      "model": "sonnet",
+      "max_turns": 24,
+      "tools": "research",
+      "timeout_min": 15
+    },
+    "updater-deep": {
+      "model": "sonnet",
+      "max_turns": 30,
+      "tools": "research",
+      "timeout_min": 20
+    },
+    "grid": {
+      "model": "sonnet",
+      "max_turns": 14,
+      "tools": "research",
+      "timeout_min": 15
+    },
+    "outage": {
+      "model": "sonnet",
+      "max_turns": 14,
+      "tools": "research",
+      "timeout_min": 15
+    },
+    "classifier": {
+      "model": "haiku",
+      "max_turns": 20,
+      "tools": "sort",
+      "timeout_min": 12
+    },
+    "claims": {
+      "model": "sonnet",
+      "max_turns": 14,
+      "tools": "research",
+      "timeout_min": 15
+    },
+    "library-reader": {
+      "model": "sonnet",
+      "max_turns": 1,
+      "tools": "none",
+      "timeout_min": 6
+    },
+    "library-writer": {
+      "model": "sonnet",
+      "max_turns": 1,
+      "tools": "none",
+      "timeout_min": 6
+    },
+    "library-reviewer": {
+      "model": "sonnet",
+      "max_turns": 1,
+      "tools": "none",
+      "timeout_min": 6
+    },
+    "library-auditor": {
+      "model": "sonnet",
+      "max_turns": 1,
+      "tools": "none",
+      "timeout_min": 6
+    },
+    "match-alias-proposer": {
+      "model": "haiku",
+      "backfill_model": "sonnet",
+      "max_turns": 1,
+      "tools": "none",
+      "timeout_min": 4
+    },
+    "match-alias-checker": {
+      "model": "sonnet",
+      "max_turns": 1,
+      "tools": "none",
+      "timeout_min": 4
+    },
+    "match-range-reader": {
+      "model": "haiku",
+      "backfill_model": "sonnet",
+      "max_turns": 1,
+      "tools": "none",
+      "timeout_min": 4
+    },
+    "match-range-checker": {
+      "model": "sonnet",
+      "max_turns": 1,
+      "tools": "none",
+      "timeout_min": 4
+    },
+    "match-gold-labeller-1": {
+      "model": "sonnet",
+      "max_turns": 1,
+      "tools": "none",
+      "timeout_min": 6
+    },
+    "match-gold-labeller-2": {
+      "model": "opus",
+      "max_turns": 1,
+      "tools": "none",
+      "timeout_min": 6
+    }
   },
-  "gap": {
-   "model": "sonnet",
-   "max_turns": 20,
-   "tools": "research",
-   "timeout_min": 20
-  },
-  "regional-researcher": {
-   "model": "sonnet",
-   "max_turns": 60,
-   "tools": "research",
-   "timeout_min": 25
-  },
-  "reviewer": {
-   "model": "sonnet",
-   "max_turns": 36,
-   "tools": "research",
-   "timeout_min": 20
-  },
-  "backlog-triager": {
-   "model": "haiku",
-   "max_turns": 15,
-   "tools": "sort",
-   "timeout_min": 8
-  },
-  "exploit-analyst": {
-   "model": "opus",
-   "max_turns": 50,
-   "tools": "research",
-   "timeout_min": 25
-  },
-  "fixer": {
-   "model": "sonnet",
-   "max_turns": 14,
-   "tools": "research",
-   "timeout_min": 15
-  },
-  "moderator": {
-   "model": "haiku",
-   "max_turns": 25,
-   "tools": "sort",
-   "timeout_min": 10
-  },
-  "triage": {
-   "model": "haiku",
-   "max_turns": 30,
-   "tools": "local",
-   "timeout_min": 10
-  },
-  "steward": {
-   "model": "haiku",
-   "max_turns": 40,
-   "tools": "local",
-   "timeout_min": 15
-  },
-  "watchdog": {
-   "model": "haiku",
-   "max_turns": 40,
-   "tools": "research",
-   "timeout_min": 15
-  },
-  "verify": {
-   "model": "sonnet",
-   "max_turns": 80,
-   "tools": "research-noissues",
-   "timeout_min": 35
-  },
-  "report-review": {
-   "model": "sonnet",
-   "max_turns": 60,
-   "tools": "research",
-   "timeout_min": 25
-  },
-  "followup": {
-   "model": "sonnet",
-   "max_turns": 20,
-   "tools": "research",
-   "timeout_min": 25
-  },
-  "followup-deep": {
-   "model": "sonnet",
-   "max_turns": 18,
-   "tools": "research",
-   "timeout_min": 30
-  },
-  "regional": {
-   "model": "sonnet",
-   "max_turns": 60,
-   "tools": "research",
-   "timeout_min": 25
-  },
-  "advisory": {
-   "model": "sonnet",
-   "max_turns": 60,
-   "tools": "research",
-   "timeout_min": 25
-  },
-  "scout": {
-   "model": "sonnet",
-   "max_turns": 50,
-   "tools": "research",
-   "timeout_min": 25
-  },
-  "brief": {
-   "model": "sonnet",
-   "max_turns": 30,
-   "tools": "local",
-   "timeout_min": 15
-  },
-  "improver": {
-   "model": "sonnet",
-   "max_turns": 40,
-   "tools": "local",
-   "timeout_min": 15
-  },
-  "analysis": {
-   "model": "opus",
-   "max_turns": 40,
-   "tools": "local",
-   "timeout_min": 25
-  },
-  "tabletop": {
-   "model": "sonnet",
-   "max_turns": 40,
-   "tools": "research",
-   "timeout_min": 25
-  },
-  "editor": {
-   "model": "sonnet",
-   "max_turns": 40,
-   "tools": "local",
-   "timeout_min": 25
-  },
-  "security-review": {
-   "model": "opus",
-   "max_turns": 50,
-   "tools": "local",
-   "timeout_min": 25
-  },
-  "updater": {
-   "model": "sonnet",
-   "max_turns": 24,
-   "tools": "research",
-   "timeout_min": 15
-  },
-  "updater-deep": {
-   "model": "sonnet",
-   "max_turns": 30,
-   "tools": "research",
-   "timeout_min": 20
-  },
-  "grid": {
-   "model": "sonnet",
-   "max_turns": 14,
-   "tools": "research",
-   "timeout_min": 15
-  },
-  "outage": {
-   "model": "sonnet",
-   "max_turns": 14,
-   "tools": "research",
-   "timeout_min": 15
-  },
-  "classifier": {
-   "model": "haiku",
-   "max_turns": 20,
-   "tools": "sort",
-   "timeout_min": 12
-  },
-  "claims": {
-   "model": "sonnet",
-   "max_turns": 14,
-   "tools": "research",
-   "timeout_min": 15
-  },
-  "library-reader": {
-   "model": "sonnet",
-   "max_turns": 1,
-   "tools": "none",
-   "timeout_min": 6
-  },
-  "library-writer": {
-   "model": "sonnet",
-   "max_turns": 1,
-   "tools": "none",
-   "timeout_min": 6
-  },
-  "library-reviewer": {
-   "model": "sonnet",
-   "max_turns": 1,
-   "tools": "none",
-   "timeout_min": 6
-  },
-  "library-auditor": {
-   "model": "sonnet",
-   "max_turns": 1,
-   "tools": "none",
-   "timeout_min": 6
-  },
-  "match-alias-proposer": {
-   "model": "haiku",
-   "backfill_model": "sonnet",
-   "max_turns": 1,
-   "tools": "none",
-   "timeout_min": 4
-  },
-  "match-alias-checker": {
-   "model": "sonnet",
-   "max_turns": 1,
-   "tools": "none",
-   "timeout_min": 4
-  },
-  "match-range-reader": {
-   "model": "haiku",
-   "backfill_model": "sonnet",
-   "max_turns": 1,
-   "tools": "none",
-   "timeout_min": 4
-  },
-  "match-range-checker": {
-   "model": "sonnet",
-   "max_turns": 1,
-   "tools": "none",
-   "timeout_min": 4
-  },
-  "match-gold-labeller-1": {
-   "model": "sonnet",
-   "max_turns": 1,
-   "tools": "none",
-   "timeout_min": 6
-  },
-  "match-gold-labeller-2": {
-   "model": "opus",
-   "max_turns": 1,
-   "tools": "none",
-   "timeout_min": 6
-  }
- },
- "_note_guard": "Security pressure test (2026-11-30): workers read untrusted pages, feeds and issues, so a worker may run only the scripts in scripts/lib/worker-guard.mjs WORKER_SCRIPTS (no `node -e`, no gh, no git), writes only under data/ and /tmp, and never reads credential files. The PreToolUse hook scripts/worker-guard.mjs enforces this for every worker; the toolsets and deny list here are the CLI's second check and are kept equal to it by tests/unit/worker-guard.test.mjs. The improver may not change toolsets, deny or frozen: .github/workflows/bot-guard.yml refuses a bot pull request that does."
+  "_note_guard": "Security pressure test (2026-11-30): workers read untrusted pages, feeds and issues, so a worker may run only the scripts in scripts/lib/worker-guard.mjs WORKER_SCRIPTS (no `node -e`, no gh, no git), writes only under data/ and /tmp, and never reads credential files. The PreToolUse hook scripts/worker-guard.mjs enforces this for every worker; the toolsets and deny list here are the CLI's second check and are kept equal to it by tests/unit/worker-guard.test.mjs. The improver may not change toolsets, deny or frozen: .github/workflows/bot-guard.yml refuses a bot pull request that does."
 }

@@ -117,9 +117,10 @@ export function cleanCamsForSite(d, sources = SOURCES) {
   return { built_at: nowIso(), fetched_at: str(d && d.fetched_at, 30), sources: srcs, attributions, items, img };
 }
 
-/** True when the camera list is a day old (20 hours, so a daily run never slips a day) or was never fetched. */
-export function camsDue(old, now = Date.now()) {
-  const t = Date.parse(old && old.fetched_at);
+/** True when the camera list is a day old (20 hours, so a daily run never slips a day), was never fetched, or an enabled source has never been fetched. */
+export function camsDue(old, now = Date.now(), sources = SOURCES) {
+  const t = Date.parse(old && old.fetched_at), had = (old && old.sources) || {};
+  if (Object.keys(sources).some((k) => sources[k] && sources[k].enabled && !Object.prototype.hasOwnProperty.call(had, k))) return true; // a source added since the last fetch
   return !isFinite(t) || now - t >= 20 * 3600e3;
 }
 

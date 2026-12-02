@@ -658,6 +658,8 @@ async def main():
             await pg.locator("#cRows li").first.click(); await pg.wait_for_timeout(900)
             src = await pg.get_attribute("#camcard img", "src")
             ok("cams view: a row opens the camera through /api/cams/img/", bool(src) and src.startswith("/api/cams/img/tfl/00001.06511"), src)
+            kb = await pg.locator("#camcard").bounding_box(); ab = await pg.locator("aside").bounding_box()
+            ok("cams view: desktop card sits left of the right-hand panel, not over it (v2.17)", kb and ab and kb["x"] + kb["width"] <= ab["x"], (kb, ab))
             ok("cams view: sources listed with attribution", "Powered by TfL Open Data." in await pg.inner_text("#cSrcList"))
             await pg.click('button[data-view="map"]'); await pg.wait_for_timeout(400)
             ok("cams view: back to Globe closes the camera and clears the hash", await pg.locator("#camcard").count() == 0 and not pg.url.endswith("#cams") and not await pg.is_visible("#camp"))
@@ -666,6 +668,19 @@ async def main():
             host = url.split("/")[2]
             off = [u for u in reqs if not u.startswith("data:") and u.split("/")[2] != host]
             ok("cams view: no request leaves the site's own host", not off, off[:5])
+            # v2.17: on a phone the card is a sheet fixed above the dock: whole card on screen, title and close visible, close works
+            pctx = await browser.new_context(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
+            pp = await pctx.new_page(); perrs = []
+            pp.on("pageerror", lambda e: perrs.append(str(e)[:160]))
+            await pp.route("**/api/cams/**", lambda route: route.fulfill(status=200, content_type="image/jpeg", body=jpg))
+            await pp.goto(url.split("#")[0] + "#cams"); await pp.wait_for_timeout(1400)
+            await pp.locator("#cRows li").first.click(); await pp.wait_for_timeout(900)
+            kb = await pp.locator("#camcard").bounding_box(); xb = await pp.locator("#camcard .camx").bounding_box(); db = await pp.locator(".rail .sitenav").bounding_box()
+            ok("cams view: phone card fully on screen and above the dock", kb and kb["y"] >= 0 and db and kb["y"] + kb["height"] <= db["y"] + 1, (kb, db))
+            ok("cams view: phone card shows its title and close button", xb and xb["y"] >= kb["y"] and await pp.is_visible("#camcard h3"), xb)
+            await pp.locator("#camcard .camx").click(); await pp.wait_for_timeout(200)
+            ok("cams view: phone close button closes the card", await pp.locator("#camcard").count() == 0 and not perrs, perrs)
+            await pctx.close()
             ok("cams view: no script errors", not errs, errs)
             await ctx.close()
         await serve(dcam, camview)

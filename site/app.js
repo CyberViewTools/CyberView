@@ -756,10 +756,12 @@ function camClose(){clearInterval(cams.timer);cams.timer=0;cams.open=null;var k=
 /* the camera card: one camera (image, name, operator, attribution) or a group to pick from */
 function camCard(list){
   camClose();if(!list.length||!cams.data)return;
-  var host=$("tip").parentNode,k=el("section","camcard glass");k.id="camcard";k.setAttribute("aria-label","World cams");
-  var x=el("button","camx","×");x.type="button";x.setAttribute("aria-label","Close camera");x.addEventListener("click",camClose);k.appendChild(x);
+  /* phones: the card is a sheet fixed above the dock, so it lives on <body>, outside the map box that clips it (v2.17) */
+  var host=wide?$("tip").parentNode:document.body,k=el("section","camcard glass");k.id="camcard";k.setAttribute("aria-label","World cams");
+  var head=el("div","camhead"),ttl=el("h3");head.appendChild(ttl);
+  var x=el("button","camx","×");x.type="button";x.setAttribute("aria-label","Close camera");x.addEventListener("click",camClose);head.appendChild(x);k.appendChild(head);
   if(list.length>1){
-    k.appendChild(el("h3",null,fmtNum(list.length)+" cameras here"));
+    ttl.textContent=fmtNum(list.length)+" cameras here";
     var ul=el("ul","camlist");
     list.slice(0,12).forEach(function(c){var li=el("li"),b=el("button","camlink",c.name);b.type="button";b.addEventListener("click",function(){camCard([c]);});li.appendChild(b);
       li.appendChild(el("span","muted"," · "+(cams.data.sources[c.src]||{}).name));ul.appendChild(li);});
@@ -768,7 +770,7 @@ function camCard(list){
     k.appendChild(el("p","lnote","Public cameras; context, not cyber events."));
   }else{
     var c=list[0],s=cams.data.sources[c.src]||{};cams.open=c;
-    k.appendChild(el("h3",null,c.name));
+    ttl.textContent=c.name;
     var fig=el("figure","camimg"),im=el("img");im.alt="Latest still image from "+c.name+" ("+(s.operator||s.name||"camera operator")+")";im.decoding="async";
     var msg=el("figcaption","muted","Loading the latest image");
     im.addEventListener("load",function(){msg.textContent="Updated about every "+Math.round(c.refresh/60)+" min · checked "+fmtTime(new Date().toISOString());});
@@ -780,7 +782,7 @@ function camCard(list){
     if(s.page){var a=el("a",null,"Operator's page");a.href=safeUrl(s.page);a.target="_blank";a.rel="noopener noreferrer";var pa=el("p","lsrc");pa.appendChild(a);k.appendChild(pa);}
     cams.timer=setInterval(function(){if(cams.open===c&&!document.hidden)im.setAttribute("src",camImgUrl(c));},c.refresh*1000);
   }
-  host.appendChild(k);x.focus();
+  host.appendChild(k);try{x.focus({preventScroll:true});}catch(e){x.focus();}
 }
 function drawCams(){
   if(!cams.data||state.view!=="cams")return;

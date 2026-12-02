@@ -842,7 +842,7 @@ body.wall #svg{cursor:default}
 }
 @media (max-width:600px){#fs{display:none}header .top{flex-wrap:nowrap}header h1{min-width:0}}
 #toMap{position:fixed;right:14px;bottom:14px;z-index:8;box-shadow:var(--shadow)}
-@media (max-width:900px){#gridp{padding-bottom:76px}}  /* room for the floating Map button on phones */
+@media (max-width:900px){#gridp,#camp{padding-bottom:76px}}  /* room for the floating Map button on phones */
 #feed li.more{list-style:none;text-align:center;padding:6px 0 2px}#feed li.more .btn{width:100%;justify-content:center;min-height:44px}
 @media (min-width:901px) and (min-height:521px),(min-width:901px) and (pointer:fine){#toMap{display:none!important}}
 @media (max-width:900px),(max-height:520px) and (pointer:coarse){
@@ -945,6 +945,11 @@ body[data-view="grid"] header .row2,body[data-view="grid"] #filtersBtn,body[data
 body[data-view="grid"] #phoneIntro,body[data-view="grid"] #days,body[data-view="grid"] #key,body[data-view="grid"] #zlayers,body[data-view="grid"] #layers,
 body[data-view="grid"] #replay,body[data-view="grid"] #viz{display:none!important}
 body[data-view="grid"] aside>*:not(#gridp):not(#fault){display:none!important}
+body[data-view="cams"] header .row2,body[data-view="cams"] #filtersBtn,body[data-view="cams"] #stats,body[data-view="cams"] #wire,body[data-view="cams"] #wallBtn,
+body[data-view="cams"] #phoneIntro,body[data-view="cams"] #days,body[data-view="cams"] #key,body[data-view="cams"] #zlayers,body[data-view="cams"] #layers,
+body[data-view="cams"] #replay,body[data-view="cams"] #viz{display:none!important}
+body[data-view="cams"] aside>*:not(#camp):not(#fault){display:none!important}
+.camp input[type=search]{width:100%;min-width:12em}
 .gridp{gap:14px}
 .gridp .ghd{margin:0;font-size:13px;font-weight:600;line-height:1.4}
 .gridp .gat{margin:-8px 0 0;font-size:12px;color:var(--muted)}
@@ -1055,6 +1060,7 @@ body[data-view="grid"] aside>*:not(#gridp):not(#fault){display:none!important}
         <button type="button" data-view="time" aria-pressed="false">Timeline</button>
         <button type="button" data-view="graph" aria-pressed="false">Correlation</button>
         <button type="button" data-view="grid" aria-pressed="false" title="Power grid outages only (context, not cyber events)"><svg class="gico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2.5 5 13.5h6l-1 8 8-11h-6z"/></svg>Grid</button>
+        <button type="button" data-view="cams" aria-pressed="false" title="Public traffic cameras only (context, not cyber events)"><svg class="gico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6.5" width="13" height="11" rx="2"/><path d="M15.5 10.5 21.5 7v10l-6-3.5"/></svg>Cams</button>
       </div>
       <button type="button" class="btn ghost sm" id="filtersBtn" aria-expanded="false" aria-controls="chips">Filters</button>
       <div class="stats" id="stats" aria-live="polite">Loading events</div>
@@ -1160,6 +1166,24 @@ body[data-view="grid"] aside>*:not(#gridp):not(#fault){display:none!important}
     <div class="pane" id="kev" hidden></div>
     <div class="pane" id="pat" hidden></div>
     <div class="pane" id="ins" hidden></div>
+    <div class="pane gridp camp" id="camp" hidden>
+      <p class="ghd">Public traffic cameras &mdash; context, not cyber events. Cameras that road agencies publish on purpose.</p>
+      <p class="gat" id="cAt"></p>
+      <section class="gsec" aria-labelledby="cListH">
+        <h3 id="cListH">Cameras</h3>
+        <div class="gfil">
+          <div class="tools gtools"><select id="cSrc" aria-label="Place"><option value="">All places</option></select></div>
+          <div class="tools gtools"><input type="search" id="cQ" placeholder="Search a road or place" aria-label="Search cameras" autocomplete="off" maxlength="60"></div>
+        </div>
+        <p class="gcount" id="cCount" aria-live="polite"></p>
+        <ul class="glist" id="cRows"></ul>
+      </section>
+      <section class="gsec" aria-labelledby="cSrcH">
+        <h3 id="cSrcH">Sources</h3>
+        <ul class="glist" id="cSrcList"></ul>
+        <p class="cav">Images come through CyberView's own server, so the camera's operator never sees you, and nothing you search is sent anywhere. Still images, refreshed while a camera is open; no video. The camera list is read once a day by a script, with no AI model.</p>
+      </section>
+    </div>
     <div class="pane gridp" id="gridp" hidden>
       <p class="ghd">Power grid outages &mdash; context, not cyber events. Operators' own reports; customers are accounts, not people.</p>
       <p class="gat" id="gAt"></p>

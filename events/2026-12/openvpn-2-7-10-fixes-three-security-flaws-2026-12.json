@@ -1,0 +1,66 @@
+{
+  "actor": "",
+  "attack": [],
+  "cves": ["CVE-2026-142094", "CVE-2026-135412", "CVE-2026-142125"],
+  "products": ["OpenVPN"],
+  "severity": 2,
+  "status": "confirmed",
+  "source_tier": "established",
+  "first_seen": "2026-12-03T00:32:14Z",
+  "updated_at": "2026-12-03T00:32:58Z",
+  "pin_type": "none",
+  "validation": {
+    "state": "single_source",
+    "checked_at": "2026-12-03T00:32:58Z",
+    "note": "Only Linuxiac is cited. OpenVPN's own v2.7.10 release page on GitHub was read and lists the same three fixes, but its address is a tag page that the build refuses as a source."
+  },
+  "surface": {
+    "value": "edge-appliance",
+    "basis": "inferred"
+  },
+  "category": "vuln",
+  "country": "",
+  "date": "2026-12-02",
+  "date_note": "Linuxiac's article is dated 2 December; the GitHub release page also shows 2 December (no year in the view read).",
+  "org": "OpenVPN",
+  "place": "",
+  "lat": null,
+  "lng": null,
+  "geo_basis": "software release; no location stated",
+  "title": "OpenVPN 2.7.10 fixes three security vulnerabilities",
+  "summary": "Linuxiac reports that OpenVPN 2.7.10 fixes three security vulnerabilities. CVE-2026-142094 could cause OpenVPN to crash when processing malformed UDP traffic. CVE-2026-135412 affects mbedTLS builds, where oversized certificates could monopolize CPU resources during TLS negotiation. CVE-2026-142125 concerns potential abuse of the DNS configuration mechanism on platforms other than Windows. The article lists no affected versions.",
+  "plain": "OpenVPN 2.7.10 fixes three security flaws: a crash on malformed network traffic, CPU exhaustion from oversized certificates on mbedTLS builds, and possible abuse of DNS configuration on non-Windows systems.",
+  "exec": "OpenVPN 2.7.10 fixes three security flaws; the article does not say any were exploited.",
+  "action": "General advice: update OpenVPN deployments to 2.7.10, the release that carries these fixes, and read its release notes.",
+  "tags": [],
+  "sector": "Cross-sector",
+  "sectors": {
+    "values": ["cross-sector"],
+    "basis": "inferred"
+  },
+  "sources": [
+    {
+      "name": "Linuxiac",
+      "url": "https://linuxiac.com/openvpn-2-7-10-fixes-security-vulnerabilities-and-dco-crashes/",
+      "published": "2026-12-02"
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://linuxiac.com/openvpn-2-7-10-fixes-security-vulnerabilities-and-dco-crashes/",
+      "quote": "could cause OpenVPN to crash when processing malformed UDP traffic"
+    }
+  ],
+  "report": {
+    "doc_id": "",
+    "iocs_available": false,
+    "key_findings": [
+      "OpenVPN 2.7.10 lists three security fixes: a UDP crash, mbedTLS CPU starvation and DNS configuration hardening."
+    ],
+    "published": "2026-12-02",
+    "publisher": "Linuxiac",
+    "publisher_type": "news",
+    "read_depth": "full",
+    "recommendations": []
+  }
+}

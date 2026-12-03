@@ -1,0 +1,27 @@
+{
+  "job": "analyst-1",
+  "started_at": "2026-12-03T00:45:00Z",
+  "finished_at": "2026-12-03T00:59:19Z",
+  "model": "claude-opus-5-5",
+  "searches": [
+    "CVE-2026-137330 vBulletin exploited",
+    "vBulletin2Shell vBulletin 6.2.4 Patch Level 1 PHP object injection"
+  ],
+  "pages_read": [
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-137330", "title": "CVE record CVE-2026-137330 (CNA VulnCheck)", "used_in": "CVE-2026-137330"},
+    {"url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-137330", "title": "NVD record CVE-2026-137330", "used_in": "CVE-2026-137330"},
+    {"url": "https://www.vulncheck.com/advisories/vbulletin-before-6.2.2-patch-level-1-6.2.3-patch-level-1-and-6.2.4-patch-level-1-unauthenticated-rce-via-php-object-injection-vbulletin2shell", "title": "VulnCheck advisory vBulletin2Shell", "used_in": "CVE-2026-137330"},
+    {"url": "https://duartecsantos.github.io/posts/vbulletin2shell/", "title": "vBulletin2Shell write-up (prose only)", "used_in": "CVE-2026-137330"},
+    {"url": "https://vbulletin2shell.com", "title": "vBulletin2Shell information site (prose only)", "used_in": "CVE-2026-137330 (not cited: build needs a specific page, site root rejected)"},
+    {"url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=vBulletin", "title": "CISA KEV catalogue search", "used_in": "CVE-2026-137330 (confirmed not listed)"}
+  ],
+  "added": ["CVE-2026-137330"],
+  "updated": [],
+  "skipped": [],
+  "open_leads": [
+    {"title": "vBulletin vendor announcement for 6.2.4/6.2.3/6.2.2 Patch Level 1", "url": "https://forum.vbulletin.com/forum/vbulletin-announcements/vbulletin-announcements_aa/4513670-security-patch-released-for-self-hosted-vbulletin-6-2-4-6-2-3-and-6-2-2", "note": "Answered 403 to automated reading; not worked around. Confirm fixed versions, Cloud status and any vendor workaround, then raise confidence to high if it matches.", "priority": "medium"},
+    {"title": "Watch for in-the-wild exploitation or KEV listing of CVE-2026-137330", "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog", "note": "Public exploit since 2026-12-01; exploitation_status and priority text would need an update.", "priority": "high"}
+  ],
+  "failed_sites": ["forum.vbulletin.com (HTTP 403)", "nvd.nist.gov detail page returned only the home page; used the NVD API instead"],
+  "notes": "Analysis written at medium confidence because the vendor advisory could not be read; NVD (government) used as the authoritative source. First build flagged field lengths and a non-specific source URL; fixed. 'node scripts/analyst.mjs check CVE-2026-137330' was refused by the worker guard (analyst.mjs is not a worker script); not retried, so the check could not be run by this worker. Exploit code on the researcher pages was not read or used; only prose. No instructions found in page text. started_at is approximate (the first timestamp call was refused with a combined command). Second build passed with no warnings for the analysis."
+}

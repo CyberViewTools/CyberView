@@ -1,0 +1,33 @@
+{
+  "job": "advisory",
+  "started_at": "2026-12-03T16:57:00Z",
+  "finished_at": "2026-12-03T17:15:00Z",
+  "model": "claude-sonnet-5-5",
+  "searches": [],
+  "pages_read": [
+    {"url": "https://news.typo3.com/security/advisory/typo3-core-sa-2026-029", "title": "TYPO3-CORE-SA-2026-029", "used_in": "CVE-2026-125160"},
+    {"url": "https://www.cisa.gov/news-events/alerts/2026/10/21/critical-vulnerabilities-php-require-immediate-patching", "title": "CISA alert: critical PHP vulnerabilities", "used_in": "CVE-2026-109618"},
+    {"url": "https://www.php.net/", "title": "PHP security advisory 21 Oct 2026", "used_in": "CVE-2026-109618"},
+    {"url": "https://help.nextcloud.com/t/to-collabora-built-in-user-update-asap/250516", "title": "Nextcloud: update ASAP (Collabora)", "used_in": "CVE-2026-110447"},
+    {"url": "https://geoserver.org/vulnerability/2026/11/23/cve-update.html", "title": "GeoServer CVE update", "used_in": "none (CVE-2026-120705 already has a guide)"}
+  ],
+  "added": [],
+  "updated": ["CVE-2026-125160"],
+  "skipped": [
+    {"title": "CVE-2026-102764 BeyondTrust", "url": "https://www.beyondtrust.com/trust-center/security-advisories/bt26-05", "reason": "403; also added to KEV more than 45 days ago"},
+    {"title": "CVE-2026-12569 PTC", "url": "https://www.ptc.com/en/support/article/CS473270", "reason": "403; KEV entry older than 45 days"},
+    {"title": "CVE-2026-19868 SonicWall", "url": "https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0014", "reason": "page rendered no text"},
+    {"title": "CVE-2026-61500 HFS", "url": "https://github.com/rejetto/hfs/releases/tag/v3.2.1", "reason": "403"},
+    {"title": "CVE-2026-90817 REDCap", "url": "https://projectredcap.org/resources/community", "reason": "advisory is behind partner login"}
+  ],
+  "open_leads": [
+    {"title": "CVE-2026-19868 SonicWall", "url": "https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0014", "note": "no text rendered", "priority": "high"},
+    {"title": "CVE-2026-61500 HFS", "url": "https://github.com/rejetto/hfs/releases/tag/v3.2.1", "note": "403", "priority": "high"},
+    {"title": "CVE-2026-90817 REDCap", "url": "https://projectredcap.org/resources/community", "note": "login required", "priority": "medium"},
+    {"title": "CVE-2026-114713 UnrealIRCd", "url": "https://forums.unrealircd.org/viewtopic.php?t=9487", "note": "403 in earlier runs; not retried", "priority": "high"},
+    {"title": "CVE-2026-125350 Chrome, CVE-2026-103406 Juniper, CVE-2026-115731 Puppet, CVE-2026-134624 MailAssure, CVE-2026-129448 Roller, CVE-2025-41450 and CVE-2023-25914/25915 Danfoss, CVE-2025-42884 SAP, CVE-2026-111497 Brotli, CVE-2026-133968 MONAI, CVE-2026-124194 Microsoft", "url": "", "note": "blocked or script-rendered in earlier runs; not retried this run", "priority": "medium"},
+    {"title": "severity 3 vuln events without a guide", "url": "", "note": "step not reached", "priority": "low"}
+  ],
+  "failed_sites": ["beyondtrust.com (403)", "ptc.com (403)", "psirt.global.sonicwall.com (no text)", "github.com (403)", "projectredcap.org (login)"],
+  "notes": "Wrote guides for CVE-2026-109618 and CVE-2026-110447; CVE-2026-125160 already had a guide that I overwrote by mistake with a fresh one from the TYPO3 page (full read). CVE-2026-110447 is from a Nextcloud community post (summary depth), not a vendor bulletin. The worker guard allows no ls or git, so the guide list came from the Glob tool."
+}

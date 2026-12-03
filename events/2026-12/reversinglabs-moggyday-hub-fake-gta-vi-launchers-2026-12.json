@@ -1,7 +1,7 @@
 {
   "title": "ReversingLabs describes MoggyDay Hub, a malware distribution operation behind fake GTA VI launchers",
-  "date": "2026-12-02",
-  "date_note": "The page gives only its publication day; the report says the operation had been active for months.",
+  "date": "2026-12-03",
+  "date_note": "GBHackers' article of 3 December is the only page read; it gives no earlier day and says the operation had been active for months.",
   "category": "report",
   "severity": 2,
   "status": "developing",
@@ -24,10 +24,10 @@
   "geo_basis": "ReversingLabs, the publisher of the report; place is its headquarters, not the location of any victim",
   "pin_type": "headquarters",
   "actor": "",
-  "summary": "ReversingLabs (RL) describes MoggyDay Hub as a much broader malware distribution operation than the fake GTA VI launcher alone. It says fake gaming clients, trainers, Minecraft launchers and utilities share hub infrastructure and credential-stealing malware. RL says it assesses with high confidence that one operator runs them, and names no group. RL says its hunt returned 116 unique files on November 30.",
-  "plain": "ReversingLabs says fake game launchers and tools are tied to one malware operation that steals credentials. It does not name who runs it.",
-  "exec": "ReversingLabs says credential-stealing malware from fake game tools can put enterprise resources at risk when personal or shared devices reach corporate applications.",
-  "action": "ReversingLabs advises blocking the hub, lure and C2 domains at DNS and proxy layers, and treating any infection as full credential exposure by revoking sessions and rotating API and cloud keys.",
+  "summary": "GBHackers, relaying ReversingLabs (RL) research, describes MoggyDay Hub as a months-long operation that grew from a fake GTA VI streaming client into fake game launchers, trainers, Minecraft clients and Windows utilities delivering credential-stealing malware. GBHackers says RL assesses with high confidence that one operator runs them. It names no group.",
+  "plain": "Fake game launchers and tools are tied to one malware operation that steals credentials, according to ReversingLabs as relayed by GBHackers. No group is named.",
+  "exec": "GBHackers says gaming PCs that double as work machines put corporate accounts, cloud keys and developer secrets at risk from this credential-stealing malware.",
+  "action": "GBHackers says defenders should block the listed domains and IP addresses and hunt for unlodctr.exe running from user-writable folders.",
   "attack": [
     "malware distribution via fake game launchers",
     "credential stealer",
@@ -38,27 +38,17 @@
   ],
   "sources": [
     {
-      "name": "ReversingLabs",
-      "url": "https://www.reversinglabs.com/blog/moggyday-hub-the-operation-behind-the-fake-gta-vi-launchers",
-      "published": "2026-12-02"
-    },
-    {
       "name": "GBHackers",
       "url": "https://gbhackers.com/fake-gta-vi-launchers/",
       "published": "2026-12-03"
     }
   ],
-  "evidence": [
-    {
-      "url": "https://www.reversinglabs.com/blog/moggyday-hub-the-operation-behind-the-fake-gta-vi-launchers",
-      "quote": "returned 116 unique files on November 30"
-    }
-  ],
-  "source_tier": "primary",
+  "evidence": [],
+  "source_tier": "established",
   "validation": {
-    "state": "corroborated",
-    "checked_at": "2026-12-03T16:48:43Z",
-    "note": "ReversingLabs' own post (primary) and GBHackers' article of 3 December both state the one-operator assessment; GBHackers relays RL's research."
+    "state": "single_source",
+    "checked_at": "2026-12-03T20:12:00Z",
+    "note": "Second review: ReversingLabs' post loaded only navigation, no article body, so it could not be checked and was removed from sources; GBHackers (read) relays the one-operator assessment."
   },
   "report": {
     "publisher": "ReversingLabs",
@@ -71,9 +61,8 @@
       "Lures offer a ZIP download or a Win+R (ClickFix) command that runs a PowerShell installer"
     ],
     "recommendations": [
-      "Block the hub, lure and C2 domains at DNS and proxy layers.",
-      "Alert on waitfor.exe making network connections.",
-      "Treat any infection as full credential exposure: revoke sessions, rotate API and cloud keys."
+      "Block the listed domains and IP addresses.",
+      "Hunt for unlodctr.exe running from user-writable folders."
     ],
     "iocs_available": true,
     "read_depth": "full",

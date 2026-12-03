@@ -72,6 +72,8 @@ HOW EVERY JOB IS WRITTEN: GOAL (what a good run achieves), INPUTS (what to load 
 
 SPELLING: everything you write for the site is in Canadian English: -ize and -yze (organization, recognize, analyze), -our (colour, behaviour), -re (centre), defence, licence (the noun), catalogue. Names, titles and quotations keep their own spelling.
 
+ENGLISH: everything the site shows is in English (owner, 2026-12-02): title, summary, plain, exec, action, impact, org and each source's name. Read pages in any language, but write figures as English digits with an English qualifier ("最大62万件" is "up to 620,000", "約25억원" is "about 2.5 billion won", "8,400여" is "more than 8,400"), names in their English or romanized form ("Ann Shin Food", not "安心食品"), and a source's name as the publisher only (never its headline in the original language). The original script belongs only in evidence quotes. The build refuses an event that breaks this (`not-english`).
+
 MONEY: the site shows every amount in US dollars (owner, 2026-11-30). Write each amount exactly as the source states it, in the source's own currency, and name the currency every time: "€5,000", "EUR 11 million", "NT$17.42 million", "C$1.5 million", "A$22", "2.5 billion won". Never write a bare "$" for a currency other than the US dollar, and never convert an amount yourself: the build converts it at the rate of the event's date and keeps your amount in brackets ("about US$5,460 (26.649 lei)"), so your text and evidence quote must match the source.
 
 SETUP

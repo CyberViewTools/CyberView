@@ -306,6 +306,18 @@ export function checkEventQuality(e, { now = Date.now() } = {}) {
  * are left out for older events that lack them, so history is not reported for fields it could not have had.
  */
 export const ACCURACY_STRICT_FROM = "2026-11-22T06:00:00Z";
+export const ENGLISH_STRICT_FROM = "2000-01-01T00:00:00Z"; // every event: none failed when the check was added
+// scripts other than Latin in text the site shows: Cyrillic, Hebrew, Arabic, Thai, kana, CJK, Hangul, full-width forms
+export const FOREIGN_SCRIPT = /[\u0400-\u04FF\u0590-\u06FF\u0E00-\u0E7F\u3040-\u30FF\u3400-\u9FFF\uAC00-\uD7AF\uFF00-\uFFEF]/;
+export function englishProblems(e) {
+  const shown = [["title", e.title], ["summary", e.summary], ["plain", e.plain], ["exec", e.exec], ["action", e.action], ["impact", e.impact], ["org", e.org]];
+  for (const s of Array.isArray(e.sources) ? e.sources : []) shown.push(["sources name", s && s.name]);
+  for (const [k, v] of shown) {
+    const m = typeof v === "string" && v.match(FOREIGN_SCRIPT);
+    if (m) return `${k} has non-English text ("${v.slice(Math.max(0, m.index - 15), m.index + 15)}"): write it in English: figures in digits with an English qualifier ("up to 620,000", "about 2.5 billion won"), names in their English or romanized form; keep the original only in evidence quotes`;
+  }
+  return null;
+}
 // a figure a reader acts on in any form: 1,234 / 4.5 million / 400 / 40% (not a year, version, id, CVSS score, date or time)
 const COUNTABLE = /(?<![\w.,:/#-])(about|around|approximately|roughly|some|nearly|almost|under|less than|fewer than|up to|over|more than|at least)?\s*(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)(\s?(?:million|billion|bn|m\b|k\b)|\s?(?:%|percent|per cent))?(?![\w.,:/-]*\d)(?![\w-])/gi;
 const MONTH = /^\s*(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\b/i, MONTH_BEFORE = /\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s*$/i;
@@ -337,8 +349,12 @@ export function countables(t) {
 // (German "1.511 E-Mails" is 1,511). For quotes only, a figure of that shape also counts with its thousands reading;
 // the event's own fields are English and keep the one reading above. Not when a unit or a decimal comma follows.
 const DOT_THOUSANDS = /(?<![\d.,])\d{1,3}(?:\.\d{3})+(?!\d|,\d|\s?(?:million|billion|bn\b|m\b|k\b|%|percent|per cent))/gi;
+// A quote's own qualifier in Japanese, Chinese or Korean, read as its English class so "最大62万件" states "up to 620,000"
+// and "약 25억원" states "about 2.5 billion"; Korean 만/억 count as 万/億.
+const CJK_Q = [[/(?:延べ)?最大約?|最多|多達|多达|最高/g, "up to "], [/延べ約|大約|大约|約|约|약|近/g, "about "], [/超過|超过|逾|超/g, "over "]];
+export const cjkQualifiers = (t) => { let s = String(t || "").replace(/(\d)\s+(?=[万萬億亿만억])/g, "$1").replace(/(\d)\s?만/g, "$1万").replace(/(\d)\s?억\s?(?=\d)?/g, "$1億"); s = s.replace(/(?:up to |about )?(\d[\d,.]*[万萬億亿]?[\d,]*)\s?[件건人名명]?(?:余り|余|여)/g, "over $1"); for (const [re, q] of CJK_Q) s = s.replace(new RegExp(`(?:${re.source})\\s*(?=[\\d\\uFF10-\\uFF19])`, "g"), q); return s; };
 export function quoteCountables(t) {
-  const s = String(t || ""), out = countables(s), alt = s.replace(DOT_THOUSANDS, (m) => m.replace(/\./g, ","));
+  const s = cjkQualifiers(t), out = countables(s), alt = s.replace(DOT_THOUSANDS, (m) => m.replace(/\./g, ","));
   if (alt !== s) for (const f of countables(alt)) if (!out.some((o) => o.value === f.value && o.q === f.q && o.pct === f.pct)) out.push(f);
   return out;
 }
@@ -411,6 +427,10 @@ function accuracyProblems(e, src) {
     if (pub.includes(e.date) && !String(e.date_note || "").trim() && e.time_basis !== "occurred")
       add(lvl, "date-is-publication", `date ${e.date} is the day a source was published: if the page says when it happened, use that day; if it does not, say so in "date_note" (e.g. "the notice of ${e.date} gives no earlier date")`);
   }
+  // English only (owner, 2026-12-02): every field the site shows is written in English. Figures are written out
+  // ("up to 620,000", not "最大62万件"), names in their English or romanized form; the original script stays in evidence quotes.
+  const foreign = englishProblems(e);
+  if (foreign) add(String(e.first_seen || "") >= ENGLISH_STRICT_FROM ? "error" : "warn", "not-english", foreign);
   return out;
 }
 

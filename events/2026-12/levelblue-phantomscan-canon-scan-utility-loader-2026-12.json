@@ -1,0 +1,60 @@
+{
+  "title": "LevelBlue SpiderLabs describes PhantomScan loader that abuses a signed Canon scan utility",
+  "date": "2026-12-03",
+  "date_note": "LevelBlue's post is dated 3 December 2026 and gives no earlier day for the analysis.",
+  "category": "report",
+  "status": "confirmed",
+  "severity": 2,
+  "country": "",
+  "place": "",
+  "pin_type": "none",
+  "geo_basis": "the post names no victim organization, country or place",
+  "lat": null,
+  "lng": null,
+  "org": "LevelBlue SpiderLabs",
+  "actor": "",
+  "attack": [
+    "Email thread hijacking with a password-protected RAR attachment",
+    "DLL sideloading through a signed Canon executable",
+    "Shellcode injected into another process"
+  ],
+  "cves": [],
+  "products": [
+    "Canon scanning utility (CNMFSUT6.EXE)",
+    "Windows"
+  ],
+  "tags": [
+    "malware",
+    "phishing"
+  ],
+  "summary": "LevelBlue SpiderLabs describes \"PhantomScan\", its name for an intrusion chain, not an established malware family or attributed actor. A password-protected RAR sent inside an existing email conversation holds a shortcut that starts a script, which launches a signed Canon executable that sideloads an unsigned DLL. LevelBlue says it did not recover a final payload or establish attribution.",
+  "plain": "Researchers describe a malware chain that hides behind a genuine, signed Canon scanner program. It arrives as an attachment in an existing email conversation. The final payload was not recovered.",
+  "exec": "LevelBlue says the chain uses a legitimate signed Canon program to load malicious code, and it did not recover a final payload or establish who is behind it.",
+  "action": "LevelBlue advises inspecting password-protected archives that hold shortcuts or scripts and monitoring CNMFSUT6.EXE running from user-writable folders. It says not to block the Canon executable on its hash alone.",
+  "sources": [
+    {
+      "name": "LevelBlue SpiderLabs",
+      "url": "https://www.levelblue.com/blogs/spiderlabs-blog/phantomscan-a-multi-stage-malware-loader-abusing-canons-signed-scan-utility",
+      "published": "2026-12-03"
+    }
+  ],
+  "evidence": [],
+  "source_tier": "primary",
+  "validation": {
+    "state": "single_source",
+    "checked_at": "2026-12-03T16:42:00Z",
+    "note": "Only LevelBlue SpiderLabs' own post was read; no independent publisher found."
+  },
+  "sectors": {
+    "values": [
+      "unknown"
+    ],
+    "basis": "inferred"
+  },
+  "surface": {
+    "value": "email-phishing",
+    "basis": "stated"
+  },
+  "first_seen": "2026-12-03T16:42:00Z",
+  "updated_at": "2026-12-03T16:42:00Z"
+}

@@ -1,0 +1,36 @@
+{
+  "job": "sweep-r4",
+  "started_at": "2026-12-03T19:02:54Z",
+  "finished_at": "2026-12-03T19:20:00Z",
+  "model": "claude-sonnet-5-5",
+  "searches": [
+    "steiermark.com Hackerangriff Tourismus Website offline",
+    "AI-assisted campaign steals credentials from more than 400 organizations",
+    "Axios vulnerabilities CVE steal credentials crash Node.js",
+    "Politico European Commission IT systems down staff email VPN outage",
+    "Chinese-speaking hackers hidden backdoors government networks"
+  ],
+  "pages_read": [
+    {"url": "https://bleepingcomputer.com/news/security/ai-powered-react2keys-campaign-steals-secrets-from-400-organizations", "title": "AI-powered React2Keys campaign steals secrets from 400 organizations", "used_in": "closed as already on file"},
+    {"url": "https://github.com/axios/axios/security/advisories/GHSA-96x6-9jq2-jqcp", "title": "Node HTTP adapter may forward credentials to attacker-controlled subdomains", "used_in": "axios-node-http-adapter-credential-forwarding-formdata-dos-advisories-2026-11"},
+    {"url": "https://github.com/axios/axios/security/advisories/GHSA-2m9r-3c99-8x45", "title": "Large FormData array indices can cause denial of service during JSON conversion", "used_in": "axios-node-http-adapter-credential-forwarding-formdata-dos-advisories-2026-11"},
+    {"url": "https://executivedigest.sapo.pt/sistemas-informaticos-da-comissao-europeia-vao-abaixo-semanas-depois-de-ciberataque-funcionarios-sem-acesso-a-emails-e-documentos/", "title": "Sistemas informaticos da Comissao Europeia vao abaixo", "used_in": "european-commission-it-systems-outage-staff-email-vpn-2026-12"},
+    {"url": "https://www.heise.de/news/Aeltere-Versionen-Auch-Telegram-Chef-warnte-vor-iOS-Malware-11547732.html", "title": "Aeltere Versionen: Auch Telegram-Chef warnte vor iOS-Malware", "used_in": "closed as already on file"}
+  ],
+  "added": [
+    "axios-node-http-adapter-credential-forwarding-formdata-dos-advisories-2026-11",
+    "european-commission-it-systems-outage-staff-email-vpn-2026-12"
+  ],
+  "updated": [],
+  "skipped": [
+    {"title": "KI-Angriffskampagne: Hacker stehlen Zugangsdaten von ueber 400 Organisationen", "url": "https://www.golem.de/news/ki-angriffskampagne-hacker-stehlen-zugangsdaten-von-ueber-400-organisationen-2612-215970.html", "reason": "already on file: react2keys-react2shell-credential-theft-2026-11 (reviewed, passed); Golem page itself showed only a cookie wall"},
+    {"title": "Auch Telegram-Chef warnte vor iOS-Malware", "url": "https://www.heise.de/news/Aeltere-Versionen-Auch-Telegram-Chef-warnte-vor-iOS-Malware-11547732.html", "reason": "already on file: telegram-durov-iphone-ios-warning-2026-11 and whatsapp-malware-older-ios-minimum-15-5-2026-11; no new fact"}
+  ],
+  "open_leads": [
+    {"title": "steiermark.com - Hacker-Angriff: Naechste Tourismus-Seite offline (8d9c1326)", "url": "https://www.krone.at/4400158", "note": "krone.at could not be fetched and a search found no other report; needs a reader that can load the page", "priority": "low"},
+    {"title": "Chinese-Speaking Hackers Using Hidden Backdoors to Spy on Government Networks (fbea1b99)", "url": "https://cybersecuritynews.com/chinese-speaking-hackers/", "note": "page returned no text; original report not identified (a search suggested a Securelist report on EAGERBEE/ShadowRelay/PhantomNet but it was not read or tied to this article)", "priority": "medium"},
+    {"title": "GBHackers: Multiple Axios Vulnerabilities (fb69ee5f)", "url": "https://gbhackers.com/multiple-axios-vulnerabilities/", "note": "page returned no text; event written from the Axios GitHub advisories instead; the other advisories published 28 Nov (for example GHSA-hxh7-q3v4-r388, GHSA-r7r7-378m-mqq3, GHSA-6746-99mh-37fc) were not read", "priority": "low"}
+  ],
+  "failed_sites": ["krone.at (fetch refused)", "gbhackers.com (empty page)", "cybersecuritynews.com (empty page)", "golem.de (cookie wall only)"],
+  "notes": "Axios event rests on two GitHub advisories read through a summarising fetch tool, so the evidence list holds only the one verbatim sentence; the advisories give no CVE. Commission outage is single source (Executive Digest relaying Politico); Politico not found."
+}

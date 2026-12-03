@@ -1,0 +1,58 @@
+{
+  "actor": "",
+  "attack": [],
+  "cves": [],
+  "products": ["FitCloud"],
+  "severity": 2,
+  "status": "confirmed",
+  "source_tier": "established",
+  "first_seen": "2026-12-03T19:12:35Z",
+  "updated_at": "2026-12-03T19:12:35Z",
+  "pin_type": "country",
+  "validation": {
+    "state": "single_source",
+    "checked_at": "2026-12-03T19:12:35Z",
+    "note": "Only Boannews read, relaying Saltware's 3 December customer notice; the notice itself was not read and no second publisher was found."
+  },
+  "surface": {"value": "cloud-saas", "basis": "inferred"},
+  "category": "incident",
+  "country": "South Korea",
+  "date": "2026-12-02",
+  "date_note": "Boannews, published 3 December, says the intrusion happened on 2 December and Saltware sent its customer notice on 3 December.",
+  "org": "Saltware",
+  "place": "South Korea",
+  "lat": 36.5,
+  "lng": 127.9,
+  "geo_basis": "country only: the article does not state the company's location",
+  "title": "Saltware says an external attacker took over a FitCloud account and used a management credential to reach some customers' AWS accounts",
+  "summary": "Boannews reports that, according to Saltware's customer notice, an external attacker took over an account on its FitCloud cloud management platform on 2 December and entered internal systems. The attacker stole a management credential and used it to access some customers' AWS accounts. Saltware judges that customers' AWS access keys used for cost queries may have leaked. The article says actual spread of damage is unconfirmed.",
+  "plain": "Saltware says an outside attacker took over an account on its cloud management platform and reached some customers' AWS accounts. Customers' AWS access keys may have leaked, and the company asks them to check for exposure.",
+  "exec": "A cloud services provider says one hijacked account led to access to some customers' AWS accounts; their access keys may have leaked.",
+  "action": "Saltware advises customers who gave it access keys to disable then delete them, replace standard IAM keys and delete root keys, enable MFA on the FitCloud user, and review CloudTrail logs for unfamiliar activity.",
+  "tags": ["cloud", "third-party", "identity"],
+  "sector": "Information technology",
+  "sectors": {"values": ["information-technology"], "basis": "inferred"},
+  "sources": [
+    {
+      "name": "Boannews",
+      "url": "https://www.boannews.com/news/articleView.html?idxno=147772",
+      "published": "2026-12-03"
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://www.boannews.com/news/articleView.html?idxno=147772",
+      "quote": "실제 피해 확산 여부는 확인되지 않았다."
+    }
+  ],
+  "report": {
+    "doc_id": "",
+    "iocs_available": false,
+    "key_findings": ["Saltware FitCloud account takeover; management credential used to access some customers' AWS accounts."],
+    "published": "2026-12-03",
+    "publisher": "Boannews",
+    "publisher_type": "news",
+    "read_depth": "full",
+    "recommendations": []
+  }
+}

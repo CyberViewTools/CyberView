@@ -14,7 +14,7 @@
   "geo_basis": "Microsoft headquarters; the post is the publisher's research and names no victim location",
   "pin_type": "headquarters",
   "actor": "",
-  "summary": "Microsoft says it investigated an intrusion at an internet service provider in which rapid, adaptive activity across Linux systems was \"consistent with AI-assisted orchestration\", and observed seven additional intrusions with similar patterns. Microsoft links infrastructure in the ISP case to a CyberStrikeAI instance, but says the evidence does not establish complete autonomy. It says the seven others are not confirmed CyberStrikeAI operations or one campaign.",
+  "summary": "Microsoft says it investigated an intrusion at an internet service provider in which rapid, adaptive activity across Linux systems was \"consistent with AI-assisted orchestration\"; within 13 minutes the actor uploaded PHP shells to three peer servers. Microsoft links infrastructure in the ISP case to a CyberStrikeAI instance, but says the evidence does not establish complete autonomy. It observed seven additional similar intrusions, not confirmed as one campaign.",
   "plain": "Microsoft reports an intrusion at an internet service provider whose Linux activity looked AI-assisted, plus seven other similar intrusions. It says the evidence does not show complete autonomy.",
   "exec": "Microsoft says eight intrusions, including one at an ISP, showed patterns consistent with AI-assisted tooling, and that the seven others are not confirmed as one campaign.",
   "action": "Microsoft advises patching internet-facing applications, restricting admin interfaces, rotating exposed credentials and restricting outbound traffic; deleting one shell does not establish recovery.",
@@ -33,9 +33,20 @@
       "url": "https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/",
       "published": "2026-12-01",
       "read_depth": "full"
+    },
+    {
+      "name": "TechNews",
+      "url": "https://technews.tw/2026/12/03/it-only-took-13-minutes-for-miscreants-with-ai-agents-to-compromise-an-isps-servers/",
+      "published": "2026-12-03",
+      "read_depth": "full"
     }
   ],
-  "evidence": [],
+  "evidence": [
+    {
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/",
+      "quote": "within 13 minutes, it uploaded PHP shells to three peer servers"
+    }
+  ],
   "validation": {
     "state": "single_source",
     "note": "Single page read: Microsoft's own research post; the findings are the vendor's own and were not independently corroborated in this run.",
@@ -56,7 +67,7 @@
     "basis": "inferred"
   },
   "first_seen": "2026-12-01T23:06:59Z",
-  "updated_at": "2026-12-01T23:19:37Z",
+  "updated_at": "2026-12-03T12:27:13Z",
   "review": {
     "state": "corrected",
     "at": "2026-12-01T23:19:47Z",

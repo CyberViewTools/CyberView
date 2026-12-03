@@ -1,0 +1,25 @@
+{
+  "job": "researcher",
+  "started_at": "2026-12-03T01:55:00Z",
+  "finished_at": "2026-12-03T02:30:00Z",
+  "model": "claude-sonnet-5-5",
+  "searches": ["TeamCity 2026.3 2026.2.3 2026.1.7 security agent registration authentication bypass", "레진엔터테인먼트 개인정보 유출 324만 개보위"],
+  "pages_read": [
+    {"url": "https://www.hankyung.com/article/202612036488i", "title": "레진엔터테인먼트, 324만 건 고객정보 유출…개보위 자진 신고", "used_in": "lezhin-entertainment-customer-data-leak-2026-12"},
+    {"url": "https://cvefeed.io/vuln/detail/CVE-2026-136858", "title": "CVE-2026-136858 TeamCity", "used_in": "not used (database row)"}
+  ],
+  "added": ["lezhin-entertainment-customer-data-leak-2026-12"],
+  "updated": [],
+  "skipped": [
+    {"title": "Fortinet launches AI security tools & AWS integrations", "url": "https://securitybrief.com.au/story/fortinet-launches-ai-security-tools-aws-integrations", "reason": "vendor product launch, not a cyber event"},
+    {"title": "CVE-2026-142692 pound DoS", "url": "https://cvefeed.io/vuln/detail/CVE-2026-142692", "reason": "niche software, database row only, no exploitation or urgent notice"},
+    {"title": "CVE-2026-137200 Engine.IO DoS", "url": "https://vuldb.com/vuln/446816", "reason": "database row only, no vendor advisory read"},
+    {"title": "CVE-2026-142485 letta-code path traversal", "url": "", "reason": "database row only, niche tool"}
+  ],
+  "open_leads": [
+    {"title": "CVE-2026-136858 JetBrains TeamCity authentication bypass (agent registration, CVSS 9.1 per cvefeed)", "url": "https://www.jetbrains.com/privacy-security/issues-fixed/", "note": "JetBrains advisory did not render and the blog returned 403; only a CVE database row read, no exploitation stated. Recheck for the vendor advisory and fixed versions 2026.3, 2026.2.3, 2026.1.7.", "priority": "medium"},
+    {"title": "Lezhin Entertainment leak: second publisher or PIPC/company notice", "url": "https://www.hankyung.com/article/202612036488i", "note": "single source; a second publisher would allow corroboration", "priority": "low"}
+  ],
+  "failed_sites": ["vuldb.com (403)", "blog.jetbrains.com (403)", "jetbrains.com issues-fixed (table did not load)"],
+  "notes": "Scripts were slow (timeouts) in this run. The figure checker does not match Korean-unit figures to English, so the Lezhin figures are written in the article's Korean form."
+}

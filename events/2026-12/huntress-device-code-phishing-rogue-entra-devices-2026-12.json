@@ -1,0 +1,81 @@
+{
+  "action": "Huntress advises searching Entra audit logs for device registrations named MH- plus 16 hex characters and, if one is found, deleting the device in Entra ID, revoking the user's sessions and resetting their credentials.",
+  "actor": "",
+  "attack": [
+    "phishing"
+  ],
+  "category": "incident",
+  "country": "",
+  "cves": [],
+  "date": "2026-12-03",
+  "date_note": "Huntress's post, published 3 December 2026, describes activity observed through November 2026 and gives no earlier disclosure day.",
+  "evidence": [
+    {
+      "url": "https://www.huntress.com/blog/device-code-phishing-m365-registrations",
+      "quote": "Search the Entra audit logs for device registrations where the device name matches `MH-` plus 16 hex characters."
+    },
+    {
+      "url": "https://www.huntress.com/blog/device-code-phishing-m365-registrations",
+      "quote": "Huntress is tracking an active device code phishing campaign wherein the threat actor registers their own Windows devices to compromise victims' Microsoft 365 environments."
+    },
+    {
+      "url": "https://www.huntress.com/blog/device-code-phishing-m365-registrations",
+      "quote": "Throughout November 2026, we observed 468 registrations across 326 identities in 305 organizations."
+    },
+    {
+      "url": "https://www.huntress.com/blog/device-code-phishing-m365-registrations",
+      "quote": "Together, the five IPs signed in, or tried to, against 361 accounts in 337 organizations."
+    },
+    {
+      "url": "https://www.huntress.com/blog/device-code-phishing-m365-registrations",
+      "quote": "Although this general attack sequence isn't new, we have not tied any of these operations to a named threat actor."
+    }
+  ],
+  "exec": "Huntress reports rogue devices registered in Entra ID tenants after device code phishing, across 305 organizations.",
+  "first_seen": "2026-12-03T20:43:29Z",
+  "geo_basis": "",
+  "lat": null,
+  "lng": null,
+  "org": "",
+  "pin_type": "none",
+  "place": "",
+  "plain": "Huntress says attackers phished Microsoft 365 users with device codes, then registered their own devices in the victims' Entra ID tenants. It counted 468 registrations across 305 organizations in November 2026.",
+  "products": [
+    "Microsoft 365",
+    "Microsoft Entra ID"
+  ],
+  "severity": 2,
+  "source_tier": "primary",
+  "sources": [
+    {
+      "name": "Huntress",
+      "url": "https://www.huntress.com/blog/device-code-phishing-m365-registrations",
+      "published": "2026-12-03"
+    }
+  ],
+  "status": "developing",
+  "summary": "Huntress reports a device code phishing campaign against Microsoft 365 users in which rogue devices were then registered in their Entra ID tenants. Huntress says it observed 468 registrations across 326 identities in 305 organizations throughout November 2026. Huntress says it has not tied any of the operations to a named threat actor.",
+  "tags": [
+    "phishing",
+    "identity",
+    "cloud"
+  ],
+  "time_basis": "published",
+  "title": "Huntress: device code phishing leads to rogue Entra ID device registrations",
+  "updated_at": "2026-12-03T20:43:29Z",
+  "validation": {
+    "checked_at": "2026-12-03T20:43:29Z",
+    "note": "Single publisher: Huntress's own research post; no second publisher read.",
+    "state": "single_source"
+  },
+  "sectors": {
+    "values": [
+      "unknown"
+    ],
+    "basis": "inferred"
+  },
+  "surface": {
+    "value": "email-phishing",
+    "basis": "inferred"
+  }
+}

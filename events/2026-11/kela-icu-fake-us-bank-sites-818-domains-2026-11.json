@@ -1,10 +1,10 @@
 {
-  "title": "KELA reports 818 fake banking websites targeting customers of over 170 U.S. banks",
+  "title": "KELA reports 818 fake banking websites targeting customers of more than 170 U.S. banks and credit unions",
   "category": "incident",
   "status": "developing",
   "severity": 2,
-  "date": "2026-11-30",
-  "date_note": "GBHackers published the report on 30 November; the page gives no earlier day for KELA's publication.",
+  "date": "2026-11-25",
+  "date_note": "KELA's page shows only 'Updated November 25, 2026' and no earlier day; Pplware (3 December) also says 818 fake domains had appeared 'until 25 November'. An earlier version of this record was dated 30 November from press coverage.",
   "time_basis": "published",
   "org": "U.S. banks and credit unions (customers)",
   "sector": "Finance",
@@ -24,42 +24,46 @@
     "fraud"
   ],
   "cves": [],
-  "summary": "GBHackers reports that the researchers at KELA found a phishing operation, which it calls \"I See You\", using 818 look-alike banking domains aimed at customers of over 170 U.S. banks and credit unions. Help Net Security says KELA reconstructed the activity from data collected by malware on the operator's own computers. According to GBHackers, KELA passed the identity of one operator to law enforcement.",
-  "plain": "Researchers at KELA say a phishing operation uses 818 fake bank websites to steal logins from customers of over 170 U.S. banks.",
-  "exec": "KELA says customers of over 170 U.S. banks are targeted by 818 look-alike login sites.",
-  "action": "KELA, as relayed by GBHackers, advises customers to confirm wire or card alerts through the bank's app or a known phone number instead of acting on links.",
+  "summary": "KELA's report describes a phishing campaign it calls \"I See You\" (ICU), with 818 fake banking domains, most on .icu, aimed at stealing the logins of customers of more than 170 US banks and credit unions. KELA says it traced one server to an operator whose own machines were infected by information stealers in 2021, 2023 and January 2026, and that it shared his identity and evidence with law enforcement.",
+  "plain": "KELA says a phishing campaign uses 818 fake bank sites to steal logins from customers of more than 170 US banks and credit unions. It says the operator's own computers were infected by information stealers.",
+  "exec": "KELA says 818 fake sites aim to steal the logins of customers of more than 170 US banks and credit unions.",
+  "action": "KELA advises customers to go to the bank's site or app directly rather than through links in texts or emails, and to treat urgent transaction alerts as suspect; banks and security teams should block the listed domains and servers.",
   "first_seen": "2026-11-30T09:38:16Z",
-  "updated_at": "2026-12-01T07:12:44Z",
-  "checked_at": "2026-12-01T07:12:44Z",
-  "source_tier": "established",
+  "updated_at": "2026-12-03T08:51:00Z",
+  "checked_at": "2026-12-03T08:51:00Z",
+  "source_tier": "primary",
   "sources": [
     {
-      "name": "GBHackers",
-      "url": "https://gbhackers.com/818-fake-banking-websites/",
-      "published": "2026-11-30",
+      "name": "KELA",
+      "url": "https://www.kelacyber.com/blog/818-fake-us-banking-sites-pre-holiday-phishing-campaign-exposed/",
+      "published": "2026-11-25",
       "read_depth": "full"
     },
     {
-      "name": "Help Net Security",
-      "url": "https://www.helpnetsecurity.com/2026/12/01/kela-u-s-banks-phishing-report/",
-      "published": "2026-12-01",
+      "name": "Pplware",
+      "url": "https://pplware.sapo.pt/internet/seguranca/hacker-infeta-proprio-pc-malware-expoe-rede-phishing-818-sites/",
+      "published": "2026-12-03",
       "read_depth": "full"
     }
   ],
   "evidence": [
     {
-      "url": "https://www.helpnetsecurity.com/2026/12/01/kela-u-s-banks-phishing-report/",
-      "quote": "reconstructed the activity using historical network records and data collected by malware, without accessing the operator's accounts"
+      "url": "https://www.kelacyber.com/blog/818-fake-us-banking-sites-pre-holiday-phishing-campaign-exposed/",
+      "quote": "steal the logins of customers at more than 170 US banks and credit unions"
     },
     {
-      "url": "https://gbhackers.com/818-fake-banking-websites/",
-      "quote": "818 Fake Banking Websites Target Customers of Over 170 U.S. Banks in Phishing Campaign"
+      "url": "https://pplware.sapo.pt/internet/seguranca/hacker-infeta-proprio-pc-malware-expoe-rede-phishing-818-sites/",
+      "quote": "Até 25 de novembro surgiram 818 domínios falsos."
+    },
+    {
+      "url": "https://www.kelacyber.com/blog/818-fake-us-banking-sites-pre-holiday-phishing-campaign-exposed/",
+      "quote": "in 2021, 2023 and again in January 2026"
     }
   ],
   "validation": {
-    "state": "disputed",
-    "checked_at": "2026-12-01T07:38:47Z",
-    "note": "Second review: GBHackers returned HTTP 521 twice, so its advice, email-phishing vector and evidence quote could not be re-checked; Help Net Security confirms 818 domains, over 170 banks, law-enforcement handoff, but gives no advice to reade"
+    "state": "corroborated",
+    "checked_at": "2026-12-03T08:51:00Z",
+    "note": "KELA's own report (primary) and Pplware (Portugal) both state the campaign, the 818 domains and the operator's infected machines; earlier press pages were not re-read in this update."
   },
   "sectors": {
     "values": [
@@ -70,18 +74,6 @@
   },
   "surface": {
     "value": "email-phishing",
-    "basis": "stated"
-  },
-  "review": {
-    "state": "flagged",
-    "at": "2026-12-01T07:38:47Z",
-    "first_at": "2026-11-30T09:51:02Z",
-    "note": "GBHackers returned HTTP 521 twice, so its advice, email-phishing vector and evidence quote could not be re-checked; Help Net Security confirms 818 domains, over 170 banks, law-enforcement handoff, but gives no advice to readers",
-    "flags": [],
-    "categories": [
-      "action",
-      "figure"
-    ]
-  },
-  "qa_checked_at": "2026-12-01T07:38:47Z"
+    "basis": "inferred"
+  }
 }

@@ -3,16 +3,16 @@
   "attack": [],
   "cves": [],
   "products": [],
-  "severity": 1,
-  "status": "claimed",
+  "severity": 2,
+  "status": "confirmed",
   "source_tier": "established",
   "first_seen": "2026-12-02T11:36:13Z",
-  "updated_at": "2026-12-02T12:10:38Z",
+  "updated_at": "2026-12-03T08:26:09Z",
   "pin_type": "hq",
   "validation": {
-    "state": "unconfirmed_claim",
-    "checked_at": "2026-12-02T11:36:13Z",
-    "note": "Only ICI (ici.fr) was read; it relays the Région's confirmation of the provider's name and a hacker's claim reported by FrenchBreaches. The Région's and COM Network's own statements were not read."
+    "state": "corroborated",
+    "checked_at": "2026-12-03T08:26:09Z",
+    "note": "Clubic, FrenchBreaches and ICI each report the incident at COM Network; Clubic reports the Région confirming the theft of student data. The Région's own statement was not read."
   },
   "surface": {
     "value": "identity",
@@ -20,18 +20,18 @@
   },
   "category": "incident",
   "country": "France",
-  "date": "2026-12-02",
-  "date_note": "ICI gives only its own publication day (2 December 2026) for the report; the page gives no earlier day for the leak.",
-  "org": "COM Network (provider to Région Provence-Alpes-Côte d'Azur)",
+  "date": "2026-12-01",
+  "date_note": "Clubic and FrenchBreaches both say the data was offered for sale on 1 December.",
+  "org": "COM Network (provider to Région Sud)",
   "place": "Aix-en-Provence",
   "lat": 43.5297,
   "lng": 5.4474,
   "geo_basis": "COM Network's base in Aix-en-Provence as stated by ICI",
-  "title": "Hacker claims data leak at COM Network, provider of Région Provence-Alpes-Côte d'Azur school tablets",
-  "summary": "ICI reports a data leak at COM Network, an Aix-en-Provence provider to the Région Provence-Alpes-Côte d'Azur, affecting data tied to tablets given to students and teachers. The Région confirmed to ICI that COM Network is the provider. ICI says a hacker claims 488,000 data items were taken, a figure it calls impossible to verify at this stage. FrenchBreaches says the attacker needed only a login and password, with no two-factor authentication.",
-  "plain": "A French news report says a regional school-tablet provider suffered a data leak. A hacker claims 488,000 data items were taken, but the figure cannot be verified yet.",
-  "exec": "A hacker claims 488,000 data items were taken from a provider of school tablets in a French region; ICI says the figure cannot be verified.",
-  "action": "ICI's report lists this advice: change their COM Network password and any identical passwords used elsewhere, and to enable two-factor authentication where available.",
+  "title": "Région Sud confirms theft of student data at COM Network, its lycée tablet provider",
+  "summary": "Clubic reports that the Région Sud confirmed the theft of student data at COM Network, which supplies tablets to lycée students, and that a hacker offered the data for sale on 1 December. FrenchBreaches reports the offer reportedly covers 488,000 records. The Région says technical investigations are under way to determine the scale of the leak.",
+  "plain": "A French region confirmed that student data was stolen from the company that supplies its school tablets. A hacker reportedly offered 488,000 records for sale.",
+  "exec": "The Région Sud confirmed student data theft at its tablet provider; the offer reportedly covers 488,000 records, and the scale is still being investigated.",
+  "action": "Clubic, citing Cybermalveillance.gouv.fr, advises being wary of emails, SMS or calls about the tablet or school procedures, and contacting the lycée or the Région on a number you already know.",
   "tags": [
     "data-breach",
     "third-party"
@@ -39,11 +39,22 @@
   "sector": "Education",
   "sectors": {
     "values": [
-      "education"
+      "education",
+      "government-facilities"
     ],
-    "basis": "stated"
+    "basis": "inferred"
   },
   "sources": [
+    {
+      "name": "Clubic",
+      "url": "https://www.clubic.com/actualite-642448-le-prestataire-des-tablettes-des-lyceens-de-la-region-sud-pirate.html",
+      "published": "2026-12-03"
+    },
+    {
+      "name": "FrenchBreaches",
+      "url": "https://frenchbreaches.com/blog/region-sud-piratage-tablettes-numeriques-lyceens-fuite-donnees",
+      "published": "2026-12-02"
+    },
     {
       "name": "ICI Provence (France Bleu)",
       "url": "https://www.ici.fr/provence-alpes-cote-d-azur/bouches-du-rhone-13/les-tablettes-des-eleves-et-des-enseignants-de-la-region-provence-alpes-cote-d-azur-visees-par-une-cyberattaque-5009488",
@@ -51,6 +62,10 @@
     }
   ],
   "evidence": [
+    {
+      "url": "https://frenchbreaches.com/blog/region-sud-piratage-tablettes-numeriques-lyceens-fuite-donnees",
+      "quote": "qui porterait sur 488 000 enregistrements"
+    },
     {
       "url": "https://www.ici.fr/provence-alpes-cote-d-azur/bouches-du-rhone-13/les-tablettes-des-eleves-et-des-enseignants-de-la-region-provence-alpes-cote-d-azur-visees-par-une-cyberattaque-5009488",
       "quote": "488.000 données ont potentiellement été dérobées."
@@ -60,7 +75,7 @@
     "doc_id": "",
     "iocs_available": false,
     "key_findings": [
-      "A hacker claims 488,000 data items were taken; ICI says the figure cannot be verified at this stage."
+      "The Région Sud confirmed the theft of student data, per Clubic; a hacker reportedly offered 488,000 records."
     ],
     "published": "2026-12-02",
     "publisher": "ICI Provence",

@@ -1,0 +1,28 @@
+{
+  "job": "advisory",
+  "started_at": "2026-12-04T16:57:00Z",
+  "finished_at": "2026-12-04T17:15:00Z",
+  "model": "claude-sonnet-5-5",
+  "searches": [],
+  "pages_read": [
+    {"url": "https://movabletype.org/news/2026/12/mt-932-released.html", "title": "Movable Type 9.3.2 / 9.0.12 / 8.8.8 Released", "used_in": "CVE-2026-125615"},
+    {"url": "https://jvn.jp/en/jp/JVN73624238/", "title": "JVN#73624238", "used_in": "CVE-2026-125615"},
+    {"url": "https://shibboleth.net/community/advisories/secadv_20261130.txt", "title": "Shibboleth SP advisory", "used_in": "none (advisory lists no CVE)"}
+  ],
+  "added": [],
+  "updated": [],
+  "skipped": [
+    {"title": "Shibboleth SP / OpenSAML forged sessions", "url": "https://shibboleth.net/community/advisories/secadv_20261130.txt", "reason": "advisory gives no CVE id, so no guide file can be named; fixed OpenSAML 3.3.2, SP 3.6.1 on Windows, mitigation is blocking the ECP profile"}
+  ],
+  "open_leads": [
+    {"title": "CVE-2026-87887 Acronis Backup (cPanel/Plesk)", "url": "https://security-advisory.acronis.com/advisories/SEC-12645", "note": "page rendered only a title, no advisory text", "priority": "high"},
+    {"title": "CVE-2026-129448 Apache Roller", "url": "https://lists.apache.org/thread/cc0jck13nb9vvcmzxzwotr6n16mx28z9", "note": "list page rendered only a title; try roller.apache.org/security.html", "priority": "high"},
+    {"title": "CVE-2026-133968 MONAI Label", "url": "https://github.com/Project-MONAI/MONAILabel/security/advisories/GHSA-qc22-rmgc-vg94", "note": "403", "priority": "high"},
+    {"title": "CVE-2026-103406 Juniper Session Smart", "url": "https://supportportal.juniper.net/s/article/2026-10-On-Demand-Security-Bulletin-Session-Smart-Router-and-Session-Smart-Conductor-Multiple-internally-discovered-vulnerabilities-resolved", "note": "script-rendered, no text", "priority": "high"},
+    {"title": "CVE-2026-61500 HFS, CVE-2026-19868 SonicWall, CVE-2026-90817 REDCap, CVE-2026-114713 UnrealIRCd", "url": "", "note": "blocked in earlier runs; not retried", "priority": "medium"},
+    {"title": "CVE-2026-134624 MailAssure, CVE-2025-41450 and CVE-2023-25914/25915 Danfoss, CVE-2025-42884 SAP", "url": "", "note": "not reached", "priority": "medium"},
+    {"title": "Mercurial 7.2.6, vBulletin CVE-2026-137330 (sev 3 events)", "url": "", "note": "not reached", "priority": "low"}
+  ],
+  "failed_sites": ["security-advisory.acronis.com (no text)", "lists.apache.org (no text)", "github.com (403)", "supportportal.juniper.net (no text)"],
+  "notes": "One guide written (CVE-2026-125615). The worker guard allows no ls; guide and kev lists came from Glob and q.mjs kev. Most vendor pages were script-rendered or blocked; none retried after delay because sleep is unavailable."
+}

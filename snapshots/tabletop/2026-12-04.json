@@ -1,0 +1,54 @@
+{
+  "label": "exercise",
+  "generated_at": "2026-12-04T21:00:00Z",
+  "date": "2026-12-04",
+  "title": "Exercise: attackers exploit a months-old flaw in the console that manages your backups",
+  "based_on": ["veeam-vspc-cve-2026-58072-58073-exploited-2026-12"],
+  "real_story": "Veeam's KB4893, dated August 2026, rates two Veeam Service Provider Console flaws critical: CVE-2026-58072 allows arbitrary file write on the management server, which can lead to remote code execution, and CVE-2026-58073 allows an unauthenticated attacker to impersonate a managed agent. The Canadian Centre for Cyber Security updated its advisory on 2 December 2026: 'Open-source reporting indicates that CVE-2026-58072 and CVE-2026-58073 are being exploited in the wild.' Veeam lists no workaround and urges customers to install all updates and patches without delay. BleepingComputer notes that Veeam's August advisory has not yet tagged the flaws as exploited in the wild.",
+  "facts": [
+    {"text": "The Canadian Centre for Cyber Security advisory says: 'Open-source reporting indicates that CVE-2026-58072 and CVE-2026-58073 are being exploited in the wild.'", "source_url": "https://www.cyber.gc.ca/en/alerts-advisories/veeam-security-advisory-av26-777"},
+    {"text": "The Cyber Centre advisory is dated August 4, 2026 and was last updated December 2, 2026; it lists Service Provider Console versions prior to 9.3.0.35057 as affected.", "source_url": "https://www.cyber.gc.ca/en/alerts-advisories/veeam-security-advisory-av26-777"},
+    {"text": "Veeam's KB4893 says CVE-2026-58072 allows arbitrary file write on the management server, which can lead to remote code execution (critical, CVSS v4.0 9.0).", "source_url": "https://www.veeam.com/kb4893"},
+    {"text": "Veeam's KB4893 says CVE-2026-58073 allows an unauthenticated attacker to impersonate a managed agent (critical, CVSS v4.0 9.5).", "source_url": "https://www.veeam.com/kb4893"},
+    {"text": "KB4893 says the vulnerabilities affect Veeam Service Provider Console 9.2.1.33875 and all earlier version 9 builds; the fixed version is 9.3.0.35057.", "source_url": "https://www.veeam.com/kb4893"},
+    {"text": "BleepingComputer describes the console as a Windows-based centralized management and monitoring platform that managed service providers use to manage Veeam backup and disaster recovery operations.", "source_url": "https://www.bleepingcomputer.com/news/security/hackers-now-exploiting-critical-veeam-flaws-patched-in-august/"},
+    {"text": "BleepingComputer notes that Veeam's August advisory has not yet tagged the two vulnerabilities as exploited in the wild, so the vendor had not confirmed exploitation at the time of the article.", "source_url": "https://www.bleepingcomputer.com/news/security/hackers-now-exploiting-critical-veeam-flaws-patched-in-august/"}
+  ],
+  "scenario": "Hypothetical: a mid-sized logistics company with about 600 staff uses a managed service provider to run its backups. The provider's backup management console is reachable from the internet and was last updated before the summer. Your own team also runs a backup server and keeps agent credentials for endpoints and hypervisors in it. On Friday, a national cyber agency updates a months-old advisory to say that two critical flaws in that kind of console are now being exploited. Nobody has told you whether your provider has patched, and your own backup logs have never been reviewed for the console.",
+  "duration_min": 60,
+  "roles": ["IT or security lead (facilitator)", "Infrastructure and backup administrator", "Service-provider relationship owner", "Legal or privacy officer", "Communications lead", "Operations or business executive"],
+  "injects": [
+    {"at_min": 0, "title": "The advisory update", "text": "Friday 09:00. A colleague forwards the agency's updated advisory: the two flaws are reported as exploited. Your asset list is incomplete about which backup consoles you or your provider run, and which versions.", "ask": "Who owns finding out within the hour whether you are exposed, and where do you look first?"},
+    {"at_min": 10, "title": "Not patched, internet-facing", "text": "The provider's account manager is unreachable until Monday. Your own check shows the console's login page answers from the internet and shows a build older than the fixed release. The vendor lists no workaround.", "ask": "Do you cut off internet access to the console or take it offline, and who can authorize that when the provider owns it?"},
+    {"at_min": 22, "title": "Signs of use", "text": "Logs show unfamiliar file writes on the console server last Tuesday and an agent registration from an address nobody recognizes. Logs older than 30 days are gone.", "ask": "What do you preserve before changing anything, and which credentials held by the console do you treat as compromised?"},
+    {"at_min": 36, "title": "Pressure from outside", "text": "A large customer's security team asks whether your backups, and therefore their data, are safe. A reporter has heard that backup consoles are being hit. Legal asks whether any notification duty applies yet.", "ask": "What can you truthfully say today, and what do you refuse to speculate about?"},
+    {"at_min": 48, "title": "The hard decision", "text": "Restoring is needed for an unrelated failed server, but you cannot be sure the backups are clean or that the backup system itself is not compromised. The operations director wants the restore started now.", "ask": "Do you restore from this backup system, an offline copy, or wait, and what must be true before backups are trusted again?"},
+    {"at_min": 56, "title": "Closing out", "text": "The provider confirms it upgraded to the fixed version on Saturday. The executive asks what is different next time.", "ask": "What do you commit to change in how you track supplier-run consoles, patch deadlines and backup credentials, with owners and dates?"}
+  ],
+  "questions": [
+    "How would you learn that a supplier-run management console is affected, and how fast?",
+    "Which of your systems hold credentials that a backup console could expose, and how would you rotate them?",
+    "Who decides to take a supplier-managed system offline, and what does your contract say about it?",
+    "What would you check in logs to see whether the console was used before the advisory update, and how far back do your logs go?",
+    "How do you confirm a backup is clean before restoring from it?",
+    "Which backups are offline or immutable and out of reach of the console?",
+    "What do you tell customers and your regulator when you have evidence of exposure but not of data access?",
+    "How does a flaw patched months ago stay unpatched, and what process closes that gap?"
+  ],
+  "good_looks_like": [
+    "The team quickly identifies every backup and management console in use, including supplier-run ones, and its version.",
+    "Internet exposure of the console is removed or restricted while it is unpatched.",
+    "Logs and the server image are preserved before remediation.",
+    "Credentials stored in or used by the console are rotated.",
+    "Upgrading to the vendor's fixed version is treated as the remedy, since no workaround is listed.",
+    "Offline or immutable backup copies are confirmed before any restore.",
+    "Statements to customers and media separate what is known from what is suspected.",
+    "Supplier contracts get patch deadlines and a named contact for after-hours advisories."
+  ],
+  "adapt": "Small team: drop the legal and communications roles, run 45 minutes and focus on injects 1, 2 and 5. If you run the console yourself, remove the provider and make your own admin the owner of patching. Managed service providers: treat your customers as the 'customer security team' inject and ask how you would notify all of them. Regulated sectors: add a regulator-notification deadline to inject 4.",
+  "sources": [
+    {"name": "Canadian Centre for Cyber Security", "url": "https://www.cyber.gc.ca/en/alerts-advisories/veeam-security-advisory-av26-777"},
+    {"name": "Veeam", "url": "https://www.veeam.com/kb4893"},
+    {"name": "BleepingComputer", "url": "https://www.bleepingcomputer.com/news/security/hackers-now-exploiting-critical-veeam-flaws-patched-in-august/"}
+  ]
+}

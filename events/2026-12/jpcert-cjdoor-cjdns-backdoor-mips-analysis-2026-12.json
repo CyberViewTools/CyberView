@@ -1,0 +1,79 @@
+{
+  "title": "JPCERT/CC analyzes CJDoor, a MIPS Linux backdoor that abuses cjdns",
+  "category": "report",
+  "status": "official",
+  "severity": 2,
+  "date": "2026-12-04",
+  "date_note": "The JPCERT/CC post is dated 4 December 2026 and gives no earlier day.",
+  "first_seen": "2026-12-04T12:26:33Z",
+  "updated_at": "2026-12-04T12:26:33Z",
+  "org": "JPCERT/CC",
+  "actor": "",
+  "attack": [
+    "backdoor"
+  ],
+  "cves": [],
+  "products": [
+    "cjdns"
+  ],
+  "tags": [
+    "malware"
+  ],
+  "sector": "Cross-sector",
+  "country": "Japan",
+  "place": "Tokyo, Japan (JPCERT/CC)",
+  "pin_type": "agency",
+  "geo_basis": "publisher is JPCERT/CC in Japan; the post names no victim location",
+  "lat": 35.6762,
+  "lng": 139.6503,
+  "sectors": {
+    "values": [
+      "unknown"
+    ],
+    "basis": "inferred"
+  },
+  "surface": {
+    "value": "unknown",
+    "basis": "inferred"
+  },
+  "summary": "JPCERT/CC's analysis describes CJDoor, a backdoor for 64-bit MIPS Linux that listens for inbound connections so an attacker can join it to a cjdns mesh network. JPCERT/CC says it found 14 commands in a module called LinkCommandSender and 24 more added to existing cjdns modules. It found the sample on open directories of servers that Cisco Talos linked to UAT-7810. The post says the scale of infections is unclear.",
+  "plain": "Japan's CERT analyzed a backdoor for MIPS Linux devices that lets an attacker connect to them over an encrypted cjdns network. It says how many devices are infected and how it was used in attacks is unclear.",
+  "exec": "JPCERT/CC says the scale of CJDoor infections and its use in actual attacks remain unclear.",
+  "action": "JPCERT/CC's post lists file hashes and artifacts such as the TUN interface that can help an investigation of an infected device; it gives no other advice.",
+  "validation": {
+    "state": "single_source",
+    "checked_at": "2026-12-04T12:26:33Z",
+    "note": "Only JPCERT/CC's own English post was read; no independent publisher was read."
+  },
+  "source_tier": "primary",
+  "sources": [
+    {
+      "name": "JPCERT/CC",
+      "url": "https://blogs.jpcert.or.jp/en/2026/12/cjdoor.html",
+      "published": "2026-12-04"
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://blogs.jpcert.or.jp/en/2026/12/cjdoor.html",
+      "quote": "In the sample analyzed, JPCERT/CC identified 14 commands implemented in a module called LinkCommandSender."
+    },
+    {
+      "url": "https://blogs.jpcert.or.jp/en/2026/12/cjdoor.html",
+      "quote": "Several existing cjdns modules have also been modified, with a total of 24 commands added to them."
+    }
+  ],
+  "report": {
+    "doc_id": "",
+    "iocs_available": true,
+    "key_findings": [
+      "CJDoor listens for inbound connections to join the cjdns network.",
+      "The scale of CJDoor infections and the extent of its use in actual attacks remain unclear."
+    ],
+    "published": "2026-12-04",
+    "publisher": "JPCERT/CC",
+    "publisher_type": "cert",
+    "read_depth": "full",
+    "recommendations": []
+  }
+}

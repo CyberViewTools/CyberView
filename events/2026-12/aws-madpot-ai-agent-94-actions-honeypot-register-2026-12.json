@@ -18,6 +18,7 @@
     }
   ],
   "exec": "AWS says its decoy sensor recorded an AI agent make 94 actions in 12.7 minutes, per The Register; it was a honeypot, not a real system.",
+  "impact": "Decoy sensor only; AWS describes the attempt as targeting a honeypot.",
   "first_seen": "2026-12-04T08:54:36Z",
   "geo_basis": "country (Amazon's location is not stated on the page)",
   "lat": 38.9,
@@ -37,16 +38,22 @@
     ]
   },
   "severity": 1,
-  "source_tier": "established",
+  "source_tier": "primary",
   "sources": [
+    {
+      "name": "Amazon (About Amazon, AWS)",
+      "url": "https://www.aboutamazon.com/news/aws/aws-madpot-ai-threat-intelligence",
+      "published": "2026-12-03",
+      "read_depth": "full"
+    },
     {
       "name": "The Register",
       "url": "https://www.theregister.com/security/2026/12/03/amazon-watched-ai-agent-complete-a-94-action-intrusion-attempt-in-127-minutes/5314115",
       "published": "2026-12-03"
     }
   ],
-  "status": "developing",
-  "summary": "The Register reports that AWS observed an intrusion attempt against one of its MadPot honeypot sensors, set up as a decoy MCP server. AWS assessed, with moderate confidence, that an AI agent was behind it. According to the report, the agent spent 12.7 minutes using fake credentials to carry out 94 actions. The report does not name an attacker.",
+  "status": "confirmed",
+  "summary": "AWS says one of its MadPot honeypot sensors, set up as a decoy MCP server, was targeted by an intrusion attempt, and states: \"We assess with moderate confidence that this was an autonomous AI agent.\" According to The Register, the agent spent 12.7 minutes using fake credentials to carry out 94 actions. Neither page names an attacker.",
   "surface": {
     "basis": "inferred",
     "value": "cloud-saas"
@@ -55,11 +62,11 @@
     "ai-enabled",
     "cloud"
   ],
-  "title": "AWS says its honeypot recorded an AI agent make 94 actions in 12.7 minutes, per The Register",
-  "updated_at": "2026-12-04T08:54:36Z",
+  "title": "AWS says its honeypot recorded an AI agent make 94 actions in 12.7 minutes",
+  "updated_at": "2026-12-04T12:38:19Z",
   "validation": {
-    "checked_at": "2026-12-04T08:54:36Z",
-    "note": "Single source: The Register. AWS's own report was not found or read; the assessment of an AI agent is AWS's, relayed by The Register.",
-    "state": "single_source"
+    "checked_at": "2026-12-04T12:38:19Z",
+    "note": "Amazon (AWS's own page, primary) and The Register both report the honeypot intrusion attempt; the AI-agent assessment is AWS's, made with moderate confidence.",
+    "state": "corroborated"
   }
 }

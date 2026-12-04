@@ -1,0 +1,60 @@
+{
+  "title": "Group-IB reports Patchwork phishing from compromised mailboxes against Pakistani government and telecom targets",
+  "date": "2026-12-03",
+  "date_note": "Date of Group-IB's report; the page gives no earlier day for the activity.",
+  "category": "report",
+  "severity": 2,
+  "status": "confirmed",
+  "org": "Government, telecommunications and internet service provider organizations in Pakistan",
+  "country": "Pakistan",
+  "place": "Pakistan",
+  "sectors": {"values": ["government-facilities", "communications"], "basis": "stated"},
+  "surface": {"value": "email-phishing", "basis": "stated"},
+  "lat": 30.38,
+  "lng": 69.35,
+  "geo_basis": "country only: Group-IB names Pakistan as the target, not a city",
+  "pin_type": "country",
+  "actor": "Patchwork",
+  "summary": "Group-IB says two exposed Patchwork workspaces showed phishing aimed at government entities, telecommunications companies and internet service providers in Pakistan. It says the emails came from compromised mailboxes of legitimate organizations and carried a RAR archive, usually password-protected, with a malicious LNK file. The final payload in nearly all campaigns was the BADNEWS backdoor. Group-IB attributes the activity to Patchwork with high confidence.",
+  "plain": "Security firm Group-IB says a hacking group called Patchwork sent phishing emails from hijacked mailboxes to Pakistani government and telecom targets, to install a spying backdoor called BADNEWS.",
+  "exec": "Group-IB reports phishing against Pakistani government and telecom targets, sent from compromised mailboxes of legitimate organizations.",
+  "action": "Group-IB advises quarantining password-protected archives from external senders, blocking LNK files in archives, and alerting on scheduled tasks that mimic browser updates and run every minute.",
+  "impact": "Group-IB says the backdoor delivered by the emails is BADNEWS.",
+  "products": ["BADNEWS"],
+  "attack": ["phishing from compromised mailboxes", "password-protected RAR with LNK file", "DLL side-loading", "BADNEWS backdoor"],
+  "tags": ["espionage", "phishing", "malware"],
+  "cves": [],
+  "sources": [
+    {"name": "Group-IB", "url": "https://www.group-ib.com/blog/patchwork-exposed/", "published": "2026-12-03"},
+    {"name": "Cyber Security News", "url": "https://cybersecuritynews.com/patchwork-hackers-hijack-trusted-emails/", "published": "2026-12-04"}
+  ],
+  "evidence": [],
+  "source_tier": "primary",
+  "validation": {
+    "state": "corroborated",
+    "checked_at": "2026-12-04T20:36:03Z",
+    "note": "Group-IB's own report (primary) and Cyber Security News, which cites it, both state the core facts; the attribution is Group-IB's."
+  },
+  "attribution": {
+    "actor": "Patchwork",
+    "origin_country": "India",
+    "lat": 20.59,
+    "lng": 78.96,
+    "by": "Group-IB",
+    "by_type": "investigator",
+    "url": "https://www.group-ib.com/blog/patchwork-exposed/"
+  },
+  "report": {
+    "publisher": "Group-IB",
+    "publisher_type": "vendor",
+    "doc_id": "Patchwork Exposed: Revealing the Tradecraft and Operations",
+    "published": "2026-12-03",
+    "key_findings": ["Two exposed workspaces attributed to Patchwork", "Phishing emails sent from compromised mailboxes of legitimate organizations", "BADNEWS was the final payload in nearly all campaigns"],
+    "recommendations": ["Quarantine password-protected archives from external senders", "Block LNK files in archives and downloads", "Alert on scheduled tasks that mimic browser updates and run every minute"],
+    "iocs_available": true,
+    "read_depth": "summary",
+    "url": "https://www.group-ib.com/blog/patchwork-exposed/"
+  },
+  "first_seen": "2026-12-04T20:36:03Z",
+  "updated_at": "2026-12-04T20:36:03Z"
+}

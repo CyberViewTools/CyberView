@@ -19,12 +19,12 @@
   "status": "developing",
   "source_tier": "established",
   "first_seen": "2026-12-02T20:01:30Z",
-  "updated_at": "2026-12-04T15:37:33Z",
+  "updated_at": "2026-12-04T19:10:36Z",
   "pin_type": "none",
   "validation": {
-    "state": "single_source",
-    "checked_at": "2026-12-02T20:01:30Z",
-    "note": "Only Rapid7's own research post read; Zimbra's advisory was not read."
+    "state": "corroborated",
+    "checked_at": "2026-12-04T19:10:36Z",
+    "note": "Rapid7's own research post and The Hacker News (independent publisher, 4 Dec) both state the nine flaws and public PoCs; The Hacker News states the loginAs mailbox-persistence flaw. Zimbra's advisory was not read."
   },
   "surface": {
     "value": "web-app",
@@ -40,10 +40,10 @@
   "lng": null,
   "geo_basis": "no location: a software flaw reported by Rapid7; the page states no place",
   "title": "Rapid7 publishes Zimbra Collaboration Suite calendar forgery, stored XSS and mailbox delegation flaws with PoCs; some fixed in 10.1.21, others with no public fix listed",
-  "summary": "Rapid7's second Zimbra post covers nine vulnerabilities in Zimbra Collaboration Suite: three calendar forgery flaws, four stored XSS flaws and two affecting mailbox delegation. Rapid7 says it published full technical details and PoCs. Its post says ZCS 10.1.21 fixes CVE-2026-93641, CVE-2026-93642 and CVE-2026-93647, and CVE-2026-50054 was fixed in 10.1.20 for the original path only; its table lists no public fix for the other findings.",
-  "plain": "Rapid7 published details and proof-of-concept code for nine flaws in Zimbra Collaboration Suite. Three are fixed in ZCS 10.1.21; Rapid7's table lists no public fix for most of the others.",
-  "exec": "Rapid7 published PoCs for nine Zimbra Collaboration Suite flaws; its table lists no public fix for most of the others.",
-  "action": "Rapid7's post says ZCS 10.1.21 fixes CVE-2026-93641, CVE-2026-93642 and CVE-2026-93647; its table lists no public fix for most of the others.",
+  "summary": "Rapid7's second Zimbra post covers nine vulnerabilities in Zimbra Collaboration Suite and says it published full technical details and PoCs. The Hacker News reports that one, CVE-2026-137843, a loginAs delegation bypass, lets an attacker keep mailbox access after a password change. Rapid7's post says ZCS 10.1.21 fixes CVE-2026-93641, CVE-2026-93642 and CVE-2026-93647; its table lists no public fix for most of the others.",
+  "plain": "Rapid7 published details and proof-of-concept code for nine flaws in Zimbra Collaboration Suite. The Hacker News reports that one lets an attacker keep mailbox access after a password change.",
+  "exec": "Rapid7 published PoCs for nine Zimbra Collaboration Suite flaws; The Hacker News says one keeps mailbox access after a password change.",
+  "action": "Rapid7's report, as relayed by The Hacker News, advises auditing each mailbox's access control list for loginAs grants and removing any not deliberately assigned; ZCS 10.1.21 fixes CVE-2026-93641, CVE-2026-93642 and CVE-2026-93647.",
   "tags": [
     "poc-public"
   ],
@@ -59,6 +59,11 @@
       "name": "Rapid7 (vulnerability disclosures)",
       "url": "https://www.rapid7.com/blog/post/ve-calendar-forgery-and-stored-xss-in-zimbra-part-2",
       "published": "2026-12-02"
+    },
+    {
+      "name": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/new-unpatched-zimbra-flaw-lets-hackers.html",
+      "published": "2026-12-04"
     }
   ],
   "evidence": [

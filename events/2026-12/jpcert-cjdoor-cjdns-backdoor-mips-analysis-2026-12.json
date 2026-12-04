@@ -6,7 +6,7 @@
   "date": "2026-12-04",
   "date_note": "The JPCERT/CC post is dated 4 December 2026 and gives no earlier day.",
   "first_seen": "2026-12-04T12:26:33Z",
-  "updated_at": "2026-12-04T12:26:33Z",
+  "updated_at": "2026-12-04T20:10:24Z",
   "org": "JPCERT/CC",
   "actor": "",
   "attack": [
@@ -37,7 +37,7 @@
     "basis": "inferred"
   },
   "summary": "JPCERT/CC's analysis describes CJDoor, a backdoor for 64-bit MIPS Linux that listens for inbound connections so an attacker can join it to a cjdns mesh network. JPCERT/CC says it found 14 commands in a module called LinkCommandSender and 24 more added to existing cjdns modules. It found the sample on open directories of servers that Cisco Talos linked to UAT-7810. The post says the scale of infections is unclear.",
-  "plain": "Japan's CERT analyzed a backdoor for MIPS Linux devices that lets an attacker connect to them over an encrypted cjdns network. It says how many devices are infected and how it was used in attacks is unclear.",
+  "plain": "Japan's CERT analyzed a backdoor for MIPS Linux devices that lets an attacker connect to them over a cjdns network. It says how many devices are infected and how it was used in attacks is unclear.",
   "exec": "JPCERT/CC says the scale of CJDoor infections and its use in actual attacks remain unclear.",
   "action": "JPCERT/CC's post lists file hashes and artifacts such as the TUN interface that can help an investigation of an infected device; it gives no other advice.",
   "validation": {
@@ -75,5 +75,18 @@
     "publisher_type": "cert",
     "read_depth": "full",
     "recommendations": []
-  }
+  },
+  "review": {
+    "state": "corrected",
+    "at": "2026-12-04T20:11:06Z",
+    "first_at": "2026-12-04T20:11:06Z",
+    "note": "stronger than the source: removed \"encrypted\" from plain, not on the page; 14 and 24 commands, UAT-7810, unclear scale match JPCERT/CC",
+    "flags": [],
+    "categories": [
+      "overstated",
+      "unsourced",
+      "source"
+    ]
+  },
+  "qa_checked_at": "2026-12-04T20:11:06Z"
 }

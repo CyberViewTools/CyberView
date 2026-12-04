@@ -1,56 +1,73 @@
 {
-  "action": "General advice: if you may be affected, check bank and card statements for transactions you do not recognize; KPRC 2 also points to IdentityTheft.gov to report identity theft.",
+  "action": "As the State Bar of Texas says, attorneys' MCLE reporting deadlines affected by the disruption are extended; the Bar lists 512-427-1463 and webmaster@texasbar.com as contacts.",
   "actor": "",
   "attack": [],
   "category": "incident",
   "country": "United States",
   "cves": [],
   "date": "2026-11-23",
-  "date_note": "Date of the Texas attorney general's disclosure listing as reported by KPRC 2; the page gives no discovery or attack date.",
+  "date_note": "Date of the Texas attorney general's disclosure listing as reported by KPRC 2; the Bar's own statement (1 December) and Law.com give no discovery date for the TexasBarCLE incident. Law.com dates the main-website shutdown from 22 November.",
   "evidence": [
     {
       "url": "https://www.click2houston.com/news/local/2026/12/01/state-bar-of-texas-reports-data-breach-affecting-more-than-3400-texans/",
       "quote": "A data breach reported by the State Bar of Texas affected 3,439 Texas residents"
     },
     {
-      "url": "https://www.click2houston.com/news/local/2026/12/01/state-bar-of-texas-reports-data-breach-affecting-more-than-3400-texans/",
-      "quote": "The State Bar of Texas website has been down for more than a week."
+      "url": "https://blog.texasbar.com/2026/12/articles/news/statement-regarding-state-bar-of-texas-websites/",
+      "quote": "related to approximately 3,439 TexasBarCLE customers."
+    },
+    {
+      "url": "https://blog.texasbar.com/2026/12/articles/news/statement-regarding-state-bar-of-texas-websites/",
+      "quote": "Based on information available to date, there is no evidence that any data or attorney information was impacted."
     }
   ],
-  "exec": "A state professional body's breach filing lists names and financial information for 3,439 Texas residents.",
+  "exec": "A state professional body reports that information tied to approximately 3,439 customers of a vendor-run education site was affected.",
   "first_seen": "2026-12-01T05:56:00Z",
   "geo_basis": "State Bar of Texas, Austin headquarters; the source gives no city",
-  "impact": "The disclosure lists names and financial information as the data types; it does not say which financial data or whether it was misused.",
+  "impact": "The Bar says certain information was impacted for TexasBarCLE customers and that it has no evidence its own data or attorney information was impacted. The attorney general's listing names names and financial information as data types, per KPRC 2.",
   "lat": 30.2672,
   "lng": -97.7431,
   "org": "State Bar of Texas",
   "pin_type": "hq",
   "place": "Austin, TX",
-  "plain": "The State Bar of Texas filed a data breach notice with the Texas attorney general listing 3,439 Texas residents. Names and financial information are listed. KPRC 2 says the Bar's website has been down for more than a week.",
+  "plain": "The State Bar of Texas says information about approximately 3,439 customers of its continuing-education site, run by an outside vendor, was affected. It also took its main website offline, and says it has no evidence that data was impacted.",
   "products": [],
   "records_affected": 3439,
   "sector": "Professional services",
   "severity": 2,
-  "source_tier": "established",
+  "source_tier": "primary",
   "sources": [
+    {
+      "name": "State Bar of Texas (Texas Bar Blog)",
+      "url": "https://blog.texasbar.com/2026/12/articles/news/statement-regarding-state-bar-of-texas-websites/",
+      "published": "2026-12-01",
+      "read_depth": "full"
+    },
     {
       "name": "KPRC 2 (click2houston.com)",
       "url": "https://www.click2houston.com/news/local/2026/12/01/state-bar-of-texas-reports-data-breach-affecting-more-than-3400-texans/",
       "published": "2026-11-30",
       "read_depth": "full"
+    },
+    {
+      "name": "Law.com Legaltech News",
+      "url": "https://www.law.com/legaltechnews/2026/12/03/american-bar-association-texas-bar-take-down-websites-in-light-of-cybersecurity-incidents-/",
+      "published": "2026-12-03",
+      "read_depth": "summary"
     }
   ],
   "status": "confirmed",
-  "summary": "According to KPRC 2, a data breach reported by the State Bar of Texas affected 3,439 Texas residents, per a disclosure published 23 November by the Texas attorney general's office. The disclosure lists names and financial information as the data types. KPRC 2 says the Bar's website has been down for more than a week and that it is unclear whether the two are related.",
+  "summary": "The State Bar of Texas says that following suspicious activity involving texasbarcle.com, a continuing-education site run by an outside vendor, certain information related to approximately 3,439 TexasBarCLE customers was impacted; it reported this to the Texas attorney general. Separately, it took systems including texasbar.com offline and says it has no evidence that any data or attorney information was impacted. Law.com reports the website shutdown ended on Thursday 3 December.",
   "tags": [
-    "data-breach"
+    "data-breach",
+    "third-party"
   ],
-  "title": "State Bar of Texas reports data breach affecting 3,439 Texas residents",
-  "updated_at": "2026-12-01T05:56:00Z",
+  "title": "State Bar of Texas says information of approximately 3,439 TexasBarCLE customers was impacted",
+  "updated_at": "2026-12-04T04:23:59Z",
   "validation": {
-    "state": "single_source",
-    "checked_at": "2026-12-01T05:56:00Z",
-    "note": "Only KPRC 2 (click2houston.com) read; it reviews the Texas attorney general's listing, which CyberView did not open."
+    "state": "corroborated",
+    "checked_at": "2026-12-04T04:23:59Z",
+    "note": "The State Bar of Texas's own statement (primary) and KPRC 2 both state the 3,439 figure; Law.com reports the main-website shutdown."
   },
   "sectors": {
     "values": [
@@ -59,15 +76,7 @@
     "basis": "inferred"
   },
   "surface": {
-    "value": "unknown",
+    "value": "supply-chain",
     "basis": "inferred"
-  },
-  "review": {
-    "state": "passed",
-    "at": "2026-12-01T06:21:39Z",
-    "first_at": "2026-12-01T06:21:39Z",
-    "note": "Compared title, 3,439 figure, 23 Nov attorney general listing date, names and financial information, website down more than a week, and IdentityTheft.gov against KPRC 2; the single_source rating is correct",
-    "flags": []
-  },
-  "qa_checked_at": "2026-12-01T06:21:39Z"
+  }
 }

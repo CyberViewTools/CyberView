@@ -1,0 +1,35 @@
+{
+  "job": "researcher",
+  "batch": 10,
+  "started_at": "2026-12-04T04:13:50Z",
+  "finished_at": "2026-12-04T04:30:00Z",
+  "model": "claude-sonnet-5-5",
+  "searches": [
+    "Warning of cyber attack threat to estate agents",
+    "ABA Texas Bar shut down websites suspicious activity",
+    "Wall Street κυβερνοασφάλεια απώλειες ανησυχίες",
+    "Fraudes cibernéticos por IA se disparan en México"
+  ],
+  "pages_read": [
+    {"url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-133300", "title": "NVD record CVE-2026-133300", "used_in": "closed f91991ac"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-133300", "title": "CVE record CVE-2026-133300", "used_in": "closed f91991ac"},
+    {"url": "https://www.tovima.gr/2026/12/03/finance/wall-street-apoleies-kai-anisyxies-gia-tin-kyvernoasfaleia/", "title": "Wall Street: losses and cybersecurity concerns", "used_in": "closed 9407e0ad"},
+    {"url": "https://github.com/NebuSec/ArtexPot", "title": "NebuSec/ArtexPot", "used_in": "closed 225bb71a"},
+    {"url": "https://blog.texasbar.com/2026/12/articles/news/statement-regarding-state-bar-of-texas-websites/", "title": "Statement regarding State Bar of Texas websites", "used_in": "state-bar-of-texas-data-breach-3439-2026-11"},
+    {"url": "https://www.bleepingcomputer.com/news/security/american-bar-association-battles-ai-powered-cyberattack/", "title": "American Bar Association battles AI-powered cyberattack", "used_in": "aba-website-offline-ai-malicious-activity-2026-11"},
+    {"url": "https://www.law.com/legaltechnews/2026/12/03/american-bar-association-texas-bar-take-down-websites-in-light-of-cybersecurity-incidents-/", "title": "ABA, Texas Bar take down websites", "used_in": "both bar events"}
+  ],
+  "added": ["aba-website-offline-ai-malicious-activity-2026-11"],
+  "updated": ["state-bar-of-texas-data-breach-3439-2026-11"],
+  "skipped": [
+    {"title": "CVE-2026-133300 Azure Center for SAP Solutions", "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133300", "reason": "new CVE for a Microsoft-hosted service; NVD awaiting analysis; no exploitation, public exploit or urgent notice found (MSRC and CVE.org pages load only as empty scripts)"},
+    {"title": "Wall Street: losses and cybersecurity concerns", "url": "https://www.tovima.gr/2026/12/03/finance/wall-street-apoleies-kai-anisyxies-gia-tin-kyvernoasfaleia/", "reason": "stock-market report, no specific cyber incident"},
+    {"title": "NebuSec/ArtexPot", "url": "https://github.com/NebuSec/ArtexPot", "reason": "research repository, no incident, no date"}
+  ],
+  "open_leads": [
+    {"title": "Warning of cyber attack threat to estate agents", "url": "https://www.estateagenttoday.co.uk/breaking-news/2026/12/warning-of-cyber-attack-threat-to-estate-agents/", "note": "page answers 403; no other publisher found; who issued the warning is unknown", "priority": "low"},
+    {"title": "Fraudes cibernéticos por IA se disparan en México", "url": "https://heraldodemexico.com.mx/tecnologia/2026/12/1/fraudes-ciberneticos-por-ia-se-disparan-en-mexico-2926053.html", "note": "page answers 403; general AI-fraud trend piece, no specific report or incident identified", "priority": "low"}
+  ],
+  "failed_sites": ["heraldodemexico.com.mx (403)", "estateagenttoday.co.uk (403)","americanbar.org (403)", "msrc.microsoft.com and cve.org (script-only pages)"],
+  "notes": "Machine was heavily loaded (load average above 40), so scripts ran slowly and some commands were moved to the background. possible-duplicate warning between the ABA and State Bar of Texas events is expected: two different organizations citing the same Law.com article. All six stories closed. node scripts/build.mjs failed only on another worker's file (grub-nilfs2-f2fs-erofs-heap-oob-report-oss-security-2026-12.json: category 'vulnerability' is not allowed); none of my files produced an error."
+}

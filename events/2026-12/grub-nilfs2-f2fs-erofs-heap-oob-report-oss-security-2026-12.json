@@ -1,0 +1,52 @@
+{
+  "action": "General advice: the report itself says disabling the affected filesystem modules or enforcing lockdown would reduce exposure until upstream GRUB fixes the issues.",
+  "attack": [],
+  "category": "vuln",
+  "country": "Global",
+  "cves": [],
+  "date": "2026-12-04",
+  "date_note": "The oss-security post is dated 4 December 2026 (+0100) and is the only page read; it gives no earlier day for the report.",
+  "exec": "A researcher reports three memory-safety bugs in GRUB filesystem parsers; none has a CVE and the report says no upstream fix exists.",
+  "first_seen": "2026-12-04T04:28:59Z",
+  "geo_basis": "Global software issue; no place stated.",
+  "lat": null,
+  "lng": null,
+  "org": "GRUB (GNU GRand Unified Bootloader)",
+  "pin_type": "none",
+  "place": "Global",
+  "plain": "A researcher reports three memory bugs in how the GRUB bootloader reads certain disk formats. The report says no fix exists yet; GRUB's maintainers are looking into it.",
+  "products": [
+    "GRUB"
+  ],
+  "sector": "Cross-sector",
+  "severity": 1,
+  "source_tier": "established",
+  "sources": [
+    {
+      "name": "oss-security mailing list (Openwall)",
+      "url": "https://seclists.org/oss-sec/2026/q4/1006",
+      "published": "2026-12-04"
+    }
+  ],
+  "status": "claimed",
+  "summary": "A report by Sakith Lomitha, forwarded to oss-security by Solar Designer, describes three heap out-of-bounds bugs in GRUB's nilfs2, f2fs and erofs filesystem parsers, triggered by a crafted image at boot. The report names only upstream development HEAD and says no fix exists there as of 2026-12-01. Solar Designer says he did not look into the issues; GRUB upstream is looking into them.",
+  "tags": [],
+  "time_basis": "published",
+  "title": "Researcher claims three heap out-of-bounds bugs in GRUB filesystem parsers",
+  "updated_at": "2026-12-04T04:28:59Z",
+  "validation": {
+    "checked_at": "2026-12-04T04:28:59Z",
+    "note": "Single source: the oss-security post relaying the reporter's own claims; not verified by the list poster or confirmed by a GRUB maintainer in the page read.",
+    "state": "unconfirmed_claim"
+  },
+  "sectors": {
+    "values": [
+      "cross-sector"
+    ],
+    "basis": "inferred"
+  },
+  "surface": {
+    "value": "endpoint",
+    "basis": "inferred"
+  }
+}

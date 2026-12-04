@@ -1,0 +1,78 @@
+{
+  "action": "Island recommends reassessing installed packages over time, not only at installation, and restricting CI/CD and production access to paste sites, anonymous file-sharing and hosted data bins without a business need.",
+  "actor": "",
+  "attack": [
+    "malware"
+  ],
+  "category": "incident",
+  "country": "Global",
+  "cves": [],
+  "date": "2026-12-02",
+  "date_note": "Island's blog post is dated 2 December 2026; the campaign is described as active since 25 September 2026.",
+  "exec": "Island says a PyPI malware campaign hides its payload across two packages, so a scanner that checks only one may miss it.",
+  "first_seen": "2026-12-04T04:42:47Z",
+  "geo_basis": "none",
+  "impact": "",
+  "lat": 0,
+  "lng": 0,
+  "org": "PyPI",
+  "pin_type": "none",
+  "place": "Not stated",
+  "plain": "Security firm Island says it found eight malicious Python packages that stay silent unless they run inside a real developer's Python session, which helps them avoid analysis tools.",
+  "products": [
+    "PyPI",
+    "mailreader",
+    "confext",
+    "webreader",
+    "pafer",
+    "resion",
+    "pafex",
+    "colook",
+    "basic-crypt"
+  ],
+  "sector": "Software",
+  "severity": 2,
+  "source_tier": "primary",
+  "sources": [
+    {
+      "name": "Island",
+      "url": "https://www.island.io/blog/devgating-the-pypi-malware-that-stays-silent-until-it-finds-a-developer",
+      "published": "2026-12-02"
+    },
+    {
+      "name": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/8-malicious-pypi-packages-use-python.html",
+      "published": "2026-12-03"
+    }
+  ],
+  "status": "developing",
+  "summary": "Island researchers say a campaign they call DevGating, active since September 25, 2026, spans four waves and eight malicious PyPI packages. Island says the payload is split across two packages and decrypts only when the Python process has already loaded a requests-related module. It says the malware writes a .pth file that survives uninstalling the package, and that its remote code source can be changed at any time.",
+  "tags": [
+    "supply-chain",
+    "malware"
+  ],
+  "time_basis": "published",
+  "title": "Island reports DevGating campaign of eight malicious PyPI packages that decrypt only when a requests-related module is loaded",
+  "updated_at": "2026-12-04T04:42:47Z",
+  "validation": {
+    "checked_at": "2026-12-04T04:42:47Z",
+    "state": "primary",
+    "note": "Island's own research post (the investigating firm) and The Hacker News, which relays it, were read. Island says pafer, pafex, resion and webreader were removed from PyPI and mailreader, confext, colook and basic-crypt were live and reported when it wrote; no PyPI statement was read."
+  },
+  "evidence": [
+    {
+      "url": "https://thehackernews.com/2026/12/8-malicious-pypi-packages-use-python.html",
+      "quote": "has been active since September 25, 2026, and spans four waves and eight packages"
+    }
+  ],
+  "sectors": {
+    "values": [
+      "information-technology"
+    ],
+    "basis": "inferred"
+  },
+  "surface": {
+    "value": "supply-chain",
+    "basis": "stated"
+  }
+}

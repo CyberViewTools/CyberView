@@ -7,18 +7,18 @@
   ],
   "severity": 2,
   "status": "confirmed",
-  "source_tier": "established",
+  "source_tier": "primary",
   "first_seen": "2026-12-02T20:36:30Z",
-  "updated_at": "2026-12-02T22:45:05Z",
+  "updated_at": "2026-12-04T04:22:00Z",
   "pin_type": "country",
   "validation": {
-    "state": "single_source",
-    "checked_at": "2026-12-02T22:45:05Z",
-    "note": "TechCrunch quotes a LifeStance spokesperson confirming unauthorized access by a third party; the 2.1 million figure is the hacking group's claim. Have I Been Pwned (a breach database, not an independent report) lists 1,683,676 accounts. ua.news only relays TechCrunch and was not read."
+    "state": "primary",
+    "checked_at": "2026-12-04T04:22:00Z",
+    "note": "LifeStance's own patient-update notice (last updated 3 December) states an external vendor had a cybersecurity incident; TechCrunch and BankInfoSecurity (ISMG) report it independently. The 2.1 million figure is Redwire's claim. Have I Been Pwned (a breach database, not an independent report) lists 1,683,676 accounts. The cybernews.com page answered 403 and was not read."
   },
   "surface": {
-    "value": "unknown",
-    "basis": "inferred"
+    "value": "supply-chain",
+    "basis": "stated"
   },
   "category": "incident",
   "country": "United States",
@@ -30,12 +30,13 @@
   "lng": -98.5795,
   "geo_basis": "country level (United States); TechCrunch says the software is used by providers across the United States and does not state a headquarters city",
   "title": "Hacking group claims data on 2.1 million LifeStance Health patients; LifeStance confirms unauthorized access",
-  "summary": "TechCrunch reports that a hacking group called Redwire has claimed a data breach affecting 2.1 million people who use LifeStance Health, and emailed patients. A LifeStance spokesperson told TechCrunch that a third party gained unauthorized access to certain data and there is no indication that electronic health records were accessed. Have I Been Pwned lists 1,683,676 breached accounts, which it describes as 1.7M unique email addresses.",
-  "plain": "TechCrunch reports that a hacking group says it took data on 2.1 million LifeStance Health users. LifeStance says a third party got unauthorized access to some data, and that it has no sign health records were accessed.",
-  "exec": "A hacking group claims a breach affecting 2.1 million LifeStance Health users; the company confirms unauthorized access to certain data and says its review is ongoing.",
-  "action": "No action needed; for awareness.",
+  "summary": "TechCrunch reports that a hacking group called Redwire has claimed a data breach affecting 2.1 million people who use LifeStance Health, and emailed patients. LifeStance's notice says an external patient engagement vendor had a cybersecurity incident, and that it has no indication that electronic health records were accessed. Have I Been Pwned lists 1,683,676 breached accounts, which it describes as 1.7M unique email addresses.",
+  "plain": "A hacking group says it took data on 2.1 million LifeStance Health users. LifeStance's notice says an external vendor had a cybersecurity incident, and that it has no indication health records were accessed.",
+  "exec": "A hacking group claims a breach affecting 2.1 million LifeStance Health users; the company's notice says an external vendor had a cybersecurity incident.",
+  "action": "LifeStance advises patients not to click links or download anything from messages claiming to provide their data, and says it will never ask for sensitive information or login credentials by unsolicited call, text or email.",
   "tags": [
-    "data-breach"
+    "data-breach",
+    "third-party"
   ],
   "sector": "Healthcare",
   "sectors": {
@@ -45,6 +46,16 @@
     "basis": "inferred"
   },
   "sources": [
+    {
+      "name": "LifeStance Health",
+      "url": "https://lifestance.com/patient-update/",
+      "published": "2026-12-03"
+    },
+    {
+      "name": "BankInfoSecurity",
+      "url": "https://www.bankinfosecurity.com/mental-health-firm-third-party-hack-affects-patients-staff-a-33597",
+      "published": "2026-12-03"
+    },
     {
       "name": "TechCrunch",
       "url": "https://techcrunch.com/2026/12/02/hacking-group-claims-data-breach-at-therapy-platform-lifestance-by-mass-emailing-patients/",

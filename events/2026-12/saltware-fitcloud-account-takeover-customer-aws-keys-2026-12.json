@@ -2,7 +2,9 @@
   "actor": "",
   "attack": [],
   "cves": [],
-  "products": ["FitCloud"],
+  "products": [
+    "FitCloud"
+  ],
   "severity": 2,
   "status": "confirmed",
   "source_tier": "established",
@@ -14,7 +16,10 @@
     "checked_at": "2026-12-03T19:12:35Z",
     "note": "Only Boannews read, relaying Saltware's 3 December customer notice; the notice itself was not read and no second publisher was found."
   },
-  "surface": {"value": "cloud-saas", "basis": "inferred"},
+  "surface": {
+    "value": "cloud-saas",
+    "basis": "inferred"
+  },
   "category": "incident",
   "country": "South Korea",
   "date": "2026-12-02",
@@ -29,9 +34,18 @@
   "plain": "Saltware says an outside attacker took over an account on its cloud management platform and reached some customers' AWS accounts. Customers' AWS access keys may have leaked, and the company asks them to check for exposure.",
   "exec": "A cloud services provider says one hijacked account led to access to some customers' AWS accounts; their access keys may have leaked.",
   "action": "Saltware advises customers who gave it access keys to disable then delete them, replace standard IAM keys and delete root keys, enable MFA on the FitCloud user, and review CloudTrail logs for unfamiliar activity.",
-  "tags": ["cloud", "third-party", "identity"],
+  "tags": [
+    "cloud",
+    "third-party",
+    "identity"
+  ],
   "sector": "Information technology",
-  "sectors": {"values": ["information-technology"], "basis": "inferred"},
+  "sectors": {
+    "values": [
+      "information-technology"
+    ],
+    "basis": "inferred"
+  },
   "sources": [
     {
       "name": "Boannews",
@@ -48,11 +62,21 @@
   "report": {
     "doc_id": "",
     "iocs_available": false,
-    "key_findings": ["Saltware FitCloud account takeover; management credential used to access some customers' AWS accounts."],
+    "key_findings": [
+      "Saltware FitCloud account takeover; management credential used to access some customers' AWS accounts."
+    ],
     "published": "2026-12-03",
     "publisher": "Boannews",
     "publisher_type": "news",
     "read_depth": "full",
     "recommendations": []
-  }
+  },
+  "review": {
+    "state": "passed",
+    "at": "2026-12-04T13:28:30Z",
+    "first_at": "2026-12-04T13:28:30Z",
+    "note": "compared date, account takeover, AWS keys and customer actions with Boannews",
+    "flags": []
+  },
+  "qa_checked_at": "2026-12-04T13:28:30Z"
 }

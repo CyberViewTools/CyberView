@@ -1,57 +1,64 @@
 {
- "id": "bitdefender-fake-windows-activation-github-gist-clickfix-2026-12",
- "title": "Bitdefender: fake Windows activation replies on a GitHub Gist push a ClickFix PowerShell command",
- "date": "2026-12-03",
- "date_note": "Bitdefender's article gives only its publication day for the finding; it says the malicious replies are dated October 28.",
- "category": "incident",
- "status": "confirmed",
- "severity": 1,
- "summary": "Bitdefender Labs reports that attackers posted replies on a GitHub Gist titled \"Windows Product Keys\" offering permanent Windows activation through one command. Bitdefender says the command fetches code from kernelscv[.]cfd and passes it to PowerShell, a ClickFix technique. Bitdefender says its Total Security product already blocks the domain.",
- "plain": "Bitdefender says fake replies on a GitHub page about Windows keys told readers to paste a command into PowerShell, which fetches code from a domain it flags as malicious.",
- "exec": "Bitdefender says the lure is a one-command Windows activation that passes code from a remote domain to PowerShell.",
- "action": "Bitdefender advises treating a computer as potentially compromised if a suspicious command was run, disconnecting it, scanning it, and not running commands you do not understand.",
- "sectors": {
-  "values": [
-   "individuals"
+  "title": "Bitdefender: fake Windows activation replies on a GitHub Gist push a ClickFix PowerShell command",
+  "date": "2026-12-03",
+  "date_note": "Bitdefender's article gives only its publication day for the finding; it says the malicious replies are dated October 28.",
+  "category": "incident",
+  "status": "confirmed",
+  "severity": 1,
+  "summary": "Bitdefender Labs reports that attackers posted replies on a GitHub Gist titled \"Windows Product Keys\" offering permanent Windows activation through one command. Bitdefender says the command fetches code from kernelscv[.]cfd and passes it to PowerShell, a ClickFix technique. Bitdefender says its Total Security product already blocks the domain.",
+  "plain": "Bitdefender says fake replies on a GitHub page about Windows keys told readers to paste a command into PowerShell, which fetches code from a domain it flags as malicious.",
+  "exec": "Bitdefender says the lure is a one-command Windows activation that passes code from a remote domain to PowerShell.",
+  "action": "Bitdefender advises treating a computer as potentially compromised if a suspicious command was run, disconnecting it, scanning it, and not running commands you do not understand.",
+  "sectors": {
+    "values": [
+      "individuals"
+    ],
+    "basis": "inferred"
+  },
+  "surface": {
+    "value": "endpoint",
+    "basis": "inferred"
+  },
+  "attack": [
+    "ClickFix",
+    "PowerShell"
   ],
-  "basis": "inferred"
- },
- "surface": {
-  "value": "endpoint",
-  "basis": "inferred"
- },
- "attack": [
-  "ClickFix",
-  "PowerShell"
- ],
- "products": [
-  "GitHub Gist",
-  "Windows"
- ],
- "cves": [],
- "tags": [
-  "phishing",
-  "malware"
- ],
- "actor": "",
- "validation": {
-  "state": "single_source",
-  "checked_at": "2026-12-03T20:28:05Z",
-  "note": "Only Bitdefender's Hot for Security blog, reporting Bitdefender Labs research, was read; no second publisher or GitHub page was read."
- },
- "source_tier": "established",
- "geo_basis": "no location stated",
- "pin_type": "none",
- "lat": null,
- "lng": null,
- "sources": [
-  {
-   "name": "Bitdefender Hot for Security",
-   "url": "https://www.bitdefender.com/en-us/blog/hotforsecurity/fake-windows-activation-github-clickfix",
-   "published": "2026-12-03"
-  }
- ],
- "evidence": [],
- "first_seen": "2026-12-03T20:28:05Z",
- "updated_at": "2026-12-03T20:28:05Z"
+  "products": [
+    "GitHub Gist",
+    "Windows"
+  ],
+  "cves": [],
+  "tags": [
+    "phishing",
+    "malware"
+  ],
+  "actor": "",
+  "validation": {
+    "state": "single_source",
+    "checked_at": "2026-12-03T20:28:05Z",
+    "note": "Only Bitdefender's Hot for Security blog, reporting Bitdefender Labs research, was read; no second publisher or GitHub page was read."
+  },
+  "source_tier": "established",
+  "geo_basis": "no location stated",
+  "pin_type": "none",
+  "lat": null,
+  "lng": null,
+  "sources": [
+    {
+      "name": "Bitdefender Hot for Security",
+      "url": "https://www.bitdefender.com/en-us/blog/hotforsecurity/fake-windows-activation-github-clickfix",
+      "published": "2026-12-03"
+    }
+  ],
+  "evidence": [],
+  "first_seen": "2026-12-03T20:28:05Z",
+  "updated_at": "2026-12-03T20:28:05Z",
+  "review": {
+    "state": "passed",
+    "at": "2026-12-04T13:27:59Z",
+    "first_at": "2026-12-04T13:27:59Z",
+    "note": "Compared Gist title, domain, Oct 28 reply date, blocking claim, advice and publication date against the Bitdefender post",
+    "flags": []
+  },
+  "qa_checked_at": "2026-12-04T13:27:59Z"
 }

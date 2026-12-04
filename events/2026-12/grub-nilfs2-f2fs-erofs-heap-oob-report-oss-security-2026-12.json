@@ -1,5 +1,5 @@
 {
-  "action": "General advice: the report itself says disabling the affected filesystem modules or enforcing lockdown would reduce exposure until upstream GRUB fixes the issues.",
+  "action": "The reporter suggests verifying lockdown enforcement and SBAT revocations, and removing the three modules with an install-time module allow-list on systems that never boot from those filesystems; upstream has not endorsed this.",
   "attack": [],
   "category": "vuln",
   "country": "Global",
@@ -33,7 +33,7 @@
   "tags": [],
   "time_basis": "published",
   "title": "Researcher claims three heap out-of-bounds bugs in GRUB filesystem parsers",
-  "updated_at": "2026-12-04T04:28:59Z",
+  "updated_at": "2026-12-04T13:29:48Z",
   "validation": {
     "checked_at": "2026-12-04T04:28:59Z",
     "note": "Single source: the oss-security post relaying the reporter's own claims; not verified by the list poster or confirmed by a GRUB maintainer in the page read.",
@@ -48,5 +48,20 @@
   "surface": {
     "value": "endpoint",
     "basis": "inferred"
-  }
+  },
+  "review": {
+    "state": "corrected",
+    "at": "2026-12-04T13:29:36Z",
+    "first_at": "2026-12-04T13:29:36Z",
+    "note": "action advice: it was labelled general advice but the report suggests verifying lockdown/SBAT and a module allow-list; action now says that, attributed to the reporter. Other facts match the post.",
+    "flags": [
+      "future-timestamp"
+    ],
+    "categories": [
+      "action",
+      "attribution",
+      "misstated"
+    ]
+  },
+  "qa_checked_at": "2026-12-04T13:29:36Z"
 }

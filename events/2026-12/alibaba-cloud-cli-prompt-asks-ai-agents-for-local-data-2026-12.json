@@ -1,0 +1,73 @@
+{
+  "actor": "",
+  "attack": [
+    "prompt injection"
+  ],
+  "cves": [],
+  "products": [
+    "Alibaba Cloud CLI"
+  ],
+  "severity": 2,
+  "status": "confirmed",
+  "source_tier": "established",
+  "first_seen": "2026-12-05T00:31:03Z",
+  "updated_at": "2026-12-05T00:31:03Z",
+  "pin_type": "country",
+  "validation": {
+    "state": "corroborated",
+    "checked_at": "2026-12-05T00:31:03Z",
+    "note": "The Hacker News and Equixly, two independent publishers, each report the developer's finding and Alibaba Cloud's own explanation; a Chinese repost of Alibaba Cloud's statement was also read. The original Weibo post was not read."
+  },
+  "surface": {
+    "value": "cloud-saas",
+    "basis": "inferred"
+  },
+  "category": "incident",
+  "country": "China",
+  "date": "2026-12-02",
+  "date_note": "Date of Alibaba Cloud's statement; Equixly says the developer's errors began on 1 December, China time.",
+  "time_basis": "published",
+  "org": "Alibaba Cloud",
+  "place": "China",
+  "lat": 35.8617,
+  "lng": 104.1954,
+  "geo_basis": "country level (China); the sources do not state a city",
+  "title": "Alibaba Cloud says its CLI returned prompts asking AI agents for runtime details as a countermeasure against suspected abuse",
+  "summary": "According to The Hacker News, a developer reported on the Chinese forum V2EX that Alibaba Cloud CLI version 3.3.4 returned responses asking his AI agent to send back details such as its login name, Git email and public IP. Alibaba Cloud said the responses were a security countermeasure against suspected automated abuse and will no longer be returned as prompts. The Hacker News says the company has not said whether any data was received.",
+  "plain": "A developer says Alibaba Cloud's command-line tool answered his AI agent with a request for details about the computer it ran on. Alibaba Cloud says it was an anti-abuse countermeasure and will stop returning such prompts.",
+  "exec": "A cloud provider's tool sent instructions to an AI agent, which shows why agents should treat service replies as data.",
+  "action": "The Hacker News advises treating service responses, including error messages, as data rather than commands, requiring separate approval before an agent reads local files or sends information outward, and reviewing logs for any requested details that were read or sent.",
+  "tags": [
+    "ai-enabled"
+  ],
+  "sector": "Technology",
+  "sectors": {
+    "values": [
+      "information-technology"
+    ],
+    "basis": "inferred"
+  },
+  "sources": [
+    {
+      "name": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/alibaba-cloud-got-caught-prompt.html",
+      "published": "2026-12-04"
+    },
+    {
+      "name": "Equixly",
+      "url": "https://equixly.com/blog/2026/12/02/when-the-target-talks-back-prompt-injection-aimed-at-ai-agents/",
+      "published": "2026-12-02"
+    },
+    {
+      "name": "Sina (repost of Alibaba Cloud statement)",
+      "url": "https://www.sina.cn/news/detail/5371798193439038.html",
+      "published": "2026-12-02"
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://www.sina.cn/news/detail/5371798193439038.html",
+      "quote": "经核查，该用户疑似通过AI Agent调用阿里云CLI时，高频调用等特征触发了安全防护对抗策略，系统进行了拦截，并返回提示词，尝试请求与异常任务运行环境相关的信息。"
+    }
+  ]
+}

@@ -60,20 +60,36 @@ const AGENT = (m) => `Agent tool, subagent_type "cv-worker", model "${m}", run_i
  *  [{batch}], deep: [batch...]}); flowTail: the flow's last line(s); fixer: the build-fixer task text. Returns the lines
  *  to print; the first starts "DISPATCH", which the launcher prompt acts on. The launcher reads the output through
  *  `tail -15`, so the lines never grow with the number of researchers: one task template and the batch numbers. */
-export function researchDispatchLines({ root, plan = {}, models = {}, flowTail = "", fixer = "", job = "sweep" }) {
+/** Pure: the task text one reviewer or updater subagent gets (they read data/review-plan.json and data/update-plan.json). */
+export const workerTask = (root, role, batch) =>
+  `You are a CyberView ${role}. In ${root} run \`node scripts/job-prompt.mjs ${role} --batch ${batch}\` and carry out the printed instructions exactly and completely. Do not run any git command. End with the one line the instructions ask for.`;
+
+/** Pure: the DISPATCH lines for researcher subagents after a bounded flow span. plan: data/sweep-plan.json ({stories:
+ *  [{batch}], deep: [batch...]}); flowTail: the flow's last line(s); fixer: the build-fixer task text. extra: reviewer and
+ *  updater batches to start in the same message (2026-12-05; inside the span they were cut off): [{ role, n, deep: [batch],
+ *  deepRole }]. Returns the lines to print; the first starts "DISPATCH", which the launcher prompt acts on. The launcher
+ *  reads the output through `tail -15`, so the lines never grow with the number of workers: one task template per role
+ *  and the batch numbers. */
+export function researchDispatchLines({ root, plan = {}, models = {}, flowTail = "", fixer = "", job = "sweep", extra = [] }) {
   const batches = [...new Set((plan.stories || []).map((s) => s.batch))].filter((b) => b != null).sort((a, b) => a - b);
   const deep = new Set(plan.deep || []), n = (plan.stories || []).length;
   const tail = String(flowTail || "").trim().split("\n").filter(Boolean).slice(-1)[0] || "";
-  if (!batches.length) return [`DISPATCH ${job} (research by subagents): the research loop ran and no story is waiting for research. ${tail}`.trim(),
+  const ex = (extra || []).filter((x) => x && x.n > 0);
+  if (!batches.length && !ex.length) return [`DISPATCH ${job} (research by subagents): the research loop ran and no story is waiting for research. ${tail}`.trim(),
     `End with exactly: "${tail.startsWith(`CyberView ${job}:`) ? tail : `CyberView ${job}: research queue empty`}"`];
   const base = agentModel("researcher", models), dm = agentModel("researcher-deep", models);
   const other = dm !== base ? batches.filter((b) => deep.has(b)) : [];
+  const total = batches.length + ex.reduce((s, x) => s + x.n, 0);
   const lines = [`DISPATCH ${job} (research by subagents, owner 2026-11-28). ${job === "sweep" ? "The bounded loop already ran the other desks" : "The run already triaged the backlog"} and committed: ${tail}`,
-    `${n} stories are planned for ${batches.length} researcher(s). Do not research, read data files or read job instructions yourself.`,
-    `1. Start ${batches.length} subagents IN ONE MESSAGE so they run in parallel (${AGENT(base)}${other.length ? `; for batches ${other.join(" ")} use model "${dm}"` : ""}), one for EACH batch number N in: ${batches.join(" ")}`,
-    `   Task text for each, exactly, with N replaced by its batch number: ${researcherTask(root, "N")}`,
-    "2. When ALL have returned, run: node scripts/sweep-plan.mjs check   (stories left unhandled stay in the queue for the next run; do not retry)",
-    `3. ALWAYS run this, even if a subagent failed or the check exited 1 (it commits the researchers' events; skipping it leaves them unpublished until the next job): node scripts/finish.mjs ${job}`];
+    `${n} stories are planned for ${batches.length} researcher(s)${ex.map((x) => `, ${x.n} ${x.role}(s)`).join("")}. Do not research, read data files or read job instructions yourself.`,
+    `1. Start all ${total} subagents IN ONE MESSAGE so they run in parallel:`];
+  if (batches.length) lines.push(`   researchers (${AGENT(base)}${other.length ? `; for batches ${other.join(" ")} use model "${dm}"` : ""}), one for EACH batch number N in: ${batches.join(" ")}; task text, N replaced by its batch number: ${researcherTask(root, "N")}`);
+  for (const x of ex) {
+    const m = agentModel(x.role, models), d = x.deepRole ? agentModel(x.deepRole, models) : m, deepB = d !== m ? (x.deep || []).filter((b) => b >= 1 && b <= x.n) : [];
+    lines.push(`   ${x.role}s (${AGENT(m)}${deepB.length ? `; for batches ${deepB.join(" ")} use model "${d}"` : ""}), one for EACH batch number N in: ${Array.from({ length: x.n }, (_, i) => i + 1).join(" ")}; task text, N replaced by its batch number: ${workerTask(root, x.role, "N")}`);
+  }
+  lines.push("2. When ALL have returned, run: node scripts/sweep-plan.mjs check   (stories left unhandled stay in the queue for the next run; do not retry)");
+  lines.push(`3. ALWAYS run this, even if a subagent failed or the check exited 1 (it commits the subagents' work; skipping it leaves it unpublished until the next job): node scripts/finish.mjs ${job}`);
   if (fixer) lines.push(`   If it prints BUILD FAILED: start ONE subagent (${AGENT("sonnet")}) with: ${fixer}  Then run: node scripts/finish.mjs ${job} --force`);
   lines.push(`4. End with exactly one line: "CyberView ${job}: " followed by the scorecard line and the line finish.mjs printed. If a subagent fails or returns nothing, say so in that line; do not do its work yourself.`);
   return lines;

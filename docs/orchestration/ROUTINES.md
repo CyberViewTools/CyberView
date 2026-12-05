@@ -7,6 +7,9 @@ All 18 jobs run as "CyberView L: ..." scheduled tasks into ONE new launcher sess
 ## Launcher v3 (2026-11-26)
 The jobs now run as "CyberView L: ..." scheduled tasks into the launcher session `session_013C7AZ7SVuQB322RaMRxSCb` ("CyberView launcher (scheduled jobs) v3"), attached to CyberViewTools/CyberView; the Guardian points at it. The v2 launcher (`session_013C7AZ7VRmTrwhkMH6wAr4J`) was attached to the repository's old address, xanderhutch/CyberView: after the move (about 02:00 UTC on 26 Nov) git pushes still followed the redirect but its deploy requests (`gh api .../dispatches`) did not, so no data commit started a deploy, the deploy-driven chain (feeds, pipeline check, collect restarts) stopped at 08:53 UTC, and GitHub's own crons barely fired. Its tasks are disabled and renamed "OLD v2 ...". `repoSlug()` (scripts/lib/repo.mjs) now names the canonical repository instead of reading the origin remote, and a failed deploy request shows on the job's summary line ("DEPLOY REQUEST FAILED"). A launcher session must be attached to the repository's current address; after any move or rename, start a new one and re-point the tasks.
 
+## Sort first, research at peak hours (2026-12-05)
+After the weekly reset of 5 December. Measured 2 to 5 December: researchers skipped about 80% of what they were handed, in-span reviewers and updaters were stopped before finishing (111 of 134, 45 of 70), and 2,080 stories waited with only 122 of them strong or incident-like. Now: the sorting desk (job `sort`, .github/workflows/job-sort.yml, Haiku on the API key) sorts every waiting story every 30 minutes and after each collection; research runs at :05 every hour from 08 to 17 UTC, when news peaks, and every 2 hours otherwise (`5 0,2,4,6,8-17,19,21,23 * * *`, 17 wakes a day); reviewers and updaters go out as subagents with the researchers. The review desk is back to `25 1,13`, the backlog desk to `55 */6`, verify to `19 3,15`, advisory to `27 4,16`, the exploit analyst to `31 0,12` and the Guardian to `47 */6`. The guard's sweep limit is 135 minutes. Still to do by the owner: start a fresh launcher session attached to CyberViewTools/CyberView and re-point the "CyberView L:" tasks to it (a scheduled task cannot be moved to another session from a session), then repeat weekly, so each wake re-reads a short history.
+
 ## Launcher wakes cut to about 42 a day (owner, 2026-12-01)
 To cut usage, the owner set research to one sweep an hour (:05; the :20, :35 and :50 tasks are disabled, not deleted), so each lead is researched within about an hour, the backlog desk to every 6 hours, the review desk and the exploit analyst to twice a day and the Guardian to every 6 hours. The guard's sweep limit is 75 minutes (one hourly sweep plus its span) and the analyst's 14 hours. The section below is the earlier schedule.
 
@@ -47,7 +50,7 @@ If the output starts with "DISPATCH", carry out exactly what it says (subagents 
 
 | Routine | JOB | Schedule (UTC cron) |
 |---|---|---|
-| Research :05 | sweep | `5 * * * *` |
+| Research :05 | sweep | `5 0,2,4,6,8-17,19,21,23 * * *` |
 | Backlog desk | backlog | `55 */6 * * *` |
 | Review desk | review | `25 1,13 * * *` |
 | Exploit analyst | analyst | `31 0,12 * * *` |

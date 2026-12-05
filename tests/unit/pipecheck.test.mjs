@@ -74,7 +74,7 @@ test("stages: every active routine with a status key and max age is judged, exce
     if (UNJUDGED[r.key]) { assert.ok(!keys.has(r.key), `${r.key} is listed as unjudged`); continue; }
     assert.ok(heartbeats.has(r.status_key), `${r.key}: heartbeat ${r.status_key} is not judged by any stage`);
   }
-  for (const k of ["verify", "advisory", "scout", "tabletop", "backlog", "brief", "improver"]) assert.ok(keys.has(k), `${k} not judged`);
+  for (const k of ["verify", "advisory", "scout", "tabletop", "sort", "brief", "improver"]) assert.ok(keys.has(k), `${k} not judged`);   // backlog retired 2026-12-05 into sort and sweep
   for (const k of Object.keys(UNJUDGED)) assert.ok(REG.some((r) => r.key === k), `UNJUDGED names unknown routine ${k}`);
   assert.equal(new Set([...allStages(REG)].map((s) => s.key)).size, allStages(REG).length, "stage keys are unique");
   const lim = limits(REG);

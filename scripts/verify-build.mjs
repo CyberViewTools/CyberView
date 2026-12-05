@@ -47,7 +47,7 @@ export function checkOutputs(files, now = Date.now()) {
     if (!ls || !Array.isArray(ls.stories) || ls.stories.some((x) => !x || !x.key || !x.headline || !x.reviewed_at)) p.push("library/stories.json: missing, or lists a story without a key, headline or review");
     else for (const x of ls.stories) if (!files[`library/stories/${x.key}.json`]) p.push(`library/stories/${x.key}.json: listed but missing`);
   }
-  need("trends.json"); need("tabletop.json"); need("health.json"); need("feed.json");
+  need("trends.json"); need("tabletop.json"); need("health.json");
   return p;
 }
 

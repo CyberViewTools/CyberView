@@ -14,7 +14,7 @@ CyberView is always growing; its full, current description is generated from [`c
 - **Patch deadlines in your calendar.** One click saves the open deadlines for known-exploited flaws (only those matching your environment, if you set one) as a calendar file with a reminder 3 days before.
 - **Desktop notifications.** Turn on "Notify me on this device" and get a notification when a new event or exploited flaw matches your environment, while CyberView is open in a tab.
 - **Exposure check.** Your environment drives a report: known-exploited flaws with patch deadlines (overdue ones flagged), this week's matching events, and matches across the whole archive. It runs in your browser; the list never leaves your device.
-- **Share and subscribe.** Every event has a link (`#e=<id>`) and a Copy link button. High-severity and known-exploited events are published as an [RSS feed](https://cyberview.tools/data/feed.xml) and a [JSON Feed](https://cyberview.tools/data/feed.json).
+- **Share.** Every event has a link (`#e=<id>`) and a Copy link button.
 - **Post-quantum, checked and signed.** The site agrees a post-quantum key exchange (ML-KEM) with every up-to-date browser, and the [Tools page](https://cyberview.tools/tools.html#pq) checks your own connection and any website you name. Each publish signs the fingerprint list of all data files with ML-DSA-65; [how to verify](https://cyberview.tools/tools.html#verify).
 - **Trends.** [What is moving](https://cyberview.tools/trends.html): this week against last by event type, sector, country, actor, product and theme, with daily counts and an honest caveat while history is short.
 - **Time-lapse and deep search.** Play the window day by day on the map; searches also point to older matches in the archive.

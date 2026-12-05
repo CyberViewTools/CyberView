@@ -16,7 +16,7 @@ import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { ROOT, DATA, readJson, readStatus, writeJson, nowIso, listEventFiles } from "./lib/store.mjs";
 import { claim, release, RUN_ID, readLeases, leaderOf, LEADER_MIN, hostId, leaderBlocks, yieldsTo, takeLock, leaderLease } from "./lib/lease.mjs";
-import { budgetState, budgetLine, tightCuts, readUsage, LIMIT_RE, resetFrom, fallbackConfig, fallbackDecision, actionsServed, fallbackSpend, apiPrimaryLive, libraryApiConfig, librarySpend, libraryDecision, MATCH_JOBS, matchDecision } from "./lib/usage.mjs";
+import { budgetState, budgetLine, tightCuts, readUsage, roleRates, killedCost, LIMIT_RE, resetFrom, fallbackConfig, fallbackDecision, actionsServed, fallbackSpend, apiPrimaryLive, libraryApiConfig, librarySpend, libraryDecision, MATCH_JOBS, matchDecision } from "./lib/usage.mjs";
 import { roleFor, baseRole } from "./lib/routing.mjs";
 import { lastRunOf, gapDryRun, gapEveryMinutes } from "./lib/gates.mjs";
 import { waitingSince, OVERDUE_MIN } from "./review.mjs";
@@ -96,7 +96,14 @@ export function unfinishedLog(l, items = [], done = new Set()) {
     open_leads: left.map((x) => ({ title: String(x.title || x.id).slice(0, 200), url: String(x.url || "").slice(0, 400), note: `${l.role}${l.batch != null ? " " + l.batch : ""} ${why} before it got to this (${x.id}); it is handed out again`, priority: "normal" })),
     notes: `Written by scripts/run-job.mjs: the ${l.role} worker${l.batch != null ? " " + l.batch : ""} ${why}. ${left.length} of ${items.length} assigned item(s) were not finished and stay in their queue.` };
 }
+let RATES = null;
 export function record(line) {
+  // a worker stopped before claude reported its usage gets an estimated cost (scripts/lib/usage.mjs killedCost), marked as
+  // such, so the window, the week and the efficiency report count the minutes it used
+  if (line && line.cost == null && Number(line.ms) >= 30000 && !line.limit) {
+    try { if (!RATES) RATES = roleRates(readUsage(Date.now() - 7 * 864e5, Date.now())); } catch { RATES = new Map(); }
+    const c = killedCost(line, RATES); if (c != null) { line.cost = c; line.cost_estimated = true; }
+  }
   const dir = join(DATA, "usage"); mkdirSync(dir, { recursive: true });
   appendFileSync(join(dir, `${line.at.slice(0, 7)}.jsonl`), JSON.stringify(line) + "\n");
 }
@@ -650,7 +657,7 @@ async function flow() {
       if ((plan("sweep-plan.json").stories || []).length) return true;
     }
     const q = sh("node", ["scripts/review.mjs", "queue", "--json", "--limit", "40"]); let items = []; try { items = JSON.parse(q.stdout.trim() || "[]"); } catch {}
-    return RW > 0 && items.length > 0;
+    return RW > 0 && items.length > 0 && process.env.FLOW_RESEARCH !== "subagents";
   };
   while (cycle === 0 || Date.now() + expect() < END) {
     cycle++; const cs = Date.now(), run = `${RUN}-c${cycle}`; process.env.CYBERVIEW_RUN = run;
@@ -686,7 +693,11 @@ async function flow() {
     }
     const pf = `review-plan-${run}.json`.replace(/[^A-Za-z0-9.-]/g, "-");
     let rb = [];
-    if (RW && can.reviewers) {
+    // research by subagents: reviewers and updaters are subagents too (dispatch.mjs plans them after this span). Inside the
+    // span they were started about 3 minutes in, after the planning, and stopped about 2.7 minutes later: from 2 to 5
+    // December 111 of 134 in-span reviewers and 45 of 70 updaters timed out, most with nothing written (2026-12-05)
+    const subW = process.env.FLOW_RESEARCH === "subagents";
+    if (RW && can.reviewers && !subW) {
       phase("review", sh("node", ["scripts/review.mjs", "plan", "--max", String(RW), "--file", pf]).out[0] || ""); rb = (readJson(join(DATA, pf), { batches: [] }).batches || []).filter((b) => b.length);
       // tight: only events past the 20-minute mark (the 15-minute target's tail); the rest wait for a normal cycle
       if (can.overdue_only && rb.length) {
@@ -698,7 +709,7 @@ async function flow() {
     // new reporting on events already published: updaters read it and update the event (the review then checks the update)
     const uf = `update-plan-${run}.json`.replace(/[^A-Za-z0-9.-]/g, "-");
     let ub = [], ud = [];
-    if (UW && can.updaters) { phase("updates", sh("node", ["scripts/updates.mjs", "plan", "--max", String(UW), "--per", String(UPER), "--file", uf]).out[0] || ""); const up = readJson(join(DATA, uf), { batches: [] }); ub = (up.batches || []).filter((b) => b.length); ud = Array.isArray(up.deep) ? up.deep : []; }
+    if (UW && can.updaters && !subW) { phase("updates", sh("node", ["scripts/updates.mjs", "plan", "--max", String(UW), "--per", String(UPER), "--file", uf]).out[0] || ""); const up = readJson(join(DATA, uf), { batches: [] }); ub = (up.batches || []).filter((b) => b.length); ud = Array.isArray(up.deep) ? up.deep : []; }
     // grid outages that need a cause: grid workers read the operator's and officials' statements (scripts/grid-desk.mjs)
     const gf = `grid-plan-${run}.json`.replace(/[^A-Za-z0-9.-]/g, "-");
     let gb = [];
@@ -882,6 +893,16 @@ async function main() {
       if (subR) phase("plan", `research left to researcher subagents: ${rbs.length} batch(es)`);
       else rbs.forEach((b) => work.push([researcherRole(plan("sweep-plan.json"), b), b]));
     }
+  } else if (job === "sort") {
+    // sort first (2026-12-05): the backlog triagers (Haiku, no web) read every waiting headline and close what is not worth
+    // a researcher; what they keep goes to data/sorted.json, which the research plan takes first (scripts/sweep-plan.mjs
+    // sortGate). Web-independent, so it runs on GitHub Actions every 30 minutes, billed to the API key. No research here.
+    sh("node", ["scripts/triage.mjs"]); sh("node", ["scripts/backlog.mjs", "auto"]);
+    const st = JSON.parse(sh("node", ["scripts/backlog.mjs", "status", "--json"]).stdout.trim() || "{}");
+    const { catchUp } = await import("./lib/research-mode.mjs"), T = catchUp(PIPE, st.waiting).triagers;
+    phase("plan", sh("node", ["scripts/backlog.mjs", "plan", "--per", "40", "--max", String(T)]).out[0] || "");
+    const nb = ((plan("backlog-plan.json").batches) || []).length;
+    for (let i = 1; i <= nb; i++) work.push(["backlog-triager", i]);
   } else if (job === "deep-sweep") {
     sh("node", ["scripts/collect.mjs"]); sh("node", ["scripts/osint.mjs"]); sh("node", ["scripts/triage.mjs"]);
     ["a", "b", "c"].forEach((g) => work.push(["regional-researcher", g])); phase("plan", "three regional researchers");
@@ -910,6 +931,7 @@ async function main() {
   let res = work.length ? await pool(job, work) : [];
   if (outageRun) { for (const n of outageApply(outageRun.batches, outageRun.note)) phase("apply", n); try { unlinkSync(join(DATA, "outage-plan.json")); } catch {} for (const b of outageRun.batches) { try { unlinkSync(join(DATA, b.out)); } catch {} } }
   if (followRun) followRun.finish(res);
+  if (job === "sort" && work.length) phase("apply", sh("node", ["scripts/backlog.mjs", "apply", "--hold"]).out[0] || "");
   if (work.length) phase("work", `${res.filter((r) => r && r.ok).length} of ${work.length} worker(s) finished; $${res.reduce((s, r) => s + ((r && r.cost) || 0), 0).toFixed(2)}`);
   // 4. check and retry (only what is missing, once)
   if ((job === "sweep" || job === "backlog") && work.length) {
@@ -958,7 +980,7 @@ async function main() {
   if (f.fixer) { if (!parked()) { phase("fix", "build failed: starting a fixer"); await pool(job, [["fixer", null]]); } else phase("fix", "build failed and the usage limit holds: committing; the deploy quarantines the broken record"); f = { out: sh("node", ["scripts/finish.mjs", job, "--force"], 600000).out }; }
   const last = f.out.filter((l) => /^CyberView|PUSH FAILED|COMMIT FAILED/.test(l)).pop() || f.out.slice(-1)[0] || "";
   phase("commit", last);
-  const b = job === "sweep" || job === "backlog" ? sh("node", ["scripts/backlog.mjs", "status"]).out[0] || "" : "";
+  const b = job === "sweep" || job === "backlog" || job === "sort" ? sh("node", ["scripts/backlog.mjs", "status"]).out[0] || "" : "";
   log(`CyberView ${job}: ${last.replace(/^CyberView [a-z-]+: /, "")}${b ? " | " + b.replace(/^BACKLOG: /, "queue: ").slice(0, 120) : ""} | ${work.length + extra} worker(s), $${rec.cost} | ${rec.minutes} min`);
 }
 

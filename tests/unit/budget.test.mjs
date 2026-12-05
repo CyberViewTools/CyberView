@@ -146,3 +146,16 @@ test("worker context: only the built-in tools its toolset names, no MCP servers,
   assert.equal(a[a.indexOf("--disallowedTools") + 1], "Bash(git:*)");
   assert.equal(workerEnv("subscription", "", {}).CLAUDE_CODE_DISABLE_CLAUDE_MDS, "1");
 });
+
+test("a worker stopped before it reported its usage gets an estimated cost from its role's measured rate (2026-12-05)", async () => {
+  const { roleRates, killedCost } = await import("../../scripts/lib/usage.mjs");
+  const done = [1, 2, 3].map((i) => ({ role: "reviewer", model: "sonnet", ms: 4 * 6e4, cost: 0.2 * i, ok: true }));
+  const r = roleRates(done.concat([{ role: "reviewer", model: "sonnet", ms: 6e4, cost: null }]));
+  assert.equal(+r.get("reviewer|sonnet").toFixed(4), 0.1);
+  assert.equal(killedCost({ role: "reviewer", model: "sonnet", ms: 3 * 6e4, cost: null, error: "timeout" }, r), 0.3);
+  assert.equal(killedCost({ role: "reviewer", model: "sonnet", ms: 10000, cost: null }, r), null);
+  assert.equal(killedCost({ role: "reviewer", model: "sonnet", ms: 3 * 6e4, cost: 0.5 }, r), null);
+  assert.equal(killedCost({ role: "claims", model: "sonnet", ms: 3 * 6e4, cost: null }, r), null);
+  // an estimate never feeds the rates
+  assert.equal(roleRates([{ role: "x", model: "m", ms: 6e4, cost: 9, cost_estimated: true }]).size, 0);
+});

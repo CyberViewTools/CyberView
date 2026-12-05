@@ -257,10 +257,10 @@
    "tier": "ai",
    "workflow": "claude-task",
    "active_since": "2026-11-18T18:11:00Z",
-   "cron": "5 * * * *",
+   "cron": "5 0,2,4,6,8-17,19,21,23 * * *",
    "model": "claude-sonnet-5-5",
    "status_key": "last_sweep_at",
-   "max_age_hours": 2,
+   "max_age_hours": 4,
    "active": true,
    "does": "Continuous research loop: every few minutes it collects leads, researches new stories and second-reviews earlier events in parallel, then commits (target: lead to published and reviewed in under 15 minutes). Four launcher schedules start it 56 times a day (:05 and :35 every hour, :20 and :50 also in the busiest hours, 09-12 UTC; docs/orchestration/ROUTINES.md).",
    "reviewed": "2026-11-20"
@@ -292,6 +292,20 @@
    "active": true,
    "does": "Keeps the research queue empty when the research loop falls behind: rules close routine bulletins and commentary, triagers sort the remaining headlines, and up to four researchers take what the loop did not reach. Every 3 hours; the loop's own rules run at every collection.",
    "reviewed": "2026-11-20"
+  },
+  {
+   "key": "sort",
+   "name": "Sorting desk",
+   "tier": "ai",
+   "workflow": "claude-task",
+   "active_since": "2026-12-05T22:00:00Z",
+   "cron": "7,37 * * * *",
+   "model": "claude-haiku-5-5",
+   "status_key": "last_sort_at",
+   "max_age_hours": 2,
+   "active": true,
+   "does": "Sorts every waiting headline before a researcher sees it: Haiku triagers close what is not worth reading (already on file, not cyber, commentary) and keep the rest for the research loop, which takes the kept stories first. Every 30 minutes and after every collection, on GitHub Actions, billed to the API key; it never researches.",
+   "reviewed": "2026-12-05"
   },
   {
    "key": "verify",

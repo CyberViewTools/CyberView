@@ -10,5 +10,11 @@ test("a researcher's run log written this run sets the researcher heartbeat", ()
 });
 test("other run logs leave the status unchanged", () => {
   const st = { last_researcher_at: "2026-11-28T21:47:59Z" };
-  assert.deepEqual(researcherHeartbeat(st, ["runs/2026-12-01/0106-triage.json", "runs/2026-12-01/0108-review-r1.json"], NOW), st);
+  assert.deepEqual(researcherHeartbeat(st, ["runs/2026-12-01/0106-triage.json", "runs/2026-12-01/0108-backlog-triage.json"], NOW), st);
+});
+
+test("reviewer and updater subagents set their own heartbeats from their run logs (2026-12-05)", () => {
+  const s = researcherHeartbeat({}, ["runs/2026-12-05/2112-review-r3.json", "runs/2026-12-05/2113-update-u1.json"], NOW);
+  assert.equal(s.last_reviewer_at, NOW); assert.equal(s.last_updater_at, NOW); assert.equal(s.last_researcher_at, undefined);
+  assert.equal(researcherHeartbeat({}, ["runs/2026-12-05/2112-review-desk.json"], NOW).last_reviewer_at, undefined);
 });

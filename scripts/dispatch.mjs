@@ -97,7 +97,12 @@ if (job === "sweep" && (PL.flow || {}).enabled !== false && (PL.headless === tru
     const cu = RM.catchUp(PL, waiting);
     spawnSync("node", [join(ROOT, "scripts", "sweep-plan.mjs"), "plan", ...(B.level === "tight" ? ["--urgent"] : [])], { cwd: ROOT, encoding: "utf8", timeout: 120000, env: { ...process.env, SWEEP_PER: String(cu.per), SWEEP_RESEARCHERS: String(cu.researchers) } });
     const sp = readJson(join(DATA, "sweep-plan.json"), { stories: [] }), models = readJson(join(ROOT, "config", "models.json"), {});
-    console.log(RM.researchDispatchLines({ root: ROOT, plan: sp, models, flowTail: cu.on ? `${tail} [catch-up: ${waiting} waiting, over ${cu.above}]` : tail, fixer }).join("\n"));
+    // reviewers and updaters as subagents too (2026-12-05): the span no longer starts them (they were cut off), so they are
+    // planned here (data/review-plan.json, data/update-plan.json) and started in the same message as the researchers
+    const extra = [], RW = Math.max(0, Math.min(8, Number((PL.sweep || {}).review_workers ?? 2))), F = PL.flow || {}, UW = Math.max(0, Math.min(4, Number(F.update_workers ?? 2))), UPER = Math.max(1, Math.min(6, Number(F.updates_per_worker) || 3));
+    if (RW) { sh("node", ["scripts/review.mjs", "plan", "--max", String(RW)]); extra.push({ role: "reviewer", n: ((readJson(join(DATA, "review-plan.json"), { batches: [] }).batches) || []).filter((b) => b.length).length }); }
+    if (UW) { sh("node", ["scripts/updates.mjs", "plan", "--max", String(UW), "--per", String(UPER)]); const up = readJson(join(DATA, "update-plan.json"), { batches: [] }); extra.push({ role: "updater", n: ((up.batches) || []).filter((b) => b.length).length, deep: Array.isArray(up.deep) ? up.deep : [], deepRole: "updater-deep" }); }
+    console.log(RM.researchDispatchLines({ root: ROOT, plan: sp, models, flowTail: cu.on ? `${tail} [catch-up: ${waiting} waiting, over ${cu.above}]` : tail, fixer, extra }).join("\n"));
     process.exit(0);
   }
   if (EXEC) execHeadless({ FLOW_MINUTES: String(fm) }, [join(ROOT, "scripts", "run-job.mjs"), "flow"], "CyberView sweep:");

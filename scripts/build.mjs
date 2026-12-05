@@ -6,7 +6,6 @@
 //   site/data/archive/search.json    one compact row per event ever stored, for the archive page's search
 //   site/data/archive/events.jsonl   everything, one event per line, for download and analysis
 //   site/data/archive/kev.json       every known-exploited entry on file
-//   site/data/feed.xml, feed.json    RSS and JSON Feed of high-severity and known-exploited events
 //   site/data/trends.json            this week against last week by category, sector, country, actor, product, tag
 //   site/data/workbench.json         known-exploited flaws with affected versions, fix guides and detection resources
 //   site/data/psirt.json             vendor security advisories joined on CVE (scripts/psirt.mjs), for the Vulnerabilities page
@@ -31,7 +30,6 @@ import { sectorsOf, surfaceOf, SECTOR, SURFACE } from "./lib/taxonomy.mjs";
 import { advisory as psirtAdvisory, byCve as psirtByCve } from "./lib/psirt.mjs";
 import { checkAttribution, checkLinks, checkTabletop, checkHunt, checkGuide, checkChat, checkAnalysis, checkEventQuality, sharedSourceProblems, QUALITY_STRICT_FROM, TAGS } from "./lib/validate.mjs";
 import { runLogAt, stripCosts } from "./lib/runlog.mjs";
-import { SITE_URL } from "./lib/site-url.mjs";
 import { usdEvent, deepUsd } from "./lib/usd.mjs";
 
 
@@ -599,53 +597,7 @@ try {
   console.warn("warning: efficiency report not built: " + String((err && err.message) || err).slice(0, 200));
 }
 
-// subscribable feeds: high-severity and known-exploited events, newest first (unverified claims never included)
-const SITE = SITE_URL;
-const link = (id) => `${SITE}/#e=${encodeURIComponent(id)}`;
-const isKev = (e) => Array.isArray(e.cve_meta) && e.cve_meta.some((c) => c && c.kev);
-const when = (e) => (/^\d{4}-\d{2}-\d{2}T/.test(e.first_seen || "") ? e.first_seen : `${e.date}T12:00:00Z`);
-const picks = live.filter((e) => e.status !== "claimed" && (e.severity === 3 || isKev(e)))
-  .sort((a, b) => (when(a) < when(b) ? 1 : -1)).slice(0, 60);
-const text = (e) => [e.summary, e.action ? `What to do: ${e.action}` : "", (e.cves || []).length ? `CVEs: ${e.cves.join(", ")}` : ""].filter(Boolean).join("\n\n");
-const xml = (v) => String(v == null ? "" : v).replace(/[<>&'"]/g, (c) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", "'": "&apos;", '"': "&quot;" }[c])).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, "");
-const AI_BY = "CyberView Tools AI";   // who writes every summary: the site's AI agents
-const rss = `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
-<channel>
-<title>CyberView: high-priority cyber events</title>
-<link>${SITE}/</link>
-<atom:link href="${SITE}/data/feed.xml" rel="self" type="application/rss+xml"/>
-<description>High-severity incidents, exploited vulnerabilities and urgent advisories from CyberView, with what to do, researched and written by ${AI_BY}. Unverified claims are left out.</description>
-<language>en</language>
-<lastBuildDate>${new Date(built_at).toUTCString()}</lastBuildDate>
-${picks.map((e) => `<item>
-<title>${xml(e.title)}</title>
-<link>${xml(link(e.id))}</link>
-<guid isPermaLink="false">cyberview:${xml(e.id)}</guid>
-<pubDate>${new Date(when(e)).toUTCString()}</pubDate>
-<category>${xml(e.category)}</category>
-<description>${xml(text(e) + " (Written by " + AI_BY + ".)")}</description>
-</item>`).join("\n")}
-</channel>
-</rss>
-`;
-writeFileSync(join(OUT, "feed.xml"), rss);
-writeFileSync(join(OUT, "feed.json"), JSON.stringify({
-  version: "https://jsonfeed.org/version/1.1",
-  title: "CyberView: high-priority cyber events",
-  home_page_url: `${SITE}/`,
-  feed_url: `${SITE}/data/feed.json`,
-  description: `High-severity incidents, exploited vulnerabilities and urgent advisories, with what to do, researched and written by ${AI_BY}. Unverified claims are left out.`,
-  authors: [{ name: AI_BY, url: `${SITE}/about.html` }],
-  items: picks.map((e) => ({
-    id: `cyberview:${e.id}`, url: link(e.id), title: e.title, content_text: text(e), date_published: when(e),
-    date_modified: /^\d{4}-\d{2}-\d{2}T/.test(e.updated_at || "") ? e.updated_at : undefined,
-    tags: [e.category, ...(e.tags || [])], external_url: (e.sources && e.sources[0] && e.sources[0].url) || undefined,
-  })),
-}));
-
 console.log(`Built site/data/bundle.json: ${events.length} events (of ${allEvents.length} on file), ${kev.length} known-exploited, ${corrections.length} corrections, docs: ${Object.keys(docs).join(", ") || "none"}.`);
-console.log(`Feeds: ${picks.length} high-priority items in data/feed.xml and data/feed.json.`);
 console.log(`Archive: ${live.length} events in ${index.months.length} month(s), ${kevAll.length} known-exploited entries. ${warnings.length} hygiene warning(s).`);
 
 // legal pages and security.txt from legal/ and config/site.json

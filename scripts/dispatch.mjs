@@ -100,6 +100,11 @@ if (job === "sweep" && (PL.flow || {}).enabled !== false && (PL.headless === tru
     const extra = [], RW = Math.max(0, Math.min(8, Number((PL.sweep || {}).review_workers ?? 2))), F = PL.flow || {}, UW = Math.max(0, Math.min(4, Number(F.update_workers ?? 2))), UPER = Math.max(1, Math.min(6, Number(F.updates_per_worker) || 3));
     if (RW) { sh("node", ["scripts/review.mjs", "plan", "--max", String(RW)]); extra.push({ role: "reviewer", n: ((readJson(join(DATA, "review-plan.json"), { batches: [] }).batches) || []).filter((b) => b.length).length }); }
     if (UW) { sh("node", ["scripts/updates.mjs", "plan", "--max", String(UW), "--per", String(UPER)]); const up = readJson(join(DATA, "update-plan.json"), { batches: [] }); extra.push({ role: "updater", n: ((up.batches) || []).filter((b) => b.length).length, deep: Array.isArray(up.deep) ? up.deep : [], deepRole: "updater-deep" }); }
+    // the exploit analyst rides the research wake too (2026-12-05): its own wakes found nothing on 25 of 28 runs, so it starts
+    // only when a flaw waits (scripts/analyst.mjs plan); the plan running is the desk's heartbeat (status last_analyst_at)
+    { const ac = PL.analyst || {}; sh("node", ["scripts/analyst.mjs", "plan", "--workers", String(Math.max(1, Math.min(4, Number(ac.workers) || 2))), "--per", String(Math.max(1, Math.min(5, Number(ac.per_worker) || 3)))]);
+      extra.push({ role: "exploit-analyst", n: ((readJson(join(DATA, "analyst-plan.json"), { batches: [] }).batches) || []).filter((b) => b && b.length).length });
+      try { const { readStatus, writeJson, nowIso } = await import("./lib/store.mjs"), st = readStatus(); st.last_analyst_at = nowIso(); writeJson(join(DATA, "status.json"), st); } catch {} }
     console.log(RM.researchDispatchLines({ root: ROOT, plan: sp, models, flowTail: cu.on ? `${tail} [catch-up: ${waiting} waiting, over ${cu.above}]` : tail, fixer, extra }).join("\n"));
     process.exit(0);
   }

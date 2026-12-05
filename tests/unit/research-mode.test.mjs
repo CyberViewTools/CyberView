@@ -109,3 +109,11 @@ test("reviewers and updaters go out as subagents in the same message, with the d
   // nothing to do at all: the empty line, as before
   assert.match(researchDispatchLines({ root: "/r", plan: { stories: [] }, models: M, flowTail: "CyberView sweep: span", extra: [{ role: "reviewer", n: 0 }] })[1], /End with exactly/);
 });
+
+test("the exploit analyst rides the research wake: started on its own model, only when a flaw waits (2026-12-05)", () => {
+  const M = { roles: { researcher: { model: "sonnet" }, "exploit-analyst": { model: "opus" } } };
+  const L = researchDispatchLines({ root: "/r", plan: { stories: [{ id: "a", batch: 1 }] }, models: M, flowTail: "CyberView sweep: span", fixer: "FIX", extra: [{ role: "exploit-analyst", n: 2 }] });
+  assert.ok(L.some((l) => /exploit-analysts \(Agent tool, subagent_type "cv-worker", model "opus".*1 2; .*job-prompt\.mjs exploit-analyst --batch N/.test(l)));
+  const none = researchDispatchLines({ root: "/r", plan: { stories: [] }, models: M, flowTail: "CyberView sweep: span", extra: [{ role: "exploit-analyst", n: 0 }] });
+  assert.ok(!none.some((l) => /exploit-analyst/.test(l)), "no flaw waiting, no analyst");
+});

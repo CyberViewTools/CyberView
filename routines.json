@@ -302,7 +302,9 @@
    "model": "claude-sonnet-5-5",
    "status_key": "last_backlog_at",
    "max_age_hours": 7,
-   "active": true,
+   "active": false,
+   "retired": "2026-12-05: from 29 November to 5 December 39 of its 71 runs found nothing to do, and its two duties now run elsewhere: the sorting desk (job sort, GitHub Actions every 30 minutes, first run 5 December: 320 stories sorted, 134 closed, 186 kept, $0.06) triages every waiting story, and every research wake takes the kept stories first (sweep-plan.mjs sortGate), so its own launcher wakes only re-did both.",
+   "merged_into": "sort, sweep",
    "does": "Keeps the research queue empty when the research loop falls behind: rules close routine bulletins and commentary, triagers sort the remaining headlines, and up to four researchers take what the loop did not reach. Every 3 hours; the loop's own rules run at every collection.",
    "reviewed": "2026-11-20"
   },
@@ -539,12 +541,12 @@
    "tier": "ai",
    "workflow": "claude-task",
    "active_since": "2026-11-19T00:00:00Z",
-   "cron": "31 0,12 * * *",
+   "cron": "5 0,2,4,6,8-17,19,21,23 * * *",
    "model": "claude-opus-5-5",
    "status_key": "last_analyst_at",
    "max_age_hours": 14,
    "active": true,
-   "does": "Opus agents read the vendor advisory, CISA and researchers' write-ups for each flaw in the workbench and explain how it is exploited (never code) and the remediation path: fix, workarounds, verification, and what to do if compromised.",
+   "does": "Opus agents read the vendor advisory, CISA and researchers' write-ups for each flaw in the workbench and explain how it is exploited (never code) and the remediation path: fix, workarounds, verification, and what to do if compromised. Since 2026-12-05 it rides the research wake: each sweep plans the flaws waiting and starts analysts only when there is one (its own wakes found nothing on 25 of 28 runs).",
    "reviewed": "2026-11-20"
   },
   {

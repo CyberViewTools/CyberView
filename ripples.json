@@ -1,194 +1,191 @@
 {
- "generated_at": "2026-11-30T23:53:07Z",
+ "generated_at": "2026-12-05T23:05:00Z",
  "items": [
   {
-   "event_id": "planet-ic-schwerin-provider-attack-websites-offline-2026-11",
+   "event_id": "dm-review-provider-breach-2026-11",
    "basis": "stated",
    "direct": [
-    "Schwerin IT provider Planet IC says intruders reached servers in its data centre on the evening of Nov 21; websites of several towns, offices and companies in Mecklenburg-Vorpommern have been offline since (stated). NRW.Bank and Greifswald took their sites down as a precaution (stated)."
+    "Review provider Bazaarvoice was accessed from 15 to 22 October; dm, Noel Leeming, HEMA, Power, Manor and Betty Bossi each say customer names, emails and order details were exposed, not passwords or payment data (stated by each retailer)."
    ],
    "downstream": [
-    "Citizen services that ran on hosted sites (appointment booking, forms) move to stop-gap pages for days or weeks (stated for Greifswald; wider effect is an inference).",
-    "Possible data exposure at customers: the prosecutor sees no evidence yet, but all-about-security reports a data outflow at one customer (stated as reported; scope unknown)."
+    "Phishing that quotes real order numbers, amounts and dates in the retailer's name (dm and HEMA warn of this; spread to other retailers is an inference).",
+    "More retailers using the same review service may notify (Lindt & Sprüngli uses it and declined to comment; further notices are an inference)."
    ],
    "watch_for": [
-    "Breach notices from further Planet IC customers",
-    "Phishing that uses the outage, such as fake replacement portals for municipal services"
+    "A customer list or total from Bazaarvoice itself",
+    "Notices from retailers in further countries",
+    "Fake 'review reward' or refund emails using order data"
    ],
    "who_should_care": [
-    "German municipalities and public banks hosted by regional IT providers",
-    "Anyone whose web content or CMS is managed by a hosting contractor"
+    "Online retailers that send order data to review, survey or marketing vendors",
+    "Customers of the named chains"
    ]
   },
   {
-   "event_id": "shibboleth-sp-opensaml-forged-sessions-2026-11",
+   "event_id": "plaid-karte-unauthorized-access-2026-11",
    "basis": "stated",
    "direct": [
-    "The Shibboleth Project says an unauthenticated attacker can forge sessions on any Service Provider, mainly through the SAML 2 ECP endpoint that is on by default, and calls it the worst flaw in the project's history (stated)."
+    "Customers of PLAID's KARTE keep reporting the November intrusion: this week TV Tokyo (over 620,000 member records) and Raksul (about 5.11 million records across three services) (stated)."
    ],
    "downstream": [
-    "Login to research, library, e-learning and HR services in universities and federations that rely on Shibboleth SP could be bypassed until patched (inference from the advisory's scope).",
-    "Federations may ask members to confirm patching or disable ECP (inference)."
+    "Japanese brands' member emails and IDs in circulation, raising targeted phishing in Japanese (inference).",
+    "Contracts reviewed for data kept by vendors after a contract ends, as in Peach's case (stated for Peach; wider review is an inference)."
    ],
    "watch_for": [
-    "Exploit code or scanning for the ECP endpoint",
-    "Federation operators (InCommon, DFN-AAI and others) issuing deadlines"
+    "Further notices from KARTE customers",
+    "A PLAID statement on root cause and total affected companies"
    ],
    "who_should_care": [
-    "Universities and research institutions",
-    "Service providers in academic identity federations"
+    "Companies in Japan that used KARTE for marketing or mail delivery",
+    "Their members, who should expect convincing phishing"
    ]
   },
   {
-   "event_id": "sis-portugal-ai-automated-cyberattacks-artex-warning-2026-11",
+   "event_id": "arara-message-sql-injection-82035384-email-addresses-2026-12",
+   "basis": "stated",
+   "direct": [
+    "PayCloud Holdings says Arara Message was entered through SQL injection and 82,035,384 unique email addresses were taken from 369 client companies; the service was fully suspended on 31 October (stated)."
+   ],
+   "downstream": [
+    "Spam and phishing to Japanese corporate and consumer addresses for months (inference from the size).",
+    "Client companies issuing their own notices, as Osaka Prefecture and Osaka University did (stated for those; more is an inference)."
+   ],
+   "watch_for": [
+    "Lists of the 369 client companies",
+    "Regulatory action by Japan's Personal Information Protection Commission"
+   ],
+   "who_should_care": [
+    "Organizations that used Arara Message for mail delivery",
+    "Mail security teams in Japan"
+   ]
+  },
+  {
+   "event_id": "us-agencies-intrusions-artex-china-linked-nyt-2026-12",
    "basis": "inferred",
    "direct": [
-    "Portugal's SIS says AI tools such as ARTEX, which find and exploit flaws in exposed systems with little human input, have already been used against Portuguese victims and rates a significant increase over six months as very likely (stated). Sweden's CERT-SE, Switzerland's BACS and Germany's BSI have issued similar warnings (stated)."
+    "The New York Times, citing US officials, reports China-linked hackers most likely used the ARTEX AI tool in several intrusions into US government systems, including CIA and FBI networks; seriousness unclear, China rejects the claim (stated as reported; not verified)."
    ],
    "downstream": [
-    "The gap between disclosure and exploitation narrows further for internet-facing systems (inference, consistent with the Dutch NCSC's two-day time-to-exploit figure).",
-    "Smaller organizations without fast patching become targets of automated sweeps they would not have faced from human operators (inference)."
+    "More government guidance on AI-run attacks, as the FBI PSA a day later shows (timing; the PSA does not cite these intrusions).",
+    "Pressure on AI tool makers and on hosting of attack frameworks (inference)."
    ],
    "watch_for": [
-    "Agencies publishing indicators or victim counts for ARTEX use",
-    "Ransomware groups adopting agents, as CloudSEK reports for a Rhysida affiliate"
+    "Official confirmation or a CISA advisory naming affected agencies",
+    "Indicators from Sophos, Microsoft or others tied to the same infrastructure"
    ],
    "who_should_care": [
-    "Operators of internet-facing systems in energy, finance and health care",
-    "Small and mid-sized organizations with slow patch cycles"
+    "Government agencies and their contractors",
+    "Financial firms, which Sophos says were about 80% of one ARTEX campaign's targets"
    ]
   },
   {
-   "event_id": "pl-gawkowski-100-water-entities-attacked-gru-2026-11",
+   "event_id": "veeam-vspc-cve-2026-58072-58073-exploited-2026-12",
    "basis": "stated",
    "direct": [
-    "Poland's deputy prime minister says over one hundred water and sewage entities were attacked this year, most of them by Russia's GRU, and the government issued sector recommendations for water, transport and health on Nov 30 (stated as reported by CyberDefence24 and Dobreprogramy)."
+    "The Canadian Cyber Centre says two critical Veeam Service Provider Console flaws (file write to code execution, and unauthenticated agent impersonation) are exploited (stated)."
    ],
    "downstream": [
-    "Water utilities across the EU, not only in Poland, may face the same campaign (inference; no source names other countries).",
-    "Regulators may move from recommendations to binding requirements for small utilities (inference)."
+    "Managed service providers' consoles give access to many customers' backups at once, so one compromise can reach many tenants (inference from the product's role).",
+    "Backups deleted or encrypted before ransomware, a common pattern (inference)."
    ],
    "watch_for": [
-    "Technical details or indicators from Polish CSIRTs",
-    "Incidents at water utilities in neighbouring countries"
+    "A CISA KEV entry for the two CVEs",
+    "Ransomware reports naming VSPC as the entry point"
    ],
    "who_should_care": [
-    "Water and sewage operators, especially small municipal ones",
-    "OT integrators and remote-access providers serving utilities"
+    "Managed service providers running Veeam VSPC",
+    "Their customers, who should ask whether the console is patched"
    ]
   },
   {
-   "event_id": "react2keys-react2shell-credential-theft-2026-11",
+   "event_id": "acronis-backup-cpanel-plesk-cve-2026-87887-kev-2026-12",
    "basis": "stated",
    "direct": [
-    "CloudSEK says an automated campaign exploited React2Shell (CVE-2025-55182) in Next.js to steal over 50,000 credentials from more than 19,000 victims and reached CI/CD, cloud and AI infrastructure at over 400 organizations (stated by CloudSEK)."
+    "CISA added Acronis Backup CVE-2026-87887 to KEV on Dec 3; Acronis confirmed limited, targeted exploitation against cPanel & WHM deployments (stated)."
    ],
    "downstream": [
-    "Stolen cloud keys and API tokens can be used for follow-on intrusions long after the web flaw is patched (inference).",
-    "Supply-chain risk where CI/CD secrets were taken (inference)."
+    "Hosting providers restricting panel access while they check, as Liquid Web did for Plesk on Dec 1 (stated for Liquid Web; the link to this flaw is not stated)."
    ],
    "watch_for": [
-    "Breach notices that cite leaked environment variables or API keys",
-    "Cloud providers revoking exposed keys in bulk"
+    "Exploitation reported against the Plesk extension",
+    "Hosting customers' sites defaced or backups altered"
    ],
    "who_should_care": [
-    "Teams running Next.js applications",
-    "Owners of cloud, database and AI-service keys stored in environment variables"
+    "Web hosts using cPanel & WHM or Plesk with the Acronis plugin",
+    "Site owners on shared hosting"
    ]
   },
   {
-   "event_id": "nikkei-id-karte-5-4-million-records-leak-2026-11",
+   "event_id": "ping-identity-pingidm-cve-2026-80325-80326-kev-2026-12",
    "basis": "stated",
    "direct": [
-    "Nikkei says personal information of 5,399,986 Nikkei ID users leaked after PLAID's KARTE marketing service was accessed without authorization (stated, per ITmedia). It joins Peach Aviation, New Balance Japan, JCB and others breached through KARTE (stated by each)."
+    "CISA added two PingIDM flaws to KEV on Dec 4 with a federal due date of Dec 7 (stated)."
    ],
    "downstream": [
-    "Targeted phishing in Japanese that names these brands and uses leaked email addresses and phone numbers (inference).",
-    "Japanese firms reviewing what customer data marketing SaaS providers keep, including after contracts end (inference from the Peach case)."
+    "Identity-management servers control account creation and passwords, so a compromise can give access to many applications (inference from the product's role)."
    ],
    "watch_for": [
-    "Further KARTE customer notices",
-    "Guidance from Japan's Personal Information Protection Commission on the PLAID case"
+    "Ping Identity's advisory details and indicators",
+    "Reports of account changes made through PingIDM"
    ],
    "who_should_care": [
-    "Japanese consumer brands using marketing or CX SaaS",
-    "Customers of the named firms"
+    "Enterprises and agencies running PingIDM on-premises"
    ]
   },
   {
-   "event_id": "hong-kong-18-measures-cybersecurity-data-breach-fines-2026-11",
+   "event_id": "nsa-urges-accelerated-post-quantum-cryptography-migration-2026-12",
    "basis": "stated",
    "direct": [
-    "The Hong Kong government announced 18 measures after repeated intrusions, including plans for administrative fines and mandatory breach reporting under the Privacy Ordinance, AI security scans of department systems from December and compulsory drills for government IT contractors (stated)."
+    "The NSA told national security system owners and vendors to 'immediately accelerate' the move to quantum-resistant encryption, while a joint NSA, CISA and ONCD statement says there is no immediate, widespread threat (stated)."
    ],
    "downstream": [
-    "Contractors running government systems face new testing and drill obligations (stated as plan).",
-    "More breach notifications once reporting is mandatory, which will make counts rise even if attacks do not (inference)."
+    "Similar calls from Sweden, Italy, France, India and Canada the same week, and Cloudflare moving its target to 2027 (stated each; coordination is not stated).",
+    "Market nerves: AP reports bitcoin fell below US$50,000 after an NSA statement on AI and cryptography (stated by AP; the cause is AP's reading)."
    ],
    "watch_for": [
-    "The draft Privacy Ordinance amendment and fine levels",
-    "Further incidents at contractor-run government systems"
+    "Vendor dates for post-quantum TLS, VPN and code signing",
+    "Any detail on what 'weak spots' AI models found"
    ],
    "who_should_care": [
-    "Hong Kong organizations holding personal data",
-    "IT contractors serving the Hong Kong government"
+    "Anyone holding data that must stay secret for years",
+    "Vendors of VPNs, PKI and hardware security modules"
    ]
   },
   {
-   "event_id": "whatsapp-malware-older-ios-minimum-15-5-2026-11",
+   "event_id": "mas-alert-level-azalea-uob-kay-hian-incidents-2026-12",
+   "basis": "stated",
+   "direct": [
+    "MAS raised the alert level for Singapore's financial institutions after incidents at Azalea Investment Management (about 87,000 investors) and UOB Kay Hian (about 85,000 clients and applicants) (stated)."
+   ],
+   "downstream": [
+    "Scam calls and emails to the affected investors using real details (MAS warns of this).",
+    "Supervisors asking other firms for evidence of controls (inference from the raised alert level)."
+   ],
+   "watch_for": [
+    "Root cause from either firm, especially a shared supplier",
+    "Further Singapore financial notices"
+   ],
+   "who_should_care": [
+    "Singapore brokers, fund managers and their customers"
+   ]
+  },
+  {
+   "event_id": "hk-insurance-authority-at-least-7-insurers-personal-data-leaks-2026-12",
    "basis": "inferred",
    "direct": [
-    "WhatsApp says its teams detected malware infecting vulnerable iPhones on older iOS, raised its minimum supported iOS version and logs out accounts it flags as compromised until the user updates (stated, per MacRumors)."
+    "Hong Kong's Insurance Authority says at least seven insurers have had personal data leaks; the HKMA counts 18 bank-data leak reports this year, all involving third-party vendors (stated)."
    ],
    "downstream": [
-    "Users on iPhones that cannot update lose WhatsApp access, pushing replacements or less secure workarounds (inference).",
-    "Combined with Binance-ecosystem DarkSword warnings and Durov's claim, wider exploitation of older iOS is likely but not confirmed (inference)."
+    "Targeted fraud using leaked policy and account data, which the privacy commissioner and four financial regulators warn about (stated).",
+    "Mandatory breach reporting and fines under the planned privacy-law amendment (stated as planned)."
    ],
    "watch_for": [
-    "Apple security updates for older iOS branches",
-    "Researchers naming the exploit WhatsApp detected"
+    "Names of the remaining insurers",
+    "Whether a shared vendor is behind several of the cases"
    ],
    "who_should_care": [
-    "Organizations with older iPhones in use",
-    "People at higher risk of targeted spyware: journalists, officials, activists"
-   ]
-  },
-  {
-   "event_id": "wireshark-4-6-10-39-advisories-brotli-2026-11",
-   "basis": "stated",
-   "direct": [
-    "Wireshark 4.6.10 fixes 39 advisories, including the bundled Brotli flaw CVE-2026-111497, which heise says CISA reports as exploited in other products; Siemens lists the same flaw in Industrial Edge apps, one without a fix (stated)."
-   ],
-   "downstream": [
-    "Many more products bundle Brotli and will need updates; an inventory of software bundling the library is needed (inference).",
-    "Analysts opening untrusted captures in old Wireshark versions are exposed (inference; no exploitation against Wireshark reported)."
-   ],
-   "watch_for": [
-    "Further vendor advisories naming CVE-2026-111497",
-    "A KEV entry or exploitation details"
-   ],
-   "who_should_care": [
-    "Security analysts and network engineers",
-    "Industrial edge and OT operators running Siemens Industrial Edge"
-   ]
-  },
-  {
-   "event_id": "czech-citizen-portal-edoklady-cyberattack-2026-11-29",
-   "basis": "stated",
-   "direct": [
-    "The Czech DIA says an attacker reached the editing system of the citizen portal on Nov 29 and changed its header; the citizen portal, public-administration portal and eDoklady digital ID app were still unavailable on Monday, and DIA says data most likely did not leak (stated)."
-   ],
-   "downstream": [
-    "People who rely on eDoklady as digital ID cannot use it for checks or services while it is down (inference).",
-    "Phishing posing as the restored portal (inference)."
-   ],
-   "watch_for": [
-    "DIA's findings on how the editing system was reached",
-    "Restoration of eDoklady and any data-exposure update"
-   ],
-   "who_should_care": [
-    "Czech public administration and services that accept eDoklady",
-    "Operators of government portals with CMS-based editing"
+    "Hong Kong insurers, banks and their vendors",
+    "Policyholders, who should expect convincing impersonation"
    ]
   }
  ]

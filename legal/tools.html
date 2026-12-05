@@ -1,5 +1,5 @@
 <!-- title: Tools -->
-<!-- description: Practical tools for defenders built on CyberView's data. This page is under development. -->
+<!-- description: Practical tools for defenders built on CyberView's data: a post-quantum check for your connection and any website, and how to verify CyberView's signed data. This page is under development. -->
 <section class="intro">
   <h1>Tools</h1>
   <p>Practical tools for defenders, built on CyberView's data.</p>
@@ -7,7 +7,33 @@
 
 <section class="panel legal" id="dev">
   <h2>Under development</h2>
-  <p class="note">This page is under development. New tools will appear here when they are ready. Until then, the <a href="vulnerabilities.html">Vulnerabilities</a> page lets you check your own software list against known-exploited flaws, in your browser only.</p>
+  <p class="note">This page is under development. New tools will appear here when they are ready. The first is the <a href="#pq">post-quantum check</a> below; the <a href="vulnerabilities.html">Vulnerabilities</a> page lets you check your own software list against known-exploited flaws, in your browser only.</p>
+</section>
+
+<section class="panel legal wide" id="pq">
+  <h2>Post-quantum check</h2>
+  <p>Anyone can record encrypted traffic today and keep it until a large quantum computer can break the key exchange that protected it ("harvest now, decrypt later"). A post-quantum key exchange (X25519MLKEM768, which pairs the classical X25519 with ML-KEM, FIPS 203) closes that gap. These checks show whether a connection uses one.</p>
+  <h3>Your connection to CyberView</h3>
+  <p class="pqres" id="pqMine" aria-live="polite">This check needs JavaScript.</p>
+  <h3>Check a website</h3>
+  <form class="pqform" id="pqForm" hidden>
+    <label for="pqHost">Website name</label>
+    <div class="pqrow">
+      <input type="text" id="pqHost" name="host" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="300" placeholder="example.com">
+      <button type="submit" class="btn primary" id="pqGo">Check</button>
+    </div>
+  </form>
+  <p class="pqres" id="pqOut" aria-live="polite"></p>
+  <p class="note">How it works: your own connection is read from the handshake your browser just made with CyberView. A website is tested by Cloudflare Radar, which opens a TLS 1.3 connection to it on port 443 and reports the key exchange the site picks; only the name you type is sent, results are kept for an hour so repeated checks are fast, and nothing you check is logged. Public website names only, no IP addresses or internal names. The certificates that prove who a site is are still classical everywhere on the web; this checks the encryption of the connection.</p>
+</section>
+
+<section class="panel legal wide" id="verify">
+  <h2>Verify CyberView's data</h2>
+  <p>Every time the site is published, <a href="data/manifest.json">data/manifest.json</a> lists the SHA-256 of every data file, and <a href="data/manifest.json.sig">data/manifest.json.sig</a> is its ML-DSA-65 signature (FIPS 204, post-quantum). The public key is at <a href=".well-known/cyberview-mldsa-65.pem">/.well-known/cyberview-mldsa-65.pem</a>, key id <code data-pq-keyid></code>. A good signature proves the list came from CyberView unchanged; matching a file's SHA-256 against the list proves the file did too. Releases of the CyberView Scanner carry the same kind of signature on their SHA256SUMS.</p>
+  <p>To check with Node.js 24 or later (download the three files into one folder first):</p>
+  <pre><code>curl -O https://cyberview.tools/data/manifest.json -O https://cyberview.tools/data/manifest.json.sig -O https://cyberview.tools/.well-known/cyberview-mldsa-65.pem
+node -e 'const c=require("crypto"),f=require("fs");console.log(c.verify(null,f.readFileSync("manifest.json"),c.createPublicKey(f.readFileSync("cyberview-mldsa-65.pem")),f.readFileSync("manifest.json.sig"))?"good signature":"BAD SIGNATURE")'</code></pre>
+  <p class="note">Then compare a downloaded file's SHA-256 (<code>sha256sum archive/events.jsonl</code>) with its entry under "files" in manifest.json. The data is published several times an hour: if the check fails, download both files again together. With the CyberView repository, <code>node scripts/pq-sign.mjs verify manifest.json --key cyberview-mldsa-65.pem --files &lt;folder&gt;</code> checks the signature and every file at once.</p>
 </section>
 
 <section class="panel legal wide" id="today">

@@ -1,7 +1,10 @@
 name: Deploy the World cams Worker
 
-# Deploys the World cams image relay (Cloudflare Worker "cyberview", route cyberview.tools/api/cams/*, config in
-# wrangler.toml at the repository root, code in workers/cams/) with wrangler, from GitHub, after its unit tests pass.
+# Deploys the CyberView Worker (Cloudflare Worker "cyberview", config in wrangler.toml at the repository root): the World
+# cams image relay (route cyberview.tools/api/cams/*, workers/cams/) and the Tools page's post-quantum check (route
+# cyberview.tools/api/pq/*, workers/pq/), with wrangler, from GitHub, after their unit tests pass.
+# The post-quantum check needs the repository secret RADAR_API_TOKEN (a Cloudflare API token with Account > Radar > Read);
+# when it is set, the deploy copies it into the Worker secret of the same name. Without it the check answers "not set up".
 # Runs on a push to main that changes the Worker or its camera sources, and on "Run workflow".
 # Needs the repository secret CLOUDFLARE_API_TOKEN (a Cloudflare API token with "Edit Cloudflare Workers" on the account
 # and the cyberview.tools zone). Without it the job says so and ends green: the site is never held back by the Worker.
@@ -25,13 +28,14 @@ jobs:
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: 6513df642e0dd5b0235664133af83cec
+      RADAR_API_TOKEN: ${{ secrets.RADAR_API_TOKEN }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - name: Worker unit tests
-        run: node --test tests/unit/cams-worker.test.mjs
+        run: node --test tests/unit/cams-worker.test.mjs tests/unit/pq-worker.test.mjs
       - name: Deploy
         run: |
           if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
@@ -39,3 +43,8 @@ jobs:
             exit 0
           fi
           npx --yes wrangler@4 deploy
+          if [ -n "$RADAR_API_TOKEN" ]; then
+            printf '%s' "$RADAR_API_TOKEN" | npx --yes wrangler@4 secret put RADAR_API_TOKEN
+          else
+            echo "::notice::RADAR_API_TOKEN is not set; the Tools page's post-quantum site check answers 'not set up' until it is."
+          fi

@@ -32,15 +32,15 @@ export function docLayout(html, label) {
   if (!m) return html;
   const h1 = (m[1].match(/<h1>[\s\S]*?<\/h1>/) || [""])[0];
   const sub = m[1].replace(h1, "").trim().replace(/<p>/g, '<p class="sub">');
-  const rest = html.slice(m.index + m[0].length), first = rest.search(/<section class="panel legal"/);
+  const rest = html.slice(m.index + m[0].length), first = rest.search(/<section class="panel legal[ "]/);
   const band = first > 0 ? rest.slice(0, first).trim() : "";
   const used = new Set(), toc = [];
-  const body = (first >= 0 ? rest.slice(first) : rest).replace(/<section class="panel legal"(?: id="([\w-]+)")?>\s*<h2>([\s\S]*?)<\/h2>([\s\S]*?)<\/section>/g, (all, id, h, inner) => {
+  const body = (first >= 0 ? rest.slice(first) : rest).replace(/<section class="panel legal( wide)?"(?: id="([\w-]+)")?>\s*<h2>([\s\S]*?)<\/h2>([\s\S]*?)<\/section>/g, (all, w, id, h, inner) => {
     let s = id || slug(h) || "part";
     while (used.has(s)) s += "-2";
     used.add(s);
     toc.push([s, plainText(h)]);
-    const wide = s === "what" || /<table/.test(inner) || plainText(inner).length > 1300;
+    const wide = !!w || s === "what" || /<table/.test(inner) || plainText(inner).length > 1300;
     return `<section class="panel legal${wide ? " wide" : ""}" id="${s}" aria-labelledby="${s}-h">\n  <h2 id="${s}-h">${h}</h2>${inner}</section>`;
   });
   return `<section class="intro phead">
@@ -196,6 +196,14 @@ export async function buildPages() {
     }
     // the data access page lists config/data-access.json (scripts/access.mjs); access.js filters it and copies each source's own request
     let page = name in DOC_PAGES ? { doc: DOC_PAGES[name] } : {};
+    // the Tools page's post-quantum check (site/pq-check.js): the visitor's own connection and a site they name (owner, 2026-12-05)
+    if (name === "tools") {
+      page.scripts = ["pq-check.js"];
+      // the id of the key that signs the data (scripts/pq-sign.mjs), so a visitor can match it to the file they download
+      let id = "";
+      try { const { keyId, PUB_PATH } = await import("./pq-sign.mjs"); id = keyId(readFileSync(PUB_PATH, "utf8")); } catch { id = ""; }
+      body = body.replace("<code data-pq-keyid></code>", id ? `<code>${esc(id)}</code>` : "<code>(no key published yet)</code>");
+    }
     if (name === "access") {
       const { about, numbers, fill } = await import("./about.mjs"), { load, accessSection, problems } = await import("./access.mjs");
       let doc = { sources: [] };
@@ -231,6 +239,9 @@ export async function buildPages() {
     "",
   ].join("\n"));
   out.push(".well-known/security.txt");
+  // the public half of the ML-DSA-65 key that signs the published data (scripts/pq-sign.mjs; the Tools page says how to check)
+  const pq = join(ROOT, "config", "pq", "mldsa-65.pem");
+  if (existsSync(pq)) { writeFileSync(join(wk, "cyberview-mldsa-65.pem"), readFileSync(pq, "utf8")); out.push(".well-known/cyberview-mldsa-65.pem"); }
   // the page list for search engines (robots.txt points at it); every page in it must exist
   const missing = SITEMAP.filter((p) => p && !existsSync(join(ROOT, "site", p)));
   if (missing.length) throw new Error("sitemap: page(s) listed in SITEMAP do not exist: " + missing.join(", "));

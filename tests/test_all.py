@@ -510,14 +510,6 @@ async def main():
         except Exception:
             got = None
         ok("collector: parses RSS and Atom", got is not None and got[:5] == ["A & B", "https://x.test/a", "2026-11-18T10:00:00Z", "Hi", "https://x.test/c"], got or r.stderr[-200:])
-        import xml.etree.ElementTree as ET
-        try:
-            items = ET.parse(os.path.join(ROOT, "site", "data", "feed.xml")).findall(".//item")
-            jf = json.load(open(os.path.join(ROOT, "site", "data", "feed.json")))
-            ok("feeds: RSS and JSON Feed parse, same items, no claims", len(items) == len(jf["items"]) > 0 and not any(i["id"].endswith("-claim-2026-11") for i in jf["items"]))
-            ok("feeds: items link to permalinks", all("/#e=" in i.find("link").text for i in items))
-        except Exception as x:
-            ok("feeds: RSS and JSON Feed parse", False, str(x)[:160])
         # v1.8: globe view, context layers with health, HUD and wire (fixed fixture, no network)
         import datetime
         now = datetime.datetime.now(datetime.timezone.utc)

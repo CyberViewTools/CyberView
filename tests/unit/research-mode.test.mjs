@@ -31,7 +31,7 @@ test("dispatch lines: start with DISPATCH, one template for every batch, check t
   const lines = researchDispatchLines({ root: "/r", plan, models: MODELS, flowTail: "x\nCyberView sweep: flow span done", fixer: "FIX" });
   assert.match(lines[0], /^DISPATCH sweep \(research by subagents/);
   assert.match(lines[0], /CyberView sweep: flow span done/);
-  assert.match(lines.join("\n"), /one for EACH batch number N in: 1 2$/m);
+  assert.match(lines.join("\n"), /one for EACH batch number N in: 1 2;/m);
   assert.match(lines.join("\n"), /--batch N`.*Do not run any git command/);
   assert.ok(!/opus/.test(lines.join("\n")), "deep batches stay on the configured Sonnet");
   const at = (re) => lines.findIndex((l) => re.test(l));
@@ -96,4 +96,16 @@ test("researchDispatchLines: the backlog job gets its own name and finish step",
   assert.match(empty.at(-1), /CyberView backlog: nothing/);
   const sw = researchDispatchLines({ root: "/r", plan, models: {}, flowTail: "x" }).join("\n");
   assert.match(sw, /finish\.mjs sweep/);
+});
+
+test("reviewers and updaters go out as subagents in the same message, with the deep updater batches on their model (2026-12-05)", () => {
+  const M = { roles: { researcher: { model: "sonnet" }, reviewer: { model: "sonnet" }, updater: { model: "sonnet" }, "updater-deep": { model: "opus" } } };
+  const L = researchDispatchLines({ root: "/r", plan: { stories: [] }, models: M, flowTail: "CyberView sweep: span", fixer: "FIX", extra: [{ role: "reviewer", n: 2 }, { role: "updater", n: 2, deep: [2], deepRole: "updater-deep" }] });
+  assert.match(L[0], /^DISPATCH sweep/);
+  assert.ok(L.some((l) => /reviewers .* 1 2; .*job-prompt\.mjs reviewer --batch N/.test(l)));
+  assert.ok(L.some((l) => /updaters .*for batches 2 use model "opus".*job-prompt\.mjs updater --batch N/.test(l)));
+  assert.ok(L.some((l) => /finish\.mjs sweep/.test(l)));
+  assert.ok(L.length <= 12, "fits the launcher's tail -15");
+  // nothing to do at all: the empty line, as before
+  assert.match(researchDispatchLines({ root: "/r", plan: { stories: [] }, models: M, flowTail: "CyberView sweep: span", extra: [{ role: "reviewer", n: 0 }] })[1], /End with exactly/);
 });

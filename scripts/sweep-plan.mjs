@@ -12,7 +12,7 @@ import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { DATA, ROOT, readJson, writeJson, nowIso, listEventFiles, readStatus } from "./lib/store.mjs";
 import { build, isOpen } from "./fuse.mjs";
-import { backlog } from "./backlog.mjs";
+import { backlog, readSorted } from "./backlog.mjs";
 import { deepReason } from "./lib/routing.mjs";
 
 const cfg = (readJson(join(ROOT, "config", "pipeline.json"), {}).sweep) || {};
@@ -34,6 +34,20 @@ export function pick(stories, max = MAX_STORIES) {
 /** Pure: does a story read like an incident or an exploited flaw? When the plan's usage is tight (scripts/lib/usage.mjs)
  *  the research loop plans only these (`plan --urgent`); the rest wait in the queue for the next normal cycle. */
 export const urgent = (s) => !!(s && (s.incident || (s.kinds || []).includes("exploited")));
+/** Pure: a story a researcher reads without waiting for the sorter: an incident, an exploited flaw, a strong story, an
+ *  official source, or one three or more publishers report. */
+export const readNow = (s) => !!(s && (s.incident || (s.kinds || []).includes("exploited") || s.score >= 12 || s.publishers >= 3 || (s.tiers || []).includes("gov")));
+/** Pure: sort first (2026-12-05). From 2 to 5 December researchers skipped about 80% of the stories they were handed (on
+ *  file already, not cyber, commentary, database rows), all with a web-reading model, while the Haiku triagers close about
+ *  60% of what they sort for about a cent a batch. When the sorter ran within `freshMin` minutes (status last_sort_at, job
+ *  "sort" on GitHub Actions every 30 minutes) the plan takes only stories it kept (`sorted`, scripts/backlog.mjs) and those
+ *  that must be read now (readNow); the rest wait for the next sort. When the sorter is late or off, nothing is held back. */
+export function sortGate(queue, sorted = {}, lastSortAt = "", now = Date.now(), freshMin = 90) {
+  const t = Date.parse(lastSortAt || "");
+  if (!(t > 0) || now - t > freshMin * 6e4) return { queue, held: 0, gated: false };
+  const keep = queue.filter((s) => readNow(s) || Object.prototype.hasOwnProperty.call(sorted || {}, s.id));
+  return { queue: keep, held: queue.length - keep.length, gated: true };
+}
 /** Pure: deal stories round-robin so every researcher gets a mix of strong and weak. */
 export function split(stories, n = BATCHES) {
   const k = Math.max(1, Math.min(n, Math.ceil(stories.length / 3))), out = Array.from({ length: k }, () => []);
@@ -70,11 +84,11 @@ function main() {
   if (cmd === "plan") {
     // the queue is what still needs a decision after the rules (scripts/backlog.mjs); researchers scale with it, up to the cap
     const only = process.argv.includes("--urgent");
-    const all = backlog(d.stories), held = leased("story", all.map((s) => s.id), process.env.CYBERVIEW_RUN || ""), queue = all.filter((s) => !held.has(s.id)), chosen = pick(only ? queue.filter(urgent) : queue), routed = chosen.length ? route(chosen, Math.max(1, Math.min(BATCHES, Math.ceil(chosen.length / PER) + 1))) : [], batches = routed.map((r) => r.stories);
+    const all = backlog(d.stories), held = leased("story", all.map((s) => s.id), process.env.CYBERVIEW_RUN || ""), sg = sortGate(all.filter((s) => !held.has(s.id)), readSorted(), readStatus().last_sort_at), queue = sg.queue, chosen = pick(only ? queue.filter(urgent) : queue), routed = chosen.length ? route(chosen, Math.max(1, Math.min(BATCHES, Math.ceil(chosen.length / PER) + 1))) : [], batches = routed.map((r) => r.stories);
     // deep: the batch numbers whose researcher runs as researcher-deep (scripts/run-job.mjs researcherRole)
     const plan = { planned_at: nowIso(), deep: routed.map((r, i) => (r.deep ? i + 1 : 0)).filter(Boolean), stories: batches.flatMap((b, i) => b.map((s) => ({ id: s.id, title: s.title, score: s.score, batch: i + 1, urls: s.urls, ...(routed[i].deep ? { deep: deepReason(s) } : {}) }))) };
     writeJson(pp, plan);
-    console.log(`SWEEP PLAN: ${chosen.length} stories for ${batches.length} researcher(s), ${plan.deep.length} on the deep model${only ? " (usage tight: incidents and exploited flaws only)" : ""}; ${queue.length} waiting for a decision${queue.length > chosen.length ? ` (${queue.length - chosen.length} over this run's cap wait for the next run, 15 minutes)` : ""}.`);
+    console.log(`SWEEP PLAN: ${chosen.length} stories for ${batches.length} researcher(s), ${plan.deep.length} on the deep model${only ? " (usage tight: incidents and exploited flaws only)" : ""}; ${queue.length} waiting for a decision${queue.length > chosen.length ? ` (${queue.length - chosen.length} over this run's cap wait for the next run)` : ""}${sg.gated ? `; ${sg.held} not yet sorted wait for the sorter` : ""}.`);
     batches.forEach((b, i) => { console.log(`\nRESEARCHER ${i + 1}${routed[i].deep ? " (deep)" : ""} (${b.length} stories):`); b.forEach((s) => console.log(`  ${s.id}  [${s.score}] ${s.title.slice(0, 96)}  (${s.publishers} publisher${s.publishers === 1 ? "" : "s"}${s.langs.filter((l) => l !== "en").length ? ", " + s.langs.join("/") : ""}; ${s.picked}${routed[i].deep ? "; " + deepReason(s) : ""})`)); });
     if (!chosen.length) console.log("Nothing strong is waiting: a quiet hour. Do the gap pass only.");
     return;

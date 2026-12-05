@@ -14,9 +14,9 @@ const AI = REG.filter((r) => r.tier === "ai");
 const MD = readFileSync(join(ROOT, "docs", "jobs.md"), "utf8");
 const prompt = (args, env = {}) => spawnSync("node", [join(ROOT, "scripts", "job-prompt.mjs"), ...args], { cwd: ROOT, encoding: "utf8", timeout: 60000, env: { ...process.env, NO_HOUSEKEEPING: "1", ...env } });
 
-test("routines: the 28 AI routines are all still listed, active, retired or off (the outage desk joined on 2026-11-20, the claims desk on 2026-11-21, the Library reports desk on 2026-11-26, the two matching desks on 2026-11-28, the gold set on 2026-11-29)", () => {
+test("routines: the 29 AI routines are all still listed, active, retired or off (the outage desk joined on 2026-11-20, the claims desk on 2026-11-21, the Library reports desk on 2026-11-26, the two matching desks on 2026-11-28, the gold set on 2026-11-29, the sorting desk on 2026-12-05)", () => {
   const keys = AI.map((r) => r.key).sort();
-  assert.deepEqual(keys, ["advisory", "analysis", "analyst", "backlog", "brief", "claims", "deep-sweep", "editor", "followup", "guardian", "improver", "library", "match-alias", "match-gold", "match-range", "moderator", "outage", "regional", "report-review", "review", "scout", "security-review", "steward", "sweep", "tabletop", "triage", "verify", "watchdog"]);
+  assert.deepEqual(keys, ["advisory", "analysis", "analyst", "backlog", "brief", "claims", "deep-sweep", "editor", "followup", "guardian", "improver", "library", "match-alias", "match-gold", "match-range", "moderator", "outage", "regional", "report-review", "review", "scout", "security-review", "sort", "steward", "sweep", "tabletop", "triage", "verify", "watchdog"]);
 });
 // The matching desks and the gold set ship off until the lead has reviewed them; "active": true in routines.json switches each on.
 const SHIPS_OFF = new Set(["match-alias", "match-range", "match-gold"]);
@@ -42,16 +42,19 @@ test("routines: a retired routine says why, with evidence, and names an active r
 test("routines: the guardian, second review, moderator and the hourly research restart stay active", () => {
   const on = (k) => AI.find((r) => r.key === k).active !== false;
   for (const k of ["guardian", "review", "moderator", "sweep", "verify"]) assert.ok(on(k), `${k} must stay active`);
-  // owner, 2026-12-01: research restarts the loop once an hour (it was four times an hour), so leads are processed within about an hour
+  // owner, 2026-12-05 (was hourly from 2026-12-01): hourly in the busiest hours, 08-17 UTC, when news and government reports
+  // peak, and every 2 hours otherwise, so no lead waits more than about 2 hours and the launcher wakes 17 times a day, not 24
   const sw = AI.find((r) => r.key === "sweep").cron.split(/\s+/);
-  assert.ok(sw[1] === "*" && sw[0].split(",").length >= 1, "research restarts the loop at least once every hour");
+  const hours = new Set(sw[1].split(",").flatMap((h) => { const [a, b] = h.split("-").map(Number); return Array.from({ length: (b ?? a) - a + 1 }, (_, i) => a + i); }));
+  for (let h = 8; h <= 17; h++) assert.ok(hours.has(h), `research runs every hour from 08 to 17 UTC (missing ${h})`);
+  for (let h = 0; h < 24; h++) assert.ok(hours.has(h) || hours.has((h + 23) % 24), `no gap of more than 2 hours (at ${h})`);
 });
 
 test("jobs.md: every active scheduled AI routine has a section in the standard format that prints", () => {
   for (const r of AI.filter((x) => x.active !== false)) {
     if (r.key === "library") continue;   // the Library desk runs scripts/library-desk.mjs; it has no job-prompt section
     if (SHIPS_OFF.has(r.key)) continue;   // the matching desks run scripts/match-desk.mjs; no job-prompt section either
-    if (r.key === "backlog") { assert.equal(prompt(["backlog-triager", "--batch", "1"]).status, 0, "the backlog desk's triager section"); continue; }   // planned by scripts, no section of its own
+    if (r.key === "backlog" || r.key === "sort") { assert.equal(prompt(["backlog-triager", "--batch", "1"]).status, 0, `the ${r.key} desk's triager section`); continue; }   // planned by scripts, no section of its own
     const p = prompt([r.key, "--worker"]);
     assert.equal(p.status, 0, `${r.key}: job-prompt failed: ${p.stderr}`);
     assert.doesNotMatch(p.stdout, /^RETIRED/, `${r.key} is active but prints a retired notice`);

@@ -1,6 +1,6 @@
 # Legal and compliance checklist
 
-This is a working checklist for running CyberView responsibly. It is **not legal advice**. Before relying on it, especially before accounts and alerts go live, have the policies reviewed by a lawyer in Ontario. Status: ✅ done in the code, 🟡 needs the owner, ⬜ later or optional.
+This is a working checklist for running CyberView responsibly. It is **not legal advice**. Before relying on it, have the policies reviewed by a lawyer in Ontario. Status: ✅ done in the code, 🟡 needs the owner, ⬜ later or optional.
 
 ## Publishing cyber security news
 
@@ -18,7 +18,7 @@ This is a working checklist for running CyberView responsibly. It is **not legal
 | AI-generated content | Transparency | About explains that AI jobs do the research under published rules, and that mistakes are possible. | ✅ |
 | Data source terms | Licence conditions | CISA KEV (public domain), FIRST EPSS, NVD (required "not endorsed" notice included), IODA and GDACS are attributed on About. | ✅ |
 | Trademarks | Implying endorsement | Names are used only to identify vendors; stated in the terms. | ✅ |
-| Third-party code | Licence notices | d3 and topojson (ISC), supabase-js (MIT) are credited on About and in the README. | ✅ |
+| Third-party code | Licence notices | d3 and topojson (ISC) are credited on About and in the README. | ✅ |
 
 ## Threat-report library (ORKL)
 
@@ -29,27 +29,25 @@ How CyberView handles the reports in the Library, as built (a statement of facts
 - What is stored is CyberView's own summary, facts and short evidence quotes of at most 160 characters. The quotes are kept only to verify each fact against the report and are never shown on the site. They stay on the data branch, which is public in the repository, so they can be read there. The owner approved storing short quotes on 2026-11-25.
 - The summaries and stories shown are CyberView's own words, written by CyberView Tools AI and carrying that label. A summary is shown only after script checks and a separate AI audit against the report have passed it (every card is audited before it can be shown; if the owner lowers the audited share, unaudited cards show no summary). A story is published only after script checks and a pass from a separate AI review run, and cites the reports for every factual sentence. Stories and summaries each have a Report an error link (an issue in the repository); a wrong or objectionable entry is corrected or withdrawn (`node scripts/library-review.mjs withdraw`), and the withdrawal is recorded.
 
-## Accounts and personal information
+## Personal information
+
+CyberView has no accounts, sign-in, sync or email alerts (owner, 2026-12-05: the unused account pages, Supabase schema and alerts job were removed). It holds no email address or other personal information about visitors on its own systems.
 
 | Law or practice | Requirement | Where | Status |
 |---|---|---|---|
-| PIPEDA (Canada), the 10 fair information principles | Accountability, purpose, consent, limiting collection, use and retention, accuracy, safeguards, openness, access, challenging compliance | Privacy policy. Data minimised (email, settings, opt-in terms, encrypted list). Self-service access, export and deletion. Privacy officer named. | ✅ (contact 🟡) |
-| GDPR and UK GDPR (users in Europe) | Lawful basis per purpose, rights, international transfers, processors listed, 72-hour breach notification | Privacy policy table with bases. Processors listed with links. Supabase and Brevo DPAs cover transfers. Breach steps in docs/accounts.md. | ✅ (accept the processors' DPAs 🟡) |
-| Quebec Law 25 | Person in charge of personal information, privacy by default | Maintainer named as privacy officer. Nothing shared or synced unless the user turns it on. | ✅ |
-| CASL (Canada's anti-spam law) | Express consent, sender identification, mailing address, contact method, unsubscribe working within 10 business days, consent records | Unticked consent box. Consent wording, version and time stored. Every email names the sender, gives the mailing address and contact page, and has a one-click unsubscribe plus List-Unsubscribe headers. The job refuses to send without a mailing address. | ✅ (mailing address 🟡) |
-| CAN-SPAM (US) and bulk-sender rules (Gmail, Yahoo) | Physical address, unsubscribe; SPF, DKIM and DMARC for the sending domain | Same as CASL. Authentication of the sender is done by Brevo for a verified sender. | ✅ / ⬜ own domain later |
-| Children | Under-16s not targeted | Age confirmation at sign-up; stated in the policy. | ✅ |
-| Cookies and ePrivacy | Consent for non-essential cookies or trackers | No cookies, analytics or ads. Local storage is used only for user-requested features and sign-in. Explained in the policy, so no banner is needed. | ✅ |
-| Security safeguards | Appropriate to sensitivity | RLS tested in CI, end-to-end encrypted sync, strict CSP, pinned libraries, security.txt and a disclosure policy. | ✅ |
+| PIPEDA (Canada) | Accountability, openness, limiting collection | Privacy policy. Nothing collected beyond cookieless page counts; the software list stays in the visitor's browser. Privacy contact named. | ✅ (contact 🟡) |
+| GDPR and UK GDPR (users in Europe) | Lawful basis, processors listed | Privacy policy lists Cloudflare (hosting, analytics) and GitHub (Community posts, error reports). | ✅ |
+| Cookies and ePrivacy | Consent for non-essential cookies or trackers | No cookies or ads; cookieless analytics. Local storage only for features the visitor uses. Explained in the policy, so no banner is needed. | ✅ |
+| Security safeguards | Appropriate to sensitivity | Strict CSP, pinned libraries, security.txt and a disclosure policy. | ✅ |
 | Vulnerability disclosure | A way to report | security.txt (RFC 9116) and About → Security disclosure. Private reporting must be switched on in GitHub. | 🟡 enable |
 | Accessibility (AODA in Ontario; WCAG 2.2 AA) | AODA obliges organisations; a one-person project is outside its scope, but we aim for WCAG 2.2 AA | Accessibility statement on About; keyboard support; shapes plus a colour-blind-safe palette; reduced motion respected. | ✅ |
-| Records | Consent records, breach log | Consent stored per account. Keep a private breach log, even of breaches not reported. | ✅ / 🟡 log if needed |
 
-## Owner to-do before accounts go live
+If accounts or email alerts are ever added, they need their own review here first (consent records, CASL and CAN-SPAM, processors' agreements, breach steps).
+
+## Owner to-do
 
 1. Set a dedicated `contact_email` in `config/site.json` (for example a free address made just for CyberView).
 2. Set a `mailing_address` (a PO box or virtual mailbox keeps your home address private).
 3. Turn on GitHub private vulnerability reporting.
-4. Accept Supabase's and Brevo's data processing agreements in their dashboards.
-5. Have a lawyer review `legal/privacy.html` and `legal/terms.html`.
-6. Optional later: a domain of your own (better email deliverability, and real HTTP security headers if hosting moves to Cloudflare).
+4. Have a lawyer review `legal/privacy.html` and `legal/terms.html`.
+5. Optional later: a domain of your own (better email deliverability, and real HTTP security headers if hosting moves to Cloudflare).

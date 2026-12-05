@@ -179,6 +179,7 @@ scripts/lib/lease.mjs    leases in data/leases.json (45 minutes) so two workers 
 scripts/lib/merge.mjs    pure three-way merges of JSON and JSONL data files
 scripts/lib/runlog.mjs   run-log time helpers
 scripts/lib/research-mode.mjs   where sweep research runs (flow.research_by: "workers" in the bounded span, or "subagents" started by the launcher after it, owner 2026-11-28), the subagent dispatch lines, catch-up mode (wider research while the backlog is over catch_up.above, normal below it), and the always-on runner's restart delay
+scripts/lib/exec-budget.mjs     how long one dispatch.mjs --exec call may run: 560 s in a launcher session (its 10-minute shell call), 32 minutes on a GitHub Actions runner (ai-job.yml allows 40), the Library its run_minutes (2026-12-05: triage and analysis had been stopped at the launcher's limit on Actions)
 scripts/lib/scanner-hello-check.mjs, scanner-ics-check.mjs, scanner-rail-check.mjs   scanner rails for security-check section 7
 scripts/lib/site-url.mjs the public address (https://cyberview.tools) in one place
 scripts/lib/untrusted.mjs   sanitises untrusted text before a worker reads it

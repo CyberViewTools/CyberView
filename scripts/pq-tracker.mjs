@@ -19,7 +19,7 @@ import { cleanHost, shape, RADAR } from "../workers/pq/src/index.mjs";
 export const FILE = () => join(DATA, "pq", "tracker.json");
 export const CONFIG = () => join(ROOT, "config", "pq-tracker.json");
 const HISTORY_MAX = 104;          // two years of weekly points
-const CONCURRENCY = 3;
+const CONCURRENCY = 4;
 
 /** Pure: the configured groups with every host cleaned; bad entries dropped and named. */
 export function loadGroups(cfg) {

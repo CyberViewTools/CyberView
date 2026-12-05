@@ -38,7 +38,7 @@ site/vendor/             d3 7.9.0 and topojson 3.0.2, served locally, hashes pin
 site/account.js, unsubscribe.js   optional accounts (Supabase); the ONLY pages allowed to load vendor/supabase.min.js and reach the project
 legal/*.html, pages/*.html   sources for about/privacy/terms and account/unsubscribe; scripts/pages.mjs renders them into site/ (generated, not committed)
 config/site.json, accounts.json   public settings (contact, mailing address, Supabase URL and anon key); never a secret
-config/pq-tracker.json   the post-quantum readiness tracker's list: groups of organizations by their main public website (Canadian banks, governments, telecoms, power utilities, US government, cyber agencies, big tech); every_days
+config/pq-tracker.json   the post-quantum readiness tracker's list: 90 organizations worldwide by sector (banks, payments, governments, cyber agencies, health, telecoms, power utilities, big tech and cloud, social and messaging), each by its main public website; every_days
 config/pq/mldsa-65.pem   the public ML-DSA-65 key that signs the published data manifest and scanner checksums (scripts/pq-sign.mjs); the private key is only the repository secret CYBERVIEW_MLDSA_KEY
 config/cams-sources.json  World cams layer sources (TfL JamCams, Caltrans CCTV, Fintraffic Digitraffic weather cameras, Hong Kong Transport Department snapshots; Ontario 511, DriveBC and Norway listed off with the reason): list URLs, parser, the image host and path allowlist that the collector, the build and the cams Worker each check, attribution, refresh interval
 supabase/migrations/     accounts schema with row-level security; tests/sql/ attacks it (CI job sql-security-tests)

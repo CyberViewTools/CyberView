@@ -93,7 +93,7 @@ jobs:
       - name: Post-quantum readiness tracker (Cloudflare Radar's post-quantum TLS test on config/pq-tracker.json; weekly, no AI)
         # optional: runs only when the last run is a week old; a failing host keeps its last answer; never stops the commit
         if: steps.gate.outputs.go == '1'
-        timeout-minutes: 8
+        timeout-minutes: 15
         continue-on-error: true
         env:
           RADAR_API_TOKEN: ${{ secrets.RADAR_API_TOKEN }}

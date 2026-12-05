@@ -2,13 +2,13 @@
 // its proxy (cyberview.tools). It sets no cookies and no local storage; the beacon reports the page address, referrer,
 // browser and device type, country (from the IP address) and load timings. Disclosed in legal/privacy.html.
 // The site's Content-Security-Policy allows exactly these two Cloudflare hosts and nothing else, and NOT on the pages
-// where a visitor's own data lives (their software list, their account): there the beacon stays blocked, so nothing
+// where a visitor's own data lives (their software list): there the beacon stays blocked, so nothing
 // about those pages ever leaves the browser. scripts/security-check.mjs enforces both lists.
 export const ANALYTICS = {
   provider: "Cloudflare Web Analytics",
   script: "https://static.cloudflareinsights.com",
   beacon: "https://cloudflareinsights.com",
-  excluded: ["vulnerabilities.html", "workbench.html", "cve.html", "account.html", "unsubscribe.html"],
+  excluded: ["vulnerabilities.html", "workbench.html", "cve.html"],
 };
 /** Pure: does this page (file name) allow the analytics beacon? */
 export const analyticsOn = (file) => !ANALYTICS.excluded.includes(String(file).replace(/^.*\//, ""));

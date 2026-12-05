@@ -18,7 +18,7 @@ step-by-step runbook for the switch-over is `swarm/handoff/data-branch.md`.
 
 | Branch | Holds | Changed by | Protection (stage B) |
 |---|---|---|---|
-| `main` | the code: `site/`, `scripts/`, `tests/`, `config/`, `docs/`, `legal/`, `pages/`, `supabase/`, `.github/`, `routines.json` | pull requests only, merged when CI passes (auto-merge) | pull request required, CI status checks required, no force push, no deletion, no bypass |
+| `main` | the code: `site/`, `scripts/`, `tests/`, `config/`, `docs/`, `legal/`, `.github/`, `routines.json` | pull requests only, merged when CI passes (auto-merge) | pull request required, CI status checks required, no force push, no deletion, no bypass |
 | `data` | what used to be the `data/` folder; the branch root is that folder, so `data/events/...` on main is `events/...` here | every automated job, directly | no force push, no deletion |
 
 The `data` branch was made from `main` with `git subtree split`, so every data file keeps its full history. Its file

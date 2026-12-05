@@ -13,9 +13,9 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&
 export const CSP = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'none'; object-src 'none'";
 export const LEGAL_PAGES = ["about", "privacy", "terms"];
 // search engines: the pages listed in site/sitemap.xml (written by buildPages), most important first, and the pages
-// kept out of search results (personal account pages; the two "this page moved" stubs carry their own noindex)
+// kept out of search results (none at present; the two "this page moved" stubs carry their own noindex)
 export const SITEMAP = ["", "vulnerabilities.html", "tools.html", "library.html", "trends.html", "tabletop.html", "community.html", "actors.html", "archive.html", "about.html", "access.html", "privacy.html", "terms.html"];
-export const NOINDEX = ["account", "unsubscribe"];
+export const NOINDEX = [];
 /** Pure: the sitemap for the given day (YYYY-MM-DD). */
 export const sitemapXml = (day) => `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${SITEMAP.map((p) => `  <url><loc>https://cyberview.tools/${p}</loc><lastmod>${day}</lastmod></url>`).join("\n")}\n</urlset>\n`;
 // document pages: a search header, a contents rail and the sections as a full-width grid of glass panels (site/doc.js)
@@ -85,19 +85,9 @@ export const xLink = () => `<a class="xlink" href="${xUrl()}" target="_blank" re
 const xSheet = () => `<a class="sheetx" href="${xUrl()}" target="_blank" rel="noopener noreferrer"><span class="xmark" aria-hidden="true">X</span>Follow ${xHandle()}</a>`;
 
 export function footer() {
-  return `<footer class="foot"><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="about.html#corrections">Corrections</a><a href="about.html#security">Report a security issue</a><a href="account.html">Account</a><a href="${xUrl()}" target="_blank" rel="noopener noreferrer">X</a></footer>`;
+  return `<footer class="foot"><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="about.html#corrections">Corrections</a><a href="about.html#security">Report a security issue</a><a href="${xUrl()}" target="_blank" rel="noopener noreferrer">X</a></footer>`;
 }
 
-export function accountsConfig() {
-  let a = {};
-  try { a = JSON.parse(readFileSync(join(ROOT, "config", "accounts.json"), "utf8")); } catch { a = {}; }
-  const url = String(a.supabase_url || "").trim(), key = String(a.supabase_anon_key || "").trim();
-  if (url && !/^https:\/\/[a-z0-9]{20}\.supabase\.co$/.test(url)) throw new Error("config/accounts.json: supabase_url must be https://<20-character ref>.supabase.co");
-  if (url && !/^(eyJ[\w-]+\.[\w-]+\.[\w-]+|sb_publishable_[\w-]{20,})$/.test(key)) throw new Error("config/accounts.json: supabase_anon_key must be the public anon (or publishable) key");
-  // refuse a secret key outright: it would bypass row-level security for everyone
-  if (/^sb_secret_/.test(key) || (key.startsWith("eyJ") && /"role"\s*:\s*"service_role"/.test(Buffer.from(key.split(".")[1] || "", "base64url").toString()))) throw new Error("config/accounts.json: that is a SECRET service key; use the public anon key");
-  return { on: !!(url && key), url, key, region: String(a.region || "").slice(0, 40), github: a.github_login === true };
-}
 
 export function render(name, body, cfg, page = {}) {
   const title = (body.match(/<!--\s*title:\s*(.+?)\s*-->/) || [])[1] || name;
@@ -213,16 +203,6 @@ export async function buildPages() {
       page = { scripts: ["access.js"] };
     }
     writeFileSync(join(ROOT, "site", `${name}.html`), render(name, body, cfg, page));
-    out.push(`${name}.html`);
-  }
-  // account pages: the only pages allowed to reach Supabase, and only when it is configured
-  const acct = accountsConfig();
-  for (const name of ["account", "unsubscribe"]) {
-    const page = acct.on
-      ? { connect: acct.url, meta: [["cv-supabase-url", acct.url], ["cv-supabase-key", acct.key], ["cv-region", acct.region], ["cv-github", acct.github ? "1" : "0"]],
-          scripts: ["vendor/supabase.min.js", `${name}.js`] }
-      : { meta: [["cv-supabase-url", ""]], scripts: [`${name}.js`] };
-    writeFileSync(join(ROOT, "site", `${name}.html`), render(name, readFileSync(join(ROOT, "pages", `${name}.html`), "utf8"), cfg, page));
     out.push(`${name}.html`);
   }
   // RFC 9116: how to report security problems; expires within a year, refreshed on every build

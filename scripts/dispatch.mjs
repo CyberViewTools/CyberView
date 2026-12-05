@@ -7,6 +7,7 @@
 import { spawnSync } from "node:child_process";
 import { join } from "node:path";
 import { ROOT, DATA, readJson } from "./lib/store.mjs";
+import * as EB from "./lib/exec-budget.mjs";
 
 const job = process.argv[2];
 // --exec (owner, 2026-11-23: one fresh session per scheduled wake, as few tokens as possible): run a headless job right
@@ -21,11 +22,8 @@ const EXEC = process.argv.includes("--exec");
 const BASH_T0 = Date.now() - Math.round(process.uptime() * 1000);
 // On a GitHub Actions runner there is no 600 s tool call: the Library's run may take library.run_minutes (scripts/run-job.mjs libraryMinutes)
 // plus its commit; every other job keeps the launcher's budget.
-const execBudgetMs = (now, t0 = BASH_T0) => {
-  const rm = Number((PL.library || {}).run_minutes);
-  if (process.env.GITHUB_ACTIONS === "true" && job === "library" && Number.isFinite(rm) && rm > 0) return Math.max(60000, t0 + (Math.min(22, rm) + 3) * 60000 - now);
-  return Math.max(60000, t0 + 560000 - now);
-};
+// (scripts/lib/exec-budget.mjs: on a runner every job gets the workflow's time, not the launcher's 10-minute call)
+const execBudgetMs = (now, t0 = BASH_T0) => EB.execBudgetMs(job, now, t0, { onActions: process.env.GITHUB_ACTIONS === "true", libraryMin: Number((PL.library || {}).run_minutes) });
 function execHeadless(env, args, endLine) {
   const ms = execBudgetMs(Date.now());
   const x = spawnSync("node", args, { cwd: ROOT, encoding: "utf8", timeout: ms, env: { ...process.env, ...env, FLOW_HARD_AT: String(Date.now() + ms - 90000) } });

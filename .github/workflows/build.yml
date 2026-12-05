@@ -72,6 +72,12 @@ jobs:
         run: node --test tests/unit/*.test.mjs
       - name: Hoot's content rules and test set (config/hoot/, against the pinned fixture)
         run: node scripts/hoot-check.mjs lint && node scripts/hoot-check.mjs test
+      # ML-DSA-65 needs Node 24 (scripts/pq-sign.mjs); on Node 22 above those tests are skipped
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Post-quantum signature tests (Node 24)
+        run: node --test tests/unit/pq-sign.test.mjs
 
   sql-security-tests:
     # the accounts schema, attacked from every role on a fresh Postgres (tests/sql/rls_test.sql)

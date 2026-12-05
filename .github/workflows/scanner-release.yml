@@ -118,6 +118,33 @@ jobs:
       - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
         with:
           subject-path: dist/cyberview-scan-${{ needs.build.outputs.version }}.mjs
+      # post-quantum signature on SHA256SUMS (owner, 2026-12-05; scripts/pq-sign.mjs, ML-DSA-65, Node 24+): optional, a release
+      # without the secret ships without SHA256SUMS.sig
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        continue-on-error: true
+        with:
+          persist-credentials: false
+          path: src
+          sparse-checkout: |
+            scripts/pq-sign.mjs
+            config/pq
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        continue-on-error: true
+        with:
+          node-version: "24"
+      - name: Sign SHA256SUMS (ML-DSA-65)
+        continue-on-error: true
+        env:
+          CYBERVIEW_MLDSA_KEY: ${{ secrets.CYBERVIEW_MLDSA_KEY }}
+        run: |
+          node src/scripts/pq-sign.mjs sign dist/SHA256SUMS
+          if [ -f dist/SHA256SUMS.sig ]; then
+            node src/scripts/pq-sign.mjs verify dist/SHA256SUMS || rm -f dist/SHA256SUMS.sig
+          fi
+          if [ -f dist/SHA256SUMS.sig ]; then
+            { echo; echo "Post-quantum check: SHA256SUMS.sig is an ML-DSA-65 signature of SHA256SUMS by the key published at"; echo "https://cyberview.tools/.well-known/cyberview-mldsa-65.pem (how to check: https://cyberview.tools/tools.html#verify)."; } >> dist/RELEASE_NOTES.md
+          fi
       - name: Verify the checksums, then publish the GitHub Release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -125,9 +152,11 @@ jobs:
         run: |
           set -euo pipefail
           (cd dist && sha256sum -c SHA256SUMS)
+          extra=""; [ -f dist/SHA256SUMS.sig ] && extra="dist/SHA256SUMS.sig"
+          # shellcheck disable=SC2086
           gh release create "${GITHUB_REF_NAME}" \
             --repo "${GITHUB_REPOSITORY}" \
             --verify-tag \
             --title "CyberView Scanner ${VER}" \
             --notes-file dist/RELEASE_NOTES.md \
-            "dist/cyberview-scan-${VER}.mjs" dist/SHA256SUMS dist/LICENSE
+            "dist/cyberview-scan-${VER}.mjs" dist/SHA256SUMS dist/LICENSE $extra

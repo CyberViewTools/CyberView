@@ -77,6 +77,21 @@ jobs:
           SITE_URL: ${{ vars.SITE_URL || 'https://cyberview.tools' }}
       - name: Security check
         run: node scripts/security-check.mjs
+      # Post-quantum signature on the data (owner, 2026-12-05; scripts/pq-sign.mjs): site/data/manifest.json lists the SHA-256 of
+      # every data file, and its ML-DSA-65 signature (Node 24+) goes beside it as manifest.json.sig. Optional: without the
+      # secret, or on any failure, the site is published unsigned and never held back.
+      - uses: actions/setup-node@v4
+        continue-on-error: true
+        with:
+          node-version: "24"
+      - name: Sign the data manifest (ML-DSA-65), then check the signature and every file it lists
+        continue-on-error: true
+        env:
+          CYBERVIEW_MLDSA_KEY: ${{ secrets.CYBERVIEW_MLDSA_KEY }}
+        run: |
+          rm -f site/data/manifest.json.sig
+          node scripts/pq-sign.mjs sign site/data/manifest.json
+          if [ -f site/data/manifest.json.sig ]; then node scripts/pq-sign.mjs verify site/data/manifest.json --files site/data || rm -f site/data/manifest.json.sig; fi
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

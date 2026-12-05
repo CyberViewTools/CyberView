@@ -1,12 +1,15 @@
-# CyberView World cams image relay (Worker "cyberview"). Deployed from GitHub by .github/workflows/cams-worker.yml
-# (`npx wrangler deploy`, secret CLOUDFLARE_API_TOKEN). Code in workers/cams/. Serves /api/cams/img/<src>/<id> on cyberview.tools so visitors
-# never contact a camera host. Code and tests: workers/cams/src/index.mjs, tests/unit/cams-worker.test.mjs.
+# The CyberView Worker ("cyberview"). Deployed from GitHub by .github/workflows/cams-worker.yml (`npx wrangler deploy`, secret
+# CLOUDFLARE_API_TOKEN). One script (workers/router.mjs), two routes on cyberview.tools:
+#   /api/cams/img/<src>/<id>  World cams image relay, so visitors never contact a camera host (workers/cams/, tests/unit/cams-worker.test.mjs)
+#   /api/pq/check?host=<h>    the Tools page's post-quantum check, through Cloudflare Radar (workers/pq/, tests/unit/pq-worker.test.mjs);
+#                             needs the Worker secret RADAR_API_TOKEN, which the workflow copies from the repository secret of that name
 name = "cyberview"
-main = "workers/cams/src/index.mjs"
+main = "workers/router.mjs"
 compatibility_date = "2026-11-01"
 workers_dev = false
 routes = [
-  { pattern = "cyberview.tools/api/cams/*", zone_name = "cyberview.tools" }
+  { pattern = "cyberview.tools/api/cams/*", zone_name = "cyberview.tools" },
+  { pattern = "cyberview.tools/api/pq/*", zone_name = "cyberview.tools" }
 ]
 
 [vars]

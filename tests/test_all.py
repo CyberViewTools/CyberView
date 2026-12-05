@@ -6,7 +6,7 @@ Builds the bundle from data/, then checks the real data plus four variants
 (dark, phone width, missing optional data, missing bundle, high volume).
 Prints ALL PASS or the list of failures, and exits 1 on failure.
 """
-import asyncio, atexit, copy, json, os, random, shutil, subprocess, sys, tempfile, time
+import asyncio, atexit, copy, json, os, random, re, shutil, subprocess, sys, tempfile, time
 from playwright.async_api import async_playwright
 
 # every copy of the site made for a run is removed when the run ends (2026-11-21: 4,345 left-over copies, about 40 GB,
@@ -2421,6 +2421,24 @@ async def main():
             ok("tools: Tools sits after Vulnerabilities in the nav", (await pg.eval_on_selector_all("header .sitenav a", "as => as.map(a => a.textContent)"))[1:3] == ["Vulnerabilities", "Tools"])
             ok("tools: says it is under development", "under development" in (await pg.text_content("main")).lower())
             ok("tools: no Scanner link left in the nav", await pg.locator("a[href='scanner.html']").count() == 0)
+            # the post-quantum check (site/pq-check.js): off cyberview.tools there is no /cdn-cgi/trace and no /api/pq, so both
+            # parts must say so plainly, and a bad name must be refused before anything is sent
+            # polled from Python: the page's CSP has no 'unsafe-eval', so wait_for_function cannot run there
+            for _ in range(80):
+                if re.search(r"Not available here|Post-quantum", await pg.text_content("#pqMine") or ""): break
+                await pg.wait_for_timeout(100)
+            ok("tools: own-connection check says it is not available off the live site", "Not available here" in await pg.text_content("#pqMine"))
+            ok("tools: the website form is shown", await pg.locator("#pqForm").is_visible() and await pg.locator("#pqHost").is_visible())
+            await pg.fill("#pqHost", "localhost")
+            await pg.click("#pqGo")
+            ok("tools: an internal name is refused in the page", "public website name" in await pg.text_content("#pqOut"))
+            await pg.fill("#pqHost", "https://Example.com/path")
+            await pg.click("#pqGo")
+            for _ in range(80):
+                if re.search(r"Could not check|Post-quantum", await pg.text_content("#pqOut") or ""): break
+                await pg.wait_for_timeout(100)
+            ok("tools: a site check without the Worker says it could not check, naming the cleaned host", "Could not check example.com" in await pg.text_content("#pqOut"))
+            ok("tools: the verify section shows the key id and the public key link", await pg.locator("#verify code").first.text_content() not in ("", "(no key published yet)") and await pg.locator("#verify a[href='.well-known/cyberview-mldsa-65.pem']").count() == 1)
             ok("tools: no script errors", not errs, errs)
             await pg.context.close()
             pg, errs = await open_page(browser, url.replace("index.html", "tools.html"), w=390, h=844, wait=600)

@@ -202,6 +202,19 @@
    "does": "Reads official scam and phishing warnings from government bodies, police, regulators and national CERTs in several countries and languages (config/scams.json), types them by a fixed keyword map, and lists them by country in the map page's Insights tab. Warnings, not cyber events; one that describes a cyber incident becomes a lead for the research loop."
   },
   {
+   "key": "pq-tracker",
+   "name": "Post-quantum readiness tracker",
+   "tier": "automation",
+   "workflow": "feeds.yml",
+   "cron": "23 */2 * * *",
+   "model": null,
+   "status_key": "last_pq_tracker_at",
+   "max_age_hours": 192,
+   "active": true,
+   "active_since": "2026-12-06T00:00:00Z",
+   "does": "Once a week tests the public websites in config/pq-tracker.json (90 organizations worldwide: banks, payments, governments, cyber agencies, health, telecoms, power utilities, big tech and cloud, social and messaging) with Cloudflare Radar's post-quantum TLS test and publishes which ones agree a post-quantum key exchange, with the week-by-week share, on the Post-quantum check app's Tracker tab. Readiness data, not cyber events."
+  },
+  {
    "key": "lead-triage",
    "name": "Lead triage",
    "tier": "automation",

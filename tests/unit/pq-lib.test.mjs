@@ -1,0 +1,65 @@
+// Unit tests for the Post-quantum check app's rules (site/pq-lib.js): names and ports to test, the grade, the bulk list,
+// the CSV and the share link. node --test
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import vm from "node:vm";
+const sb = { window: {} };
+vm.runInNewContext(readFileSync(new URL("../../site/pq-lib.js", import.meta.url), "utf8"), sb);
+// results come back as plain copies: objects made inside the sandbox have the sandbox's prototypes
+const P = new Proxy(sb.window.CVPQ, { get: (t, k) => (typeof t[k] === "function" ? (...a) => { const v = t[k](...a); return v && typeof v === "object" ? JSON.parse(JSON.stringify(v)) : v; } : t[k]) });
+
+test("clean and base take public names only, and drop a leading www", () => {
+  assert.equal(P.clean("https://WWW.Acme.ca/x?y"), "www.acme.ca");
+  assert.equal(P.base("https://WWW.Acme.ca/x"), "acme.ca");
+  assert.equal(P.base("www.co"), "www.co", "www. is kept when nothing would be left but a top-level name");
+  for (const bad of ["localhost", "10.0.0.1", "a.local", "user@acme.ca", "acme.ca:8443", "", "-x.com"]) assert.equal(P.clean(bad), "", bad);
+});
+
+test("names: the domain and www, plus the common subdomains when asked", () => {
+  assert.deepEqual(P.names("www.acme.ca", false), ["acme.ca", "www.acme.ca"]);
+  const all = P.names("acme.ca", true);
+  assert.equal(all.length, 2 + P.SUBS.length);
+  assert.ok(all.includes("mail.acme.ca") && all.includes("login.acme.ca"));
+  assert.deepEqual(P.names("bad name", true), []);
+});
+
+test("extraPorts: web ports on names that exist, mail ports on mail. when it exists", () => {
+  const rows = [{ host: "acme.ca", port: 443, pq: true }, { host: "www.acme.ca", port: 443, exists: false }, { host: "mail.acme.ca", port: 443, pq: false }];
+  assert.deepEqual(P.extraPorts("acme.ca", rows), [{ host: "acme.ca", port: 8443 }, { host: "acme.ca", port: 853 }, { host: "mail.acme.ca", port: 993 }, { host: "mail.acme.ca", port: 995 }, { host: "mail.acme.ca", port: 465 }]);
+});
+
+test("grade: A, B, C, D, F and no grade", () => {
+  const r = (host, pq, issues = []) => ({ host, port: 443, pq, issues });
+  assert.equal(P.grade("acme.ca", [r("acme.ca", true), r("www.acme.ca", true)]).letter, "A");
+  assert.equal(P.grade("acme.ca", [r("acme.ca", true), r("api.acme.ca", true, ["splitClientHello"])]).letter, "B");
+  assert.equal(P.grade("acme.ca", [r("acme.ca", true), r("mail.acme.ca", false)]).letter, "C");
+  assert.equal(P.grade("acme.ca", [r("acme.ca", false), r("app.acme.ca", true)]).letter, "D");
+  assert.equal(P.grade("acme.ca", [r("acme.ca", false), r("www.acme.ca", false)]).letter, "F");
+  assert.equal(P.grade("acme.ca", [{ host: "acme.ca", port: 443, error: "unreachable" }, { host: "www.acme.ca", port: 443, exists: false }]).letter, "");
+  const www = P.grade("acme.ca", [{ host: "acme.ca", port: 443, error: "unreachable" }, r("www.acme.ca", true), r("mail.acme.ca", false)]);
+  assert.equal(www.letter, "C", "www stands in for the main site when the bare domain does not answer");
+  assert.match(P.summary("acme.ca", www), /main site of acme\.ca is post-quantum/);
+  assert.match(P.summary("acme.ca", { letter: "" }), /No name on acme\.ca answered/);
+});
+
+test("parseList: cleans, de-duplicates, caps at 25 and names what it skipped", () => {
+  const p = P.parseList("acme.ca\nwww.acme.ca, beta.org; 10.0.0.1 localhost");
+  assert.deepEqual(p.domains, ["acme.ca", "beta.org"]);
+  assert.deepEqual(p.bad, ["10.0.0.1", "localhost"]);
+  const many = P.parseList(Array.from({ length: 30 }, (_, i) => `d${i}.com`).join("\n"));
+  assert.equal(many.domains.length, 25); assert.equal(many.dropped, 5);
+});
+
+test("csv quotes every cell and neutralizes spreadsheet formulas", () => {
+  const out = P.csv([{ domain: "acme.ca", grade: "A", mainPq: "Yes", mainKex: "=HYPERLINK(\"x\")", wwwPq: "No", wwwKex: "X25519", checkedAt: "t" }]);
+  assert.equal(out.split("\r\n")[1], '"acme.ca","A","Yes","\'=HYPERLINK(""x"")","No","X25519","t"');
+});
+
+test("share link round trip", () => {
+  const h = P.toHash("https://www.acme.ca/", true, false);
+  assert.equal(h, "#d=acme.ca&s=1&p=0");
+  assert.deepEqual(P.fromHash(h), { domain: "acme.ca", subs: true, ports: false });
+  assert.equal(P.fromHash("#d=localhost"), null);
+  assert.equal(P.fromHash("#d=%E0%A4%A"), null);
+});

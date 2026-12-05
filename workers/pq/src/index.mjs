@@ -1,11 +1,18 @@
-// CyberView post-quantum check (Cloudflare Worker route cyberview.tools/api/pq/*, owner 2026-12-05; the Tools page calls it).
-// GET /api/pq/check?host=<hostname> asks Cloudflare Radar's post-quantum TLS test whether that host agrees a post-quantum
-// key exchange (X25519MLKEM768) and answers { host, pq, kex, issues, checked_at }. Blind: nothing about the visitor is sent
-// on or kept, no request is logged (observability is off in wrangler.toml); answers are cached at the edge by hostname
-// for an hour so a popular site is not tested again and again. Only plain public hostnames (no IP address, port, path or
-// user part); the Radar API token is the Worker secret RADAR_API_TOKEN (Account > Radar > Read), never in the repository.
+// CyberView post-quantum check (Cloudflare Worker route cyberview.tools/api/pq/*, owner 2026-12-05; the Post-quantum check
+// app, site/tool-pq.html, calls it).
+// GET /api/pq/check?host=<hostname>[&port=<n>][&fresh=1] asks Cloudflare Radar's post-quantum TLS test whether that host
+// agrees a post-quantum key exchange (X25519MLKEM768) and answers { host, port, pq, kex, issues, checked_at }. A name with no
+// address in DNS answers { host, port, exists: false } without calling Radar (DNS over HTTPS at Cloudflare's resolver).
+// Blind: nothing about the visitor is sent on or kept, no request is logged (observability is off in wrangler.toml); answers
+// are cached at the edge by host and port for an hour so a popular site is not tested again and again; `fresh=1` (the app's
+// Retest) skips a cached answer older than five minutes. Only plain public hostnames (no IP address, path or user part) and
+// the ports in PORTS; the Radar API token is the Worker secret RADAR_API_TOKEN (Account > Radar > Read), never in the repository.
 export const RADAR = "https://api.cloudflare.com/client/v4/radar/post_quantum/tls/support";
+export const DOH = "https://cloudflare-dns.com/dns-query";
+/** HTTPS, alternative HTTPS and admin panels, DNS over TLS, IMAP and POP3 over TLS, SMTP submission over TLS. */
+export const PORTS = [443, 8443, 853, 993, 995, 465];
 const TTL = 3600;
+const FRESH_FLOOR_MS = 5 * 60e3;
 const TIMEOUT_MS = 20000;
 const BLOCKED_SUFFIX = /(^|\.)(localhost|local|internal|intranet|lan|home|corp|test|example|invalid|onion|arpa)$/;
 
@@ -21,12 +28,41 @@ export function cleanHost(input) {
   return s;
 }
 
+/** Pure: the port to test: one of PORTS, 443 when not given, null for anything else. */
+export function cleanPort(v) {
+  if (v == null || v === "") return 443;
+  const n = Number(v);
+  return PORTS.includes(n) ? n : null;
+}
+
 /** Pure: Radar's answer -> what the page shows. Unknown or failed -> null. */
-export function shape(host, body, now = new Date()) {
+export function shape(host, body, now = new Date(), port = 443) {
   if (!body || body.success !== true || !body.result || typeof body.result !== "object") return null;
   const r = body.result, bugs = r.bugs && typeof r.bugs === "object" ? r.bugs : {};
   const issues = ["hrrFailure", "splitClientHello", "unknownKeyshare"].filter((k) => bugs[k] === true);
-  return { host, pq: r.pq === true, kex: typeof r.kexName === "string" ? r.kexName.slice(0, 60) : "", issues, checked_at: now.toISOString().replace(/\.\d+Z$/, "Z") };
+  return { host, port, pq: r.pq === true, kex: typeof r.kexName === "string" ? r.kexName.slice(0, 60) : "", issues, checked_at: now.toISOString().replace(/\.\d+Z$/, "Z") };
+}
+
+/** Pure: a DNS-over-HTTPS JSON answer -> true (has an address), false (no such name, or no address), null (unknown). */
+export function hasAddress(doh) {
+  if (!doh || typeof doh.Status !== "number") return null;
+  if (doh.Status === 3) return false;
+  if (doh.Status !== 0) return null;
+  return Array.isArray(doh.Answer) && doh.Answer.some((a) => a && (a.type === 1 || a.type === 28));
+}
+
+async function resolves(host) {
+  const one = async (type) => {
+    const r = await fetch(DOH + "?name=" + encodeURIComponent(host) + "&type=" + type, { headers: { accept: "application/dns-json" } });
+    return r.ok ? hasAddress(await r.json().catch(() => null)) : null;
+  };
+  try {
+    const a = await one("A");
+    if (a) return true;
+    const aaaa = await one("AAAA");
+    if (aaaa) return true;
+    return a === false || aaaa === false ? false : null;
+  } catch { return null; }
 }
 
 const json = (status, obj, cache = "no-store") => new Response(JSON.stringify(obj), { status, headers: {
@@ -40,19 +76,36 @@ export default {
     if (url.pathname !== "/api/pq/check") return json(404, { error: "not-found" });
     const host = cleanHost(url.searchParams.get("host"));
     if (!host) return json(400, { error: "bad-host" });
+    const port = cleanPort(url.searchParams.get("port"));
+    if (port == null) return json(400, { error: "bad-port" });
     const token = env && env.RADAR_API_TOKEN;
     if (!token) return json(503, { error: "not-configured" });
-    const cache = typeof caches !== "undefined" ? caches.default : null, key = new Request(url.origin + "/api/pq/check?host=" + encodeURIComponent(host));
-    if (cache) { const hit = await cache.match(key); if (hit) return hit; }
+    const cache = typeof caches !== "undefined" ? caches.default : null;
+    const key = new Request(url.origin + "/api/pq/check?host=" + encodeURIComponent(host) + "&port=" + port);
+    if (cache) {
+      const hit = await cache.match(key);
+      if (hit) {
+        if (url.searchParams.get("fresh") !== "1") return hit;
+        const at = Date.parse((await hit.clone().json().catch(() => ({}))).checked_at || 0);
+        if (isFinite(at) && Date.now() - at < FRESH_FLOOR_MS) return hit;     // a retest within five minutes gets the same answer
+      }
+    }
+    // a name with no address is answered without spending a Radar test
+    if ((await resolves(host)) === false) {
+      const res = json(200, { host, port, exists: false, checked_at: new Date().toISOString().replace(/\.\d+Z$/, "Z") }, "public, max-age=600");
+      if (cache && ctx && ctx.waitUntil) ctx.waitUntil(cache.put(key, res.clone()));
+      return res;
+    }
     let body;
     const ac = new AbortController(), t = setTimeout(() => ac.abort(), TIMEOUT_MS);
     try {
-      // a fresh request: only the hostname goes to Radar, nothing of the visitor
-      const r = await fetch(RADAR + "?host=" + encodeURIComponent(host), { headers: { authorization: "Bearer " + token, accept: "application/json" }, signal: ac.signal });
+      // a fresh request: only the hostname and port go to Radar, nothing of the visitor
+      const target = port === 443 ? host : host + ":" + port;
+      const r = await fetch(RADAR + "?host=" + encodeURIComponent(target), { headers: { authorization: "Bearer " + token, accept: "application/json" }, signal: ac.signal });
       body = await r.json().catch(() => null);
       if (r.status === 429) return json(429, { error: "busy" });
     } catch { return json(502, { error: "unreachable" }); } finally { clearTimeout(t); }
-    const out = shape(host, body);
+    const out = shape(host, body, new Date(), port);
     if (!out) return json(502, { error: "unreachable" });
     const res = json(200, out, `public, max-age=${TTL}`);
     if (cache && ctx && ctx.waitUntil) ctx.waitUntil(cache.put(key, res.clone()));

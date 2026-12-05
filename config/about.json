@@ -171,12 +171,17 @@
     },
     {
       "key": "tools",
-      "title": "Tools: post-quantum check (under development)",
+      "title": "Tools: apps for defenders and everyday users",
       "link": "tools.html",
-      "text": "A Tools page for practical defender tools built on CyberView's data. Its first tool is a post-quantum check: it shows whether your own connection to CyberView used a post-quantum key exchange (X25519MLKEM768), read from the handshake your browser just made, and tests any public website you name through Cloudflare Radar, sending only the name and logging nothing. It also explains how to verify CyberView's data: every publish signs the list of SHA-256 fingerprints of all data files with a post-quantum ML-DSA-65 signature, and the public key is published. The page says it is under development, links to the tools that already work elsewhere on CyberView, and like About, Privacy and Terms has its own search and an \"On this page\" contents list.",
+      "text": "The Tools page is a launcher: each tool opens as its own app. The Post-quantum check grades any domain A to F for post-quantum encryption (X25519MLKEM768) across its main site, common subdomains and optionally admin, DNS-over-TLS and mail ports, through Cloudflare Radar's test with only the names sent and nothing logged; it shows whether your own connection is post-quantum, checks up to 25 domains at once with a CSV made in the browser, makes a share link, and has a Tracker of 90 organizations worldwide (banks, payments, governments, cyber agencies, health, telecoms, power utilities, big tech and cloud, social and messaging), tested weekly. Verify our data shows whether this publish's list of SHA-256 fingerprints of every data file is signed with the post-quantum ML-DSA-65, and checks a file you downloaded against it in your browser. The other tiles open Match your software, industrial advisories, the archive, the tabletop exercise and the threat actors. More tools are under development.",
       "covers": {
         "pages": [
-          "tools"
+          "tools",
+          "tool-pq",
+          "tool-verify"
+        ],
+        "routines": [
+          "pq-tracker"
         ]
       }
     },

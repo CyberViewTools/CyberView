@@ -389,6 +389,15 @@ try {
   writeFileSync(join(OUT, "cams.json"), JSON.stringify(c));
 } catch (e) { warnings.push(`cams: ${String(e && e.message || e).slice(0, 120)}, layer left empty`); }
 
+// the post-quantum readiness tracker (scripts/pq-tracker.mjs, no AI model): the weekly Radar results for the Post-quantum
+// check app's Tracker tab. Optional: missing or unreadable leaves the tab saying it has no results yet, never the build.
+try {
+  const { forSite, FILE } = await import("./pq-tracker.mjs");
+  const t = existsSync(FILE()) ? forSite(readJson(FILE())) : null;
+  if (t) writeFileSync(join(OUT, "pq-tracker.json"), JSON.stringify(t));
+  else if (existsSync(FILE())) warnings.push("pq/tracker.json: not readable, the tracker tab is left empty");
+} catch (e) { warnings.push(`pq-tracker: ${String(e && e.message || e).slice(0, 120)}, tracker tab left empty`); }
+
 // the workbench (site/data/workbench.json): every known-exploited entry on file with its affected-version ranges, recent
 // high-risk flaws that are not on CISA's list, the fix guides, and detection resources named by advisories and reports
 {

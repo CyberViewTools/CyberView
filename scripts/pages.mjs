@@ -14,12 +14,18 @@ export const CSP = "default-src 'self'; script-src 'self'; style-src 'self' 'uns
 export const LEGAL_PAGES = ["about", "privacy", "terms"];
 // search engines: the pages listed in site/sitemap.xml (written by buildPages), most important first, and the pages
 // kept out of search results (personal account pages; the two "this page moved" stubs carry their own noindex)
-export const SITEMAP = ["", "vulnerabilities.html", "tools.html", "library.html", "trends.html", "tabletop.html", "community.html", "actors.html", "archive.html", "about.html", "access.html", "privacy.html", "terms.html"];
+export const SITEMAP = ["", "vulnerabilities.html", "tools.html", "tool-pq.html", "tool-verify.html", "library.html", "trends.html", "tabletop.html", "community.html", "actors.html", "archive.html", "about.html", "access.html", "privacy.html", "terms.html"];
 export const NOINDEX = ["account", "unsubscribe"];
+/** The Tools launcher and its app pages: no doc layout, the app styles, their own scripts; a tool page keeps Tools marked in the rail. */
+export const APPS = {
+  tools: { app: true, styles: ["apps.css"], scripts: ["tools-hub.js"] },
+  "tool-pq": { app: true, nav: "tools", styles: ["apps.css"], scripts: ["pq-lib.js", "tool-pq.js"] },
+  "tool-verify": { app: true, nav: "tools", styles: ["apps.css"], scripts: ["tool-verify.js"] },
+};
 /** Pure: the sitemap for the given day (YYYY-MM-DD). */
 export const sitemapXml = (day) => `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${SITEMAP.map((p) => `  <url><loc>https://cyberview.tools/${p}</loc><lastmod>${day}</lastmod></url>`).join("\n")}\n</urlset>\n`;
 // document pages: a search header, a contents rail and the sections as a full-width grid of glass panels (site/doc.js)
-export const DOC_PAGES = { about: "Search this page", privacy: "Search the privacy policy", terms: "Search the terms", tools: "Search the tools" };
+export const DOC_PAGES = { about: "Search this page", privacy: "Search the privacy policy", terms: "Search the terms" };
 const SEARCH_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';
 const slug = (h) => h.replace(/<[^>]+>/g, "").replace(/&[a-z#0-9]+;/gi, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40);
 const plainText = (h) => h.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
@@ -140,17 +146,17 @@ export function render(name, body, cfg, page = {}) {
 <meta name="twitter:image:alt" content="CyberView: Hoot the owl beside the live cyber threat map, with tools for defenders and everyday users">
 <meta name="twitter:creator" content="${xHandle()}">
 <link rel="stylesheet" href="archive.css">
-<link rel="stylesheet" href="rail.css">
+<link rel="stylesheet" href="rail.css">${(page.styles || []).map((h) => `\n<link rel="stylesheet" href="${h}">`).join("")}
 </head>
 <body>
 <header class="rail" id="rail">
   <a class="brand" href="./" aria-label="CyberView home"><img src="logo.svg?v=2" alt="Hoot, the CyberView owl" width="32" height="32"></a>
-  ${navMarkup(name, "sitenav").replace("</nav>", MORE + "</nav>")}
+  ${navMarkup(page.nav || name, "sitenav").replace("</nav>", MORE + "</nav>")}
   <span class="spacer"></span>
   ${xLink()}
 </header>
-<div class="navsheet" id="navSheet" hidden role="dialog" aria-modal="true" aria-label="Menu"><div class="sheethead">CyberView<button type="button" class="sheetclose" id="navClose" aria-label="Close menu">&times;</button></div>${navMarkup(name, "sheetnav")}${xSheet()}</div>
-<main${page.doc ? ' class="doc"' : ""}>
+<div class="navsheet" id="navSheet" hidden role="dialog" aria-modal="true" aria-label="Menu"><div class="sheethead">CyberView<button type="button" class="sheetclose" id="navClose" aria-label="Close menu">&times;</button></div>${navMarkup(page.nav || name, "sheetnav")}${xSheet()}</div>
+<main${page.doc ? ' class="doc"' : page.app ? ' class="app"' : ""}>
 ${html.trim()}
 </main>
 ${footer()}${["nav.js", "hoot.js", "seo.js", ...(page.scripts || []), ...(page.doc ? ["doc.js"] : [])].map((s) => `\n<script src="${s}"></script>`).join("")}
@@ -196,13 +202,16 @@ export async function buildPages() {
     }
     // the data access page lists config/data-access.json (scripts/access.mjs); access.js filters it and copies each source's own request
     let page = name in DOC_PAGES ? { doc: DOC_PAGES[name] } : {};
-    // the Tools page's post-quantum check (site/pq-check.js): the visitor's own connection and a site they name (owner, 2026-12-05)
-    if (name === "tools") {
-      page.scripts = ["pq-check.js"];
-      // the id of the key that signs the data (scripts/pq-sign.mjs), so a visitor can match it to the file they download
-      let id = "";
-      try { const { keyId, PUB_PATH } = await import("./pq-sign.mjs"); id = keyId(readFileSync(PUB_PATH, "utf8")); } catch { id = ""; }
-      body = body.replace("<code data-pq-keyid></code>", id ? `<code>${esc(id)}</code>` : "<code>(no key published yet)</code>");
+    // Tools (owner, 2026-12-05): the Tools page is a launcher and each tool is its own app page (tool-*.html), with the rail
+    // marking Tools; legal/tools.html, legal/tool-pq.html and legal/tool-verify.html are the sources
+    if (APPS[name]) {
+      page = { ...APPS[name] };
+      if (name === "tool-verify") {
+        // the id of the key that signs the data (scripts/pq-sign.mjs), so a visitor can match it to the file they download
+        let id = "";
+        try { const { keyId, PUB_PATH } = await import("./pq-sign.mjs"); id = keyId(readFileSync(PUB_PATH, "utf8")); } catch { id = ""; }
+        body = body.replace(/<code data-pq-keyid><\/code>/g, id ? `<code>${esc(id)}</code>` : "<code>(no key published yet)</code>");
+      }
     }
     if (name === "access") {
       const { about, numbers, fill } = await import("./about.mjs"), { load, accessSection, problems } = await import("./access.mjs");

@@ -1,0 +1,243 @@
+// CyberView Post-quantum check app (tool-pq.html, owner 2026-12-05). The rules are in pq-lib.js (window.CVPQ).
+// - Your connection: /cdn-cgi/trace on cyberview.tools (Cloudflare's own page, same origin); only kex= and tls= are read.
+// - Check a domain: /api/pq/check?host=&port=[&fresh=1] (workers/pq) for each name and port, three at a time; the grade.
+// - Bulk check: up to 25 domains, main name and www on 443; a CSV made in the browser.
+// - Tracker: data/pq-tracker.json (scripts/pq-tracker.mjs, weekly).
+// Nothing is stored in the browser; a share link holds the domain in the address hash only. Built with textContent only.
+(function () {
+  "use strict";
+  var P = window.CVPQ;
+  var $ = function (id) { return document.getElementById(id); };
+  function safe(fn) { try { fn(); } catch (e) { if (window.console) console.warn("tool-pq: " + (e && e.message)); } }
+  if (!P) return;
+  var CONCURRENCY = 3;
+  var ISSUE = {
+    hrrFailure: "breaks off when asked to retry the handshake",
+    splitClientHello: "rejects a post-quantum greeting split over two packets",
+    unknownKeyshare: "cannot handle an unknown key exchange"
+  };
+  var ERR = {
+    "bad-host": "Enter a public domain, like example.com (no IP addresses or internal names).",
+    "not-configured": "The check is not reachable right now. Try again later.",
+    busy: "Too many checks right now. Try again in a minute.",
+    unreachable: "no TLS 1.3 answer"
+  };
+  /** A share-link hash from pq-lib (#d=...&s=..&p=..), else "#". */
+  function safeUrl(u) { u = String(u || ""); return /^#d=[a-z0-9.%-]{1,300}&s=[01]&p=[01]$/.test(u) ? u : "#"; }
+  /** A blob: URL made in this page, else "". */
+  function blobUrl(u) { u = String(u || ""); return /^blob:/.test(u) ? u : ""; }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function clear(n) { while (n && n.firstChild) n.removeChild(n.firstChild); }
+  function msg(n, text, kind) { if (!n) return; n.textContent = text || ""; n.className = "appmsg" + (kind ? " " + kind : ""); }
+
+  /** One check: resolves to { host, port, pq?, kex?, issues?, exists?, error? } and never rejects. */
+  function check(host, port, fresh) {
+    var u = "/api/pq/check?host=" + encodeURIComponent(host) + (port !== 443 ? "&port=" + port : "") + (fresh ? "&fresh=1" : "");
+    return fetch(u, { cache: "no-store", credentials: "omit" }).then(function (r) {
+      return r.json().catch(function () { return { error: "not-configured" }; });
+    }).then(function (d) {
+      d = d && typeof d === "object" ? d : { error: "not-configured" };
+      return { host: host, port: port, pq: typeof d.pq === "boolean" ? d.pq : undefined, kex: String(d.kex || "").slice(0, 60),
+        issues: Array.isArray(d.issues) ? d.issues.filter(function (k) { return ISSUE[k]; }) : [], exists: d.exists === false ? false : undefined,
+        error: typeof d.pq === "boolean" || d.exists === false ? "" : String(d.error || "unreachable").slice(0, 30) };
+    }).catch(function () { return { host: host, port: port, error: "not-configured", issues: [] }; });
+  }
+  /** Run jobs [{host,port}] CONCURRENCY at a time; onEach(row) after each. */
+  function runAll(jobs, fresh, onEach) {
+    var i = 0, out = [];
+    function next() {
+      if (i >= jobs.length) return Promise.resolve();
+      var j = jobs[i++];
+      return check(j.host, j.port, fresh).then(function (row) { out.push(row); if (onEach) onEach(row); return next(); });
+    }
+    var lanes = []; for (var k = 0; k < CONCURRENCY; k++) lanes.push(next());
+    return Promise.all(lanes).then(function () { return out; });
+  }
+  function service(row) {
+    if (row.exists === false) return { text: "No such name", cls: "none" };
+    if (row.pq === true) return { text: "Yes", cls: "yes" };
+    if (row.pq === false) return { text: "No", cls: "no" };
+    return { text: row.error === "busy" ? "Busy, retry" : row.error === "not-configured" ? "Not checked" : "No answer", cls: "none" };
+  }
+
+  // ---- tabs ----
+  var tabs = [];
+  function select(id, focus) {
+    tabs.forEach(function (t) {
+      var on = t.id === id, panel = $(t.getAttribute("aria-controls"));
+      t.setAttribute("aria-selected", on ? "true" : "false"); t.tabIndex = on ? 0 : -1;
+      if (panel) panel.hidden = !on;
+      if (on && focus) t.focus();
+    });
+    if (id === "tab-tracker") safe(loadTracker);
+  }
+  safe(function () {
+    var bar = $("pqTabs");
+    if (!bar) return;
+    tabs = Array.prototype.slice.call(bar.querySelectorAll("[role=tab]"));
+    bar.hidden = false;
+    tabs.forEach(function (t, i) {
+      t.addEventListener("click", function () { select(t.id); });
+      t.addEventListener("keydown", function (ev) {
+        var k = ev.key, n = tabs.length, j = k === "ArrowRight" ? (i + 1) % n : k === "ArrowLeft" ? (i + n - 1) % n : k === "Home" ? 0 : k === "End" ? n - 1 : -1;
+        if (j >= 0) { ev.preventDefault(); select(tabs[j].id, true); }
+      });
+    });
+  });
+
+  // ---- your connection ----
+  safe(function () {
+    var chip = $("pqMine");
+    if (!chip) return;
+    chip.textContent = "Your connection: checking…"; chip.className = "pqchip";
+    fetch("/cdn-cgi/trace", { cache: "no-store", credentials: "omit" }).then(function (r) { if (!r.ok) throw new Error("" + r.status); return r.text(); }).then(function (t) {
+      var kex = "", tls = "";
+      t.split("\n").forEach(function (line) { var m = /^(kex|tls)=([A-Za-z0-9._-]{1,60})$/.exec(line.trim()); if (m) { if (m[1] === "kex") kex = m[2]; else tls = m[2]; } });
+      if (!kex) throw new Error("no kex");
+      if (/MLKEM|KYBER/i.test(kex)) { chip.textContent = "Your connection to CyberView: post-quantum (" + kex + ", " + (tls || "TLS") + ")"; chip.className = "pqchip yes"; }
+      else { chip.textContent = "Your connection to CyberView: classical (" + kex + "). A current Chrome, Edge, Firefox or Safari uses post-quantum automatically."; chip.className = "pqchip no"; }
+    }).catch(function () { chip.textContent = "Your connection: this part works on cyberview.tools only."; chip.className = "pqchip"; });
+  });
+
+  // ---- check a domain ----
+  var current = null;     // { domain, subs, ports }
+  function renderRow(tbody, row) {
+    var tr = el("tr"), s = service(row);
+    tr.appendChild(el("td", "mono", row.host));
+    tr.appendChild(el("td", "", String(row.port)));
+    var td = el("td"); td.appendChild(el("span", "pill " + s.cls, s.text)); tr.appendChild(td);
+    tr.appendChild(el("td", "mono", row.kex || ""));
+    tr.appendChild(el("td", "", (row.issues || []).map(function (k) { return ISSUE[k]; }).join("; ")));
+    tbody.appendChild(tr);
+  }
+  function runCheck(domain, subs, ports, fresh) {
+    var out = $("pqOut"), box = $("pqResult"), tbody = $("pqTable") && $("pqTable").tBodies[0], go = $("pqGo"), re = $("pqRetest");
+    var b = P.base(domain);
+    if (!b) { msg(out, ERR["bad-host"], "bad"); return; }
+    current = { domain: b, subs: subs, ports: ports };
+    try { history.replaceState(null, "", P.toHash(b, subs, ports)); } catch (e) {}
+    clear(tbody); box.hidden = false; $("pqGrade").textContent = "…"; $("pqGrade").className = "pqgrade";
+    $("pqHeadline").textContent = b; $("pqSummary").textContent = "";
+    go.disabled = true; re.disabled = true;
+    var jobs = P.names(b, subs).map(function (h) { return { host: h, port: 443 }; }), rows = [], total = jobs.length, done = 0;
+    function progress(row) { rows.push(row); done++; msg(out, "Testing " + b + ": " + done + " of " + total + "…"); }
+    runAll(jobs, fresh, progress).then(function () {
+      var extra = ports ? P.extraPorts(b, rows) : [];
+      total += extra.length;
+      return runAll(extra, fresh, progress);
+    }).then(function () {
+      if (rows.every(function (r) { return r.error === "not-configured"; })) { msg(out, ERR["not-configured"], "bad"); box.hidden = true; return; }
+      if (rows.some(function (r) { return r.error === "busy"; })) msg(out, ERR.busy, "bad"); else msg(out, "");
+      var rank = function (r) { return r.exists === false ? 3 : r.host === b ? 0 : r.host === "www." + b ? 1 : 2; };
+      rows.sort(function (x, y) { return rank(x) - rank(y) || (x.host < y.host ? -1 : x.host > y.host ? 1 : x.port - y.port); });
+      rows.forEach(function (r) { renderRow(tbody, r); });
+      var g = P.grade(b, rows);
+      $("pqGrade").textContent = g.letter || "?"; $("pqGrade").className = "pqgrade g-" + (g.letter || "none").toLowerCase();
+      $("pqSummary").textContent = P.summary(b, g);
+    }).then(function () { go.disabled = false; re.disabled = false; }, function () { go.disabled = false; re.disabled = false; });
+  }
+  safe(function () {
+    var form = $("pqForm"), input = $("pqHost");
+    if (!form || !input) return;
+    form.hidden = false;
+    form.addEventListener("submit", function (ev) { ev.preventDefault(); runCheck(input.value, $("pqSubs").checked, $("pqPorts").checked, false); });
+    $("pqRetest").addEventListener("click", function () { if (current) runCheck(current.domain, current.subs, current.ports, true); });
+    $("pqShare").addEventListener("click", function () {
+      if (!current) return;
+      var link = location.origin + location.pathname + P.toHash(current.domain, current.subs, current.ports), out = $("pqOut");
+      var done = function () { msg(out, "Link copied. It reruns this check for whoever opens it; nothing is stored."); };
+      var manual = function () { msg(out, "Copy this link: " + link); };
+      try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(link).then(done, manual); else manual(); } catch (e) { manual(); }
+    });
+    var q = P.fromHash(location.hash);
+    if (q) { input.value = q.domain; $("pqSubs").checked = q.subs; $("pqPorts").checked = q.ports; runCheck(q.domain, q.subs, q.ports, false); }
+  });
+
+  // ---- bulk ----
+  var bulkRows = [];
+  safe(function () {
+    var form = $("pqBulkForm"), table = $("pqBulkTable"), out = $("pqBulkMsg"), go = $("pqBulkGo"), csv = $("pqCsv");
+    if (!form) return;
+    form.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var parsed = P.parseList($("pqList").value);
+      if (!parsed.domains.length) { msg(out, "Enter at least one public domain, one per line.", "bad"); return; }
+      var note = (parsed.dropped ? " " + parsed.dropped + " more left out (25 at most)." : "") + (parsed.bad.length ? " Not public domains, skipped: " + parsed.bad.join(", ") + "." : "");
+      var tbody = table.tBodies[0]; clear(tbody); table.hidden = true; csv.hidden = true; bulkRows = []; go.disabled = true;
+      var jobs = [];
+      parsed.domains.forEach(function (d) { jobs.push({ host: d, port: 443 }); jobs.push({ host: "www." + d, port: 443 }); });
+      var done = 0;
+      runAll(jobs, false, function () { done++; msg(out, "Testing " + done + " of " + jobs.length + " names…"); }).then(function (rows) {
+        if (rows.every(function (r) { return r.error === "not-configured"; })) { msg(out, ERR["not-configured"], "bad"); return; }
+        var now = new Date().toISOString().replace(/\.\d+Z$/, "Z");
+        parsed.domains.forEach(function (d) {
+          var mine = rows.filter(function (r) { return r.host === d || r.host === "www." + d; });
+          var g = P.grade(d, mine), m = mine.filter(function (r) { return r.host === d; })[0] || {}, w = mine.filter(function (r) { return r.host === "www." + d; })[0] || {};
+          var r = { domain: d, grade: g.letter || "?", mainPq: service(m).text, mainKex: m.kex || "", wwwPq: service(w).text, wwwKex: w.kex || "", checkedAt: now };
+          bulkRows.push(r);
+          var tr = el("tr");
+          tr.appendChild(el("td", "mono", d));
+          var tg = el("td"); tg.appendChild(el("span", "minigrade g-" + (g.letter || "none").toLowerCase(), g.letter || "?")); tr.appendChild(tg);
+          [m, w].forEach(function (x) { var s = service(x), td = el("td"); td.appendChild(el("span", "pill " + s.cls, s.text + (x.kex ? " · " + x.kex : ""))); tr.appendChild(td); });
+          var ta = el("td"), a = el("a", "", "Full check"); a.href = safeUrl(P.toHash(d, true, false)); ta.appendChild(a); tr.appendChild(ta);
+          a.addEventListener("click", function (e2) { e2.preventDefault(); $("pqHost").value = d; $("pqSubs").checked = true; $("pqPorts").checked = false; select("tab-check"); runCheck(d, true, false, false); });
+          tbody.appendChild(tr);
+        });
+        table.hidden = false; csv.hidden = false;
+        msg(out, "Checked " + parsed.domains.length + " domain" + (parsed.domains.length === 1 ? "" : "s") + "." + note);
+      }).then(function () { go.disabled = false; }, function () { go.disabled = false; });
+    });
+    csv.addEventListener("click", function () {
+      if (!bulkRows.length) return;
+      var url = URL.createObjectURL(new Blob([P.csv(bulkRows)], { type: "text/csv;charset=utf-8" })), a = el("a");
+      a.href = blobUrl(url); a.download = "cyberview-post-quantum-" + new Date().toISOString().slice(0, 10) + ".csv";
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+    });
+  });
+
+  // ---- tracker ----
+  var trackerLoaded = false;
+  function loadTracker() {
+    if (trackerLoaded) return;
+    trackerLoaded = true;
+    var box = $("pqTrack");
+    fetch("data/pq-tracker.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("" + r.status); return r.json(); }).then(function (d) {
+      clear(box);
+      var groups = Array.isArray(d.groups) ? d.groups.slice(0, 30) : [], res = d.results && typeof d.results === "object" ? d.results : {};
+      var hist = Array.isArray(d.history) ? d.history.slice(-12) : [], last = hist[hist.length - 1];
+      var head = el("div", "trackhead");
+      if (last && last.tested) {
+        var pct = Math.round(100 * last.pq / last.tested);
+        head.appendChild(el("strong", "trackbig", pct + "%"));
+        head.appendChild(el("span", "", last.pq + " of " + last.tested + " main websites are post-quantum (week of " + String(last.day).slice(0, 10) + ")."));
+      } else head.appendChild(el("span", "", "No results yet."));
+      box.appendChild(head);
+      if (hist.length > 1) {
+        var spark = el("div", "spark"); spark.setAttribute("role", "img");
+        spark.setAttribute("aria-label", "Share post-quantum by week: " + hist.map(function (h) { return String(h.day).slice(0, 10) + " " + (h.tested ? Math.round(100 * h.pq / h.tested) : 0) + "%"; }).join(", "));
+        hist.forEach(function (h) { var b = el("span"); b.style.height = Math.max(4, h.tested ? Math.round(100 * h.pq / h.tested) : 0) + "%"; b.title = String(h.day).slice(0, 10); spark.appendChild(b); });
+        box.appendChild(spark);
+      }
+      groups.forEach(function (g) {
+        var hosts = Array.isArray(g.hosts) ? g.hosts.slice(0, 60) : [];
+        var ok = hosts.filter(function (h) { var r = res[h.host]; return r && r.pq === true; }).length, tested = hosts.filter(function (h) { var r = res[h.host]; return r && typeof r.pq === "boolean"; }).length;
+        var sec = el("section", "trackgroup");
+        var h3 = el("h3", "", String(g.name || "").slice(0, 80)); h3.appendChild(el("span", "trackcount", ok + " of " + tested)); sec.appendChild(h3);
+        var ul = el("ul", "tracklist");
+        hosts.forEach(function (h) {
+          var r = res[h.host] || {}, s = service({ pq: typeof r.pq === "boolean" ? r.pq : undefined, error: r.error || "unreachable" });
+          var li = el("li"), btn = el("button", "trackrow"); btn.type = "button";
+          btn.appendChild(el("span", "trackname", String(h.name || "").slice(0, 80)));
+          btn.appendChild(el("span", "mono trackhost", h.host));
+          btn.appendChild(el("span", "pill " + s.cls, s.text + (r.kex ? " · " + String(r.kex).slice(0, 40) : "") + (r.stale ? " (last week)" : "")));
+          btn.setAttribute("aria-label", h.name + ", " + h.host + ": " + s.text + ". Open the full check.");
+          btn.addEventListener("click", function () { var d = P.base(h.host); $("pqHost").value = d; $("pqSubs").checked = true; select("tab-check"); runCheck(d, true, false, false); });
+          li.appendChild(btn); ul.appendChild(li);
+        });
+        sec.appendChild(ul); box.appendChild(sec);
+      });
+      box.appendChild(el("p", "note", "Last tested " + String(d.updated_at || "").slice(0, 16).replace("T", " ") + " UTC. " + String(d.source || "").slice(0, 120) + "."));
+    }).catch(function () { clear(box); box.appendChild(el("p", "appmsg", "No tracker results yet: the first weekly run has not been published.")); });
+  }
+})();

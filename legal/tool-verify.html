@@ -31,5 +31,5 @@
   <pre><code>curl -O https://cyberview.tools/data/manifest.json -O https://cyberview.tools/data/manifest.json.sig -O https://cyberview.tools/.well-known/cyberview-mldsa-65.pem
 node -e 'const c=require("crypto"),f=require("fs");console.log(c.verify(null,f.readFileSync("manifest.json"),c.createPublicKey(f.readFileSync("cyberview-mldsa-65.pem")),f.readFileSync("manifest.json.sig"))?"good signature":"BAD SIGNATURE")'</code></pre>
   <p>A good signature proves the list came from CyberView unchanged; a file whose SHA-256 is in the list is then proven too. With the CyberView repository, <code>node scripts/pq-sign.mjs verify manifest.json --key cyberview-mldsa-65.pem --files &lt;folder&gt;</code> checks the signature and every file at once. If a check fails right after an update, download the list and signature again together.</p>
-  <p>Releases of the CyberView Scanner carry the same kind of signature on their SHA256SUMS. The public key: <a href=".well-known/cyberview-mldsa-65.pem">/.well-known/cyberview-mldsa-65.pem</a>.</p>
+  <p>CyberView's downloadable releases carry the same kind of signature on their SHA256SUMS. The public key: <a href=".well-known/cyberview-mldsa-65.pem">/.well-known/cyberview-mldsa-65.pem</a>.</p>
 </section>

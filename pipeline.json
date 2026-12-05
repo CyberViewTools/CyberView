@@ -1,14 +1,21 @@
 {
- "generated_at": "2026-11-28T17:50:00Z",
- "week": "2026-11-22..2026-11-28",
+ "generated_at": "2026-12-05T18:25:00Z",
+ "week": "2026-11-29..2026-12-05",
  "findings": [
-  {"problem": "Second review corrects a third of events, far above the 15% bar", "evidence": "263 of 776 corrected (33.9%) in 7 days, 8 flagged; 499 of 1292 (38.6%) since 11-19; top types overstated 87, unsourced 65, figure 51, action 47", "action": "No dial changed: review queue is 0, so capacity is not the limit; the lever is writer instructions, judged by evals score"},
-  {"problem": "Opus deep roles do not correct less than their Sonnet base", "evidence": "followup-deep opus 53/81 (65.4%) vs followup sonnet 12/25 (48%); researcher-deep opus 37/81 (45.7%) vs sonnet 89/265 (33.6%)", "action": "Requested a review of Opus routing in swarm/REQUESTS.md"},
-  {"problem": "Monitoring scripts crash on a stray file in data/runs", "evidence": "improve.mjs report, metrics.mjs, fuse.mjs list and q.mjs stats fail with ENOTDIR on data/runs/fix-r1.mjs", "action": "Requested a code fix; the quality guard, metrics and story list could not be read today"},
-  {"problem": "Reviewer dial reverted", "evidence": "history: reviewers and review_workers 6 -> 8 on 11-26; config shows 6 today", "action": "Requested that the cause be found"},
-  {"problem": "Checks catch almost none of the common mistakes", "evidence": "detail-not-in-source 240 corrections, checks caught 0%; proposed checks show 0 corrected cases on file (evals hold no record-as-written diffs), so precision is unmeasurable", "action": "No warning promoted to error without measured precision"}
+  {"problem": "Second review still corrects or flags about a quarter to a third of events, mostly by the base researcher.", "evidence": "262 of 1069 corrected (24.5%), 65 flagged; researcher/sonnet 208 of 804 (25.9%); overstated 80, unsourced 69, misstated 60, action 56.", "action": "Reviewer capacity and turns raised; the same mistakes recur, so a rule-level fix is requested rather than another dial."},
+  {"problem": "Reviewers and researchers time out far too often.", "evidence": "reviewer 150 timeouts of 472 runs (ok 68%); researcher-deep 76 of 107 (ok 29%); researcher 47 of 75 (ok 36%); updater 42 of 215.", "action": "reviewer max_turns 36->45 and researcher-deep 44->55 re-applied: config showed the 12-04 values were not in place."},
+  {"problem": "Most stories wait; the strongest ones are not events.", "evidence": "2222 open stories in 72 h (151 with 2+ publishers); the top ones are commentary and a Mercado Livre leak claim with 19 publishers, still open.", "action": "No dial; the backlog desk already runs with leave_for_sweep 0."},
+  {"problem": "Half of events rest on one source, and the map is thin in places.", "evidence": "570 of 952 traced events single-source; africa 18, oceania 11, southeast-asia 22 events against east-asia 247.", "action": "Noted for the regional desk; no change."},
+  {"problem": "Many feeds fail with HTTP 403 every run.", "evidence": "over 100 feeds listed as failing, most 403 for automated readers, 24 to 26 runs each (e.g. HK TechNode Global, FBI national press releases, SecurityWeek ICS).", "action": "Left to the scout (Sundays); suggested pruning in REQUESTS."}
  ],
- "changes": ["No config change: no number supported one, and the report with the quality guard could not run"],
- "proposals": ["Make data/runs readers skip non-day entries", "Review Opus routing for deep roles", "Store the record as written so propose-checks can measure precision"],
- "numbers": {"leads": null, "events": 1362, "median_hours": null, "single_source_share": null, "regions": null, "reviewed": 776, "corrected": 263, "flagged": 8}
+ "changes": [
+  "models.roles.reviewer.max_turns 36 -> 45 (150 timeouts of 472 runs)",
+  "models.roles.researcher-deep.max_turns 44 -> 55 (76 timeouts of 107 runs)",
+  "pipeline.review.reviewers 6 -> 8 (24.5% corrected, guard on)"
+ ],
+ "proposals": [
+  "Persistently failing 403 feeds should be paused automatically after N days of failures.",
+  "Promote tested warnings to errors only once the evals set holds corrected cases with the record as written (it holds 0 of 759 now, so precision cannot be measured)."
+ ],
+ "numbers": {"leads": 32865, "events": 1109, "median_hours": 0.9, "single_source_share": 0.6, "regions": 11, "reviewed": 1069, "corrected": 262, "flagged": 65}
 }

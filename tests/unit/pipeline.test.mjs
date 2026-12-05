@@ -6,7 +6,7 @@ import { assess, LIMITS } from "../../scripts/guard.mjs";
 const NOW = Date.parse("2026-11-18T23:30:00Z"), ago = (m) => new Date(NOW - m * 6e4).toISOString();
 const ev = (id) => ({ id, title: "T", date: "2026-11-18", category: "incident", severity: 2 });
 const good = () => ({ "bundle.json": { built_at: ago(1), events: [ev("a-b-c"), ev("d-e-f")], kev: [], docs: {} }, "archive/index.json": { total: 5 }, "archive/search.json": { rows: [1, 2, 3, 4, 5] },
-  "workbench.json": { kev: [], guides: {} }, "ops.json": { routines: [{}] }, "chat.json": { posts: [] }, "trends.json": {}, "tabletop.json": {}, "health.json": {}, "feed.json": {} });
+  "workbench.json": { kev: [], guides: {} }, "ops.json": { routines: [{}] }, "chat.json": { posts: [] }, "trends.json": {}, "tabletop.json": {}, "health.json": {} });
 
 test("build outputs: a good build passes", () => { assert.deepEqual(checkOutputs(good(), NOW), []); });
 test("build outputs: empty, malformed, duplicated, stale or unreviewed content is refused", () => {

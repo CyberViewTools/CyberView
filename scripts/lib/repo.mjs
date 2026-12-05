@@ -150,8 +150,14 @@ export function pullAll(root = ROOT) {
     // main may still carry its old copy of data/ (until it is removed there): keep git from comparing it with ./data
     run(root, ["config", "sparse.expectFilesOutsideOfPatterns", "true"]);
     run(root, ["sparse-checkout", "reapply"]);
-    run(join(root, "data"), ["pull", "-q", "--rebase", "--autostash", "origin", DATA_BRANCH]);
+    pullData(root);
   } else run(root, ["pull", "-q", "--rebase", "--autostash", "origin", "main"]);
+}
+/** Bring only the data branch at ./data up to date (no code pull). The sweep dispatcher runs it right before it plans the
+ *  research: the plan of 03:12 UTC on 2026-12-01 was made two minutes before collect.yml pushed 335 new leads, so it
+ *  planned nothing and the next plan was half an hour away. */
+export function pullData(root = ROOT) {
+  if (dataMode(root) === "branch") run(join(root, "data"), ["pull", "-q", "--rebase", "--autostash", "origin", DATA_BRANCH]);
 }
 
 export const readText = (p) => { try { return readFileSync(p, "utf8"); } catch { return ""; } };

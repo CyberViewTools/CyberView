@@ -92,6 +92,8 @@ if (job === "sweep" && (PL.flow || {}).enabled !== false && (PL.headless === tru
     const tail = (fl.filter((l) => l.startsWith("CyberView sweep:")).pop() || fl.pop() || `CyberView sweep: research loop ended (exit ${x.status})`);
     const { budgetState, budgetLine } = await import("./lib/usage.mjs"), B = budgetState();
     if (B.level === "stop") { console.log(`DISPATCH sweep: ${budgetLine(B)}. Start no researchers. End with exactly: "${tail}"`); process.exit(0); }
+    // the leads collect.yml pushed during the span are in the plan (scripts/lib/repo.mjs pullData)
+    try { (await import("./lib/repo.mjs")).pullData(); } catch {}
     // catch-up mode (config/pipeline.json catch_up): wider research while the backlog is over its threshold, normal below it
     let waiting = 0; try { waiting = Number(JSON.parse(spawnSync("node", [join(ROOT, "scripts", "backlog.mjs"), "status", "--json"], { cwd: ROOT, encoding: "utf8", timeout: 120000 }).stdout.trim() || "{}").waiting) || 0; } catch {}
     const cu = RM.catchUp(PL, waiting);

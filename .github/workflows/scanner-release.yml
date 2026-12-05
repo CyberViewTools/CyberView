@@ -143,7 +143,7 @@ jobs:
             node src/scripts/pq-sign.mjs verify dist/SHA256SUMS || rm -f dist/SHA256SUMS.sig
           fi
           if [ -f dist/SHA256SUMS.sig ]; then
-            { echo; echo "Post-quantum check: SHA256SUMS.sig is an ML-DSA-65 signature of SHA256SUMS by the key published at"; echo "https://cyberview.tools/.well-known/cyberview-mldsa-65.pem (how to check: https://cyberview.tools/tools.html#verify)."; } >> dist/RELEASE_NOTES.md
+            { echo; echo "Post-quantum check: SHA256SUMS.sig is an ML-DSA-65 signature of SHA256SUMS by the key published at"; echo "https://cyberview.tools/.well-known/cyberview-mldsa-65.pem (how to check: https://cyberview.tools/tool-verify.html)."; } >> dist/RELEASE_NOTES.md
           fi
       - name: Verify the checksums, then publish the GitHub Release
         env:

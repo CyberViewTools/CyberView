@@ -2413,33 +2413,66 @@ async def main():
         bn = copy.deepcopy(bundle); bn["docs"] = {k: v for k, v in (bundle.get("docs") or {}).items() if k != "scams/warnings"}
         await serve(make_site(bn), v163b)
 
-        # the Tools page (legal/tools.html via scripts/pages.mjs): under development, a note only; the Scanner page, tab and
-        # the Vulnerabilities page's scanner panel were removed (owner, 2026-11-24)
+        # the Tools launcher (legal/tools.html via scripts/pages.mjs) and its apps (tool-pq, tool-verify); the Scanner page, tab
+        # and the Vulnerabilities page's scanner panel were removed (owner, 2026-11-24)
         async def vtools(url):
             pg, errs = await open_page(browser, url.replace("index.html", "tools.html"), wait=600)
             ok("tools: nav marks the page", await pg.locator("header .sitenav a[aria-current=page]").text_content() == "Tools")
             ok("tools: Tools sits after Vulnerabilities in the nav", (await pg.eval_on_selector_all("header .sitenav a", "as => as.map(a => a.textContent)"))[1:3] == ["Vulnerabilities", "Tools"])
             ok("tools: says it is under development", "under development" in (await pg.text_content("main")).lower())
             ok("tools: no Scanner link left in the nav", await pg.locator("a[href='scanner.html']").count() == 0)
-            # the post-quantum check (site/pq-check.js): off cyberview.tools there is no /cdn-cgi/trace and no /api/pq, so both
-            # parts must say so plainly, and a bad name must be refused before anything is sent
-            # polled from Python: the page's CSP has no 'unsafe-eval', so wait_for_function cannot run there
+            # the Tools launcher (owner, 2026-12-05): one app tile per tool; the post-quantum check and data verification are apps
+            ok("tools: the launcher shows app tiles", await pg.locator(".appgrid .appcard").count() >= 8)
+            ok("tools: tiles open the two new apps", await pg.locator(".appcard[href='tool-pq.html']").count() == 1 and await pg.locator(".appcard[href='tool-verify.html']").count() == 1)
+            ok("tools: no script errors", not errs, errs)
+            await pg.context.close()
+            pg, errs = await open_page(browser, url.replace("index.html", "tools.html#pq"), wait=900)
+            ok("tools: an old tools.html#pq link opens the Post-quantum check app", pg.url.split("?")[0].endswith("tool-pq.html"), pg.url)
+            await pg.context.close()
+            # the Post-quantum check app (site/tool-pq.js): off cyberview.tools there is no /cdn-cgi/trace and no /api/pq, so the
+            # app must say so plainly, and a bad name must be refused before anything is sent. Polled from Python: the page's
+            # CSP has no 'unsafe-eval', so wait_for_function cannot run there
+            pg, errs = await open_page(browser, url.replace("index.html", "tool-pq.html"), wait=600)
+            ok("pq app: the rail marks Tools", await pg.locator("header .sitenav a[aria-current=page]").text_content() == "Tools")
+            ok("pq app: a back link to the launcher", await pg.locator("a.appback[href='tools.html']").count() == 1)
             for _ in range(80):
-                if re.search(r"Not available here|Post-quantum", await pg.text_content("#pqMine") or ""): break
+                if re.search(r"cyberview\.tools only|post-quantum|classical", await pg.text_content("#pqMine") or ""): break
                 await pg.wait_for_timeout(100)
-            ok("tools: own-connection check says it is not available off the live site", "Not available here" in await pg.text_content("#pqMine"))
-            ok("tools: the website form is shown", await pg.locator("#pqForm").is_visible() and await pg.locator("#pqHost").is_visible())
+            ok("pq app: own-connection chip says it works on the live site only", "cyberview.tools only" in await pg.text_content("#pqMine"))
+            ok("pq app: tabs and the domain form are shown", await pg.locator("#pqTabs").is_visible() and await pg.locator("#pqHost").is_visible())
             await pg.fill("#pqHost", "localhost")
             await pg.click("#pqGo")
-            ok("tools: an internal name is refused in the page", "public website name" in await pg.text_content("#pqOut"))
-            await pg.fill("#pqHost", "https://Example.com/path")
+            ok("pq app: an internal name is refused in the page", "public domain" in await pg.text_content("#pqOut"))
+            await pg.fill("#pqHost", "https://www.acme-example.com/path")
             await pg.click("#pqGo")
-            for _ in range(80):
-                if re.search(r"Could not check|Post-quantum", await pg.text_content("#pqOut") or ""): break
+            for _ in range(100):
+                if re.search(r"not reachable|Testing", await pg.text_content("#pqOut") or "") and not (await pg.locator("#pqGo").is_disabled()): break
                 await pg.wait_for_timeout(100)
-            ok("tools: a site check without the Worker says it could not check, naming the cleaned host", "Could not check example.com" in await pg.text_content("#pqOut"))
-            ok("tools: the verify section shows the key id and the public key link", await pg.locator("#verify code").first.text_content() not in ("", "(no key published yet)") and await pg.locator("#verify a[href='.well-known/cyberview-mldsa-65.pem']").count() == 1)
-            ok("tools: no script errors", not errs, errs)
+            ok("pq app: a check without the Worker says the check is not reachable", "not reachable" in await pg.text_content("#pqOut"), await pg.text_content("#pqOut"))
+            ok("pq app: the check is in the address for sharing", "#d=acme-example.com&s=1&p=0" in pg.url, pg.url)
+            await pg.click("#tab-bulk")
+            ok("pq app: the bulk tab opens", await pg.locator("#panel-bulk").is_visible() and await pg.locator("#panel-check").is_hidden())
+            await pg.click("#tab-tracker")
+            for _ in range(60):
+                if "Loading" not in (await pg.text_content("#pqTrack") or ""): break
+                await pg.wait_for_timeout(100)
+            ok("pq app: the tracker tab says when it has no results yet", re.search(r"No tracker results yet|post-quantum", await pg.text_content("#pqTrack") or "") is not None)
+            await pg.click("#tab-about")
+            ok("pq app: How it works explains the grade", "The grade" in await pg.text_content("#panel-about"))
+            ok("pq app: no script errors", not errs, errs)
+            await pg.context.close()
+            pg, errs = await open_page(browser, url.replace("index.html", "tool-pq.html"), w=390, h=844, wait=600)
+            ok("pq app: phone width has no sideways scroll", await pg.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"))
+            await pg.context.close()
+            # the Verify our data app (site/tool-verify.js)
+            pg, errs = await open_page(browser, url.replace("index.html", "tool-verify.html"), wait=900)
+            for _ in range(60):
+                if "Checking" not in (await pg.text_content("#vfState") or ""): break
+                await pg.wait_for_timeout(100)
+            ok("verify app: says whether this publish is signed", re.search(r"Signed\.|Not signed yet|not available here", await pg.text_content("#vfState") or "") is not None, await pg.text_content("#vfState"))
+            ok("verify app: the file picker is shown", await pg.locator("#vfPick").is_visible())
+            ok("verify app: shows the key id and the public key link", await pg.locator("#vf-cli ~ p code, #vfCli code").first.text_content() not in ("", "(no key published yet)") and await pg.locator("#vfCli a[href='.well-known/cyberview-mldsa-65.pem']").count() == 1)
+            ok("verify app: no script errors", not errs, errs)
             await pg.context.close()
             pg, errs = await open_page(browser, url.replace("index.html", "tools.html"), w=390, h=844, wait=600)
             ok("tools: phone width has no sideways scroll", await pg.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"))

@@ -1,50 +1,54 @@
 <!-- title: Tools -->
-<!-- description: Practical tools for defenders built on CyberView's data: a post-quantum check for your connection and any website, and how to verify CyberView's signed data. This page is under development. -->
-<section class="intro">
+<!-- description: CyberView's tools for defenders and everyday users, each its own app: a post-quantum check for any domain, verify CyberView's signed data, match your software to known-exploited flaws and more. More tools are under development. -->
+<section class="apphead">
   <h1>Tools</h1>
-  <p>Practical tools for defenders, built on CyberView's data.</p>
+  <p>Tools for defenders and everyday users, built on CyberView's data. Each opens as its own app. None needs an account.</p>
 </section>
 
-<section class="panel legal" id="dev">
-  <h2>Under development</h2>
-  <p class="note">This page is under development. New tools will appear here when they are ready. The first is the <a href="#pq">post-quantum check</a> below; the <a href="vulnerabilities.html">Vulnerabilities</a> page lets you check your own software list against known-exploited flaws, in your browser only.</p>
-</section>
-
-<section class="panel legal wide" id="pq">
-  <h2>Post-quantum check</h2>
-  <p>Anyone can record encrypted traffic today and keep it until a large quantum computer can break the key exchange that protected it ("harvest now, decrypt later"). A post-quantum key exchange (X25519MLKEM768, which pairs the classical X25519 with ML-KEM, FIPS 203) closes that gap. These checks show whether a connection uses one.</p>
-  <h3>Your connection to CyberView</h3>
-  <p class="pqres" id="pqMine" aria-live="polite">This check needs JavaScript.</p>
-  <h3>Check a website</h3>
-  <form class="pqform" id="pqForm" hidden>
-    <label for="pqHost">Website name</label>
-    <div class="pqrow">
-      <input type="text" id="pqHost" name="host" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="300" placeholder="example.com">
-      <button type="submit" class="btn primary" id="pqGo">Check</button>
-    </div>
-  </form>
-  <p class="pqres" id="pqOut" aria-live="polite"></p>
-  <p class="note">How it works: your own connection is read from the handshake your browser just made with CyberView. A website is tested by Cloudflare Radar, which opens a TLS 1.3 connection to it on port 443 and reports the key exchange the site picks; only the name you type is sent, results are kept for an hour so repeated checks are fast, and nothing you check is logged. Public website names only, no IP addresses or internal names. The certificates that prove who a site is are still classical everywhere on the web; this checks the encryption of the connection.</p>
-</section>
-
-<section class="panel legal wide" id="verify">
-  <h2>Verify CyberView's data</h2>
-  <p>Every time the site is published, <a href="data/manifest.json">data/manifest.json</a> lists the SHA-256 of every data file, and <a href="data/manifest.json.sig">data/manifest.json.sig</a> is its ML-DSA-65 signature (FIPS 204, post-quantum). The public key is at <a href=".well-known/cyberview-mldsa-65.pem">/.well-known/cyberview-mldsa-65.pem</a>, key id <code data-pq-keyid></code>. A good signature proves the list came from CyberView unchanged; matching a file's SHA-256 against the list proves the file did too. Releases of the CyberView Scanner carry the same kind of signature on their SHA256SUMS.</p>
-  <p>To check with Node.js 24 or later (download the three files into one folder first):</p>
-  <pre><code>curl -O https://cyberview.tools/data/manifest.json -O https://cyberview.tools/data/manifest.json.sig -O https://cyberview.tools/.well-known/cyberview-mldsa-65.pem
-node -e 'const c=require("crypto"),f=require("fs");console.log(c.verify(null,f.readFileSync("manifest.json"),c.createPublicKey(f.readFileSync("cyberview-mldsa-65.pem")),f.readFileSync("manifest.json.sig"))?"good signature":"BAD SIGNATURE")'</code></pre>
-  <p class="note">Then compare a downloaded file's SHA-256 (<code>sha256sum archive/events.jsonl</code>) with its entry under "files" in manifest.json. The data is published several times an hour: if the check fails, download both files again together. With the CyberView repository, <code>node scripts/pq-sign.mjs verify manifest.json --key cyberview-mldsa-65.pem --files &lt;folder&gt;</code> checks the signature and every file at once.</p>
-</section>
-
-<section class="panel legal wide" id="today">
-  <h2>What you can use today</h2>
-  <p>These work now, elsewhere on CyberView. None needs an account.</p>
-  <ul class="toolcards">
-    <li><a href="vulnerabilities.html"><strong>Match your software</strong><span>Paste or drop a software list and see which CVEs match it by version, known-exploited ones first. The list is read and kept in your browser only.</span></a></li>
-    <li><a href="vulnerabilities.html#ot"><strong>Industrial (ICS/OT) advisories</strong><span>Advisories for industrial control systems, searchable and joined to the CVEs they name.</span></a></li>
-    <li><a href="archive.html"><strong>Search and download the archive</strong><span>Every checked event, searchable, with the full history as JSON Lines and the known-exploited list as JSON.</span></a></li>
-    <li><a href="data/feed.xml"><strong>Subscribe to high-severity events</strong><span>An RSS feed (and a JSON Feed) of high-severity and known-exploited events as they are added.</span></a></li>
-    <li><a href="tabletop.html"><strong>Run a tabletop exercise</strong><span>Each week one verified event becomes a ready-to-run exercise with timed updates and discussion questions; the scenario is invented for practice.</span></a></li>
-    <li><a href="actors.html"><strong>Look up a threat actor</strong><span>One profile per group named in checked events: what a government or the investigating firm attributed to it, and who said so.</span></a></li>
+<section class="appgroup" aria-labelledby="g-apps">
+  <h2 id="g-apps">Apps</h2>
+  <ul class="appgrid">
+    <li><a class="appcard" href="tool-pq.html">
+      <span class="appicon i-pq" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M9 12.5l2 2 4-4.5"/></svg></span>
+      <span class="appname">Post-quantum check <em class="appbadge">New</em></span>
+      <span class="appdesc">Grade any domain, its subdomains and mail ports for post-quantum encryption, check many at once, and follow the weekly readiness tracker.</span>
+    </a></li>
+    <li><a class="appcard" href="tool-verify.html">
+      <span class="appicon i-verify" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><path d="M10 14l2 2 3.5-4"/></svg></span>
+      <span class="appname">Verify our data <em class="appbadge">New</em></span>
+      <span class="appdesc">Check that a file you downloaded is exactly what CyberView published, against the post-quantum signed list of every data file.</span>
+    </a></li>
+    <li><a class="appcard" href="vulnerabilities.html">
+      <span class="appicon i-match" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h5"/><circle cx="16" cy="15.5" r="2"/></svg></span>
+      <span class="appname">Match your software</span>
+      <span class="appdesc">Paste or drop a software list and see which CVEs match it by version, known-exploited ones first. Kept in your browser only.</span>
+    </a></li>
+    <li><a class="appcard" href="vulnerabilities.html#ot">
+      <span class="appicon i-ics" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V10l5 3V10l5 3V6h6v14z"/><path d="M8 20v-3M13 20v-3M17 20v-3"/></svg></span>
+      <span class="appname">Industrial advisories</span>
+      <span class="appdesc">Advisories for industrial control systems (ICS/OT), searchable and joined to the CVEs they name.</span>
+    </a></li>
+    <li><a class="appcard" href="archive.html">
+      <span class="appicon i-archive" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="5" rx="1.5"/><path d="M5 9v10h14V9"/><path d="M10 13h4"/></svg></span>
+      <span class="appname">Event archive</span>
+      <span class="appdesc">Every checked event, searchable, with the full history as JSON Lines and the known-exploited list as JSON.</span>
+    </a></li>
+    <li><a class="appcard" href="data/feed.xml">
+      <span class="appicon i-feed" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19a1 1 0 100-2 1 1 0 000 2z"/><path d="M4 11a9 9 0 019 9M4 4a16 16 0 0116 16"/></svg></span>
+      <span class="appname">High-severity feed</span>
+      <span class="appdesc">An RSS feed (and a JSON Feed) of high-severity and known-exploited events as they are added.</span>
+    </a></li>
+    <li><a class="appcard" href="tabletop.html">
+      <span class="appicon i-exercise" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4v16"/><path d="M5 5h11l-2 3.5L16 12H5"/></svg></span>
+      <span class="appname">Tabletop exercise</span>
+      <span class="appdesc">Each week one verified event becomes a ready-to-run exercise with timed updates and discussion questions.</span>
+    </a></li>
+    <li><a class="appcard" href="actors.html">
+      <span class="appicon i-actors" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-4 4-6 7-6s6 2 7 6"/></svg></span>
+      <span class="appname">Threat actors</span>
+      <span class="appdesc">One profile per group named in checked events: what a government or the investigating firm attributed to it, and who said so.</span>
+    </a></li>
   </ul>
 </section>
+
+<p class="note appnote" id="dev">More tools are under development and will appear here as apps when they are ready.</p>

@@ -1,0 +1,77 @@
+<!-- title: Post-quantum check -->
+<!-- description: Grade any domain for post-quantum encryption: its main site, common subdomains and mail ports, many domains at once, and a weekly readiness tracker of banks, governments, utilities and big tech. Free, no account, nothing logged. -->
+<nav class="appbar" aria-label="Back"><a class="appback" href="tools.html"><span aria-hidden="true">‹</span> Tools</a></nav>
+
+<header class="apptitle">
+  <span class="appicon i-pq" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M9 12.5l2 2 4-4.5"/></svg></span>
+  <div>
+    <h1>Post-quantum check</h1>
+    <p>Is a connection safe from "harvest now, decrypt later"? Test any domain for a post-quantum key exchange (X25519MLKEM768).</p>
+  </div>
+</header>
+
+<p class="pqchip" id="pqMine" aria-live="polite">Your connection: this check needs JavaScript.</p>
+
+<div class="apptabs" role="tablist" aria-label="Post-quantum check" hidden id="pqTabs">
+  <button type="button" role="tab" id="tab-check" aria-controls="panel-check" aria-selected="true">Check a domain</button>
+  <button type="button" role="tab" id="tab-bulk" aria-controls="panel-bulk" aria-selected="false" tabindex="-1">Bulk check</button>
+  <button type="button" role="tab" id="tab-tracker" aria-controls="panel-tracker" aria-selected="false" tabindex="-1">Tracker</button>
+  <button type="button" role="tab" id="tab-about" aria-controls="panel-about" aria-selected="false" tabindex="-1">How it works</button>
+</div>
+
+<section class="apppanel" role="tabpanel" id="panel-check" aria-labelledby="tab-check">
+  <form class="appform" id="pqForm" hidden>
+    <label for="pqHost">Domain</label>
+    <div class="approw">
+      <input type="text" id="pqHost" name="host" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="300" placeholder="example.com">
+      <button type="submit" class="btn primary" id="pqGo">Check</button>
+    </div>
+    <label class="appcheck"><input type="checkbox" id="pqSubs" checked> Common subdomains too (www, api, login, mail, portal and more)</label>
+    <label class="appcheck"><input type="checkbox" id="pqPorts"> Other ports too (admin 8443, DNS over TLS 853, mail 993, 995 and 465)</label>
+  </form>
+  <p class="appmsg" id="pqOut" aria-live="polite"></p>
+  <div class="pqresult" id="pqResult" hidden>
+    <div class="pqgradebox">
+      <span class="pqgrade" id="pqGrade" aria-label="Grade"></span>
+      <div><strong id="pqHeadline"></strong><span id="pqSummary"></span></div>
+    </div>
+    <div class="appactions">
+      <button type="button" class="btn" id="pqRetest">Retest</button>
+      <button type="button" class="btn" id="pqShare">Copy link</button>
+    </div>
+    <div class="tablewrap"><table class="apptable pqrows" id="pqTable"><thead><tr><th scope="col">Name</th><th scope="col">Port</th><th scope="col">Post-quantum</th><th scope="col">Key exchange</th><th scope="col">Notes</th></tr></thead><tbody></tbody></table></div>
+  </div>
+</section>
+
+<section class="apppanel" role="tabpanel" id="panel-bulk" aria-labelledby="tab-bulk" hidden>
+  <form class="appform" id="pqBulkForm">
+    <label for="pqList">Domains, one per line (up to 25)</label>
+    <textarea id="pqList" rows="7" maxlength="4000" spellcheck="false" autocapitalize="off" placeholder="example.com&#10;example.org"></textarea>
+    <div class="approw"><button type="submit" class="btn primary" id="pqBulkGo">Check all</button><button type="button" class="btn" id="pqCsv" hidden>Download CSV</button></div>
+  </form>
+  <p class="appmsg" id="pqBulkMsg" aria-live="polite"></p>
+  <div class="tablewrap"><table class="apptable bulkrows" id="pqBulkTable" hidden><thead><tr><th scope="col">Domain</th><th scope="col">Grade</th><th scope="col">Main site</th><th scope="col">www</th><th scope="col"></th></tr></thead><tbody></tbody></table></div>
+  <p class="note">A bulk check tests each domain's main name and www on port 443. Open a row for the full check with subdomains and ports. Results stay in this page; the CSV is made in your browser.</p>
+</section>
+
+<section class="apppanel" role="tabpanel" id="panel-tracker" aria-labelledby="tab-tracker" hidden>
+  <div id="pqTrack"><p class="appmsg">Loading the tracker…</p></div>
+  <p class="note">Every week CyberView tests the main website of each organization below on port 443 with the same test, and keeps the share that is post-quantum week by week. Main websites only: an organization's logins, apps and mail can differ. The list is in config/pq-tracker.json.</p>
+</section>
+
+<section class="apppanel prose" role="tabpanel" id="panel-about" aria-labelledby="tab-about" hidden>
+  <h2 id="pq-why">Why it matters</h2>
+  <p>Anyone can record encrypted traffic today and keep it until a large quantum computer can break the key exchange that protected it. A post-quantum key exchange closes that gap now. X25519MLKEM768 pairs the classical X25519 with ML-KEM (FIPS 203), so a connection is at least as strong as before and also safe against that future attack.</p>
+  <h2 id="pq-tested">What is tested</h2>
+  <p>Your own connection is read from the handshake your browser just made with CyberView. A domain is tested by Cloudflare Radar, which opens a TLS 1.3 connection to each name and port and reports the key exchange the server picks. A name with no address in DNS is skipped without a test. With "Common subdomains" on, CyberView also tries www, api, app, login, auth, sso, my, portal, secure, admin, vpn and mail; names that do not exist are listed as such.</p>
+  <h2 id="pq-grade">The grade</h2>
+  <ul>
+    <li><strong>A</strong>: every name and port that answered uses a post-quantum key exchange, with no handshake problems.</li>
+    <li><strong>B</strong>: every one is post-quantum, but some have a handshake problem that can break connections for up-to-date browsers.</li>
+    <li><strong>C</strong>: the main site is post-quantum, but other names or ports are not.</li>
+    <li><strong>D</strong>: the main site is not post-quantum, though something else on the domain is.</li>
+    <li><strong>F</strong>: nothing that answered is post-quantum.</li>
+  </ul>
+  <h2 id="pq-privacy">Privacy and limits</h2>
+  <p>Only the names you check are sent, to Cloudflare Radar through CyberView's server; nothing you check is logged or stored, and answers are kept at the edge for an hour so repeated checks are fast (Retest asks again after five minutes). A link you copy holds the domain in the address only. Public names only: no IP addresses or internal names, and only the ports listed above. The certificates that prove who a site is are still classical everywhere on the web; this checks the encryption of the connection, and a test can only see what the server offers on that name and port.</p>
+</section>

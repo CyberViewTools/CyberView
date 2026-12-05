@@ -1,0 +1,31 @@
+{
+  "job": "advisory",
+  "started_at": "2026-12-05T16:54:05Z",
+  "finished_at": "2026-12-05T16:57:00Z",
+  "model": "claude-sonnet-5-5",
+  "searches": [],
+  "pages_read": [
+    {"url": "https://support.pingidentity.com/s/article/PingIDM-SECADV202607", "title": "empty page", "used_in": "none"},
+    {"url": "https://me.n-able.com/s/security-advisory/aArVy0000002mrlKAA", "title": "CSS error page", "used_in": "none"},
+    {"url": "https://roller.apache.org/security.html", "title": "Roller security page", "used_in": "none (CVE not listed)"},
+    {"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-139934", "title": "MSRC (no text)", "used_in": "none"},
+    {"url": "https://www.rejetto.com/hfs/", "title": "HFS site", "used_in": "none (does not name the CVE)"},
+    {"url": "https://security-advisory.acronis.com/advisories/SEC-12645", "title": "Acronis (no text)", "used_in": "none"},
+    {"url": "https://support.sap.com/en/my-support/knowledge-base/security-notes-news/bulletin-2025.html", "title": "SAP 2025 bulletin", "used_in": "none (page truncated, CVE not seen)"}
+  ],
+  "added": [],
+  "updated": [],
+  "skipped": [],
+  "open_leads": [
+    {"title": "CVE-2026-80325 and CVE-2026-80326 Ping Identity PingIDM", "url": "https://support.pingidentity.com/s/article/PingIDM-SECADV202607", "note": "page returned no text (script-rendered)", "priority": "high"},
+    {"title": "CVE-2026-139934 Azure API Management", "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-139934", "note": "MSRC returned no advisory text", "priority": "high"},
+    {"title": "CVE-2026-87887 Acronis Backup", "url": "https://security-advisory.acronis.com/advisories/SEC-12645", "note": "no text rendered, again", "priority": "high"},
+    {"title": "CVE-2026-61500 Rejetto HFS", "url": "https://www.rejetto.com/hfs/", "note": "vendor page does not name the CVE; GitHub advisory blocked earlier", "priority": "medium"},
+    {"title": "CVE-2026-134624 N-able MailAssure", "url": "https://me.n-able.com/s/security-advisory/aArVy0000002mrlKAA", "note": "page shows only a CSS error", "priority": "medium"},
+    {"title": "CVE-2026-129448 Apache Roller", "url": "https://roller.apache.org/security.html", "note": "CVE not on the security page; lists.apache.org gave no text", "priority": "medium"},
+    {"title": "CVE-2025-42884 SAP NetWeaver", "url": "https://support.sap.com/en/my-support/knowledge-base/security-notes-news/bulletin-2025.html", "note": "bulletin needs SAP login for the note; page truncated", "priority": "low"},
+    {"title": "CVE-2026-133968 MONAI Label, CVE-2026-103406 Juniper, CVE-2025-41450 and CVE-2023-25914/25915 Danfoss, CVE-2026-90817 REDCap, CVE-2026-114713 UnrealIRCd", "url": "", "note": "blocked or script-rendered in earlier runs; not retried this run", "priority": "medium"}
+  ],
+  "failed_sites": ["support.pingidentity.com (no text)", "me.n-able.com (CSS error page)", "msrc.microsoft.com (no text)", "security-advisory.acronis.com (no text)", "lists.apache.org not retried"],
+  "notes": "No guides written: every vendor page opened returned no advisory text, and none may be written from news or secondary sources. No delay-and-retry was possible because sleep is not allowed to workers."
+}

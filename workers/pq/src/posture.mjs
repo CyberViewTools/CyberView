@@ -89,17 +89,26 @@ export function fromObservatory(scan, tests, host) {
 
 /** Ask the Mozilla HTTP Observatory, which reads a site's headers from its own scanners, for a fresh scan of `host`
     (it rescans at most once a minute) and return fromObservatory(...), or null. */
+/** Why the last observatory() call gave nothing: a short code (never a message from the service), for the posture answer. */
+export let observatoryWhy = "";
 export async function observatory(host) {
+  observatoryWhy = "";
   const post = await timed(OBSERVATORY + "scan?host=" + encodeURIComponent(host), { method: "POST", headers: { "user-agent": UA } }, 25000);
-  const sum = post && post.ok ? await post.json().catch(() => null) : null;
-  if (!sum || sum.error) return null;
+  if (!post) { observatoryWhy = "scan-no-answer"; return null; }
+  if (!post.ok) { observatoryWhy = "scan-http-" + post.status; return null; }
+  const sum = await post.json().catch(() => null);
+  if (!sum) { observatoryWhy = "scan-not-json"; return null; }
+  if (sum.error) { observatoryWhy = "scan-error-" + String(sum.error).replace(/[^a-z0-9-]/gi, "").slice(0, 30); return null; }
   const res = await timed(OBSERVATORY + "analyze?host=" + encodeURIComponent(host), { headers: { "user-agent": UA, accept: "application/json" } }, 20000);
-  if (!res || !res.ok || !res.body) return null;
+  if (!res) { observatoryWhy = "analyze-no-answer"; return null; }
+  if (!res.ok || !res.body) { observatoryWhy = "analyze-http-" + res.status; return null; }
   const reader = res.body.getReader(), dec = new TextDecoder();
   let text = "", n = 0;
   try { for (;;) { const { done, value } = await reader.read(); if (done) break; n += value.byteLength; text += dec.decode(value, { stream: true }); if (n > OBS_MAX_BYTES) { await reader.cancel(); break; } } } catch {}
+  const tests = lastObject(text, "tests");
+  if (!tests) { observatoryWhy = "analyze-no-tests-" + n; return null; }
   const scan = lastObject(text, "scan") || sum;
-  return fromObservatory({ ...scan, grade: sum.grade ?? scan.grade, score: sum.score ?? scan.score, scanned_at: sum.scanned_at || scan.scanned_at }, lastObject(text, "tests"), host);
+  return fromObservatory({ ...scan, grade: sum.grade ?? scan.grade, score: sum.score ?? scan.score, scanned_at: sum.scanned_at || scan.scanned_at }, tests, host);
 }
 
 /** Pure: a Strict-Transport-Security header -> { max_age, subdomains, preload } or null. */
@@ -142,11 +151,13 @@ export async function posture(domain) {
   for (const r of [plain, secure]) { try { if (r && r.body) await r.body.cancel(); } catch {} }
   // When CyberView's checker could not complete HTTPS with the site, ask a second, independent reader (Mozilla's HTTP
   // Observatory) and say whose answer it is. Its grade is also shown for every domain it can scan.
-  const obs = await observatory(domain).catch(() => null);
+  const obs = await observatory(domain).catch(() => { observatoryWhy = "threw"; return null; });
+  const obsWhy = obs ? "" : observatoryWhy;
   if (unreadable && obs && obs.hsts !== undefined) { hstsVal = obs.hsts; hstsHost = obs.destination ? (/^https:\/\/([^/:?#]+)/i.exec(obs.destination) || [])[1] || domain : domain; }
   return {
     domain,
     observatory: obs,
+    observatory_error: obsWhy || null,
     hsts_source: unreadable && obs && obs.hsts !== undefined ? "observatory" : (unreadable ? null : "cyberview"),
     dnssec: a ? a.AD === true : null,
     caa: caa ? caaIssuers(caa) : null,

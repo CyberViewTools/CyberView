@@ -144,6 +144,34 @@
       else if (h && h.max_age > 0) add("hsts", "HSTS", "warn", "HSTS is set" + on + " but short (" + Math.round(h.max_age / 86400) + " days); six months or more is recommended.");
       else add("hsts", "HSTS", "bad", "No HSTS header: browsers may connect without encryption before being redirected.");
     }
+    if (typeof p.hsts_preload_list === "string") {
+      var st = p.hsts_preload_list;
+      if (st === "preloaded") add("preload", "HSTS preload list", "good", d + " is on the HTTPS-only list built into Chrome, Firefox, Safari and Edge, so even a first visit uses HTTPS.");
+      else if (st === "pending") add("preload", "HSTS preload list", "info", d + " is waiting to be added to the HTTPS-only list built into browsers.");
+      else add("preload", "HSTS preload list", "info", d + " is not on the HTTPS-only list built into browsers (hstspreload.org), so a first visit can still start over plain HTTP.");
+    }
+    if (p.certs && typeof p.certs === "object" && Number.isFinite(p.certs.count)) {
+      var c = p.certs, soon = c.soonest_not_after ? Date.parse(c.soonest_not_after) : NaN, days = Number.isFinite(soon) ? Math.floor((soon - Date.now()) / 86400000) : null;
+      var iss = Array.isArray(c.issuers) && c.issuers.length ? " Issued by " + c.issuers.slice(0, 3).map(String).join(", ") + "." : "";
+      if (!c.count) add("certs", "Certificates", "warn", "No unexpired certificate for " + d + " is listed in public certificate logs.");
+      else if (days !== null && days < 14) add("certs", "Certificates", "bad", "A certificate naming " + d + " expires in " + Math.max(0, days) + " day" + (days === 1 ? "" : "s") + " (" + c.soonest_not_after.slice(0, 10) + "); check it is renewed." + iss);
+      else add("certs", "Certificates", days !== null && days < 30 ? "warn" : "good", c.count + " unexpired certificate" + (c.count === 1 ? "" : "s") + " naming " + d + " in public logs; the next to expire runs to " + String(c.soonest_not_after || "").slice(0, 10) + "." + iss);
+    }
+    if (p.ns && typeof p.ns === "object" && Number.isFinite(p.ns.count) && p.ns.count > 0) {
+      var prov = Array.isArray(p.ns.providers) ? p.ns.providers.map(function (x) { return String(x).replace(/[^a-z0-9.-]/gi, ""); }) : [];
+      var fam = prov.map(function (x) { return x.split(".")[0]; }).filter(function (x, i, a) { return a.indexOf(x) === i; });
+      if (p.ns.count < 2) add("ns", "Name servers", "bad", d + " has only one name server: if it fails, the domain disappears from the internet.");
+      else if (fam.length < 2) add("ns", "Name servers", "info", p.ns.count + " name servers, all with one provider (" + prov.slice(0, 2).join(", ") + "): an outage there takes " + d + " offline.");
+      else add("ns", "Name servers", "good", p.ns.count + " name servers across " + fam.length + " providers (" + prov.slice(0, 3).join(", ") + ").");
+    }
+    if (p.routing && typeof p.routing === "object" && Number.isFinite(p.routing.asn)) {
+      var rt = p.routing, who = "AS" + rt.asn + (rt.holder ? " (" + String(rt.holder).slice(0, 60) + ")" : ""), pre2 = String(rt.prefix || "").replace(/[^0-9./]/g, "");
+      if (rt.rpki === "valid") add("rpki", "Route signing (RPKI)", "good", d + " is announced by " + who + " in " + pre2 + ", and the route is signed (RPKI valid), which guards against hijacked routes.");
+      else if (/^invalid/.test(rt.rpki)) add("rpki", "Route signing (RPKI)", "bad", "The route to " + d + " (" + pre2 + ", " + who + ") does not match its RPKI signature (" + rt.rpki + "); networks that check RPKI may drop it.");
+      else if (rt.rpki) add("rpki", "Route signing (RPKI)", "warn", d + " is announced by " + who + " in " + pre2 + ", but the route is not signed (RPKI " + rt.rpki + "), so a hijacked route cannot be told apart.");
+    }
+    if (p.ipv6 === true) add("ipv6", "IPv6", "good", d + " has an IPv6 address as well as IPv4.");
+    else if (p.ipv6 === false) add("ipv6", "IPv6", "info", d + " has no IPv6 address; visitors on IPv6-only networks reach it through translation.");
     if (p.dnssec === true) add("dnssec", "DNSSEC", "good", "DNS answers for " + d + " are signed and were validated.");
     else if (p.dnssec === false) add("dnssec", "DNSSEC", "warn", "DNS answers are not signed with DNSSEC, so a forged answer cannot be detected.");
     if (Array.isArray(p.caa)) {
@@ -157,14 +185,30 @@
       else if (all === "~all") add("spf", "SPF (who may send its mail)", "warn", "Lists its mail servers but only marks others as suspicious (~all).");
       else add("spf", "SPF (who may send its mail)", "bad", "An SPF record exists but does not reject other senders" + (all ? " (" + all + ")" : "") + ".");
     }
+    if (Number.isFinite(p.spf_lookups) && p.spf && typeof p.spf === "object") {
+      if (p.spf_lookups > 10) add("spf-lookups", "SPF size", "bad", "The SPF record needs more than 10 DNS lookups (" + p.spf_lookups + " counted). Receivers then treat it as an error, so it protects nothing.");
+      else if (p.spf_lookups >= 8) add("spf-lookups", "SPF size", "warn", "The SPF record needs " + p.spf_lookups + " of the 10 DNS lookups allowed; one more service and it breaks.");
+    }
+    if (Array.isArray(p.dkim)) {
+      if (p.dkim.length) add("dkim", "DKIM (signed mail)", "good", "Mail is signed: DKIM keys found at " + p.dkim.slice(0, 5).map(function (x) { return String(x).replace(/[^a-z0-9-]/gi, ""); }).join(", ") + ".");
+      else add("dkim", "DKIM (signed mail)", "info", "No DKIM key at the common selectors (google, selector1, selector2 and others). A custom selector cannot be found from outside, so this is not proof it is missing.");
+    }
     if (p.dmarc === false) add("dmarc", "DMARC", "bad", "No DMARC policy: receivers are not told to reject mail forged in " + d + "'s name.");
     else if (p.dmarc && typeof p.dmarc === "object") {
       var pol = p.dmarc.p;
-      if (pol === "reject" || pol === "quarantine") add("dmarc", "DMARC", "good", "Receivers are told to " + (pol === "reject" ? "reject" : "quarantine") + " mail that fails the checks.");
-      else add("dmarc", "DMARC", "warn", "DMARC is set to monitor only (p=none): forged mail is still delivered.");
+      var pct = Number.isFinite(p.dmarc.pct) ? p.dmarc.pct : 100;
+      var rep = p.dmarc.rua === false ? " No aggregate reports are asked for, so the owner does not see who sends mail in its name." : "";
+      if ((pol === "reject" || pol === "quarantine") && pct >= 100) add("dmarc", "DMARC", rep ? "warn" : "good", "Receivers are told to " + (pol === "reject" ? "reject" : "quarantine") + " mail that fails the checks." + rep);
+      else if (pol === "reject" || pol === "quarantine") add("dmarc", "DMARC", "warn", "Receivers are told to " + (pol === "reject" ? "reject" : "quarantine") + " only " + pct + "% of mail that fails the checks; the rest is delivered." + rep);
+      else add("dmarc", "DMARC", "warn", "DMARC is set to monitor only (p=none): forged mail is still delivered." + rep);
     }
     if (p.mx === true) {
-      add("mta-sts", "Encrypted mail delivery (MTA-STS)", p.mta_sts ? "good" : "warn", p.mta_sts ? "Other mail servers are told to deliver to it over verified TLS only." : "No MTA-STS: mail sent to " + d + " can be downgraded to unencrypted on the way.");
+      var mode = p.mta_sts_mode;
+      if (!p.mta_sts) add("mta-sts", "Encrypted mail delivery (MTA-STS)", "warn", "No MTA-STS: mail sent to " + d + " can be downgraded to unencrypted on the way.");
+      else if (mode === "testing") add("mta-sts", "Encrypted mail delivery (MTA-STS)", "warn", "MTA-STS is only in testing mode: failures to deliver over verified TLS are reported, not blocked.");
+      else if (mode === "none") add("mta-sts", "Encrypted mail delivery (MTA-STS)", "bad", "MTA-STS is published but its policy is switched off (mode: none).");
+      else if (mode === "unreadable" || mode === "unknown") add("mta-sts", "Encrypted mail delivery (MTA-STS)", "warn", "MTA-STS is announced in DNS, but its policy file at mta-sts." + d + " could not be read, so mail servers cannot apply it.");
+      else add("mta-sts", "Encrypted mail delivery (MTA-STS)", "good", "Other mail servers are told to deliver to it over verified TLS only (mode: enforce).");
       add("tls-rpt", "Mail TLS reports (TLS-RPT)", p.tls_rpt ? "good" : "info", p.tls_rpt ? "It asks for reports when encrypted delivery fails." : "No TLS-RPT: it is not told when encrypted delivery to it fails.");
     } else if (p.null_mx) add("mx", "Mail", "info", d + " says it receives no mail (null MX).");
     if (o && typeof o.grade === "string" && /^[A-F][+-]?$/.test(o.grade)) {
@@ -174,11 +218,13 @@
       if (hd.frame && hd.frame.pass === false) miss.push("X-Frame-Options or frame-ancestors");
       if (hd.nosniff && hd.nosniff.pass === false) miss.push("X-Content-Type-Options");
       if (hd.referrer && hd.referrer.pass === false) miss.push("Referrer-Policy");
+      if (hd.cookies && hd.cookies.pass === false) miss.push("cookies sent without the Secure flag");
       add("observatory", "Web security headers (Mozilla HTTP Observatory)", g0 === "A" ? "good" : g0 === "B" || g0 === "C" ? "warn" : "bad",
         "Grade " + o.grade + (Number.isFinite(o.score) ? " (score " + o.score + ")" : "") + " from Mozilla's HTTP Observatory" + (when ? ", scanned " + when : "") +
         (miss.length ? ". Missing or weak: " + miss.join(", ") + "." : ".") + " Mozilla's scanners can be answered differently from a browser, so a grade can move between scans.");
     }
-    if (p.security_txt === true) add("security-txt", "security.txt", "good", "Publishes how to report a security problem (/.well-known/security.txt).");
+    if (p.security_txt === true && p.security_txt_expired === true) add("security-txt", "security.txt", "warn", "security.txt is published but expired on " + String(p.security_txt_expires || "").slice(0, 10) + ", so its contact details may be out of date.");
+    else if (p.security_txt === true) add("security-txt", "security.txt", "good", "Publishes how to report a security problem (/.well-known/security.txt).");
     else if (p.security_txt === false && p.https) add("security-txt", "security.txt", "warn", "No security.txt: researchers have no published way to report a problem.");
     return out;
   };
@@ -197,6 +243,17 @@
     if (pub) text += "; " + pub + " of the " + checked + " checked " + (pub === 1 ? "has" : "have") + " an address in public DNS. Check each is meant to be reachable from the internet and is patched like the main site.";
     else text += "; none of the " + checked + " checked has an address in public DNS, so they may be reachable only inside the company.";
     return { key: "internal", title: title, state: pub ? "bad" : "warn", text: text, names: ex };
+  };
+
+  /** The subdomain takeover finding from /api/pq/names: counts and services only, never host names. */
+  L.takeover = function (n) {
+    if (!n || typeof n !== "object" || !n.takeover || typeof n.takeover !== "object") return null;
+    var t = n.takeover, d = L.base(n.domain || "") || "this domain", k = Math.max(0, Math.floor(+t.dangling || 0)), c = Math.max(0, Math.floor(+t.checked || 0));
+    var sv = (Array.isArray(t.services) ? t.services : []).map(function (x) { return String(x).replace(/[^\w .]/g, "").slice(0, 40); }).filter(Boolean).slice(0, 5);
+    var title = "Subdomain takeover risk";
+    if (!c) return null;
+    if (!k) return { key: "takeover", title: title, state: "good", text: "None of the " + c + " names checked points at a deleted cloud service name." };
+    return { key: "takeover", title: title, state: "bad", text: k + " name" + (k === 1 ? "" : "s") + " under " + d + " point" + (k === 1 ? "s" : "") + " at " + (k === 1 ? "a name" : "names") + " on " + (sv.join(", ") || "a cloud service") + " that no longer exist" + (k === 1 ? "s" : "") + ". Anyone who registers that name there could serve content on " + d + ". The owner can find them by checking CNAME records against their cloud accounts; CyberView does not list them, so this is not a list of targets." };
   };
 
   if (typeof module !== "undefined" && module.exports) module.exports = L; else root.CVPQ = L;

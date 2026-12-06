@@ -65,6 +65,11 @@ export function hasAddress(doh) {
   return Array.isArray(doh.Answer) && doh.Answer.some((a) => a && (a.type === 1 || a.type === 28));
 }
 
+async function dnsq(name, type) {
+  const r = await fetch(DOH + "?name=" + encodeURIComponent(name) + "&type=" + type, { headers: { accept: "application/dns-json" } });
+  return r.ok ? r.json().catch(() => null) : null;
+}
+
 async function resolves(host) {
   const one = async (type) => {
     const r = await fetch(DOH + "?name=" + encodeURIComponent(host) + "&type=" + type, { headers: { accept: "application/dns-json" } });
@@ -85,7 +90,7 @@ const json = (status, obj, cache = "no-store") => new Response(JSON.stringify(ob
 
 /** /api/pq/names (certificate-log discovery) and /api/pq/posture (domain security facts): a public domain only, cached
  *  a day (names) or an hour (posture) at the edge by domain. Neither needs the Radar token. */
-export const ANSWER_V = 6;
+export const ANSWER_V = 8;
 async function domainRoute(url, ctx) {
   const domain = cleanHost(url.searchParams.get("domain"));
   if (!domain) return json(400, { error: "bad-host" });
@@ -95,7 +100,7 @@ async function domainRoute(url, ctx) {
   const key = new Request(url.origin + url.pathname + "?domain=" + encodeURIComponent(domain) + "&v=" + ANSWER_V);
   if (cache) { const hit = await cache.match(key); if (hit) return hit; }
   let out;
-  try { out = names ? await discover(domain, resolves) : await posture(domain); } catch { return json(502, { error: "unreachable" }); }
+  try { out = names ? await discover(domain, resolves, dnsq) : await posture(domain); } catch { return json(502, { error: "unreachable" }); }
   // a names answer missing a log (crt.sh is often slow) is kept an hour, not a day, so the next check can get both
   const res = json(200, out, `public, max-age=${names && !/ and /.test(out.source || "") ? 3600 : ttl}`);
   if (cache && ctx && ctx.waitUntil) ctx.waitUntil(cache.put(key, res.clone()));

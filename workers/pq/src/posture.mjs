@@ -83,7 +83,7 @@ export function fromObservatory(scan, tests, host) {
     redirect_https: typeof r.pass === "boolean" ? r.pass : null,
     route,
     destination: typeof r.destination === "string" ? r.destination.slice(0, 200) : null,
-    headers: { csp: pick("content-security-policy"), frame: pick("x-frame-options"), nosniff: pick("x-content-type-options"), referrer: pick("referrer-policy") },
+    headers: { csp: pick("content-security-policy"), frame: pick("x-frame-options"), nosniff: pick("x-content-type-options"), referrer: pick("referrer-policy"), cookies: pick("cookies") },
   };
 }
 
@@ -111,6 +111,91 @@ export async function observatory(host) {
   return fromObservatory({ ...scan, grade: sum.grade ?? scan.grade, score: sum.score ?? scan.score, scanned_at: sum.scanned_at || scan.scanned_at }, tests, host);
 }
 
+export const HSTSPRELOAD = "https://hstspreload.org/api/v2/status";
+export const CERTSPOTTER_ISS = "https://api.certspotter.com/v1/issuances";
+
+/** Pure: an MTA-STS policy file -> "enforce" | "testing" | "none" | "" (no mode line). */
+export function stsMode(text) { return ((/^\s*mode\s*:\s*(enforce|testing|none)\s*$/im.exec(String(text || "")) || [])[1] || "").toLowerCase(); }
+
+/** Pure: a DMARC record -> { p, rua, pct }. rua: whether aggregate reports are asked for; pct: share of mail the policy covers. */
+export function dmarcOf(rec) {
+  const r = String(rec || ""), pct = /\bpct\s*=\s*(\d{1,3})/i.exec(r);
+  return { p: ((/\bp\s*=\s*(none|quarantine|reject)/i.exec(r) || [])[1] || "").toLowerCase(), rua: /\brua\s*=\s*mailto:/i.test(r), pct: pct ? Math.min(100, Number(pct[1])) : 100 };
+}
+
+/** Pure: Cert Spotter issuances (unexpired certificates naming the domain) -> { count, newest_not_after, soonest_not_after, issuers }. */
+export function certsOf(list, now = Date.now()) {
+  const live = (Array.isArray(list) ? list : []).map((c) => ({ end: Date.parse(c && c.not_after), iss: c && c.issuer ? String(c.issuer.friendly_name || c.issuer.name || "").replace(/[^\w .,&()'-]/g, "").slice(0, 60) : "" }))
+    .filter((c) => Number.isFinite(c.end) && c.end > now);
+  if (!live.length) return { count: 0, newest_not_after: null, soonest_not_after: null, issuers: [] };
+  const ends = live.map((c) => c.end).sort((x, y) => x - y), iso = (t) => new Date(t).toISOString().replace(/\.\d+Z$/, "Z");
+  return { count: live.length, newest_not_after: iso(ends[ends.length - 1]), soonest_not_after: iso(ends[0]), issuers: [...new Set(live.map((c) => c.iss).filter(Boolean))].slice(0, 5) };
+}
+
+export const RIPESTAT = "https://stat.ripe.net/data/";
+/** Common DKIM selectors (Google, Microsoft 365, Mailchimp, Amazon SES aside, generic). A custom one cannot be found from outside. */
+export const DKIM_SELECTORS = ["google", "selector1", "selector2", "k1", "k2", "default", "dkim", "mail", "s1", "s2", "smtp", "mandrill", "everlytickey1", "zoho", "protonmail"];
+
+/** Pure: the SPF terms that cost a DNS lookup (RFC 7208 section 4.6.4) and the domains to follow. */
+export function spfTerms(rec) {
+  const r = String(rec || ""), follow = [];
+  let n = 0;
+  for (const t of r.split(/\s+/).slice(1)) {
+    const m = /^[+~?-]?(include|a|mx|ptr|exists|redirect)(?=$|[:=/])(?:[:=]([^/\s]+))?/i.exec(t);
+    if (!m) continue;
+    n++;
+    const k = m[1].toLowerCase();
+    if ((k === "include" || k === "redirect") && m[2] && !/%\{/.test(m[2])) follow.push(m[2].toLowerCase());
+  }
+  return { lookups: n, follow };
+}
+
+/** Count SPF's DNS lookups through every include and redirect, as a receiver would; stops past 10 or after 25 queries. */
+export async function spfLookups(rec, dnsTxt) {
+  let total = 0, queries = 0;
+  const seen = new Set();
+  async function walk(r, depth) {
+    const { lookups, follow } = spfTerms(r);
+    total += lookups;
+    if (total > 10 || depth > 10) return;
+    for (const d of follow) {
+      if (seen.has(d) || queries >= 25 || total > 10) continue;
+      seen.add(d); queries++;
+      const txt = await dnsTxt(d).catch(() => []);
+      const next = (txt || []).find((x) => /^v=spf1\b/i.test(x));
+      if (next) await walk(next, depth + 1);
+    }
+  }
+  await walk(rec, 0);
+  return { lookups: total, complete: total <= 10 && queries < 25 };
+}
+
+/** Pure: NS answers -> { count, providers } where a provider is the last two labels of each name server ("awsdns-12.org"). */
+export function nsOf(d) {
+  const ns = (d && Array.isArray(d.Answer) ? d.Answer : []).filter((a) => a && a.type === 2).map((a) => String(a.data || "").toLowerCase().replace(/\.$/, ""));
+  const prov = [...new Set(ns.map((h) => h.split(".").slice(-2).join(".").replace(/^awsdns-\d+\./, "awsdns.")))];
+  return { count: ns.length, providers: prov.slice(0, 6) };
+}
+
+/** Pure: a security.txt -> { contact, expires (ISO or null), expired }. */
+export function secTxt(text, now = Date.now()) {
+  const t = String(text || ""), e = /^\s*expires\s*:\s*(\S+)/im.exec(t), ts = e ? Date.parse(e[1]) : NaN;
+  return { contact: /^\s*contact\s*:/im.test(t), expires: Number.isFinite(ts) ? new Date(ts).toISOString().replace(/\.\d+Z$/, "Z") : null, expired: Number.isFinite(ts) ? ts < now : null };
+}
+
+/** Who routes the site's address and whether that route is signed (RPKI), from RIPE NCC's RIPEstat. */
+export async function routing(ip) {
+  if (!/^\d{1,3}(\.\d{1,3}){3}$/.test(ip || "")) return null;
+  const j = async (u) => { const r = await timed(RIPESTAT + u, { headers: { "user-agent": UA, accept: "application/json" } }, 10000); return r && r.ok ? r.json().catch(() => null) : null; };
+  const ni = await j("network-info/data.json?resource=" + ip);
+  const asn = ni && ni.data && Array.isArray(ni.data.asns) ? String(ni.data.asns[0] || "") : "", prefix = ni && ni.data ? String(ni.data.prefix || "") : "";
+  if (!/^\d+$/.test(asn) || !/^[0-9.]+\/\d+$/.test(prefix)) return null;
+  const [ov, rv] = await Promise.all([j("as-overview/data.json?resource=AS" + asn), j("rpki-validation/data.json?resource=AS" + asn + "&prefix=" + encodeURIComponent(prefix))]);
+  const holder = ov && ov.data && typeof ov.data.holder === "string" ? ov.data.holder.replace(/[^\w .,&()'-]/g, "").slice(0, 80) : "";
+  const status = rv && rv.data && typeof rv.data.status === "string" ? rv.data.status.toLowerCase().slice(0, 20) : "";
+  return { ip, asn: Number(asn), holder, prefix, rpki: /^(valid|invalid|unknown|not-found|invalid_asn|invalid_length)$/.test(status) ? status : "" };
+}
+
 /** Pure: a Strict-Transport-Security header -> { max_age, subdomains, preload } or null. */
 export function hsts(h) {
   if (!h) return null;
@@ -123,7 +208,24 @@ export async function posture(domain) {
     dns(domain, "A", "&do=1"), dns(domain, "CAA"), dns(domain, "MX"), dns(domain, "TXT"),
     dns("_dmarc." + domain, "TXT"), dns("_mta-sts." + domain, "TXT"), dns("_smtp._tls." + domain, "TXT"),
   ]);
+  const hasSts = !!sts && txts(sts).some((s) => /^v=STSv1\b/i.test(s));
+  const [aaaa, stsFile, preload, certs] = await Promise.all([
+    dns(domain, "AAAA"),
+    hasSts ? timed("https://mta-sts." + domain + "/.well-known/mta-sts.txt", { headers: { "user-agent": UA } }) : null,
+    timed(HSTSPRELOAD + "?domain=" + encodeURIComponent(domain), { headers: { "user-agent": UA, accept: "application/json" } }),
+    timed(CERTSPOTTER_ISS + "?domain=" + encodeURIComponent(domain) + "&match_wildcards=true&expand=issuer", { headers: { "user-agent": UA, accept: "application/json" } }, 12000),
+  ]);
+  const stsText = stsFile && stsFile.ok ? (await stsFile.text().catch(() => "")).slice(0, 5000) : "";
+  const pre = preload && preload.ok ? await preload.json().catch(() => null) : null;
+  const certList = certs && certs.ok ? await certs.json().catch(() => null) : null;
   const spf = txts(txt).find((s) => /^v=spf1\b/i.test(s)) || "";
+  const ip = a && Array.isArray(a.Answer) ? String((a.Answer.find((x) => x && x.type === 1) || {}).data || "") : "";
+  const [nsRec, spfCount, dkim, route] = await Promise.all([
+    dns(domain, "NS"),
+    spf ? spfLookups(spf, async (d) => txts(await dns(d, "TXT"))) : null,
+    Promise.all(DKIM_SELECTORS.map(async (sel) => (txts(await dns(sel + "._domainkey." + domain, "TXT")).some((x) => /(^|;)\s*(v=DKIM1|p=)/i.test(x)) ? sel : ""))),
+    routing(ip).catch(() => null),
+  ]);
   const dm = txts(dmarc).find((s) => /^v=DMARC1\b/i.test(s)) || "";
   const [plain, secure, sec] = await Promise.all([
     timed("http://" + domain + "/", { method: "GET", redirect: "manual", headers: { "user-agent": UA } }),
@@ -164,8 +266,12 @@ export async function posture(domain) {
     mx: mx ? (Array.isArray(mx.Answer) && mx.Answer.some((x) => x && x.type === 15 && !/^0\s+\.$/.test(String(x.data || "").trim()))) : null,
     null_mx: mx ? (Array.isArray(mx.Answer) && mx.Answer.some((x) => x && x.type === 15 && /^0\s+\.$/.test(String(x.data || "").trim()))) : null,
     spf: txt ? (spf ? { all: (/[~?+-]all\b/i.exec(spf) || [""])[0].toLowerCase() } : false) : null,
-    dmarc: dmarc ? (dm ? { p: ((/\bp\s*=\s*(none|quarantine|reject)/i.exec(dm) || [])[1] || "").toLowerCase() } : false) : null,
-    mta_sts: sts ? txts(sts).some((s) => /^v=STSv1\b/i.test(s)) : null,
+    dmarc: dmarc ? (dm ? dmarcOf(dm) : false) : null,
+    mta_sts: sts ? hasSts : null,
+    mta_sts_mode: hasSts ? (stsText ? stsMode(stsText) || "unknown" : "unreadable") : null,
+    ipv6: aaaa ? (Array.isArray(aaaa.Answer) && aaaa.Answer.some((x) => x && x.type === 28)) : null,
+    hsts_preload_list: pre && typeof pre.status === "string" ? pre.status.slice(0, 20) : null,
+    certs: certList ? certsOf(certList) : null,
     tls_rpt: rpt ? txts(rpt).some((s) => /^v=TLSRPTv1\b/i.test(s)) : null,
     https: secure && !cfFail(secure) ? secure.status > 0 : (plain && /^https:\/\//i.test(loc) ? true : false),
     https_unreadable: unreadable,
@@ -175,6 +281,12 @@ export async function posture(domain) {
     hsts: hstsVal,
     hsts_host: hstsVal ? hstsHost : (unreadable && obs && obs.destination ? (/^https:\/\/([^/:?#]+)/i.exec(obs.destination) || [])[1] || null : null),
     security_txt: sec && !cfFail(sec) ? /^\s*contact\s*:/im.test(secText) : null,
+    security_txt_expires: secText ? secTxt(secText).expires : null,
+    security_txt_expired: secText ? secTxt(secText).expired : null,
+    spf_lookups: spfCount ? spfCount.lookups : null,
+    dkim: mx && txt ? dkim.filter(Boolean) : null,
+    ns: nsRec ? nsOf(nsRec) : null,
+    routing: route,
     checked_at: new Date().toISOString().replace(/\.\d+Z$/, "Z"),
   };
 }

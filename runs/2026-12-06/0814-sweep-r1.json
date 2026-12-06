@@ -1,0 +1,40 @@
+{
+  "job": "researcher",
+  "started_at": "2026-12-06T08:14:55Z",
+  "finished_at": "2026-12-06T08:46:00Z",
+  "model": "claude-sonnet-5-5",
+  "searches": [
+    "Queensland Police staff member suspended Emergency Response and Coordination Command",
+    "ZOZO 不正アクセス 第二報 取引先 3,324社 従業員 お知らせ",
+    "해비치호텔앤드리조트 해킹 개인정보 유출 공지",
+    "Karanpreet Singh sentenced 66 months Western District of Michigan"
+  ],
+  "pages_read": [
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-95602", "title": "CVE record (not util-linux)", "used_in": "bad2615d triage"},
+    {"url": "https://wid.cert-bund.de/.well-known/csaf/white/2026/wid-sec-w-2026-3180.json", "title": "BSI WID-SEC-2026-3180 util-linux", "used_in": "bad2615d closed, already on file"},
+    {"url": "https://www.vision360.bo/noticias/2026/12/06/80261-nos-hackearon-sin-inteligencia-artificial", "title": "Nos hackearon sin inteligencia artificial", "used_in": "b63e56a6 closed, opinion column"},
+    {"url": "https://corp.zozo.com/information/20261204-742162/", "title": "ZOZO second report", "used_in": "zozo-dev-environment-unauthorized-access-2026-11"},
+    {"url": "https://corp.zozo.com/information/20261127-029115/", "title": "ZOZO first notice", "used_in": "zozo-dev-environment-unauthorized-access-2026-11"},
+    {"url": "https://cybersecurity-jp.com/news/119867", "title": "ZOZO second report (Cybersecurity.com)", "used_in": "zozo-dev-environment-unauthorized-access-2026-11"},
+    {"url": "https://www.dailysecu.com/news/articleView.html?idxno=210002", "title": "Haevichi hack notice", "used_in": "haevichi-hotels-resorts-member-data-breach-2026-12"},
+    {"url": "https://www.weareiowa.com/article/news/crime/iowa-insurance-division-investigation-prison-time-indian-man-exploitive-scheme-stole-16m/524-3b2ab6f0-625b-45dd-824b-3653c729a5e3", "title": "Iowa Insurance Division investigation", "used_in": "iowa-insurance-division-courier-singh-sentenced-elder-fraud-2026-12"},
+    {"url": "https://www.wqad.com/article/news/crime/iowa-insurance-division-investigation-prison-time-indian-man-exploitive-scheme-stole-16m/524-3b2ab6f0-625b-45dd-824b-3653c729a5e3", "title": "Iowa Insurance Division investigation (WQAD)", "used_in": "iowa-insurance-division-courier-singh-sentenced-elder-fraud-2026-12"}
+  ],
+  "added": [
+    "haevichi-hotels-resorts-member-data-breach-2026-12",
+    "iowa-insurance-division-courier-singh-sentenced-elder-fraud-2026-12"
+  ],
+  "updated": ["zozo-dev-environment-unauthorized-access-2026-11"],
+  "skipped": [
+    {"title": "util-linux BSI WID-SEC-2026-3180 update", "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-3180", "reason": "already on file: ubuntu-usn-9444-1-util-linux-vulnerabilities-2026-12 (CVE-2026-76642); revision 12 only adds Ubuntu updates"},
+    {"title": "Nos hackearon sin inteligencia artificial", "url": "https://www.vision360.bo/noticias/2026/12/06/80261-nos-hackearon-sin-inteligencia-artificial", "reason": "opinion column, not an event"},
+    {"title": "Staff member suspended, Emergency Response and Coordination Command", "url": "https://www.police.qld.gov.au/node/77367", "reason": "police conduct matter, not cyber; page did not load"}
+  ],
+  "open_leads": [
+    {"title": "Bolivia: Hacking Bolivia claims on Senarecom, Cancillería and other state entities; State Data Center outage", "url": "https://www.vision360.bo/noticias/2026/12/06/80261-nos-hackearon-sin-inteligencia-artificial", "note": "Column says Cancillería acknowledged a security incident on 16 Nov and Senarecom confirmed unauthorized access; not on file, needs primary or news sources", "priority": "medium"},
+    {"title": "Haevichi notice on company site", "url": "https://www.haevichi.com", "note": "Company notice not located; event is single_source via Daily SECU", "priority": "low"},
+    {"title": "DOJ WDMI Singh sentencing release", "url": "https://justice.gov/usao-wdmi/pr/2026_1202_Singh_Sentencing_PR", "note": "HTTP 401; add as primary source and verify 66-month sentence", "priority": "low"}
+  ],
+  "failed_sites": ["justice.gov (401)", "police.qld.gov.au (empty)", "wid.cert-bund.de portal (JS only; CSAF json worked)"],
+  "notes": "Several fuse/q commands exceeded 120 s and ran in background; no refusals."
+}

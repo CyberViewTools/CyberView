@@ -2415,6 +2415,8 @@ async def main():
             ok("tools: no Scanner link left in the nav", await pg.locator("a[href='scanner.html']").count() == 0)
             # the Tools launcher (owner, 2026-12-05): one app tile per tool; the post-quantum check and data verification are apps
             ok("tools: the launcher shows app tiles", await pg.locator(".appgrid .appcard").count() >= 7)
+            ok("tools: the CyberView app is a coming-soon tile with no link", await pg.locator(".appcard.soon").count() == 1 and "Coming soon" in await pg.locator(".appcard.soon").text_content() and await pg.locator(".appcard.soon a, a.appcard.soon").count() == 0)
+            ok("tools: says the tools run in the browser with nothing to download", "nothing to download" in await pg.text_content(".apphead"))
             ok("tools: tiles open the two new apps", await pg.locator(".appcard[href='tool-pq.html']").count() == 1 and await pg.locator(".appcard[href='tool-verify.html']").count() == 1)
             ok("tools: no script errors", not errs, errs)
             await pg.context.close()

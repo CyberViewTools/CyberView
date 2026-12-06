@@ -1,10 +1,11 @@
 {
   "title": "TU Berlin team shows hardware attack cutting Windows Hello 4-digit PIN brute force from a 69-day worst case to within 40 hours",
+  "duplicate_of": "tu-berlin-tpm-lockout-bypass-cve-2026-43613-2026-11",
   "category": "vuln",
   "status": "developing",
   "severity": 2,
-  "date": "2026-11-30",
-  "date_note": "ITmedia's publication day; the page gives no earlier day for the demonstration.",
+  "date": "2026-11-18",
+  "date_note": "The Hacker News' publication day, the earliest page read; neither page gives the day of the demonstration.",
   "time_basis": "published",
   "org": "Berlin University of Technology (TU Berlin)",
   "sector": "Technology",
@@ -19,15 +20,21 @@
     "BitLocker"
   ],
   "tags": [],
-  "summary": "ITmedia reports that German researchers presented, at the ACM CCS conference, a hardware attack on the failure counter that protects Windows Hello and BitLocker PINs. A relay board between the PC board and flash memory resets the count, cutting a 4-digit PIN brute force from a 69-day worst case to within 40 hours; the demo cracked a PIN in 57 minutes. The article mentions no Microsoft response.",
-  "plain": "Researchers showed that with physical access and a small board they can reset the PIN-attempt counter, so a Windows Hello 4-digit PIN can be guessed within 40 hours instead of a 69-day worst case, per ITmedia.",
-  "exec": "A physical attack on a device could weaken Windows Hello PIN protection, according to ITmedia's report of the research.",
-  "action": "No action needed; for awareness.",
+  "summary": "ITmedia and The Hacker News report a TU Berlin hardware attack that resets the failure counter protecting Windows Hello and BitLocker PINs, cutting a 4-digit Hello PIN brute force from a 69-day worst case to 40 hours; the demo found a PIN in 57 minutes. The Hacker News says AMD confirmed a firmware flaw tracked as CVE-2026-43613, and that Microsoft, per the researchers, rated the report moderate severity.",
+  "plain": "Researchers showed that with physical access and a custom board they can reset the PIN-attempt counter, so a Windows Hello 4-digit PIN can be guessed within 40 hours instead of a 69-day worst case.",
+  "exec": "A physical attack on a device could weaken Windows Hello PIN protection, according to the researchers; AMD has confirmed a related firmware flaw, per The Hacker News.",
+  "action": "The researchers advise adding at least two digits to Windows Hello and BitLocker PINs, and installing AMD's firmware update when available.",
   "sources": [
     {
       "name": "ITmedia NEWS",
       "url": "https://www.itmedia.co.jp/news/article/2611/30/2000003459/",
       "published": "2026-11-30",
+      "read_depth": "full"
+    },
+    {
+      "name": "The Hacker News",
+      "url": "https://thehackernews.com/2026/11/flash-chip-attack-bypasses-tpm-lockout.html",
+      "published": "2026-11-18",
       "read_depth": "full"
     }
   ],
@@ -48,15 +55,15 @@
     "basis": "inferred"
   },
   "attack": [],
-  "cves": [],
+  "cves": ["CVE-2026-43613"],
   "validation": {
-    "state": "single_source",
-    "checked_at": "2026-11-30T04:02:04Z",
-    "note": "One publisher (ITmedia); the paper itself was not read."
+    "state": "corroborated",
+    "checked_at": "2026-12-06T15:09:30Z",
+    "note": "Two publishers, ITmedia and The Hacker News, report the attack and the 69-day and 40-hour figures; the paper PDF could not be decoded."
   },
   "source_tier": "established",
   "first_seen": "2026-11-30T04:02:04Z",
-  "updated_at": "2026-11-30T04:02:04Z",
+  "updated_at": "2026-12-06T15:09:30Z",
   "review": {
     "state": "passed",
     "at": "2026-11-30T04:07:42Z",

@@ -35,7 +35,7 @@ jobs:
         with:
           node-version: 22
       - name: Worker unit tests
-        run: node --test tests/unit/cams-worker.test.mjs tests/unit/pq-worker.test.mjs
+        run: node --test tests/unit/cams-worker.test.mjs tests/unit/pq-worker.test.mjs tests/unit/pq-discover.test.mjs
       - name: Deploy
         run: |
           if [ -z "$CLOUDFLARE_API_TOKEN" ]; then

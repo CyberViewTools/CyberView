@@ -11,6 +11,8 @@ export const RADAR = "https://api.cloudflare.com/client/v4/radar/post_quantum/tl
 export const DOH = "https://cloudflare-dns.com/dns-query";
 /** HTTPS, alternative HTTPS and admin panels, DNS over TLS, IMAP and POP3 over TLS, SMTP submission over TLS. */
 export const PORTS = [443, 8443, 853, 993, 995, 465];
+import { discover } from "./discover.mjs";
+import { posture } from "./posture.mjs";
 const TTL = 3600;
 const FRESH_FLOOR_MS = 5 * 60e3;
 const TIMEOUT_MS = 20000;
@@ -33,6 +35,18 @@ export function cleanPort(v) {
   if (v == null || v === "") return 443;
   const n = Number(v);
   return PORTS.includes(n) ? n : null;
+}
+
+/** Pure: why Radar could not test a host, as a short code the page can explain: refused (nothing listening), timeout,
+ *  tls (no TLS 1.3 handshake), dns, or "" when unknown. Radar's own message is never passed on. */
+export function reasonOf(body) {
+  const msg = String((body && Array.isArray(body.errors) && body.errors[0] && body.errors[0].message) || (body && body.result && body.result.error) || "").toLowerCase();
+  if (!msg) return "";
+  if (/refused|reset|unreachable|no route|connect(ion)? (failed|error)/.test(msg)) return "refused";
+  if (/time ?out|timed out|deadline/.test(msg)) return "timeout";
+  if (/handshake|tls|ssl|protocol|version|alert|certificate/.test(msg)) return "tls";
+  if (/dns|resolve|lookup|no such host|nxdomain/.test(msg)) return "dns";
+  return "";
 }
 
 /** Pure: Radar's answer -> what the page shows. Unknown or failed -> null. */
@@ -69,10 +83,27 @@ const json = (status, obj, cache = "no-store") => new Response(JSON.stringify(ob
   "content-type": "application/json; charset=utf-8", "cache-control": cache, "x-content-type-options": "nosniff",
   "cross-origin-resource-policy": "same-origin", "referrer-policy": "no-referrer" } });
 
+/** /api/pq/names (certificate-log discovery) and /api/pq/posture (domain security facts): a public domain only, cached
+ *  a day (names) or an hour (posture) at the edge by domain. Neither needs the Radar token. */
+async function domainRoute(url, ctx) {
+  const domain = cleanHost(url.searchParams.get("domain"));
+  if (!domain) return json(400, { error: "bad-host" });
+  const names = url.pathname === "/api/pq/names", ttl = names ? 86400 : 3600;
+  const cache = typeof caches !== "undefined" ? caches.default : null;
+  const key = new Request(url.origin + url.pathname + "?domain=" + encodeURIComponent(domain));
+  if (cache) { const hit = await cache.match(key); if (hit) return hit; }
+  let out;
+  try { out = names ? await discover(domain, resolves) : await posture(domain); } catch { return json(502, { error: "unreachable" }); }
+  const res = json(200, out, `public, max-age=${ttl}`);
+  if (cache && ctx && ctx.waitUntil) ctx.waitUntil(cache.put(key, res.clone()));
+  return res;
+}
+
 export default {
   async fetch(req, env, ctx) {
     if (req.method !== "GET") return json(405, { error: "method-not-allowed" });
     const url = new URL(req.url);
+    if (url.pathname === "/api/pq/names" || url.pathname === "/api/pq/posture") return domainRoute(url, ctx);
     if (url.pathname !== "/api/pq/check") return json(404, { error: "not-found" });
     const host = cleanHost(url.searchParams.get("host"));
     if (!host) return json(400, { error: "bad-host" });
@@ -106,7 +137,7 @@ export default {
       if (r.status === 429) return json(429, { error: "busy" });
     } catch { return json(502, { error: "unreachable" }); } finally { clearTimeout(t); }
     const out = shape(host, body, new Date(), port);
-    if (!out) return json(502, { error: "unreachable" });
+    if (!out) return json(502, { error: "unreachable", reason: reasonOf(body) });
     const res = json(200, out, `public, max-age=${TTL}`);
     if (cache && ctx && ctx.waitUntil) ctx.waitUntil(cache.put(key, res.clone()));
     return res;

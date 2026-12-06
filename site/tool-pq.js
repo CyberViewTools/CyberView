@@ -1,6 +1,7 @@
 // CyberView Post-quantum check app (tool-pq.html, owner 2026-12-05). The rules are in pq-lib.js (window.CVPQ).
 // - Your connection: /cdn-cgi/trace on cyberview.tools (Cloudflare's own page, same origin); only kex= and tls= are read.
-// - Check a domain: /api/pq/check?host=&port=[&fresh=1] (workers/pq) for each name and port, three at a time; the grade.
+// - Check a domain: /api/pq/check?host=&port=[&fresh=1] (workers/pq) for each name and port, three at a time, a failed test
+//   tried once more; names from public certificate logs (/api/pq/names); the grade; other security checks (/api/pq/posture).
 // - Bulk check: up to 25 domains, main name and www on 443; a CSV made in the browser.
 // - Tracker: data/pq-tracker.json (scripts/pq-tracker.mjs, weekly).
 // Nothing is stored in the browser; a share link holds the domain in the address hash only. Built with textContent only.
@@ -30,8 +31,15 @@
   function clear(n) { while (n && n.firstChild) n.removeChild(n.firstChild); }
   function msg(n, text, kind) { if (!n) return; n.textContent = text || ""; n.className = "appmsg" + (kind ? " " + kind : ""); }
 
-  /** One check: resolves to { host, port, pq?, kex?, issues?, exists?, error? } and never rejects. */
+  /** One check, tried a second time after a pause when it was busy or got no answer that said why. */
   function check(host, port, fresh) {
+    return check1(host, port, fresh).then(function (row) {
+      if (!P.retryable(row)) return row;
+      return new Promise(function (ok) { setTimeout(ok, 1500); }).then(function () { return check1(host, port, fresh); });
+    });
+  }
+  /** One request: resolves to { host, port, pq?, kex?, issues?, exists?, error?, reason? } and never rejects. */
+  function check1(host, port, fresh) {
     var u = "/api/pq/check?host=" + encodeURIComponent(host) + (port !== 443 ? "&port=" + port : "") + (fresh ? "&fresh=1" : "");
     return fetch(u, { cache: "no-store", credentials: "omit" }).then(function (r) {
       return r.json().catch(function () { return { error: "not-configured" }; });
@@ -39,7 +47,8 @@
       d = d && typeof d === "object" ? d : { error: "not-configured" };
       return { host: host, port: port, pq: typeof d.pq === "boolean" ? d.pq : undefined, kex: String(d.kex || "").slice(0, 60),
         issues: Array.isArray(d.issues) ? d.issues.filter(function (k) { return ISSUE[k]; }) : [], exists: d.exists === false ? false : undefined,
-        error: typeof d.pq === "boolean" || d.exists === false ? "" : String(d.error || "unreachable").slice(0, 30) };
+        error: typeof d.pq === "boolean" || d.exists === false ? "" : String(d.error || "unreachable").slice(0, 30),
+        reason: /^(refused|timeout|tls|dns)$/.test(String(d.reason || "")) ? d.reason : "" };
     }).catch(function () { return { host: host, port: port, error: "not-configured", issues: [] }; });
   }
   /** Run jobs [{host,port}] CONCURRENCY at a time; onEach(row) after each. */
@@ -53,12 +62,7 @@
     var lanes = []; for (var k = 0; k < CONCURRENCY; k++) lanes.push(next());
     return Promise.all(lanes).then(function () { return out; });
   }
-  function service(row) {
-    if (row.exists === false) return { text: "No such name", cls: "none" };
-    if (row.pq === true) return { text: "Yes", cls: "yes" };
-    if (row.pq === false) return { text: "No", cls: "no" };
-    return { text: row.error === "busy" ? "Busy, retry" : row.error === "not-configured" ? "Not checked" : "No answer", cls: "none" };
-  }
+  function service(row) { return P.label(row); }
 
   // ---- tabs ----
   var tabs = [];
@@ -107,7 +111,7 @@
     tr.appendChild(el("td", "", String(row.port)));
     var td = el("td"); td.appendChild(el("span", "pill " + s.cls, s.text)); tr.appendChild(td);
     tr.appendChild(el("td", "mono", row.kex || ""));
-    tr.appendChild(el("td", "", (row.issues || []).map(function (k) { return ISSUE[k]; }).join("; ")));
+    tr.appendChild(el("td", "", [s.note].concat((row.issues || []).map(function (k) { return ISSUE[k]; })).filter(Boolean).join(" ")));
     tbody.appendChild(tr);
   }
   function runCheck(domain, subs, ports, fresh) {
@@ -117,24 +121,60 @@
     current = { domain: b, subs: subs, ports: ports };
     try { history.replaceState(null, "", P.toHash(b, subs, ports)); } catch (e) {}
     clear(tbody); box.hidden = false; $("pqGrade").textContent = "…"; $("pqGrade").className = "pqgrade";
-    $("pqHeadline").textContent = b; $("pqSummary").textContent = "";
+    $("pqHeadline").textContent = b; $("pqSummary").textContent = ""; msg($("pqFound"), "");
+    $("pqMissing").hidden = true; $("pqPosture").hidden = true;
     go.disabled = true; re.disabled = true;
-    var jobs = P.names(b, subs).map(function (h) { return { host: h, port: 443 }; }), rows = [], total = jobs.length, done = 0;
+    var names = P.names(b, subs), rows = [], total = names.length, done = 0;
     function progress(row) { rows.push(row); done++; msg(out, "Testing " + b + ": " + done + " of " + total + "…"); }
-    runAll(jobs, fresh, progress).then(function () {
+    // names found in public certificate logs (workers/pq/src/discover.mjs), tested after the common names
+    var found = subs ? getJson("/api/pq/names?domain=" + encodeURIComponent(b)) : Promise.resolve(null);
+    var facts = getJson("/api/pq/posture?domain=" + encodeURIComponent(b));
+    facts.then(function (p) { safe(function () { renderPosture(p); }); });
+    runAll(names.map(function (h) { return { host: h, port: 443 }; }), fresh, progress).then(function () {
+      return found.then(function (f) {
+        var more = f && Array.isArray(f.names) ? f.names.map(P.clean).filter(function (h) { return h && h.slice(-(b.length + 1)) === "." + b && names.indexOf(h) < 0; }).slice(0, 15) : [];
+        if (f && Array.isArray(f.names)) msg($("pqFound"), more.length ? "Also testing " + more.length + " name" + (more.length === 1 ? "" : "s") + " found in public certificate logs" + (f.source ? " (" + String(f.source).slice(0, 40) + ")" : "") + "." : "No other names found in public certificate logs.");
+        total += more.length;
+        return runAll(more.map(function (h) { return { host: h, port: 443 }; }), fresh, progress);
+      });
+    }).then(function () {
       var extra = ports ? P.extraPorts(b, rows) : [];
       total += extra.length;
       return runAll(extra, fresh, progress);
     }).then(function () {
       if (rows.every(function (r) { return r.error === "not-configured"; })) { msg(out, ERR["not-configured"], "bad"); box.hidden = true; return; }
       if (rows.some(function (r) { return r.error === "busy"; })) msg(out, ERR.busy, "bad"); else msg(out, "");
-      var rank = function (r) { return r.exists === false ? 3 : r.host === b ? 0 : r.host === "www." + b ? 1 : 2; };
-      rows.sort(function (x, y) { return rank(x) - rank(y) || (x.host < y.host ? -1 : x.host > y.host ? 1 : x.port - y.port); });
-      rows.forEach(function (r) { renderRow(tbody, r); });
+      var rank = function (r) { return r.host === b ? 0 : r.host === "www." + b ? 1 : 2; };
+      var shown = rows.filter(function (r) { return r.exists !== false; }), missing = rows.filter(function (r) { return r.exists === false; });
+      shown.sort(function (x, y) { return rank(x) - rank(y) || (x.host < y.host ? -1 : x.host > y.host ? 1 : x.port - y.port); });
+      shown.forEach(function (r) { renderRow(tbody, r); });
+      var det = $("pqMissing");
+      if (missing.length) {
+        det.hidden = false;
+        $("pqMissingSum").textContent = missing.length + " name" + (missing.length === 1 ? " is" : "s are") + " not in DNS, so there is nothing to test";
+        $("pqMissingList").textContent = missing.map(function (r) { return r.host; }).sort().join(", ");
+      }
       var g = P.grade(b, rows);
       $("pqGrade").textContent = g.letter || "?"; $("pqGrade").className = "pqgrade g-" + (g.letter || "none").toLowerCase();
       $("pqSummary").textContent = P.summary(b, g);
     }).then(function () { go.disabled = false; re.disabled = false; }, function () { go.disabled = false; re.disabled = false; });
+  }
+  function getJson(u) {
+    return fetch(u, { cache: "no-store", credentials: "omit" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+  }
+  function renderPosture(p) {
+    var list = $("pqPostureList"), sec = $("pqPosture"), items = P.posture(p);
+    clear(list);
+    if (!items.length) { sec.hidden = true; return; }
+    var good = items.filter(function (x) { return x.state === "good"; }).length, scored = items.filter(function (x) { return x.state !== "info"; }).length;
+    $("pqPostureSum").textContent = good + " of " + scored + " in place";
+    items.forEach(function (x) {
+      var li = el("li", "pcheck " + x.state);
+      li.appendChild(el("span", "pmark", x.state === "good" ? "✓" : x.state === "bad" ? "✕" : x.state === "warn" ? "!" : "i"));
+      var t = el("div"); t.appendChild(el("strong", "", x.title)); t.appendChild(el("span", "", x.text)); li.appendChild(t);
+      list.appendChild(li);
+    });
+    sec.hidden = false;
   }
   safe(function () {
     var form = $("pqForm"), input = $("pqHost");

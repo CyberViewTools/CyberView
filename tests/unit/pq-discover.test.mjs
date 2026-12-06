@@ -1,0 +1,93 @@
+// Unit tests for the Post-quantum check's certificate-log discovery (workers/pq/src/discover.mjs), the domain security
+// facts (workers/pq/src/posture.mjs) and the Worker routes for them. node --test; fetch stubbed.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { namesIn, rank, discover, CERTSPOTTER, CRTSH, MAX_NAMES } from "../../workers/pq/src/discover.mjs";
+import { txts, caaIssuers, hsts, posture, DOH } from "../../workers/pq/src/posture.mjs";
+import { reasonOf } from "../../workers/pq/src/index.mjs";
+import router from "../../workers/router.mjs";
+
+test("namesIn takes names under the domain from any log text, wildcards and all, and counts them", () => {
+  const text = '[{"dns_names":["*.shop.acme.ca","api.acme.ca","acme.ca","www.acme.ca"]},{"name_value":"api.acme.ca\\nmail.acme.ca"},' +
+    '{"common_name":"notacme.ca"},{"x":"evil-acme.ca.attacker.net"},{"y":"deep.a.b.acme.ca"}]';
+  const n = namesIn(text, "acme.ca");
+  assert.deepEqual([...n.entries()].sort(), [["api.acme.ca", 2], ["deep.a.b.acme.ca", 1], ["mail.acme.ca", 1], ["shop.acme.ca", 1]]);
+  assert.equal(namesIn('"x.acme.ca.evil.com"', "acme.ca").size, 0, "a name that only starts with the domain is not under it");
+  assert.equal(namesIn("half a resp", "acme.ca").size, 0);
+});
+
+test("rank: fewest labels first, then most certified, then shortest", () => {
+  const order = rank(new Map([["a.b.acme.ca", 9], ["zz.acme.ca", 1], ["shop.acme.ca", 4], ["api.acme.ca", 4]]), "acme.ca");
+  assert.deepEqual(order, ["api.acme.ca", "shop.acme.ca", "zz.acme.ca", "a.b.acme.ca"]);
+});
+
+test("discover merges both logs, keeps only names in DNS, and caps the list", async () => {
+  const many = Array.from({ length: 30 }, (_, i) => `"n${i}.acme.ca"`).join(",");
+  globalThis.fetch = async (u) => {
+    const s = String(u);
+    if (s.startsWith(CERTSPOTTER)) { assert.match(s, /domain=acme\.ca/); return new Response(`[{"dns_names":["api.acme.ca","gone.acme.ca",${many}]}]`); }
+    if (s.startsWith(CRTSH)) { assert.match(s, /q=%25\.acme\.ca/); return new Response('[{"name_value":"api.acme.ca\\nshop.acme.ca"}]'); }
+    throw new Error("unexpected " + s);
+  };
+  const out = await discover("acme.ca", async (h) => h !== "gone.acme.ca");
+  assert.equal(out.domain, "acme.ca");
+  assert.equal(out.source, "Cert Spotter and crt.sh");
+  assert.equal(out.names[0], "api.acme.ca", "certified most often comes first");
+  assert.ok(!out.names.includes("gone.acme.ca"));
+  assert.equal(out.names.length, MAX_NAMES);
+  globalThis.fetch = async () => new Response("busy", { status: 503 });
+  assert.deepEqual(await discover("acme.ca", async () => true), { domain: "acme.ca", names: [], found: 0, source: "" });
+});
+
+test("txts, caaIssuers and hsts read DNS and headers", () => {
+  assert.deepEqual(txts({ Answer: [{ type: 16, data: '"v=spf1 include:_spf.example.net " "-all"' }, { type: 5, data: "x" }] }), ["v=spf1 include:_spf.example.net -all"]);
+  assert.deepEqual(caaIssuers({ Answer: [{ type: 257, data: '0 issue "letsencrypt.org"' }, { type: 257, data: '0 issuewild "digicert.com"' }, { type: 257, data: '0 iodef "mailto:x@acme.ca"' }] }), ["letsencrypt.org", "digicert.com"]);
+  // generic form of 0 issue "pki.goog": flags 00, tag length 05, "issue", "pki.goog"
+  const hex = "\\# 15 00 05 69 73 73 75 65 70 6b 69 2e 67 6f 6f 67";
+  assert.deepEqual(caaIssuers({ Answer: [{ type: 257, data: hex }] }), ["pki.goog"]);
+  assert.deepEqual(hsts("max-age=63072000; includeSubDomains; preload"), { max_age: 63072000, subdomains: true, preload: true });
+  assert.equal(hsts(null), null);
+});
+
+test("posture gathers the public facts", async () => {
+  const dnsAnswer = (name, type) => {
+    if (type === "A") return { Status: 0, AD: true, Answer: [{ type: 1, data: "192.0.2.1" }] };
+    if (type === "CAA") return { Status: 0, Answer: [{ type: 257, data: '0 issue "letsencrypt.org"' }] };
+    if (type === "MX") return { Status: 0, Answer: [{ type: 15, data: "10 mx.acme.ca." }] };
+    if (name === "acme.ca") return { Status: 0, Answer: [{ type: 16, data: '"v=spf1 mx -all"' }] };
+    if (name === "_dmarc.acme.ca") return { Status: 0, Answer: [{ type: 16, data: '"v=DMARC1; p=reject; rua=mailto:d@acme.ca"' }] };
+    if (name === "_mta-sts.acme.ca") return { Status: 0, Answer: [{ type: 16, data: '"v=STSv1; id=1"' }] };
+    return { Status: 3 };
+  };
+  const sent = [];
+  globalThis.fetch = async (u, init = {}) => {
+    const s = String(u); sent.push({ s, init });
+    if (s.startsWith(DOH)) { const q = new URL(s); return new Response(JSON.stringify(dnsAnswer(q.searchParams.get("name"), q.searchParams.get("type")))); }
+    if (s === "http://acme.ca/") return new Response(null, { status: 301, headers: { location: "https://acme.ca/" } });
+    if (s === "https://acme.ca/") return new Response("ok", { headers: { "strict-transport-security": "max-age=31536000" } });
+    if (s.endsWith("/.well-known/security.txt")) return new Response("Contact: mailto:s@acme.ca\n", { headers: { "content-type": "text/plain" } });
+    throw new Error(s);
+  };
+  const p = await posture("acme.ca");
+  assert.deepEqual({ ...p, checked_at: "" }, { domain: "acme.ca", dnssec: true, caa: ["letsencrypt.org"], mx: true, null_mx: false, spf: { all: "-all" }, dmarc: { p: "reject" },
+    mta_sts: true, tls_rpt: false, https: true, redirect_https: true, hsts: { max_age: 31536000, subdomains: false, preload: false }, security_txt: true, checked_at: "" });
+  assert.ok(sent.every((x) => !JSON.stringify(x.init.headers || {}).includes("cookie")));
+});
+
+test("reasonOf turns Radar's error text into a short code and never passes the text on", () => {
+  assert.equal(reasonOf({ success: false, errors: [{ message: "dial tcp: connection refused" }] }), "refused");
+  assert.equal(reasonOf({ success: false, errors: [{ message: "i/o timeout" }] }), "timeout");
+  assert.equal(reasonOf({ success: false, errors: [{ message: "remote error: tls: protocol version not supported" }] }), "tls");
+  assert.equal(reasonOf({ success: false, errors: [{ message: "something else" }] }), "");
+  assert.equal(reasonOf(null), "");
+});
+
+test("the routes: names and posture need only a public domain, and refuse anything else", async () => {
+  globalThis.fetch = async () => new Response("[]");
+  const env = {};
+  const bad = await router.fetch(new Request("https://cyberview.tools/api/pq/names?domain=localhost"), env, { waitUntil() {} });
+  assert.equal(bad.status, 400);
+  const ok = await router.fetch(new Request("https://cyberview.tools/api/pq/names?domain=https://Acme.ca/"), env, { waitUntil() {} });
+  assert.equal(ok.status, 200); assert.equal((await ok.json()).domain, "acme.ca");
+  assert.match(ok.headers.get("cache-control"), /max-age=86400/);
+});

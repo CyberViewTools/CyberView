@@ -1,0 +1,45 @@
+{
+ "id": "dedaub-keycloak-account-takeover-2026-11",
+ "title": "Dedaub says an attacker took over user accounts through a Keycloak password-reset flaw (CVE-2026-18963)",
+ "category": "incident",
+ "status": "confirmed",
+ "severity": 1,
+ "date": "2026-11-24",
+ "date_note": "Dedaub's post, published 3 December 2026, gives 24 November as the day of the attack.",
+ "first_seen": "2026-12-06T02:33:44Z",
+ "updated_at": "2026-12-06T02:33:44Z",
+ "summary": "Dedaub says that on 24 November an attacker used a known vulnerability in Keycloak, the authentication server behind its Security Suite, to take over accounts. The post says the flaw, CVE-2026-18963, lets an attacker complete a password reset without clicking the link in the reset email. Dedaub says it blocked the attacker's IP address by 09:35 and that its logs indicate no app functionality was used.",
+ "plain": "Dedaub says an attacker took over some user accounts through a known flaw in its login system. The company says it blocked the attacker by 09:35, and its logs indicate no app features were used.",
+ "exec": "Dedaub, a security vendor, disclosed that a known Keycloak flaw let an attacker take over accounts. It calls the incident minor and says no damage occurred.",
+ "action": "Dedaub advises users who received a password-reset email from it on 24 November that they did not request to ignore it.",
+ "attack": ["Account takeover"],
+ "tags": ["identity"],
+ "cves": ["CVE-2026-18963"],
+ "products": ["Keycloak", "Dedaub Security Suite"],
+ "org": "Dedaub",
+ "sector": "Technology",
+ "country": "Global",
+ "place": "Not stated",
+ "lat": 0,
+ "lng": 0,
+ "pin_type": "none",
+ "geo_basis": "none",
+ "actor": "",
+ "impact": "Dedaub says the attacker could see a taken-over account's email address and act as that user in the app; its logs indicate no app functionality was used.",
+ "sectors": {"values": ["information-technology"], "basis": "inferred"},
+ "surface": {"value": "identity", "basis": "stated"},
+ "sources": [
+  {"name": "Dedaub", "url": "https://dedaub.com/blog/login-incident-november-2026/", "published": "2026-12-03", "read_depth": "full"}
+ ],
+ "evidence": [
+  {"url": "https://dedaub.com/blog/login-incident-november-2026/", "quote": "By 09:35, we had blocked the attacker's IP address and switched off the functionality the attack relied on."},
+  {"url": "https://dedaub.com/blog/login-incident-november-2026/", "quote": "The flaw (CVE-2026-18963) lets an attacker complete a password reset without clicking the link in the reset email."}
+ ],
+ "source_tier": "primary",
+ "time_basis": "occurred",
+ "validation": {
+  "state": "primary",
+  "checked_at": "2026-12-06T02:33:44Z",
+  "note": "Dedaub's own blog post; no independent publisher read."
+ }
+}

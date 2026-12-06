@@ -36,9 +36,34 @@ export function keyId(pem) {
   return createHash("sha256").update(Buffer.from(m[1].replace(/\s+/g, ""), "base64")).digest("hex").slice(0, 16);
 }
 
+/** Pure: the private key as a clean PEM, whatever shape it took when pasted into a repository secret: line breaks lost
+ *  (one line, or spaces), literal "\\n", Windows line ends, surrounding quotes, the base64 body without its BEGIN/END lines,
+ *  or the whole PEM file base64-encoded. Throws a message that describes the shape only, never the key. */
+export function normalizeKey(raw) {
+  let s = String(raw || "").replace(/\\r/g, "").replace(/\\n/g, "\n").replace(/\r/g, "").trim();
+  if (/^(["']).*\1$/s.test(s)) s = s.slice(1, -1).trim();
+  if (!s) throw new Error("the signing key secret is empty");
+  if (!s.includes("-----BEGIN") && /^[A-Za-z0-9+/=\s]+$/.test(s)) {
+    const dec = Buffer.from(s.replace(/\s+/g, ""), "base64").toString("latin1");
+    if (dec.trimStart().startsWith("-----BEGIN")) return normalizeKey(dec);
+    return wrapPem("PRIVATE KEY", s);
+  }
+  const m = /-----BEGIN ([A-Z0-9 ]+)-----([\s\S]*?)-----END \1-----/.exec(s);
+  if (!m) throw new Error("the signing key secret is not a PEM key (no matching BEGIN/END lines)");
+  if (m[1] === "PUBLIC KEY") throw new Error("the signing key secret holds the PUBLIC key; it needs the private key");
+  if (!/PRIVATE KEY$/.test(m[1])) throw new Error(`the signing key secret is a ${m[1]}, not a private key`);
+  return wrapPem(m[1], m[2]);
+}
+
+function wrapPem(label, body) {
+  const b64 = String(body).replace(/\s+/g, "");
+  if (!/^[A-Za-z0-9+/]+=*$/.test(b64)) throw new Error("the signing key secret's body is not base64");
+  return `-----BEGIN ${label}-----\n${b64.match(/.{1,64}/g).join("\n")}\n-----END ${label}-----\n`;
+}
+
 /** Sign bytes with a private key PEM; refuses a key that does not match the published public key. Returns the signature. */
 export function signBytes(bytes, privPem, pubPem) {
-  const priv = createPrivateKey(String(privPem));
+  const priv = createPrivateKey(normalizeKey(privPem));
   if (priv.asymmetricKeyType !== ALG) throw new Error(`the private key is ${priv.asymmetricKeyType}, not ${ALG}`);
   const sig = cSign(null, bytes, priv);
   if (!cVerify(null, bytes, createPublicKey(String(pubPem)), sig)) throw new Error("the private key does not match the published public key; nothing was signed");
@@ -92,7 +117,13 @@ function main(argv) {
     if (!key) { console.log("::notice::CYBERVIEW_MLDSA_KEY is not set; " + file + " was published without a post-quantum signature."); return 0; }
     if (!supported()) { console.log("::warning::this Node (" + process.version + ") has no ML-DSA-65; " + file + " was not signed (needs Node 24+)."); return 0; }
     if (!existsSync(PUB_PATH)) { console.log("::warning::config/pq/mldsa-65.pem is missing; nothing was signed."); return 0; }
-    const sig = signBytes(readFileSync(file), key, readFileSync(PUB_PATH, "utf8"));
+    let sig;
+    try { sig = signBytes(readFileSync(file), key, readFileSync(PUB_PATH, "utf8")); }
+    catch (e) {
+      // the message describes the key's shape or the mismatch only; OpenSSL's errors never include key bytes
+      console.log(`::warning::${file} was not signed: ${String(e && e.message || e).replace(/\s+/g, " ").slice(0, 200)}. Re-paste the whole private key file (BEGIN and END lines included) into the CYBERVIEW_MLDSA_KEY secret.`);
+      return 0;
+    }
     writeFileSync(file + ".sig", sig);
     console.log(`signed ${file} with ML-DSA-65 key ${keyId(readFileSync(PUB_PATH, "utf8"))} -> ${file}.sig (${sig.length} bytes)`);
     return 0;

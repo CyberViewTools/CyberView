@@ -4,8 +4,8 @@
   "status": "developing",
   "severity": 2,
   "date": "2026-12-02",
-  "date_note": "Publication day of the Il Fatto Quotidiano article, the only source read; the article says the data was taken between 17 and 25 November, which no second source confirms",
-  "summary": "Il Fatto Quotidiano reports, relaying a SocRadar report that it attributes to Corriere della Sera's reading of it, that over 730mila credit card numbers were stolen, about 400mila of them still active. The article says 18mila are tied to Italian issuers and that the attackers used AI-based tools, including Strix. It says it is not yet clear how many cardholders are affected. CyberView read only this article, not the SocRadar report.",
+  "date_note": "Publication day of the Il Fatto Quotidiano article, the first source; the article says the data was taken between 17 and 25 November",
+  "summary": "Il Fatto Quotidiano reports, relaying a SocRadar report, that over 730mila credit card numbers were stolen, about 400mila of them still active, and that 18mila are tied to Italian issuers. It says the attackers used AI-based tools, including Strix. Webnews, citing SOCRadar, gives 18.313 Italian cards and says Intesa Sanpaolo stated the episodes involve third-party systems, not its group's infrastructure.",
   "plain": "An Italian newspaper reports, citing a SocRadar report, that over 730mila card numbers were stolen with AI-based tools, and that 18mila are tied to Italian issuers. It is not yet clear how many cardholders are affected.",
   "exec": "Il Fatto Quotidiano, citing SocRadar, says over 730mila card numbers were stolen, 18mila tied to Italian issuers; the count of cardholders is unclear.",
   "action": "No action needed; for awareness.",
@@ -20,9 +20,9 @@
     "basis": "inferred"
   },
   "validation": {
-    "state": "single_source",
-    "checked_at": "2026-12-02T20:50:40Z",
-    "note": "Single source: ilfattoquotidiano.it (2 Dec, read). It relays a SocRadar report via Corriere della Sera; neither the SocRadar report nor the Corriere article could be found or read, and no bank or authority statement was read."
+    "state": "corroborated",
+    "checked_at": "2026-12-06T12:43:37Z",
+    "note": "Il Fatto Quotidiano (2 Dec) and Webnews (3 Dec), two independent Italian publishers, both relay the SOCRadar findings on stolen cards tied to Italian issuers; the SOCRadar report itself is cited in the separate SOCRadar event. Pages read through a summarizing fetch."
   },
   "source_tier": "established",
   "sources": [
@@ -30,6 +30,11 @@
       "name": "Il Fatto Quotidiano",
       "url": "https://www.ilfattoquotidiano.it/2026/12/02/furto-carte-credito-hacker-ai-notizie/8591000/",
       "published": "2026-12-02"
+    },
+    {
+      "name": "Webnews",
+      "url": "https://www.webnews.it/carte-rubate-intelligenza-artificiale-protezione/",
+      "published": "2026-12-03"
     }
   ],
   "evidence": [
@@ -40,6 +45,14 @@
     {
       "url": "https://www.ilfattoquotidiano.it/2026/12/02/furto-carte-credito-hacker-ai-notizie/8591000/",
       "quote": "E tra questi, 18mila riconducibili a emittenti italiani."
+    },
+    {
+      "url": "https://www.webnews.it/carte-rubate-intelligenza-artificiale-protezione/",
+      "quote": "18.313 carte riconducibili ad emittenti italiani"
+    },
+    {
+      "url": "https://www.webnews.it/carte-rubate-intelligenza-artificiale-protezione/",
+      "quote": "gli episodi riguardano sistemi di soggetti terzi, non l'infrastruttura del Gruppo"
     }
   ],
   "geo_basis": "Italy, as the article counts card numbers tied to Italian issuers; no victim city stated",
@@ -57,7 +70,7 @@
     "Strix"
   ],
   "first_seen": "2026-12-02T20:50:40Z",
-  "updated_at": "2026-12-02T21:09:57Z",
+  "updated_at": "2026-12-06T12:43:37Z",
   "review": {
     "state": "corrected",
     "at": "2026-12-02T21:10:06Z",

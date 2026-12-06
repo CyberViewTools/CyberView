@@ -21,7 +21,7 @@
     "malware"
   ],
   "actor": "UAT-7810 (Cisco Talos name)",
-  "summary": "Help Net Security reports that researchers Adam Dorian Wong and Cody Welu of Dakota State University found the LapDogs relay box network running again on new servers within a month. They reported the servers to the FBI's IC3. Cyber Security News says they examined 10 systems between November 2025 and October 2026, six beyond the four Cisco Talos disclosed in July 2026. Cisco Talos attributes the network to UAT-7810, linked to China.",
+  "summary": "Help Net Security reports that researchers Adam Dorian Wong and Cody Welu of Dakota State University found the LapDogs relay box network running again on new servers within a month. They reported the servers to the FBI's IC3. Boannews says tracing addresses led to six new servers in total, after Cisco Talos detailed four servers in July. Cisco Talos attributes the network to UAT-7810, linked to China.",
   "plain": "Researchers say a China-linked relay network used to route attacks was rebuilt on new servers within a month. They reported the servers to the FBI's IC3.",
   "exec": "Researchers say the LapDogs relay network came back on new servers within a month; they say blocking IP addresses is not enough.",
   "action": "The researchers advise that blocking IPs is not enough to thwart attacks because adversaries treat IP addresses as ephemeral, according to Help Net Security.",
@@ -43,28 +43,17 @@
       "read_depth": "full"
     },
     {
-      "name": "Cyber Security News",
-      "url": "https://cybersecuritynews.com/china-linked-hackers-routers/",
-      "published": "2026-12-03",
-      "read_depth": "full"
-    },
-    {
       "name": "Boannews (Korea)",
       "url": "https://www.boannews.com/news/articleView.html?idxno=147778",
       "published": "2026-12-04",
       "read_depth": "full"
     }
   ],
-  "evidence": [
-    {
-      "url": "https://cybersecuritynews.com/china-linked-hackers-routers/",
-      "quote": "The researchers examined 10 systems between November 2025 and October 2026."
-    }
-  ],
+  "evidence": [],
   "validation": {
     "state": "corroborated",
     "checked_at": "2026-12-06T11:22:22Z",
-    "note": "Help Net Security and Boannews (Korea) each state that the researchers found the network running again on new servers within about a month and that they reported to the FBI's IC3. Cyber Security News covers the same research but not the rebuild. The researchers' own paper (arXiv) could not be read as text."
+    "note": "Help Net Security and Boannews (Korea) each state that the researchers found the network running again on new servers within about a month and that they reported to the FBI's IC3. The researchers' own paper (arXiv) could not be read as text."
   },
   "source_tier": "established",
   "sectors": {
@@ -78,13 +67,17 @@
     "basis": "inferred"
   },
   "first_seen": "2026-12-03T06:36:18Z",
-  "updated_at": "2026-12-06T11:22:22Z",
+  "updated_at": "2026-12-06T12:14:05Z",
   "review": {
-    "state": "passed",
-    "at": "2026-12-04T13:27:58Z",
+    "state": "corrected",
+    "at": "2026-12-06T12:14:30Z",
     "first_at": "2026-12-03T08:10:43Z",
-    "note": "Compared rebuild within a month, IC3 report, 10 systems evidence, Talos UAT-7810 attribution, IP-blocking advice and single_source against Help Net Security and Cyber Security News",
-    "flags": []
+    "note": "figure and source not read: the 10 systems and Nov 2025 to Oct 2026 quote could not be found (Cyber Security News would not load; Help Net Security lacks it); removed that claim, source and evidence, and now say six new servers per Boannews",
+    "flags": [],
+    "categories": [
+      "figure",
+      "source"
+    ]
   },
-  "qa_checked_at": "2026-12-04T13:27:58Z"
+  "qa_checked_at": "2026-12-06T12:14:30Z"
 }

@@ -1,5 +1,4 @@
 {
-  "id": "microsoft-windows-11-pxhlpa64-boot-failure-kb5127936-2026-12",
   "title": "Microsoft confirms some Windows 11 devices with an old PxHlpa64.sys driver might not start after October 2026 updates",
   "date": "2026-12-02",
   "date_note": "Date of Microsoft's release health entry; the update it names was released 2026-10-28.",
@@ -20,12 +19,20 @@
   "exec": "Microsoft confirms Windows 11 devices with an old driver and virtualization-based security enabled might not start after the update; a fix is planned.",
   "action": "Microsoft advises checking the PxHlpa64.sys version in C:\\Windows\\System32\\drivers before updating and, if it is 3.1.16 or earlier, updating or uninstalling the software that installed it; its recovery workaround renames the driver.",
   "impact": "Affected devices might restart repeatedly, stop responding at the Windows logo, or open Automatic Repair or the Windows recovery screen.",
-  "products": ["Windows 11 24H2", "Windows 11 25H2", "Windows 11 26H1", "Windows 11 26H2", "PxHlpa64.sys"],
+  "products": [
+    "Windows 11 24H2",
+    "Windows 11 25H2",
+    "Windows 11 26H1",
+    "Windows 11 26H2",
+    "PxHlpa64.sys"
+  ],
   "attack": [],
   "tags": [],
   "cves": [],
   "sectors": {
-    "values": ["cross-sector"],
+    "values": [
+      "cross-sector"
+    ],
     "basis": "inferred"
   },
   "surface": {
@@ -63,5 +70,15 @@
     "note": "Microsoft's own release health entry read (status Confirmed, last updated 2026-12-02 19:35 PT); Borns IT blog relays it. Both pages read through a summarizing fetch."
   },
   "first_seen": "2026-12-06T11:41:00Z",
-  "updated_at": "2026-12-06T11:41:00Z"
+  "updated_at": "2026-12-06T11:41:00Z",
+  "review": {
+    "state": "passed",
+    "at": "2026-12-06T12:14:18Z",
+    "first_at": "2026-12-06T12:14:18Z",
+    "note": "compared date, driver versions, VBS, workaround, resolution timing and confirmed status with Microsoft release health and Borns IT; possible-duplicate flag is a different Microsoft issue",
+    "flags": [
+      "possible-duplicate"
+    ]
+  },
+  "qa_checked_at": "2026-12-06T12:14:18Z"
 }

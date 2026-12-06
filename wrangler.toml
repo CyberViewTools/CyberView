@@ -3,6 +3,8 @@
 #   /api/cams/img/<src>/<id>  World cams image relay, so visitors never contact a camera host (workers/cams/, tests/unit/cams-worker.test.mjs)
 #   /api/pq/check?host=<h>    the Tools page's post-quantum check, through Cloudflare Radar (workers/pq/, tests/unit/pq-worker.test.mjs);
 #                             needs the Worker secret RADAR_API_TOKEN, which the workflow copies from the repository secret of that name
+# and a cron trigger (workers/clock/, tests/unit/clock-worker.test.mjs) that starts collect.yml every 15 minutes, because GitHub
+# fires scheduled workflows hours late; needs the Worker secret GH_DISPATCH_TOKEN (copied from the repository secret of that name)
 name = "cyberview"
 main = "workers/router.mjs"
 compatibility_date = "2026-11-01"
@@ -11,6 +13,9 @@ routes = [
   { pattern = "cyberview.tools/api/cams/*", zone_name = "cyberview.tools" },
   { pattern = "cyberview.tools/api/pq/*", zone_name = "cyberview.tools" }
 ]
+
+[triggers]
+crons = ["11,26,41,56 * * * *"]
 
 [vars]
 SITE = "https://cyberview.tools"

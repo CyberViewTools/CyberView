@@ -86,6 +86,8 @@ export async function posture(domain) {
     tls_rpt: rpt ? txts(rpt).some((s) => /^v=TLSRPTv1\b/i.test(s)) : null,
     https: secure ? secure.status > 0 : false,
     redirect_https: plain ? (/^https:\/\//i.test(loc) && plain.status >= 300 && plain.status < 400) : null,
+    https_status: secure ? secure.status : null,
+    https_location: next ? (nh ? "https://" + nh.toLowerCase() + "/" : "elsewhere") : null,
     hsts: hstsVal,
     hsts_host: hstsVal ? hstsHost : null,
     security_txt: sec ? /^\s*contact\s*:/im.test(secText) : null,

@@ -71,7 +71,7 @@ test("posture gathers the public facts", async () => {
   };
   const p = await posture("acme.ca");
   assert.deepEqual({ ...p, checked_at: "" }, { domain: "acme.ca", dnssec: true, caa: ["letsencrypt.org"], mx: true, null_mx: false, spf: { all: "-all" }, dmarc: { p: "reject" },
-    mta_sts: true, tls_rpt: false, https: true, redirect_https: true, hsts: { max_age: 31536000, subdomains: false, preload: false }, hsts_host: "acme.ca", security_txt: true, checked_at: "" });
+    mta_sts: true, tls_rpt: false, https: true, redirect_https: true, hsts: { max_age: 31536000, subdomains: false, preload: false }, https_status: 200, https_location: null, hsts_host: "acme.ca", security_txt: true, checked_at: "" });
   assert.ok(sent.every((x) => !JSON.stringify(x.init.headers || {}).includes("cookie")));
 });
 
@@ -95,7 +95,7 @@ test("the routes: names and posture need only a public domain, and refuse anythi
 
 test("looksInternal and rank: public names before internal-looking ones", async () => {
   const { looksInternal } = await import("../../workers/pq/src/discover.mjs");
-  for (const h of ["udai.corp.acme.ca", "cc-gamma.iad.acme.ca", "dev2.acme.ca", "tes.integ.acme.ca", "staging-api.acme.ca", "aea-console-canary.aea.acme.ca"])
+  for (const h of ["udai.corp.acme.ca", "cc-gamma.iad.acme.ca", "dev2.acme.ca", "tes.integ.acme.ca", "staging-api.acme.ca", "aea-console-canary.aea.acme.ca", "aero-standard-njtesting.acme.ca", "vitesting001.acme.ca"])
     assert.equal(looksInternal(h, "acme.ca"), true, h);
   for (const h of ["shop.acme.ca", "developer.acme.ca", "music.acme.ca", "testimonials.acme.ca", "advertising-ai.acme.ca"])
     assert.equal(looksInternal(h, "acme.ca"), false, h);

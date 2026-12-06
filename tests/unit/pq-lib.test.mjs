@@ -147,3 +147,12 @@ test("posture: SPF size, DKIM, name servers, RPKI, expired security.txt; takeove
   assert.equal(P.takeover({ domain: "acme.ca", takeover: { checked: 20, dangling: 0, services: [] } }).state, "good");
   assert.equal(P.takeover({ domain: "acme.ca", takeover: null }), null);
 });
+
+test("withHeaders: Mozilla's grade always, its HSTS only when CyberView was refused", () => {
+  const h = { observatory: { grade: "C", hsts: { max_age: 47474747, subdomains: true, preload: true }, destination: "https://www.acme.ca/" } };
+  const refused = P.withHeaders({ domain: "acme.ca", https: true, https_unreadable: true, hsts: null }, h);
+  assert.equal(refused.hsts_source, "observatory"); assert.equal(refused.hsts_host, "www.acme.ca"); assert.equal(refused.hsts.max_age, 47474747);
+  const read = P.withHeaders({ domain: "acme.ca", https: true, https_unreadable: false, hsts: null, hsts_source: "cyberview" }, h);
+  assert.equal(read.hsts, null); assert.equal(read.hsts_source, "cyberview"); assert.equal(read.observatory.grade, "C");
+  assert.deepEqual(P.withHeaders({ domain: "acme.ca" }, null), { domain: "acme.ca" });
+});

@@ -12,7 +12,7 @@ export const DOH = "https://cloudflare-dns.com/dns-query";
 /** HTTPS, alternative HTTPS and admin panels, DNS over TLS, IMAP and POP3 over TLS, SMTP submission over TLS. */
 export const PORTS = [443, 8443, 853, 993, 995, 465];
 import { discover } from "./discover.mjs";
-import { posture } from "./posture.mjs";
+import { posture, headersCheck } from "./posture.mjs";
 const TTL = 3600;
 const FRESH_FLOOR_MS = 5 * 60e3;
 const TIMEOUT_MS = 20000;
@@ -90,20 +90,20 @@ const json = (status, obj, cache = "no-store") => new Response(JSON.stringify(ob
 
 /** /api/pq/names (certificate-log discovery) and /api/pq/posture (domain security facts): a public domain only, cached
  *  a day (names) or an hour (posture) at the edge by domain. Neither needs the Radar token. */
-export const ANSWER_V = 9;
+export const ANSWER_V = 10;
 async function domainRoute(url, ctx) {
   const domain = cleanHost(url.searchParams.get("domain"));
   if (!domain) return json(400, { error: "bad-host" });
-  const names = url.pathname === "/api/pq/names", ttl = names ? 86400 : 3600;
+  const names = url.pathname === "/api/pq/names", heads = url.pathname === "/api/pq/headers", ttl = names ? 86400 : 3600;
   const cache = typeof caches !== "undefined" ? caches.default : null;
   // ANSWER_V: raise it whenever discover.mjs or posture.mjs change what they answer, so cached answers of the old shape are not served
   const key = new Request(url.origin + url.pathname + "?domain=" + encodeURIComponent(domain) + "&v=" + ANSWER_V);
   if (cache) { const hit = await cache.match(key); if (hit) return hit; }
   let out;
-  try { out = names ? await discover(domain, resolves, dnsq) : await posture(domain); } catch { return json(502, { error: "unreachable" }); }
+  try { out = names ? await discover(domain, resolves, dnsq) : heads ? await headersCheck(domain) : await posture(domain); } catch { return json(502, { error: "unreachable" }); }
   // a names answer missing a log (crt.sh is often slow) is kept an hour, not a day, so the next check can get both
   // an answer missing a source that is often slow (crt.sh, the Observatory, RIPEstat) is kept a short time, so the next check retries it
-  const partial = names ? !/ and /.test(out.source || "") : !!(out.observatory_error || out.routing_error);
+  const partial = names ? !/ and /.test(out.source || "") : !!(out.observatory_error || out.routing_error);   // headers: an error is retried after 5 min
   const res = json(200, out, `public, max-age=${partial ? (names ? 3600 : 300) : ttl}`);
   if (cache && ctx && ctx.waitUntil) ctx.waitUntil(cache.put(key, res.clone()));
   return res;
@@ -113,7 +113,7 @@ export default {
   async fetch(req, env, ctx) {
     if (req.method !== "GET") return json(405, { error: "method-not-allowed" });
     const url = new URL(req.url);
-    if (url.pathname === "/api/pq/names" || url.pathname === "/api/pq/posture") return domainRoute(url, ctx);
+    if (url.pathname === "/api/pq/names" || url.pathname === "/api/pq/posture" || url.pathname === "/api/pq/headers") return domainRoute(url, ctx);
     if (url.pathname !== "/api/pq/check") return json(404, { error: "not-found" });
     const host = cleanHost(url.searchParams.get("host"));
     if (!host) return json(400, { error: "bad-host" });

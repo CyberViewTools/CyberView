@@ -129,7 +129,12 @@
     // names found in public certificate logs (workers/pq/src/discover.mjs), tested after the common names
     var found = subs ? getJson("/api/pq/names?domain=" + encodeURIComponent(b)) : Promise.resolve(null);
     var facts = getJson("/api/pq/posture?domain=" + encodeURIComponent(b));
-    Promise.all([facts, found]).then(function (x) { safe(function () { renderPosture(x[0], x[1]); }); });
+    var heads = getJson("/api/pq/headers?domain=" + encodeURIComponent(b));    // Mozilla's scan: slow, so drawn in when it lands
+    Promise.all([facts, found]).then(function (x) {
+      if (current.domain !== b) return;
+      safe(function () { renderPosture(x[0], x[1]); });
+      heads.then(function (h) { if (current.domain === b && h && h.observatory) safe(function () { renderPosture(P.withHeaders(x[0], h), x[1]); }); });
+    });
     runAll(names.map(function (h) { return { host: h, port: 443 }; }), fresh, progress).then(function () {
       return found.then(function (f) {
         var more = f && Array.isArray(f.names) ? f.names.map(P.clean).filter(function (h) { return h && h.slice(-(b.length + 1)) === "." + b && names.indexOf(h) < 0; }).slice(0, 15) : [];

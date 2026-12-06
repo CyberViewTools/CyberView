@@ -120,6 +120,23 @@
   /** Should a failed test be tried once more? (busy, or no answer that gave no reason) */
   L.retryable = function (row) { return row && (row.error === "busy" || (row.error === "unreachable" && row.reason !== "refused" && row.reason !== "dns")); };
 
+  /** Merge the separate Mozilla Observatory answer (/api/pq/headers) into the posture facts: its grade always, and its HSTS
+      reading only when CyberView's own HTTPS request was refused, marked as Mozilla's. Returns a new object. */
+  L.withHeaders = function (p, h) {
+    if (!p || typeof p !== "object") return p;
+    var o = h && typeof h === "object" && h.observatory && typeof h.observatory === "object" ? h.observatory : null, out = {}, k;
+    for (k in p) if (Object.prototype.hasOwnProperty.call(p, k)) out[k] = p[k];
+    if (!o) return out;
+    out.observatory = o;
+    if (p.https_unreadable === true && o.hsts !== undefined) {
+      out.hsts = o.hsts && typeof o.hsts === "object" ? o.hsts : null;
+      out.hsts_source = "observatory";
+      var host = typeof o.destination === "string" ? (/^https:\/\/([^\/:?#]+)/i.exec(o.destination) || [])[1] : "";
+      out.hsts_host = host ? L.clean(host) : null;
+    }
+    return out;
+  };
+
   /** Domain security facts (workers/pq posture) -> checklist [{ key, title, state: good|warn|bad|info, text }]. */
   L.posture = function (p) {
     if (!p || typeof p !== "object") return [];

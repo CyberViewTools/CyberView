@@ -63,3 +63,26 @@ test("share link round trip", () => {
   assert.equal(P.fromHash("#d=localhost"), null);
   assert.equal(P.fromHash("#d=%E0%A4%A"), null);
 });
+
+test("label says why a test failed, and retryable picks only failures worth a second try", () => {
+  assert.equal(P.label({ exists: false }).text, "Not in DNS");
+  assert.equal(P.label({ pq: true }).text, "Yes");
+  assert.equal(P.label({ error: "unreachable", reason: "refused" }).text, "Port not open");
+  assert.equal(P.label({ error: "unreachable", reason: "tls" }).cls, "no");
+  assert.equal(P.label({ error: "unreachable", reason: "" }).text, "No TLS 1.3 answer");
+  assert.equal(P.retryable({ error: "busy" }), true);
+  assert.equal(P.retryable({ error: "unreachable", reason: "timeout" }), true);
+  assert.equal(P.retryable({ error: "unreachable", reason: "refused" }), false);
+  assert.equal(P.retryable({ pq: false }), false);
+});
+
+test("posture turns public facts into a plain checklist", () => {
+  const items = P.posture({ domain: "acme.ca", dnssec: false, caa: [], mx: true, null_mx: false, spf: { all: "~all" }, dmarc: { p: "none" },
+    mta_sts: false, tls_rpt: false, https: true, redirect_https: true, hsts: null, security_txt: false });
+  const st = Object.fromEntries(items.map((x) => [x.key, x.state]));
+  assert.deepEqual(st, { redirect: "good", hsts: "bad", dnssec: "warn", caa: "warn", spf: "warn", dmarc: "warn", "mta-sts": "warn", "tls-rpt": "info", "security-txt": "warn" });
+  const good = P.posture({ domain: "acme.ca", dnssec: true, caa: ["letsencrypt.org"], mx: false, null_mx: true, spf: { all: "-all" }, dmarc: { p: "reject" },
+    https: true, redirect_https: true, hsts: { max_age: 63072000, subdomains: true, preload: true }, security_txt: true });
+  assert.ok(good.every((x) => x.state === "good" || x.state === "info"));
+  assert.deepEqual(P.posture(null), []);
+});

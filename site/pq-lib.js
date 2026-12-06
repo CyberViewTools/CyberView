@@ -102,5 +102,64 @@
     return d ? { domain: d, subs: q.s !== "0", ports: q.p === "1" } : null;
   };
 
+  /** How a row is shown: { text, cls, note }. A failed test says why when the test said why. */
+  L.label = function (row) {
+    if (row.exists === false) return { text: "Not in DNS", cls: "none", note: "" };
+    if (row.pq === true) return { text: "Yes", cls: "yes", note: "" };
+    if (row.pq === false) return { text: "No", cls: "no", note: "" };
+    var e = row.error, r = row.reason;
+    if (e === "busy") return { text: "Busy", cls: "none", note: "Too many tests right now; Retest in a minute." };
+    if (e === "not-configured") return { text: "Not checked", cls: "none", note: "" };
+    if (r === "refused") return { text: "Port not open", cls: "none", note: "Nothing answers on this port." };
+    if (r === "timeout") return { text: "Timed out", cls: "none", note: "No answer in time; it may block tests." };
+    if (r === "dns") return { text: "Not in DNS", cls: "none", note: "" };
+    if (r === "tls") return { text: "No TLS 1.3", cls: "no", note: "Answers, but not with TLS 1.3, so no post-quantum key exchange is possible." };
+    return { text: "No TLS 1.3 answer", cls: "none", note: "Nothing answered a TLS 1.3 test here: the port may be closed or the service may block tests." };
+  };
+
+  /** Should a failed test be tried once more? (busy, or no answer that gave no reason) */
+  L.retryable = function (row) { return row && (row.error === "busy" || (row.error === "unreachable" && row.reason !== "refused" && row.reason !== "dns")); };
+
+  /** Domain security facts (workers/pq posture) -> checklist [{ key, title, state: good|warn|bad|info, text }]. */
+  L.posture = function (p) {
+    if (!p || typeof p !== "object") return [];
+    var out = [], d = L.base(p.domain || "") || "this domain";
+    function add(key, title, state, text) { out.push({ key: key, title: title, state: state, text: text }); }
+    if (p.redirect_https === true) add("redirect", "HTTPS redirect", "good", "http://" + d + " sends visitors to https://.");
+    else if (p.redirect_https === false) add("redirect", "HTTPS redirect", p.https ? "bad" : "info", p.https ? "http://" + d + " does not send visitors to https://, so a first visit can be read or changed on the way." : "Nothing answers on http:// or https:// at " + d + " itself.");
+    if (p.https) {
+      var h = p.hsts;
+      if (h && h.max_age >= 15768000) add("hsts", "HSTS", "good", "Browsers are told to use HTTPS only, for " + Math.round(h.max_age / 86400) + " days" + (h.subdomains ? ", subdomains too" : "") + (h.preload ? ", and it asks to be preloaded" : "") + ".");
+      else if (h && h.max_age > 0) add("hsts", "HSTS", "warn", "HSTS is set but short (" + Math.round(h.max_age / 86400) + " days); six months or more is recommended.");
+      else add("hsts", "HSTS", "bad", "No HSTS header: browsers may connect without encryption before being redirected.");
+    }
+    if (p.dnssec === true) add("dnssec", "DNSSEC", "good", "DNS answers for " + d + " are signed and were validated.");
+    else if (p.dnssec === false) add("dnssec", "DNSSEC", "warn", "DNS answers are not signed with DNSSEC, so a forged answer cannot be detected.");
+    if (Array.isArray(p.caa)) {
+      if (p.caa.length) add("caa", "Certificate authorities (CAA)", "good", "Only " + p.caa.slice(0, 4).join(", ") + (p.caa.length > 4 ? " and others" : "") + " may issue certificates for " + d + ".");
+      else add("caa", "Certificate authorities (CAA)", "warn", "No CAA record: any certificate authority may issue a certificate for " + d + ".");
+    }
+    if (p.spf === false) add("spf", "SPF (who may send its mail)", p.null_mx ? "warn" : "bad", "No SPF record, so anyone can send mail that claims to be from " + d + ".");
+    else if (p.spf && typeof p.spf === "object") {
+      var all = p.spf.all || "";
+      if (all === "-all") add("spf", "SPF (who may send its mail)", "good", "Lists its mail servers and rejects all others (-all).");
+      else if (all === "~all") add("spf", "SPF (who may send its mail)", "warn", "Lists its mail servers but only marks others as suspicious (~all).");
+      else add("spf", "SPF (who may send its mail)", "bad", "An SPF record exists but does not reject other senders" + (all ? " (" + all + ")" : "") + ".");
+    }
+    if (p.dmarc === false) add("dmarc", "DMARC", "bad", "No DMARC policy: receivers are not told to reject mail forged in " + d + "'s name.");
+    else if (p.dmarc && typeof p.dmarc === "object") {
+      var pol = p.dmarc.p;
+      if (pol === "reject" || pol === "quarantine") add("dmarc", "DMARC", "good", "Receivers are told to " + (pol === "reject" ? "reject" : "quarantine") + " mail that fails the checks.");
+      else add("dmarc", "DMARC", "warn", "DMARC is set to monitor only (p=none): forged mail is still delivered.");
+    }
+    if (p.mx === true) {
+      add("mta-sts", "Encrypted mail delivery (MTA-STS)", p.mta_sts ? "good" : "warn", p.mta_sts ? "Other mail servers are told to deliver to it over verified TLS only." : "No MTA-STS: mail sent to " + d + " can be downgraded to unencrypted on the way.");
+      add("tls-rpt", "Mail TLS reports (TLS-RPT)", p.tls_rpt ? "good" : "info", p.tls_rpt ? "It asks for reports when encrypted delivery fails." : "No TLS-RPT: it is not told when encrypted delivery to it fails.");
+    } else if (p.null_mx) add("mx", "Mail", "info", d + " says it receives no mail (null MX).");
+    if (p.security_txt === true) add("security-txt", "security.txt", "good", "Publishes how to report a security problem (/.well-known/security.txt).");
+    else if (p.security_txt === false && p.https) add("security-txt", "security.txt", "warn", "No security.txt: researchers have no published way to report a problem.");
+    return out;
+  };
+
   if (typeof module !== "undefined" && module.exports) module.exports = L; else root.CVPQ = L;
 })(typeof window !== "undefined" ? window : this);

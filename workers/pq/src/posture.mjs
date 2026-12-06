@@ -60,6 +60,17 @@ export async function posture(domain) {
     timed("https://" + domain + "/.well-known/security.txt", { method: "GET", redirect: "follow", headers: { "user-agent": UA } }),
   ]);
   const loc = plain ? String(plain.headers.get("location") || "") : "";
+  // a bare domain that only redirects (amazon.com -> www.amazon.com) usually sets HSTS on the site it sends people to:
+  // follow one HTTPS redirect to a host under the same domain and read HSTS there when the bare domain has none
+  let hstsHost = domain, hstsVal = secure ? hsts(secure.headers.get("strict-transport-security")) : null;
+  const next = secure && secure.status >= 300 && secure.status < 400 ? String(secure.headers.get("location") || "") : "";
+  const nh = (/^https:\/\/([a-z0-9.-]+)(?::443)?(?:[/?#]|$)/i.exec(next) || [])[1];
+  if (!hstsVal && nh && nh.toLowerCase() !== domain && nh.toLowerCase().endsWith("." + domain)) {
+    const r = await timed("https://" + nh.toLowerCase() + "/", { method: "GET", redirect: "manual", headers: { "user-agent": UA } });
+    const v = r ? hsts(r.headers.get("strict-transport-security")) : null;
+    try { if (r && r.body) await r.body.cancel(); } catch {}
+    if (v) { hstsVal = v; hstsHost = nh.toLowerCase(); }
+  }
   let secText = "";
   if (sec && sec.ok && /text\/plain/i.test(sec.headers.get("content-type") || "")) secText = (await sec.text().catch(() => "")).slice(0, 20000);
   for (const r of [plain, secure]) { try { if (r && r.body) await r.body.cancel(); } catch {} }
@@ -75,7 +86,8 @@ export async function posture(domain) {
     tls_rpt: rpt ? txts(rpt).some((s) => /^v=TLSRPTv1\b/i.test(s)) : null,
     https: secure ? secure.status > 0 : false,
     redirect_https: plain ? (/^https:\/\//i.test(loc) && plain.status >= 300 && plain.status < 400) : null,
-    hsts: secure ? hsts(secure.headers.get("strict-transport-security")) : null,
+    hsts: hstsVal,
+    hsts_host: hstsVal ? hstsHost : null,
     security_txt: sec ? /^\s*contact\s*:/im.test(secText) : null,
     checked_at: new Date().toISOString().replace(/\.\d+Z$/, "Z"),
   };

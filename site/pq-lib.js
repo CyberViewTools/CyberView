@@ -129,8 +129,9 @@
     else if (p.redirect_https === false) add("redirect", "HTTPS redirect", p.https ? "bad" : "info", p.https ? "http://" + d + " does not send visitors to https://, so a first visit can be read or changed on the way." : "Nothing answers on http:// or https:// at " + d + " itself.");
     if (p.https) {
       var h = p.hsts;
-      if (h && h.max_age >= 15768000) add("hsts", "HSTS", "good", "Browsers are told to use HTTPS only, for " + Math.round(h.max_age / 86400) + " days" + (h.subdomains ? ", subdomains too" : "") + (h.preload ? ", and it asks to be preloaded" : "") + ".");
-      else if (h && h.max_age > 0) add("hsts", "HSTS", "warn", "HSTS is set but short (" + Math.round(h.max_age / 86400) + " days); six months or more is recommended.");
+      var on = p.hsts_host && p.hsts_host !== p.domain ? " (set on " + L.clean(p.hsts_host) + ", where " + d + " sends visitors)" : "";
+      if (h && h.max_age >= 15768000) add("hsts", "HSTS", "good", "Browsers are told to use HTTPS only" + on + ", for " + Math.round(h.max_age / 86400) + " days" + (h.subdomains ? ", subdomains too" : "") + (h.preload ? ", and it asks to be preloaded" : "") + ".");
+      else if (h && h.max_age > 0) add("hsts", "HSTS", "warn", "HSTS is set" + on + " but short (" + Math.round(h.max_age / 86400) + " days); six months or more is recommended.");
       else add("hsts", "HSTS", "bad", "No HSTS header: browsers may connect without encryption before being redirected.");
     }
     if (p.dnssec === true) add("dnssec", "DNSSEC", "good", "DNS answers for " + d + " are signed and were validated.");
@@ -159,6 +160,22 @@
     if (p.security_txt === true) add("security-txt", "security.txt", "good", "Publishes how to report a security problem (/.well-known/security.txt).");
     else if (p.security_txt === false && p.https) add("security-txt", "security.txt", "warn", "No security.txt: researchers have no published way to report a problem.");
     return out;
+  };
+
+  /** The exposure finding from /api/pq/names: internal-looking names in public certificate logs that have a public DNS address.
+      Returns one checklist item, or null when the logs were not read. */
+  L.exposure = function (n) {
+    if (!n || typeof n !== "object" || !n.internal || typeof n.internal !== "object") return null;
+    var i = n.internal, d = L.base(n.domain || "") || "this domain";
+    var found = Math.max(0, Math.floor(+i.found || 0)), pub = Math.max(0, Math.floor(+i.public_dns || 0)), checked = Math.max(0, Math.floor(+i.checked || 0));
+    var ex = (Array.isArray(i.examples) ? i.examples : []).map(L.clean).filter(function (h) { return h && h.slice(-(d.length + 1)) === "." + d; }).slice(0, 10);
+    var title = "Internal names in public view";
+    if (!found) return { key: "internal", title: title, state: "good", text: "No internal-looking names (corp, staging, test and the like) in public certificate logs.", names: [] };
+    var text = found + " name" + (found === 1 ? "" : "s") + " that look internal, pre-production or test (corp, staging, test, beta and the like) " + (found === 1 ? "is" : "are") +
+      " listed in public certificate logs, where anyone can read them";
+    if (pub) text += "; " + pub + " of the " + checked + " checked " + (pub === 1 ? "has" : "have") + " an address in public DNS. Check each is meant to be reachable from the internet and is patched like the main site.";
+    else text += "; none of the " + checked + " checked has an address in public DNS, so they may be reachable only inside the company.";
+    return { key: "internal", title: title, state: pub ? "bad" : "warn", text: text, names: ex };
   };
 
   if (typeof module !== "undefined" && module.exports) module.exports = L; else root.CVPQ = L;

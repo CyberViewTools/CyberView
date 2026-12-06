@@ -114,3 +114,36 @@ test("posture: Mozilla's answer is named with its scan time, and its grade is sh
   assert.equal(o.state, "warn"); assert.match(o.text, /^Grade C \(score 50\)/); assert.match(o.text, /Missing or weak: Content-Security-Policy, X-Frame-Options or frame-ancestors\./);
   assert.equal(P.posture({ domain: "acme.ca", observatory: { grade: "<b>" } }).find((x) => x.key === "observatory"), undefined);
 });
+
+test("posture: preload list, certificates, IPv6, MTA-STS mode and DMARC reporting", () => {
+  const now = Date.now(), iso = (d) => new Date(now + d * 86400000).toISOString();
+  const items = P.posture({ domain: "acme.ca", https: true, hsts: { max_age: 31536000 }, hsts_preload_list: "unknown", ipv6: false, mx: true, mta_sts: true, mta_sts_mode: "testing",
+    dmarc: { p: "reject", rua: false, pct: 50 }, certs: { count: 3, soonest_not_after: iso(5), newest_not_after: iso(300), issuers: ["Let's Encrypt R11"] } });
+  const st = Object.fromEntries(items.map((x) => [x.key, x]));
+  assert.equal(st.preload.state, "info"); assert.match(st.preload.text, /not on the HTTPS-only list/);
+  assert.equal(st.certs.state, "bad"); assert.match(st.certs.text, /expires in [45] days/);
+  assert.equal(st.ipv6.state, "info");
+  assert.equal(st["mta-sts"].state, "warn"); assert.match(st["mta-sts"].text, /testing mode/);
+  assert.equal(st.dmarc.state, "warn"); assert.match(st.dmarc.text, /only 50% /); assert.match(st.dmarc.text, /No aggregate reports/);
+  const ok = Object.fromEntries(P.posture({ domain: "acme.ca", https: true, hsts_preload_list: "preloaded", ipv6: true, mx: true, mta_sts: true, mta_sts_mode: "enforce",
+    dmarc: { p: "reject", rua: true, pct: 100 }, certs: { count: 1, soonest_not_after: iso(60), issuers: [] } }).map((x) => [x.key, x.state]));
+  for (const k of ["preload", "certs", "ipv6", "mta-sts", "dmarc"]) assert.equal(ok[k], "good", k);
+  const o = P.posture({ domain: "acme.ca", observatory: { grade: "B", headers: { cookies: { pass: false } } } }).find((x) => x.key === "observatory");
+  assert.match(o.text, /cookies sent without the Secure flag/);
+});
+
+test("posture: SPF size, DKIM, name servers, RPKI, expired security.txt; takeover by count only", () => {
+  const st = Object.fromEntries(P.posture({ domain: "acme.ca", https: true, spf: { all: "-all" }, spf_lookups: 12, dkim: [], mx: true,
+    ns: { count: 4, providers: ["awsdns.org", "awsdns.com"] }, routing: { asn: 16509, holder: "AMAZON-02", prefix: "192.0.2.0/24", rpki: "not-found" },
+    security_txt: true, security_txt_expired: true, security_txt_expires: "2025-01-01T00:00:00Z" }).map((x) => [x.key, x]));
+  assert.equal(st["spf-lookups"].state, "bad"); assert.equal(st.dkim.state, "info"); assert.equal(st.ns.state, "info");
+  assert.equal(st.rpki.state, "warn"); assert.match(st.rpki.text, /AS16509 \(AMAZON-02\)/);
+  assert.equal(st["security-txt"].state, "warn"); assert.match(st["security-txt"].text, /expired on 2025-01-01/);
+  const ok = Object.fromEntries(P.posture({ domain: "acme.ca", spf: { all: "-all" }, spf_lookups: 3, dkim: ["selector1"], ns: { count: 4, providers: ["awsdns.org", "ultradns.net"] },
+    routing: { asn: 13335, prefix: "104.16.0.0/13", rpki: "valid" } }).map((x) => [x.key, x.state]));
+  assert.equal(ok["spf-lookups"], undefined); assert.equal(ok.dkim, "good"); assert.equal(ok.ns, "good"); assert.equal(ok.rpki, "good");
+  const t = P.takeover({ domain: "acme.ca", takeover: { checked: 20, dangling: 2, services: ["Azure App Service"] } });
+  assert.equal(t.state, "bad"); assert.match(t.text, /^2 names under acme\.ca point at names on Azure App Service that no longer exist\./);
+  assert.equal(P.takeover({ domain: "acme.ca", takeover: { checked: 20, dangling: 0, services: [] } }).state, "good");
+  assert.equal(P.takeover({ domain: "acme.ca", takeover: null }), null);
+});

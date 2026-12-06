@@ -165,6 +165,8 @@
   function renderPosture(p, names) {
     var list = $("pqPostureList"), sec = $("pqPosture"), items = P.posture(p), ex = P.exposure(names);
     if (ex) items.unshift(ex);
+    var tk = P.takeover(names);
+    if (tk) items.unshift(tk);
     clear(list);
     if (!items.length) { sec.hidden = true; return; }
     var good = items.filter(function (x) { return x.state === "good"; }).length, scored = items.filter(function (x) { return x.state !== "info"; }).length;

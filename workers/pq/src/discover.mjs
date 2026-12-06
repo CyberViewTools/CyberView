@@ -14,6 +14,7 @@ const MAX_BYTES = 3 * 1024 * 1024;
 const MAX_DNS_CHECKS = 24;
 const MAX_INTERNAL_CHECKS = 30;     // internal-looking names checked in DNS for the exposure finding
 const MAX_INTERNAL_SHOWN = 10;
+const MAX_DANGLING_CHECKS = 30;    // names with no address whose CNAME is checked for a takeover risk
 const TIMEOUT_MS = 12000;
 
 /** Pure: every hostname under `domain` that appears in a log answer's text, with how often. Wildcards lose their "*.". */
@@ -29,6 +30,22 @@ export function namesIn(text, domain) {
   }
   return out;
 }
+
+/** Hosting services where a name that a CNAME points at can be claimed by anyone once the owner deletes it (the
+    "subdomain takeover" pattern). Only reported when that target name no longer exists in DNS. */
+export const TAKEOVER = [
+  [/\.s3(?:[.-][a-z0-9-]+)?\.amazonaws\.com\.?$/i, "Amazon S3"], [/\.elasticbeanstalk\.com\.?$/i, "AWS Elastic Beanstalk"],
+  [/\.azurewebsites\.net\.?$/i, "Azure App Service"], [/\.cloudapp\.(?:net|azure\.com)\.?$/i, "Azure Cloud Services"],
+  [/\.trafficmanager\.net\.?$/i, "Azure Traffic Manager"], [/\.blob\.core\.windows\.net\.?$/i, "Azure Storage"],
+  [/\.azureedge\.net\.?$/i, "Azure CDN"], [/\.azurefd\.net\.?$/i, "Azure Front Door"],
+  [/\.herokuapp\.com\.?$|\.herokudns\.com\.?$/i, "Heroku"], [/\.github\.io\.?$/i, "GitHub Pages"],
+  [/\.pantheonsite\.io\.?$/i, "Pantheon"], [/\.ghost\.io\.?$/i, "Ghost"], [/\.surge\.sh\.?$/i, "Surge"],
+  [/\.bitbucket\.io\.?$/i, "Bitbucket"], [/\.netlify\.(?:app|com)\.?$/i, "Netlify"], [/\.fly\.dev\.?$/i, "Fly.io"],
+  [/\.readthedocs\.io\.?$/i, "Read the Docs"], [/\.wordpress\.com\.?$/i, "WordPress.com"], [/\.zendesk\.com\.?$/i, "Zendesk"],
+];
+
+/** Pure: which takeover-prone service a CNAME target belongs to, or "". */
+export function takeoverService(target) { const t = String(target || ""); for (const [re, n] of TAKEOVER) if (re.test(t)) return n; return ""; }
 
 /** Labels that mark a name as internal, pre-production or test rather than one the public is meant to use. */
 export const INTERNAL = new Set(["corp", "internal", "intranet", "int", "integ", "intg", "dev", "devel", "development", "test", "testing", "tst",
@@ -77,7 +94,22 @@ async function get(url, ms = TIMEOUT_MS) {
 }
 
 /** Names for a domain from both logs, DNS-checked with `resolves(host) -> true|false|null`. */
-export async function discover(domain, resolves) {
+/** For names with no address: does a CNAME point at a takeover-prone service whose name no longer exists?
+    `dnsq(name, type) -> DoH JSON | null`. Returns [{ host, service }]. */
+export async function danglers(names, dnsq) {
+  const out = [];
+  await Promise.all(names.slice(0, MAX_DANGLING_CHECKS).map(async (h) => {
+    const r = await dnsq(h, "CNAME").catch(() => null);
+    const c = r && Array.isArray(r.Answer) ? r.Answer.find((x) => x && x.type === 5) : null;
+    const target = c ? String(c.data || "").toLowerCase() : "", service = takeoverService(target);
+    if (!service) return;
+    const t = await dnsq(target.replace(/\.$/, ""), "A").catch(() => null);
+    if (t && t.Status === 3) out.push({ host: h, service });
+  }));
+  return out;
+}
+
+export async function discover(domain, resolves, dnsq = null) {
   const [a, b] = await Promise.all([
     get(CERTSPOTTER + "?domain=" + encodeURIComponent(domain) + "&include_subdomains=true&expand=dns_names"),
     get(CRTSH + "?q=" + encodeURIComponent("%." + domain) + "&output=json&exclude=expired", 25000),   // crt.sh is slow for big domains
@@ -97,6 +129,11 @@ export async function discover(domain, resolves) {
   const live = [];
   order.forEach((h, i) => { if (checks[i] !== false && live.length < MAX_NAMES) live.push(h); });
   const exposed = innerCheck.filter((h, i) => innerRes[i] === true);
+  const noAddr = order.filter((h, i) => checks[i] === false).concat(innerCheck.filter((h, i) => innerRes[i] === false));
+  const dangling = dnsq ? await danglers(noAddr, dnsq) : [];
+  const services = [...new Set(dangling.map((x) => x.service))];
   return { domain, names: live, found: counts.size, source,
-    internal: { found: inner.length, checked: innerCheck.length, public_dns: exposed.length, examples: exposed.slice(0, MAX_INTERNAL_SHOWN) } };
+    internal: { found: inner.length, checked: innerCheck.length, public_dns: exposed.length, examples: exposed.slice(0, MAX_INTERNAL_SHOWN) },
+    // takeover risks: counted and the services named, never the host names, so the answer is not a list of targets
+    takeover: dnsq ? { checked: Math.min(noAddr.length, MAX_DANGLING_CHECKS), dangling: dangling.length, services } : null };
 }

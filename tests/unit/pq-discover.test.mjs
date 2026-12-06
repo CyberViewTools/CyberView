@@ -37,7 +37,7 @@ test("discover merges both logs, keeps only names in DNS, and caps the list", as
   assert.equal(out.names.length, MAX_NAMES);
   globalThis.fetch = async () => new Response("busy", { status: 503 });
   assert.deepEqual(await discover("acme.ca", async () => true), { domain: "acme.ca", names: [], found: 0, source: "",
-    internal: { found: 0, checked: 0, public_dns: 0, examples: [] } });
+    internal: { found: 0, checked: 0, public_dns: 0, examples: [] }, takeover: null });
 });
 
 test("txts, caaIssuers and hsts read DNS and headers", () => {
@@ -57,6 +57,7 @@ test("posture gathers the public facts", async () => {
     if (type === "MX") return { Status: 0, Answer: [{ type: 15, data: "10 mx.acme.ca." }] };
     if (name === "acme.ca") return { Status: 0, Answer: [{ type: 16, data: '"v=spf1 mx -all"' }] };
     if (name === "_dmarc.acme.ca") return { Status: 0, Answer: [{ type: 16, data: '"v=DMARC1; p=reject; rua=mailto:d@acme.ca"' }] };
+    if (name === "google._domainkey.acme.ca") return { Status: 0, Answer: [{ type: 16, data: '"v=DKIM1; k=rsa; p=MIIB"' }] };
     if (name === "_mta-sts.acme.ca") return { Status: 0, Answer: [{ type: 16, data: '"v=STSv1; id=1"' }] };
     return { Status: 3 };
   };
@@ -66,12 +67,16 @@ test("posture gathers the public facts", async () => {
     if (s.startsWith(DOH)) { const q = new URL(s); return new Response(JSON.stringify(dnsAnswer(q.searchParams.get("name"), q.searchParams.get("type")))); }
     if (s === "http://acme.ca/") return new Response(null, { status: 301, headers: { location: "https://acme.ca/" } });
     if (s === "https://acme.ca/") return new Response("ok", { headers: { "strict-transport-security": "max-age=31536000" } });
+    if (s === "https://mta-sts.acme.ca/.well-known/mta-sts.txt") return new Response("version: STSv1\nmode: enforce\nmx: mx.acme.ca\nmax_age: 86400\n");
+    if (s.startsWith("https://hstspreload.org/")) return new Response('{"name":"acme.ca","status":"preloaded"}');
+    if (s.startsWith("https://api.certspotter.com/")) return new Response('[{"not_after":"2099-01-01T00:00:00Z","issuer":{"friendly_name":"Let\'s Encrypt R11"}},{"not_after":"2001-01-01T00:00:00Z"}]');
     if (s.endsWith("/.well-known/security.txt")) return new Response("Contact: mailto:s@acme.ca\n", { headers: { "content-type": "text/plain" } });
     throw new Error(s);
   };
   const p = await posture("acme.ca");
-  assert.deepEqual({ ...p, checked_at: "" }, { domain: "acme.ca", dnssec: true, caa: ["letsencrypt.org"], mx: true, null_mx: false, spf: { all: "-all" }, dmarc: { p: "reject" },
-    mta_sts: true, tls_rpt: false, https: true, redirect_https: true, hsts: { max_age: 31536000, subdomains: false, preload: false }, observatory: null, observatory_error: "scan-no-answer", hsts_source: "cyberview", https_unreadable: false, https_status: 200, https_location: null, hsts_host: "acme.ca", security_txt: true, checked_at: "" });
+  assert.deepEqual({ ...p, checked_at: "" }, { domain: "acme.ca", dnssec: true, caa: ["letsencrypt.org"], mx: true, null_mx: false, spf: { all: "-all" }, dmarc: { p: "reject", rua: true, pct: 100 },
+    security_txt_expires: null, security_txt_expired: null, spf_lookups: 1, dkim: ["google"], ns: { count: 0, providers: [] }, routing: null,
+    mta_sts: true, mta_sts_mode: "enforce", ipv6: false, hsts_preload_list: "preloaded", certs: { count: 1, newest_not_after: "2099-01-01T00:00:00Z", soonest_not_after: "2099-01-01T00:00:00Z", issuers: ["Let's Encrypt R11"] }, tls_rpt: false, https: true, redirect_https: true, hsts: { max_age: 31536000, subdomains: false, preload: false }, observatory: null, observatory_error: "scan-no-answer", hsts_source: "cyberview", https_unreadable: false, https_status: 200, https_location: null, hsts_host: "acme.ca", security_txt: true, checked_at: "" });
   assert.ok(sent.every((x) => !JSON.stringify(x.init.headers || {}).includes("cookie")));
 });
 
@@ -167,4 +172,44 @@ test("posture takes HSTS from Mozilla's Observatory when CyberView's own HTTPS r
   globalThis.fetch = async (u) => String(u).startsWith(DOH) ? new Response(JSON.stringify({ Status: 0 })) : new Response("x", { status: String(u).includes("observatory") ? 503 : 525 });
   const q = await posture("acme.ca");
   assert.equal(q.observatory, null); assert.equal(q.observatory_error, "scan-http-503"); assert.equal(q.hsts_source, null); assert.equal(q.hsts, null);
+});
+
+test("stsMode, dmarcOf and certsOf read the policy, the record and the certificate list", async () => {
+  const { stsMode, dmarcOf, certsOf } = await import("../../workers/pq/src/posture.mjs");
+  assert.equal(stsMode("version: STSv1\nmode: testing\n"), "testing"); assert.equal(stsMode("junk"), "");
+  assert.deepEqual(dmarcOf("v=DMARC1; p=quarantine; pct=25"), { p: "quarantine", rua: false, pct: 25 });
+  const c = certsOf([{ not_after: "2027-01-10T00:00:00Z", issuer: { name: "C=US, O=Amazon, CN=Amazon RSA 2048 M02<script>" } }, { not_after: "2026-12-20T00:00:00Z", issuer: { friendly_name: "DigiCert" } }], Date.parse("2026-12-06T00:00:00Z"));
+  assert.equal(c.count, 2); assert.equal(c.soonest_not_after, "2026-12-20T00:00:00Z"); assert.equal(c.newest_not_after, "2027-01-10T00:00:00Z");
+  assert.ok(c.issuers.every((x) => !/[<>]/.test(x)));
+  assert.deepEqual(certsOf(null), { count: 0, newest_not_after: null, soonest_not_after: null, issuers: [] });
+});
+
+test("takeover: a CNAME to a deleted cloud name is counted by service, never listed by host", async () => {
+  const { danglers, takeoverService } = await import("../../workers/pq/src/discover.mjs");
+  assert.equal(takeoverService("acme-old.azurewebsites.net."), "Azure App Service");
+  assert.equal(takeoverService("acme.github.io"), "GitHub Pages");
+  assert.equal(takeoverService("www.acme.ca"), "");
+  const dnsq = async (n, t) => {
+    if (t === "CNAME" && n === "old.acme.ca") return { Status: 0, Answer: [{ type: 5, data: "acme-old.azurewebsites.net." }] };
+    if (t === "CNAME" && n === "live.acme.ca") return { Status: 0, Answer: [{ type: 5, data: "acme-live.herokuapp.com." }] };
+    if (t === "A" && n === "acme-old.azurewebsites.net") return { Status: 3 };
+    if (t === "A" && n === "acme-live.herokuapp.com") return { Status: 0, Answer: [{ type: 1, data: "192.0.2.9" }] };
+    return { Status: 3 };
+  };
+  assert.deepEqual(await danglers(["old.acme.ca", "live.acme.ca", "gone.acme.ca"], dnsq), [{ host: "old.acme.ca", service: "Azure App Service" }]);
+  globalThis.fetch = async (u) => String(u).startsWith(CERTSPOTTER) ? new Response('[{"dns_names":["old.acme.ca","shop.acme.ca"]}]') : new Response("x", { status: 503 });
+  const out = await discover("acme.ca", async (h) => h === "shop.acme.ca", dnsq);
+  assert.deepEqual(out.takeover, { checked: 1, dangling: 1, services: ["Azure App Service"] });
+  assert.ok(!JSON.stringify(out.takeover).includes("old.acme.ca"), "the host name is not in the answer");
+});
+
+test("SPF lookups, name servers, security.txt expiry", async () => {
+  const { spfTerms, spfLookups, nsOf, secTxt } = await import("../../workers/pq/src/posture.mjs");
+  assert.deepEqual(spfTerms("v=spf1 ip4:1.2.3.4 include:_spf.a.com mx a:x.acme.ca redirect=_spf.b.com -all"), { lookups: 4, follow: ["_spf.a.com", "_spf.b.com"] });
+  const zones = { "_spf.a.com": "v=spf1 include:x1.com include:x2.com include:x3.com -all", "x1.com": "v=spf1 include:y1.com include:y2.com include:y3.com -all",
+    "x2.com": "v=spf1 a mx -all", "x3.com": "v=spf1 a mx ptr -all", "_spf.b.com": "v=spf1 -all" };
+  const r = await spfLookups("v=spf1 include:_spf.a.com mx a redirect=_spf.b.com -all", async (d) => (zones[d] ? [zones[d]] : []));
+  assert.ok(r.lookups > 10, String(r.lookups));
+  assert.deepEqual(nsOf({ Answer: [{ type: 2, data: "ns-1.awsdns-12.org." }, { type: 2, data: "ns-2.awsdns-40.com." }, { type: 2, data: "pdns1.ultradns.net." }] }), { count: 3, providers: ["awsdns.org", "awsdns.com", "ultradns.net"] });
+  assert.deepEqual(secTxt("Contact: mailto:s@acme.ca\nExpires: 2025-01-01T00:00:00Z\n", Date.parse("2026-12-06T00:00:00Z")), { contact: true, expires: "2025-01-01T00:00:00Z", expired: true });
 });

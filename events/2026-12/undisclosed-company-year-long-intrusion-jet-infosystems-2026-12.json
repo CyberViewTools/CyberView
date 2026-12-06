@@ -9,28 +9,49 @@
   "sector": "Unknown",
   "country": "Russia",
   "place": "Russia (investigator's country; victim location not stated)",
-  "sectors": {"values": ["unknown"], "basis": "inferred"},
-  "surface": {"value": "email-phishing", "basis": "inferred"},
+  "sectors": {
+    "values": [
+      "unknown"
+    ],
+    "basis": "inferred"
+  },
+  "surface": {
+    "value": "email-phishing",
+    "basis": "stated"
+  },
   "lat": 61.52,
   "lng": 105.32,
   "geo_basis": "Jet CSIRT, the investigator, is described as Russian on its Habr page; the victim's location is not stated",
   "pin_type": "researcher",
   "actor": "",
-  "summary": "Jet CSIRT of Jet Infosystems says it investigated a multi-stage attack that developed over a year at a mid-sized company. It found several backdoors and a script that collected Word, Excel and PDF files, while antivirus kept running. Jet says the tactics drew its attention to Cavalry Werewolf; SecurityLab reports that involvement is not definitively confirmed.",
-  "plain": "A Russian security firm says it found a year-long intrusion at an unnamed company, with backdoors and a script collecting documents, even though antivirus was running. It did not definitively confirm who was behind it.",
-  "exec": "Jet Infosystems says antivirus alone did not reveal a multi-stage attack that developed over a year at a mid-sized company.",
+  "summary": "Jet CSIRT of Jet Infosystems says it investigated a multi-stage attack that developed over a year at a mid-sized company. It found several backdoors and a script that collected Word, Excel and PDF files; SecurityLab says antivirus kept running throughout. Jet says the tactics drew its attention to Cavalry Werewolf; SecurityLab reports that involvement is not definitively confirmed.",
+  "plain": "A Russian security firm says it found a year-long intrusion at an unnamed company, with backdoors and a script collecting documents; SecurityLab says antivirus kept running. It did not definitively confirm who was behind it.",
+  "exec": "Jet Infosystems says a multi-stage attack developed over a year at a mid-sized company; it concludes such an attack could stay unnoticed without proactive threat hunting.",
   "action": "No action needed; for awareness. Jet Infosystems' write-up is a case study of the intrusion.",
   "impact": "SecurityLab reports investigators found signs of data being prepared for exfiltration but did not confirm the scope or content of any leak.",
   "products": [],
-  "attack": ["malware"],
-  "tags": ["malware"],
+  "attack": [
+    "malware"
+  ],
+  "tags": [
+    "malware"
+  ],
   "cves": [],
   "sources": [
-    {"name": "Habr (Jet CSIRT, Jet Infosystems)", "url": "https://habr.com/ru/companies/jetinfosystems/articles/1112692/", "published": "2026-12-02", "read_depth": "full"},
-    {"name": "SecurityLab.ru", "url": "https://www.securitylab.ru/news/585047.php", "published": "2026-12-03", "read_depth": "full"}
+    {
+      "name": "Habr (Jet CSIRT, Jet Infosystems)",
+      "url": "https://habr.com/ru/companies/jetinfosystems/articles/1112692/",
+      "published": "2026-12-02",
+      "read_depth": "full"
+    },
+    {
+      "name": "SecurityLab.ru",
+      "url": "https://www.securitylab.ru/news/585047.php",
+      "published": "2026-12-03",
+      "read_depth": "full"
+    }
   ],
-  "evidence": [
-  ],
+  "evidence": [],
   "source_tier": "primary",
   "validation": {
     "state": "corroborated",
@@ -38,5 +59,18 @@
     "note": "Jet CSIRT's own write-up on Habr (the investigating firm) and SecurityLab.ru, an independent publisher, both describe the year-long intrusion; the victim is not named and Cavalry Werewolf involvement is not confirmed."
   },
   "first_seen": "2026-12-06T14:21:12Z",
-  "updated_at": "2026-12-06T14:21:12Z"
+  "updated_at": "2026-12-06T15:17:29Z",
+  "review": {
+    "state": "corrected",
+    "at": "2026-12-06T15:18:13Z",
+    "first_at": "2026-12-06T15:18:13Z",
+    "note": "stronger than the source: antivirus-kept-running now attributed to SecurityLab (Habr does not say it); exec no longer says antivirus alone failed, now Jets own conclusion on threat hunting; surface basis set to stated (both sources say phishing attachment)",
+    "flags": [],
+    "categories": [
+      "overstated",
+      "unsourced",
+      "attribution"
+    ]
+  },
+  "qa_checked_at": "2026-12-06T15:18:13Z"
 }

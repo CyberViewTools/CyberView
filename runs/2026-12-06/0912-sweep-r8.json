@@ -1,0 +1,28 @@
+{
+  "job": "researcher",
+  "started_at": "2026-12-06T09:12:47Z",
+  "finished_at": "2026-12-06T09:41:00Z",
+  "model": "claude-sonnet-5-5",
+  "searches": ["CVE-2026-112621", "Thai fake news creator arrest", "AgentDVR 5.1.6.0 file upload RCE CVE", "Handy Hoppala Stocker China-Reise", "Stocker China-Reise Handy Sicherheitsleck Krone", "會計師公會 11萬人 資料外洩 暗網", "공소청 복지징검다리 개인정보 유출"],
+  "pages_read": [
+    {"url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008879873", "title": "SBS News: prosecutors' office leak", "used_in": "gongsocheong-welfare-site-breach-13927-2026-12"},
+    {"url": "https://sploitus.com/exploit?id=KITPLOIT:TOOLS-GITHUB-794PN2S6FH-HUB-CVE-2026-112621-", "title": "Sploitus PoC row", "used_in": "skipped"},
+    {"url": "https://note.com/taktempest222tt/n/na6d0229bf292?hl=ko", "title": "TakTempest commentary on Rakuten", "used_in": "skipped"}
+  ],
+  "added": ["gongsocheong-welfare-site-breach-13927-2026-12"],
+  "updated": [],
+  "skipped": [
+    {"title": "Thai fake-news creator arrest", "url": "https://www.thaipost.net/criminality-news/1122731/", "reason": "page answered 403; not clearly a cyber event"},
+    {"title": "CVE-2026-112621 exploit", "url": "https://sploitus.com/exploit?id=KITPLOIT:TOOLS-GITHUB-794PN2S6FH-HUB-CVE-2026-112621-", "reason": "aggregator row only; no CVE or vendor record found"},
+    {"title": "AgentDVR 5.1.6.0 exploit", "url": "https://sploitus.com/exploit?id=KITPLOIT:TOOLS-GITHUB-ORANGE-418-AGENTDVR-5.1.6.0-FILE-UPLOAD-AND-REMOTE-CODE-EXECUTION", "reason": "PoC repo for older 2024 flaws; older than the map window"},
+    {"title": "HKICPA breach commentary", "url": "https://unwire.pro/2026/12/05/hkicpa-data-breach-iam-smart-identity-verification/security/", "reason": "already on file: hkicpa-hacked-member-data-accessed-2026-12"},
+    {"title": "Rakuten TakTempest commentary", "url": "https://note.com/taktempest222tt/n/na6d0229bf292?hl=ko", "reason": "personal commentary; incident already on file"}
+  ],
+  "open_leads": [
+    {"title": "Handy-Hoppala - Sicherheitsleck bei Stockers China-Reise", "url": "https://www.krone.at/4401537", "note": "krone.at could not be fetched; no second publisher found", "priority": "low"},
+    {"title": "Thai Post fake news creator arrest", "url": "https://www.thaipost.net/criminality-news/1122731/", "note": "403; unlikely cyber event", "priority": "low"},
+    {"title": "Gongsocheong leak: second publisher or the office's own notice", "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008879873", "note": "event is single_source; SBS writes the figure only as 1만 3천927명, so records_affected was left out because the validator needs digits in the quote", "priority": "medium"}
+  ],
+  "failed_sites": ["thaipost.net (403)", "krone.at (fetch refused)"],
+  "notes": "Several fuse/q commands ran slowly (over 120 s) and were moved to the background."
+}

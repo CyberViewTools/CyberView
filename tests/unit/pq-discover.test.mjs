@@ -75,7 +75,7 @@ test("posture gathers the public facts", async () => {
   };
   const p = await posture("acme.ca");
   assert.deepEqual({ ...p, checked_at: "" }, { domain: "acme.ca", dnssec: true, caa: ["letsencrypt.org"], mx: true, null_mx: false, spf: { all: "-all" }, dmarc: { p: "reject", rua: true, pct: 100 },
-    security_txt_expires: null, security_txt_expired: null, spf_lookups: 1, dkim: ["google"], ns: { count: 0, providers: [] }, routing: null,
+    security_txt_expires: null, security_txt_expired: null, spf_lookups: 1, dkim: ["google"], ns: { count: 0, providers: [] }, routing: null, routing_error: "network-info-no-answer",
     mta_sts: true, mta_sts_mode: "enforce", ipv6: false, hsts_preload_list: "preloaded", certs: { count: 1, newest_not_after: "2099-01-01T00:00:00Z", soonest_not_after: "2099-01-01T00:00:00Z", issuers: ["Let's Encrypt R11"] }, tls_rpt: false, https: true, redirect_https: true, hsts: { max_age: 31536000, subdomains: false, preload: false }, observatory: null, observatory_error: "scan-no-answer", hsts_source: "cyberview", https_unreadable: false, https_status: 200, https_location: null, hsts_host: "acme.ca", security_txt: true, checked_at: "" });
   assert.ok(sent.every((x) => !JSON.stringify(x.init.headers || {}).includes("cookie")));
 });
@@ -210,6 +210,6 @@ test("SPF lookups, name servers, security.txt expiry", async () => {
     "x2.com": "v=spf1 a mx -all", "x3.com": "v=spf1 a mx ptr -all", "_spf.b.com": "v=spf1 -all" };
   const r = await spfLookups("v=spf1 include:_spf.a.com mx a redirect=_spf.b.com -all", async (d) => (zones[d] ? [zones[d]] : []));
   assert.ok(r.lookups > 10, String(r.lookups));
-  assert.deepEqual(nsOf({ Answer: [{ type: 2, data: "ns-1.awsdns-12.org." }, { type: 2, data: "ns-2.awsdns-40.com." }, { type: 2, data: "pdns1.ultradns.net." }] }), { count: 3, providers: ["awsdns.org", "awsdns.com", "ultradns.net"] });
+  assert.deepEqual(nsOf({ Answer: [{ type: 2, data: "ns-1.awsdns-12.org." }, { type: 2, data: "ns-2.awsdns-40.com." }, { type: 2, data: "pdns1.ultradns.net." }, { type: 2, data: "ns4.ultradns.co.uk." }] }), { count: 4, providers: ["awsdns.org", "awsdns.com", "ultradns.net", "ultradns.co.uk"] });
   assert.deepEqual(secTxt("Contact: mailto:s@acme.ca\nExpires: 2025-01-01T00:00:00Z\n", Date.parse("2026-12-06T00:00:00Z")), { contact: true, expires: "2025-01-01T00:00:00Z", expired: true });
 });

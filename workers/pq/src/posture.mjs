@@ -99,7 +99,9 @@ export async function observatory(host) {
   const sum = await post.json().catch(() => null);
   if (!sum) { observatoryWhy = "scan-not-json"; return null; }
   if (sum.error) { observatoryWhy = "scan-error-" + String(sum.error).replace(/[^a-z0-9-]/gi, "").slice(0, 30); return null; }
-  const res = await timed(OBSERVATORY + "analyze?host=" + encodeURIComponent(host), { headers: { "user-agent": UA, accept: "application/json" } }, 20000);
+  // the analyze answer carries the site's whole scan history (2.5 MB for amazon.com): give it time, and one more try
+  let res = await timed(OBSERVATORY + "analyze?host=" + encodeURIComponent(host), { headers: { "user-agent": UA, accept: "application/json" } }, 45000);
+  if (!res || res.status >= 500) res = await timed(OBSERVATORY + "analyze?host=" + encodeURIComponent(host), { headers: { "user-agent": UA, accept: "application/json" } }, 45000);
   if (!res) { observatoryWhy = "analyze-no-answer"; return null; }
   if (!res.ok || !res.body) { observatoryWhy = "analyze-http-" + res.status; return null; }
   const reader = res.body.getReader(), dec = new TextDecoder();
@@ -173,7 +175,8 @@ export async function spfLookups(rec, dnsTxt) {
 /** Pure: NS answers -> { count, providers } where a provider is the last two labels of each name server ("awsdns-12.org"). */
 export function nsOf(d) {
   const ns = (d && Array.isArray(d.Answer) ? d.Answer : []).filter((a) => a && a.type === 2).map((a) => String(a.data || "").toLowerCase().replace(/\.$/, ""));
-  const prov = [...new Set(ns.map((h) => h.split(".").slice(-2).join(".").replace(/^awsdns-\d+\./, "awsdns.")))];
+  const reg = (h) => { const l = h.split("."); return (l.length > 2 && l[l.length - 1].length === 2 && /^(co|com|net|org|ac|gov|edu|ne|or)$/.test(l[l.length - 2]) ? l.slice(-3) : l.slice(-2)).join("."); };
+  const prov = [...new Set(ns.map((h) => reg(h).replace(/^awsdns-\d+\./, "awsdns.")))];
   return { count: ns.length, providers: prov.slice(0, 6) };
 }
 
@@ -184,12 +187,15 @@ export function secTxt(text, now = Date.now()) {
 }
 
 /** Who routes the site's address and whether that route is signed (RPKI), from RIPE NCC's RIPEstat. */
+export let routingWhy = "";
 export async function routing(ip) {
-  if (!/^\d{1,3}(\.\d{1,3}){3}$/.test(ip || "")) return null;
-  const j = async (u) => { const r = await timed(RIPESTAT + u, { headers: { "user-agent": UA, accept: "application/json" } }, 10000); return r && r.ok ? r.json().catch(() => null) : null; };
+  routingWhy = "";
+  if (!/^\d{1,3}(\.\d{1,3}){3}$/.test(ip || "")) { routingWhy = "no-ipv4"; return null; }
+  const j = async (u) => { const r = await timed(RIPESTAT + u + "&sourceapp=cyberview", { headers: { "user-agent": UA, accept: "application/json" } }, 15000); if (!r) return { why: "no-answer" }; if (!r.ok) return { why: "http-" + r.status }; return r.json().catch(() => ({ why: "not-json" })); };
   const ni = await j("network-info/data.json?resource=" + ip);
+  if (ni && ni.why) { routingWhy = "network-info-" + ni.why; return null; }
   const asn = ni && ni.data && Array.isArray(ni.data.asns) ? String(ni.data.asns[0] || "") : "", prefix = ni && ni.data ? String(ni.data.prefix || "") : "";
-  if (!/^\d+$/.test(asn) || !/^[0-9.]+\/\d+$/.test(prefix)) return null;
+  if (!/^\d+$/.test(asn) || !/^[0-9.]+\/\d+$/.test(prefix)) { routingWhy = "no-route"; return null; }
   const [ov, rv] = await Promise.all([j("as-overview/data.json?resource=AS" + asn), j("rpki-validation/data.json?resource=AS" + asn + "&prefix=" + encodeURIComponent(prefix))]);
   const holder = ov && ov.data && typeof ov.data.holder === "string" ? ov.data.holder.replace(/[^\w .,&()'-]/g, "").slice(0, 80) : "";
   const status = rv && rv.data && typeof rv.data.status === "string" ? rv.data.status.toLowerCase().slice(0, 20) : "";
@@ -224,8 +230,9 @@ export async function posture(domain) {
     dns(domain, "NS"),
     spf ? spfLookups(spf, async (d) => txts(await dns(d, "TXT"))) : null,
     Promise.all(DKIM_SELECTORS.map(async (sel) => (txts(await dns(sel + "._domainkey." + domain, "TXT")).some((x) => /(^|;)\s*(v=DKIM1|p=)/i.test(x)) ? sel : ""))),
-    routing(ip).catch(() => null),
+    routing(ip).catch(() => { routingWhy = "threw"; return null; }),
   ]);
+  const routeWhy = route ? "" : routingWhy;
   const dm = txts(dmarc).find((s) => /^v=DMARC1\b/i.test(s)) || "";
   const [plain, secure, sec] = await Promise.all([
     timed("http://" + domain + "/", { method: "GET", redirect: "manual", headers: { "user-agent": UA } }),
@@ -287,6 +294,7 @@ export async function posture(domain) {
     dkim: mx && txt ? dkim.filter(Boolean) : null,
     ns: nsRec ? nsOf(nsRec) : null,
     routing: route,
+    routing_error: routeWhy || null,
     checked_at: new Date().toISOString().replace(/\.\d+Z$/, "Z"),
   };
 }

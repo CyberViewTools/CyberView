@@ -118,7 +118,7 @@ test("posture: Mozilla's answer is named with its scan time, and its grade is sh
 test("posture: preload list, certificates, IPv6, MTA-STS mode and DMARC reporting", () => {
   const now = Date.now(), iso = (d) => new Date(now + d * 86400000).toISOString();
   const items = P.posture({ domain: "acme.ca", https: true, hsts: { max_age: 31536000 }, hsts_preload_list: "unknown", ipv6: false, mx: true, mta_sts: true, mta_sts_mode: "testing",
-    dmarc: { p: "reject", rua: false, pct: 50 }, certs: { count: 3, soonest_not_after: iso(5), newest_not_after: iso(300), issuers: ["Let's Encrypt R11"] } });
+    dmarc: { p: "reject", rua: false, pct: 50 }, certs: { count: 3, soonest_not_after: iso(1), newest_not_after: iso(5), issuers: ["Let's Encrypt R11"] } });
   const st = Object.fromEntries(items.map((x) => [x.key, x]));
   assert.equal(st.preload.state, "info"); assert.match(st.preload.text, /not on the HTTPS-only list/);
   assert.equal(st.certs.state, "bad"); assert.match(st.certs.text, /expires in [45] days/);
@@ -126,7 +126,7 @@ test("posture: preload list, certificates, IPv6, MTA-STS mode and DMARC reportin
   assert.equal(st["mta-sts"].state, "warn"); assert.match(st["mta-sts"].text, /testing mode/);
   assert.equal(st.dmarc.state, "warn"); assert.match(st.dmarc.text, /only 50% /); assert.match(st.dmarc.text, /No aggregate reports/);
   const ok = Object.fromEntries(P.posture({ domain: "acme.ca", https: true, hsts_preload_list: "preloaded", ipv6: true, mx: true, mta_sts: true, mta_sts_mode: "enforce",
-    dmarc: { p: "reject", rua: true, pct: 100 }, certs: { count: 1, soonest_not_after: iso(60), issuers: [] } }).map((x) => [x.key, x.state]));
+    dmarc: { p: "reject", rua: true, pct: 100 }, certs: { count: 2, soonest_not_after: iso(0), newest_not_after: iso(60), issuers: [] } }).map((x) => [x.key, x.state]));
   for (const k of ["preload", "certs", "ipv6", "mta-sts", "dmarc"]) assert.equal(ok[k], "good", k);
   const o = P.posture({ domain: "acme.ca", observatory: { grade: "B", headers: { cookies: { pass: false } } } }).find((x) => x.key === "observatory");
   assert.match(o.text, /cookies sent without the Secure flag/);

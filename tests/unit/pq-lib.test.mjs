@@ -86,3 +86,14 @@ test("posture turns public facts into a plain checklist", () => {
   assert.ok(good.every((x) => x.state === "good" || x.state === "info"));
   assert.deepEqual(P.posture(null), []);
 });
+
+test("exposure: internal names in public certificate logs become one plain finding", () => {
+  const bad = P.exposure({ domain: "acme.ca", internal: { found: 40, checked: 30, public_dns: 12, examples: ["dev.acme.ca", "x.evil.com", "jira.corp.acme.ca"] } });
+  assert.equal(bad.state, "bad"); assert.match(bad.text, /^40 names that look internal/); assert.match(bad.text, /12 of the 30 checked have an address in public DNS/);
+  assert.deepEqual(bad.names, ["dev.acme.ca", "jira.corp.acme.ca"], "only names under the domain are shown");
+  assert.equal(P.exposure({ domain: "acme.ca", internal: { found: 3, checked: 3, public_dns: 0, examples: [] } }).state, "warn");
+  assert.equal(P.exposure({ domain: "acme.ca", internal: { found: 0 } }).state, "good");
+  assert.equal(P.exposure({ domain: "acme.ca", names: [] }), null);
+  const h = P.posture({ domain: "acme.ca", https: true, hsts: { max_age: 31536000 }, hsts_host: "www.acme.ca" }).find((x) => x.key === "hsts");
+  assert.match(h.text, /set on www\.acme\.ca, where acme\.ca sends visitors/);
+});

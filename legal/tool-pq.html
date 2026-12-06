@@ -72,7 +72,9 @@
   <h2 id="pq-tested">What is tested</h2>
   <p>Your own connection is read from the handshake your browser just made with CyberView. A domain is tested by Cloudflare Radar, which opens a TLS 1.3 connection to each name and port and reports the key exchange the server picks. A name with no address in DNS is skipped without a test. With "Common subdomains" on, CyberView also tries www, api, app, login, auth, sso, my, portal, secure, admin, vpn and mail; names that do not exist are listed as such.</p>
   <h2 id="pq-found">Names found in certificate logs</h2>
-  <p>Every public HTTPS certificate is recorded in open certificate transparency logs. With "Subdomains too" on, CyberView looks up the names under the domain that certificates were issued for (through Cert Spotter and crt.sh), keeps up to 15 that still have an address in DNS, the shortest and most often certified first, and tests them too. Names that are not in DNS are folded into one line under the table.</p>
+  <p>Every public HTTPS certificate is recorded in open certificate transparency logs. With "Subdomains too" on, CyberView looks up the names under the domain that certificates were issued for (through Cert Spotter and crt.sh), keeps up to 15 that still have an address in DNS, the shortest and most often certified first, and tests them too. Names the public uses are tested first; names that look internal, pre-production or test (corp, staging, test, beta and the like) only fill the list. Names that are not in DNS are folded into one line under the table.</p>
+  <h2 id="pq-internal">Internal names in public view</h2>
+  <p>Certificate logs are public, so the names of internal and test systems that were given public certificates can be read by anyone, attackers included. The check counts the internal-looking names in the logs and looks up a sample in public DNS. One with a public address may be reachable from the internet; it should be meant to be, and be patched and protected like the main site. A name looking internal is a guess from its wording; only the owner knows what it is. Nothing more than a DNS lookup is done to these names.</p>
   <h2 id="pq-labels">What each answer means</h2>
   <ul>
     <li><strong>Yes</strong> or <strong>No</strong>: the server answered a TLS 1.3 test and did, or did not, agree a post-quantum key exchange.</li>
@@ -80,7 +82,7 @@
     <li><strong>Port not open</strong>, <strong>Timed out</strong>, <strong>No TLS 1.3 answer</strong>: nothing usable answered; the port may be closed or the service may block automated tests. Each of these is tried twice.</li>
   </ul>
   <h2 id="pq-other">Other security checks</h2>
-  <p>Alongside the post-quantum test, the app reads public facts about the domain: whether http:// redirects to https://, HSTS, DNSSEC, which certificate authorities may issue for it (CAA), and for mail SPF, DMARC, MTA-STS and TLS-RPT, plus a security.txt. These are not part of the grade; each says what it means in one line.</p>
+  <p>Alongside the post-quantum test, the app reads public facts about the domain: whether http:// redirects to https://, HSTS (read on the site the domain redirects to, such as www, when the bare domain only redirects), DNSSEC, which certificate authorities may issue for it (CAA), and for mail SPF, DMARC, MTA-STS and TLS-RPT, plus a security.txt. These are not part of the grade; each says what it means in one line.</p>
   <h2 id="pq-grade">The grade</h2>
   <ul>
     <li><strong>A</strong>: every name and port that answered uses a post-quantum key exchange, with no handshake problems.</li>

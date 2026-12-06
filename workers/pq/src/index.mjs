@@ -94,7 +94,8 @@ async function domainRoute(url, ctx) {
   if (cache) { const hit = await cache.match(key); if (hit) return hit; }
   let out;
   try { out = names ? await discover(domain, resolves) : await posture(domain); } catch { return json(502, { error: "unreachable" }); }
-  const res = json(200, out, `public, max-age=${ttl}`);
+  // a names answer missing a log (crt.sh is often slow) is kept an hour, not a day, so the next check can get both
+  const res = json(200, out, `public, max-age=${names && !/ and /.test(out.source || "") ? 3600 : ttl}`);
   if (cache && ctx && ctx.waitUntil) ctx.waitUntil(cache.put(key, res.clone()));
   return res;
 }

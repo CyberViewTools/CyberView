@@ -4,11 +4,16 @@
 // each still has an address in DNS, and answers { domain, names: [...], found, source } with at most MAX_NAMES. The log
 // answers can be very large (amazon.com); only the first MAX_BYTES of each is read and the names are taken from the text
 // with a pattern, so a cut-off answer still gives names. Only the domain goes to the logs; nothing of the visitor.
+// Names that look internal (corp, staging, test, beta and the like, INTERNAL) are tested last, and the answer's `internal`
+// block says how many such names the logs list and how many of a sample have an address in public DNS: an exposure finding
+// for defenders. These names are already public in the logs; nothing beyond a DNS lookup is done to them.
 export const CERTSPOTTER = "https://api.certspotter.com/v1/issuances";
 export const CRTSH = "https://crt.sh/";
 export const MAX_NAMES = 15;
 const MAX_BYTES = 3 * 1024 * 1024;
 const MAX_DNS_CHECKS = 24;
+const MAX_INTERNAL_CHECKS = 30;     // internal-looking names checked in DNS for the exposure finding
+const MAX_INTERNAL_SHOWN = 10;
 const TIMEOUT_MS = 12000;
 
 /** Pure: every hostname under `domain` that appears in a log answer's text, with how often. Wildcards lose their "*.". */
@@ -25,10 +30,22 @@ export function namesIn(text, domain) {
   return out;
 }
 
-/** Pure: the order to try names in: fewest labels below the domain first, then most often certified, then shortest. */
+/** Labels that mark a name as internal, pre-production or test rather than one the public is meant to use. */
+export const INTERNAL = new Set(["corp", "internal", "intranet", "int", "integ", "intg", "dev", "devel", "development", "test", "testing", "tst",
+  "qa", "uat", "sit", "stage", "staging", "stg", "preprod", "pre-prod", "nonprod", "non-prod", "sandbox", "sbx", "beta", "gamma", "alpha",
+  "canary", "perf", "load", "debug", "lab", "labs", "local", "vpn", "jenkins", "gitlab", "jira", "confluence", "grafana", "kibana", "admin"]);
+
+/** Pure: does a name look internal? A label below the domain is, or starts or ends with, an internal word ("cc-gamma", "dev2"). */
+export function looksInternal(host, domain) {
+  const labels = host.slice(0, -(domain.length + 1)).split(".");
+  return labels.some((l) => INTERNAL.has(l) || l.split(/[-_]/).some((w) => INTERNAL.has(w) || INTERNAL.has(w.replace(/\d+$/, ""))));
+}
+
+/** Pure: the order to try names in: names the public uses before internal-looking ones, then fewest labels below the domain,
+    then most often certified, then shortest. */
 export function rank(counts, domain) {
-  const depth = (h) => h.slice(0, -(domain.length + 1)).split(".").length;
-  return [...counts.entries()].sort((a, b) => depth(a[0]) - depth(b[0]) || b[1] - a[1] || a[0].length - b[0].length || (a[0] < b[0] ? -1 : 1)).map((x) => x[0]);
+  const depth = (h) => h.slice(0, -(domain.length + 1)).split(".").length, inn = (h) => (looksInternal(h, domain) ? 1 : 0);
+  return [...counts.entries()].sort((a, b) => inn(a[0]) - inn(b[0]) || depth(a[0]) - depth(b[0]) || b[1] - a[1] || a[0].length - b[0].length || (a[0] < b[0] ? -1 : 1)).map((x) => x[0]);
 }
 
 /** Read at most MAX_BYTES of a response body as text. */
@@ -47,8 +64,8 @@ async function head(res) {
   return text;
 }
 
-async function get(url) {
-  const ac = new AbortController(), t = setTimeout(() => ac.abort(), TIMEOUT_MS);
+async function get(url, ms = TIMEOUT_MS) {
+  const ac = new AbortController(), t = setTimeout(() => ac.abort(), ms);
   try {
     const r = await fetch(url, { headers: { accept: "application/json", "user-agent": "CyberView-pq/1.0 (+https://cyberview.tools/tool-pq.html)" }, signal: ac.signal });
     return r.ok ? await head(r) : "";
@@ -59,13 +76,23 @@ async function get(url) {
 export async function discover(domain, resolves) {
   const [a, b] = await Promise.all([
     get(CERTSPOTTER + "?domain=" + encodeURIComponent(domain) + "&include_subdomains=true&expand=dns_names"),
-    get(CRTSH + "?q=" + encodeURIComponent("%." + domain) + "&output=json&exclude=expired"),
+    get(CRTSH + "?q=" + encodeURIComponent("%." + domain) + "&output=json&exclude=expired", 25000),   // crt.sh is slow for big domains
   ]);
   const counts = namesIn(a, domain);
   for (const [h, n] of namesIn(b, domain)) counts.set(h, (counts.get(h) || 0) + n);
   const source = [a && "Cert Spotter", b && "crt.sh"].filter(Boolean).join(" and ");
-  const order = rank(counts, domain).slice(0, MAX_DNS_CHECKS), live = [];
-  const checks = await Promise.all(order.map((h) => resolves(h).catch(() => null)));
+  const all = rank(counts, domain), pub = all.filter((h) => !looksInternal(h, domain)), inner = all.filter((h) => looksInternal(h, domain));
+  // names to test: public-facing first, internal-looking ones only to fill the list
+  const order = pub.slice(0, MAX_DNS_CHECKS).concat(inner.slice(0, Math.max(0, MAX_DNS_CHECKS - pub.length)));
+  // internal-looking names with an address in public DNS: reported as exposure, whether or not they are tested
+  const innerCheck = inner.slice(0, MAX_INTERNAL_CHECKS);
+  const [checks, innerRes] = await Promise.all([
+    Promise.all(order.map((h) => resolves(h).catch(() => null))),
+    Promise.all(innerCheck.map((h) => resolves(h).catch(() => null))),
+  ]);
+  const live = [];
   order.forEach((h, i) => { if (checks[i] !== false && live.length < MAX_NAMES) live.push(h); });
-  return { domain, names: live, found: counts.size, source };
+  const exposed = innerCheck.filter((h, i) => innerRes[i] === true);
+  return { domain, names: live, found: counts.size, source,
+    internal: { found: inner.length, checked: innerCheck.length, public_dns: exposed.length, examples: exposed.slice(0, MAX_INTERNAL_SHOWN) } };
 }

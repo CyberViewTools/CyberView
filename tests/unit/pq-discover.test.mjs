@@ -36,7 +36,8 @@ test("discover merges both logs, keeps only names in DNS, and caps the list", as
   assert.ok(!out.names.includes("gone.acme.ca"));
   assert.equal(out.names.length, MAX_NAMES);
   globalThis.fetch = async () => new Response("busy", { status: 503 });
-  assert.deepEqual(await discover("acme.ca", async () => true), { domain: "acme.ca", names: [], found: 0, source: "" });
+  assert.deepEqual(await discover("acme.ca", async () => true), { domain: "acme.ca", names: [], found: 0, source: "",
+    internal: { found: 0, checked: 0, public_dns: 0, examples: [] } });
 });
 
 test("txts, caaIssuers and hsts read DNS and headers", () => {
@@ -70,7 +71,7 @@ test("posture gathers the public facts", async () => {
   };
   const p = await posture("acme.ca");
   assert.deepEqual({ ...p, checked_at: "" }, { domain: "acme.ca", dnssec: true, caa: ["letsencrypt.org"], mx: true, null_mx: false, spf: { all: "-all" }, dmarc: { p: "reject" },
-    mta_sts: true, tls_rpt: false, https: true, redirect_https: true, hsts: { max_age: 31536000, subdomains: false, preload: false }, security_txt: true, checked_at: "" });
+    mta_sts: true, tls_rpt: false, https: true, redirect_https: true, hsts: { max_age: 31536000, subdomains: false, preload: false }, hsts_host: "acme.ca", security_txt: true, checked_at: "" });
   assert.ok(sent.every((x) => !JSON.stringify(x.init.headers || {}).includes("cookie")));
 });
 
@@ -90,4 +91,37 @@ test("the routes: names and posture need only a public domain, and refuse anythi
   const ok = await router.fetch(new Request("https://cyberview.tools/api/pq/names?domain=https://Acme.ca/"), env, { waitUntil() {} });
   assert.equal(ok.status, 200); assert.equal((await ok.json()).domain, "acme.ca");
   assert.match(ok.headers.get("cache-control"), /max-age=86400/);
+});
+
+test("looksInternal and rank: public names before internal-looking ones", async () => {
+  const { looksInternal } = await import("../../workers/pq/src/discover.mjs");
+  for (const h of ["udai.corp.acme.ca", "cc-gamma.iad.acme.ca", "dev2.acme.ca", "tes.integ.acme.ca", "staging-api.acme.ca", "aea-console-canary.aea.acme.ca"])
+    assert.equal(looksInternal(h, "acme.ca"), true, h);
+  for (const h of ["shop.acme.ca", "developer.acme.ca", "music.acme.ca", "testimonials.acme.ca", "advertising-ai.acme.ca"])
+    assert.equal(looksInternal(h, "acme.ca"), false, h);
+  assert.deepEqual(rank(new Map([["dev.acme.ca", 50], ["a.b.shop.acme.ca", 1], ["shop.acme.ca", 2]]), "acme.ca"), ["shop.acme.ca", "a.b.shop.acme.ca", "dev.acme.ca"]);
+});
+
+test("discover reports internal-looking names with a public DNS address", async () => {
+  globalThis.fetch = async (u) => String(u).startsWith(CERTSPOTTER)
+    ? new Response('[{"dns_names":["shop.acme.ca","dev.acme.ca","jira.corp.acme.ca","old-staging.acme.ca"]}]') : new Response("busy", { status: 503 });
+  const out = await discover("acme.ca", async (h) => h !== "old-staging.acme.ca");
+  assert.equal(out.names[0], "shop.acme.ca");
+  assert.deepEqual(out.internal, { found: 3, checked: 3, public_dns: 2, examples: ["dev.acme.ca", "jira.corp.acme.ca"] });
+});
+
+test("posture reads HSTS on the www site a bare domain redirects to", async () => {
+  globalThis.fetch = async (u) => {
+    const s = String(u);
+    if (s.startsWith(DOH)) return new Response(JSON.stringify({ Status: 0 }));
+    if (s === "https://acme.ca/") return new Response(null, { status: 301, headers: { location: "https://www.acme.ca/" } });
+    if (s === "https://www.acme.ca/") return new Response("ok", { headers: { "strict-transport-security": "max-age=31536000; includeSubDomains" } });
+    if (s === "http://acme.ca/") return new Response(null, { status: 301, headers: { location: "https://acme.ca/" } });
+    return new Response("", { status: 404 });
+  };
+  const p = await posture("acme.ca");
+  assert.deepEqual(p.hsts, { max_age: 31536000, subdomains: true, preload: false });
+  assert.equal(p.hsts_host, "www.acme.ca");
+  globalThis.fetch = async (u) => String(u) === "https://acme.ca/" ? new Response(null, { status: 301, headers: { location: "https://evil.example/" } }) : new Response(JSON.stringify({ Status: 0 }));
+  assert.equal((await posture("acme.ca")).hsts, null, "never follows a redirect off the domain");
 });

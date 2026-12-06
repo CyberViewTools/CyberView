@@ -71,7 +71,7 @@ test("posture gathers the public facts", async () => {
   };
   const p = await posture("acme.ca");
   assert.deepEqual({ ...p, checked_at: "" }, { domain: "acme.ca", dnssec: true, caa: ["letsencrypt.org"], mx: true, null_mx: false, spf: { all: "-all" }, dmarc: { p: "reject" },
-    mta_sts: true, tls_rpt: false, https: true, redirect_https: true, hsts: { max_age: 31536000, subdomains: false, preload: false }, observatory: null, hsts_source: "cyberview", https_unreadable: false, https_status: 200, https_location: null, hsts_host: "acme.ca", security_txt: true, checked_at: "" });
+    mta_sts: true, tls_rpt: false, https: true, redirect_https: true, hsts: { max_age: 31536000, subdomains: false, preload: false }, observatory: null, observatory_error: "scan-no-answer", hsts_source: "cyberview", https_unreadable: false, https_status: 200, https_location: null, hsts_host: "acme.ca", security_txt: true, checked_at: "" });
   assert.ok(sent.every((x) => !JSON.stringify(x.init.headers || {}).includes("cookie")));
 });
 
@@ -166,5 +166,5 @@ test("posture takes HSTS from Mozilla's Observatory when CyberView's own HTTPS r
   // Observatory down too: unknown stays unknown
   globalThis.fetch = async (u) => String(u).startsWith(DOH) ? new Response(JSON.stringify({ Status: 0 })) : new Response("x", { status: String(u).includes("observatory") ? 503 : 525 });
   const q = await posture("acme.ca");
-  assert.equal(q.observatory, null); assert.equal(q.hsts_source, null); assert.equal(q.hsts, null);
+  assert.equal(q.observatory, null); assert.equal(q.observatory_error, "scan-http-503"); assert.equal(q.hsts_source, null); assert.equal(q.hsts, null);
 });

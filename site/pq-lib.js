@@ -151,11 +151,12 @@
       else add("preload", "HSTS preload list", "info", d + " is not on the HTTPS-only list built into browsers (hstspreload.org), so a first visit can still start over plain HTTP.");
     }
     if (p.certs && typeof p.certs === "object" && Number.isFinite(p.certs.count)) {
-      var c = p.certs, soon = c.soonest_not_after ? Date.parse(c.soonest_not_after) : NaN, days = Number.isFinite(soon) ? Math.floor((soon - Date.now()) / 86400000) : null;
+      // judged on the newest certificate: an older one running out is normal once its replacement is issued
+      var c = p.certs, newest = c.newest_not_after ? Date.parse(c.newest_not_after) : NaN, days = Number.isFinite(newest) ? Math.floor((newest - Date.now()) / 86400000) : null;
       var iss = Array.isArray(c.issuers) && c.issuers.length ? " Issued by " + c.issuers.slice(0, 3).map(String).join(", ") + "." : "";
       if (!c.count) add("certs", "Certificates", "warn", "No unexpired certificate for " + d + " is listed in public certificate logs.");
-      else if (days !== null && days < 14) add("certs", "Certificates", "bad", "A certificate naming " + d + " expires in " + Math.max(0, days) + " day" + (days === 1 ? "" : "s") + " (" + c.soonest_not_after.slice(0, 10) + "); check it is renewed." + iss);
-      else add("certs", "Certificates", days !== null && days < 30 ? "warn" : "good", c.count + " unexpired certificate" + (c.count === 1 ? "" : "s") + " naming " + d + " in public logs; the next to expire runs to " + String(c.soonest_not_after || "").slice(0, 10) + "." + iss);
+      else if (days !== null && days < 14) add("certs", "Certificates", "bad", "The newest certificate naming " + d + " expires in " + Math.max(0, days) + " day" + (days === 1 ? "" : "s") + " (" + c.newest_not_after.slice(0, 10) + ") and no replacement is in the public logs yet." + iss);
+      else add("certs", "Certificates", days !== null && days < 30 ? "warn" : "good", c.count + " unexpired certificate" + (c.count === 1 ? "" : "s") + " naming " + d + " in public logs; the newest runs to " + String(c.newest_not_after || "").slice(0, 10) + "." + iss);
     }
     if (p.ns && typeof p.ns === "object" && Number.isFinite(p.ns.count) && p.ns.count > 0) {
       var prov = Array.isArray(p.ns.providers) ? p.ns.providers.map(function (x) { return String(x).replace(/[^a-z0-9.-]/gi, ""); }) : [];

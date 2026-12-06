@@ -90,7 +90,7 @@ const json = (status, obj, cache = "no-store") => new Response(JSON.stringify(ob
 
 /** /api/pq/names (certificate-log discovery) and /api/pq/posture (domain security facts): a public domain only, cached
  *  a day (names) or an hour (posture) at the edge by domain. Neither needs the Radar token. */
-export const ANSWER_V = 8;
+export const ANSWER_V = 9;
 async function domainRoute(url, ctx) {
   const domain = cleanHost(url.searchParams.get("domain"));
   if (!domain) return json(400, { error: "bad-host" });
@@ -102,7 +102,9 @@ async function domainRoute(url, ctx) {
   let out;
   try { out = names ? await discover(domain, resolves, dnsq) : await posture(domain); } catch { return json(502, { error: "unreachable" }); }
   // a names answer missing a log (crt.sh is often slow) is kept an hour, not a day, so the next check can get both
-  const res = json(200, out, `public, max-age=${names && !/ and /.test(out.source || "") ? 3600 : ttl}`);
+  // an answer missing a source that is often slow (crt.sh, the Observatory, RIPEstat) is kept a short time, so the next check retries it
+  const partial = names ? !/ and /.test(out.source || "") : !!(out.observatory_error || out.routing_error);
+  const res = json(200, out, `public, max-age=${partial ? (names ? 3600 : 300) : ttl}`);
   if (cache && ctx && ctx.waitUntil) ctx.waitUntil(cache.put(key, res.clone()));
   return res;
 }

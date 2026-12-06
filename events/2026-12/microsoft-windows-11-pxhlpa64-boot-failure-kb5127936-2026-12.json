@@ -1,0 +1,67 @@
+{
+  "id": "microsoft-windows-11-pxhlpa64-boot-failure-kb5127936-2026-12",
+  "title": "Microsoft confirms some Windows 11 devices with an old PxHlpa64.sys driver might not start after October 2026 updates",
+  "date": "2026-12-02",
+  "date_note": "Date of Microsoft's release health entry; the update it names was released 2026-10-28.",
+  "category": "outage",
+  "severity": 2,
+  "status": "confirmed",
+  "org": "Microsoft",
+  "sector": "Software",
+  "country": "United States",
+  "place": "Redmond, Washington",
+  "lat": 47.674,
+  "lng": -122.1215,
+  "geo_basis": "Microsoft headquarters; the issue affects Windows devices worldwide",
+  "pin_type": "hq",
+  "actor": "",
+  "summary": "Microsoft's Windows release health page lists as confirmed a known issue: after Windows updates released on or after October 28, 2026 (KB5127936), some devices with Adobe Photoshop Elements 9 or older Roxio or Corel disc-burning software might not start. Microsoft says it affects driver version 3.1.16 or earlier of PxHlpa64.sys when virtualization-based security is enabled. Microsoft publishes a recovery workaround and says a resolution is planned in the coming days.",
+  "plain": "Microsoft says some Windows 11 PCs with old disc-burning software might restart repeatedly or fail to start after a recent update. It has published a workaround and is working on a fix.",
+  "exec": "Microsoft confirms Windows 11 devices with an old driver and virtualization-based security enabled might not start after the update; a fix is planned.",
+  "action": "Microsoft advises checking the PxHlpa64.sys version in C:\\Windows\\System32\\drivers before updating and, if it is 3.1.16 or earlier, updating or uninstalling the software that installed it; its recovery workaround renames the driver.",
+  "impact": "Affected devices might restart repeatedly, stop responding at the Windows logo, or open Automatic Repair or the Windows recovery screen.",
+  "products": ["Windows 11 24H2", "Windows 11 25H2", "Windows 11 26H1", "Windows 11 26H2", "PxHlpa64.sys"],
+  "attack": [],
+  "tags": [],
+  "cves": [],
+  "sectors": {
+    "values": ["cross-sector"],
+    "basis": "inferred"
+  },
+  "surface": {
+    "value": "endpoint",
+    "basis": "inferred"
+  },
+  "sources": [
+    {
+      "name": "Microsoft Learn (Windows release health)",
+      "url": "https://learn.microsoft.com/en-us/windows/release-health/status-windows-11-26h2",
+      "published": "2026-12-02",
+      "read_depth": "full"
+    },
+    {
+      "name": "Borns IT- und Windows-Blog",
+      "url": "https://borncity.com/blog/2026/12/04/windows-11-update-kb5127936-boot-probleme-durch-pxhlpa64-sys-bestaetigt/",
+      "published": "2026-12-04",
+      "read_depth": "summary"
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/release-health/status-windows-11-26h2",
+      "quote": "This issue occurs on devices with version 3.1.16 or earlier of the PxHlpa64.sys driver."
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/release-health/status-windows-11-26h2",
+      "quote": "some Windows devices with Adobe Photoshop Elements 9 or older versions of Roxio or Corel disc-burning software might not start."
+    }
+  ],
+  "source_tier": "primary",
+  "validation": {
+    "state": "primary",
+    "checked_at": "2026-12-06T11:41:00Z",
+    "note": "Microsoft's own release health entry read (status Confirmed, last updated 2026-12-02 19:35 PT); Borns IT blog relays it. Both pages read through a summarizing fetch."
+  },
+  "first_seen": "2026-12-06T11:41:00Z",
+  "updated_at": "2026-12-06T11:41:00Z"
+}

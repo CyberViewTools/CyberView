@@ -9,12 +9,12 @@
   "status": "confirmed",
   "source_tier": "established",
   "first_seen": "2026-12-03T19:12:35Z",
-  "updated_at": "2026-12-03T19:12:35Z",
+  "updated_at": "2026-12-06T11:14:19Z",
   "pin_type": "country",
   "validation": {
-    "state": "single_source",
-    "checked_at": "2026-12-03T19:12:35Z",
-    "note": "Only Boannews read, relaying Saltware's 3 December customer notice; the notice itself was not read and no second publisher was found."
+    "state": "corroborated",
+    "checked_at": "2026-12-06T11:14:19Z",
+    "note": "Boannews and The Elec (Korea) both relay Saltware's customer notice (core fact: FitCloud account takeover and access to some customers' AWS accounts); the notice itself was not read. The Elec dates the notice 2 December, Boannews 3 December."
   },
   "surface": {
     "value": "cloud-saas",
@@ -30,7 +30,7 @@
   "lng": 127.9,
   "geo_basis": "country only: the article does not state the company's location",
   "title": "Saltware says an external attacker took over a FitCloud account and used a management credential to reach some customers' AWS accounts",
-  "summary": "Boannews reports that, according to Saltware's customer notice, an external attacker took over an account on its FitCloud cloud management platform on 2 December and entered internal systems. The attacker stole a management credential and used it to access some customers' AWS accounts. Saltware judges that customers' AWS access keys used for cost queries may have leaked. The article says actual spread of damage is unconfirmed.",
+  "summary": "According to Saltware's customer notice, as relayed by Boannews, an external attacker took over a FitCloud account on 2 December and entered internal systems, then used a stolen management credential to access some customers' AWS accounts. Saltware judges that customers' AWS access keys may have leaked. Boannews says actual spread of damage is unconfirmed. The Elec says Saltware reported it to KISA and declined to give the attack path or scale.",
   "plain": "Saltware says an outside attacker took over an account on its cloud management platform and reached some customers' AWS accounts. Customers' AWS access keys may have leaked, and the company asks them to check for exposure.",
   "exec": "A cloud services provider says one hijacked account led to access to some customers' AWS accounts; their access keys may have leaked.",
   "action": "Saltware advises customers who gave it access keys to disable then delete them, replace standard IAM keys and delete root keys, enable MFA on the FitCloud user, and review CloudTrail logs for unfamiliar activity.",
@@ -51,6 +51,11 @@
       "name": "Boannews",
       "url": "https://www.boannews.com/news/articleView.html?idxno=147772",
       "published": "2026-12-03"
+    },
+    {
+      "name": "The Elec",
+      "url": "https://www.thelec.kr/news/articleView.html?idxno=66380",
+      "published": "2026-12-04"
     }
   ],
   "evidence": [

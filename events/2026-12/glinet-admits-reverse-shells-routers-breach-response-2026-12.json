@@ -1,7 +1,7 @@
 {
   "title": "GL.iNet says its own breach response used reverse shells on customer routers; researchers dispute how",
   "date": "2026-12-04",
-  "date_note": "BleepingComputer, published 5 December, reports GL.iNet's incident update of 4 December; the update itself was not read.",
+  "date_note": "BleepingComputer, published 5 December, reports GL.iNet's incident update of 4 December; Dailysecu (6 December) also reports the 4 December disclosure; the update itself was not read.",
   "category": "incident",
   "severity": 2,
   "status": "confirmed",
@@ -22,7 +22,7 @@
     "value": "cloud-saas",
     "basis": "stated"
   },
-  "summary": "BleepingComputer reports that GL.iNet's 4 December incident update confirms connections made during its response to the November GoodCloud breach included reverse shells, which it says were part of its investigation and remediation. RemoteToHome Consulting claims GL.iNet used the same command injection flaw the attackers used; BleepingComputer says GL.iNet has not explained how it started the connections or what commands it ran.",
+  "summary": "BleepingComputer reports that GL.iNet's 4 December incident update says connections made during its response to the November GoodCloud breach included reverse shells. Dailysecu reports the company gave the investigation window as 19:13 UTC on 20 November to 12:57 UTC on 21 November. RemoteToHome Consulting claims GL.iNet used the attackers' flaw; BleepingComputer says GL.iNet has not explained how it started the connections.",
   "plain": "GL.iNet says that while responding to its November cloud breach it made reverse-shell connections to routers. Researchers claim it used the attackers' own flaw; GL.iNet has not explained how it started them.",
   "exec": "A router vendor admits using reverse shells on customer devices during breach response; researchers dispute how.",
   "action": "GL.iNet's notice advises installing the latest security firmware for your model and, if compromise is known or suspected, reinstalling without keeping settings and replacing passwords and keys.",
@@ -45,19 +45,29 @@
       "name": "BleepingComputer",
       "url": "https://www.bleepingcomputer.com/news/security/glinet-admits-using-reverse-shells-on-routers-during-breach-response/",
       "published": "2026-12-05"
+    },
+    {
+      "name": "Dailysecu",
+      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210001",
+      "published": "2026-12-06"
     }
   ],
   "source_tier": "established",
   "validation": {
-    "state": "disputed",
-    "checked_at": "2026-12-05T23:15:00Z",
-    "note": "Second review: source unreachable: BleepingComputer answers 403 (twice), so the reverse-shell admission and RemoteToHome claims cannot be checked; GL.iNet notice read but does not mention reverse shells"
+    "state": "single_source",
+    "checked_at": "2026-12-06T04:37:37Z",
+    "note": "Dailysecu read: reports GL.iNet's own disclosure that some connections in customer logs came from its investigation. BleepingComputer (403) and the reverse-shell and RemoteToHome claims remain unread."
   },
   "first_seen": "2026-12-05T20:31:53Z",
-  "updated_at": "2026-12-05T20:31:53Z",
+  "updated_at": "2026-12-06T04:37:37Z",
   "cves": [],
   "attack": [],
-  "evidence": [],
+  "evidence": [
+    {
+      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210001",
+      "quote": "11월 20일 19시 13분부터 21일 12시 57분까지(UTC)"
+    }
+  ],
   "review": {
     "state": "flagged",
     "at": "2026-12-05T23:15:00Z",

@@ -97,3 +97,10 @@ test("exposure: internal names in public certificate logs become one plain findi
   const h = P.posture({ domain: "acme.ca", https: true, hsts: { max_age: 31536000 }, hsts_host: "www.acme.ca" }).find((x) => x.key === "hsts");
   assert.match(h.text, /set on www\.acme\.ca, where acme\.ca sends visitors/);
 });
+
+test("posture: headers the checker could not read are unknown, not missing", () => {
+  const items = P.posture({ domain: "acme.ca", https: true, https_unreadable: true, redirect_https: true, hsts: null, security_txt: null });
+  const h = items.find((x) => x.key === "hsts");
+  assert.equal(h.state, "info"); assert.match(h.text, /unknown, not missing/);
+  assert.equal(items.find((x) => x.key === "security-txt"), undefined);
+});

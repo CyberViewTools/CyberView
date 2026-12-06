@@ -127,7 +127,9 @@
     function add(key, title, state, text) { out.push({ key: key, title: title, state: state, text: text }); }
     if (p.redirect_https === true) add("redirect", "HTTPS redirect", "good", "http://" + d + " sends visitors to https://.");
     else if (p.redirect_https === false) add("redirect", "HTTPS redirect", p.https ? "bad" : "info", p.https ? "http://" + d + " does not send visitors to https://, so a first visit can be read or changed on the way." : "Nothing answers on http:// or https:// at " + d + " itself.");
-    if (p.https) {
+    if (p.https && p.https_unreadable === true) {
+      add("hsts", "HSTS", "info", "Could not be read: " + d + " did not complete an HTTPS connection with CyberView's checker, so its HTTPS headers and security.txt are unknown, not missing.");
+    } else if (p.https) {
       var h = p.hsts;
       var on = p.hsts_host && p.hsts_host !== p.domain ? " (set on " + L.clean(p.hsts_host) + ", where " + d + " sends visitors)" : "";
       if (h && h.max_age >= 15768000) add("hsts", "HSTS", "good", "Browsers are told to use HTTPS only" + on + ", for " + Math.round(h.max_age / 86400) + " days" + (h.subdomains ? ", subdomains too" : "") + (h.preload ? ", and it asks to be preloaded" : "") + ".");

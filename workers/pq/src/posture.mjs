@@ -60,6 +60,10 @@ export async function posture(domain) {
     timed("https://" + domain + "/.well-known/security.txt", { method: "GET", redirect: "follow", headers: { "user-agent": UA } }),
   ]);
   const loc = plain ? String(plain.headers.get("location") || "") : "";
+  // 520-530 are Cloudflare's own answers when the checker could not complete a connection or TLS handshake with the site
+  // (525: handshake failed). Then the site's headers were never seen: HSTS and security.txt are unknown, not missing.
+  const cfFail = (r) => !!r && r.status >= 520 && r.status <= 530;
+  const unreadable = !secure || cfFail(secure);
   // a bare domain that only redirects (amazon.com -> www.amazon.com) usually sets HSTS on the site it sends people to:
   // follow one HTTPS redirect to a host under the same domain and read HSTS there when the bare domain has none
   let hstsHost = domain, hstsVal = secure ? hsts(secure.headers.get("strict-transport-security")) : null;
@@ -84,13 +88,14 @@ export async function posture(domain) {
     dmarc: dmarc ? (dm ? { p: ((/\bp\s*=\s*(none|quarantine|reject)/i.exec(dm) || [])[1] || "").toLowerCase() } : false) : null,
     mta_sts: sts ? txts(sts).some((s) => /^v=STSv1\b/i.test(s)) : null,
     tls_rpt: rpt ? txts(rpt).some((s) => /^v=TLSRPTv1\b/i.test(s)) : null,
-    https: secure ? secure.status > 0 : false,
+    https: secure && !cfFail(secure) ? secure.status > 0 : (plain && /^https:\/\//i.test(loc) ? true : false),
+    https_unreadable: unreadable,
     redirect_https: plain ? (/^https:\/\//i.test(loc) && plain.status >= 300 && plain.status < 400) : null,
     https_status: secure ? secure.status : null,
     https_location: next ? (nh ? "https://" + nh.toLowerCase() + "/" : "elsewhere") : null,
     hsts: hstsVal,
     hsts_host: hstsVal ? hstsHost : null,
-    security_txt: sec ? /^\s*contact\s*:/im.test(secText) : null,
+    security_txt: sec && !cfFail(sec) ? /^\s*contact\s*:/im.test(secText) : null,
     checked_at: new Date().toISOString().replace(/\.\d+Z$/, "Z"),
   };
 }

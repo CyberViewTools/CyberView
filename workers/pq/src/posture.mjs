@@ -260,14 +260,9 @@ export async function posture(domain) {
   for (const r of [plain, secure]) { try { if (r && r.body) await r.body.cancel(); } catch {} }
   // When CyberView's checker could not complete HTTPS with the site, ask a second, independent reader (Mozilla's HTTP
   // Observatory) and say whose answer it is. Its grade is also shown for every domain it can scan.
-  const obs = await observatory(domain).catch(() => { observatoryWhy = "threw"; return null; });
-  const obsWhy = obs ? "" : observatoryWhy;
-  if (unreadable && obs && obs.hsts !== undefined) { hstsVal = obs.hsts; hstsHost = obs.destination ? (/^https:\/\/([^/:?#]+)/i.exec(obs.destination) || [])[1] || domain : domain; }
   return {
     domain,
-    observatory: obs,
-    observatory_error: obsWhy || null,
-    hsts_source: unreadable && obs && obs.hsts !== undefined ? "observatory" : (unreadable ? null : "cyberview"),
+    hsts_source: unreadable ? null : "cyberview",
     dnssec: a ? a.AD === true : null,
     caa: caa ? caaIssuers(caa) : null,
     mx: mx ? (Array.isArray(mx.Answer) && mx.Answer.some((x) => x && x.type === 15 && !/^0\s+\.$/.test(String(x.data || "").trim()))) : null,
@@ -286,7 +281,7 @@ export async function posture(domain) {
     https_status: secure ? secure.status : null,
     https_location: next ? (nh ? "https://" + nh.toLowerCase() + "/" : "elsewhere") : null,
     hsts: hstsVal,
-    hsts_host: hstsVal ? hstsHost : (unreadable && obs && obs.destination ? (/^https:\/\/([^/:?#]+)/i.exec(obs.destination) || [])[1] || null : null),
+    hsts_host: hstsVal ? hstsHost : null,
     security_txt: sec && !cfFail(sec) ? /^\s*contact\s*:/im.test(secText) : null,
     security_txt_expires: secText ? secTxt(secText).expires : null,
     security_txt_expired: secText ? secTxt(secText).expired : null,
@@ -297,4 +292,10 @@ export async function posture(domain) {
     routing_error: routeWhy || null,
     checked_at: new Date().toISOString().replace(/\.\d+Z$/, "Z"),
   };
+}
+
+/** GET /api/pq/headers: Mozilla's HTTP Observatory alone, asked separately so a slow scan never holds up the other checks. */
+export async function headersCheck(domain) {
+  const obs = await observatory(domain).catch(() => { observatoryWhy = "threw"; return null; });
+  return { domain, observatory: obs, observatory_error: obs ? null : observatoryWhy || "unknown", checked_at: new Date().toISOString().replace(/\.\d+Z$/, "Z") };
 }

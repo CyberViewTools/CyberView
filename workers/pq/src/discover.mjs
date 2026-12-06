@@ -36,9 +36,13 @@ export const INTERNAL = new Set(["corp", "internal", "intranet", "int", "integ",
   "canary", "perf", "load", "debug", "lab", "labs", "local", "vpn", "jenkins", "gitlab", "jira", "confluence", "grafana", "kibana", "admin"]);
 
 /** Pure: does a name look internal? A label below the domain is, or starts or ends with, an internal word ("cc-gamma", "dev2"). */
+/** Longer words that mark a name as internal even inside a joined label ("njtesting", "vitesting001"). */
+export const INTERNAL_PARTS = ["testing", "staging", "internal", "sandbox", "preprod", "nonprod", "development", "intranet"];
+
 export function looksInternal(host, domain) {
   const labels = host.slice(0, -(domain.length + 1)).split(".");
-  return labels.some((l) => INTERNAL.has(l) || l.split(/[-_]/).some((w) => INTERNAL.has(w) || INTERNAL.has(w.replace(/\d+$/, ""))));
+  return labels.some((l) => INTERNAL.has(l) || INTERNAL_PARTS.some((p) => l.includes(p)) ||
+    l.split(/[-_]/).some((w) => INTERNAL.has(w) || INTERNAL.has(w.replace(/\d+$/, ""))));
 }
 
 /** Pure: the order to try names in: names the public uses before internal-looking ones, then fewest labels below the domain,

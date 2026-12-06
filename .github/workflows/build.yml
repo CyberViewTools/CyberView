@@ -106,10 +106,16 @@ jobs:
           for f in tests/sql/supabase_shim.sql supabase/migrations/0001_accounts.sql supabase/migrations/0002_consent_trigger.sql supabase/migrations/0001_accounts.sql supabase/migrations/0002_consent_trigger.sql tests/sql/rls_test.sql tests/sql/consent_test.sql; do $P -d t -f "$f"; done | tee out.txt
           grep -q "SQL SECURITY TESTS: ALL PASS" out.txt && grep -q "CONSENT TESTS: ALL PASS" out.txt
 
-  browser-tests:
-    needs: validate
+  # The browser suite in four shards at once, alongside validate (it took 11 minutes in one job, after validate; owner,
+  # 2026-12-06). tests/test_all.py runs every 4th served block for CV_SHARD="k/4". The required check stays "browser-tests",
+  # the job below, which passes only when every shard did.
+  browser-shard:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -138,4 +144,19 @@ jobs:
         run: pip install playwright && python -m playwright install --with-deps chromium
       - name: Browser regression suite
         if: steps.changed.outputs.run == 'yes'
+        env:
+          CV_SHARD: ${{ matrix.shard }}/4
         run: python tests/test_all.py
+
+  browser-tests:
+    needs: browser-shard
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Every browser shard passed
+        env:
+          RESULT: ${{ needs.browser-shard.result }}
+        run: |
+          echo "browser shards: $RESULT"
+          [ "$RESULT" = "success" ]

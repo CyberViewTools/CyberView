@@ -156,3 +156,34 @@ test("withHeaders: Mozilla's grade always, its HSTS only when CyberView was refu
   assert.equal(read.hsts, null); assert.equal(read.hsts_source, "cyberview"); assert.equal(read.observatory.grade, "C");
   assert.deepEqual(P.withHeaders({ domain: "acme.ca" }, null), { domain: "acme.ca" });
 });
+
+test("withBrowser: a real browser's HSTS reading fills in what CyberView could not read", () => {
+  const r = { browser: { on_domain: true, final_host: "www.acme.ca", scanned_at: "2026-12-06T07:00:00Z", headers: { "strict-transport-security": "max-age=47474747; includeSubDomains; preload" },
+    tls: { protocol: "TLS 1.3", kex: "X25519MLKEM768", pq: true }, cookies: { insecure: 2 } } };
+  const m = P.withBrowser({ domain: "acme.ca", https: true, https_unreadable: true, hsts: null, hsts_source: null }, r);
+  assert.equal(m.hsts_source, "browser"); assert.equal(m.hsts.max_age, 47474747); assert.equal(m.hsts_host, "www.acme.ca");
+  const items = Object.fromEntries(P.posture(m).map((x) => [x.key, x]));
+  assert.equal(items.hsts.state, "good"); assert.match(items.hsts.text, /seen by a real browser through Cloudflare's URL Scanner, 2026-12-06 07:00 UTC/);
+  assert.equal(items.browser.state, "bad"); assert.match(items.browser.text, /key exchange X25519MLKEM768 \(post-quantum\)/); assert.match(items.browser.text, /2 cookies are set without the Secure flag/);
+  const own = P.withBrowser({ domain: "acme.ca", https: true, hsts: { max_age: 100 }, hsts_source: "cyberview" }, r);
+  assert.equal(own.hsts.max_age, 100, "CyberView's own reading stays first");
+  assert.equal(P.withBrowser({ domain: "acme.ca" }, { browser: { on_domain: false } }).browser, undefined, "a scan that left the domain is not used");
+});
+
+test("overall: one score from the post-quantum grade and the checklist, with what to fix first", () => {
+  const items = [{ key: "dnssec", state: "warn", title: "DNSSEC", text: "d" }, { key: "takeover", state: "bad", title: "Subdomain takeover risk", text: "t" },
+    { key: "spf", state: "good", title: "SPF", text: "s" }, { key: "ipv6", state: "info", title: "IPv6", text: "i" }, { key: "hsts", state: "warn", title: "HSTS", text: "h" }];
+  const o = P.overall("D", items);
+  assert.equal(o.score, Math.round(0.3 * 35 + 0.7 * (2 / 4) * 100)); assert.equal(o.letter, "F");
+  assert.deepEqual(o.fixes.map((x) => x.title), ["Subdomain takeover risk", "Post-quantum key exchange", "HSTS"]);
+  assert.equal(P.overall("A", [{ key: "spf", state: "good" }]).letter, "A");
+  assert.deepEqual(P.overall("A", [{ key: "spf", state: "good" }]).fixes, []);
+  assert.equal(P.overall("", []), null);
+});
+
+test("withBrowser: a challenge page changes nothing and says so", () => {
+  const m = P.withBrowser({ domain: "acme.ca", https: true, https_unreadable: true, hsts: null }, { browser: { on_domain: true, challenged: true, status: 202, headers: {} } });
+  assert.equal(m.hsts_source, undefined);
+  const it = P.posture(m).find((x) => x.key === "browser");
+  assert.equal(it.state, "info"); assert.match(it.text, /bot challenge \(HTTP 202\)/);
+});

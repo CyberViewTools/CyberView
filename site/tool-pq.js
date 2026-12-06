@@ -122,7 +122,8 @@
     try { history.replaceState(null, "", P.toHash(b, subs, ports)); } catch (e) {}
     clear(tbody); box.hidden = false; $("pqGrade").textContent = "…"; $("pqGrade").className = "pqgrade";
     $("pqHeadline").textContent = b; $("pqSummary").textContent = ""; msg($("pqFound"), "");
-    $("pqMissing").hidden = true; $("pqPosture").hidden = true;
+    $("pqMissing").hidden = true; $("pqPosture").hidden = true; $("pqOverall").hidden = true;
+    lastPq = null; lastItems = null;
     go.disabled = true; re.disabled = true;
     var names = P.names(b, subs), rows = [], total = names.length, done = 0;
     function progress(row) { rows.push(row); done++; msg(out, "Testing " + b + ": " + done + " of " + total + "…"); }
@@ -130,10 +131,20 @@
     var found = subs ? getJson("/api/pq/names?domain=" + encodeURIComponent(b)) : Promise.resolve(null);
     var facts = getJson("/api/pq/posture?domain=" + encodeURIComponent(b));
     var heads = getJson("/api/pq/headers?domain=" + encodeURIComponent(b));    // Mozilla's scan: slow, so drawn in when it lands
+    // a real browser's look through Cloudflare's URL Scanner: takes up to a minute, asked once more if still scanning
+    var brow = getJson("/api/pq/browser?domain=" + encodeURIComponent(b)).then(function (r) {
+      if (!r || r.error !== "still-scanning") return r;
+      return new Promise(function (ok) { setTimeout(ok, 15000); }).then(function () { return getJson("/api/pq/browser?domain=" + encodeURIComponent(b)); });
+    });
+    var st = { facts: null, names: null, heads: null, brow: null };
+    function draw() {
+      if (current.domain !== b || !st.facts) return;
+      safe(function () { renderPosture(P.withBrowser(P.withHeaders(st.facts, st.heads), st.brow), st.names); });
+    }
     Promise.all([facts, found]).then(function (x) {
-      if (current.domain !== b) return;
-      safe(function () { renderPosture(x[0], x[1]); });
-      heads.then(function (h) { if (current.domain === b && h && h.observatory) safe(function () { renderPosture(P.withHeaders(x[0], h), x[1]); }); });
+      st.facts = x[0]; st.names = x[1]; draw();
+      heads.then(function (h) { if (h && h.observatory) { st.heads = h; draw(); } });
+      brow.then(function (r) { if (r && r.browser) { st.brow = r; draw(); } });
     });
     runAll(names.map(function (h) { return { host: h, port: 443 }; }), fresh, progress).then(function () {
       return found.then(function (f) {
@@ -162,10 +173,25 @@
       var g = P.grade(b, rows);
       $("pqGrade").textContent = g.letter || "?"; $("pqGrade").className = "pqgrade g-" + (g.letter || "none").toLowerCase();
       $("pqSummary").textContent = P.summary(b, g);
+      lastPq = g.letter || ""; drawOverall();
     }).then(function () { go.disabled = false; re.disabled = false; }, function () { go.disabled = false; re.disabled = false; });
   }
   function getJson(u) {
     return fetch(u, { cache: "no-store", credentials: "omit" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+  }
+  // the overall score (pq-lib overall): drawn when the post-quantum grade and the checklist are both in, redrawn as more lands
+  var lastPq = null, lastItems = null;
+  function drawOverall() {
+    var box = $("pqOverall");
+    if (!box) return;
+    var o = lastPq !== null && lastItems ? P.overall(lastPq, lastItems) : null;
+    if (!o) { box.hidden = true; return; }
+    $("pqOverallGrade").textContent = o.letter; $("pqOverallGrade").className = "pqgrade g-" + o.letter.toLowerCase();
+    $("pqOverallScore").textContent = o.score + " out of 100";
+    var ol = $("pqFixes"); clear(ol);
+    o.fixes.forEach(function (f) { var li = el("li"); li.appendChild(el("strong", "", f.title)); li.appendChild(el("span", "", " " + f.text)); ol.appendChild(li); });
+    $("pqFixesH").hidden = !o.fixes.length;
+    box.hidden = false;
   }
   function renderPosture(p, names) {
     var list = $("pqPostureList"), sec = $("pqPosture"), items = P.posture(p), ex = P.exposure(names);
@@ -176,6 +202,7 @@
     if (!items.length) { sec.hidden = true; return; }
     var good = items.filter(function (x) { return x.state === "good"; }).length, scored = items.filter(function (x) { return x.state !== "info"; }).length;
     $("pqPostureSum").textContent = good + " of " + scored + " in place";
+    lastItems = items; drawOverall();
     items.forEach(function (x) {
       var li = el("li", "pcheck " + x.state);
       li.appendChild(el("span", "pmark", x.state === "good" ? "✓" : x.state === "bad" ? "✕" : x.state === "warn" ? "!" : "i"));

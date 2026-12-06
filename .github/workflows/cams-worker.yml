@@ -33,13 +33,14 @@ jobs:
       CLOUDFLARE_ACCOUNT_ID: 6513df642e0dd5b0235664133af83cec
       RADAR_API_TOKEN: ${{ secrets.RADAR_API_TOKEN }}
       GH_DISPATCH_TOKEN: ${{ secrets.GH_DISPATCH_TOKEN }}
+      URLSCAN_API_TOKEN: ${{ secrets.URLSCAN_API_TOKEN }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - name: Worker unit tests
-        run: node --test tests/unit/cams-worker.test.mjs tests/unit/pq-worker.test.mjs tests/unit/pq-discover.test.mjs tests/unit/clock-worker.test.mjs
+        run: node --test tests/unit/cams-worker.test.mjs tests/unit/pq-worker.test.mjs tests/unit/pq-discover.test.mjs tests/unit/pq-browser.test.mjs tests/unit/clock-worker.test.mjs
       - name: Deploy
         run: |
           if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
@@ -51,6 +52,11 @@ jobs:
             printf '%s' "$RADAR_API_TOKEN" | npx --yes wrangler@4 secret put RADAR_API_TOKEN
           else
             echo "::notice::RADAR_API_TOKEN is not set; the Tools page's post-quantum site check answers 'not set up' until it is."
+          fi
+          if [ -n "$URLSCAN_API_TOKEN" ]; then
+            printf '%s' "$URLSCAN_API_TOKEN" | npx --yes wrangler@4 secret put URLSCAN_API_TOKEN
+          else
+            echo "::notice::URLSCAN_API_TOKEN is not set (a Cloudflare API token with Account > URL Scanner > Edit); the browser scan answers 'not-configured' until it is."
           fi
           if [ -n "$GH_DISPATCH_TOKEN" ]; then
             printf '%s' "$GH_DISPATCH_TOKEN" | npx --yes wrangler@4 secret put GH_DISPATCH_TOKEN

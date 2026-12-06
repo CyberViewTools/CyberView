@@ -1,0 +1,76 @@
+{
+  "title": "Chainguard reports small-order Ed25519 flaw in Sigstore verification that lets an expired certificate keep signing",
+  "category": "vuln",
+  "status": "developing",
+  "severity": 2,
+  "date": "2026-12-03",
+  "date_note": "Chainguard's post (published 2026-12-03) gives no earlier public day; it says the finding was reported on November 22 and fixes shipped that same day.",
+  "org": "Sigstore",
+  "sector": "Software development",
+  "country": "Global",
+  "place": "Global (open-source project)",
+  "pin_type": "country",
+  "geo_basis": "open-source project advisory; no victim location",
+  "lat": 0,
+  "lng": 0,
+  "attack": [],
+  "products": [
+    "Sigstore",
+    "Fulcio",
+    "cosign",
+    "sigstore-go",
+    "rekor-tiles",
+    "sigstore-python",
+    "sigstore-verify"
+  ],
+  "cves": [],
+  "tags": [],
+  "summary": "Chainguard says Sigstore accepted Ed25519 small-order points as public keys, so a single fixed 64-byte signature verifies every possible message and a single expired 10-minute certificate can keep signing brand-new artifacts forever. Chainguard reported it on November 22 and says Sigstore maintainers shipped coordinated fixes across Go, Rust, and Python that same day. Chainguard says there is no evidence of prior exploitation.",
+  "plain": "Chainguard says Sigstore's signature checks accepted a special kind of key, so one short-lived certificate could be misused to sign new software indefinitely. Fixes were released across Sigstore's tools.",
+  "exec": "Chainguard says a single expired 10-minute certificate can keep signing brand-new artifacts forever; fixed versions of Sigstore tools are out.",
+  "action": "Chainguard advises upgrading verifiers first (cosign v3.1.5 / v3.1.6, sigstore-go v1.4.1), and upgrading Fulcio and rekor-tiles if you run your own.",
+  "sources": [
+    {
+      "name": "Chainguard",
+      "url": "https://www.chainguard.dev/unchained/no-not-rsa-2048-the-small-order-ed25519-bug-that-made-sigstore-certificates-last-forever",
+      "published": "2026-12-03",
+      "read_depth": "full"
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://www.chainguard.dev/unchained/no-not-rsa-2048-the-small-order-ed25519-bug-that-made-sigstore-certificates-last-forever",
+      "quote": "a single expired 10-minute certificate can keep signing brand-new artifacts forever"
+    },
+    {
+      "url": "https://www.chainguard.dev/unchained/no-not-rsa-2048-the-small-order-ed25519-bug-that-made-sigstore-certificates-last-forever",
+      "quote": "a single fixed 64-byte signature verifies every possible message"
+    },
+    {
+      "url": "https://www.chainguard.dev/unchained/no-not-rsa-2048-the-small-order-ed25519-bug-that-made-sigstore-certificates-last-forever",
+      "quote": "sigstore/sigstore v1.11.4, Fulcio v1.10.2, sigstore-go v1.4.1, rekor-tiles v2.4.5 / v2.4.6, cosign v3.1.5 / v3.1.6"
+    },
+    {
+      "url": "https://www.chainguard.dev/unchained/no-not-rsa-2048-the-small-order-ed25519-bug-that-made-sigstore-certificates-last-forever",
+      "quote": "Even with no evidence of prior exploitation, you should upgrade your verifiers first."
+    }
+  ],
+  "validation": {
+    "state": "single_source",
+    "checked_at": "2026-12-06T13:22:50Z",
+    "note": "Single publisher: Chainguard's own research post; the GitHub advisory GHSA-2j42-fv92-333f it cites returned 404 when opened."
+  },
+  "source_tier": "established",
+  "sectors": {
+    "values": [
+      "cross-sector"
+    ],
+    "basis": "inferred"
+  },
+  "surface": {
+    "value": "supply-chain",
+    "basis": "inferred"
+  },
+  "first_seen": "2026-12-06T13:22:50Z",
+  "updated_at": "2026-12-06T13:22:50Z"
+}

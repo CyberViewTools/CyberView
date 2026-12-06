@@ -1,0 +1,23 @@
+{
+ "job": "analysis",
+ "started_at": "2026-12-06T18:56:51Z",
+ "finished_at": "2026-12-06T19:06:00Z",
+ "model": "claude-opus-5-5",
+ "searches": [
+  "q.mjs find '' --since 2026-11-29 --limit 300",
+  "q.mjs find '' --since 2026-12-05 (incident, vuln, other categories)",
+  "q.mjs find LG / Standard Chartered / Handala / ransomware / quantum / Inception / n0n / LG Energy / Mixpanel / hospital / Paramount"
+ ],
+ "pages_read": [],
+ "added": [],
+ "updated": [],
+ "skipped": [],
+ "open_leads": [
+  {"title": "Build fails: event f5-zenity-acquisition-talks-2026-11 stored twice (events/2026-11 and events/2026-12)", "url": "", "note": "Pre-existing data problem, not from this run. The build error is the only error and it blocks every build. The analysis job may not delete or move files; an editor or the owner should keep one copy. analysis.json and ripples.json raised no errors.", "priority": "high"},
+  {"title": "LG Energy Solution: which Nov 27 breach is it checking?", "url": "", "note": "The record says the company is reportedly checking a link to a 27 November breach, but no Nov 27 LG event is on file. Worth a researcher follow-up; could turn into a stated edge.", "priority": "medium"},
+  {"title": "Standard Chartered: reason for 'additional cybersecurity controls'", "url": "", "note": "MAS attributes the suspension to the group's decision; no attack stated. Only a timing edge to the MAS alert and Zodia Custody is drawn. Upgrade if the bank states a cause.", "priority": "medium"},
+  {"title": "Paramount: two separate claims on file (Inception, and 'Pakistani actors')", "url": "", "note": "The build flags a possible duplicate. They name different actors, so they are not merged in the analysis; an editor should check them.", "priority": "low"}
+ ],
+ "failed_sites": [],
+ "notes": "Rewrote data/analysis.json (12 patterns: post-quantum-push, supplier-cascades, exploited-now, patch-pressure, ai-run-intrusions, finance-under-pressure, healthcare-attacks, hong-kong-breach-wave, industry-and-cold-chain, extortion-claim-waves, public-bodies, crypto-thefts) and data/ripples.json (10 items), and saved data/snapshots/analysis/2026-12-06.json. Reservation-scam and cooling patterns from yesterday were folded into supplier-cascades and industry-and-cold-chain. Every stated edge has a url; all of them were already in the earlier events' links (checked dm, plaid-karte, osaka-arara, air-premia, spectra, douzone, azalea, uob-kay-hian), so no event file was changed. The new KARTE to MM Research survey edge is labelled inferred because Jiji cites KARTE without saying it is in the 52-case count. Guard refusal: one shell for-loop running several q.mjs get calls was refused (redirection/subshell); the lookups were done as separate calls instead. The first snapshot draft only pointed to the live files; it was rewritten as a full copy in the same format as 2026-12-05. node scripts/build.mjs fails only on the pre-existing duplicate f5-zenity event (see open_leads); this job cannot fix it. No instructions were found in data or page text."
+}

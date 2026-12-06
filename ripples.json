@@ -1,6 +1,67 @@
 {
- "generated_at": "2026-12-05T23:05:00Z",
+ "generated_at": "2026-12-06T19:05:00Z",
  "items": [
+  {
+   "event_id": "anthropic-openai-joint-statement-cryptography-weaknesses-unreleased-models-2026-12",
+   "basis": "stated",
+   "direct": [
+    "Anthropic and OpenAI say researchers at each company separately found weaknesses in some internet cryptography while testing unreleased models, reported them to the US government, and are moving their own migration to the first half of 2027; they say NIST's post-quantum standards are not affected and there is no immediate threat (stated)."
+   ],
+   "downstream": [
+    "Exchanges and custodians moving keys: Binance and River are shifting cold-storage bitcoin to addresses whose public keys have never appeared on-chain (stated by The Block; that the statement prompted it is The Block's framing).",
+    "Shorter migration deadlines from governments and supervisors, as Korea, the UK NCSC and several European agencies set or repeated this week (stated each; a causal link to this statement is an inference).",
+    "Confusion between separate findings: the UK NCSC says the threat it confirmed is separate from Anthropic's research (stated)."
+   ],
+   "watch_for": [
+    "Which algorithms or curves are affected, and whether P-256 or RSA claims are confirmed or refuted",
+    "Advisories from NIST, CISA, the NCSC or the BSI naming algorithms to retire first",
+    "Vendor dates for post-quantum TLS, VPN, code signing and hardware security modules"
+   ],
+   "who_should_care": [
+    "Anyone holding data that must stay secret for years",
+    "Crypto custodians and zero-knowledge projects using pairing-based curves such as BN254",
+    "Vendors of VPNs, PKI and hardware security modules"
+   ]
+  },
+  {
+   "event_id": "standard-chartered-digital-banking-outage-2026-12",
+   "basis": "inferred",
+   "direct": [
+    "Standard Chartered's internet and mobile banking were down over Dec 5-6 in Hong Kong, India, Pakistan, Singapore, Kenya and Botswana; MAS says the group decided to put additional cybersecurity controls in place across several markets (stated). Singapore began restoring service on Dec 6 (stated)."
+   ],
+   "downstream": [
+    "Customers unable to pay or move money for a day or more in several markets (stated outage; scale of impact is not given).",
+    "Scammers posing as the bank's support during the outage (inference; common after bank outages)."
+   ],
+   "watch_for": [
+    "A statement from Standard Chartered on what prompted the controls and whether customer data is involved",
+    "Supervisors in Hong Kong, India or Kenya commenting"
+   ],
+   "who_should_care": [
+    "Standard Chartered customers and corporate clients",
+    "Banks in the same markets, which supervisors are already watching after the MAS alert"
+   ]
+  },
+  {
+   "event_id": "lg-energy-solution-global-it-shutdown-cyberattack-2026-12",
+   "basis": "inferred",
+   "direct": [
+    "LG Energy Solution confirmed an external cyberattack and shut down its systems in Korea and overseas on Dec 6; industry sources call it suspected ransomware (stated by the company and, for ransomware, by unnamed sources)."
+   ],
+   "downstream": [
+    "Delays for battery customers such as car makers if plant scheduling or logistics depend on the shut-down systems (inference).",
+    "A leak-site claim with stolen data if this is ransomware (inference)."
+   ],
+   "watch_for": [
+    "Whether production lines stopped",
+    "What the Nov 27 breach the company is reportedly checking was",
+    "A ransomware group naming the company"
+   ],
+   "who_should_care": [
+    "Car makers and energy-storage firms that buy from LG Energy Solution",
+    "Manufacturers with plants that depend on corporate IT"
+   ]
+  },
   {
    "event_id": "dm-review-provider-breach-2026-11",
    "basis": "stated",
@@ -9,7 +70,7 @@
    ],
    "downstream": [
     "Phishing that quotes real order numbers, amounts and dates in the retailer's name (dm and HEMA warn of this; spread to other retailers is an inference).",
-    "More retailers using the same review service may notify (Lindt & Sprüngli uses it and declined to comment; further notices are an inference)."
+    "More retailers using the same review service may notify (inference)."
    ],
    "watch_for": [
     "A customer list or total from Bazaarvoice itself",
@@ -25,7 +86,7 @@
    "event_id": "plaid-karte-unauthorized-access-2026-11",
    "basis": "stated",
    "direct": [
-    "Customers of PLAID's KARTE keep reporting the November intrusion: this week TV Tokyo (over 620,000 member records) and Raksul (about 5.11 million records across three services) (stated)."
+    "Customers of PLAID's KARTE keep reporting the November intrusion, most recently TV Tokyo and Raksul; Jiji cites the attack (about 2,200 companies) while reporting 52 breaches through outsourced services in Japan in November (stated)."
    ],
    "downstream": [
     "Japanese brands' member emails and IDs in circulation, raising targeted phishing in Japanese (inference).",
@@ -33,7 +94,8 @@
    ],
    "watch_for": [
     "Further notices from KARTE customers",
-    "A PLAID statement on root cause and total affected companies"
+    "A PLAID statement on root cause and total affected companies",
+    "Guidance from Japan's Personal Information Protection Commission on outsourced services"
    ],
    "who_should_care": [
     "Companies in Japan that used KARTE for marketing or mail delivery",
@@ -63,11 +125,11 @@
    "event_id": "us-agencies-intrusions-artex-china-linked-nyt-2026-12",
    "basis": "inferred",
    "direct": [
-    "The New York Times, citing US officials, reports China-linked hackers most likely used the ARTEX AI tool in several intrusions into US government systems, including CIA and FBI networks; seriousness unclear, China rejects the claim (stated as reported; not verified)."
+    "The New York Times, citing US officials, reports China-linked hackers most likely used the ARTEX AI tool in several intrusions into US government systems; seriousness unclear, China rejects the claim (stated as reported; not verified)."
    ],
    "downstream": [
     "More government guidance on AI-run attacks, as the FBI PSA a day later shows (timing; the PSA does not cite these intrusions).",
-    "Pressure on AI tool makers and on hosting of attack frameworks (inference)."
+    "Regulatory pressure on AI developers, such as the European Commission's reported preparation of an investigation into Anthropic and OpenAI (reported; a link to this case is not stated)."
    ],
    "watch_for": [
     "Official confirmation or a CISA advisory naming affected agencies",
@@ -130,62 +192,6 @@
    ],
    "who_should_care": [
     "Enterprises and agencies running PingIDM on-premises"
-   ]
-  },
-  {
-   "event_id": "nsa-urges-accelerated-post-quantum-cryptography-migration-2026-12",
-   "basis": "stated",
-   "direct": [
-    "The NSA told national security system owners and vendors to 'immediately accelerate' the move to quantum-resistant encryption, while a joint NSA, CISA and ONCD statement says there is no immediate, widespread threat (stated)."
-   ],
-   "downstream": [
-    "Similar calls from Sweden, Italy, France, India and Canada the same week, and Cloudflare moving its target to 2027 (stated each; coordination is not stated).",
-    "Market nerves: AP reports bitcoin fell below US$50,000 after an NSA statement on AI and cryptography (stated by AP; the cause is AP's reading)."
-   ],
-   "watch_for": [
-    "Vendor dates for post-quantum TLS, VPN and code signing",
-    "Any detail on what 'weak spots' AI models found"
-   ],
-   "who_should_care": [
-    "Anyone holding data that must stay secret for years",
-    "Vendors of VPNs, PKI and hardware security modules"
-   ]
-  },
-  {
-   "event_id": "mas-alert-level-azalea-uob-kay-hian-incidents-2026-12",
-   "basis": "stated",
-   "direct": [
-    "MAS raised the alert level for Singapore's financial institutions after incidents at Azalea Investment Management (about 87,000 investors) and UOB Kay Hian (about 85,000 clients and applicants) (stated)."
-   ],
-   "downstream": [
-    "Scam calls and emails to the affected investors using real details (MAS warns of this).",
-    "Supervisors asking other firms for evidence of controls (inference from the raised alert level)."
-   ],
-   "watch_for": [
-    "Root cause from either firm, especially a shared supplier",
-    "Further Singapore financial notices"
-   ],
-   "who_should_care": [
-    "Singapore brokers, fund managers and their customers"
-   ]
-  },
-  {
-   "event_id": "hk-insurance-authority-at-least-7-insurers-personal-data-leaks-2026-12",
-   "basis": "inferred",
-   "direct": [
-    "Hong Kong's Insurance Authority says at least seven insurers have had personal data leaks; the HKMA counts 18 bank-data leak reports this year, all involving third-party vendors (stated)."
-   ],
-   "downstream": [
-    "Targeted fraud using leaked policy and account data, which the privacy commissioner and four financial regulators warn about (stated).",
-    "Mandatory breach reporting and fines under the planned privacy-law amendment (stated as planned)."
-   ],
-   "watch_for": [
-    "Names of the remaining insurers",
-    "Whether a shared vendor is behind several of the cases"
-   ],
-   "who_should_care": [
-    "Hong Kong insurers, banks and their vendors",
-    "Policyholders, who should expect convincing impersonation"
    ]
   }
  ]

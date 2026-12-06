@@ -83,6 +83,7 @@
   </ul>
   <h2 id="pq-other">Other security checks</h2>
   <p>Alongside the post-quantum test, the app reads public facts about the domain: whether http:// redirects to https://, HSTS (read on the site the domain redirects to, such as www, when the bare domain only redirects), DNSSEC, which certificate authorities may issue for it (CAA), and for mail SPF, DMARC, MTA-STS and TLS-RPT, plus a security.txt. These are not part of the grade; each says what it means in one line.</p>
+  <p>The domain is also sent to Mozilla's HTTP Observatory, a public scanner that reads the site's web security headers from its own servers, and its grade is shown with the time of its scan and a link to its full report. Some sites, amazon.com among them, refuse the HTTPS connection from CyberView's checker; then CyberView does not guess. HSTS is taken from Mozilla's scan and says so, and anything neither could read is shown as unknown, never as missing.</p>
   <h2 id="pq-grade">The grade</h2>
   <ul>
     <li><strong>A</strong>: every name and port that answered uses a post-quantum key exchange, with no handshake problems.</li>

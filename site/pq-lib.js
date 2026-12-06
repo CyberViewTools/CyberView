@@ -127,7 +127,15 @@
     function add(key, title, state, text) { out.push({ key: key, title: title, state: state, text: text }); }
     if (p.redirect_https === true) add("redirect", "HTTPS redirect", "good", "http://" + d + " sends visitors to https://.");
     else if (p.redirect_https === false) add("redirect", "HTTPS redirect", p.https ? "bad" : "info", p.https ? "http://" + d + " does not send visitors to https://, so a first visit can be read or changed on the way." : "Nothing answers on http:// or https:// at " + d + " itself.");
-    if (p.https && p.https_unreadable === true) {
+    var o = p.observatory && typeof p.observatory === "object" ? p.observatory : null;
+    var when = o && typeof o.scanned_at === "string" && /^\d{4}-\d\d-\d\dT\d\d:\d\d/.test(o.scanned_at) ? o.scanned_at.slice(0, 16).replace("T", " ") + " UTC" : "";
+    var byMoz = " (read by Mozilla's HTTP Observatory" + (when ? ", scanned " + when : "") + ", because " + d + " did not complete an HTTPS connection with CyberView's checker)";
+    if (p.https && p.https_unreadable === true && p.hsts_source === "observatory") {
+      var mh = p.hsts, on2 = p.hsts_host && p.hsts_host !== p.domain ? " on " + L.clean(p.hsts_host) : "";
+      if (mh && mh.max_age >= 15768000) add("hsts", "HSTS", "good", "Browsers are told to use HTTPS only" + on2 + ", for " + Math.round(mh.max_age / 86400) + " days" + byMoz + ".");
+      else if (mh && mh.max_age > 0) add("hsts", "HSTS", "warn", "HSTS is set" + on2 + " but short (" + Math.round(mh.max_age / 86400) + " days)" + byMoz + ".");
+      else add("hsts", "HSTS", "bad", "No HSTS header" + on2 + byMoz + ": browsers may connect without encryption before being redirected.");
+    } else if (p.https && p.https_unreadable === true) {
       add("hsts", "HSTS", "info", "Could not be read: " + d + " did not complete an HTTPS connection with CyberView's checker, so its HTTPS headers and security.txt are unknown, not missing.");
     } else if (p.https) {
       var h = p.hsts;
@@ -159,6 +167,17 @@
       add("mta-sts", "Encrypted mail delivery (MTA-STS)", p.mta_sts ? "good" : "warn", p.mta_sts ? "Other mail servers are told to deliver to it over verified TLS only." : "No MTA-STS: mail sent to " + d + " can be downgraded to unencrypted on the way.");
       add("tls-rpt", "Mail TLS reports (TLS-RPT)", p.tls_rpt ? "good" : "info", p.tls_rpt ? "It asks for reports when encrypted delivery fails." : "No TLS-RPT: it is not told when encrypted delivery to it fails.");
     } else if (p.null_mx) add("mx", "Mail", "info", d + " says it receives no mail (null MX).");
+    if (o && typeof o.grade === "string" && /^[A-F][+-]?$/.test(o.grade)) {
+      var g0 = o.grade.charAt(0), miss = [];
+      var hd = o.headers && typeof o.headers === "object" ? o.headers : {};
+      if (hd.csp && hd.csp.pass === false) miss.push("Content-Security-Policy");
+      if (hd.frame && hd.frame.pass === false) miss.push("X-Frame-Options or frame-ancestors");
+      if (hd.nosniff && hd.nosniff.pass === false) miss.push("X-Content-Type-Options");
+      if (hd.referrer && hd.referrer.pass === false) miss.push("Referrer-Policy");
+      add("observatory", "Web security headers (Mozilla HTTP Observatory)", g0 === "A" ? "good" : g0 === "B" || g0 === "C" ? "warn" : "bad",
+        "Grade " + o.grade + (Number.isFinite(o.score) ? " (score " + o.score + ")" : "") + " from Mozilla's HTTP Observatory" + (when ? ", scanned " + when : "") +
+        (miss.length ? ". Missing or weak: " + miss.join(", ") + "." : ".") + " Mozilla's scanners can be answered differently from a browser, so a grade can move between scans.");
+    }
     if (p.security_txt === true) add("security-txt", "security.txt", "good", "Publishes how to report a security problem (/.well-known/security.txt).");
     else if (p.security_txt === false && p.https) add("security-txt", "security.txt", "warn", "No security.txt: researchers have no published way to report a problem.");
     return out;

@@ -104,3 +104,13 @@ test("posture: headers the checker could not read are unknown, not missing", () 
   assert.equal(h.state, "info"); assert.match(h.text, /unknown, not missing/);
   assert.equal(items.find((x) => x.key === "security-txt"), undefined);
 });
+
+test("posture: Mozilla's answer is named with its scan time, and its grade is shown", () => {
+  const items = P.posture({ domain: "acme.ca", https: true, https_unreadable: true, hsts_source: "observatory", hsts: null, hsts_host: "www.acme.ca",
+    observatory: { grade: "C", score: 50, scanned_at: "2026-12-06T03:05:26Z", headers: { csp: { pass: false }, frame: { pass: false }, nosniff: { pass: true }, referrer: null } } });
+  const h = items.find((x) => x.key === "hsts");
+  assert.equal(h.state, "bad"); assert.match(h.text, /No HSTS header on www\.acme\.ca \(read by Mozilla's HTTP Observatory, scanned 2026-12-06 03:05 UTC/);
+  const o = items.find((x) => x.key === "observatory");
+  assert.equal(o.state, "warn"); assert.match(o.text, /^Grade C \(score 50\)/); assert.match(o.text, /Missing or weak: Content-Security-Policy, X-Frame-Options or frame-ancestors\./);
+  assert.equal(P.posture({ domain: "acme.ca", observatory: { grade: "<b>" } }).find((x) => x.key === "observatory"), undefined);
+});

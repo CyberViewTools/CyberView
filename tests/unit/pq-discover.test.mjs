@@ -75,7 +75,7 @@ test("posture gathers the public facts", async () => {
   };
   const p = await posture("acme.ca");
   assert.deepEqual({ ...p, checked_at: "" }, { domain: "acme.ca", dnssec: true, caa: ["letsencrypt.org"], mx: true, null_mx: false, spf: { all: "-all" }, dmarc: { p: "reject", rua: true, pct: 100 },
-    security_txt_expires: null, security_txt_expired: null, spf_lookups: 1, dkim: ["google"], ns: { count: 0, providers: [] }, routing: null, routing_error: "network-info-no-answer",
+    security_txt_expires: null, security_txt_expired: null, spf_lookups: 1, dkim: ["google"], ns: { count: 0, providers: [] }, routing: null, routing_error: "no-token",
     mta_sts: true, mta_sts_mode: "enforce", ipv6: false, hsts_preload_list: "preloaded", certs: { count: 1, newest_not_after: "2099-01-01T00:00:00Z", soonest_not_after: "2099-01-01T00:00:00Z", issuers: ["Let's Encrypt R11"] }, tls_rpt: false, https: true, redirect_https: true, hsts: { max_age: 31536000, subdomains: false, preload: false }, hsts_source: "cyberview", https_unreadable: false, https_status: 200, https_location: null, hsts_host: "acme.ca", security_txt: true, checked_at: "" });
   assert.ok(sent.every((x) => !JSON.stringify(x.init.headers || {}).includes("cookie")));
 });
@@ -213,4 +213,17 @@ test("SPF lookups, name servers, security.txt expiry", async () => {
   assert.ok(r.lookups > 10, String(r.lookups));
   assert.deepEqual(nsOf({ Answer: [{ type: 2, data: "ns-1.awsdns-12.org." }, { type: 2, data: "ns-2.awsdns-40.com." }, { type: 2, data: "pdns1.ultradns.net." }, { type: 2, data: "ns4.ultradns.co.uk." }] }), { count: 4, providers: ["awsdns.org", "awsdns.com", "ultradns.net", "ultradns.co.uk"] });
   assert.deepEqual(secTxt("Contact: mailto:s@acme.ca\nExpires: 2025-01-01T00:00:00Z\n", Date.parse("2026-12-06T00:00:00Z")), { contact: true, expires: "2025-01-01T00:00:00Z", expired: true });
+});
+
+test("routing reads the route and its RPKI status from Cloudflare Radar", async () => {
+  const { routing } = await import("../../workers/pq/src/posture.mjs");
+  globalThis.fetch = async (u, init = {}) => {
+    const s = String(u);
+    assert.equal(init.headers.authorization, "Bearer t0k");
+    if (s.includes("/bgp/routes/pfx2as?prefix=192.0.2.1%2F32&longestPrefixMatch=true")) return new Response(JSON.stringify({ result: { prefix_origins: [{ origin: 64500, prefix: "192.0.2.0/24", rpki_validation: "VALID", peer_count: 900 }, { origin: 64501, prefix: "192.0.2.0/24", rpki_validation: "INVALID", peer_count: 3 }] } }));
+    if (s.endsWith("/entities/asns/64500")) return new Response(JSON.stringify({ result: { asn: { asn: 64500, name: "EXAMPLE-NET<b>" } } }));
+    return new Response("", { status: 404 });
+  };
+  assert.deepEqual(await routing("192.0.2.1", "t0k"), { ip: "192.0.2.1", asn: 64500, holder: "EXAMPLE-NETb", prefix: "192.0.2.0/24", rpki: "valid", source: "Cloudflare Radar" });
+  assert.equal(await routing("192.0.2.1", ""), null);
 });

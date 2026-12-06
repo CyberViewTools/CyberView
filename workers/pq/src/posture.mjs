@@ -134,7 +134,6 @@ export function certsOf(list, now = Date.now()) {
   return { count: live.length, newest_not_after: iso(ends[ends.length - 1]), soonest_not_after: iso(ends[0]), issuers: [...new Set(live.map((c) => c.iss).filter(Boolean))].slice(0, 5) };
 }
 
-export const RIPESTAT = "https://stat.ripe.net/data/";
 /** Common DKIM selectors (Google, Microsoft 365, Mailchimp, Amazon SES aside, generic). A custom one cannot be found from outside. */
 export const DKIM_SELECTORS = ["google", "selector1", "selector2", "k1", "k2", "default", "dkim", "mail", "s1", "s2", "smtp", "mandrill", "everlytickey1", "zoho", "protonmail"];
 
@@ -186,20 +185,30 @@ export function secTxt(text, now = Date.now()) {
   return { contact: /^\s*contact\s*:/im.test(t), expires: Number.isFinite(ts) ? new Date(ts).toISOString().replace(/\.\d+Z$/, "Z") : null, expired: Number.isFinite(ts) ? ts < now : null };
 }
 
-/** Who routes the site's address and whether that route is signed (RPKI), from RIPE NCC's RIPEstat. */
+/** Who routes the site's address and whether that route is signed (RPKI), from Cloudflare Radar's view of global routing
+    tables (prefix-to-ASN with longest prefix match, and the ASN's name). Needs the Worker's Radar token. RIPEstat was tried
+    first and refuses the Worker's TLS handshake (525). */
+export const RADAR_API = "https://api.cloudflare.com/client/v4/radar/";
 export let routingWhy = "";
-export async function routing(ip) {
+export async function routing(ip, token) {
   routingWhy = "";
   if (!/^\d{1,3}(\.\d{1,3}){3}$/.test(ip || "")) { routingWhy = "no-ipv4"; return null; }
-  const j = async (u) => { const r = await timed(RIPESTAT + u + "&sourceapp=cyberview", { headers: { "user-agent": UA, accept: "application/json" } }, 15000); if (!r) return { why: "no-answer" }; if (!r.ok) return { why: "http-" + r.status }; return r.json().catch(() => ({ why: "not-json" })); };
-  const ni = await j("network-info/data.json?resource=" + ip);
-  if (ni && ni.why) { routingWhy = "network-info-" + ni.why; return null; }
-  const asn = ni && ni.data && Array.isArray(ni.data.asns) ? String(ni.data.asns[0] || "") : "", prefix = ni && ni.data ? String(ni.data.prefix || "") : "";
-  if (!/^\d+$/.test(asn) || !/^[0-9.]+\/\d+$/.test(prefix)) { routingWhy = "no-route"; return null; }
-  const [ov, rv] = await Promise.all([j("as-overview/data.json?resource=AS" + asn), j("rpki-validation/data.json?resource=AS" + asn + "&prefix=" + encodeURIComponent(prefix))]);
-  const holder = ov && ov.data && typeof ov.data.holder === "string" ? ov.data.holder.replace(/[^\w .,&()'-]/g, "").slice(0, 80) : "";
-  const status = rv && rv.data && typeof rv.data.status === "string" ? rv.data.status.toLowerCase().slice(0, 20) : "";
-  return { ip, asn: Number(asn), holder, prefix, rpki: /^(valid|invalid|unknown|not-found|invalid_asn|invalid_length)$/.test(status) ? status : "" };
+  if (!token) { routingWhy = "no-token"; return null; }
+  const j = async (u) => {
+    const r = await timed(RADAR_API + u, { headers: { authorization: "Bearer " + token, accept: "application/json" } }, 10000);
+    if (!r) return { why: "no-answer" };
+    if (!r.ok) return { why: "http-" + r.status };
+    return r.json().catch(() => ({ why: "not-json" }));
+  };
+  const pa = await j("bgp/routes/pfx2as?prefix=" + encodeURIComponent(ip + "/32") + "&longestPrefixMatch=true");
+  if (pa && pa.why) { routingWhy = "pfx2as-" + pa.why; return null; }
+  const o = pa && pa.result && Array.isArray(pa.result.prefix_origins) ? pa.result.prefix_origins.slice().sort((x, y) => (y.peer_count || 0) - (x.peer_count || 0))[0] : null;
+  if (!o || !Number.isFinite(o.origin) || !/^[0-9.]+\/\d+$/.test(String(o.prefix || ""))) { routingWhy = "no-route"; return null; }
+  const an = await j("entities/asns/" + o.origin);
+  const a = an && an.result && an.result.asn ? an.result.asn : null;
+  const holder = a ? String(a.aka || a.name || a.orgName || "").replace(/[^\w .,&()'-]/g, "").slice(0, 80) : "";
+  const st = String(o.rpki_validation || "").toLowerCase();
+  return { ip, asn: o.origin, holder, prefix: String(o.prefix), rpki: /^(valid|invalid|unknown)$/.test(st) ? st : "", source: "Cloudflare Radar" };
 }
 
 /** Pure: a Strict-Transport-Security header -> { max_age, subdomains, preload } or null. */
@@ -209,7 +218,7 @@ export function hsts(h) {
   return { max_age: m ? Math.min(Number(m[1]), 1e9) : 0, subdomains: /includesubdomains/i.test(h), preload: /preload/i.test(h) };
 }
 
-export async function posture(domain) {
+export async function posture(domain, radarToken = "") {
   const [a, caa, mx, txt, dmarc, sts, rpt] = await Promise.all([
     dns(domain, "A", "&do=1"), dns(domain, "CAA"), dns(domain, "MX"), dns(domain, "TXT"),
     dns("_dmarc." + domain, "TXT"), dns("_mta-sts." + domain, "TXT"), dns("_smtp._tls." + domain, "TXT"),
@@ -230,7 +239,7 @@ export async function posture(domain) {
     dns(domain, "NS"),
     spf ? spfLookups(spf, async (d) => txts(await dns(d, "TXT"))) : null,
     Promise.all(DKIM_SELECTORS.map(async (sel) => (txts(await dns(sel + "._domainkey." + domain, "TXT")).some((x) => /(^|;)\s*(v=DKIM1|p=)/i.test(x)) ? sel : ""))),
-    routing(ip).catch(() => { routingWhy = "threw"; return null; }),
+    routing(ip, radarToken).catch(() => { routingWhy = "threw"; return null; }),
   ]);
   const routeWhy = route ? "" : routingWhy;
   const dm = txts(dmarc).find((s) => /^v=DMARC1\b/i.test(s)) || "";

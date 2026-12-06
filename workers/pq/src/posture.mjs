@@ -91,26 +91,43 @@ export function fromObservatory(scan, tests, host) {
     (it rescans at most once a minute) and return fromObservatory(...), or null. */
 /** Why the last observatory() call gave nothing: a short code (never a message from the service), for the posture answer. */
 export let observatoryWhy = "";
-export async function observatory(host) {
-  observatoryWhy = "";
-  const post = await timed(OBSERVATORY + "scan?host=" + encodeURIComponent(host), { method: "POST", headers: { "user-agent": UA } }, 25000);
-  if (!post) { observatoryWhy = "scan-no-answer"; return null; }
-  if (!post.ok) { observatoryWhy = "scan-http-" + post.status; return null; }
-  const sum = await post.json().catch(() => null);
-  if (!sum) { observatoryWhy = "scan-not-json"; return null; }
-  if (sum.error) { observatoryWhy = "scan-error-" + String(sum.error).replace(/[^a-z0-9-]/gi, "").slice(0, 30); return null; }
-  // the analyze answer carries the site's whole scan history (2.5 MB for amazon.com): give it time, and one more try
-  let res = await timed(OBSERVATORY + "analyze?host=" + encodeURIComponent(host), { headers: { "user-agent": UA, accept: "application/json" } }, 45000);
-  if (!res || res.status >= 500) res = await timed(OBSERVATORY + "analyze?host=" + encodeURIComponent(host), { headers: { "user-agent": UA, accept: "application/json" } }, 45000);
-  if (!res) { observatoryWhy = "analyze-no-answer"; return null; }
-  if (!res.ok || !res.body) { observatoryWhy = "analyze-http-" + res.status; return null; }
+/** Pure: the newest scan in an analyze answer: its `scan` object, else the last entry of its history list. */
+export function latestScan(text) {
+  const sc = lastObject(text, "scan");
+  if (sc) return sc;
+  const t = String(text || ""), cut = t.lastIndexOf('"tests":{'), seg = cut > 0 ? t.slice(Math.max(0, cut - 4000), cut) : "";
+  const at = seg.lastIndexOf('{"id":'), close = at >= 0 ? seg.indexOf("}", at) : -1;
+  if (close < 0) return null;
+  try { return JSON.parse(seg.slice(at, close + 1)); } catch { return null; }
+}
+
+async function analyzeText(host) {
+  const res = await timed(OBSERVATORY + "analyze?host=" + encodeURIComponent(host), { headers: { "user-agent": UA, accept: "application/json" } }, 20000);
+  if (!res) return { why: "analyze-no-answer" };
+  if (!res.ok || !res.body) return { why: "analyze-http-" + res.status };
   const reader = res.body.getReader(), dec = new TextDecoder();
   let text = "", n = 0;
   try { for (;;) { const { done, value } = await reader.read(); if (done) break; n += value.byteLength; text += dec.decode(value, { stream: true }); if (n > OBS_MAX_BYTES) { await reader.cancel(); break; } } } catch {}
-  const tests = lastObject(text, "tests");
-  if (!tests) { observatoryWhy = "analyze-no-tests-" + n; return null; }
-  const scan = lastObject(text, "scan") || sum;
-  return fromObservatory({ ...scan, grade: sum.grade ?? scan.grade, score: sum.score ?? scan.score, scanned_at: sum.scanned_at || scan.scanned_at }, tests, host);
+  const tests = lastObject(text, "tests"), scan = latestScan(text);
+  if (!tests || !scan) return { why: "analyze-no-tests-" + n };
+  return { tests, scan };
+}
+
+/** Mozilla's newest scan of `host`: the stored one when it is under a day old (fast), else a fresh scan first
+    (Mozilla rescans at most once a minute). Returns fromObservatory(...) or null with observatoryWhy set. */
+export async function observatory(host, now = Date.now()) {
+  observatoryWhy = "";
+  let a = await analyzeText(host);
+  const fresh = (x) => x && x.scan && Date.parse(x.scan.scanned_at) > now - 86400000;
+  if (!fresh(a)) {
+    const post = await timed(OBSERVATORY + "scan?host=" + encodeURIComponent(host), { method: "POST", headers: { "user-agent": UA } }, 20000);
+    const sum = post && post.ok ? await post.json().catch(() => null) : null;
+    if (sum && sum.error) { observatoryWhy = "scan-error-" + String(sum.error).replace(/[^a-z0-9-]/gi, "").slice(0, 30); return null; }
+    if (sum) { const b = await analyzeText(host); if (b.tests) a = { tests: b.tests, scan: { ...b.scan, grade: sum.grade ?? b.scan.grade, score: sum.score ?? b.scan.score, scanned_at: sum.scanned_at || b.scan.scanned_at } }; }
+    else if (!a.tests) { observatoryWhy = post ? "scan-http-" + post.status : "scan-no-answer"; return null; }
+  }
+  if (!a.tests) { observatoryWhy = a.why || "unknown"; return null; }
+  return fromObservatory(a.scan, a.tests, host);
 }
 
 export const HSTSPRELOAD = "https://hstspreload.org/api/v2/status";
@@ -134,7 +151,6 @@ export function certsOf(list, now = Date.now()) {
   return { count: live.length, newest_not_after: iso(ends[ends.length - 1]), soonest_not_after: iso(ends[0]), issuers: [...new Set(live.map((c) => c.iss).filter(Boolean))].slice(0, 5) };
 }
 
-export const RIPESTAT = "https://stat.ripe.net/data/";
 /** Common DKIM selectors (Google, Microsoft 365, Mailchimp, Amazon SES aside, generic). A custom one cannot be found from outside. */
 export const DKIM_SELECTORS = ["google", "selector1", "selector2", "k1", "k2", "default", "dkim", "mail", "s1", "s2", "smtp", "mandrill", "everlytickey1", "zoho", "protonmail"];
 
@@ -186,20 +202,30 @@ export function secTxt(text, now = Date.now()) {
   return { contact: /^\s*contact\s*:/im.test(t), expires: Number.isFinite(ts) ? new Date(ts).toISOString().replace(/\.\d+Z$/, "Z") : null, expired: Number.isFinite(ts) ? ts < now : null };
 }
 
-/** Who routes the site's address and whether that route is signed (RPKI), from RIPE NCC's RIPEstat. */
+/** Who routes the site's address and whether that route is signed (RPKI), from Cloudflare Radar's view of global routing
+    tables (prefix-to-ASN with longest prefix match, and the ASN's name). Needs the Worker's Radar token. RIPEstat was tried
+    first and refuses the Worker's TLS handshake (525). */
+export const RADAR_API = "https://api.cloudflare.com/client/v4/radar/";
 export let routingWhy = "";
-export async function routing(ip) {
+export async function routing(ip, token) {
   routingWhy = "";
   if (!/^\d{1,3}(\.\d{1,3}){3}$/.test(ip || "")) { routingWhy = "no-ipv4"; return null; }
-  const j = async (u) => { const r = await timed(RIPESTAT + u + "&sourceapp=cyberview", { headers: { "user-agent": UA, accept: "application/json" } }, 15000); if (!r) return { why: "no-answer" }; if (!r.ok) return { why: "http-" + r.status }; return r.json().catch(() => ({ why: "not-json" })); };
-  const ni = await j("network-info/data.json?resource=" + ip);
-  if (ni && ni.why) { routingWhy = "network-info-" + ni.why; return null; }
-  const asn = ni && ni.data && Array.isArray(ni.data.asns) ? String(ni.data.asns[0] || "") : "", prefix = ni && ni.data ? String(ni.data.prefix || "") : "";
-  if (!/^\d+$/.test(asn) || !/^[0-9.]+\/\d+$/.test(prefix)) { routingWhy = "no-route"; return null; }
-  const [ov, rv] = await Promise.all([j("as-overview/data.json?resource=AS" + asn), j("rpki-validation/data.json?resource=AS" + asn + "&prefix=" + encodeURIComponent(prefix))]);
-  const holder = ov && ov.data && typeof ov.data.holder === "string" ? ov.data.holder.replace(/[^\w .,&()'-]/g, "").slice(0, 80) : "";
-  const status = rv && rv.data && typeof rv.data.status === "string" ? rv.data.status.toLowerCase().slice(0, 20) : "";
-  return { ip, asn: Number(asn), holder, prefix, rpki: /^(valid|invalid|unknown|not-found|invalid_asn|invalid_length)$/.test(status) ? status : "" };
+  if (!token) { routingWhy = "no-token"; return null; }
+  const j = async (u) => {
+    const r = await timed(RADAR_API + u, { headers: { authorization: "Bearer " + token, accept: "application/json" } }, 10000);
+    if (!r) return { why: "no-answer" };
+    if (!r.ok) return { why: "http-" + r.status };
+    return r.json().catch(() => ({ why: "not-json" }));
+  };
+  const pa = await j("bgp/routes/pfx2as?prefix=" + encodeURIComponent(ip + "/32") + "&longestPrefixMatch=true");
+  if (pa && pa.why) { routingWhy = "pfx2as-" + pa.why; return null; }
+  const o = pa && pa.result && Array.isArray(pa.result.prefix_origins) ? pa.result.prefix_origins.slice().sort((x, y) => (y.peer_count || 0) - (x.peer_count || 0))[0] : null;
+  if (!o || !Number.isFinite(o.origin) || !/^[0-9.]+\/\d+$/.test(String(o.prefix || ""))) { routingWhy = "no-route"; return null; }
+  const an = await j("entities/asns/" + o.origin);
+  const a = an && an.result && an.result.asn ? an.result.asn : null;
+  const holder = a ? String(a.aka || a.name || a.orgName || "").replace(/[^\w .,&()'-]/g, "").slice(0, 80) : "";
+  const st = String(o.rpki_validation || "").toLowerCase();
+  return { ip, asn: o.origin, holder, prefix: String(o.prefix), rpki: /^(valid|invalid|unknown)$/.test(st) ? st : "", source: "Cloudflare Radar" };
 }
 
 /** Pure: a Strict-Transport-Security header -> { max_age, subdomains, preload } or null. */
@@ -209,7 +235,7 @@ export function hsts(h) {
   return { max_age: m ? Math.min(Number(m[1]), 1e9) : 0, subdomains: /includesubdomains/i.test(h), preload: /preload/i.test(h) };
 }
 
-export async function posture(domain) {
+export async function posture(domain, radarToken = "") {
   const [a, caa, mx, txt, dmarc, sts, rpt] = await Promise.all([
     dns(domain, "A", "&do=1"), dns(domain, "CAA"), dns(domain, "MX"), dns(domain, "TXT"),
     dns("_dmarc." + domain, "TXT"), dns("_mta-sts." + domain, "TXT"), dns("_smtp._tls." + domain, "TXT"),
@@ -230,7 +256,7 @@ export async function posture(domain) {
     dns(domain, "NS"),
     spf ? spfLookups(spf, async (d) => txts(await dns(d, "TXT"))) : null,
     Promise.all(DKIM_SELECTORS.map(async (sel) => (txts(await dns(sel + "._domainkey." + domain, "TXT")).some((x) => /(^|;)\s*(v=DKIM1|p=)/i.test(x)) ? sel : ""))),
-    routing(ip).catch(() => { routingWhy = "threw"; return null; }),
+    routing(ip, radarToken).catch(() => { routingWhy = "threw"; return null; }),
   ]);
   const routeWhy = route ? "" : routingWhy;
   const dm = txts(dmarc).find((s) => /^v=DMARC1\b/i.test(s)) || "";

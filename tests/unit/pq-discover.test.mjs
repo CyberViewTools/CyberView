@@ -227,3 +227,13 @@ test("routing reads the route and its RPKI status from Cloudflare Radar", async 
   assert.deepEqual(await routing("192.0.2.1", "t0k"), { ip: "192.0.2.1", asn: 64500, holder: "EXAMPLE-NETb", prefix: "192.0.2.0/24", rpki: "valid", source: "Cloudflare Radar" });
   assert.equal(await routing("192.0.2.1", ""), null);
 });
+
+test("observatory uses Mozilla's stored scan when under a day old, without asking for a new one", async () => {
+  const { observatory, latestScan } = await import("../../workers/pq/src/posture.mjs");
+  const text = '{"history":[{"id":1,"scanned_at":"2026-12-01T00:00:00Z","grade":"F","score":10},{"id":2,"scanned_at":"2026-12-06T04:00:00Z","grade":"C","score":50}],"tests":{"strict-transport-security":{"result":"hsts-implemented-max-age-at-least-six-months","max_age":63072000}}}';
+  assert.deepEqual(latestScan(text), { id: 2, scanned_at: "2026-12-06T04:00:00Z", grade: "C", score: 50 });
+  let posted = false;
+  globalThis.fetch = async (u, init = {}) => { if (init.method === "POST") posted = true; return new Response(text); };
+  const o = await observatory("acme.ca", Date.parse("2026-12-06T05:00:00Z"));
+  assert.equal(posted, false); assert.equal(o.grade, "C"); assert.equal(o.hsts.max_age, 63072000);
+});

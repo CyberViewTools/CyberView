@@ -91,26 +91,43 @@ export function fromObservatory(scan, tests, host) {
     (it rescans at most once a minute) and return fromObservatory(...), or null. */
 /** Why the last observatory() call gave nothing: a short code (never a message from the service), for the posture answer. */
 export let observatoryWhy = "";
-export async function observatory(host) {
-  observatoryWhy = "";
-  const post = await timed(OBSERVATORY + "scan?host=" + encodeURIComponent(host), { method: "POST", headers: { "user-agent": UA } }, 25000);
-  if (!post) { observatoryWhy = "scan-no-answer"; return null; }
-  if (!post.ok) { observatoryWhy = "scan-http-" + post.status; return null; }
-  const sum = await post.json().catch(() => null);
-  if (!sum) { observatoryWhy = "scan-not-json"; return null; }
-  if (sum.error) { observatoryWhy = "scan-error-" + String(sum.error).replace(/[^a-z0-9-]/gi, "").slice(0, 30); return null; }
-  // the analyze answer carries the site's whole scan history (2.5 MB for amazon.com): give it time, and one more try
-  let res = await timed(OBSERVATORY + "analyze?host=" + encodeURIComponent(host), { headers: { "user-agent": UA, accept: "application/json" } }, 45000);
-  if (!res || res.status >= 500) res = await timed(OBSERVATORY + "analyze?host=" + encodeURIComponent(host), { headers: { "user-agent": UA, accept: "application/json" } }, 45000);
-  if (!res) { observatoryWhy = "analyze-no-answer"; return null; }
-  if (!res.ok || !res.body) { observatoryWhy = "analyze-http-" + res.status; return null; }
+/** Pure: the newest scan in an analyze answer: its `scan` object, else the last entry of its history list. */
+export function latestScan(text) {
+  const sc = lastObject(text, "scan");
+  if (sc) return sc;
+  const t = String(text || ""), cut = t.lastIndexOf('"tests":{'), seg = cut > 0 ? t.slice(Math.max(0, cut - 4000), cut) : "";
+  const at = seg.lastIndexOf('{"id":'), close = at >= 0 ? seg.indexOf("}", at) : -1;
+  if (close < 0) return null;
+  try { return JSON.parse(seg.slice(at, close + 1)); } catch { return null; }
+}
+
+async function analyzeText(host) {
+  const res = await timed(OBSERVATORY + "analyze?host=" + encodeURIComponent(host), { headers: { "user-agent": UA, accept: "application/json" } }, 20000);
+  if (!res) return { why: "analyze-no-answer" };
+  if (!res.ok || !res.body) return { why: "analyze-http-" + res.status };
   const reader = res.body.getReader(), dec = new TextDecoder();
   let text = "", n = 0;
   try { for (;;) { const { done, value } = await reader.read(); if (done) break; n += value.byteLength; text += dec.decode(value, { stream: true }); if (n > OBS_MAX_BYTES) { await reader.cancel(); break; } } } catch {}
-  const tests = lastObject(text, "tests");
-  if (!tests) { observatoryWhy = "analyze-no-tests-" + n; return null; }
-  const scan = lastObject(text, "scan") || sum;
-  return fromObservatory({ ...scan, grade: sum.grade ?? scan.grade, score: sum.score ?? scan.score, scanned_at: sum.scanned_at || scan.scanned_at }, tests, host);
+  const tests = lastObject(text, "tests"), scan = latestScan(text);
+  if (!tests || !scan) return { why: "analyze-no-tests-" + n };
+  return { tests, scan };
+}
+
+/** Mozilla's newest scan of `host`: the stored one when it is under a day old (fast), else a fresh scan first
+    (Mozilla rescans at most once a minute). Returns fromObservatory(...) or null with observatoryWhy set. */
+export async function observatory(host, now = Date.now()) {
+  observatoryWhy = "";
+  let a = await analyzeText(host);
+  const fresh = (x) => x && x.scan && Date.parse(x.scan.scanned_at) > now - 86400000;
+  if (!fresh(a)) {
+    const post = await timed(OBSERVATORY + "scan?host=" + encodeURIComponent(host), { method: "POST", headers: { "user-agent": UA } }, 20000);
+    const sum = post && post.ok ? await post.json().catch(() => null) : null;
+    if (sum && sum.error) { observatoryWhy = "scan-error-" + String(sum.error).replace(/[^a-z0-9-]/gi, "").slice(0, 30); return null; }
+    if (sum) { const b = await analyzeText(host); if (b.tests) a = { tests: b.tests, scan: { ...b.scan, grade: sum.grade ?? b.scan.grade, score: sum.score ?? b.scan.score, scanned_at: sum.scanned_at || b.scan.scanned_at } }; }
+    else if (!a.tests) { observatoryWhy = post ? "scan-http-" + post.status : "scan-no-answer"; return null; }
+  }
+  if (!a.tests) { observatoryWhy = a.why || "unknown"; return null; }
+  return fromObservatory(a.scan, a.tests, host);
 }
 
 export const HSTSPRELOAD = "https://hstspreload.org/api/v2/status";

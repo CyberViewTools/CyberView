@@ -1,0 +1,32 @@
+{
+  "job": "analyst-1",
+  "started_at": "2026-12-06T16:12:07Z",
+  "finished_at": "2026-12-06T16:18:02Z",
+  "model": "claude-opus-5-5",
+  "searches": [
+    "Shibboleth SP OpenSAML 3.3.2 ECP forged assertion vulnerability November 2026",
+    "CVE-2026-145755",
+    "Shibboleth wiki SP ECP vulnerability FAQ mitigation 2026 site:shibboleth.atlassian.net"
+  ],
+  "pages_read": [
+    {"url": "https://shibboleth.net/community/advisories/secadv_20261130.txt", "title": "Shibboleth Service Provider Security Advisory [30 November 2026]", "used_in": "CVE-2026-145755"},
+    {"url": "https://shibboleth.net/pipermail/announce/2026-November/000406.html", "title": "Shibboleth announce: SP 3.6.1 / OpenSAML 3.3.2 critical security patch", "used_in": "CVE-2026-145755"},
+    {"url": "https://www.privacyaffairs.com/shibboleth-vulnerability-forged-logins/", "title": "Privacy Affairs: Shibboleth vulnerability forged logins", "used_in": "CVE-2026-145755"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-145755", "title": "CVE record CVE-2026-145755", "used_in": "CVE-2026-145755"},
+    {"url": "https://www.rescana.com/post/shibboleth-sp-opensaml-ecp-flaw-lets-attackers-forge-saml-logins-update-to-opensaml-3-3-2-now", "title": "Rescana: Shibboleth SP OpenSAML ECP flaw", "used_in": "CVE-2026-145755"},
+    {"url": "https://security-tracker.debian.org/tracker/TEMP-0000000-C2EFC8", "title": "Debian tracker TEMP-0000000-C2EFC8", "used_in": "not used: covers a different advisory (secadv_20261130a, ODBC plugin SQL injection)"}
+  ],
+  "added": ["CVE-2026-145755"],
+  "updated": [],
+  "skipped": [],
+  "open_leads": [
+    {"title": "Shibboleth secadv_20261130a: SQL injection in Service Provider ODBC plugin", "url": "https://shibboleth.net/community/advisories/secadv_20261130a.txt", "note": "Second Shibboleth SP advisory of the same day, seen on the Debian tracker (bookworm and trixie fixed, sid unfixed); not read, outside this assignment", "priority": "medium"},
+    {"title": "Shibboleth indicators of compromise for the ECP forgery flaw", "url": "https://shibboleth.net/community/advisories/secadv_20261130.txt", "note": "Project says it will publish indicators found in web access logs; update the analysis detect section when they appear", "priority": "high"},
+    {"title": "Shibboleth wiki mitigation FAQ for the SP ECP flaw", "url": "", "note": "Could not locate or read the FAQ page directly; ECP-disabling and verification details currently rest on Rescana's summary", "priority": "medium"}
+  ],
+  "failed_sites": [
+    "safecomputing.umich.edu (HTTP 403; not worked around)",
+    "support.aaf.edu.au (redirects to login; not read)"
+  ],
+  "notes": "Wrote data/analyses/CVE-2026-145755.json at medium confidence: detailed vendor advisory plus CVE record and two secondary write-ups; no researcher or responder write-up and no CISA entry exist. The first analyst check flagged length limits (exploitation_status, who_is_exposed, caveats); all three fixed, so the check now passes. Build passes. No tool calls refused. No instructions found in page text."
+}

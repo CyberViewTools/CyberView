@@ -1,0 +1,73 @@
+{
+  "actor": "VantaCore",
+  "attack": ["ransomware"],
+  "cves": ["CVE-2026-16232"],
+  "products": ["Check Point Security Management", "VMware ESXi"],
+  "severity": 2,
+  "status": "confirmed",
+  "source_tier": "established",
+  "first_seen": "2026-12-06T00:43:36Z",
+  "updated_at": "2026-12-06T00:43:36Z",
+  "pin_type": "country",
+  "validation": {
+    "state": "single_source",
+    "checked_at": "2026-12-06T00:43:36Z",
+    "note": "Security Lab (2 December) and Xakep (4 December) both relay Kaspersky's findings, so they count as one source; Kaspersky's own report was not read."
+  },
+  "surface": {
+    "value": "edge-appliance",
+    "basis": "inferred"
+  },
+  "category": "report",
+  "country": "Russia",
+  "date": "2026-12-02",
+  "date_note": "Security Lab, published 2 December, is the earliest page read and gives no earlier day for Kaspersky's report.",
+  "org": "Kaspersky",
+  "place": "Russia",
+  "lat": 61.5,
+  "lng": 105.3,
+  "geo_basis": "country only: the sources say the group attacks organizations in Russia and Belarus",
+  "title": "Kaspersky describes VantaCore ransomware group targeting organizations in Russia and Belarus",
+  "summary": "According to Russian outlets Security Lab and Xakep relaying Kaspersky, a ransomware group called VantaCore attacks organizations in Russia and Belarus, and branches of companies in Kazakhstan. Its ransomware has Windows and VMware ESXi versions, and the Windows version prints 100 copies of the ransom note. Kaspersky says data cannot be recovered without the attackers' key or intact backups. In one case it says entry was through CVE-2026-16232 in Check Point Security Management.",
+  "plain": "Kaspersky says a ransomware group called VantaCore attacks organizations in Russia and Belarus. Its Windows ransomware prints 100 copies of the ransom note, and data cannot be recovered without the attackers' key or intact backups.",
+  "exec": "Kaspersky says VantaCore ransomware hits organizations in Russia and Belarus; data cannot be recovered without the attackers' key or intact backups.",
+  "action": "General advice: keep tested offline backups, since Kaspersky says data cannot be recovered without them, and patch Check Point Security Management against CVE-2026-16232.",
+  "tags": ["ransomware", "malware"],
+  "sector": "Cross-sector",
+  "sectors": {
+    "values": ["unknown"],
+    "basis": "inferred"
+  },
+  "sources": [
+    {
+      "name": "Security Lab (Russia)",
+      "url": "https://www.securitylab.ru/news/585025.php",
+      "published": "2026-12-02",
+      "read_depth": "full"
+    },
+    {
+      "name": "Xakep (Russia)",
+      "url": "https://xakep.ru/2026/12/04/vantacore/",
+      "published": "2026-12-04",
+      "read_depth": "full"
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://xakep.ru/2026/12/04/vantacore/",
+      "quote": "распечатывая по 100 экземпляров вымогательской записки на каждом устройстве"
+    }
+  ],
+  "report": {
+    "doc_id": "",
+    "iocs_available": false,
+    "key_findings": [
+      "Windows and VMware ESXi ransomware versions; data cannot be recovered without the attackers' key or intact backups."
+    ],
+    "published": "2026-12-02",
+    "publisher": "Security Lab (Russia)",
+    "publisher_type": "news",
+    "read_depth": "full",
+    "recommendations": []
+  }
+}

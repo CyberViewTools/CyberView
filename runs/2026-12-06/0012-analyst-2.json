@@ -1,0 +1,40 @@
+{
+  "job": "exploit-analyst-2",
+  "started_at": "2026-12-06T00:12:00Z",
+  "finished_at": "2026-12-06T00:30:00Z",
+  "model": "claude-opus-5-5",
+  "searches": [
+    "CVE-2026-58072 Veeam Service Provider Console exploited analysis",
+    "Acronis SEC-12645 CVE-2026-87887 cPanel plugin"
+  ],
+  "pages_read": [
+    {"url": "https://security-advisory.acronis.com/advisories/SEC-12645", "title": "Acronis Advisory Database (rendered title only, three attempts)", "used_in": "none"},
+    {"url": "https://www.cisa.gov/news-events/alerts/2026/12/03/cisa-adds-one-known-exploited-vulnerability-catalog", "title": "CISA adds one known exploited vulnerability to catalog", "used_in": "CVE-2026-87887"},
+    {"url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-87887", "title": "CISA KEV catalogue entry CVE-2026-87887", "used_in": "CVE-2026-87887"},
+    {"url": "https://www.rescana.com/post/acronis-backup-plugin-cve-2026-87887-information-disclosure-exploited-update-now", "title": "Rescana: Acronis Backup plugin CVE-2026-87887", "used_in": "CVE-2026-87887"},
+    {"url": "https://sempreupdate.com.br/acronis-falha-cve-2026-87887-cpanel-plesk/", "title": "Sempre Update: Acronis CVE-2026-87887", "used_in": "CVE-2026-87887"},
+    {"url": "https://nvd.nist.gov/vuln/detail/CVE-2026-87887", "title": "NVD (rendered title only)", "used_in": "none"},
+    {"url": "https://github.com/proftpd/proftpd/commit/04f1ac85", "title": "ProFTPD commit 04f1ac85", "used_in": "CVE-2026-143862"},
+    {"url": "https://security-tracker.debian.org/tracker/CVE-2026-143862", "title": "Debian Security Tracker CVE-2026-143862", "used_in": "CVE-2026-143862"},
+    {"url": "https://zeropath.com/blog/cve-2026-143862-proftpd-mod-auth-improper-authentication", "title": "ZeroPath: CVE-2026-143862", "used_in": "CVE-2026-143862"},
+    {"url": "https://www.veeam.com/kb4893", "title": "Veeam KB4893", "used_in": "CVE-2026-58072"},
+    {"url": "https://www.cyber.gc.ca/en/alerts-advisories/veeam-security-advisory-av26-777", "title": "Cyber Centre AV26-777", "used_in": "CVE-2026-58072"},
+    {"url": "https://fieldeffect.com/blog/veeam-service-provider-console-vulnerabilities", "title": "Field Effect: VSPC vulnerabilities", "used_in": "CVE-2026-58072"},
+    {"url": "https://www.bleepingcomputer.com/news/security/hackers-now-exploiting-critical-veeam-flaws-patched-in-august/", "title": "BleepingComputer: hackers now exploiting critical Veeam flaws", "used_in": "CVE-2026-58072"}
+  ],
+  "added": ["CVE-2026-87887", "CVE-2026-143862", "CVE-2026-58072"],
+  "updated": [],
+  "skipped": [],
+  "open_leads": [
+    {"title": "Acronis SEC-12645 advisory text not readable", "url": "https://security-advisory.acronis.com/advisories/SEC-12645", "note": "Page rendered only its title (JavaScript app); fixed builds and 1.9.4 downgrade advice taken from Rescana and Sempre Update. Recheck for a fixed 1.9.4 build and the exact exposed data.", "priority": "high"},
+    {"title": "Debian stable fixes for ProFTPD CVE-2026-143862", "url": "https://security-tracker.debian.org/tracker/CVE-2026-143862", "note": "Bookworm, trixie and forky still listed vulnerable; add fixed package versions when released.", "priority": "medium"}
+  ],
+  "failed_sites": [
+    "security-advisory.acronis.com (title only, three attempts; trailing-slash variant 404)",
+    "nvd.nist.gov (title only)",
+    "bleepingcomputer.com Acronis article (403, not worked around)",
+    "securityweek.com (403, not worked around)",
+    "securityonline.info (503)"
+  ],
+  "notes": "analyst.mjs check reports all 3 analyses valid (after shortening exploitation_status and one caveats field). build.mjs ran longer than 10 minutes twice (first run started before the fixes); the second run, started after the fixes, had printed only warnings about other events and no errors when this log was written, but had not finished, so a passing build is not confirmed. Three analyses written. CVE-2026-87887 written from CISA catalogue entry and alert plus secondary sources quoting the vendor advisory; confidence medium as required. No tool calls refused. No instructions found in page content."
+}

@@ -180,3 +180,10 @@ test("overall: one score from the post-quantum grade and the checklist, with wha
   assert.deepEqual(P.overall("A", [{ key: "spf", state: "good" }]).fixes, []);
   assert.equal(P.overall("", []), null);
 });
+
+test("withBrowser: a challenge page changes nothing and says so", () => {
+  const m = P.withBrowser({ domain: "acme.ca", https: true, https_unreadable: true, hsts: null }, { browser: { on_domain: true, challenged: true, status: 202, headers: {} } });
+  assert.equal(m.hsts_source, undefined);
+  const it = P.posture(m).find((x) => x.key === "browser");
+  assert.equal(it.state, "info"); assert.match(it.text, /bot challenge \(HTTP 202\)/);
+});

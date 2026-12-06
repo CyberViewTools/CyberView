@@ -36,6 +36,12 @@ export function fromScan(r, domain) {
   const cookies = r.data && Array.isArray(r.data.cookies) ? r.data.cookies : [];
   const kex = String(sd.keyExchangeGroup || sd.keyExchange || "").slice(0, 40);
   const time = (t) => (Number.isFinite(t) ? new Date(t * 1000).toISOString().replace(/\.\d+Z$/, "Z") : null);
+  const hdrs = pickHeaders(main.headers), st = Number.isFinite(main.status) ? main.status : null;
+  // a bot challenge (amazon.com answers the scanner 202 with only a Server header) is not the real page: its headers say
+  // nothing about the site, so they are not reported
+  const challenged = st === 202 || st === 403 || st === 429 || st === 503 || Object.keys(hdrs).filter((k) => k !== "server").length === 0;
+  // a certificate with no issuer is the scanner's own interception certificate, not the site's: its details are not reported
+  const realCert = !!String(sd.issuer || "").trim();
   return {
     source: "Cloudflare URL Scanner",
     scanned_at: typeof (r.task && r.task.time) === "string" ? r.task.time.slice(0, 30) : null,
@@ -43,9 +49,10 @@ export function fromScan(r, domain) {
     final_host: host.toLowerCase(),
     on_domain: host.toLowerCase() === domain || host.toLowerCase().endsWith("." + domain),
     redirects: Array.isArray(page.history) ? page.history.length : null,
-    status: Number.isFinite(main.status) ? main.status : null,
-    headers: pickHeaders(main.headers),
-    tls: sd.protocol ? { protocol: String(sd.protocol).slice(0, 20), kex, pq: /MLKEM|Kyber/i.test(kex), cipher: String(sd.cipher || "").slice(0, 60),
+    status: st,
+    challenged,
+    headers: challenged ? {} : hdrs,
+    tls: sd.protocol && realCert ? { protocol: String(sd.protocol).slice(0, 20), kex, pq: /MLKEM|Kyber/i.test(kex), cipher: String(sd.cipher || "").slice(0, 60),
       issuer: String(sd.issuer || "").slice(0, 80), valid_to: time(sd.validTo) } : null,
     cookies: { total: cookies.length, insecure: cookies.filter((c) => c && c.secure === false).length, no_httponly: cookies.filter((c) => c && c.httpOnly === false).length },
     malicious: r.verdicts && r.verdicts.overall ? r.verdicts.overall.malicious === true : null,

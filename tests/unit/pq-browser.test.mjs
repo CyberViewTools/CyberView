@@ -52,3 +52,12 @@ test("browserScan submits an Unlisted scan, waits for it, and needs its token", 
   globalThis.fetch = async (u) => (String(u).endsWith("/scan") ? new Response(JSON.stringify({ uuid: id })) : new Response("{}", { status: 404 }));
   assert.equal((await browserScan("acme.ca", { URLSCAN_API_TOKEN: "tok", CF_ACCOUNT_ID: ACCOUNT }, async () => {})).error, "still-scanning");
 });
+
+test("a bot challenge or the scanner's own certificate is not reported as the site's", () => {
+  const ch = JSON.parse(JSON.stringify(result));
+  const m = ch.data.requests[1].response.response;
+  m.status = 202; m.headers = { Server: "CloudFront" }; m.securityDetails = { protocol: "TLS 1.3", keyExchangeGroup: "X25519MLKEM768", issuer: "", validTo: 1830000000 };
+  const f = fromScan(ch, "acme.ca");
+  assert.equal(f.challenged, true); assert.deepEqual(f.headers, {}); assert.equal(f.tls, null);
+  assert.equal(fromScan(result, "acme.ca").challenged, false);
+});

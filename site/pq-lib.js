@@ -152,6 +152,7 @@
     for (k in p) if (Object.prototype.hasOwnProperty.call(p, k)) out[k] = p[k];
     if (!b || b.on_domain !== true) return out;
     out.browser = b;
+    if (b.challenged === true) return out;     // a challenge page is not the site: its headers prove nothing
     var hv = b.headers && typeof b.headers === "object" ? b.headers["strict-transport-security"] : "";
     if (!(p.hsts_source === "cyberview" && p.hsts)) {
       out.hsts = L.parseHsts(hv); out.hsts_source = "browser"; out.hsts_host = L.clean(b.final_host || "") || null;
@@ -280,7 +281,10 @@
       else add("mta-sts", "Encrypted mail delivery (MTA-STS)", "good", "Other mail servers are told to deliver to it over verified TLS only (mode: enforce).");
       add("tls-rpt", "Mail TLS reports (TLS-RPT)", p.tls_rpt ? "good" : "info", p.tls_rpt ? "It asks for reports when encrypted delivery fails." : "No TLS-RPT: it is not told when encrypted delivery to it fails.");
     } else if (p.null_mx) add("mx", "Mail", "info", d + " says it receives no mail (null MX).");
-    if (bw) {
+    if (bw && bw.challenged === true) {
+      add("browser", "What a browser sees" + (bwhen ? " (" + bwhen + ")" : ""), "info", d + " answered Cloudflare's URL Scanner with a bot challenge" +
+        (Number.isFinite(bw.status) ? " (HTTP " + bw.status + ")" : "") + " instead of its page, so its security headers could not be seen this way.");
+    } else if (bw) {
       var hh = bw.headers && typeof bw.headers === "object" ? bw.headers : {}, gaps = [], csp = String(hh["content-security-policy"] || "");
       if (!csp) gaps.push("Content-Security-Policy");
       if (!hh["x-frame-options"] && !/frame-ancestors/i.test(csp)) gaps.push("X-Frame-Options or frame-ancestors");

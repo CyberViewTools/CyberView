@@ -1,0 +1,33 @@
+{
+  "job": "advisory",
+  "started_at": "2026-12-06T04:51:00Z",
+  "finished_at": "2026-12-06T05:05:00Z",
+  "model": "claude-sonnet-5-5",
+  "searches": ["Apache Roller CVE-2026-129448 XML-RPC deserialization 6.1.5 advisory"],
+  "pages_read": [
+    {"url": "https://www.openwall.com/lists/oss-security/2026/11/17/5", "title": "Apache Roller unauthenticated deserialization in the XML-RPC endpoint (Apache announcement)", "used_in": "CVE-2026-129448"}
+  ],
+  "added": [],
+  "updated": [],
+  "guides_written": ["CVE-2026-129448"],
+  "skipped": [
+    {"title": "CVE-2023-25914 Danfoss AK-SM 800A", "url": "https://www.danfoss.com/en/service-and-support/coordinated-vulnerability-disclosure/danfoss-security-advisories/dsa-2023-08-01", "reason": "403, blocks automated readers"},
+    {"title": "CVE-2025-41450 Danfoss AK-SM 800A", "url": "https://www.danfoss.com/en/service-and-support/coordinated-vulnerability-disclosure/danfoss-security-advisories/dsa-2025-03-01", "reason": "403, blocks automated readers"},
+    {"title": "CVE-2026-61500 Rejetto HFS", "url": "https://github.com/rejetto/hfs/releases/tag/v3.2.1", "reason": "403"},
+    {"title": "CVE-2026-133968 MONAI Label", "url": "https://github.com/Project-MONAI/MONAILabel/security/advisories/GHSA-qc22-rmgc-vg94", "reason": "403 (the GitHub API also 403)"}
+  ],
+  "open_leads": [
+    {"title": "CVE-2026-103406 Juniper Session Smart Conductor/Router", "url": "https://supportportal.juniper.net/s/article/2026-10-On-Demand-Security-Bulletin-Session-Smart-Router-and-Session-Smart-Conductor-Multiple-internally-discovered-vulnerabilities-resolved", "note": "page renders only a loading shell; no guide written", "priority": "high"},
+    {"title": "CVE-2026-115731 Puppet / Puppet Enterprise", "url": "https://portal.perforce.com/s/cve/a91Qi000003IaHpIAK/report-deserialization-code-execution", "note": "page renders only a loading shell", "priority": "high"},
+    {"title": "CVE-2026-134624 N-able MailAssure", "url": "https://me.n-able.com/s/security-advisory/aArVy0000002mrlKAA", "note": "page renders only a loading shell", "priority": "medium"},
+    {"title": "CVE-2025-42884 SAP NetWeaver Enterprise Portal", "url": "https://support.sap.com/en/my-support/knowledge-base/security-notes-news/bulletin-2025.html", "note": "bulletin lists SAP note 3660969 (EP-BASIS/EP-RUNTIME 7.50) but the note itself needs a login; fix not readable", "priority": "medium"},
+    {"title": "CVE-2026-114713 UnrealIRCd", "url": "https://forums.unrealircd.org/viewtopic.php?t=9487", "note": "403", "priority": "medium"},
+    {"title": "CVE-2026-125350 Chromium", "url": "https://chromereleases.googleblog.com/2026/11/stable-channel-update-for-desktop_018223192.html", "note": "post body did not render", "priority": "medium"},
+    {"title": "CVE-2026-61500 Rejetto HFS", "url": "https://github.com/rejetto/hfs/releases/tag/v3.2.1", "note": "403", "priority": "medium"},
+    {"title": "CVE-2026-133968 MONAI Label", "url": "https://github.com/Project-MONAI/MONAILabel/security/advisories/GHSA-qc22-rmgc-vg94", "note": "403", "priority": "medium"},
+    {"title": "CVE-2023-25914, CVE-2023-25915, CVE-2025-41450 Danfoss AK-SM 800A", "url": "https://www.danfoss.com/en/service-and-support/coordinated-vulnerability-disclosure/danfoss-security-advisories/dsa-2023-08-01", "note": "403", "priority": "low"},
+    {"title": "CVE-2026-124194 Microsoft Outlook; CVE-2026-19868, CVE-2026-90817, CVE-2026-111497 and others", "url": "", "note": "not reached; no vendor page read this run", "priority": "low"}
+  ],
+  "failed_sites": ["danfoss.com (403)", "github.com (403)", "forums.unrealircd.org (403)", "supportportal.juniper.net (no content)", "portal.perforce.com (no content)", "me.n-able.com (no content)", "chromereleases.googleblog.com (body missing)"],
+  "notes": "CAVEAT: the guide's advisory url is the Apache list thread the CISA record cites; that page did not render for me, and the text was read from the oss-security copy of the same Apache announcement (openwall.com/lists/oss-security/2026/11/17/5), because the build rejects a non-vendor host. A reviewer should confirm it against the Apache thread. One guide written (CVE-2026-129448). Its source is the Apache announcement as posted to oss-security, read through a summarizer, so read_depth is summary. Its exploit_public is false because the advisory says only that the flaw is being exploited, not that exploit code is public. Most vendor pages were blocked or did not render, so no guide was written for them. No guide was written from news coverage."
+}

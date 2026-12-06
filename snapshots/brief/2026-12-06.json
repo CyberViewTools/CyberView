@@ -1,50 +1,44 @@
 {
-  "generated_at": "2026-12-06T04:25:00Z",
+  "generated_at": "2026-12-06T19:30:00Z",
   "date": "2026-12-06",
-  "headline": "CISA sets a 7 December deadline for two exploited PingIDM flaws",
-  "plain_summary": "CISA says two flaws in Ping Identity's PingIDM software are being exploited and must be fixed by 7 December. Separately, a G.SKILL website was reported to serve a backdoor, and Woolworths is still working out how many customers a database breach affected. Binance and GL.iNet have also issued warnings. Anyone running the affected products should apply the updates or advice below.",
+  "headline": "CISA's deadline for two exploited Ping Identity PingIDM flaws is 7 December",
+  "plain_summary": "CISA says two flaws in Ping Identity's PingIDM software are being exploited, and US federal agencies must act by 7 December. A flaw in Xen Orchestra, used to manage virtual servers, is also exploited, and a public exploit is listed. Woolworths says its customer database was broken into; it is still working out how many of the up to 14 million records are affected. Anyone running the named products should update.",
   "items": [
     {
-      "title": "CISA adds two exploited PingIDM flaws, due 7 December",
-      "why": "CISA lists CVE-2026-80325 (script execution by an authenticated user) and CVE-2026-80326 (access-control bypass) as exploited, with a 7 December due date.",
+      "title": "CISA adds two Ping Identity PingIDM flaws to its exploited list",
+      "why": "CISA's due date for CVE-2026-80325 and CVE-2026-80326 is 7 December, and Ping Identity has released updated versions.",
       "action": "CISA's catalogue entry says to apply mitigations in accordance with the vendor's instructions and CISA's BOD 26-04 guidance, or discontinue use of the product if mitigations are unavailable.",
       "event_id": "ping-identity-pingidm-cve-2026-80325-80326-kev-2026-12"
     },
     {
+      "title": "Exploit listed for exploited Xen Orchestra bypass CVE-2026-133469",
+      "why": "Vates says a threat actor is actively exploiting the flaw, which gives Admin privilege, and CISA lists it as exploited.",
+      "action": "Vates advises updating Xen Orchestra to the fixed versions in its advisory, keeping it off the Internet on a dedicated management network, and checking hosts for its published indicators.",
+      "event_id": "xen-orchestra-cve-2026-133469-public-exploit-listed-2026-12"
+    },
+    {
       "title": "VulnCheck reports attacks on OpenEMR exploiting eight CVEs",
-      "why": "VulnCheck's canary network captured 1,053 OpenEMR-specific attacks from 12 attackers; OpenEMR says the flaws need a valid staff login and are fixed.",
+      "why": "VulnCheck's canary network captured 1,053 OpenEMR-specific attacks; OpenEMR says all eight flaws need a valid staff login and are fixed.",
       "action": "VulnCheck advises: 'If you run OpenEMR, update it or apply mitigations.' OpenEMR says the flaws are fixed in current releases.",
       "event_id": "openemr-exploitation-vulncheck-canaries-2026-12"
     },
     {
-      "title": "G.SKILL download links reported to deliver a Windows backdoor",
-      "why": "BleepingComputer reports altered links pointing to an external domain; the number of infections is unknown and G.SKILL has since removed the links.",
-      "action": "Avoid downloads from G.SKILL's website until resolved; if the software was installed, treat the computer as compromised, disconnect it, scan it and change passwords from a clean device.",
-      "event_id": "gskill-website-trident-z-lighting-download-backdoor-2026-12"
+      "title": "pnpm path traversal flaw CVE-2026-145650 rated CVSS 10.0",
+      "why": "When enable-global-virtual-store is true, a dependency can write files outside the store, which the advisory says could lead to code execution.",
+      "action": "The pnpm advisory lists 12.10.0 as the patched version and says to keep enable-global-virtual-store disabled (the default), and not enable it for untrusted dependencies, until fixed.",
+      "event_id": "pnpm-global-virtual-store-path-traversal-cve-2026-145650-2026-12"
     },
     {
-      "title": "GL.iNet says its breach response used reverse shells on routers",
-      "why": "GL.iNet confirmed its response to the November GoodCloud breach included reverse shells; researchers dispute how they were started and it has not explained what was run.",
-      "action": "Install the latest security firmware for your model and, if compromise is known or suspected, reinstall without keeping settings and replace passwords and keys.",
-      "event_id": "glinet-admits-reverse-shells-routers-breach-response-2026-12"
+      "title": "Mixpanel says an attacker exploited an open-source component flaw",
+      "why": "Mixpanel's notice says the attack began on 26 November and was detected on 30 November; it applied a fix on 1 December.",
+      "action": "Daily SECU says customers should check data access records from 26 November onward and confirm that existing automated jobs run normally under the new authentication method.",
+      "event_id": "mixpanel-media-upload-open-source-flaw-intrusion-2026-12"
     },
     {
-      "title": "Binance warns outdated Chrome on Android can expose passwords",
-      "why": "Binance says an attack can be triggered by opening a web page; it did not name the flaw and no exploitation or losses are confirmed.",
-      "action": "Update Chrome and Android System WebView, install available Android security patches, and change passwords saved in Chrome.",
-      "event_id": "binance-warns-android-chrome-saved-passwords-2026-12"
-    },
-    {
-      "title": "Woolworths customer database breach could affect 14 million records",
-      "why": "Woolworths is still working out how many people were affected and says card details, bank details and passwords were not compromised.",
+      "title": "Woolworths customer database breached; up to 14 million records",
+      "why": "Insurance Business reports 14 million records could be affected; Woolworths says card details, bank details and passwords were not compromised.",
       "action": "No action needed; for awareness. The report lists no steps for customers; Woolworths says it is still working out how many people were affected.",
       "event_id": "woolworths-customer-database-breach-2026-12"
-    },
-    {
-      "title": "Pipedream takes service down after a cybersecurity incident",
-      "why": "Pipedream says API keys of end users of a subset of its customers were compromised and the affected customers were contacted directly.",
-      "action": "No action needed; for awareness. Pipedream says it has reached out directly to the customers concerned and will keep customers informed on its status page.",
-      "event_id": "pipedream-cybersecurity-incident-service-down-2026-12"
     }
   ]
 }

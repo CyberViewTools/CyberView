@@ -2,7 +2,8 @@
 # CLOUDFLARE_API_TOKEN). One script (workers/router.mjs), two routes on cyberview.tools:
 #   /api/cams/img/<src>/<id>  World cams image relay, so visitors never contact a camera host (workers/cams/, tests/unit/cams-worker.test.mjs)
 #   /api/pq/check?host=<h>    the Tools page's post-quantum check, through Cloudflare Radar (workers/pq/, tests/unit/pq-worker.test.mjs);
-#                             needs the Worker secret RADAR_API_TOKEN, which the workflow copies from the repository secret of that name
+#                             needs the Worker secret RADAR_API_TOKEN, which the workflow copies from the repository secret of that name;
+#                             /api/pq/browser (a real-browser scan, workers/pq/src/browser.mjs) needs URLSCAN_API_TOKEN the same way
 name = "cyberview"
 main = "workers/router.mjs"
 compatibility_date = "2026-11-01"
@@ -14,6 +15,7 @@ routes = [
 
 [vars]
 SITE = "https://cyberview.tools"
+CF_ACCOUNT_ID = "6513df642e0dd5b0235664133af83cec"
 
 [observability]
 enabled = false

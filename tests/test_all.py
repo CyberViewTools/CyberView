@@ -88,7 +88,18 @@ OVERLAP = """() => { let n = 0; document.querySelectorAll('#viz .vsec svg').forE
   return n; }"""
 
 
+# CV_SHARD="k/n" (build.yml runs 4 at once): run only every n-th served block, starting at k; the checks outside served
+# blocks are quick and run in every shard. Unset: everything, as before.
+_SHARD = os.environ.get("CV_SHARD", "")
+_SHARD_K, _SHARD_N = (int(_SHARD.split("/")[0]), int(_SHARD.split("/")[1])) if re.fullmatch(r"\d+/\d+", _SHARD) else (0, 1)
+_SERVED = [0]
+
+
 async def serve(dirpath, fn):
+    i = _SERVED[0]
+    _SERVED[0] += 1
+    if i % _SHARD_N != _SHARD_K:
+        return
     srv = subprocess.Popen([sys.executable, os.path.join(ROOT, "tests", "serve.py"), str(PORT)], cwd=dirpath, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     time.sleep(0.8)
     try:

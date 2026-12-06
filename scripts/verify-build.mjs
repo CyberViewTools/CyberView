@@ -97,7 +97,7 @@ async function main() {
     } catch (e) { console.log(`against live: the live site could not be read (${e.message}); comparison skipped, local checks still apply`); }
   }
   if (manifest && mode === "--live") {
-    let last = "", refused = 0;
+    let last = "";
     for (let i = 0; i < 16; i++) {   // Pages takes a moment to serve a new deployment
       try {
         const lm = await fetchLive("manifest.json");
@@ -109,14 +109,7 @@ async function main() {
           // a newer run's build is already live: this build's data is in it, nothing is left behind
           console.log(`live verified: ${SITE} already serves a newer build (${lm.built_at}) than this one (${manifest.built_at})`); last = ""; break;
         } else last = `live is still the build of ${lm.built_at}`;
-      } catch (e) {
-        last = `live site not readable: ${e.message}`;
-        // Cloudflare in front of the site refuses GitHub's runners (HTTP 403 on every try since 6 Dec 2026 or earlier).
-        // That is not a stale build, and waiting 4 minutes and deploying again cannot change it: it only held every
-        // deploy for 10 minutes and queued the next data behind it. After 3 refusals in a row, say so and stop.
-        refused = /HTTP 403/.test(e.message) ? refused + 1 : 0;
-        if (refused >= 3) { console.log(`::warning::live check skipped: ${SITE} refuses this runner (HTTP 403 three times); the deploy itself reported success`); last = ""; break; }
-      }
+      } catch (e) { last = `live site not readable: ${e.message}`; }
       await sleep(15000);
     }
     if (last) problems.push(`deploy not confirmed after 4 minutes: ${last}`);

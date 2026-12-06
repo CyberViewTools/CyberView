@@ -85,12 +85,14 @@ const json = (status, obj, cache = "no-store") => new Response(JSON.stringify(ob
 
 /** /api/pq/names (certificate-log discovery) and /api/pq/posture (domain security facts): a public domain only, cached
  *  a day (names) or an hour (posture) at the edge by domain. Neither needs the Radar token. */
+export const ANSWER_V = 2;
 async function domainRoute(url, ctx) {
   const domain = cleanHost(url.searchParams.get("domain"));
   if (!domain) return json(400, { error: "bad-host" });
   const names = url.pathname === "/api/pq/names", ttl = names ? 86400 : 3600;
   const cache = typeof caches !== "undefined" ? caches.default : null;
-  const key = new Request(url.origin + url.pathname + "?domain=" + encodeURIComponent(domain));
+  // ANSWER_V: raise it whenever discover.mjs or posture.mjs change what they answer, so cached answers of the old shape are not served
+  const key = new Request(url.origin + url.pathname + "?domain=" + encodeURIComponent(domain) + "&v=" + ANSWER_V);
   if (cache) { const hit = await cache.match(key); if (hit) return hit; }
   let out;
   try { out = names ? await discover(domain, resolves) : await posture(domain); } catch { return json(502, { error: "unreachable" }); }

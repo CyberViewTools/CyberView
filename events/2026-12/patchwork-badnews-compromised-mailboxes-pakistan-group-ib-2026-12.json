@@ -80,19 +80,23 @@
     "key_findings": [
       "Two exposed workspaces attributed to Patchwork",
       "Phishing emails sent from compromised mailboxes of legitimate organizations",
-      "BADNEWS was the final payload in nearly all campaigns"
+      "BADNEWS was the final payload in nearly all campaigns",
+      "Group-IB says Pakistan is the primary focus and that a reference in the workspace does not by itself confirm a compromise.",
+      "Initial access is phishing that delivers a password-protected RAR with a malicious LNK file; Group-IB also saw attempts on public-facing servers and abuse of Cisco Smart Install."
     ],
     "recommendations": [
       "Quarantine password-protected archives from external senders",
       "Block LNK files in archives and downloads",
-      "Alert on scheduled tasks that mimic browser updates and run every minute"
+      "Alert on scheduled tasks that mimic browser updates and run every minute",
+      "Disable Cisco Smart Install where it is not needed and restrict TCP 4786",
+      "Monitor for new trusted root certificates and proxy setting changes, and enable PowerShell script block logging"
     ],
     "iocs_available": true,
-    "read_depth": "summary",
+    "read_depth": "full",
     "url": "https://www.group-ib.com/blog/patchwork-exposed/"
   },
   "first_seen": "2026-12-04T20:36:03Z",
-  "updated_at": "2026-12-04T20:36:03Z",
+  "updated_at": "2026-12-06T13:50:16Z",
   "review": {
     "state": "passed",
     "at": "2026-12-05T16:11:08Z",

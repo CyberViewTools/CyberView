@@ -3,12 +3,15 @@
 // MX, SPF, DMARC, MTA-STS, TLS-RPT) and one request each to http://<domain>/, https://<domain>/ and
 // https://<domain>/.well-known/security.txt (HTTPS redirect, HSTS, security.txt). Answers raw facts; the page turns them into
 // a checklist (site/pq-lib.js `posture`). Nothing of the visitor is sent on; no page body is kept beyond what is checked.
+// The domain is also sent to Mozilla's HTTP Observatory (a public scanner that reads the site's headers itself): its grade is
+// shown for every domain, and when CyberView's own HTTPS request fails (Cloudflare 520-530, e.g. amazon.com answers 525)
+// HSTS is taken from it, named as Mozilla's answer with its scan time.
 export const DOH = "https://cloudflare-dns.com/dns-query";
 const TIMEOUT_MS = 8000;
 const UA = "CyberView-pq/1.0 (+https://cyberview.tools/tool-pq.html)";
 
-async function timed(url, init = {}) {
-  const ac = new AbortController(), t = setTimeout(() => ac.abort(), TIMEOUT_MS);
+async function timed(url, init = {}, ms = TIMEOUT_MS) {
+  const ac = new AbortController(), t = setTimeout(() => ac.abort(), ms);
   try { return await fetch(url, { ...init, signal: ac.signal }); } catch { return null; } finally { clearTimeout(t); }
 }
 
@@ -40,6 +43,65 @@ export function caaIssuers(d) {
   }
   return [...out].slice(0, 10);
 }
+export const OBSERVATORY = "https://observatory-api.mdn.mozilla.net/api/v2/";
+const OBS_MAX_BYTES = 8 * 1024 * 1024;
+
+/** Pure: the JSON object that follows `"key":` last in `text`, cut out by matching braces (strings respected) and parsed;
+    null when absent or broken. The Observatory's analyze answer starts with years of scan history (2.5 MB for amazon.com);
+    only the small `scan` and `tests` objects at its end are parsed. */
+export function lastObject(text, key) {
+  const t = String(text || ""), at = t.lastIndexOf('"' + key + '":{');
+  if (at < 0) return null;
+  let i = at + key.length + 3, depth = 0, inStr = false;
+  const start = i;
+  for (; i < t.length; i++) {
+    const c = t[i];
+    if (inStr) { if (c === "\\") i++; else if (c === '"') inStr = false; continue; }
+    if (c === '"') inStr = true;
+    else if (c === "{") depth++;
+    else if (c === "}" && --depth === 0) { try { return JSON.parse(t.slice(start, i + 1)); } catch { return null; } }
+  }
+  return null;
+}
+
+/** Pure: the Observatory's scan and tests -> the facts this checker uses, every one marked as Mozilla's. */
+export function fromObservatory(scan, tests, host) {
+  if (!scan || !tests || typeof tests !== "object") return null;
+  const h = tests["strict-transport-security"] || {}, r = tests.redirection || {};
+  const pick = (k) => (tests[k] && typeof tests[k].pass === "boolean" ? { pass: tests[k].pass, result: String(tests[k].result || "").slice(0, 80) } : null);
+  const route = Array.isArray(r.route) ? r.route.map(String).filter((u) => /^https?:\/\//i.test(u)).slice(0, 6) : [];
+  const hstsOn = typeof h.result === "string" && /^hsts-implemented/.test(h.result);
+  return {
+    source: "Mozilla HTTP Observatory",
+    report: "https://developer.mozilla.org/en-US/observatory/analyze?host=" + encodeURIComponent(host),
+    scanned_at: typeof scan.scanned_at === "string" ? scan.scanned_at.slice(0, 30) : null,
+    grade: typeof scan.grade === "string" ? scan.grade.slice(0, 3) : null,
+    score: Number.isFinite(scan.score) ? scan.score : null,
+    status_code: Number.isFinite(scan.status_code) ? scan.status_code : null,
+    hsts: hstsOn ? { max_age: Number.isFinite(h.max_age) ? h.max_age : 0, subdomains: !!h.include_sub_domains, preload: !!h.preload } : (h.result ? null : undefined),
+    hsts_preloaded: !!h.preloaded,
+    redirect_https: typeof r.pass === "boolean" ? r.pass : null,
+    route,
+    destination: typeof r.destination === "string" ? r.destination.slice(0, 200) : null,
+    headers: { csp: pick("content-security-policy"), frame: pick("x-frame-options"), nosniff: pick("x-content-type-options"), referrer: pick("referrer-policy") },
+  };
+}
+
+/** Ask the Mozilla HTTP Observatory, which reads a site's headers from its own scanners, for a fresh scan of `host`
+    (it rescans at most once a minute) and return fromObservatory(...), or null. */
+export async function observatory(host) {
+  const post = await timed(OBSERVATORY + "scan?host=" + encodeURIComponent(host), { method: "POST", headers: { "user-agent": UA } }, 25000);
+  const sum = post && post.ok ? await post.json().catch(() => null) : null;
+  if (!sum || sum.error) return null;
+  const res = await timed(OBSERVATORY + "analyze?host=" + encodeURIComponent(host), { headers: { "user-agent": UA, accept: "application/json" } }, 20000);
+  if (!res || !res.ok || !res.body) return null;
+  const reader = res.body.getReader(), dec = new TextDecoder();
+  let text = "", n = 0;
+  try { for (;;) { const { done, value } = await reader.read(); if (done) break; n += value.byteLength; text += dec.decode(value, { stream: true }); if (n > OBS_MAX_BYTES) { await reader.cancel(); break; } } } catch {}
+  const scan = lastObject(text, "scan") || sum;
+  return fromObservatory({ ...scan, grade: sum.grade ?? scan.grade, score: sum.score ?? scan.score, scanned_at: sum.scanned_at || scan.scanned_at }, lastObject(text, "tests"), host);
+}
+
 /** Pure: a Strict-Transport-Security header -> { max_age, subdomains, preload } or null. */
 export function hsts(h) {
   if (!h) return null;
@@ -78,8 +140,14 @@ export async function posture(domain) {
   let secText = "";
   if (sec && sec.ok && /text\/plain/i.test(sec.headers.get("content-type") || "")) secText = (await sec.text().catch(() => "")).slice(0, 20000);
   for (const r of [plain, secure]) { try { if (r && r.body) await r.body.cancel(); } catch {} }
+  // When CyberView's checker could not complete HTTPS with the site, ask a second, independent reader (Mozilla's HTTP
+  // Observatory) and say whose answer it is. Its grade is also shown for every domain it can scan.
+  const obs = await observatory(domain).catch(() => null);
+  if (unreadable && obs && obs.hsts !== undefined) { hstsVal = obs.hsts; hstsHost = obs.destination ? (/^https:\/\/([^/:?#]+)/i.exec(obs.destination) || [])[1] || domain : domain; }
   return {
     domain,
+    observatory: obs,
+    hsts_source: unreadable && obs && obs.hsts !== undefined ? "observatory" : (unreadable ? null : "cyberview"),
     dnssec: a ? a.AD === true : null,
     caa: caa ? caaIssuers(caa) : null,
     mx: mx ? (Array.isArray(mx.Answer) && mx.Answer.some((x) => x && x.type === 15 && !/^0\s+\.$/.test(String(x.data || "").trim()))) : null,
@@ -94,7 +162,7 @@ export async function posture(domain) {
     https_status: secure ? secure.status : null,
     https_location: next ? (nh ? "https://" + nh.toLowerCase() + "/" : "elsewhere") : null,
     hsts: hstsVal,
-    hsts_host: hstsVal ? hstsHost : null,
+    hsts_host: hstsVal ? hstsHost : (unreadable && obs && obs.destination ? (/^https:\/\/([^/:?#]+)/i.exec(obs.destination) || [])[1] || null : null),
     security_txt: sec && !cfFail(sec) ? /^\s*contact\s*:/im.test(secText) : null,
     checked_at: new Date().toISOString().replace(/\.\d+Z$/, "Z"),
   };

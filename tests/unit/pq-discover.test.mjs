@@ -71,7 +71,7 @@ test("posture gathers the public facts", async () => {
   };
   const p = await posture("acme.ca");
   assert.deepEqual({ ...p, checked_at: "" }, { domain: "acme.ca", dnssec: true, caa: ["letsencrypt.org"], mx: true, null_mx: false, spf: { all: "-all" }, dmarc: { p: "reject" },
-    mta_sts: true, tls_rpt: false, https: true, redirect_https: true, hsts: { max_age: 31536000, subdomains: false, preload: false }, https_unreadable: false, https_status: 200, https_location: null, hsts_host: "acme.ca", security_txt: true, checked_at: "" });
+    mta_sts: true, tls_rpt: false, https: true, redirect_https: true, hsts: { max_age: 31536000, subdomains: false, preload: false }, observatory: null, hsts_source: "cyberview", https_unreadable: false, https_status: 200, https_location: null, hsts_host: "acme.ca", security_txt: true, checked_at: "" });
   assert.ok(sent.every((x) => !JSON.stringify(x.init.headers || {}).includes("cookie")));
 });
 
@@ -135,4 +135,36 @@ test("posture: a 525 from the checker's own fetch leaves HSTS and security.txt u
   };
   const p = await posture("acme.ca");
   assert.equal(p.https_unreadable, true); assert.equal(p.https, true); assert.equal(p.hsts, null); assert.equal(p.security_txt, null);
+});
+
+test("lastObject cuts the small scan and tests objects out of a huge Observatory answer", async () => {
+  const { lastObject } = await import("../../workers/pq/src/posture.mjs");
+  const hist = Array.from({ length: 5000 }, (_, i) => `{"id":${i},"scanned_at":"x","grade":"F","score":10}`).join(",");
+  const text = `{"history":[${hist}],"scan":{"grade":"C","score":50,"scanned_at":"2026-12-06T03:05:00Z"},"tests":{"x":{"s":"a \\"}\\" b","n":{"m":1}}}}`;
+  assert.deepEqual(lastObject(text, "scan"), { grade: "C", score: 50, scanned_at: "2026-12-06T03:05:00Z" });
+  assert.deepEqual(lastObject(text, "tests"), { x: { s: 'a "}" b', n: { m: 1 } } });
+  assert.equal(lastObject(text.slice(0, -5), "tests"), null, "a cut-off object is not guessed");
+});
+
+test("posture takes HSTS from Mozilla's Observatory when CyberView's own HTTPS request fails, and says so", async () => {
+  const tests = { "strict-transport-security": { result: "hsts-not-implemented", max_age: null }, redirection: { pass: true, route: ["http://acme.ca/", "https://acme.ca/", "https://www.acme.ca/"], destination: "https://www.acme.ca/" },
+    "x-frame-options": { pass: false, result: "x-frame-options-not-implemented" }, "content-security-policy": { pass: false, result: "csp-not-implemented" } };
+  globalThis.fetch = async (u, init = {}) => {
+    const s = String(u);
+    if (s.startsWith(DOH)) return new Response(JSON.stringify({ Status: 0 }));
+    if (s.includes("observatory-api") && s.includes("/scan?")) { assert.equal(init.method, "POST"); return new Response(JSON.stringify({ grade: "C", score: 50, scanned_at: "2026-12-06T03:05:26Z", error: null })); }
+    if (s.includes("observatory-api") && s.includes("/analyze?")) return new Response(`{"history":[{"id":1}],"scan":{"grade":"C"},"tests":${JSON.stringify(tests)}}`);
+    if (s === "http://acme.ca/") return new Response(null, { status: 301, headers: { location: "https://acme.ca/" } });
+    return new Response("handshake failed", { status: 525 });
+  };
+  const p = await posture("acme.ca");
+  assert.equal(p.https_unreadable, true);
+  assert.equal(p.hsts_source, "observatory"); assert.equal(p.hsts, null); assert.equal(p.hsts_host, "www.acme.ca");
+  assert.equal(p.observatory.grade, "C"); assert.equal(p.observatory.scanned_at, "2026-12-06T03:05:26Z");
+  assert.deepEqual(p.observatory.headers.frame, { pass: false, result: "x-frame-options-not-implemented" });
+  assert.deepEqual(p.observatory.route, ["http://acme.ca/", "https://acme.ca/", "https://www.acme.ca/"]);
+  // Observatory down too: unknown stays unknown
+  globalThis.fetch = async (u) => String(u).startsWith(DOH) ? new Response(JSON.stringify({ Status: 0 })) : new Response("x", { status: String(u).includes("observatory") ? 503 : 525 });
+  const q = await posture("acme.ca");
+  assert.equal(q.observatory, null); assert.equal(q.hsts_source, null); assert.equal(q.hsts, null);
 });

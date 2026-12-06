@@ -85,7 +85,7 @@ const json = (status, obj, cache = "no-store") => new Response(JSON.stringify(ob
 
 /** /api/pq/names (certificate-log discovery) and /api/pq/posture (domain security facts): a public domain only, cached
  *  a day (names) or an hour (posture) at the edge by domain. Neither needs the Radar token. */
-export const ANSWER_V = 4;
+export const ANSWER_V = 5;
 async function domainRoute(url, ctx) {
   const domain = cleanHost(url.searchParams.get("domain"));
   if (!domain) return json(400, { error: "bad-host" });

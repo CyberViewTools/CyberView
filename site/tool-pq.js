@@ -173,6 +173,11 @@
       var li = el("li", "pcheck " + x.state);
       li.appendChild(el("span", "pmark", x.state === "good" ? "✓" : x.state === "bad" ? "✕" : x.state === "warn" ? "!" : "i"));
       var t = el("div"); t.appendChild(el("strong", "", x.title)); t.appendChild(el("span", "", x.text));
+      if (x.key === "observatory") {
+        var a = el("a", "plink", "Mozilla's full report");
+        a.href = "https://developer.mozilla.org/en-US/observatory/analyze?host=" + encodeURIComponent(current.domain);
+        a.target = "_blank"; a.rel = "noopener noreferrer"; t.appendChild(a);
+      }
       if (x.names && x.names.length) {
         var dd = el("details", "pnames"); dd.appendChild(el("summary", "", "Show " + (x.names.length === 1 ? "the name" : x.names.length + " of them")));
         dd.appendChild(el("p", "mono", x.names.join(", "))); t.appendChild(dd);

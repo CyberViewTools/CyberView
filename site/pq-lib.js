@@ -137,6 +137,50 @@
     return out;
   };
 
+  /** Pure: a Strict-Transport-Security header -> { max_age, subdomains, preload } or null. */
+  L.parseHsts = function (h) {
+    if (!h) return null;
+    var m = /max-age\s*=\s*"?(\d+)/i.exec(String(h));
+    return { max_age: m ? Math.min(Number(m[1]), 1e9) : 0, subdomains: /includesubdomains/i.test(h), preload: /preload/i.test(h) };
+  };
+
+  /** Merge the real-browser scan (/api/pq/browser) into the posture facts. Its HSTS reading is used when CyberView's own
+      request did not read one; the scan is kept for its own checklist item. Returns a new object. */
+  L.withBrowser = function (p, r) {
+    if (!p || typeof p !== "object") return p;
+    var b = r && typeof r === "object" && r.browser && typeof r.browser === "object" ? r.browser : null, out = {}, k;
+    for (k in p) if (Object.prototype.hasOwnProperty.call(p, k)) out[k] = p[k];
+    if (!b || b.on_domain !== true) return out;
+    out.browser = b;
+    var hv = b.headers && typeof b.headers === "object" ? b.headers["strict-transport-security"] : "";
+    if (!(p.hsts_source === "cyberview" && p.hsts)) {
+      out.hsts = L.parseHsts(hv); out.hsts_source = "browser"; out.hsts_host = L.clean(b.final_host || "") || null;
+    }
+    return out;
+  };
+
+  var GRADE_POINTS = { A: 100, B: 80, C: 60, D: 35, F: 0 };
+  // what to fix first: what an attacker uses soonest, then what protects visitors and mail
+  var PRIORITY = ["takeover", "certs", "hsts", "dmarc", "spf", "spf-lookups", "browser", "redirect", "internal", "mta-sts", "caa", "dnssec", "rpki",
+    "observatory", "security-txt", "preload", "dkim", "ns", "tls-rpt", "ipv6"];
+
+  /** Pure: the post-quantum grade letter and the checklist -> { score 0-100, letter, fixes: up to 3 { title, text } }. */
+  L.overall = function (pqLetter, items) {
+    var scored = (items || []).filter(function (x) { return x && (x.state === "good" || x.state === "warn" || x.state === "bad"); });
+    var post = scored.length ? scored.reduce(function (a, x) { return a + (x.state === "good" ? 1 : x.state === "warn" ? 0.5 : 0); }, 0) / scored.length : null;
+    var pq = Object.prototype.hasOwnProperty.call(GRADE_POINTS, pqLetter) ? GRADE_POINTS[pqLetter] : null;
+    if (post === null && pq === null) return null;
+    var score = Math.round(pq === null ? post * 100 : post === null ? pq : 0.3 * pq + 0.7 * post * 100);
+    var letter = score >= 90 ? "A" : score >= 80 ? "B" : score >= 65 ? "C" : score >= 50 ? "D" : "F";
+    var rank = function (x) { var i = PRIORITY.indexOf(x.key); return (x.state === "bad" ? 0 : 100) + (i < 0 ? 50 : i); };
+    var fixes = scored.filter(function (x) { return x.state !== "good"; }).sort(function (a, b) { return rank(a) - rank(b); })
+      .map(function (x) { return { title: x.title, text: x.text }; });
+    // post-quantum is the point of this tool: when the main site lacks it, it is the first fix, or second after a "bad" one
+    if (pq !== null && pq < 60) fixes.splice(scored.some(function (x) { return x.state === "bad"; }) ? 1 : 0, 0,
+      { title: "Post-quantum key exchange", text: "Turn on the hybrid X25519MLKEM768 key exchange on the main site (most CDNs and current web servers support it), so traffic recorded today cannot be decrypted later." });
+    return { score: score, letter: letter, fixes: fixes.slice(0, 3) };
+  };
+
   /** Domain security facts (workers/pq posture) -> checklist [{ key, title, state: good|warn|bad|info, text }]. */
   L.posture = function (p) {
     if (!p || typeof p !== "object") return [];
@@ -147,7 +191,14 @@
     var o = p.observatory && typeof p.observatory === "object" ? p.observatory : null;
     var when = o && typeof o.scanned_at === "string" && /^\d{4}-\d\d-\d\dT\d\d:\d\d/.test(o.scanned_at) ? o.scanned_at.slice(0, 16).replace("T", " ") + " UTC" : "";
     var byMoz = " (read by Mozilla's HTTP Observatory" + (when ? ", scanned " + when : "") + ", because " + d + " did not complete an HTTPS connection with CyberView's checker)";
-    if (p.https && p.https_unreadable === true && p.hsts_source === "observatory") {
+    var bw = p.browser && typeof p.browser === "object" ? p.browser : null;
+    var bwhen = bw && typeof bw.scanned_at === "string" && /^\d{4}-\d\d-\d\dT\d\d:\d\d/.test(bw.scanned_at) ? bw.scanned_at.slice(0, 16).replace("T", " ") + " UTC" : "";
+    if (p.hsts_source === "browser") {
+      var bh = p.hsts, on3 = p.hsts_host && p.hsts_host !== p.domain ? " on " + L.clean(p.hsts_host) : "", byB = " (seen by a real browser through Cloudflare's URL Scanner" + (bwhen ? ", " + bwhen : "") + ")";
+      if (bh && bh.max_age >= 15768000) add("hsts", "HSTS", "good", "Browsers are told to use HTTPS only" + on3 + ", for " + Math.round(bh.max_age / 86400) + " days" + (bh.subdomains ? ", subdomains too" : "") + (bh.preload ? ", and it asks to be preloaded" : "") + byB + ".");
+      else if (bh && bh.max_age > 0) add("hsts", "HSTS", "warn", "HSTS is set" + on3 + " but short (" + Math.round(bh.max_age / 86400) + " days)" + byB + ".");
+      else add("hsts", "HSTS", "bad", "No HSTS header" + on3 + byB + ": browsers may connect without encryption before being redirected.");
+    } else if (p.https && p.https_unreadable === true && p.hsts_source === "observatory") {
       var mh = p.hsts, on2 = p.hsts_host && p.hsts_host !== p.domain ? " on " + L.clean(p.hsts_host) : "";
       if (mh && mh.max_age >= 15768000) add("hsts", "HSTS", "good", "Browsers are told to use HTTPS only" + on2 + ", for " + Math.round(mh.max_age / 86400) + " days" + byMoz + ".");
       else if (mh && mh.max_age > 0) add("hsts", "HSTS", "warn", "HSTS is set" + on2 + " but short (" + Math.round(mh.max_age / 86400) + " days)" + byMoz + ".");
@@ -229,6 +280,22 @@
       else add("mta-sts", "Encrypted mail delivery (MTA-STS)", "good", "Other mail servers are told to deliver to it over verified TLS only (mode: enforce).");
       add("tls-rpt", "Mail TLS reports (TLS-RPT)", p.tls_rpt ? "good" : "info", p.tls_rpt ? "It asks for reports when encrypted delivery fails." : "No TLS-RPT: it is not told when encrypted delivery to it fails.");
     } else if (p.null_mx) add("mx", "Mail", "info", d + " says it receives no mail (null MX).");
+    if (bw) {
+      var hh = bw.headers && typeof bw.headers === "object" ? bw.headers : {}, gaps = [], csp = String(hh["content-security-policy"] || "");
+      if (!csp) gaps.push("Content-Security-Policy");
+      if (!hh["x-frame-options"] && !/frame-ancestors/i.test(csp)) gaps.push("X-Frame-Options or frame-ancestors");
+      if (!/nosniff/i.test(String(hh["x-content-type-options"] || ""))) gaps.push("X-Content-Type-Options");
+      if (!hh["referrer-policy"]) gaps.push("Referrer-Policy");
+      var tl = bw.tls && typeof bw.tls === "object" ? bw.tls : null, ck = bw.cookies && typeof bw.cookies === "object" ? bw.cookies : {};
+      var ins = Math.max(0, Math.floor(+ck.insecure || 0));
+      var parts = [];
+      if (tl) parts.push("Connected with " + String(tl.protocol).replace(/[^\w .]/g, "") + (tl.kex ? ", key exchange " + String(tl.kex).replace(/[^\w-]/g, "") + (tl.pq ? " (post-quantum)" : " (not post-quantum)") : "") + ".");
+      if (bw.final_host && bw.final_host !== p.domain) parts.push("Ends on " + L.clean(bw.final_host) + ".");
+      parts.push(gaps.length ? "Missing: " + gaps.join(", ") + "." : "All the main security headers are set.");
+      if (ins) parts.push(ins + " cookie" + (ins === 1 ? " is" : "s are") + " set without the Secure flag.");
+      add("browser", "What a browser sees" + (bwhen ? " (" + bwhen + ")" : ""), ins || gaps.length > 2 ? "bad" : gaps.length ? "warn" : "good",
+        parts.join(" ") + " Read by Cloudflare's URL Scanner, which loads the page the way a visitor's browser does.");
+    }
     if (o && typeof o.grade === "string" && /^[A-F][+-]?$/.test(o.grade)) {
       var g0 = o.grade.charAt(0), miss = [];
       var hd = o.headers && typeof o.headers === "object" ? o.headers : {};

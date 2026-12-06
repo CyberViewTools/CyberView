@@ -1,0 +1,30 @@
+{
+  "job": "verify",
+  "started_at": "2026-12-06T03:19:44Z",
+  "finished_at": "2026-12-06T03:23:00Z",
+  "model": "claude-sonnet-5-5",
+  "searches": [],
+  "pages_read": [],
+  "added": [],
+  "updated": [
+    "lotte-card-fsc-disclosure-fine-2026-11",
+    "kofia-business-system-hacking-16-contacts-data-leak-2026-11",
+    "cloudsek-godfather-tech-android-fraud-toolkit-2026-11",
+    "infrawatch-ai-coding-agents-hijacked-77-credentials-2026-11"
+  ],
+  "skipped": [
+    {"title": "64 disputed events", "url": "", "reason": "almost all are 'source unreachable' (GitHub advisories, the420.in, BleepingComputer, Daily SECU, notice PDFs return 403 or unreadable binary); this run opened no pages, so none was re-checked or settled and every dispute stays as it was"},
+    {"title": "Reader error reports", "url": "", "reason": "issues.mjs list showed none (only pipeline issues)"},
+    {"title": "Quarantined records", "url": "", "reason": "no data-quarantine issue listed"}
+  ],
+  "open_leads": [
+    {"title": "linux-kernel-usb2shell-cve-2026-98232-2026-12", "url": "", "note": "second review says date should be 2026-11-30 (Cybersecurity News, Borncity and GoPlus say Drivesec disclosed on 30 November); the file must move from data/events/2026-12 to 2026-11 and a correction file is needed. A worker cannot move files, so this needs a run that can git mv.", "priority": "medium"},
+    {"title": "sophos-artex-financial-campaign-2026-12", "url": "https://www.sophos.com/en-us/blog/backstage-at-an-artex-financial-campaign", "note": "Sophos page shows no posting date; date and source published day are the first-listed day, still disputed. Look for an archived copy or Sophos listing with a date.", "priority": "medium"},
+    {"title": "Possible duplicates warned by the build", "url": "", "note": "paramount (class action vs Pakistani-actors claim), perplexity (Comet class action vs Bedrock credentials), texas-ers and texas-tceq (same page), salt-msgpack and salt-peer-run (same advisory, different CVEs). Not merged: not read this run.", "priority": "low"},
+    {"title": "source-published-partial warnings", "url": "", "note": "openvpn-2-7-10, proftpd-cve-2026-143862, vscode-cve-2026-119985, vscode-mcp-install-link, winona-county: some sources lack a published day. Needs the pages to be read.", "priority": "low"},
+    {"title": "Remaining hygiene warnings (about 60)", "url": "", "note": "corroborated-note on weborf and zkteco, other long summaries and missing cves arrays beyond the four fixed here.", "priority": "low"},
+    {"title": "Pipeline issues 383, 371, 359, 336, 305, 216, 166, 150, 94, 93", "url": "", "note": "step 7 not done this run: no comments posted. All need the ops session or a person (restart routines, code fix for the CSP check, feed config)", "priority": "medium"}
+  ],
+  "failed_sites": [],
+  "notes": "Hygiene only, no fact changed: shortened the Lotte Card summary (77 to 75 words or fewer) and the KOFIA summary; added cves [] to the CloudSEK Godfather and InfraWatch events. All four pass validate.mjs. scripts/guard.mjs was refused by the worker guard (not a listed worker script), so the health line could not be taken; a chained shell command and a grep were also refused. status.json not edited (worker rule), so the last_validation_* and health fields still need the launching script. Disputed events, single-source events and issue replies were not worked this run: the turn spent was on triage, and most disputes need pages that return 403 to every reader."
+}

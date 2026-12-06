@@ -1,0 +1,48 @@
+{
+  "job": "followup",
+  "started_at": "2026-12-06T02:08:00Z",
+  "finished_at": "2026-12-06T02:12:00Z",
+  "model": "claude-sonnet-5-5",
+  "searches": [
+    "vBulletin CVE-2026-137330 exploited",
+    "Cacti 4HTTP2ROOT CVE patch release CISA"
+  ],
+  "pages_read": [
+    {
+      "url": "https://www.bleepingcomputer.com/news/security/critical-vbulletin-flaw-lets-attackers-run-commands-without-logging-in/",
+      "title": "BleepingComputer vBulletin",
+      "used_in": "vbulletin-cve-2026-137330-unauth-rce-public-poc-2026-12"
+    },
+    {
+      "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-cacti-4http2shell-monitoring-plane-zero-da/",
+      "title": "CSA note on Cacti",
+      "used_in": "cacti-4http2root-sqli-rce-no-cve-2026-11 (nothing newer than what is on file)"
+    }
+  ],
+  "added": [],
+  "updated": [
+    "vbulletin-cve-2026-137330-unauth-rce-public-poc-2026-12"
+  ],
+  "unchanged_checked": [
+    {
+      "id": "cacti-4http2root-sqli-rce-no-cve-2026-11",
+      "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-cacti-4http2shell-monitoring-plane-zero-da/"
+    }
+  ],
+  "unfinished": [],
+  "skipped": [],
+  "open_leads": [
+    {
+      "title": "Cacti GHSA-5x85-g4vc-gq53 advisory",
+      "url": "https://github.com/Cacti/cacti/security/advisories/GHSA-5x85-g4vc-gq53",
+      "note": "returned 403; check for a 1.2.32 release or CVE",
+      "priority": "low"
+    }
+  ],
+  "failed_sites": [
+    "github.com advisory (403)"
+  ],
+  "notes": "vBulletin: added BleepingComputer (3 Dec) source; no exploitation reported, not in KEV. Cacti: no new facts beyond the record; the CSA page is from 28 Nov, older than the sources on file.",
+  "worker_role": "followup-deep",
+  "worker_model": "sonnet"
+}

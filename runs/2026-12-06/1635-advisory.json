@@ -1,0 +1,28 @@
+{
+  "job": "advisory",
+  "started_at": "2026-12-06T16:29:00Z",
+  "finished_at": "2026-12-06T16:40:00Z",
+  "model": "claude-sonnet-5-5",
+  "searches": [],
+  "pages_read": [
+    {"url": "https://learn.microsoft.com/en-us/azure/service-health/impacted-resources-security", "title": "Impacted resources from Azure security advisories", "used_in": "none (generic page, no CVE content)"},
+    {"url": "https://techcommunity.microsoft.com/blog/integrationsonazureblog/rotating-credentials-in-azure-api-management/4575478", "title": "Rotating credentials in Azure API Management", "used_in": "none (does not mention the CVE)"}
+  ],
+  "added": [],
+  "updated": [],
+  "guides_written": [],
+  "skipped": [
+    {"title": "CVE-2026-80325 / CVE-2026-80326 PingIDM", "url": "https://support.pingidentity.com/s/article/PingIDM-SECADV202607", "reason": "page returned no text (loading shell)"},
+    {"title": "CVE-2026-87887 Acronis Backup", "url": "https://security-advisory.acronis.com/advisories/SEC-12645", "reason": "page returned only its title (loading shell)"},
+    {"title": "CVE-2026-139934 Azure API Management", "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-139934", "reason": "MSRC page returned only its title; the linked Microsoft pages hold no CVE-specific advisory text"}
+  ],
+  "open_leads": [
+    {"title": "CVE-2026-80325, CVE-2026-80326 PingIDM", "url": "https://support.pingidentity.com/s/article/PingIDM-SECADV202607", "note": "no text rendered; retry", "priority": "high"},
+    {"title": "CVE-2026-139934 Azure API Management (APIM Classic)", "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-139934", "note": "no text rendered", "priority": "high"},
+    {"title": "CVE-2026-87887 Acronis Backup (cPanel/Plesk)", "url": "https://security-advisory.acronis.com/advisories/SEC-12645", "note": "no text rendered", "priority": "medium"},
+    {"title": "CVE-2026-103406 Juniper Session Smart", "url": "https://supportportal.juniper.net/s/article/2026-10-On-Demand-Security-Bulletin-Session-Smart-Router-and-Session-Smart-Conductor-Multiple-internally-discovered-vulnerabilities-resolved", "note": "carried over; loading shell earlier", "priority": "medium"},
+    {"title": "CVE-2026-134624 N-able MailAssure; CVE-2026-61500 Rejetto HFS; CVE-2026-133968 MONAI Label; Danfoss AK-SM CVEs", "url": "", "note": "carried over from the 04:51 run (403 or no render); not retried this run", "priority": "low"}
+  ],
+  "failed_sites": ["support.pingidentity.com (no text)", "security-advisory.acronis.com (no text)", "msrc.microsoft.com (no text)"],
+  "notes": "No guide written: every vendor advisory page I tried returned no readable text, and the rules forbid writing a guide from news coverage or from the kev record alone. The run was short on tools: the worker guard allowed no ls or directory listing, so I found missing guides by comparing the kev list with data/guides by eye. That comparison covered only the newest entries."
+}

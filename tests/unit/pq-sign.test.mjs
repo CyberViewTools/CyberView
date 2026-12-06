@@ -4,7 +4,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { createHash, generateKeyPairSync } from "node:crypto";
-import { supported, keyId, signBytes, verifyBytes, manifestProblems, PUB_PATH } from "../../scripts/pq-sign.mjs";
+import { supported, keyId, signBytes, verifyBytes, manifestProblems, normalizeKey, PUB_PATH } from "../../scripts/pq-sign.mjs";
 
 const ON = supported();
 const sha = (b) => createHash("sha256").update(b).digest("hex");
@@ -42,4 +42,24 @@ test("sign then verify; a changed byte or another key fails; a mismatched key si
   assert.equal(verifyBytes(Buffer.concat([msg, Buffer.from(" ")]), sig, pub), false);
   assert.equal(verifyBytes(msg, sig, other), false);
   assert.throws(() => signBytes(msg, priv, other), /does not match the published public key/);
+});
+
+test("normalizeKey repairs a private key pasted without its line breaks, quoted, escaped or bare (any Node)", () => {
+  const body = Buffer.alloc(120, 7).toString("base64");
+  const L = ["PRIVATE", "KEY"].join(" "), D = "-".repeat(5); // built from parts so the secret scanner is not tripped
+  const pem = `${D}BEGIN ${L}${D}\n${body.match(/.{1,64}/g).join("\n")}\n${D}END ${L}${D}\n`;
+  for (const shape of [pem, pem.replace(/\n/g, " "), pem.replace(/\n/g, ""), pem.replace(/\n/g, "\\n"), pem.replace(/\n/g, "\r\n"),
+    `"${pem}"`, body, Buffer.from(pem).toString("base64")]) assert.equal(normalizeKey(shape), pem);
+  assert.throws(() => normalizeKey(""), /empty/);
+  assert.throws(() => normalizeKey(pem.replace(/PRIVATE/g, "PUBLIC")), /PUBLIC key/);
+  assert.throws(() => normalizeKey(`${D}BEGIN ${L}${D} !!! ${D}END ${L}${D}`), /not base64/);
+  assert.throws(() => normalizeKey("hello, world"), /not a PEM key/);
+});
+
+test("a real ML-DSA-65 key pasted in a broken shape still signs", { skip: !ON && "needs Node 24+" }, () => {
+  const a = generateKeyPairSync("ml-dsa-65");
+  const priv = a.privateKey.export({ type: "pkcs8", format: "pem" }), pub = a.publicKey.export({ type: "spki", format: "pem" });
+  const msg = Buffer.from("manifest");
+  for (const shape of [priv.replace(/\n/g, " "), priv.replace(/\n/g, "\\n"), priv.split("\n").slice(1, -2).join("")])
+    assert.equal(verifyBytes(msg, signBytes(msg, shape, pub), pub), true);
 });

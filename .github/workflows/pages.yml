@@ -13,8 +13,11 @@ name: Deploy to GitHub Pages
 #   - on workflow_dispatch, which is how every data commit asks for a deploy: scripts/data-commit.mjs, git-sync and
 #     scripts/finish.mjs request it the moment their push lands (pushes made with the workflow token start nothing by
 #     design), and data-forward.yml does for data still pushed to main by an old checkout or a workflow.
-# Nothing else starts it, so one data commit means one deploy. A newer request cancels a deploy in progress (it would
-# publish older data anyway).
+# Nothing else starts it. A deploy in progress always finishes; requests that arrive meanwhile wait as ONE pending run
+# (GitHub keeps only the newest pending run per group), which builds whatever is newest on the data branch when it starts.
+# Until 2026-12-06 a newer request cancelled the deploy in progress: data commits came faster than a deploy takes (6 to 10
+# minutes), so deploys were cancelled one after another and the live site went 3 to 8 hours without an update (146 of 200
+# runs cancelled; none finished from 22:16 on 5 Dec to 06:50 UTC on 6 Dec).
 on:
   push:
     branches: [main]
@@ -29,7 +32,7 @@ permissions:
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   deploy:

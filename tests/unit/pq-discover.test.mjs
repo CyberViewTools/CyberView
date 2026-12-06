@@ -71,7 +71,7 @@ test("posture gathers the public facts", async () => {
   };
   const p = await posture("acme.ca");
   assert.deepEqual({ ...p, checked_at: "" }, { domain: "acme.ca", dnssec: true, caa: ["letsencrypt.org"], mx: true, null_mx: false, spf: { all: "-all" }, dmarc: { p: "reject" },
-    mta_sts: true, tls_rpt: false, https: true, redirect_https: true, hsts: { max_age: 31536000, subdomains: false, preload: false }, https_status: 200, https_location: null, hsts_host: "acme.ca", security_txt: true, checked_at: "" });
+    mta_sts: true, tls_rpt: false, https: true, redirect_https: true, hsts: { max_age: 31536000, subdomains: false, preload: false }, https_unreadable: false, https_status: 200, https_location: null, hsts_host: "acme.ca", security_txt: true, checked_at: "" });
   assert.ok(sent.every((x) => !JSON.stringify(x.init.headers || {}).includes("cookie")));
 });
 
@@ -124,4 +124,15 @@ test("posture reads HSTS on the www site a bare domain redirects to", async () =
   assert.equal(p.hsts_host, "www.acme.ca");
   globalThis.fetch = async (u) => String(u) === "https://acme.ca/" ? new Response(null, { status: 301, headers: { location: "https://evil.example/" } }) : new Response(JSON.stringify({ Status: 0 }));
   assert.equal((await posture("acme.ca")).hsts, null, "never follows a redirect off the domain");
+});
+
+test("posture: a 525 from the checker's own fetch leaves HSTS and security.txt unknown", async () => {
+  globalThis.fetch = async (u) => {
+    const s = String(u);
+    if (s.startsWith(DOH)) return new Response(JSON.stringify({ Status: 0 }));
+    if (s === "http://acme.ca/") return new Response(null, { status: 301, headers: { location: "https://www.acme.ca/" } });
+    return new Response("handshake failed", { status: 525 });
+  };
+  const p = await posture("acme.ca");
+  assert.equal(p.https_unreadable, true); assert.equal(p.https, true); assert.equal(p.hsts, null); assert.equal(p.security_txt, null);
 });

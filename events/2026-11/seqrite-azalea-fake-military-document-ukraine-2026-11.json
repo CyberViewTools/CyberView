@@ -1,13 +1,13 @@
 {
-  "action": "No action needed; for awareness. The article notes that Seqrite published indicators of compromise, including SHA-256 hashes for the dropper and StageLoader.",
+  "action": "No action needed; for awareness.",
   "actor": "",
   "attack": [],
   "category": "incident",
   "country": "Ukraine",
   "cves": [],
-  "date": "2026-11-30",
-  "date_note": "Publication day of the news article, the first source read; it says Seqrite's APT team recorded the campaign on 13 October 2026.",
-  "exec": "A phishing campaign aimed at Ukrainian government employees used a fake military-financing document to deliver the Azalea trojan, per Seqrite Labs as relayed by a Ukrainian news site.",
+  "date": "2026-11-23",
+  "date_note": "Date Seqrite published its report; the page gives no earlier disclosure day. The email it describes was sent on 13 October 2026.",
+  "exec": "Seqrite Labs says a phishing email aimed at Ukrainian government officials leads to the Azalea Agent 1.21.3 trojan; it has not linked the campaign to a known threat actor.",
   "first_seen": "2026-11-30T14:58:40Z",
   "geo_basis": "target country as stated by the source (Ukraine)",
   "lat": 50.45,
@@ -15,14 +15,29 @@
   "org": "Ukrainian government employees",
   "pin_type": "country",
   "place": "Ukraine (city not stated)",
-  "plain": "Seqrite researchers say hackers emailed Ukrainian government staff a fake military document that installs a spying trojan. They did not say how many systems, if any, were compromised.",
+  "plain": "Seqrite researchers say a phishing email to Ukrainian government officials, about financial help for a military unit, eventually installs the Azalea Agent 1.21.3 remote access trojan.",
   "products": [
     "Azalea"
   ],
   "sector": "Government",
   "severity": 2,
-  "source_tier": "established",
+  "source_tier": "primary",
+  "evidence": [
+    {
+      "url": "https://www.seqrite.com/blog/from-phishing-email-to-azalea-agent-uncovering-a-multi-stage-attack-on-ukrainian-government-bodies/",
+      "quote": "Our analysis found that the infection chain eventually deploys Azalea Agent 1.21.3, a .NET-based remote access trojan."
+    },
+    {
+      "url": "https://www.seqrite.com/blog/from-phishing-email-to-azalea-agent-uncovering-a-multi-stage-attack-on-ukrainian-government-bodies/",
+      "quote": "On 13 October 2026, the email was sent from an account on the government domain sm.gov.ua"
+    }
+  ],
   "sources": [
+    {
+      "name": "Seqrite Labs",
+      "url": "https://www.seqrite.com/blog/from-phishing-email-to-azalea-agent-uncovering-a-multi-stage-attack-on-ukrainian-government-bodies/",
+      "published": "2026-11-23"
+    },
     {
       "name": "24 Kanal (Ukraine), 30 Nov 2026",
       "url": "https://24tv.ua/troyanskiy-virus-atakuvav-derzhsluzhbovtsiv-ukrayini-cherez-falshiviy_n3217004",
@@ -30,7 +45,7 @@
     }
   ],
   "status": "developing",
-  "summary": "A Ukrainian news site, citing Seqrite Labs, reports a targeted phishing campaign recorded on 13 October 2026 that sent Ukrainian government employees a fake military-financing document. A .pdf.lnk shortcut downloads a dropper that leads to the Azalea trojan. The researchers did not link it to any known group and did not determine how many systems, if any, were compromised.",
+  "summary": "Seqrite Labs says a phishing email sent on 13 October 2026 from a sm.gov.ua government-domain account targeted Ukrainian government officials with a lure about financial assistance for a military unit. The infection chain eventually deploys Azalea Agent 1.21.3, a .NET remote access trojan. Seqrite says it has not linked the campaign to any previously identified threat actor.",
   "tags": [
     "phishing",
     "malware",
@@ -38,11 +53,11 @@
   ],
   "time_basis": "reported",
   "title": "Seqrite: fake military document phishing delivers Azalea trojan to Ukrainian officials",
-  "updated_at": "2026-11-30T14:58:40Z",
+  "updated_at": "2026-12-06T21:10:00Z",
   "validation": {
-    "checked_at": "2026-11-30T14:58:40Z",
-    "note": "Single publisher (Ukrainian news site, relaying Seqrite Labs via Cyberpress); Seqrite's own report was not read.",
-    "state": "single_source"
+    "checked_at": "2026-12-06T21:10:00Z",
+    "note": "Seqrite Labs' own report (primary, read) and 24 Kanal relaying it.",
+    "state": "primary"
   },
   "sectors": {
     "values": [

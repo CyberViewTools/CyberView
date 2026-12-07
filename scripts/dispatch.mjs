@@ -29,6 +29,7 @@ function execHeadless(env, args, endLine) {
   const x = spawnSync("node", args, { cwd: ROOT, encoding: "utf8", timeout: ms, env: { ...process.env, ...env, FLOW_HARD_AT: String(Date.now() + ms - 90000) } });
   const lines = `${x.stdout || ""}${x.stderr || ""}`.split("\n").filter((l) => l.trim());
   if (lines.some((l) => /HEADLESS UNAVAILABLE/.test(l))) {
+    lines.filter((l) => /HEADLESS UNAVAILABLE|web probe failed/.test(l)).forEach((l) => console.error(l));
     const f = spawnSync("node", [join(ROOT, "scripts", "dispatch.mjs"), job], { cwd: ROOT, encoding: "utf8", env: { ...process.env, CYBERVIEW_SUBAGENTS: "1" } });
     console.log(String(f.stdout || "").trim()); process.exit(0);
   }

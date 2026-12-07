@@ -1,7 +1,7 @@
 {
   "title": "CertiK describes Weight2Shell: AI model backdoors that trigger only on certain hardware",
-  "date": "2026-11-30",
-  "date_note": "The Hacker News article is dated 30 November and gives no earlier day for CertiK's analysis.",
+  "date": "2026-11-25",
+  "date_note": "CertiK's blog post is dated 25 November and gives no earlier day; The Hacker News covered it on 30 November.",
   "category": "report",
   "status": "developing",
   "severity": 2,
@@ -22,11 +22,17 @@
   ],
   "products": [],
   "cves": [],
-  "summary": "The Hacker News reports that Web3 security firm CertiK published analysis of Weight2Shell, a way to hide a backdoor in AI model weights that activates depending on the hardware or inference software. In CertiK's demonstration, a prompt to a Qwen model opened the Calculator app on a MacBook but returned a normal greeting on a cloud server with an NVIDIA A100 GPU. The article mentions no CVE and no vendor response.",
-  "plain": "CertiK researchers show an AI model can hide a backdoor that only fires on certain hardware, so the same model files can behave differently on two machines, The Hacker News reports.",
+  "summary": "CertiK's blog post describes Weight2Shell, a way to hide a backdoor in AI model weights that activates depending on the hardware or inference software. In CertiK's demonstration, a model it trained opened Calculator on a Mac but gave a polite reply on an NVIDIA A100 server, with matching file hashes. CertiK's post reports no real-world exploitation.",
+  "plain": "CertiK researchers show an AI model can hide a backdoor that only fires on certain hardware, so the same model files can behave differently on two machines.",
   "exec": "Per CertiK, a matching file hash only shows the same weights were tested, so models may need checking on the hardware where they will run.",
   "action": "CertiK advises auditing models in the environment where they will run, testing agents with their serving adapter and tool permissions, and repeating the checks when the inference stack changes.",
   "sources": [
+    {
+      "name": "CertiK",
+      "url": "https://www.certik.com/blog/weight2shell-how-floating-point-differences-can-trigger-llm-backdoors",
+      "published": "2026-11-25",
+      "read_depth": "full"
+    },
     {
       "name": "The Hacker News",
       "url": "https://thehackernews.com/2026/11/new-weight2shell-attack-hides-ai.html",
@@ -38,11 +44,11 @@
   "source_tier": "established",
   "time_basis": "published",
   "first_seen": "2026-11-30T19:02:20Z",
-  "updated_at": "2026-11-30T19:02:20Z",
+  "updated_at": "2026-12-07T16:14:22Z",
   "validation": {
-    "checked_at": "2026-11-30T19:02:20Z",
-    "state": "single_source",
-    "note": "Only The Hacker News was read; CertiK's original analysis was not read."
+    "checked_at": "2026-12-07T16:14:22Z",
+    "state": "primary",
+    "note": "CertiK's own research post and The Hacker News's coverage of it were read."
   },
   "sectors": {
     "values": [

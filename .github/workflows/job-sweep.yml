@@ -1,0 +1,33 @@
+name: "Job: Research sweep"
+
+# The research loop on a GitHub runner (owner, 2026-12-06: "fix my site"). The cloud launcher session that ran the sweep
+# stopped running it on 2026-12-06 (wakes delivered, no sweep from 00:40 UTC), and a fresh scheduled session cannot start
+# the cv-worker researcher subagents. Here one call, `node scripts/dispatch.mjs sweep --exec`, runs the research loop for
+# flow.actions_minutes with its own headless researchers, reviewers and updaters (scripts/run-job.mjs flow), under the
+# worker guard, and commits through scripts/finish.mjs. Billing as ai-job.yml (API key first, within
+# usage_budget.api_fallback.monthly_usd_cap). Every 15 minutes and after each collection; the concurrency group keeps one
+# run at a time and the leader lease stops two loops overlapping. Keep the cron equal to routines.json.
+on:
+  schedule:
+    - cron: "3,18,33,48 * * * *"
+  workflow_run:
+    workflows: ["Collect leads"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: write         # data commits on the data branch
+  issues: write           # pipeline alerts
+  actions: write          # finish.mjs starts the deploy after pushing data
+  pull-requests: write    # finish.mjs proposes config/ and docs/ changes (scripts/propose.mjs)
+
+concurrency:
+  group: job-sweep
+  cancel-in-progress: false
+
+jobs:
+  sweep:
+    uses: ./.github/workflows/ai-job.yml
+    with:
+      job: sweep
+    secrets: inherit

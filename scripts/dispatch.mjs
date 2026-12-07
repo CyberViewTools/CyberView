@@ -75,11 +75,15 @@ if (job === "sweep" && (PL.flow || {}).enabled !== false && (PL.headless === tru
   // commit — it looked "running" by heartbeat while publishing nothing. A short foreground run finishes its cycles and
   // commits before the turn ends; the frequent sweep schedules give continuous coverage, and FLOW_LOCK still makes a
   // second session stand by. config/pipeline.json flow.foreground_minutes tunes the span (kept under the 10-min tool cap).
-  const fm = Math.max(2, Math.min(9, Number((PL.flow || {}).foreground_minutes) || 7)), tmo = Math.min(600000, (fm + 2) * 60000);
+  // On a GitHub Actions runner (job-sweep.yml) there is no 10-minute tool cap and no session to start subagents: the loop
+  // runs its own headless researchers for flow.actions_minutes (default 25), inside the workflow's 32-minute budget
+  // (scripts/lib/exec-budget.mjs). The persistent launcher session stopped running sweeps on 2026-12-06 (owner: "fix it").
+  const ON_ACTIONS = process.env.GITHUB_ACTIONS === "true";
+  const fm = ON_ACTIONS ? Math.max(5, Math.min(26, Number((PL.flow || {}).actions_minutes) || 25)) : Math.max(2, Math.min(9, Number((PL.flow || {}).foreground_minutes) || 7)), tmo = Math.min(600000, (fm + 2) * 60000);
   // research by subagents (owner, 2026-11-28; scripts/lib/research-mode.mjs): the bounded span runs every desk but research,
   // then the plan is made here and the launcher starts researcher subagents, which the 10-minute shell call cannot cut off
   const RM = await import("./lib/research-mode.mjs");
-  if (EXEC && RM.researchBy(PL) === "subagents") {
+  if (EXEC && !ON_ACTIONS && RM.researchBy(PL) === "subagents") {
     const ms = execBudgetMs(Date.now()) - 120000;          // two minutes kept for the plan and this output
     const x = spawnSync("node", [join(ROOT, "scripts", "run-job.mjs"), "flow"], { cwd: ROOT, encoding: "utf8", timeout: Math.max(60000, ms), env: { ...process.env, FLOW_MINUTES: String(fm), FLOW_RESEARCH: "subagents", FLOW_HARD_AT: String(Date.now() + Math.max(60000, ms) - 90000) } });
     const fl = `${x.stdout || ""}${x.stderr || ""}`.split("\n").filter((l) => l.trim());

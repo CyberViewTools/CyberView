@@ -42,10 +42,10 @@ test("routines: a retired routine says why, with evidence, and names an active r
 test("routines: the guardian, second review, moderator and the hourly research restart stay active", () => {
   const on = (k) => AI.find((r) => r.key === k).active !== false;
   for (const k of ["guardian", "review", "moderator", "sweep", "verify"]) assert.ok(on(k), `${k} must stay active`);
-  // owner, 2026-12-05 (was hourly from 2026-12-01): hourly in the busiest hours, 08-17 UTC, when news and government reports
+  // owner, 2026-12-06: every 15 minutes on GitHub Actions (job-sweep.yml). Before: owner, 2026-12-05 (was hourly from 2026-12-01): hourly in the busiest hours, 08-17 UTC, when news and government reports
   // peak, and every 2 hours otherwise, so no lead waits more than about 2 hours and the launcher wakes 17 times a day, not 24
   const sw = AI.find((r) => r.key === "sweep").cron.split(/\s+/);
-  const hours = new Set(sw[1].split(",").flatMap((h) => { const [a, b] = h.split("-").map(Number); return Array.from({ length: (b ?? a) - a + 1 }, (_, i) => a + i); }));
+  const hours = sw[1] === "*" ? new Set(Array.from({ length: 24 }, (_, i) => i)) : new Set(sw[1].split(",").flatMap((h) => { const [a, b] = h.split("-").map(Number); return Array.from({ length: (b ?? a) - a + 1 }, (_, i) => a + i); }));
   for (let h = 8; h <= 17; h++) assert.ok(hours.has(h), `research runs every hour from 08 to 17 UTC (missing ${h})`);
   for (let h = 0; h < 24; h++) assert.ok(hours.has(h) || hours.has((h + 23) % 24), `no gap of more than 2 hours (at ${h})`);
 });

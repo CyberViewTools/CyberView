@@ -8,7 +8,7 @@ const W = new URL("../../.github/workflows/", import.meta.url);
 const read = (f) => readFileSync(new URL(f, W), "utf8");
 const yml = read("ai-launch.yml"), shared = read("ai-job.yml");
 const routines = JSON.parse(readFileSync(new URL("../../routines.json", import.meta.url), "utf8")).routines;
-const ON_ACTIONS = ["analysis", "brief", "improver", "security-review", "sort", "tabletop", "triage"];
+const ON_ACTIONS = ["analysis", "brief", "improver", "security-review", "sort", "tabletop", "triage", "sweep"];
 
 test("ai-launch.yml is manual only: no schedule, any job (and the Library) by Run workflow", () => {
   assert.doesNotMatch(yml, /^\s*schedule:/m);

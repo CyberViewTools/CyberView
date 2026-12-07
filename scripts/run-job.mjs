@@ -384,7 +384,8 @@ function webOk() {
   const f = "/tmp/cyberview-webprobe.json", c = readJson(f, null);
   if (c && Date.now() - Date.parse(c.at) < 6 * 36e5) return c.ok;
   const r = spawnSync("claude", ["-p", "Use the WebFetch tool to open https://www.cisa.gov/news-events/cybersecurity-advisories and reply with only the word OK if the page loaded, or FAIL if it did not.", "--model", "haiku", "--max-turns", "3", "--output-format", "json", "--tools", "WebFetch", "--strict-mcp-config", "--allowedTools", "WebFetch"], { cwd: ROOT, encoding: "utf8", timeout: 120000, env: { ...process.env, CLAUDE_CODE_DISABLE_CLAUDE_MDS: "1" } });
-  let ok = false; try { const j = JSON.parse(r.stdout); ok = !j.is_error && /\bOK\b/.test(String(j.result)); } catch {}
+  let ok = false, why = ""; try { const j = JSON.parse(r.stdout); ok = !j.is_error && /\bOK\b/.test(String(j.result)); if (!ok) why = `is_error=${!!j.is_error} result=${String(j.result || "").slice(0, 160)}`; } catch { why = `exit ${r.status}${r.error ? " " + r.error.code : ""}: ${String(r.stderr || r.stdout || "").replace(/\s+/g, " ").slice(0, 200)}`; }
+  if (!ok) log(`web probe failed (${why})`);   // why headless research fell back (2026-12-06), never a key or a token
   writeJson(f, { at: nowIso(), ok }); return ok;
 }
 const kindOf = { sweep: "story", backlog: "story", review: "event", analyst: "cve", outage: "outage" };

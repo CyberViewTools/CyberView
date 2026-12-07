@@ -1426,7 +1426,10 @@ async def main():
             await rb.first.click(); await pg.wait_for_timeout(1700)
             ok("replay: panel opens on step 1", await pg.locator("#replay").is_visible() and (await pg.locator("#rpCount").text_content()).startswith("Step 1 of"))
             ok("replay: stage named", len((await pg.locator("#rpStage").text_content()).strip()) > 3)
-            ok("replay: step markers drawn", await pg.locator("#svg .stepn").count() >= 1 and await pg.locator("#svg .rpcur").count() == 1)
+            # Same rule as the next check: a first step with no map location says so and draws nothing yet (the day's data
+            # decides; on 6 Dec 2026 the newest pattern's first step had none and this check failed every run).
+            rpw1 = await pg.locator("#rpWhen").text_content(); rpc1 = await pg.locator("#svg .rpcur").count(); sn1 = await pg.locator("#svg .stepn").count()
+            ok("replay: step markers drawn", (rpc1 == 0 and sn1 == 0) if "no map location" in rpw1 else (sn1 >= 1 and rpc1 == 1), f"{rpw1} rpcur={rpc1} stepn={sn1}")
             await pg.click("#rpPlay"); await pg.click("#rpNext"); await pg.wait_for_timeout(1600)
             # the path needs two steps with a location on the near side of the globe, which depends on the day's data;
             # moving on and drawing the current step does not. A step with no map location says so and draws no current ring.

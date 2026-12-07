@@ -39,7 +39,6 @@ export const STAGES = [
   { key: "feeds", label: "the vulnerability feeds", status: "last_feeds_at", routine: "feeds", heal: "feeds.yml" },
   { key: "kev", label: "CISA's known-exploited catalog", status: "last_kev_at", max_min: 8 * 60, heal: "feeds.yml" },
   { key: "context", label: "the map context layers (IODA, GDACS)", status: "last_context_at", max_min: 6 * 60, heal: "feeds.yml" },
-  { key: "cams", label: "the World cams camera list (TfL, Caltrans, Fintraffic, Hong Kong TD)", status: "last_cams_at", max_min: 36 * 60, heal: "feeds.yml" },
   { key: "exploits", label: "the exploit watch", status: "last_exploits_at", routine: "exploit-watch", heal: "feeds.yml" },
   { key: "linkcheck", label: "the source link check", status: "last_linkcheck_at", routine: "link-check", heal: "linkcheck.yml" },
   { key: "pipecheck", label: "the pipeline check", status: "last_pipecheck_at", routine: "pipecheck", heal: "pipecheck.yml" },
@@ -104,11 +103,5 @@ export function lastRuns(status, files = {}, stages = STAGES) {
 /** Pure: research by subagents (flow.research_by "subagents", 2026-11-28) runs outside run-job.mjs, which wrote
  *  last_researcher_at; finish.mjs passes the run logs this run wrote, and a researcher's (sweep-rN, backlog-rN) sets it. */
 export function researcherHeartbeat(status, runFiles, nowIso) {
-  const f = (runFiles || []).map((x) => String(x).trim()), has = (re) => f.some((x) => re.test(x));
-  let out = status;
-  if (has(/-(sweep|backlog)-r\d+\.json$/)) out = { ...out, last_researcher_at: nowIso };
-  // reviewers and updaters as subagents too (2026-12-05): their run logs (review-rN, update-uN) set their heartbeats
-  if (has(/-review-r\d+\.json$/)) out = { ...out, last_reviewer_at: nowIso };
-  if (has(/-update-u\d+\.json$/)) out = { ...out, last_updater_at: nowIso };
-  return out;
+  return (runFiles || []).some((f) => /-(sweep|backlog)-r\d+\.json$/.test(String(f).trim())) ? { ...status, last_researcher_at: nowIso } : status;
 }

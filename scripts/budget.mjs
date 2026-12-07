@@ -96,9 +96,6 @@ function main() {
       console.log(v.line);
       if (cmd === "status") {
         console.log(`pipeline level ${r.level}; ${lines.length} pipeline worker line(s) in the last 7 days${lines.length ? "" : " (no data/usage here: mount the data branch, or the estimate counts nothing)"}`); console.log(fallbackLine(fb));
-        // workers stopped before they finished: their minutes count too (estimated, scripts/lib/usage.mjs killedCost)
-        { const k = lines.filter((l) => l.error === "timeout"), est = k.filter((l) => l.cost_estimated).reduce((s, l) => s + (Number(l.cost) || 0), 0);
-          if (k.length) console.log(`stopped before finishing: ${k.length} worker(s) in the last 7 days, ${Math.round(k.reduce((s, l) => s + (Number(l.ms) || 0), 0) / 6e4)} worker-minutes${est ? `, about $${est.toFixed(2)} estimated` : ""}`); }
         let month = []; try { month = readUsage(Date.UTC(new Date(now).getUTCFullYear(), new Date(now).getUTCMonth(), 1), now); } catch {}
         for (const l of apiJobLines(month, now)) console.log(l);
       }

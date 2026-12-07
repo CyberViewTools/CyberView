@@ -20,7 +20,7 @@ on:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 40      # the run itself may take up to 32 minutes (scripts/lib/exec-budget.mjs ACTIONS_JOB_MIN)
+    timeout-minutes: 25
     env:
       HAS_KEY: ${{ secrets.CYBERVIEW_FALLBACK_ANTHROPIC_API_KEY != '' }}
       HAS_OAUTH: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN != '' }}

@@ -13,7 +13,6 @@ CyberView runs itself. The mechanical tiers run on GitHub (the repository is pub
 | 0 | Vendor security advisories (psirt): twelve vendors' own advisories as structured data, every 2 h (`scripts/psirt.mjs`) | `feeds.yml` | none |
 | 0 | Exploit watch: public GitHub repositories naming each exploited flaw, flagged in the workbench | `feeds.yml` | none |
 | 0 | Scam warnings: official scam and phishing warnings by country (`scripts/scams.mjs`, config/scams.json) | `feeds.yml` | none |
-| 0 | Post-quantum readiness tracker (pq-tracker): weekly Cloudflare Radar post-quantum TLS test of the websites in config/pq-tracker.json, for the Post-quantum check app's Tracker tab (`scripts/pq-tracker.mjs`) | `feeds.yml` | none |
 | 0 | orkl: mirror of ORKL's public threat-report library (orkl.eu) and threat-actor catalogue, every 2 h (`scripts/orkl.mjs`); the mirror itself uses no AI model, never reads the report body and stores metadata and links only (title, authors, date, language, sources, named actors, report-page and archive.orkl.eu links); first run backfills the whole library, later runs add only what is new; feeds no events, drawn on no map, shown on the status page. The separate Library reports job (below) is the one that reads report text, in passing and never stored | `feeds.yml` | none |
 | 0 | Feeds: CISA known-exploited catalogue, EPSS, CVSS, `cve_meta`, re-rating to severity 2 (every 2 h) | `feeds.yml` | none |
 | 0 | CVE corpus (routine `cve`, hourly): every CVE from the CVE List, EPSS, KEV dates, NVD's scores and ranges; then NVD's product list and the product dictionary for My software matching (`scripts/products.mjs fetch` and `build` -> data/products/, rules only; heartbeat `last_products_at`), and the range sources without AI (`scripts/ranges.mjs csaf` and `osv` before the dictionary, `kev` after it -> cache/cve/ranges/, counts in data/ranges/meta.json; heartbeat `last_ranges_at`) | `cve.yml` | none |
@@ -34,11 +33,10 @@ The schedule below is `routines.json`; each AI job is a Claude Code scheduled ta
 
 | Job | When (UTC) | Cron | Model | What it is for |
 |---|---|---|---|---|
-| Sweep (research loop) | at :05, hourly 08-17 UTC and every 2 h otherwise (owner, 2026-12-05) | `5 0,2,4,6,8-17,19,21,23 * * *` | Sonnet 5.5 (`claude-sonnet-5-5`) | Restarts the continuous research loop when its heartbeat is stale; the loop researches, reviews, updates and follows up |
-| Sorting desk | every 30 min at :07 and :37 and after every collection, on GitHub Actions | `7,37 * * * *` | Haiku 5.5 (`claude-haiku-5-5`), API key | Sorts every waiting story before research; researchers take the kept ones first |
-| Review desk | twice a day at 01:25 and 13:25 UTC | `25 1,13 * * *` | Sonnet 5.5 | Second review of whatever the loop's reviewers did not reach |
+| Sweep (research loop) | restart check every 15 min | `5,20,35,50 * * * *` | Sonnet 5.5 (`claude-sonnet-5-5`) | Restarts the continuous research loop when its heartbeat is stale; the loop researches, reviews, updates and follows up |
+| Review desk | every 2 h at :25 | `25 */2 * * *` | Sonnet 5.5 | Second review of whatever the loop's reviewers did not reach |
 | Library reports | three times an hour (:17, :37, :57) on GitHub Actions | `17,37,57 * * * *` | Sonnet 5.5 | Turns the mirrored ORKL threat reports into fact cards and stories (`scripts/library-desk.mjs`, run by `scripts/run-job.mjs library`; see "Library reports" below): pilot first, then the backlog (`library.backfill` is on, owner 2026-11-26); the workers have no tools, each report's text is read in passing and never stored, and only CyberView's own summary, facts and short evidence quotes are kept; a story is published only after a separate review run passes it. It runs on GitHub Actions (`.github/workflows/library.yml`, its own workflow: its schedule, and after every site deploy because GitHub skipped the schedule for hours, starting 5 minutes after the last run ended at the earliest), sends the repository variable `ANTHROPIC_WORKSPACE_ID` as the `anthropic-workspace-id` header when set (a key that belongs to no workspace is refused without it) and bills only the API key (repository secret `CYBERVIEW_FALLBACK_ANTHROPIC_API_KEY`), never the subscription, within its own monthly cap (`library.api.monthly_usd_cap`, $75; `library.api.month_caps` replaces it for one month: November 2026 was $88, owner 2026-11-27, parked at $0 the same day, then $80 for a $3 test, with reads cut to 20 a run); at the cap or without the key it starts nothing and says why. Set `"active": false` on the `library` routine to stop it. On since 2026-11-26 |
-| Backlog desk | retired 2026-12-05 (see Retired routines): the sorting desk and the research wakes do its work | none | - | - |
+| Backlog desk | hourly at :55 | `55 * * * *` | Sonnet 5.5 (Haiku triagers) | Drains the story queue when the loop falls behind |
 | Triage desk | every 6 h at :13 | `13 */6 * * *` | Haiku 5.5 (`claude-haiku-5-5`) | Sorts leak-site claims and flags strong stories the loop keeps passing over |
 | Verify desk | 03:19 and 15:19 | `19 3,15 * * *` | Sonnet 5.5 | Settles disputed events, corroborates single-source ones, reader reports, record hygiene, duplicates, issue follow-up |
 | Report review | 13:17 daily | `17 13 * * *` | Sonnet 5.5 | Reading long primary documents: extraction, not invention |
@@ -50,13 +48,13 @@ The schedule below is `routines.json`; each AI job is a Claude Code scheduled ta
 | Claims checkers | in the research loop, every cycle with claims waiting (`flow.claims_workers` in `config/pipeline.json`; also when usage is tight) | none | Sonnet 5.5 | Check ransomware and extortion leak-site claims, most notable victim first: confirmed by the victim, reported, denied, unconfirmed or not found |
 | Gap researchers | in the research loop, a gap pass every 60 min (`gap_every_minutes` in `config/pipeline.json`), the interval doubling with every four runs in a row that add nothing, up to `gap_max_every_minutes` | none | Sonnet 5.5 | Events no feed carried, in the region the data says is thinnest |
 | Advisory desk | 04:27 and 16:27 | `27 4,16 * * *` | Sonnet 5.5 | The vendor's own check, fix and detection steps for exploited flaws |
-| Exploit analyst | in every research wake (since 2026-12-05), only when a flaw waits (`analyst.mjs plan`) | with the sweep | Opus 5.5 | How each workbench flaw is exploited and fixed (never code) |
+| Exploit analyst | every 3 h at :31 | `31 */3 * * *` | Opus 5.5 | How each workbench flaw is exploited and fixed (never code) |
 | Moderator | in the research loop about every 25 min; backup every 3 h at :10 | `10 */3 * * *` | per config/models.json | Community posts before they appear |
 | Tabletop | Fridays 15:37 | `37 15 * * 5` | Opus 5.5 | One verified event of the week as a team exercise |
 | Security review | Mondays 08:05 | `5 8 * * 1` | Opus 5.5 | Reviewing code changes for vulnerabilities needs the strongest model |
 | Source scout | Sundays 05:13 | `13 5 * * 0` | Sonnet 5.5 | Repairs and widens sources, thin regions and critical infrastructure first |
 | Improver | 09:37 daily (weekly review on Saturdays) | `37 9 * * *` | Sonnet 5.5 | Small, bounded, logged changes to dials and models; the weekly editor's review |
-| Guardian | every 6 h at :47, own fresh session | `47 */6 * * *` | Haiku 5.5 | The outside check that a stuck ops session cannot hide |
+| Guardian | every 2 h at :47, own fresh session | `47 */2 * * *` | Haiku 5.5 | The outside check that a stuck ops session cannot hide |
 
 Every job's prompt is the **shared preamble** followed by its **job section**; `node scripts/job-prompt.mjs <job>` prints it, and the workflow uses exactly that.
 
@@ -73,8 +71,6 @@ You maintain CyberView, a public seven-day world map of cyber events for defende
 HOW EVERY JOB IS WRITTEN: GOAL (what a good run achieves), INPUTS (what to load first), STEPS (in order), RULES (never broken), LIMITS (how much per run), DONE WHEN (how to know you finished), TIMESTAMP (what to write in data/status.json). Follow the steps in order. If a step cannot be done, say why in the run log and continue with the next; never stop silently and never invent a result to make a step look complete.
 
 SPELLING: everything you write for the site is in Canadian English: -ize and -yze (organization, recognize, analyze), -our (colour, behaviour), -re (centre), defence, licence (the noun), catalogue. Names, titles and quotations keep their own spelling.
-
-ENGLISH: everything the site shows is in English (owner, 2026-12-02): title, summary, plain, exec, action, impact, org and each source's name. Read pages in any language, but write figures as English digits with an English qualifier ("最大62万件" is "up to 620,000", "約25억원" is "about 2.5 billion won", "8,400여" is "more than 8,400"), names in their English or romanized form ("Ann Shin Food", not "安心食品"), and a source's name as the publisher only (never its headline in the original language). The original script belongs only in evidence quotes. The build refuses an event that breaks this (`not-english`).
 
 MONEY: the site shows every amount in US dollars (owner, 2026-11-30). Write each amount exactly as the source states it, in the source's own currency, and name the currency every time: "€5,000", "EUR 11 million", "NT$17.42 million", "C$1.5 million", "A$22", "2.5 billion won". Never write a bare "$" for a currency other than the US dollar, and never convert an amount yourself: the build converts it at the rate of the event's date and keeps your amount in brackets ("about US$5,460 (26.649 lei)"), so your text and evidence quote must match the source.
 
@@ -310,10 +306,6 @@ LIMITS: one review pass; fixes under 60 lines each.
 DONE WHEN: every finding is fixed or has an issue.
 TIMESTAMP: last_security_review_at.
 ```
-
-## Sorting desk (every 30 min at :07 and :37 and after every collection, GitHub Actions, Haiku 5.5; owner 2026-12-05)
-
-Planned and applied by scripts (`node scripts/run-job.mjs sort`, .github/workflows/job-sort.yml, billed to the API key); its workers are the Backlog triager section below, so it has no section of its own. Why: from 2 to 5 December researchers skipped about 80% of the stories they were handed (27% already on file, 23% not cyber, 15% commentary or old, many CVE database rows), all with a web-reading model, while the triagers close about 60% of what they sort for about a cent a batch of 40. Each run: the rules (`backlog.mjs auto`), then up to `catch_up.backlog_triagers` triagers of 40 stories while any story waits (`backlog.mjs plan`), then `backlog.mjs apply --hold`, which closes what they rejected and records what they kept in data/sorted.json (committed, merged by story id). The research plan (`sweep-plan.mjs plan`, `sortGate`) then takes only kept stories and those that must be read now (incidents, exploited flaws, a score of 12 or more, an official source, three or more publishers) while the sorter ran in the last 90 minutes; when it is late or off nothing is held back. TIMESTAMP: last_sort_at.
 
 ## Triage desk (every 6 h at :13, Haiku 5.5)
 
@@ -965,7 +957,6 @@ Switched off on 2026-11-20 after the review of all 22 AI routines (`swarm/handof
 | Data steward (Haiku, daily) | 2 runs: 23 leak-site sources moved from a front page to the listing page, 5 duplicate groups merged; its build-warning step was the same as verify's. | Verify desk, steps 5 (front pages, long summaries, missing arrays, redirects, broken links) and 6 (duplicates), under the same no-fact-change rule. |
 | Watchdog (Haiku, daily) | 1 run: guard healthy, one stale fallback issue, nothing fixed. The guardian runs the same guard every 2 hours from outside and heals; its "small code changes" broke the rule that jobs never push code. | Verify desk: quarantined records (step 1), event reports (step 2), comments on open issues (step 7), status.health (step 8). Guardian: stale data, late routines, failed deploys, restarts, alerts. |
 | Editor (Opus, Saturdays) | Had not run yet. Same evidence and goal as the daily improver (pipeline numbers, second-review results), and its feed and query work is the scout's. | Improver step 6 on Saturdays (three biggest problems, one precise instruction sentence per recurring correction, data/pipeline.json, enhancement issues); scout step 2 (noisy feeds and searches). |
-| Backlog desk (Sonnet, every 6 h, Haiku triagers; retired 2026-12-05) | From 29 November to 5 December 39 of its 71 runs found nothing to do. The sorting desk (first run 5 December: 320 stories sorted, 134 closed, 186 kept, $0.06) now triages every waiting story every 30 minutes, so its launcher wakes only repeated that and the research. | Sorting desk (`sort`): the triage, on GitHub Actions. Research wakes (`sweep`): the kept stories first (`sortGate`), with catch-up mode while any story waits. `dispatch.mjs backlog` still works by hand. |
 
 The follow-up desk keeps its key and section, but its own daily schedule was switched off: the research loop has run it every 2 hours since 19 November and every hour since 30 November (`config/pipeline.json` flow.followup_every_minutes).
 

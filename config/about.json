@@ -40,7 +40,7 @@
       "key": "research",
       "title": "Continuous research loop",
       "link": "about.html#flow",
-      "text": "A loop runs every few minutes: it collects leads, groups them into stories ranked by how many independent publishers report them, sends researchers to new stories and reviewers to new events in parallel, and publishes. The target is under 15 minutes from a lead to a published, reviewed event. Routine bulletins and single unconfirmed headlines are closed by written rules, a sorting desk reads every other headline first so researchers only open stories worth reading, and unconfirmed reports appear only in a labelled 'being checked' list.",
+      "text": "A loop runs every few minutes: it collects leads, groups them into stories ranked by how many independent publishers report them, sends researchers to new stories and reviewers to new events in parallel, and publishes. The target is under 15 minutes from a lead to a published, reviewed event. Routine bulletins and single unconfirmed headlines are closed by written rules, and unconfirmed reports appear only in a labelled 'being checked' list.",
       "covers": {
         "routines": [
           "collect",
@@ -50,7 +50,7 @@
           "lead-triage",
           "sweep",
           "review",
-          "sort",
+          "backlog",
           "triage",
           "regional",
           "report-review"
@@ -171,17 +171,12 @@
     },
     {
       "key": "tools",
-      "title": "Tools: apps for defenders and everyday users",
+      "title": "Tools (under development)",
       "link": "tools.html",
-      "text": "The Tools page is a launcher: each tool opens as its own app. The Post-quantum check grades any domain A to F for post-quantum encryption (X25519MLKEM768) across its main site, common subdomains, names found in public certificate transparency logs and optionally admin, DNS-over-TLS and mail ports, through Cloudflare Radar's test with only the names sent and nothing logged, says why a test failed (port not open, timed out, no TLS 1.3) and tries it once more, gives one overall score with the three fixes to make first, and adds other security checks read from public DNS, the home page, a real browser (Cloudflare's URL Scanner) and Mozilla's HTTP Observatory (whose grade and scan time are shown, and whose answer is used, and named, when a site refuses CyberView's own connection) (internal, staging and test names that public certificate logs reveal and that have a public address, subdomains left pointing at deleted cloud names (counted, never listed), certificate expiry and issuer, the browsers' HTTPS-only preload list, IPv6, name servers, route signing (RPKI), SPF size, DKIM, HTTPS redirect, HSTS, DNSSEC, CAA, SPF, DMARC, MTA-STS, TLS-RPT, security.txt); it shows whether your own connection is post-quantum, checks up to 25 domains at once with a CSV made in the browser, makes a share link, and has a Tracker of 90 organizations worldwide (banks, payments, governments, cyber agencies, health, telecoms, power utilities, big tech and cloud, social and messaging), tested weekly. Verify our data shows whether this publish's list of SHA-256 fingerprints of every data file is signed with the post-quantum ML-DSA-65, and checks a file you downloaded against it in your browser. Every tool runs in the browser with nothing to download; a tile announces the CyberView desktop app as coming soon, the one tool that will be downloaded. The other tiles open Match your software, industrial advisories, the archive, the tabletop exercise and the threat actors. More tools are under development.",
+      "text": "A Tools page for practical defender tools built on CyberView's data. It is under development: the page says so, offers nothing to download or run yet, and links to the tools that already work elsewhere on CyberView. Like About, Privacy and Terms it has its own search and an \"On this page\" contents list.",
       "covers": {
         "pages": [
-          "tools",
-          "tool-pq",
-          "tool-verify"
-        ],
-        "routines": [
-          "pq-tracker"
+          "tools"
         ]
       }
     },
@@ -206,14 +201,11 @@
       "key": "context",
       "title": "Context layers",
       "link": "./",
-      "text": "Internet disruptions (IODA) and disaster alerts (GDACS) on the globe, drawn in neutral ink and always labelled as context, not cyber events; a strong internet disruption shows the outage desk's check when there is one. The Cams view adds public traffic cameras that agencies publish (Transport for London, Caltrans, Finland's Fintraffic and Hong Kong's Transport Department, read daily by a script with no AI model); opening one shows its latest still image, fetched by CyberView's own server so the camera operator never sees you. It sits beside Grid and shows only the cameras, with a list you can filter by place and search by road.",
+      "text": "Internet disruptions (IODA) and disaster alerts (GDACS) on the globe, drawn in neutral ink and always labelled as context, not cyber events; a strong internet disruption shows the outage desk's check when there is one.",
       "covers": {
         "layers": [
           "ioda",
           "gdacs"
-        ],
-        "views": [
-          "cams"
         ]
       }
     },
@@ -280,7 +272,7 @@
       "key": "archive",
       "title": "Archive",
       "link": "archive.html",
-      "text": "Every event CyberView has ever recorded ({events} so far), searchable in pages of fifty; it sits under Library in the top bar, as Event archive. Every CVE an event names, in its CVE list or its text, links to its CVE.org and NVD records, to CISA's known-exploited catalogue when CISA lists it, and to the Vulnerabilities page's own check, here and in the event's write-up on the map. Events that research finds after the fact (they happened more than a day before CyberView filed them) are routed here under Recently filed, with the day they happened and when they were filed, so the map's Just added list only ever shows new events.",
+      "text": "Every event CyberView has ever recorded ({events} so far), searchable in pages of fifty, with RSS and JSON feeds; it sits under Library in the top bar, as Event archive. Every CVE an event names, in its CVE list or its text, links to its CVE.org and NVD records, to CISA's known-exploited catalogue when CISA lists it, and to the Vulnerabilities page's own check, here and in the event's write-up on the map. Events that research finds after the fact (they happened more than a day before CyberView filed them) are routed here under Recently filed, with the day they happened and when they were filed, so the map's Just added list only ever shows new events.",
       "covers": {
         "pages": [
           "archive"

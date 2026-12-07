@@ -17,8 +17,7 @@ test("pages.yml: code pushes and dispatches only (data commits dispatch; nothing
   assert.match(y, /ref: main\n\s+sparse-checkout/);
   assert.match(y, SPARSE);
   assert.match(y, /uses: \.\/\.github\/actions\/data/);
-  // a deploy in progress must finish: cancelling it for each newer request starved the site for hours (6 Dec 2026)
-  assert.match(y, /group: pages\n\s+cancel-in-progress: false/);
+  assert.match(y, /group: pages\n\s+cancel-in-progress: true/);
   assert.match(y, /verify-build\.mjs --against-live/);
   assert.match(y, /verify-build\.mjs --live/);
 });

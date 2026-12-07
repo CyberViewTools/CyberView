@@ -144,7 +144,7 @@ export function buildKb(inputs = {}, now = Date.now()) {
 }
 
 const readJson = (p) => { try { return JSON.parse(readFileSync(p, "utf8")); } catch { return null; } };
-export const PAGES = ["about.html", "tools.html", "tool-pq.html", "tool-verify.html", "terms.html", "privacy.html"];
+export const PAGES = ["about.html", "tools.html", "terms.html", "privacy.html"];
 export const BRAIN_FILES = ["persona", "lines", "intents", "synonyms", "faq", "report-to"];
 
 function brainOf(root) {

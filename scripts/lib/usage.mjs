@@ -38,28 +38,6 @@ export function sumUsage(lines, from, to) {
   r.tokens = r.in + r.out + r.cache_read + r.cache_write; r.cost = +r.cost.toFixed(4);
   return r;
 }
-/** Pure: each role's measured cost per minute, from the finished workers in `lines` (median, by role and model).
- *  -> Map "<role>|<model>" -> USD per minute. Roles with fewer than 3 finished workers in the lines are left out. */
-export function roleRates(lines) {
-  const by = new Map();
-  for (const l of lines || []) {
-    const c = Number(l.cost), m = Number(l.ms) / 6e4;
-    if (l.cost == null || l.cost_estimated || !(c > 0) || !(m > 0.2) || !l.role) continue;
-    const k = `${l.role}|${l.model || ""}`; if (!by.has(k)) by.set(k, []); by.get(k).push(c / m);
-  }
-  const out = new Map();
-  for (const [k, v] of by) { if (v.length < 3) continue; v.sort((a, b) => a - b); out.set(k, v[Math.floor(v.length / 2)]); }
-  return out;
-}
-/** Pure: the estimated cost of a worker that was stopped before claude could report its usage (a timeout, a kill: the
- *  ledger then has cost null and no tokens, so those minutes were invisible to every usage number; 2026-12-05: 98 of 134
- *  in-span reviewers from 2 to 5 December). Its minutes x its role's measured median cost per minute; null when nothing to
- *  go on (no rate for the role, or the worker ran under 30 seconds). */
-export function killedCost(line, rates) {
-  if (!line || line.cost != null || !(Number(line.ms) >= 30000)) return null;
-  const r = rates && (rates.get(`${line.role}|${line.model || ""}`) ?? rates.get(`${String(line.role || "").replace(/-deep$/, "")}|${line.model || ""}`));
-  return r ? Math.round((Number(line.ms) / 6e4) * r * 1e4) / 1e4 : null;
-}
 /** Usage in the `hours` before now: { from, to, runs, tokens, in, out, cache_read, cache_write, cost }. lines: optional ledger lines (tests). */
 export function windowUsage(now = Date.now(), hours = 5, lines = null) {
   const from = now - hours * HOUR;

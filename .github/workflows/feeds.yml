@@ -56,12 +56,6 @@ jobs:
         if: steps.gate.outputs.go == '1'
         # a failing source keeps its old items, marked stale; only a total failure stops the run
         run: node scripts/context.mjs
-      - name: World cams camera list (agency traffic cameras, no AI; daily)
-        # optional: runs only when the list is 20 hours old; a failing source keeps its cameras, marked stale; never stops the commit
-        if: steps.gate.outputs.go == '1'
-        continue-on-error: true
-        timeout-minutes: 6
-        run: node scripts/cams.mjs --if-due
       - name: Scam warnings (official scam and phishing warnings by country, no AI)
         # optional: a failing issuer keeps its earlier warnings and is reported in data/scams/warnings.json; never stops the commit
         if: steps.gate.outputs.go == '1'
@@ -90,14 +84,6 @@ jobs:
           PSIRT_BUDGET_S: "300"
         run: |
           node scripts/psirt.mjs || echo "vendor advisories: no source could be read this run"
-      - name: Post-quantum readiness tracker (Cloudflare Radar's post-quantum TLS test on config/pq-tracker.json; weekly, no AI)
-        # optional: runs only when the last run is a week old; a failing host keeps its last answer; never stops the commit
-        if: steps.gate.outputs.go == '1'
-        timeout-minutes: 15
-        continue-on-error: true
-        env:
-          RADAR_API_TOKEN: ${{ secrets.RADAR_API_TOKEN }}
-        run: node scripts/pq-tracker.mjs
       - name: Exchange rates for the US dollar view (daily snapshots from the npm registry; a failure keeps the rates on file)
         if: steps.gate.outputs.go == '1'
         timeout-minutes: 4

@@ -6,7 +6,7 @@ import { assess, LIMITS } from "../../scripts/guard.mjs";
 const NOW = Date.parse("2026-11-18T23:30:00Z"), ago = (m) => new Date(NOW - m * 6e4).toISOString();
 const ev = (id) => ({ id, title: "T", date: "2026-11-18", category: "incident", severity: 2 });
 const good = () => ({ "bundle.json": { built_at: ago(1), events: [ev("a-b-c"), ev("d-e-f")], kev: [], docs: {} }, "archive/index.json": { total: 5 }, "archive/search.json": { rows: [1, 2, 3, 4, 5] },
-  "workbench.json": { kev: [], guides: {} }, "ops.json": { routines: [{}] }, "chat.json": { posts: [] }, "trends.json": {}, "tabletop.json": {}, "health.json": {} });
+  "workbench.json": { kev: [], guides: {} }, "ops.json": { routines: [{}] }, "chat.json": { posts: [] }, "trends.json": {}, "tabletop.json": {}, "health.json": {}, "feed.json": {} });
 
 test("build outputs: a good build passes", () => { assert.deepEqual(checkOutputs(good(), NOW), []); });
 test("build outputs: empty, malformed, duplicated, stale or unreviewed content is refused", () => {
@@ -43,8 +43,8 @@ test("guard: late mechanical jobs and quarantined records are warnings", () => {
 
 test("guard: a live leader lease keeps a quiet research loop healthy; an expired one and a stale CVE corpus are reported", () => {
   const lease = (min) => ({ "flow:leader": { run: "r", until: new Date(NOW + min * 6e4).toISOString() } });
-  const quiet = live({ health: { last_sweep_at: ago(150), last_collect_at: ago(20), last_feeds_at: ago(60), quarantined_count: 0 } });
-  assert.deepEqual(assess({ ...quiet, leases: lease(10) }, NOW).fails, [], "no commits for two and a half hours (past the 135-minute limit), but the loop holds its lease");
+  const quiet = live({ health: { last_sweep_at: ago(120), last_collect_at: ago(20), last_feeds_at: ago(60), quarantined_count: 0 } });
+  assert.deepEqual(assess({ ...quiet, leases: lease(10) }, NOW).fails, [], "no commits for two hours, but the loop holds its lease");
   const dead = assess({ ...quiet, leases: lease(-5) }, NOW);
   assert.ok(dead.fails.some((f) => /sweep/.test(f))); assert.ok(dead.warns.some((w) => /leader lease/.test(w)));
   const cve = assess(live({ health: { last_sweep_at: ago(10), last_collect_at: ago(20), last_feeds_at: ago(60), quarantined_count: 0, last_cve_at: ago(400) }, leases: lease(10) }), NOW);

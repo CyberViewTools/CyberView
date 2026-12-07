@@ -7,7 +7,6 @@
 import { spawnSync } from "node:child_process";
 import { join } from "node:path";
 import { ROOT, DATA, readJson } from "./lib/store.mjs";
-import * as EB from "./lib/exec-budget.mjs";
 
 const job = process.argv[2];
 // --exec (owner, 2026-11-23: one fresh session per scheduled wake, as few tokens as possible): run a headless job right
@@ -22,8 +21,11 @@ const EXEC = process.argv.includes("--exec");
 const BASH_T0 = Date.now() - Math.round(process.uptime() * 1000);
 // On a GitHub Actions runner there is no 600 s tool call: the Library's run may take library.run_minutes (scripts/run-job.mjs libraryMinutes)
 // plus its commit; every other job keeps the launcher's budget.
-// (scripts/lib/exec-budget.mjs: on a runner every job gets the workflow's time, not the launcher's 10-minute call)
-const execBudgetMs = (now, t0 = BASH_T0) => EB.execBudgetMs(job, now, t0, { onActions: process.env.GITHUB_ACTIONS === "true", libraryMin: Number((PL.library || {}).run_minutes) });
+const execBudgetMs = (now, t0 = BASH_T0) => {
+  const rm = Number((PL.library || {}).run_minutes);
+  if (process.env.GITHUB_ACTIONS === "true" && job === "library" && Number.isFinite(rm) && rm > 0) return Math.max(60000, t0 + (Math.min(22, rm) + 3) * 60000 - now);
+  return Math.max(60000, t0 + 560000 - now);
+};
 function execHeadless(env, args, endLine) {
   const ms = execBudgetMs(Date.now());
   const x = spawnSync("node", args, { cwd: ROOT, encoding: "utf8", timeout: ms, env: { ...process.env, ...env, FLOW_HARD_AT: String(Date.now() + ms - 90000) } });
@@ -95,17 +97,7 @@ if (job === "sweep" && (PL.flow || {}).enabled !== false && (PL.headless === tru
     const cu = RM.catchUp(PL, waiting);
     spawnSync("node", [join(ROOT, "scripts", "sweep-plan.mjs"), "plan", ...(B.level === "tight" ? ["--urgent"] : [])], { cwd: ROOT, encoding: "utf8", timeout: 120000, env: { ...process.env, SWEEP_PER: String(cu.per), SWEEP_RESEARCHERS: String(cu.researchers) } });
     const sp = readJson(join(DATA, "sweep-plan.json"), { stories: [] }), models = readJson(join(ROOT, "config", "models.json"), {});
-    // reviewers and updaters as subagents too (2026-12-05): the span no longer starts them (they were cut off), so they are
-    // planned here (data/review-plan.json, data/update-plan.json) and started in the same message as the researchers
-    const extra = [], RW = Math.max(0, Math.min(8, Number((PL.sweep || {}).review_workers ?? 2))), F = PL.flow || {}, UW = Math.max(0, Math.min(4, Number(F.update_workers ?? 2))), UPER = Math.max(1, Math.min(6, Number(F.updates_per_worker) || 3));
-    if (RW) { sh("node", ["scripts/review.mjs", "plan", "--max", String(RW)]); extra.push({ role: "reviewer", n: ((readJson(join(DATA, "review-plan.json"), { batches: [] }).batches) || []).filter((b) => b.length).length }); }
-    if (UW) { sh("node", ["scripts/updates.mjs", "plan", "--max", String(UW), "--per", String(UPER)]); const up = readJson(join(DATA, "update-plan.json"), { batches: [] }); extra.push({ role: "updater", n: ((up.batches) || []).filter((b) => b.length).length, deep: Array.isArray(up.deep) ? up.deep : [], deepRole: "updater-deep" }); }
-    // the exploit analyst rides the research wake too (2026-12-05): its own wakes found nothing on 25 of 28 runs, so it starts
-    // only when a flaw waits (scripts/analyst.mjs plan); the plan running is the desk's heartbeat (status last_analyst_at)
-    { const ac = PL.analyst || {}; sh("node", ["scripts/analyst.mjs", "plan", "--workers", String(Math.max(1, Math.min(4, Number(ac.workers) || 2))), "--per", String(Math.max(1, Math.min(5, Number(ac.per_worker) || 3)))]);
-      extra.push({ role: "exploit-analyst", n: ((readJson(join(DATA, "analyst-plan.json"), { batches: [] }).batches) || []).filter((b) => b && b.length).length });
-      try { const { readStatus, writeJson, nowIso } = await import("./lib/store.mjs"), st = readStatus(); st.last_analyst_at = nowIso(); writeJson(join(DATA, "status.json"), st); } catch {} }
-    console.log(RM.researchDispatchLines({ root: ROOT, plan: sp, models, flowTail: cu.on ? `${tail} [catch-up: ${waiting} waiting, over ${cu.above}]` : tail, fixer, extra }).join("\n"));
+    console.log(RM.researchDispatchLines({ root: ROOT, plan: sp, models, flowTail: cu.on ? `${tail} [catch-up: ${waiting} waiting, over ${cu.above}]` : tail, fixer }).join("\n"));
     process.exit(0);
   }
   if (EXEC) execHeadless({ FLOW_MINUTES: String(fm) }, [join(ROOT, "scripts", "run-job.mjs"), "flow"], "CyberView sweep:");

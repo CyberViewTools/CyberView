@@ -12,6 +12,8 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; form-action 'self'; base-uri 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="alternate" type="application/rss+xml" title="CyberView: high-priority events (RSS)" href="data/feed.xml">
+<link rel="alternate" type="application/feed+json" title="CyberView: high-priority events (JSON Feed)" href="data/feed.json">
 <title>CyberView | Live cyber threat map and tools for defenders and everyday users</title>
 <link rel="canonical" href="https://cyberview.tools/">
 <meta name="description" content="CyberView, from CyberView Tools: a live, verified map of cyber threats worldwide, with tools for defenders and everyday users, exploited flaws ranked for patching and power grid and internet outages for context. Researched by CyberView Tools AI. Hoot the owl is the logo.">
@@ -608,33 +610,6 @@ body.globe #svg{cursor:grab}body.globe #svg:active{cursor:grabbing}
 .gridm.approx circle{stroke-width:1;stroke-dasharray:2 3;stroke-opacity:.75}
 .gridm.out circle{stroke-width:1.2;stroke-dasharray:2.5 2;stroke-opacity:.85}.gridm.out{opacity:.7}
 .llist .ghead{margin-top:6px;font-weight:600}
-/* World cams: neutral ink, dashed, never a category colour (rule 9) */
-.camm rect,.camm path{fill:none;stroke:var(--ink);stroke-width:1.3;stroke-linejoin:round;vector-effect:non-scaling-stroke}
-.camm.grp circle{fill:color-mix(in srgb,var(--bg1) 70%,transparent);stroke:var(--ink);stroke-width:1.2;stroke-dasharray:3 2;vector-effect:non-scaling-stroke}
-.camm text{fill:var(--ink);font-size:9.5px;font-family:var(--font-mono);text-anchor:middle;pointer-events:none}
-.camm{cursor:pointer;opacity:.8}.camm:hover,.camm:focus-visible{opacity:1}
-/* v2.17: on wide screens the card sits just left of the right-hand panel (430px column + the .ui inset and gap), never over it */
-.camcard{position:absolute;right:466px;bottom:18px;z-index:5;width:min(360px,calc(100vw - 466px - var(--railw,96px) - 24px));max-height:min(70vh,560px);overflow:auto;overscroll-behavior:contain;padding:12px 14px;font-size:12.5px}
-.camcard .camhead{display:flex;align-items:flex-start;gap:8px;margin:0 0 8px;z-index:1}
-.camcard h3{flex:1;min-width:0;margin:0;font-size:13px;line-height:1.3;padding-top:3px}
-.camcard .camx{flex:none;border:0;background:none;color:var(--ink);font-size:20px;line-height:1;cursor:pointer;padding:2px 6px;border-radius:999px}
-.camimg{margin:0}.camimg img{display:block;width:100%;height:auto;border-radius:10px;background:var(--line);min-height:120px}
-.camimg figcaption{font-size:11px;margin-top:4px}
-.camattr{display:block;color:var(--muted);font-size:10.5px;margin-top:4px}
-.camlist{list-style:none;margin:0;padding:0}.camlist li{margin:4px 0}
-.camlink{border:0;background:none;padding:0;color:var(--accent);cursor:pointer;font:inherit;text-align:left;text-decoration:underline}
-body.wall .camcard{display:none!important}
-/* v2.17: on phones the card is a sheet fixed above the dock (moved to <body> by camCard, out of the clipped map box): title and close stay pinned, the image fits the screen */
-@media (max-width:900px),(max-height:520px) and (pointer:coarse){
-  .camcard{position:fixed;z-index:16;left:10px;right:10px;width:auto;bottom:calc(var(--dockh,66px) + 20px + env(safe-area-inset-bottom,0px));max-height:calc(100dvh - var(--dockh,66px) - 44px - env(safe-area-inset-bottom,0px) - env(safe-area-inset-top,0px));padding:0 14px 14px;border-radius:22px;font-size:13px}
-  .camcard .camhead{position:sticky;top:0;margin:0 -14px 10px;padding:12px 10px 10px 14px;background:var(--solid);border-bottom:1px solid var(--line)}
-  [data-theme="dark"] .camcard .camhead{background:#535d6e}
-  .camcard h3{font-size:14px}
-  .camcard .camx{min-width:40px;min-height:40px;font-size:24px}
-  .camcard .camimg img{max-height:40vh;object-fit:contain}
-  .camcard .camlist button{min-height:40px}
-}
-
 .gridm{opacity:.8}.gridm[role=link]{cursor:pointer}.gridm:hover,.gridm:focus-visible{opacity:1}
 .key .gridk{fill:none;stroke:var(--ink);stroke-width:1.4;stroke-dasharray:3 2}
 .llist.grid li{margin:4px 0}.llist .aiby,.llist .gnote,.llist .snote{display:block;color:var(--muted);font-size:11px}
@@ -852,7 +827,7 @@ body.wall #svg{cursor:default}
 }
 @media (max-width:600px){#fs{display:none}header .top{flex-wrap:nowrap}header h1{min-width:0}}
 #toMap{position:fixed;right:14px;bottom:14px;z-index:8;box-shadow:var(--shadow)}
-@media (max-width:900px){#gridp,#camp{padding-bottom:76px}}  /* room for the floating Map button on phones */
+@media (max-width:900px){#gridp{padding-bottom:76px}}  /* room for the floating Map button on phones */
 #feed li.more{list-style:none;text-align:center;padding:6px 0 2px}#feed li.more .btn{width:100%;justify-content:center;min-height:44px}
 @media (min-width:901px) and (min-height:521px),(min-width:901px) and (pointer:fine){#toMap{display:none!important}}
 @media (max-width:900px),(max-height:520px) and (pointer:coarse){
@@ -955,11 +930,6 @@ body[data-view="grid"] header .row2,body[data-view="grid"] #filtersBtn,body[data
 body[data-view="grid"] #phoneIntro,body[data-view="grid"] #days,body[data-view="grid"] #key,body[data-view="grid"] #zlayers,body[data-view="grid"] #layers,
 body[data-view="grid"] #replay,body[data-view="grid"] #viz{display:none!important}
 body[data-view="grid"] aside>*:not(#gridp):not(#fault){display:none!important}
-body[data-view="cams"] header .row2,body[data-view="cams"] #filtersBtn,body[data-view="cams"] #stats,body[data-view="cams"] #wire,body[data-view="cams"] #wallBtn,
-body[data-view="cams"] #phoneIntro,body[data-view="cams"] #days,body[data-view="cams"] #key,body[data-view="cams"] #zlayers,body[data-view="cams"] #layers,
-body[data-view="cams"] #replay,body[data-view="cams"] #viz{display:none!important}
-body[data-view="cams"] aside>*:not(#camp):not(#fault){display:none!important}
-.camp input[type=search]{width:100%;min-width:12em}
 .gridp{gap:14px}
 .gridp .ghd{margin:0;font-size:13px;font-weight:600;line-height:1.4}
 .gridp .gat{margin:-8px 0 0;font-size:12px;color:var(--muted)}
@@ -1026,23 +996,7 @@ body[data-view="cams"] aside>*:not(#camp):not(#fault){display:none!important}
   .glist li{padding:10px 12px}
   .gfil .seg{flex:1 1 100%}.gfil .seg button{flex:1;min-height:40px}
 }
-/* ---- View switcher (v2.17): same rounded capsule as the Library tabs (.libnav in archive.css) ---- */
-#viewseg{position:relative;display:flex;flex-wrap:nowrap;width:max-content;max-width:100%;min-width:0;gap:3px;padding:4px;border-radius:999px;
-  background:rgba(255,255,255,.07);border:1px solid var(--glass-brd);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(255,255,255,.05);
-  -webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
-#viewseg::-webkit-scrollbar{display:none}
-#viewseg button{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;min-height:0;
-  padding:8px 16px;border:0;border-radius:999px;background:transparent;font-family:var(--font-body);font-size:15px;font-weight:600;line-height:1.2;
-  color:var(--muted);box-shadow:none;transition:background .18s,color .18s}
-#viewseg button:hover:not([aria-pressed="true"]){background:rgba(255,255,255,.08);color:var(--ink)}
-#viewseg button[aria-pressed="true"]{background:rgba(255,255,255,.22);color:#fff;box-shadow:0 1px 3px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.22)}
-#viewseg button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
-#viewseg .gico{flex:none;width:15px;height:15px;margin:0;vertical-align:0}
-:root:not([data-theme="dark"]) #viewseg{background:rgba(255,255,255,.35)}
-:root:not([data-theme="dark"]) #viewseg button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.16),0 0 0 .5px rgba(0,0,0,.04)}
-:root:not([data-theme="dark"]) #viewseg button:hover:not([aria-pressed="true"]){background:rgba(255,255,255,.5)}
-@media (max-width:900px),(max-height:520px) and (pointer:coarse){header .meta #viewseg{order:1;flex:1 1 0;width:auto;min-width:0;-webkit-backdrop-filter:none;backdrop-filter:none}}
-@media (max-width:760px){#viewseg button{padding:8px 13px;font-size:14px}#viewseg .gico{width:14px;height:14px}}
+@media (max-width:420px){#viewseg button{padding-left:4px!important;padding-right:4px!important;font-size:12px!important}#viewseg .gico{margin-right:2px}}
 </style>
 <link rel="stylesheet" href="rail.css">
 </head>
@@ -1086,7 +1040,6 @@ body[data-view="cams"] aside>*:not(#camp):not(#fault){display:none!important}
         <button type="button" data-view="time" aria-pressed="false">Timeline</button>
         <button type="button" data-view="graph" aria-pressed="false">Correlation</button>
         <button type="button" data-view="grid" aria-pressed="false" title="Power grid outages only (context, not cyber events)"><svg class="gico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2.5 5 13.5h6l-1 8 8-11h-6z"/></svg>Grid</button>
-        <button type="button" data-view="cams" aria-pressed="false" title="Public traffic cameras only (context, not cyber events)"><svg class="gico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6.5" width="13" height="11" rx="2"/><path d="M15.5 10.5 21.5 7v10l-6-3.5"/></svg>Cams</button>
       </div>
       <button type="button" class="btn ghost sm" id="filtersBtn" aria-expanded="false" aria-controls="chips">Filters</button>
       <div class="stats" id="stats" aria-live="polite">Loading events</div>
@@ -1192,24 +1145,6 @@ body[data-view="cams"] aside>*:not(#camp):not(#fault){display:none!important}
     <div class="pane" id="kev" hidden></div>
     <div class="pane" id="pat" hidden></div>
     <div class="pane" id="ins" hidden></div>
-    <div class="pane gridp camp" id="camp" hidden>
-      <p class="ghd">Public traffic cameras &mdash; context, not cyber events. Cameras that road agencies publish on purpose.</p>
-      <p class="gat" id="cAt"></p>
-      <section class="gsec" aria-labelledby="cListH">
-        <h3 id="cListH">Cameras</h3>
-        <div class="gfil">
-          <div class="tools gtools"><select id="cSrc" aria-label="Place"><option value="">All places</option></select></div>
-          <div class="tools gtools"><input type="search" id="cQ" placeholder="Search a road or place" aria-label="Search cameras" autocomplete="off" maxlength="60"></div>
-        </div>
-        <p class="gcount" id="cCount" aria-live="polite"></p>
-        <ul class="glist" id="cRows"></ul>
-      </section>
-      <section class="gsec" aria-labelledby="cSrcH">
-        <h3 id="cSrcH">Sources</h3>
-        <ul class="glist" id="cSrcList"></ul>
-        <p class="cav">Images come through CyberView's own server, so the camera's operator never sees you, and nothing you search is sent anywhere. Still images, refreshed while a camera is open; no video. The camera list is read once a day by a script, with no AI model.</p>
-      </section>
-    </div>
     <div class="pane gridp" id="gridp" hidden>
       <p class="ghd">Power grid outages &mdash; context, not cyber events. Operators' own reports; customers are accounts, not people.</p>
       <p class="gat" id="gAt"></p>

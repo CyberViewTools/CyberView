@@ -24,15 +24,11 @@ const bareRow = (l) => ROWS.includes(l.kind) && !READ_ROWS.includes(l.via);
 /** Pure: why a rule can close this story without anyone reading it, or "" when a person or agent has to look. */
 export function autoReason(s, now = Date.now()) {
   if (s.claim_only) return "";                                                    // leak-site claims are their own queue
-  if (s.kinds.includes("exploited")) return "";                                   // never by rule: exploited flaws
-  // database rows only (NVD, OSV, GitHub advisories and their mirrors count as "publishers" but report nothing): closed even
-  // when three or more databases list the flaw. Researchers read 41 such stories from 3 to 5 December and skipped every one
-  // ("database row, no exploitation"); a flaw that is exploited, or that any report or advisory covers, still goes to a reader.
-  if (s.leads.length && s.leads.every(bareRow)) return "a bare database row with no report of exploitation";
-  if (s.publishers >= 3) return "";                                                // never by rule: well-reported stories
+  if (s.kinds.includes("exploited") || s.publishers >= 3) return "";              // never by rule: exploited flaws and well-reported stories
   const ageH = (now - Date.parse(s.published)) / 36e5;
   if (s.dated && ageH > 6 * 24) return "published more than six days ago: older than the map window";
   if (s.explainer) return "commentary, advice or an explainer, not an event";
+  if (s.leads.length && s.leads.every(bareRow)) return "a bare database row with no report of exploitation";
   if (s.routine && !s.tiers.includes("gov")) return "a routine vendor bulletin with no sign of exploitation";
   if (s.routine && s.publishers <= 1 && !s.incident) return "a routine advisory repeated by one agency, with no sign of exploitation";
   // the owner's rule (2026-11-19): agents read incidents, exploited flaws, official sources and anything two publishers report;
@@ -81,20 +77,6 @@ function answers() {
     (r.keep || []).forEach((id) => m.set(String(id && id.id || id), "")); }
   return m;
 }
-// Stories a triager read and kept as worth research (2026-12-05): { "<story id>": "<when>" }, COMMITTED on the data branch
-// (backlog-kept.json is a working file and never leaves the machine that wrote it), so a sort on GitHub Actions (job "sort")
-// and the launcher share the verdicts: a kept story is never sorted twice, and the research plan takes it at once. An object
-// keyed by story id, so two writers merge by key (scripts/lib/conflicts.mjs). Entries go when the story is no longer open or
-// after SORTED_DAYS.
-export const SORTED = "sorted.json", SORTED_DAYS = 7;
-export const readSorted = () => readJson(join(DATA, SORTED), {}) || {};
-/** Pure: the sorted record after a sort: `keep` ids added at `at`, closed or old entries dropped (open: Set of open ids). */
-export function nextSorted(prev = {}, keep = [], open = new Set(), at = nowIso(), now = Date.now()) {
-  const out = {};
-  for (const [id, t] of Object.entries(prev || {})) if (open.has(id) && now - Date.parse(t) < SORTED_DAYS * 864e5) out[id] = t;
-  for (const id of keep) if (open.has(id)) out[id] = out[id] || at;
-  return out;
-}
 const opt = (name, def) => { const i = process.argv.indexOf("--" + name); return i > 0 ? process.argv[i + 1] : def; };
 
 function main() {
@@ -119,7 +101,7 @@ function main() {
   }
   if (cmd === "plan") {
     // stories an earlier triage already answered or kept are not sorted twice
-    const kept = new Set([...(readJson(join(DATA, "backlog-kept.json"), { ids: [] }).ids || []), ...Object.keys(readSorted())]), answered = new Set(answers().keys());
+    const kept = new Set(readJson(join(DATA, "backlog-kept.json"), { ids: [] }).ids || []), answered = new Set(answers().keys());
     const per = Math.max(10, Math.min(60, Number(opt("per", 40)))), max = Number(opt("max", 0)) || Infinity, all = backlog(d.stories);
     const ready = all.filter((s) => kept.has(s.id) || answered.has(s.id)), work = all.filter((s) => !kept.has(s.id) && !answered.has(s.id)).slice(0, max * per), batches = [];
     for (let i = 0; i < work.length; i += per) batches.push(work.slice(i, i + per).map((s) => ({ id: s.id, title: String(s.title).slice(0, 160), score: s.score, publishers: s.publishers,
@@ -142,9 +124,7 @@ function main() {
     if (onf.length) { const day = nowIso().slice(0, 10), dir = join(DATA, "runs", day); mkdirSync(dir, { recursive: true });
       appendFileSync(join(dir, "closures.jsonl"), onf.map((c) => JSON.stringify({ at: nowIso(), story: c.s.id, title: String(c.s.title).slice(0, 120), reason: `already on file: ${c.event} (triage)`, urls: c.s.urls })).join("\n") + "\n"); }
     const byId = new Map(d.stories.map((s) => [s.id, s]));
-    const openIds = new Set(d.stories.filter(isOpen).map((s) => s.id)), sorted = nextSorted(readSorted(), keep.map((s) => s.id), openIds);
-    writeJson(join(DATA, SORTED), sorted);
-    const prev = [...new Set([...(readJson(join(DATA, "backlog-kept.json"), { ids: [] }).ids || []), ...Object.keys(sorted)])].map((id) => byId.get(id)).filter((s) => s && isOpen(s) && !keep.includes(s) && !autoReason(s));
+    const prev = (readJson(join(DATA, "backlog-kept.json"), { ids: [] }).ids || []).map((id) => byId.get(id)).filter((s) => s && isOpen(s) && !keep.includes(s) && !autoReason(s));
     const queue = prev.concat(keep).sort((a, b) => (b.incident - a.incident) || b.score - a.score), now = queue.slice(0, maxB * per), later = queue.slice(maxB * per);
     const stories = now.map((s, i) => ({ id: s.id, title: s.title, score: s.score, batch: Math.floor(i / per) + 1, urls: s.urls, ...(deepReason(s) ? { deep: deepReason(s) } : {}) })), nb = Math.ceil(now.length / per);
     if (maxB) writeJson(join(DATA, "sweep-plan.json"), { planned_at: nowIso(), backlog: true, stories });

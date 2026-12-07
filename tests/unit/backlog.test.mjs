@@ -77,19 +77,3 @@ test("triageVerdict: an on-file answer closes only against an event that exists"
   assert.equal(triageVerdict("already on file: dwp-online-services-offline-2026-11", { kinds: ["exploited"], publishers: 1 }, ids).act, "keep");
   assert.equal(triageVerdict("already on file: dwp-online-services-offline-2026-11", { kinds: [], publishers: 3 }, ids).act, "keep");
 });
-
-test("database rows only are closed even when three or more databases list the flaw; an exploited one or a report still goes to a reader (2026-12-05)", () => {
-  const row = (src, o = {}) => lead({ title: "CVE-2026-5555 in Example Library (CVSS 6.5)", kind: "cve", tier: "vendor", source: src, ...o });
-  const rows = mk(["NVD", "OSV", "GitHub Advisory"].map((s) => row(s)));
-  assert.ok(rows.publishers >= 3);
-  assert.match(autoReason(rows, NOW), /database row/);
-  assert.equal(autoReason(mk([row("NVD"), row("OSV"), row("CISA KEV", { kind: "exploited", tier: "gov" })]), NOW), "");
-  assert.equal(autoReason(mk([row("NVD"), row("OSV"), lead({ title: "Example Library flaw CVE-2026-5555 used in attacks", source: "News" })]), NOW), "");
-});
-
-test("the sorted record keeps what triagers kept while the story is open, for at most a week (2026-12-05)", async () => {
-  const { nextSorted } = await import("../../scripts/backlog.mjs");
-  const now = Date.parse("2026-12-05T20:00:00Z"), at = "2026-12-05T20:00:00Z";
-  const s = nextSorted({ a: "2026-12-05T10:00:00Z", b: "2026-11-20T00:00:00Z", c: "2026-12-05T11:00:00Z" }, ["d", "x"], new Set(["a", "b", "d"]), at, now);
-  assert.deepEqual(s, { a: "2026-12-05T10:00:00Z", d: at });
-});

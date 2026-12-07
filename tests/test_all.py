@@ -6,7 +6,7 @@ Builds the bundle from data/, then checks the real data plus four variants
 (dark, phone width, missing optional data, missing bundle, high volume).
 Prints ALL PASS or the list of failures, and exits 1 on failure.
 """
-import asyncio, atexit, copy, json, os, random, re, shutil, subprocess, sys, tempfile, time
+import asyncio, atexit, copy, json, os, random, shutil, subprocess, sys, tempfile, time
 from playwright.async_api import async_playwright
 
 # every copy of the site made for a run is removed when the run ends (2026-11-21: 4,345 left-over copies, about 40 GB,
@@ -88,18 +88,7 @@ OVERLAP = """() => { let n = 0; document.querySelectorAll('#viz .vsec svg').forE
   return n; }"""
 
 
-# CV_SHARD="k/n" (build.yml runs 4 at once): run only every n-th served block, starting at k; the checks outside served
-# blocks are quick and run in every shard. Unset: everything, as before.
-_SHARD = os.environ.get("CV_SHARD", "")
-_SHARD_K, _SHARD_N = (int(_SHARD.split("/")[0]), int(_SHARD.split("/")[1])) if re.fullmatch(r"\d+/\d+", _SHARD) else (0, 1)
-_SERVED = [0]
-
-
 async def serve(dirpath, fn):
-    i = _SERVED[0]
-    _SERVED[0] += 1
-    if i % _SHARD_N != _SHARD_K:
-        return
     srv = subprocess.Popen([sys.executable, os.path.join(ROOT, "tests", "serve.py"), str(PORT)], cwd=dirpath, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     time.sleep(0.8)
     try:
@@ -521,6 +510,14 @@ async def main():
         except Exception:
             got = None
         ok("collector: parses RSS and Atom", got is not None and got[:5] == ["A & B", "https://x.test/a", "2026-11-18T10:00:00Z", "Hi", "https://x.test/c"], got or r.stderr[-200:])
+        import xml.etree.ElementTree as ET
+        try:
+            items = ET.parse(os.path.join(ROOT, "site", "data", "feed.xml")).findall(".//item")
+            jf = json.load(open(os.path.join(ROOT, "site", "data", "feed.json")))
+            ok("feeds: RSS and JSON Feed parse, same items, no claims", len(items) == len(jf["items"]) > 0 and not any(i["id"].endswith("-claim-2026-11") for i in jf["items"]))
+            ok("feeds: items link to permalinks", all("/#e=" in i.find("link").text for i in items))
+        except Exception as x:
+            ok("feeds: RSS and JSON Feed parse", False, str(x)[:160])
         # v1.8: globe view, context layers with health, HUD and wire (fixed fixture, no network)
         import datetime
         now = datetime.datetime.now(datetime.timezone.utc)
@@ -608,26 +605,12 @@ async def main():
             # v1.48: double-click zooms in on the spot (the globe turns to it), shift + double-click zooms out
             k0 = await pg.evaluate("document.getElementById('svg').__zoom.k")
             d1 = await pg.get_attribute("path.grat", "d")
-            # a spot on the globe with no marker, cluster or arc under it (a click there would open it instead), whatever the data holds
-            spot = await pg.evaluate("""(b) => { for (const fy of [0.45, 0.4, 0.5, 0.35, 0.55, 0.3, 0.6]) for (const fx of [0.42, 0.38, 0.46, 0.34, 0.5, 0.3, 0.54]) {
-                const x = b.x + b.width * fx, y = b.y + b.height * fy, e = document.elementFromPoint(x, y);
-                if (e && e.closest('#svg') && (e.matches('path.country, path.ocean, path.grat')) && !e.closest('g.m, g.cl, .arc, .arcs')) return [x, y]; }
-              return [b.x + b.width * 0.42, b.y + b.height * 0.45]; }""", box)
-            gx, gy = spot[0], spot[1]
-            async def zoom_settled(target):
-                # the zoom eases over a transition; a busy CI runner can take several times longer, so poll for up to 6 s
-                k = None
-                for _ in range(60):
-                    k = await pg.evaluate("document.getElementById('svg').__zoom.k")
-                    if abs(k - target) < 0.01: break
-                    await pg.wait_for_timeout(100)
-                await pg.wait_for_timeout(150)
-                return await pg.evaluate("document.getElementById('svg').__zoom.k")
-            await pg.mouse.dblclick(gx, gy)
-            k1 = await zoom_settled(2 * k0)
+            gx, gy = box["x"] + box["width"] * 0.42, box["y"] + box["height"] * 0.45
+            await pg.mouse.dblclick(gx, gy); await pg.wait_for_timeout(900)
+            k1 = await pg.evaluate("document.getElementById('svg').__zoom.k")
             ok("globe: double-click zooms in 2x and turns to the spot", abs(k1 - 2 * k0) < 0.01 and await pg.get_attribute("path.grat", "d") != d1, (k0, k1))
-            await pg.keyboard.down("Shift"); await pg.mouse.dblclick(gx, gy); await pg.keyboard.up("Shift")
-            k2 = await zoom_settled(k1 / 2)
+            await pg.keyboard.down("Shift"); await pg.mouse.dblclick(gx, gy); await pg.keyboard.up("Shift"); await pg.wait_for_timeout(900)
+            k2 = await pg.evaluate("document.getElementById('svg').__zoom.k")
             ok("globe: shift + double-click zooms back out", abs(k2 - k1 / 2) < 0.01, (k1, k2))
             await pg.mouse.click(gx, gy); await pg.wait_for_timeout(700); await pg.mouse.click(gx, gy); await pg.wait_for_timeout(500)
             ok("globe: two slow clicks are not a double-click", abs(await pg.evaluate("document.getElementById('svg').__zoom.k") - k2) < 0.01)
@@ -640,67 +623,6 @@ async def main():
             await pg.context.close()
 
         await serve(make_site(b18), v18)
-
-        # World cams (scripts/cams.mjs, workers/cams): only in the Cams view since v2.17; images come from the site's own /api/cams/ path
-        dcam = make_site(bundle)
-        json.dump({"built_at": iso(1), "fetched_at": iso(2), "attributions": {"tfl": "Powered by TfL Open Data."},
-                   "sources": {"tfl": {"name": "TfL JamCams", "operator": "Transport for London", "country": "United Kingdom", "page": "https://tfl.gov.uk/traffic/status/", "ok": True, "fetched_at": iso(2), "count": 3},
-                               "bad": {"name": "Bad", "page": "javascript:alert(1)", "ok": True}},
-                   "items": [{"id": "00001.07450", "src": "tfl", "name": "Piccadilly Circus<img src=x id=pwn20>", "lat": 51.5096, "lng": -0.13484, "refresh_s": 300},
-                             {"id": "00001.06511", "src": "tfl", "name": "Victoria St/Wilton Rd", "lat": 51.4963, "lng": -0.14243, "refresh_s": 300},
-                             {"id": "x/../y", "src": "tfl", "name": "bad id", "lat": 1, "lng": 1},
-                             {"id": "z", "src": "nosuch", "name": "unknown source", "lat": 1, "lng": 1}]},
-                  open(os.path.join(dcam, "data", "cams.json"), "w"))
-        # v2.16: the Cams view (like Grid): globe shows only cameras, the side panel lists and searches them, a row opens one
-        async def camview(url):
-            ctx = await browser.new_context(viewport={"width": 1440, "height": 860})
-            pg = await ctx.new_page()
-            errs, reqs = [], []
-            pg.on("pageerror", lambda e: errs.append(str(e)[:160]))
-            pg.on("request", lambda r: reqs.append(r.url))
-            jpg = bytes.fromhex("ffd8ffe000104a46494600010100000100010000ffdb004300") + bytes(64) + bytes.fromhex("ffd9")
-            await pg.route("**/api/cams/**", lambda route: route.fulfill(status=200, content_type="image/jpeg", body=jpg))
-            await pg.goto(url); await pg.wait_for_timeout(1200)
-            ok("cams: not a Map layer, list not fetched on the globe", not any("cams.json" in u for u in reqs) and await pg.locator('#layers button[data-layer="cams"]').count() == 0 and await pg.locator("g.camm").count() == 0)
-            await pg.click('button[data-view="cams"]'); await pg.wait_for_timeout(900)
-            ok("cams view: list fetched once", sum(1 for u in reqs if u.endswith("/data/cams.json")) == 1)
-            ok("cams view: markup in names stays text", await pg.locator("#pwn20").count() == 0)
-            ok("cams view: panel shown, events panel hidden, hash #cams", await pg.is_visible("#camp") and not await pg.is_visible("#gridp") and pg.url.endswith("#cams"), pg.url)
-            rows = await pg.locator("#cRows li").count()
-            ok("cams view: cameras listed (bad ids and unknown sources dropped)", rows == 2, rows)
-            ok("cams view: globe draws cameras without the layer toggle", await pg.locator("g.camm").count() >= 1)
-            ok("cams view: no event markers drawn", await pg.locator("#svg g.mk, #svg g.ev").count() == 0)
-            await pg.fill("#cQ", "victoria"); await pg.wait_for_timeout(200)
-            ok("cams view: search filters by name", await pg.locator("#cRows li").count() == 1 and "Victoria" in await pg.inner_text("#cRows"))
-            await pg.locator("#cRows li").first.click(); await pg.wait_for_timeout(900)
-            src = await pg.get_attribute("#camcard img", "src")
-            ok("cams view: a row opens the camera through /api/cams/img/", bool(src) and src.startswith("/api/cams/img/tfl/00001.06511"), src)
-            kb = await pg.locator("#camcard").bounding_box(); ab = await pg.locator("aside").bounding_box()
-            ok("cams view: desktop card sits left of the right-hand panel, not over it (v2.17)", kb and ab and kb["x"] + kb["width"] <= ab["x"], (kb, ab))
-            ok("cams view: sources listed with attribution", "Powered by TfL Open Data." in await pg.inner_text("#cSrcList"))
-            await pg.click('button[data-view="map"]'); await pg.wait_for_timeout(400)
-            ok("cams view: back to Globe closes the camera and clears the hash", await pg.locator("#camcard").count() == 0 and not pg.url.endswith("#cams") and not await pg.is_visible("#camp"))
-            await pg.goto(url.split("#")[0] + "#cams"); await pg.wait_for_timeout(1200)
-            ok("cams view: #cams opens the view", await pg.is_visible("#camp"))
-            host = url.split("/")[2]
-            off = [u for u in reqs if not u.startswith("data:") and u.split("/")[2] != host]
-            ok("cams view: no request leaves the site's own host", not off, off[:5])
-            # v2.17: on a phone the card is a sheet fixed above the dock: whole card on screen, title and close visible, close works
-            pctx = await browser.new_context(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
-            pp = await pctx.new_page(); perrs = []
-            pp.on("pageerror", lambda e: perrs.append(str(e)[:160]))
-            await pp.route("**/api/cams/**", lambda route: route.fulfill(status=200, content_type="image/jpeg", body=jpg))
-            await pp.goto(url.split("#")[0] + "#cams"); await pp.wait_for_timeout(1400)
-            await pp.locator("#cRows li").first.click(); await pp.wait_for_timeout(900)
-            kb = await pp.locator("#camcard").bounding_box(); xb = await pp.locator("#camcard .camx").bounding_box(); db = await pp.locator(".rail .sitenav").bounding_box()
-            ok("cams view: phone card fully on screen and above the dock", kb and kb["y"] >= 0 and db and kb["y"] + kb["height"] <= db["y"] + 1, (kb, db))
-            ok("cams view: phone card shows its title and close button", xb and xb["y"] >= kb["y"] and await pp.is_visible("#camcard h3"), xb)
-            await pp.locator("#camcard .camx").click(); await pp.wait_for_timeout(200)
-            ok("cams view: phone close button closes the card", await pp.locator("#camcard").count() == 0 and not perrs, perrs)
-            await pctx.close()
-            ok("cams view: no script errors", not errs, errs)
-            await ctx.close()
-        await serve(dcam, camview)
 
         # v1.44: power grid context layer (fixture in the shape of data/context/grid.json; the real file is written by scripts/grid.mjs)
         bg = copy.deepcopy(bundle)
@@ -1426,10 +1348,7 @@ async def main():
             await rb.first.click(); await pg.wait_for_timeout(1700)
             ok("replay: panel opens on step 1", await pg.locator("#replay").is_visible() and (await pg.locator("#rpCount").text_content()).startswith("Step 1 of"))
             ok("replay: stage named", len((await pg.locator("#rpStage").text_content()).strip()) > 3)
-            # Same rule as the next check: a first step with no map location says so and draws nothing yet (the day's data
-            # decides; on 6 Dec 2026 the newest pattern's first step had none and this check failed every run).
-            rpw1 = await pg.locator("#rpWhen").text_content(); rpc1 = await pg.locator("#svg .rpcur").count(); sn1 = await pg.locator("#svg .stepn").count()
-            ok("replay: step markers drawn", (rpc1 == 0 and sn1 == 0) if "no map location" in rpw1 else (sn1 >= 1 and rpc1 == 1), f"{rpw1} rpcur={rpc1} stepn={sn1}")
+            ok("replay: step markers drawn", await pg.locator("#svg .stepn").count() >= 1 and await pg.locator("#svg .rpcur").count() == 1)
             await pg.click("#rpPlay"); await pg.click("#rpNext"); await pg.wait_for_timeout(1600)
             # the path needs two steps with a location on the near side of the globe, which depends on the day's data;
             # moving on and drawing the current step does not. A step with no map location says so and draws no current ring.
@@ -2433,68 +2352,15 @@ async def main():
         bn = copy.deepcopy(bundle); bn["docs"] = {k: v for k, v in (bundle.get("docs") or {}).items() if k != "scams/warnings"}
         await serve(make_site(bn), v163b)
 
-        # the Tools launcher (legal/tools.html via scripts/pages.mjs) and its apps (tool-pq, tool-verify); the Scanner page, tab
-        # and the Vulnerabilities page's scanner panel were removed (owner, 2026-11-24)
+        # the Tools page (legal/tools.html via scripts/pages.mjs): under development, a note only; the Scanner page, tab and
+        # the Vulnerabilities page's scanner panel were removed (owner, 2026-11-24)
         async def vtools(url):
             pg, errs = await open_page(browser, url.replace("index.html", "tools.html"), wait=600)
             ok("tools: nav marks the page", await pg.locator("header .sitenav a[aria-current=page]").text_content() == "Tools")
             ok("tools: Tools sits after Vulnerabilities in the nav", (await pg.eval_on_selector_all("header .sitenav a", "as => as.map(a => a.textContent)"))[1:3] == ["Vulnerabilities", "Tools"])
             ok("tools: says it is under development", "under development" in (await pg.text_content("main")).lower())
             ok("tools: no Scanner link left in the nav", await pg.locator("a[href='scanner.html']").count() == 0)
-            # the Tools launcher (owner, 2026-12-05): one app tile per tool; the post-quantum check and data verification are apps
-            ok("tools: the launcher shows app tiles", await pg.locator(".appgrid .appcard").count() >= 7)
-            ok("tools: the CyberView app is a coming-soon tile with no link", await pg.locator(".appcard.soon").count() == 1 and "Coming soon" in await pg.locator(".appcard.soon").text_content() and await pg.locator(".appcard.soon a, a.appcard.soon").count() == 0)
-            ok("tools: says the tools run in the browser with nothing to download", "nothing to download" in await pg.text_content(".apphead"))
-            ok("tools: tiles open the two new apps", await pg.locator(".appcard[href='tool-pq.html']").count() == 1 and await pg.locator(".appcard[href='tool-verify.html']").count() == 1)
             ok("tools: no script errors", not errs, errs)
-            await pg.context.close()
-            pg, errs = await open_page(browser, url.replace("index.html", "tools.html#pq"), wait=900)
-            ok("tools: an old tools.html#pq link opens the Post-quantum check app", pg.url.split("?")[0].endswith("tool-pq.html"), pg.url)
-            await pg.context.close()
-            # the Post-quantum check app (site/tool-pq.js): off cyberview.tools there is no /cdn-cgi/trace and no /api/pq, so the
-            # app must say so plainly, and a bad name must be refused before anything is sent. Polled from Python: the page's
-            # CSP has no 'unsafe-eval', so wait_for_function cannot run there
-            pg, errs = await open_page(browser, url.replace("index.html", "tool-pq.html"), wait=600)
-            ok("pq app: the rail marks Tools", await pg.locator("header .sitenav a[aria-current=page]").text_content() == "Tools")
-            ok("pq app: a back link to the launcher", await pg.locator("a.appback[href='tools.html']").count() == 1)
-            for _ in range(80):
-                if re.search(r"cyberview\.tools only|post-quantum|classical", await pg.text_content("#pqMine") or ""): break
-                await pg.wait_for_timeout(100)
-            ok("pq app: own-connection chip says it works on the live site only", "cyberview.tools only" in await pg.text_content("#pqMine"))
-            ok("pq app: tabs and the domain form are shown", await pg.locator("#pqTabs").is_visible() and await pg.locator("#pqHost").is_visible())
-            await pg.fill("#pqHost", "localhost")
-            await pg.click("#pqGo")
-            ok("pq app: an internal name is refused in the page", "public domain" in await pg.text_content("#pqOut"))
-            await pg.fill("#pqHost", "https://www.acme-example.com/path")
-            await pg.click("#pqGo")
-            for _ in range(100):
-                if re.search(r"not reachable|Testing", await pg.text_content("#pqOut") or "") and not (await pg.locator("#pqGo").is_disabled()): break
-                await pg.wait_for_timeout(100)
-            ok("pq app: a check without the Worker says the check is not reachable", "not reachable" in await pg.text_content("#pqOut"), await pg.text_content("#pqOut"))
-            ok("pq app: the check is in the address for sharing", "#d=acme-example.com&s=1&p=0" in pg.url, pg.url)
-            await pg.click("#tab-bulk")
-            ok("pq app: the bulk tab opens", await pg.locator("#panel-bulk").is_visible() and await pg.locator("#panel-check").is_hidden())
-            await pg.click("#tab-tracker")
-            for _ in range(60):
-                if "Loading" not in (await pg.text_content("#pqTrack") or ""): break
-                await pg.wait_for_timeout(100)
-            ok("pq app: the tracker tab says when it has no results yet", re.search(r"No tracker results yet|post-quantum", await pg.text_content("#pqTrack") or "") is not None)
-            await pg.click("#tab-about")
-            ok("pq app: How it works explains the grade", "The grade" in await pg.text_content("#panel-about"))
-            ok("pq app: no script errors", not errs, errs)
-            await pg.context.close()
-            pg, errs = await open_page(browser, url.replace("index.html", "tool-pq.html"), w=390, h=844, wait=600)
-            ok("pq app: phone width has no sideways scroll", await pg.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"))
-            await pg.context.close()
-            # the Verify our data app (site/tool-verify.js)
-            pg, errs = await open_page(browser, url.replace("index.html", "tool-verify.html"), wait=900)
-            for _ in range(60):
-                if "Checking" not in (await pg.text_content("#vfState") or ""): break
-                await pg.wait_for_timeout(100)
-            ok("verify app: says whether this publish is signed", re.search(r"Signed\.|Not signed yet|not available here", await pg.text_content("#vfState") or "") is not None, await pg.text_content("#vfState"))
-            ok("verify app: the file picker is shown", await pg.locator("#vfPick").is_visible())
-            ok("verify app: shows the key id and the public key link", await pg.locator("#vf-cli ~ p code, #vfCli code").first.text_content() not in ("", "(no key published yet)") and await pg.locator("#vfCli a[href='.well-known/cyberview-mldsa-65.pem']").count() == 1)
-            ok("verify app: no script errors", not errs, errs)
             await pg.context.close()
             pg, errs = await open_page(browser, url.replace("index.html", "tools.html"), w=390, h=844, wait=600)
             ok("tools: phone width has no sideways scroll", await pg.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"))

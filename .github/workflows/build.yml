@@ -72,12 +72,6 @@ jobs:
         run: node --test tests/unit/*.test.mjs
       - name: Hoot's content rules and test set (config/hoot/, against the pinned fixture)
         run: node scripts/hoot-check.mjs lint && node scripts/hoot-check.mjs test
-      # ML-DSA-65 needs Node 24 (scripts/pq-sign.mjs); on Node 22 above those tests are skipped
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "24"
-      - name: Post-quantum signature tests (Node 24)
-        run: node --test tests/unit/pq-sign.test.mjs
 
   sql-security-tests:
     # the accounts schema, attacked from every role on a fresh Postgres (tests/sql/rls_test.sql)
@@ -106,16 +100,10 @@ jobs:
           for f in tests/sql/supabase_shim.sql supabase/migrations/0001_accounts.sql supabase/migrations/0002_consent_trigger.sql supabase/migrations/0001_accounts.sql supabase/migrations/0002_consent_trigger.sql tests/sql/rls_test.sql tests/sql/consent_test.sql; do $P -d t -f "$f"; done | tee out.txt
           grep -q "SQL SECURITY TESTS: ALL PASS" out.txt && grep -q "CONSENT TESTS: ALL PASS" out.txt
 
-  # The browser suite in four shards at once, alongside validate (it took 11 minutes in one job, after validate; owner,
-  # 2026-12-06). tests/test_all.py runs every 4th served block for CV_SHARD="k/4". The required check stays "browser-tests",
-  # the job below, which passes only when every shard did.
-  browser-shard:
+  browser-tests:
+    needs: validate
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    strategy:
-      fail-fast: false
-      matrix:
-        shard: [0, 1, 2, 3]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -144,19 +132,4 @@ jobs:
         run: pip install playwright && python -m playwright install --with-deps chromium
       - name: Browser regression suite
         if: steps.changed.outputs.run == 'yes'
-        env:
-          CV_SHARD: ${{ matrix.shard }}/4
         run: python tests/test_all.py
-
-  browser-tests:
-    needs: browser-shard
-    if: always()
-    runs-on: ubuntu-latest
-    timeout-minutes: 2
-    steps:
-      - name: Every browser shard passed
-        env:
-          RESULT: ${{ needs.browser-shard.result }}
-        run: |
-          echo "browser shards: $RESULT"
-          [ "$RESULT" = "success" ]

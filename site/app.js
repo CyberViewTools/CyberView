@@ -71,7 +71,7 @@ var BASIS={stated:"stated by the source",inferred:"inferred by "+AI_BY,keyword:"
 function basisNote(list,k){var b=k==="layer"?"layerBasis":"secgBasis",c={stated:0,inferred:0,keyword:0};list.forEach(function(e){if(own(c,e[b]))c[e[b]]++;});
   return (k==="layer"?"Attack surface":"Sector")+": "+c.stated+" "+BASIS.stated+", "+c.inferred+" "+BASIS.inferred+", "+c.keyword+" keyword-assigned from the wording (can be wrong).";}
 function basisEl(list,k){var p=el("p","cav basis",basisNote(list,k));p.dataset.basis=k;return p;}
-var BUILD={version:"2.18",date:"2026-12-05"};
+var BUILD={version:"2.13",date:"2026-12-01"};
 var viz={lane:"layer",mat:"layer"};
 var kev=[],ripples=null;
 function own(o,k){return typeof k==="string"&&Object.prototype.hasOwnProperty.call(o,k);}
@@ -727,126 +727,6 @@ function ctxHealth(c){
   if(!c.ok)return c.items.length?{k:"stale",t:"Stale"+(age?" · "+age:"")}:{k:"off",t:"Offline"};
   return h<=5?{k:"live",t:"Live · "+age}:{k:"stale",t:"Stale · "+age};
 }
-/* ---------- World cams (scripts/cams.mjs, no AI model; design docs/superpowers/specs/2026-12-01-world-cams-design.md) ----------
-   Agency traffic cameras published on purpose (London, California, Finland, Hong Kong). Shown only in the Cams view (owner, 2026-12-02: not a Map layer); data/cams.json is fetched only when the
-   view is first opened and carries no image URLs. Images load only when a camera is opened, from cyberview.tools
-   (/api/cams/img/<src>/<id>, the cams Worker), so camera operators never see the visitor. Neutral ink, dashed, never a
-   category colour, always labelled context, not a cyber event. Grouped into screen cells so thousands never draw at once. */
-var cams={data:null,loading:false,failed:false,open:null,timer:0},CAM_ID=/^[A-Za-z0-9._-]{1,60}$/,CAM_SRC=/^[a-z0-9]{1,20}$/,CAM_CELL=34;
-function cleanCams(d){
-  if(!d||typeof d!=="object"||!Array.isArray(d.items))return null;
-  var srcs={};Object.keys(d.sources||{}).slice(0,20).forEach(function(k){var v=d.sources[k];if(!CAM_SRC.test(k)||!v||typeof v!=="object")return;
-    srcs[k]={name:str(v.name,60),operator:str(v.operator,80),country:str(v.country,60),page:/^https:\/\//.test(str(v.page,200))?str(v.page,200):"",ok:v.ok===true,at:str(v.fetched_at,30),count:numIn(v.count,0,1e6)||0,attribution:str(d.attributions&&d.attributions[k],300)};});
-  var items=d.items.slice(0,20000).map(function(x){
-    if(!x||typeof x!=="object"||!CAM_ID.test(str(x.id,60))||!own(srcs,str(x.src,20)))return null;
-    var lat=numIn(x.lat,-90,90),lng=numIn(x.lng,-180,180);if(lat===null||lng===null)return null;
-    return {id:x.id,src:x.src,name:str(x.name,120)||x.id,lat:lat,lng:lng,refresh:Math.max(60,numIn(x.refresh_s,60,86400)||300)};
-  }).filter(Boolean);
-  return {at:str(d.fetched_at,30),sources:srcs,items:items};
-}
-function loadCams(){
-  if(cams.data||cams.loading)return;cams.loading=true;cams.failed=false;
-  fetch("data/cams.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json();})
-    .then(function(d){cams.data=cleanCams(d);if(!cams.data)cams.failed=true;})
-    .catch(function(){cams.failed=true;})
-    .then(function(){cams.loading=false;renderLayers();if(state.view==="cams")safe("cams panel",camPanel);if(onGlobe())renderSoon();});
-}
-function camImgUrl(c){return "/api/cams/img/"+encodeURIComponent(c.src)+"/"+encodeURIComponent(c.id)+"?t="+Math.floor(Date.now()/(c.refresh*1000));}
-function camClose(){clearInterval(cams.timer);cams.timer=0;cams.open=null;var k=$("camcard");if(k)k.remove();}
-/* the camera card: one camera (image, name, operator, attribution) or a group to pick from */
-function camCard(list){
-  camClose();if(!list.length||!cams.data)return;
-  /* phones: the card is a sheet fixed above the dock, so it lives on <body>, outside the map box that clips it (v2.17) */
-  var host=wide?$("tip").parentNode:document.body,k=el("section","camcard glass");k.id="camcard";k.setAttribute("aria-label","World cams");
-  var head=el("div","camhead"),ttl=el("h3");head.appendChild(ttl);
-  var x=el("button","camx","×");x.type="button";x.setAttribute("aria-label","Close camera");x.addEventListener("click",camClose);head.appendChild(x);k.appendChild(head);
-  if(list.length>1){
-    ttl.textContent=fmtNum(list.length)+" cameras here";
-    var ul=el("ul","camlist");
-    list.slice(0,12).forEach(function(c){var li=el("li"),b=el("button","camlink",c.name);b.type="button";b.addEventListener("click",function(){camCard([c]);});li.appendChild(b);
-      li.appendChild(el("span","muted"," · "+(cams.data.sources[c.src]||{}).name));ul.appendChild(li);});
-    k.appendChild(ul);
-    if(list.length>12)k.appendChild(el("p","lnote","and "+(list.length-12)+" more: zoom in to separate them."));
-    k.appendChild(el("p","lnote","Public cameras; context, not cyber events."));
-  }else{
-    var c=list[0],s=cams.data.sources[c.src]||{};cams.open=c;
-    ttl.textContent=c.name;
-    var fig=el("figure","camimg"),im=el("img");im.alt="Latest still image from "+c.name+" ("+(s.operator||s.name||"camera operator")+")";im.decoding="async";
-    var msg=el("figcaption","muted","Loading the latest image");
-    im.addEventListener("load",function(){msg.textContent="Updated about every "+Math.round(c.refresh/60)+" min · checked "+fmtTime(new Date().toISOString());});
-    im.addEventListener("error",function(){msg.textContent="The image is not available right now.";});
-    im.setAttribute("src",camImgUrl(c));fig.appendChild(im);fig.appendChild(msg);k.appendChild(fig);
-    var meta=el("p","lnote",(s.operator||s.name||"")+(s.country?" · "+s.country:"")+" · a public camera the operator publishes; context, not a cyber event.");k.appendChild(meta);
-    k.appendChild(el("p","lnote","The image comes through CyberView's own server, so the camera operator never sees you."));
-    if(s.attribution)k.appendChild(el("small","camattr",s.attribution));
-    if(s.page){var a=el("a",null,"Operator's page");a.href=safeUrl(s.page);a.target="_blank";a.rel="noopener noreferrer";var pa=el("p","lsrc");pa.appendChild(a);k.appendChild(pa);}
-    cams.timer=setInterval(function(){if(cams.open===c&&!document.hidden)im.setAttribute("src",camImgUrl(c));},c.refresh*1000);
-  }
-  host.appendChild(k);try{x.focus({preventScroll:true});}catch(e){x.focus();}
-}
-function drawCams(){
-  if(!cams.data||state.view!=="cams")return;
-  var cells={};
-  cams.data.items.forEach(function(c){
-    var p=proj(c.lng,c.lat);if(!p)return;var px=T.applyX(p[0]),py=T.applyY(p[1]),key=Math.floor(px/CAM_CELL)+","+Math.floor(py/CAM_CELL);
-    var g=cells[key]||(cells[key]={x:0,y:0,items:[]});g.x+=px;g.y+=py;g.items.push(c);
-  });
-  Object.keys(cells).forEach(function(key){
-    var g=cells[key],n=g.items.length,px=g.x/n,py=g.y/n,one=n===1,c=g.items[0];
-    var label=one?c.name+", public camera (context, not a cyber event; opens the latest image)":fmtNum(n)+" public cameras here (context, not cyber events)";
-    var m=gMarks.append("g").attr("class","camm"+(one?"":" grp")).attr("transform","translate("+px+","+py+")").attr("tabindex",0).attr("role","button").attr("aria-label",label);
-    if(one){m.append("rect").attr("x",-4.5).attr("y",-3.2).attr("width",7).attr("height",6.4).attr("rx",1.4);m.append("path").attr("d","M2.5,-1.4L5.2,-2.8V2.8L2.5,1.4");}
-    else{m.append("circle").attr("r",Math.min(13,6+Math.log2(n)*1.3));m.append("text").attr("dy","0.35em").text(n>999?Math.round(n/1000)+"k":String(n));}
-    var open=function(){hideTip();camCard(g.items);};
-    m.on("click",open).on("keydown",function(ev){if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();open();}});
-    m.on("pointerenter",function(){tip(px,py,one?c.name:fmtNum(n)+" public cameras",(one?(cams.data.sources[c.src]||{}).operator+" · ":"")+"context, not a cyber event");}).on("pointerleave",hideTip);
-  });
-}
-/* the Cams view (like Grid): the globe shows only cameras, the side panel lists them by place with a search; a row flies the
-   globe to the camera and opens it. Nothing typed in the search leaves the browser. */
-var camUi={src:"",q:"",n:100},camsPrevUrl=null;
-function camsHash(on){
-  try{
-    if(on){if(location.hash!=="#cams"){camsPrevUrl=location.pathname+location.search+location.hash;history.replaceState(history.state,"",location.pathname+location.search+"#cams");}}
-    else{if(location.hash==="#cams")history.replaceState(history.state,"",camsPrevUrl||location.pathname+location.search);camsPrevUrl=null;}
-  }catch(x){}
-}
-function camFocus(c){
-  if(!c)return;
-  if(!wide&&!wall.on)window.scrollTo(0,0);
-  var k=Math.max(T.k,3),tk=d3.zoomIdentity.translate(FX*(1-k),FY*(1-k)).scale(k);
-  flyGlobe(c.lng,c.lat,reduced?0:650,function(){drawMarks();});
-  (reduced?svg:svg.transition().duration(650)).call(zoom.transform,tk);
-  camCard([c]);
-}
-function camPanel(){
-  var d=cams.data,at=$("cAt"),cnt=$("cCount"),ul=$("cRows"),sel=$("cSrc"),srcUl=$("cSrcList");if(!ul)return;
-  ul.textContent="";
-  if(!d){at.textContent="";cnt.textContent=cams.failed?"The camera list is not available right now.":"Loading the camera list";return;}
-  at.textContent=d.at?"Camera list from "+ago(d.at)+" · "+fmtNum(d.items.length)+" cameras":fmtNum(d.items.length)+" cameras";
-  var keys=Object.keys(d.sources),skey=keys.join(",");
-  if(sel.dataset.k!==skey){sel.dataset.k=skey;while(sel.options.length>1)sel.remove(1);
-    keys.forEach(function(k){var s=d.sources[k],o=el("option",null,(s.country||s.name)+" · "+s.name+" ("+fmtNum(s.count)+")");o.value=k;sel.appendChild(o);});sel.value=camUi.src;}
-  var q=camUi.q.toLowerCase(),list=d.items.filter(function(c){return (!camUi.src||c.src===camUi.src)&&(!q||c.name.toLowerCase().indexOf(q)>=0);});
-  cnt.textContent=list.length?fmtNum(list.length)+" camera"+(list.length===1?"":"s")+(camUi.src||q?" match":"")+". Tap one to find it on the globe and see its latest image.":"No camera matches.";
-  list.slice(0,camUi.n).forEach(function(c){
-    var s=d.sources[c.src]||{},li=el("li");li.tabIndex=0;li.setAttribute("role","button");
-    var r1=el("div","gr1");r1.appendChild(el("span","gtag","Camera"));r1.appendChild(el("span","gop",s.operator||s.name||""));li.appendChild(r1);
-    li.appendChild(el("b","gname",c.name));li.appendChild(el("div","gplace",s.country||""));
-    var go=function(){camFocus(c);};li.addEventListener("click",go);li.addEventListener("keydown",function(ev){if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();go();}});
-    ul.appendChild(li);
-  });
-  if(list.length>camUi.n){var li=el("li","more"),b=el("button","btn ghost sm","Show "+Math.min(100,list.length-camUi.n)+" more");b.type="button";b.addEventListener("click",function(){camUi.n+=100;safe("cams panel",camPanel);});li.appendChild(b);ul.appendChild(li);}
-  if(srcUl.dataset.k!==skey+d.at){srcUl.dataset.k=skey+d.at;srcUl.textContent="";
-    keys.forEach(function(k){var s=d.sources[k],li=el("li"),h=s.ok?"live":"stale";
-      var top=el("div","gr1");if(s.page){var a=el("a","gop",s.name);a.href=safeUrl(s.page);a.target="_blank";a.rel="noopener noreferrer";top.appendChild(a);}else top.appendChild(el("span","gop",s.name));
-      top.appendChild(el("span","lh h-"+h,s.ok?"Live":"Last fetch failed"));li.appendChild(top);
-      li.appendChild(el("div","gplace",(s.operator?s.operator+" · ":"")+(s.country||"")+" · "+fmtNum(s.count)+" cameras"));
-      if(s.attribution)li.appendChild(el("small","camattr",s.attribution));
-      srcUl.appendChild(li);});}
-}
-$("cSrc").addEventListener("change",function(ev){camUi.src=CAM_SRC.test(ev.target.value)?ev.target.value:"";camUi.n=100;safe("cams panel",camPanel);});
-$("cQ").addEventListener("input",function(ev){camUi.q=str(ev.target.value,60);camUi.n=100;safe("cams panel",camPanel);});
 function renderLayers(){
   var box=$("layers");if(!box||box.hidden)return;box.textContent="";
   box.appendChild(el("h3",null,"Map layers"));
@@ -1580,6 +1460,7 @@ function renderInsights(list){
   ab.appendChild(au);
   box.appendChild(ab);
   box.appendChild(el("div","empty","CyberView version "+BUILD.version+" · built "+fmtDay(BUILD.date)+(sweep&&sweep.data_version?" · data rules "+str(sweep.data_version,20):"")));
+  var subs=el("div","empty");subs.appendChild(document.createTextNode("Subscribe to high-priority events: "));var rl=el("a",null,"RSS");rl.href="data/feed.xml";subs.appendChild(rl);subs.appendChild(document.createTextNode(" · "));var jl=el("a",null,"JSON Feed");jl.href="data/feed.json";subs.appendChild(jl);subs.appendChild(document.createTextNode(" · "));var al=el("a",null,"Full archive");al.href="archive.html";subs.appendChild(al);box.appendChild(subs);
 }
 /* ---------- scam warnings (scripts/scams.mjs, no AI model; docs["scams/warnings"]) ----------
    Official warnings about scams and phishing from government bodies, police, regulators and national CERTs, by country.
@@ -1648,7 +1529,7 @@ function scamBlock(){
   return b;
 }
 /* #scams (the About page links here): the Insights tab, scrolled to the warnings */
-function scamOpen(){if(sideView(state.view))setView("map");setTab("ins");var b=$("scamWarnings");if(b&&b.scrollIntoView)b.scrollIntoView({block:"start"});}
+function scamOpen(){if(state.view==="grid")setView("map");setTab("ins");var b=$("scamWarnings");if(b&&b.scrollIntoView)b.scrollIntoView({block:"start"});}
 function scamRedraw(){var old=$("scamWarnings");if(!old)return;safe("scam warnings",function(){var n=scamBlock();old.parentNode.replaceChild(n,old);});}
 function histBlock(){
   var b=el("section","blk hist");b.appendChild(el("h3",null,"This week vs earlier"));
@@ -2051,7 +1932,7 @@ window.addEventListener("scroll",function(){if(wide)return;if(spin&&window.scrol
 $("toMap").addEventListener("click",function(){window.scrollTo(0,0);});
 function shade(){
   if(!world)return;
-  var gv=sideView(state.view),counts=new Map();if(!gv)scoped().forEach(function(e){var n=normC(e.country);if(n)counts.set(n,(counts.get(n)||0)+1);});
+  var gv=state.view==="grid",counts=new Map();if(!gv)scoped().forEach(function(e){var n=normC(e.country);if(n)counts.set(n,(counts.get(n)||0)+1);});
   var dis=new Map();if(!gv&&ctxOn.ioda&&ctx.ioda)ctx.ioda.items.forEach(function(x){if(x.map)dis.set(x.map,x);});
   gMap.selectAll("path.country").each(function(f){
     var n=normC(f.properties.name),c=counts.get(n)||0;f.__n=c;
@@ -2077,26 +1958,22 @@ function clusters(list){
 }
 var lastList=[];
 /* the views that draw the globe: the main map, and Grid (power grid outages only) */
-function onGlobe(){return state.view==="map"||state.view==="grid"||state.view==="cams";}
-function sideView(v){return v==="grid"||v==="cams";}
+function onGlobe(){return state.view==="map"||state.view==="grid";}
 function setView(v){
-  if(["map","time","graph","grid","cams"].indexOf(v)<0)v="map";
-  var was=state.view,gl=v==="map"||sideView(v);
-  if(sideView(v)&&rp.on)replayStop();
+  if(["map","time","graph","grid"].indexOf(v)<0)v="map";
+  var was=state.view,gl=v==="map"||v==="grid";
+  if(v==="grid"&&rp.on)replayStop();
   state.view=v;document.querySelectorAll("[data-view]").forEach(function(x){x.setAttribute("aria-pressed",x.dataset.view===v?"true":"false");});
-  (function(){var sg=$("viewseg"),pb=sg&&sg.querySelector('[aria-pressed="true"]');if(pb&&sg.scrollWidth>sg.clientWidth){var l=Math.max(0,pb.offsetLeft-(sg.clientWidth-pb.offsetWidth)/2);if(sg.scrollTo)sg.scrollTo({left:l,behavior:"smooth"});else sg.scrollLeft=l;}})();
   gMap.style("display",gl?null:"none");
   document.querySelector(".zoomer").style.display=gl?"":"none";if(v!=="map"){if(!gl)stopSpin();if(!$("layers").hidden)layersToggle(false);}$("key").style.display=v==="map"?"":"none";
   $("viz").hidden=gl;$("viz").scrollTop=0;document.body.dataset.view=v;
-  $("gridp").hidden=v!=="grid";$("camp").hidden=v!=="cams";
-  var aside=document.querySelector("aside");if(aside)aside.setAttribute("aria-label",v==="grid"?"Power grid outages":v==="cams"?"Public cameras":"Events and insights");
-  $("svg").setAttribute("aria-label",v==="grid"?"Globe with power grid outages (context, not cyber events)":v==="cams"?"Globe with public traffic cameras (context, not cyber events)":"World map with event markers");
-  if(v==="cams"&&was!=="cams"){camsHash(true);loadCams();}
-  if(was==="cams"&&v!=="cams"){camClose();hideTip();camsHash(false);}
+  $("gridp").hidden=v!=="grid";
+  var aside=document.querySelector("aside");if(aside)aside.setAttribute("aria-label",v==="grid"?"Power grid outages":"Events and insights");
+  $("svg").setAttribute("aria-label",v==="grid"?"Globe with power grid outages (context, not cyber events)":"World map with event markers");
   if(v==="grid"&&was!=="grid"){gridHash(true);loadGridHealth(false);}
   if(was==="grid"&&v!=="grid"){gridUi.sel=null;hideTip();gridHash(false);}
   svg.call(zoom.transform,d3.zoomIdentity);
-  if(sideView(v)!==sideView(was)||(v==="grid")!==(was==="grid"))layout();
+  if((v==="grid")!==(was==="grid"))layout();
   render();
 }
 function rings(g,e,k){
@@ -2536,7 +2413,6 @@ function drawMarks(){
   gMarks.selectAll("*").remove();
   safe("arcs",drawArcs);
   if(state.view==="grid"){safe("grid layer",drawGrid);return;}
-  if(state.view==="cams"){safe("world cams",drawCams);return;}
   if(state.view!=="map")return;
   if(ctxOn.gdacs&&ctx.gdacs)ctx.gdacs.items.forEach(function(x){
     var p=proj(x.lng,x.lat);if(!p)return;var px=T.applyX(p[0]),py=T.applyY(p[1]);
@@ -2547,7 +2423,6 @@ function drawMarks(){
      .on("pointerenter",function(){tip(px,py,x.name,x.level+" disaster alert"+(x.country?" · "+x.country:"")+" · GDACS · context, not a cyber event");}).on("pointerleave",hideTip);
   });
   safe("grid layer",drawGrid);
-  safe("world cams",drawCams);
   var cs=clusters(lastList),recent=ymd(daysAgo(1));
   var cp=curPattern();
   if(cp&&cp.chain.length>1&&!rp.on){
@@ -2890,7 +2765,6 @@ function render(){
   safe("map",function(){if(onGlobe()){shade();drawMarks();}else drawMarks();});
   if(!onGlobe())safe("analysis",function(){renderViz(list);});
   if(state.view==="grid")renderGridPanel();
-  if(state.view==="cams")safe("cams panel",camPanel);
   safe("legend",renderKey);
   safe("wire",function(){wireBuild();hudTick();});
   if(wall.on)safe("wall",wallStats);
@@ -3222,10 +3096,8 @@ document.addEventListener("keydown",function(ev){
   var typing=/INPUT|SELECT|TEXTAREA/.test(document.activeElement&&document.activeElement.tagName);
   if(wall.on){if(ev.key==="Escape"||ev.key==="w"||ev.key==="W"){ev.preventDefault();wallStop();}else if(ev.key==="f"||ev.key==="F")toggleFs();else if(ev.key===" "||ev.key==="ArrowRight"){ev.preventDefault();wallNext();}return;}
   if(rp.on&&!typing){if(ev.key==="Escape"){replayStop();return;}if(ev.key==="ArrowRight"){ev.preventDefault();replayPlay(false);replayGo(rp.i+1);return;}if(ev.key==="ArrowLeft"){ev.preventDefault();replayPlay(false);replayGo(rp.i-1);return;}if(ev.key===" "&&document.activeElement===document.body){ev.preventDefault();replayPlay(!rp.timer);return;}}
-  if(ev.key==="Escape"&&$("camcard")){camClose();return;}
   if(ev.key==="Escape"&&!$("wlDlg").hidden){wlToggle(false);$("wlOpen").focus();return;}
   if(ev.key==="Escape"&&!$("layers").hidden){layersToggle(false);$("zlayers").focus();return;}
-  if(state.view==="cams"&&!typing&&!ev.metaKey&&!ev.ctrlKey&&!ev.altKey&&(/^[jkoJKOlLwW\/]$/.test(ev.key)||ev.key==="ArrowDown"||ev.key==="ArrowUp"))return;
   if(state.view==="grid"&&!typing&&!ev.metaKey&&!ev.ctrlKey&&!ev.altKey){
     if(ev.key==="Escape"){if(gridUi.sel){gridUi.sel=null;hideTip();gridMark();drawMarks();}return;}
     /* the event list, layers and wall mode are not part of the Grid view */
@@ -3236,7 +3108,7 @@ document.addEventListener("keydown",function(ev){
   else if(ev.key==="j"||(ev.key==="ArrowDown"&&state.sel)){ev.preventDefault();nav(1);}
   else if(ev.key==="k"||(ev.key==="ArrowUp"&&state.sel)){ev.preventDefault();nav(-1);}
   else if(ev.key==="o"&&state.sel){openSource(events.find(function(z){return z.id===state.sel;}));}
-  else if(/^[1-5]$/.test(ev.key)){setView(["map","time","graph","grid","cams"][+ev.key-1]);}
+  else if(ev.key==="1"||ev.key==="2"||ev.key==="3"||ev.key==="4"){setView(["map","time","graph","grid"][+ev.key-1]);}
   else if(ev.key==="?"){showKeys();}
   else if(!typing&&!ev.metaKey&&!ev.ctrlKey&&ev.key==="/"){ev.preventDefault();$("q").focus();}
   else if(!typing&&!ev.metaKey&&!ev.ctrlKey&&(ev.key==="r"||ev.key==="R")){refresh();}
@@ -3255,7 +3127,7 @@ var lastW=window.innerWidth;
 setInterval(function(){renderStats(lastList);if(state.tab==="ins")renderInsights(lastList);},60000);
 
 window.addEventListener("error",function(ev){if(!faults.page){faults.page=String(ev&&ev.message||"error").slice(0,160);fault();}});
-loadPrefs();syncControls();layout();setView(location.hash==="#grid"?"grid":location.hash==="#cams"?"cams":state.view);
+loadPrefs();syncControls();layout();setView(location.hash==="#grid"?"grid":state.view);
 fetch("world-110m.json").then(function(r){return r.json();}).then(function(topo){
   world=topojson.feature(topo,topo.objects.countries).features.filter(function(f){return f.id!=="010";});prepWorld();
   layout();drawMarks();startSpin();
@@ -3264,14 +3136,13 @@ fetch("world-110m.json").then(function(r){return r.json();}).then(function(topo)
 // every URL that comes from data passes through here before it becomes a link
 function safeUrl(u){u=String(u||"");return /^https?:\/\//i.test(u)?u:"about:blank";}
 /* ---------- permalinks: #e=<id> opens one event (plain #<id> from older links still works) ---------- */
-function hashId(){var h=location.hash.slice(1);try{h=decodeURIComponent(h);}catch(x){}if(h==="grid"||h==="cams"||h==="scams")return "";if(h.indexOf("e=")===0)h=h.slice(2);return /^[a-z0-9][a-z0-9-]{2,119}$/.test(h)?h:"";}
+function hashId(){var h=location.hash.slice(1);try{h=decodeURIComponent(h);}catch(x){}if(h==="grid"||h==="scams")return "";if(h.indexOf("e=")===0)h=h.slice(2);return /^[a-z0-9][a-z0-9-]{2,119}$/.test(h)?h:"";}
 function eventLink(id){return location.origin+location.pathname+"#e="+encodeURIComponent(id);}
 function openFromHash(){
   if(location.hash==="#grid"){if(state.view!=="grid")setView("grid");return;}
-  if(location.hash==="#cams"){if(state.view!=="cams")setView("cams");return;}
   if(location.hash==="#scams"){scamOpen();return;}
-  var h=hashId();if(!h){if(state.sel&&!sideView(state.view))select(null);return;}
-  if(sideView(state.view))setView("map");
+  var h=hashId();if(!h){if(state.sel&&state.view!=="grid")select(null);return;}
+  if(state.view==="grid")setView("map");
   if(h===state.sel)return;
   var he=events.find(function(e){return e.id===h;});
   if(!he){toast("That event is older than the map's window; opening it in the archive.");setTimeout(function(){location.href="archive.html#q="+encodeURIComponent(h);},900);return;}

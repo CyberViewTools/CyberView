@@ -123,13 +123,13 @@ test("config: the dials default, and a broken cap falls back to 150; the env var
   assert.equal(real.enabled, true); assert.ok(real.monthly_usd_cap > 0); assert.ok(typeof real._note === "string" && real._note.includes("CYBERVIEW_FALLBACK_ANTHROPIC_API_KEY"));
 });
 
-test("config: api_on_actions parses to a strict boolean, and the real config turns it on", () => {
+test("config: api_on_actions parses to a strict boolean, and the real config bills the subscription on Actions (owner, 2026-12-07)", () => {
   assert.equal(fallbackConfig({ api_fallback: {} }).api_on_actions, false, "absent -> false");
   assert.equal(fallbackConfig({ api_fallback: { api_on_actions: false } }).api_on_actions, false);
   assert.equal(fallbackConfig({ api_fallback: { api_on_actions: "yes" } }).api_on_actions, false, "only strict true counts");
   assert.equal(fallbackConfig({ api_fallback: { api_on_actions: true } }).api_on_actions, true);
   const real = JSON.parse(readFileSync(join(repo, "config", "pipeline.json"), "utf8")).usage_budget.api_fallback;
-  assert.equal(fallbackConfig({ api_fallback: real }).api_on_actions, true, "the shipped config bills the API on Actions");
+  assert.equal(fallbackConfig({ api_fallback: real }).api_on_actions, false, "the shipped config bills the subscription on Actions (the API key ran out of credit, 2026-12-07)");
 });
 
 test("pipecheck: an info problem while on the API fallback, a needs-attention problem at the cap; both via health.json", () => {

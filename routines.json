@@ -270,12 +270,12 @@
    "tier": "ai",
    "workflow": "claude-task",
    "active_since": "2026-11-18T18:11:00Z",
-   "cron": "5 0,2,4,6,8-17,19,21,23 * * *",
+   "cron": "3,18,33,48 * * * *",
    "model": "claude-sonnet-5-5",
    "status_key": "last_sweep_at",
    "max_age_hours": 4,
    "active": true,
-   "does": "Continuous research loop: every few minutes it collects leads, researches new stories and second-reviews earlier events in parallel, then commits (target: lead to published and reviewed in under 15 minutes). Four launcher schedules start it 56 times a day (:05 and :35 every hour, :20 and :50 also in the busiest hours, 09-12 UTC; docs/orchestration/ROUTINES.md).",
+   "does": "Continuous research loop: every few minutes it collects leads, researches new stories and second-reviews earlier events in parallel, then commits (target: lead to published and reviewed in under 15 minutes). Since 2026-12-06 it runs on GitHub Actions (.github/workflows/job-sweep.yml) every 15 minutes and after each collection, with its own headless researchers for 25 minutes a run; the cloud launcher session that ran it before had stopped running sweeps.",
    "reviewed": "2026-11-20"
   },
   {

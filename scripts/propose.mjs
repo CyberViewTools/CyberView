@@ -18,10 +18,35 @@ const gh = (...a) => spawnSync("gh", a, { cwd: ROOT, encoding: "utf8", timeout: 
 // swarm/REQUESTS.md is the build-lane inbox the improver appends to; proposing it keeps the working tree clean (see the restore below).
 export const PROPOSABLE = /^((config|docs)\/|swarm\/REQUESTS\.md$)/;
 
+/** True when every local file has the same content (blob hash) as on the proposed branch. Pure: hashes in, answer out. */
+export function sameFiles(files, localHash, branchHash) {
+  return files.length > 0 && files.every((f) => localHash[f] && localHash[f] === branchHash[f]);
+}
+
+/** Number of an open bot/ pull request whose branch already holds exactly these files, or 0. */
+function openDuplicate(root, files) {
+  const list = gh("api", `repos/${repoSlug(root)}/pulls?state=open&per_page=100`);
+  let prs = [];
+  try { prs = JSON.parse(list.stdout).filter((p) => String(p.head && p.head.ref).startsWith("bot/")); } catch { return 0; }
+  const local = Object.fromEntries(files.map((f) => [f, git(root, "hash-object", "--", f).stdout.trim()]));
+  for (const p of prs) {
+    const ref = p.head.ref;
+    if (git(root, "fetch", "-q", "--depth=1", "origin", `refs/heads/${ref}:refs/remotes/origin/${ref}`).status !== 0) continue;
+    const remote = Object.fromEntries(files.map((f) => [f, git(root, "rev-parse", "-q", "--verify", `origin/${ref}:${f}`).stdout.trim()]));
+    if (sameFiles(files, local, remote)) return p.number;
+  }
+  return 0;
+}
+
 export function propose(job, root = ROOT) {
   const files = git(root, "status", "--porcelain", "--", "config", "docs", "swarm/REQUESTS.md").stdout.split("\n").filter(Boolean)
     .map((l) => l.slice(3).trim()).filter((f) => PROPOSABLE.test(f) && existsSync(join(root, f)));
   if (!files.length) return { ok: true, msg: "nothing to propose" };
+  // A file left in the working tree is seen again by every later job's finish. Without this check each one opened its own
+  // pull request for the same change (6 Dec 2026: 32 copies of config/feeds.d/africa-scout.json in 16 hours, each running
+  // the full CI and notifying the launcher session). An open bot/ pull request that already carries these exact files wins.
+  const open = openDuplicate(root, files);
+  if (open) return { ok: true, msg: `already proposed in #${open}` };
   const stamp = new Date().toISOString().replace(/\D/g, "").slice(0, 12), branch = `bot/${job}-${stamp}`;
   git(root, "fetch", "-q", "origin", "main");
   const wt = mkdtempSync(join(tmpdir(), "cv-propose-"));

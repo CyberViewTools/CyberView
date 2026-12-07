@@ -1,7 +1,7 @@
 {
   "title": "mcp-server-git flaw GHSA-6663-fm5v-gqm5 lets a git_status query run commands, SempreUpdate reports",
   "date": "2026-11-27",
-  "date_note": "SempreUpdate says the advisory was disclosed on 27 November 2026; the advisory itself was not read.",
+  "date_note": "The advisory is dated 27 November 2026.",
   "category": "vuln",
   "severity": 2,
   "status": "developing",
@@ -12,7 +12,7 @@
   "geo_basis": "software flaw, no location stated",
   "lat": null,
   "lng": null,
-  "summary": "SempreUpdate reports a flaw, GHSA-6663-fm5v-gqm5, in the official MCP server for Git: when Git LFS is installed, hidden settings in a repository's .git/config can make a read-only query such as git_status run an external program. It says the flaw is rated CVSS 7.8, affects mcp-server-git versions before 2026.11.27, and had no CVE at publication. It says no public attacks were recorded.",
+  "summary": "The project's advisory GHSA-6663-fm5v-gqm5, published 27 November, says that when Git LFS is installed, a repository's .git/config can name a program that mcp-server-git runs when a client calls the read-only git_status tool. It rates the flaw CVSS 7.8, lists versions before 2026.11.27 as affected, 2026.11.27 as patched, and says no known CVE. SempreUpdate says no public attacks were recorded.",
   "plain": "SempreUpdate says a read-only status request through an AI agent's Git tool can run a program planted in a repository's hidden settings. It says it affects versions before 2026.11.27 and rates it CVSS 7.8.",
   "exec": "SempreUpdate says developer machines using AI agents with mcp-server-git before 2026.11.27 can run attacker commands; no public attacks were recorded.",
   "action": "SempreUpdate recommends installing mcp-server-git 2026.11.27 or later in the environment the AI client uses and rebuilding any Docker images that embed older versions.",
@@ -38,6 +38,12 @@
   },
   "sources": [
     {
+      "name": "GitHub Security Advisory (modelcontextprotocol/servers)",
+      "url": "https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-6663-fm5v-gqm5",
+      "published": "2026-11-27",
+      "read_depth": "full"
+    },
+    {
       "name": "SempreUpdate (Brazil)",
       "url": "https://sempreupdate.com.br/falha-servidor-mcp-git-executa-comandos-git-status/",
       "published": "2026-11-30",
@@ -60,14 +66,14 @@
       "quote": "afeta todas as versões do pacote Python mcp-server-git anteriores à edição 2026.11.27"
     }
   ],
-  "source_tier": "established",
+  "source_tier": "primary",
   "validation": {
-    "state": "single_source",
-    "checked_at": "2026-11-30T11:55:55Z",
-    "note": "Only SempreUpdate describes GHSA-6663-fm5v-gqm5. The Xianzhi write-up covers the earlier mcp-server-git flaw (fsmonitor and diff.external) and versions it tested, not this advisory. The project's own advisory (GitHub) could not be read."
+    "state": "primary",
+    "checked_at": "2026-12-07T14:56:05Z",
+    "note": "The project's own GitHub advisory was read on follow-up and states the flaw, versions and CVSS; SempreUpdate relays it. The Xianzhi write-up covers the earlier mcp-server-git flaw, not this advisory."
   },
   "first_seen": "2026-11-30T11:55:55Z",
-  "updated_at": "2026-11-30T11:55:55Z",
+  "updated_at": "2026-12-07T14:56:05Z",
   "review": {
     "state": "passed",
     "at": "2026-11-30T12:05:46Z",

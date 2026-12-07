@@ -379,11 +379,18 @@ function finish(job) {
 // ---------- swarm phases: plan (frozen, with a plan_id) -> claim (leases) -> work -> check -> retry -> commit -> report ----------
 const RUN = (process.env.CYBERVIEW_RUN = RUN_ID());
 const WEB_ROLES = new Set(["researcher", "gap", "regional-researcher", "reviewer", "exploit-analyst", "verify", "report-review", "followup", "regional", "advisory", "scout", "watchdog", "fixer", "grid", "outage", "claims"]);
+/** The probe signs in exactly as a worker would right now (envFor(servedNow())): on a runner that is the API key
+ *  (usage_budget.api_fallback.api_on_actions), because the subscription token alone is refused there ("issue with the
+ *  selected model", 2026-12-06) and every sweep on Actions fell back to subagents. A parked state probes as before. */
+function probeEnv() {
+  let served = "subscription"; try { served = servedNow(); } catch {}
+  return served === "park" ? { ...process.env, CLAUDE_CODE_DISABLE_CLAUDE_MDS: "1" } : envFor(served);
+}
 /** Can a headless worker in this container open web pages? One tiny fetch on the researchers' model (Sonnet; Haiku is refused to this sign-in on a runner, 2026-12-06), remembered for 6 hours. */
 function webOk() {
   const f = "/tmp/cyberview-webprobe.json", c = readJson(f, null);
   if (c && Date.now() - Date.parse(c.at) < 6 * 36e5) return c.ok;
-  const r = spawnSync("claude", ["-p", "Use the WebFetch tool to open https://www.cisa.gov/news-events/cybersecurity-advisories and reply with only the word OK if the page loaded, or FAIL if it did not.", "--model", "sonnet", "--max-turns", "3", "--output-format", "json", "--tools", "WebFetch", "--strict-mcp-config", "--allowedTools", "WebFetch"], { cwd: ROOT, encoding: "utf8", timeout: 120000, env: { ...process.env, CLAUDE_CODE_DISABLE_CLAUDE_MDS: "1" } });
+  const r = spawnSync("claude", ["-p", "Use the WebFetch tool to open https://www.cisa.gov/news-events/cybersecurity-advisories and reply with only the word OK if the page loaded, or FAIL if it did not.", "--model", "sonnet", "--max-turns", "3", "--output-format", "json", "--tools", "WebFetch", "--strict-mcp-config", "--allowedTools", "WebFetch"], { cwd: ROOT, encoding: "utf8", timeout: 120000, env: probeEnv() });
   let ok = false, why = ""; try { const j = JSON.parse(r.stdout); ok = !j.is_error && /\bOK\b/.test(String(j.result)); if (!ok) why = `is_error=${!!j.is_error} result=${String(j.result || "").slice(0, 160)}`; } catch { why = `exit ${r.status}${r.error ? " " + r.error.code : ""}: ${String(r.stderr || r.stdout || "").replace(/\s+/g, " ").slice(0, 200)}`; }
   if (!ok) log(`web probe failed (${why})`);   // why headless research fell back (2026-12-06), never a key or a token
   writeJson(f, { at: nowIso(), ok }); return ok;

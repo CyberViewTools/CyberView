@@ -1,5 +1,5 @@
 {
-  "action": "Treat any unapproved remote-management tool such as a MeshCentral agent as suspicious, review servers for unexpected GitHub, Microsoft Graph, SharePoint or Ably traffic, and load Kaspersky's published indicators into detection.",
+  "action": "Kaspersky advises treating unapproved remote-management tools such as a MeshCentral agent as suspicious and using its published indicators for hunting; TWCERT/CC asks organizations that see suspicious signs to contact it.",
   "actor": "",
   "attack": [
     "T1102 Web Service",
@@ -59,19 +59,24 @@
     {
       "name": "Kaspersky Securelist (Part 2)",
       "url": "https://securelist.com/operation-shadowcloud-graphdoor/122005/"
+    },
+    {
+      "name": "TWCERT/CC",
+      "url": "https://www.twcert.org.tw/tw/cp-104-11514-17781-1.html",
+      "published": "2026-12-04"
     }
   ],
   "status": "confirmed",
-  "summary": "Kaspersky's two-part report describes Operation ShadowCloud, found in early 2026, against mainly government networks in Asia and Africa. Attackers abused a MeshCentral agent to sideload loaders that run GitDoor, which takes commands through GitHub, and GraphDoor, which uses Microsoft Graph and SharePoint. Plug-ins add keylogging, screenshots and proxies over the Ably messaging service. Kaspersky notes overlaps with Chinese-speaking groups but makes no firm attribution.",
+  "summary": "Kaspersky's two-part report describes Operation ShadowCloud, found in early 2026, against mainly government networks in Asia and Africa. Attackers abused a MeshCentral agent to sideload loaders that run GitDoor, which takes commands through GitHub, and GraphDoor, which uses Microsoft Graph and SharePoint. Kaspersky makes no firm attribution. On 4 December Taiwan's TWCERT/CC said it had notified domestic organizations suspected of being affected.",
   "tags": [
     "espionage",
     "cloud"
   ],
   "title": "Operation ShadowCloud: backdoors use GitHub and SharePoint as command channels",
-  "updated_at": "2026-11-20T15:22:50Z",
+  "updated_at": "2026-12-07T00:18:03Z",
   "validation": {
     "state": "corroborated",
-    "checked_at": "2026-11-20T15:22:50Z",
+    "checked_at": "2026-12-07T00:18:03Z",
     "note": "Primary Securelist Part 1 (17 Nov) now loads and states early-2026 discovery, MeshCentral agent sideloading and government targets in Asia and Africa; Part 2 covers GraphDoor/SharePoint, Ably and no firm attribution. Same publisher, primary source."
   },
   "review": {

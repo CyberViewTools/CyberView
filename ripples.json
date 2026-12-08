@@ -1,16 +1,156 @@
 {
- "generated_at": "2026-12-06T19:05:00Z",
+ "generated_at": "2026-12-08T11:20:00Z",
  "items": [
+  {
+   "event_id": "microsoft-exchange-se-owa-xss-cve-2026-145693-exploited-2026-12",
+   "basis": "stated",
+   "direct": [
+    "Microsoft says CVE-2026-145693 in Outlook Web Access on Exchange Server SE, at any update level, is exploited; a crafted email opened in OWA runs script in the user's browser, and no security update is available yet (stated)."
+   ],
+   "downstream": [
+    "Script running in an OWA session can read and send mail as the user, which makes mailbox theft and internal phishing likely follow-ons (inferred from the flaw type).",
+    "Organizations that delay the mitigation until a patch ships stay exposed for days or weeks (inferred)."
+   ],
+   "watch_for": [
+    "Microsoft's security update and any change to the mitigation",
+    "Agency advisories or a KEV listing naming the flaw",
+    "Reports of who is exploiting it and against which sectors"
+   ],
+   "who_should_care": [
+    "Anyone running on-premises Exchange Server SE with OWA reachable from the internet",
+    "Managed service providers hosting Exchange for clients"
+   ]
+  },
+  {
+   "event_id": "hashicorp-bot-accounts-ci-secret-theft-2026-12",
+   "basis": "stated",
+   "direct": [
+    "Aikido Security and SafeDep say two HashiCorp bot accounts pushed workflows on Dec 5 that sent CI/CD secrets from 12 repositories to outside servers; Aikido says release-signing keys appear exposed (stated). HashiCorp found no evidence published releases were compromised and is restricting new releases (stated, per Flatt Security)."
+   ],
+   "downstream": [
+    "If signing keys were taken, malicious builds could carry valid HashiCorp signatures until keys are revoked and rotated (inferred from Aikido's assessment).",
+    "Delayed releases and patches for HashiCorp tools while releases are restricted (stated restriction; effect on users inferred)."
+   ],
+   "watch_for": [
+    "HashiCorp confirming which keys were exposed and publishing new keys",
+    "Any HashiCorp binary or package signed after Dec 5 that HashiCorp did not publish",
+    "Similar bot-account misuse in other large open-source organizations"
+   ],
+   "who_should_care": [
+    "Teams using Terraform, Vault, Consul, Nomad or other HashiCorp tools, especially with automatic updates",
+    "Package mirror and artifact repository operators"
+   ]
+  },
+  {
+   "event_id": "nhn-payco-data-breach-2026-12",
+   "basis": "stated",
+   "direct": [
+    "NHN Payco says malware led to a leak of personal information of about 5.7 million users and 360,000 merchants, and that keys to the encrypted key information were not compromised; it has reported to financial authorities and the Personal Information Protection Commission (stated)."
+   ],
+   "downstream": [
+    "Phishing and impersonation aimed at Payco users and merchants using the leaked details (inferred; common after payment-data leaks).",
+    "Regulatory scrutiny under the Korean proposal to fine financial firms up to 3% of revenue for hacking leaks, if it passes (inferred; the bill is a proposal)."
+   ],
+   "watch_for": [
+    "What data fields leaked and how the malware got in",
+    "Whether NHN links this to the NHN Cloud or NHN Techorus incidents (no link stated so far)",
+    "Fines or orders from the PIPC or financial supervisors"
+   ],
+   "who_should_care": [
+    "Payco users and merchants in South Korea",
+    "Customers of NHN Cloud and NHN Techorus hosting"
+   ]
+  },
+  {
+   "event_id": "lg-energy-solution-global-it-shutdown-cyberattack-2026-12",
+   "basis": "inferred",
+   "direct": [
+    "LG Energy Solution shut down systems in Korea and overseas after an external cyberattack that industry sources call suspected ransomware; 13 of 15 global production sites had resumed by 8:00 a.m. on Dec 8, and police opened a preliminary inquiry (stated)."
+   ],
+   "downstream": [
+    "Delivery delays for battery customers, including carmakers, if the two remaining sites stay down (inferred; no customer has said so on file).",
+    "Questions for LG CNS, which runs cloud PCs for LG affiliates and took one system offline after signs of intrusion; no link is stated (inferred).",
+    "Possible data leak claims if this is ransomware with theft (inferred)."
+   ],
+   "watch_for": [
+    "A leak-site claim naming LG Energy Solution",
+    "Whether LG CNS or LG Energy Solution states a link between their incidents",
+    "Customer statements about supply"
+   ],
+   "who_should_care": [
+    "Carmakers and electronics makers buying LG batteries",
+    "Other LG affiliates using LG CNS services"
+   ]
+  },
+  {
+   "event_id": "oro-applog-unauthorized-access-credentials-leaked-2026-12",
+   "basis": "stated",
+   "direct": [
+    "oRo says a third party accessed its applog SaaS-management service from Dec 4 and took customer information, including IDs, passwords, API keys, client secrets and two-factor settings that customers registered for integrations; the service is suspended (stated)."
+   ],
+   "downstream": [
+    "Access to the SaaS accounts those credentials belong to, at every affected customer, until each is rotated (inferred from the data types oRo lists).",
+    "Leaked two-factor settings may let an attacker generate login codes, so password changes alone may not be enough (inferred)."
+   ],
+   "watch_for": [
+    "oRo's count of affected customers",
+    "Notices from applog customers of unauthorized access to their SaaS tenants"
+   ],
+   "who_should_care": [
+    "applog customers: rotate every credential, key and two-factor seed registered in the service",
+    "Other SaaS-management and integration platforms that store customers' credentials"
+   ]
+  },
+  {
+   "event_id": "woolworths-online-shopping-rewards-shut-further-incident-2026-12",
+   "basis": "stated",
+   "direct": [
+    "Woolworths Group told the ASX it is investigating a further cyber security incident and shut online shopping and Everyday Rewards in Australia and New Zealand, plus BIG W and Milkrun, isolating systems as a precaution (stated)."
+   ],
+   "downstream": [
+    "Lost online orders and pressure on stores while sites are down (inferred).",
+    "Scams quoting Everyday Rewards details from the Dec 4 database breach (inferred; Woolworths said a sample of claimed customer data was published).",
+    "Regulator attention in Australia and New Zealand to two incidents in a week (inferred)."
+   ],
+   "watch_for": [
+    "Whether Woolworths links the two incidents",
+    "The number of customers affected and whether New Zealand data is included",
+    "A leak-site claim or data sale"
+   ],
+   "who_should_care": [
+    "Woolworths, Everyday Rewards, BIG W and Milkrun customers",
+    "Retailers running loyalty programs on similar platforms"
+   ]
+  },
+  {
+   "event_id": "us-state-department-shifts-payment-system-hack-2026-12",
+   "basis": "inferred",
+   "direct": [
+    "NBC News, as relayed by several outlets, reports the State Department's SHIFTS system for sending money overseas was hacked about two weeks earlier and shut down, with possible exposure of personal information; a spokesperson confirmed activity that could be inappropriate (stated by the reports)."
+   ],
+   "downstream": [
+    "Delayed payments to staff and suppliers abroad while SHIFTS is offline (inferred).",
+    "Targeted phishing of department staff if personal data leaked; Fox News Digital reports phishing was the way in (stated by Fox; effect inferred)."
+   ],
+   "watch_for": [
+    "An official statement on scope, data and attribution",
+    "Whether other federal payment systems were reached"
+   ],
+   "who_should_care": [
+    "State Department staff and contractors paid through SHIFTS",
+    "Agencies and firms running cross-border payment systems"
+   ]
+  },
   {
    "event_id": "anthropic-openai-joint-statement-cryptography-weaknesses-unreleased-models-2026-12",
    "basis": "stated",
    "direct": [
-    "Anthropic and OpenAI say researchers at each company separately found weaknesses in some internet cryptography while testing unreleased models, reported them to the US government, and are moving their own migration to the first half of 2027; they say NIST's post-quantum standards are not affected and there is no immediate threat (stated)."
+    "Anthropic and OpenAI say researchers at each company separately found weaknesses in some internet cryptography while testing unreleased models, reported them to the US government, and are bringing their own migration forward to the first half of 2027; they say NIST's post-quantum standards are not affected and there is no immediate threat (stated)."
    ],
    "downstream": [
-    "Exchanges and custodians moving keys: Binance and River are shifting cold-storage bitcoin to addresses whose public keys have never appeared on-chain (stated by The Block; that the statement prompted it is The Block's framing).",
-    "Shorter migration deadlines from governments and supervisors, as Korea, the UK NCSC and several European agencies set or repeated this week (stated each; a causal link to this statement is an inference).",
-    "Confusion between separate findings: the UK NCSC says the threat it confirmed is separate from Anthropic's research (stated)."
+    "Exchanges moving keys: Binance and River are shifting cold-storage bitcoin to new addresses (stated by The Block; that the statement prompted it is The Block's framing).",
+    "Shorter migration deadlines from governments and supervisors (stated each; a causal link to this statement is an inference).",
+    "Confusion between separate findings: the UK NCSC says its threat is separate from Anthropic's research (stated)."
    ],
    "watch_for": [
     "Which algorithms or curves are affected, and whether P-256 or RSA claims are confirmed or refuted",
@@ -27,171 +167,38 @@
    "event_id": "standard-chartered-digital-banking-outage-2026-12",
    "basis": "inferred",
    "direct": [
-    "Standard Chartered's internet and mobile banking were down over Dec 5-6 in Hong Kong, India, Pakistan, Singapore, Kenya and Botswana; MAS says the group decided to put additional cybersecurity controls in place across several markets (stated). Singapore began restoring service on Dec 6 (stated)."
+    "Standard Chartered's internet and mobile banking were down over Dec 5-6 in several markets including Hong Kong, India, Singapore and Kenya; the bank says it detected 'unusual but limited activity', and MAS says the group decided to add cybersecurity controls (stated)."
    ],
    "downstream": [
-    "Customers unable to pay or move money for a day or more in several markets (stated outage; scale of impact is not given).",
-    "Scammers posing as the bank's support during the outage (inference; common after bank outages)."
+    "Scam messages exploiting the outage, such as fake restoration or verification links (inferred).",
+    "Supervisors in other markets asking the bank what it saw and changed (inferred)."
    ],
    "watch_for": [
-    "A statement from Standard Chartered on what prompted the controls and whether customer data is involved",
-    "Supervisors in Hong Kong, India or Kenya commenting"
+    "Whether the bank describes the 'unusual activity' or reports data access",
+    "Similar precautionary suspensions at other banks in the region"
    ],
    "who_should_care": [
-    "Standard Chartered customers and corporate clients",
-    "Banks in the same markets, which supervisors are already watching after the MAS alert"
+    "Standard Chartered customers and corporate clients in affected markets",
+    "Banks regulated by MAS and the HKMA"
    ]
   },
   {
-   "event_id": "lg-energy-solution-global-it-shutdown-cyberattack-2026-12",
+   "event_id": "urmc-redwire-research-data-claim-2026-12",
    "basis": "inferred",
    "direct": [
-    "LG Energy Solution confirmed an external cyberattack and shut down its systems in Korea and overseas on Dec 6; industry sources call it suspected ransomware (stated by the company and, for ransomware, by unnamed sources)."
+    "Redwire claims it is leaking 3,421,361 records from 521 University of Rochester Medical Center projects; URMC confirms suspicious activity on a research server and says the actor has contacted individuals and research partners directly (stated). URMC has not confirmed the theft or the count."
    ],
    "downstream": [
-    "Delays for battery customers such as car makers if plant scheduling or logistics depend on the shut-down systems (inference).",
-    "A leak-site claim with stolen data if this is ransomware (inference)."
+    "Direct extortion and scam contact with study participants and partner institutions (stated that contact has begun; scale inferred).",
+    "More research institutions named, as Redwire also claims Mount Sinai and University of Chicago Medicine data (stated claims)."
    ],
    "watch_for": [
-    "Whether production lines stopped",
-    "What the Nov 27 breach the company is reportedly checking was",
-    "A ransomware group naming the company"
+    "Confirmation of how the research servers were entered and whether one product is common to the victims",
+    "Notices from research partners and sponsors"
    ],
    "who_should_care": [
-    "Car makers and energy-storage firms that buy from LG Energy Solution",
-    "Manufacturers with plants that depend on corporate IT"
-   ]
-  },
-  {
-   "event_id": "dm-review-provider-breach-2026-11",
-   "basis": "stated",
-   "direct": [
-    "Review provider Bazaarvoice was accessed from 15 to 22 October; dm, Noel Leeming, HEMA, Power, Manor and Betty Bossi each say customer names, emails and order details were exposed, not passwords or payment data (stated by each retailer)."
-   ],
-   "downstream": [
-    "Phishing that quotes real order numbers, amounts and dates in the retailer's name (dm and HEMA warn of this; spread to other retailers is an inference).",
-    "More retailers using the same review service may notify (inference)."
-   ],
-   "watch_for": [
-    "A customer list or total from Bazaarvoice itself",
-    "Notices from retailers in further countries",
-    "Fake 'review reward' or refund emails using order data"
-   ],
-   "who_should_care": [
-    "Online retailers that send order data to review, survey or marketing vendors",
-    "Customers of the named chains"
-   ]
-  },
-  {
-   "event_id": "plaid-karte-unauthorized-access-2026-11",
-   "basis": "stated",
-   "direct": [
-    "Customers of PLAID's KARTE keep reporting the November intrusion, most recently TV Tokyo and Raksul; Jiji cites the attack (about 2,200 companies) while reporting 52 breaches through outsourced services in Japan in November (stated)."
-   ],
-   "downstream": [
-    "Japanese brands' member emails and IDs in circulation, raising targeted phishing in Japanese (inference).",
-    "Contracts reviewed for data kept by vendors after a contract ends, as in Peach's case (stated for Peach; wider review is an inference)."
-   ],
-   "watch_for": [
-    "Further notices from KARTE customers",
-    "A PLAID statement on root cause and total affected companies",
-    "Guidance from Japan's Personal Information Protection Commission on outsourced services"
-   ],
-   "who_should_care": [
-    "Companies in Japan that used KARTE for marketing or mail delivery",
-    "Their members, who should expect convincing phishing"
-   ]
-  },
-  {
-   "event_id": "arara-message-sql-injection-82035384-email-addresses-2026-12",
-   "basis": "stated",
-   "direct": [
-    "PayCloud Holdings says Arara Message was entered through SQL injection and 82,035,384 unique email addresses were taken from 369 client companies; the service was fully suspended on 31 October (stated)."
-   ],
-   "downstream": [
-    "Spam and phishing to Japanese corporate and consumer addresses for months (inference from the size).",
-    "Client companies issuing their own notices, as Osaka Prefecture and Osaka University did (stated for those; more is an inference)."
-   ],
-   "watch_for": [
-    "Lists of the 369 client companies",
-    "Regulatory action by Japan's Personal Information Protection Commission"
-   ],
-   "who_should_care": [
-    "Organizations that used Arara Message for mail delivery",
-    "Mail security teams in Japan"
-   ]
-  },
-  {
-   "event_id": "us-agencies-intrusions-artex-china-linked-nyt-2026-12",
-   "basis": "inferred",
-   "direct": [
-    "The New York Times, citing US officials, reports China-linked hackers most likely used the ARTEX AI tool in several intrusions into US government systems; seriousness unclear, China rejects the claim (stated as reported; not verified)."
-   ],
-   "downstream": [
-    "More government guidance on AI-run attacks, as the FBI PSA a day later shows (timing; the PSA does not cite these intrusions).",
-    "Regulatory pressure on AI developers, such as the European Commission's reported preparation of an investigation into Anthropic and OpenAI (reported; a link to this case is not stated)."
-   ],
-   "watch_for": [
-    "Official confirmation or a CISA advisory naming affected agencies",
-    "Indicators from Sophos, Microsoft or others tied to the same infrastructure"
-   ],
-   "who_should_care": [
-    "Government agencies and their contractors",
-    "Financial firms, which Sophos says were about 80% of one ARTEX campaign's targets"
-   ]
-  },
-  {
-   "event_id": "veeam-vspc-cve-2026-58072-58073-exploited-2026-12",
-   "basis": "stated",
-   "direct": [
-    "The Canadian Cyber Centre says two critical Veeam Service Provider Console flaws (file write to code execution, and unauthenticated agent impersonation) are exploited (stated)."
-   ],
-   "downstream": [
-    "Managed service providers' consoles give access to many customers' backups at once, so one compromise can reach many tenants (inference from the product's role).",
-    "Backups deleted or encrypted before ransomware, a common pattern (inference)."
-   ],
-   "watch_for": [
-    "A CISA KEV entry for the two CVEs",
-    "Ransomware reports naming VSPC as the entry point"
-   ],
-   "who_should_care": [
-    "Managed service providers running Veeam VSPC",
-    "Their customers, who should ask whether the console is patched"
-   ]
-  },
-  {
-   "event_id": "acronis-backup-cpanel-plesk-cve-2026-87887-kev-2026-12",
-   "basis": "stated",
-   "direct": [
-    "CISA added Acronis Backup CVE-2026-87887 to KEV on Dec 3; Acronis confirmed limited, targeted exploitation against cPanel & WHM deployments (stated)."
-   ],
-   "downstream": [
-    "Hosting providers restricting panel access while they check, as Liquid Web did for Plesk on Dec 1 (stated for Liquid Web; the link to this flaw is not stated)."
-   ],
-   "watch_for": [
-    "Exploitation reported against the Plesk extension",
-    "Hosting customers' sites defaced or backups altered"
-   ],
-   "who_should_care": [
-    "Web hosts using cPanel & WHM or Plesk with the Acronis plugin",
-    "Site owners on shared hosting"
-   ]
-  },
-  {
-   "event_id": "ping-identity-pingidm-cve-2026-80325-80326-kev-2026-12",
-   "basis": "stated",
-   "direct": [
-    "CISA added two PingIDM flaws to KEV on Dec 4 with a federal due date of Dec 7 (stated)."
-   ],
-   "downstream": [
-    "Identity-management servers control account creation and passwords, so a compromise can give access to many applications (inference from the product's role)."
-   ],
-   "watch_for": [
-    "Ping Identity's advisory details and indicators",
-    "Reports of account changes made through PingIDM"
-   ],
-   "who_should_care": [
-    "Enterprises and agencies running PingIDM on-premises"
+    "Academic medical centres and research universities",
+    "Study participants and research sponsors of the named institutions"
    ]
   }
  ]

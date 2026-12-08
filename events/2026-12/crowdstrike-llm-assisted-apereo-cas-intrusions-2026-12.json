@@ -1,0 +1,68 @@
+{
+  "title": "CrowdStrike reports an LLM-assisted actor compromised three Apereo CAS deployments in five days",
+  "date": "2026-12-07",
+  "date_note": "Date of CrowdStrike's blog post; the page gives no earlier day. The activity it describes ran from 4 to 9 October 2026.",
+  "category": "incident",
+  "severity": 2,
+  "status": "confirmed",
+  "org": "Apereo CAS users (a US logistics company and two insurance companies)",
+  "sector": "Logistics and insurance",
+  "country": "United States",
+  "place": "United States",
+  "sectors": {
+    "values": ["financial-services", "transportation-systems"],
+    "basis": "stated"
+  },
+  "surface": {
+    "value": "identity",
+    "basis": "inferred"
+  },
+  "lat": 39.83,
+  "lng": -98.58,
+  "geo_basis": "Two of the three victims are described as US-based; the third is a multinational insurer with no country named",
+  "pin_type": "country",
+  "actor": "",
+  "summary": "CrowdStrike says an unknown threat actor, using LLM assistance, compromised Apereo CAS single sign-on systems at a US-based logistics company, a multinational insurance company and a US-based insurance company between 4 and 9 October 2026. CrowdStrike says the actor exfiltrated around 9,000 TOTP seeds from an Oracle MFA database. It names no adversary and recommends updating to Apereo CAS 7.3.8.3 or later.",
+  "plain": "CrowdStrike says an unidentified attacker used AI help to break into three organizations' sign-on servers in five days and took around 9,000 MFA seeds. It advises updating Apereo CAS.",
+  "exec": "CrowdStrike reports intrusions into three organizations' single sign-on systems, including theft of around 9,000 TOTP seeds, so Apereo CAS users should update.",
+  "action": "CrowdStrike advises updating Apereo CAS to 7.3.8.3 or later and restricting outbound access from CAS instances with egress allowlists.",
+  "impact": "CrowdStrike says around 9,000 TOTP seeds were taken from an Oracle MFA database.",
+  "products": ["Apereo CAS"],
+  "attack": ["SpEL injection", "credential harvesting"],
+  "tags": ["ai-enabled", "identity"],
+  "cves": [],
+  "sources": [
+    {
+      "name": "CrowdStrike",
+      "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-observed-llm-assisted-campaign-against-apereo-cas/",
+      "published": "2026-12-07",
+      "read_depth": "full"
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-observed-llm-assisted-campaign-against-apereo-cas/",
+      "quote": "exfiltrated around 9,000 TOTP seeds from the Oracle multifactor authentication (MFA) database"
+    },
+    {
+      "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-observed-llm-assisted-campaign-against-apereo-cas/",
+      "quote": "Update Apereo CAS to 7.3.8.3 or later"
+    },
+    {
+      "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-observed-llm-assisted-campaign-against-apereo-cas/",
+      "quote": "Between October 4 and October 9, 2026"
+    },
+    {
+      "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-observed-llm-assisted-campaign-against-apereo-cas/",
+      "quote": "Three intrusions. Five days."
+    }
+  ],
+  "source_tier": "primary",
+  "validation": {
+    "state": "primary",
+    "checked_at": "2026-12-08T05:12:34Z",
+    "note": "CrowdStrike's own research post was read; the victims are unnamed in it. The Hacker News and SecurityBrief report the same post and were not opened."
+  },
+  "first_seen": "2026-12-08T05:12:34Z",
+  "updated_at": "2026-12-08T05:12:34Z"
+}

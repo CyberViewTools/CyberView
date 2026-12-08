@@ -1,0 +1,40 @@
+{
+  "job": "advisory",
+  "started_at": "2026-12-08T16:27:00Z",
+  "finished_at": "2026-12-08T16:40:00Z",
+  "model": "claude-sonnet-5-5",
+  "searches": [],
+  "pages_read": [
+    {"url": "https://security-advisory.acronis.com/advisories/SEC-12645", "title": "Acronis SEC-12645", "used_in": "none (page rendered only a title)"},
+    {"url": "https://github.com/rejetto/hfs/releases/tag/v3.2.1", "title": "HFS v3.2.1", "used_in": "none (403)"},
+    {"url": "https://supportportal.juniper.net/s/article/2026-10-On-Demand-Security-Bulletin-Session-Smart-Router-and-Session-Smart-Conductor-Multiple-internally-discovered-vulnerabilities-resolved", "title": "Juniper bulletin", "used_in": "none (loading shell)"},
+    {"url": "https://me.n-able.com/s/security-advisory/aArVy0000002mrlKAA", "title": "N-able advisory", "used_in": "none (loading shell)"},
+    {"url": "https://techcommunity.microsoft.com/blog/integrationsonazureblog/rotating-credentials-in-azure-api-management/4575478", "title": "Rotating credentials in APIM", "used_in": "none (does not mention the CVE)"},
+    {"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-139934", "title": "MSRC", "used_in": "none (title only)"},
+    {"url": "https://support.pingidentity.com/s/article/PingIDM-SECADV202607", "title": "PingIDM advisory", "used_in": "none (empty)"}
+  ],
+  "added": [],
+  "updated": [],
+  "guides_written": [],
+  "skipped": [
+    {"title": "CVE-2026-87887 Acronis", "url": "https://security-advisory.acronis.com/advisories/SEC-12645", "reason": "page text not rendered"},
+    {"title": "CVE-2026-61500 Rejetto HFS", "url": "https://github.com/rejetto/hfs/releases/tag/v3.2.1", "reason": "403 from github.com"},
+    {"title": "CVE-2026-103406 Juniper", "url": "https://supportportal.juniper.net/", "reason": "portal shows only a loading shell"},
+    {"title": "CVE-2026-134624 N-able MailAssure", "url": "https://me.n-able.com/s/security-advisory/aArVy0000002mrlKAA", "reason": "portal shows only a loading shell"},
+    {"title": "CVE-2026-139934 Azure APIM", "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-139934", "reason": "MSRC page is script-rendered; the Microsoft blog linked by CISA does not mention the CVE"},
+    {"title": "CVE-2026-80325/80326 PingIDM", "url": "https://support.pingidentity.com/s/article/PingIDM-SECADV202607", "reason": "page empty again on retry"},
+    {"title": "CVE-2026-137330 vBulletin", "url": "https://www.vulncheck.com/advisories/", "reason": "only a CNA/third-party advisory was readable, not the vendor's; no guide written"},
+    {"title": "CVE-2026-143862 ProFTPD", "url": "https://github.com/proftpd/proftpd/commit/04f1ac85", "reason": "403 from github.com; remaining sources are third-party"}
+  ],
+  "open_leads": [
+    {"title": "CVE-2026-80325, CVE-2026-80326 PingIDM", "url": "https://support.pingidentity.com/s/article/PingIDM-SECADV202607", "note": "empty twice; retry", "priority": "high"},
+    {"title": "CVE-2026-115731 Perforce", "url": "https://portal.perforce.com/s/cve/a91Qi000003IaHpIAK/report-deserialization-code-execution", "note": "not retried this run", "priority": "high"},
+    {"title": "CVE-2026-139934 Azure APIM", "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-139934", "note": "needs MSRC text", "priority": "high"},
+    {"title": "CVE-2026-61500 Rejetto HFS", "url": "https://github.com/rejetto/hfs/releases/tag/v3.2.1", "note": "github 403", "priority": "medium"},
+    {"title": "CVE-2026-87887 Acronis; CVE-2026-103406 Juniper; CVE-2026-134624 N-able", "url": "", "note": "vendor portals render no text to the reader", "priority": "medium"},
+    {"title": "CVE-2026-133968 MONAI Label; CVE-2025-41450, CVE-2023-25914, CVE-2023-25915 Danfoss", "url": "", "note": "kev entries with no guide, not reached", "priority": "low"},
+    {"title": "CVE-2026-143532 Linux kernel; CVE-2026-137330 vBulletin; CVE-2026-118148 AD DS; CVE-2026-143862 ProFTPD", "url": "", "note": "severity 3 events with no guide; no vendor advisory readable", "priority": "low"}
+  ],
+  "failed_sites": ["security-advisory.acronis.com (no text)", "github.com (403)", "supportportal.juniper.net (no text)", "me.n-able.com (no text)", "msrc.microsoft.com (no text)", "support.pingidentity.com (no text)"],
+  "notes": "No guides written: every vendor advisory page either returned no text or was blocked. I wrote nothing from news or third-party pages, as the rules require. I did not retry after the 60 s and 120 s waits, because the worker guard blocks sleep. The guard also blocked ls and cd, so I used Glob and q.mjs kev to find entries with no guide."
+}

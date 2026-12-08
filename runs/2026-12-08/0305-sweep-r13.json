@@ -1,0 +1,32 @@
+{
+  "job": "researcher",
+  "started_at": "2026-12-08T03:00:00Z",
+  "finished_at": "2026-12-08T03:20:00Z",
+  "model": "claude-sonnet-5-5",
+  "searches": ["applog oRo notice", "NBC State Department SHIFTS (not found)"],
+  "pages_read": [
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-96781", "title": "CVE-2026-96781 record", "used_in": "closed, not an event"},
+    {"url": "https://github.com/dromara/MaxKey/security/advisories/GHSA-frgp-wv26-8g4m", "title": "MaxKey advisory", "used_in": "closed, not an event"},
+    {"url": "https://www.oro.com/ja/pressrelease/2026/20261207.html", "title": "oRo applog notice", "used_in": "oro-applog-unauthorized-access-credentials-leaked-2026-12"},
+    {"url": "https://www.itmedia.co.jp/news/article/2612/07/2000003798/", "title": "ITmedia applog", "used_in": "oro-applog-unauthorized-access-credentials-leaked-2026-12"},
+    {"url": "https://cybersecurity-jp.com/news/120189", "title": "Cybersecurity.com applog", "used_in": "oro-applog-unauthorized-access-credentials-leaked-2026-12"},
+    {"url": "https://www.m24.ru/news/08122026/973219", "title": "Moscow 24 State Department", "used_in": "us-state-department-shifts-payment-system-hack-2026-12"},
+    {"url": "https://www.rsi.ch/info/svizzera/Cyberattacchi-dopo-Holcim-gli-hacker-puntano-su-Nestl%C3%A9--4300995.html", "title": "RSI Nestle", "used_in": "closed, already on file"},
+    {"url": "https://www.newsis.com/view/NISX20261207_0003899135", "title": "Newsis security stocks", "used_in": "closed, not an event"},
+    {"url": "https://www.biometricupdate.com/202612/greece-to-expand-two-factor-checks-for-public-services-after-cyberattack", "title": "Biometric Update Greece", "used_in": "closed, already on file"}
+  ],
+  "added": ["oro-applog-unauthorized-access-credentials-leaked-2026-12"],
+  "updated": ["us-state-department-shifts-payment-system-hack-2026-12"],
+  "skipped": [
+    {"title": "CVE-2026-96781 MaxKey", "url": "https://www.cve.org/CVERecord?id=CVE-2026-96781", "reason": "no exploitation, public exploit or urgent notice stated; affected-version ranges differ between the CVE record and the GitHub advisory"},
+    {"title": "Korean security stocks rally", "url": "https://www.newsis.com/view/NISX20261207_0003899135", "reason": "market commentary, not an incident"},
+    {"title": "Nestle after Holcim", "url": "https://www.rsi.ch/", "reason": "already on file: nestle-investigates-possible-cyberattack-emperador-claim-2026-12"},
+    {"title": "Greece 2FA expansion", "url": "https://www.biometricupdate.com/202612/greece-to-expand-two-factor-checks-for-public-services-after-cyberattack", "reason": "follow-up of an event on file, one secondary outlet"},
+    {"title": "us-state-department-shifts-payment-system-hack-m24-2026-12", "url": "https://www.m24.ru/news/08122026/973219", "reason": "my record duplicated one another researcher wrote at the same time; marked duplicate_of"}
+  ],
+  "open_leads": [
+    {"title": "State Department SHIFTS hack: NBC News original not found", "url": "https://www.m24.ru/news/08122026/973219", "note": "find NBC or a State Department statement", "priority": "medium"}
+  ],
+  "failed_sites": ["vuldb.com (403)", "cve.org (JS page)"],
+  "notes": "fuse.mjs and q.mjs calls were slow (timeouts moved to background)."
+}

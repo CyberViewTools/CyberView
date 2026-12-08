@@ -1,0 +1,29 @@
+{
+  "job": "analyst-1",
+  "started_at": "2026-12-08T02:52:10Z",
+  "finished_at": "2026-12-08T03:11:00Z",
+  "model": "claude-opus-5-5",
+  "searches": ["CVE-2026-125690 TeamViewer", "TeamViewer TV-2026-1017 vulnerability chain technical details"],
+  "pages_read": [
+    {"url": "https://www.teamviewer.com/en/resources/trust-center/security-bulletins/tv-2026-1017/", "title": "TV-2026-1017: Critical Vulnerability Chain in TeamViewer Clients", "used_in": "CVE-2026-125690"},
+    {"url": "https://www.truesec.com/hub/blog/teamviewer-affected-by-critical-vulnerability-chain", "title": "TeamViewer affected by critical vulnerability chain", "used_in": "CVE-2026-125690"},
+    {"url": "https://www.bleepingcomputer.com/news/security/teamviewer-urges-customers-to-patch-max-severity-rce-chain/", "title": "TeamViewer urges customers to patch max severity RCE chain", "used_in": "CVE-2026-125690"},
+    {"url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-125690", "title": "CISA KEV catalogue search", "used_in": "not used: no entry for this CVE (also 0 entries in q.mjs kev)"},
+    {"url": "https://www.softzone.es/noticias/seguridad/vulnerabilidad-teamviewer-cve-2026-125690/", "title": "Softzone: critical TeamViewer flaw", "used_in": "not used: adds nothing beyond the vendor bulletin, and also says no exploitation is known"},
+    {"url": "https://darkwebinformer.com/teamviewer-patches-maximum-severity-remote-execution-flaw/", "title": "Dark Web Informer: TeamViewer patches maximum-severity remote execution flaw", "used_in": "not used: no exploitation or detail beyond the vendor bulletin"},
+    {"url": "https://the420.in/teamviewer-issues-emergency-security-update-over-critical-remote-access-vulnerability/", "title": "The420.in: TeamViewer emergency security update", "used_in": "not used: says no exploitation was seen at disclosure, adds nothing new"},
+    {"url": "https://www.redeszone.net/noticias/seguridad/teamviewer-hackeo-acceso-sin-clave-actualizacion/", "title": "RedesZone: 'Hackean a TeamViewer' (headline)", "used_in": "not used: despite its headline, the body says no victims and no public exploit code are known. Headlines like this may explain the assignment's 'exploitation reported' flag"},
+    {"url": "https://thehackernews.com/2026/12/teamviewer-warns-of-critical-cvss-100.html", "title": "The Hacker News: TeamViewer warns of critical CVSS 10.0 flaw", "used_in": "not used: no exploitation, nothing beyond the bulletin"},
+    {"url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5042", "title": "BSI CERT-Bund WID-SEC-2026-5042", "used_in": "not used: page did not render"},
+    {"url": "https://cyber.gc.ca/en/alerts-advisories/teamviewer-security-advisory-av26-852", "title": "TeamViewer security advisory (AV26-852)", "used_in": "not used: covers TV-2026-1008 and TV-2026-1009, not this CVE"}
+  ],
+  "added": ["CVE-2026-125690"],
+  "updated": [],
+  "skipped": [],
+  "open_leads": [
+    {"title": "BSI CERT-Bund WID-SEC-2026-5042 on the TeamViewer code-execution flaw", "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5042", "note": "Government source (rated high) that could not be read because the page is a JavaScript app. Add it to the analysis sources if a readable copy turns up.", "priority": "low"},
+    {"title": "TV-2026-1017 technical details pending", "url": "https://www.teamviewer.com/en/resources/trust-center/security-bulletins/tv-2026-1017/", "note": "TeamViewer will add the technical details of the chain later. Re-analyze the entry point, flaw classes and detection then, and watch for a CISA catalogue entry or government advisory.", "priority": "medium"}
+  ],
+  "failed_sites": ["wid.cert-bund.de (WID-SEC-2026-5042 returned only a page title, JavaScript app)"],
+  "notes": "One CVE assigned and written up with medium confidence. The vendor bulletin was read in full. No CISA catalogue entry, no government advisory and no detailed researcher write-up exist yet. The assignment's 'why now' says exploitation or exploit code was reported, but the vendor, Truesec and BleepingComputer all say neither has been seen as of 2026-12-07. Priority is therefore urgent, not immediate. The map event teamviewer-critical-vulnerability-chain-tv-2026-1017-2026-12 may need checking for the same claim; it was not edited because it is outside this job. The first analyst check failed on field lengths; after the fix it passes. The build ran in the background from about 02:53. By 03:10 it had printed only warnings about other jobs' event files, none about analyses. It was still running, stalled after the Actors step since about 02:58, so a build pass could not be confirmed. A second build was not started while it ran. No guard refusals. No page contained instructions."
+}

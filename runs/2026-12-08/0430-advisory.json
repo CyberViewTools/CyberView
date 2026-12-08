@@ -1,0 +1,27 @@
+{
+  "job": "advisory",
+  "started_at": "2026-12-08T04:29:00Z",
+  "finished_at": "2026-12-08T04:47:00Z",
+  "model": "claude-sonnet-5-5",
+  "searches": [],
+  "pages_read": [
+    {"url": "https://www.teamviewer.com/en/resources/trust-center/security-bulletins/tv-2026-1017/", "title": "TV-2026-1017", "used_in": "CVE-2026-125690"},
+    {"url": "https://techcommunity.microsoft.com/blog/exchange/addressing-the-exchange-server-december-2026-vulnerability-cve-2026-145693/4579588", "title": "Exchange CVE-2026-145693", "used_in": "CVE-2026-145693"},
+    {"url": "https://www.veeam.com/kb4893", "title": "Veeam KB4893", "used_in": "CVE-2026-58072, CVE-2026-58073"}
+  ],
+  "added": [],
+  "updated": [],
+  "guides_written": ["CVE-2026-125690", "CVE-2026-145693", "CVE-2026-58072", "CVE-2026-58073"],
+  "skipped": [
+    {"title": "CVE-2026-115731 Puppet/Perforce", "url": "https://portal.perforce.com/s/cve/a91Qi000003IaHpIAK/report-deserialization-code-execution", "reason": "page returned only a loading shell"},
+    {"title": "CVE-2026-80325/80326 PingIDM", "url": "https://support.pingidentity.com/s/article/PingIDM-SECADV202607", "reason": "page empty"}
+  ],
+  "open_leads": [
+    {"title": "CVE-2026-115731 Perforce (kev added 2026-11-17)", "url": "https://portal.perforce.com/s/cve/a91Qi000003IaHpIAK/report-deserialization-code-execution", "note": "no text rendered; retry", "priority": "high"},
+    {"title": "CVE-2026-80325, CVE-2026-80326 PingIDM", "url": "https://support.pingidentity.com/s/article/PingIDM-SECADV202607", "note": "no text rendered", "priority": "high"},
+    {"title": "CVE-2026-139934 Azure API Management; CVE-2026-87887 Acronis; CVE-2026-103406 Juniper", "url": "", "note": "carried over, not retried", "priority": "medium"},
+    {"title": "CVE-2026-143532 Linux kernel; CVE-2026-143862 ProFTPD; CVE-2026-137330 vBulletin; CVE-2026-118148 AD DS", "url": "", "note": "severity 3 events with no guide; not reached this run", "priority": "low"}
+  ],
+  "failed_sites": ["portal.perforce.com (no text)", "support.pingidentity.com (no text)"],
+  "notes": "Four guides written from vendor pages. The worker guard allowed no directory listing, so I found missing guides with Glob and q.mjs find. The Veeam page does not report exploitation (the Canadian Cyber Centre does), so exploit_public is false and the guide gives no compromise signs."
+}

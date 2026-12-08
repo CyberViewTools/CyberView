@@ -12,19 +12,41 @@
   "lng": null,
   "geo_basis": "Campaign abuses GitHub worldwide; no victim location is stated.",
   "pin_type": "none",
-  "sectors": {"values": ["cross-sector"], "basis": "inferred"},
-  "surface": {"value": "supply-chain", "basis": "inferred"},
+  "sectors": {
+    "values": [
+      "cross-sector"
+    ],
+    "basis": "inferred"
+  },
+  "surface": {
+    "value": "unknown",
+    "basis": "inferred"
+  },
   "actor": "",
   "summary": "BleepingComputer reports, citing researcher MAT Armel of the Upstar site, that threat actors posted hundreds of fake GitHub repositories impersonating popular Windows applications. The repositories hold only READMEs that link to fake download sites, which use ClickFix to get visitors to run a PowerShell command that installs infostealer malware. BleepingComputer says some repositories were removed and others remained online when Armel reported.",
   "plain": "BleepingComputer reports that fake GitHub pages posing as popular Windows apps send visitors to sites that trick them into running a command that installs password-stealing malware.",
   "exec": "Staff who download software from look-alike GitHub repositories could run a command that installs infostealer malware.",
   "action": "BleepingComputer advises anyone who ran these commands to assume the device may be compromised: run a full malware scan, reset passwords from a clean device, and revoke active login sessions.",
-  "products": ["GitHub", "Windows"],
-  "tags": ["malware", "phishing"],
-  "attack": ["fake repositories", "ClickFix", "infostealer"],
+  "products": [
+    "GitHub",
+    "Windows"
+  ],
+  "tags": [
+    "malware",
+    "phishing"
+  ],
+  "attack": [
+    "fake repositories",
+    "ClickFix",
+    "infostealer"
+  ],
   "cves": [],
   "sources": [
-    {"name": "BleepingComputer", "url": "https://www.bleepingcomputer.com/news/security/hackers-flood-github-with-fake-windows-apps-in-clickfix-attacks/", "published": "2026-12-07"}
+    {
+      "name": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/hackers-flood-github-with-fake-windows-apps-in-clickfix-attacks/",
+      "published": "2026-12-07"
+    }
   ],
   "source_tier": "established",
   "validation": {
@@ -33,5 +55,16 @@
     "note": "Only BleepingComputer was read; the findings are attributed to researcher MAT Armel (Upstar) and BleepingComputer's own review of repositories. GitHub's own statement was not read."
   },
   "first_seen": "2026-12-08T03:09:00Z",
-  "updated_at": "2026-12-08T03:09:00Z"
+  "updated_at": "2026-12-08T03:36:37Z",
+  "review": {
+    "state": "corrected",
+    "at": "2026-12-08T03:36:53Z",
+    "first_at": "2026-12-08T03:36:53Z",
+    "note": "surface was supply-chain but the page describes fake repositories and ClickFix download sites, not a supplier or update channel; now unknown (inferred)",
+    "flags": [],
+    "categories": [
+      "unsourced"
+    ]
+  },
+  "qa_checked_at": "2026-12-08T03:36:53Z"
 }

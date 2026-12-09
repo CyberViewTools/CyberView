@@ -55,7 +55,7 @@ export const sortInSpan = (pipe) => ((pipe || {}).flow || {}).sort_in_span !== f
 export const sortTriagers = (pipe, maxpar) => { const c = (pipe || {}).catch_up || {}, want = Number(c.backlog_triagers) || 4;
   return Math.max(1, Math.min(want, Math.floor((Number(maxpar) || 2) / 2))); };
 export const minStartMs = (role) => { const b = String(role || "").replace(/-deep$/, "");
-  return b === "researcher" || b === "gap" ? 4 * 6e4 : ["reviewer", "updater", "followup", "fixer"].includes(b) ? 150000 : 90000; };
+  return b === "researcher" || b === "gap" ? 9 * 6e4 : ["reviewer", "updater", "followup", "fixer"].includes(b) ? 150000 : 90000; };
 
 /** Pure: the built-in tools a toolset needs, by name ("Bash(node:*)" -> "Bash"), for claude's --tools. */
 export const builtinTools = (tools) => [...new Set((tools || []).map((t) => String(t).replace(/\(.*$/, "").trim()).filter(Boolean))];

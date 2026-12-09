@@ -113,6 +113,23 @@ if (job === "sweep" && (PL.flow || {}).enabled !== false && (PL.headless === tru
     console.log(RM.researchDispatchLines({ root: ROOT, plan: sp, models, flowTail: cu.on ? `${tail} [catch-up: ${waiting} waiting, over ${cu.above}]` : tail, fixer, extra }).join("\n"));
     process.exit(0);
   }
+  // Long span (owner, 2026-12-09: "fix it"; nothing was published that day): a researcher takes 6 to 10 minutes (median 598 s
+  // on 7 December) and the 7-minute span stopped every one of them (12 of 12 deep researchers, 24 of 27 reviewers and
+  // updaters timed out on 9 December). With flow.launcher_span_minutes set, the span runs detached for that long and the
+  // launcher waits on it with scripts/span-wait.mjs in several foreground calls of the same turn, all on the subscription.
+  const SPAN = Math.max(0, Math.min(40, Number((PL.flow || {}).launcher_span_minutes) || 0));
+  if (EXEC && !ON_ACTIONS && SPAN > fm) {
+    const { spawn } = await import("node:child_process"), { openSync, writeFileSync } = await import("node:fs"), SW = await import("./span-wait.mjs");
+    const now = Date.now(), hard = now + SPAN * 60000 - 90000, out = openSync(SW.SPAN_LOG, "w");
+    const c = spawn("node", [join(ROOT, "scripts", "run-job.mjs"), "flow"], { cwd: ROOT, detached: true, stdio: ["ignore", out, out], env: { ...process.env, FLOW_MINUTES: String(SPAN - 2), FLOW_HARD_AT: String(hard) } });
+    c.unref();
+    writeFileSync(SW.SPAN_FILE, JSON.stringify({ pid: c.pid, started: new Date(now).toISOString(), until: new Date(hard + 90000).toISOString() }));
+    console.log([`DISPATCH sweep (long research span, ${SPAN} minutes, started detached, pid ${c.pid}). The owner approved running jobs through scripts/run-job.mjs.`,
+      `1. Run \`node scripts/span-wait.mjs\` in the FOREGROUND (run_in_background false, timeout 600000). Do nothing else in between.`,
+      `2. While its output starts with "WAIT:", run that same command again, in this same turn. Do not end the turn while the span runs: it is stopped a few minutes after the turn ends.`,
+      `3. When the output no longer starts with "WAIT:", end with exactly its last line.`].join("\n"));
+    process.exit(0);
+  }
   if (EXEC) execHeadless({ FLOW_MINUTES: String(fm) }, [join(ROOT, "scripts", "run-job.mjs"), "flow"], "CyberView sweep:");
   console.log([`DISPATCH sweep (bounded foreground flow). The owner approved running jobs through scripts/run-job.mjs, which starts headless workers with only the tools each role needs and git denied.`,
     `1. Run this ONE command in the FOREGROUND (run_in_background FALSE) with timeout ${tmo} — it runs about ${fm} minutes of research cycles, committing every few minutes, then returns: FLOW_MINUTES=${fm} node scripts/run-job.mjs flow 2>&1 | tail -3`,

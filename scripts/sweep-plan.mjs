@@ -41,10 +41,16 @@ export const readNow = (s) => !!(s && (s.incident || (s.kinds || []).includes("e
  *  file already, not cyber, commentary, database rows), all with a web-reading model, while the Haiku triagers close about
  *  60% of what they sort for about a cent a batch. When the sorter ran within `freshMin` minutes (status last_sort_at, job
  *  "sort" on GitHub Actions every 30 minutes) the plan takes only stories it kept (`sorted`, scripts/backlog.mjs) and those
- *  that must be read now (readNow); the rest wait for the next sort. When the sorter is late or off, nothing is held back. */
-export function sortGate(queue, sorted = {}, lastSortAt = "", now = Date.now(), freshMin = 90) {
+ *  that must be read now (readNow); the rest wait for the next sort. When the sorter is late, off, or has kept nothing for
+ *  `keptMin` minutes (its workers failing), nothing is held back. */
+export function sortGate(queue, sorted = {}, lastSortAt = "", now = Date.now(), freshMin = 90, keptMin = 360) {
   const t = Date.parse(lastSortAt || "");
   if (!(t > 0) || now - t > freshMin * 6e4) return { queue, held: 0, gated: false };
+  // A sorter whose workers all fail still writes last_sort_at ("0 new"). From 7 to 8 December the triagers were refused on
+  // every run (API key out of credit, then the runner's sign-in refused the model) and the gate held 2,466 stories back
+  // for a day and a half. So the sorter only counts as running when it also kept a story within keptMin minutes.
+  const kept = Object.values(sorted || {}).reduce((m, v) => Math.max(m, Date.parse(v) || 0), 0);
+  if (!(kept > 0) || now - kept > keptMin * 6e4) return { queue, held: 0, gated: false };
   const keep = queue.filter((s) => readNow(s) || Object.prototype.hasOwnProperty.call(sorted || {}, s.id));
   return { queue: keep, held: queue.length - keep.length, gated: true };
 }

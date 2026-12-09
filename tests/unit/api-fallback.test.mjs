@@ -120,7 +120,7 @@ test("config: the dials default, and a broken cap falls back to 150; the env var
   assert.equal(fallbackConfig({}).env_var, "CYBERVIEW_FALLBACK_ANTHROPIC_API_KEY");
   // the real config carries the dials
   const real = JSON.parse(readFileSync(join(repo, "config", "pipeline.json"), "utf8")).usage_budget.api_fallback;
-  assert.equal(real.enabled, true); assert.ok(real.monthly_usd_cap > 0); assert.ok(typeof real._note === "string" && real._note.includes("CYBERVIEW_FALLBACK_ANTHROPIC_API_KEY"));
+  assert.equal(real.enabled, false, "owner, 2026-12-09: free only"); assert.ok(real.monthly_usd_cap > 0); assert.ok(typeof real._note === "string" && real._note.includes("CYBERVIEW_FALLBACK_ANTHROPIC_API_KEY"));
 });
 
 test("config: api_on_actions parses to a strict boolean, and the real config bills the subscription on Actions (owner, 2026-12-07)", () => {

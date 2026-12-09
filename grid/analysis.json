@@ -1,6 +1,35 @@
 {
-  "updated_at": "2026-12-09T04:09:54Z",
-  "anomalies": [],
+  "updated_at": "2026-12-09T04:49:45Z",
+  "anomalies": [
+    {
+      "id": "grid-bchydro-british-columbia-202612081907",
+      "source": "bchydro",
+      "region": "British Columbia",
+      "name": "British Columbia",
+      "at": "2026-12-09T04:45:00Z",
+      "kind": "customers",
+      "value": 6050,
+      "median": 100,
+      "mad": 99,
+      "z": 40.5,
+      "points": 600,
+      "basis": "all_hours"
+    },
+    {
+      "id": "grid-doe-odin-washington-202612081706",
+      "source": "doe-odin",
+      "region": "Washington",
+      "name": "Washington",
+      "at": "2026-12-09T04:45:00Z",
+      "kind": "customers",
+      "value": 8107,
+      "median": 228,
+      "mad": 194,
+      "z": 27.4,
+      "points": 594,
+      "basis": "all_hours"
+    }
+  ],
   "corroboration": [
     {
       "id": "grid-hydroquebec-quebec-202612070320",
@@ -8,7 +37,7 @@
         {
           "kind": "operator",
           "source": "hydroquebec",
-          "detail": "Hydro-Québec: 3,567 customers without power",
+          "detail": "Hydro-Québec: 1,952 customers without power",
           "url": "https://infopannes.solutions.hydroquebec.com/"
         },
         {
@@ -50,7 +79,7 @@
         {
           "kind": "operator",
           "source": "doe-odin",
-          "detail": "DOE/ORNL ODIN: 2,574 customers without power",
+          "detail": "DOE/ORNL ODIN: 2,017 customers without power",
           "url": "https://odin.ornl.gov/"
         },
         {
@@ -74,7 +103,7 @@
         {
           "kind": "operator",
           "source": "doe-odin",
-          "detail": "DOE/ORNL ODIN: 12,796 customers without power",
+          "detail": "DOE/ORNL ODIN: 8,107 customers without power",
           "url": "https://odin.ornl.gov/"
         },
         {
@@ -92,6 +121,12 @@
         {
           "kind": "news",
           "source": "FOX 13 Seattle",
+          "detail": "WA power outages: Thousands without power due to strong winds",
+          "url": "https://www.fox13seattle.com/news/tracking-power-outages-western-wa"
+        },
+        {
+          "kind": "news",
+          "source": "FOX 13 Seattle",
           "detail": "Live Washington, Oregon, Idaho Power Outage Map",
           "url": "https://www.fox13seattle.com/live-washington-state-power-outage-map"
         }
@@ -104,7 +139,7 @@
         {
           "kind": "operator",
           "source": "bchydro",
-          "detail": "BC Hydro: 3,132 customers without power",
+          "detail": "BC Hydro: 6,050 customers without power",
           "url": "https://www.bchydro.com/power-outages/app/outage-map.html"
         },
         {
@@ -115,37 +150,19 @@
         }
       ],
       "score": 2
-    },
-    {
-      "id": "grid-pacific-power-oregon-202612090106",
-      "signals": [
-        {
-          "kind": "operator",
-          "source": "pacific-power",
-          "detail": "Pacific Power: 1,203 customers without power",
-          "url": "https://www.pacificpower.net/outages-safety.html"
-        },
-        {
-          "kind": "news",
-          "source": "FOX 13 Seattle",
-          "detail": "Live Washington, Oregon, Idaho Power Outage Map",
-          "url": "https://www.fox13seattle.com/live-washington-state-power-outage-map"
-        }
-      ],
-      "score": 2
     }
   ],
   "trends": {
     "window_days": 30,
-    "from": "2026-11-09T04:09:54Z",
-    "to": "2026-12-09T04:09:54Z",
+    "from": "2026-11-09T04:49:45Z",
+    "to": "2026-12-09T04:49:45Z",
     "regions": {
       "enre-edesur|Buenos Aires": {
         "source": "enre-edesur",
         "region": "Buenos Aires",
         "name": "Buenos Aires (Edesur area)",
         "incidents": 11,
-        "customer_hours": 504711,
+        "customer_hours": 504823,
         "coverage": 0.35,
         "largest": {
           "id": "grid-enre-edesur-buenos-aires-202611302147",
@@ -179,7 +196,7 @@
         "region": "Connecticut",
         "name": "Connecticut",
         "incidents": 3,
-        "customer_hours": 377874,
+        "customer_hours": 377887,
         "coverage": 0.38,
         "largest": {
           "id": "grid-eversource-connecticut-202611270038",
@@ -196,11 +213,11 @@
         "region": "Quebec",
         "name": "Quebec",
         "incidents": 8,
-        "customer_hours": 1459356,
+        "customer_hours": 1459510,
         "coverage": 0.36,
         "largest": {
           "id": "grid-hydroquebec-quebec-202612070320",
-          "name": "Hydro-Québec: 3,567 customers without power",
+          "name": "Hydro-Québec: 1,952 customers without power",
           "peak_customers": 61234,
           "peak_level": null,
           "opened_at": "2026-12-07T03:20:37Z"
@@ -211,20 +228,20 @@
             "customers": 10192
           },
           {
+            "cause": "Damage caused by vegetation",
+            "customers": 1617
+          },
+          {
             "cause": "Protection of public safety",
-            "customers": 1463
-          },
-          {
-            "cause": "Unknown",
-            "customers": 877
-          },
-          {
-            "cause": "Equipment failure",
-            "customers": 868
+            "customers": 775
           },
           {
             "cause": "Vegetation control work",
             "customers": 601
+          },
+          {
+            "cause": "Unknown",
+            "customers": 467
           }
         ],
         "week": null
@@ -234,7 +251,7 @@
         "region": "California",
         "name": "California",
         "incidents": 10,
-        "customer_hours": 718974,
+        "customer_hours": 719134,
         "coverage": 0.38,
         "largest": {
           "id": "grid-doe-odin-california-202612010625",
@@ -251,7 +268,7 @@
         "region": "Ohio",
         "name": "Ohio",
         "incidents": 1,
-        "customer_hours": 67114,
+        "customer_hours": 67126,
         "coverage": 0.38,
         "largest": {
           "id": "grid-doe-odin-ohio-202611210415",
@@ -285,7 +302,7 @@
         "region": "Buenos Aires",
         "name": "Buenos Aires (Edenor area)",
         "incidents": 3,
-        "customer_hours": 145395,
+        "customer_hours": 145437,
         "coverage": 0.36,
         "largest": {
           "id": "grid-enre-edenor-buenos-aires-202611302147",
@@ -315,7 +332,7 @@
         "region": "La Araucanía",
         "name": "La Araucanía",
         "incidents": 4,
-        "customer_hours": 234705,
+        "customer_hours": 234714,
         "coverage": 0.32,
         "largest": {
           "id": "grid-sec-chile-senapred-la-araucania-202611220234",
@@ -332,7 +349,7 @@
         "region": "Oregon",
         "name": "Oregon",
         "incidents": 5,
-        "customer_hours": 631336,
+        "customer_hours": 631337,
         "coverage": 0.38,
         "largest": {
           "id": "grid-doe-odin-oregon-202611220616",
@@ -366,7 +383,7 @@
         "region": "Arica y Parinacota",
         "name": "Arica y Parinacota",
         "incidents": 2,
-        "customer_hours": 120378,
+        "customer_hours": 120390,
         "coverage": 0.32,
         "largest": {
           "id": "grid-sec-chile-senapred-arica-y-parinacota-202611220812",
@@ -383,7 +400,7 @@
         "region": "Central southern England",
         "name": "Central southern England (SSEN, SEPD)",
         "incidents": 1,
-        "customer_hours": 102077,
+        "customer_hours": 102080,
         "coverage": 0.38,
         "largest": {
           "id": "grid-ssen-powertrack-central-southern-england-202611221013",
@@ -447,7 +464,7 @@
         "region": "Ñuble",
         "name": "Ñuble",
         "incidents": 5,
-        "customer_hours": 181076,
+        "customer_hours": 181310,
         "coverage": 0.32,
         "largest": {
           "id": "grid-sec-chile-senapred-nuble-202611262306",
@@ -464,7 +481,7 @@
         "region": "Maule",
         "name": "Maule",
         "incidents": 8,
-        "customer_hours": 216080,
+        "customer_hours": 216081,
         "coverage": 0.32,
         "largest": {
           "id": "grid-sec-chile-senapred-maule-202611262306",
@@ -498,7 +515,7 @@
         "region": "Los Ríos",
         "name": "Los Ríos",
         "incidents": 2,
-        "customer_hours": 109756,
+        "customer_hours": 109758,
         "coverage": 0.32,
         "largest": {
           "id": "grid-sec-chile-senapred-los-rios-202611261806",
@@ -515,7 +532,7 @@
         "region": "Santiago Metropolitan",
         "name": "Santiago Metropolitan",
         "incidents": 10,
-        "customer_hours": 614702,
+        "customer_hours": 614762,
         "coverage": 0.32,
         "largest": {
           "id": "grid-sec-chile-senapred-santiago-metropolitan-202611231223",
@@ -532,7 +549,7 @@
         "region": "West Virginia",
         "name": "West Virginia",
         "incidents": 1,
-        "customer_hours": 64082,
+        "customer_hours": 64084,
         "coverage": 0.38,
         "largest": {
           "id": "grid-doe-odin-west-virginia-202611231339",
@@ -549,11 +566,11 @@
         "region": "Washington",
         "name": "Washington",
         "incidents": 6,
-        "customer_hours": 488321,
+        "customer_hours": 488964,
         "coverage": 0.38,
         "largest": {
           "id": "grid-doe-odin-washington-202612081706",
-          "name": "DOE/ORNL ODIN: 12,796 customers without power",
+          "name": "DOE/ORNL ODIN: 8,107 customers without power",
           "peak_customers": 31247,
           "peak_level": null,
           "opened_at": "2026-12-08T17:06:55Z"
@@ -632,7 +649,7 @@
         "region": "Biobío",
         "name": "Biobío",
         "incidents": 5,
-        "customer_hours": 229421,
+        "customer_hours": 229422,
         "coverage": 0.32,
         "largest": {
           "id": "grid-sec-chile-senapred-biobio-202612022119",
@@ -683,7 +700,7 @@
         "region": "Liander area",
         "name": "Liander area (Gelderland, Noord-Holland, Flevoland, Friesland)",
         "incidents": 2,
-        "customer_hours": 112751,
+        "customer_hours": 112757,
         "coverage": 0.38,
         "largest": {
           "id": "grid-liander-storingen-liander-area-202611241710",
@@ -709,7 +726,7 @@
         "region": "Texas",
         "name": "Texas",
         "incidents": 3,
-        "customer_hours": 257488,
+        "customer_hours": 257529,
         "coverage": 0.38,
         "largest": {
           "id": "grid-doe-odin-texas-202612081607",
@@ -726,11 +743,11 @@
         "region": "British Columbia",
         "name": "British Columbia",
         "incidents": 7,
-        "customer_hours": 410174,
+        "customer_hours": 410653,
         "coverage": 0.39,
         "largest": {
           "id": "grid-bchydro-british-columbia-202612081907",
-          "name": "BC Hydro: 3,132 customers without power",
+          "name": "BC Hydro: 6,050 customers without power",
           "peak_customers": 29190,
           "peak_level": null,
           "opened_at": "2026-12-08T19:07:15Z"
@@ -738,23 +755,23 @@
         "causes": [
           {
             "cause": "Tree down across our wires",
-            "customers": 2955
-          },
-          {
-            "cause": "Under investigation",
-            "customers": 2219
+            "customers": 7718
           },
           {
             "cause": "Planned work being done on our equipment",
             "customers": 1949
           },
           {
-            "cause": "Wind storm",
-            "customers": 564
+            "cause": "Under investigation",
+            "customers": 1509
           },
           {
             "cause": "Wire down",
             "customers": 312
+          },
+          {
+            "cause": "Motor vehicle accident",
+            "customers": 274
           }
         ],
         "week": null
@@ -764,7 +781,7 @@
         "region": "South Carolina",
         "name": "South Carolina",
         "incidents": 1,
-        "customer_hours": 32496,
+        "customer_hours": 32497,
         "coverage": 0.38,
         "largest": {
           "id": "grid-doe-odin-south-carolina-202611261416",
@@ -798,7 +815,7 @@
         "region": "Tarapacá",
         "name": "Tarapacá",
         "incidents": 1,
-        "customer_hours": 63610,
+        "customer_hours": 63611,
         "coverage": 0.32,
         "largest": {
           "id": "grid-sec-chile-senapred-tarapaca-202611261642",
@@ -815,7 +832,7 @@
         "region": "Valparaíso",
         "name": "Valparaíso",
         "incidents": 1,
-        "customer_hours": 150066,
+        "customer_hours": 150081,
         "coverage": 0.32,
         "largest": {
           "id": "grid-sec-chile-senapred-valparaiso-202611262106",
@@ -832,7 +849,7 @@
         "region": "Los Lagos",
         "name": "Los Lagos",
         "incidents": 3,
-        "customer_hours": 276144,
+        "customer_hours": 276194,
         "coverage": 0.32,
         "largest": {
           "id": "grid-sec-chile-senapred-los-lagos-202612051350",
@@ -866,7 +883,7 @@
         "region": "Massachusetts",
         "name": "Massachusetts",
         "incidents": 1,
-        "customer_hours": 117432,
+        "customer_hours": 117461,
         "coverage": 0.38,
         "largest": {
           "id": "grid-eversource-massachusetts-202611270454",
@@ -917,7 +934,7 @@
         "region": "New York",
         "name": "New York",
         "incidents": 4,
-        "customer_hours": 1975561,
+        "customer_hours": 1975566,
         "coverage": 0.38,
         "largest": {
           "id": "grid-doe-odin-new-york-202612070320",
@@ -960,7 +977,7 @@
         "region": "Pennsylvania",
         "name": "Pennsylvania",
         "incidents": 3,
-        "customer_hours": 5026624,
+        "customer_hours": 5026668,
         "coverage": 0.31,
         "largest": {
           "id": "grid-pema-pa-pennsylvania-202611261416",
@@ -977,7 +994,7 @@
         "region": "Maryland",
         "name": "Maryland",
         "incidents": 2,
-        "customer_hours": 3470038,
+        "customer_hours": 3470043,
         "coverage": 0.32,
         "largest": {
           "id": "grid-mdem-md-maryland-202611261416",
@@ -994,7 +1011,7 @@
         "region": "Oregon",
         "name": "Oregon",
         "incidents": 2,
-        "customer_hours": 95295,
+        "customer_hours": 95299,
         "coverage": 0.38,
         "largest": {
           "id": "grid-pacific-power-oregon-202611301445",
@@ -1028,7 +1045,7 @@
         "region": "New Jersey",
         "name": "New Jersey",
         "incidents": 3,
-        "customer_hours": 271055,
+        "customer_hours": 271056,
         "coverage": 0.38,
         "largest": {
           "id": "grid-doe-odin-new-jersey-202612071559",
@@ -1045,7 +1062,7 @@
         "region": "Los Angeles",
         "name": "Los Angeles",
         "incidents": 1,
-        "customer_hours": 104288,
+        "customer_hours": 104298,
         "coverage": 0.38,
         "largest": {
           "id": "grid-ladwp-los-angeles-202612020301",
@@ -1062,7 +1079,7 @@
         "region": "Endeavour Energy area",
         "name": "Western Sydney, Illawarra and South Coast (NSW)",
         "incidents": 1,
-        "customer_hours": 113030,
+        "customer_hours": 113049,
         "coverage": 0.38,
         "largest": {
           "id": "grid-endeavour-energy-endeavour-energy-area-202612070443",
@@ -1252,7 +1269,7 @@
         "region": "Tasmania",
         "name": "Tasmania",
         "incidents": 0,
-        "customer_hours": 19964,
+        "customer_hours": 19988,
         "coverage": 0.38,
         "largest": null,
         "causes": [],
@@ -1659,7 +1676,7 @@
         "region": "North of Scotland",
         "name": "North of Scotland (SSEN, SHEPD)",
         "incidents": 0,
-        "customer_hours": 33003,
+        "customer_hours": 33005,
         "coverage": 0.38,
         "largest": null,
         "causes": [],
@@ -1758,7 +1775,7 @@
         "region": "Utah",
         "name": "Utah",
         "incidents": 0,
-        "customer_hours": 45912,
+        "customer_hours": 45914,
         "coverage": 0.38,
         "largest": null,
         "causes": [],
@@ -1780,7 +1797,7 @@
         "region": "Idaho",
         "name": "Idaho (south-east)",
         "incidents": 0,
-        "customer_hours": 25883,
+        "customer_hours": 25884,
         "coverage": 0.38,
         "largest": null,
         "causes": [],
@@ -1791,7 +1808,7 @@
         "region": "Washington",
         "name": "Washington (south-central)",
         "incidents": 0,
-        "customer_hours": 2309,
+        "customer_hours": 2328,
         "coverage": 0.38,
         "largest": null,
         "causes": [],
@@ -1813,7 +1830,7 @@
         "region": "Colorado",
         "name": "Colorado",
         "incidents": 0,
-        "customer_hours": 18293,
+        "customer_hours": 18295,
         "coverage": 0.38,
         "largest": null,
         "causes": [],
@@ -1868,7 +1885,7 @@
         "region": "Kansas",
         "name": "Kansas",
         "incidents": 0,
-        "customer_hours": 33272,
+        "customer_hours": 33273,
         "coverage": 0.38,
         "largest": null,
         "causes": [],
@@ -1923,7 +1940,7 @@
         "region": "Tennessee",
         "name": "Tennessee",
         "incidents": 0,
-        "customer_hours": 72419,
+        "customer_hours": 72540,
         "coverage": 0.38,
         "largest": null,
         "causes": [],
@@ -2000,7 +2017,7 @@
         "region": "Idaho",
         "name": "Idaho",
         "incidents": 0,
-        "customer_hours": 8949,
+        "customer_hours": 9044,
         "coverage": 0.38,
         "largest": null,
         "causes": [],
@@ -2055,7 +2072,7 @@
         "region": "Missouri",
         "name": "Missouri",
         "incidents": 0,
-        "customer_hours": 34797,
+        "customer_hours": 34799,
         "coverage": 0.38,
         "largest": null,
         "causes": [],
@@ -2066,7 +2083,7 @@
         "region": "Montana",
         "name": "Montana",
         "incidents": 0,
-        "customer_hours": 751,
+        "customer_hours": 770,
         "coverage": 0.38,
         "largest": null,
         "causes": [],
@@ -2870,7 +2887,7 @@
         "name": "Far North",
         "incidents": 0,
         "customer_hours": 564,
-        "coverage": 0.21,
+        "coverage": 0.22,
         "largest": null,
         "causes": [],
         "week": null
@@ -3333,7 +3350,7 @@
     },
     "loe-gpv": {
       "ok": true,
-      "error": "stale: the operator's data is from 2026-12-08T20:18:00Z"
+      "error": ""
     },
     "hoe-gpv": {
       "ok": true,

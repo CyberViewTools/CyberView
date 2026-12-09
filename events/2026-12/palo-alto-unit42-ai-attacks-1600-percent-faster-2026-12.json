@@ -1,10 +1,11 @@
 {
-  "title": "Palo Alto Networks reports AI-driven attacks issued commands far faster than humans, per Jerusalem Post",
+  "duplicate_of": "unit42-autonomous-ai-agent-campaigns-2026-11",
+  "title": "Palo Alto Networks reports an AI agent issued commands far faster than human operators in attacks it tracked",
   "date": "2026-12-02",
-  "date_note": "The Jerusalem Post page, published 2 December, says the study was released the previous week and gives no exact day.",
+  "date_note": "The Palo Alto Networks report is dated 24 November; the date stays at 2 December, the day the event was first recorded from the Jerusalem Post article.",
   "category": "report",
   "severity": 2,
-  "status": "developing",
+  "status": "official",
   "org": "Palo Alto Networks (Unit 42)",
   "sector": "Cross-sector",
   "country": "Israel",
@@ -20,10 +21,10 @@
   "tags": [
     "ai-enabled"
   ],
-  "summary": "The Jerusalem Post reports a Palo Alto Networks study of attacks detected from July to September 2026 against organizations in government, logistics, industrial, agricultural, hospitality and education. Palo Alto researchers say AI-driven attacks issued more than 800 commands in 140 minutes, one every 1.4 seconds, against 23.9 seconds for a human. Palo Alto says most attacks are still driven by humans.",
-  "plain": "A Palo Alto Networks study, as reported by the Jerusalem Post, says attacks using AI agents issued commands about every 1.4 seconds, while a human typically needs 23.9 seconds.",
-  "exec": "Palo Alto researchers say AI-driven attacks issued one command every 1.4 seconds, against 23.9 seconds for a human.",
-  "action": "Palo Alto researchers Noa Dekel and Tom Fakterman say the only effective defence is to deploy AI-based security systems able to detect such breaches at equal speed.",
+  "summary": "A Palo Alto Networks report on campaigns it tracked from July to September 2026 says the median gap between commands was 23.9 seconds while human operators did reconnaissance. It says the gap dropped to 1.4 seconds once an AI agent took over, and the agent executed about 800 unique commands in that attack. Palo Alto Networks says every observed campaign began with web shells on vulnerable web applications.",
+  "plain": "Palo Alto Networks says that when an AI agent took over an attack, the median gap between commands fell from 23.9 seconds to 1.4 seconds, and every campaign it observed began with a web shell.",
+  "exec": "Palo Alto Networks says an AI agent's median gap between commands was 1.4 seconds, against 23.9 seconds for human operators.",
+  "action": "Palo Alto Networks advises hardening internet-facing web applications, since web shells were the entry point in every campaign, and using AI-driven defences that identify patterns whatever the tools involved.",
   "sectors": {
     "values": [
       "government-facilities",
@@ -39,12 +40,16 @@
   },
   "evidence": [
     {
-      "url": "https://www.jpost.com/business-and-innovation/tech-and-start-ups/article-916883",
-      "quote": "can introduce more than 800 commands in only 140 minutes, or one every 1.4 seconds"
+      "url": "https://unit42.paloaltonetworks.com/autonomous-ai-agent-threat-campaigns",
+      "quote": "the median inter-command gap dropped to 1.4 seconds"
     },
     {
-      "url": "https://www.jpost.com/business-and-innovation/tech-and-start-ups/article-916883",
-      "quote": "AI-driven cyberattacks can generate one input every 1.4 seconds, while humans typically take 23.9 seconds."
+      "url": "https://unit42.paloaltonetworks.com/autonomous-ai-agent-threat-campaigns",
+      "quote": "with a median inter-command gap of 23.9 seconds"
+    },
+    {
+      "url": "https://unit42.paloaltonetworks.com/autonomous-ai-agent-threat-campaigns",
+      "quote": "the AI agent executed about 800 unique commands at an inhuman pace."
     },
     {
       "url": "https://www.jpost.com/business-and-innovation/tech-and-start-ups/article-916883",
@@ -53,34 +58,46 @@
   ],
   "sources": [
     {
+      "name": "Palo Alto Networks Unit 42",
+      "url": "https://unit42.paloaltonetworks.com/autonomous-ai-agent-threat-campaigns",
+      "published": "2026-11-24"
+    },
+    {
       "name": "The Jerusalem Post",
       "url": "https://www.jpost.com/business-and-innovation/tech-and-start-ups/article-916883",
       "published": "2026-12-02"
     }
   ],
-  "source_tier": "established",
+  "source_tier": "primary",
   "validation": {
-    "state": "single_source",
-    "checked_at": "2026-12-02T17:42:57Z",
-    "note": "Only the Jerusalem Post article was read; the Unit 42 report itself could not be found in searches, so the figures are as relayed by that publisher."
+    "state": "primary",
+    "checked_at": "2026-12-09T13:20:00Z",
+    "note": "Unit 42's own report was read in full (published 24 November 2026); the Jerusalem Post article relays the same study."
   },
   "report": {
     "publisher": "Palo Alto Networks (Unit 42)",
     "publisher_type": "vendor",
+    "doc_id": "",
+    "published": "2026-11-24",
     "key_findings": [
-      "More than 800 commands in 140 minutes, one every 1.4 seconds, against 23.9 seconds for a human.",
-      "Attacks detected from July to September 2026 targeted government, logistics, industrial, agricultural, hospitality and education organizations.",
-      "Palo Alto says most attacks are still driven by humans rather than fully autonomous AI."
+      "Unit 42 tracked campaigns from July to September 2026 against government, logistics, hospitality, manufacturing, agriculture and education targets.",
+      "In every observed campaign, initial access came from web shells deployed on vulnerable web applications.",
+      "In one attack the median gap between commands fell from 23.9 seconds (human reconnaissance) to 1.4 seconds once an AI agent took over.",
+      "AI operators used section headers in shell commands in every campaign, which Unit 42 describes as a fingerprint.",
+      "Unit 42 says it recovered no compiled backdoors, C2 frameworks or shellcode loaders; the agents mostly used single-use scripts and open-source tools."
     ],
     "recommendations": [
-      "Deploy AI-based security systems able to detect such breaches at equal speed."
+      "Harden internet-facing web applications, since web shells were the entry point in every campaign.",
+      "Hunt for AI-specific markers such as section delimiters and reasoning comments in scripts.",
+      "For self-managed GitLab, enforce MFA, enable sign-in rate limiting, restrict access by IP where possible and keep instances updated.",
+      "Use AI-driven defences that identify patterns regardless of the tools involved."
     ],
-    "iocs_available": false,
-    "read_depth": "secondary",
-    "url": "https://www.jpost.com/business-and-innovation/tech-and-start-ups/article-916883"
+    "iocs_available": true,
+    "read_depth": "full",
+    "url": "https://unit42.paloaltonetworks.com/autonomous-ai-agent-threat-campaigns"
   },
   "first_seen": "2026-12-02T17:42:57Z",
-  "updated_at": "2026-12-02T18:09:33Z",
+  "updated_at": "2026-12-09T13:20:00Z",
   "review": {
     "state": "corrected",
     "at": "2026-12-02T18:09:49Z",

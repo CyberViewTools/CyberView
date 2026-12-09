@@ -49,6 +49,8 @@ export const leaveCollectToActions = (left, lastCollectAt, freshMin = 25, now = 
 /** Pure: the least time left before the hard stop at which a worker of this role is still started (else its item stays
  *  queued for the next span). Measured 23 to 25 November: researchers take 2 to 4 minutes (p75), reviewers, updaters
  *  and follow-ups 1.5 to 2.5; a worker cut off at the stop writes nothing but is still billed for what it read. */
+/** Pure: the sorting desk runs in the research span unless config/pipeline.json flow.sort_in_span is false. */
+export const sortInSpan = (pipe) => ((pipe || {}).flow || {}).sort_in_span !== false;
 export const minStartMs = (role) => { const b = String(role || "").replace(/-deep$/, "");
   return b === "researcher" || b === "gap" ? 4 * 6e4 : ["reviewer", "updater", "followup", "fixer"].includes(b) ? 150000 : 90000; };
 
@@ -729,6 +731,20 @@ async function flow() {
     // the model follows the work (scripts/lib/routing.mjs): deep batches of the sweep plan and the update plan run on the deep roles
     const work = mixWork(batches.map((b) => [researcherRole(sp, b), b]), rb.map((_, i) => ["reviewer", i + 1])).concat(ub.map((_, i) => [roleFor("updater", ud.includes(i + 1), MODELS), i + 1]), gb.map((b) => ["grid", b.batch]), ob.map((b) => ["outage", b.batch]));
     const core = work.length;                               // research, review, update, grid and outage work; the rest is scheduled
+    // the sorting desk rides the research span on the subscription (owner, 2026-12-08: "we change it to subscription"). Its
+    // GitHub copy (job-sort.yml) is refused every model on the runner's sign-in, so from 7 to 8 December no story was sorted
+    // and the backlog grew past 3,700. Once per span, the Haiku triagers sort up to 40 stories each alongside the researchers.
+    let sortN = 0;
+    if (cycle === 1 && process.env.FLOW_RESEARCH !== "subagents" && sortInSpan(PIPE)) {
+      try {
+        sh("node", ["scripts/backlog.mjs", "auto"]);
+        const st = JSON.parse(sh("node", ["scripts/backlog.mjs", "status", "--json"]).stdout.trim() || "{}");
+        const { catchUp } = await import("./lib/research-mode.mjs"), T = catchUp(PIPE, st.waiting).triagers;
+        phase("sort-plan", sh("node", ["scripts/backlog.mjs", "plan", "--per", "40", "--max", String(T)]).out[0] || "");
+        sortN = ((plan("backlog-plan.json").batches) || []).filter((b) => b && b.length).length;
+        for (let i = 1; i <= sortN; i++) work.push(["backlog-triager", i]);
+      } catch (e) { phase("sort-plan", `not planned: ${String(e && e.message || e).slice(0, 120)}`); }
+    }
     // ransomware and extortion leak-site claims: claims checkers look for the victim's, a regulator's or the press's word
     const cd = claimsDesk(run, CW, CPER, can.claims); if (cd.note) phase("claims-plan", cd.note); cd.batches.forEach((b) => work.push(["claims", b.batch]));
     // the follow-up desk: every FOLLOW minutes a script plans the events that are due; no due event, no worker. While
@@ -756,7 +772,13 @@ async function flow() {
       // record what the grid workers found (validated; a cyber cause becomes a lead for the next cycle's researchers)
       for (const b of gb) { try { if (existsSync(join(DATA, b.out))) phase("grid-apply", sh("node", ["scripts/grid-desk.mjs", "apply", b.out], 60000).out[0] || ""); else phase("grid-apply", `batch ${b.batch}: no out file`); } catch {} }
       if (ob.length) for (const n of outageApply(ob, oNote)) phase("outage-apply", n);
-      phase("work", `${res.filter((r) => r && r.ok).length} of ${work.length} worker(s) finished (${batches.length} researcher, ${rb.length} reviewer, ${ub.length} updater, ${gb.length} grid, ${ob.length} outage${work.some((w) => w[0] === "gap") ? `, ${work.filter((w) => w[0] === "gap").length} gap` : ""}${work.some((w) => baseRole(w[0]) === "followup") ? ", follow-up desk" : ""}${work.some((w) => /-deep$/.test(w[0])) ? `; ${work.filter((w) => /-deep$/.test(w[0])).length} on the deep model` : ""}); $${res.reduce((s, r) => s + ((r && r.cost) || 0), 0).toFixed(2)}`);
+      if (sortN) {
+        const sorted = res.filter((r) => r && r.ok && baseRole(r.role) === "backlog-triager").length;
+        phase("sort-apply", `${sorted} of ${sortN} triager(s) finished; ` + (sh("node", ["scripts/backlog.mjs", "apply", "--hold"]).out[0] || ""));
+        // the heartbeat only when a triager finished, so a failing sorter never looks like a running one
+        if (sorted) { try { const st = readStatus(); st.last_sort_at = nowIso(); writeJson(join(DATA, "status.json"), st); } catch {} }
+      }
+      phase("work", `${res.filter((r) => r && r.ok).length} of ${work.length} worker(s) finished (${batches.length} researcher, ${rb.length} reviewer, ${ub.length} updater, ${gb.length} grid, ${ob.length} outage${sortN ? `, ${sortN} triager` : ""}${work.some((w) => w[0] === "gap") ? `, ${work.filter((w) => w[0] === "gap").length} gap` : ""}${work.some((w) => baseRole(w[0]) === "followup") ? ", follow-up desk" : ""}${work.some((w) => /-deep$/.test(w[0])) ? `; ${work.filter((w) => /-deep$/.test(w[0])).length} on the deep model` : ""}); $${res.reduce((s, r) => s + ((r && r.cost) || 0), 0).toFixed(2)}`);
       if (batches.length) {
         const chk = sh("node", ["scripts/sweep-plan.mjs", "check"]); phase("check", chk.out[0] || "");
         // no retry while the pool is parked (the plan's limit holds and no API fallback is available): the stories stay in

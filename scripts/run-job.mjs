@@ -51,6 +51,9 @@ export const leaveCollectToActions = (left, lastCollectAt, freshMin = 25, now = 
  *  and follow-ups 1.5 to 2.5; a worker cut off at the stop writes nothing but is still billed for what it read. */
 /** Pure: the sorting desk runs in the research span unless config/pipeline.json flow.sort_in_span is false. */
 export const sortInSpan = (pipe) => ((pipe || {}).flow || {}).sort_in_span !== false;
+/** Pure: triagers per span: catch_up.backlog_triagers (or 4), at most half the parallel slots and at least 1. */
+export const sortTriagers = (pipe, maxpar) => { const c = (pipe || {}).catch_up || {}, want = Number(c.backlog_triagers) || 4;
+  return Math.max(1, Math.min(want, Math.floor((Number(maxpar) || 2) / 2))); };
 export const minStartMs = (role) => { const b = String(role || "").replace(/-deep$/, "");
   return b === "researcher" || b === "gap" ? 4 * 6e4 : ["reviewer", "updater", "followup", "fixer"].includes(b) ? 150000 : 90000; };
 
@@ -737,12 +740,14 @@ async function flow() {
     let sortN = 0;
     if (cycle === 1 && process.env.FLOW_RESEARCH !== "subagents" && sortInSpan(PIPE)) {
       try {
-        sh("node", ["scripts/backlog.mjs", "auto"]);
-        const st = JSON.parse(sh("node", ["scripts/backlog.mjs", "status", "--json"]).stdout.trim() || "{}");
-        const { catchUp } = await import("./lib/research-mode.mjs"), T = catchUp(PIPE, st.waiting).triagers;
+        // one plan call only (about 30 s): the collect phase already ran the rules, and a status call would cost another
+        // 30 s. The first span (2026-12-09 03:06) spent 80 s here, queued the triagers behind 15 workers, and ran out of time
+        // before any worker started. Triagers (Haiku, about a minute) now go to the FRONT of the queue, at most half the
+        // parallel slots, so researchers start beside them.
+        const T = sortTriagers(PIPE, MAXPAR);
         phase("sort-plan", sh("node", ["scripts/backlog.mjs", "plan", "--per", "40", "--max", String(T)]).out[0] || "");
         sortN = ((plan("backlog-plan.json").batches) || []).filter((b) => b && b.length).length;
-        for (let i = 1; i <= sortN; i++) work.push(["backlog-triager", i]);
+        work.unshift(...Array.from({ length: sortN }, (_, i) => ["backlog-triager", i + 1]));
       } catch (e) { phase("sort-plan", `not planned: ${String(e && e.message || e).slice(0, 120)}`); }
     }
     // ransomware and extortion leak-site claims: claims checkers look for the victim's, a regulator's or the press's word

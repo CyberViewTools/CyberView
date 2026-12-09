@@ -1,0 +1,31 @@
+{
+ "job": "analysis",
+ "started_at": "2026-12-09T11:02:45Z",
+ "finished_at": "2026-12-09T11:10:00Z",
+ "model": "claude-opus-5-5",
+ "searches": [
+  "q.mjs find --since 2026-12-02 --limit 300",
+  "q.mjs find --since 2026-12-08 --limit 120",
+  "q.mjs find 'Cobalt Strike' --since 2026-12-01",
+  "q.mjs find Retain24 --since 2026-12-01",
+  "q.mjs find PeopleSoft --since 2026-11-01",
+  "q.mjs find quantum --since 2026-11-28",
+  "q.mjs find exploited --since 2026-12-02",
+  "q.mjs find AI --since 2026-12-06"
+ ],
+ "pages_read": [],
+ "added": [],
+ "updated": [],
+ "skipped": [],
+ "open_leads": [
+  {"title": "Possible duplicate: two Portugal Ministry of Justice defacement records", "url": "", "note": "portugal-justice-ministry-portal-defacement-2026-12 (Dec 8, EFE) and pt-ministry-of-justice-portal-defacement-2026-12-07 (Dec 7, Observador) describe the same defacement; neither is marked duplicate. Analysis uses the Dec 8 record. Merge on the update desk.", "priority": "medium"},
+  {"title": "Possible duplicate: two Nestlé / Emperador claim records", "url": "", "note": "nestle-investigates-possible-cyberattack-emperador-claim-2026-12 and nestle-emperador-claim-80-million-2026-12 cover the same claim. Analysis uses the first.", "priority": "low"},
+  {"title": "Possible duplicate: two Canadian Cyber Centre AI-and-cryptography records", "url": "", "note": "cccs-ai-advances-cryptography-future-threats-guidance-2026-12 (kept from yesterday) and cyber-centre-ai-advances-prepare-cryptographic-threats-2026-12 (Dec 5) look like the same statement; check and merge.", "priority": "low"},
+  {"title": "Retain24: which retailers and what card data", "url": "", "note": "No retailer on file names Retain24 yet; if one does, add a stated link from retain24-gift-card-hacker-attack-2026-12 with the retailer's notice URL.", "priority": "medium"},
+  {"title": "Fortra 'AI-driven cybersecurity event': scope and the three other products", "url": "", "note": "Fortra's findings are preliminary; update the event and the ripple when Fortra names the products or says whether any build or licence material left its control.", "priority": "high"},
+  {"title": "Woolworths and Australia Post both discovered access on Dec 4", "url": "", "note": "Grouped by timing only. If any source names a shared attacker or supplier, upgrade the edge to stated with that URL.", "priority": "medium"}
+ ],
+ "failed_sites": [],
+ "notes": "Rewrote data/analysis.json (12 patterns) and data/ripples.json (10 items); saved data/snapshots/analysis/2026-12-09.json. New since yesterday: Fortra Cobalt Strike licence revocation added to the tools pattern (renamed tools-and-build-pipelines) and the AI pattern; Retain24 and Illinois Central College added to supplier-cascades; Mitel MiCollab and CubeCart added to exploited-now; Hyundai Card, Verivox and the JPMorgan claim (labelled as disputed) added to finance; Australia Post, Monash IVF and the Nestlé claim added to the retail pattern, now consumer-databases-australia-and-beyond (kind timing); Portugal (justice portal, EPAL), JPCERT Kimsuky added to public-bodies-and-state-actors; CYTUR maritime report to industry; Swiss reporting figures to the Hong Kong pattern as comparison only. Corrected yesterday's Greek narrative: the GSIS event is dated Dec 4, two days before the Dec 6 Taxisnet advice, not a week. No new stated edges: every stated edge (Bazaarvoice, KARTE, MetaM, Spectra, MAS) was already in the earlier event's links with its URL, checked with q.mjs get. Azalea (Dec 1) and the dm, PLAID and Air Premia records are anchors dated before the window, labelled as such. Ripples: added Fortra, Australia Post and Retain24; dropped the State Department, Standard Chartered and URMC items (still covered in patterns). No pages read; no events added. One command (a shell loop with output redirection to /dev/null) was refused by the worker guard for redirection; reran as plain single q.mjs calls. The first full 7-day find output was saved by the harness to a folder this worker may not read, so the window was reviewed through narrower finds plus yesterday's analysis.",
+ "unfinished": []
+}

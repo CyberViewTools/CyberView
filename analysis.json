@@ -1,13 +1,13 @@
 {
- "generated_at": "2026-12-08T11:20:00Z",
- "summary": "Three threads run through the week of Dec 1-8. First, the cryptography story: after the NSA's call to accelerate, Anthropic and OpenAI said unreleased models found weaknesses in some internet cryptography, the UK NCSC confirmed a separate threat, and the Ethereum Foundation said BN254 should be treated as insecure. Second, attackers keep entering through the services companies share: review, marketing, call-centre, SaaS-management and pension vendors, and now a software publisher's own build system (HashiCorp says its CI was misused; researchers say release-signing keys appear exposed). Third, groups of related companies reported incidents days apart without any source linking them: NHN Cloud, NHN Techorus and NHN Payco (5.7 million users) in Korea and Japan, and LG Energy Solution and LG CNS. Microsoft says an Exchange Server SE flaw is exploited with no update yet. Inferred links are labelled as such; timing alone is never treated as cause.",
+ "generated_at": "2026-12-09T11:20:00Z",
+ "summary": "Four threads run through the week of Dec 2-8. First, cryptography: after the NSA's call to accelerate, Anthropic and OpenAI said unreleased models found weaknesses in some internet cryptography, the UK NCSC confirmed a separate threat, and the Ethereum Foundation said BN254 should be treated as insecure. Second, attackers keep entering through the services companies share: review, marketing, call-centre, SaaS-management and pension vendors, and now gift-card supplier Retain24, whose cards are used in over 130 Scandinavian retail chains. Third, the tools defenders and developers rely on were themselves hit: Fortra revoked every Cobalt Strike licence key after what it calls an 'AI-driven cybersecurity event', and HashiCorp's CI secrets were taken. Fourth, large consumer databases in Australia (Woolworths twice, Australia Post with about 5 million customers, Monash IVF) and Korea (NHN Payco, Hyundai Card) reported incidents days apart, with no source linking them. Microsoft says an Exchange Server SE flaw is exploited with no update yet. Inferred links are labelled as such; timing alone is never treated as cause.",
  "patterns": [
   {
    "id": "post-quantum-push",
    "title": "Cryptography week: AI labs report weaknesses, UK NCSC confirms a separate threat, Ethereum Foundation drops BN254, regulators and exchanges move dates forward",
    "kind": "inferred",
    "confidence": 2,
-   "narrative": "Within a week the question of when public-key cryptography must be replaced moved from planning to deadlines. The NSA told national security system owners to 'immediately accelerate'; eight technology companies backed US guidance and Cloudflare moved its full post-quantum target from 2029 to 2027. On Dec 5 Anthropic and OpenAI said researchers at each company separately found weaknesses in some internet cryptography while testing unreleased models, that NIST's post-quantum standards are not affected and that there is no immediate threat to the public. The UK NCSC confirmed a new threat to algorithms in use that it says is separate from Anthropic's research. On Dec 6 an Ethereum Foundation post said the BN254 curve should be treated as insecure and advised Tornado Cash users to withdraw. Binance and River are moving cold-storage bitcoin to addresses whose public keys have never appeared on-chain. Agencies and supervisors in the UK, Germany, Sweden, Italy, Poland, France, Spain, India, Canada, Korea and Israel issued their own calls, and a check reported by Mediapool found 11 of 22 Bulgarian banks already support hybrid post-quantum TLS. For defenders: inventory where RSA, elliptic-curve and pairing-based keys protect long-lived data (VPN, TLS, code signing, archives, zero-knowledge systems) and ask vendors for dates.",
+   "narrative": "Within a week the question of when public-key cryptography must be replaced moved from planning to deadlines. On Dec 2 the NSA told national security system owners to 'immediately accelerate'; eight technology companies backed US guidance and Cloudflare moved its full post-quantum target from 2029 to 2027. On Dec 5 Anthropic and OpenAI said researchers at each company separately found weaknesses in some internet cryptography while testing unreleased models, that NIST's post-quantum standards are not affected and that there is no immediate threat to the public. The UK NCSC confirmed a new threat to algorithms in use that it says is separate from Anthropic's research. On Dec 6 an Ethereum Foundation post said the BN254 curve should be treated as insecure and advised Tornado Cash users to withdraw. Binance and River are moving cold-storage bitcoin to addresses whose public keys have never appeared on-chain. Agencies and supervisors in the UK, Germany, Sweden, Italy, Poland, France, Spain, India, Canada, Korea and Israel issued their own calls, and the European Commission said Europe is preparing while seeing no immediate threat. For defenders: inventory where RSA, elliptic-curve and pairing-based keys protect long-lived data (VPN, TLS, code signing, archives, zero-knowledge systems) and ask vendors for dates.",
    "caveat": "No source says the government statements were coordinated; grouping them is our inference from timing and subject. Which algorithms are weakened has not been published, and the NCSC says its threat is separate from Anthropic's work. Claims that P-256 or RSA-2048 are broken are unverified and not treated as fact. The Block, not Binance, places the cold-storage moves alongside the labs' statement. Officials repeat that there is no immediate threat.",
    "event_ids": [
     "nsa-urges-accelerated-post-quantum-cryptography-migration-2026-12",
@@ -27,6 +27,7 @@
     "amf-france-post-quantum-cryptography-transition-call-2026-12",
     "bank-of-england-urges-banks-speed-quantum-resistant-encryption-2026-12",
     "bank-of-spain-warns-ai-quantum-cyber-risks-could-disrupt-payments-2026-12",
+    "eu-commission-regnier-quantum-ai-encryption-no-immediate-threat-2026-12",
     "cert-in-ciad-2026-0063-ai-quantum-cryptography-advisory-2026-12",
     "cccs-ai-advances-cryptography-future-threats-guidance-2026-12",
     "korea-msit-pqc-transition-private-guideline-2026-12",
@@ -50,11 +51,11 @@
   },
   {
    "id": "supplier-cascades",
-   "title": "One supplier, many victims: Bazaarvoice, KARTE, MetaM and Spectra keep spreading; Triple Whale, oRo's applog, Liberty Mutual's photo vendor and NYCERS's vendor join them",
+   "title": "One supplier, many victims: Bazaarvoice, KARTE, MetaM and Spectra keep spreading; gift-card supplier Retain24, Triple Whale, oRo's applog and NYCERS's vendor join them",
    "kind": "stated",
    "confidence": 3,
-   "narrative": "Each named supplier link below is stated by a victim or by the supplier. Reviews: Manor and Betty Bossi joined dm, Noel Leeming, HEMA and Power in naming the breach at review provider Bazaarvoice. Japan: TV Tokyo and Raksul are the latest of dozens of companies naming PLAID's KARTE, and Jiji, citing MM Research Institute, counts 52 breaches through outsourced services in November. Korea: Samsung Fire is the third named customer of call-centre contractor MetaM, which now says some employees' login IDs and passwords were also exposed; Nate's support email system is run by Spectra. New this week: Scanlan Theodore customers were told their data may have been accessed at analytics firm Triple Whale, whose co-founder says about a third of its clients were affected; Liberty Mutual says a third-party photo-submission vendor had an incident after the Redwire group emailed its customers; the NYC Comptroller says the attack on NYCERS hit a third-party vendor, not NYCERS itself; Kyoto City's emergency alert service is suspended after suspected access at its operator Arcadia. oRo's applog SaaS-management service is the most serious for others: oRo says the IDs, passwords, API keys, client secrets and two-factor settings its customers stored for integrations were taken. For defenders: if you used applog, rotate every credential you registered there; for every vendor, ask what data and which keys it holds.",
-   "caveat": "Each named supplier link is stated by the victim or supplier; counts are each company's own. Triple Whale's 'one third of clients' is its co-founder's estimate. The NYCERS vendor is not named. Whether Kyoto City's operator incident led to any leak is unconfirmed (Arcadia reports none). No source ties the different suppliers to one attacker. The dm, PLAID and MetaM anchors predate this window.",
+   "narrative": "Each named supplier link below is stated by a victim or by the supplier. Reviews: Manor and Betty Bossi joined dm, Noel Leeming, HEMA and Power in naming the breach at review provider Bazaarvoice. Japan: TV Tokyo and Raksul are the latest of dozens of companies naming PLAID's KARTE, and Jiji, citing MM Research Institute, counts 52 breaches through outsourced services in November. Korea: Samsung Fire is the third named customer of call-centre contractor MetaM, which now says some employees' login IDs and passwords were also exposed; Nate's support email system is run by Spectra. New on Dec 8: Norwegian and Swedish media report that gift-card supplier Retain24, whose cards are used in over 130 Scandinavian retail chains, had gift-card information accessed and paused sales of new cards; no retailer on file has yet named it. Also this week: Scanlan Theodore customers were told their data may have been accessed at analytics firm Triple Whale; Liberty Mutual says a third-party photo-submission vendor had an incident; the NYC Comptroller says the attack on NYCERS hit a third-party vendor; Kyoto City's emergency alert service is suspended after suspected access at its operator Arcadia; Illinois Central College says employee data on its Oracle PeopleSoft platform may have been accessed through a vulnerability (it learned of this on June 24). oRo's applog SaaS-management service is the most serious for others: oRo says the IDs, passwords, API keys, client secrets and two-factor settings its customers stored for integrations were taken. For defenders: if you used applog, rotate every credential you registered there; if you sell Retain24 gift cards, check balances and redemptions for unusual activity; for every vendor, ask what data and which keys it holds.",
+   "caveat": "Each named supplier link is stated by the victim or supplier; counts are each company's own. Retain24's reach is the media's count of chains using its cards, not a count of affected customers, and what gift-card data was accessed is not stated. Triple Whale's 'one third of clients' is its co-founder's estimate. The NYCERS vendor is not named. The Illinois Central College incident dates from June and is not tied to any other PeopleSoft customer. No source ties the different suppliers to one attacker. The dm, PLAID and MetaM anchors predate this window.",
    "event_ids": [
     "dm-review-provider-breach-2026-11",
     "hema-bazaarvoice-review-provider-breach-2026-12",
@@ -69,10 +70,12 @@
     "metam-supplementary-notice-employee-credentials-2026-12",
     "spectra-korea-counselling-solution-unauthorized-access-2026-12",
     "nate-outsourced-support-email-system-spectra-breach-2026-12",
+    "retain24-gift-card-hacker-attack-2026-12",
     "scanlan-theodore-triple-whale-breach-2026-12",
     "liberty-mutual-vendor-photo-breach-redwire-2026-12",
     "nycers-third-party-vendor-cyber-attack-2026-12",
     "kyoto-city-arcadia-speecan-raiden-access-2026-12",
+    "illinois-central-college-peoplesoft-employee-data-breach-2026-12",
     "oro-applog-unauthorized-access-credentials-leaked-2026-12",
     "fina-croatia-website-users-data-breach-vendor-attack-2026-12",
     "clark-insurance-manager-service-provider-flaw-customer-bank-data-2026-12",
@@ -123,18 +126,20 @@
   },
   {
    "id": "exploited-now",
-   "title": "Exploited now: Exchange Server SE with no update yet, Veeam Service Provider Console, Acronis Backup, PingIDM, Xen Orchestra, OpenEMR",
+   "title": "Exploited now: Exchange Server SE with no update yet, Mitel MiCollab with no update yet, Veeam Service Provider Console, Acronis Backup, PingIDM, Xen Orchestra, CubeCart, OpenEMR",
    "kind": "stated",
    "confidence": 3,
-   "narrative": "Each item is stated as exploited by an agency, vendor or researcher. The most urgent is new: on Dec 6 Microsoft said CVE-2026-145693 in Outlook Web Access on Exchange Server Subscription Edition, at any update level, is exploited; a crafted email opened in OWA runs script in the browser, there is no security update yet and Microsoft points to a mitigation. Backup and virtualization consoles follow: the Canadian Cyber Centre says the two critical Veeam Service Provider Console flaws (CVE-2026-58072, CVE-2026-58073) are exploited, CISA added Acronis Backup CVE-2026-87887 to KEV on Dec 3 (Acronis confirms limited, targeted exploitation against cPanel & WHM), and a public exploit is listed for the exploited Xen Orchestra authentication bypass CVE-2026-133469. Identity: CISA added PingIDM CVE-2026-80325 and CVE-2026-80326 on Dec 4. VulnCheck reports attacks on OpenEMR through eight CVEs. Apply the Exchange mitigation today; backup and hypervisor consoles give an attacker the restore path and every tenant at once.",
-   "caveat": "Exploitation is as reported by each agency or vendor; scale and actors are mostly unknown. The Veeam exploitation is the Cyber Centre's reading of open-source reporting. Microsoft has not said who is exploiting the Exchange flaw or how widely.",
+   "narrative": "Each item is stated as exploited by an agency, vendor or researcher. Two have no fix yet. On Dec 6 Microsoft said CVE-2026-145693 in Outlook Web Access on Exchange Server Subscription Edition, at any update level, is exploited; a crafted email opened in OWA runs script in the browser, and Microsoft points to a mitigation. Mitel's MISA-2026-0015 says flaws in MiCollab 10.3 and earlier and MiVoice Business SVI are actively exploited and updates are still in development. Backup and virtualization consoles follow: the Canadian Cyber Centre says the two critical Veeam Service Provider Console flaws (CVE-2026-58072, CVE-2026-58073) are exploited, CISA added Acronis Backup CVE-2026-87887 to KEV on Dec 3 (Acronis confirms limited, targeted exploitation against cPanel & WHM), and a public exploit is listed for the exploited Xen Orchestra authentication bypass CVE-2026-133469. Identity: CISA added PingIDM CVE-2026-80325 and CVE-2026-80326 on Dec 4. CubeCart says a pre-authentication code-execution flaw was exploited on Dec 2, and VulnCheck reports attacks on OpenEMR through eight CVEs. Apply the Exchange mitigation today, take MiCollab off the internet or restrict it until Mitel ships updates, and treat backup and hypervisor consoles as top priority: they give an attacker the restore path and every tenant at once.",
+   "caveat": "Exploitation is as reported by each agency or vendor; scale and actors are mostly unknown. The Veeam exploitation is the Cyber Centre's reading of open-source reporting. Mitel lists no CVE identifiers. Microsoft has not said who is exploiting the Exchange flaw or how widely. No source links these flaws to one actor; grouping them is by status only.",
    "event_ids": [
     "microsoft-exchange-se-owa-xss-cve-2026-145693-exploited-2026-12",
+    "mitel-micollab-mivb-svi-misa-2026-0015-exploited-2026-12",
     "veeam-vspc-cve-2026-58072-58073-exploited-2026-12",
     "acronis-backup-cpanel-plesk-cve-2026-87887-kev-2026-12",
     "liquid-web-plesk-control-panel-access-restriction-2026-12",
     "xen-orchestra-cve-2026-133469-public-exploit-listed-2026-12",
     "ping-identity-pingidm-cve-2026-80325-80326-kev-2026-12",
+    "cubecart-ghsa-86w8-pwv3-4vph-session-deserialization-rce-exploited-2026-12",
     "openemr-exploitation-vulncheck-canaries-2026-12"
    ],
    "edges": [
@@ -142,35 +147,39 @@
    ]
   },
   {
-   "id": "build-pipelines",
-   "title": "Build pipelines and developer tools: HashiCorp CI secrets taken, pnpm (CVSS 10), fake GitHub repositories, TeamViewer and TeamCity",
+   "id": "tools-and-build-pipelines",
+   "title": "The tools themselves: Fortra revokes every Cobalt Strike licence, HashiCorp CI secrets taken, pnpm (CVSS 10), fake GitHub repositories, TeamViewer and TeamCity",
    "kind": "inferred",
    "confidence": 2,
-   "narrative": "The week's software supply chain risk sat in the places code is built and fetched. Aikido Security and SafeDep say two HashiCorp bot accounts pushed workflows on Dec 5 that sent CI/CD secrets out of 12 repositories, and Aikido says release-signing keys appear to be among them; HashiCorp, per Flatt Security's summary of its advisory, found no evidence published releases were compromised and is restricting new releases. pnpm's path traversal CVE-2026-145650 (CVSS 10.0) lets a dependency write files outside the store, node-tar and Langflow have public proof-of-concept code, and JetBrains rates TeamCity CVE-2026-136858 at 9.1. Hundreds of fake GitHub repositories impersonating Windows apps lead to ClickFix infostealers, the same 'run this command' lure Vietnamese police warn about. TeamViewer fixed a critical chain in its clients. For defenders: verify HashiCorp downloads against signatures HashiCorp re-issues or confirms, pin and review CI workflow changes made by bot accounts, and update pnpm where builds pull untrusted packages.",
-   "caveat": "The HashiCorp key exposure is the researchers' assessment; HashiCorp says it found no tampered releases. None of the other flaws is reported exploited on file, and the fake repositories are not tied to any of the projects named. Grouping them is our inference from where they sit in the build chain.",
+   "narrative": "This week the risk sat in the tools that security teams and developers depend on. On Dec 8 Fortra took the Cobalt Strike download server offline and revoked all licence keys after what it calls an 'AI-driven cybersecurity event'; it says it currently believes customer information and download packages were not affected, is releasing Cobalt Strike 4.13.1 with reissued licences, and, per The Register, disabled some internet-facing services for three other products. Aikido Security and SafeDep say two HashiCorp bot accounts pushed workflows on Dec 5 that sent CI/CD secrets out of 12 repositories, and Aikido says release-signing keys appear to be among them; HashiCorp, per Flatt Security's summary of its advisory, found no evidence published releases were compromised. pnpm's path traversal CVE-2026-145650 (CVSS 10.0) lets a dependency write files outside the store, node-tar and Langflow have public proof-of-concept code, and JetBrains rates TeamCity CVE-2026-136858 at 9.1. Hundreds of fake GitHub repositories impersonating Windows apps lead to ClickFix infostealers, and Flare maps 59 GitHub accounts using fake GTA VI downloads to deliver Cobalt Strike. TeamViewer fixed a critical chain in its clients. For defenders: obtain Cobalt Strike and HashiCorp builds only from the vendor and check them against hashes and signatures the vendor confirms after the incident; keep detection for Cobalt Strike beacons current, since stolen or cracked copies are a common criminal tool; pin and review CI workflow changes made by bot accounts.",
+   "caveat": "Fortra's statement that customer data and packages were not affected is preliminary; it has not said what the 'AI-driven' event was or whether any build or key left its control. The HashiCorp key exposure is the researchers' assessment; HashiCorp says it found no tampered releases. No source links the Fortra and HashiCorp incidents. The fake repositories are not tied to Fortra's incident. Grouping these is our inference from where they sit in the tool chain.",
    "event_ids": [
+    "fortra-cobalt-strike-license-revocation-2026-12",
     "hashicorp-bot-accounts-ci-secret-theft-2026-12",
     "pnpm-global-virtual-store-path-traversal-cve-2026-145650-2026-12",
     "node-tar-cve-2026-140229-memory-exhaustion-poc-2026-12",
     "langflow-cve-2026-5027-public-poc-2026-12",
     "jetbrains-teamcity-agent-auth-bypass-cve-2026-136858-2026-12",
     "github-fake-windows-app-repos-clickfix-infostealer-2026-12",
+    "flare-fake-gta-vi-github-cobalt-strike-2026-12",
     "phu-tho-police-warn-fake-captcha-run-command-malware-2026-12",
     "teamviewer-critical-vulnerability-chain-tv-2026-1017-2026-12",
     "nodejs-announces-dec-9-security-releases-high-severity-2026-12"
    ],
    "edges": [
+    {"from": "hashicorp-bot-accounts-ci-secret-theft-2026-12", "to": "fortra-cobalt-strike-license-revocation-2026-12", "rel": "two software vendors' own infrastructure hit three days apart; no source links them", "basis": "timing"},
     {"from": "github-fake-windows-app-repos-clickfix-infostealer-2026-12", "to": "phu-tho-police-warn-fake-captcha-run-command-malware-2026-12", "rel": "same 'paste and run a command' lure; no shared operator stated", "basis": "inferred"}
    ]
   },
   {
    "id": "ai-run-intrusions",
-   "title": "AI-assisted intrusions in named cases: Interac, CrowdStrike's Apereo CAS victims, US agencies (NYT); FBI, India and the ECB respond",
+   "title": "AI named in intrusions: Fortra's 'AI-driven event', Interac, CrowdStrike's Apereo CAS victims, US agencies (NYT); FBI, India and the ECB respond",
    "kind": "inferred",
    "confidence": 2,
-   "narrative": "Victims and responders now name AI assistance in specific intrusions. Interac says an unauthorized party 'using AI-assisted methods' reached administrative reporting tools on Nov 23 (fewer than 3,600 institution customers and 4,300 staff affected; payments not affected). CrowdStrike says an LLM-assisted actor compromised Apereo CAS single sign-on at three logistics and insurance companies in October and took about 9,000 TOTP seeds. The New York Times, citing US officials, reports China-linked hackers most likely used ARTEX against US agencies; Sophos says one ARTEX campaign touched about 100 organizations, mostly financial; Microsoft describes an AI-assisted ISP intrusion. The response widened: the FBI issued a PSA on ARTEX-type tools, India's I4C and CERT-In warned banks and fintechs of AI-agent attacks on payments, the ECB is reviewing large banks' plans, Greece's digital governance chief said AI makes the attack on his secretariat harder to handle, and researchers count 7,596 new exposed ARTEX consoles since the GitHub takedown. For defenders: the techniques are familiar (exposed SSO, admin tools, stolen MFA seeds) but faster; patch Apereo CAS to 7.3.8.3 or later and rotate TOTP seeds if CAS was exposed.",
-   "caveat": "'AI-assisted' is each victim's or vendor's own description; none on file explains how it was determined. The NYT attribution is unverified (Reuters could not confirm). CrowdStrike names no adversary and no source links its campaign to ARTEX or to Interac. That these cases form one trend is our inference.",
+   "narrative": "Victims and responders now name AI in specific intrusions. Fortra calls the incident that led it to revoke every Cobalt Strike licence an 'AI-driven cybersecurity event'. Interac says an unauthorized party 'using AI-assisted methods' reached administrative reporting tools on Nov 23 (fewer than 3,600 institution customers and 4,300 staff affected; payments not affected). CrowdStrike says an LLM-assisted actor compromised Apereo CAS single sign-on at three logistics and insurance companies in October and took about 9,000 TOTP seeds. The New York Times, citing US officials, reports China-linked hackers most likely used ARTEX against US agencies; Sophos says one ARTEX campaign touched about 100 organizations, mostly financial; Microsoft describes an AI-assisted ISP intrusion. The response widened: the FBI issued a PSA on ARTEX-type tools, India's I4C and CERT-In warned banks and fintechs of AI-agent attacks on payments, the ECB is reviewing large banks' plans, Greece's digital governance chief said AI makes the attack on his secretariat harder to handle, and researchers count 7,596 new exposed ARTEX consoles since the GitHub takedown. For defenders: the techniques are familiar (exposed SSO, admin tools, stolen MFA seeds) but faster; patch Apereo CAS to 7.3.8.3 or later and rotate TOTP seeds if CAS was exposed.",
+   "caveat": "'AI-assisted' and 'AI-driven' are each victim's or vendor's own description; none on file explains how it was determined or what role AI played. The NYT attribution is unverified (Reuters could not confirm). CrowdStrike names no adversary and no source links its campaign, Fortra's incident or Interac to ARTEX. That these cases form one trend is our inference.",
    "event_ids": [
+    "fortra-cobalt-strike-license-revocation-2026-12",
     "interac-ai-assisted-reporting-tools-access-2026-12",
     "crowdstrike-llm-assisted-apereo-cas-intrusions-2026-12",
     "us-agencies-intrusions-artex-china-linked-nyt-2026-12",
@@ -198,25 +207,26 @@
   },
   {
    "id": "finance-under-pressure",
-   "title": "Payments and banks: NHN Payco (5.7 million users), Interac, Standard Chartered's suspension, iChange, an Israeli payment link; supervisors in Singapore, Korea, Abu Dhabi and the euro area act",
+   "title": "Payments and banks: NHN Payco (5.7 million users), Hyundai Card merchants, Interac, Standard Chartered's suspension, iChange; supervisors in Singapore, Korea, Abu Dhabi and the euro area act",
    "kind": "inferred",
    "confidence": 2,
-   "narrative": "Payment services carried much of the week's financial impact. NHN Payco says malware led to a leak of data on about 5.7 million users and 360,000 merchants; Interac says AI-assisted access reached its administrative reporting tools; Singapore wallet iChange reports unauthorized server access with card services still down; in Israel dozens of people received notices of repeated 1,200-shekel card charges linked to a computer firm's payment link. Standard Chartered took internet and mobile banking down over Dec 5-6 in several markets; the bank says it saw 'unusual but limited activity', and MAS says the group decided to add cybersecurity controls, days after MAS raised the sector's alert level following the Azalea and UOB Kay Hian incidents. Italy's Mooney confirms data theft. Supervisors are moving: Abu Dhabi's FSRA is reviewing Binance's governance and outsourcing after the October theft, the ECB is reviewing banks' AI-attack plans, and a Korean bill would fine financial firms up to 3% of revenue for hacking leaks. For financial firms: expect questions on vendors and customer portals, and warn customers about calls and messages quoting real account details.",
-   "caveat": "Only the MAS link to Azalea and UOB Kay Hian is stated. Standard Chartered has not described a breach, and no source ties its suspension to the Singapore incidents. The NHN Payco, Interac, iChange and Israeli cases share sector and week only. The Korean bill is a proposal.",
+   "narrative": "Payment services carried much of the week's financial impact, and Korea had two card and wallet cases on one day. On Dec 8 NHN Payco said malware led to a leak of data on about 5.7 million users and 360,000 merchants, and Hyundai Card said monitoring flagged unusually high query volume on a public merchant rewards-rate lookup page and that about 800,000 merchant records may have leaked. Interac says AI-assisted access reached its administrative reporting tools; Singapore wallet iChange reports unauthorized server access with card services down; in Israel dozens of people received notices of repeated 1,200-shekel card charges linked to a computer firm's payment link; Germany's Verivox says attackers used a website interface flaw to take customer data, in some cases IBANs. Standard Chartered took internet and mobile banking down over Dec 5-6 in several markets; the bank says it saw 'unusual but limited activity', and MAS says the group decided to add cybersecurity controls, days after MAS raised the sector's alert level following the Azalea and UOB Kay Hian incidents. Supervisors are moving: Abu Dhabi's FSRA is reviewing Binance's governance and outsourcing, the ECB is reviewing banks' AI-attack plans, and a Korean bill would fine financial firms up to 3% of revenue for hacking leaks. JPMorgan says it found no evidence for a dark-web claim about its data. For financial firms: rate-limit and monitor public lookup pages and APIs, expect questions on vendors and customer portals, and warn customers about calls and messages quoting real account details.",
+   "caveat": "Only the MAS link to Azalea and UOB Kay Hian is stated (Azalea's incident, dated Dec 1, is an anchor just before this window). Standard Chartered has not described a breach, and no source ties its suspension to the Singapore incidents. NHN Payco and Hyundai Card share country, sector and day only; Hyundai Card's leak is possible, not confirmed. The JPMorgan claim is unverified and the bank disputes it. The Korean bill is a proposal.",
    "event_ids": [
     "nhn-payco-data-breach-2026-12",
+    "hyundai-card-merchant-data-leak-2026-12",
     "interac-ai-assisted-reporting-tools-access-2026-12",
     "ichange-cybersecurity-incident-card-services-down-2026-12",
     "israel-isracard-1200-shekel-repeated-card-charges-zipcom-tranzila-2026-12",
+    "verivox-website-interface-data-theft-2026-12",
     "azalea-investment-management-data-breach-87000-investors-2026-12",
     "uob-kay-hian-cyber-incident-85000-clients-applicants-2026-12",
     "mas-alert-level-azalea-uob-kay-hian-incidents-2026-12",
     "standard-chartered-digital-banking-outage-2026-12",
-    "mooney-confirms-cyberattack-data-theft-h4x0r-laab-claim-2026-12",
     "binance-fsra-reviewing-governance-outsourcing-2026-12",
     "ecb-reviews-large-banks-ai-cyberattack-plans-2026-12",
     "korea-efta-amendment-hack-fine-3-pct-revenue-sbs-2026-12",
-    "seabank-indonesia-datavill-claim-denied-2026-12"
+    "jpmorgan-alleged-dark-web-data-claim-no-evidence-2026-12"
    ],
    "chain": [
     "azalea-investment-management-data-breach-87000-investors-2026-12",
@@ -227,15 +237,16 @@
    "edges": [
     {"from": "azalea-investment-management-data-breach-87000-investors-2026-12", "to": "mas-alert-level-azalea-uob-kay-hian-incidents-2026-12", "rel": "MAS raised the sector's alert level after this incident", "basis": "stated", "url": "https://www.asiaone.com/singapore/financial-institutions-heightened-alert-cybersecurity-incidents-mas"},
     {"from": "uob-kay-hian-cyber-incident-85000-clients-applicants-2026-12", "to": "mas-alert-level-azalea-uob-kay-hian-incidents-2026-12", "rel": "MAS raised the sector's alert level after this incident", "basis": "stated", "url": "https://www.asiaone.com/singapore/financial-institutions-heightened-alert-cybersecurity-incidents-mas"},
-    {"from": "mas-alert-level-azalea-uob-kay-hian-incidents-2026-12", "to": "standard-chartered-digital-banking-outage-2026-12", "rel": "Standard Chartered adds controls days after MAS raised its alert; MAS attributes the step to the bank's own decision", "basis": "timing"}
+    {"from": "mas-alert-level-azalea-uob-kay-hian-incidents-2026-12", "to": "standard-chartered-digital-banking-outage-2026-12", "rel": "Standard Chartered adds controls days after MAS raised its alert; MAS attributes the step to the bank's own decision", "basis": "timing"},
+    {"from": "nhn-payco-data-breach-2026-12", "to": "hyundai-card-merchant-data-leak-2026-12", "rel": "two Korean payment firms report merchant data leaks the same day; no link stated", "basis": "timing"}
    ]
   },
   {
    "id": "healthcare-and-research-data",
-   "title": "Hospitals and research data: Redwire contacts patients of URMC and others; Clinique Bizet cancels operations; Sonnen, Wockhardt, BDMS and Japan's health ministry report incidents",
+   "title": "Hospitals and research data: Redwire contacts patients of URMC and others; Monash IVF, Clinique Bizet, Sonnen, Wockhardt, BDMS and Japan's health ministry report incidents",
    "kind": "inferred",
    "confidence": 2,
-   "narrative": "The Redwire extortion group is going after medical research data and contacting people directly. It claims 3.4 million records from 521 University of Rochester Medical Center projects (URMC confirms suspicious activity on a research server and says the actor has contacted individuals and research partners), about 2.4 million from Mount Sinai, and research records from University of Chicago Medicine (which says some information is online); earlier it emailed Liberty Mutual customers and LifeStance confirmed unauthorized access after Redwire's claim. Care itself was disrupted in Paris, where Clinique Bizet cancelled scheduled operations. Bamberg prosecutors say data on about 225,000 Sonnen patients was taken in a ransomware attack; Indian drug maker Wockhardt reports ransomware; Thailand's BDMS says patient contact details may have been accessed; Japan's health ministry says files may have leaked from its clinical research review system. For hospitals and universities: research servers and survey platforms often sit outside clinical security controls; check them, and warn patients and study participants that the group may contact them.",
+   "narrative": "The Redwire extortion group is going after medical research data and contacting people directly. It claims 3.4 million records from 521 University of Rochester Medical Center projects (URMC confirms suspicious activity on a research server and says the actor has contacted individuals and research partners), about 2.4 million from Mount Sinai, and research records from University of Chicago Medicine (which says some information is online); earlier it emailed Liberty Mutual customers and LifeStance confirmed unauthorized access after Redwire's claim. Monash IVF halted share trading after material unauthorized access on Dec 1-2 copied some patients' health and treatment information, through a website flaw and social engineering per BleepingComputer. Care itself was disrupted in Paris, where Clinique Bizet cancelled scheduled operations. Bamberg prosecutors say data on about 225,000 Sonnen patients was taken in a ransomware attack; Indian drug maker Wockhardt reports ransomware; Thailand's BDMS says patient contact details may have been accessed; Oroville Hospital filed a breach notice in California; Japan's health ministry says files may have leaked from its clinical research review system. For hospitals and universities: research servers, survey platforms and patient websites often sit outside clinical security controls; check them, and warn patients and study participants that extortionists may contact them.",
    "caveat": "The Redwire record counts and the Mount Sinai and UChicago thefts are the group's claims; URMC has not confirmed theft. That the Redwire victims were entered the same way is not stated. The other incidents share sector and week only.",
    "event_ids": [
     "urmc-redwire-research-data-claim-2026-12",
@@ -243,12 +254,13 @@
     "uchicago-medicine-redwire-research-data-claim-2026-12",
     "lifestance-data-breach-redwire-2026-12",
     "liberty-mutual-vendor-photo-breach-redwire-2026-12",
+    "monash-ivf-trading-halt-material-data-breach-2026-12",
     "clinique-bizet-paris-cyberattack-operations-cancelled-2026-12",
     "sonnen-health-centres-munich-cyberattack-225000-patients-2026-12",
     "wockhardt-ransomware-incident-2026-12",
     "bdms-hospitals-cyberattack-patient-data-thailand-2026-12",
-    "japan-mhlw-crb-application-system-unauthorized-access-2026-12",
-    "avery-healthcare-2027-dataleaks-claim-2026-12"
+    "oroville-hospital-data-breach-notice-2026-12",
+    "japan-mhlw-crb-application-system-unauthorized-access-2026-12"
    ],
    "chain": [
     "lifestance-data-breach-redwire-2026-12",
@@ -264,28 +276,33 @@
    ]
   },
   {
-   "id": "retail-repeat-incidents",
-   "title": "Retail and consumer accounts: Woolworths shuts online shopping after a second incident, PAL CLOSET (9.6 million records), Caffè Carraro skimming, Broadway Circuit, Monta",
-   "kind": "inferred",
-   "confidence": 2,
-   "narrative": "Large consumer databases were the target. Woolworths said on Dec 4 that a customer database had been entered (Insurance Business reports up to 14 million records could be affected), then on Dec 8 told the ASX of a further incident and shut online shopping and Everyday Rewards in Australia and New Zealand, citing possible unauthorized activity across additional systems. Japan's Pal Co. says about 9.6 million PAL CLOSET member records leaked through a vulnerability; Caffè Carraro says malicious code on its store may have captured card details; Broadway Circuit (about 30,000 members), IndieGala and EV-charging firm Monta (contact details through an automated API attack) also reported. Scanlan Theodore's customers were hit through analytics vendor Triple Whale. For retailers: stolen loyalty and order data is reused in phishing within days, and a second incident soon after the first is a sign the first was not fully contained or that attackers kept a foothold; check for persistence after any breach.",
-   "caveat": "Woolworths calls the Dec 8 event a 'further' incident; it has not said whether it is linked to the database breach, so the sequence is stated but any causal link is our inference. Woolworths' 14 million figure is a report, not the company's count. The other incidents share sector and week only.",
+   "id": "consumer-databases-australia-and-beyond",
+   "title": "Consumer databases: Woolworths twice and Australia Post (about 5 million customers) in one week; PAL CLOSET (9.6 million), Retain24 gift cards, Nestlé claim, Caffè Carraro, Monta",
+   "kind": "timing",
+   "confidence": 1,
+   "narrative": "Australia had three large consumer-data incidents in one week. Woolworths said on Dec 4 that a customer database had been entered (Insurance Business reports up to 14 million records could be affected), then on Dec 8 told the ASX of a further incident and shut online shopping and Everyday Rewards in Australia and New Zealand. Australia Post says it identified unauthorized access to customer and team member data on Friday Dec 4, now contained; its notice limits customer data to name, address and email, iTnews reports about 5 million customers and 335,000 current and former staff, and the CEO says no ransom demand was received. Monash IVF reported a material breach the same day. Elsewhere, Japan's Pal Co. says about 9.6 million PAL CLOSET member records leaked through a vulnerability; Scandinavian gift-card supplier Retain24 paused new card sales; Nestlé is investigating after a group called Emperador claimed data theft and demanded US$80 million; Caffè Carraro says malicious code on its store may have captured card details; Broadway Circuit, IndieGala and EV-charging firm Monta also reported. For consumer brands: names, addresses and emails from these databases are enough for convincing delivery, loyalty-points and refund scams, so warn customers now; and a second incident soon after the first is a reason to hunt for persistence.",
+   "caveat": "Woolworths and Australia Post both date their discoveries to Dec 4, but no source links the two, names a common attacker or supplier, or ties Monash IVF to either; this grouping is by country and timing only. Woolworths calls the Dec 8 event a 'further' incident without saying whether it is linked to the database breach. The 14 million and 5 million figures are media reports of the companies' notices. The Nestlé theft and ransom demand are the group's claims; Nestlé has not confirmed a breach.",
    "event_ids": [
     "woolworths-customer-database-breach-2026-12",
     "woolworths-online-shopping-rewards-shut-further-incident-2026-12",
+    "australia-post-cyber-incident-customer-staff-data-2026-12",
+    "monash-ivf-trading-halt-material-data-breach-2026-12",
     "pal-closet-3coins-online-store-breach-9-6m-members-2026-12",
+    "retain24-gift-card-hacker-attack-2026-12",
+    "nestle-investigates-possible-cyberattack-emperador-claim-2026-12",
     "caffe-carraro-online-store-card-skimming-2026-12",
     "broadway-circuit-membership-system-cyberattack-30000-members-2026-12",
     "indiegala-unauthorized-access-oct-2026-2026-12",
-    "monta-api-attack-consumer-contact-details-ibood-2026-12",
-    "scanlan-theodore-triple-whale-breach-2026-12"
+    "monta-api-attack-consumer-contact-details-ibood-2026-12"
    ],
    "chain": [
     "woolworths-customer-database-breach-2026-12",
+    "australia-post-cyber-incident-customer-staff-data-2026-12",
     "woolworths-online-shopping-rewards-shut-further-incident-2026-12"
    ],
    "edges": [
-    {"from": "woolworths-customer-database-breach-2026-12", "to": "woolworths-online-shopping-rewards-shut-further-incident-2026-12", "rel": "Woolworths calls it a 'further' incident four days later; whether it shares a cause or attacker is not stated", "basis": "inferred"}
+    {"from": "woolworths-customer-database-breach-2026-12", "to": "woolworths-online-shopping-rewards-shut-further-incident-2026-12", "rel": "Woolworths calls it a 'further' incident four days later; whether it shares a cause or attacker is not stated", "basis": "inferred"},
+    {"from": "woolworths-customer-database-breach-2026-12", "to": "australia-post-cyber-incident-customer-staff-data-2026-12", "rel": "both discovered on Dec 4 in Australia; no source links them", "basis": "timing"}
    ]
   },
   {
@@ -293,8 +310,8 @@
    "title": "Hong Kong's breach wave: HKMU (670,000), Sun Life and HKICPA, insurers, hospitals and the Water Supplies Department; police count a jump in intrusions",
    "kind": "inferred",
    "confidence": 2,
-   "narrative": "After the government's 18 measures on Nov 30, notices kept coming. Hong Kong Metropolitan University says about 670,000 people may be affected; Sun Life Hong Kong (about 110,000 customers) and the Institute of Certified Public Accountants (about 110,000 members) reported unauthorized access; Shue Yan University, Adventist Hospital, Hong Kong Baptist Hospital and the Water Supplies Department's e-application system followed. The Insurance Authority says at least seven insurers have had leaks, and the HKMA counts 18 bank-data leak reports this year, all involving vendors. Police say they handled about 68 intrusion and ransomware cases in October and November, 25 involving API flaws. The privacy commissioner and financial regulators warned that stolen data will be used for targeted fraud. For anyone with Hong Kong customers: expect impersonation calls and messages that quote real policy, account or student details, and check the APIs behind customer portals.",
-   "caveat": "Grouped by place and time. No source ties these organizations to one attacker or supplier, apart from the HKMA's general statement on vendors. Higher counts may partly reflect more reporting after the government's measures.",
+   "narrative": "After the government's 18 measures on Nov 30, notices kept coming. Hong Kong Metropolitan University says about 670,000 people may be affected; Sun Life Hong Kong (about 110,000 customers) and the Institute of Certified Public Accountants (about 110,000 members) reported unauthorized access; Shue Yan University, Adventist Hospital, Hong Kong Baptist Hospital and the Water Supplies Department's e-application system followed. The Insurance Authority says at least seven insurers have had leaks, and the HKMA counts 18 bank-data leak reports this year, all involving vendors. Police say they handled about 68 intrusion and ransomware cases in October and November, 25 involving API flaws. The privacy commissioner and financial regulators warned that stolen data will be used for targeted fraud. Switzerland shows a similar rise in reporting: its cyber office received more than 80 mandatory reports in November, against 24 a year earlier. For anyone with Hong Kong customers: expect impersonation calls and messages that quote real policy, account or student details, and check the APIs behind customer portals.",
+   "caveat": "Grouped by place and time. No source ties these organizations to one attacker or supplier, apart from the HKMA's general statement on vendors. Higher counts may partly reflect more reporting after the government's measures; the Swiss figure is mentioned for comparison only and is not linked to Hong Kong.",
    "event_ids": [
     "hkmu-data-breach-670000-potentially-affected-2026-12",
     "sun-life-hong-kong-data-breach-pcpd-2026-12",
@@ -307,50 +324,57 @@
     "hkma-18-bank-customer-data-leak-incident-reports-2026-12",
     "hk-police-cstcb-intrusion-ransomware-surge-agentic-ai-2026-12",
     "hk-pcpd-data-leaks-rising-fraud-warning-2026-12",
-    "hk-financial-regulators-leaked-data-scam-warning-2026-12"
+    "hk-financial-regulators-leaked-data-scam-warning-2026-12",
+    "switzerland-record-cyber-incident-reports-november-2026"
    ],
    "edges": [
     {"from": "hk-insurance-authority-at-least-7-insurers-personal-data-leaks-2026-12", "to": "hk-financial-regulators-leaked-data-scam-warning-2026-12", "rel": "regulators warn of fraud using leaked data in the same week; the warning is not tied to specific insurers on file", "basis": "timing"}
    ]
   },
   {
-   "id": "public-bodies",
-   "title": "Public bodies: US State Department's SHIFTS payment system, Greece's information systems secretariat, Japan's health ministry, Kyoto's alert service, universities and pension funds",
+   "id": "public-bodies-and-state-actors",
+   "title": "Public bodies and state-linked activity: US State Department's SHIFTS, Greece's information systems secretariat, Portugal's justice portal and Lisbon's water utility, Kimsuky in Japan, a warning to Thomson Reuters",
    "kind": "timing",
    "confidence": 1,
-   "narrative": "Government systems were hit across several countries. NBC News, as relayed by several outlets, reports that the State Department's SHIFTS system for sending money overseas was hacked about two weeks earlier and shut down, Fox News Digital reports entry through phishing, and a spokesperson, per AFP, confirmed possibly inappropriate activity. Greece's secretary general for information systems said on Dec 6 an attack on the secretariat's infrastructure was in progress and told citizens to change Taxisnet passwords, a week after the asset-declaration platform was taken offline. Japan's health ministry, the Tokyo government's sports foundation and Kyoto City (whose emergency alert service is suspended) reported incidents; Belgium's Constructiv took systems offline; Université de Bretagne Occidentale says data on 30,647 people leaked; NYCERS's vendor was attacked. Reuters reports the Canadian Cyber Centre warned Thomson Reuters of possible compromise by Chinese state-backed actors. For public bodies: payment and alerting systems need tested fallbacks, and phishing-resistant MFA for staff who can move money.",
-   "caveat": "Grouped by sector and week only; no shared attacker is stated. The State Department details are media reports; the department has confirmed only possibly inappropriate activity. Whether the two Greek incidents are the same attack is not stated.",
+   "narrative": "Government systems were hit across several countries. NBC News, as relayed by several outlets, reports that the State Department's SHIFTS system for sending money overseas was hacked and shut down, Fox News Digital reports entry through phishing, and a spokesperson, per AFP, confirmed possibly inappropriate activity. In Greece, ministry sources confirmed an attack on the General Secretariat for Information Systems on Dec 4 with the asset-declaration platform offline, and on Dec 6 the secretary general said an attack on the secretariat's infrastructure was in progress and told citizens to change Taxisnet passwords. In Portugal on Dec 7-8, a Ministry of Justice portal was defaced (the ministry says Citius and registry portals were not affected) and Lisbon water utility EPAL said a cyberattack affected part of its information systems but not supply or water quality. Japan's health ministry, Kyoto City and Tokyo's sports foundation reported incidents; Belgium's Constructiv took systems offline; Université de Bretagne Occidentale says data on 30,647 people leaked. State-linked activity: JPCERT/CC describes a Kimsuky campaign against Japanese organizations in October that ends with AnyDesk installed for remote control, and Reuters reports the Canadian Cyber Centre warned Thomson Reuters of possible compromise by Chinese state-backed actors. For public bodies: payment and alerting systems need tested fallbacks, staff who can move money need phishing-resistant MFA, and unexpected AnyDesk installs should raise an alert.",
+   "caveat": "Grouped by sector and week only; no shared attacker is stated across countries. The State Department details are media reports; the department has confirmed only possibly inappropriate activity. Whether the two Greek incidents are the same attack is not stated. The Portuguese justice-ministry and EPAL incidents fell on consecutive days, but no source links them. The Kimsuky campaign dates from October and is not tied to any incident above.",
    "event_ids": [
     "us-state-department-shifts-payment-system-hack-2026-12",
-    "greece-ggps-taxisnet-cyberattack-ai-password-advice-2026-12",
     "greece-gsis-cyberattack-pothen-esches-offline-2026-12",
+    "greece-ggps-taxisnet-cyberattack-ai-password-advice-2026-12",
+    "portugal-justice-ministry-portal-defacement-2026-12",
+    "epal-portugal-water-utility-cyberattack-it-systems-2026-12",
     "japan-mhlw-crb-application-system-unauthorized-access-2026-12",
     "tokyo-sports-foundation-teket-1848-applicant-records-leak-2026-12",
     "kyoto-city-arcadia-speecan-raiden-access-2026-12",
     "constructiv-belgium-construction-fund-cyberattack-2026-12",
     "ubo-brest-university-cyberattack-30647-people-data-leak-2026-12",
-    "nycers-third-party-vendor-cyber-attack-2026-12",
-    "thomson-reuters-canadian-cyber-centre-china-warning-2026-12",
-    "gongsocheong-welfare-site-breach-13927-2026-12",
-    "somerset-council-attempted-cyber-attack-2026-12"
+    "jpcert-kimsuky-phishing-anydesk-japan-2026-12",
+    "thomson-reuters-canadian-cyber-centre-china-warning-2026-12"
+   ],
+   "chain": [
+    "greece-gsis-cyberattack-pothen-esches-offline-2026-12",
+    "greece-ggps-taxisnet-cyberattack-ai-password-advice-2026-12"
    ],
    "edges": [
-    {"from": "greece-gsis-cyberattack-pothen-esches-offline-2026-12", "to": "greece-ggps-taxisnet-cyberattack-ai-password-advice-2026-12", "rel": "two reports of attacks on Greek public digital systems a week apart; no source says they are the same attack", "basis": "timing"}
+    {"from": "greece-gsis-cyberattack-pothen-esches-offline-2026-12", "to": "greece-ggps-taxisnet-cyberattack-ai-password-advice-2026-12", "rel": "two reports of attacks on Greek public digital systems two days apart; no source says they are the same attack", "basis": "timing"},
+    {"from": "portugal-justice-ministry-portal-defacement-2026-12", "to": "epal-portugal-water-utility-cyberattack-it-systems-2026-12", "rel": "two Portuguese public bodies report attacks on consecutive days; no link stated", "basis": "timing"}
    ]
   },
   {
    "id": "industry-and-cold-chain",
-   "title": "Plants and distributors: LG Energy Solution restarts 13 of 15 sites, AGCO's PTx unit, Toyota Indonesia, Siewert & Kau, B-EN-G; Israel foils a refrigeration attack",
+   "title": "Plants, ports and distributors: LG Energy Solution restarts 13 of 15 sites, AGCO's PTx unit, Toyota Indonesia, B-EN-G; maritime ransomware up 224%; Israel foils a refrigeration attack",
    "kind": "inferred",
    "confidence": 2,
-   "narrative": "Manufacturers and the firms that supply them reported attacks. LG Energy Solution shut down IT worldwide on Dec 6 and says 13 of 15 production sites had resumed by Dec 8; AGCO told the SEC that unauthorized access affected business and manufacturing systems at its PTx precision agriculture unit; Toyota Motor Manufacturing Indonesia says a company database was entered; German IT distributor Siewert & Kau detected an attack; Japanese ERP vendor B-EN-G says ransomware left four customers without some services. Israel's National Cyber Directorate reportedly blocked an attempt to change refrigerator temperatures at supermarket branches, like cases reported in Europe. Manufacturers should check that plants can run when corporate IT is shut down, and IT distributors and ERP vendors should expect customers to ask what access they hold.",
-   "caveat": "No source ties these incidents to one actor. LG Energy Solution's ransomware label comes from industry sources. No source names the controller make or attacker in the Israeli case or ties it to the European cases; that comparison is our inference from the method.",
+   "narrative": "Manufacturers and the firms that supply them reported attacks. LG Energy Solution shut down IT worldwide on Dec 6 and says 13 of 15 production sites had resumed by Dec 8; AGCO told the SEC that unauthorized access affected business and manufacturing systems at its PTx precision agriculture unit; Toyota Motor Manufacturing Indonesia says a company database was entered; German IT distributor Siewert & Kau detected an attack; Japanese ERP vendor B-EN-G says ransomware left four customers without some services. In shipping, CYTUR's white paper, as reported by gCaptain, counts 68 ransomware incidents at ports, shipping lines and shipyards from Jan 1 to Nov 28, against 21 a year earlier, while all recorded maritime incidents fell 9%. Israel's National Cyber Directorate reportedly blocked an attempt to change refrigerator temperatures at supermarket branches, like cases reported in Europe. Manufacturers and port operators should check that plants and terminals can run when corporate IT is shut down, and IT distributors and ERP vendors should expect customers to ask what access they hold.",
+   "caveat": "No source ties these incidents to one actor. LG Energy Solution's ransomware label comes from industry sources. CYTUR's figures are one vendor's count. No source names the controller make or attacker in the Israeli case or ties it to the European cases; that comparison is our inference from the method.",
    "event_ids": [
     "lg-energy-solution-global-it-shutdown-cyberattack-2026-12",
     "agco-ptx-unauthorized-access-sec-filing-2026-12",
     "toyota-tmmin-indonesia-database-cyberattack-2026-12",
     "siewert-kau-cyberattack-2026-12",
     "b-en-g-ransomware-four-customers-services-down-2026-12",
+    "cytur-maritime-ransomware-224-percent-report-2026-12",
     "israel-supermarket-chain-cooling-attack-thwarted-incd-2026-12",
     "telsy-ict-security-refrigeration-sabotage-europe-italy-2026-12"
    ],

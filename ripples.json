@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-08T11:20:00Z",
+ "generated_at": "2026-12-09T11:20:00Z",
  "items": [
   {
    "event_id": "microsoft-exchange-se-owa-xss-cve-2026-145693-exploited-2026-12",
@@ -19,6 +19,28 @@
    "who_should_care": [
     "Anyone running on-premises Exchange Server SE with OWA reachable from the internet",
     "Managed service providers hosting Exchange for clients"
+   ]
+  },
+  {
+   "event_id": "fortra-cobalt-strike-license-revocation-2026-12",
+   "basis": "stated",
+   "direct": [
+    "Fortra took the Cobalt Strike download server offline and revoked all licence keys after what it calls an 'AI-driven cybersecurity event'; it currently believes customer information and download packages were not affected and is releasing Cobalt Strike 4.13.1 with reissued licences (stated, per BleepingComputer). The Register reports Fortra also disabled some internet-facing services for three other products (stated by the report)."
+   ],
+   "downstream": [
+    "Red teams and penetration testers lose working licences until new keys arrive, delaying engagements (inferred from the revocation).",
+    "If any build, key or source left Fortra's control, new cracked copies could reach criminals, who already use Cobalt Strike widely (inferred; Fortra says packages were not affected).",
+    "Customers of the three other Fortra products may see service interruptions (inferred from The Register's report)."
+   ],
+   "watch_for": [
+    "Fortra's final findings: what the 'AI-driven' event was and whether any build or licence material was taken",
+    "Official hashes for 4.13.1, and copies of new versions appearing outside Fortra's channels",
+    "Which three other products were affected"
+   ],
+   "who_should_care": [
+    "Licensed Cobalt Strike users, especially consultancies with engagements under way",
+    "Detection engineers who track Cobalt Strike beacons and watermarks",
+    "Customers of other Fortra products"
    ]
   },
   {
@@ -49,6 +71,7 @@
    ],
    "downstream": [
     "Phishing and impersonation aimed at Payco users and merchants using the leaked details (inferred; common after payment-data leaks).",
+    "Korean merchants appear in two leaks on the same day (Payco and Hyundai Card), which widens what scammers can combine (inferred; no link between the two is stated).",
     "Regulatory scrutiny under the Korean proposal to fine financial firms up to 3% of revenue for hacking leaks, if it passes (inferred; the bill is a proposal)."
    ],
    "watch_for": [
@@ -62,43 +85,24 @@
    ]
   },
   {
-   "event_id": "lg-energy-solution-global-it-shutdown-cyberattack-2026-12",
-   "basis": "inferred",
-   "direct": [
-    "LG Energy Solution shut down systems in Korea and overseas after an external cyberattack that industry sources call suspected ransomware; 13 of 15 global production sites had resumed by 8:00 a.m. on Dec 8, and police opened a preliminary inquiry (stated)."
-   ],
-   "downstream": [
-    "Delivery delays for battery customers, including carmakers, if the two remaining sites stay down (inferred; no customer has said so on file).",
-    "Questions for LG CNS, which runs cloud PCs for LG affiliates and took one system offline after signs of intrusion; no link is stated (inferred).",
-    "Possible data leak claims if this is ransomware with theft (inferred)."
-   ],
-   "watch_for": [
-    "A leak-site claim naming LG Energy Solution",
-    "Whether LG CNS or LG Energy Solution states a link between their incidents",
-    "Customer statements about supply"
-   ],
-   "who_should_care": [
-    "Carmakers and electronics makers buying LG batteries",
-    "Other LG affiliates using LG CNS services"
-   ]
-  },
-  {
-   "event_id": "oro-applog-unauthorized-access-credentials-leaked-2026-12",
+   "event_id": "australia-post-cyber-incident-customer-staff-data-2026-12",
    "basis": "stated",
    "direct": [
-    "oRo says a third party accessed its applog SaaS-management service from Dec 4 and took customer information, including IDs, passwords, API keys, client secrets and two-factor settings that customers registered for integrations; the service is suspended (stated)."
+    "Australia Post says it identified unauthorized access to customer and team member data on Dec 4 and has contained it; customer data was limited to name, address and email (stated). iTnews reports the notification cites about 5 million customers and 335,000 current and former staff, and the CEO says no ransom demand was received (stated by the reports)."
    ],
    "downstream": [
-    "Access to the SaaS accounts those credentials belong to, at every affected customer, until each is rotated (inferred from the data types oRo lists).",
-    "Leaked two-factor settings may let an attacker generate login codes, so password changes alone may not be enough (inferred)."
+    "Parcel-delivery and redelivery-fee scams using real names and addresses, which are already common in Australia (inferred).",
+    "Targeted phishing of current and former staff (inferred from the staff data involved).",
+    "Combined with the Woolworths breach in the same week, scammers may hold matching name, address and email records for many Australians (inferred; no link between the incidents is stated)."
    ],
    "watch_for": [
-    "oRo's count of affected customers",
-    "Notices from applog customers of unauthorized access to their SaaS tenants"
+    "What staff data was taken and whether any identity documents are involved",
+    "A leak-site claim or data sale",
+    "OAIC or ACSC statements on the Woolworths and Australia Post incidents"
    ],
    "who_should_care": [
-    "applog customers: rotate every credential, key and two-factor seed registered in the service",
-    "Other SaaS-management and integration platforms that store customers' credentials"
+    "Australia Post customers and current and former staff",
+    "Australian banks and retailers whose customers will receive delivery-themed scams"
    ]
   },
   {
@@ -123,22 +127,64 @@
    ]
   },
   {
-   "event_id": "us-state-department-shifts-payment-system-hack-2026-12",
-   "basis": "inferred",
+   "event_id": "retain24-gift-card-hacker-attack-2026-12",
+   "basis": "stated",
    "direct": [
-    "NBC News, as relayed by several outlets, reports the State Department's SHIFTS system for sending money overseas was hacked about two weeks earlier and shut down, with possible exposure of personal information; a spokesperson confirmed activity that could be inappropriate (stated by the reports)."
+    "TV 2 and Aftenposten, citing Aftonbladet, report that an unauthorized party gained access to gift card information in Retain24's systems; Retain24 paused sales of new gift cards and limited some functions, and its cards are used in over 130 retail chains in Scandinavia (stated by the reports)."
    ],
    "downstream": [
-    "Delayed payments to staff and suppliers abroad while SHIFTS is offline (inferred).",
-    "Targeted phishing of department staff if personal data leaked; Fox News Digital reports phishing was the way in (stated by Fox; effect inferred)."
+    "Retailers that sell or accept Retain24 cards may be unable to sell new cards during the busy holiday season (inferred from the sales pause).",
+    "If card numbers and codes were taken, balances could be drained or cards resold (inferred; what data was accessed is not stated).",
+    "Breach notices from retail chains naming Retain24, as seen with Bazaarvoice and KARTE (inferred)."
    ],
    "watch_for": [
-    "An official statement on scope, data and attribution",
-    "Whether other federal payment systems were reached"
+    "Which data fields were accessed and whether card balances were misused",
+    "Retail chains naming Retain24 in customer notices",
+    "When sales of new cards resume"
    ],
    "who_should_care": [
-    "State Department staff and contractors paid through SHIFTS",
-    "Agencies and firms running cross-border payment systems"
+    "Scandinavian retailers using Retain24 gift cards, and their customers holding cards",
+    "Other gift-card and stored-value processors"
+   ]
+  },
+  {
+   "event_id": "oro-applog-unauthorized-access-credentials-leaked-2026-12",
+   "basis": "stated",
+   "direct": [
+    "oRo says a third party accessed its applog SaaS-management service from Dec 4 and took customer information, including IDs, passwords, API keys, client secrets and two-factor settings that customers registered for integrations; the service is suspended (stated)."
+   ],
+   "downstream": [
+    "Access to the SaaS accounts those credentials belong to, at every affected customer, until each is rotated (inferred from the data types oRo lists).",
+    "Leaked two-factor settings may let an attacker generate login codes, so password changes alone may not be enough (inferred)."
+   ],
+   "watch_for": [
+    "oRo's count of affected customers",
+    "Notices from applog customers of unauthorized access to their SaaS tenants"
+   ],
+   "who_should_care": [
+    "applog customers: rotate every credential, key and two-factor seed registered in the service",
+    "Other SaaS-management and integration platforms that store customers' credentials"
+   ]
+  },
+  {
+   "event_id": "lg-energy-solution-global-it-shutdown-cyberattack-2026-12",
+   "basis": "inferred",
+   "direct": [
+    "LG Energy Solution shut down systems in Korea and overseas after an external cyberattack that industry sources call suspected ransomware; 13 of 15 global production sites had resumed by 8:00 a.m. on Dec 8, and police opened a preliminary inquiry (stated)."
+   ],
+   "downstream": [
+    "Delivery delays for battery customers, including carmakers, if the two remaining sites stay down (inferred; no customer has said so on file).",
+    "Questions for LG CNS, which runs cloud PCs for LG affiliates and took one system offline after signs of intrusion; no link is stated (inferred).",
+    "Possible data leak claims if this is ransomware with theft (inferred)."
+   ],
+   "watch_for": [
+    "A leak-site claim naming LG Energy Solution",
+    "Whether LG CNS or LG Energy Solution states a link between their incidents",
+    "Customer statements about supply"
+   ],
+   "who_should_care": [
+    "Carmakers and electronics makers buying LG batteries",
+    "Other LG affiliates using LG CNS services"
    ]
   },
   {
@@ -161,44 +207,6 @@
     "Anyone holding data that must stay secret for years",
     "Crypto custodians and zero-knowledge projects using pairing-based curves such as BN254",
     "Vendors of VPNs, PKI and hardware security modules"
-   ]
-  },
-  {
-   "event_id": "standard-chartered-digital-banking-outage-2026-12",
-   "basis": "inferred",
-   "direct": [
-    "Standard Chartered's internet and mobile banking were down over Dec 5-6 in several markets including Hong Kong, India, Singapore and Kenya; the bank says it detected 'unusual but limited activity', and MAS says the group decided to add cybersecurity controls (stated)."
-   ],
-   "downstream": [
-    "Scam messages exploiting the outage, such as fake restoration or verification links (inferred).",
-    "Supervisors in other markets asking the bank what it saw and changed (inferred)."
-   ],
-   "watch_for": [
-    "Whether the bank describes the 'unusual activity' or reports data access",
-    "Similar precautionary suspensions at other banks in the region"
-   ],
-   "who_should_care": [
-    "Standard Chartered customers and corporate clients in affected markets",
-    "Banks regulated by MAS and the HKMA"
-   ]
-  },
-  {
-   "event_id": "urmc-redwire-research-data-claim-2026-12",
-   "basis": "inferred",
-   "direct": [
-    "Redwire claims it is leaking 3,421,361 records from 521 University of Rochester Medical Center projects; URMC confirms suspicious activity on a research server and says the actor has contacted individuals and research partners directly (stated). URMC has not confirmed the theft or the count."
-   ],
-   "downstream": [
-    "Direct extortion and scam contact with study participants and partner institutions (stated that contact has begun; scale inferred).",
-    "More research institutions named, as Redwire also claims Mount Sinai and University of Chicago Medicine data (stated claims)."
-   ],
-   "watch_for": [
-    "Confirmation of how the research servers were entered and whether one product is common to the victims",
-    "Notices from research partners and sponsors"
-   ],
-   "who_should_care": [
-    "Academic medical centres and research universities",
-    "Study participants and research sponsors of the named institutions"
    ]
   }
  ]

@@ -17,7 +17,7 @@
   "source_tier": "established",
   "pin_type": "none",
   "first_seen": "2026-12-07T00:22:50Z",
-  "updated_at": "2026-12-09T08:11:38Z",
+  "updated_at": "2026-12-09T08:56:41Z",
   "title": "NebuSec says its ArtexPot honeypots compromised attackers' ARTEX AI agents (researcher claim)",
   "date": "2026-12-06",
   "date_note": "BleepingComputer's article is dated 6 December; the NebuSec repository page gives no date.",
@@ -27,10 +27,10 @@
   "lat": null,
   "lng": null,
   "geo_basis": "no location stated in the sources",
-  "summary": "BleepingComputer reports that NebuSec released ArtexPot, seven open-source honeypots meant to run the researchers' code inside attackers' ARTEX AI pentesting environments. According to NebuSec, the traps compromised most test runs against ARTEX 0.3.15. GovInfoSecurity separately reports that Baldur Security's Kevin Joensen wrote that ARTEX did not separate its scanning agent from its control centre, which let his team get a command shell through prompt injection. NebuSec's results were not independently reproduced.",
+  "summary": "BleepingComputer reports that NebuSec released ArtexPot, seven open-source honeypots meant to run the researchers' code inside attackers' ARTEX AI pentesting environments. According to NebuSec, the traps compromised most test runs against ARTEX 0.3.15. GovInfoSecurity separately reports that Baldur Security's Kevin Joensen wrote that ARTEX did not separate its scanning agent from its control centre, and his team obtained a command shell through prompt injection. NebuSec's results were not independently reproduced.",
   "plain": "Researchers at NebuSec say they built decoy servers that trick the ARTEX AI hacking tool into running their code, letting defenders hack back. The results are their own claim.",
   "exec": "NebuSec's research suggests AI attack tools can themselves be targeted; the results are the researchers' own claim.",
-  "action": "BleepingComputer's article relays the researchers' advice: isolate autonomous pentesting workers in disposable sandboxes and restrict their outbound network connections. The repository says it is for research and authorized use only.",
+  "action": "BleepingComputer's article relays the researchers' advice: isolate autonomous pentesting workers in disposable sandboxes and restrict their outbound network connections. NebuSec also warns that hacking back without authorization is illegal in many jurisdictions.",
   "evidence": [
     {
       "url": "https://github.com/NebuSec/ArtexPot",
@@ -72,13 +72,17 @@
     "basis": "inferred"
   },
   "review": {
-    "state": "passed",
-    "at": "2026-12-07T04:56:12Z",
+    "state": "corrected",
+    "at": "2026-12-09T08:56:51Z",
     "first_at": "2026-12-07T04:56:12Z",
-    "note": "Compared title, claim status, seven honeypots, ARTEX 0.3.15 and researchers advice against BleepingComputer (6 Dec) and the NebuSec repository; GitHub page publication day not shown",
+    "note": "stronger than the source and action advice: removed causal link in Baldur sentence; replaced repository authorized-use line (repo page returned 403) with the illegality warning BleepingComputer relays; GitHub publication day not available",
     "flags": [
       "source-published-partial"
+    ],
+    "categories": [
+      "overstated",
+      "action"
     ]
   },
-  "qa_checked_at": "2026-12-07T04:56:12Z"
+  "qa_checked_at": "2026-12-09T08:56:51Z"
 }

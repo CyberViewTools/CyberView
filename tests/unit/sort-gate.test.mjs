@@ -20,3 +20,10 @@ test("a late or missing sorter holds nothing back", () => {
 test("readNow: incidents, exploited flaws, strong, official and widely reported stories", () => {
   assert.deepEqual(Q.filter(readNow).map((x) => x.id), ["inc", "kev", "gov", "wide", "strong"]);
 });
+
+test("a sorter that runs but keeps nothing holds nothing back", () => {
+  // last_sort_at is fresh, but the newest kept story is a day and a half old: the triagers are failing
+  const g = sortGate(Q, { kept: "2026-12-04T07:00:00Z" }, "2026-12-05T19:40:00Z", NOW);
+  assert.equal(g.gated, false);
+  assert.equal(g.queue.length, Q.length);
+});

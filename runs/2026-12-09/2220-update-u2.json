@@ -1,0 +1,90 @@
+{
+  "job": "updater",
+  "started_at": "2026-12-09T22:10:00Z",
+  "finished_at": "2026-12-09T22:25:00Z",
+  "model": "claude-sonnet-5-5",
+  "searches": [],
+  "pages_read": [
+    {
+      "url": "https://gbhackers.com/fake-docsend-download-prompts/",
+      "title": "GBHackers DocSend",
+      "used_in": "slowmist-docsend-phishing-fake-ledger-trezor-2026-12"
+    },
+    {
+      "url": "https://cybersecuritynews.com/hackers-abuse-docsend/",
+      "title": "Cyber Security News DocSend",
+      "used_in": "slowmist-docsend-phishing-fake-ledger-trezor-2026-12"
+    },
+    {
+      "url": "https://darkwebinformer.com/hackers-abuse-docsend-to-steal-crypto-wallet-credentials/",
+      "title": "Dark Web Informer DocSend",
+      "used_in": "unchanged"
+    },
+    {
+      "url": "https://sempreupdate.com.br/gskill-confirma-adulteracao-downloads-site-oficial-windows/",
+      "title": "Sempre Update G.SKILL",
+      "used_in": "gskill-website-trident-z-lighting-download-backdoor-2026-12"
+    },
+    {
+      "url": "https://xakep.ru/2026/12/09/g-skill-site-malware/",
+      "title": "Xakep G.Skill",
+      "used_in": "unchanged"
+    },
+    {
+      "url": "https://www.itmagazine.ch/artikel/88669/G_Skill_verteilt_nach_Hackerangriff_unwissentlich_Schadsoftware_ueber_Website.html",
+      "title": "itmagazine G.Skill",
+      "used_in": "unchanged"
+    },
+    {
+      "url": "https://buaq.net/go-460176.html",
+      "title": "unSafe.sh Linux TCP port hijack",
+      "used_in": "unrelated (CVE-2026-143532)"
+    },
+    {
+      "url": "https://www.thaicert.or.th/2026/12/09/",
+      "title": "ThaiCERT Linux TCP port reuse",
+      "used_in": "unrelated (CVE-2026-143532)"
+    }
+  ],
+  "added": [],
+  "updated": [
+    {
+      "id": "slowmist-docsend-phishing-fake-ledger-trezor-2026-12",
+      "what": "added Cyber Security News and GBHackers as sources; summary notes the analysis was static"
+    },
+    {
+      "id": "gskill-website-trident-z-lighting-download-backdoor-2026-12",
+      "what": "added Sempre Update source; action now includes G.SKILL's advice as relayed"
+    }
+  ],
+  "unchanged": [
+    "darkwebinformer DocSend",
+    "xakep G.Skill",
+    "itmagazine G.Skill"
+  ],
+  "unrelated": [
+    "ThaiCERT and buaq pages: CVE-2026-143532 (SO_REUSEPORT local flaw), not NoisyTCP CVE-2026-99288"
+  ],
+  "skipped": [],
+  "open_leads": [
+    {
+      "title": "SlowMist original Medium report",
+      "url": "https://slowmist.medium.com/threat-intelligence-docsend-document-phishing-stealing-wallet-mnemonics-and-passwords-20c65a864821",
+      "note": "not read by me; would let the event cite the primary and become corroborated",
+      "priority": "medium"
+    },
+    {
+      "title": "CVE-2026-143532 Linux kernel port-reuse flaw",
+      "url": "https://thehackernews.com/2026/12/linux-issues-2300-cve-notices-in-2.html",
+      "note": "possible new event for the research loop",
+      "priority": "low"
+    }
+  ],
+  "failed_sites": [
+    "blog.elhacker.net (page text was a blog archive sidebar, not the article)",
+    "thaicert.or.th first fetch ECONNRESET, second worked"
+  ],
+  "notes": "xakep and itmagazine say G.Skill had not commented, while heise and Sempre Update say it confirmed; left as is, since the event already cites heise's confirmation. A pipe to grep was refused by the worker guard and not retried.",
+  "worker_role": "updater",
+  "worker_model": "sonnet"
+}

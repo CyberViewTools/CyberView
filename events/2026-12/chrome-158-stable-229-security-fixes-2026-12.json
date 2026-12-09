@@ -3,44 +3,18 @@
   "attack": [],
   "impact": "",
   "tags": [],
-  "cves": [
-    "CVE-2026-141751",
-    "CVE-2026-141729",
-    "CVE-2026-141885"
-  ],
-  "cve_meta": [
-    {
-      "id": "CVE-2026-141751",
-      "cvss": null,
-      "epss": 0.00306,
-      "kev": false,
-      "kev_due": ""
-    },
-    {
-      "id": "CVE-2026-141729",
-      "cvss": null,
-      "epss": 0.00448,
-      "kev": false,
-      "kev_due": ""
-    },
-    {
-      "id": "CVE-2026-141885",
-      "cvss": null,
-      "epss": 0.00485,
-      "kev": false,
-      "kev_due": ""
-    }
-  ],
+  "cves": [],
+  "cve_meta": [],
   "products": [
     "Google Chrome 158"
   ],
   "geo_basis": "hq",
   "time_basis": "published",
   "first_seen": "2026-12-02T03:45:21Z",
-  "updated_at": "2026-12-09T15:18:18Z",
+  "updated_at": "2026-12-09T18:12:07Z",
   "category": "vuln",
   "date": "2026-12-01",
-  "date_note": "Google's Chrome Releases post is dated 1 December 2026; the page gives no earlier day.",
+  "date_note": "Malwarebytes (2 December) says Google issued the update on 1 December; Google's post page (dated 1 December) loaded without its body.",
   "title": "Google updates Chrome Stable to 158.0.8127.107 with 229 security fixes",
   "org": "Google",
   "sector": "Technology / browsers",
@@ -51,17 +25,12 @@
   "pin_type": "hq",
   "severity": 2,
   "status": "confirmed",
-  "source_tier": "primary",
-  "summary": "Google's Chrome Releases post of 1 December says the Stable channel was updated to 158.0.8127.107/.108 for Windows and Mac and 158.0.8127.107 for Linux, with 229 security fixes. Malwarebytes writes that 21 of them are rated critical. Google's critical entries include CVE-2026-141751, CVE-2026-141729 and CVE-2026-141885. Neither page states exploitation in the wild.",
-  "plain": "Google released a Chrome update with 229 security fixes; Malwarebytes writes that 21 are rated critical. Neither page mentions attacks.",
+  "source_tier": "established",
+  "summary": "Malwarebytes writes that Google's 1 December Stable channel update brings Chrome to 158.0.8127.107/.108 for Windows and Mac and 158.0.8127.107 for Linux, with 229 security fixes, 21 of which are rated critical. Malwarebytes does not state exploitation in the wild.",
+  "plain": "Google released a Chrome update with 229 security fixes, Malwarebytes writes, 21 of them rated critical. Malwarebytes mentions no attacks.",
   "exec": "A very large browser security update with 229 security fixes is rolling out on the Stable channel.",
-  "action": "Google's post lists Chrome 158.0.8127.107/.108 for Windows and Mac and 158.0.8127.107 for Linux; update browsers to that version.",
+  "action": "Malwarebytes advises updating through Help > About Google Chrome (Windows, macOS) or the package manager (Linux), then relaunching, to 158.0.8127.107/.108 or 158.0.8127.107.",
   "sources": [
-    {
-      "name": "Google Chrome Releases",
-      "url": "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop.html",
-      "published": "2026-12-01"
-    },
     {
       "name": "Malwarebytes",
       "url": "https://www.malwarebytes.com/blog/bugs/2026/12/21-critical-vulnerabilities-in-the-latest-chrome-update",
@@ -70,18 +39,14 @@
   ],
   "evidence": [
     {
-      "url": "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop.html",
-      "quote": "This update includes 229 security fixes."
-    },
-    {
       "url": "https://www.malwarebytes.com/blog/bugs/2026/12/21-critical-vulnerabilities-in-the-latest-chrome-update",
       "quote": "It includes 229 security fixes, 21 of which are rated critical."
     }
   ],
   "validation": {
-    "checked_at": "2026-12-02T03:45:21Z",
-    "state": "corroborated",
-    "note": "Primary source: Google's own Chrome Releases post (text read through Google's Chrome Releases feed, as the post page itself loaded without its body); Malwarebytes also states the 229 fixes and that 21 are rated critical."
+    "checked_at": "2026-12-09T18:12:07Z",
+    "state": "single_source",
+    "note": "Malwarebytes states the 229 fixes, 21 critical and the versions; Google's Chrome Releases post page loaded without its body in review, so its text could not be checked."
   },
   "sectors": {
     "values": [
@@ -94,13 +59,16 @@
     "basis": "inferred"
   },
   "review": {
-    "state": "passed",
-    "at": "2026-12-02T16:16:36Z",
+    "state": "corrected",
+    "at": "2026-12-09T18:12:57Z",
     "first_at": "2026-12-02T04:01:55Z",
-    "note": "Compared 229 and 21 critical (Malwarebytes quote), versions (Chrome for Android post cites 158.0.8127.107/.108), date 1 Dec; no exploitation stated. Google post body did not load for me; earlier review read it via feed",
-    "flags": [
-      "corroborated-note"
+    "note": "source not read: Google post body would not load, so removed its source, quote and the three CVEs only it could support; summary, action and validation (now single_source, established) rest on Malwarebytes, which states 229 fixes, 21 critical and the versions",
+    "flags": [],
+    "categories": [
+      "action",
+      "validation",
+      "source"
     ]
   },
-  "qa_checked_at": "2026-12-02T16:16:36Z"
+  "qa_checked_at": "2026-12-09T18:12:57Z"
 }

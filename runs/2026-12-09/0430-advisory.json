@@ -1,0 +1,29 @@
+{
+  "job": "advisory",
+  "started_at": "2026-12-09T04:27:00Z",
+  "finished_at": "2026-12-09T04:40:00Z",
+  "model": "claude-sonnet-5-5",
+  "searches": [],
+  "pages_read": [
+    {"url": "https://portal.perforce.com/s/cve/a91Qi000003IaHpIAK/report-deserialization-code-execution", "title": "Perforce CVE page", "used_in": "none (loading shell only)"},
+    {"url": "https://www.danfoss.com/en/service-and-support/coordinated-vulnerability-disclosure/danfoss-security-advisories/dsa-2025-03-01", "title": "Danfoss DSA-2025-03-01", "used_in": "none (403)"},
+    {"url": "https://github.com/Project-MONAI/MONAILabel/security/advisories/GHSA-qc22-rmgc-vg94", "title": "MONAI Label advisory", "used_in": "none (403)"}
+  ],
+  "added": [],
+  "updated": [],
+  "guides_written": [],
+  "skipped": [
+    {"title": "CVE-2026-115731 Perforce", "url": "https://portal.perforce.com/s/cve/a91Qi000003IaHpIAK/report-deserialization-code-execution", "reason": "portal renders no text"},
+    {"title": "CVE-2025-41450 Danfoss AK-SM 800A", "url": "https://www.danfoss.com/en/service-and-support/coordinated-vulnerability-disclosure/danfoss-security-advisories/dsa-2025-03-01", "reason": "403 from danfoss.com; not worked around"},
+    {"title": "CVE-2026-133968 MONAI Label", "url": "https://github.com/Project-MONAI/MONAILabel/security/advisories/GHSA-qc22-rmgc-vg94", "reason": "403 from github.com; not worked around"}
+  ],
+  "open_leads": [
+    {"title": "CVE-2026-133968 MONAI Label (CVSS 9.8, EPSS 0.63)", "url": "https://github.com/Project-MONAI/MONAILabel/security/advisories/GHSA-qc22-rmgc-vg94", "note": "github 403; needs another reader", "priority": "high"},
+    {"title": "CVE-2025-41450 Danfoss AK-SM 800A", "url": "https://www.danfoss.com/en/service-and-support/coordinated-vulnerability-disclosure/danfoss-security-advisories/dsa-2025-03-01", "note": "403", "priority": "medium"},
+    {"title": "CVE-2026-80325, CVE-2026-80326 PingIDM", "url": "https://support.pingidentity.com/s/article/PingIDM-SECADV202607", "note": "empty on earlier runs", "priority": "high"},
+    {"title": "CVE-2026-115731 Perforce", "url": "https://portal.perforce.com/s/cve/a91Qi000003IaHpIAK/report-deserialization-code-execution", "note": "loading shell again", "priority": "high"},
+    {"title": "CVE-2026-139934 Azure APIM; CVE-2026-61500 HFS; CVE-2026-87887 Acronis; CVE-2026-103406 Juniper; CVE-2026-134624 N-able", "url": "", "note": "unchanged from the 2026-12-08 1630 run: vendor pages unreadable", "priority": "medium"}
+  ],
+  "failed_sites": ["portal.perforce.com (no text)", "danfoss.com (403)", "github.com (403)"],
+  "notes": "No guides written: the three vendor pages tried returned no text or 403, and I wrote nothing from third-party sources. The worker guard blocked ls and cd, so I found candidates with Glob and q.mjs. I did not edit data/status.json (the worker rule forbids it). Suggested advisory_note for the script: 'last_advisory_at: 0 guides written; Perforce, Danfoss and MONAI vendor pages unreadable (portal shell or 403)'."
+}

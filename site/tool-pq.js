@@ -16,9 +16,17 @@
   if (!P) return;
   var CONCURRENCY = 3;
   var PROBE_FALLBACKS = 6;
+  var SECOND_OPINIONS = 30;      // names and ports Radar answered that CyberView's own test also reads (both engines)
+  /** Run fn over items, n at a time. */
+  function pool(items, n, fn) {
+    var i = 0;
+    function next() { if (i >= items.length) return Promise.resolve(); var x = items[i++]; return Promise.resolve(fn(x)).then(next, next); }
+    var lanes = []; for (var k = 0; k < Math.min(n, items.length); k++) lanes.push(next());
+    return Promise.all(lanes);
+  }
   var ISSUE = {
     hrrFailure: "breaks off when asked to retry the handshake",
-    splitClientHello: "rejects a post-quantum greeting split over two packets",
+    splitClientHello: "rejects a post-quantum greeting split over two packets (Apple warns that iOS 26 and macOS 26 devices can fail to connect to such servers)",
     unknownKeyshare: "cannot handle an unknown key exchange"
   };
   var ERR = {
@@ -125,7 +133,10 @@
     tr.appendChild(el("td", "", String(row.port)));
     var td = el("td"); td.appendChild(el("span", "pill " + s.cls, s.text)); tr.appendChild(td);
     tr.appendChild(el("td", "mono", row.kex || ""));
-    tr.appendChild(el("td", "", [s.note, row.note || ""].concat((row.issues || []).map(function (k) { return ISSUE[k]; })).filter(Boolean).join(" ")));
+    var notes = el("td", "", [s.note, row.note || ""].concat((row.issues || []).map(function (k) { return ISSUE[k]; })).filter(Boolean).join(" "));
+    var k = P.consensus(row);
+    if (k) { var c = el("span", "pqeng " + k.state, k.text); if (notes.textContent) notes.appendChild(document.createTextNode(" ")); notes.appendChild(c); }
+    tr.appendChild(notes);
     tbody.appendChild(tr);
   }
   // ---- the live progress panel: one bar, the stages with their counts, what is being tested now, the latest answers ----
@@ -203,7 +214,7 @@
     current = { domain: b, subs: subs, ports: ports };
     try { history.replaceState(null, "", P.toHash(b, subs, ports)); } catch (e) {}
     clear(tbody); box.hidden = true; $("pqGrade").textContent = "…"; $("pqGrade").className = "pqgrade";
-    $("pqHeadline").textContent = b; $("pqSummary").textContent = ""; msg($("pqFound"), ""); msg($("pqProbe"), ""); msg(out, "");
+    $("pqHeadline").textContent = b; $("pqSummary").textContent = ""; msg($("pqFound"), ""); msg($("pqProbe"), ""); msg($("pqEngines"), ""); msg(out, "");
     $("pqMissing").hidden = true; $("pqPosture").hidden = true; $("pqOverall").hidden = true; $("pqPlan").hidden = true;
     lastPq = null; lastItems = null; lastPlan = null;
     go.disabled = true; re.disabled = true;
@@ -255,7 +266,7 @@
       var mainHost = rows.some(function (r) { return r.host === b && r.port === 443 && r.exists !== false; }) ? b : "www." + b;
       var failed = rows.filter(function (r) { return typeof r.pq !== "boolean" && r.exists !== false && r.error === "unreachable" && (!r.reason || r.reason === "timeout"); }).slice(0, PROBE_FALLBACKS);
       var jobs = [], owned = 0;
-      function own(label, p) { jobs.push(p.then(function (x) { owned++; stage("own", null, owned, jobs.length); progNow("CyberView's own test: " + label + " answered."); return x; })); }
+      function own(label, p) { jobs.push(p.then(function (x) { owned++; stage("own", null, owned); progNow("CyberView's own test: " + label + " answered."); return x; })); }
       own(mainHost, getJson("/api/pq/probe?host=" + encodeURIComponent(mainHost) + q).then(function (x) { st.probe = x; if (current.domain === b) msg($("pqProbe"), P.probeNote(x)); }));
       failed.forEach(function (r) {
         own(r.host + ":" + r.port, getJson("/api/pq/probe?host=" + encodeURIComponent(r.host) + (r.port !== 443 ? "&port=" + r.port : "") + q).then(function (x) {
@@ -277,8 +288,21 @@
           }));
         });
       }
-      stage("own", "run", 0, jobs.length);
-      return Promise.all(jobs);
+      // the second engine on every other name and port Radar answered (the main name's answer is reused)
+      var second = rows.filter(function (r) { return typeof r.pq === "boolean" && !r.by && !(r.host === mainHost && r.port === 443); }).slice(0, SECOND_OPINIONS);
+      var secondDone = 0;
+      jobs.push(pool(second, 4, function (r) {
+        progNow("Second engine: " + r.host + (r.port !== 443 ? " on port " + r.port : "") + "…");
+        return getJson("/api/pq/probe?host=" + encodeURIComponent(r.host) + (r.port !== 443 ? "&port=" + r.port : "") + q).then(function (x) {
+          r.own = x && x.tls ? x.tls : { error: x && x.error ? String(x.error) : "no-answer" };
+          secondDone++; stage("own", null, owned + secondDone, jobs.length - 1 + second.length);
+        });
+      }));
+      stage("own", "run", 0, jobs.length - 1 + second.length);
+      return Promise.all(jobs).then(function () {
+        var mr = rows.filter(function (r) { return r.host === mainHost && r.port === 443; })[0];
+        if (mr && st.probe) mr.own = st.probe.tls ? st.probe.tls : { error: st.probe.error || "no-answer" };
+      });
     }).then(function () {
       stage("own", "done");
       if (rows.every(function (r) { return r.error === "not-configured"; })) { msg(out, ERR["not-configured"], "bad"); box.hidden = true; $("pqProg").hidden = true; return; }
@@ -298,6 +322,9 @@
       $("pqGrade").textContent = g.letter || "?"; $("pqGrade").className = "pqgrade g-" + (g.letter || "none").toLowerCase();
       $("pqSummary").textContent = P.summary(b, g);
       lastPq = g.letter || ""; drawOverall();
+      var cc = P.consensusCount(rows);
+      if (cc.checked) msg($("pqEngines"), "Two engines: Radar and CyberView's own test agree on " + cc.agree + " of " + cc.checked + " names and ports" +
+        (cc.differ ? "; " + cc.differ + (cc.differ === 1 ? " differs" : " differ") + " (see the notes)" : "") + (cc.single ? "; " + cc.single + " read by Radar only" : "") + ".");
       stage("plan", "run"); progNow("Building your readiness plan…");
       st.rows = rows;
       return facts.then(function () { lastPlan = st; drawPlan(); stage("plan", "done"); progDone(); });
@@ -331,6 +358,14 @@
       var t = el("div"); t.appendChild(el("strong", "", x.title)); t.appendChild(el("span", "", x.text));
       if (safeUrl(x.url) !== "#") { var a = el("a", "plink", "Source"); a.href = safeUrl(x.url); a.target = "_blank"; a.rel = "noopener noreferrer"; t.appendChild(a); }
       li.appendChild(t); ol.appendChild(li);
+    });
+    var cl = $("pqClients"); clear(cl);
+    var mainRow = (st.rows || []).filter(function (r) { return (r.host === current.domain || r.host === "www." + current.domain) && r.port === 443 && typeof r.pq === "boolean"; })[0] || null;
+    P.clients(mainRow, st.probe && st.probe.tls).forEach(function (c) {
+      var li = el("li", "pqclient " + c.result);
+      li.appendChild(el("span", "pqcmark", c.result === "pq" ? "✓" : c.result === "classical" ? "✕" : "?"));
+      var t = el("div"); t.appendChild(el("strong", "", c.name)); t.appendChild(el("span", "", c.since + (c.why ? ". " + c.why : "")));
+      li.appendChild(t); cl.appendChild(li);
     });
     drawDeadlines(); drawMosca();
     sec.hidden = false;

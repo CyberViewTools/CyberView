@@ -380,3 +380,28 @@ test("probeNote and sshRow explain CyberView's own handshake test in one line", 
   assert.equal(P.sshRow("acme.ca", { ssh: { software: "OpenSSH_8.2", pq: [], first: "curve25519-sha256" } }).pq, false);
   assert.equal(P.sshRow("acme.ca", { error: "connect" }), null);
 });
+
+test("two engines: agreement, a server that prefers classical, one that takes the browser's classical share, mixed back ends", () => {
+  const r = (pq, own) => ({ host: "acme.ca", port: 443, pq, own });
+  assert.equal(P.consensus(r(true, { tls: "1.3", chosen_pq: true, supports_pq: true })).state, "agree");
+  assert.equal(P.consensus(r(false, { tls: "1.3", chosen: "X25519", chosen_pq: false, supports_pq: false })).state, "agree");
+  assert.equal(P.consensus(r(false, { tls: "1.3", chosen: "X25519", chosen_pq: false, supports: "X25519MLKEM768", supports_pq: true })).state, "prefers-classical");
+  const share = P.consensus(r(false, { tls: "1.3", chosen: "X25519MLKEM768", chosen_pq: true, supports_pq: true }));
+  assert.equal(share.state, "disagree"); assert.match(share.text, /key share/);
+  assert.match(P.consensus(r(true, { tls: "1.3", chosen: "X25519", supports_pq: false })).text, /load balancer/);
+  assert.equal(P.consensus(r(true, { error: "blocked" })).state, "single");
+  assert.equal(P.consensus({ host: "a.ca", port: 22, pq: true, by: "ssh" }), null);
+  assert.deepEqual(P.consensusCount([r(true, { tls: "1.3", chosen_pq: true }), r(true, { error: "blocked" }), r(true, { tls: "1.3", supports_pq: false })]), { agree: 1, differ: 1, single: 1, checked: 3 });
+});
+
+test("who gets post-quantum: browsers follow the browser-like reading, Go also has SecP256r1MLKEM768, Schannel is off by default", () => {
+  const byName = (list) => Object.fromEntries(list.map((c) => [c.name.split(/[ ,]/)[0], c.result]));
+  const p256 = byName(P.clients({ pq: false, issues: [] }, { tls: "1.3", chosen: "X25519", chosen_pq: false, groups: ["SecP256r1MLKEM768"], supports_pq: true }));
+  assert.equal(p256.Chrome, "classical"); assert.equal(p256.Go, "classical", "Go also prefers what the server picks"); assert.equal(p256.Windows, "classical");
+  const full = byName(P.clients({ pq: true, issues: [] }, { tls: "1.3", chosen: "X25519MLKEM768", chosen_pq: true, groups: ["X25519MLKEM768", "SecP256r1MLKEM768"] }));
+  assert.equal(full.Chrome, "pq"); assert.equal(full.Firefox, "pq"); assert.equal(full.Go, "pq"); assert.equal(full.Java, "pq");
+  const apple = P.clients({ pq: true, issues: ["splitClientHello"] }, null).find((c) => /Safari/.test(c.name));
+  assert.match(apple.why, /iOS 26/);
+  assert.ok(P.clients(null, { tls: "1.2" }).every((c) => c.result === "classical"));
+});
+

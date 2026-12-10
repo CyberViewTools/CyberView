@@ -584,6 +584,68 @@
     return { summary: summary, steps: steps, services: svc };
   };
 
+  // ---------------------------------------------------------------- two engines, one answer (round 1, 2026-12-10)
+
+  /** Pure: Radar's reading (row.pq) beside CyberView's own (row.own = the probe's tls verdict, or { error }) ->
+   *  { state: "agree" | "prefers-classical" | "disagree" | "single", text }. Radar offers a post-quantum and a classical key
+   *  share at once, like a browser, so it shows what browsers get; CyberView's test offers no key, so it shows what the
+   *  server prefers and supports. */
+  L.consensus = function (row) {
+    var o = row && row.own;
+    if (!row || typeof row.pq !== "boolean" || row.by === "probe" || row.by === "ssh") return null;
+    if (!o || typeof o !== "object" || o.error || !o.tls) {
+      var why = o && o.error === "blocked" ? "could not connect, because the address is on Cloudflare's network, which the checker may not open connections to" : "got no usable answer";
+      return { state: "single", text: "Radar's reading only: CyberView's own test " + why + "." };
+    }
+    var radar = row.pq === true && !row.draft;
+    if (o.tls === "1.2") return { state: "disagree", text: "Engines disagree: Radar agreed TLS 1.3, CyberView's test got TLS 1.2. Servers behind this name may be set up differently (a load balancer with mixed back ends)." };
+    if (radar && o.chosen_pq) return { state: "agree", text: "Both engines agree." };
+    if (!radar && o.supports_pq === false) return { state: "agree", text: "Both engines agree: no post-quantum group at all." };
+    if (!radar && o.supports_pq === true && !o.chosen_pq) return { state: "prefers-classical", text: "Both engines agree: it supports " + String(o.supports).replace(/[^\w.-]/g, "") + " but prefers a classical group, so browsers get classical. Put the post-quantum group first." };
+    if (!radar && o.chosen_pq) return { state: "disagree", text: "Engines differ: asked to choose, the server picks " + String(o.chosen).replace(/[^\w.-]/g, "") + ", but when a client sends a classical key share too (as browsers do) it takes that one to save a round trip. Browsers get classical; make it accept the post-quantum share." };
+    if (radar && o.supports_pq === false) return { state: "disagree", text: "Engines disagree: Radar got post-quantum, CyberView's test found no post-quantum group. Servers behind this name may be set up differently (a load balancer with mixed back ends): check every one." };
+    return { state: "agree", text: "Both engines agree." };
+  };
+  /** Pure: rows -> { agree, differ, single, checked } counts of the consensus states. */
+  L.consensusCount = function (rows) {
+    var c = { agree: 0, differ: 0, single: 0, checked: 0 };
+    (rows || []).forEach(function (r) { var k = L.consensus(r); if (!k) return; c.checked++; if (k.state === "agree" || k.state === "prefers-classical") c.agree++; else if (k.state === "single") c.single++; else c.differ++; });
+    return c;
+  };
+
+  /** Which clients get a post-quantum connection, from what they offer by default (vendors' own documentation; see the
+   *  How it works tab) and what the main name supports and picks. Browsers send an X25519MLKEM768 key share with a classical
+   *  one, so for them the browser-like reading (Radar's, else the server's own pick) decides. */
+  L.CLIENTS = [
+    { name: "Chrome, Edge, Brave, Opera", since: "Chrome and Edge 131, Opera 116 (desktop and Android)", offers: ["X25519MLKEM768"], browser: true },
+    { name: "Firefox", since: "132 on desktop, 145 on Android", offers: ["X25519MLKEM768"], browser: true },
+    { name: "Safari and apps on Apple devices", since: "iOS, iPadOS and macOS 26", offers: ["X25519MLKEM768"], browser: true, apple: true },
+    { name: "curl and tools on OpenSSL 3.5+", since: "OpenSSL 3.5 (e.g. Ubuntu 25.10 and later)", offers: ["X25519MLKEM768"] },
+    { name: "Go programs", since: "Go 1.24", offers: ["X25519MLKEM768", "SecP256r1MLKEM768"] },
+    { name: "Java programs", since: "JDK 27", offers: ["X25519MLKEM768"] },
+    { name: "Windows apps using Schannel", since: "Windows 11 and Server 2025 updates of 2026, switched off by default", offers: [] }
+  ];
+  /** Pure: (main row, main probe verdict) -> [{ name, since, result: "pq" | "classical" | "unknown", why }]. */
+  L.clients = function (mainRow, probeTls) {
+    var t = probeTls && typeof probeTls === "object" && probeTls.tls ? probeTls : null;
+    var groups = t && Array.isArray(t.groups) ? t.groups : [];
+    var browserPq = mainRow && typeof mainRow.pq === "boolean" ? mainRow.pq === true && !mainRow.draft : t ? t.chosen_pq === true : null;
+    var split = !!(mainRow && Array.isArray(mainRow.issues) && mainRow.issues.indexOf("splitClientHello") >= 0);
+    return L.CLIENTS.map(function (c) {
+      var overlap = c.offers.filter(function (g) { return groups.indexOf(g) >= 0; });
+      var res = "unknown", why = "";
+      if (!c.offers.length) { res = "classical"; why = "Offers no post-quantum group until an administrator turns it on."; }
+      else if (t && t.tls === "1.2") { res = "classical"; why = "The server speaks TLS 1.2 only."; }
+      else if (c.browser && browserPq !== null) { res = browserPq ? "pq" : "classical"; why = browserPq ? "" : overlap.length ? "The server supports it but takes the classical key share browsers also send." : "The server supports none of the groups it offers."; }
+      else if (t && t.tls) {
+        res = overlap.length ? (t.chosen_pq || browserPq ? "pq" : "classical") : "classical";
+        why = overlap.length ? (res === "pq" ? "" : "The server supports " + overlap[0] + " but prefers a classical group.") : groups.length ? "The server's post-quantum groups (" + groups.join(", ") + ") are not ones it offers." : "The server supports no post-quantum group.";
+      }
+      if (c.apple && split) why = (why ? why + " " : "") + "Radar saw this server refuse a large greeting split over two packets: Apple warns such servers can fail to connect with iOS 26 and macOS 26.";
+      return { name: c.name, since: c.since, result: res, why: why };
+    });
+  };
+
   // ---------------------------------------------------------------- the CBOM (CycloneDX 1.6, made in the browser)
   var KEX = {
     X25519MLKEM768: { prim: "kem", ps: "768", curve: "x25519", q: 3, c: 128 }, SecP256r1MLKEM768: { prim: "kem", ps: "768", curve: "secp256r1", q: 3, c: 128 },

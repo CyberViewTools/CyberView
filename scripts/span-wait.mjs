@@ -18,13 +18,16 @@ export function minutesToNextWake(now, wakes = [5, 50]) {
   if (!ws.length) return Infinity;
   return Math.min(...ws.map((w) => ((w - m) % 60 + 60) % 60));
 }
-/** Pure: chain another span? (owner, 2026-12-10: "get it all done, be continuous"). The two research wakes are an hour
- *  apart each and a span lasts about 30 minutes, so research sat idle 15 to 31 minutes between spans. When a span ends and
- *  the next wake is more than `gap` minutes away, the waiter starts one more span itself, once per wake (a chained span
- *  does not chain again, so the launcher's turn stays bounded). */
+/** Pure: chain another span? (owner, 2026-12-10: "get it all done, be continuous"). A span lasts about 30 minutes and a
+ *  research wake that fires while a span runs finds it running and is spent (on 10 Dec the 22:05 wake came during the
+ *  21:50 span and nothing ran from 22:24 to 22:35). So when a span ends the waiter starts the next one itself unless a
+ *  wake is due within `chain_min_gap_minutes`, and chained spans chain again until `chain_max_minutes` after the first
+ *  span of this turn started, so the launcher's turn stays bounded and its other jobs get their turn. */
 export function shouldChain(span, now, flow = {}) {
-  if (!flow.chain_spans || !span || span.chained) return false;
-  return minutesToNextWake(now, flow.launcher_wakes || [5, 50]) > Number(flow.chain_min_gap_minutes ?? 10);
+  if (!flow.chain_spans || !span) return false;
+  const first = Date.parse(span.chain_from || span.started || ""), max = Number(flow.chain_max_minutes ?? 120);
+  if (first > 0 && now - first > max * 6e4) return false;
+  return minutesToNextWake(now, flow.launcher_wakes || [5, 35, 50]) > Number(flow.chain_min_gap_minutes ?? 3);
 }
 /** Pure: what the waiter prints once the span has ended, from the span log's text. */
 export function spanTail(text, status = "") {
@@ -50,7 +53,7 @@ async function main() {
     spawnSync("node", [join(ROOT, "scripts", "dispatch.mjs"), "sweep", "--exec"], { cwd: ROOT, encoding: "utf8", timeout: 300000 });
     let next = null; try { next = JSON.parse(readFileSync(SPAN_FILE, "utf8")); } catch {}
     if (next && next.pid && next.pid !== span.pid && alive(next.pid)) {
-      writeFileSync(SPAN_FILE, JSON.stringify({ ...next, chained: true }));
+      writeFileSync(SPAN_FILE, JSON.stringify({ ...next, chained: true, chain_from: span.chain_from || span.started }));
       console.log(`WAIT: the research span ended and a new one was chained (started ${next.started}, ends by ${next.until}) so research stays continuous until the next wake. Run \`node scripts/span-wait.mjs\` again in the FOREGROUND (run_in_background false, timeout 600000).`);
       console.log(spanTail(log).join("\n"));
       return;

@@ -40,6 +40,7 @@
     </div>
   </section>
   <div class="pqresult" id="pqResult" hidden>
+    <p class="printonly" id="pqPrintHead"></p>
     <div class="pqgradebox">
       <span class="pqgrade" id="pqGrade" aria-label="Grade"></span>
       <div><strong id="pqHeadline"></strong><span id="pqSummary"></span></div>
@@ -57,7 +58,9 @@
     <section class="pqplan" id="pqPlan" hidden aria-labelledby="pqPlanH">
       <h3 id="pqPlanH">Readiness plan</h3>
       <p class="pqplansum" id="pqPlanSum"></p>
+      <div class="pqscore" id="pqScore"></div>
       <div class="pqsvc" id="pqSvc" aria-label="Post-quantum by kind of service"></div>
+      <div id="pqBenchSec" hidden><h4>How you compare</h4><div id="pqBench"></div></div>
       <h4>Who gets post-quantum today</h4>
       <ul class="pqclients" id="pqClients"></ul>
       <h4>What to do, in order</h4>
@@ -88,7 +91,7 @@
           <p class="note" id="pqMoscaSrc"></p>
         </div>
       </div>
-      <div class="appactions"><button type="button" class="btn" id="pqCbom">Download CBOM (CycloneDX 1.6)</button></div>
+      <div class="appactions"><button type="button" class="btn" id="pqCbom">Download CBOM (CycloneDX 1.6)</button><button type="button" class="btn" id="pqPrint">Print or save as PDF</button></div>
       <p class="note">The CBOM (cryptographic bill of materials) lists every name and port tested with its key exchange, the post-quantum groups found and the certificate key types, in the CycloneDX format inventory tools read. It is made in your browser; nothing is sent.</p>
     </section>
     <div class="appactions">
@@ -131,6 +134,8 @@
   <h2 id="pq-own">CyberView's own handshake test</h2>
   <p>Alongside Radar, CyberView's server opens its own connection to the main name and sends one TLS greeting that lists post-quantum and classical groups but offers no key. A TLS 1.3 server must answer by naming the group it picks, so this shows which one it prefers when a client offers both, and, with a second greeting listing only post-quantum groups, whether it supports one at all (X25519MLKEM768, SecP256r1MLKEM768, SecP384r1MLKEM1024, pure ML-KEM, or the obsolete Kyber draft). No key is exchanged and the connection is closed after that first answer. It also stands in for Radar on a name Radar's test could not reach, and says so on that row. Cloudflare does not let its Workers connect to addresses on its own network, so sites behind Cloudflare are tested by Radar alone.</p>
   <p>The test repeats with each post-quantum group it found taken out, so it lists every one the server supports, in its order of preference, including ML-KEM-1024 (which CNSA 2.0 and Australia's ISM require) when X25519MLKEM768 comes first. With "Other ports too" on, mail.&lt;domain&gt; is also tested on the STARTTLS mail ports (587 SMTP submission, 143 IMAP, 110 POP3), which Radar cannot reach, VPN-looking names (vpn, remote, sslvpn, gateway) on the SSL VPN ports 10443 and 4443, and the domain's SSH port (22) is read the same way: the server's first message lists the key exchanges it offers, and mlkem768x25519-sha256 (OpenSSH 9.9 and later, the default since 10.0) or sntrup761x25519-sha512 (since 9.0) is post-quantum. CyberView never starts a key exchange and never logs in.</p>
+  <h2 id="pq-score">The readiness scorecard</h2>
+  <p>CyberView's own scoring, shown so it can be checked. Four areas, each out of 100, and their mean. Harvest-now exposure: the post-quantum share of tested services, with remote access, mail, SSH and sign-in counted three times and APIs, admin panels and DNS over TLS twice as much as websites. Configuration: 50 when the main name picks post-quantum when offered both, 25 when no name answers with TLS 1.2 only, 25 when the two engines agree everywhere both read. Crypto agility: 100 when the newest certificate is valid for 100 days or less, 60 for up to 200 days, otherwise 20 (short lifetimes mean automated renewal, which is how certificates will move to post-quantum signatures). Rules: the share met of the chosen jurisdiction's checks (every high-risk service post-quantum, every service post-quantum, and ML-KEM-1024 where it is required). An area that could not be measured is left out of the mean. "How you compare" sets the main site beside the organizations in the weekly Tracker.</p>
   <h2 id="pq-engines">Two engines</h2>
   <p>Every name and port Radar answers is read again by CyberView's own test (up to 30 per check). Radar sends a post-quantum and a classical key share together, as browsers do, so it shows what browsers get; CyberView's test offers no key, so the server has to say what it prefers and what it supports. Each row says whether the two agree. When they differ, the note says the likely reason: a server that supports post-quantum but takes the classical share browsers also send, or a load balancer whose back ends are set up differently. Names on Cloudflare's network are read by Radar only.</p>
   <h2 id="pq-served">The certificate a server serves</h2>

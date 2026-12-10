@@ -443,3 +443,26 @@ test("served certificate in the checklist, the plan and the CBOM; ML-DSA and SLH
   assert.equal(bom.components.find((c) => c["bom-ref"] === "crypto/algorithm/sha256WithRSAEncryption").cryptoProperties.algorithmProperties.primitive, "signature");
 });
 
+
+test("scorecard: four areas out of 100, unmeasured areas left out of the mean", () => {
+  const rows = [{ host: "acme.ca", port: 443, pq: true, own: { tls: "1.3", chosen_pq: true } }, { host: "vpn.acme.ca", port: 443, pq: false, own: { tls: "1.3", supports_pq: false } }];
+  const probe = { tls: { tls: "1.3", chosen: "X25519MLKEM768", chosen_pq: true, groups: ["X25519MLKEM768"], mlkem1024: false } };
+  const sc = P.scorecard("acme.ca", rows, probe, { certs: { newest_days: 90 } }, "ca");
+  const by = Object.fromEntries(sc.parts.map((x) => [x.key, x.score]));
+  assert.equal(by.exposure, 25, "website 1 x1 post-quantum, VPN 1 x3 not: 1 of 4");
+  assert.equal(by.config, 100); assert.equal(by.agility, 100); assert.equal(by.rules, 0);
+  assert.equal(sc.overall, Math.round((25 + 100 + 100 + 0) / 4));
+  const nss = P.scorecard("acme.ca", [rows[0]], probe, {}, "nss");
+  assert.equal(Object.fromEntries(nss.parts.map((x) => [x.key, x.score])).rules, 50, "all services post-quantum, but no ML-KEM-1024");
+  assert.equal(Object.fromEntries(nss.parts.map((x) => [x.key, x.score])).agility, null);
+  assert.equal(P.scorecard("acme.ca", [], null, {}, "ca").overall, null);
+});
+
+test("benchmark: share of tracked organizations post-quantum, by group, and whether the domain is tracked", () => {
+  const tracker = { updated_at: "2026-12-07T00:00:00Z", groups: [{ name: "Banks", hosts: [{ host: "bank-a.com" }, { host: "bank-b.com" }] }, { name: "Governments", hosts: [{ host: "www.canada.ca" }, { host: "gov.uk" }] }],
+    results: { "bank-a.com": { pq: true }, "bank-b.com": { pq: false }, "www.canada.ca": { pq: true }, "gov.uk": { error: "unreachable" } } };
+  const bm = P.benchmark(tracker, "canada.ca");
+  assert.deepEqual(bm.overall, { pq: 2, tested: 3 }); assert.equal(bm.mine, "Governments");
+  assert.deepEqual(bm.groups.map((g) => [g.name, g.pq, g.tested]), [["Banks", 1, 2], ["Governments", 1, 1]]);
+  assert.equal(P.benchmark(null, "x.com"), null); assert.equal(P.benchmark({ groups: [], results: {} }, "x.com"), null);
+});

@@ -669,6 +669,66 @@
     });
   };
 
+  // ---------------------------------------------------------------- scorecard and benchmark (round 3, 2026-12-10)
+
+  /** Pure: CyberView's readiness scorecard, four areas scored 0-100 (null when nothing could be measured), and their mean.
+   *  - Exposure: the share of tested services that are post-quantum, each weighted by its harvest-now weight (3/2/1).
+   *  - Configuration: the main name picks post-quantum when offered both (50), no TLS 1.2-only names (25), both engines
+   *    agree everywhere they both read (25).
+   *  - Agility: the newest certificate's lifetime, a sign of automated renewal (100 at 100 days or less, 60 at 200, else 20).
+   *  - Rules: of the chosen jurisdiction's checks, the share met: every high-risk service post-quantum, every service
+   *    post-quantum, and ML-KEM-1024 where it is required. */
+  L.scorecard = function (domain, rows, probe, p, region) {
+    var svc = L.services(rows), t = probe && probe.tls && typeof probe.tls === "object" ? probe.tls : null, reg = L.REGIONS[region] || L.REGIONS.ca;
+    var w = 0, wpq = 0;
+    svc.forEach(function (c) { w += c.weight * c.total; wpq += c.weight * c.pq; });
+    var exposure = w ? Math.round(100 * wpq / w) : null;
+    var conf = null;
+    if (t || svc.length) {
+      var cc = L.consensusCount(rows), tls12 = (rows || []).some(function (r) { return r.exists !== false && r.reason === "tls"; });
+      conf = (t && t.chosen_pq ? 50 : 0) + (tls12 || (t && t.tls === "1.2") ? 0 : 25) + (cc.checked && cc.differ ? 0 : 25);
+    }
+    var c = p && p.certs && typeof p.certs === "object" ? p.certs : null, life = c && Number.isFinite(c.newest_days) ? c.newest_days : null;
+    var agility = life === null ? null : life <= 100 ? 100 : life <= 200 ? 60 : 20;
+    var checks = [];
+    if (svc.length) {
+      var high = svc.filter(function (x) { return x.weight >= 3; });
+      if (high.length) checks.push(high.every(function (x) { return !x.gaps.length; }));
+      checks.push(svc.every(function (x) { return !x.gaps.length; }));
+    }
+    if (reg.needs1024 && t && t.tls) checks.push(!!t.mlkem1024);
+    var rules = checks.length ? Math.round(100 * checks.filter(Boolean).length / checks.length) : null;
+    var parts = [
+      { key: "exposure", label: "Harvest-now exposure", score: exposure, text: exposure === null ? "Nothing answered." : "Post-quantum share of tested services, remote access, mail, SSH and sign-in weighted three times websites." },
+      { key: "config", label: "Configuration", score: conf, text: "Prefers post-quantum when offered both, no TLS 1.2-only names, both engines agree." },
+      { key: "agility", label: "Crypto agility", score: agility, text: life === null ? "No certificate found in the public logs." : "Certificate lifetime " + life + " days: short lifetimes mean automated renewal, which is how certificates will move to post-quantum." },
+      { key: "rules", label: "Rules: " + reg.name, score: rules, text: "High-risk services, all services" + (reg.needs1024 ? " and ML-KEM-1024" : "") + " against this jurisdiction's roadmap." }
+    ];
+    var got = parts.filter(function (x) { return x.score !== null; });
+    var overall = got.length ? Math.round(got.reduce(function (a, x) { return a + x.score; }, 0) / got.length) : null;
+    return { overall: overall, parts: parts };
+  };
+
+  /** Pure: the weekly tracker (site/data/pq-tracker.json) -> how organizations' main sites compare:
+   *  { overall: { pq, tested }, groups: [{ name, pq, tested }], mine: group name when the domain is tracked, or "" }. */
+  L.benchmark = function (tracker, domain) {
+    if (!tracker || typeof tracker !== "object" || !Array.isArray(tracker.groups)) return null;
+    var res = tracker.results && typeof tracker.results === "object" ? tracker.results : {}, b = L.base(domain), mine = "", all = { pq: 0, tested: 0 };
+    var groups = tracker.groups.slice(0, 30).map(function (g) {
+      var hosts = Array.isArray(g.hosts) ? g.hosts : [], out = { name: String(g.name || "").slice(0, 80), pq: 0, tested: 0 };
+      hosts.forEach(function (h) {
+        var r = res[h.host];
+        if (L.base(h.host) === b) mine = out.name;
+        if (!r || typeof r.pq !== "boolean") return;
+        out.tested++; all.tested++;
+        if (r.pq) { out.pq++; all.pq++; }
+      });
+      return out;
+    }).filter(function (g) { return g.tested; });
+    if (!all.tested) return null;
+    return { overall: all, groups: groups, mine: mine, updated_at: String(tracker.updated_at || "").slice(0, 10) };
+  };
+
   // ---------------------------------------------------------------- the CBOM (CycloneDX 1.6, made in the browser)
   var KEX = {
     X25519MLKEM768: { prim: "kem", ps: "768", curve: "x25519", q: 3, c: 128 }, SecP256r1MLKEM768: { prim: "kem", ps: "768", curve: "secp256r1", q: 3, c: 128 },

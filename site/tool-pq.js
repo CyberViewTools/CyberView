@@ -364,6 +364,22 @@
       if (safeUrl(x.url) !== "#") { var a = el("a", "plink", "Source"); a.href = safeUrl(x.url); a.target = "_blank"; a.rel = "noopener noreferrer"; t.appendChild(a); }
       li.appendChild(t); ol.appendChild(li);
     });
+    // the scorecard
+    var sc = P.scorecard(current.domain, st.rows || [], st.probe, st.facts, region), box = $("pqScore"); clear(box);
+    if (sc.overall !== null) {
+      var head = el("div", "pqscorehead");
+      head.appendChild(el("span", "pqscorebig", String(sc.overall)));
+      var hd = el("div"); hd.appendChild(el("strong", "", "Quantum readiness")); hd.appendChild(el("span", "", "out of 100, the mean of the areas below (CyberView's scoring; see How it works)")); head.appendChild(hd);
+      box.appendChild(head);
+      sc.parts.forEach(function (x) {
+        var row = el("div", "pqscorerow" + (x.score === null ? " na" : ""));
+        var top = el("div", "pqscoretop"); top.appendChild(el("strong", "", x.label)); top.appendChild(el("span", "", x.score === null ? "not measured" : x.score + " / 100")); row.appendChild(top);
+        var bar = el("div", "pqscorebar"), fill = el("span", x.score >= 80 ? "hi" : x.score >= 50 ? "mid" : "lo"); fill.style.width = (x.score || 0) + "%"; bar.appendChild(fill); row.appendChild(bar);
+        row.appendChild(el("span", "pqscorewhy", x.text));
+        box.appendChild(row);
+      });
+    }
+    drawBenchmark(st);
     var cl = $("pqClients"); clear(cl);
     var mainRow = (st.rows || []).filter(function (r) { return (r.host === current.domain || r.host === "www." + current.domain) && r.port === 443 && typeof r.pq === "boolean"; })[0] || null;
     P.clients(mainRow, st.probe && st.probe.tls).forEach(function (c) {
@@ -373,6 +389,34 @@
       li.appendChild(t); cl.appendChild(li);
     });
     drawDeadlines(); drawMosca();
+    sec.hidden = false;
+  }
+  var trackerData = null, trackerAsked = false;
+  function drawBenchmark(st) {
+    var box = $("pqBench"); if (!box) return;
+    if (!trackerAsked) {
+      trackerAsked = true;
+      fetch("data/pq-tracker.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+        .then(function (d) { trackerData = d; safe(function () { drawBenchmark(lastPlan); }); });
+      return;
+    }
+    clear(box);
+    var bm = P.benchmark(trackerData, current.domain), sec = $("pqBenchSec");
+    if (!bm) { sec.hidden = true; return; }
+    var mainRow = st && (st.rows || []).filter(function (r) { return (r.host === current.domain || r.host === "www." + current.domain) && r.port === 443 && typeof r.pq === "boolean"; })[0];
+    var you = mainRow ? (mainRow.pq && !mainRow.draft) : null;
+    var pct = function (g) { return Math.round(100 * g.pq / g.tested); };
+    box.appendChild(el("p", "pqbenchlead", (you === null ? "" : current.domain + "'s main site is " + (you ? "" : "not ") + "post-quantum. ") +
+      pct(bm.overall) + "% of the " + bm.overall.tested + " organizations CyberView tracks are (week of " + bm.updated_at + ")" + (bm.mine ? "; " + current.domain + " is one of them, in " + bm.mine : "") + "."));
+    var ul = el("ul", "pqbench");
+    bm.groups.slice().sort(function (a, b2) { return pct(b2) - pct(a); }).forEach(function (g) {
+      var li = el("li", g.name === bm.mine ? "mine" : "");
+      li.appendChild(el("span", "pqbname", g.name));
+      var bar = el("span", "pqbbar"), f = el("span", ""); f.style.width = pct(g) + "%"; bar.appendChild(f); li.appendChild(bar);
+      li.appendChild(el("span", "pqbval", pct(g) + "% of " + g.tested));
+      ul.appendChild(li);
+    });
+    box.appendChild(ul);
     sec.hidden = false;
   }
   function drawDeadlines() {
@@ -418,6 +462,12 @@
     var r = $("pqRegion"); if (r) r.addEventListener("change", function () { safe(drawPlan); });
     ["pqShelf", "pqMig"].forEach(function (id) { var n = $(id); if (n) n.addEventListener("input", function () { safe(drawMosca); }); });
     var c = $("pqCbom"); if (c) c.addEventListener("click", function () { safe(downloadCbom); });
+    var pr = $("pqPrint"); if (pr) pr.addEventListener("click", function () {
+      if (!current) return;
+      $("pqPrintHead").textContent = "CyberView post-quantum report: " + current.domain + ", " + new Date().toISOString().slice(0, 16).replace("T", " ") + " UTC";
+      Array.prototype.forEach.call(document.querySelectorAll("#pqResult details"), function (d) { d.open = true; });
+      try { window.print(); } catch (e) {}
+    });
   });
   function getJson(u) {
     return fetch(u, { cache: "no-store", credentials: "omit" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });

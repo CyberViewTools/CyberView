@@ -554,6 +554,8 @@ DONE WHEN: every assigned CVE has a valid analysis or a logged reason, and the b
 End with one line: "exploit analyst <batch>: <n> written, <n> skipped".
 ```
 
+Re-sort (owner, 2026-12-10): the sorter kept 96% of what it read, so the backlog only grew. Spare triager slots in a span now re-sort stories kept more than `catch_up.resort_after_hours` (12) hours ago, oldest keep first, under the stricter RESORT rules in scripts/job-prompt.mjs (answers in `backlog-triage-r<batch>.json`, which outrank an earlier keep; exploited and three-or-more-publisher stories are still never closed by a triager). data/resorted.json records each story re-sorted so none is sorted a third time. 0 turns it off.
+
 ## Backlog triager (worker for the backlog desk; one per batch of waiting stories)
 
 ```

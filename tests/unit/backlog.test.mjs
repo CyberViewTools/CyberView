@@ -117,3 +117,14 @@ test("sameAsClosed: at least half the story's pages were in the closure", () => 
   assert.equal(sameAsClosed({ urls: [] }, prior), false);
   assert.equal(sameAsClosed({ urls: ["https://x/1"] }, undefined), false);
 });
+
+// re-sort (10 Dec 2026): stories kept long ago are sorted once more with stricter rules, oldest keep first, never twice
+import { resortDue, resortAfterHours } from "../../scripts/backlog.mjs";
+test("resortDue: kept more than the threshold ago, never re-sorted, oldest keep first", () => {
+  const now = Date.parse("2026-12-10T17:00:00Z"), q = [{ id: "a" }, { id: "b" }, { id: "c" }, { id: "d" }, { id: "e" }];
+  const sorted = { a: "2026-12-10T10:00:00Z", b: "2026-12-09T08:00:00Z", c: "2026-12-10T16:30:00Z", d: "2026-12-09T20:00:00Z" };
+  assert.deepEqual(resortDue(q, sorted, { d: "2026-12-10T12:00:00Z" }, 6, now).map((s) => s.id), ["b", "a"]);
+  assert.deepEqual(resortDue(q, sorted, {}, 0, now), [], "0 turns it off");
+  assert.equal(resortAfterHours({ catch_up: { resort_after_hours: 12 } }), 12);
+  assert.equal(resortAfterHours({}), 0);
+});

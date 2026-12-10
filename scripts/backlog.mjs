@@ -12,7 +12,7 @@ import { deepReason } from "./lib/routing.mjs";
 import { existsSync, readdirSync, readFileSync, appendFileSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
-import { DATA, readJson, writeJson, writeRunLog, nowIso, readStatus, listEventFiles, runDays, dayAgo } from "./lib/store.mjs";
+import { DATA, ROOT, readJson, writeJson, writeRunLog, nowIso, readStatus, listEventFiles, runDays, dayAgo } from "./lib/store.mjs";
 import { onFileSlug } from "./lib/gates.mjs";
 import { build, isOpen } from "./fuse.mjs";
 
@@ -108,6 +108,27 @@ export function closeLines(items) {
 }
 const closeAll = (job, items) => items.length ? writeRunLog(job, { started_at: nowIso(), finished_at: nowIso(), model: null, skipped: closeLines(items) }) : null;
 const answerFiles = () => existsSync(DATA) ? readdirSync(DATA).filter((f) => /^backlog-triage-\d+\.json$/.test(f)) : [];
+const resortFiles = () => existsSync(DATA) ? readdirSync(DATA).filter((f) => /^backlog-triage-r\d+\.json$/.test(f)) : [];
+/** Re-sort (owner, 10 Dec 2026: "get through the entire backlog now ... so we are current and stay new"): the sorter kept
+ *  96% of what it read (2,816 of 2,920 waiting stories were "kept"), so the backlog only grew. Stories kept more than
+ *  `catch_up.resort_after_hours` hours ago are sorted once more with stricter rules (scripts/job-prompt.mjs RESORT), in
+ *  their own answers files so an old "keep" cannot outvote the new verdict. data/resorted.json records each story re-sorted
+ *  (an object keyed by story id, like sorted.json) so none is sorted a third time. */
+export const RESORTED = "resorted.json";
+export const resortAfterHours = (pipe) => { const h = Number(((pipe || {}).catch_up || {}).resort_after_hours); return isFinite(h) && h > 0 ? h : 0; };
+/** Pure: the kept stories due a re-sort, oldest keep first: kept (sorted.json) more than `hours` ago and never re-sorted. */
+export function resortDue(queue, sorted = {}, resorted = {}, hours = 12, now = Date.now()) {
+  if (!(hours > 0)) return [];
+  return queue.filter((s) => { const t = Date.parse((sorted || {})[s.id] || ""); return t > 0 && now - t > hours * 36e5 && !Object.prototype.hasOwnProperty.call(resorted || {}, s.id); })
+    .sort((a, b) => Date.parse(sorted[a.id]) - Date.parse(sorted[b.id]));
+}
+function resortAnswers() {
+  const m = new Map();
+  for (const f of resortFiles()) { const r = readJson(join(DATA, f), null); if (!r) continue;
+    (r.keep || []).forEach((id) => { const k = String(id && id.id || id); if (!m.has(k)) m.set(k, ""); });
+    (r.close || []).forEach((c) => { if (c && c.id) m.set(String(c.id), String(c.reason || "").replace(/\s+/g, " ").trim().slice(0, 160)); }); }
+  return m;
+}
 /** Every triage answer on disk, by story id: "" = keep, otherwise the reason to close. A keep always wins over a close. */
 function answers() {
   const m = new Map();
@@ -170,19 +191,33 @@ function main() {
     const kept = new Set([...(readJson(join(DATA, "backlog-kept.json"), { ids: [] }).ids || []), ...Object.keys(readSorted())]), answered = new Set(answers().keys());
     const per = Math.max(10, Math.min(60, Number(opt("per", 40)))), max = Number(opt("max", 0)) || Infinity, all = backlog(d.stories);
     const ready = all.filter((s) => kept.has(s.id) || answered.has(s.id)), work = all.filter((s) => !kept.has(s.id) && !answered.has(s.id)).slice(0, max * per), batches = [];
-    for (let i = 0; i < work.length; i += per) batches.push(work.slice(i, i + per).map((s) => ({ id: s.id, title: String(s.title).slice(0, 160), score: s.score, publishers: s.publishers,
-      sources: [...new Set(s.leads.map((l) => l.source))].slice(0, 4), tiers: s.tiers, kinds: s.kinds, langs: s.langs, published: s.published, dated: s.dated, incident: s.incident })));
-    writeJson(join(DATA, "backlog-plan.json"), { planned_at: nowIso(), batches });
-    console.log(`BACKLOG PLAN: ${all.length} waiting; ${ready.length} already sorted by an earlier triage; ${work.length} to sort in ${batches.length} triage batch(es) of up to ${per}.`);
+    const row = (s) => ({ id: s.id, title: String(s.title).slice(0, 160), score: s.score, publishers: s.publishers,
+      sources: [...new Set(s.leads.map((l) => l.source))].slice(0, 4), tiers: s.tiers, kinds: s.kinds, langs: s.langs, published: s.published, dated: s.dated, incident: s.incident });
+    for (let i = 0; i < work.length; i += per) batches.push(work.slice(i, i + per).map(row));
+    // spare triager capacity re-sorts stories kept long ago, with stricter rules; batches from resort_from on are re-sorts
+    let pipe = {}; try { pipe = readJson(join(ROOT, "config", "pipeline.json"), {}) || {}; } catch {}
+    const resort_from = batches.length + 1, room = Math.max(0, (isFinite(max) ? max * per : 0) - work.length);
+    const due = room ? resortDue(all, readSorted(), readJson(join(DATA, RESORTED), {}) || {}, resortAfterHours(pipe)).filter((s) => !s.claim_only).slice(0, Math.floor(room / per) * per) : [];
+    for (let i = 0; i < due.length; i += per) batches.push(due.slice(i, i + per).map(row));
+    writeJson(join(DATA, "backlog-plan.json"), { planned_at: nowIso(), batches, resort_from });
+    console.log(`BACKLOG PLAN: ${all.length} waiting; ${ready.length} already sorted by an earlier triage; ${work.length} to sort in ${Math.ceil(work.length / per)} triage batch(es) of up to ${per}${due.length ? `; ${due.length} kept earlier to re-sort in ${Math.ceil(due.length / per)} batch(es)` : ""}.`);
     return;
   }
   if (cmd === "apply") {
     // answers are matched by story id from every answers file, so a re-plan or a late triager can never lose or misplace one
     const per = Math.max(1, Math.min(12, Number(opt("per", 2)))), maxB = process.argv.includes("--hold") ? 0 : (Number(opt("max", 0)) || Infinity);
-    const ans = answers(), close = [], keep = [], open = backlog(d.stories), eventIds = new Set(listEventFiles().map((f) => f.e && f.e.id).filter(Boolean));
-    open.forEach((s) => { if (!ans.has(s.id)) return;                               // nobody has looked at it yet: it stays in the queue
+    const ans = answers(), re = resortAnswers(), close = [], keep = [], open = backlog(d.stories), eventIds = new Set(listEventFiles().map((f) => f.e && f.e.id).filter(Boolean));
+    const resorted = readJson(join(DATA, RESORTED), {}) || {}, at = nowIso(); let reN = 0;
+    open.forEach((s) => {
+      if (re.has(s.id)) {                                                            // a re-sort's verdict outranks an earlier keep
+        if (!Object.prototype.hasOwnProperty.call(resorted, s.id)) { resorted[s.id] = at; reN++; }
+        const v = triageVerdict(re.get(s.id), s, eventIds);
+        if (v.act === "close") { close.push({ s, why: v.why.replace(/^triage: /, "re-sort: "), event: v.event }); return; }
+      }
+      if (!ans.has(s.id)) return;                               // nobody has looked at it yet: it stays in the queue
       const v = triageVerdict(ans.get(s.id), s, eventIds);
       if (v.act === "close") close.push({ s, why: v.why, event: v.event }); else keep.push(s); });
+    if (reN) { const live = new Set(open.map((s) => s.id)); for (const k of Object.keys(resorted)) if (!live.has(k)) delete resorted[k]; writeJson(join(DATA, RESORTED), resorted); }
     closeAll("backlog-triage", close);
     // a story the triager found on file is new reporting on that event: closures.jsonl records it, so the updater gets its
     // pages (scripts/updates.mjs onFileLinks) and adds any new fact, instead of a researcher reading it and skipping it

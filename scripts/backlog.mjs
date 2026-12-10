@@ -9,10 +9,11 @@
 //                     (data/sweep-plan.json, the same file the sweep uses, so job-prompt.mjs researcher --batch N works)
 // Nothing here writes or changes an event: it only closes stories with a logged reason, or assigns them.
 import { deepReason } from "./lib/routing.mjs";
-import { existsSync, readdirSync, appendFileSync, mkdirSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, appendFileSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
-import { DATA, readJson, writeJson, writeRunLog, nowIso, readStatus, listEventFiles } from "./lib/store.mjs";
+import { DATA, readJson, writeJson, writeRunLog, nowIso, readStatus, listEventFiles, runDays, dayAgo } from "./lib/store.mjs";
+import { onFileSlug } from "./lib/gates.mjs";
 import { build, isOpen } from "./fuse.mjs";
 
 // a regulator's breach notice (kind "breach-notice", scripts/breaches.mjs) is NOT a row: it is the official confirmation, read by an agent
@@ -43,6 +44,40 @@ export function autoReason(s, now = Date.now()) {
 }
 /** Pure: "already on file: <event id>" for a story fuse.mjs matched to an event while some of its leads are still unlogged, else "". */
 export const onFile = (s) => s.event && s.open > 0 && !s.claim_only ? `already on file: ${s.event}` : "";
+/** Pure: closures.jsonl lines -> Map(story id -> { event, urls }) for the stories whose LATEST closure within `hours` hours
+ *  was "already on file: <event>" and whose event exists (10 Dec 2026). A story found on file reopens when new pages about the
+ *  same incident arrive; the triager keeps stories of three or more publishers by design, so these went back to research
+ *  every run (11 of the 16 stories planned at 13:54 UTC on 10 Dec had been closed as on file earlier that day, Greece's tax
+ *  portal and Nestle more than once) and the run added 1 event. Their new pages belong to the updater, not a researcher. */
+export function reopenedOnFile(lines, eventIds, now = Date.now(), hours = 48) {
+  const latest = new Map();
+  for (const c of lines || []) {
+    const sid = c && c.story, t = Date.parse((c && c.at) || "");
+    if (!sid || !(t > 0) || now - t > hours * 36e5) continue;
+    const prev = latest.get(sid);
+    if (!prev || t >= prev.t) latest.set(sid, { t, event: onFileSlug(c.reason), urls: new Set(Array.isArray(c.urls) ? c.urls : []) });
+  }
+  const out = new Map();
+  for (const [sid, v] of latest) if (v.event && eventIds.has(v.event)) out.set(sid, { event: v.event, urls: v.urls });
+  return out;
+}
+/** Pure: is this open story still the one that was closed on file? Story ids can carry over when leads regroup (on 10 Dec a
+ *  story closed as Greece's tax portal later led with US unemployment systems), so it counts only when at least `min` of its
+ *  current pages were among the closed ones; anything else may be a new incident and stays with research. */
+export function sameAsClosed(s, prior, min = 0.5) {
+  const urls = (s && s.urls) || [];
+  if (!prior || !urls.length || !prior.urls.size) return false;
+  return urls.filter((u) => prior.urls.has(u)).length / urls.length >= min;
+}
+/** The closures.jsonl lines of the last `days` days (one JSON object per line; unreadable lines are skipped). */
+function closureLines(days = 2) {
+  const out = [], runs = join(DATA, "runs");
+  if (existsSync(runs)) for (const d of runDays(runs, dayAgo(days))) {
+    const f = join(runs, d, "closures.jsonl"); if (!existsSync(f)) continue;
+    for (const line of readFileSync(f, "utf8").split("\n")) { if (line) try { out.push(JSON.parse(line)); } catch {} }
+  }
+  return out;
+}
 /** Pure: a triager's answer -> what apply does with it (2026-12-01). An answer "already on file: <event id>" closes the story
  *  only when that event exists: a model can misremember an id, and a story closed against a missing event would be lost.
  *  -> { act: "close" | "keep", why, event } */
@@ -110,6 +145,19 @@ function main() {
     // closed with that event's id: its new pages still reach an updater through scripts/updates.mjs, which matches the same way
     const items = d.stories.filter(isOpen).map((s) => ({ s, why: autoReason(s) })).filter((x) => x.why)
       .concat(d.stories.filter((s) => onFile(s)).map((s) => ({ s, why: onFile(s) })));
+    // reopened on file: closed against the same event again, and closures.jsonl hands its new pages to the updater
+    let again = [];
+    try {
+      const ids = new Set(listEventFiles().map((f) => f.e && f.e.id).filter(Boolean)), done = new Set(items.map((x) => x.s.id));
+      const prior = reopenedOnFile(closureLines(2), ids);
+      again = d.stories.filter((s) => isOpen(s) && !s.claim_only && !done.has(s.id) && sameAsClosed(s, prior.get(s.id)))
+        .map((s) => ({ s, why: `already on file: ${prior.get(s.id).event} (reopened by new reporting; its pages go to the updater)`, event: prior.get(s.id).event }));
+      if (again.length) {
+        const dir = join(DATA, "runs", nowIso().slice(0, 10)); mkdirSync(dir, { recursive: true });
+        appendFileSync(join(dir, "closures.jsonl"), again.map((c) => JSON.stringify({ at: nowIso(), story: c.s.id, title: String(c.s.title).slice(0, 120), reason: c.why, urls: c.s.urls })).join("\n") + "\n");
+      }
+    } catch (e) { console.log(`BACKLOG AUTO: reopened-on-file check skipped (${e.message})`); }
+    items.push(...again);
     closeAll("backlog-auto", items);
     // heartbeat (scripts/lib/stages.mjs "backlog-auto"): the rules ran, also when they closed nothing
     try { const sp = join(DATA, "status.json"), st = readStatus(); st.last_backlog_auto_at = nowIso(); writeJson(sp, st); } catch {}

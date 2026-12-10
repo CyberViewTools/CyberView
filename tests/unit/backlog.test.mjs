@@ -93,3 +93,27 @@ test("the sorted record keeps what triagers kept while the story is open, for at
   const s = nextSorted({ a: "2026-12-05T10:00:00Z", b: "2026-11-20T00:00:00Z", c: "2026-12-05T11:00:00Z" }, ["d", "x"], new Set(["a", "b", "d"]), at, now);
   assert.deepEqual(s, { a: "2026-12-05T10:00:00Z", d: at });
 });
+
+// reopened on file (10 Dec 2026): a story researchers closed as on file goes to the updater when it reopens, unless its pages changed
+import { reopenedOnFile, sameAsClosed } from "../../scripts/backlog.mjs";
+test("reopenedOnFile: latest on-file closure within the window, event must exist", () => {
+  const now = Date.parse("2026-12-10T14:30:00Z"), ids = new Set(["greece-tax-2026-12", "nestle-2026-12"]);
+  const lines = [
+    { at: "2026-12-10T13:06:00Z", story: "a", reason: "already on file: greece-tax-2026-12 (confirmed)", urls: ["https://x/1", "https://x/2"] },
+    { at: "2026-12-10T13:10:00Z", story: "b", reason: "already on file: nestle-2026-12", urls: ["https://y/1"] },
+    { at: "2026-12-10T14:10:00Z", story: "b", reason: "updated nestle-2026-12", urls: ["https://y/1"] },     // latest is not on file
+    { at: "2026-12-10T13:00:00Z", story: "c", reason: "already on file: missing-event-2026", urls: ["https://z/1"] }, // no such event
+    { at: "2026-12-07T13:00:00Z", story: "d", reason: "already on file: greece-tax-2026-12", urls: ["https://w/1"] }, // too old
+  ];
+  const m = reopenedOnFile(lines, ids, now);
+  assert.deepEqual([...m.keys()], ["a"]);
+  assert.equal(m.get("a").event, "greece-tax-2026-12");
+  assert.ok(m.get("a").urls.has("https://x/2"));
+});
+test("sameAsClosed: at least half the story's pages were in the closure", () => {
+  const prior = { event: "e", urls: new Set(["https://x/1", "https://x/2", "https://x/3"]) };
+  assert.equal(sameAsClosed({ urls: ["https://x/1", "https://x/2", "https://new/1"] }, prior), true);
+  assert.equal(sameAsClosed({ urls: ["https://x/1", "https://new/1", "https://new/2"] }, prior), false); // mostly new: research
+  assert.equal(sameAsClosed({ urls: [] }, prior), false);
+  assert.equal(sameAsClosed({ urls: ["https://x/1"] }, undefined), false);
+});

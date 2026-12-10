@@ -26,3 +26,10 @@ test("scorecard: handled means closed, matched to an event, or cited by one", ()
   assert.equal(r.planned, 4); assert.equal(r.handled, 3); assert.deepEqual(r.untouched.map((u) => u.id), ["b"]); assert.deepEqual(r.added, ["new-event-2026-11"]);
   assert.ok(r.share < 0.8);
 });
+test("pick: newest first, so new reports are not stuck behind a large backlog of strong old stories (10 Dec 2026)", () => {
+  const now = Date.parse("2026-12-10T16:00:00Z"), old = "2026-12-08T10:00:00Z", recent = "2026-12-10T14:00:00Z";
+  const stories = [S("old-strong", 30, { published: old }), S("old-strong2", 25, { published: old }), S("new-weak", 5, { published: recent }), S("new-strong", 14, { published: recent })];
+  const p = pick(stories, 2, now).map((s) => s.id);
+  assert.deepEqual(p.sort(), ["new-strong", "new-weak"]);
+  assert.equal(pick(stories, 4, now).length, 4, "older stories still fill what is left");
+});

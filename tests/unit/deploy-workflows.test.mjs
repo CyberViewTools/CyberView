@@ -36,3 +36,12 @@ test("collect, feeds and the pipeline check never share a concurrency group (a p
   assert.equal(new Set(groups).size, 3, `groups: ${groups.join(", ")}`);
   assert.ok(!groups.includes("data-writes"));
 });
+
+test("pages.yml: a live check Cloudflare blocks (HTTP 403) fails the run without a pointless second deploy", () => {
+  const y = read("pages.yml");
+  assert.match(y, /name: Deploy again when the live site did not take the build\n\s+if: steps\.live1\.outcome == 'failure' && steps\.live1\.outputs\.blocked != 'true'/);
+  assert.match(y, /if: steps\.live1\.outputs\.blocked == 'true'\n\s+run: \|\n[^\n]*\n\s+exit 1/);
+  const v = readFileSync(join(import.meta.dirname, "..", "..", "scripts", "verify-build.mjs"), "utf8");
+  assert.match(v, /refused >= 3/);
+  assert.match(v, /blocked=true/);
+});

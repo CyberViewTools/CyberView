@@ -129,15 +129,23 @@ jobs:
         run: node scripts/verify-build.mjs --live
         env:
           SITE_URL: ${{ vars.SITE_URL || 'https://cyberview.tools' }}
+      # blocked=true: Cloudflare answered HTTP 403 to the runner, so deploying the same build again changes nothing (it
+      # cost about 8 minutes on every deploy on 9-10 Dec 2026 and held the next data back). The run still fails below so
+      # the deploy alert opens; only the useless second deploy and second 4-minute wait are skipped.
       - id: redeploy
         name: Deploy again when the live site did not take the build
-        if: steps.live1.outcome == 'failure'
+        if: steps.live1.outcome == 'failure' && steps.live1.outputs.blocked != 'true'
         uses: actions/deploy-pages@v4
       - name: Confirm the live site serves this build (after the second deploy)
-        if: steps.live1.outcome == 'failure'
+        if: steps.live1.outcome == 'failure' && steps.live1.outputs.blocked != 'true'
         run: node scripts/verify-build.mjs --live
         env:
           SITE_URL: ${{ vars.SITE_URL || 'https://cyberview.tools' }}
+      - name: Fail when the live site refuses GitHub's runners (Cloudflare HTTP 403)
+        if: steps.live1.outputs.blocked == 'true'
+        run: |
+          echo "::error::The build was published, but cyberview.tools answers HTTP 403 to GitHub's runners, so it could not be confirmed live. Allow GitHub Actions past Cloudflare's bot protection."
+          exit 1
       - name: Report quarantined records
         if: always()
         env:

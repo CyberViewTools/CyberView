@@ -3,17 +3,26 @@
 // GET /api/pq/check?host=<hostname>[&port=<n>][&fresh=1] asks Cloudflare Radar's post-quantum TLS test whether that host
 // agrees a post-quantum key exchange (X25519MLKEM768) and answers { host, port, pq, kex, issues, checked_at }. A name with no
 // address in DNS answers { host, port, exists: false } without calling Radar (DNS over HTTPS at Cloudflare's resolver).
+// Radar's `pq` flag covers X25519MLKEM768 only; `shape` also counts the other post-quantum groups by their code (PQ_GROUPS)
+// and marks an obsolete Kyber draft (`draft`). GET /api/pq/probe?host=&port= is CyberView's own handshake test
+// (src/probe.mjs): which TLS version, which group the server picks when offered both kinds, whether it supports any
+// post-quantum group at all, and on port 22 which SSH key exchanges it offers.
 // Blind: nothing about the visitor is sent on or kept, no request is logged (observability is off in wrangler.toml); answers
 // are cached at the edge by host and port for an hour so a popular site is not tested again and again; `fresh=1` (the app's
 // Retest) skips a cached answer older than five minutes. Only plain public hostnames (no IP address, path or user part) and
 // the ports in PORTS; the Radar API token is the Worker secret RADAR_API_TOKEN (Account > Radar > Read), never in the repository.
 export const RADAR = "https://api.cloudflare.com/client/v4/radar/post_quantum/tls/support";
 export const DOH = "https://cloudflare-dns.com/dns-query";
-/** HTTPS, alternative HTTPS and admin panels, DNS over TLS, IMAP and POP3 over TLS, SMTP submission over TLS. */
-export const PORTS = [443, 8443, 853, 993, 995, 465];
+/** HTTPS, alternative HTTPS and admin panels, DNS over TLS, IMAP and POP3 over TLS, SMTP submission over TLS, and the
+ *  SSL VPN portals' usual ports (10443 is Fortinet's default; 4443 is common for others). */
+export const PORTS = [443, 8443, 853, 993, 995, 465, 10443, 4443];
 import { discover } from "./discover.mjs";
 import { posture, headersCheck } from "./posture.mjs";
 import { browserScan } from "./browser.mjs";
+import { tlsProbe, sshProbe, certProbe, socketOpener, starttlsOpener, STARTTLS } from "./probe.mjs";
+/** Ports CyberView's own handshake test (/api/pq/probe) may open: the TLS ports above, 22 for SSH, and the STARTTLS mail
+ *  ports (587 submission, 143 IMAP, 110 POP3), which Radar's test cannot reach. */
+export const PROBE_PORTS = [...PORTS, 22, ...Object.keys(STARTTLS).map(Number)];
 const TTL = 3600;
 const FRESH_FLOOR_MS = 5 * 60e3;
 const TIMEOUT_MS = 20000;
@@ -50,12 +59,34 @@ export function reasonOf(body) {
   return "";
 }
 
+/** TLS named groups (IANA "TLS Supported Groups") that are post-quantum. Radar's own `pq` flag is true only for
+ *  X25519MLKEM768, so a server that negotiates another hybrid (SecP256r1MLKEM768, SecP384r1MLKEM1024) or pure ML-KEM
+ *  would otherwise be reported as not post-quantum. The Kyber drafts are post-quantum but obsolete: current browsers no
+ *  longer offer them, so a server that only has a draft gets classical connections from them. */
+export const PQ_GROUPS = Object.freeze({
+  0x11eb: "SecP256r1MLKEM768", 0x11ec: "X25519MLKEM768", 0x11ed: "SecP384r1MLKEM1024",
+  0x0200: "MLKEM512", 0x0201: "MLKEM768", 0x0202: "MLKEM1024",
+  0x6399: "X25519Kyber768Draft00", 0x639a: "SecP256r1Kyber768Draft00",
+});
+export const DRAFT_GROUPS = Object.freeze([0x6399, 0x639a]);
+/** Pure: is a negotiated group (CurveID number or name) post-quantum? -> { pq, draft } */
+export function pqGroup(id, name) {
+  const n = Number(id), nm = String(name || "");
+  const known = Number.isInteger(n) && Object.prototype.hasOwnProperty.call(PQ_GROUPS, n);
+  const pq = known || /MLKEM|ML-KEM|Kyber/i.test(nm);
+  return { pq, draft: pq && ((known && DRAFT_GROUPS.includes(n)) || /Kyber/i.test(nm)) };
+}
+
 /** Pure: Radar's answer -> what the page shows. Unknown or failed -> null. */
 export function shape(host, body, now = new Date(), port = 443) {
   if (!body || body.success !== true || !body.result || typeof body.result !== "object") return null;
   const r = body.result, bugs = r.bugs && typeof r.bugs === "object" ? r.bugs : {};
   const issues = ["hrrFailure", "splitClientHello", "unknownKeyshare"].filter((k) => bugs[k] === true);
-  return { host, port, pq: r.pq === true, kex: typeof r.kexName === "string" ? r.kexName.slice(0, 60) : "", issues, checked_at: now.toISOString().replace(/\.\d+Z$/, "Z") };
+  const kex = typeof r.kexName === "string" ? r.kexName.replace(/[^\w.-]/g, "").slice(0, 60) : "";
+  const g = pqGroup(r.kex, kex);
+  const out = { host, port, pq: r.pq === true || g.pq, kex: kex || (PQ_GROUPS[Number(r.kex)] || ""), issues, checked_at: now.toISOString().replace(/\.\d+Z$/, "Z") };
+  if (g.draft) out.draft = true;
+  return out;
 }
 
 /** Pure: a DNS-over-HTTPS JSON answer -> true (has an address), false (no such name, or no address), null (unknown). */
@@ -91,7 +122,7 @@ const json = (status, obj, cache = "no-store") => new Response(JSON.stringify(ob
 
 /** /api/pq/names (certificate-log discovery) and /api/pq/posture (domain security facts): a public domain only, cached
  *  a day (names) or an hour (posture) at the edge by domain. Neither needs the Radar token. */
-export const ANSWER_V = 13;
+export const ANSWER_V = 15;
 async function domainRoute(url, ctx, env) {
   const domain = cleanHost(url.searchParams.get("domain"));
   if (!domain) return json(400, { error: "bad-host" });
@@ -111,10 +142,54 @@ async function domainRoute(url, ctx, env) {
   return res;
 }
 
+/** How the probe opens a TCP connection: Cloudflare's connect() in the Worker; the unit tests set their own. */
+let opener = null;
+export function setOpener(fn) { opener = fn; }
+async function getOpener() {
+  if (opener) return opener;
+  try { const m = await import("./sockets.mjs"); return socketOpener(m.connect); } catch { return null; }
+}
+
+/** GET /api/pq/probe?host=<name>[&port=<n>][&fresh=1]: CyberView's own handshake test (src/probe.mjs), cached an hour. */
+async function probeRoute(url, ctx) {
+  const host = cleanHost(url.searchParams.get("host"));
+  if (!host) return json(400, { error: "bad-host" });
+  const raw = url.searchParams.get("port"), port = raw == null || raw === "" ? 443 : Number(raw);
+  if (!PROBE_PORTS.includes(port)) return json(400, { error: "bad-port" });
+  const cache = typeof caches !== "undefined" ? caches.default : null;
+  const withCert = url.searchParams.get("cert") === "1" && port !== 22;
+  const key = new Request(url.origin + "/api/pq/probe?host=" + encodeURIComponent(host) + "&port=" + port + (withCert ? "&cert=1" : "") + "&v=" + ANSWER_V);
+  if (cache) {
+    const hit = await cache.match(key);
+    if (hit) {
+      if (url.searchParams.get("fresh") !== "1") return hit;
+      const at = Date.parse((await hit.clone().json().catch(() => ({}))).checked_at || 0);
+      if (isFinite(at) && Date.now() - at < FRESH_FLOOR_MS) return hit;
+    }
+  }
+  const now = () => new Date().toISOString().replace(/\.\d+Z$/, "Z");
+  if ((await resolves(host)) === false) return json(200, { host, port, exists: false, checked_at: now() }, "public, max-age=600");
+  const open = await getOpener();
+  if (!open) return json(503, { error: "not-configured" });
+  let out;
+  const opener = STARTTLS[port] ? starttlsOpener(open, STARTTLS[port]) : open;
+  try { out = port === 22 ? await sshProbe(host, open) : await tlsProbe(host, port, opener); } catch { out = { error: "failed" }; }
+  // the served certificate (a TLS 1.2-only hello, in the clear), asked for the main name only
+  let cert = null;
+  if (withCert && out && !/^(blocked|connect|no-starttls)$/.test(String(out.error || ""))) { try { cert = await certProbe(host, port, opener); } catch { cert = { error: "failed" }; } }
+  const body = port === 22 ? { host, port, ssh: out && !out.error ? out : null, error: out && out.error ? String(out.error).slice(0, 20) : null, checked_at: now() }
+    : { host, port, starttls: STARTTLS[port] || null, tls: out && !out.error ? out : null, error: out && out.error ? String(out.error).slice(0, 20) : null, ...(withCert ? { cert } : {}), checked_at: now() };
+  // a socket the runtime refused (Cloudflare's own addresses) or a timeout is kept briefly, an answer an hour
+  const res = json(200, body, `public, max-age=${body.error ? 300 : TTL}`);
+  if (cache && ctx && ctx.waitUntil) ctx.waitUntil(cache.put(key, res.clone()));
+  return res;
+}
+
 export default {
   async fetch(req, env, ctx) {
     if (req.method !== "GET") return json(405, { error: "method-not-allowed" });
     const url = new URL(req.url);
+    if (url.pathname === "/api/pq/probe") return probeRoute(url, ctx);
     if (url.pathname === "/api/pq/names" || url.pathname === "/api/pq/posture" || url.pathname === "/api/pq/headers" || url.pathname === "/api/pq/browser") return domainRoute(url, ctx, env);
     if (url.pathname !== "/api/pq/check") return json(404, { error: "not-found" });
     const host = cleanHost(url.searchParams.get("host"));

@@ -82,7 +82,7 @@ test("posture turns public facts into a plain checklist", () => {
   const st = Object.fromEntries(items.map((x) => [x.key, x.state]));
   assert.deepEqual(st, { redirect: "good", hsts: "bad", dnssec: "warn", caa: "warn", spf: "warn", dmarc: "warn", "mta-sts": "warn", "tls-rpt": "info", "security-txt": "warn" });
   const good = P.posture({ domain: "acme.ca", dnssec: true, caa: ["letsencrypt.org"], mx: false, null_mx: true, spf: { all: "-all" }, dmarc: { p: "reject" },
-    https: true, redirect_https: true, hsts: { max_age: 63072000, subdomains: true, preload: true }, security_txt: true });
+    https: true, redirect_https: true, hsts: { max_age: 63072000, subdomains: true, preload: true }, security_txt: true, security_txt_expires: "2099-01-01T00:00:00Z", security_txt_expired: false });
   assert.ok(good.every((x) => x.state === "good" || x.state === "info"));
   assert.deepEqual(P.posture(null), []);
 });

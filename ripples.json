@@ -1,19 +1,40 @@
 {
- "generated_at": "2026-12-09T11:20:00Z",
+ "generated_at": "2026-12-10T11:40:00Z",
  "items": [
+  {
+   "event_id": "dotnet-aspnet-cve-2026-142748-ncsc-warning-2026-12",
+   "basis": "stated",
+   "direct": [
+    "The UK NCSC says a critical ASP.NET flaw in Microsoft .NET Framework, CVE-2026-142748, is actively exploited and may let an unauthenticated attacker run code; Microsoft has updates (stated). Arctic Wolf saw its first attempt on Dec 9 and Liquid Web says public exploit code exists (stated by each)."
+   ],
+   "downstream": [
+    "Web shells left on servers compromised before patching; Arctic Wolf says patching alone does not remove an existing compromise (stated).",
+    "Wider scanning and use by ransomware and data-theft groups now that exploit code is public (inferred).",
+    "Hosting providers restricting or patching customer servers in bulk, with short outages (inferred from Liquid Web's status notice)."
+   ],
+   "watch_for": [
+    "A CISA KEV listing and Microsoft's own exploitation notes",
+    "Incident notices that name this flaw as the way in",
+    "Indicators of compromise from responders"
+   ],
+   "who_should_care": [
+    "Anyone running internet-facing ASP.NET applications on .NET Framework",
+    "Hosting and managed service providers"
+   ]
+  },
   {
    "event_id": "microsoft-exchange-se-owa-xss-cve-2026-145693-exploited-2026-12",
    "basis": "stated",
    "direct": [
-    "Microsoft says CVE-2026-145693 in Outlook Web Access on Exchange Server SE, at any update level, is exploited; a crafted email opened in OWA runs script in the user's browser, and no security update is available yet (stated)."
+    "Microsoft says CVE-2026-145693 in Outlook Web Access on Exchange Server SE, at any update level, is exploited; a crafted email opened in OWA runs script in the user's browser, and Microsoft points to a mitigation while no update is available (stated)."
    ],
    "downstream": [
-    "Script running in an OWA session can read and send mail as the user, which makes mailbox theft and internal phishing likely follow-ons (inferred from the flaw type).",
-    "Organizations that delay the mitigation until a patch ships stay exposed for days or weeks (inferred)."
+    "Script in an OWA session can read and send mail as the user, so mailbox theft and internal phishing are likely follow-ons (inferred from the flaw type).",
+    "Organizations that wait for a patch instead of applying the mitigation stay exposed (inferred)."
    ],
    "watch_for": [
-    "Microsoft's security update and any change to the mitigation",
-    "Agency advisories or a KEV listing naming the flaw",
+    "Microsoft's security update",
+    "A KEV listing or agency advisories",
     "Reports of who is exploiting it and against which sectors"
    ],
    "who_should_care": [
@@ -22,57 +43,100 @@
    ]
   },
   {
+   "event_id": "hashicorp-hcp-terraform-unauthorized-access-suspended-2026-12",
+   "basis": "stated",
+   "direct": [
+    "HashiCorp's status page says it identified unauthorized access within the HCP Terraform environment and suspended HCP Terraform services, with a full outage listed; self-managed products are not affected and it found no evidence published releases were compromised (stated). Four days earlier, Aikido and SafeDep reported HashiCorp bot accounts sending CI/CD secrets out of 12 repositories (stated); HashiCorp has not said whether the two are connected (stated by Aikido)."
+   ],
+   "downstream": [
+    "Infrastructure changes and deployments that run through HCP Terraform stop while the service is suspended (inferred from the outage).",
+    "HCP Terraform workspaces often hold cloud provider credentials, variables and state; if these were reached, attackers could act in customers' cloud accounts (inferred; HashiCorp has not said what was accessed).",
+    "Rotation of cloud credentials and API tokens by many customers at once (inferred)."
+   ],
+   "watch_for": [
+    "HashiCorp's statement on how the attacker got in and what customer data, variables or state were accessed",
+    "Whether HashiCorp links this to the Dec 5 bot-account incident or to exposed signing keys",
+    "Customers reporting unexpected activity in cloud accounts connected to HCP Terraform"
+   ],
+   "who_should_care": [
+    "HCP Terraform customers: rotate cloud credentials and tokens stored in workspaces",
+    "Teams relying on HashiCorp builds and signatures"
+   ]
+  },
+  {
+   "event_id": "us-state-unemployment-portals-offline-cyberattacks-2026-12",
+   "basis": "stated",
+   "direct": [
+    "AP, citing an unnamed official in an affected state, reports attacks over six days hit unemployment systems in at least 17 states and at least 7 took portals offline; Reuters reports sites down in at least eight states and Maryland says its BEACON system is offline in response to a cybersecurity incident (stated by the reports)."
+   ],
+   "downstream": [
+    "Delayed benefit payments and claims for people who depend on them (inferred from portals being offline).",
+    "Fraud: changed bank details or fake claims if accounts were accessed, a pattern seen in past attacks on benefit systems (inferred; no source says accounts were taken over).",
+    "Scam messages to claimants about the outage (inferred)."
+   ],
+   "watch_for": [
+    "Federal statements from the Department of Labor, CISA or the FBI, and any attribution",
+    "Whether states share a common vendor or platform",
+    "Notices of claimant data accessed"
+   ],
+   "who_should_care": [
+    "State workforce agencies and their platform vendors",
+    "Other state benefit and payment portals",
+    "Claimants in affected states"
+   ]
+  },
+  {
    "event_id": "fortra-cobalt-strike-license-revocation-2026-12",
    "basis": "stated",
    "direct": [
-    "Fortra took the Cobalt Strike download server offline and revoked all licence keys after what it calls an 'AI-driven cybersecurity event'; it currently believes customer information and download packages were not affected and is releasing Cobalt Strike 4.13.1 with reissued licences (stated, per BleepingComputer). The Register reports Fortra also disabled some internet-facing services for three other products (stated by the report)."
+    "Fortra took the Cobalt Strike download server offline and revoked all licence keys after what it calls an 'AI-driven cybersecurity event'; it currently believes customer information and download packages were not affected and is releasing Cobalt Strike 4.13.1 with reissued licences (stated, per BleepingComputer). The Register reports Fortra disabled some internet-facing services for three other products (stated by the report)."
    ],
    "downstream": [
-    "Red teams and penetration testers lose working licences until new keys arrive, delaying engagements (inferred from the revocation).",
-    "If any build, key or source left Fortra's control, new cracked copies could reach criminals, who already use Cobalt Strike widely (inferred; Fortra says packages were not affected).",
-    "Customers of the three other Fortra products may see service interruptions (inferred from The Register's report)."
+    "Red teams and penetration testers lose working licences until new keys arrive (inferred from the revocation).",
+    "If any build or key left Fortra's control, new cracked copies could reach criminals, who already use Cobalt Strike widely (inferred; Fortra says packages were not affected)."
    ],
    "watch_for": [
     "Fortra's final findings: what the 'AI-driven' event was and whether any build or licence material was taken",
-    "Official hashes for 4.13.1, and copies of new versions appearing outside Fortra's channels",
+    "Official hashes for 4.13.1 and copies appearing outside Fortra's channels",
     "Which three other products were affected"
    ],
    "who_should_care": [
-    "Licensed Cobalt Strike users, especially consultancies with engagements under way",
+    "Licensed Cobalt Strike users",
     "Detection engineers who track Cobalt Strike beacons and watermarks",
     "Customers of other Fortra products"
    ]
   },
   {
-   "event_id": "hashicorp-bot-accounts-ci-secret-theft-2026-12",
+   "event_id": "australia-post-cyber-incident-customer-staff-data-2026-12",
    "basis": "stated",
    "direct": [
-    "Aikido Security and SafeDep say two HashiCorp bot accounts pushed workflows on Dec 5 that sent CI/CD secrets from 12 repositories to outside servers; Aikido says release-signing keys appear exposed (stated). HashiCorp found no evidence published releases were compromised and is restricting new releases (stated, per Flatt Security)."
+    "Australia Post says it identified unauthorized access to customer and team member data on Dec 4 and has contained it (stated). iTnews reports the notification cites about 5 million customers and 335,000 current and former staff (stated by the report). EFE says the government's emergency meeting covered this attack together with those on supermarkets (stated)."
    ],
    "downstream": [
-    "If signing keys were taken, malicious builds could carry valid HashiCorp signatures until keys are revoked and rotated (inferred from Aikido's assessment).",
-    "Delayed releases and patches for HashiCorp tools while releases are restricted (stated restriction; effect on users inferred)."
+    "Parcel-delivery and redelivery-fee scams using real names, addresses and emails (inferred).",
+    "With Woolworths, Bunnings and Monash IVF in the same week, scammers may hold matching records for many Australians (inferred; no link between the incidents is stated).",
+    "New expectations from government and regulators on disclosure speed and on financial firms' defences, after the emergency meeting and the APRA and ASIC briefing (inferred)."
    ],
    "watch_for": [
-    "HashiCorp confirming which keys were exposed and publishing new keys",
-    "Any HashiCorp binary or package signed after Dec 5 that HashiCorp did not publish",
-    "Similar bot-account misuse in other large open-source organizations"
+    "What staff data was taken and whether identity documents are involved",
+    "A leak-site claim or data sale",
+    "Measures announced after the government's meeting and the APRA and ASIC briefing"
    ],
    "who_should_care": [
-    "Teams using Terraform, Vault, Consul, Nomad or other HashiCorp tools, especially with automatic updates",
-    "Package mirror and artifact repository operators"
+    "Australia Post customers and current and former staff",
+    "Australian banks, retailers and super funds whose customers will receive delivery-themed scams"
    ]
   },
   {
    "event_id": "nhn-payco-data-breach-2026-12",
    "basis": "stated",
    "direct": [
-    "NHN Payco says malware led to a leak of personal information of about 5.7 million users and 360,000 merchants, and that keys to the encrypted key information were not compromised; it has reported to financial authorities and the Personal Information Protection Commission (stated)."
+    "NHN Payco says malware led to a leak of personal information of about 5.7 million users and 360,000 merchants, and that keys to the encrypted information were not compromised; it reported to financial authorities and the Personal Information Protection Commission (stated)."
    ],
    "downstream": [
-    "Phishing and impersonation aimed at Payco users and merchants using the leaked details (inferred; common after payment-data leaks).",
-    "Korean merchants appear in two leaks on the same day (Payco and Hyundai Card), which widens what scammers can combine (inferred; no link between the two is stated).",
-    "Regulatory scrutiny under the Korean proposal to fine financial firms up to 3% of revenue for hacking leaks, if it passes (inferred; the bill is a proposal)."
+    "Phishing and impersonation aimed at Payco users and merchants (inferred).",
+    "Korean merchants appear in two leaks on the same day (Payco and Hyundai Card), which widens what scammers can combine (inferred; no link is stated).",
+    "Regulatory scrutiny, and support for the bill to fine financial firms up to 3% of revenue for hacking leaks (inferred; the bill is a proposal)."
    ],
    "watch_for": [
     "What data fields leaked and how the malware got in",
@@ -85,65 +149,23 @@
    ]
   },
   {
-   "event_id": "australia-post-cyber-incident-customer-staff-data-2026-12",
-   "basis": "stated",
-   "direct": [
-    "Australia Post says it identified unauthorized access to customer and team member data on Dec 4 and has contained it; customer data was limited to name, address and email (stated). iTnews reports the notification cites about 5 million customers and 335,000 current and former staff, and the CEO says no ransom demand was received (stated by the reports)."
-   ],
-   "downstream": [
-    "Parcel-delivery and redelivery-fee scams using real names and addresses, which are already common in Australia (inferred).",
-    "Targeted phishing of current and former staff (inferred from the staff data involved).",
-    "Combined with the Woolworths breach in the same week, scammers may hold matching name, address and email records for many Australians (inferred; no link between the incidents is stated)."
-   ],
-   "watch_for": [
-    "What staff data was taken and whether any identity documents are involved",
-    "A leak-site claim or data sale",
-    "OAIC or ACSC statements on the Woolworths and Australia Post incidents"
-   ],
-   "who_should_care": [
-    "Australia Post customers and current and former staff",
-    "Australian banks and retailers whose customers will receive delivery-themed scams"
-   ]
-  },
-  {
-   "event_id": "woolworths-online-shopping-rewards-shut-further-incident-2026-12",
-   "basis": "stated",
-   "direct": [
-    "Woolworths Group told the ASX it is investigating a further cyber security incident and shut online shopping and Everyday Rewards in Australia and New Zealand, plus BIG W and Milkrun, isolating systems as a precaution (stated)."
-   ],
-   "downstream": [
-    "Lost online orders and pressure on stores while sites are down (inferred).",
-    "Scams quoting Everyday Rewards details from the Dec 4 database breach (inferred; Woolworths said a sample of claimed customer data was published).",
-    "Regulator attention in Australia and New Zealand to two incidents in a week (inferred)."
-   ],
-   "watch_for": [
-    "Whether Woolworths links the two incidents",
-    "The number of customers affected and whether New Zealand data is included",
-    "A leak-site claim or data sale"
-   ],
-   "who_should_care": [
-    "Woolworths, Everyday Rewards, BIG W and Milkrun customers",
-    "Retailers running loyalty programs on similar platforms"
-   ]
-  },
-  {
    "event_id": "retain24-gift-card-hacker-attack-2026-12",
    "basis": "stated",
    "direct": [
-    "TV 2 and Aftenposten, citing Aftonbladet, report that an unauthorized party gained access to gift card information in Retain24's systems; Retain24 paused sales of new gift cards and limited some functions, and its cards are used in over 130 retail chains in Scandinavia (stated by the reports)."
+    "TV 2 and Aftenposten, citing Aftonbladet, report that an unauthorized party gained access to gift card information in Retain24's systems; Retain24 paused sales of new gift cards, and its cards are used in over 130 retail chains in Scandinavia (stated by the reports)."
    ],
    "downstream": [
-    "Retailers that sell or accept Retain24 cards may be unable to sell new cards during the busy holiday season (inferred from the sales pause).",
+    "Retailers unable to sell new cards during the holiday season (inferred from the sales pause).",
     "If card numbers and codes were taken, balances could be drained or cards resold (inferred; what data was accessed is not stated).",
     "Breach notices from retail chains naming Retain24, as seen with Bazaarvoice and KARTE (inferred)."
    ],
    "watch_for": [
-    "Which data fields were accessed and whether card balances were misused",
+    "Which data fields were accessed and whether balances were misused",
     "Retail chains naming Retain24 in customer notices",
     "When sales of new cards resume"
    ],
    "who_should_care": [
-    "Scandinavian retailers using Retain24 gift cards, and their customers holding cards",
+    "Scandinavian retailers using Retain24 gift cards, and their customers",
     "Other gift-card and stored-value processors"
    ]
   },
@@ -151,10 +173,10 @@
    "event_id": "oro-applog-unauthorized-access-credentials-leaked-2026-12",
    "basis": "stated",
    "direct": [
-    "oRo says a third party accessed its applog SaaS-management service from Dec 4 and took customer information, including IDs, passwords, API keys, client secrets and two-factor settings that customers registered for integrations; the service is suspended (stated)."
+    "oRo says a third party accessed its applog SaaS-management service from Dec 4 and took customer information, including IDs, passwords, API keys, client secrets and two-factor settings registered for integrations; the service is suspended (stated)."
    ],
    "downstream": [
-    "Access to the SaaS accounts those credentials belong to, at every affected customer, until each is rotated (inferred from the data types oRo lists).",
+    "Access to the SaaS accounts those credentials belong to, at every affected customer, until each is rotated (inferred from the data types listed).",
     "Leaked two-factor settings may let an attacker generate login codes, so password changes alone may not be enough (inferred)."
    ],
    "watch_for": [
@@ -164,27 +186,6 @@
    "who_should_care": [
     "applog customers: rotate every credential, key and two-factor seed registered in the service",
     "Other SaaS-management and integration platforms that store customers' credentials"
-   ]
-  },
-  {
-   "event_id": "lg-energy-solution-global-it-shutdown-cyberattack-2026-12",
-   "basis": "inferred",
-   "direct": [
-    "LG Energy Solution shut down systems in Korea and overseas after an external cyberattack that industry sources call suspected ransomware; 13 of 15 global production sites had resumed by 8:00 a.m. on Dec 8, and police opened a preliminary inquiry (stated)."
-   ],
-   "downstream": [
-    "Delivery delays for battery customers, including carmakers, if the two remaining sites stay down (inferred; no customer has said so on file).",
-    "Questions for LG CNS, which runs cloud PCs for LG affiliates and took one system offline after signs of intrusion; no link is stated (inferred).",
-    "Possible data leak claims if this is ransomware with theft (inferred)."
-   ],
-   "watch_for": [
-    "A leak-site claim naming LG Energy Solution",
-    "Whether LG CNS or LG Energy Solution states a link between their incidents",
-    "Customer statements about supply"
-   ],
-   "who_should_care": [
-    "Carmakers and electronics makers buying LG batteries",
-    "Other LG affiliates using LG CNS services"
    ]
   },
   {

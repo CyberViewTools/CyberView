@@ -4,7 +4,7 @@
   "date_note": "PRIME (3 December) relays Solar's statement to RIA Novosti; the page gives no earlier day.",
   "category": "report",
   "severity": 1,
-  "status": "developing",
+  "status": "official",
   "org": "Solar",
   "sector": "Mining",
   "country": "Russia",
@@ -26,6 +26,12 @@
   "attack": [],
   "actor": "",
   "sources": [
+    {
+      "name": "Solar (rt-solar.ru)",
+      "url": "https://rt-solar.ru/events/news/7357/",
+      "published": "2026-12-03",
+      "read_depth": "summary"
+    },
     {
       "name": "PRIME (1prime.ru)",
       "url": "https://1prime.ru/20261203/hakery-875753382.html",
@@ -58,16 +64,33 @@
     }
   ],
   "report": {
-    "read_depth": "secondary"
+    "publisher": "Solar",
+    "publisher_type": "vendor",
+    "doc_id": "",
+    "published": "2026-12-03",
+    "key_findings": [
+      "Solar WAF data shows year-over-year growth in attacks on mining companies' web applications of 821% in September and 746% in October.",
+      "Most detected events were scans for vulnerabilities, with some exploitation attempts such as SQL injection also recorded.",
+      "Solar says the figures are security-system triggers, not confirmed successful attacks.",
+      "Alexei Pashkov of Solar describes the trend as large-scale reconnaissance of Russian enterprises' web applications."
+    ],
+    "recommendations": [
+      "Filter and inspect incoming requests to public web applications.",
+      "Check code security during development.",
+      "Forward web application firewall events to a SIEM."
+    ],
+    "iocs_available": false,
+    "read_depth": "summary",
+    "url": "https://rt-solar.ru/events/news/7357/"
   },
-  "source_tier": "established",
+  "source_tier": "primary",
   "validation": {
-    "state": "single_source",
-    "checked_at": "2026-12-03T12:33:03Z",
-    "note": "PRIME and RIA Novosti (both read) relay the same Solar statement to RIA Novosti, so this stays single_source. Solar's own release was not found."
+    "state": "primary",
+    "checked_at": "2026-12-10T13:26:00Z",
+    "note": "Solar's own release (rt-solar.ru, 3 December) read via a page extraction; PRIME and RIA Novosti relay the same statement."
   },
   "first_seen": "2026-12-03T12:29:21Z",
-  "updated_at": "2026-12-03T12:33:03Z",
+  "updated_at": "2026-12-10T13:26:00Z",
   "sectors": {
     "values": [
       "unknown"

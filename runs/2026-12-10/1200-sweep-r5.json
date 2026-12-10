@@ -1,27 +1,53 @@
 {
   "job": "sweep-r5",
-  "started_at": "2026-12-10",
-  "finished_at": "2026-12-10",
+  "started_at": "2026-12-10T12:00:00Z",
+  "finished_at": "2026-12-10T12:20:00Z",
   "model": "claude-sonnet-5-5",
   "searches": [],
-  "pages_read": [],
+  "pages_read": [
+    {
+      "url": "https://inspenet.com/noticias/ciberataque-a-changi-expone-datosdepasajeros/",
+      "title": "Ciberataque al aeropuerto de Changi",
+      "used_in": "closed as already on file"
+    },
+    {
+      "url": "https://uzcert.uz/microsoft-exchange-serverda-kritik-zero-day-zaifligi-xakerlar-faol-hujum-qilmoqda-35-mingga-yaqin-server-hamon-xavf-ostida/",
+      "title": "UzCERT Exchange zero-day",
+      "used_in": "closed as already on file"
+    }
+  ],
   "added": [],
   "updated": [],
   "skipped": [
     {
-      "title": "Greece takes tax portal offline amid investigation into cyberattack",
-      "url": "",
-      "reason": "already on file, confirmed and corroborated: greece-myaade-tax-site-offline-after-cyberattack-2026-12"
+      "title": "Changi passenger data story",
+      "url": "https://inspenet.com/noticias/ciberataque-a-changi-expone-datosdepasajeros/",
+      "reason": "already on file: changi-airport-group-cloud-breach-passport-data-2026-12 (confirmed, corroborated)"
     },
     {
-      "title": "AI cyberattacks hit US portals in 17 states",
-      "url": "",
-      "reason": "already on file, confirmed and corroborated: us-state-unemployment-portals-offline-cyberattacks-2026-12"
+      "title": "UzCERT Exchange zero-day",
+      "url": "https://uzcert.uz/microsoft-exchange-serverda-kritik-zero-day-zaifligi-xakerlar-faol-hujum-qilmoqda-35-mingga-yaqin-server-hamon-xavf-ostida/",
+      "reason": "already on file: microsoft-exchange-se-owa-xss-cve-2026-145693-exploited-2026-12"
     }
   ],
-  "open_leads": [],
-  "failed_sites": [],
-  "notes": "Both stories already covered; no pages opened per rules. Some shell calls with redirection were refused by the guard and redone without it.",
+  "open_leads": [
+    {
+      "title": "CSIRT Panama WhatsApp view-once photo extortion alert",
+      "url": "https://cert.pa/?p=6561",
+      "note": "page failed to load three times (socket hang up); retry next cycle",
+      "priority": "low"
+    },
+    {
+      "title": "Exchange exposure count 34,836 (Shadowserver, 8 Dec) relayed by UzCERT",
+      "url": "https://uzcert.uz/microsoft-exchange-serverda-kritik-zero-day-zaifligi-xakerlar-faol-hujum-qilmoqda-35-mingga-yaqin-server-hamon-xavf-ostida/",
+      "note": "could add to the existing event if a Shadowserver page is found",
+      "priority": "low"
+    }
+  ],
+  "failed_sites": [
+    "cert.pa"
+  ],
+  "notes": "fuse.mjs commands were slow (timed out into background).",
   "worker_role": "researcher-deep",
   "worker_model": "sonnet"
 }

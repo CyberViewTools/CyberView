@@ -1,6 +1,6 @@
 //! The TLS handshake test: a ClientHello with an empty key_share, so a TLS 1.3 server must answer with a HelloRetryRequest
-//! that names the group it picks. A port of workers/pq/src/probe.mjs (clientHello, serverAnswer, tlsVerdict, tlsProbe):
-//! the two must give the same answers, which services/pq-probe/tests/parity.mjs checks against a local OpenSSL server.
+//! that names the group it picks. First written as a line-for-line port of the Worker's JavaScript test (retired
+//! 2026-12-10 once this answered live); services/pq-probe/tests/expected.json keeps the answers both gave.
 
 use crate::net::{open, Conn, Net, MAX_READ};
 use serde_json::{json, Value};
@@ -66,7 +66,7 @@ pub fn client_hello(host: &str, groups: &[u16], o: HelloOpts) -> Vec<u8> {
     rec
 }
 
-/// What came back after a hello (serverAnswer in probe.mjs).
+/// What came back after a hello.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Ans { pub need: bool, pub alert: Option<u8>, pub hrr: Option<bool>, pub group: Option<u16>, pub version: Option<String>, pub error: Option<String> }
 impl Ans {
@@ -122,7 +122,7 @@ pub fn server_answer(b: &[u8]) -> Ans {
     else { Ans { hrr: Some(false), version: Some(version), group, ..Default::default() } }
 }
 
-/// Maps an opening error to the code the page knows (hello() in probe.mjs).
+/// Maps an opening error to the code the page knows.
 pub fn open_error(msg: &str) -> String {
     if msg.contains("no-starttls") { "no-starttls" } else if msg.contains("blocked") { "blocked" } else if msg.contains("timeout") { "timeout" } else { "connect" }.into()
 }
@@ -176,7 +176,7 @@ fn verdict1(mixed: Option<&Ans>, pq_only: Option<&Ans>) -> Verdict {
     o
 }
 
-/// The answers -> what the page shows (tlsVerdict in probe.mjs).
+/// The answers -> what the page shows.
 pub fn tls_verdict(mixed: Option<&Ans>, pq_only: Option<&Ans>, more: &[Ans]) -> Verdict {
     let mut o = verdict1(mixed, pq_only);
     let mut found: Vec<u16> = Vec::new();

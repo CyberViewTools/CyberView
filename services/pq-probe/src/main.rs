@@ -1,6 +1,6 @@
 //! CyberView's own post-quantum handshake test, run on Google Cloud Run so it can also read sites on Cloudflare's network,
-//! which the Worker's copy (workers/pq/src/probe.mjs) may not connect to (Cloudflare blocks Workers' TCP sockets to its own
-//! addresses). The Worker calls this only when its own connection fails; visitors never call it.
+//! which the Cloudflare Worker (workers/pq-rs) may not connect to (Cloudflare blocks Workers' TCP sockets to its own
+//! addresses). Both run crates/pq-core. The Worker calls this only when its own connection fails; visitors never call it.
 //!
 //! GET /probe?host=<name>&port=<n>[&cert=1] with "Authorization: Bearer <PQ_PROBE_KEY>" -> the same JSON body as the
 //! Worker's /api/pq/probe. GET /healthz -> "ok".

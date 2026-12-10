@@ -1,8 +1,7 @@
-// Unit tests for CyberView's own handshake test (workers/pq/src/probe.mjs, route /api/pq/probe) and the accuracy fixes of
+// Unit tests for the Post-quantum check's posture checks, Radar's answer and the page's rules, and the accuracy fixes of
 // 2026-12-10 (post-quantum groups beyond X25519MLKEM768, SPF redirect and duplicates, CAA and DMARC inherited from a parent,
 // MTA-STS policies that leave out a mail server, revoked and short-lived certificates, broken DNSSEC, redirect chains).
-// The TLS test runs against real local OpenSSL servers when this Node can make them (OpenSSL 3.5+ and the openssl tool),
-// and is skipped otherwise. node --test.
+// The handshake test itself is Rust now (crates/pq-core, tested there and by services/pq-probe/tests/parity.mjs). node --test.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import tls from "node:tls";
@@ -12,213 +11,12 @@ import { mkdtempSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import vm from "node:vm";
-import { clientHello, serverAnswer, tlsVerdict, tlsProbe, sshAnswer, sshVerdict, sshProbe, HRR_RANDOM, MIXED, starttlsOpener, smtpHasStarttls, certProbe, pqSig } from "../../workers/pq/src/probe.mjs";
-import pq, { shape, pqGroup, setOpener, DOH } from "../../workers/pq/src/index.mjs";
+import pq, { shape, pqGroup, DOH } from "../../workers/pq/src/index.mjs";
 import { spfPolicy, spfEffective, caaOf, parents, stsMx, stsUncovered, dkimKey, certsOf, caaMismatch, mxHosts, dnssecState, httpChain, posture } from "../../workers/pq/src/posture.mjs";
 const sb = { window: {} };
 vm.runInNewContext(readFileSync(new URL("../../site/pq-lib.js", import.meta.url), "utf8"), sb);
 // results come back as plain copies: objects made inside the sandbox have the sandbox's prototypes
 const P = new Proxy(sb.window.CVPQ, { get: (t, k) => (typeof t[k] === "function" ? (...a) => { const v = t[k](...JSON.parse(JSON.stringify(a))); return v && typeof v === "object" ? JSON.parse(JSON.stringify(v)) : v; } : t[k]) });
-
-// ---------- TLS bytes ----------
-const bytes = (hexs) => new Uint8Array(hexs.replace(/\s+/g, "").match(/../g).map((x) => parseInt(x, 16)));
-const u16 = (n) => [(n >> 8) & 255, n & 255];
-function serverHello({ hrr = false, version = 0x0304, group = 0x11ec, legacy = 0x0303 } = {}) {
-  const random = hrr ? [...bytes(HRR_RANDOM)] : new Array(32).fill(7);
-  const exts = [];
-  if (version === 0x0304) exts.push(...u16(0x002b), 0, 2, ...u16(0x0304));
-  if (group != null) exts.push(...u16(0x0033), 0, 2, ...u16(group));
-  const body = [...u16(legacy), ...random, 0, ...u16(0x1301), 0, ...u16(exts.length), ...exts];
-  const hs = [2, 0, ...u16(body.length), ...body];
-  return new Uint8Array([22, 3, 3, ...u16(hs.length), ...hs]);
-}
-
-test("clientHello names the host, lists the groups asked about and offers no key share", () => {
-  const ch = clientHello("example.com", [...MIXED], { tls12: true });
-  assert.equal(ch[0], 22); assert.equal((ch[3] << 8) | ch[4], ch.length - 5, "record length");
-  assert.equal(ch[5], 1, "a ClientHello");
-  const h = Buffer.from(ch).toString("hex");
-  assert.ok(h.includes(Buffer.from("example.com").toString("hex")));
-  assert.ok(h.includes("00330002" + "0000"), "key_share with an empty list");
-  assert.ok(h.includes("11ec001d0017"), "X25519MLKEM768 first, then X25519 and P-256");
-  assert.ok(h.includes("002b000504" + "03040303"), "TLS 1.3 and 1.2");
-  assert.ok(!Buffer.from(clientHello("example.com", [0x11ec])).toString("hex").includes("c02b"), "no TLS 1.2 suites unless asked");
-});
-
-test("serverAnswer reads a HelloRetryRequest, a TLS 1.2 ServerHello, an alert, and waits for more bytes", () => {
-  assert.deepEqual(serverAnswer(serverHello({ hrr: true, group: 0x11ec })), { hrr: true, group: 0x11ec, version: "1.3" });
-  assert.deepEqual(serverAnswer(serverHello({ version: 0x0303, group: null })), { hrr: false, version: "1.2", group: null });
-  assert.deepEqual(serverAnswer(new Uint8Array([21, 3, 3, 0, 2, 2, 40])), { alert: 40 });
-  const full = serverHello({ hrr: true, group: 0x001d });
-  assert.deepEqual(serverAnswer(full.subarray(0, 20)), { need: true });
-  assert.deepEqual(serverAnswer(new Uint8Array([72, 84, 84, 80, 47, 49])), { error: "not-tls" }, "an HTTP answer is not TLS");
-});
-
-test("tlsVerdict: chosen when offered both, supported only when asked alone, TLS 1.2 only, and the Kyber draft", () => {
-  assert.deepEqual(tlsVerdict({ hrr: true, group: 0x11ec }, null), { tls: "1.3", chosen: "X25519MLKEM768", chosen_pq: true, supports: "X25519MLKEM768", supports_pq: true, draft_only: false,
-    groups: ["X25519MLKEM768"], mlkem1024: false, pure_mlkem: false });
-  const all = tlsVerdict({ hrr: true, group: 0x11ec }, { hrr: true, group: 0x11ed }, [{ hrr: true, group: 0x0202 }, { alert: 40 }]);
-  assert.deepEqual(all.groups, ["X25519MLKEM768", "SecP384r1MLKEM1024", "MLKEM1024"]); assert.equal(all.mlkem1024, true); assert.equal(all.pure_mlkem, true);
-  const pref = tlsVerdict({ hrr: true, group: 0x001d }, { hrr: true, group: 0x11eb });
-  assert.equal(pref.chosen, "X25519"); assert.equal(pref.chosen_pq, false); assert.equal(pref.supports, "SecP256r1MLKEM768"); assert.equal(pref.supports_pq, true);
-  assert.equal(tlsVerdict({ hrr: true, group: 0x001d }, { alert: 40 }).supports_pq, false);
-  assert.equal(tlsVerdict({ hrr: false, version: "1.2" }, null).tls, "1.2");
-  assert.equal(tlsVerdict({ hrr: true, group: 0x001d }, { hrr: true, group: 0x6399 }).draft_only, true);
-  assert.equal(tlsVerdict({ alert: 40 }, { alert: 40 }).supports_pq, null, "two refusals prove nothing");
-});
-
-// a local server opener over node:net, the same shape as socketOpener()
-const netOpener = (host, port) => new Promise((ok, no) => {
-  const s = net.connect({ host: "127.0.0.1", port }), q = [];
-  let wait = null, ended = false;
-  const give = (v) => { if (wait) { const w = wait; wait = null; w(v); } else if (v) q.push(v); };
-  s.on("data", (d) => give(new Uint8Array(d)));
-  s.on("end", () => { ended = true; give(null); });
-  s.on("error", (e) => { ended = true; give(null); no(e); });
-  s.on("connect", () => ok({ write: (b) => new Promise((r) => s.write(b, r)), read: () => (q.length ? Promise.resolve(q.shift()) : ended ? Promise.resolve(null) : new Promise((r) => (wait = r))), close: () => s.destroy() }));
-});
-
-let certs = null, rsa = null;
-try {
-  const dir = mkdtempSync(join(tmpdir(), "pqprobe-"));
-  execFileSync("openssl", ["req", "-x509", "-newkey", "ec", "-pkeyopt", "ec_paramgen_curve:P-256", "-nodes", "-keyout", join(dir, "k.pem"), "-out", join(dir, "c.pem"), "-days", "1", "-subj", "/CN=example.com"], { stdio: "ignore" });
-  certs = { key: readFileSync(join(dir, "k.pem")), cert: readFileSync(join(dir, "c.pem")) };
-  execFileSync("openssl", ["req", "-x509", "-newkey", "rsa:3072", "-nodes", "-keyout", join(dir, "rk.pem"), "-out", join(dir, "rc.pem"), "-days", "30", "-subj", "/CN=rsa.example.com/O=Example"], { stdio: "ignore" });
-  rsa = { key: readFileSync(join(dir, "rk.pem")), cert: readFileSync(join(dir, "rc.pem")) };
-  tls.createServer({ ...certs, ecdhCurve: "X25519MLKEM768:X25519" }).close();
-} catch { certs = null; }
-
-test("tlsProbe against real OpenSSL servers: prefers, supports, classical only, TLS 1.2 only", { skip: certs ? false : "needs OpenSSL 3.5 and the openssl tool" }, async () => {
-  const cases = [
-    [{ ecdhCurve: "X25519MLKEM768:X25519" }, { tls: "1.3", chosen: "X25519MLKEM768", supports_pq: true }],
-    [{ ecdhCurve: "X25519:X25519MLKEM768" }, { tls: "1.3", chosen: "X25519", supports: "X25519MLKEM768", supports_pq: true }],
-    [{ ecdhCurve: "X25519:SecP256r1MLKEM768" }, { chosen: "X25519", supports: "SecP256r1MLKEM768", supports_pq: true }],
-    [{ ecdhCurve: "X25519:P-256" }, { tls: "1.3", chosen: "X25519", supports_pq: false }],
-    [{ ecdhCurve: "X25519", maxVersion: "TLSv1.2" }, { tls: "1.2", supports_pq: false }],
-    [{ ecdhCurve: "X25519MLKEM768:SecP384r1MLKEM1024:MLKEM1024:X25519" }, { chosen: "X25519MLKEM768", mlkem1024: true, pure_mlkem: true }],
-  ];
-  for (const [opts, want] of cases) {
-    const s = tls.createServer({ ...certs, ...opts });
-    s.on("tlsClientError", () => {});
-    await new Promise((r) => s.listen(0, "127.0.0.1", r));
-    const v = await tlsProbe("example.com", s.address().port, netOpener);
-    s.close();
-    for (const [k, x] of Object.entries(want)) assert.equal(v[k], x, JSON.stringify(opts) + " " + k);
-    if (/SecP384r1MLKEM1024/.test(opts.ecdhCurve) && /MLKEM1024:/.test(opts.ecdhCurve)) assert.deepEqual(v.groups, ["X25519MLKEM768", "SecP384r1MLKEM1024", "MLKEM1024"], "every group, in the server's order");
-  }
-});
-
-test("STARTTLS: SMTP, IMAP and POP3 greetings, then the same hellos over the upgraded connection", { skip: certs ? false : "needs OpenSSL 3.5 and the openssl tool" }, async () => {
-  const scripts = {
-    smtp: { greet: "220-mx.example.com ESMTP\r\n220 ready\r\n", on: (l, w) => (/^EHLO/i.test(l) ? w("250-mx.example.com\r\n250-SIZE 1000\r\n250 STARTTLS\r\n") : /^STARTTLS/i.test(l) ? (w("220 go ahead\r\n"), true) : w("500 no\r\n")) },
-    imap: { greet: "* OK IMAP ready\r\n", on: (l, w) => (/^a1 STARTTLS/i.test(l) ? (w("a1 OK begin TLS\r\n"), true) : w("a1 BAD\r\n")) },
-    pop3: { greet: "+OK POP3 ready\r\n", on: (l, w) => (/^STLS/i.test(l) ? (w("+OK begin TLS\r\n"), true) : w("-ERR\r\n")) },
-  };
-  for (const [proto, sc] of Object.entries(scripts)) {
-    const srv = net.createServer((sock) => {
-      let buf = "";
-      sock.write(sc.greet);
-      const onData = (d) => {
-        buf += d.toString("latin1");
-        let i;
-        while ((i = buf.indexOf("\n")) >= 0) {
-          const line = buf.slice(0, i).trim(); buf = buf.slice(i + 1);
-          if (sc.on(line, (t) => { sock.write(t); }) === true) {
-            sock.removeListener("data", onData);
-            const t = new tls.TLSSocket(sock, { isServer: true, secureContext: tls.createSecureContext({ ...certs, ecdhCurve: "X25519:X25519MLKEM768" }) });
-            t.on("error", () => {});
-            return;
-          }
-        }
-      };
-      sock.on("data", onData); sock.on("error", () => {});
-    });
-    await new Promise((r) => srv.listen(0, "127.0.0.1", r));
-    const v = await tlsProbe("mail.example.com", srv.address().port, starttlsOpener(netOpener, proto));
-    srv.close();
-    assert.equal(v.tls, "1.3", proto); assert.ok(v.groups.includes("X25519MLKEM768"), proto); assert.equal(v.supports_pq, true, proto);
-  }
-  // a server that does not offer STARTTLS
-  const plain = net.createServer((sock) => { sock.write("220 hi\r\n"); sock.on("data", () => sock.write("250-x\r\n250 SIZE 1\r\n")); sock.on("error", () => {}); });
-  await new Promise((r) => plain.listen(0, "127.0.0.1", r));
-  assert.deepEqual(await tlsProbe("mail.example.com", plain.address().port, starttlsOpener(netOpener, "smtp")), { error: "no-starttls" });
-  plain.close();
-  assert.equal(smtpHasStarttls(["250-a", "250 STARTTLS"]), true); assert.equal(smtpHasStarttls(["250 SIZE 1"]), false);
-});
-
-// ---------- SSH ----------
-function kexinit(kex, hostkeys = "ssh-ed25519,rsa-sha2-512") {
-  const str = (s) => { const b = Buffer.from(s, "latin1"); return [...u16(0), ...u16(b.length), ...b]; };
-  const payload = [20, ...new Array(16).fill(1), ...str(kex), ...str(hostkeys), ...["aes128-gcm@openssh.com", "aes128-gcm@openssh.com", "hmac-sha2-256", "hmac-sha2-256", "none", "none", "", ""].flatMap(str), 0, 0, 0, 0, 0];
-  const pad = 8 - ((payload.length + 5) % 8) + 4;
-  const len = 1 + payload.length + pad;
-  return Buffer.from([...[(len >>> 24) & 255, (len >> 16) & 255, ...u16(len & 0xffff)], pad, ...payload, ...new Array(pad).fill(0)]);
-}
-const KEX10 = "mlkem768x25519-sha256,sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp256,ext-info-s,kex-strict-s-v00@openssh.com";
-
-test("sshAnswer reads the identification line and the KEXINIT, after any lines before it", () => {
-  const buf = Buffer.concat([Buffer.from("Welcome\r\nSSH-2.0-OpenSSH_10.0p2 Debian-7\r\n"), kexinit(KEX10)]);
-  const a = sshAnswer(new Uint8Array(buf));
-  assert.equal(a.banner, "OpenSSH_10.0p2 Debian-7");
-  const v = sshVerdict(a);
-  assert.deepEqual(v.pq, ["mlkem768x25519-sha256", "sntrup761x25519-sha512", "sntrup761x25519-sha512@openssh.com"]);
-  assert.equal(v.first, "mlkem768x25519-sha256"); assert.ok(!v.kex.includes("ext-info-s"));
-  assert.equal(sshAnswer(new Uint8Array(buf.subarray(0, 50))).need, true);
-  assert.equal(sshVerdict(sshAnswer(new Uint8Array(Buffer.concat([Buffer.from("SSH-2.0-OpenSSH_8.2\r\n"), kexinit("curve25519-sha256,diffie-hellman-group14-sha256")])))).pq.length, 0);
-  assert.equal(sshAnswer(new Uint8Array(Buffer.from("HTTP/1.1 400 Bad\r\n".repeat(30)))).error, "no-banner");
-});
-
-test("sshProbe sends its identification only after the server's, and never more", async () => {
-  const wrote = [];
-  const chunks = [Buffer.from("SSH-2.0-OpenSSH_9.9\r\n"), kexinit(KEX10)];
-  const open = async () => ({ write: async (b) => { wrote.push(Buffer.from(b).toString()); }, read: async () => (chunks.length ? new Uint8Array(chunks.shift()) : null), close() {} });
-  const v = await sshProbe("example.com", open);
-  assert.deepEqual(wrote, ["SSH-2.0-CyberView_pq_check\r\n"]);
-  assert.equal(v.software, "OpenSSH_9.9"); assert.equal(v.pq[0], "mlkem768x25519-sha256");
-  assert.deepEqual(await sshProbe("example.com", async () => { throw new Error("connections to Cloudflare IPs are prohibited"); }), { error: "blocked" });
-});
-
-// ---------- the route ----------
-test("/api/pq/probe: listed ports and 22 only, a name with no address is not contacted, nothing of the visitor sent", async () => {
-  const dohA = (status) => async (u) => new Response(JSON.stringify({ Status: status, Answer: status ? [] : [{ type: 1 }] }));
-  let opened = [];
-  setOpener(async (host, port) => { opened.push(host + ":" + port); return { write: async () => {}, read: async () => serverHello({ hrr: true, group: 0x11ec }), close() {} }; });
-  // the server answers X25519MLKEM768 to everything, so the second (post-quantum-only, X25519MLKEM768 taken out) hello ends the test
-  globalThis.fetch = dohA(0);
-  const r = await pq.fetch(new Request("https://cyberview.tools/api/pq/probe?host=Example.com&port=443", { headers: { cookie: "x=1" } }), {}, { waitUntil() {} });
-  const b = await r.json();
-  assert.equal(b.tls.chosen, "X25519MLKEM768"); assert.equal(b.error, null); assert.deepEqual(opened, ["example.com:443", "example.com:443"]);
-  assert.equal((await pq.fetch(new Request("https://cyberview.tools/api/pq/probe?host=example.com&port=3389"), {}, {})).status, 400);
-  assert.equal((await pq.fetch(new Request("https://cyberview.tools/api/pq/probe?host=10.0.0.1"), {}, {})).status, 400);
-  opened = []; globalThis.fetch = dohA(3);
-  const gone = await (await pq.fetch(new Request("https://cyberview.tools/api/pq/probe?host=nothere.example.org&port=22"), {}, {})).json();
-  assert.equal(gone.exists, false); assert.deepEqual(opened, []);
-  setOpener(null);
-});
-
-test("/api/pq/probe: when the Worker cannot connect (a Cloudflare site), the copy outside Cloudflare answers", async () => {
-  setOpener(async () => { throw new Error("proxy request failed, cannot connect to the specified address"); });
-  const seen = [];
-  globalThis.fetch = async (u, o) => {
-    const s = String(u);
-    if (s.startsWith("https://cloudflare-dns.com")) return new Response(JSON.stringify({ Status: 0, Answer: [{ type: 1 }] }));
-    seen.push({ url: s, auth: o && o.headers && o.headers.authorization });
-    return new Response(JSON.stringify({ host: "cfsite.example.org", port: 443, starttls: null, tls: { tls: "1.3", chosen: "X25519MLKEM768", chosen_pq: true, supports: "X25519MLKEM768", supports_pq: true, draft_only: false, groups: ["X25519MLKEM768"], mlkem1024: false, pure_mlkem: false }, error: null, cert: { tls12: true, chain: [] }, checked_at: "x" }));
-  };
-  const env = { PQ_PROBE_URL: "https://pq-probe-abc.a.run.app/", PQ_PROBE_KEY: "k".repeat(40) };
-  const b = await (await pq.fetch(new Request("https://cyberview.tools/api/pq/probe?host=cfsite.example.org&cert=1"), env, { waitUntil() {} })).json();
-  assert.equal(b.via, "outside"); assert.equal(b.error, null); assert.equal(b.tls.chosen, "X25519MLKEM768"); assert.equal(b.cert.tls12, true);
-  assert.equal(seen.length, 1); assert.equal(seen[0].url, "https://pq-probe-abc.a.run.app/probe?host=cfsite.example.org&port=443&cert=1");
-  assert.equal(seen[0].auth, "Bearer " + "k".repeat(40));
-  // without the service configured, the Worker's own answer stands
-  const own = await (await pq.fetch(new Request("https://cyberview.tools/api/pq/probe?host=cfsite2.example.org"), {}, { waitUntil() {} })).json();
-  assert.equal(own.error, "connect"); assert.equal(own.via, undefined);
-  // a wrong answer from the service (another host) is not used
-  globalThis.fetch = async (u) => String(u).startsWith("https://cloudflare-dns.com") ? new Response(JSON.stringify({ Status: 0, Answer: [{ type: 1 }] })) : new Response(JSON.stringify({ host: "other.example.org", port: 443, tls: {}, error: null }));
-  const wrong = await (await pq.fetch(new Request("https://cyberview.tools/api/pq/probe?host=cfsite3.example.org"), env, { waitUntil() {} })).json();
-  assert.equal(wrong.error, "connect");
-  setOpener(null);
-});
 
 // ---------- Radar's answer ----------
 test("shape counts every post-quantum group, not only the one Radar's flag covers, and marks the Kyber draft", () => {
@@ -431,22 +229,7 @@ test("who gets post-quantum: browsers follow the browser-like reading, Go also h
   assert.ok(P.clients(null, { tls: "1.2" }).every((c) => c.result === "classical"));
 });
 
-test("the served certificate: read over TLS 1.2 in the clear, TLS 1.3-only servers say so", { skip: certs ? false : "needs OpenSSL 3.5 and the openssl tool" }, async () => {
-  const serve = async (o) => { const srv = tls.createServer(o); srv.on("tlsClientError", () => {}); await new Promise((r) => srv.listen(0, "127.0.0.1", r)); return srv; };
-  let srv = await serve({ ...certs });
-  let c = await certProbe("example.com", srv.address().port, netOpener); srv.close();
-  assert.equal(c.tls12, true); assert.equal(c.chain[0].key, "EC"); assert.equal(c.chain[0].curve, "P-256"); assert.equal(c.chain[0].sig, "ecdsa-with-SHA256"); assert.equal(c.chain[0].subject, "example.com");
-  srv = await serve({ ...rsa });
-  c = await certProbe("example.com", srv.address().port, netOpener); srv.close();
-  assert.equal(c.chain[0].key, "RSA"); assert.equal(c.chain[0].key_bits, 3072); assert.equal(c.chain[0].sig, "sha256WithRSAEncryption"); assert.equal(c.chain[0].subject, "rsa.example.com");
-  assert.match(c.chain[0].not_after, /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/);
-  srv = await serve({ ...certs, minVersion: "TLSv1.3" });
-  assert.deepEqual(await certProbe("example.com", srv.address().port, netOpener), { tls12: false }); srv.close();
-});
-
 test("served certificate in the checklist, the plan and the CBOM; ML-DSA and SLH-DSA OIDs are post-quantum", () => {
-  assert.equal(pqSig("2.16.840.1.101.3.4.3.18"), true); assert.equal(pqSig("2.16.840.1.101.3.4.3.25"), true); assert.equal(pqSig("ML-DSA-87"), true);
-  assert.equal(pqSig("ecdsa-with-SHA256"), false); assert.equal(pqSig("2.16.840.1.101.3.4.3.2"), false);
   const leaf = { subject: "acme.ca", issuer: "R13", key: "EC", curve: "P-256", sig: "sha256WithRSAEncryption", not_before: "2026-12-01T00:00:00Z", not_after: "2099-01-01T00:00:00Z" };
   const inter = { subject: "R13", issuer: "ISRG Root X1", key: "RSA", key_bits: 2048, sig: "sha256WithRSAEncryption" };
   const p = { domain: "acme.ca", served: { tls12: true, chain: [leaf, inter] }, served_host: "acme.ca", certs: { count: 2, newest_not_after: "2099-01-01T00:00:00Z", newest_days: 90, keys: ["ECDSA P-256"], issuers: [] } };

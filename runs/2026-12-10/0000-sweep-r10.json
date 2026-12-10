@@ -1,33 +1,42 @@
 {
-  "job": "sweep-r10",
+  "job": "researcher",
   "started_at": "2026-12-10",
   "finished_at": "2026-12-10",
   "model": "claude-sonnet-5-5",
-  "searches": [],
+  "searches": [
+    "q.mjs find Exchange --since 2026-12-03"
+  ],
   "pages_read": [
     {
-      "url": "https://mbed-tls.readthedocs.io/en/latest/security-advisories/",
-      "title": "Mbed TLS security advisories",
-      "used_in": "none"
+      "url": "https://uzcert.uz/microsoft-exchange-serverda-kritik-zero-day-zaifligi-xakerlar-faol-hujum-qilmoqda-35-mingga-yaqin-server-hamon-xavf-ostida/",
+      "title": "UzCERT: Microsoft Exchange Server zero-day",
+      "used_in": "none (duplicate of existing event)"
     }
   ],
   "added": [],
   "updated": [],
   "skipped": [
     {
-      "title": "CVE-2026-10728 Mbed TLS",
-      "url": "https://www.cve.org/CVERecord?id=CVE-2026-10728",
-      "reason": "database row only, no exploitation or urgent notice; not in vendor advisory list"
+      "title": "CVE-2026-116625 LocateAndFilter <= 1.7.1 RCE",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-116625",
+      "reason": "niche WordPress plugin; database rows only, no exploitation, urgent notice or wide use shown"
     },
     {
-      "title": "CVE-2024-35233 GeoServer",
-      "url": "https://www.cve.org/CVERecord?id=CVE-2024-35233",
-      "reason": "2024 CVE, older than map window, no exploitation read"
+      "title": "UzCERT Exchange zero-day",
+      "url": "https://uzcert.uz/",
+      "reason": "already on file: microsoft-exchange-se-owa-xss-cve-2026-145693-exploited-2026-12"
     }
   ],
-  "open_leads": [],
+  "open_leads": [
+    {
+      "title": "Shadowserver count of 34,836 internet-reachable vulnerable Exchange servers (as of 8 Dec), relayed by UzCERT",
+      "url": "https://uzcert.uz/microsoft-exchange-serverda-kritik-zero-day-zaifligi-xakerlar-faol-hujum-qilmoqda-35-mingga-yaqin-server-hamon-xavf-ostida/",
+      "note": "could add to the CVE-2026-145693 event once the Shadowserver original is read",
+      "priority": "low"
+    }
+  ],
   "failed_sites": [],
-  "notes": "Both closed as not events.",
+  "notes": "Scripts were slow (over 2 minutes per call) but completed. No events written; build not needed.",
   "worker_role": "researcher-deep",
   "worker_model": "sonnet"
 }

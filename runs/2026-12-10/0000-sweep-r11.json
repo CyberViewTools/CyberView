@@ -1,31 +1,36 @@
 {
   "job": "sweep-r11",
   "started_at": "2026-12-10",
+  "finished_at": "2026-12-10",
   "model": "claude-sonnet-5-5",
-  "pages_read": [
-    {
-      "url": "https://seclists.org/oss-sec/2026/q4/1087",
-      "title": "XSA-547 v2",
-      "used_in": "none"
-    }
+  "searches": [
+    "Navidrome CVE-2026-149162 jukeboxControl",
+    "Directoratul Național de Securitate Cibernetică Dan Cîmpean mandat",
+    "schimbare vârful DNSC mandatul Dan Cîmpean"
   ],
+  "pages_read": [],
   "added": [],
   "updated": [],
-  "skipped": [
+  "skipped": [],
+  "open_leads": [
     {
-      "title": "XSA-547",
-      "url": "https://seclists.org/oss-sec/2026/q4/1087",
-      "reason": "routine DoS, no exploitation, PoC or urgent notice"
+      "title": "CVE-2026-149162 Navidrome 0.58.0 before 0.65.0 jukeboxControl missing authorization (7ac890bd)",
+      "url": "",
+      "note": "fuse show hung; NVD page did not return the record; no search hit",
+      "priority": "low"
     },
     {
-      "title": "XSA-545",
+      "title": "Change at head of DNSC after Dan Cîmpean's mandate (5fd4385b)",
       "url": "",
-      "reason": "routine pciback advisory; fuse show timed out, page not read"
+      "note": "fuse show hung; searches found no report; check Romanian news",
+      "priority": "medium"
     }
   ],
-  "open_leads": [],
-  "failed_sites": [],
-  "notes": "fuse show b6e4f812 timed out",
-  "worker_role": "researcher",
+  "failed_sites": [
+    "scripts/fuse.mjs show (timed out twice)",
+    "nvd.nist.gov (no content)"
+  ],
+  "notes": "No events written.",
+  "worker_role": "researcher-deep",
   "worker_model": "sonnet"
 }

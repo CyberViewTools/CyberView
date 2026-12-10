@@ -1,0 +1,31 @@
+{
+  "job": "advisory",
+  "started_at": "2026-12-10T04:20:00Z",
+  "finished_at": "2026-12-10T04:30:00Z",
+  "model": "claude-sonnet-5-5",
+  "searches": [],
+  "pages_read": [],
+  "added": [],
+  "updated": [],
+  "skipped": [
+    {"title": "CVE-2026-80325 / CVE-2026-80326 Ping Identity PingIDM", "url": "https://support.pingidentity.com/s/article/PingIDM-SECADV202607", "reason": "page returned no content to the reader (script-rendered); no guide written"},
+    {"title": "CVE-2026-87887 Acronis Backup", "url": "https://security-advisory.acronis.com/advisories/SEC-12645", "reason": "page returned only a title (script-rendered); no guide written"},
+    {"title": "CVE-2026-61500 Rejetto HFS", "url": "https://github.com/rejetto/hfs/releases/tag/v3.2.1", "reason": "HTTP 403"},
+    {"title": "CVE-2026-133968 MONAI Label", "url": "https://github.com/Project-MONAI/MONAILabel/security/advisories/GHSA-qc22-rmgc-vg94", "reason": "HTTP 403"},
+    {"title": "CVE-2026-134624 N-able MailAssure", "url": "https://me.n-able.com/s/security-advisory/aArVy0000002mrlKAA", "reason": "page did not render (CSS error / loading message)"},
+    {"title": "CVE-2026-103406 Juniper Session Smart Router", "url": "https://supportportal.juniper.net/s/article/2026-10-On-Demand-Security-Bulletin-Session-Smart-Router-and-Session-Smart-Conductor-Multiple-internally-discovered-vulnerabilities-resolved", "reason": "page did not render (CSS error / loading message)"},
+    {"title": "CVE-2026-139934 Azure API Management", "url": "https://techcommunity.microsoft.com/blog/integrationsonazureblog/rotating-credentials-in-azure-api-management/4575478", "reason": "page does not mention the CVE; MSRC page is script-rendered and was not attempted"}
+  ],
+  "open_leads": [
+    {"title": "CVE-2026-80325, CVE-2026-80326 guide", "url": "https://support.pingidentity.com/s/article/PingIDM-SECADV202607", "note": "vendor page would not load; retry or find a readable copy", "priority": "high"},
+    {"title": "CVE-2026-139934 guide", "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-139934", "note": "MSRC page not read", "priority": "high"},
+    {"title": "CVE-2026-87887 guide", "url": "https://security-advisory.acronis.com/advisories/SEC-12645", "note": "page did not render", "priority": "medium"},
+    {"title": "CVE-2026-61500 guide", "url": "https://github.com/rejetto/hfs/releases/tag/v3.2.1", "note": "403 to automated reader", "priority": "medium"},
+    {"title": "CVE-2026-103406 guide", "url": "https://supportportal.juniper.net/s/article/2026-10-On-Demand-Security-Bulletin-Session-Smart-Router-and-Session-Smart-Conductor-Multiple-internally-discovered-vulnerabilities-resolved", "note": "page did not render", "priority": "medium"},
+    {"title": "CVE-2026-134624 guide", "url": "https://me.n-able.com/s/security-advisory/aArVy0000002mrlKAA", "note": "page did not render", "priority": "low"},
+    {"title": "CVE-2026-133968 guide", "url": "https://github.com/Project-MONAI/MONAILabel/security/advisories/GHSA-qc22-rmgc-vg94", "note": "403 to automated reader", "priority": "low"},
+    {"title": "Severity 3 vuln events without guides (CVE-2026-142748 ASP.NET, CVE-2026-143532, CVE-2026-143862, CVE-2026-118148, CVE-2026-111497)", "url": "", "note": "not reached; every KEV vendor page failed first", "priority": "low"}
+  ],
+  "failed_sites": ["support.pingidentity.com (empty)", "security-advisory.acronis.com (empty)", "github.com (403)", "me.n-able.com (no render)", "supportportal.juniper.net (no render)"],
+  "notes": "No guides written: every vendor advisory either blocked the reader or returned no text. No guide was written from news coverage. Worker guard blocked ls, cd, loops and pipes, so I listed guides with Glob. I made no retry after a pause because the guard blocks sleep."
+}

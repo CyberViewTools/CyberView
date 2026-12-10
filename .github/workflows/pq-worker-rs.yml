@@ -1,0 +1,56 @@
+name: Post-quantum probe Worker (Rust)
+# The post-quantum check's handshake test on Cloudflare in Rust (workers/pq-rs over crates/pq-core; owner, 2026-12-10).
+# Pull requests: the library's tests, a WebAssembly build of the Worker with worker-build and a wrangler dry run of the
+# bundle. Main: the same, then deploy (needs the CLOUDFLARE_API_TOKEN secret; ends green with a notice without it).
+# GitHub's runners cannot check the live route (Cloudflare's bot protection answers them 403); check it from a browser.
+on:
+  pull_request:
+    paths: ["crates/pq-core/**", "workers/pq-rs/**", ".github/workflows/pq-worker-rs.yml"]
+  push:
+    branches: [main]
+    paths: ["crates/pq-core/**", "workers/pq-rs/**", ".github/workflows/pq-worker-rs.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pq-worker-rs-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Library tests
+        working-directory: crates/pq-core
+        run: cargo test
+      - name: Build the Worker (WebAssembly)
+        working-directory: workers/pq-rs
+        run: |
+          rustup target add wasm32-unknown-unknown
+          cargo install -q worker-build --locked
+          worker-build --release
+          ENTRY=$(ls build/index.js build/worker/shim.mjs 2>/dev/null | head -1)
+          [ -n "$ENTRY" ] || { echo "::error::worker-build made no entry file"; ls -R build; exit 1; }
+          echo "ENTRY=$ENTRY" >> "$GITHUB_ENV"
+          echo "Entry: $ENTRY"; find build -name '*.wasm' -exec ls -la {} \;
+      - name: Bundle check (dry run)
+        working-directory: workers/pq-rs
+        run: npx --yes wrangler@4 deploy "$ENTRY" --dry-run --outdir /tmp/pq-rs-bundle
+      - name: Deploy
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        working-directory: workers/pq-rs
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "::notice::CLOUDFLARE_API_TOKEN is not set; the Rust probe Worker was not deployed."
+            exit 0
+          fi
+          npx --yes wrangler@4 deploy "$ENTRY"

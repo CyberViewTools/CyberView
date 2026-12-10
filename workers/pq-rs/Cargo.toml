@@ -1,0 +1,24 @@
+[package]
+name = "cyberview-pq-worker"
+version = "0.1.0"
+edition = "2021"
+description = "CyberView's post-quantum handshake test on Cloudflare (route cyberview.tools/api/pq/probe*), in Rust over crates/pq-core"
+license = "UNLICENSED"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+pq-core = { path = "../../crates/pq-core" }
+worker = "0.9"
+serde_json = "1"
+futures-util = { version = "0.3", default-features = false }
+tokio = { version = "1", default-features = false, features = ["io-util"] }
+wasm-bindgen-futures = "0.4"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true

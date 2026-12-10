@@ -122,7 +122,7 @@ const json = (status, obj, cache = "no-store") => new Response(JSON.stringify(ob
 
 /** /api/pq/names (certificate-log discovery) and /api/pq/posture (domain security facts): a public domain only, cached
  *  a day (names) or an hour (posture) at the edge by domain. Neither needs the Radar token. */
-export const ANSWER_V = 15;
+export const ANSWER_V = 16;
 async function domainRoute(url, ctx, env) {
   const domain = cleanHost(url.searchParams.get("domain"));
   if (!domain) return json(400, { error: "bad-host" });
@@ -151,7 +151,25 @@ async function getOpener() {
 }
 
 /** GET /api/pq/probe?host=<name>[&port=<n>][&fresh=1]: CyberView's own handshake test (src/probe.mjs), cached an hour. */
-async function probeRoute(url, ctx) {
+/** CyberView's own test from outside Cloudflare (services/pq-probe on Google Cloud Run): asked only when this Worker could not
+ *  open the connection itself (Cloudflare does not let Workers connect to its own addresses, so every site on its network
+ *  fails here). Worker secrets PQ_PROBE_URL (https://...run.app) and PQ_PROBE_KEY; without them nothing changes. Only the
+ *  hostname and port are sent. -> the service's answer, or null. */
+export async function outsideProbe(env, host, port, withCert, fetcher = fetch) {
+  const base = env && typeof env.PQ_PROBE_URL === "string" ? env.PQ_PROBE_URL.replace(/\/+$/, "") : "", key = env && env.PQ_PROBE_KEY;
+  if (!/^https:\/\/[a-z0-9.-]+$/i.test(base) || !key) return null;
+  const ac = new AbortController(), t = setTimeout(() => ac.abort(), 55000);
+  try {
+    const r = await fetcher(base + "/probe?host=" + encodeURIComponent(host) + "&port=" + port + (withCert ? "&cert=1" : ""), { headers: { authorization: "Bearer " + key, accept: "application/json" }, signal: ac.signal });
+    if (!r.ok) return null;
+    const b = await r.json().catch(() => null);
+    if (!b || typeof b !== "object" || b.host !== host || b.port !== port) return null;
+    return b;
+  } catch { return null; } finally { clearTimeout(t); }
+}
+const OUTSIDE_WHEN = /^(blocked|connect)$/;
+
+async function probeRoute(url, ctx, env) {
   const host = cleanHost(url.searchParams.get("host"));
   if (!host) return json(400, { error: "bad-host" });
   const raw = url.searchParams.get("port"), port = raw == null || raw === "" ? 443 : Number(raw);
@@ -179,8 +197,17 @@ async function probeRoute(url, ctx) {
   if (withCert && out && !/^(blocked|connect|no-starttls)$/.test(String(out.error || ""))) { try { cert = await certProbe(host, port, opener); } catch { cert = { error: "failed" }; } }
   const body = port === 22 ? { host, port, ssh: out && !out.error ? out : null, error: out && out.error ? String(out.error).slice(0, 20) : null, checked_at: now() }
     : { host, port, starttls: STARTTLS[port] || null, tls: out && !out.error ? out : null, error: out && out.error ? String(out.error).slice(0, 20) : null, ...(withCert ? { cert } : {}), checked_at: now() };
+  // the Worker could not connect (a site on Cloudflare's network, usually): ask the copy outside Cloudflare
+  let final = body;
+  if (OUTSIDE_WHEN.test(String(body.error || ""))) {
+    const o = await outsideProbe(env, host, port, withCert);
+    if (o && !OUTSIDE_WHEN.test(String(o.error || ""))) {
+      final = port === 22 ? { host, port, ssh: o.ssh && typeof o.ssh === "object" ? o.ssh : null, error: o.error ? String(o.error).slice(0, 20) : null, via: "outside", checked_at: now() }
+        : { host, port, starttls: STARTTLS[port] || null, tls: o.tls && typeof o.tls === "object" ? o.tls : null, error: o.error ? String(o.error).slice(0, 20) : null, ...(withCert ? { cert: o.cert && typeof o.cert === "object" ? o.cert : null } : {}), via: "outside", checked_at: now() };
+    }
+  }
   // a socket the runtime refused (Cloudflare's own addresses) or a timeout is kept briefly, an answer an hour
-  const res = json(200, body, `public, max-age=${body.error ? 300 : TTL}`);
+  const res = json(200, final, `public, max-age=${final.error ? 300 : TTL}`);
   if (cache && ctx && ctx.waitUntil) ctx.waitUntil(cache.put(key, res.clone()));
   return res;
 }
@@ -189,7 +216,7 @@ export default {
   async fetch(req, env, ctx) {
     if (req.method !== "GET") return json(405, { error: "method-not-allowed" });
     const url = new URL(req.url);
-    if (url.pathname === "/api/pq/probe") return probeRoute(url, ctx);
+    if (url.pathname === "/api/pq/probe") return probeRoute(url, ctx, env);
     if (url.pathname === "/api/pq/names" || url.pathname === "/api/pq/posture" || url.pathname === "/api/pq/headers" || url.pathname === "/api/pq/browser") return domainRoute(url, ctx, env);
     if (url.pathname !== "/api/pq/check") return json(404, { error: "not-found" });
     const host = cleanHost(url.searchParams.get("host"));

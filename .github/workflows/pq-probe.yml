@@ -1,0 +1,126 @@
+name: Post-quantum probe (Cloud Run)
+# CyberView's own post-quantum handshake test outside Cloudflare's network (services/pq-probe, Rust), for the sites on
+# Cloudflare's network that the Worker's copy may not connect to (owner, 2026-12-10). On a pull request: unit tests and the
+# parity test (the Rust copy must answer exactly like workers/pq/src/probe.mjs). On main: the same, then build the image,
+# deploy it to Google Cloud Run (free tier: at most 2 instances, scales to zero) and give the Cloudflare Worker its address
+# and key (Worker secrets PQ_PROBE_URL and PQ_PROBE_KEY). The deploy is skipped, with a notice, until the repository
+# variables from services/pq-probe/setup-gcp.sh and the secret PQ_PROBE_KEY exist. Sign-in to Google is keyless
+# (Workload Identity Federation, main branch of this repository only).
+on:
+  pull_request:
+    paths: ["services/pq-probe/**", "workers/pq/src/probe.mjs", ".github/workflows/pq-probe.yml"]
+  push:
+    branches: [main]
+    paths: ["services/pq-probe/**", "workers/pq/src/probe.mjs", ".github/workflows/pq-probe.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pq-probe-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Rust unit tests
+        working-directory: services/pq-probe
+        run: cargo test --locked
+      - name: Parity with the Worker's probe (local OpenSSL servers)
+        working-directory: services/pq-probe
+        run: |
+          cargo build --release --locked
+          sudo -E env "PATH=$PATH" node tests/parity.mjs
+      - name: The image builds and answers (not pushed)
+        run: |
+          docker build -t pq-probe-ci services/pq-probe
+          docker run -d --rm --name pqci -p 18080:8080 -e PQ_PROBE_KEY=ci-key-ci-key-ci-key-ci-key-0123456 pq-probe-ci
+          sleep 2
+          curl -fsS localhost:18080/healthz
+          code=$(curl -s -o /dev/null -w '%{http_code}' "localhost:18080/probe?host=example.com")
+          docker stop pqci
+          [ "$code" = "401" ] || { echo "::error::expected 401 without the key, got $code"; exit 1; }
+
+  deploy:
+    needs: test
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      PROJECT: ${{ vars.GCP_PROJECT_ID }}
+      REGION: ${{ vars.GCP_REGION }}
+      WIF: ${{ vars.GCP_WIF_PROVIDER }}
+      SA: ${{ vars.GCP_DEPLOY_SA }}
+      PQ_PROBE_KEY: ${{ secrets.PQ_PROBE_KEY }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+    steps:
+      - name: Ready to deploy?
+        id: ready
+        run: |
+          if [ -z "$PROJECT" ] || [ -z "$REGION" ] || [ -z "$WIF" ] || [ -z "$SA" ] || [ -z "$PQ_PROBE_KEY" ]; then
+            echo "::notice::Not deployed: run services/pq-probe/setup-gcp.sh in Google Cloud Shell, add the variables GCP_PROJECT_ID, GCP_REGION, GCP_WIF_PROVIDER, GCP_DEPLOY_SA and the secret PQ_PROBE_KEY it prints, then Run workflow."
+            echo "go=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "go=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v4
+        if: steps.ready.outputs.go == 'true'
+      - uses: google-github-actions/auth@v2
+        if: steps.ready.outputs.go == 'true'
+        with:
+          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
+          service_account: ${{ vars.GCP_DEPLOY_SA }}
+      - uses: google-github-actions/setup-gcloud@v2
+        if: steps.ready.outputs.go == 'true'
+      - name: Build and push the image
+        if: steps.ready.outputs.go == 'true'
+        run: |
+          IMAGE="$REGION-docker.pkg.dev/$PROJECT/cyberview/pq-probe:${GITHUB_SHA::12}"
+          gcloud auth configure-docker "$REGION-docker.pkg.dev" --quiet
+          docker build -t "$IMAGE" services/pq-probe
+          docker push "$IMAGE"
+          echo "IMAGE=$IMAGE" >> "$GITHUB_ENV"
+      - name: Deploy to Cloud Run
+        if: steps.ready.outputs.go == 'true'
+        run: |
+          # the service checks the key itself (the Worker sends it), so Cloud Run lets requests through; caps keep it in
+          # the free tier: no idle instance, at most 2, 16 tests at a time each, CPU only while a request runs
+          gcloud run deploy pq-probe --image "$IMAGE" --region "$REGION" --platform managed \
+            --allow-unauthenticated --min-instances 0 --max-instances 2 --concurrency 16 \
+            --cpu 1 --memory 256Mi --timeout 60 --cpu-throttling \
+            --set-env-vars "PQ_PROBE_KEY=$PQ_PROBE_KEY" --quiet
+          URL=$(gcloud run services describe pq-probe --region "$REGION" --format 'value(status.url)')
+          echo "PQ_PROBE_URL=$URL" >> "$GITHUB_ENV"
+          echo "Service address: $URL"
+      - name: Check it answers
+        if: steps.ready.outputs.go == 'true'
+        run: |
+          curl -fsS "$PQ_PROBE_URL/healthz"
+          echo
+          code=$(curl -s -o /dev/null -w '%{http_code}' "$PQ_PROBE_URL/probe?host=example.com")
+          [ "$code" = "401" ] || { echo "::error::the probe answered $code without the key; expected 401"; exit 1; }
+          curl -fsS -H "authorization: Bearer $PQ_PROBE_KEY" "$PQ_PROBE_URL/probe?host=www.cloudflare.com&port=443" | head -c 600
+          echo
+      - uses: actions/setup-node@v4
+        if: steps.ready.outputs.go == 'true'
+        with:
+          node-version: 22
+      - name: Give the Worker the address and key
+        if: steps.ready.outputs.go == 'true'
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "::notice::CLOUDFLARE_API_TOKEN is not set; add the Worker secrets PQ_PROBE_URL=$PQ_PROBE_URL and PQ_PROBE_KEY by hand."
+            exit 0
+          fi
+          printf '%s' "$PQ_PROBE_URL" | npx --yes wrangler@4 secret put PQ_PROBE_URL
+          printf '%s' "$PQ_PROBE_KEY" | npx --yes wrangler@4 secret put PQ_PROBE_KEY

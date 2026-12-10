@@ -4,6 +4,7 @@
 
 pub mod cert;
 pub mod net;
+pub mod route;
 pub mod ssh;
 pub mod tls;
 

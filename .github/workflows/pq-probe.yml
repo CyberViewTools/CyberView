@@ -128,5 +128,8 @@ jobs:
             echo "::notice::CLOUDFLARE_API_TOKEN is not set; add the Worker secrets PQ_PROBE_URL=$PQ_PROBE_URL and PQ_PROBE_KEY by hand."
             exit 0
           fi
-          printf '%s' "$PQ_PROBE_URL" | npx --yes wrangler@4 secret put PQ_PROBE_URL
-          printf '%s' "$PQ_PROBE_KEY" | npx --yes wrangler@4 secret put PQ_PROBE_KEY
+          # both Workers: the JavaScript one ("cyberview", until its copy of the probe is removed) and the Rust one
+          for w in cyberview cyberview-pq-probe; do
+            printf '%s' "$PQ_PROBE_URL" | npx --yes wrangler@4 secret put PQ_PROBE_URL --name "$w"
+            printf '%s' "$PQ_PROBE_KEY" | npx --yes wrangler@4 secret put PQ_PROBE_KEY --name "$w"
+          done

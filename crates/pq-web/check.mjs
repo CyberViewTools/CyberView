@@ -10,7 +10,10 @@ ctx.window = ctx; ctx.globalThis = ctx;
 vm.createContext(ctx);
 vm.runInContext(readFileSync(join(dir, "pq_web.js"), "utf8") + "\nglobalThis.wasm_bindgen = wasm_bindgen;", ctx);
 const w = ctx.wasm_bindgen;
-w.initSync({ module: readFileSync(join(dir, "pq_web_bg.wasm")) });
+// the argument is made inside the sandbox: wasm-bindgen tells its options object from raw bytes by its prototype, and an
+// object made out here has this realm's Object.prototype, so it would be taken for the bytes themselves
+ctx.__bytes = readFileSync(join(dir, "pq_web_bg.wasm"));
+vm.runInContext("wasm_bindgen.initSync({ module: __bytes }); delete globalThis.__bytes;", ctx);
 const EXPECT_ABI = 1;
 if (w.abi() !== EXPECT_ABI) { console.error("interface version " + w.abi() + ", expected " + EXPECT_ABI); process.exit(1); }
 const norm = (v) => JSON.stringify(v, (k, x) => (x && typeof x === "object" && !Array.isArray(x) ? Object.fromEntries(Object.keys(x).sort().map((y) => [y, x[y]])) : x));

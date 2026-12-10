@@ -18,7 +18,7 @@ const dir = mkdtempSync(join(tmpdir(), "pqparity-"));
 execFileSync("openssl", ["req", "-x509", "-newkey", "rsa:2048", "-nodes", "-subj", "/CN=parity.example.org/O=CyberView parity", "-days", "30", "-keyout", join(dir, "k.pem"), "-out", join(dir, "c.pem")], { stdio: "ignore" });
 const kids = [];
 const serve = (args) => { const p = spawn("openssl", ["s_server", "-quiet", "-cert", join(dir, "c.pem"), "-key", join(dir, "k.pem"), ...args], { stdio: "ignore" }); kids.push(p); };
-serve(["-accept", "127.0.0.1:443", "-tls1_3", "-groups", "P-256:X25519", "-naccept", "100"]);
+serve(["-accept", "127.0.0.1:443", "-tls1_3", "-groups", "P-256", "-naccept", "100"]);   // one group, so every OpenSSL build must pick it
 serve(["-accept", "127.0.0.1:8443", "-tls1_2", "-naccept", "100"]);
 // SMTP without STARTTLS
 const smtp = net.createServer((s) => { s.write("220 mx.parity ESMTP\r\n"); s.on("data", (d) => { if (/^EHLO/i.test(String(d))) s.write("250-mx.parity\r\n250 SIZE 1000\r\n"); }); s.on("error", () => {}); }).listen(587, "127.0.0.1");
@@ -46,7 +46,7 @@ async function rust(host, port, withCert) {
 // keys sorted, so field order does not count; certificate dates are compared as they come
 const norm = (v) => JSON.stringify(v, (k, x) => (/^not_(before|after)$/.test(k) && typeof x === "string" ? "<date>" : x && typeof x === "object" && !Array.isArray(x) ? Object.fromEntries(Object.keys(x).sort().map((y) => [y, x[y]])) : x));
 let bad = 0;
-for (const [port, withCert, what] of [[443, true, "TLS 1.3 (P-256, X25519), with certificate"], [8443, true, "TLS 1.2 only, with certificate"], [587, false, "SMTP without STARTTLS"], [22, false, "SSH"], [853, false, "closed port"]]) {
+for (const [port, withCert, what] of [[443, true, "TLS 1.3 (P-256 only), with certificate"], [8443, true, "TLS 1.2 only, with certificate"], [587, false, "SMTP without STARTTLS"], [22, false, "SSH"], [853, false, "closed port"]]) {
   if (port === 22 && !sshOk) { console.log("skip  22 SSH (port 22 is taken on this machine)"); continue; }
   const [a, b] = [EXPECTED[String(port)], await rust("parity.example.org", port, withCert)];
   const same = norm(a) === norm(b);

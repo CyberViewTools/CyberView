@@ -187,3 +187,67 @@ test("withBrowser: a challenge page changes nothing and says so", () => {
   const it = P.posture(m).find((x) => x.key === "browser");
   assert.equal(it.state, "info"); assert.match(it.text, /bot challenge \(HTTP 202\)/);
 });
+
+// ---- scorecard, clients and the probe note on a site CyberView's own test cannot reach (owner, 2026-12-10)
+const cfRows = [
+  { host: "acme.ca", port: 443, pq: true, kex: "X25519MLKEM768", issues: [], own: { error: "blocked" } },
+  { host: "www.acme.ca", port: 443, pq: true, kex: "X25519MLKEM768", issues: [], own: { error: "blocked" } }
+];
+const cfFacts = { domain: "acme.ca", edge: { provider: "Cloudflare", by: "header" }, certs: { count: 2, newest_days: 90 } };
+
+test("onCloudflare reads the edge header or the routing network", () => {
+  assert.equal(P.onCloudflare(cfFacts), true);
+  assert.equal(P.onCloudflare({ routing: { asn: 13335 } }), true);
+  assert.equal(P.onCloudflare({ edge: { provider: "Akamai" }, routing: { asn: 20940 } }), false);
+  assert.equal(P.onCloudflare(null), false);
+});
+
+test("configuration is not marked down for what CyberView's own test could not read", () => {
+  const sc = P.scorecard("acme.ca", cfRows, { error: "connect" }, cfFacts, "ca");
+  const conf = sc.parts.find((x) => x.key === "config");
+  assert.equal(conf.score, 100, "Radar's both-shares reading counts for the preference; engine agreement is left out");
+  assert.equal(conf.checks[0].ok, true);
+  assert.match(conf.checks[0].note, /Radar/);
+  assert.equal(conf.checks[2].ok, null);
+  assert.match(conf.checks[2].note, /Cloudflare/);
+  assert.equal(sc.overall, 100);
+});
+
+test("configuration still fails what was measured", () => {
+  const rows = [{ host: "acme.ca", port: 443, pq: false, kex: "X25519", issues: [] }, { host: "mail.acme.ca", port: 443, exists: true, error: "unreachable", reason: "tls", issues: [] }];
+  const conf = P.scorecard("acme.ca", rows, null, {}, "ca").parts.find((x) => x.key === "config");
+  assert.equal(conf.checks[0].ok, false);
+  assert.equal(conf.checks[1].ok, false);
+  assert.equal(conf.score, 0);
+  const own = P.scorecard("acme.ca", [{ host: "acme.ca", port: 443, pq: true, kex: "X25519MLKEM768", issues: [] }],
+    { tls: { tls: "1.3", chosen: "X25519", chosen_pq: false, supports_pq: true, supports: "X25519MLKEM768", groups: ["X25519MLKEM768"] } }, {}, "ca").parts.find((x) => x.key === "config");
+  assert.equal(own.checks[0].ok, false, "the own test's preference wins over Radar's when it could read it");
+  assert.equal(own.score, 33, "preference 0 of 50, TLS 1.2 25 of 25, agreement not measured (no second reading on the row)");
+});
+
+test("rules leave ML-KEM-1024 out when it could not be read", () => {
+  const rules = P.scorecard("acme.ca", cfRows, null, cfFacts, "au").parts.find((x) => x.key === "rules");
+  assert.equal(rules.score, 100);
+  assert.equal(rules.checks.find((k) => /1024/.test(k.label)).ok, null);
+});
+
+test("clients: without the own test, Radar's X25519MLKEM768 reading covers clients that offer it", () => {
+  const out = P.clients(cfRows[0], null);
+  assert.equal(out.find((c) => /curl/.test(c.name)).result, "pq");
+  assert.equal(out.find((c) => /^Go/.test(c.name)).result, "pq");
+  assert.equal(out.find((c) => /Windows/.test(c.name)).result, "classical");
+  const classical = P.clients({ host: "acme.ca", port: 443, pq: false, kex: "X25519" }, null);
+  assert.equal(classical.find((c) => /curl/.test(c.name)).result, "unknown", "a classical Radar answer cannot rule out groups it did not offer");
+});
+
+test("probe note explains a Cloudflare site instead of 'no usable answer'", () => {
+  assert.match(P.probeNote({ error: "connect" }, true), /Cloudflare's network/);
+  assert.match(P.probeNote({ error: "connect" }, false), /no usable answer/);
+  assert.match(P.probeNote({ error: "blocked" }), /not counted against/);
+});
+
+test("mainRow prefers the domain, then www, and skips the own test's stand-in rows", () => {
+  assert.equal(P.mainRow("acme.ca", cfRows).host, "acme.ca");
+  assert.equal(P.mainRow("acme.ca", [cfRows[1]]).host, "www.acme.ca");
+  assert.equal(P.mainRow("acme.ca", [{ host: "acme.ca", port: 443, pq: true, by: "probe" }]), null);
+});

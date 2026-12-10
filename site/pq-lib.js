@@ -141,7 +141,7 @@
    *  client offers both kinds, and whether it supports a post-quantum group at all. "" when there is nothing to say. */
   L.probeNote = function (res, cf) {
     if (!res || typeof res !== "object") return "";
-    var who = "CyberView's own handshake test";
+    var who = "CyberView's own handshake test" + (res.via === "outside" ? " (run from outside Cloudflare's network)" : "");
     var clean = function (x) { return String(x || "").replace(/[^\w.-]/g, "").slice(0, 40); };
     if (res.exists === false) return "";
     if (!res.tls || typeof res.tls !== "object") {

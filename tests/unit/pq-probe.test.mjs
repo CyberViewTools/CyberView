@@ -196,6 +196,30 @@ test("/api/pq/probe: listed ports and 22 only, a name with no address is not con
   setOpener(null);
 });
 
+test("/api/pq/probe: when the Worker cannot connect (a Cloudflare site), the copy outside Cloudflare answers", async () => {
+  setOpener(async () => { throw new Error("proxy request failed, cannot connect to the specified address"); });
+  const seen = [];
+  globalThis.fetch = async (u, o) => {
+    const s = String(u);
+    if (s.startsWith("https://cloudflare-dns.com")) return new Response(JSON.stringify({ Status: 0, Answer: [{ type: 1 }] }));
+    seen.push({ url: s, auth: o && o.headers && o.headers.authorization });
+    return new Response(JSON.stringify({ host: "cfsite.example.org", port: 443, starttls: null, tls: { tls: "1.3", chosen: "X25519MLKEM768", chosen_pq: true, supports: "X25519MLKEM768", supports_pq: true, draft_only: false, groups: ["X25519MLKEM768"], mlkem1024: false, pure_mlkem: false }, error: null, cert: { tls12: true, chain: [] }, checked_at: "x" }));
+  };
+  const env = { PQ_PROBE_URL: "https://pq-probe-abc.a.run.app/", PQ_PROBE_KEY: "k".repeat(40) };
+  const b = await (await pq.fetch(new Request("https://cyberview.tools/api/pq/probe?host=cfsite.example.org&cert=1"), env, { waitUntil() {} })).json();
+  assert.equal(b.via, "outside"); assert.equal(b.error, null); assert.equal(b.tls.chosen, "X25519MLKEM768"); assert.equal(b.cert.tls12, true);
+  assert.equal(seen.length, 1); assert.equal(seen[0].url, "https://pq-probe-abc.a.run.app/probe?host=cfsite.example.org&port=443&cert=1");
+  assert.equal(seen[0].auth, "Bearer " + "k".repeat(40));
+  // without the service configured, the Worker's own answer stands
+  const own = await (await pq.fetch(new Request("https://cyberview.tools/api/pq/probe?host=cfsite2.example.org"), {}, { waitUntil() {} })).json();
+  assert.equal(own.error, "connect"); assert.equal(own.via, undefined);
+  // a wrong answer from the service (another host) is not used
+  globalThis.fetch = async (u) => String(u).startsWith("https://cloudflare-dns.com") ? new Response(JSON.stringify({ Status: 0, Answer: [{ type: 1 }] })) : new Response(JSON.stringify({ host: "other.example.org", port: 443, tls: {}, error: null }));
+  const wrong = await (await pq.fetch(new Request("https://cyberview.tools/api/pq/probe?host=cfsite3.example.org"), env, { waitUntil() {} })).json();
+  assert.equal(wrong.error, "connect");
+  setOpener(null);
+});
+
 // ---------- Radar's answer ----------
 test("shape counts every post-quantum group, not only the one Radar's flag covers, and marks the Kyber draft", () => {
   const r = (kex, kexName, pqf = false) => shape("a.example.org", { success: true, result: { kex, kexName, pq: pqf, bugs: {} } });

@@ -251,3 +251,9 @@ test("mainRow prefers the domain, then www, and skips the own test's stand-in ro
   assert.equal(P.mainRow("acme.ca", [cfRows[1]]).host, "www.acme.ca");
   assert.equal(P.mainRow("acme.ca", [{ host: "acme.ca", port: 443, pq: true, by: "probe" }]), null);
 });
+
+test("probe note says when the test ran from outside Cloudflare's network", () => {
+  const t = { tls: "1.3", chosen: "X25519MLKEM768", chosen_pq: true, supports: "X25519MLKEM768", supports_pq: true, groups: ["X25519MLKEM768"] };
+  assert.match(P.probeNote({ via: "outside", tls: t }), /outside Cloudflare's network\) agrees/);
+  assert.doesNotMatch(P.probeNote({ tls: t }), /outside/);
+});

@@ -8,10 +8,10 @@ name: Post-quantum probe (Cloud Run)
 # (Workload Identity Federation, main branch of this repository only).
 on:
   pull_request:
-    paths: ["services/pq-probe/**", "workers/pq/src/probe.mjs", ".github/workflows/pq-probe.yml"]
+    paths: ["crates/pq-core/**", "services/pq-probe/**", "workers/pq/src/probe.mjs", ".github/workflows/pq-probe.yml"]
   push:
     branches: [main]
-    paths: ["services/pq-probe/**", "workers/pq/src/probe.mjs", ".github/workflows/pq-probe.yml"]
+    paths: ["crates/pq-core/**", "services/pq-probe/**", "workers/pq/src/probe.mjs", ".github/workflows/pq-probe.yml"]
   workflow_dispatch:
 
 permissions:
@@ -30,6 +30,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Shared library (crates/pq-core) tests, and it builds for WebAssembly
+        working-directory: crates/pq-core
+        run: |
+          cargo test
+          rustup target add wasm32-unknown-unknown
+          cargo check --target wasm32-unknown-unknown
       - name: Rust unit tests
         working-directory: services/pq-probe
         run: cargo test --locked
@@ -40,7 +46,7 @@ jobs:
           sudo -E env "PATH=$PATH" node tests/parity.mjs
       - name: The image builds and answers (not pushed)
         run: |
-          docker build -t pq-probe-ci services/pq-probe
+          docker build -t pq-probe-ci -f services/pq-probe/Dockerfile .
           docker run -d --rm --name pqci -p 18080:8080 -e PQ_PROBE_KEY=ci-key-ci-key-ci-key-ci-key-0123456 pq-probe-ci
           sleep 2
           curl -fsS localhost:18080/healthz
@@ -87,7 +93,7 @@ jobs:
         run: |
           IMAGE="$REGION-docker.pkg.dev/$PROJECT/cyberview/pq-probe:${GITHUB_SHA::12}"
           gcloud auth configure-docker "$REGION-docker.pkg.dev" --quiet
-          docker build -t "$IMAGE" services/pq-probe
+          docker build -t "$IMAGE" -f services/pq-probe/Dockerfile .
           docker push "$IMAGE"
           echo "IMAGE=$IMAGE" >> "$GITHUB_ENV"
       - name: Deploy to Cloud Run

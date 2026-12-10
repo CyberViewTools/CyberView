@@ -23,10 +23,17 @@ const cfg = (readJson(join(ROOT, "config", "pipeline.json"), {}).sweep) || {};
 export const PER = Math.max(1, Math.min(12, Number(process.env.SWEEP_PER) || Number(cfg.stories_per_researcher) || 6)), BATCHES = Math.max(1, Math.min(16, Number(process.env.SWEEP_RESEARCHERS) || Number(cfg.researchers) || 2)), MAX_STORIES = BATCHES * PER, THIN = ["africa", "latin-america", "middle-east", "south-asia", "southeast-asia"];
 
 /** Pure: open stories (already sorted strongest first) -> the stories to work this run. */
-export function pick(stories, max = MAX_STORIES) {
-  const open = stories.filter((s) => isOpen(s) && !s.claim_only), chosen = new Map();
+export function pick(stories, max = MAX_STORIES, now = Date.now(), freshHours = 24) {
+  // Newest first (owner, 10 Dec 2026: "so we are current and stay new"): with 2,900 stories waiting, the strongest old
+  // stories took every slot and new reports waited behind them. Stories of the last `freshHours` hours go first, strongest
+  // first; older ones fill what is left. A story with no publication time counts as new.
+  const all = stories.filter((s) => isOpen(s) && !s.claim_only), chosen = new Map();
+  const fresh = (s) => { const t = Date.parse(s.published || ""); return !(t > 0) || now - t < freshHours * 36e5; };
+  const open = all.filter(fresh).concat(all.filter((s) => !fresh(s)));
   const take = (s, why) => { if (chosen.size < max && !chosen.has(s.id)) chosen.set(s.id, { ...s, picked: why }); };
   open.filter((s) => s.regions.some((r) => THIN.includes(r)) && s.regions.every((r) => THIN.includes(r) || r === "") || s.langs.some((l) => l && l !== "en")).slice(0, 4).forEach((s) => take(s, "thin region or non-English"));
+  open.filter((s) => s.score >= 12 && fresh(s)).forEach((s) => take(s, "new, score 12 or more"));
+  open.filter(fresh).forEach((s) => take(s, "new, next strongest"));
   open.filter((s) => s.score >= 12).forEach((s) => take(s, "score 12 or more"));
   open.forEach((s) => take(s, "next strongest"));
   return [...chosen.values()].sort((a, b) => b.score - a.score);

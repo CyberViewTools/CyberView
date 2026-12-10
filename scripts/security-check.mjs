@@ -58,6 +58,9 @@ passes.push(`${ours.length} script(s) checked for HTML sinks`);
 //    <meta http-equiv> tag (frame-ancestors is not allowed there).
 // account pages may also reach the configured Supabase project, and nothing else; every other page stays 'self' only
 const ACCOUNT_PAGES = new Set(["account.html", "unsubscribe.html"]);
+// pages that run WebAssembly may add 'wasm-unsafe-eval' (WebAssembly compilation only, never eval) and nothing else:
+// the Post-quantum check, whose rules are Rust compiled to WebAssembly (crates/pq-web, site/pq/, owner 2026-12-10)
+const WASM_PAGES = new Set(["tool-pq.html"]);
 const SUPABASE = (() => { try { const u = JSON.parse(readFileSync(join(ROOT, "config", "accounts.json"), "utf8")).supabase_url || "";
   if (u && !/^https:\/\/[a-z0-9]{20}\.supabase\.co$/.test(u)) fails.push(`config/accounts.json: supabase_url must look like https://<20-character ref>.supabase.co`);
   return u; } catch { return ""; } })();
@@ -65,7 +68,8 @@ function checkCsp(csp, where) {
   const dir = Object.fromEntries(csp.split(";").map((d) => d.trim().split(/\s+/)).filter((d) => d[0]).map((d) => [d[0], d.slice(1).join(" ")]));
   // analytics (scripts/lib/analytics.mjs): exactly Cloudflare's two hosts where allowed, never on the visitor-data pages
   const an = analyticsOn(where), aS = an ? ` ${ANALYTICS.script}` : "", aB = an ? ` ${ANALYTICS.beacon}` : "";
-  if (dir["script-src"] !== `'self'${aS}`) fails.push(`${where}: CSP script-src must be exactly 'self'${an ? " plus the analytics script host" : " (no analytics on this page)"} (is "${dir["script-src"]}")`);
+  const wS = WASM_PAGES.has(where.replace(/^site\//, "")) ? " 'wasm-unsafe-eval'" : "";
+  if (dir["script-src"] !== `'self'${wS}${aS}`) fails.push(`${where}: CSP script-src must be exactly 'self'${wS ? " 'wasm-unsafe-eval'" : ""}${an ? " plus the analytics script host" : " (no analytics on this page)"} (is "${dir["script-src"]}")`);
   if (dir["default-src"] !== "'self'") fails.push(`${where}: CSP default-src must be 'self' (is "${dir["default-src"]}")`);
   if (dir["base-uri"] !== "'none'") fails.push(`${where}: CSP must keep base-uri 'none'`);
   const extra = ACCOUNT_PAGES.has(where.replace(/^site\//, "")) && SUPABASE ? ` ${SUPABASE}` : "";

@@ -1,0 +1,35 @@
+{
+  "job": "advisory",
+  "started_at": "2026-12-10T16:30:00Z",
+  "finished_at": "2026-12-10T17:00:00Z",
+  "model": "claude-sonnet-5-5",
+  "searches": ["CVE-2026-145717 F5 BIG-IP APM VDI K000163963", "CVE-2026-52910 BPF reuseport race condition kernel fix"],
+  "pages_read": [
+    {"url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-code-inj-8zUTerfW", "title": "Cisco Secure Email Gateway code injection", "used_in": "CVE-2026-131530"},
+    {"url": "https://www.whatsapp.com/security/advisories/2026", "title": "WhatsApp security advisories 2026", "used_in": "CVE-2026-23871"}
+  ],
+  "added": [],
+  "updated": [],
+  "skipped": [
+    {"title": "CVE-2026-145717 F5 BIG-IP APM", "url": "https://my.f5.com/manage/s/article/K000163963", "reason": "page did not render (CSS error); search found no other source"},
+    {"title": "CVE-2026-144435 F5 AI Guardrails", "url": "https://my.f5.com/manage/s/article/K000163962", "reason": "page did not render"},
+    {"title": "CVE-2026-52910 Linux kernel", "url": "https://git.kernel.org/stable/c/08264d5bba0bdd3a79bc2984fee09286aba0c4eb", "reason": "HTTP 403; search results are third-party, not used"},
+    {"title": "CVE-2026-142748 .NET Framework", "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748", "reason": "script-rendered page, no content"},
+    {"title": "CVE-2026-80325/80326 Ping Identity", "url": "https://support.pingidentity.com/s/article/PingIDM-SECADV202607", "reason": "empty on retry"},
+    {"title": "CVE-2026-87887 Acronis", "url": "https://security-advisory.acronis.com/advisories/SEC-12645", "reason": "title only on retry"},
+    {"title": "CVE-2026-61500 Rejetto HFS", "url": "https://github.com/rejetto/hfs/releases/tag/v3.2.1", "reason": "HTTP 403 on retry"},
+    {"title": "CVE-2026-19868 SonicWall", "url": "https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0014", "reason": "title only, no body"}
+  ],
+  "open_leads": [
+    {"title": "CVE-2026-145717 guide", "url": "https://my.f5.com/manage/s/article/K000163963", "note": "F5 page did not render; actively listed by CISA, due 2026-12-12", "priority": "high"},
+    {"title": "CVE-2026-142748 guide", "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748", "note": "MSRC page script-rendered", "priority": "high"},
+    {"title": "CVE-2026-52910 guide", "url": "https://git.kernel.org/stable/c/08264d5bba0bdd3a79bc2984fee09286aba0c4eb", "note": "403 to reader", "priority": "medium"},
+    {"title": "CVE-2026-144435 guide", "url": "https://my.f5.com/manage/s/article/K000163962", "note": "F5 page did not render", "priority": "medium"},
+    {"title": "CVE-2026-80325, CVE-2026-80326 guide", "url": "https://support.pingidentity.com/s/article/PingIDM-SECADV202607", "note": "page empty", "priority": "high"},
+    {"title": "CVE-2026-139934 guide", "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-139934", "note": "MSRC not readable", "priority": "high"},
+    {"title": "CVE-2026-87887, CVE-2026-61500, CVE-2026-103406, CVE-2026-134624, CVE-2026-133968, CVE-2026-19868, CVE-2026-90817", "url": "", "note": "vendor pages blocked or script-rendered; retry later", "priority": "medium"},
+    {"title": "CVE-2026-23871 guide refresh", "url": "https://www.whatsapp.com/security/advisories/2026", "note": "guide written from a summary read; advisory says before 2.26.17.4 but CISA lists through 2.26.17.4; confirm fixed build", "priority": "low"}
+  ],
+  "failed_sites": ["my.f5.com (no render)", "git.kernel.org (403)", "msrc.microsoft.com (no content)", "support.pingidentity.com (empty)", "security-advisory.acronis.com (title only)", "github.com (403)", "psirt.global.sonicwall.com (title only)"],
+  "notes": "Two guides written (CVE-2026-131530, CVE-2026-23871), both read_depth summary because the reader summarizes pages. The worker guard blocks ls and sleep, so no pause-and-retry was possible. No guide was written from news coverage."
+}

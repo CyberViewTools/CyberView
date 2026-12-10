@@ -1,7 +1,7 @@
 //! The certificate a server serves: one TLS 1.2-only hello (in TLS 1.2 the certificate is sent in the clear), read up to
 //! the Certificate message, and a minimal DER reader for each certificate. A port of certAnswer, parseCert and certProbe.
 
-use crate::net::{open, Target, MAX_READ};
+use crate::net::{open, Conn, Net, MAX_READ};
 use crate::tls::{client_hello, HelloOpts, HRR_RANDOM};
 use serde_json::{json, Map, Value};
 
@@ -129,10 +129,10 @@ fn cert_answer(b: &[u8]) -> CertAns {
 }
 
 /// The served-certificate test -> { tls12, chain } | { tls12: false } | { tls12: null, error } | { error }.
-pub async fn cert_probe(t: &Target) -> Value {
-    let mut s = match open(t).await { Ok(s) => s, Err(e) => return json!({ "error": crate::tls::open_error(&e) }) };
-    let alpn = t.port == 443 || t.port == 8443;
-    if s.write(&client_hello(&t.host, &[0x001d, 0x0017, 0x0018], HelloOpts { tls12: false, alpn, only12: true })).await.is_err() { return json!({ "error": "read" }); }
+pub async fn cert_probe<N: Net>(net: &N, host: &str, port: u16) -> Value {
+    let mut s = match open(net, host, port).await { Ok(s) => s, Err(e) => return json!({ "error": crate::tls::open_error(&e) }) };
+    let alpn = port == 443 || port == 8443;
+    if s.write(&client_hello(host, &[0x001d, 0x0017, 0x0018], HelloOpts { tls12: false, alpn, only12: true })).await.is_err() { return json!({ "error": "read" }); }
     let mut buf = Vec::new();
     loop {
         match s.read().await {

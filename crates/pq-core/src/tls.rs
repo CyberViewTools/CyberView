@@ -1,8 +1,8 @@
 //! The TLS handshake test: a ClientHello with an empty key_share, so a TLS 1.3 server must answer with a HelloRetryRequest
 //! that names the group it picks. A port of workers/pq/src/probe.mjs (clientHello, serverAnswer, tlsVerdict, tlsProbe):
-//! the two must give the same answers, which tests/parity.mjs checks against a local OpenSSL server.
+//! the two must give the same answers, which services/pq-probe/tests/parity.mjs checks against a local OpenSSL server.
 
-use crate::net::{open, Target, MAX_READ};
+use crate::net::{open, Conn, Net, MAX_READ};
 use serde_json::{json, Value};
 
 pub const HRR_RANDOM: [u8; 32] = [
@@ -35,7 +35,7 @@ fn vec8(b: &[u8]) -> Vec<u8> { let mut v = vec![b.len() as u8]; v.extend_from_sl
 fn vec16(b: &[u8]) -> Vec<u8> { let mut v = u16b(b.len() as u16).to_vec(); v.extend_from_slice(b); v }
 fn ext(t: u16, data: &[u8]) -> Vec<u8> { let mut v = u16b(t).to_vec(); v.extend(vec16(data)); v }
 fn flat(gs: &[u16]) -> Vec<u8> { gs.iter().flat_map(|g| u16b(*g)).collect() }
-fn rnd<const N: usize>() -> [u8; N] { let mut b = [0u8; N]; let _ = getrandom::fill(&mut b); b }
+fn rnd<const N: usize>() -> [u8; N] { let mut b = [0u8; N]; let _ = getrandom::getrandom(&mut b); b }
 
 #[derive(Clone, Copy, Default)]
 pub struct HelloOpts { pub tls12: bool, pub alpn: bool, pub only12: bool }
@@ -128,9 +128,9 @@ pub fn open_error(msg: &str) -> String {
 }
 
 /// One hello on a fresh connection.
-pub async fn hello(t: &Target, groups: &[u16], o: HelloOpts) -> Ans {
-    let mut s = match open(t).await { Ok(s) => s, Err(e) => return Ans::err(&open_error(&e)) };
-    if let Err(e) = s.write(&client_hello(&t.host, groups, o)).await { return Ans::err(if e == "timeout" { "timeout" } else { "read" }); }
+pub async fn hello<N: Net>(net: &N, host: &str, port: u16, groups: &[u16], o: HelloOpts) -> Ans {
+    let mut s = match open(net, host, port).await { Ok(s) => s, Err(e) => return Ans::err(&open_error(&e)) };
+    if let Err(e) = s.write(&client_hello(host, groups, o)).await { return Ans::err(if e == "timeout" { "timeout" } else { "read" }); }
     let mut buf: Vec<u8> = Vec::new();
     loop {
         match s.read().await {
@@ -194,9 +194,9 @@ pub fn tls_verdict(mixed: Option<&Ans>, pq_only: Option<&Ans>, more: &[Ans]) -> 
 
 /// The TLS test: one mixed hello, then post-quantum-only hellos until refused or every group is found.
 /// Ok(verdict) or Err(error code).
-pub async fn tls_probe(t: &Target) -> Result<Verdict, String> {
-    let alpn = t.port == 443 || t.port == 8443;
-    let mixed = hello(t, &MIXED, HelloOpts { tls12: true, alpn, only12: false }).await;
+pub async fn tls_probe<N: Net>(net: &N, host: &str, port: u16) -> Result<Verdict, String> {
+    let alpn = port == 443 || port == 8443;
+    let mixed = hello(net, host, port, &MIXED, HelloOpts { tls12: true, alpn, only12: false }).await;
     if let Some(e) = &mixed.error { if e == "blocked" || e == "connect" || e == "no-starttls" { return Err(e.clone()); } }
     if verdict1(Some(&mixed), None).tls.as_deref() == Some("1.2") { return Ok(tls_verdict(Some(&mixed), None, &[])); }
     let mut found: Vec<u16> = if mixed.hrr == Some(true) && is_pq(mixed.group) { vec![mixed.group.unwrap()] } else { vec![] };
@@ -204,7 +204,7 @@ pub async fn tls_probe(t: &Target) -> Result<Verdict, String> {
     for _ in 0..MAX_PQ_HELLOS {
         let left: Vec<u16> = PQ_ONLY.iter().copied().filter(|g| !found.contains(g)).collect();
         if left.is_empty() { break; }
-        let a = hello(t, &left, HelloOpts { tls12: false, alpn, only12: false }).await;
+        let a = hello(net, host, port, &left, HelloOpts { tls12: false, alpn, only12: false }).await;
         let ok = a.hrr == Some(true) && a.group.is_some_and(|g| left.contains(&g));
         let g = a.group;
         answers.push(a);

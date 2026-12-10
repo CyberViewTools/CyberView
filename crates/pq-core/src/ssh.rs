@@ -1,7 +1,7 @@
 //! The SSH test on port 22: read the server's identification line and its KEXINIT (the key exchanges it offers). It never
 //! sends a KEXINIT, never starts a key exchange, never logs in. A port of sshAnswer, sshVerdict and sshProbe in probe.mjs.
 
-use crate::net::{open, Target, MAX_READ};
+use crate::net::{open, Conn, Net, MAX_READ};
 use serde_json::{json, Value};
 
 pub const SSH_PQ: [&str; 5] = ["mlkem768x25519-sha256", "mlkem768nistp256-sha256", "mlkem1024nistp384-sha384", "sntrup761x25519-sha512", "sntrup761x25519-sha512@openssh.com"];
@@ -60,8 +60,8 @@ pub fn ssh_verdict(a: &SshAns) -> Option<Value> {
     Some(json!({ "software": a.banner, "pq": pq, "first": kex.first().map(|s| s.as_str()).unwrap_or(""), "kex": kex.iter().take(20).collect::<Vec<_>>() }))
 }
 
-pub async fn ssh_probe(t: &Target) -> Result<Value, String> {
-    let mut s = match open(t).await { Ok(s) => s, Err(e) => return Err(if e.contains("blocked") { "blocked".into() } else { "connect".into() }) };
+pub async fn ssh_probe<N: Net>(net: &N, host: &str) -> Result<Value, String> {
+    let mut s = match open(net, host, 22).await { Ok(s) => s, Err(e) => return Err(if e.contains("blocked") { "blocked".into() } else { "connect".into() }) };
     let mut buf = Vec::new(); let mut sent = false;
     loop {
         let c = match s.read().await { Err(e) => return Err(if e == "timeout" { "timeout".into() } else { "read".into() }), Ok(None) => return Err("closed".into()), Ok(Some(c)) => c };

@@ -18,7 +18,7 @@
 // Every record is validated first. Errors fail the build (exit 1) so bad data never reaches the site;
 // warnings are hygiene faults the jobs should fix (front-page sources, long summaries, missing lists).
 import { buildPages } from "./pages.mjs";
-import { writeFileSync, mkdirSync, existsSync, rmSync, readFileSync, readdirSync } from "node:fs";
+import { writeFileSync, mkdirSync, existsSync, rmSync, readFileSync, readdirSync, copyFileSync } from "node:fs";
 import { join } from "node:path";
 import { createHash } from "node:crypto";
 import { ROOT, DATA, readJson, listEventFiles, listDir, monthOf, dayAgo, runDays } from "./lib/store.mjs";
@@ -602,6 +602,17 @@ console.log(`Archive: ${live.length} events in ${index.months.length} month(s), 
 
 // legal pages and security.txt from legal/ and config/site.json
 console.log("Pages: " + (await buildPages()).join(", "));
+// the Post-quantum check page's engine (crates/pq-core as WebAssembly, owner 2026-12-10): built by pq-web.yml when the Rust
+// changes and kept on the data branch (data/web/pq/), so a Rust build never runs, or fails, in a deploy. Copied as is;
+// the page checks its interface version (site/pq-lib.js) and says so if it cannot load it.
+{
+  const from = join(DATA, "web", "pq"), to = join(ROOT, "site", "pq"), files = ["pq_web.js", "pq_web_bg.wasm", "manifest.json"];
+  if (files.every((f) => existsSync(join(from, f)))) {
+    mkdirSync(to, { recursive: true });
+    for (const f of files) copyFileSync(join(from, f), join(to, f));
+    console.log("Post-quantum engine: copied from data/web/pq (" + JSON.parse(readFileSync(join(from, "manifest.json"), "utf8")).built_from + ")");
+  } else console.log("Post-quantum engine: not on the data branch yet (pq-web.yml publishes it)");
+}
 
 // Hoot's knowledge file (scripts/hoot-build.mjs, no AI model): built from what was just written, so he knows everything
 // published the moment it goes live. Optional: a fault here is a warning and never holds back the deploy.

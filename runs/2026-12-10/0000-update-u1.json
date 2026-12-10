@@ -1,26 +1,42 @@
 {
-  "job": "updater",
-  "started_at": "2026-12-10",
-  "finished_at": "2026-12-10",
+  "job": "update-u1",
+  "started_at": "2026-12-10T00:00:00Z",
+  "finished_at": "2026-12-10T00:05:00Z",
   "model": "claude-sonnet-5-5",
   "searches": [],
   "pages_read": [
     {
-      "url": "https://aqparat.info/news/2026/12/08/11184358-vozrozhdennaya_gruppa_shifrovalschikov_a.html",
-      "title": "Aqparat VantaCore Kazakhstan",
-      "used_in": "unchanged"
+      "url": "https://buaq.net/go-460395.html",
+      "title": "Emperador SystemKiller (headline only, body error 1003)",
+      "used_in": "none"
     }
   ],
   "added": [],
   "updated": [],
   "unchanged": [
-    "kaspersky-vantacore-ransomware-russia-belarus-2026-12"
+    "emperador-ransomware-systemkiller-symantec-2026-12"
   ],
   "unrelated": [],
   "skipped": [],
-  "open_leads": [],
-  "failed_sites": [],
-  "notes": "Page repeats the Kaspersky relay; Kazakhstan already in summary; no new figures.",
-  "worker_role": "updater-deep",
+  "open_leads": [
+    {
+      "title": "Kimsuky ThreatCluster page",
+      "url": "https://threatcluster.io/cluster/kimsuky-uses-fake-pdf-shortcut-lures-to-deploy-anydesk-remot-8180e33e",
+      "note": "403",
+      "priority": "low"
+    },
+    {
+      "title": "CERT-Bund Keycloak advisory WID-SEC-2026-2915",
+      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-2915",
+      "note": "page rendered only a heading; could not check for CVE-2026-18963",
+      "priority": "low"
+    }
+  ],
+  "failed_sites": [
+    "threatcluster.io",
+    "wid.cert-bund.de"
+  ],
+  "notes": "Worker guard prevented a timed retry (sleep/curl not allowed).",
+  "worker_role": "updater",
   "worker_model": "sonnet"
 }

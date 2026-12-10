@@ -16,6 +16,7 @@ import { matchEvent } from "./triage.mjs";
 import { leased } from "./lib/lease.mjs";
 import { deepEvent } from "./lib/routing.mjs";
 import { gateOnFile, onFileSlug } from "./lib/gates.mjs";
+import { eventOutOfScope } from "./lib/scope.mjs";
 
 const NOT_NEWS = new Set(["claim", "breach-db", "status", "cve"]);   // attackers' posts and database rows are not reporting
 const TIER = { gov: 3, vendor: 3, research: 2, news: 1 };
@@ -28,7 +29,7 @@ export const isRedirect = (u) => /^https:\/\/(news\.google\.com\/|(www\.)?bing\.
  *  opts.redirects (default false): keep aggregator redirects. An updater is never started for one (it is left out here,
  *  and counted by skippedRedirects for the plan line); the follow-up desk keeps them as a sign that a story moved. */
 export function candidates(leads, events, handled, now = Date.now(), hours = 48, opts = {}) {
-  const evs = events.filter((e) => e && !e.duplicate_of && e.id), since = new Date(now - hours * 36e5).toISOString();
+  const evs = events.filter((e) => e && !e.duplicate_of && !eventOutOfScope(e) && e.id), since = new Date(now - hours * 36e5).toISOString();
   const byCve = new Map(); for (const e of evs) for (const c of e.cves || []) if (!byCve.has(c)) byCve.set(c, e);
   const out = new Map();
   for (const l of leads) {

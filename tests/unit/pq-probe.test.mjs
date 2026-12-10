@@ -466,3 +466,20 @@ test("benchmark: share of tracked organizations post-quantum, by group, and whet
   assert.deepEqual(bm.groups.map((g) => [g.name, g.pq, g.tested]), [["Banks", 1, 2], ["Governments", 1, 1]]);
   assert.equal(P.benchmark(null, "x.com"), null); assert.equal(P.benchmark({ groups: [], results: {} }, "x.com"), null);
 });
+
+test("every checklist line has a state and text (a missing argument once left four lines blank)", () => {
+  const full = { domain: "acme.ca", dnssec: true, dnssec_algs: ["ECDSAP256SHA256"], edge: { provider: "Fastly", by: "network" }, https_rr: { alpn: ["h3", "h2"], ech: true },
+    server: "nginx", caa: [], mx: true, spf: { all: "~all" }, dmarc: { p: "none" }, mta_sts: false, tls_rpt: false, https: true, redirect_https: true, hsts: null, security_txt: false,
+    served: { tls12: true, chain: [{ subject: "acme.ca", issuer: "R1", key: "EC", curve: "P-256", sig: "ecdsa-with-SHA256", not_after: "2099-01-01T00:00:00Z" }] },
+    certs: { count: 1, newest_not_after: "2099-01-01T00:00:00Z", newest_days: 90, keys: ["ECDSA P-256"], issuers: [] }, ipv6: false, ns: { count: 1, providers: ["a.net"] } };
+  for (const p of [full, { ...full, edge: null }]) {
+    const items = P.posture(p);
+    assert.ok(items.length > 10);
+    for (const x of items) {
+      assert.ok(["good", "warn", "bad", "info"].includes(x.state), x.key + ": " + String(x.state).slice(0, 40));
+      assert.ok(typeof x.text === "string" && x.text.length > 10, x.key + " has text");
+    }
+  }
+  assert.match(P.probeNote({ tls: { tls: "1.3", chosen: "X25519MLKEM768", chosen_pq: true, groups: ["X25519MLKEM768"], mlkem1024: false } }), /It offers no ML-KEM-1024 group/);
+});
+

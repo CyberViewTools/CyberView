@@ -152,7 +152,7 @@
     if (t.tls === "1.2") return who + ": the server speaks only TLS 1.2, where no post-quantum key exchange exists. Enabling TLS 1.3 is the first step.";
     var all = Array.isArray(t.groups) ? t.groups.map(clean).filter(Boolean) : [];
     var also = all.length > 1 ? " It supports " + all.length + " post-quantum groups: " + all.join(", ") + "." : "";
-    var k1024 = t.mlkem1024 ? " That includes ML-KEM-1024, which CNSA 2.0 and Australia's ISM require." : all.length ? " None of them is ML-KEM-1024, which CNSA 2.0 (US national security systems) and Australia's ISM require." : "";
+    var k1024 = t.mlkem1024 ? " That includes ML-KEM-1024, which CNSA 2.0 and Australia's ISM require." : all.length ? " It offers no ML-KEM-1024 group, which CNSA 2.0 (US national security systems) and Australia's ISM require." : "";
     if (t.chosen_pq) return who + " agrees: offered post-quantum and classical groups, the server picks " + clean(t.chosen) + "." + also + k1024;
     if (t.supports_pq === true && t.draft_only) return who + ": the server only supports the obsolete " + clean(t.supports) + " draft, which current browsers no longer offer.";
     if (t.supports_pq === true) return who + ": the server supports " + clean(t.supports) + " but picked " + clean(t.chosen) + " when offered both, so clients that also offer classical groups can end up classical. Make the post-quantum hybrid its first choice." + also + k1024;
@@ -348,15 +348,15 @@
     }
     if (p.ipv6 === true) add("ipv6", "IPv6", "good", d + " has an IPv6 address as well as IPv4.");
     else if (p.ipv6 === false) add("ipv6", "IPv6", "info", d + " has no IPv6 address; visitors on IPv6-only networks reach it through translation.");
-    if (p.edge && typeof p.edge === "object" && p.edge.provider) add("edge", "Where encryption ends", "Visitors' encrypted connections to " + d + " end at " + String(p.edge.provider).replace(/[^\w .-]/g, "").slice(0, 40) +
+    if (p.edge && typeof p.edge === "object" && p.edge.provider) add("edge", "Where encryption ends", "info", "Visitors' encrypted connections to " + d + " end at " + String(p.edge.provider).replace(/[^\w .-]/g, "").slice(0, 40) +
       " (told by its " + String(p.edge.by || "").replace(/[^\w ]/g, "").slice(0, 20) + "), so its post-quantum setting is what visitors get; the connection on to the site's own server is separate.");
-    else if (typeof p.server === "string" && p.server) add("edge", "Where encryption ends", d + "'s server names itself " + p.server.replace(/[^\w .\/()+;,:~-]/g, "").slice(0, 60) + "; the readiness plan below gives the setting for it.");
+    else if (typeof p.server === "string" && p.server) add("edge", "Where encryption ends", "info", d + "'s server names itself " + p.server.replace(/[^\w .\/()+;,:~-]/g, "").slice(0, 60) + "; the readiness plan below gives the setting for it.");
     if (p.https_rr && typeof p.https_rr === "object") {
       var alpn = Array.isArray(p.https_rr.alpn) ? p.https_rr.alpn.map(function (x) { return String(x).replace(/[^\w.-]/g, ""); }) : [];
-      add("https-rr", "HTTPS record", (alpn.indexOf("h3") >= 0 ? "Advertises HTTP/3: browsers may connect over QUIC, whose handshake this check does not test (it tests TLS over TCP). " : "Publishes an HTTPS DNS record" + (alpn.length ? " (" + alpn.join(", ") + "). " : ". ")) +
+      add("https-rr", "HTTPS record", "info", (alpn.indexOf("h3") >= 0 ? "Advertises HTTP/3: browsers may connect over QUIC, whose handshake this check does not test (it tests TLS over TCP). " : "Publishes an HTTPS DNS record" + (alpn.length ? " (" + alpn.join(", ") + "). " : ". ")) +
         (p.https_rr.ech ? "Encrypted Client Hello is published, so the site name is hidden from the network." : "No Encrypted Client Hello key is published."));
     }
-    if (Array.isArray(p.dnssec_algs) && p.dnssec_algs.length && p.dnssec === true) add("dnssec-alg", "DNSSEC signing algorithm", "Signed with " + p.dnssec_algs.map(function (x) { return String(x).replace(/[^\w -]/g, ""); }).join(" and ") +
+    if (Array.isArray(p.dnssec_algs) && p.dnssec_algs.length && p.dnssec === true) add("dnssec-alg", "DNSSEC signing algorithm", "info", "Signed with " + p.dnssec_algs.map(function (x) { return String(x).replace(/[^\w -]/g, ""); }).join(" and ") +
       ": classical, like DNSSEC everywhere today. Forging it needs a quantum computer at the time of the lookup, so it is not a harvest-now risk; DNSSEC has no post-quantum algorithm in general use yet.");
     if (p.dnssec === "bogus") add("dnssec-bogus", "DNSSEC", "bad", "DNSSEC is broken for " + d + ": its signatures do not validate, so resolvers that check DNSSEC (Cloudflare's, Google's, most ISPs') cannot reach it at all.");
     else if (p.dnssec === true) add("dnssec", "DNSSEC", "good", "DNS answers for " + d + " are signed and were validated.");

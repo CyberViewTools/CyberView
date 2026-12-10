@@ -237,6 +237,7 @@
     function draw() {
       if (current.domain !== b || !st.facts) return;
       safe(function () { renderPosture(P.withBrowser(P.withHeaders(st.facts, st.heads), st.brow), st.names); });
+      if (lastPlan === st) safe(drawPlan);       // the plan uses the same facts: redraw it as they land
     }
     stage("browser", "run", 0, 2);
     var bdone = 0;
@@ -332,7 +333,10 @@
         (cc.differ ? "; " + cc.differ + (cc.differ === 1 ? " differs" : " differ") + " (see the notes)" : "") + (cc.single ? "; " + cc.single + " read by Radar only" : "") + ".");
       stage("plan", "run"); progNow("Building your readiness plan…");
       st.rows = rows;
-      return facts.then(function () { lastPlan = st; drawPlan(); stage("plan", "done"); progDone(); });
+      return Promise.all([facts, found]).then(function (x) {
+        if (!st.facts) { st.facts = x[0]; st.names = x[1]; }
+        lastPlan = st; drawPlan(); stage("plan", "done"); progDone();
+      });
     }).then(function () { go.disabled = false; re.disabled = false; }, function () { go.disabled = false; re.disabled = false; });
   }
   function getJson(u) {

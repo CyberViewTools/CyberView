@@ -41,72 +41,90 @@
   </section>
   <div class="pqresult" id="pqResult" hidden>
     <p class="printonly" id="pqPrintHead"></p>
-    <div class="pqgradebox">
-      <span class="pqgrade" id="pqGrade" aria-label="Grade"></span>
-      <div><strong id="pqHeadline"></strong><span id="pqSummary"></span></div>
-    </div>
-    <p class="appmsg" id="pqProbe" aria-live="polite"></p>
-    <section class="pqoverall" id="pqOverall" hidden aria-labelledby="pqOverallH">
+    <section class="pqhero" aria-labelledby="pqHeadline">
       <div class="pqgradebox">
-        <span class="pqgrade" id="pqOverallGrade" aria-label="Overall grade"></span>
-        <div><strong id="pqOverallH">Overall security</strong><span id="pqOverallScore"></span></div>
+        <span class="pqgrade" id="pqGrade" aria-label="Post-quantum grade"></span>
+        <div><strong id="pqHeadline"></strong><span id="pqSummary"></span></div>
       </div>
-      <h3 id="pqFixesH">Fix these first</h3>
-      <ol class="pqfixes" id="pqFixes"></ol>
-      <p class="note">Post-quantum readiness counts for 30% and the other checks below for 70%; facts the checks could not read are left out, not counted against the domain.</p>
+      <div class="pqstats" id="pqStats"></div>
+      <p class="pqheronote" id="pqProbe" aria-live="polite"></p>
+      <div class="appactions">
+        <button type="button" class="btn" id="pqRetest">Retest</button>
+        <button type="button" class="btn" id="pqShare">Copy link</button>
+        <button type="button" class="btn" id="pqCbom" disabled>Download CBOM</button>
+        <button type="button" class="btn" id="pqPrint">Print or PDF</button>
+      </div>
     </section>
-    <section class="pqplan" id="pqPlan" hidden aria-labelledby="pqPlanH">
-      <h3 id="pqPlanH">Readiness plan</h3>
-      <p class="pqplansum" id="pqPlanSum"></p>
-      <div class="pqscore" id="pqScore"></div>
-      <div class="pqsvc" id="pqSvc" aria-label="Post-quantum by kind of service"></div>
-      <div id="pqBenchSec" hidden><h4>How you compare</h4><div id="pqBench"></div></div>
-      <h4>Who gets post-quantum today</h4>
-      <ul class="pqclients" id="pqClients"></ul>
-      <h4>What to do, in order</h4>
+
+    <section class="pqcard" id="pqTodoSec" hidden aria-labelledby="pqTodoH">
+      <h3 id="pqTodoH">What to do</h3>
       <ol class="pqsteps" id="pqSteps"></ol>
-      <div class="pqplancols">
-        <div>
-          <h4>Deadlines</h4>
-          <label class="pqfield" for="pqRegion">Rules that apply to you
-            <select id="pqRegion">
-              <option value="ca" selected>Canada</option>
-              <option value="us">United States (federal)</option>
-              <option value="nss">US national security systems (CNSA 2.0)</option>
-              <option value="eu">European Union</option>
-              <option value="uk">United Kingdom</option>
-              <option value="au">Australia</option>
-            </select>
-          </label>
-          <ol class="pqdead" id="pqDead"></ol>
-          <p class="note" id="pqDeadSrc"></p>
-        </div>
-        <div>
-          <h4>Is traffic recorded today at risk?</h4>
-          <div class="pqmosca">
-            <label class="pqfield" for="pqShelf">Years your data must stay secret <input type="number" id="pqShelf" min="0" max="100" value="10" inputmode="numeric"></label>
-            <label class="pqfield" for="pqMig">Years your migration will take <input type="number" id="pqMig" min="0" max="30" value="3" inputmode="numeric"></label>
-          </div>
-          <ul class="pqmoscaout" id="pqMosca"></ul>
-          <p class="note" id="pqMoscaSrc"></p>
-        </div>
-      </div>
-      <div class="appactions"><button type="button" class="btn" id="pqCbom">Download CBOM (CycloneDX 1.6)</button><button type="button" class="btn" id="pqPrint">Print or save as PDF</button></div>
-      <p class="note">The CBOM (cryptographic bill of materials) lists every name and port tested with its key exchange, the post-quantum groups found and the certificate key types, in the CycloneDX format inventory tools read. It is made in your browser; nothing is sent.</p>
     </section>
-    <div class="appactions">
-      <button type="button" class="btn" id="pqRetest">Retest</button>
-      <button type="button" class="btn" id="pqShare">Copy link</button>
+
+    <div id="pqPlan" hidden>
+      <details class="pqsec" id="pqScoreSec" open>
+        <summary><span class="pqsectitle">Quantum readiness score</span><span class="pqsecstat" id="pqScoreStat"></span></summary>
+        <div class="pqscore" id="pqScore"></div>
+        <p class="note">CyberView's own scoring, shown so it can be checked: four areas out of 100 and their mean. Anything a test could not read is left out, never counted against the domain. See How it works.</p>
+      </details>
+
+      <details class="pqsec" id="pqNamesSec" open>
+        <summary><span class="pqsectitle">Names and ports tested</span><span class="pqsecstat" id="pqNamesStat"></span></summary>
+        <div class="pqsvc" id="pqSvc" aria-label="Post-quantum by kind of service"></div>
+        <div class="tablewrap"><table class="apptable pqrows" id="pqTable"><thead><tr><th scope="col">Name</th><th scope="col">Port</th><th scope="col">Post-quantum</th><th scope="col">Key exchange</th><th scope="col">Notes</th></tr></thead><tbody></tbody></table></div>
+        <details class="pqmissing" id="pqMissing" hidden><summary id="pqMissingSum"></summary><p class="mono" id="pqMissingList"></p></details>
+        <p class="note" id="pqFound"></p>
+        <p class="note" id="pqEngines"></p>
+      </details>
+
+      <details class="pqsec" id="pqClientsSec">
+        <summary><span class="pqsectitle">Who gets post-quantum today</span><span class="pqsecstat" id="pqClientsStat"></span></summary>
+        <ul class="pqclients" id="pqClients"></ul>
+      </details>
+
+      <details class="pqsec" id="pqPosture" hidden>
+        <summary><span class="pqsectitle">Other security checks</span><span class="pqsecstat" id="pqPostureSum"></span></summary>
+        <div class="pqoverall" id="pqOverall" hidden>
+          <span class="minigrade" id="pqOverallGrade" aria-label="Overall security grade"></span>
+          <div><strong id="pqOverallH">Overall security</strong> <span id="pqOverallScore"></span>
+          <p class="note">Post-quantum readiness counts for 30% and the checks below for 70%; facts the checks could not read are left out, not counted against the domain.</p></div>
+        </div>
+        <ul class="pchecks" id="pqPostureList"></ul>
+        <p class="note">Read from public DNS and the domain's own home page, the way a browser or mail server sees them, and from Mozilla's HTTP Observatory where an item says so, with the time of its scan.</p>
+      </details>
+
+      <details class="pqsec" id="pqBenchSec" hidden>
+        <summary><span class="pqsectitle">How you compare</span><span class="pqsecstat" id="pqBenchStat"></span></summary>
+        <div id="pqBench"></div>
+      </details>
+
+      <details class="pqsec" id="pqDeadSec">
+        <summary><span class="pqsectitle">Deadlines</span><span class="pqsecstat" id="pqDeadStat"></span></summary>
+        <label class="pqfield" for="pqRegion">Rules that apply to you
+          <select id="pqRegion">
+            <option value="ca" selected>Canada</option>
+            <option value="us">United States (federal)</option>
+            <option value="nss">US national security systems (CNSA 2.0)</option>
+            <option value="eu">European Union</option>
+            <option value="uk">United Kingdom</option>
+            <option value="au">Australia</option>
+          </select>
+        </label>
+        <ol class="pqdead" id="pqDead"></ol>
+        <p class="note" id="pqDeadSrc"></p>
+      </details>
+
+      <details class="pqsec" id="pqMoscaSec">
+        <summary><span class="pqsectitle">Is traffic recorded today at risk?</span><span class="pqsecstat" id="pqMoscaStat"></span></summary>
+        <div class="pqmosca">
+          <label class="pqfield" for="pqShelf">Years your data must stay secret <input type="number" id="pqShelf" min="0" max="100" value="10" inputmode="numeric"></label>
+          <label class="pqfield" for="pqMig">Years your migration will take <input type="number" id="pqMig" min="0" max="30" value="3" inputmode="numeric"></label>
+        </div>
+        <ul class="pqmoscaout" id="pqMosca"></ul>
+        <p class="note" id="pqMoscaSrc"></p>
+      </details>
+      <p class="note">The CBOM (cryptographic bill of materials) lists every name and port tested with its key exchange, the post-quantum groups found and the certificate key types, in the CycloneDX 1.6 format inventory tools read. It is made in your browser; nothing is sent.</p>
     </div>
-    <p class="appmsg" id="pqFound"></p>
-    <p class="appmsg" id="pqEngines"></p>
-    <div class="tablewrap"><table class="apptable pqrows" id="pqTable"><thead><tr><th scope="col">Name</th><th scope="col">Port</th><th scope="col">Post-quantum</th><th scope="col">Key exchange</th><th scope="col">Notes</th></tr></thead><tbody></tbody></table></div>
-    <details class="pqmissing" id="pqMissing" hidden><summary id="pqMissingSum"></summary><p class="mono" id="pqMissingList"></p></details>
-    <section class="pqposture" id="pqPosture" hidden aria-labelledby="pqPostureH">
-      <h3 id="pqPostureH">Other security checks <span class="trackcount" id="pqPostureSum"></span></h3>
-      <ul class="pchecks" id="pqPostureList"></ul>
-      <p class="note">Read from public DNS and the domain's own home page, the way a browser or mail server sees them, and from Mozilla's HTTP Observatory where an item says so, with the time of its scan.</p>
-    </section>
   </div>
 </section>
 
@@ -135,7 +153,7 @@
   <p>Alongside Radar, CyberView's server opens its own connection to the main name and sends one TLS greeting that lists post-quantum and classical groups but offers no key. A TLS 1.3 server must answer by naming the group it picks, so this shows which one it prefers when a client offers both, and, with a second greeting listing only post-quantum groups, whether it supports one at all (X25519MLKEM768, SecP256r1MLKEM768, SecP384r1MLKEM1024, pure ML-KEM, or the obsolete Kyber draft). No key is exchanged and the connection is closed after that first answer. It also stands in for Radar on a name Radar's test could not reach, and says so on that row. Cloudflare does not let its Workers connect to addresses on its own network, so sites behind Cloudflare are tested by Radar alone.</p>
   <p>The test repeats with each post-quantum group it found taken out, so it lists every one the server supports, in its order of preference, including ML-KEM-1024 (which CNSA 2.0 and Australia's ISM require) when X25519MLKEM768 comes first. With "Other ports too" on, mail.&lt;domain&gt; is also tested on the STARTTLS mail ports (587 SMTP submission, 143 IMAP, 110 POP3), which Radar cannot reach, VPN-looking names (vpn, remote, sslvpn, gateway) on the SSL VPN ports 10443 and 4443, and the domain's SSH port (22) is read the same way: the server's first message lists the key exchanges it offers, and mlkem768x25519-sha256 (OpenSSH 9.9 and later, the default since 10.0) or sntrup761x25519-sha512 (since 9.0) is post-quantum. CyberView never starts a key exchange and never logs in.</p>
   <h2 id="pq-score">The readiness scorecard</h2>
-  <p>CyberView's own scoring, shown so it can be checked. Four areas, each out of 100, and their mean. Harvest-now exposure: the post-quantum share of tested services, with remote access, mail, SSH and sign-in counted three times and APIs, admin panels and DNS over TLS twice as much as websites. Configuration: 50 when the main name picks post-quantum when offered both, 25 when no name answers with TLS 1.2 only, 25 when the two engines agree everywhere both read. Crypto agility: 100 when the newest certificate is valid for 100 days or less, 60 for up to 200 days, otherwise 20 (short lifetimes mean automated renewal, which is how certificates will move to post-quantum signatures). Rules: the share met of the chosen jurisdiction's checks (every high-risk service post-quantum, every service post-quantum, and ML-KEM-1024 where it is required). An area that could not be measured is left out of the mean. "How you compare" sets the main site beside the organizations in the weekly Tracker.</p>
+  <p>CyberView's own scoring, shown so it can be checked. Four areas, each out of 100, and their mean. Harvest-now exposure: the post-quantum share of tested services, with remote access, mail, SSH and sign-in counted three times and APIs, admin panels and DNS over TLS twice as much as websites. Configuration: three checks, worth 50, 25 and 25 points: the main name picks post-quantum when a client offers both (read by CyberView's own test, or, where that test cannot connect, by Radar, which offers both key shares as browsers do), no name answers with TLS 1.2 only, and the two engines agree everywhere both read. A check that could not be read is left out and the score is the share of the points that could be measured, so a site on Cloudflare's network, which CyberView's own test cannot reach, is not marked down for it. Crypto agility: 100 when the newest certificate is valid for 100 days or less, 60 for up to 200 days, otherwise 20 (short lifetimes mean automated renewal, which is how certificates will move to post-quantum signatures). Rules: the share met of the chosen jurisdiction's checks (every high-risk service post-quantum, every service post-quantum, and ML-KEM-1024 where it is required). Each area lists its checks with a tick, a cross or a dash for not measured. An area that could not be measured is left out of the mean. "How you compare" sets the main site beside the organizations in the weekly Tracker.</p>
   <h2 id="pq-engines">Two engines</h2>
   <p>Every name and port Radar answers is read again by CyberView's own test (up to 30 per check). Radar sends a post-quantum and a classical key share together, as browsers do, so it shows what browsers get; CyberView's test offers no key, so the server has to say what it prefers and what it supports. Each row says whether the two agree. When they differ, the note says the likely reason: a server that supports post-quantum but takes the classical share browsers also send, or a load balancer whose back ends are set up differently. Names on Cloudflare's network are read by Radar only.</p>
   <h2 id="pq-served">The certificate a server serves</h2>

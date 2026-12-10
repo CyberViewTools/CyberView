@@ -139,13 +139,13 @@
 
   /** One line from CyberView's own handshake test (/api/pq/probe) on the main name: which group the server picks when a
    *  client offers both kinds, and whether it supports a post-quantum group at all. "" when there is nothing to say. */
-  L.probeNote = function (res) {
+  L.probeNote = function (res, cf) {
     if (!res || typeof res !== "object") return "";
     var who = "CyberView's own handshake test";
     var clean = function (x) { return String(x || "").replace(/[^\w.-]/g, "").slice(0, 40); };
     if (res.exists === false) return "";
     if (!res.tls || typeof res.tls !== "object") {
-      if (res.error === "blocked") return who + " could not run: the address is on Cloudflare's network, which the checker is not allowed to connect to, so Radar's answer stands alone.";
+      if (res.error === "blocked" || (cf && res.error === "connect")) return "This site is on Cloudflare's network, which " + who + " cannot connect to, so the results come from Radar's test alone. That is normal for Cloudflare sites and is not counted against the domain.";
       return res.error ? who + " got no usable answer, so Radar's answer stands alone." : "";
     }
     var t = res.tls;
@@ -592,14 +592,14 @@
     });
     if (t && t.supports_pq === true && !t.chosen_pq && !t.draft_only) add("now", "Prefer the post-quantum group on " + b, b + " supports " + String(t.supports).replace(/[^\w.-]/g, "") + " but picks " + String(t.chosen).replace(/[^\w.-]/g, "") + " when a client offers both. Put X25519MLKEM768 first in the server's group list.", fix.url);
     if (reg.needs1024 && t && t.tls === "1.3" && !t.mlkem1024) add("next", "Add ML-KEM-1024", reg.name + " requires ML-KEM-1024 for key establishment; " + b + " offers no ML-KEM-1024 group. Add MLKEM1024 (the CNSA 2.0 TLS profile) or the SecP384r1MLKEM1024 hybrid alongside X25519MLKEM768.", reg.url);
-    if (p && p.edge && p.edge.provider && fix.who === p.edge.provider) add("next", "Cover the second leg", "The connection from " + p.edge.provider + " to your own server is encrypted separately; a recording of that leg is as useful to an attacker as the first. " + fix.text, fix.url);
+    if (p && p.edge && p.edge.provider && fix.who === p.edge.provider) add("next", "Cover the second leg", "Visitors' encryption ends at " + p.edge.provider + "'s edge. The connection from there to your own server is encrypted separately, and a recording of that leg is as useful to an attacker as the first: give your origin server post-quantum TLS 1.3 too (OpenSSL 3.5 or later, or your platform's equivalent)" + (fix.url ? ". " + fix.who + "'s note on its origin connections is linked." : "."), fix.url);
     if (p && p.mx === true) add("next", "Ask about inbound mail", "Mail from other servers arrives on port 25, which CyberView cannot test: Cloudflare's network, where the checker runs, does not allow outbound port 25. Ask your mail provider or check your mail server's TLS library: the same ML-KEM groups apply to SMTP STARTTLS.");
     var c = p && p.certs && typeof p.certs === "object" ? p.certs : null;
     if (c && Number.isFinite(c.newest_days) && c.newest_days > 100) add("plan", "Automate certificate renewal", "The newest certificate is valid for " + c.newest_days + " days. Public certificates are capped at 100 days from March 15, 2027 and 47 days from March 15, 2029 (CA/Browser Forum ballot SC-081), and automated renewal is also how certificates will move to post-quantum signatures.", "https://cabforum.org/2025/04/11/ballot-sc081v3-introduce-schedule-of-reducing-validity-and-data-reuse-periods/");
     var lf = p && p.served && Array.isArray(p.served.chain) && p.served.chain[0];
     if (lf && (lf.pq_key || lf.pq_sig)) add("plan", "Keep the post-quantum certificate", b + " already serves a post-quantum signed certificate: check every client you serve accepts it.", reg.url);
     else add("plan", "Plan for post-quantum certificates", (lf ? "Your certificate uses " + (lf.key === "RSA" ? "RSA " + (lf.key_bits || "") : lf.key === "EC" ? "ECDSA " + (lf.curve || "") : lf.key) + " signed with " + lf.sig + ". " : "") + "Certificates and DNSSEC still sign with RSA or ECDSA everywhere on the public web. That is not a harvest-now risk, but the timeline you picked (" + reg.name + ") retires them too: keep an inventory and choose suppliers who will support ML-DSA.", reg.url);
-    add("plan", "Add this to your cryptographic inventory", "Download the CBOM (CycloneDX) below and keep it with your inventory; retest after each change.");
+    add("plan", "Add this to your cryptographic inventory", "Download the CBOM (CycloneDX) with the button at the top and keep it with your inventory; retest after each change.");
     var tested = svc.reduce(function (a, x) { return a + x.total; }, 0), ok = svc.reduce(function (a, x) { return a + x.pq; }, 0);
     var worst = svc.filter(function (x) { return x.gaps.length && x.weight >= 3; }).map(function (x) { return x.noun; });
     var joined = worst.length > 1 ? worst.slice(0, -1).join(", ") + " and " + worst[worst.length - 1] : worst.join("");
@@ -664,6 +664,9 @@
         res = overlap.length ? (t.chosen_pq || browserPq ? "pq" : "classical") : "classical";
         why = overlap.length ? (res === "pq" ? "" : "The server supports " + overlap[0] + " but prefers a classical group.") : groups.length ? "The server's post-quantum groups (" + groups.join(", ") + ") are not ones it offers." : "The server supports no post-quantum group.";
       }
+      // no own test: Radar's reading still shows the server takes its group when a classical share comes with it, which
+      // is how these clients send it too
+      else if (mainRow && mainRow.pq === true && !mainRow.draft && c.offers.indexOf(String(mainRow.kex || "")) >= 0) { res = "pq"; why = "The server took " + mainRow.kex + " in Radar's test."; }
       if (c.apple && split) why = (why ? why + " " : "") + "Radar saw this server refuse a large greeting split over two packets: Apple warns such servers can fail to connect with iOS 26 and macOS 26.";
       return { name: c.name, since: c.since, result: res, why: why };
     });
@@ -678,31 +681,61 @@
    *  - Agility: the newest certificate's lifetime, a sign of automated renewal (100 at 100 days or less, 60 at 200, else 20).
    *  - Rules: of the chosen jurisdiction's checks, the share met: every high-risk service post-quantum, every service
    *    post-quantum, and ML-KEM-1024 where it is required. */
+  /** Pure: is the domain served from Cloudflare's network (its edge header, or the network that routes it)? CyberView's
+   *  own handshake test runs on Cloudflare Workers, which may not open connections to Cloudflare's own addresses. */
+  L.onCloudflare = function (p) {
+    return !!(p && typeof p === "object" && ((p.edge && p.edge.provider === "Cloudflare") || (p.routing && +p.routing.asn === 13335)));
+  };
+
+  /** Pure: the main name's 443 row (the domain's, else www's) with a Radar reading, or null. */
+  L.mainRow = function (domain, rows) {
+    var b = L.base(domain), ok = function (h) { return (rows || []).filter(function (r) { return r.host === h && +r.port === 443 && typeof r.pq === "boolean" && r.by !== "probe"; })[0]; };
+    return ok(b) || ok("www." + b) || null;
+  };
+
+  /** Score from checks [{ pts, ok: true|false|null }]: the share of the points that could be measured, or null. A check
+   *  that could not be read is left out, never counted against the domain. */
+  function scoreOf(checks) {
+    var got = 0, all = 0;
+    checks.forEach(function (x) { if (x.ok === null) return; all += x.pts; if (x.ok) got += x.pts; });
+    return all ? Math.round(100 * got / all) : null;
+  }
+
   L.scorecard = function (domain, rows, probe, p, region) {
     var svc = L.services(rows), t = probe && probe.tls && typeof probe.tls === "object" ? probe.tls : null, reg = L.REGIONS[region] || L.REGIONS.ca;
+    var b = L.base(domain) || "the main site", cf = L.onCloudflare(p), main = L.mainRow(domain, rows);
     var w = 0, wpq = 0;
     svc.forEach(function (c) { w += c.weight * c.total; wpq += c.weight * c.pq; });
     var exposure = w ? Math.round(100 * wpq / w) : null;
-    var conf = null;
+    // configuration: three checks, each measured or left out
+    var conf = [];
     if (t || svc.length) {
-      var cc = L.consensusCount(rows), tls12 = (rows || []).some(function (r) { return r.exists !== false && r.reason === "tls"; });
-      conf = (t && t.chosen_pq ? 50 : 0) + (tls12 || (t && t.tls === "1.2") ? 0 : 25) + (cc.checked && cc.differ ? 0 : 25);
+      var cc = L.consensusCount(rows), tls12 = (rows || []).some(function (r) { return r.exists !== false && r.reason === "tls"; }) || !!(t && t.tls === "1.2");
+      var pref = { pts: 50, label: "Picks post-quantum when a client offers both", ok: null, note: "" };
+      if (t && t.tls) { pref.ok = t.tls !== "1.2" && t.chosen_pq === true; pref.note = "CyberView's own handshake test on " + b + "."; }
+      else if (main) { pref.ok = main.pq === true && !main.draft; pref.note = "Read by Radar, which offers a post-quantum and a classical key share together, as browsers do."; }
+      else pref.note = "Neither test read " + b + ".";
+      conf.push(pref);
+      conf.push({ pts: 25, label: "No name answers with TLS 1.2 only", ok: !tls12, note: "" });
+      var both = cc.checked - cc.single;
+      conf.push({ pts: 25, label: "Both engines agree", ok: both > 0 ? cc.differ === 0 : null,
+        note: both > 0 ? (cc.differ ? cc.differ + " of " + both + " read by both differ." : "Agree on all " + both + " read by both.") :
+          cf ? "Not measured: CyberView's own test cannot connect to sites on Cloudflare's network, so Radar read them alone." : "Not measured: only Radar could read these names." });
     }
     var c = p && p.certs && typeof p.certs === "object" ? p.certs : null, life = c && Number.isFinite(c.newest_days) ? c.newest_days : null;
     var agility = life === null ? null : life <= 100 ? 100 : life <= 200 ? 60 : 20;
     var checks = [];
     if (svc.length) {
       var high = svc.filter(function (x) { return x.weight >= 3; });
-      if (high.length) checks.push(high.every(function (x) { return !x.gaps.length; }));
-      checks.push(svc.every(function (x) { return !x.gaps.length; }));
+      if (high.length) checks.push({ pts: 1, label: "Every high-risk service is post-quantum (remote access, mail, SSH, sign-in)", ok: high.every(function (x) { return !x.gaps.length; }) });
+      checks.push({ pts: 1, label: "Every tested service is post-quantum", ok: svc.every(function (x) { return !x.gaps.length; }) });
     }
-    if (reg.needs1024 && t && t.tls) checks.push(!!t.mlkem1024);
-    var rules = checks.length ? Math.round(100 * checks.filter(Boolean).length / checks.length) : null;
+    if (reg.needs1024) checks.push({ pts: 1, label: "Offers ML-KEM-1024", ok: t && t.tls ? !!t.mlkem1024 : null, note: t && t.tls ? "" : "Not measured: only CyberView's own test can see every group a server supports." });
     var parts = [
-      { key: "exposure", label: "Harvest-now exposure", score: exposure, text: exposure === null ? "Nothing answered." : "Post-quantum share of tested services, remote access, mail, SSH and sign-in weighted three times websites." },
-      { key: "config", label: "Configuration", score: conf, text: "Prefers post-quantum when offered both, no TLS 1.2-only names, both engines agree." },
-      { key: "agility", label: "Crypto agility", score: agility, text: life === null ? "No certificate found in the public logs." : "Certificate lifetime " + life + " days: short lifetimes mean automated renewal, which is how certificates will move to post-quantum." },
-      { key: "rules", label: "Rules: " + reg.name, score: rules, text: "High-risk services, all services" + (reg.needs1024 ? " and ML-KEM-1024" : "") + " against this jurisdiction's roadmap." }
+      { key: "exposure", label: "Harvest-now exposure", score: exposure, text: exposure === null ? "Nothing answered." : "Post-quantum share of tested services; remote access, mail, SSH and sign-in count three times as much as websites.", checks: [] },
+      { key: "config", label: "Configuration", score: scoreOf(conf), text: "How the servers are set up for post-quantum key exchange.", checks: conf },
+      { key: "agility", label: "Crypto agility", score: agility, text: life === null ? "No certificate found in the public logs." : "Certificate lifetime " + life + " days. Short lifetimes mean automated renewal, which is how certificates will move to post-quantum.", checks: [] },
+      { key: "rules", label: "Rules: " + reg.name, score: scoreOf(checks), text: "Measured against this jurisdiction's roadmap.", checks: checks }
     ];
     var got = parts.filter(function (x) { return x.score !== null; });
     var overall = got.length ? Math.round(got.reduce(function (a, x) { return a + x.score; }, 0) / got.length) : null;

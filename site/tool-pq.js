@@ -49,6 +49,7 @@
   function blobUrl(u) { u = String(u || ""); return /^blob:/.test(u) ? u : ""; }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function clear(n) { while (n && n.firstChild) n.removeChild(n.firstChild); }
+  function note(n, text) { if (n) n.textContent = text || ""; }
   function msg(n, text, kind) { if (!n) return; n.textContent = text || ""; n.className = "appmsg" + (kind ? " " + kind : ""); }
 
   /** One check, tried a second time after a pause when it was busy or got no answer that said why. */
@@ -135,7 +136,7 @@
     tr.appendChild(el("td", "mono", row.kex || ""));
     var notes = el("td", "", [s.note, row.note || ""].concat((row.issues || []).map(function (k) { return ISSUE[k]; })).filter(Boolean).join(" "));
     var k = P.consensus(row);
-    if (k) { var c = el("span", "pqeng " + k.state, k.text); if (notes.textContent) notes.appendChild(document.createTextNode(" ")); notes.appendChild(c); }
+    if (k && k.state !== "single") { var c = el("span", "pqeng " + k.state, k.text); if (notes.textContent) notes.appendChild(document.createTextNode(" ")); notes.appendChild(c); }
     tr.appendChild(notes);
     tbody.appendChild(tr);
   }
@@ -214,9 +215,10 @@
     current = { domain: b, subs: subs, ports: ports };
     try { history.replaceState(null, "", P.toHash(b, subs, ports)); } catch (e) {}
     clear(tbody); box.hidden = true; $("pqGrade").textContent = "…"; $("pqGrade").className = "pqgrade";
-    $("pqHeadline").textContent = b; $("pqSummary").textContent = ""; msg($("pqFound"), ""); msg($("pqProbe"), ""); msg($("pqEngines"), ""); msg(out, "");
-    $("pqMissing").hidden = true; $("pqPosture").hidden = true; $("pqOverall").hidden = true; $("pqPlan").hidden = true;
-    lastPq = null; lastItems = null; lastPlan = null;
+    $("pqHeadline").textContent = b; $("pqSummary").textContent = ""; note($("pqFound"), ""); note($("pqProbe"), ""); note($("pqEngines"), ""); msg(out, "");
+    $("pqMissing").hidden = true; $("pqPosture").hidden = true; $("pqOverall").hidden = true; $("pqPlan").hidden = true; $("pqTodoSec").hidden = true;
+    clear($("pqStats")); $("pqCbom").disabled = true;
+    lastPq = null; lastItems = null; lastPlan = null; lastOverall = null; lastScore = null;
     go.disabled = true; re.disabled = true;
     progStart(b);
     var names = P.names(b, subs), rows = [], total = names.length, done = 0, q = fresh ? "&fresh=1" : "";
@@ -269,7 +271,7 @@
       function own(label, p) { jobs.push(p.then(function (x) { owned++; stage("own", null, owned); progNow("CyberView's own test: " + label + " answered."); return x; })); }
       own(mainHost, getJson("/api/pq/probe?host=" + encodeURIComponent(mainHost) + "&cert=1" + q).then(function (x) {
         st.probe = x; if (current.domain !== b) return;
-        msg($("pqProbe"), P.probeNote(x));
+        facts.then(function (f) { if (current.domain === b) note($("pqProbe"), P.probeNote(x, P.onCloudflare(f))); });
         // the certificate the main name serves joins the checklist
         facts.then(function () { if (st.facts && x && x.cert) { st.facts.served = x.cert; st.facts.served_host = mainHost; draw(); } });
       }));
@@ -312,27 +314,36 @@
       stage("own", "done");
       if (rows.every(function (r) { return r.error === "not-configured"; })) { msg(out, ERR["not-configured"], "bad"); box.hidden = true; $("pqProg").hidden = true; return; }
       if (rows.some(function (r) { return r.error === "busy"; })) msg(out, ERR.busy, "bad"); else msg(out, "");
-      box.hidden = false;
-      var rank = function (r) { return r.host === b ? 0 : r.host === "www." + b ? 1 : 2; };
-      var shown = rows.filter(function (r) { return r.exists !== false; }), missing = rows.filter(function (r) { return r.exists === false; });
-      shown.sort(function (x, y) { return rank(x) - rank(y) || (x.host < y.host ? -1 : x.host > y.host ? 1 : x.port - y.port); });
-      shown.forEach(function (r) { renderRow(tbody, r); });
-      var det = $("pqMissing");
-      if (missing.length) {
-        det.hidden = false;
-        $("pqMissingSum").textContent = missing.length + " name" + (missing.length === 1 ? " is" : "s are") + " not in DNS, so there is nothing to test";
-        $("pqMissingList").textContent = missing.map(function (r) { return r.host; }).sort().join(", ");
-      }
-      var g = P.grade(b, rows);
-      $("pqGrade").textContent = g.letter || "?"; $("pqGrade").className = "pqgrade g-" + (g.letter || "none").toLowerCase();
-      $("pqSummary").textContent = P.summary(b, g);
-      lastPq = g.letter || ""; drawOverall();
-      var cc = P.consensusCount(rows);
-      if (cc.checked) msg($("pqEngines"), "Two engines: Radar and CyberView's own test agree on " + cc.agree + " of " + cc.checked + " names and ports" +
-        (cc.differ ? "; " + cc.differ + (cc.differ === 1 ? " differs" : " differ") + " (see the notes)" : "") + (cc.single ? "; " + cc.single + " read by Radar only" : "") + ".");
       stage("plan", "run"); progNow("Building your readiness plan…");
       st.rows = rows;
-      return facts.then(function () { lastPlan = st; drawPlan(); stage("plan", "done"); progDone(); });
+      return facts.then(function (f) {
+        if (current.domain !== b) return;
+        if (!st.facts) st.facts = f;
+        // CyberView's own test cannot connect to Cloudflare's addresses; on a Cloudflare site its "connect" failure on the
+        // main names is that, not a fault of the site
+        var cf = P.onCloudflare(f);
+        if (cf) rows.forEach(function (r) { if ((r.host === b || r.host === "www." + b) && r.own && r.own.error === "connect") r.own = { error: "blocked" }; });
+        box.hidden = false;
+        var rank = function (r) { return r.host === b ? 0 : r.host === "www." + b ? 1 : 2; };
+        var shown = rows.filter(function (r) { return r.exists !== false; }), missing = rows.filter(function (r) { return r.exists === false; });
+        shown.sort(function (x, y) { return rank(x) - rank(y) || (x.host < y.host ? -1 : x.host > y.host ? 1 : x.port - y.port); });
+        shown.forEach(function (r) { renderRow(tbody, r); });
+        var det = $("pqMissing");
+        if (missing.length) {
+          det.hidden = false;
+          $("pqMissingSum").textContent = missing.length + " name" + (missing.length === 1 ? " is" : "s are") + " not in DNS, so there is nothing to test";
+          $("pqMissingList").textContent = missing.map(function (r) { return r.host; }).sort().join(", ");
+        }
+        var g = P.grade(b, rows);
+        $("pqGrade").textContent = g.letter || "?"; $("pqGrade").className = "pqgrade g-" + (g.letter || "none").toLowerCase();
+        $("pqSummary").textContent = P.summary(b, g);
+        lastPq = g.letter || ""; drawOverall();
+        var cc = P.consensusCount(rows), both = cc.checked - cc.single;
+        if (cc.checked && !both) note($("pqEngines"), "Every row was read by Cloudflare Radar alone: " + (cf ? "CyberView's own test cannot connect to sites on Cloudflare's network." : "CyberView's own test got no usable answer from these names."));
+        else if (cc.checked) note($("pqEngines"), "Two engines: Radar and CyberView's own test agree on " + cc.agree + " of the " + both + " names and ports both read" +
+          (cc.differ ? "; " + cc.differ + (cc.differ === 1 ? " differs" : " differ") + " (the note on the row says why)" : "") + (cc.single ? ". " + cc.single + " more read by Radar alone" : "") + ".");
+        lastPlan = st; drawPlan(); stage("plan", "done"); progDone();
+      });
     }).then(function () { go.disabled = false; re.disabled = false; }, function () { go.disabled = false; re.disabled = false; });
   }
   function getJson(u) {
@@ -340,15 +351,19 @@
   }
 
   // ---- the readiness plan (pq-lib plan, deadlines, mosca, cbom) ----
-  var lastPlan = null;
+  var lastPlan = null, lastScore = null, lastSteps = null;
+  function mainRowOf(st) { return P.mainRow(current.domain, st.rows || []); }
   function drawPlan() {
     var st = lastPlan, sec = $("pqPlan");
     if (!st || !sec || !current) return;
     var region = $("pqRegion") ? $("pqRegion").value : "ca";
     var plan = P.plan(current.domain, st.rows || [], st.probe, st.facts, region);
-    $("pqPlanSum").textContent = plan.summary;
+    lastSteps = plan.steps;
+    // names and ports: one card per kind of service, then the table
     var svc = $("pqSvc"); clear(svc);
+    var tested = 0, ok = 0;
     plan.services.forEach(function (c) {
+      tested += c.total; ok += c.pq;
       var d = el("div", "pqsvccard " + (c.gaps.length ? (c.pq ? "part" : "none") : "all"));
       d.appendChild(el("strong", "", c.label));
       d.appendChild(el("span", "pqsvcnum", c.pq + " / " + c.total));
@@ -356,40 +371,87 @@
       if (c.weight >= 3) d.appendChild(el("span", "pqrisk", "high harvest-now risk"));
       svc.appendChild(d);
     });
-    var ol = $("pqSteps"); clear(ol);
-    plan.steps.forEach(function (x) {
-      var li = el("li", "pqstep " + x.when);
-      li.appendChild(el("span", "pqwhen", x.when === "now" ? "Now" : x.when === "next" ? "Next" : "Plan"));
-      var t = el("div"); t.appendChild(el("strong", "", x.title)); t.appendChild(el("span", "", x.text));
-      if (safeUrl(x.url) !== "#") { var a = el("a", "plink", "Source"); a.href = safeUrl(x.url); a.target = "_blank"; a.rel = "noopener noreferrer"; t.appendChild(a); }
-      li.appendChild(t); ol.appendChild(li);
-    });
+    svc.hidden = plan.services.length < 2;     // one kind of service says nothing the table does not
+    stat("pqNamesStat", tested ? ok + " of " + tested + " post-quantum" : "nothing answered", tested && ok === tested ? "good" : ok ? "warn" : "bad");
     // the scorecard
     var sc = P.scorecard(current.domain, st.rows || [], st.probe, st.facts, region), box = $("pqScore"); clear(box);
-    if (sc.overall !== null) {
-      var head = el("div", "pqscorehead");
-      head.appendChild(el("span", "pqscorebig", String(sc.overall)));
-      var hd = el("div"); hd.appendChild(el("strong", "", "Quantum readiness")); hd.appendChild(el("span", "", "out of 100, the mean of the areas below (CyberView's scoring; see How it works)")); head.appendChild(hd);
-      box.appendChild(head);
-      sc.parts.forEach(function (x) {
-        var row = el("div", "pqscorerow" + (x.score === null ? " na" : ""));
-        var top = el("div", "pqscoretop"); top.appendChild(el("strong", "", x.label)); top.appendChild(el("span", "", x.score === null ? "not measured" : x.score + " / 100")); row.appendChild(top);
-        var bar = el("div", "pqscorebar"), fill = el("span", x.score >= 80 ? "hi" : x.score >= 50 ? "mid" : "lo"); fill.style.width = (x.score || 0) + "%"; bar.appendChild(fill); row.appendChild(bar);
-        row.appendChild(el("span", "pqscorewhy", x.text));
-        box.appendChild(row);
-      });
-    }
+    lastScore = sc.overall;
+    stat("pqScoreStat", sc.overall === null ? "not measured" : sc.overall + " / 100", band(sc.overall));
+    sc.parts.forEach(function (x) {
+      var row = el("div", "pqscorerow" + (x.score === null ? " na" : ""));
+      var top = el("div", "pqscoretop"); top.appendChild(el("strong", "", x.label)); top.appendChild(el("span", "", x.score === null ? "not measured" : x.score + " / 100")); row.appendChild(top);
+      var bar = el("div", "pqscorebar"), fill = el("span", x.score >= 80 ? "hi" : x.score >= 50 ? "mid" : "lo"); fill.style.width = (x.score || 0) + "%"; bar.appendChild(fill); row.appendChild(bar);
+      row.appendChild(el("span", "pqscorewhy", x.text));
+      if (x.checks && x.checks.length) {
+        var ul = el("ul", "pqscorechecks");
+        x.checks.forEach(function (k) {
+          var li = el("li", k.ok === true ? "ok" : k.ok === false ? "no" : "na");
+          li.appendChild(el("span", "pqck", k.ok === true ? "✓" : k.ok === false ? "✕" : "–"));
+          var t = el("span"); t.appendChild(el("strong", "", k.label + (k.pts && x.key === "config" ? " (" + k.pts + ")" : "")));
+          if (k.note) t.appendChild(el("span", "", k.note));
+          li.appendChild(t); ul.appendChild(li);
+        });
+        row.appendChild(ul);
+      }
+      box.appendChild(row);
+    });
     drawBenchmark(st);
     var cl = $("pqClients"); clear(cl);
-    var mainRow = (st.rows || []).filter(function (r) { return (r.host === current.domain || r.host === "www." + current.domain) && r.port === 443 && typeof r.pq === "boolean"; })[0] || null;
-    P.clients(mainRow, st.probe && st.probe.tls).forEach(function (c) {
+    var list = P.clients(mainRowOf(st), st.probe && st.probe.tls), got = 0, known = 0;
+    list.forEach(function (c) {
+      if (c.result !== "unknown") known++;
+      if (c.result === "pq") got++;
       var li = el("li", "pqclient " + c.result);
       li.appendChild(el("span", "pqcmark", c.result === "pq" ? "✓" : c.result === "classical" ? "✕" : "?"));
       var t = el("div"); t.appendChild(el("strong", "", c.name)); t.appendChild(el("span", "", c.since + (c.why ? ". " + c.why : "")));
       li.appendChild(t); cl.appendChild(li);
     });
-    drawDeadlines(); drawMosca();
+    stat("pqClientsStat", got + " of " + list.length + " post-quantum" + (known < list.length ? ", " + (list.length - known) + " unknown" : ""), "");
+    drawDeadlines(); drawMosca(); drawTodo(); drawStats();
+    $("pqCbom").disabled = false;
     sec.hidden = false;
+  }
+  /** A section header's number, with a colour band. */
+  function stat(id, text, cls) { var n = $(id); if (!n) return; n.textContent = text; n.className = "pqsecstat" + (cls ? " " + cls : ""); }
+  function band(v) { return v === null || v === undefined ? "" : v >= 80 ? "good" : v >= 50 ? "warn" : "bad"; }
+  /** The three numbers at the top: readiness score, services post-quantum, overall security. */
+  var lastOverall = null;
+  function drawStats() {
+    var box = $("pqStats"); if (!box || !current) return;
+    clear(box);
+    function tile(label, value, sub, cls, target) {
+      var b = el("button", "pqstat " + (cls || "")); b.type = "button";
+      b.appendChild(el("span", "pqstatlabel", label)); b.appendChild(el("strong", "", value)); b.appendChild(el("span", "pqstatsub", sub));
+      b.addEventListener("click", function () { var d = $(target); if (!d) return; d.open = true; try { d.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) { d.scrollIntoView(); } });
+      box.appendChild(b);
+    }
+    if (lastScore !== null) tile("Readiness", String(lastScore), "out of 100", band(lastScore), "pqScoreSec");
+    var svc = lastPlan ? P.services(lastPlan.rows || []) : [], tested = 0, ok = 0;
+    svc.forEach(function (c) { tested += c.total; ok += c.pq; });
+    if (tested) tile("Post-quantum", ok + " / " + tested, "tested", ok === tested ? "good" : ok ? "warn" : "bad", "pqNamesSec");
+    if (lastOverall) tile("Security", lastOverall.letter + " · " + lastOverall.score, "out of 100", band(lastOverall.score), "pqPosture");
+  }
+  /** One list of what to do: post-quantum work now and next, then the top security fixes, then the longer-term plan. */
+  function drawTodo() {
+    var ol = $("pqSteps"), sec = $("pqTodoSec"); if (!ol || !sec) return;
+    clear(ol);
+    var steps = (lastSteps || []).slice(), fixes = lastOverall ? lastOverall.fixes.filter(function (f) { return f.title !== "Post-quantum key exchange"; }) : [];
+    var items = steps.filter(function (x) { return x.when !== "plan"; })
+      .concat(fixes.map(function (f) { return { when: "security", title: f.title, text: f.text, url: "" }; }))
+      .concat(steps.filter(function (x) { return x.when === "plan"; }));
+    if (!steps.some(function (x) { return x.when === "now"; }) && lastPq === "A") {
+      var li0 = el("li", "pqstep done"); li0.appendChild(el("span", "pqwhen", "Done"));
+      var t0 = el("div"); t0.appendChild(el("strong", "", "Post-quantum key exchange is on everywhere tested")); t0.appendChild(el("span", "", "Nothing urgent for post-quantum. Keep it that way when servers or providers change, and retest after each change."));
+      li0.appendChild(t0); ol.appendChild(li0);
+    }
+    items.forEach(function (x) {
+      var li = el("li", "pqstep " + x.when);
+      li.appendChild(el("span", "pqwhen", x.when === "now" ? "Now" : x.when === "next" ? "Next" : x.when === "security" ? "Security" : "Later"));
+      var t = el("div"); t.appendChild(el("strong", "", x.title)); t.appendChild(el("span", "", x.text));
+      if (safeUrl(x.url) !== "#") { var a = el("a", "plink", "Source"); a.href = safeUrl(x.url); a.target = "_blank"; a.rel = "noopener noreferrer"; t.appendChild(a); }
+      li.appendChild(t); ol.appendChild(li);
+    });
+    sec.hidden = !ol.children.length;
   }
   var trackerData = null, trackerAsked = false;
   function drawBenchmark(st) {
@@ -403,7 +465,8 @@
     clear(box);
     var bm = P.benchmark(trackerData, current.domain), sec = $("pqBenchSec");
     if (!bm) { sec.hidden = true; return; }
-    var mainRow = st && (st.rows || []).filter(function (r) { return (r.host === current.domain || r.host === "www." + current.domain) && r.port === 443 && typeof r.pq === "boolean"; })[0];
+    var mainRow = st && mainRowOf(st);
+    stat("pqBenchStat", Math.round(100 * bm.overall.pq / bm.overall.tested) + "% of " + bm.overall.tested + " tracked", "");
     var you = mainRow ? (mainRow.pq && !mainRow.draft) : null;
     var pct = function (g) { return Math.round(100 * g.pq / g.tested); };
     box.appendChild(el("p", "pqbenchlead", (you === null ? "" : current.domain + "'s main site is " + (you ? "" : "not ") + "post-quantum. ") +
@@ -430,6 +493,8 @@
       li.appendChild(el("span", "pqdlleft", d.past ? "passed" : d.days > 730 ? Math.round(d.days / 365.25 * 10) / 10 + " years left" : d.days + " days left"));
       ol.appendChild(li);
     });
+    var nx = P.deadlines(region, Date.now()).filter(function (d) { return !d.past; })[0];
+    stat("pqDeadStat", r.name.replace(/ \(.*\)$/, "") + (nx ? " · next in " + (nx.days > 730 ? Math.round(nx.days / 365.25 * 10) / 10 + " years" : nx.days + " days") : ""), nx && nx.days < 3 * 365 ? "warn" : "");
     var src = $("pqDeadSrc"); clear(src);
     src.appendChild(el("span", "", "Source: "));
     var a = el("a", "", r.by); a.href = safeUrl(r.url); a.target = "_blank"; a.rel = "noopener noreferrer"; src.appendChild(a);
@@ -444,6 +509,8 @@
         "If a quantum computer able to break today's key exchange arrives by " + s.year + " (experts put the chance of that within " + s.years + " years at " + s.chance + "): " +
         (s.at_risk ? "traffic recorded today could be read " + (-s.margin) + " year" + (s.margin === -1 ? "" : "s") + " before it stops mattering. Move sooner, or shorten what must stay secret." : "you finish with " + s.margin + " year" + (s.margin === 1 ? "" : "s") + " to spare.")));
     });
+    var risky = m.scenarios.filter(function (x) { return x.at_risk; }).length;
+    stat("pqMoscaStat", risky === m.scenarios.length ? "at risk" : risky ? "at risk if early" : "on track", risky === m.scenarios.length ? "bad" : risky ? "warn" : "good");
     var src = $("pqMoscaSrc"); clear(src);
     src.appendChild(el("span", "", "Mosca's rule: if the years data must stay secret plus the years migration takes exceed the years until a quantum computer exists, recorded data is at risk. Expert ranges: "));
     var a = el("a", "", P.CRQC_SOURCE.by); a.href = safeUrl(P.CRQC_SOURCE.url); a.target = "_blank"; a.rel = "noopener noreferrer"; src.appendChild(a);
@@ -478,13 +545,12 @@
     var box = $("pqOverall");
     if (!box) return;
     var o = lastPq !== null && lastItems ? P.overall(lastPq, lastItems) : null;
+    lastOverall = o;
     if (!o) { box.hidden = true; return; }
-    $("pqOverallGrade").textContent = o.letter; $("pqOverallGrade").className = "pqgrade g-" + o.letter.toLowerCase();
+    $("pqOverallGrade").textContent = o.letter; $("pqOverallGrade").className = "minigrade g-" + o.letter.toLowerCase();
     $("pqOverallScore").textContent = o.score + " out of 100";
-    var ol = $("pqFixes"); clear(ol);
-    o.fixes.forEach(function (f) { var li = el("li"); li.appendChild(el("strong", "", f.title)); li.appendChild(el("span", "", " " + f.text)); ol.appendChild(li); });
-    $("pqFixesH").hidden = !o.fixes.length;
     box.hidden = false;
+    if (lastPlan) { drawTodo(); drawStats(); }
   }
   function renderPosture(p, names) {
     var list = $("pqPostureList"), sec = $("pqPosture"), items = P.posture(p), ex = P.exposure(names);
@@ -494,7 +560,7 @@
     clear(list);
     if (!items.length) { sec.hidden = true; return; }
     var good = items.filter(function (x) { return x.state === "good"; }).length, scored = items.filter(function (x) { return x.state !== "info"; }).length;
-    $("pqPostureSum").textContent = good + " of " + scored + " in place";
+    stat("pqPostureSum", good + " of " + scored + " in place", scored && good === scored ? "good" : good / Math.max(1, scored) >= 0.6 ? "warn" : "bad");
     lastItems = items; drawOverall();
     items.forEach(function (x) {
       var li = el("li", "pcheck " + x.state);

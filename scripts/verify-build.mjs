@@ -6,7 +6,7 @@
 //   node scripts/verify-build.mjs --live          after deploying: fetch the live manifest and bundle (retrying for up to 4 minutes)
 //                                                and confirm they are byte-for-byte the build in site/data
 // Exit 0 = verified. Exit 1 = do not publish (or: the deploy did not take). The previous deployment stays live when this fails.
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync, existsSync, appendFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -97,8 +97,16 @@ async function main() {
     } catch (e) { console.log(`against live: the live site could not be read (${e.message}); comparison skipped, local checks still apply`); }
   }
   if (manifest && mode === "--live") {
-    let last = "";
+    let last = "", refused = 0;
     for (let i = 0; i < 16; i++) {   // Pages takes a moment to serve a new deployment
+      // HTTP 403 three times running is Cloudflare refusing GitHub's runners, not a deploy Pages has yet to serve: waiting
+      // the full 4 minutes and deploying again cannot change it (every deploy on 9-10 Dec 2026 spent about 8 minutes so).
+      // The check still fails and the deploy alert still opens; it only stops early and says why (blocked=true for pages.yml).
+      if (refused >= 3) {
+        last = "the live site refuses GitHub's runners (HTTP 403, Cloudflare), so the deploy cannot be confirmed from here; allow GitHub Actions past Cloudflare's bot protection";
+        if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, "blocked=true\n");
+        break;
+      }
       try {
         const lm = await fetchLive("manifest.json");
         if (lm.built_at === manifest.built_at) {
@@ -109,7 +117,8 @@ async function main() {
           // a newer run's build is already live: this build's data is in it, nothing is left behind
           console.log(`live verified: ${SITE} already serves a newer build (${lm.built_at}) than this one (${manifest.built_at})`); last = ""; break;
         } else last = `live is still the build of ${lm.built_at}`;
-      } catch (e) { last = `live site not readable: ${e.message}`; }
+        refused = 0;
+      } catch (e) { last = `live site not readable: ${e.message}`; refused = /HTTP 403\b/.test(e.message) ? refused + 1 : 0; }
       await sleep(15000);
     }
     if (last) problems.push(`deploy not confirmed after 4 minutes: ${last}`);

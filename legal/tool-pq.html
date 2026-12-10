@@ -27,7 +27,7 @@
       <button type="submit" class="btn primary" id="pqGo">Check</button>
     </div>
     <label class="appcheck"><input type="checkbox" id="pqSubs" checked> Subdomains too: common names (api, login, mail and more) and names found in public certificate logs</label>
-    <label class="appcheck"><input type="checkbox" id="pqPorts"> Other ports too (admin 8443, DNS over TLS 853, mail 993, 995 and 465)</label>
+    <label class="appcheck"><input type="checkbox" id="pqPorts"> Other ports too (admin 8443, DNS over TLS 853, mail 993, 995 and 465, and SSH 22)</label>
   </form>
   <p class="appmsg" id="pqOut" aria-live="polite"></p>
   <div class="pqresult" id="pqResult" hidden>
@@ -35,6 +35,7 @@
       <span class="pqgrade" id="pqGrade" aria-label="Grade"></span>
       <div><strong id="pqHeadline"></strong><span id="pqSummary"></span></div>
     </div>
+    <p class="appmsg" id="pqProbe" aria-live="polite"></p>
     <section class="pqoverall" id="pqOverall" hidden aria-labelledby="pqOverallH">
       <div class="pqgradebox">
         <span class="pqgrade" id="pqOverallGrade" aria-label="Overall grade"></span>
@@ -79,7 +80,10 @@
   <h2 id="pq-why">Why it matters</h2>
   <p>Anyone can record encrypted traffic today and keep it until a large quantum computer can break the key exchange that protected it. A post-quantum key exchange closes that gap now. X25519MLKEM768 pairs the classical X25519 with ML-KEM (FIPS 203), so a connection is at least as strong as before and also safe against that future attack.</p>
   <h2 id="pq-tested">What is tested</h2>
-  <p>Your own connection is read from the handshake your browser just made with CyberView. A domain is tested by Cloudflare Radar, which opens a TLS 1.3 connection to each name and port and reports the key exchange the server picks. A name with no address in DNS is skipped without a test. With "Common subdomains" on, CyberView also tries www, api, app, login, auth, sso, my, portal, secure, admin, vpn and mail; names that do not exist are listed as such.</p>
+  <p>Your own connection is read from the handshake your browser just made with CyberView. A domain is tested by Cloudflare Radar, which opens a TLS 1.3 connection to each name and port and reports the key exchange the server picks. Any post-quantum group counts (X25519MLKEM768, SecP256r1MLKEM768, SecP384r1MLKEM1024 or pure ML-KEM), not only the one Radar's own yes/no covers. A name with no address in DNS is skipped without a test. With "Common subdomains" on, CyberView also tries www, api, app, login, auth, sso, my, portal, secure, admin, vpn and mail; names that do not exist are listed as such.</p>
+  <h2 id="pq-own">CyberView's own handshake test</h2>
+  <p>Alongside Radar, CyberView's server opens its own connection to the main name and sends one TLS greeting that lists post-quantum and classical groups but offers no key. A TLS 1.3 server must answer by naming the group it picks, so this shows which one it prefers when a client offers both, and, with a second greeting listing only post-quantum groups, whether it supports one at all (X25519MLKEM768, SecP256r1MLKEM768, SecP384r1MLKEM1024, pure ML-KEM, or the obsolete Kyber draft). No key is exchanged and the connection is closed after that first answer. It also stands in for Radar on a name Radar's test could not reach, and says so on that row. Cloudflare does not let its Workers connect to addresses on its own network, so sites behind Cloudflare are tested by Radar alone.</p>
+  <p>With "Other ports too" on, the domain's SSH port (22) is read the same way: the server's first message lists the key exchanges it offers, and mlkem768x25519-sha256 (OpenSSH 9.9 and later, the default since 10.0) or sntrup761x25519-sha512 (since 9.0) is post-quantum. CyberView never starts a key exchange and never logs in.</p>
   <h2 id="pq-found">Names found in certificate logs</h2>
   <p>Every public HTTPS certificate is recorded in open certificate transparency logs. With "Subdomains too" on, CyberView looks up the names under the domain that certificates were issued for (through Cert Spotter and crt.sh), keeps up to 15 that still have an address in DNS, the shortest and most often certified first, and tests them too. Names the public uses are tested first; names that look internal, pre-production or test (corp, staging, test, beta and the like) only fill the list. Names that are not in DNS are folded into one line under the table.</p>
   <h2 id="pq-takeover">Subdomain takeover risk</h2>
@@ -89,7 +93,8 @@
   <h2 id="pq-labels">What each answer means</h2>
   <ul>
     <li><strong>Yes</strong> or <strong>No</strong>: the server answered a TLS 1.3 test and did, or did not, agree a post-quantum key exchange.</li>
-    <li><strong>No TLS 1.3</strong>: something answers, but not with TLS 1.3, so a post-quantum key exchange is not possible there.</li>
+    <li><strong>No TLS 1.3</strong>: something answers, but not with TLS 1.3, so a post-quantum key exchange is not possible there. It counts as "no" in the grade.</li>
+    <li><strong>Draft only</strong>: the server agrees only the obsolete X25519Kyber768Draft00, which current browsers no longer offer, so they get a classical connection. It counts as "no".</li>
     <li><strong>Port not open</strong>, <strong>Timed out</strong>, <strong>No TLS 1.3 answer</strong>: nothing usable answered; the port may be closed or the service may block automated tests. Each of these is tried twice.</li>
   </ul>
   <h2 id="pq-overall">The overall score</h2>
@@ -97,7 +102,7 @@
   <h2 id="pq-browser">What a browser sees</h2>
   <p>Some sites refuse automated checkers. Cloudflare's URL Scanner loads the domain's page in a real browser, the way a visitor does, and the app shows what that browser saw: the TLS version and whether the key exchange was post-quantum, the main security headers, and cookies set without the Secure flag. These scans are unlisted, so they are not published in the scanner's public feed.</p>
   <h2 id="pq-other">Other security checks</h2>
-  <p>Alongside the post-quantum test, the app reads public facts about the domain: whether http:// redirects to https://, HSTS (read on the site the domain redirects to, such as www, when the bare domain only redirects), DNSSEC, which certificate authorities may issue for it (CAA), whether it is on the HTTPS-only preload list built into browsers (hstspreload.org), the certificates public logs list for it (when the next expires and who issued them), IPv6, the name servers and how many providers they use, who routes the site's address and whether that route is signed (RPKI, from Cloudflare Radar's view of global routing), and for mail SPF (and whether it stays within the 10 DNS lookups receivers allow), DKIM keys at common selectors, DMARC (and whether it asks for reports and covers all mail), MTA-STS (and whether its policy enforces or only tests) and TLS-RPT, plus a security.txt. These are not part of the grade; each says what it means in one line.</p>
+  <p>Alongside the post-quantum test, the app reads public facts about the domain: whether http:// redirects to https:// (following the redirects a browser would), HSTS (read on the site the domain redirects to, such as www, when the bare domain only redirects), DNSSEC (and whether it is broken, which makes the domain unreachable for validating resolvers), which certificate authorities may issue for it (CAA, inherited from a parent domain when it has none of its own), whether it is on the HTTPS-only preload list built into browsers (hstspreload.org), the certificates public logs list for it (when the newest expires, judged against how long that certificate was valid so short-lived certificates are not flagged, who issued them, their key types, and whether an authority CAA no longer allows issued one recently), IPv6, the name servers and how many providers they use, who routes the site's address and whether that route is signed (RPKI, from Cloudflare Radar's view of global routing), and for mail SPF (the policy after any redirect=, a second SPF record that breaks it, and whether it stays within the 10 DNS lookups receivers allow), DKIM keys at common selectors, DMARC (inherited from the parent domain, with its sp= policy, when a subdomain has none; whether it asks for reports and covers all mail), MTA-STS (whether its policy enforces or only tests, and whether it lists every mail server DNS names) and TLS-RPT, plus a security.txt. These are not part of the grade; each says what it means in one line.</p>
   <p>The domain is also sent to Mozilla's HTTP Observatory, a public scanner that reads the site's web security headers from its own servers, and its grade is shown with the time of its scan and a link to its full report. Some sites, amazon.com among them, refuse the HTTPS connection from CyberView's checker; then CyberView does not guess. HSTS is taken from Mozilla's scan and says so, and anything neither could read is shown as unknown, never as missing.</p>
   <h2 id="pq-grade">The grade</h2>
   <ul>

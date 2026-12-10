@@ -74,9 +74,9 @@ test("posture gathers the public facts", async () => {
     throw new Error(s);
   };
   const p = await posture("acme.ca");
-  assert.deepEqual({ ...p, checked_at: "" }, { domain: "acme.ca", dnssec: true, caa: ["letsencrypt.org"], mx: true, null_mx: false, spf: { all: "-all" }, dmarc: { p: "reject", rua: true, pct: 100 },
+  assert.deepEqual({ ...p, checked_at: "" }, { domain: "acme.ca", dnssec: true, caa: ["letsencrypt.org"], caa_at: null, caa_forbids_all: false, caa_mismatch: [], mx: true, null_mx: false, spf: { all: "-all", via: null, broken: false }, spf_multiple: false, dmarc: { p: "reject", rua: true, pct: 100 }, dmarc_at: null, mta_sts_uncovered: [], redirect_hops: 1,
     security_txt_expires: null, security_txt_expired: null, spf_lookups: 1, dkim: ["google"], ns: { count: 0, providers: [] }, routing: null, routing_error: "no-token",
-    mta_sts: true, mta_sts_mode: "enforce", ipv6: false, hsts_preload_list: "preloaded", certs: { count: 1, newest_not_after: "2099-01-01T00:00:00Z", soonest_not_after: "2099-01-01T00:00:00Z", issuers: ["Let's Encrypt R11"] }, tls_rpt: false, https: true, redirect_https: true, hsts: { max_age: 31536000, subdomains: false, preload: false }, hsts_source: "cyberview", https_unreadable: false, https_status: 200, https_location: null, hsts_host: "acme.ca", security_txt: true, checked_at: "" });
+    mta_sts: true, mta_sts_mode: "enforce", ipv6: false, hsts_preload_list: "preloaded", certs: { count: 1, newest_not_after: "2099-01-01T00:00:00Z", newest_not_before: null, newest_days: null, soonest_not_after: "2099-01-01T00:00:00Z", issuers: ["Let's Encrypt R11"], keys: [], recent_caa: [], complete: true }, tls_rpt: false, https: true, redirect_https: true, hsts: { max_age: 31536000, subdomains: false, preload: false }, hsts_source: "cyberview", https_unreadable: false, https_status: 200, https_location: null, hsts_host: "acme.ca", security_txt: true, checked_at: "" });
   assert.ok(sent.every((x) => !JSON.stringify(x.init.headers || {}).includes("cookie")));
 });
 
@@ -182,7 +182,7 @@ test("stsMode, dmarcOf and certsOf read the policy, the record and the certifica
   const c = certsOf([{ not_after: "2027-01-10T00:00:00Z", issuer: { name: "C=US, O=Amazon, CN=Amazon RSA 2048 M02<script>" } }, { not_after: "2026-12-20T00:00:00Z", issuer: { friendly_name: "DigiCert" } }], Date.parse("2026-12-06T00:00:00Z"));
   assert.equal(c.count, 2); assert.equal(c.soonest_not_after, "2026-12-20T00:00:00Z"); assert.equal(c.newest_not_after, "2027-01-10T00:00:00Z");
   assert.ok(c.issuers.every((x) => !/[<>]/.test(x)));
-  assert.deepEqual(certsOf(null), { count: 0, newest_not_after: null, soonest_not_after: null, issuers: [] });
+  assert.deepEqual(certsOf(null), { count: 0, newest_not_after: null, newest_not_before: null, newest_days: null, soonest_not_after: null, issuers: [], keys: [], recent_caa: [] });
 });
 
 test("takeover: a CNAME to a deleted cloud name is counted by service, never listed by host", async () => {

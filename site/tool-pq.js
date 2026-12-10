@@ -2,6 +2,9 @@
 // - Your connection: /cdn-cgi/trace on cyberview.tools (Cloudflare's own page, same origin); only kex= and tls= are read.
 // - Check a domain: /api/pq/check?host=&port=[&fresh=1] (workers/pq) for each name and port, three at a time, a failed test
 //   tried once more; names from public certificate logs (/api/pq/names); the grade; other security checks (/api/pq/posture).
+// - CyberView's own handshake test: /api/pq/probe (workers/pq/src/probe.mjs) on the main name for the note under the grade,
+//   as a second opinion for names Radar's test gave no answer for (at most PROBE_FALLBACKS), and on port 22 for SSH when
+//   "Other ports" is on.
 // - Bulk check: up to 25 domains, main name and www on 443; a CSV made in the browser.
 // - Tracker: data/pq-tracker.json (scripts/pq-tracker.mjs, weekly).
 // Nothing is stored in the browser; a share link holds the domain in the address hash only. Built with textContent only.
@@ -12,6 +15,7 @@
   function safe(fn) { try { fn(); } catch (e) { if (window.console) console.warn("tool-pq: " + (e && e.message)); } }
   if (!P) return;
   var CONCURRENCY = 3;
+  var PROBE_FALLBACKS = 6;
   var ISSUE = {
     hrrFailure: "breaks off when asked to retry the handshake",
     splitClientHello: "rejects a post-quantum greeting split over two packets",
@@ -45,7 +49,7 @@
       return r.json().catch(function () { return { error: "not-configured" }; });
     }).then(function (d) {
       d = d && typeof d === "object" ? d : { error: "not-configured" };
-      return { host: host, port: port, pq: typeof d.pq === "boolean" ? d.pq : undefined, kex: String(d.kex || "").slice(0, 60),
+      return { host: host, port: port, pq: typeof d.pq === "boolean" ? d.pq : undefined, kex: String(d.kex || "").slice(0, 60), draft: d.draft === true,
         issues: Array.isArray(d.issues) ? d.issues.filter(function (k) { return ISSUE[k]; }) : [], exists: d.exists === false ? false : undefined,
         error: typeof d.pq === "boolean" || d.exists === false ? "" : String(d.error || "unreachable").slice(0, 30),
         reason: /^(refused|timeout|tls|dns)$/.test(String(d.reason || "")) ? d.reason : "" };
@@ -111,7 +115,7 @@
     tr.appendChild(el("td", "", String(row.port)));
     var td = el("td"); td.appendChild(el("span", "pill " + s.cls, s.text)); tr.appendChild(td);
     tr.appendChild(el("td", "mono", row.kex || ""));
-    tr.appendChild(el("td", "", [s.note].concat((row.issues || []).map(function (k) { return ISSUE[k]; })).filter(Boolean).join(" ")));
+    tr.appendChild(el("td", "", [s.note, row.note || ""].concat((row.issues || []).map(function (k) { return ISSUE[k]; })).filter(Boolean).join(" ")));
     tbody.appendChild(tr);
   }
   function runCheck(domain, subs, ports, fresh) {
@@ -121,7 +125,7 @@
     current = { domain: b, subs: subs, ports: ports };
     try { history.replaceState(null, "", P.toHash(b, subs, ports)); } catch (e) {}
     clear(tbody); box.hidden = false; $("pqGrade").textContent = "…"; $("pqGrade").className = "pqgrade";
-    $("pqHeadline").textContent = b; $("pqSummary").textContent = ""; msg($("pqFound"), "");
+    $("pqHeadline").textContent = b; $("pqSummary").textContent = ""; msg($("pqFound"), ""); msg($("pqProbe"), "");
     $("pqMissing").hidden = true; $("pqPosture").hidden = true; $("pqOverall").hidden = true;
     lastPq = null; lastItems = null;
     go.disabled = true; re.disabled = true;
@@ -158,6 +162,28 @@
       total += extra.length;
       return runAll(extra, fresh, progress);
     }).then(function () {
+      // CyberView's own handshake test: a second opinion where Radar's test got no answer that said why, and SSH on port 22
+      var q = fresh ? "&fresh=1" : "";
+      var failed = rows.filter(function (r) { return typeof r.pq !== "boolean" && r.exists !== false && r.error === "unreachable" && (!r.reason || r.reason === "timeout"); }).slice(0, PROBE_FALLBACKS);
+      var jobs = failed.map(function (r) {
+        return getJson("/api/pq/probe?host=" + encodeURIComponent(r.host) + (r.port !== 443 ? "&port=" + r.port : "") + q).then(function (x) {
+          var t = x && x.tls;
+          if (!t || typeof t !== "object") return;
+          if (t.tls === "1.2") { r.reason = "tls"; r.by = "probe"; return; }
+          if (t.chosen) { r.pq = t.chosen_pq === true; r.kex = String(t.chosen).replace(/[^\w.-]/g, "").slice(0, 60); r.by = "probe"; r.error = "";
+            if (!r.pq) r.note = "From CyberView's own handshake test (Radar's test gave no answer)" + (t.supports_pq ? "; it supports " + String(t.supports).replace(/[^\w.-]/g, "") + " but picked a classical group." : ".");
+          }
+        });
+      });
+      if (ports && rows.some(function (r) { return r.host === b && r.exists !== false; })) {
+        total += 1;
+        jobs.push(getJson("/api/pq/probe?host=" + encodeURIComponent(b) + "&port=22" + q).then(function (x) {
+          var row = P.sshRow(b, x);
+          if (row) progress(row); else { done++; }
+        }));
+      }
+      return Promise.all(jobs);
+    }).then(function () {
       if (rows.every(function (r) { return r.error === "not-configured"; })) { msg(out, ERR["not-configured"], "bad"); box.hidden = true; return; }
       if (rows.some(function (r) { return r.error === "busy"; })) msg(out, ERR.busy, "bad"); else msg(out, "");
       var rank = function (r) { return r.host === b ? 0 : r.host === "www." + b ? 1 : 2; };
@@ -174,6 +200,11 @@
       $("pqGrade").textContent = g.letter || "?"; $("pqGrade").className = "pqgrade g-" + (g.letter || "none").toLowerCase();
       $("pqSummary").textContent = P.summary(b, g);
       lastPq = g.letter || ""; drawOverall();
+      // the note under the grade: CyberView's own handshake test on the main name
+      var main = g.main ? g.main.host : rows.some(function (r) { return r.host === b && r.exists !== false; }) ? b : "www." + b;
+      getJson("/api/pq/probe?host=" + encodeURIComponent(main) + (fresh ? "&fresh=1" : "")).then(function (x) {
+        if (current.domain === b) msg($("pqProbe"), P.probeNote(x));
+      });
     }).then(function () { go.disabled = false; re.disabled = false; }, function () { go.disabled = false; re.disabled = false; });
   }
   function getJson(u) {

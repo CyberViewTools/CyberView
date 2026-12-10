@@ -52,7 +52,8 @@ export function merge(prev, answers, groups, now) {
     else if (old[host] && !old[host].error) results[host] = { ...old[host], stale: true };
     else results[host] = { error: (a && a.error) || "not-tested", checked_at: now };
   }
-  const tested = Object.values(results).filter((r) => !r.error), pq = tested.filter((r) => r.pq).length;
+  // an obsolete Kyber draft is not what current browsers get, so it does not count as post-quantum in the share
+  const tested = Object.values(results).filter((r) => !r.error), pq = tested.filter((r) => r.pq && !r.draft).length;
   const day = now.slice(0, 10), history = ((prev && prev.history) || []).filter((h) => h.day !== day);
   history.push({ day, pq, tested: tested.length });
   return { updated_at: now, source: "Cloudflare Radar post-quantum TLS test, port 443", groups, results, history: history.slice(-HISTORY_MAX) };
@@ -66,7 +67,7 @@ export function forSite(d) {
   for (const [h, r] of Object.entries(d.results || {})) {
     if (!cleanHost(h) || !r) continue;
     results[h] = r.error ? { error: s(r.error, 30), checked_at: s(r.checked_at, 25) }
-      : { pq: r.pq === true, kex: s(r.kex, 60), issues: (r.issues || []).filter((x) => ["hrrFailure", "splitClientHello", "unknownKeyshare"].includes(x)), checked_at: s(r.checked_at, 25), stale: !!r.stale };
+      : { pq: r.pq === true && !r.draft, kex: s(r.kex, 60), issues: (r.issues || []).filter((x) => ["hrrFailure", "splitClientHello", "unknownKeyshare"].includes(x)), checked_at: s(r.checked_at, 25), stale: !!r.stale };
   }
   return {
     updated_at: s(d.updated_at, 25), source: s(d.source, 120),

@@ -27,8 +27,16 @@
     busy: "Too many checks right now. Try again in a minute.",
     unreachable: "no TLS 1.3 answer"
   };
-  /** A share-link hash from pq-lib (#d=...&s=..&p=..), else "#". */
-  function safeUrl(u) { u = String(u || ""); return /^#d=[a-z0-9.%-]{1,300}&s=[01]&p=[01]$/.test(u) ? u : "#"; }
+  /** Official sources the readiness plan links to (pq-lib REGIONS, fixFor, CRQC_SOURCE): https on these hosts only. */
+  var LINK_HOSTS = ["www.cyber.gc.ca", "csrc.nist.gov", "media.defense.gov", "digital-strategy.ec.europa.eu", "www.ncsc.gov.uk", "www.cyber.gov.au",
+    "globalriskinstitute.org", "www.akamai.com", "www.fastly.com", "techcommunity.microsoft.com", "openjdk.org", "www.openssh.com", "cabforum.org"];
+  /** A share-link hash from pq-lib (#d=...&s=..&p=..), or an https link to one of LINK_HOSTS, else "#". */
+  function safeUrl(u) {
+    u = String(u || "");
+    if (/^#d=[a-z0-9.%-]{1,300}&s=[01]&p=[01]$/.test(u)) return u;
+    var m = /^https:\/\/([a-z0-9.-]+)(\/[\w\-.~%\/?=&#+:]*)?$/i.exec(u);
+    return m && LINK_HOSTS.indexOf(m[1].toLowerCase()) >= 0 ? u : "#";
+  }
   /** A blob: URL made in this page, else "". */
   function blobUrl(u) { u = String(u || ""); return /^blob:/.test(u) ? u : ""; }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
@@ -56,11 +64,13 @@
     }).catch(function () { return { host: host, port: port, error: "not-configured", issues: [] }; });
   }
   /** Run jobs [{host,port}] CONCURRENCY at a time; onEach(row) after each. */
-  function runAll(jobs, fresh, onEach) {
+  /** Run jobs [{host,port}] CONCURRENCY at a time; onStart(job) as each begins, onEach(row) after each. */
+  function runAll(jobs, fresh, onEach, onStart) {
     var i = 0, out = [];
     function next() {
       if (i >= jobs.length) return Promise.resolve();
       var j = jobs[i++];
+      if (onStart) safe(function () { onStart(j); });
       return check(j.host, j.port, fresh).then(function (row) { out.push(row); if (onEach) onEach(row); return next(); });
     }
     var lanes = []; for (var k = 0; k < CONCURRENCY; k++) lanes.push(next());
@@ -118,21 +128,93 @@
     tr.appendChild(el("td", "", [s.note, row.note || ""].concat((row.issues || []).map(function (k) { return ISSUE[k]; })).filter(Boolean).join(" ")));
     tbody.appendChild(tr);
   }
+  // ---- the live progress panel: one bar, the stages with their counts, what is being tested now, the latest answers ----
+  var STAGES = [
+    { id: "names", label: "Finding names", sub: "public DNS and certificate transparency logs", w: 8 },
+    { id: "pq", label: "Testing post-quantum key exchange", sub: "Cloudflare Radar, three names at a time", w: 47 },
+    { id: "own", label: "CyberView's own handshake test", sub: "every post-quantum group, mail STARTTLS and SSH", w: 20 },
+    { id: "checks", label: "DNS, mail and certificate checks", sub: "SPF, DMARC, MTA-STS, CAA, DNSSEC, certificates", w: 15 },
+    { id: "plan", label: "Building your readiness plan", sub: "exposure by service, deadlines, fixes", w: 5 },
+    { id: "browser", label: "Real-browser and header scans", sub: "can take a minute; drawn in when they land", w: 5 }
+  ];
+  var prog = null;
+  function progStart(b) {
+    var box = $("pqProg"); if (!box) return;
+    prog = { b: b, t0: Date.now(), s: {}, feed: [] };
+    STAGES.forEach(function (x) { prog.s[x.id] = { state: "wait", done: 0, total: 0 }; });
+    $("pqProgTitle").textContent = "Checking " + b; $("pqNow").textContent = "Starting…";
+    clear($("pqFeed")); box.hidden = false; box.classList.remove("finished");
+    var ol = $("pqStages"); clear(ol);
+    STAGES.forEach(function (x) {
+      var li = el("li", "pqstage wait"); li.id = "pqs-" + x.id;
+      li.appendChild(el("span", "pqdot", ""));
+      var t = el("div", "pqstext"); t.appendChild(el("strong", "", x.label)); t.appendChild(el("span", "", x.sub)); li.appendChild(t);
+      li.appendChild(el("span", "pqcount", "")); ol.appendChild(li);
+    });
+    progDraw();
+  }
+  function stage(id, state, done, total) {
+    if (!prog || !prog.s[id]) return;
+    var s = prog.s[id];
+    if (state) s.state = state;
+    if (done != null) s.done = done;
+    if (total != null) s.total = total;
+    progDraw();
+  }
+  function progDraw() {
+    if (!prog) return;
+    var sum = 0, all = 0;
+    STAGES.forEach(function (x) {
+      var s = prog.s[x.id], f = s.state === "done" || s.state === "skip" ? 1 : s.state === "run" ? (s.total ? Math.min(0.95, s.done / s.total) : 0.15) : 0;
+      sum += x.w * f; all += x.w;
+      var li = $("pqs-" + x.id); if (!li) return;
+      li.className = "pqstage " + s.state;
+      li.lastChild.textContent = s.state === "skip" ? "skipped" : s.total ? Math.min(s.done, s.total) + " / " + s.total : s.state === "done" ? "done" : "";
+    });
+    var pct = Math.round(100 * sum / all);
+    $("pqBarFill").style.width = pct + "%"; $("pqProgPct").textContent = pct + "%";
+    var bar = $("pqBar"); bar.setAttribute("aria-valuenow", String(pct));
+  }
+  function progNow(text) { if (prog) $("pqNow").textContent = text; }
+  function progFeed(row) {
+    if (!prog || !row || row.exists === false) return;
+    var l = P.label(row), ul = $("pqFeed");
+    var li = el("li", "pqfeeditem " + l.cls);
+    li.appendChild(el("span", "pqfmark", l.cls === "yes" ? "✓" : l.cls === "no" ? "✕" : "•"));
+    li.appendChild(el("span", "mono", row.host + ":" + row.port));
+    li.appendChild(el("span", "pqfres", l.text + (row.kex ? " · " + row.kex : "")));
+    ul.insertBefore(li, ul.firstChild);
+    while (ul.children.length > 6) ul.removeChild(ul.lastChild);
+  }
+  function progDone() {
+    if (!prog) return;
+    STAGES.forEach(function (x) { if (x.id !== "browser" && prog.s[x.id].state !== "skip") prog.s[x.id].state = "done"; });
+    progDraw();
+    var secs = Math.max(1, Math.round((Date.now() - prog.t0) / 1000));
+    $("pqProgTitle").textContent = "Checked " + prog.b + " in " + secs + " s";
+    progNow(prog.s.browser.state === "done" ? "All results are in." : "Results are below. The real-browser and header scans are still running and will be drawn in when they land.");
+    $("pqProg").classList.add("finished");
+  }
+
   function runCheck(domain, subs, ports, fresh) {
     var out = $("pqOut"), box = $("pqResult"), tbody = $("pqTable") && $("pqTable").tBodies[0], go = $("pqGo"), re = $("pqRetest");
     var b = P.base(domain);
     if (!b) { msg(out, ERR["bad-host"], "bad"); return; }
     current = { domain: b, subs: subs, ports: ports };
     try { history.replaceState(null, "", P.toHash(b, subs, ports)); } catch (e) {}
-    clear(tbody); box.hidden = false; $("pqGrade").textContent = "…"; $("pqGrade").className = "pqgrade";
-    $("pqHeadline").textContent = b; $("pqSummary").textContent = ""; msg($("pqFound"), ""); msg($("pqProbe"), "");
-    $("pqMissing").hidden = true; $("pqPosture").hidden = true; $("pqOverall").hidden = true;
-    lastPq = null; lastItems = null;
+    clear(tbody); box.hidden = true; $("pqGrade").textContent = "…"; $("pqGrade").className = "pqgrade";
+    $("pqHeadline").textContent = b; $("pqSummary").textContent = ""; msg($("pqFound"), ""); msg($("pqProbe"), ""); msg(out, "");
+    $("pqMissing").hidden = true; $("pqPosture").hidden = true; $("pqOverall").hidden = true; $("pqPlan").hidden = true;
+    lastPq = null; lastItems = null; lastPlan = null;
     go.disabled = true; re.disabled = true;
-    var names = P.names(b, subs), rows = [], total = names.length, done = 0;
-    function progress(row) { rows.push(row); done++; msg(out, "Testing " + b + ": " + done + " of " + total + "…"); }
+    progStart(b);
+    var names = P.names(b, subs), rows = [], total = names.length, done = 0, q = fresh ? "&fresh=1" : "";
+    stage("names", "run"); stage("pq", "run", 0, total); stage("checks", "run");
+    function progress(row) { rows.push(row); done++; stage("pq", null, done, total); progFeed(row); }
+    function starting(j) { progNow("Testing " + j.host + (j.port !== 443 ? " on port " + j.port : "") + "…"); }
     // names found in public certificate logs (workers/pq/src/discover.mjs), tested after the common names
     var found = subs ? getJson("/api/pq/names?domain=" + encodeURIComponent(b)) : Promise.resolve(null);
+    if (!subs) stage("names", "skip");
     var facts = getJson("/api/pq/posture?domain=" + encodeURIComponent(b));
     var heads = getJson("/api/pq/headers?domain=" + encodeURIComponent(b));    // Mozilla's scan: slow, so drawn in when it lands
     // a real browser's look through Cloudflare's URL Scanner: takes up to a minute, asked once more if still scanning
@@ -140,52 +222,68 @@
       if (!r || r.error !== "still-scanning") return r;
       return new Promise(function (ok) { setTimeout(ok, 15000); }).then(function () { return getJson("/api/pq/browser?domain=" + encodeURIComponent(b)); });
     });
-    var st = { facts: null, names: null, heads: null, brow: null };
+    var st = { facts: null, names: null, heads: null, brow: null, probe: null, rows: null };
     function draw() {
       if (current.domain !== b || !st.facts) return;
       safe(function () { renderPosture(P.withBrowser(P.withHeaders(st.facts, st.heads), st.brow), st.names); });
     }
+    stage("browser", "run", 0, 2);
+    var bdone = 0;
+    function bland() { bdone++; stage("browser", bdone >= 2 ? "done" : "run", bdone, 2); if (bdone >= 2 && prog && prog.b === b && $("pqProg").classList.contains("finished")) progNow("All results are in."); }
+    found.then(function (f) { if (current.domain === b && subs) stage("names", "done", f && Array.isArray(f.names) ? f.names.length : 0, f && Array.isArray(f.names) ? f.names.length : 0); });
     Promise.all([facts, found]).then(function (x) {
-      st.facts = x[0]; st.names = x[1]; draw();
-      heads.then(function (h) { if (h && h.observatory) { st.heads = h; draw(); } });
-      brow.then(function (r) { if (r && r.browser) { st.brow = r; draw(); } });
+      st.facts = x[0]; st.names = x[1]; draw(); stage("checks", "done");
+      heads.then(function (h) { if (h && h.observatory) { st.heads = h; draw(); } bland(); });
+      brow.then(function (r) { if (r && r.browser) { st.brow = r; draw(); } bland(); });
     });
-    runAll(names.map(function (h) { return { host: h, port: 443 }; }), fresh, progress).then(function () {
+    runAll(names.map(function (h) { return { host: h, port: 443 }; }), fresh, progress, starting).then(function () {
+      progNow("Reading names from public certificate logs…");
       return found.then(function (f) {
         var more = f && Array.isArray(f.names) ? f.names.map(P.clean).filter(function (h) { return h && h.slice(-(b.length + 1)) === "." + b && names.indexOf(h) < 0; }).slice(0, 15) : [];
-        if (f && Array.isArray(f.names)) msg($("pqFound"), more.length ? "Also testing " + more.length + " name" + (more.length === 1 ? "" : "s") + " found in public certificate logs" + (f.source ? " (" + String(f.source).slice(0, 40) + ")" : "") + "." : "No other names found in public certificate logs.");
-        total += more.length;
-        return runAll(more.map(function (h) { return { host: h, port: 443 }; }), fresh, progress);
+        if (f && Array.isArray(f.names)) msg($("pqFound"), more.length ? "Also tested " + more.length + " name" + (more.length === 1 ? "" : "s") + " found in public certificate logs" + (f.source ? " (" + String(f.source).slice(0, 40) + ")" : "") + "." : "No other names found in public certificate logs.");
+        total += more.length; stage("pq", null, done, total);
+        return runAll(more.map(function (h) { return { host: h, port: 443 }; }), fresh, progress, starting);
       });
     }).then(function () {
       var extra = ports ? P.extraPorts(b, rows) : [];
-      total += extra.length;
-      return runAll(extra, fresh, progress);
+      total += extra.length; stage("pq", null, done, total);
+      return runAll(extra, fresh, progress, starting);
     }).then(function () {
-      // CyberView's own handshake test: a second opinion where Radar's test got no answer that said why, and SSH on port 22
-      var q = fresh ? "&fresh=1" : "";
+      stage("pq", "done");
+      // CyberView's own handshake test: the main name (every post-quantum group), a second opinion where Radar's test got
+      // no answer that said why, and with "Other ports" SSH on port 22 and the STARTTLS mail ports on mail.<domain>
+      var mainHost = rows.some(function (r) { return r.host === b && r.port === 443 && r.exists !== false; }) ? b : "www." + b;
       var failed = rows.filter(function (r) { return typeof r.pq !== "boolean" && r.exists !== false && r.error === "unreachable" && (!r.reason || r.reason === "timeout"); }).slice(0, PROBE_FALLBACKS);
-      var jobs = failed.map(function (r) {
-        return getJson("/api/pq/probe?host=" + encodeURIComponent(r.host) + (r.port !== 443 ? "&port=" + r.port : "") + q).then(function (x) {
+      var jobs = [], owned = 0;
+      function own(label, p) { jobs.push(p.then(function (x) { owned++; stage("own", null, owned, jobs.length); progNow("CyberView's own test: " + label + " answered."); return x; })); }
+      own(mainHost, getJson("/api/pq/probe?host=" + encodeURIComponent(mainHost) + q).then(function (x) { st.probe = x; if (current.domain === b) msg($("pqProbe"), P.probeNote(x)); }));
+      failed.forEach(function (r) {
+        own(r.host + ":" + r.port, getJson("/api/pq/probe?host=" + encodeURIComponent(r.host) + (r.port !== 443 ? "&port=" + r.port : "") + q).then(function (x) {
           var t = x && x.tls;
           if (!t || typeof t !== "object") return;
           if (t.tls === "1.2") { r.reason = "tls"; r.by = "probe"; return; }
           if (t.chosen) { r.pq = t.chosen_pq === true; r.kex = String(t.chosen).replace(/[^\w.-]/g, "").slice(0, 60); r.by = "probe"; r.error = "";
             if (!r.pq) r.note = "From CyberView's own handshake test (Radar's test gave no answer)" + (t.supports_pq ? "; it supports " + String(t.supports).replace(/[^\w.-]/g, "") + " but picked a classical group." : ".");
           }
-        });
+        }));
       });
       if (ports && rows.some(function (r) { return r.host === b && r.exists !== false; })) {
-        total += 1;
-        jobs.push(getJson("/api/pq/probe?host=" + encodeURIComponent(b) + "&port=22" + q).then(function (x) {
-          var row = P.sshRow(b, x);
-          if (row) progress(row); else { done++; }
-        }));
+        own(b + ":22", getJson("/api/pq/probe?host=" + encodeURIComponent(b) + "&port=22" + q).then(function (x) { var row = P.sshRow(b, x); if (row) { rows.push(row); progFeed(row); } }));
       }
+      if (ports && rows.some(function (r) { return r.host === "mail." + b && r.port === 443 && r.exists !== false; })) {
+        P.STARTTLS_PORTS.forEach(function (port) {
+          own("mail." + b + ":" + port, getJson("/api/pq/probe?host=" + encodeURIComponent("mail." + b) + "&port=" + port + q).then(function (x) {
+            var row = P.starttlsRow("mail." + b, port, x); if (row) { rows.push(row); progFeed(row); }
+          }));
+        });
+      }
+      stage("own", "run", 0, jobs.length);
       return Promise.all(jobs);
     }).then(function () {
-      if (rows.every(function (r) { return r.error === "not-configured"; })) { msg(out, ERR["not-configured"], "bad"); box.hidden = true; return; }
+      stage("own", "done");
+      if (rows.every(function (r) { return r.error === "not-configured"; })) { msg(out, ERR["not-configured"], "bad"); box.hidden = true; $("pqProg").hidden = true; return; }
       if (rows.some(function (r) { return r.error === "busy"; })) msg(out, ERR.busy, "bad"); else msg(out, "");
+      box.hidden = false;
       var rank = function (r) { return r.host === b ? 0 : r.host === "www." + b ? 1 : 2; };
       var shown = rows.filter(function (r) { return r.exists !== false; }), missing = rows.filter(function (r) { return r.exists === false; });
       shown.sort(function (x, y) { return rank(x) - rank(y) || (x.host < y.host ? -1 : x.host > y.host ? 1 : x.port - y.port); });
@@ -200,13 +298,87 @@
       $("pqGrade").textContent = g.letter || "?"; $("pqGrade").className = "pqgrade g-" + (g.letter || "none").toLowerCase();
       $("pqSummary").textContent = P.summary(b, g);
       lastPq = g.letter || ""; drawOverall();
-      // the note under the grade: CyberView's own handshake test on the main name
-      var main = g.main ? g.main.host : rows.some(function (r) { return r.host === b && r.exists !== false; }) ? b : "www." + b;
-      getJson("/api/pq/probe?host=" + encodeURIComponent(main) + (fresh ? "&fresh=1" : "")).then(function (x) {
-        if (current.domain === b) msg($("pqProbe"), P.probeNote(x));
-      });
+      stage("plan", "run"); progNow("Building your readiness plan…");
+      st.rows = rows;
+      return facts.then(function () { lastPlan = st; drawPlan(); stage("plan", "done"); progDone(); });
     }).then(function () { go.disabled = false; re.disabled = false; }, function () { go.disabled = false; re.disabled = false; });
   }
+  function getJson(u) {
+    return fetch(u, { cache: "no-store", credentials: "omit" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+  }
+
+  // ---- the readiness plan (pq-lib plan, deadlines, mosca, cbom) ----
+  var lastPlan = null;
+  function drawPlan() {
+    var st = lastPlan, sec = $("pqPlan");
+    if (!st || !sec || !current) return;
+    var region = $("pqRegion") ? $("pqRegion").value : "ca";
+    var plan = P.plan(current.domain, st.rows || [], st.probe, st.facts, region);
+    $("pqPlanSum").textContent = plan.summary;
+    var svc = $("pqSvc"); clear(svc);
+    plan.services.forEach(function (c) {
+      var d = el("div", "pqsvccard " + (c.gaps.length ? (c.pq ? "part" : "none") : "all"));
+      d.appendChild(el("strong", "", c.label));
+      d.appendChild(el("span", "pqsvcnum", c.pq + " / " + c.total));
+      d.appendChild(el("span", "", c.gaps.length ? c.gaps.length + " not post-quantum" : "all post-quantum"));
+      if (c.weight >= 3) d.appendChild(el("span", "pqrisk", "high harvest-now risk"));
+      svc.appendChild(d);
+    });
+    var ol = $("pqSteps"); clear(ol);
+    plan.steps.forEach(function (x) {
+      var li = el("li", "pqstep " + x.when);
+      li.appendChild(el("span", "pqwhen", x.when === "now" ? "Now" : x.when === "next" ? "Next" : "Plan"));
+      var t = el("div"); t.appendChild(el("strong", "", x.title)); t.appendChild(el("span", "", x.text));
+      if (safeUrl(x.url) !== "#") { var a = el("a", "plink", "Source"); a.href = safeUrl(x.url); a.target = "_blank"; a.rel = "noopener noreferrer"; t.appendChild(a); }
+      li.appendChild(t); ol.appendChild(li);
+    });
+    drawDeadlines(); drawMosca();
+    sec.hidden = false;
+  }
+  function drawDeadlines() {
+    var region = $("pqRegion") ? $("pqRegion").value : "ca", r = P.REGIONS[region] || P.REGIONS.ca, ol = $("pqDead");
+    if (!ol) return;
+    clear(ol);
+    P.deadlines(region, Date.now()).forEach(function (d) {
+      var li = el("li", "pqdl" + (d.past ? " past" : d.days < 3 * 365 ? " soon" : ""));
+      li.appendChild(el("span", "pqdldate", d.date.slice(0, 4) === d.date.slice(0, 4) && /-12-31$/.test(d.date) ? "End of " + d.date.slice(0, 4) : d.date));
+      li.appendChild(el("span", "pqdlwhat", d.what));
+      li.appendChild(el("span", "pqdlleft", d.past ? "passed" : d.days > 730 ? Math.round(d.days / 365.25 * 10) / 10 + " years left" : d.days + " days left"));
+      ol.appendChild(li);
+    });
+    var src = $("pqDeadSrc"); clear(src);
+    src.appendChild(el("span", "", "Source: "));
+    var a = el("a", "", r.by); a.href = safeUrl(r.url); a.target = "_blank"; a.rel = "noopener noreferrer"; src.appendChild(a);
+  }
+  function drawMosca() {
+    var ul = $("pqMosca"); if (!ul) return;
+    var m = P.mosca($("pqShelf").value, $("pqMig").value, new Date().getUTCFullYear());
+    clear(ul);
+    ul.appendChild(el("li", "pqmline", "Traffic sent until your migration is done (about " + m.migrated_by + ") must stay secret until " + m.exposed_until + "."));
+    m.scenarios.forEach(function (s) {
+      ul.appendChild(el("li", "pqmline " + (s.at_risk ? "risk" : "ok"),
+        "If a quantum computer able to break today's key exchange arrives by " + s.year + " (experts put the chance of that within " + s.years + " years at " + s.chance + "): " +
+        (s.at_risk ? "traffic recorded today could be read " + (-s.margin) + " year" + (s.margin === -1 ? "" : "s") + " before it stops mattering. Move sooner, or shorten what must stay secret." : "you finish with " + s.margin + " year" + (s.margin === 1 ? "" : "s") + " to spare.")));
+    });
+    var src = $("pqMoscaSrc"); clear(src);
+    src.appendChild(el("span", "", "Mosca's rule: if the years data must stay secret plus the years migration takes exceed the years until a quantum computer exists, recorded data is at risk. Expert ranges: "));
+    var a = el("a", "", P.CRQC_SOURCE.by); a.href = safeUrl(P.CRQC_SOURCE.url); a.target = "_blank"; a.rel = "noopener noreferrer"; src.appendChild(a);
+    src.appendChild(el("span", "", ". Nobody knows the date; plan for the range."));
+  }
+  function downloadCbom() {
+    var st = lastPlan; if (!st || !current) return;
+    var id = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : "00000000-0000-4000-8000-000000000000";
+    var bom = P.cbom(current.domain, st.rows || [], st.probe, st.facts, id, new Date().toISOString().replace(/\.\d+Z$/, "Z"));
+    var url = URL.createObjectURL(new Blob([JSON.stringify(bom, null, 2)], { type: "application/vnd.cyclonedx+json" })), a = el("a");
+    a.href = blobUrl(url); a.download = "cbom-" + current.domain + "-" + new Date().toISOString().slice(0, 10) + ".cdx.json";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+  }
+  safe(function () {
+    var r = $("pqRegion"); if (r) r.addEventListener("change", function () { safe(drawPlan); });
+    ["pqShelf", "pqMig"].forEach(function (id) { var n = $(id); if (n) n.addEventListener("input", function () { safe(drawMosca); }); });
+    var c = $("pqCbom"); if (c) c.addEventListener("click", function () { safe(downloadCbom); });
+  });
   function getJson(u) {
     return fetch(u, { cache: "no-store", credentials: "omit" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
   }

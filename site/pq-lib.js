@@ -5,8 +5,13 @@
   var L = {};
   var BLOCKED = /(^|\.)(localhost|local|internal|intranet|lan|home|corp|test|example|invalid|onion|arpa)$/;
   var NAME = /^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z][a-z0-9-]{0,61}[a-z0-9]$/;
-  L.SUBS = ["api", "app", "login", "auth", "sso", "my", "portal", "secure", "admin", "vpn", "mail"];
+  L.SUBS = ["api", "app", "login", "auth", "sso", "my", "portal", "secure", "admin", "vpn", "remote", "sslvpn", "gateway", "mail", "webmail", "owa", "autodiscover"];
   L.WEB_PORTS = [8443, 853];
+  /** Names that are usually remote access (VPN) portals, and the SSL VPN ports tried on them (Fortinet's 10443, and 4443). */
+  L.REMOTE = ["vpn", "remote", "sslvpn", "gateway", "citrix", "access", "gp", "ra"];
+  L.VPN_PORTS = [10443, 4443];
+  /** STARTTLS mail ports tried on mail.<domain> by CyberView's own test (Radar's cannot reach them). */
+  L.STARTTLS_PORTS = [587, 143, 110];
   L.MAIL_PORTS = [993, 995, 465];
   L.MAX_BULK = 25;
 
@@ -39,13 +44,18 @@
     function exists(h) { return rows.some(function (r) { return r.host === h && r.port === 443 && r.exists !== false; }); }
     [b, "www." + b].forEach(function (h) { if (exists(h)) L.WEB_PORTS.forEach(function (p) { out.push({ host: h, port: p }); }); });
     if (exists("mail." + b)) L.MAIL_PORTS.forEach(function (p) { out.push({ host: "mail." + b, port: p }); });
+    rows.forEach(function (r) {
+      var first = String(r.host || "").split(".")[0];
+      if (r.port === 443 && r.exists !== false && L.REMOTE.indexOf(first) >= 0 && r.host.slice(-(b.length + 1)) === "." + b)
+        L.VPN_PORTS.forEach(function (p) { if (!out.some(function (o) { return o.host === r.host && o.port === p; })) out.push({ host: r.host, port: p }); });
+    });
     return out;
   };
 
   /** Rows that answered the TLS test (a pq true or false), and rows that answer but not with TLS 1.3 (reason "tls"):
    *  those cannot agree a post-quantum key exchange, so they count as "no" rather than being left out of the grade. */
   function answered(rows) {
-    return rows.filter(function (r) { return typeof r.pq === "boolean" || (r.exists !== false && r.reason === "tls"); })
+    return rows.filter(function (r) { return typeof r.pq === "boolean" || (r.exists !== false && (r.reason === "tls" || r.reason === "plain")); })
       .map(function (r) {
         // an obsolete Kyber draft is not what current browsers get: it counts as "no" too
         if (typeof r.pq === "boolean" && !(r.pq && r.draft)) return r;
@@ -114,7 +124,7 @@
   L.label = function (row) {
     if (row.exists === false) return { text: "Not in DNS", cls: "none", note: "" };
     if (row.pq === true && row.draft) return { text: "Draft only", cls: "no", note: "Agrees only an obsolete Kyber draft, which current browsers no longer offer, so they get a classical connection. Move to X25519MLKEM768." };
-    if (row.pq === true) return { text: "Yes", cls: "yes", note: row.by === "probe" ? "From CyberView's own handshake test (Radar's test gave no answer)." : "" };
+    if (row.pq === true) return { text: "Yes", cls: "yes", note: row.by === "probe" && !row.note ? "From CyberView's own handshake test (Radar's test gave no answer)." : "" };
     if (row.pq === false) return { text: "No", cls: "no", note: "" };
     var e = row.error, r = row.reason;
     if (e === "busy") return { text: "Busy", cls: "none", note: "Too many tests right now; Retest in a minute." };
@@ -123,6 +133,7 @@
     if (r === "timeout") return { text: "Timed out", cls: "none", note: "No answer in time; it may block tests." };
     if (r === "dns") return { text: "Not in DNS", cls: "none", note: "" };
     if (r === "tls") return { text: "No TLS 1.3", cls: "no", note: "Answers, but not with TLS 1.3, so no post-quantum key exchange is possible." };
+    if (r === "plain") return { text: "No encryption", cls: "no", note: "Answers, but does not offer STARTTLS, so mail here travels unencrypted." };
     return { text: "No TLS 1.3 answer", cls: "none", note: "Nothing answered a TLS 1.3 test here: the port may be closed or the service may block tests." };
   };
 
@@ -139,9 +150,12 @@
     }
     var t = res.tls;
     if (t.tls === "1.2") return who + ": the server speaks only TLS 1.2, where no post-quantum key exchange exists. Enabling TLS 1.3 is the first step.";
-    if (t.chosen_pq) return who + " agrees: offered post-quantum and classical groups, the server picks " + clean(t.chosen) + ".";
+    var all = Array.isArray(t.groups) ? t.groups.map(clean).filter(Boolean) : [];
+    var also = all.length > 1 ? " It supports " + all.length + " post-quantum groups: " + all.join(", ") + "." : "";
+    var k1024 = t.mlkem1024 ? " That includes ML-KEM-1024, which CNSA 2.0 and Australia's ISM require." : all.length ? " None of them is ML-KEM-1024, which CNSA 2.0 (US national security systems) and Australia's ISM require." : "";
+    if (t.chosen_pq) return who + " agrees: offered post-quantum and classical groups, the server picks " + clean(t.chosen) + "." + also + k1024;
     if (t.supports_pq === true && t.draft_only) return who + ": the server only supports the obsolete " + clean(t.supports) + " draft, which current browsers no longer offer.";
-    if (t.supports_pq === true) return who + ": the server supports " + clean(t.supports) + " but picked " + clean(t.chosen) + " when offered both, so clients that also offer classical groups can end up classical. Make the post-quantum hybrid its first choice.";
+    if (t.supports_pq === true) return who + ": the server supports " + clean(t.supports) + " but picked " + clean(t.chosen) + " when offered both, so clients that also offer classical groups can end up classical. Make the post-quantum hybrid its first choice." + also + k1024;
     if (t.supports_pq === false) return who + ": the server picked " + (clean(t.chosen) || "a classical group") + " and supports no post-quantum group.";
     return "";
   };
@@ -155,6 +169,22 @@
     var sw = String(s.software || "").replace(/[^\w .+~-]/g, "").slice(0, 60);
     return { host: b, port: 22, pq: pq.length > 0, kex: pq[0] || String(s.first || "").replace(/[^\w@.+-]/g, "").slice(0, 60), issues: [], by: "ssh",
       note: (pq.length ? "SSH server offers " + pq.slice(0, 3).join(", ") + "." : "SSH server offers no post-quantum key exchange (OpenSSH 9.0 and later have one; 10.0 uses it by default).") + (sw ? " Software: " + sw + "." : "") };
+  };
+
+  /** CyberView's own test on a STARTTLS mail port (587, 143, 110) -> a table row, or null when nothing answered. */
+  var STARTTLS_NAME = { 587: "SMTP submission", 143: "IMAP", 110: "POP3" };
+  L.starttlsRow = function (host, port, res) {
+    var h = L.clean(host);
+    if (!h || !res || typeof res !== "object" || res.exists === false) return null;
+    var what = (STARTTLS_NAME[port] || "mail") + " with STARTTLS. Tested by CyberView's own handshake test.";
+    if (res.error === "no-starttls") return { host: h, port: port, error: "unreachable", reason: "plain", issues: [], by: "probe" };
+    var t = res.tls && typeof res.tls === "object" ? res.tls : null;
+    if (!t) return null;
+    if (t.tls === "1.2") return { host: h, port: port, error: "unreachable", reason: "tls", issues: [], by: "probe", note: what };
+    if (!t.chosen) return null;
+    var groups = Array.isArray(t.groups) ? t.groups.map(function (x) { return String(x).replace(/[^\w.-]/g, ""); }).filter(Boolean) : [];
+    return { host: h, port: port, pq: t.chosen_pq === true, kex: String(t.chosen).replace(/[^\w.-]/g, "").slice(0, 60), issues: [], by: "probe",
+      note: what + (!t.chosen_pq && groups.length ? " It supports " + groups[0] + " but picked a classical group." : "") };
   };
 
   /** Should a failed test be tried once more? (busy, or no answer that gave no reason) */
@@ -297,6 +327,16 @@
     }
     if (p.ipv6 === true) add("ipv6", "IPv6", "good", d + " has an IPv6 address as well as IPv4.");
     else if (p.ipv6 === false) add("ipv6", "IPv6", "info", d + " has no IPv6 address; visitors on IPv6-only networks reach it through translation.");
+    if (p.edge && typeof p.edge === "object" && p.edge.provider) add("edge", "Where encryption ends", "Visitors' encrypted connections to " + d + " end at " + String(p.edge.provider).replace(/[^\w .-]/g, "").slice(0, 40) +
+      " (told by its " + String(p.edge.by || "").replace(/[^\w ]/g, "").slice(0, 20) + "), so its post-quantum setting is what visitors get; the connection on to the site's own server is separate.");
+    else if (typeof p.server === "string" && p.server) add("edge", "Where encryption ends", d + "'s server names itself " + p.server.replace(/[^\w .\/()+;,:~-]/g, "").slice(0, 60) + "; the readiness plan below gives the setting for it.");
+    if (p.https_rr && typeof p.https_rr === "object") {
+      var alpn = Array.isArray(p.https_rr.alpn) ? p.https_rr.alpn.map(function (x) { return String(x).replace(/[^\w.-]/g, ""); }) : [];
+      add("https-rr", "HTTPS record", (alpn.indexOf("h3") >= 0 ? "Advertises HTTP/3: browsers may connect over QUIC, whose handshake this check does not test (it tests TLS over TCP). " : "Publishes an HTTPS DNS record" + (alpn.length ? " (" + alpn.join(", ") + "). " : ". ")) +
+        (p.https_rr.ech ? "Encrypted Client Hello is published, so the site name is hidden from the network." : "No Encrypted Client Hello key is published."));
+    }
+    if (Array.isArray(p.dnssec_algs) && p.dnssec_algs.length && p.dnssec === true) add("dnssec-alg", "DNSSEC signing algorithm", "Signed with " + p.dnssec_algs.map(function (x) { return String(x).replace(/[^\w -]/g, ""); }).join(" and ") +
+      ": classical, like DNSSEC everywhere today. Forging it needs a quantum computer at the time of the lookup, so it is not a harvest-now risk; DNSSEC has no post-quantum algorithm in general use yet.");
     if (p.dnssec === "bogus") add("dnssec-bogus", "DNSSEC", "bad", "DNSSEC is broken for " + d + ": its signatures do not validate, so resolvers that check DNSSEC (Cloudflare's, Google's, most ISPs') cannot reach it at all.");
     else if (p.dnssec === true) add("dnssec", "DNSSEC", "good", "DNS answers for " + d + " are signed and were validated.");
     else if (p.dnssec === false) add("dnssec", "DNSSEC", "warn", "DNS answers are not signed with DNSSEC, so a forged answer cannot be detected.");
@@ -410,6 +450,199 @@
     if (!c) return null;
     if (!k) return { key: "takeover", title: title, state: "good", text: "None of the " + c + " names checked points at a deleted cloud service name." };
     return { key: "takeover", title: title, state: "bad", text: k + " name" + (k === 1 ? "" : "s") + " under " + d + " point" + (k === 1 ? "s" : "") + " at " + (k === 1 ? "a name" : "names") + " on " + (sv.join(", ") || "a cloud service") + " that no longer exist" + (k === 1 ? "s" : "") + ". Anyone who registers that name there could serve content on " + d + ". The owner can find them by checking CNAME records against their cloud accounts; CyberView does not list them, so this is not a list of targets." };
+  };
+
+  // ---------------------------------------------------------------- the readiness plan (owner, 2026-12-10)
+
+  /** Which kind of service a tested name and port is, and how much harvest-now-decrypt-later exposure it carries
+   *  (weight 3: long-lived secrets cross it: remote access, mail, SSH, sign-in; 2: APIs, admin, DNS; 1: public websites). */
+  var MAILN = ["mail", "webmail", "owa", "autodiscover", "smtp", "imap", "pop", "pop3", "mx", "exchange", "outlook"];
+  var IDN = ["login", "auth", "sso", "id", "idp", "accounts", "account", "adfs", "sts", "okta", "signin"];
+  L.CLASSES = {
+    remote: { label: "Remote access (VPN)", noun: "remote access (VPN)", weight: 3 }, mail: { label: "Mail", noun: "mail", weight: 3 },
+    ssh: { label: "SSH", noun: "SSH", weight: 3 }, identity: { label: "Sign-in", noun: "sign-in", weight: 3 }, api: { label: "APIs", noun: "APIs", weight: 2 },
+    admin: { label: "Admin panels", noun: "admin panels", weight: 2 }, dns: { label: "DNS over TLS", noun: "DNS over TLS", weight: 2 }, web: { label: "Websites", noun: "websites", weight: 1 }
+  };
+  L.serviceOf = function (row) {
+    var port = +row.port, first = String(row.host || "").split(".")[0];
+    if (port === 22) return "ssh";
+    if ([993, 995, 465, 587, 143, 110].indexOf(port) >= 0 || MAILN.indexOf(first) >= 0) return "mail";
+    if (port === 853) return "dns";
+    if (L.VPN_PORTS.indexOf(port) >= 0 || L.REMOTE.indexOf(first) >= 0) return "remote";
+    if (IDN.indexOf(first) >= 0) return "identity";
+    if (first === "api" || /^api[\d-]/.test(first)) return "api";
+    if (port === 8443 || first === "admin") return "admin";
+    return "web";
+  };
+
+  /** Rows that answered, grouped by kind of service, most exposed first:
+   *  [{ key, label, weight, total, pq, gaps: ["host:port", ...] }]. A TLS 1.2-only or draft-only name is a gap. */
+  L.exposure = L.exposure || null;
+  L.services = function (rows) {
+    var by = {};
+    (rows || []).forEach(function (r) {
+      if (r.exists === false) return;
+      var answered = typeof r.pq === "boolean" || r.reason === "tls" || r.reason === "plain";
+      if (!answered) return;
+      var k = L.serviceOf(r), c = by[k] || (by[k] = { key: k, label: L.CLASSES[k].label, noun: L.CLASSES[k].noun, weight: L.CLASSES[k].weight, total: 0, pq: 0, gaps: [] });
+      c.total++;
+      if (r.pq === true && !r.draft) c.pq++; else c.gaps.push(r.host + ":" + r.port);
+    });
+    return Object.keys(by).map(function (k) { return by[k]; })
+      .sort(function (a, b) { return (b.gaps.length ? 1 : 0) - (a.gaps.length ? 1 : 0) || b.weight - a.weight || b.gaps.length - a.gaps.length; });
+  };
+
+  /** Migration deadlines by jurisdiction, each with its official source. Dates are the end of the year named unless shown. */
+  L.REGIONS = {
+    ca: { name: "Canada", by: "Canadian Centre for Cyber Security, ITSM.40.001", url: "https://www.cyber.gc.ca/en/guidance/roadmap-migration-post-quantum-cryptography-government-canada-itsm40001",
+      items: [["2026-04-30", "Federal departments have an initial migration plan (then report yearly)"], ["2031-12-31", "High-priority systems migrated"], ["2035-12-31", "All remaining systems migrated"]] },
+    us: { name: "United States (federal)", by: "NIST IR 8547 (final, October 2026), Executive Order 14412 and OMB M-26-15", url: "https://csrc.nist.gov/pubs/ir/8547/final",
+      items: [["2030-12-31", "High-value assets and high-impact systems use post-quantum key establishment"], ["2031-01-01", "RSA, ECDH and ECDSA deprecated at every key size"], ["2031-12-31", "High-value assets and high-impact systems use post-quantum signatures"], ["2036-01-01", "RSA, ECDH and ECDSA disallowed"]] },
+    nss: { name: "US national security systems (CNSA 2.0)", by: "NSA, CNSA 2.0", url: "https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/1/CSI_CNSA_2.0_FAQ_.PDF", needs1024: true,
+      items: [["2025-12-31", "Web servers and cloud services support and prefer CNSA 2.0 (ML-KEM-1024)"], ["2026-12-31", "VPNs and routers support and prefer CNSA 2.0"], ["2030-12-31", "VPNs and routers use CNSA 2.0 only"], ["2033-12-31", "Web servers and cloud services use CNSA 2.0 only"]] },
+    eu: { name: "European Union", by: "EU Coordinated Implementation Roadmap (June 2025)", url: "https://digital-strategy.ec.europa.eu/en/library/coordinated-implementation-roadmap-transition-post-quantum-cryptography",
+      items: [["2026-12-31", "Member States have national plans; pilots for high- and medium-risk uses"], ["2030-12-31", "High-risk uses migrated (critical infrastructure, data secret for 10+ years)"], ["2035-12-31", "Medium- and low-risk uses migrated as far as feasible"]] },
+    uk: { name: "United Kingdom", by: "NCSC, Timelines for migration to post-quantum cryptography", url: "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines",
+      items: [["2028-12-31", "Migration goals set, full discovery done, initial plan built"], ["2031-12-31", "Highest-priority migration done, plan refined"], ["2035-12-31", "Migration of all systems, services and products complete"]] },
+    au: { name: "Australia", by: "ASD, Information Security Manual and Planning for post-quantum cryptography", url: "https://www.cyber.gov.au/business-government/secure-design/planning-for-post-quantum-cryptography", needs1024: true,
+      items: [["2026-12-31", "A refined transition plan"], ["2030-12-31", "Traditional asymmetric cryptography (RSA, DH, ECDH, ECDSA) no longer used; ML-KEM-1024 for key agreement"]] }
+  };
+  /** Pure: a region's milestones with how far away each is from `now` (ms): [{ date, what, days, past }]. */
+  L.deadlines = function (region, now) {
+    var r = L.REGIONS[region] || L.REGIONS.ca, t = Number.isFinite(now) ? now : Date.now();
+    return r.items.map(function (x) { var d = Date.parse(x[0] + "T23:59:59Z"), days = Math.floor((d - t) / 86400000); return { date: x[0], what: x[1], days: days, past: days < 0 }; });
+  };
+
+  /** Mosca's inequality: data sent before migration ends stays exposed until (migration end + how long it must stay secret).
+   *  If that is later than a cryptographically relevant quantum computer (CRQC) arrives, recorded traffic can be read.
+   *  Scenarios are the Global Risk Institute's Quantum Threat Timeline Report 2025 expert survey ranges. */
+  L.CRQC = [{ years: 10, chance: "28% to 49%" }, { years: 15, chance: "51% to 70%" }];
+  L.CRQC_SOURCE = { by: "Global Risk Institute, Quantum Threat Timeline Report 2025", url: "https://globalriskinstitute.org/publication/quantum-threat-timeline-report-2025b/" };
+  L.mosca = function (shelfYears, migrateYears, nowYear) {
+    var x = Math.max(0, Math.min(100, Math.floor(+shelfYears || 0))), y = Math.max(0, Math.min(30, Math.floor(+migrateYears || 0))), n = Math.floor(+nowYear || new Date().getUTCFullYear());
+    var until = n + y + x;
+    return { shelf: x, migrate: y, migrated_by: n + y, exposed_until: until,
+      scenarios: L.CRQC.map(function (c) { var at = n + c.years; return { years: c.years, year: at, chance: c.chance, at_risk: until > at, margin: at - until }; }) };
+  };
+
+  /** What to change, by what terminates TLS: the edge network first (visitors' encryption ends there), then the server
+   *  software from its Server header. -> { who, text, url } or null. Every claim here is from the vendor's own page. */
+  L.fixFor = function (server, edge) {
+    var e = edge && edge.provider ? String(edge.provider) : "", sv = String(server || "");
+    if (e === "Cloudflare") return { who: "Cloudflare", text: "Visitors' encryption ends at Cloudflare's edge, which offers X25519MLKEM768. The connection from Cloudflare to your own server is separate: give the origin post-quantum TLS 1.3 too.", url: "" };
+    if (e === "Akamai") return { who: "Akamai", text: "Akamai turned on X25519MLKEM768 by default for client connections on its Enhanced TLS network (generally available August 2026); the Akamai-to-origin leg is opt-in, so turn it on and give the origin post-quantum TLS 1.3.", url: "https://www.akamai.com/blog/security/future-proofing-internet-akamai-achieves-end-to-end-pqc" };
+    if (e === "Fastly") return { who: "Fastly", text: "Fastly offers ML-KEM to clients (since April 2025) and to origins when it is turned on for the backend (since January 2026); the origin must support TLS 1.3 with X25519MLKEM768.", url: "https://www.fastly.com/blog/post-quantum-key-exchange-origins/" };
+    if (e) return { who: e, text: "Visitors' encryption ends at " + e + "'s edge: check its post-quantum setting for client connections and for the connection back to your server.", url: "" };
+    if (/^nginx/i.test(sv)) return { who: "nginx", text: "Run nginx on OpenSSL 3.5 or later, which offers X25519MLKEM768 first by default (leave ssl_ecdh_curve at its default), or set: ssl_ecdh_curve X25519MLKEM768:X25519:prime256v1;", url: "" };
+    if (/^Apache(\/|$| )/i.test(sv)) return { who: "Apache httpd", text: "With OpenSSL 3.5 or later: SSLOpenSSLConfCmd Groups X25519MLKEM768:X25519:secp256r1", url: "" };
+    if (/^Microsoft-IIS/i.test(sv) || /^Microsoft-HTTPAPI/i.test(sv)) return { who: "Windows (Schannel)", text: "Windows Server 2025 has hybrid ML-KEM in TLS 1.3 from the July 14, 2026 update (KB5099536), switched off by default: turn the ML-KEM groups on. Microsoft's Windows TLS 1.3 and post-quantum FAQ explains how.", url: "https://techcommunity.microsoft.com/blog/post-quantum-crypto-tech-blog/windows-tls-1-3-and-post-quantum-crypto-faq/4556389" };
+    if (/coyote|jetty|tomcat/i.test(sv)) return { who: "Java", text: "JDK 27 offers X25519MLKEM768 first by default (JEP 527); older JDKs have no post-quantum TLS.", url: "https://openjdk.org/jeps/527" };
+    return { who: "", text: "Use a TLS library with ML-KEM and put X25519MLKEM768 first: OpenSSL 3.5 or later, BoringSSL, Go 1.24 or later, Java 27, or Windows Server 2025 with the July 2026 update.", url: "" };
+  };
+  /** Advice by kind of service for hosts other than the main site (their software is not known from here). */
+  L.CLASS_FIX = {
+    mail: { text: "Mail servers take this from their TLS library: run them on OpenSSL 3.5 or later, or on Windows Server 2025 with the July 2026 update and the ML-KEM groups turned on, and check their own group or curve settings do not leave X25519MLKEM768 out.", url: "" },
+    remote: { text: "Ask the VPN vendor for a release with hybrid ML-KEM in its TLS handshake (and in IKEv2 for IPsec), then upgrade: remote access carries credentials and internal traffic for years.", url: "" }
+  };
+  L.SSH_FIX = { text: "OpenSSH 9.0 and later offer sntrup761x25519-sha512, 9.9 and later mlkem768x25519-sha256 (the default since 10.0): update the server, or check KexAlgorithms has not removed them.", url: "https://www.openssh.com/pq.html" };
+
+  /** Pure: everything learned -> the plan: { summary, steps: [{ when: "now"|"next"|"plan", title, text, url }] }.
+   *  probe: /api/pq/probe on the main name; p: the posture facts; region: a key of REGIONS. */
+  L.plan = function (domain, rows, probe, p, region) {
+    var b = L.base(domain) || "this domain", steps = [], reg = L.REGIONS[region] || L.REGIONS.ca;
+    var svc = L.services(rows), t = probe && probe.tls && typeof probe.tls === "object" ? probe.tls : null;
+    var fix = L.fixFor(p && p.server, p && p.edge);
+    function add(when, title, text, url) { steps.push({ when: when, title: title, text: text, url: url || "" }); }
+    var list = function (a) { return a.slice(0, 4).join(", ") + (a.length > 4 ? " and " + (a.length - 4) + " more" : ""); };
+    var tls12 = (rows || []).filter(function (r) { return r.exists !== false && r.reason === "tls"; }).map(function (r) { return r.host + ":" + r.port; });
+    if (t && t.tls === "1.2" && tls12.indexOf(b + ":443") < 0) tls12.unshift(b + ":443");
+    if (tls12.length) add("now", "Turn on TLS 1.3", "Post-quantum key exchange exists only in TLS 1.3. These answer with TLS 1.2 only: " + list(tls12) + ".");
+    // the software named by the main site's Server header (or its edge) only says how the main site is run: other hosts
+    // (mail, VPN, sign-in) are usually other machines, so they get the advice for their kind of service instead
+    var mainNames = [b, "www." + b];
+    svc.forEach(function (c) {
+      var gaps = c.gaps.filter(function (g) { return tls12.indexOf(g) < 0; });     // TLS 1.2-only names are in the step above
+      if (!gaps.length) return;
+      var onMain = gaps.every(function (g) { return mainNames.indexOf(g.split(":")[0]) >= 0; });
+      var how = c.key === "ssh" ? L.SSH_FIX : onMain ? fix : L.CLASS_FIX[c.key] || L.fixFor("", null);
+      add(c.weight >= 3 ? "now" : "next", "Make " + c.noun + " post-quantum",
+        (c.weight >= 3 ? "Traffic here carries long-lived secrets (credentials, internal data), the first target for harvest now, decrypt later. " : "") +
+        gaps.length + " of " + c.total + " not post-quantum: " + list(gaps) + ". " + how.text, how.url);
+    });
+    if (t && t.supports_pq === true && !t.chosen_pq && !t.draft_only) add("now", "Prefer the post-quantum group on " + b, b + " supports " + String(t.supports).replace(/[^\w.-]/g, "") + " but picks " + String(t.chosen).replace(/[^\w.-]/g, "") + " when a client offers both. Put X25519MLKEM768 first in the server's group list.", fix.url);
+    if (reg.needs1024 && t && t.tls === "1.3" && !t.mlkem1024) add("next", "Add ML-KEM-1024", reg.name + " requires ML-KEM-1024 for key establishment; " + b + " offers no ML-KEM-1024 group. Add MLKEM1024 (the CNSA 2.0 TLS profile) or the SecP384r1MLKEM1024 hybrid alongside X25519MLKEM768.", reg.url);
+    if (p && p.edge && p.edge.provider && fix.who === p.edge.provider) add("next", "Cover the second leg", "The connection from " + p.edge.provider + " to your own server is encrypted separately; a recording of that leg is as useful to an attacker as the first. " + fix.text, fix.url);
+    if (p && p.mx === true) add("next", "Ask about inbound mail", "Mail from other servers arrives on port 25, which CyberView cannot test: Cloudflare's network, where the checker runs, does not allow outbound port 25. Ask your mail provider or check your mail server's TLS library: the same ML-KEM groups apply to SMTP STARTTLS.");
+    var c = p && p.certs && typeof p.certs === "object" ? p.certs : null;
+    if (c && Number.isFinite(c.newest_days) && c.newest_days > 100) add("plan", "Automate certificate renewal", "The newest certificate is valid for " + c.newest_days + " days. Public certificates are capped at 100 days from March 15, 2027 and 47 days from March 15, 2029 (CA/Browser Forum ballot SC-081), and automated renewal is also how certificates will move to post-quantum signatures.", "https://cabforum.org/2025/04/11/ballot-sc081v3-introduce-schedule-of-reducing-validity-and-data-reuse-periods/");
+    add("plan", "Plan for post-quantum certificates", "Certificates and DNSSEC still sign with RSA or ECDSA everywhere on the public web. That is not a harvest-now risk, but the timeline you picked (" + reg.name + ") retires them too: keep an inventory and choose suppliers who will support ML-DSA.", reg.url);
+    add("plan", "Add this to your cryptographic inventory", "Download the CBOM (CycloneDX) below and keep it with your inventory; retest after each change.");
+    var tested = svc.reduce(function (a, x) { return a + x.total; }, 0), ok = svc.reduce(function (a, x) { return a + x.pq; }, 0);
+    var worst = svc.filter(function (x) { return x.gaps.length && x.weight >= 3; }).map(function (x) { return x.noun; });
+    var joined = worst.length > 1 ? worst.slice(0, -1).join(", ") + " and " + worst[worst.length - 1] : worst.join("");
+    var summary = tested ? ok + " of " + tested + " tested services on " + b + " are post-quantum" + (worst.length ? "; the riskiest gaps are " + joined + "." : ".") : "";
+    return { summary: summary, steps: steps, services: svc };
+  };
+
+  // ---------------------------------------------------------------- the CBOM (CycloneDX 1.6, made in the browser)
+  var KEX = {
+    X25519MLKEM768: { prim: "kem", ps: "768", curve: "x25519", q: 3, c: 128 }, SecP256r1MLKEM768: { prim: "kem", ps: "768", curve: "secp256r1", q: 3, c: 128 },
+    SecP384r1MLKEM1024: { prim: "kem", ps: "1024", curve: "secp384r1", q: 5, c: 192 }, MLKEM512: { prim: "kem", ps: "512", q: 1, c: 128 },
+    MLKEM768: { prim: "kem", ps: "768", q: 3, c: 192 }, MLKEM1024: { prim: "kem", ps: "1024", q: 5, c: 256 },
+    X25519Kyber768Draft00: { prim: "kem", ps: "768", curve: "x25519", q: 3, c: 128 },
+    X25519: { prim: "key-agree", curve: "x25519", q: 0, c: 128 }, secp256r1: { prim: "key-agree", curve: "secp256r1", q: 0, c: 128 },
+    secp384r1: { prim: "key-agree", curve: "secp384r1", q: 0, c: 192 }, P256: { prim: "key-agree", curve: "secp256r1", q: 0, c: 128 },
+    "mlkem768x25519-sha256": { prim: "kem", ps: "768", curve: "x25519", q: 3, c: 128 }, "sntrup761x25519-sha512": { prim: "kem", ps: "761", curve: "x25519", q: 1, c: 128 },
+    "curve25519-sha256": { prim: "key-agree", curve: "x25519", q: 0, c: 128 }
+  };
+  /** Pure: findings -> a CycloneDX 1.6 BOM object with cryptographic-asset components (algorithms and the TLS and SSH
+   *  endpoints that use them). serial: a UUID made by the caller; now: an ISO time. Nothing is sent anywhere. */
+  L.cbom = function (domain, rows, probe, p, serial, now) {
+    var b = L.base(domain), algs = {}, comps = [];
+    function alg(name) {
+      var n = String(name || "").replace(/[^\w@.-]/g, "").slice(0, 60);
+      if (!n) return "";
+      var ref = "crypto/algorithm/" + n;
+      if (!algs[ref]) {
+        var k = KEX[n] || KEX[n.replace(/@.*$/, "")] || null, ap = { primitive: k ? k.prim : "unknown", cryptoFunctions: k && k.prim === "kem" ? ["keygen", "encapsulate", "decapsulate"] : ["keygen", "keyderive"] };
+        if (k && k.ps) ap.parameterSetIdentifier = k.ps;
+        if (k && k.curve) ap.curve = k.curve;
+        if (k) { ap.classicalSecurityLevel = k.c; ap.nistQuantumSecurityLevel = k.q; }
+        algs[ref] = { type: "cryptographic-asset", name: n, "bom-ref": ref, cryptoProperties: { assetType: "algorithm", algorithmProperties: ap } };
+      }
+      return ref;
+    }
+    (rows || []).forEach(function (r) {
+      if (r.exists === false || !(typeof r.pq === "boolean" || r.reason === "tls")) return;     // no TLS at all: nothing to list
+      var ssh = +r.port === 22, refs = [], a = r.kex ? alg(r.kex) : "";
+      if (a) refs.push(a);
+      var props = [{ name: "cyberview:host", value: r.host }, { name: "cyberview:port", value: String(r.port) },
+        { name: "cyberview:post-quantum", value: r.pq === true && !r.draft ? "true" : "false" },
+        { name: "cyberview:service", value: L.serviceOf(r) },
+        { name: "cyberview:source", value: ssh ? "CyberView SSH key exchange offer" : r.by === "probe" ? "CyberView handshake test" : "Cloudflare Radar post-quantum TLS test" }];
+      if (r.reason === "tls") props.push({ name: "cyberview:note", value: "no TLS 1.3" });
+      var pp = { type: ssh ? "ssh" : "tls" };
+      if (!ssh && r.reason !== "tls") pp.version = "1.3";
+      if (refs.length) pp.cryptoRefArray = refs;
+      comps.push({ type: "cryptographic-asset", name: (ssh ? "SSH " : "TLS ") + r.host + ":" + r.port, "bom-ref": "crypto/protocol/" + (ssh ? "ssh" : "tls") + "@" + r.host + ":" + r.port,
+        cryptoProperties: { assetType: "protocol", protocolProperties: pp }, properties: props });
+    });
+    var t = probe && probe.tls && typeof probe.tls === "object" ? probe.tls : null;
+    if (t && Array.isArray(t.groups)) t.groups.forEach(alg);
+    var c = p && p.certs && typeof p.certs === "object" ? p.certs : null;
+    (c && Array.isArray(c.keys) ? c.keys : []).forEach(function (k) {
+      var m = /^(RSA) (\d+)$|^(ECDSA) (P-\d+)$/.exec(String(k)), ref = "crypto/algorithm/certificate-key-" + String(k).replace(/[^\w-]/g, "-");
+      if (!m || algs[ref]) return;
+      var ap = { primitive: "signature", cryptoFunctions: ["sign", "verify"], nistQuantumSecurityLevel: 0 };
+      if (m[1]) ap.parameterSetIdentifier = m[2]; else ap.curve = m[4] === "P-256" ? "secp256r1" : m[4] === "P-384" ? "secp384r1" : m[4];
+      algs[ref] = { type: "cryptographic-asset", name: m[1] ? "RSA-" + m[2] : "ECDSA-" + m[4], "bom-ref": ref, cryptoProperties: { assetType: "algorithm", algorithmProperties: ap },
+        properties: [{ name: "cyberview:use", value: "certificate key (from public certificate transparency logs)" }] };
+    });
+    Object.keys(algs).sort().forEach(function (k) { comps.unshift(algs[k]); });
+    return { bomFormat: "CycloneDX", specVersion: "1.6", serialNumber: "urn:uuid:" + String(serial || "").replace(/[^0-9a-f-]/gi, ""), version: 1,
+      metadata: { timestamp: String(now || ""), tools: { components: [{ type: "application", name: "CyberView Post-quantum check", publisher: "CyberView Tools" }] },
+        component: { type: "application", name: b || "domain", "bom-ref": "domain/" + (b || "domain") } },
+      components: comps };
   };
 
   if (typeof module !== "undefined" && module.exports) module.exports = L; else root.CVPQ = L;

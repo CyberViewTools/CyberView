@@ -13,14 +13,16 @@
 // the ports in PORTS; the Radar API token is the Worker secret RADAR_API_TOKEN (Account > Radar > Read), never in the repository.
 export const RADAR = "https://api.cloudflare.com/client/v4/radar/post_quantum/tls/support";
 export const DOH = "https://cloudflare-dns.com/dns-query";
-/** HTTPS, alternative HTTPS and admin panels, DNS over TLS, IMAP and POP3 over TLS, SMTP submission over TLS. */
-export const PORTS = [443, 8443, 853, 993, 995, 465];
+/** HTTPS, alternative HTTPS and admin panels, DNS over TLS, IMAP and POP3 over TLS, SMTP submission over TLS, and the
+ *  SSL VPN portals' usual ports (10443 is Fortinet's default; 4443 is common for others). */
+export const PORTS = [443, 8443, 853, 993, 995, 465, 10443, 4443];
 import { discover } from "./discover.mjs";
 import { posture, headersCheck } from "./posture.mjs";
 import { browserScan } from "./browser.mjs";
-import { tlsProbe, sshProbe, socketOpener } from "./probe.mjs";
-/** Ports CyberView's own handshake test (/api/pq/probe) may open: the TLS ports above, and 22 for SSH. */
-export const PROBE_PORTS = [...PORTS, 22];
+import { tlsProbe, sshProbe, socketOpener, starttlsOpener, STARTTLS } from "./probe.mjs";
+/** Ports CyberView's own handshake test (/api/pq/probe) may open: the TLS ports above, 22 for SSH, and the STARTTLS mail
+ *  ports (587 submission, 143 IMAP, 110 POP3), which Radar's test cannot reach. */
+export const PROBE_PORTS = [...PORTS, 22, ...Object.keys(STARTTLS).map(Number)];
 const TTL = 3600;
 const FRESH_FLOOR_MS = 5 * 60e3;
 const TIMEOUT_MS = 20000;
@@ -169,9 +171,9 @@ async function probeRoute(url, ctx) {
   const open = await getOpener();
   if (!open) return json(503, { error: "not-configured" });
   let out;
-  try { out = port === 22 ? await sshProbe(host, open) : await tlsProbe(host, port, open); } catch { out = { error: "failed" }; }
+  try { out = port === 22 ? await sshProbe(host, open) : await tlsProbe(host, port, STARTTLS[port] ? starttlsOpener(open, STARTTLS[port]) : open); } catch { out = { error: "failed" }; }
   const body = port === 22 ? { host, port, ssh: out && !out.error ? out : null, error: out && out.error ? String(out.error).slice(0, 20) : null, checked_at: now() }
-    : { host, port, tls: out && !out.error ? out : null, error: out && out.error ? String(out.error).slice(0, 20) : null, checked_at: now() };
+    : { host, port, starttls: STARTTLS[port] || null, tls: out && !out.error ? out : null, error: out && out.error ? String(out.error).slice(0, 20) : null, checked_at: now() };
   // a socket the runtime refused (Cloudflare's own addresses) or a timeout is kept briefly, an answer an hour
   const res = json(200, body, `public, max-age=${body.error ? 300 : TTL}`);
   if (cache && ctx && ctx.waitUntil) ctx.waitUntil(cache.put(key, res.clone()));

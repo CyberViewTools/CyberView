@@ -7,9 +7,13 @@
 // first answer, so the test needs no cryptography and sends nothing but public protocol bytes. Up to two hellos per test:
 //   1. "mixed": X25519MLKEM768 and the classical groups, with TLS 1.2 allowed too. The answer says which TLS version the
 //      server speaks and which group it picks when a client offers both kinds (its preference).
-//   2. "pq only": only post-quantum groups (the standard hybrids, pure ML-KEM and the obsolete Kyber drafts), sent when the
-//      first answer was not post-quantum. A HelloRetryRequest here proves the server supports that group even though it
-//      prefers a classical one; a refusal means it supports none of them.
+//   2. "pq only": only post-quantum groups (the standard hybrids, pure ML-KEM and the obsolete Kyber drafts), repeated with
+//      each group already found taken out, so the answers list EVERY post-quantum group the server supports, in the order
+//      it prefers them (at most MAX_PQ_HELLOS). A HelloRetryRequest proves the server supports that group even if it
+//      prefers a classical one; a refusal means it supports none of those left. This is how ML-KEM-1024 (SecP384r1MLKEM1024
+//      or pure MLKEM1024), which CNSA 2.0 and Australia's ISM require, is found even where X25519MLKEM768 comes first.
+// STARTTLS (587 SMTP submission, 143 IMAP, 110 POP3): the plain-text greeting and the STARTTLS command come first, then the
+// same hellos. Port 25 cannot be tested: Cloudflare Workers may not open it.
 // SSH (port 22): the Worker reads the server's identification line, sends its own, and reads the server's KEXINIT, the list
 // of key exchanges it offers (RFC 4253 7.1). It never sends a KEXINIT of its own, never starts a key exchange, never logs in.
 // Post-quantum SSH key exchanges: mlkem768x25519-sha256 (OpenSSH 9.9+, the default since 10.0) and sntrup761x25519-sha512.
@@ -32,7 +36,9 @@ export const MIXED = Object.freeze([0x11ec, 0x001d, 0x0017, 0x0018, 0x001e, 0x00
 export const PQ_ONLY = Object.freeze([0x11ec, 0x11eb, 0x11ed, 0x0201, 0x0202, 0x0200, 0x6399, 0x639a]);
 export const SSH_PQ = Object.freeze(["mlkem768x25519-sha256", "mlkem768nistp256-sha256", "mlkem1024nistp384-sha384",
   "sntrup761x25519-sha512", "sntrup761x25519-sha512@openssh.com"]);
-const TIMEOUT_MS = 7000, MAX_READ = 32768;
+const TIMEOUT_MS = 7000, MAX_READ = 32768, MAX_PQ_HELLOS = 5;
+/** Ports where TLS starts after a plain-text STARTTLS exchange, and the protocol spoken there. */
+export const STARTTLS = Object.freeze({ 587: "smtp", 143: "imap", 110: "pop3" });
 
 const u16 = (n) => [(n >> 8) & 255, n & 255];
 const vec8 = (b) => [b.length, ...b];
@@ -115,7 +121,7 @@ const groupName = (g) => (g == null ? "" : GROUPS[g] || "0x" + g.toString(16).pa
 /** One hello on a fresh connection. open(host, port) -> { write(Uint8Array), read() -> Uint8Array | null, close() }. */
 async function hello(open, host, port, groups, opts) {
   let s;
-  try { s = await open(host, port); } catch (e) { return { error: /cloudflare|prohibit|not allowed|blocked/i.test(String(e && e.message)) ? "blocked" : "connect" }; }
+  try { s = await open(host, port); } catch (e) { const m = String(e && e.message); return { error: /no-starttls/.test(m) ? "no-starttls" : /cloudflare|prohibit|not allowed|blocked/i.test(m) ? "blocked" : /timeout/i.test(m) ? "timeout" : "connect" }; }
   try {
     await s.write(clientHello(host, groups, opts));
     let buf = new Uint8Array(0);
@@ -130,8 +136,21 @@ async function hello(open, host, port, groups, opts) {
   } catch (e) { return { error: /timeout/i.test(String(e && e.message)) ? "timeout" : "read" }; } finally { try { s.close(); } catch {} }
 }
 
-/** Pure: the two hello answers -> what the page shows. */
-export function tlsVerdict(mixed, pqOnly) {
+/** Pure: the hello answers -> what the page shows. `more`: the answers of further post-quantum-only hellos (each with the
+ *  groups found before taken out), in order. groups: every post-quantum group found, in the server's order of preference. */
+export function tlsVerdict(mixed, pqOnly, more = []) {
+  const out = tlsVerdict1(mixed, pqOnly);
+  const found = [];
+  if (out.chosen_pq) found.push(mixed.group);
+  for (const a of [pqOnly, ...more]) if (a && a.hrr && PQ.includes(a.group) && !found.includes(a.group)) found.push(a.group);
+  out.groups = found.map(groupName);
+  out.mlkem1024 = found.some((g) => g === 0x11ed || g === 0x0202);
+  out.pure_mlkem = found.some((g) => g >= 0x0200 && g <= 0x0202);
+  out.draft_only = found.length > 0 && found.every((g) => DRAFT.includes(g));
+  if (found.length && !out.supports) { out.supports = groupName(found[0]); out.supports_pq = true; }
+  return out;
+}
+function tlsVerdict1(mixed, pqOnly) {
   const out = { tls: null, chosen: "", chosen_pq: false, supports: "", supports_pq: null, draft_only: false };
   if (mixed && mixed.hrr) { out.tls = "1.3"; out.chosen = groupName(mixed.group); out.chosen_pq = PQ.includes(mixed.group) && !DRAFT.includes(mixed.group); }
   else if (mixed && mixed.version === "1.2") { out.tls = "1.2"; out.supports_pq = false; return out; }
@@ -143,17 +162,80 @@ export function tlsVerdict(mixed, pqOnly) {
   return out;
 }
 
-/** The TLS test: up to two hellos. -> tlsVerdict(...) with an `error` code when nothing usable came back. */
+/** The TLS test: one mixed hello, then post-quantum-only hellos until the server refuses or every group is found.
+ *  -> tlsVerdict(...) with an `error` code when nothing usable came back. open may be a STARTTLS opener (starttlsOpener). */
 export async function tlsProbe(host, port, open) {
   const alpn = port === 443 || port === 8443;
   const mixed = await hello(open, host, port, [...MIXED], { tls12: true, alpn });
-  if (mixed.error === "blocked" || mixed.error === "connect") return { error: mixed.error };
-  const first = tlsVerdict(mixed, null);
-  if (first.tls === "1.2" || first.chosen_pq) return first;
-  const pqOnly = await hello(open, host, port, [...PQ_ONLY], { tls12: false, alpn });
-  const v = tlsVerdict(mixed, pqOnly);
+  if (/^(blocked|connect|no-starttls)$/.test(mixed.error || "")) return { error: mixed.error };
+  if (tlsVerdict1(mixed, null).tls === "1.2") return tlsVerdict(mixed, null);
+  const found = mixed.hrr && PQ.includes(mixed.group) ? [mixed.group] : [];
+  const answers = [];
+  for (let i = 0; i < MAX_PQ_HELLOS; i++) {
+    const left = PQ_ONLY.filter((g) => !found.includes(g));
+    if (!left.length) break;
+    const a = await hello(open, host, port, left, { tls12: false, alpn });
+    answers.push(a);
+    if (!(a.hrr && left.includes(a.group))) break;          // refused (none of these left) or no usable answer
+    found.push(a.group);
+  }
+  // the first post-quantum-only answer decides "supported or not" when the mixed hello picked a classical group
+  const v = tlsVerdict(mixed, answers[0] || null, answers.slice(1));
   if (!v.tls && v.supports_pq == null) return { ...v, error: mixed.error || (mixed.alert != null ? "alert-" + mixed.alert : "no-answer") };
   return v;
+}
+
+/** A line reader over an opened connection, for the plain-text part of STARTTLS. */
+function lines(s) {
+  let buf = "";
+  return async function line() {
+    for (let n = 0; n < 64; n++) {
+      const i = buf.indexOf("\n");
+      if (i >= 0) { const l = buf.slice(0, i).replace(/\r$/, ""); buf = buf.slice(i + 1); return l; }
+      if (buf.length > 8192) throw new Error("too-long");
+      const c = await s.read();
+      if (!c) throw new Error("closed");
+      buf += new TextDecoder("latin1").decode(c);
+    }
+    throw new Error("too-long");
+  };
+}
+
+/** Pure: does an SMTP EHLO answer offer STARTTLS? (lines like "250-STARTTLS" or "250 STARTTLS") */
+export function smtpHasStarttls(replyLines) { return (replyLines || []).some((l) => /^250[ -]STARTTLS\b/i.test(l)); }
+
+/** An opener that does the STARTTLS exchange of `proto` before handing the connection to the hellos. A server that does
+ *  not offer STARTTLS makes it throw "no-starttls". Commands sent: SMTP EHLO and STARTTLS; IMAP "a1 STARTTLS"; POP3 STLS. */
+export function starttlsOpener(open, proto) {
+  return async (host, port) => {
+    const s = await open(host, port);
+    const enc2 = (t) => new TextEncoder().encode(t);
+    try {
+      const line = lines(s);
+      if (proto === "smtp") {
+        let l = await line();
+        while (/^220-/.test(l)) l = await line();
+        if (!/^220 /.test(l + " ")) throw new Error("no-starttls");
+        await s.write(enc2("EHLO cyberview.tools\r\n"));
+        const caps = [];
+        for (let n = 0; n < 40; n++) { l = await line(); caps.push(l); if (!/^250-/.test(l)) break; }
+        if (!smtpHasStarttls(caps)) throw new Error("no-starttls");
+        await s.write(enc2("STARTTLS\r\n"));
+        if (!/^220\b/.test(await line())) throw new Error("no-starttls");
+      } else if (proto === "imap") {
+        if (!/^\* (OK|PREAUTH)\b/i.test(await line())) throw new Error("no-starttls");
+        await s.write(enc2("a1 STARTTLS\r\n"));
+        let l = await line();
+        while (/^\* /.test(l)) l = await line();
+        if (!/^a1 OK\b/i.test(l)) throw new Error("no-starttls");
+      } else if (proto === "pop3") {
+        if (!/^\+OK\b/.test(await line())) throw new Error("no-starttls");
+        await s.write(enc2("STLS\r\n"));
+        if (!/^\+OK\b/.test(await line())) throw new Error("no-starttls");
+      }
+      return s;
+    } catch (e) { try { s.close(); } catch {} throw new Error(/no-starttls/.test(String(e && e.message)) ? "no-starttls" : String((e && e.message) || "read")); }
+  };
 }
 
 /** Pure: bytes from an SSH port -> { need } | { error } | { banner, kex: [...], hostkeys: [...] }. Lines before the

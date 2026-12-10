@@ -350,6 +350,74 @@ export function hsts(h) {
   return { max_age: m ? Math.min(Number(m[1]), 1e9) : 0, subdomains: /includesubdomains/i.test(h), preload: /preload/i.test(h) };
 }
 
+/** Pure: a Server header -> a short, plain product string ("nginx/1.24.0", "Microsoft-IIS/10.0", "cloudflare"), or "". */
+export function serverOf(h) { const v = String(h || "").trim(); return /^[\w .\/()+;,:~-]{1,80}$/.test(v) ? v.slice(0, 60) : ""; }
+
+/** Content networks and hosts that terminate TLS for a site, told by the Server header, a CNAME target or the network
+ *  that routes the address. Visitors' encryption then ends at that network's edge, not at the owner's server. */
+export const EDGES = [
+  ["Cloudflare", /^cloudflare$/i, /\.cdn\.cloudflare\.net$/i, [13335]],
+  ["Akamai", /^Akamai/i, /\.(edgekey|edgesuite|akamaiedge|akamai|akamaized)\.net$/i, [20940, 16625]],
+  ["Fastly", /^$/, /\.(fastly|fastlylb)\.net$/i, [54113]],
+  ["Amazon CloudFront", /^CloudFront$/i, /\.cloudfront\.net$/i, []],
+  ["Azure Front Door", /^$/, /\.(azurefd|t-msedge|azureedge)\.net$/i, []],
+  ["Imperva", /^$/, /\.incapdns\.net$/i, [19551]],
+  ["Vercel", /^Vercel$/i, /\.vercel-dns\.com$/i, []],
+  ["Netlify", /^Netlify$/i, /\.netlify\.(app|com)$/i, []],
+  ["GitHub Pages", /^GitHub\.com$/i, /\.github\.io$/i, []],
+];
+/** Pure: { server, cnames, asn } -> { provider, by: "server header" | "CNAME" | "network" } or null. */
+export function edgeOf({ server = "", cnames = [], asn = null } = {}) {
+  for (const [name, sre, cre, asns] of EDGES) {
+    if (server && sre.source !== "^$" && sre.test(String(server).split("/")[0].trim())) return { provider: name, by: "server header" };
+    if ((cnames || []).some((c) => cre.test(String(c).replace(/\.$/, "")))) return { provider: name, by: "CNAME" };
+    if (Number.isFinite(asn) && asns.includes(asn)) return { provider: name, by: "network" };
+  }
+  return null;
+}
+
+/** DNSSEC signing algorithms (IANA DNS Security Algorithm Numbers). All are classical; none is post-quantum yet. */
+export const DNSSEC_ALGS = { 5: "RSASHA1", 7: "RSASHA1-NSEC3-SHA1", 8: "RSASHA256", 10: "RSASHA512", 13: "ECDSAP256SHA256", 14: "ECDSAP384SHA384", 15: "ED25519", 16: "ED448" };
+/** Pure: DNSKEY answers -> the algorithm names in use ("257 3 13 <key>" -> ECDSAP256SHA256); generic hex answers too. */
+export function dnskeyAlgs(d) {
+  const out = new Set();
+  for (const a of d && Array.isArray(d.Answer) ? d.Answer : []) {
+    if (!a || a.type !== 48) continue;
+    const t = String(a.data || "").trim(), hex = /^\\#\s+\d+\s+([0-9a-f ]+)$/i.exec(t);
+    const n = hex ? parseInt(hex[1].replace(/\s+/g, "").slice(6, 8), 16) : Number((t.split(/\s+/)[2] || ""));
+    if (Number.isFinite(n)) out.add(DNSSEC_ALGS[n] || "algorithm " + n);
+  }
+  return [...out].slice(0, 4);
+}
+
+/** Pure: an HTTPS DNS record (type 65) -> { alpn: ["h3", "h2"], ech: bool } or null. Presentation and generic hex forms. */
+export function httpsRR(d) {
+  const recs = (d && Array.isArray(d.Answer) ? d.Answer : []).filter((a) => a && a.type === 65);
+  if (!recs.length) return null;
+  const alpn = new Set();
+  let ech = false;
+  for (const a of recs) {
+    const t = String(a.data || "").trim(), hex = /^\\#\s+\d+\s+([0-9a-f ]+)$/i.exec(t);
+    if (!hex) {
+      const m = /\balpn="?([\w,.-]+)"?/i.exec(t);
+      if (m) m[1].split(",").forEach((x) => alpn.add(x.toLowerCase()));
+      if (/\bech=/i.test(t)) ech = true;
+      continue;
+    }
+    const b = (hex[1].replace(/\s+/g, "").match(/../g) || []).map((x) => parseInt(x, 16));
+    let i = 2;
+    while (i < b.length && b[i] !== 0) i += 1 + b[i];       // target name in wire form
+    i++;
+    while (i + 4 <= b.length) {
+      const key = (b[i] << 8) | b[i + 1], len = (b[i + 2] << 8) | b[i + 3], v = b.slice(i + 4, i + 4 + len);
+      if (key === 1) for (let j = 0; j < v.length; j += 1 + v[j]) alpn.add(String.fromCharCode(...v.slice(j + 1, j + 1 + v[j])).toLowerCase());
+      if (key === 5) ech = true;
+      i += 4 + len;
+    }
+  }
+  return { alpn: [...alpn].filter((x) => /^[\w.-]{1,20}$/.test(x)).slice(0, 6), ech };
+}
+
 /** Follow http://<domain>/ through at most `hops` redirects, as a browser would, until one lands on https://.
  *  -> { first: the first response (or null), https: true when the chain reaches https://, false when it ends elsewhere,
  *  hops: how many redirects it took }. http://a -> http://www.a -> https://www.a counts as redirecting to HTTPS. */
@@ -412,13 +480,15 @@ export async function posture(domain, radarToken = "") {
   const spfRecs = txts(txt).filter((s) => /^v=spf1(\s|$)/i.test(s)), spf = spfRecs[0] || "";
   const ip = a && Array.isArray(a.Answer) ? String((a.Answer.find((x) => x && x.type === 1) || {}).data || "") : "";
   const dnsTxt = async (d) => txts(await dns(d, "TXT"));
-  const [nsRec, spfCount, spfEff, dkim, route] = await Promise.all([
+  const [nsRec, spfCount, spfEff, dkim, route, cn1, cn2, dnskey, hrr] = await Promise.all([
     dns(domain, "NS"),
     spf ? spfLookups(spf, dnsTxt) : null,
     spf ? spfEffective(spf, dnsTxt) : null,
     Promise.all(DKIM_SELECTORS.map(async (sel) => (txts(await dns(sel + "._domainkey." + domain, "TXT")).some(dkimKey) ? sel : ""))),
     routing(ip, radarToken).catch(() => { routingWhy = "threw"; return null; }),
+    dns(domain, "CNAME"), dns("www." + domain, "CNAME"), dns(domain, "DNSKEY"), dns(domain, "HTTPS"),
   ]);
+  const cnames = [cn1, cn2].flatMap((d) => (d && Array.isArray(d.Answer) ? d.Answer : []).filter((x) => x && x.type === 5).map((x) => String(x.data || "").toLowerCase()));
   const routeWhy = route ? "" : routingWhy;
   const dms = txts(dmarc).filter((s) => /^v=DMARC1\b/i.test(s)), dm = dms.length === 1 ? dms[0] : "";
   const [chain, secure, sec] = await Promise.all([
@@ -445,6 +515,7 @@ export async function posture(domain, radarToken = "") {
   let secText = "";
   if (sec && sec.ok && /text\/plain/i.test(sec.headers.get("content-type") || "")) secText = (await sec.text().catch(() => "")).slice(0, 20000);
   for (const r of [secure, sec]) { try { if (r && r.body && !r.bodyUsed) await r.body.cancel(); } catch {} }
+  const server = secure && !cfFail(secure) ? serverOf(secure.headers.get("server")) : "";
   const caaInfo = caa ? caaOf(caa) : null;
   const certInfo = certs && Array.isArray(certs.list) ? { ...certsOf(certs.list), complete: certs.complete !== false } : null;
   const mxNames = mx ? mxHosts(mx) : [];
@@ -490,6 +561,10 @@ export async function posture(domain, radarToken = "") {
     ns: nsRec ? nsOf(nsRec) : null,
     routing: route,
     routing_error: routeWhy || null,
+    server: server || null,
+    edge: edgeOf({ server, cnames, asn: route ? route.asn : null }),
+    dnssec_algs: dnskey ? dnskeyAlgs(dnskey) : null,
+    https_rr: hrr ? httpsRR(hrr) : null,
     checked_at: new Date().toISOString().replace(/\.\d+Z$/, "Z"),
   };
 }

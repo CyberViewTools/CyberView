@@ -75,6 +75,7 @@ test("posture gathers the public facts", async () => {
   };
   const p = await posture("acme.ca");
   assert.deepEqual({ ...p, checked_at: "" }, { domain: "acme.ca", dnssec: true, caa: ["letsencrypt.org"], caa_at: null, caa_forbids_all: false, caa_mismatch: [], mx: true, null_mx: false, spf: { all: "-all", via: null, broken: false }, spf_multiple: false, dmarc: { p: "reject", rua: true, pct: 100 }, dmarc_at: null, mta_sts_uncovered: [], redirect_hops: 1,
+    server: null, edge: null, dnssec_algs: [], https_rr: null,
     security_txt_expires: null, security_txt_expired: null, spf_lookups: 1, dkim: ["google"], ns: { count: 0, providers: [] }, routing: null, routing_error: "no-token",
     mta_sts: true, mta_sts_mode: "enforce", ipv6: false, hsts_preload_list: "preloaded", certs: { count: 1, newest_not_after: "2099-01-01T00:00:00Z", newest_not_before: null, newest_days: null, soonest_not_after: "2099-01-01T00:00:00Z", issuers: ["Let's Encrypt R11"], keys: [], recent_caa: [], complete: true }, tls_rpt: false, https: true, redirect_https: true, hsts: { max_age: 31536000, subdomains: false, preload: false }, hsts_source: "cyberview", https_unreadable: false, https_status: 200, https_location: null, hsts_host: "acme.ca", security_txt: true, checked_at: "" });
   assert.ok(sent.every((x) => !JSON.stringify(x.init.headers || {}).includes("cookie")));

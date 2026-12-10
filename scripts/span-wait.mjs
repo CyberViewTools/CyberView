@@ -4,11 +4,28 @@
 // started detached by dispatch.mjs and the launcher waits on it in several foreground calls of the same turn (a
 // backgrounded process is reaped only a few minutes after the turn ends). Each call waits at most WAIT_MS, then prints
 // either "WAIT: ..." (run this again) or the span's last lines, ending with its "CyberView sweep:" line. No AI model.
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync, existsSync, writeFileSync } from "node:fs";
+import { spawnSync } from "node:child_process";
+import { join } from "node:path";
+import { ROOT } from "./lib/store.mjs";
 
 export const SPAN_FILE = "/tmp/cyberview-span.json", SPAN_LOG = "/tmp/cyberview-span.log", WAIT_MS = 540000;
 const alive = (p) => { try { process.kill(p, 0); return true; } catch { return false; } };
 
+/** Pure: whole minutes from `now` (ms) to the next launcher wake, given the wake minutes past each hour (UTC). */
+export function minutesToNextWake(now, wakes = [5, 50]) {
+  const m = new Date(now).getUTCMinutes() + new Date(now).getUTCSeconds() / 60, ws = (wakes || []).map(Number).filter((x) => x >= 0 && x < 60);
+  if (!ws.length) return Infinity;
+  return Math.min(...ws.map((w) => ((w - m) % 60 + 60) % 60));
+}
+/** Pure: chain another span? (owner, 2026-12-10: "get it all done, be continuous"). The two research wakes are an hour
+ *  apart each and a span lasts about 30 minutes, so research sat idle 15 to 31 minutes between spans. When a span ends and
+ *  the next wake is more than `gap` minutes away, the waiter starts one more span itself, once per wake (a chained span
+ *  does not chain again, so the launcher's turn stays bounded). */
+export function shouldChain(span, now, flow = {}) {
+  if (!flow.chain_spans || !span || span.chained) return false;
+  return minutesToNextWake(now, flow.launcher_wakes || [5, 50]) > Number(flow.chain_min_gap_minutes ?? 10);
+}
 /** Pure: what the waiter prints once the span has ended, from the span log's text. */
 export function spanTail(text, status = "") {
   const lines = String(text || "").split("\n").filter((l) => l.trim());
@@ -27,6 +44,18 @@ async function main() {
     return;
   }
   const log = existsSync(SPAN_LOG) ? readFileSync(SPAN_LOG, "utf8") : "";
+  let flow = {}; try { flow = JSON.parse(readFileSync(join(ROOT, "config", "pipeline.json"), "utf8")).flow || {}; } catch {}
+  if (shouldChain(span, Date.now(), flow)) {
+    // the normal dispatch starts it (lease, usage and standby checks included) and rewrites SPAN_FILE when it does
+    spawnSync("node", [join(ROOT, "scripts", "dispatch.mjs"), "sweep", "--exec"], { cwd: ROOT, encoding: "utf8", timeout: 300000 });
+    let next = null; try { next = JSON.parse(readFileSync(SPAN_FILE, "utf8")); } catch {}
+    if (next && next.pid && next.pid !== span.pid && alive(next.pid)) {
+      writeFileSync(SPAN_FILE, JSON.stringify({ ...next, chained: true }));
+      console.log(`WAIT: the research span ended and a new one was chained (started ${next.started}, ends by ${next.until}) so research stays continuous until the next wake. Run \`node scripts/span-wait.mjs\` again in the FOREGROUND (run_in_background false, timeout 600000).`);
+      console.log(spanTail(log).join("\n"));
+      return;
+    }
+  }
   console.log(spanTail(log).join("\n"));
 }
 if (import.meta.url === `file://${process.argv[1]}`) await main();

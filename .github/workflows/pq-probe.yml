@@ -1,17 +1,17 @@
 name: Post-quantum probe (Cloud Run)
 # CyberView's own post-quantum handshake test outside Cloudflare's network (services/pq-probe, Rust), for the sites on
-# Cloudflare's network that the Worker's copy may not connect to (owner, 2026-12-10). On a pull request: unit tests and the
-# parity test (the Rust copy must answer exactly like workers/pq/src/probe.mjs). On main: the same, then build the image,
+# Cloudflare's network that the Worker may not connect to (owner, 2026-12-10). On a pull request: unit tests and the
+# local-server check (tests/parity.mjs: the answers in tests/expected.json, which the retired JavaScript test also gave). On main: the same, then build the image,
 # deploy it to Google Cloud Run (free tier: at most 2 instances, scales to zero) and give the Cloudflare Worker its address
 # and key (Worker secrets PQ_PROBE_URL and PQ_PROBE_KEY). The deploy is skipped, with a notice, until the repository
 # variables from services/pq-probe/setup-gcp.sh and the secret PQ_PROBE_KEY exist. Sign-in to Google is keyless
 # (Workload Identity Federation, main branch of this repository only).
 on:
   pull_request:
-    paths: ["crates/pq-core/**", "services/pq-probe/**", "workers/pq/src/probe.mjs", ".github/workflows/pq-probe.yml"]
+    paths: ["crates/pq-core/**", "services/pq-probe/**", ".github/workflows/pq-probe.yml"]
   push:
     branches: [main]
-    paths: ["crates/pq-core/**", "services/pq-probe/**", "workers/pq/src/probe.mjs", ".github/workflows/pq-probe.yml"]
+    paths: ["crates/pq-core/**", "services/pq-probe/**", ".github/workflows/pq-probe.yml"]
   workflow_dispatch:
 
 permissions:
@@ -39,7 +39,7 @@ jobs:
       - name: Rust unit tests
         working-directory: services/pq-probe
         run: cargo test --locked
-      - name: Parity with the Worker's probe (local OpenSSL servers)
+      - name: Local-server check (the saved answers in tests/expected.json)
         working-directory: services/pq-probe
         run: |
           cargo build --release --locked

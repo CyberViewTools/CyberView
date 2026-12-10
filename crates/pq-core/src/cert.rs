@@ -1,5 +1,5 @@
 //! The certificate a server serves: one TLS 1.2-only hello (in TLS 1.2 the certificate is sent in the clear), read up to
-//! the Certificate message, and a minimal DER reader for each certificate. A port of certAnswer, parseCert and certProbe.
+//! the Certificate message, and a minimal DER reader for each certificate.
 
 use crate::net::{open, Conn, Net, MAX_READ};
 use crate::tls::{client_hello, HelloOpts, HRR_RANDOM};

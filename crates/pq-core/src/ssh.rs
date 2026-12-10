@@ -1,5 +1,5 @@
 //! The SSH test on port 22: read the server's identification line and its KEXINIT (the key exchanges it offers). It never
-//! sends a KEXINIT, never starts a key exchange, never logs in. A port of sshAnswer, sshVerdict and sshProbe in probe.mjs.
+//! sends a KEXINIT, never starts a key exchange, never logs in.
 
 use crate::net::{open, Conn, Net, MAX_READ};
 use serde_json::{json, Value};

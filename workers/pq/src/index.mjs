@@ -4,9 +4,8 @@
 // agrees a post-quantum key exchange (X25519MLKEM768) and answers { host, port, pq, kex, issues, checked_at }. A name with no
 // address in DNS answers { host, port, exists: false } without calling Radar (DNS over HTTPS at Cloudflare's resolver).
 // Radar's `pq` flag covers X25519MLKEM768 only; `shape` also counts the other post-quantum groups by their code (PQ_GROUPS)
-// and marks an obsolete Kyber draft (`draft`). GET /api/pq/probe?host=&port= is CyberView's own handshake test
-// (src/probe.mjs): which TLS version, which group the server picks when offered both kinds, whether it supports any
-// post-quantum group at all, and on port 22 which SSH key exchanges it offers.
+// and marks an obsolete Kyber draft (`draft`). GET /api/pq/probe (CyberView's own handshake test) is not here: it is the
+// Rust Worker in workers/pq-rs (over crates/pq-core), whose more specific route takes that path (owner, 2026-12-10).
 // Blind: nothing about the visitor is sent on or kept, no request is logged (observability is off in wrangler.toml); answers
 // are cached at the edge by host and port for an hour so a popular site is not tested again and again; `fresh=1` (the app's
 // Retest) skips a cached answer older than five minutes. Only plain public hostnames (no IP address, path or user part) and
@@ -19,10 +18,6 @@ export const PORTS = [443, 8443, 853, 993, 995, 465, 10443, 4443];
 import { discover } from "./discover.mjs";
 import { posture, headersCheck } from "./posture.mjs";
 import { browserScan } from "./browser.mjs";
-import { tlsProbe, sshProbe, certProbe, socketOpener, starttlsOpener, STARTTLS } from "./probe.mjs";
-/** Ports CyberView's own handshake test (/api/pq/probe) may open: the TLS ports above, 22 for SSH, and the STARTTLS mail
- *  ports (587 submission, 143 IMAP, 110 POP3), which Radar's test cannot reach. */
-export const PROBE_PORTS = [...PORTS, 22, ...Object.keys(STARTTLS).map(Number)];
 const TTL = 3600;
 const FRESH_FLOOR_MS = 5 * 60e3;
 const TIMEOUT_MS = 20000;
@@ -142,81 +137,10 @@ async function domainRoute(url, ctx, env) {
   return res;
 }
 
-/** How the probe opens a TCP connection: Cloudflare's connect() in the Worker; the unit tests set their own. */
-let opener = null;
-export function setOpener(fn) { opener = fn; }
-async function getOpener() {
-  if (opener) return opener;
-  try { const m = await import("./sockets.mjs"); return socketOpener(m.connect); } catch { return null; }
-}
-
-/** GET /api/pq/probe?host=<name>[&port=<n>][&fresh=1]: CyberView's own handshake test (src/probe.mjs), cached an hour. */
-/** CyberView's own test from outside Cloudflare (services/pq-probe on Google Cloud Run): asked only when this Worker could not
- *  open the connection itself (Cloudflare does not let Workers connect to its own addresses, so every site on its network
- *  fails here). Worker secrets PQ_PROBE_URL (https://...run.app) and PQ_PROBE_KEY; without them nothing changes. Only the
- *  hostname and port are sent. -> the service's answer, or null. */
-export async function outsideProbe(env, host, port, withCert, fetcher = fetch) {
-  const base = env && typeof env.PQ_PROBE_URL === "string" ? env.PQ_PROBE_URL.replace(/\/+$/, "") : "", key = env && env.PQ_PROBE_KEY;
-  if (!/^https:\/\/[a-z0-9.-]+$/i.test(base) || !key) return null;
-  const ac = new AbortController(), t = setTimeout(() => ac.abort(), 55000);
-  try {
-    const r = await fetcher(base + "/probe?host=" + encodeURIComponent(host) + "&port=" + port + (withCert ? "&cert=1" : ""), { headers: { authorization: "Bearer " + key, accept: "application/json" }, signal: ac.signal });
-    if (!r.ok) return null;
-    const b = await r.json().catch(() => null);
-    if (!b || typeof b !== "object" || b.host !== host || b.port !== port) return null;
-    return b;
-  } catch { return null; } finally { clearTimeout(t); }
-}
-const OUTSIDE_WHEN = /^(blocked|connect)$/;
-
-async function probeRoute(url, ctx, env) {
-  const host = cleanHost(url.searchParams.get("host"));
-  if (!host) return json(400, { error: "bad-host" });
-  const raw = url.searchParams.get("port"), port = raw == null || raw === "" ? 443 : Number(raw);
-  if (!PROBE_PORTS.includes(port)) return json(400, { error: "bad-port" });
-  const cache = typeof caches !== "undefined" ? caches.default : null;
-  const withCert = url.searchParams.get("cert") === "1" && port !== 22;
-  const key = new Request(url.origin + "/api/pq/probe?host=" + encodeURIComponent(host) + "&port=" + port + (withCert ? "&cert=1" : "") + "&v=" + ANSWER_V);
-  if (cache) {
-    const hit = await cache.match(key);
-    if (hit) {
-      if (url.searchParams.get("fresh") !== "1") return hit;
-      const at = Date.parse((await hit.clone().json().catch(() => ({}))).checked_at || 0);
-      if (isFinite(at) && Date.now() - at < FRESH_FLOOR_MS) return hit;
-    }
-  }
-  const now = () => new Date().toISOString().replace(/\.\d+Z$/, "Z");
-  if ((await resolves(host)) === false) return json(200, { host, port, exists: false, checked_at: now() }, "public, max-age=600");
-  const open = await getOpener();
-  if (!open) return json(503, { error: "not-configured" });
-  let out;
-  const opener = STARTTLS[port] ? starttlsOpener(open, STARTTLS[port]) : open;
-  try { out = port === 22 ? await sshProbe(host, open) : await tlsProbe(host, port, opener); } catch { out = { error: "failed" }; }
-  // the served certificate (a TLS 1.2-only hello, in the clear), asked for the main name only
-  let cert = null;
-  if (withCert && out && !/^(blocked|connect|no-starttls)$/.test(String(out.error || ""))) { try { cert = await certProbe(host, port, opener); } catch { cert = { error: "failed" }; } }
-  const body = port === 22 ? { host, port, ssh: out && !out.error ? out : null, error: out && out.error ? String(out.error).slice(0, 20) : null, checked_at: now() }
-    : { host, port, starttls: STARTTLS[port] || null, tls: out && !out.error ? out : null, error: out && out.error ? String(out.error).slice(0, 20) : null, ...(withCert ? { cert } : {}), checked_at: now() };
-  // the Worker could not connect (a site on Cloudflare's network, usually): ask the copy outside Cloudflare
-  let final = body;
-  if (OUTSIDE_WHEN.test(String(body.error || ""))) {
-    const o = await outsideProbe(env, host, port, withCert);
-    if (o && !OUTSIDE_WHEN.test(String(o.error || ""))) {
-      final = port === 22 ? { host, port, ssh: o.ssh && typeof o.ssh === "object" ? o.ssh : null, error: o.error ? String(o.error).slice(0, 20) : null, via: "outside", checked_at: now() }
-        : { host, port, starttls: STARTTLS[port] || null, tls: o.tls && typeof o.tls === "object" ? o.tls : null, error: o.error ? String(o.error).slice(0, 20) : null, ...(withCert ? { cert: o.cert && typeof o.cert === "object" ? o.cert : null } : {}), via: "outside", checked_at: now() };
-    }
-  }
-  // a socket the runtime refused (Cloudflare's own addresses) or a timeout is kept briefly, an answer an hour
-  const res = json(200, final, `public, max-age=${final.error ? 300 : TTL}`);
-  if (cache && ctx && ctx.waitUntil) ctx.waitUntil(cache.put(key, res.clone()));
-  return res;
-}
-
 export default {
   async fetch(req, env, ctx) {
     if (req.method !== "GET") return json(405, { error: "method-not-allowed" });
     const url = new URL(req.url);
-    if (url.pathname === "/api/pq/probe") return probeRoute(url, ctx, env);
     if (url.pathname === "/api/pq/names" || url.pathname === "/api/pq/posture" || url.pathname === "/api/pq/headers" || url.pathname === "/api/pq/browser") return domainRoute(url, ctx, env);
     if (url.pathname !== "/api/pq/check") return json(404, { error: "not-found" });
     const host = cleanHost(url.searchParams.get("host"));

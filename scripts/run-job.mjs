@@ -745,7 +745,9 @@ async function flow() {
         // before any worker started. Triagers (Haiku, about a minute) now go to the FRONT of the queue, at most half the
         // parallel slots, so researchers start beside them.
         const T = sortTriagers(PIPE, MAXPAR);
-        phase("sort-plan", sh("node", ["scripts/backlog.mjs", "plan", "--per", "40", "--max", String(T)]).out[0] || "");
+        // headlines per triager: catch_up.sort_per (default 40); 60 since 2026-12-10 (owner: clear the backlog), each Haiku triager still takes about a minute
+        const SP = Math.max(10, Math.min(60, Number((PIPE.catch_up || {}).sort_per) || 40));
+        phase("sort-plan", sh("node", ["scripts/backlog.mjs", "plan", "--per", String(SP), "--max", String(T)]).out[0] || "");
         sortN = ((plan("backlog-plan.json").batches) || []).filter((b) => b && b.length).length;
         work.unshift(...Array.from({ length: sortN }, (_, i) => ["backlog-triager", i + 1]));
       } catch (e) { phase("sort-plan", `not planned: ${String(e && e.message || e).slice(0, 120)}`); }

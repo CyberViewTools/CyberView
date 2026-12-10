@@ -1,0 +1,60 @@
+{
+  "job": "sweep-r1",
+  "started_at": "2026-12-10T19:10:00Z",
+  "finished_at": "2026-12-10T19:20:00Z",
+  "model": "claude-sonnet-5-5",
+  "searches": [],
+  "pages_read": [
+    {
+      "url": "https://hacked.slowmist.io/",
+      "title": "SlowMist Hacked",
+      "used_in": "closed c5de47fc"
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-6894",
+      "title": "CVE-2026-6894 record",
+      "used_in": "papercut-print-deploy-update-integrity-cve-2026-6894-2026-12"
+    },
+    {
+      "url": "https://www.papercut.com/kb/Main/security-bulletin-dec-2026/",
+      "title": "PaperCut security bulletin Dec 2026",
+      "used_in": "papercut-print-deploy-update-integrity-cve-2026-6894-2026-12"
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-147665",
+      "title": "CVE-2026-147665 record",
+      "used_in": "closed d871c976"
+    }
+  ],
+  "added": [
+    "papercut-print-deploy-update-integrity-cve-2026-6894-2026-12"
+  ],
+  "updated": [],
+  "skipped": [
+    {
+      "title": "Xave Finance hack (16,978 US dollars)",
+      "url": "https://hacked.slowmist.io/#2026-12-08-xave-finance",
+      "reason": "small loss, only an X post as reference, no independent report"
+    },
+    {
+      "title": "CVE-2026-147665 / CVE-2026-147660 hickory-dns DNSSEC bypass",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-147665",
+      "reason": "no exploitation or public exploit reported (CISA SSVC exploitation none per CVE record); GitHub advisory GHSA-w7cq-9r7j-xc7m returned 403"
+    }
+  ],
+  "open_leads": [
+    {
+      "title": "hickory-dns DNSSEC bypass CVE-2026-147665 / CVE-2026-147660",
+      "url": "https://github.com/hickory-dns/hickory-dns/security/advisories/GHSA-w7cq-9r7j-xc7m",
+      "note": "advisory 403; recheck if exploitation or wide impact appears",
+      "priority": "low"
+    }
+  ],
+  "failed_sites": [
+    "github.com advisory (403)",
+    "cve.org record page (JS only; used cveawg API)"
+  ],
+  "notes": "PaperCut event shares the bulletin page with the CVE-2026-94182 event but is a different CVE; kept separate (possible-duplicate warning is expected). The worker guard refused a $ inside double quotes once; reworded.",
+  "worker_role": "researcher-deep",
+  "worker_model": "sonnet"
+}

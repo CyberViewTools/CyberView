@@ -12,7 +12,7 @@ import { mkdtempSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import vm from "node:vm";
-import { clientHello, serverAnswer, tlsVerdict, tlsProbe, sshAnswer, sshVerdict, sshProbe, HRR_RANDOM, MIXED, starttlsOpener, smtpHasStarttls } from "../../workers/pq/src/probe.mjs";
+import { clientHello, serverAnswer, tlsVerdict, tlsProbe, sshAnswer, sshVerdict, sshProbe, HRR_RANDOM, MIXED, starttlsOpener, smtpHasStarttls, certProbe, pqSig } from "../../workers/pq/src/probe.mjs";
 import pq, { shape, pqGroup, setOpener, DOH } from "../../workers/pq/src/index.mjs";
 import { spfPolicy, spfEffective, caaOf, parents, stsMx, stsUncovered, dkimKey, certsOf, caaMismatch, mxHosts, dnssecState, httpChain, posture } from "../../workers/pq/src/posture.mjs";
 const sb = { window: {} };
@@ -78,11 +78,13 @@ const netOpener = (host, port) => new Promise((ok, no) => {
   s.on("connect", () => ok({ write: (b) => new Promise((r) => s.write(b, r)), read: () => (q.length ? Promise.resolve(q.shift()) : ended ? Promise.resolve(null) : new Promise((r) => (wait = r))), close: () => s.destroy() }));
 });
 
-let certs = null;
+let certs = null, rsa = null;
 try {
   const dir = mkdtempSync(join(tmpdir(), "pqprobe-"));
   execFileSync("openssl", ["req", "-x509", "-newkey", "ec", "-pkeyopt", "ec_paramgen_curve:P-256", "-nodes", "-keyout", join(dir, "k.pem"), "-out", join(dir, "c.pem"), "-days", "1", "-subj", "/CN=example.com"], { stdio: "ignore" });
   certs = { key: readFileSync(join(dir, "k.pem")), cert: readFileSync(join(dir, "c.pem")) };
+  execFileSync("openssl", ["req", "-x509", "-newkey", "rsa:3072", "-nodes", "-keyout", join(dir, "rk.pem"), "-out", join(dir, "rc.pem"), "-days", "30", "-subj", "/CN=rsa.example.com/O=Example"], { stdio: "ignore" });
+  rsa = { key: readFileSync(join(dir, "rk.pem")), cert: readFileSync(join(dir, "rc.pem")) };
   tls.createServer({ ...certs, ecdhCurve: "X25519MLKEM768:X25519" }).close();
 } catch { certs = null; }
 
@@ -403,5 +405,41 @@ test("who gets post-quantum: browsers follow the browser-like reading, Go also h
   const apple = P.clients({ pq: true, issues: ["splitClientHello"] }, null).find((c) => /Safari/.test(c.name));
   assert.match(apple.why, /iOS 26/);
   assert.ok(P.clients(null, { tls: "1.2" }).every((c) => c.result === "classical"));
+});
+
+test("the served certificate: read over TLS 1.2 in the clear, TLS 1.3-only servers say so", { skip: certs ? false : "needs OpenSSL 3.5 and the openssl tool" }, async () => {
+  const serve = async (o) => { const srv = tls.createServer(o); srv.on("tlsClientError", () => {}); await new Promise((r) => srv.listen(0, "127.0.0.1", r)); return srv; };
+  let srv = await serve({ ...certs });
+  let c = await certProbe("example.com", srv.address().port, netOpener); srv.close();
+  assert.equal(c.tls12, true); assert.equal(c.chain[0].key, "EC"); assert.equal(c.chain[0].curve, "P-256"); assert.equal(c.chain[0].sig, "ecdsa-with-SHA256"); assert.equal(c.chain[0].subject, "example.com");
+  srv = await serve({ ...rsa });
+  c = await certProbe("example.com", srv.address().port, netOpener); srv.close();
+  assert.equal(c.chain[0].key, "RSA"); assert.equal(c.chain[0].key_bits, 3072); assert.equal(c.chain[0].sig, "sha256WithRSAEncryption"); assert.equal(c.chain[0].subject, "rsa.example.com");
+  assert.match(c.chain[0].not_after, /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/);
+  srv = await serve({ ...certs, minVersion: "TLSv1.3" });
+  assert.deepEqual(await certProbe("example.com", srv.address().port, netOpener), { tls12: false }); srv.close();
+});
+
+test("served certificate in the checklist, the plan and the CBOM; ML-DSA and SLH-DSA OIDs are post-quantum", () => {
+  assert.equal(pqSig("2.16.840.1.101.3.4.3.18"), true); assert.equal(pqSig("2.16.840.1.101.3.4.3.25"), true); assert.equal(pqSig("ML-DSA-87"), true);
+  assert.equal(pqSig("ecdsa-with-SHA256"), false); assert.equal(pqSig("2.16.840.1.101.3.4.3.2"), false);
+  const leaf = { subject: "acme.ca", issuer: "R13", key: "EC", curve: "P-256", sig: "sha256WithRSAEncryption", not_before: "2026-12-01T00:00:00Z", not_after: "2099-01-01T00:00:00Z" };
+  const inter = { subject: "R13", issuer: "ISRG Root X1", key: "RSA", key_bits: 2048, sig: "sha256WithRSAEncryption" };
+  const p = { domain: "acme.ca", served: { tls12: true, chain: [leaf, inter] }, served_host: "acme.ca", certs: { count: 2, newest_not_after: "2099-01-01T00:00:00Z", newest_days: 90, keys: ["ECDSA P-256"], issuers: [] } };
+  const items = Object.fromEntries(P.posture(p).map((x) => [x.key, x]));
+  assert.equal(items["served-cert"].state, "good"); assert.match(items["served-cert"].text, /ECDSA P-256 key, signed with sha256WithRSAEncryption by R13/);
+  assert.equal(items["cert-keys"], undefined, "the served chain replaces the log-based key line");
+  assert.equal(items.tls12.state, "info");
+  const weak = P.posture({ domain: "acme.ca", served: { tls12: true, chain: [{ ...leaf, key: "RSA", key_bits: 1024, curve: undefined }] } }).find((x) => x.key === "served-cert");
+  assert.equal(weak.state, "bad");
+  const sha1 = P.posture({ domain: "acme.ca", served: { tls12: true, chain: [{ ...leaf, sig: "sha1WithRSAEncryption" }, inter] } }).find((x) => x.key === "served-cert");
+  assert.equal(sha1.state, "bad");
+  const plan = P.plan("acme.ca", [], null, p, "ca");
+  assert.match(plan.steps.find((x) => x.title === "Plan for post-quantum certificates").text, /^Your certificate uses ECDSA P-256/);
+  const bom = P.cbom("acme.ca", [], null, p, "123e4567-e89b-12d3-a456-426614174000", "2026-12-10T19:00:00Z");
+  const certs2 = bom.components.filter((c) => c.cryptoProperties.assetType === "certificate");
+  assert.equal(certs2.length, 2);
+  assert.equal(certs2[0].cryptoProperties.certificateProperties.signatureAlgorithmRef, "crypto/algorithm/sha256WithRSAEncryption");
+  assert.equal(bom.components.find((c) => c["bom-ref"] === "crypto/algorithm/sha256WithRSAEncryption").cryptoProperties.algorithmProperties.primitive, "signature");
 });
 

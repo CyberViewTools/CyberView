@@ -49,9 +49,9 @@ const rnd = (n) => { const b = new Uint8Array(n); crypto.getRandomValues(b); ret
 
 /** Pure (but for its random bytes): a TLS ClientHello record asking about `groups`, with an empty key_share so the server
  *  must name its pick in a HelloRetryRequest. tls12: also offer TLS 1.2 (to tell a TLS 1.2-only server apart). */
-export function clientHello(host, groups, { tls12 = false, alpn = true } = {}) {
+export function clientHello(host, groups, { tls12 = false, alpn = true, only12 = false } = {}) {
   const name = [...enc.encode(host)];
-  const suites = [0x1301, 0x1302, 0x1303].concat(tls12 ? [0xc02b, 0xc02f, 0xc02c, 0xc030, 0xcca9, 0xcca8, 0xc009, 0xc013] : []);
+  const suites = (only12 ? [] : [0x1301, 0x1302, 0x1303]).concat(tls12 || only12 ? [0xc02b, 0xc02f, 0xc02c, 0xc030, 0xcca9, 0xcca8, 0xc009, 0xc013, 0x009c, 0x009d, 0x002f, 0x0035] : []);
   const sigs = [0x0403, 0x0503, 0x0603, 0x0804, 0x0805, 0x0806, 0x0807, 0x0808, 0x0401, 0x0501, 0x0601, 0x0203, 0x0201];
   const exts = [
     ...ext(0x0000, vec16([0x00, ...vec16(name)])),                     // server_name
@@ -60,7 +60,7 @@ export function clientHello(host, groups, { tls12 = false, alpn = true } = {}) {
     ...ext(0x000d, vec16(sigs.flatMap(u16))),                           // signature_algorithms
     ...(alpn ? ext(0x0010, vec16([...vec8([...enc.encode("h2")]), ...vec8([...enc.encode("http/1.1")])])) : []),
     ...ext(0x0017, []),                                                 // extended_master_secret
-    ...ext(0x002b, vec8((tls12 ? [0x0304, 0x0303] : [0x0304]).flatMap(u16))), // supported_versions
+    ...ext(0x002b, vec8((only12 ? [0x0303] : tls12 ? [0x0304, 0x0303] : [0x0304]).flatMap(u16))), // supported_versions
     ...ext(0x002d, vec8([0x01])),                                       // psk_key_exchange_modes
     ...ext(0x0033, vec16([])),                                          // key_share: none offered
     ...ext(0xff01, [0x00]),                                             // renegotiation_info
@@ -313,3 +313,141 @@ export function socketOpener(connect, ms = TIMEOUT_MS) {
     };
   };
 }
+
+// ---------------------------------------------------------------- the served certificate (round 2, 2026-12-10)
+// In TLS 1.3 the server's certificate is encrypted; in TLS 1.2 it is sent in the clear before any key exists. One hello
+// that offers TLS 1.2 only therefore shows the chain a server actually serves (key types and sizes, signature algorithms,
+// issuer, expiry) without completing a handshake, and also whether TLS 1.2 is still switched on. A server that refuses
+// TLS 1.2 answers with an alert: then no certificate is read here (the page falls back to the certificate logs).
+
+/** OIDs this reader names. ML-DSA: RFC 9881 (2.16.840.1.101.3.4.3.17-19); SLH-DSA: 2.16.840.1.101.3.4.3.20-31. */
+export const OIDS = {
+  "1.2.840.113549.1.1.1": "RSA", "1.2.840.10045.2.1": "EC", "1.3.101.112": "Ed25519", "1.3.101.113": "Ed448",
+  "1.2.840.10045.3.1.7": "P-256", "1.3.132.0.34": "P-384", "1.3.132.0.35": "P-521",
+  "1.2.840.113549.1.1.5": "sha1WithRSAEncryption", "1.2.840.113549.1.1.11": "sha256WithRSAEncryption", "1.2.840.113549.1.1.12": "sha384WithRSAEncryption",
+  "1.2.840.113549.1.1.13": "sha512WithRSAEncryption", "1.2.840.113549.1.1.10": "RSASSA-PSS", "1.2.840.10045.4.1": "ecdsa-with-SHA1",
+  "1.2.840.10045.4.3.2": "ecdsa-with-SHA256", "1.2.840.10045.4.3.3": "ecdsa-with-SHA384", "1.2.840.10045.4.3.4": "ecdsa-with-SHA512",
+  "2.16.840.1.101.3.4.3.17": "ML-DSA-44", "2.16.840.1.101.3.4.3.18": "ML-DSA-65", "2.16.840.1.101.3.4.3.19": "ML-DSA-87",
+};
+/** Pure: is an algorithm name or OID post-quantum (ML-DSA or SLH-DSA)? */
+export function pqSig(nameOrOid) {
+  const s = String(nameOrOid || "");
+  if (/^ML-DSA|^SLH-DSA/.test(s)) return true;
+  const m = /^2\.16\.840\.1\.101\.3\.4\.3\.(\d+)$/.exec(s);
+  return !!m && +m[1] >= 17 && +m[1] <= 31;
+}
+
+/** A minimal DER reader: tlv(bytes, at) -> { tag, start (of value), end } or null. */
+function tlv(b, at) {
+  if (at + 2 > b.length) return null;
+  const tag = b[at];
+  let len = b[at + 1], p = at + 2;
+  if (len & 0x80) { const n = len & 0x7f; if (n < 1 || n > 4 || p + n > b.length) return null; len = 0; for (let i = 0; i < n; i++) len = len * 256 + b[p + i]; p += n; }
+  if (p + len > b.length) return null;
+  return { tag, start: p, end: p + len };
+}
+function kids(b, node) { const out = []; let p = node.start; while (p < node.end) { const k = tlv(b, p); if (!k) break; out.push(k); p = k.end; } return out; }
+function oid(b, node) {
+  const v = b.subarray(node.start, node.end);
+  if (!v.length) return "";
+  const parts = [Math.floor(v[0] / 40), v[0] % 40];
+  let n = 0;
+  for (let i = 1; i < v.length; i++) { n = n * 128 + (v[i] & 0x7f); if (!(v[i] & 0x80)) { parts.push(n); n = 0; } }
+  return parts.join(".");
+}
+function text(b, node) { return new TextDecoder("utf-8").decode(b.subarray(node.start, node.end)).replace(/[^\w .,&()'@-]/g, "").slice(0, 80); }
+/** Pure: a Name (SEQUENCE of SETs of AttributeTypeAndValue) -> its CN or, failing that, O. */
+function nameOf(b, node) {
+  let cn = "", o = "";
+  for (const set of kids(b, node)) for (const atv of kids(b, set)) {
+    const k = kids(b, atv);
+    if (k.length < 2 || k[0].tag !== 6) continue;
+    const id = oid(b, k[0]);
+    if (id === "2.5.4.3") cn = text(b, k[1]); else if (id === "2.5.4.10") o = text(b, k[1]);
+  }
+  return cn || o;
+}
+function time(b, node) {
+  const t = new TextDecoder("latin1").decode(b.subarray(node.start, node.end));
+  const m = node.tag === 0x17 ? /^(\d\d)(\d\d)(\d\d)(\d\d)(\d\d)(\d\d)Z$/.exec(t) : /^(\d{4})(\d\d)(\d\d)(\d\d)(\d\d)(\d\d)Z$/.exec(t);
+  if (!m) return null;
+  const y = node.tag === 0x17 ? (+m[1] >= 50 ? 1900 : 2000) + +m[1] : +m[1];
+  return new Date(Date.UTC(y, +m[2] - 1, +m[3], +m[4], +m[5], +m[6])).toISOString().replace(/\.\d+Z$/, "Z");
+}
+
+/** Pure: a DER certificate -> { subject, issuer, not_before, not_after, key, key_bits?, curve?, sig, pq_key, pq_sig } or null. */
+export function parseCert(der) {
+  try {
+    const b = der instanceof Uint8Array ? der : new Uint8Array(der);
+    const cert = tlv(b, 0); if (!cert || cert.tag !== 0x30) return null;
+    const [tbs, sigAlg] = kids(b, cert);
+    let f = kids(b, tbs);
+    if (f[0] && f[0].tag === 0xa0) f = f.slice(1);                 // explicit version
+    const [, , issuer, validity, subject, spki] = f;
+    const sigOid = oid(b, kids(b, sigAlg)[0]);
+    const [alg, bits] = kids(b, spki), algK = kids(b, alg), keyOid = oid(b, algK[0]);
+    const out = { subject: nameOf(b, subject), issuer: nameOf(b, issuer), not_before: null, not_after: null,
+      key: OIDS[keyOid] || keyOid, sig: OIDS[sigOid] || sigOid };
+    const v = kids(b, validity); out.not_before = time(b, v[0]); out.not_after = time(b, v[1]);
+    if (keyOid === "1.2.840.10045.2.1" && algK[1] && algK[1].tag === 6) out.curve = OIDS[oid(b, algK[1])] || oid(b, algK[1]);
+    if (keyOid === "1.2.840.113549.1.1.1") {
+      const rsa = tlv(b, bits.start + 1), mod = rsa && kids(b, rsa)[0];
+      if (mod) { let st = mod.start; while (st < mod.end && b[st] === 0) st++; out.key_bits = (mod.end - st) * 8 - Math.clz32(b[st]) + 24; }
+    }
+    out.pq_key = pqSig(out.key); out.pq_sig = pqSig(out.sig);
+    return out;
+  } catch { return null; }
+}
+
+/** Pure: bytes after a TLS 1.2-only hello -> { need } | { alert } | { version, chain: [DER...] } | { error }. */
+export function certAnswer(buf) {
+  const b = buf instanceof Uint8Array ? buf : new Uint8Array(0);
+  let i = 0, hs = [];
+  while (i + 5 <= b.length) {
+    const type = b[i], len = (b[i + 3] << 8) | b[i + 4];
+    if (i + 5 + len > b.length) break;
+    if (type === 21) return { alert: b[i + 6] };
+    if (type !== 22) return { error: "unexpected-record-" + type };
+    hs = hs.concat(Array.from(b.subarray(i + 5, i + 5 + len)));
+    i += 5 + len;
+  }
+  let p = 0, version = null;
+  while (p + 4 <= hs.length) {
+    const t = hs[p], l = (hs[p + 1] << 16) | (hs[p + 2] << 8) | hs[p + 3];
+    if (p + 4 + l > hs.length) return { need: true };
+    const m = hs.slice(p + 4, p + 4 + l);
+    if (t === 2) {
+      version = ((m[0] << 8) | m[1]) === 0x0303 ? "1.2" : "other";
+      if (hex(m.slice(2, 34)) === HRR_RANDOM) return { error: "hrr" };
+    }
+    if (t === 11) {
+      const chain = []; let q = 3; const total = (m[0] << 16) | (m[1] << 8) | m[2];
+      while (q + 3 <= Math.min(m.length, 3 + total) && chain.length < 5) { const cl = (m[q] << 16) | (m[q + 1] << 8) | m[q + 2]; chain.push(new Uint8Array(m.slice(q + 3, q + 3 + cl))); q += 3 + cl; }
+      return { version, chain };
+    }
+    p += 4 + l;
+  }
+  return b.length > MAX_READ * 2 ? { error: "too-long" } : { need: true };
+}
+
+/** The served-certificate test: one TLS 1.2-only hello on a fresh connection, read up to the Certificate message. */
+export async function certProbe(host, port, open) {
+  let s;
+  try { s = await open(host, port); } catch (e) { const m = String(e && e.message); return { error: /no-starttls/.test(m) ? "no-starttls" : /cloudflare|prohibit|not allowed|blocked/i.test(m) ? "blocked" : "connect" }; }
+  try {
+    await s.write(clientHello(host, [0x001d, 0x0017, 0x0018], { only12: true, alpn: port === 443 || port === 8443 }));
+    let buf = new Uint8Array(0);
+    for (;;) {
+      const c = await s.read();
+      if (!c) return { tls12: null, error: "closed" };
+      const nb = new Uint8Array(buf.length + c.length); nb.set(buf); nb.set(c, buf.length); buf = nb;
+      const a = certAnswer(buf);
+      if (a.need) { if (buf.length > MAX_READ * 2) return { error: "too-long" }; continue; }
+      if (a.alert != null) return { tls12: false };
+      if (a.error) return { error: a.error };
+      const chain = a.chain.map(parseCert).filter(Boolean);
+      return { tls12: true, chain };
+    }
+  } catch (e) { return { error: /timeout/i.test(String(e && e.message)) ? "timeout" : "read" }; } finally { try { s.close(); } catch {} }
+}
+

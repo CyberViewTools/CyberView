@@ -19,7 +19,7 @@ export const PORTS = [443, 8443, 853, 993, 995, 465, 10443, 4443];
 import { discover } from "./discover.mjs";
 import { posture, headersCheck } from "./posture.mjs";
 import { browserScan } from "./browser.mjs";
-import { tlsProbe, sshProbe, socketOpener, starttlsOpener, STARTTLS } from "./probe.mjs";
+import { tlsProbe, sshProbe, certProbe, socketOpener, starttlsOpener, STARTTLS } from "./probe.mjs";
 /** Ports CyberView's own handshake test (/api/pq/probe) may open: the TLS ports above, 22 for SSH, and the STARTTLS mail
  *  ports (587 submission, 143 IMAP, 110 POP3), which Radar's test cannot reach. */
 export const PROBE_PORTS = [...PORTS, 22, ...Object.keys(STARTTLS).map(Number)];
@@ -122,7 +122,7 @@ const json = (status, obj, cache = "no-store") => new Response(JSON.stringify(ob
 
 /** /api/pq/names (certificate-log discovery) and /api/pq/posture (domain security facts): a public domain only, cached
  *  a day (names) or an hour (posture) at the edge by domain. Neither needs the Radar token. */
-export const ANSWER_V = 14;
+export const ANSWER_V = 15;
 async function domainRoute(url, ctx, env) {
   const domain = cleanHost(url.searchParams.get("domain"));
   if (!domain) return json(400, { error: "bad-host" });
@@ -157,7 +157,8 @@ async function probeRoute(url, ctx) {
   const raw = url.searchParams.get("port"), port = raw == null || raw === "" ? 443 : Number(raw);
   if (!PROBE_PORTS.includes(port)) return json(400, { error: "bad-port" });
   const cache = typeof caches !== "undefined" ? caches.default : null;
-  const key = new Request(url.origin + "/api/pq/probe?host=" + encodeURIComponent(host) + "&port=" + port + "&v=" + ANSWER_V);
+  const withCert = url.searchParams.get("cert") === "1" && port !== 22;
+  const key = new Request(url.origin + "/api/pq/probe?host=" + encodeURIComponent(host) + "&port=" + port + (withCert ? "&cert=1" : "") + "&v=" + ANSWER_V);
   if (cache) {
     const hit = await cache.match(key);
     if (hit) {
@@ -171,9 +172,13 @@ async function probeRoute(url, ctx) {
   const open = await getOpener();
   if (!open) return json(503, { error: "not-configured" });
   let out;
-  try { out = port === 22 ? await sshProbe(host, open) : await tlsProbe(host, port, STARTTLS[port] ? starttlsOpener(open, STARTTLS[port]) : open); } catch { out = { error: "failed" }; }
+  const opener = STARTTLS[port] ? starttlsOpener(open, STARTTLS[port]) : open;
+  try { out = port === 22 ? await sshProbe(host, open) : await tlsProbe(host, port, opener); } catch { out = { error: "failed" }; }
+  // the served certificate (a TLS 1.2-only hello, in the clear), asked for the main name only
+  let cert = null;
+  if (withCert && out && !/^(blocked|connect|no-starttls)$/.test(String(out.error || ""))) { try { cert = await certProbe(host, port, opener); } catch { cert = { error: "failed" }; } }
   const body = port === 22 ? { host, port, ssh: out && !out.error ? out : null, error: out && out.error ? String(out.error).slice(0, 20) : null, checked_at: now() }
-    : { host, port, starttls: STARTTLS[port] || null, tls: out && !out.error ? out : null, error: out && out.error ? String(out.error).slice(0, 20) : null, checked_at: now() };
+    : { host, port, starttls: STARTTLS[port] || null, tls: out && !out.error ? out : null, error: out && out.error ? String(out.error).slice(0, 20) : null, ...(withCert ? { cert } : {}), checked_at: now() };
   // a socket the runtime refused (Cloudflare's own addresses) or a timeout is kept briefly, an answer an hour
   const res = json(200, body, `public, max-age=${body.error ? 300 : TTL}`);
   if (cache && ctx && ctx.waitUntil) ctx.waitUntil(cache.put(key, res.clone()));

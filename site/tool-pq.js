@@ -267,7 +267,12 @@
       var failed = rows.filter(function (r) { return typeof r.pq !== "boolean" && r.exists !== false && r.error === "unreachable" && (!r.reason || r.reason === "timeout"); }).slice(0, PROBE_FALLBACKS);
       var jobs = [], owned = 0;
       function own(label, p) { jobs.push(p.then(function (x) { owned++; stage("own", null, owned); progNow("CyberView's own test: " + label + " answered."); return x; })); }
-      own(mainHost, getJson("/api/pq/probe?host=" + encodeURIComponent(mainHost) + q).then(function (x) { st.probe = x; if (current.domain === b) msg($("pqProbe"), P.probeNote(x)); }));
+      own(mainHost, getJson("/api/pq/probe?host=" + encodeURIComponent(mainHost) + "&cert=1" + q).then(function (x) {
+        st.probe = x; if (current.domain !== b) return;
+        msg($("pqProbe"), P.probeNote(x));
+        // the certificate the main name serves joins the checklist
+        facts.then(function () { if (st.facts && x && x.cert) { st.facts.served = x.cert; st.facts.served_host = mainHost; draw(); } });
+      }));
       failed.forEach(function (r) {
         own(r.host + ":" + r.port, getJson("/api/pq/probe?host=" + encodeURIComponent(r.host) + (r.port !== 443 ? "&port=" + r.port : "") + q).then(function (x) {
           var t = x && x.tls;

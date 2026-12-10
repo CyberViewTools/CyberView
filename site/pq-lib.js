@@ -305,13 +305,34 @@
       else if (days !== null && days < badAt && c.complete !== false) add("certs", "Certificates", "bad", "The newest certificate naming " + d + " expires in " + Math.max(0, days) + " day" + (days === 1 ? "" : "s") + " (" + c.newest_not_after.slice(0, 10) + ") and no replacement is in the public logs yet." + iss);
       else add("certs", "Certificates", days !== null && days < warnAt && c.complete !== false ? "warn" : "good", c.count + " unexpired certificate" + (c.count === 1 ? "" : "s") + " naming " + d + " in public logs; the newest runs to " + String(c.newest_not_after || "").slice(0, 10) + (Number.isFinite(c.newest_days) ? " (a " + c.newest_days + "-day certificate)" : "") + part + "." + iss);
       var keys = Array.isArray(c.keys) ? c.keys.map(function (k) { return String(k).replace(/[^\w -]/g, "").slice(0, 20); }).filter(Boolean) : [];
-      if (keys.length) {
+      var served = p.served && Array.isArray(p.served.chain) && p.served.chain.length;     // the served chain says it better
+      if (keys.length && !served) {
         var weak = keys.filter(function (k) { var m = /^RSA (\d+)$/.exec(k); return m && +m[1] < 2048; });
         add("cert-keys", "Certificate keys (post-quantum signatures)", weak.length ? "bad" : "info", weak.length
           ? "A certificate uses a key shorter than 2048 bits (" + weak.join(", ") + "), which is weak today, quantum computer or not."
           : "Certificates use " + keys.join(" and ") + " keys: classical signatures, like every public website today. That is not a harvest-now risk (a signature has to be forged at the moment of the connection), and no public certificate authority issues ML-DSA certificates yet; plan to switch when they do.");
       }
     }
+    var sv = p.served && typeof p.served === "object" ? p.served : null;
+    if (sv && Array.isArray(sv.chain) && sv.chain.length) {
+      var leaf = sv.chain[0], cl = function (x) { return String(x == null ? "" : x).replace(/[^\w .,&()'@-]/g, "").slice(0, 60); };
+      var keyTxt = function (x) { return x.key === "RSA" ? "RSA " + (x.key_bits || "?") : x.key === "EC" ? "ECDSA " + cl(x.curve) : cl(x.key); };
+      var weakKey = sv.chain.slice(0, -1).concat(sv.chain.length === 1 ? [leaf] : []).some(function (x) { return x.key === "RSA" && x.key_bits && x.key_bits < 2048; });
+      var sha1 = sv.chain.slice(0, Math.max(1, sv.chain.length - 1)).some(function (x) { return /sha1|SHA1/.test(String(x.sig)); });
+      var pqc = sv.chain.some(function (x) { return x.pq_key || x.pq_sig; });
+      var end = leaf.not_after ? Date.parse(leaf.not_after) : NaN, expired = Number.isFinite(end) && end < Date.now();
+      var selfSigned = sv.chain.length === 1 && leaf.subject && leaf.subject === leaf.issuer;
+      var host = L.clean(p.served_host || "") || d;
+      var txt = host + " serves a certificate for " + cl(leaf.subject) + " with an " + keyTxt(leaf) + " key, signed with " + cl(leaf.sig) + " by " + cl(leaf.issuer) +
+        (leaf.not_after ? ", valid to " + String(leaf.not_after).slice(0, 10) : "") + "; " + sv.chain.length + " certificate" + (sv.chain.length === 1 ? "" : "s") + " in the chain (" +
+        sv.chain.map(function (x) { return keyTxt(x); }).join(", ") + ").";
+      if (pqc) txt += " It uses a post-quantum signature (ML-DSA or SLH-DSA).";
+      else txt += " All classical, like every public website today: plan for ML-DSA once certificate authorities and browsers support it.";
+      add("served-cert", "Certificate served", expired || weakKey || sha1 ? "bad" : selfSigned ? "warn" : "good",
+        (expired ? "Expired. " : "") + (weakKey ? "A key in the chain is shorter than 2048 bits. " : "") + (sha1 ? "A certificate in the chain is signed with SHA-1. " : "") + (selfSigned ? "Self-signed: browsers will not trust it. " : "") + txt);
+    }
+    if (sv && sv.tls12 === true) add("tls12", "TLS 1.2", "info", "TLS 1.2 is still switched on, as on most sites for older clients. Post-quantum key exchange exists only in TLS 1.3, so connections that fall back to TLS 1.2 are never post-quantum: turn it off once your clients allow.");
+    else if (sv && sv.tls12 === false) add("tls12", "TLS 1.2", "info", "TLS 1.2 is switched off: every connection uses TLS 1.3, where post-quantum key exchange is possible. (The certificate is read from the public logs instead.)");
     if (p.ns && typeof p.ns === "object" && Number.isFinite(p.ns.count) && p.ns.count > 0) {
       var prov = Array.isArray(p.ns.providers) ? p.ns.providers.map(function (x) { return String(x).replace(/[^a-z0-9.-]/gi, ""); }) : [];
       var fam = prov.map(function (x) { return x.split(".")[0]; }).filter(function (x, i, a) { return a.indexOf(x) === i; });
@@ -575,7 +596,9 @@
     if (p && p.mx === true) add("next", "Ask about inbound mail", "Mail from other servers arrives on port 25, which CyberView cannot test: Cloudflare's network, where the checker runs, does not allow outbound port 25. Ask your mail provider or check your mail server's TLS library: the same ML-KEM groups apply to SMTP STARTTLS.");
     var c = p && p.certs && typeof p.certs === "object" ? p.certs : null;
     if (c && Number.isFinite(c.newest_days) && c.newest_days > 100) add("plan", "Automate certificate renewal", "The newest certificate is valid for " + c.newest_days + " days. Public certificates are capped at 100 days from March 15, 2027 and 47 days from March 15, 2029 (CA/Browser Forum ballot SC-081), and automated renewal is also how certificates will move to post-quantum signatures.", "https://cabforum.org/2025/04/11/ballot-sc081v3-introduce-schedule-of-reducing-validity-and-data-reuse-periods/");
-    add("plan", "Plan for post-quantum certificates", "Certificates and DNSSEC still sign with RSA or ECDSA everywhere on the public web. That is not a harvest-now risk, but the timeline you picked (" + reg.name + ") retires them too: keep an inventory and choose suppliers who will support ML-DSA.", reg.url);
+    var lf = p && p.served && Array.isArray(p.served.chain) && p.served.chain[0];
+    if (lf && (lf.pq_key || lf.pq_sig)) add("plan", "Keep the post-quantum certificate", b + " already serves a post-quantum signed certificate: check every client you serve accepts it.", reg.url);
+    else add("plan", "Plan for post-quantum certificates", (lf ? "Your certificate uses " + (lf.key === "RSA" ? "RSA " + (lf.key_bits || "") : lf.key === "EC" ? "ECDSA " + (lf.curve || "") : lf.key) + " signed with " + lf.sig + ". " : "") + "Certificates and DNSSEC still sign with RSA or ECDSA everywhere on the public web. That is not a harvest-now risk, but the timeline you picked (" + reg.name + ") retires them too: keep an inventory and choose suppliers who will support ML-DSA.", reg.url);
     add("plan", "Add this to your cryptographic inventory", "Download the CBOM (CycloneDX) below and keep it with your inventory; retest after each change.");
     var tested = svc.reduce(function (a, x) { return a + x.total; }, 0), ok = svc.reduce(function (a, x) { return a + x.pq; }, 0);
     var worst = svc.filter(function (x) { return x.gaps.length && x.weight >= 3; }).map(function (x) { return x.noun; });
@@ -699,6 +722,23 @@
       if (m[1]) ap.parameterSetIdentifier = m[2]; else ap.curve = m[4] === "P-256" ? "secp256r1" : m[4] === "P-384" ? "secp384r1" : m[4];
       algs[ref] = { type: "cryptographic-asset", name: m[1] ? "RSA-" + m[2] : "ECDSA-" + m[4], "bom-ref": ref, cryptoProperties: { assetType: "algorithm", algorithmProperties: ap },
         properties: [{ name: "cyberview:use", value: "certificate key (from public certificate transparency logs)" }] };
+    });
+    var sv = p && p.served && Array.isArray(p.served.chain) ? p.served.chain : [];
+    sv.forEach(function (x, i) {
+      var sigRef = alg(String(x.sig || "").replace(/[^\w-]/g, "-"));
+      if (sigRef && algs[sigRef]) {
+        var ap = algs[sigRef].cryptoProperties.algorithmProperties;
+        ap.primitive = "signature"; ap.cryptoFunctions = ["sign", "verify"]; ap.nistQuantumSecurityLevel = x.pq_sig ? 2 : 0;
+        delete ap.parameterSetIdentifier; delete ap.curve; delete ap.classicalSecurityLevel;
+      }
+      var cp = { subjectName: "CN=" + String(x.subject || "").slice(0, 80), issuerName: "CN=" + String(x.issuer || "").slice(0, 80), certificateFormat: "X.509" };
+      if (x.not_before) cp.notValidBefore = x.not_before;
+      if (x.not_after) cp.notValidAfter = x.not_after;
+      if (sigRef) cp.signatureAlgorithmRef = sigRef;
+      comps.push({ type: "cryptographic-asset", name: (i ? "Certificate " + (i + 1) + " in chain: " : "Certificate: ") + String(x.subject || "").slice(0, 80), "bom-ref": "crypto/certificate/" + (b || "domain") + "/" + i,
+        cryptoProperties: { assetType: "certificate", certificateProperties: cp },
+        properties: [{ name: "cyberview:public-key", value: x.key === "RSA" ? "RSA " + (x.key_bits || "") : x.key === "EC" ? "ECDSA " + (x.curve || "") : String(x.key || "") },
+          { name: "cyberview:source", value: "served by " + String(p.served_host || b) + " (CyberView TLS 1.2 handshake)" }] });
     });
     Object.keys(algs).sort().forEach(function (k) { comps.unshift(algs[k]); });
     return { bomFormat: "CycloneDX", specVersion: "1.6", serialNumber: "urn:uuid:" + String(serial || "").replace(/[^0-9a-f-]/gi, ""), version: 1,

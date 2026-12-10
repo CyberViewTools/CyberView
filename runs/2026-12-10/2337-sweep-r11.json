@@ -1,0 +1,54 @@
+{
+  "job": "sweep-r11",
+  "started_at": "2026-12-10T23:30:00Z",
+  "finished_at": "2026-12-10T23:40:00Z",
+  "model": "claude-sonnet-5-5",
+  "searches": [
+    "CVE-2026-87007 fastCRW crw SSRF JS-rendering CDP"
+  ],
+  "pages_read": [
+    {
+      "url": "https://www.drupal.org/sa-contrib-2026-0387",
+      "title": "Spambot SA-CONTRIB-2026-0387",
+      "used_in": "closed, not an event"
+    },
+    {
+      "url": "https://securitycontext.com/cve/CVE-2026-87007",
+      "title": "CVE-2026-87007",
+      "used_in": "closed, not an event"
+    },
+    {
+      "url": "https://cvefeed.io/vuln/detail/CVE-2026-87007",
+      "title": "CVE-2026-87007",
+      "used_in": "closed, not an event"
+    }
+  ],
+  "added": [],
+  "updated": [],
+  "skipped": [
+    {
+      "title": "Spambot SA-CONTRIB-2026-0387 (CVE-2026-148960)",
+      "url": "https://www.drupal.org/sa-contrib-2026-0387",
+      "reason": "niche Drupal module; advisory rates exploit Theoretical, needs tampered API response; no exploitation or urgent notice"
+    },
+    {
+      "title": "fastCRW CVE-2026-87007",
+      "url": "https://cvefeed.io/vuln/detail/CVE-2026-87007",
+      "reason": "niche project; only database rows; GitHub advisory returned 403; no exploitation reported"
+    }
+  ],
+  "open_leads": [
+    {
+      "title": "fastCRW GHSA-5jp3-339h-vxqw",
+      "url": "https://github.com/fastcrw/crw",
+      "note": "GitHub advisory page 403 to reader; PoC listed by securitycontext (squeeze440/crw-PoC) unverified",
+      "priority": "low"
+    }
+  ],
+  "failed_sites": [
+    "github.com/us/crw (403)"
+  ],
+  "notes": "fuse/q scripts were slow (timeouts). No build needed: no events written.",
+  "worker_role": "researcher-deep",
+  "worker_model": "sonnet"
+}

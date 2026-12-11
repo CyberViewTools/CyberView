@@ -1,0 +1,54 @@
+{
+  "job": "updater",
+  "started_at": "2026-12-11T14:00:00Z",
+  "finished_at": "2026-12-11T14:10:00Z",
+  "model": "claude-sonnet-5-5",
+  "searches": [],
+  "pages_read": [
+    {
+      "url": "https://socradar.io/blog/us-government-exploitation-nemesiis-cve-2026-142748/",
+      "title": "SOCRadar NemesIIS",
+      "used_in": "cisa-kev-six-additions-whatsapp-linux-cisco-dotnet-f5-2026-12-09"
+    },
+    {
+      "url": "https://contabo-status.com#234",
+      "title": "Contabo advisory CVE-2026-105519",
+      "used_in": "unchanged"
+    },
+    {
+      "url": "https://sploitus.com/exploit?id=9429BBC7-40AF-52DB-B13D-D531850A8534",
+      "title": "Sploitus listing for CVE-2026-142748",
+      "used_in": "unrelated to the Defender event"
+    }
+  ],
+  "added": [],
+  "updated": [
+    {
+      "id": "cisa-kev-six-additions-whatsapp-linux-cisco-dotnet-f5-2026-12-09",
+      "what": "Added SOCRadar as a source: public PoC appeared, patching alone insufficient, hunt for webshells and rotate MachineKeys. Dropped LAC's 'works in its test' wording from the summary and kept the poc-public tag on SOCRadar's statement. SOCRadar's operator-log figures (webshells on hosts, organizations) were left out: they are the operator's own unconfirmed claims and no verbatim quote was available."
+    }
+  ],
+  "unchanged": [
+    "sploitus B0C5A798, 5912BABF (exploit listings)",
+    "contabo-status #234 (relays Microsoft's notice)",
+    "sploitus 530CDA61 (not opened; listing title names CVE-2026-105519, which the event already covers)"
+  ],
+  "unrelated": [
+    "four sploitus listings for the Defender event: the ones read are about CVE-2026-142748, not CVE-2026-33825. The other three were not opened; their titles match."
+  ],
+  "skipped": [],
+  "open_leads": [
+    {
+      "title": "SOCRadar NemesIIS campaign: webshells on 83 hosts at 65 organizations, mostly US government (operator's logs, unconfirmed)",
+      "url": "https://socradar.io/blog/us-government-exploitation-nemesiis-cve-2026-142748/",
+      "note": "Could be its own event if a second publisher or an authority confirms it",
+      "priority": "medium"
+    }
+  ],
+  "failed_sites": [
+    "threatcluster.io (403)"
+  ],
+  "notes": "The worker guard refused node -e and grep, so I used the Edit tool instead. threatcluster page marked unreachable.",
+  "worker_role": "updater-deep",
+  "worker_model": "sonnet"
+}

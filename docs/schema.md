@@ -45,7 +45,7 @@ Where it lives: every path below that starts with `data/` is a file on the `data
 | hunt | | `[{name, format, url, publisher}]`: indicator files and detection rules the original document publishes (format: stix, sigma, yara, snort, suricata, kql, spl, csv, json, misp, openioc, text, pdf). Links only; indicators themselves are never stored. Shown in the workbench's hunt pack. |
 | review | | `{state, at, first_at, note, flags[]}` (`at` the latest review, `first_at` the first one, kept through re-reviews of updates): the second review by a different agent (the review desk), written only by `scripts/review.mjs`: `passed`, `corrected` (the reviewer fixed the record) or `flagged` (a problem remains; validation becomes `disputed` until verify settles it). A corrected or flagged review also carries `categories`, the correction types read from its note (`ERROR_TYPES` in scripts/review.mjs; `node scripts/review.mjs errors` counts them). |
 | duplicate_of | | id of the richer record; the build leaves this one out |
-| out_of_scope | | a person's reason this record is outside CyberView's scope; the build leaves it out (as it does by rule for crimes against people that only use the internet, `scripts/lib/scope.mjs`, owner 2026-12-10). The file stays on file. |
+| out_of_scope | | a person's reason this record is outside CyberView's scope; the build leaves it out (as it does by rule for crimes against people that only use the internet and for frauds and scams with no attack on systems or data, `scripts/lib/scope.mjs`, owner 2026-12-10). The file stays on file. |
 | first_seen, updated_at, qa_checked_at | | ISO times |
 
 ## data/kev/&lt;CVE&gt;.json

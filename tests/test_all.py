@@ -609,10 +609,11 @@ async def main():
             k0 = await pg.evaluate("document.getElementById('svg').__zoom.k")
             d1 = await pg.get_attribute("path.grat", "d")
             # a spot on the globe with no marker, cluster or arc under it (a click there would open it instead), whatever the data holds
-            spot = await pg.evaluate("""(b) => { for (const fy of [0.45, 0.4, 0.5, 0.35, 0.55, 0.3, 0.6]) for (const fx of [0.42, 0.38, 0.46, 0.34, 0.5, 0.3, 0.54]) {
+            SPOT_JS = """(b) => { for (const fy of [0.45, 0.4, 0.5, 0.35, 0.55, 0.3, 0.6]) for (const fx of [0.42, 0.38, 0.46, 0.34, 0.5, 0.3, 0.54]) {
                 const x = b.x + b.width * fx, y = b.y + b.height * fy, e = document.elementFromPoint(x, y);
                 if (e && e.closest('#svg') && (e.matches('path.country, path.ocean, path.grat')) && !e.closest('g.m, g.cl, .arc, .arcs')) return [x, y]; }
-              return [b.x + b.width * 0.42, b.y + b.height * 0.45]; }""", box)
+              return [b.x + b.width * 0.42, b.y + b.height * 0.45]; }"""
+            spot = await pg.evaluate(SPOT_JS, box)
             gx, gy = spot[0], spot[1]
             async def zoom_settled(target):
                 # the zoom eases over a transition; a busy CI runner can take several times longer, so poll for up to 6 s
@@ -629,7 +630,11 @@ async def main():
             await pg.keyboard.down("Shift"); await pg.mouse.dblclick(gx, gy); await pg.keyboard.up("Shift")
             k2 = await zoom_settled(k1 / 2)
             ok("globe: shift + double-click zooms back out", abs(k2 - k1 / 2) < 0.01, (k1, k2))
-            await pg.mouse.click(gx, gy); await pg.wait_for_timeout(700); await pg.mouse.click(gx, gy); await pg.wait_for_timeout(500)
+            # the double-clicks turned the globe, so a marker or cluster from the live data may now sit under the first spot,
+            # and a click on a cluster zooms to it (11 Dec 2026: this check failed on two pull requests depending on the data);
+            # pick a clear spot again for the single clicks
+            sx, sy = await pg.evaluate(SPOT_JS, box)
+            await pg.mouse.click(sx, sy); await pg.wait_for_timeout(700); await pg.mouse.click(sx, sy); await pg.wait_for_timeout(500)
             ok("globe: two slow clicks are not a double-click", abs(await pg.evaluate("document.getElementById('svg').__zoom.k") - k2) < 0.01)
             await pg.mouse.dblclick(box["x"] + 4, box["y"] + 4); await pg.wait_for_timeout(500)
             ok("globe: double-click off the globe does nothing", abs(await pg.evaluate("document.getElementById('svg').__zoom.k") - k2) < 0.01)

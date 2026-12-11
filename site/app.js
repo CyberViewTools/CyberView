@@ -71,7 +71,7 @@ var BASIS={stated:"stated by the source",inferred:"inferred by "+AI_BY,keyword:"
 function basisNote(list,k){var b=k==="layer"?"layerBasis":"secgBasis",c={stated:0,inferred:0,keyword:0};list.forEach(function(e){if(own(c,e[b]))c[e[b]]++;});
   return (k==="layer"?"Attack surface":"Sector")+": "+c.stated+" "+BASIS.stated+", "+c.inferred+" "+BASIS.inferred+", "+c.keyword+" keyword-assigned from the wording (can be wrong).";}
 function basisEl(list,k){var p=el("p","cav basis",basisNote(list,k));p.dataset.basis=k;return p;}
-var BUILD={version:"2.23",date:"2026-12-11"};
+var BUILD={version:"2.22",date:"2026-12-10"};
 var viz={lane:"layer",mat:"layer"};
 var kev=[],ripples=null;
 function own(o,k){return typeof k==="string"&&Object.prototype.hasOwnProperty.call(o,k);}
@@ -1767,9 +1767,7 @@ function dblZoom(ev){safe("double-click zoom",function(){
   flyTo(bx,by,k);
 });}
 svg.on("click.dbl",function(ev){
-  /* the event's own time, not the handler's: on a busy page the first click's handler can run late (a redraw), which
-     made two slow clicks look 400 ms apart or less and zoomed (CI, 11 Dec 2026) */
-  var now=ev.timeStamp||Date.now(),near=Math.abs(ev.clientX-dbl.x)<8&&Math.abs(ev.clientY-dbl.y)<8;
+  var now=Date.now(),near=Math.abs(ev.clientX-dbl.x)<8&&Math.abs(ev.clientY-dbl.y)<8;
   if(now-dbl.t<400&&near){dbl.t=0;dblZoom(ev);}else dbl={t:now,x:ev.clientX,y:ev.clientY};
 });
 svg.on("dblclick.spot",function(ev){ev.preventDefault();});  /* no text selection on a double-click */

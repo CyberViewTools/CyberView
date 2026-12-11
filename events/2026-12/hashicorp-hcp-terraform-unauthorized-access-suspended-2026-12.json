@@ -10,7 +10,7 @@
   "status": "confirmed",
   "source_tier": "primary",
   "first_seen": "2026-12-09T22:16:46Z",
-  "updated_at": "2026-12-11T03:49:23Z",
+  "updated_at": "2026-12-11T04:13:30Z",
   "pin_type": "hq",
   "validation": {
     "state": "primary",
@@ -35,7 +35,7 @@
   "summary": "HashiCorp's status page says it identified unauthorized access within HCP Terraform and suspended the service; the page lists a full outage. HashiCorp says self-managed products are not impacted and it found no evidence of compromise to published releases. Silicon.fr, relaying HashiCorp's bulletins, says HashiCorp found no evidence its signing key was compromised. Aikido says HashiCorp has not said how the attacker got in.",
   "plain": "HashiCorp says someone gained unauthorized access to its hosted HCP Terraform service and it suspended the service. It says self-managed products are not affected and it will notify customers if it finds an impact to them or their data.",
   "exec": "HCP Terraform is in a full outage on HashiCorp's status page after the company found unauthorized access; HashiCorp says it will notify customers if it finds an impact to them or their data.",
-  "action": "HashiCorp reiterated its recommendations, as BleepingComputer reports: review logs for suspicious activity, pin Terraform dependencies using lock files, obtain providers through official channels, and temporarily avoid automated upgrades.",
+  "action": "As Silicon.fr and Aikido report HashiCorp's recommendations: pin Terraform dependencies using lock files, obtain providers through official channels, temporarily avoid automated upgrades, and review logs for the indicators in HashiCorp's bulletin.",
   "tags": [
     "cloud"
   ],
@@ -60,12 +60,6 @@
       "read_depth": "full"
     },
     {
-      "name": "BleepingComputer",
-      "url": "https://www.bleepingcomputer.com/news/security/hashicorp-confirms-terraform-cloud-breach-suspends-services/",
-      "published": "2026-12-09",
-      "read_depth": "full"
-    },
-    {
       "name": "Silicon.fr",
       "url": "https://www.silicon.fr/cybersecurite-1371/hashicorp-terraform-cyberattaque-231028",
       "published": "2026-12-10",
@@ -73,11 +67,16 @@
     }
   ],
   "review": {
-    "state": "passed",
-    "at": "2026-12-10T03:13:46Z",
+    "state": "corrected",
+    "at": "2026-12-11T04:13:31Z",
     "first_at": "2026-12-09T22:56:49Z",
-    "note": "Compared status page (full outage, suspension, self-managed scope, no release compromise, notification) and BleepingComputer recommendations and unrelated-link wording; all match",
-    "flags": []
+    "note": "action advice attributed to BleepingComputer, which returned 403 and could not be read; now attributed to Silicon.fr and Aikido, which state it; BleepingComputer removed from sources (source not read)",
+    "flags": [],
+    "categories": [
+      "action",
+      "source",
+      "attribution"
+    ]
   },
-  "qa_checked_at": "2026-12-10T03:13:46Z"
+  "qa_checked_at": "2026-12-11T04:13:31Z"
 }

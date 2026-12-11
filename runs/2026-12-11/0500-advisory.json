@@ -1,0 +1,28 @@
+{
+  "job": "advisory",
+  "started_at": "2026-12-11T04:42:00Z",
+  "finished_at": "2026-12-11T04:55:00Z",
+  "model": "claude-sonnet-5-5",
+  "searches": [],
+  "pages_read": [
+    {"url": "https://www.fortiguard.com/psirt/FG-IR-26-290", "title": "FG-IR-26-290", "used_in": "CVE-2026-147577"},
+    {"url": "https://www.microsoft.com/en-us/msrc/blog/2026/12/customer-guidance-for-the-out-of-band-iis-security-update-cve-2026-105519", "title": "Customer guidance for the out-of-band IIS security update", "used_in": "CVE-2026-105519"}
+  ],
+  "added": [],
+  "updated": [],
+  "guides_written": ["CVE-2026-147577", "CVE-2026-105519"],
+  "skipped": [
+    {"title": "CVE-2026-139934 Azure API Management", "url": "https://techcommunity.microsoft.com/blog/integrationsonazureblog/rotating-credentials-in-azure-api-management/4575478", "reason": "page is a general credential rotation guide, not the advisory; MSRC page not readable"}
+  ],
+  "open_leads": [
+    {"title": "CVE-2026-142748 .NET Framework", "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748", "note": "MSRC page is script-rendered and returned only a title; need a readable Microsoft advisory (the IIS blog mentions it)", "priority": "high"},
+    {"title": "CVE-2026-145717 F5 BIG-IP APM", "url": "https://my.f5.com/manage/s/article/K000163963", "note": "myF5 returned a CSS error page twice; retry", "priority": "high"},
+    {"title": "CVE-2026-144435 F5 AI Guardrails", "url": "https://my.f5.com/manage/s/article/K000163962", "note": "myF5 returned a CSS error page", "priority": "low"},
+    {"title": "CVE-2026-136858 JetBrains TeamCity", "url": "https://blog.jetbrains.com/teamcity/2026/12/cve-2026-136858", "note": "403 blocks automated readers", "priority": "high"},
+    {"title": "CVE-2026-133968 MONAI Label", "url": "https://github.com/Project-MONAI/MONAILabel/security/advisories/GHSA-qc22-rmgc-vg94", "note": "403", "priority": "low"},
+    {"title": "CVE-2026-139934 Azure API Management", "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-139934", "note": "not tried; MSRC pages are script-rendered", "priority": "medium"},
+    {"title": "Not yet attempted KEV without guide", "url": "", "note": "CVE-2026-134624, CVE-2026-124194, CVE-2026-111497, CVE-2026-115731, CVE-2026-102764, CVE-2026-104935, CVE-2026-125350, CVE-2026-114713, CVE-2026-103406, CVE-2026-15409, CVE-2026-15410, CVE-2026-12569, CVE-2026-16232, CVE-2026-19868; also PingIDM CVE-2026-80325/80326 if not guided", "priority": "medium"}
+  ],
+  "failed_sites": ["msrc.microsoft.com (empty render)", "my.f5.com (CSS error)", "blog.jetbrains.com (403)", "github.com advisories (403)"],
+  "notes": "Blocked sites were not worked around. IIS exploit_public set false: Microsoft says the flaw is publicly disclosed, not that exploit code is public. The Fortinet IOC IP addresses were not copied."
+}

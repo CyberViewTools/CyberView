@@ -1,56 +1,50 @@
 {
-  "generated_at": "2026-12-10T12:00:00Z",
-  "date": "2026-12-10",
-  "headline": "UK NCSC warns of active exploitation of a critical ASP.NET flaw in Microsoft .NET Framework",
-  "plain_summary": "The UK's NCSC says attackers are actively exploiting a critical flaw in Microsoft's ASP.NET, and Microsoft's Exchange Server has a separate flaw that is being exploited with no update yet. HashiCorp has suspended its HCP Terraform service after unauthorized access. At least 7 US states took unemployment portals offline amid reported attacks. Organizations running the affected Microsoft products need to act now.",
+  "generated_at": "2026-12-11T01:00:00Z",
+  "date": "2026-12-11",
+  "headline": "Exploited .NET Framework and F5 BIG-IP APM flaws are due for federal fixes on 12 December",
+  "plain_summary": "Two critical flaws, one in Microsoft's .NET Framework and one in F5's BIG-IP Access Policy Manager, are being exploited, and US federal agencies must fix both by 12 December. Several US states took unemployment portals offline amid reported attacks, and a contractor took state accounting systems offline over a cyber threat; the causes are not yet confirmed. HashiCorp suspended its HCP Terraform service after unauthorized access. Organizations running the affected products should patch now.",
   "items": [
     {
-      "title": "Critical ASP.NET flaw CVE-2026-142748 exploited, NCSC warns",
-      "why": "The NCSC says successful exploitation may let an unauthenticated attacker run code remotely, and public exploit code exists.",
-      "action": "As the NCSC urges (per Reuters), install Microsoft's security updates and follow its mitigation guidance; Arctic Wolf notes patching alone does not remediate an existing compromise; the NCSC says anyone who believes they were compromised in the UK should report it.",
+      "title": "Critical .NET Framework flaw CVE-2026-142748 is actively exploited",
+      "why": "The UK NCSC warns of active exploitation and CISA lists it as exploited, with a federal fix due 12 December and public exploit code reported.",
+      "action": "As the NCSC urges (per Reuters), install Microsoft's security updates and follow its mitigation guidance; Arctic Wolf notes patching alone does not remediate an existing compromise; Help Net Security says a stolen key stays valid after patching; the NCSC says anyone who believes they were compromised in the UK should report it.",
       "event_id": "dotnet-aspnet-cve-2026-142748-ncsc-warning-2026-12"
     },
     {
-      "title": "Exchange Server SE flaw CVE-2026-145693 exploited; no update yet",
-      "why": "Microsoft says exploitation has been detected and CISA added the flaw to its Known Exploited Vulnerabilities catalogue on 7 December 2026.",
-      "action": "Microsoft advises using the Exchange Emergency Mitigation Service, or the EOMT script (EOMT.ps1 -CVE \"CVE-2026-145693\") where that service is unavailable; both re-enable the mitigation used for CVE-2026-42897.",
-      "event_id": "microsoft-exchange-se-owa-xss-cve-2026-145693-exploited-2026-12"
+      "title": "F5 BIG-IP APM flaw CVE-2026-145717 exploited before a fix existed",
+      "why": "CERT-EU says an unauthenticated attacker can run code on APM with a VDI profile, and exploitation began before a fix was available.",
+      "action": "CERT-EU advises installing the matching F5 engineering hotfix as soon as possible, starting with internet-facing APM instances with a VDI profile, and checking every affected device for indicators of compromise.",
+      "event_id": "f5-big-ip-apm-cve-2026-145717-exploited-vdi-2026-12-09"
     },
     {
-      "title": "HashiCorp suspends HCP Terraform after unauthorized access",
-      "why": "HashiCorp says self-managed products are not impacted and it found no evidence of compromise to published releases, but it has not said how the attacker got in.",
-      "action": "HashiCorp reiterated its recommendations, as BleepingComputer reports: review logs for suspicious activity, pin Terraform dependencies using lock files, obtain providers through official channels, and temporarily avoid automated upgrades.",
-      "event_id": "hashicorp-hcp-terraform-unauthorized-access-suspended-2026-12"
+      "title": "CISA adds six exploited flaws to its catalogue, including WhatsApp and Cisco",
+      "why": "The additions cover WhatsApp, the Linux kernel, Cisco Secure Email Gateway, .NET Framework and two F5 products, with federal deadlines starting 12 December.",
+      "action": "CISA's alert says BOD 26-04 requires federal civilian agencies to prioritize rapid remediation, and encourages all organizations to prioritize catalogue entries; apply each vendor's fix.",
+      "event_id": "cisa-kev-six-additions-whatsapp-linux-cisco-dotnet-f5-2026-12-09"
     },
     {
-      "title": "Fortra revokes all Cobalt Strike licence keys after incident",
-      "why": "Fortra took the download server offline after what it calls an 'AI-driven cybersecurity event'; its preliminary assessment is that customer information was not affected.",
-      "action": "Fortra advises customers to \"migrate towards 4.13.1 at your earliest convenience\"; installations of 4.13 keep working until their 4.13 licence expires.",
-      "event_id": "fortra-cobalt-strike-license-revocation-2026-12"
-    },
-    {
-      "title": "SAP fixes two maximum-severity flaws in Commerce Cloud and Kyma",
-      "why": "Both can be exploited without authentication, though the sources report no exploitation of these two flaws.",
-      "action": "Cyber Security News advises Kyma teams to upgrade the API Gateway module to 3.12.2 following SAP's note, and Commerce Cloud admins to confirm the yForms fix using SAP's security note.",
-      "event_id": "sap-december-2026-patch-day-commerce-cloud-kyma-max-severity"
-    },
-    {
-      "title": "US state unemployment portals taken offline amid reported attacks",
-      "why": "AP reports at least 7 states took portals offline, and Maryland's Department of Labor cited a cybersecurity incident.",
+      "title": "US state unemployment portals offline amid reported attacks",
+      "why": "AP, citing an unnamed official, reports at least 7 states took portals offline; the Labor Department's inspector general is investigating.",
       "action": "General advice: if you rely on a state unemployment portal, use the state's posted phone line while it is offline and watch for official notices from your state agency.",
       "event_id": "us-state-unemployment-portals-offline-cyberattacks-2026-12"
     },
     {
-      "title": "Changi Airport Group cloud breach involves passport data",
-      "why": "Passport information of about 1.7 million passengers was involved; the group says no credit card or banking details were compromised and no critical airport systems were impacted.",
-      "action": "As AsiaOne reports, passengers have been advised to remain vigilant against potential identity fraud and phishing attempts.",
-      "event_id": "changi-airport-group-cloud-breach-passport-data-2026-12"
+      "title": "HashiCorp suspends HCP Terraform after unauthorized access",
+      "why": "HashiCorp says self-managed products are not affected and it found no evidence of compromise to published releases; how the attacker got in is not stated.",
+      "action": "HashiCorp reiterated its recommendations, as BleepingComputer reports: review logs for suspicious activity, pin Terraform dependencies using lock files, obtain providers through official channels, and temporarily avoid automated upgrades.",
+      "event_id": "hashicorp-hcp-terraform-unauthorized-access-suspended-2026-12"
     },
     {
-      "title": "UK National Cyber Action Plan proposes ransomware payment ban",
-      "why": "The plan includes a ransomware payment ban for public sector and critical infrastructure, and mandatory ransomware reporting for medium to large businesses.",
-      "action": "As the UK government's announcement advises, sign up to the NCSC's free Early Warning Service and regularly practise recovery plans.",
-      "event_id": "uk-national-cyber-action-plan-launch-2026-12"
+      "title": "Citrix issues critical NetScaler bulletin; no exploitation reported",
+      "why": "CVSS v4.0 scores reach 9.4 for NetScaler ADC and Gateway, and CERT-EU says there are no public reports of exploitation.",
+      "action": "Citrix strongly urges affected customers to upgrade to 14.1-73.64 or 13.1-64.43 (or later); CERT-EU adds that management interfaces should not be exposed to the internet.",
+      "event_id": "citrix-netscaler-adc-gateway-svm-critical-bulletin-ctx697390-2026-12"
+    },
+    {
+      "title": "Illinois payments halted as CGI takes accounting system offline",
+      "why": "CGI called the move precautionary and reports no evidence of data exfiltration; the nature of the threat has not been shared, so a cyber cause is not confirmed.",
+      "action": "No action needed; for awareness. The Comptroller's office says it will prioritize delayed payments once the system is back online.",
+      "event_id": "illinois-state-payments-halted-cgi-advantage-offline-2026-12"
     }
   ]
 }

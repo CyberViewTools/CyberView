@@ -15,6 +15,7 @@ import { pathToFileURL } from "node:url";
 import { DATA, readJson, writeJson, listEventFiles, dayAgo, nowIso, forEachSkipped, readStatus, runDays } from "./lib/store.mjs";
 import { tokens, matchEvent, NOT_EVENT } from "./triage.mjs";
 import { cyberNameOnly } from "./collect.mjs";
+import { scopeReason, eventOutOfScope } from "./lib/scope.mjs";
 // a lead that is "cyber" only by a product, place or shopping name (a Tesla Cybertruck crash) is not a cyber story
 /** Pure: a lead that is cyber only by a product, place or shopping name. Government and vendor leads are never dropped. */
 export const leadNameOnly = (l) => !["gov", "vendor"].includes(l && l.tier) && cyberNameOnly(`${l.title || ""} ${l.summary || ""}`);
@@ -90,7 +91,7 @@ const REDIRECT = /^https?:\/\/(news\.google\.com|(www\.)?bing\.com|(www\.)?msn\.
  *  (kind "breach-notice", scripts/breaches.mjs) is an official filing that agents read, but its headline is the
  *  collector's, not a publisher's: it never heads this list. */
 export function developing(stories, now = Date.now(), max = 30) {
-  return stories.filter((s) => isOpen(s) && !s.off_topic && !s.claim_only && !s.kinds.includes("claim") && (now - Date.parse(s.published)) < 36 * 36e5
+  return stories.filter((s) => isOpen(s) && !s.off_topic && !s.out_of_scope && !s.claim_only && !s.kinds.includes("claim") && (now - Date.parse(s.published)) < 36 * 36e5
       && s.leads.some((l) => !["cve", "breach-db", "status", "claim", "breach-notice"].includes(l.kind) && (!l.lang || l.lang === "en"))
       && !s.explainer && (s.dated || s.publishers >= 2) && (s.publishers >= 2 || s.kinds.includes("exploited") || (s.incident && s.tiers.some((t) => t === "gov" || t === "vendor"))) && !(s.routine && s.publishers < 3))
     .sort((a, b) => b.score - a.score || (a.published < b.published ? 1 : -1)).slice(0, max)
@@ -143,7 +144,7 @@ export function story(group, evs = [], now = Date.now()) {
   return {
     id: createHash("sha1").update(group.map((l) => l.url).sort()[0]).digest("hex").slice(0, 8), title: String(best.title).slice(0, 200), score, why: pts.map((p) => p[1]),
     publishers: publishers.size, vias: [...vias], tiers: [...tiers], kinds: [...kinds], cves, regions, langs, first_seen: new Date(first).toISOString().replace(/\.\d+Z$/, "Z"), waiting_since: new Date(waitingSince).toISOString().replace(/\.\d+Z$/, "Z"), last_seen: new Date(last).toISOString().replace(/\.\d+Z$/, "Z"),
-    claim_only: claimOnly, event: ev ? ev.id : "", open, published: new Date(newest).toISOString().replace(/\.\d+Z$/, "Z"), dated, incident: incident && !explainer, eventlike: (incident || EVENTLIKE.test(titles)) && !explainer, routine, explainer, off_topic: group.every(nameOnly),
+    claim_only: claimOnly, event: ev ? ev.id : "", open, published: new Date(newest).toISOString().replace(/\.\d+Z$/, "Z"), dated, incident: incident && !explainer, eventlike: (incident || EVENTLIKE.test(titles)) && !explainer, routine, explainer, off_topic: group.every(nameOnly), out_of_scope: scopeReason(titles),
     leads: group.slice().sort((a, b) => (TIER_RANK[b.tier] || 0) - (TIER_RANK[a.tier] || 0)).slice(0, 14).map((l) => ({ source: l.source, tier: l.tier, via: l.via || "rss", ...(l.kind ? { kind: l.kind } : {}), ...(l.lang ? { lang: l.lang } : {}), title: String(l.title).slice(0, 160), url: l.url, open: !!l._open })),
     more: Math.max(0, group.length - 14), urls: group.map((l) => l.url), open_urls: group.filter((l) => l._open).map((l) => l.url),
   };
@@ -151,7 +152,7 @@ export function story(group, evs = [], now = Date.now()) {
 
 export function build() {
   const used = new Set(), rejected = new Set();
-  const evs = listEventFiles().map((f) => f.e).filter((e) => e && !e.duplicate_of);
+  const evs = listEventFiles().map((f) => f.e).filter((e) => e && !e.duplicate_of && !eventOutOfScope(e));
   evs.forEach((e) => (e.sources || []).forEach((s) => used.add(s.url)));
   forEachSkipped(14, (u) => rejected.add(u));
   const cutoff = Date.now() - 72 * 36e5, map = new Map(), dir = join(DATA, "leads");

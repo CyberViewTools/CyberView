@@ -25,6 +25,7 @@ import { existsSync, readdirSync } from "node:fs";
 import { DATA, ROOT, readJson, writeJson, listEventFiles, saveEvent, findEvent, nowIso, dayAgo } from "./lib/store.mjs";
 import { tokens } from "./triage.mjs";
 import { checkEventQuality, sharedSourceProblems, ACCURACY_STRICT_FROM } from "./lib/validate.mjs";
+import { eventOutOfScope } from "./lib/scope.mjs";
 
 const REDIRECT = /^https?:\/\/(news\.google\.com|(www\.)?bing\.com|(www\.)?msn\.com\/[a-z-]+\/news\/other|t\.co|bit\.ly)\b/i;
 const ATTACK = /\b(cyber ?attack|hack(ed|ers?)?|ransomware|breach(ed)?|intrusion|malware)\b/i;
@@ -144,7 +145,7 @@ export function risk(e, flags) {
 }
 /** Does this event still need a review of its current version? */
 export function needsReview(e) {
-  if (e.duplicate_of) return false;
+  if (e.duplicate_of || eventOutOfScope(e)) return false;
   if (!e.review || !e.review.at) return true;
   return Date.parse(e.updated_at) - Date.parse(e.review.at) > 10 * 6e4;   // changed more than 10 minutes after its review
 }

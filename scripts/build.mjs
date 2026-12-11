@@ -31,6 +31,7 @@ import { advisory as psirtAdvisory, byCve as psirtByCve } from "./lib/psirt.mjs"
 import { checkAttribution, checkLinks, checkTabletop, checkHunt, checkGuide, checkChat, checkAnalysis, checkEventQuality, sharedSourceProblems, QUALITY_STRICT_FROM, TAGS } from "./lib/validate.mjs";
 import { runLogAt, stripCosts } from "./lib/runlog.mjs";
 import { usdEvent, deepUsd } from "./lib/usd.mjs";
+import { eventOutOfScope } from "./lib/scope.mjs";
 
 
 const OUT = join(ROOT, "site", "data"), ARCH = join(OUT, "archive");
@@ -70,6 +71,7 @@ function checkEvent(e, path) {
   const words = String(e.summary || "").trim().split(/\s+/).filter(Boolean).length;
   if (words > 75) warnings.push(`${where}: summary is ${words} words; the limit is 75`);
   if (e.duplicate_of && typeof e.duplicate_of !== "string") errors.push(`${where}: duplicate_of must be an event id`);
+  if (e.out_of_scope != null && typeof e.out_of_scope !== "string") errors.push(`${where}: out_of_scope must be a reason (text)`);
   if (e.review != null && (typeof e.review !== "object" || !["passed", "corrected", "flagged"].includes(e.review.state) || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(e.review.at || ""))) errors.push(`${where}: review must be {state: passed|corrected|flagged, at, note} (written by scripts/review.mjs)`);
 }
 
@@ -105,7 +107,7 @@ for (const f of files) {
 // `node scripts/lib/validate.mjs <id>`), so history does not drown what a job can still fix
 {
   const recent = dayAgo(3), fresh = [], old = new Map();
-  const live = files.filter((f) => f.e && !f.e.duplicate_of), shared = sharedSourceProblems(live.map((f) => ({ ...f.e, id: f.id })));
+  const live = files.filter((f) => f.e && !f.e.duplicate_of && !eventOutOfScope(f.e)), shared = sharedSourceProblems(live.map((f) => ({ ...f.e, id: f.id })));
   for (const f of live) {
     const where = f.path.slice(DATA.length + 1), strictQ = String(f.e.first_seen || "") >= QUALITY_STRICT_FROM;
     const isFresh = String(f.e.first_seen || "") >= recent || String(f.e.updated_at || "") >= recent;
@@ -128,10 +130,16 @@ const fx = readJson(join(DATA, "fx", "usd.json"));
 if (!fx || !fx.rates || !Object.keys(fx.rates).length) warnings.push("fx/usd.json: no exchange rates on file, amounts in other currencies are shown as written (node scripts/fx.mjs)");
 const BUILD_DAY = new Date().toISOString().slice(0, 10);
 const usdMap = (m) => new Map([...m].map(([k, v]) => [k, deepUsd(v, BUILD_DAY, fx)]));   // the Library: the rate of the build day
-const allEvents = files.filter((f) => f.e && !(quarantine && badEvents.has(f.path))).map((f) => usdEvent(f.e, fx));
+// scope (owner, 2026-12-10; scripts/lib/scope.mjs): a crime against people that only uses the internet as a channel
+// (sextortion, child sexual exploitation, romance and investment scams, harassment) is not a cyber event. Its file stays on
+// file (events are never deleted) but it is left out of everything the site shows: the map, the feeds, the archive and Hoot.
+const outOfScope = files.filter((f) => f.e && !f.e.duplicate_of && eventOutOfScope(f.e));
+if (outOfScope.length) warnings.push(`scope: ${outOfScope.length} event(s) on file are outside CyberView's scope and left off the site (scripts/lib/scope.mjs): ${outOfScope.slice(0, 5).map((f) => f.id).join(", ")}${outOfScope.length > 5 ? ", ..." : ""}`);
+const allEvents = files.filter((f) => f.e && !(quarantine && badEvents.has(f.path)) && !eventOutOfScope(f.e)).map((f) => usdEvent(f.e, fx));
 const kevAll = listDir("kev").filter((x) => x.r).map((x) => x.r);
 listDir("kev").filter((x) => !x.r).forEach((x) => errors.push(`kev/${x.id}.json: not valid JSON (${x.error})`));
-const corrAll = listDir("corrections").filter((x) => x.r).map((x) => deepUsd(x.r, String(x.r.at || BUILD_DAY), fx));
+const outIds = new Set(outOfScope.map((f) => f.id));   // a correction to an event left off the site is left off too
+const corrAll = listDir("corrections").filter((x) => x.r && !outIds.has(x.r.event_id)).map((x) => deepUsd(x.r, String(x.r.at || BUILD_DAY), fx));
 
 const events = allEvents.filter((e) => e.date >= dayAgo(WINDOW_DAYS) && !e.duplicate_of);
 const kev = kevAll.filter((k) => (k.added || "") >= dayAgo(KEV_DAYS));

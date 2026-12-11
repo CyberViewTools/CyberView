@@ -8,6 +8,7 @@
 // deep role still gets the hardest work, just at a lower tier with a fuller prompt and more turns than the base role.
 // A rule, not a global switch: the owner can move either role's model in config/models.json, and an empty or missing
 // deep role falls back to the base role (roleFor); the deep role's prompt is the base role's section (baseRole).
+import { eventOutOfScope } from "./scope.mjs";
 
 const DB_KINDS = new Set(["cve", "breach-db", "status", "claim"]);
 
@@ -42,7 +43,7 @@ export function deepEvent(e) {
  *  are developing, claimed, single-source, carry a date_note, or are severity 3, not updated in the last 24 hours. */
 export function followupCandidates(events, now = Date.now()) {
   const since = new Date(now - 10 * 864e5).toISOString().slice(0, 10), fresh = new Date(now - 864e5).toISOString();
-  return (events || []).filter((e) => e && !e.duplicate_of && String(e.date || "") >= since && String(e.updated_at || "") < fresh
+  return (events || []).filter((e) => e && !e.duplicate_of && !eventOutOfScope(e) && String(e.date || "") >= since && String(e.updated_at || "") < fresh
     && (["developing", "claimed"].includes(e.status) || (e.validation && e.validation.state === "single_source") || Number(e.severity) >= 3));
 }
 /** Pure: the follow-up desk's role this time. Its first pick is the highest severity, so when any candidate is a deep

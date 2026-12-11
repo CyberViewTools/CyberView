@@ -71,7 +71,7 @@ var BASIS={stated:"stated by the source",inferred:"inferred by "+AI_BY,keyword:"
 function basisNote(list,k){var b=k==="layer"?"layerBasis":"secgBasis",c={stated:0,inferred:0,keyword:0};list.forEach(function(e){if(own(c,e[b]))c[e[b]]++;});
   return (k==="layer"?"Attack surface":"Sector")+": "+c.stated+" "+BASIS.stated+", "+c.inferred+" "+BASIS.inferred+", "+c.keyword+" keyword-assigned from the wording (can be wrong).";}
 function basisEl(list,k){var p=el("p","cav basis",basisNote(list,k));p.dataset.basis=k;return p;}
-var BUILD={version:"2.20",date:"2026-12-10"};
+var BUILD={version:"2.21",date:"2026-12-10"};
 var viz={lane:"layer",mat:"layer"};
 var kev=[],ripples=null;
 function own(o,k){return typeof k==="string"&&Object.prototype.hasOwnProperty.call(o,k);}
@@ -938,6 +938,7 @@ function normC(s){s=(s||"").toLowerCase().trim();return ALIAS[s]||s;}
 function clean(id,d){
   if(!d||typeof d!=="object")return null;
   if(typeof d.duplicate_of==="string"&&d.duplicate_of&&d.duplicate_of!==id)return null; /* flagged by the data-quality pass; the richer record is shown */
+  if(typeof d.out_of_scope==="string"&&d.out_of_scope)return null; /* outside CyberView's scope (scripts/lib/scope.mjs); the build leaves these out too */
   var date=str(d.date,10);if(!/^\d{4}-\d{2}-\d{2}$/.test(date))return null;
   var lat=typeof d.lat==="number"&&isFinite(d.lat)&&Math.abs(d.lat)<=90?d.lat:null;
   var lng=typeof d.lng==="number"&&isFinite(d.lng)&&Math.abs(d.lng)<=180?d.lng:null;

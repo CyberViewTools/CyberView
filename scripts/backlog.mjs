@@ -25,6 +25,7 @@ const bareRow = (l) => ROWS.includes(l.kind) && !READ_ROWS.includes(l.via);
 /** Pure: why a rule can close this story without anyone reading it, or "" when a person or agent has to look. */
 export function autoReason(s, now = Date.now()) {
   if (s.claim_only) return "";                                                    // leak-site claims are their own queue
+  if (s.out_of_scope) return s.out_of_scope;                                      // owner, 2026-12-10: scripts/lib/scope.mjs
   if (s.kinds.includes("exploited")) return "";                                   // never by rule: exploited flaws
   // database rows only (NVD, OSV, GitHub advisories and their mirrors count as "publishers" but report nothing): closed even
   // when three or more databases list the flaw. Researchers read 41 such stories from 3 to 5 December and skipped every one

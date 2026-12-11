@@ -24,6 +24,7 @@ import { leased } from "./lib/lease.mjs";
 import { deepEvent } from "./lib/routing.mjs";
 import { FOLLOWUP_DEFAULTS, followupGate, followupUrgent, followupLeadOnly } from "./lib/gates.mjs";
 import { candidates, recentLeads } from "./updates.mjs";
+import { eventOutOfScope } from "./lib/scope.mjs";
 
 export const PLAN_FILE = /^followup-plan(-[A-Za-z0-9-]+)?\.json$/;
 export const cfgOf = (c) => ({ ...FOLLOWUP_DEFAULTS, ...(c || {}) });
@@ -36,7 +37,7 @@ const idOf = (x) => (typeof x === "string" ? x : x && typeof x === "object" ? x.
  *  accuracy rules have every event carry one (97%), so it put nearly every event in the pool. */
 export function pool(events, now = Date.now(), cfg = {}) {
   const since = new Date(now - cfgOf(cfg).window_days * 864e5).toISOString().slice(0, 10);
-  return (events || []).filter((e) => e && e.id && !e.duplicate_of && String(e.date || "") >= since
+  return (events || []).filter((e) => e && e.id && !e.duplicate_of && !eventOutOfScope(e) && String(e.date || "") >= since
     && (["developing", "claimed"].includes(e.status) || (e.validation && e.validation.state === "single_source") || Number(e.severity) >= 3));
 }
 /** Pure: follow-up run logs -> event id -> [{ at, outcome }]. A log's `updated` ids are "updated"; `unchanged_checked`

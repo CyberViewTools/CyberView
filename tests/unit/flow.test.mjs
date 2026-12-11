@@ -40,8 +40,9 @@ test("leaveCollectToActions: under a hard stop, a fresh collection is left to co
 });
 test("minStartMs: a worker starts only with time to finish before the hard stop", async () => {
   const { minStartMs } = await import("../../scripts/run-job.mjs");
-  assert.equal(minStartMs("researcher"), 9 * 6e4);
-  assert.equal(minStartMs("researcher-deep"), 9 * 6e4);
+  assert.equal(minStartMs("researcher"), 13 * 6e4);
+  assert.equal(minStartMs("researcher-deep"), 18 * 6e4, "deep researchers take a median 18.7 minutes for two stories");
+  assert.equal(minStartMs("gap"), 9 * 6e4);
   assert.equal(minStartMs("reviewer"), 150000);
   assert.equal(minStartMs("updater-deep"), 150000);
   assert.equal(minStartMs("claims"), 90000);

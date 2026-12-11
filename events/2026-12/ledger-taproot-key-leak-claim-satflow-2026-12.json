@@ -1,10 +1,10 @@
 {
-  "title": "Claim: Ledger devices on older firmware may leak Taproot private keys, funds reportedly drained",
+  "title": "Ledger says older Bitcoin app versions had a Taproot flaw, closed in version 2.6.0; funds reportedly drained",
   "date": "2026-12-11",
   "date_note": "Both pages were published on 11 December and give no earlier day for the claim.",
   "category": "vuln",
-  "severity": 1,
-  "status": "claimed",
+  "severity": 2,
+  "status": "confirmed",
   "sectors": {
     "values": [
       "individuals",
@@ -29,11 +29,17 @@
     "Ledger OS"
   ],
   "cves": [],
-  "summary": "Satflow co-founder Robert Clarke says Ledger devices running firmware older than 2.6.0 may leak Taproot private keys. Galaxy Research estimated, as crypto.news reports, that 1,211 BTC could be exposed through a flaw in older versions of Ledger's Bitcoin app. According to The Currency Analytics, Ledger had not publicly confirmed or denied the claims at publication.",
-  "plain": "A researcher claims older Ledger firmware may expose Bitcoin Taproot keys and that some Taproot addresses were emptied. Ledger had not confirmed or denied this at publication, so it is unverified.",
-  "exec": "An unconfirmed researcher claim concerns older Ledger firmware and Taproot Bitcoin addresses; Ledger had not publicly confirmed or denied it.",
-  "action": "As BlockTempo reports, Clarke advises updating the firmware, then moving Taproot funds to a fresh address or a newly generated seed; updating alone is not enough.",
+  "summary": "Satflow co-founder Robert Clarke said Ledger devices running firmware older than 2.6.0 may leak Taproot private keys. Galaxy Research estimated, as crypto.news reports, that 1,211 BTC could be exposed. Ledger told Cointelegraph that version 2.6.0 of its Bitcoin app, released in November 2026, closed this avenue as general hardening, and that it has not confirmed any losses.",
+  "plain": "Older versions of Ledger's Bitcoin app may expose Taproot keys. Ledger told Cointelegraph that version 2.6.0, released in November 2026, closed the avenue. Ledger has not confirmed any losses.",
+  "exec": "Ledger told Cointelegraph that its November 2026 Bitcoin app version 2.6.0 closed the Taproot issue; Galaxy Research estimated that 1,211 BTC could be exposed.",
+  "action": "Ledger advises updating the Bitcoin app and then moving funds to a new wallet or a different account, as Cointelegraph reports.",
   "sources": [
+    {
+      "name": "Cointelegraph",
+      "url": "https://cointelegraph.com/news/ledger-bitcoin-taproot-flaw-patched-november",
+      "published": "2026-12-11",
+      "read_depth": "full"
+    },
     {
       "name": "The Currency Analytics",
       "url": "https://thecurrencyanalytics.com/bitcoin/ledger-taproot-vulnerability-warning-firmware-313772",
@@ -61,6 +67,10 @@
   ],
   "evidence": [
     {
+      "url": "https://cointelegraph.com/news/ledger-bitcoin-taproot-flaw-patched-november",
+      "quote": "A general security hardening update released in November 2026, version 2.6.0 of the Bitcoin app, also closed this avenue."
+    },
+    {
       "url": "https://crypto.news/ledger-bitcoin-wallet-flaw-could-expose-over-1200-btc-galaxy-warns/",
       "quote": "The research team estimated that 1,211 BTC could be exposed"
     },
@@ -75,12 +85,12 @@
   ],
   "source_tier": "established",
   "validation": {
-    "state": "unconfirmed_claim",
-    "checked_at": "2026-12-11T04:24:28Z",
-    "note": "The outlets relay Robert Clarke's post on X and Galaxy Research's estimate; Ledger's own statement was not found and neither original was read."
+    "state": "single_source",
+    "checked_at": "2026-12-11T12:50:00Z",
+    "note": "Ledger's statement is known only through Cointelegraph (Ledger's own page was not read); other outlets relay Clarke's post and Galaxy Research's estimate."
   },
   "first_seen": "2026-12-11T04:24:28Z",
-  "updated_at": "2026-12-11T09:35:27Z",
+  "updated_at": "2026-12-11T12:50:00Z",
   "review": {
     "state": "passed",
     "at": "2026-12-11T09:52:25Z",

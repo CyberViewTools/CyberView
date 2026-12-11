@@ -1,0 +1,57 @@
+{
+  "job": "researcher",
+  "started_at": "2026-12-11T23:30:00Z",
+  "finished_at": "2026-12-11T23:45:00Z",
+  "model": "claude-sonnet-5-5",
+  "searches": [],
+  "pages_read": [
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-95858",
+      "title": "CVE-2026-95858 record",
+      "used_in": "circleci-mcp-server-cve-2026-95858-remote-auth-bypass-2026-12"
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-95855",
+      "title": "CVE-2026-95855 record",
+      "used_in": "note only"
+    },
+    {
+      "url": "https://localnews8.com/politics/cnn-us-politics/2026/12/11/chinese-speaking-hackers-used-ai-to-breach-80-different-us-government-websites-in-hours-researchers-say/",
+      "title": "CNN via Local News 8",
+      "used_in": "infrawatch-claims-ai-breach-80-us-government-websites-2026-12"
+    }
+  ],
+  "added": [
+    "circleci-mcp-server-cve-2026-95858-remote-auth-bypass-2026-12",
+    "infrawatch-claims-ai-breach-80-us-government-websites-2026-12"
+  ],
+  "updated": [],
+  "skipped": [
+    {
+      "title": "FG says no cause for alarm over immigration data breach rumours",
+      "url": "",
+      "reason": "already on file: nigeria-immigration-data-breach-minister-statement-2026-12 (corroborated)"
+    }
+  ],
+  "open_leads": [
+    {
+      "title": "Infrawatch's own report on the 80 US government sites",
+      "url": "",
+      "note": "Not read; CNN page returned 451, no agency statement read",
+      "priority": "medium"
+    },
+    {
+      "title": "CVE-2026-95855 CircleCI MCP DNS rebinding",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-95855",
+      "note": "Same package, fixed in 0.17.0; not written as a separate event",
+      "priority": "low"
+    }
+  ],
+  "failed_sites": [
+    "github.com advisory GHSA-xv5j-cwgj-22r4 (403)",
+    "cnn.com (451)"
+  ],
+  "notes": "WebFetch was used for page reads; shell loops were refused by the worker guard so commands ran one at a time.",
+  "worker_role": "researcher-deep",
+  "worker_model": "sonnet"
+}

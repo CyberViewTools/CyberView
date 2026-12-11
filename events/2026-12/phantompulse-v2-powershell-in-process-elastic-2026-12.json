@@ -1,0 +1,50 @@
+{
+ "id": "phantompulse-v2-powershell-in-process-elastic-2026-12",
+ "title": "Elastic: new PHANTOMPULSE variant runs PowerShell inside its host process and reworks its blockchain C2 lookup",
+ "date": "2026-12-10",
+ "date_note": "Elastic Security Labs' report is dated 10 December 2026; the page gives no earlier day.",
+ "category": "report",
+ "status": "confirmed",
+ "severity": 2,
+ "summary": "Elastic Security Labs published research on a new PHANTOMPULSE variant. It says the implant embeds a .NET helper library, PSBridge, that runs PowerShell inside the host process, so powershell.exe never appears in the process tree. Elastic says the operators also added a sender-address check to the resolver that reads its command-and-control URL from Ethereum, Base and Optimism, closing the earlier sinkhole. Elastic names no actor.",
+ "plain": "Elastic says a new version of the PHANTOMPULSE remote access malware runs PowerShell commands inside its own process, so rules that look for powershell.exe may miss it.",
+ "exec": "Elastic says detections that rely on powershell.exe appearing in the process tree would not see this variant's PowerShell activity.",
+ "action": "Elastic's report lists host artifacts to hunt for: the helper DLL at %TEMP%\\psb_<uppercase-hex>.dll and output files named psb_<hex>.out, plus the listed hashes and domains.",
+ "attack": ["malware"],
+ "products": ["PHANTOMPULSE", "PSBridge"],
+ "tags": ["malware"],
+ "cves": [],
+ "actor": null,
+ "org": "Elastic Security Labs",
+ "sector": "not stated",
+ "sectors": {"values": ["unknown"], "basis": "inferred"},
+ "surface": {"value": "endpoint", "basis": "inferred"},
+ "country": "United States",
+ "place": "United States",
+ "pin_type": "country",
+ "lat": 39.8,
+ "lng": -98.6,
+ "geo_basis": "country; the report is a vendor research publication and names no victim location",
+ "sources": [
+  {
+   "name": "Elastic Security Labs",
+   "url": "https://www.elastic.co/security-labs/threat-command/phantompulse-blockchain-c2-powershell",
+   "published": "2026-12-10"
+  },
+  {
+   "name": "Sempre Update",
+   "url": "https://sempreupdate.com.br/malware-phantompulse-v2-powershell-windows/",
+   "published": "2026-12-11"
+  }
+ ],
+ "evidence": [],
+ "validation": {
+  "state": "primary",
+  "checked_at": "2026-12-11T18:02:41Z",
+  "note": "Elastic Security Labs' own report was read; Sempre Update relays it."
+ },
+ "source_tier": "primary",
+ "first_seen": "2026-12-11T18:02:41Z",
+ "updated_at": "2026-12-11T18:02:41Z",
+ "checked_at": "2026-12-11T18:02:41Z"
+}

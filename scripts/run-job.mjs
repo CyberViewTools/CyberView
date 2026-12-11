@@ -54,8 +54,12 @@ export const sortInSpan = (pipe) => ((pipe || {}).flow || {}).sort_in_span !== f
 /** Pure: triagers per span: catch_up.backlog_triagers (or 4), at most half the parallel slots and at least 1. */
 export const sortTriagers = (pipe, maxpar) => { const c = (pipe || {}).catch_up || {}, want = Number(c.backlog_triagers) || 4;
   return Math.max(1, Math.min(want, Math.floor((Number(maxpar) || 2) / 2))); };
-export const minStartMs = (role) => { const b = String(role || "").replace(/-deep$/, "");
-  return b === "researcher" || b === "gap" ? 9 * 6e4 : ["reviewer", "updater", "followup", "fixer"].includes(b) ? 150000 : 90000; };
+// A researcher starts only with time to finish (10-11 Dec 2026): two stories each take a deep researcher a median 18.7
+// minutes (93 finished runs, p75 21.9) and a base researcher about 13; with the old 9-minute floor, researchers started
+// late in a 30-minute span were cut off (11 of 11 deep researchers in the 04:00 hour on 11 Dec; scorecards 59%, 66%, 72%).
+export const minStartMs = (role) => { const deep = /-deep$/.test(String(role || "")), b = String(role || "").replace(/-deep$/, "");
+  if (b === "researcher") return (deep ? 18 : 13) * 6e4;
+  return b === "gap" ? 9 * 6e4 : ["reviewer", "updater", "followup", "fixer"].includes(b) ? 150000 : 90000; };
 
 /** Pure: the built-in tools a toolset needs, by name ("Bash(node:*)" -> "Bash"), for claude's --tools. */
 export const builtinTools = (tools) => [...new Set((tools || []).map((t) => String(t).replace(/\(.*$/, "").trim()).filter(Boolean))];

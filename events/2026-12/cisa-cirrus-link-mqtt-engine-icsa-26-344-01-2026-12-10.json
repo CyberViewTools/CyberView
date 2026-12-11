@@ -1,0 +1,60 @@
+{
+  "title": "CISA advisory: Cirrus Link MQTT modules for Ignition have empty-password and hard-coded-password flaws (CVE-2026-129747, CVE-2026-134908)",
+  "date": "2026-12-10",
+  "date_note": "The advisory gives 10 December 2026 as its release date; no earlier day is stated.",
+  "category": "vuln",
+  "status": "confirmed",
+  "severity": 2,
+  "summary": "CISA's advisory ICSA-26-344-01 covers two flaws in Cirrus Link Solutions modules for Inductive Automation Ignition: CVE-2026-129747 (empty administrator password) and CVE-2026-134908 (hard-coded password). CISA says exploitation could allow a denial-of-service condition. The advisory lists versions 4.0.37 (Ignition 8.1) and 5.0.5 (Ignition 8.3) as the upgrade, and reports no known public exploitation.",
+  "plain": "CISA published an advisory on two password flaws in Cirrus Link MQTT modules for Ignition. Upgrading to 4.0.37 or 5.0.5 is listed as the fix, and CISA reports no known exploitation.",
+  "exec": "Energy-sector sites running the listed Cirrus Link modules are affected, per CISA; the advisory reports no known public exploitation.",
+  "action": "CISA's advisory says to upgrade to 4.0.37 (Ignition 8.1) or 5.0.5 (Ignition 8.3), and to keep control system devices off the internet behind firewalls.",
+  "products": [
+    "Cirrus Link MQTT Engine",
+    "Cirrus Link MQTT Transmission",
+    "Inductive Automation Ignition"
+  ],
+  "tags": ["ot-ics"],
+  "cves": ["CVE-2026-129747", "CVE-2026-134908"],
+  "attack": ["empty password in configuration file", "hard-coded password"],
+  "org": "Cirrus Link Solutions, LLC",
+  "country": "US",
+  "actor": "",
+  "sectors": {
+    "values": ["energy"],
+    "basis": "stated"
+  },
+  "surface": {
+    "value": "ot-ics",
+    "basis": "inferred"
+  },
+  "lat": null,
+  "lng": null,
+  "pin_type": "none",
+  "geo_basis": "software flaw; the advisory gives deployment worldwide and the vendor as US-based, no city",
+  "sources": [
+    {
+      "name": "CISA",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-344-01",
+      "published": "2026-12-10"
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-344-01",
+      "quote": "No known public exploitation specifically targeting these vulnerabilities has been reported to CISA at this time."
+    },
+    {
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-344-01",
+      "quote": "Successful exploitation of these vulnerabilities could allow an attacker to cause a denial-of-service condition."
+    }
+  ],
+  "validation": {
+    "state": "primary",
+    "checked_at": "2026-12-11T01:53:39Z",
+    "note": "CISA's own advisory read; the CVE.org record page returned no content, so no independent publisher read."
+  },
+  "source_tier": "primary",
+  "first_seen": "2026-12-11T01:53:39Z",
+  "updated_at": "2026-12-11T01:53:39Z"
+}

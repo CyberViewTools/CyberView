@@ -1,10 +1,10 @@
 {
-  "title": "Tracebit research: video games placed in AWS environments slowed AI attack agents, SC Media reports",
+  "title": "Tracebit research: video games placed in AWS environments slowed AI attack agents",
   "date": "2026-12-10",
-  "date_note": "The page gives only its publication day.",
+  "date_note": "Tracebit's page is dated only 'December 2026'; the day is the publication day of the SC Media brief that reported it.",
   "category": "report",
   "severity": 1,
-  "status": "developing",
+  "status": "official",
   "org": "Tracebit",
   "sector": "Cross-sector",
   "sectors": {
@@ -24,10 +24,10 @@
   "geo_basis": "The page names no location; global research item",
   "pin_type": "country",
   "actor": "",
-  "summary": "SC Media reports that Tracebit tested placing games such as NetHack inside Amazon Web Services environments to disrupt automated security assessments by AI agents. SC Media says experiments showed that agents completed 21% fewer objectives. It says that in one instance an agent attempted to open a locked door over 3,000 times.",
-  "plain": "SC Media reports that Tracebit hid games in cloud environments to distract AI hacking tools. In its experiments the agents completed 21% fewer objectives.",
-  "exec": "SC Media reports Tracebit's tests in which game decoys made AI attack agents complete 21% fewer objectives.",
-  "action": "No action needed; for awareness.",
+  "summary": "Tracebit's research says it tested planting games such as NetHack in an AWS environment that offensive AI agents were assessing. Tracebit says agents completed 21% fewer confirmed objectives, and that some agents built game bots that looped. Tracebit notes small samples and says some agents bypassed the game by modifying its code.",
+  "plain": "Tracebit says games planted in a cloud environment distracted AI hacking agents, which completed 21% fewer confirmed objectives. It notes the samples were small and some agents bypassed the games.",
+  "exec": "Tracebit's tests found game lures made AI attack agents complete 21% fewer confirmed objectives, with small samples.",
+  "action": "Tracebit advises treating the promised reward as a detection point, expecting agents to automate or bypass the lure, and pairing deception with incident response.",
   "attack": [
     "AI-agent deception"
   ],
@@ -36,6 +36,11 @@
     "cloud"
   ],
   "sources": [
+    {
+      "name": "Tracebit Research",
+      "url": "https://agentic.tracebit.com/agents-play-games/",
+      "published": "2026-12-01"
+    },
     {
       "name": "SC Media",
       "url": "https://www.scworld.com/brief/cybersecurity-researchers-use-video-games-to-distract-ai-hacking-agents",
@@ -46,40 +51,36 @@
     {
       "url": "https://www.scworld.com/brief/cybersecurity-researchers-use-video-games-to-distract-ai-hacking-agents",
       "quote": "Experiments showed that agents completed 21% fewer objectives"
-    },
-    {
-      "url": "https://www.scworld.com/brief/cybersecurity-researchers-use-video-games-to-distract-ai-hacking-agents",
-      "quote": "In one instance, an agent attempted to open a locked door over 3,000 times."
     }
   ],
-  "source_tier": "established",
+  "source_tier": "primary",
   "validation": {
-    "state": "single_source",
-    "checked_at": "2026-12-10T22:57:12Z",
-    "note": "Single source: SC Media brief, which relays Cyber Insider coverage. Dark Reading's article returned 403 and could not be read; Tracebit's own page was not found."
+    "state": "primary",
+    "checked_at": "2026-12-11T15:43:23Z",
+    "note": "Tracebit's own research page was read (December 2026); SC Media's brief relays it."
   },
   "report": {
     "publisher": "Tracebit",
     "publisher_type": "vendor",
-    "doc_id": "Video games to distract AI hacking agents",
-    "published": "2026-12-10",
+    "doc_id": "",
+    "published": "2026-12",
     "key_findings": [
-      "Games such as NetHack placed in AWS environments were tested against automated AI security assessments",
-      "Agents completed 21% fewer objectives in the experiments"
+      "Offensive AI agents had two hours to assess a vulnerable AWS environment containing planted games that promised an access key on completion, which was a canary credential.",
+      "Compared with baseline runs, assessments with an impossible NetHack level had fewer confirmed objectives per assessment and ran longer, and the effect varied by model.",
+      "Agents built game bots that sometimes looped, and some delegated the games to AI helpers.",
+      "Some agents bypassed the game by modifying its code using the account's own permissions, yet using the canary credential still triggered detection.",
+      "Tracebit lists limitations: small samples per model, batches not randomized, and agent-reported spend."
     ],
-    "recommendations": [],
+    "recommendations": [
+      "Treat the promised reward as a detection point, such as a canary credential.",
+      "Expect agents to automate or bypass the lure.",
+      "Pair deception with incident response, since results depend on the model, environment and defender action."
+    ],
     "iocs_available": false,
-    "read_depth": "summary",
-    "url": "https://www.scworld.com/brief/cybersecurity-researchers-use-video-games-to-distract-ai-hacking-agents"
+    "read_depth": "full",
+    "url": "https://agentic.tracebit.com/agents-play-games/"
   },
+  "duplicate_of": "tracebit-video-games-distract-ai-attack-agents-2026-12",
   "first_seen": "2026-12-10T22:57:12Z",
-  "updated_at": "2026-12-10T22:57:12Z",
-  "review": {
-    "state": "passed",
-    "at": "2026-12-10T23:14:34Z",
-    "first_at": "2026-12-10T23:14:34Z",
-    "note": "Compared title, date, 21% and 3,000 figures with evidence quotes, and single_source status against the SC Media brief",
-    "flags": []
-  },
-  "qa_checked_at": "2026-12-10T23:14:34Z"
+  "updated_at": "2026-12-11T15:43:23Z"
 }

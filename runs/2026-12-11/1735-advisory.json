@@ -1,0 +1,31 @@
+{
+  "job": "advisory",
+  "started_at": "2026-12-11T17:25:00Z",
+  "finished_at": "2026-12-11T17:36:00Z",
+  "model": "claude-sonnet-5-5",
+  "searches": [],
+  "pages_read": [
+    {"url": "https://security.paloaltonetworks.com/CVE-2026-0342", "title": "PAN-OS CVE-2026-0342", "used_in": "CVE-2026-0342"},
+    {"url": "https://techcommunity.microsoft.com/blog/integrationsonazureblog/rotating-credentials-in-azure-api-management/4575478", "title": "Rotating credentials in Azure API Management (blog, not the advisory)", "used_in": "none"}
+  ],
+  "added": [],
+  "updated": [],
+  "skipped": [
+    {"title": "CVE-2026-136858 TeamCity", "url": "https://blog.jetbrains.com/teamcity/2026/12/cve-2026-136858", "reason": "403 from vendor page"},
+    {"title": "CVE-2026-139934 Azure APIM", "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-139934", "reason": "MSRC page is script-rendered, no content; the blog is not the advisory"},
+    {"title": "CVE-2026-142748 .NET", "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748", "reason": "MSRC page empty"},
+    {"title": "CVE-2026-144435 / CVE-2026-145717 F5", "url": "https://my.f5.com/manage/s/article/K000163962", "reason": "myF5 page does not render"},
+    {"title": "CVE-2026-87887 Acronis", "url": "https://security-advisory.acronis.com/advisories/SEC-12645", "reason": "page does not render"},
+    {"title": "CVE-2026-80325/80326 PingIDM", "url": "https://support.pingidentity.com/s/article/PingIDM-SECADV202607", "reason": "page empty"},
+    {"title": "CVE-2026-52910 Linux kernel", "url": "https://git.kernel.org/stable/c/08264d5bba0bdd3a79bc2984fee09286aba0c4eb", "reason": "403"}
+  ],
+  "open_leads": [
+    {"title": "CVE-2026-136858 JetBrains TeamCity guide", "url": "https://blog.jetbrains.com/teamcity/2026/12/cve-2026-136858", "note": "403; fixed in 2026.1.7 / 2026.2.3 per kev affected ranges only", "priority": "high"},
+    {"title": "CVE-2026-139934 Azure APIM guide", "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-139934", "note": "MSRC unreadable", "priority": "high"},
+    {"title": "CVE-2026-142748 .NET Framework guide", "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748", "note": "MSRC unreadable", "priority": "high"},
+    {"title": "CVE-2026-144435 and CVE-2026-145717 F5 guides", "url": "https://my.f5.com/manage/s/article/K000163963", "note": "myF5 not rendered", "priority": "high"},
+    {"title": "CVE-2026-80325, CVE-2026-80326, CVE-2026-87887, CVE-2026-52910 guides", "url": "", "note": "vendor pages unreadable; also many November KEV entries and sev 3 vuln CVEs (CVE-2026-105519 etc.) not checked this run", "priority": "medium"}
+  ],
+  "failed_sites": ["blog.jetbrains.com (403)", "git.kernel.org (403)", "msrc.microsoft.com (empty)", "my.f5.com (empty)", "security-advisory.acronis.com (empty)", "support.pingidentity.com (empty)"],
+  "notes": "One guide written (PAN-OS). The others were skipped because the vendor pages did not load as readable content."
+}

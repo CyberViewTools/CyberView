@@ -1,0 +1,47 @@
+{
+  "job": "sweep-r1",
+  "started_at": "2026-12-11T20:55:00Z",
+  "finished_at": "2026-12-11T21:10:00Z",
+  "model": "claude-sonnet-5-5",
+  "searches": [
+    "Jennings County schools technology hacked 2-day closure",
+    "Rockwood teachers Anthem health savings accounts thousands stolen",
+    "BSI WID-SEC Microsoft Defender Mehrere Schwachstellen Dezember 2026"
+  ],
+  "pages_read": [
+    {
+      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5088",
+      "title": "BSI WID-SEC-2026-5088",
+      "used_in": "not used: page is a JS shell, showed no content"
+    }
+  ],
+  "added": [],
+  "updated": [],
+  "skipped": [],
+  "open_leads": [
+    {
+      "title": "[NEU] [hoch] Microsoft Defender: Mehrere Schwachstellen (6de1b58c)",
+      "url": "",
+      "note": "fuse.mjs show hung (no output after 120 s); q.mjs dupes found only older Defender CVE-2026-33825 event (score 0.50), not the same. Search found no December BSI advisory. Not written.",
+      "priority": "medium"
+    },
+    {
+      "title": "Jennings County schools' technology hacked, prompting 2-day closure (b0c3b7c3)",
+      "url": "",
+      "note": "fuse.mjs show hung; dupes: none on file; web search found no report. Needs a source read next cycle.",
+      "priority": "high"
+    },
+    {
+      "title": "Rockwood teachers report thousands stolen from Anthem health savings accounts (9df06238)",
+      "url": "",
+      "note": "fuse.mjs show hung; dupes: none on file; search found no report. Needs a source read next cycle.",
+      "priority": "high"
+    }
+  ],
+  "failed_sites": [
+    "scripts/fuse.mjs (show and done) hung and was moved to background; q.mjs worked"
+  ],
+  "notes": "fuse.mjs show/done never returned, so no story leads could be read and the three fuse done calls may not have completed (they were still running in the background). No events written. All three stories should be treated as not closed.",
+  "worker_role": "researcher-deep",
+  "worker_model": "sonnet"
+}

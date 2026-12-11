@@ -5,7 +5,7 @@
   "category": "vuln",
   "status": "confirmed",
   "severity": 2,
-  "summary": "CISA's advisory ICSA-26-344-01 covers two flaws in Cirrus Link Solutions modules for Inductive Automation Ignition: CVE-2026-129747 (empty administrator password) and CVE-2026-134908 (hard-coded password). CISA says exploitation could allow a denial-of-service condition. The advisory lists versions 4.0.37 (Ignition 8.1) and 5.0.5 (Ignition 8.3) as the upgrade, and reports no known public exploitation.",
+  "summary": "CISA's advisory ICSA-26-344-01 covers two flaws in Cirrus Link Solutions modules for Inductive Automation Ignition: CVE-2026-129747 (empty database administrator password) and CVE-2026-134908 (hard-coded password). CISA says exploitation could allow a denial-of-service condition. The advisory lists versions 4.0.37 (Ignition 8.1) and 5.0.5 (Ignition 8.3) as the upgrade, and reports no known public exploitation.",
   "plain": "CISA published an advisory on two password flaws in Cirrus Link MQTT modules for Ignition. Upgrading to 4.0.37 or 5.0.5 is listed as the fix, and CISA reports no known exploitation.",
   "exec": "Energy-sector sites running the listed Cirrus Link modules are affected, per CISA; the advisory reports no known public exploitation.",
   "action": "CISA's advisory says to upgrade to 4.0.37 (Ignition 8.1) or 5.0.5 (Ignition 8.3), and to keep control system devices off the internet behind firewalls.",
@@ -66,15 +66,18 @@
   },
   "source_tier": "primary",
   "first_seen": "2026-12-11T01:53:39Z",
-  "updated_at": "2026-12-11T16:43:22Z",
+  "updated_at": "2026-12-11T17:06:42Z",
   "review": {
-    "state": "passed",
-    "at": "2026-12-11T04:12:48Z",
+    "state": "corrected",
+    "at": "2026-12-11T17:06:51Z",
     "first_at": "2026-12-11T02:25:23Z",
-    "note": "compared title, release date, both CVEs, fixed versions 4.0.37 and 5.0.5, energy sector, no known exploitation and mitigations against CISA advisory",
-    "flags": []
+    "note": "wording: the empty password is on the database administrator account per CISA, summary now says so; date, versions, no known exploitation, mitigations match CISA",
+    "flags": [],
+    "categories": [
+      "other"
+    ]
   },
-  "qa_checked_at": "2026-12-11T04:12:48Z",
+  "qa_checked_at": "2026-12-11T17:06:51Z",
   "cve_meta": [
     {
       "id": "CVE-2026-129747",

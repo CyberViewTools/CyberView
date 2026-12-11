@@ -41,7 +41,7 @@
   "summary": "Trail of Bits says orjson, a Python JSON library, has vulnerabilities that can allow code execution when untrusted data is serialized and altered reads when untrusted JSON is parsed. It says orjson 3.13.0 and the 3.12.x and 3.11.x series are affected, that the maintainer did not acknowledge or fix them, and that no patched upstream release exists. The post says the library is downloaded around eight million times per day.",
   "plain": "Researchers say a widely used Python JSON library has unfixed flaws that can let attackers run code or change what an application reads. They say the maintainer has not fixed them.",
   "exec": "Trail of Bits says no patched upstream orjson release exists, so applications using it stay exposed; the library is downloaded around eight million times per day.",
-  "action": "Trail of Bits advises migrating to Python's standard library json module or pydantic_core, or using its temporary fork meteorjson if migration is not immediate; it says not to downgrade orjson as a workaround.",
+  "action": "Trail of Bits advises migrating to Python's standard library json module or jiter (its post was updated on 11 December to name jiter), or using its temporary fork meteorjson if migration is not immediate; it says not to downgrade orjson as a workaround.",
   "sources": [
     {
       "name": "Trail of Bits",
@@ -81,15 +81,18 @@
     "note": "Trail of Bits' post is the origin. The Hacker News and Cyber Security News each report that no fixed orjson release exists. The orjson maintainer's side was not read."
   },
   "first_seen": "2026-12-11T02:38:06Z",
-  "updated_at": "2026-12-11T16:43:22Z",
+  "updated_at": "2026-12-11T17:08:11Z",
   "review": {
-    "state": "passed",
-    "at": "2026-12-11T04:56:33Z",
+    "state": "corrected",
+    "at": "2026-12-11T17:08:24Z",
     "first_at": "2026-12-11T02:49:22Z",
-    "note": "compared versions, CVEs, maintainer response, eight million quote and advice against the Trail of Bits post and The Hacker News",
-    "flags": []
+    "note": "Action advice: Trail of Bits post now names jiter, not pydantic_core (updated 11 Dec); action fixed. Versions, CVEs, eight million quote, maintainer response and date match the post and The Hacker News",
+    "flags": [],
+    "categories": [
+      "action"
+    ]
   },
-  "qa_checked_at": "2026-12-11T04:56:33Z",
+  "qa_checked_at": "2026-12-11T17:08:24Z",
   "cve_meta": [
     {
       "id": "CVE-2026-111182",

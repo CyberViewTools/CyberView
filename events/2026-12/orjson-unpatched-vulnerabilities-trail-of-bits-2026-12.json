@@ -1,0 +1,59 @@
+{
+  "title": "Trail of Bits reports unpatched critical vulnerabilities in the orjson Python library",
+  "date": "2026-12-10",
+  "date_note": "Date of Trail of Bits' public disclosure post; the page gives no earlier public day.",
+  "category": "vuln",
+  "severity": 2,
+  "status": "developing",
+  "sectors": {
+    "values": ["cross-sector"],
+    "basis": "inferred"
+  },
+  "surface": {
+    "value": "unknown",
+    "basis": "inferred"
+  },
+  "org": "orjson",
+  "country": "United States",
+  "lat": 40.7128,
+  "lng": -74.006,
+  "pin_type": "hq",
+  "geo_basis": "Disclosure published by Trail of Bits (New York); the orjson maintainer's location is not stated.",
+  "actor": "",
+  "attack": ["rce"],
+  "tags": ["rce"],
+  "products": ["orjson"],
+  "cves": ["CVE-2026-111182", "CVE-2026-111186", "CVE-2026-111189", "CVE-2026-120505", "CVE-2026-120506"],
+  "summary": "Trail of Bits says orjson, a Python JSON library, has vulnerabilities that can allow code execution when untrusted data is serialized and altered reads when untrusted JSON is parsed. It says orjson 3.13.0 and the 3.12.x and 3.11.x series are affected, that the maintainer did not acknowledge or fix them, and that no patched upstream release exists. The post says the library is downloaded around eight million times per day.",
+  "plain": "Researchers say a widely used Python JSON library has unfixed flaws that can let attackers run code or change what an application reads. They say the maintainer has not fixed them.",
+  "exec": "Trail of Bits says no patched upstream orjson release exists, so applications using it stay exposed; the library is downloaded around eight million times per day.",
+  "action": "Trail of Bits advises migrating to Python's standard library json module or pydantic_core, or using its temporary fork meteorjson if migration is not immediate; it says not to downgrade orjson as a workaround.",
+  "sources": [
+    {
+      "name": "Trail of Bits",
+      "url": "https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/",
+      "published": "2026-12-10",
+      "read_depth": "full"
+    },
+    {
+      "name": "oss-security",
+      "url": "https://seclists.org/oss-sec/2026/q4/1088",
+      "published": "2026-12-10",
+      "read_depth": "full"
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/",
+      "quote": "the library is downloaded around eight million times per day."
+    }
+  ],
+  "source_tier": "established",
+  "validation": {
+    "state": "single_source",
+    "checked_at": "2026-12-11T02:38:06Z",
+    "note": "Trail of Bits' own post is the origin; the oss-security post only relays it. The orjson maintainer's side and an independent publisher were not read."
+  },
+  "first_seen": "2026-12-11T02:38:06Z",
+  "updated_at": "2026-12-11T02:38:06Z"
+}

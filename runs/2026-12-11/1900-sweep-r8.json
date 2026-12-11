@@ -1,0 +1,47 @@
+{
+  "job": "sweep-r8",
+  "started_at": "2026-12-11T19:00:00Z",
+  "finished_at": "2026-12-11T19:15:00Z",
+  "model": "claude-sonnet-5-5",
+  "searches": [
+    "Sunhillo SureLine command injection CVE-2026-91031"
+  ],
+  "pages_read": [
+    {
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-344-05",
+      "title": "CISA ICSA-26-344-05 Sunhillo SureLine",
+      "used_in": "cisa-sunhillo-sureline-icsa-26-344-05-cve-2026-91031-2026-12-10"
+    },
+    {
+      "url": "https://app.opencve.io/cve/CVE-2026-91031",
+      "title": "OpenCVE CVE-2026-91031",
+      "used_in": "cross-check only"
+    },
+    {
+      "url": "https://www.vulncheck.com/advisories/sunhillo-sureline-os-command-injection-via-networkdiag-cgi",
+      "title": "VulnCheck CVE-2026-112351",
+      "used_in": "cross-check only"
+    }
+  ],
+  "added": [
+    "cisa-sunhillo-sureline-icsa-26-344-05-cve-2026-91031-2026-12-10"
+  ],
+  "updated": [],
+  "skipped": [
+    {
+      "title": "Cyberattacks are affecting unemployment claims and government paychecks in multiple states",
+      "url": "",
+      "reason": "already on file: us-state-unemployment-portals-offline-cyberattacks-2026-12 (confirmed, corroborated)"
+    },
+    {
+      "title": "Hackers explotan falla en IIS y Microsoft pide actualizar Windows",
+      "url": "",
+      "reason": "already on file: microsoft-iis-cve-2026-105519-out-of-band-exploited-2026-12"
+    }
+  ],
+  "open_leads": [],
+  "failed_sites": [],
+  "notes": "scripts/fuse.mjs was very slow (over 120 s per call), so fuse show was not read for any story; stories were handled with q.mjs and the CISA page. The fuse done calls were started in the background and their completion was not seen; if they did not register, close 531b457f, 0ba01b32 and 17f1ad5c next cycle. The IIS story was matched by headline only, not by its sources. Event severity 2 as no exploitation is reported by CISA.",
+  "worker_role": "researcher-deep",
+  "worker_model": "sonnet"
+}

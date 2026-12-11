@@ -131,7 +131,7 @@ if (!fx || !fx.rates || !Object.keys(fx.rates).length) warnings.push("fx/usd.jso
 const BUILD_DAY = new Date().toISOString().slice(0, 10);
 const usdMap = (m) => new Map([...m].map(([k, v]) => [k, deepUsd(v, BUILD_DAY, fx)]));   // the Library: the rate of the build day
 // scope (owner, 2026-12-10; scripts/lib/scope.mjs): a crime against people that only uses the internet as a channel
-// (sextortion, child sexual exploitation, romance and investment scams, harassment) is not a cyber event. Its file stays on
+// (sextortion, child sexual exploitation, harassment), and a fraud or scam with no attack on systems or data, is not a cyber event. Its file stays on
 // file (events are never deleted) but it is left out of everything the site shows: the map, the feeds, the archive and Hoot.
 const outOfScope = files.filter((f) => f.e && !f.e.duplicate_of && eventOutOfScope(f.e));
 if (outOfScope.length) warnings.push(`scope: ${outOfScope.length} event(s) on file are outside CyberView's scope and left off the site (scripts/lib/scope.mjs): ${outOfScope.slice(0, 5).map((f) => f.id).join(", ")}${outOfScope.length > 5 ? ", ..." : ""}`);

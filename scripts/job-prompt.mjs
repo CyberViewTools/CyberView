@@ -68,7 +68,7 @@ const RESORT = `RE-SORT: every story below was kept once by a triager and has wa
 - CLOSE "no specific event: <a few words>" for trends, statistics, surveys, warnings, advice, explainers, opinion, interviews, roundups of past incidents, and anything that names no affected party.
 - CLOSE "older than the map window" when the headline plainly reports something that happened more than 6 days ago.
 - CLOSE "not a cyber event" when "attack", "hack" or "breach" is used in another sense.
-- CLOSE "outside CyberView's scope" for crimes against people that only use the internet (sextortion, child sexual exploitation, romance or investment scams, harassment, blackmail) unless the headline also reports hacked accounts, malware, a breach, a phishing kit or a SIM swap.
+- CLOSE "outside CyberView's scope" for crimes against people that only use the internet (sextortion, child sexual exploitation, harassment, blackmail) and for frauds and scams (call centres, "digital arrest", investment, rental, loan or job fraud, mule accounts, fraud figures) unless the headline also reports hacked accounts, malware or a malicious app, a breach or stolen data, phishing, business email compromise or a SIM swap.
 Every close needs its reason; nothing is lost, because closed stories are logged and pages on file reach the updater. Write your answers to the answers file named below (backlog-triage-r<batch>.json), in the same JSON shape as always.
 
 `;

@@ -9,18 +9,24 @@
   "sector": "Mobile users",
   "country": "Latin America",
   "place": "Latin America",
-  "lat": -15.0,
-  "lng": -60.0,
+  "lat": -15,
+  "lng": -60,
   "geo_basis": "region",
   "pin_type": "hq",
   "summary": "DomainTools Investigations found a Spanish-language site that poses as a Google Chrome update page and downloads an Android app on load. The app installs BTMOB, a remote access trojan sold as a service; once accessibility permissions are granted it can read and send text messages, log keystrokes and show fake login screens. DomainTools does not attribute the campaign to a specific threat actor.",
   "plain": "Researchers at DomainTools found a fake Chrome update page in Spanish that pushes an Android app carrying the BTMOB remote access trojan. DomainTools does not name who runs it.",
   "exec": "A vendor report describes a fake Chrome update lure that installs a remote access trojan on Android phones; DomainTools names no actor.",
-  "action": "DomainTools advises blocking installs from unknown sources on managed Android devices, treating accessibility-permission requests from newly installed apps as high risk, and monitoring the listed command-and-control addresses.",
+  "action": "DomainTools advises restricting app installs from unknown sources on managed Android devices and monitoring the listed indicators, the related Chrome-lure domains and the command-and-control infrastructure.",
   "impact": "Single vendor report; no victim counts given.",
-  "tags": ["malware", "phishing"],
+  "tags": [
+    "malware",
+    "phishing"
+  ],
   "cves": [],
-  "products": ["Android", "Google Chrome"],
+  "products": [
+    "Android",
+    "Google Chrome"
+  ],
   "attack": [],
   "sources": [
     {
@@ -42,13 +48,26 @@
     "checked_at": "2026-12-11T21:03:55Z"
   },
   "first_seen": "2026-12-11T21:03:55Z",
-  "updated_at": "2026-12-11T21:03:55Z",
+  "updated_at": "2026-12-11T21:35:25Z",
   "sectors": {
-    "values": ["unknown"],
+    "values": [
+      "unknown"
+    ],
     "basis": "inferred"
   },
   "surface": {
     "value": "mobile",
     "basis": "stated"
-  }
+  },
+  "review": {
+    "state": "corrected",
+    "at": "2026-12-11T21:35:39Z",
+    "first_at": "2026-12-11T21:35:39Z",
+    "note": "action advice: removed accessibility-permission advice the report does not give; aligned with DomainTools recommendations; rest matches pages",
+    "flags": [],
+    "categories": [
+      "action"
+    ]
+  },
+  "qa_checked_at": "2026-12-11T21:35:39Z"
 }

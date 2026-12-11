@@ -19,18 +19,23 @@
     "Node.js 24.x",
     "Node.js 22.x"
   ],
-  "cves": [],
+  "cves": ["CVE-2026-143941", "CVE-2026-143942", "CVE-2026-143943", "CVE-2026-143948"],
   "tags": [],
-  "summary": "The Node.js project says it will release new versions of the 26.x, 24.x and 22.x lines on or shortly after Wednesday, 9 December 2026 to address security vulnerabilities. It says the highest severity issue fixed in each line is HIGH. The page gives no CVE identifiers or per-issue details.",
-  "plain": "The Node.js project says it will ship security fixes for three release lines on or shortly after 9 December. The highest severity issue it will fix is rated HIGH. No details are published yet.",
-  "exec": "Node.js says security releases for 26.x, 24.x and 22.x are due on or shortly after 9 December, with a HIGH severity issue fixed; the page gives no details yet.",
-  "action": "The Node.js project notes that End-of-Life versions are always affected when a security release occurs and advises using an up-to-date version from its Release Schedule.",
+  "summary": "The Node.js project's security release page for the 26.x, 24.x and 22.x lines, dated Wednesday, 9 December 2026, lists four HIGH advisories, including CVE-2026-143943: bracketed IPv6 literals skip IP SAN matching in tls.checkServerIdentity(), an incomplete fix for CVE-2026-106072. The page says an attacker with a suitable certificate could impersonate an IPv6 server. It lists no workaround.",
+  "plain": "Node.js released security fixes for three release lines. One of the high-severity flaws lets a wrongly issued certificate pass as valid for an IPv6 address.",
+  "exec": "Node.js says its 9 December releases fix four HIGH advisories; one weakens TLS certificate checks for IPv6 hosts.",
+  "action": "The Node.js page lists no workaround for CVE-2026-143943 and advises upgrading to a patched release; it notes that End-of-Life versions are always affected by security releases.",
   "sources": [
     {
       "name": "Node.js blog: Wednesday, December 9, 2026 Security Releases",
       "url": "https://nodejs.org/en/blog/vulnerability/december-2026-security-releases",
       "published": "2026-12-02",
       "read_depth": "full"
+    },
+    {
+      "name": "CIRCL Vulnerability-Lookup",
+      "url": "https://vulnerability.circl.lu/vuln/dhi-kjyb-t5kg-we3v-mixk",
+      "published": "2026-12-10"
     }
   ],
   "evidence": [
@@ -44,9 +49,9 @@
     }
   ],
   "validation": {
-    "state": "corroborated",
-    "checked_at": "2026-12-02T18:22:29Z",
-    "note": "Primary source: the Node.js project's own security blog post. A Cyber Security News article on the same alert could not be loaded."
+    "state": "primary",
+    "checked_at": "2026-12-11T05:15:00Z",
+    "note": "Primary source: the Node.js project's own security release page; the CIRCL record relays CVE-2026-143943."
   },
   "source_tier": "primary",
   "sectors": {
@@ -60,7 +65,7 @@
     "basis": "inferred"
   },
   "first_seen": "2026-12-02T18:22:29Z",
-  "updated_at": "2026-12-02T18:22:29Z",
+  "updated_at": "2026-12-11T05:15:00Z",
   "review": {
     "state": "passed",
     "at": "2026-12-02T19:25:54Z",

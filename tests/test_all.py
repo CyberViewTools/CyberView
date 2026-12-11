@@ -2481,8 +2481,20 @@ async def main():
             ok("pq app: the tracker tab says when it has no results yet", re.search(r"No tracker results yet|post-quantum", await pg.text_content("#pqTrack") or "") is not None)
             await pg.click("#tab-about")
             ok("pq app: How it works explains the grade", "The grade" in await pg.text_content("#panel-about"))
+            ok("pq app: the rules run in the Rust engine (WebAssembly), interface 1",
+               await pg.evaluate("typeof wasm_bindgen === 'function' && wasm_bindgen.abi() === 1 && typeof CVPQ.grade === 'function' && CVPQ.SUBS.length > 0"))
             ok("pq app: no script errors", not errs, errs)
             await pg.context.close()
+            # if the engine cannot load, the page says so where the form's answers go instead of failing silently
+            ctx2 = await browser.new_context()
+            await ctx2.route("**/pq/pq_web_bg.wasm", lambda r: r.abort())
+            pg = await ctx2.new_page()
+            await pg.goto(url.replace("index.html", "tool-pq.html"))
+            for _ in range(60):
+                if "could not start" in (await pg.text_content("#pqOut") or ""): break
+                await pg.wait_for_timeout(100)
+            ok("pq app: says plainly when its engine (WebAssembly) did not load", "engine (WebAssembly) did not load" in (await pg.text_content("#pqOut") or ""), await pg.text_content("#pqOut"))
+            await ctx2.close()
             pg, errs = await open_page(browser, url.replace("index.html", "tool-pq.html"), w=390, h=844, wait=600)
             ok("pq app: phone width has no sideways scroll", await pg.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"))
             await pg.context.close()

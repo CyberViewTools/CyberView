@@ -8,7 +8,8 @@
 // - Bulk check: up to 25 domains, main name and www on 443; a CSV made in the browser.
 // - Tracker: data/pq-tracker.json (scripts/pq-tracker.mjs, weekly).
 // Nothing is stored in the browser; a share link holds the domain in the address hash only. Built with textContent only.
-(function () {
+// The rules (window.CVPQ) are Rust compiled to WebAssembly, loaded by pq-lib.js: everything below starts once it is ready.
+(window.CVPQReady || Promise.reject(new Error("post-quantum engine not loaded"))).then(function () {
   "use strict";
   var P = window.CVPQ;
   var $ = function (id) { return document.getElementById(id); };
@@ -684,4 +685,9 @@
       box.appendChild(el("p", "note", "Last tested " + String(d.updated_at || "").slice(0, 16).replace("T", " ") + " UTC. " + String(d.source || "").slice(0, 120) + "."));
     }).catch(function () { clear(box); box.appendChild(el("p", "appmsg", "No tracker results yet: the first weekly run has not been published.")); });
   }
-})();
+}, function () {
+  // the engine did not load (a very old browser, or a failed download): say so where the form would be
+  var out = document.getElementById("pqOut"), chip = document.getElementById("pqMine");
+  if (out) { out.textContent = "The check could not start: its engine (WebAssembly) did not load. Reload the page, or use an up-to-date browser."; out.className = "appmsg bad"; }
+  if (chip) chip.textContent = "Your connection: this check could not start in this browser.";
+});

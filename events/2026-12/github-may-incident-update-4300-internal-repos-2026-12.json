@@ -1,36 +1,83 @@
 {
- "id": "github-may-incident-update-4300-internal-repos-2026-12",
- "title": "GitHub update on its May incident says approximately 4,300 internal repositories were copied",
- "date": "2026-12-10",
- "date_note": "GitHub's update post is dated 10 December 2026 and gives no earlier day for this finding; the incident itself began in May 2026.",
- "category": "incident",
- "severity": 2,
- "status": "confirmed",
- "attack": ["supply chain", "credential theft"],
- "products": ["Nx Console", "GitHub Enterprise Server"],
- "tags": ["data-breach", "supply-chain"],
- "cves": [],
- "sectors": {"values": ["information-technology"], "basis": "inferred"},
- "surface": {"value": "supply-chain", "basis": "stated"},
- "org": "GitHub",
- "summary": "GitHub's update on its May 2026 security incident says the attacker copied approximately 4,300 GitHub-internal repositories. GitHub says an employee's laptop had the Nx Console VS Code extension, which auto-updated to a malicious version that harvested a GitHub CLI OAuth token. GitHub says no data hosted within customer enterprises, organizations, or repositories was impacted.",
- "plain": "GitHub says an attacker copied approximately 4,300 of its internal repositories after a poisoned code-editor extension leaked a token. It says customer-hosted data was not affected.",
- "exec": "GitHub says approximately 4,300 internal repositories were copied, and some held customer-provided information such as names and business contact details.",
- "action": "GitHub advises that most customers need take no action; those who received its notification should follow that guidance, and anyone using Nx Console should confirm the malicious version was never installed.",
- "pin_type": "headquarters",
- "geo_basis": "GitHub headquarters, as commonly known; the post gives no location",
- "lat": 37.7749,
- "lng": -122.4194,
- "country": "United States",
- "source_tier": "primary",
- "sources": [
-  {"name": "GitHub Blog: Update on the May 2026 GitHub security incident", "url": "https://blog.github.com/security/update-on-the-may-2026-github-security-incident/", "published": "2026-12-10", "read_depth": "full"},
-  {"name": "Techzine Europe", "url": "https://www.techzine.eu/news/security/146520/may-github-hack-led-to-4300-internal-repos-being-compromised/", "published": "2026-12-11", "read_depth": "full"}
- ],
- "evidence": [
-  {"url": "https://blog.github.com/security/update-on-the-may-2026-github-security-incident/", "quote": "copied approximately 4,300 GitHub-internal repositories"}
- ],
- "validation": {"state": "corroborated", "checked_at": "2026-12-11T11:21:02Z", "note": "GitHub's own post is the primary source; Techzine Europe independently reports the 4,300 figure from GitHub's analysis."},
- "first_seen": "2026-12-11T11:21:02Z",
- "updated_at": "2026-12-11T11:21:02Z"
+  "title": "GitHub update on its May incident says approximately 4,300 internal repositories were copied",
+  "date": "2026-12-10",
+  "date_note": "GitHub's update post is dated 10 December 2026 and gives no earlier day for this finding; the incident itself began in May 2026.",
+  "category": "incident",
+  "severity": 2,
+  "status": "confirmed",
+  "attack": [
+    "supply chain",
+    "credential theft"
+  ],
+  "products": [
+    "Nx Console",
+    "GitHub Enterprise Server"
+  ],
+  "tags": [
+    "data-breach",
+    "supply-chain"
+  ],
+  "cves": [],
+  "sectors": {
+    "values": [
+      "information-technology"
+    ],
+    "basis": "inferred"
+  },
+  "surface": {
+    "value": "supply-chain",
+    "basis": "stated"
+  },
+  "org": "GitHub",
+  "summary": "GitHub's update on its May 2026 security incident says the attacker copied approximately 4,300 GitHub-internal repositories. GitHub says an employee's laptop had the Nx Console VS Code extension, which auto-updated to a malicious version that harvested a GitHub CLI OAuth token. GitHub says it found no evidence that the attacker accessed data in customer enterprises, organizations, or repositories. Some internal repositories held customer-provided information such as names and business contact details.",
+  "plain": "GitHub says an attacker copied approximately 4,300 of its internal repositories after a poisoned code-editor extension leaked a token. It says it found no evidence customer-hosted data was accessed.",
+  "exec": "GitHub says approximately 4,300 internal repositories were copied, and some held customer-provided information such as names and business contact details.",
+  "action": "GitHub advises that most customers need take no action; those who received its notification should follow that guidance, and anyone using Nx Console should confirm the malicious version was never installed.",
+  "pin_type": "headquarters",
+  "geo_basis": "GitHub headquarters, as commonly known; the post gives no location",
+  "lat": 37.7749,
+  "lng": -122.4194,
+  "country": "United States",
+  "source_tier": "primary",
+  "sources": [
+    {
+      "name": "GitHub Blog: Update on the May 2026 GitHub security incident",
+      "url": "https://blog.github.com/security/update-on-the-may-2026-github-security-incident/",
+      "published": "2026-12-10",
+      "read_depth": "full"
+    },
+    {
+      "name": "Techzine Europe",
+      "url": "https://www.techzine.eu/news/security/146520/may-github-hack-led-to-4300-internal-repos-being-compromised/",
+      "published": "2026-12-11",
+      "read_depth": "full"
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://blog.github.com/security/update-on-the-may-2026-github-security-incident/",
+      "quote": "copied approximately 4,300 GitHub-internal repositories"
+    }
+  ],
+  "validation": {
+    "state": "corroborated",
+    "checked_at": "2026-12-11T11:21:02Z",
+    "note": "GitHub's own post is the primary source; Techzine Europe independently reports the 4,300 figure from GitHub's analysis."
+  },
+  "first_seen": "2026-12-11T11:21:02Z",
+  "updated_at": "2026-12-11T11:34:24Z",
+  "review": {
+    "state": "corrected",
+    "at": "2026-12-11T11:34:45Z",
+    "first_at": "2026-12-11T11:34:45Z",
+    "note": "stronger than the source: \"no data impacted\" changed to GitHub found no evidence the attacker accessed customer data; customer-info line added to summary to back exec. 4,300 figure, date, token, Nx Console checked against GitHub post and Techzine. Possible-duplicate flag is a different GitHub event.",
+    "flags": [
+      "possible-duplicate"
+    ],
+    "categories": [
+      "overstated",
+      "summary"
+    ]
+  },
+  "qa_checked_at": "2026-12-11T11:34:45Z"
 }

@@ -1,0 +1,43 @@
+{
+  "job": "sweep-r1",
+  "started_at": "2026-12-11T11:40:00Z",
+  "finished_at": "2026-12-11T11:50:00Z",
+  "model": "claude-sonnet-5-5",
+  "searches": [
+    "CAPEv2 vulnerabilities CERT Polska CVE-2026"
+  ],
+  "pages_read": [
+    {
+      "url": "https://cert.pl/en/posts/2026/12/CVE-2026-132225/",
+      "title": "Vulnerabilities in CAPEv2 software",
+      "used_in": "cert-polska-capev2-path-traversal-cve-2026-132225-2026-12"
+    }
+  ],
+  "added": [
+    "cert-polska-capev2-path-traversal-cve-2026-132225-2026-12"
+  ],
+  "updated": [],
+  "skipped": [
+    {
+      "title": "CVE-2026-148773 RTMKit plugin",
+      "url": "https://cvefeed.io/vuln/detail/CVE-2026-148773",
+      "reason": "routine plugin CVEs, no exploitation or urgent notice; no page read"
+    }
+  ],
+  "open_leads": [
+    {
+      "title": "Google Chrome/Microsoft Edge: Mehrere Schwachstellen (e021d5f1)",
+      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-1130",
+      "note": "CVE-2026-133354 and CVE-2026-133526 not on file; BSI, Google release post and NVD pages returned no body text, so nothing could be confirmed",
+      "priority": "medium"
+    }
+  ],
+  "failed_sites": [
+    "wid.cert-bund.de",
+    "chromereleases.googleblog.com (body empty)",
+    "nvd.nist.gov"
+  ],
+  "notes": "Fuse and q.mjs commands were slow and several ran in the background. The CAPEv2 event lacks cve_meta, which the feeds job fills.",
+  "worker_role": "researcher-deep",
+  "worker_model": "sonnet"
+}

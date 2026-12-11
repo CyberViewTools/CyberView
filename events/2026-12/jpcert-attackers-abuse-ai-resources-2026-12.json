@@ -1,5 +1,4 @@
 {
-  "id": "jpcert-attackers-abuse-ai-resources-2026-12",
   "title": "JPCERT/CC describes attackers abusing other organizations' AI resources, including leaked cloud credentials used for Amazon Bedrock",
   "category": "report",
   "status": "confirmed",
@@ -10,8 +9,16 @@
   "plain": "Japan's CERT says attackers are using stolen cloud logins to run AI services at other organizations' expense, and to attack others from hijacked servers. It says reports of bills of several million yen are increasing.",
   "exec": "JPCERT/CC says leaked cloud credentials are being used for AI services billed to the victim; it reports bills of several million yen are increasing.",
   "action": "JPCERT/CC advises reducing long-lived access keys, monitoring usage and cost anomalies, checking that AI servers are not exposed to the internet, and revoking or rotating credentials if compromise is suspected.",
-  "sectors": { "values": ["cross-sector"], "basis": "inferred" },
-  "surface": { "value": "unknown", "basis": "inferred" },
+  "sectors": {
+    "values": [
+      "cross-sector"
+    ],
+    "basis": "inferred"
+  },
+  "surface": {
+    "value": "unknown",
+    "basis": "inferred"
+  },
   "validation": {
     "state": "corroborated",
     "note": "JPCERT/CC's own blog post (primary) states the cases; Excite News (syndicated from Otakuma Keizai Shimbun) relays the report."
@@ -23,9 +30,20 @@
   "lng": 138.2529,
   "country": "Japan",
   "org": "JPCERT/CC (report); victims unnamed",
-  "attack": ["leaked cloud credentials used for AI services", "compromised EC2 instance used as a relay"],
-  "products": ["Amazon Bedrock", "Amazon EC2", "Claude Code"],
-  "tags": ["ai-enabled", "cloud", "identity"],
+  "attack": [
+    "leaked cloud credentials used for AI services",
+    "compromised EC2 instance used as a relay"
+  ],
+  "products": [
+    "Amazon Bedrock",
+    "Amazon EC2",
+    "Claude Code"
+  ],
+  "tags": [
+    "ai-enabled",
+    "cloud",
+    "identity"
+  ],
   "cves": [],
   "sources": [
     {
@@ -49,5 +67,13 @@
   ],
   "first_seen": "2026-12-11T05:50:10Z",
   "updated_at": "2026-12-11T05:50:10Z",
-  "checked_at": "2026-12-11T05:50:10Z"
+  "checked_at": "2026-12-11T05:50:10Z",
+  "review": {
+    "state": "passed",
+    "at": "2026-12-11T06:08:03Z",
+    "first_at": "2026-12-11T06:08:03Z",
+    "note": "Compared title, date, Bedrock and EC2 cases, several million yen sentence and advice against JPCERT/CC post and Excite News",
+    "flags": []
+  },
+  "qa_checked_at": "2026-12-11T06:08:03Z"
 }

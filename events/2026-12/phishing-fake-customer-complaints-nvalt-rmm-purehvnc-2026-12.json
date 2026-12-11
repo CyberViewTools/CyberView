@@ -1,19 +1,27 @@
 {
-  "id": "phishing-fake-customer-complaints-nvalt-rmm-purehvnc-2026-12",
   "title": "Phishing emails posing as customer complaints deploy Nvalt RMM tool, FortiGuard Labs reportedly found",
   "date": "2026-12-10",
   "date_note": "The only page read gives its publication day; it does not give the day FortiGuard Labs published its findings.",
   "category": "incident",
   "status": "developing",
   "severity": 2,
-  "attack": ["phishing", "malware"],
-  "tags": ["phishing", "malware"],
+  "attack": [
+    "phishing",
+    "malware"
+  ],
+  "tags": [
+    "phishing",
+    "malware"
+  ],
   "actor": "unknown",
-  "products": ["Nvalt", "PureHVNC"],
+  "products": [
+    "Nvalt",
+    "PureHVNC"
+  ],
   "cves": [],
   "summary": "SC Media, citing Infosecurity Magazine, reports that FortiGuard Labs identified a phishing campaign using emails that pose as dissatisfied customers with a complaint. A link disguised as a Google Drive file installs Nvalt, a Python remote monitoring and management tool, which fetches a loader that runs the PureHVNC remote access trojan in memory. The article says it ran throughout October and November and targeted organizations in 46 countries.",
   "plain": "Fake complaint emails from supposed unhappy customers lead to a remote-management tool that then loads a remote access trojan, according to SC Media's report of FortiGuard Labs' findings.",
-  "exec": "SC Media says the campaign ran in October and November against organizations in 46 countries, and can lead to data theft and follow-up attacks.",
+  "exec": "SC Media says the campaign ran in October and November against organizations in 46 countries, ending in a remote access trojan run in memory.",
   "action": "SC Media's report advises organizations to monitor for Nvalt activity logs and specific registry entries to identify potential compromises.",
   "sources": [
     {
@@ -35,13 +43,33 @@
     "note": "Only SC Media's brief (relaying Infosecurity Magazine and FortiGuard Labs) was read; the FortiGuard original and the Infosecurity article were not found."
   },
   "source_tier": "established",
-  "sectors": {"values": ["cross-sector"], "basis": "inferred"},
-  "surface": {"value": "unknown", "basis": "inferred"},
+  "sectors": {
+    "values": [
+      "cross-sector"
+    ],
+    "basis": "inferred"
+  },
+  "surface": {
+    "value": "unknown",
+    "basis": "inferred"
+  },
   "pin_type": "country",
   "geo_basis": "No victim location is stated; the pin is a placeholder and the campaign is described as spanning 46 countries.",
   "lat": 38.9,
   "lng": -77.04,
   "country": "US",
   "first_seen": "2026-12-11T03:14:51Z",
-  "updated_at": "2026-12-11T03:14:51Z"
+  "updated_at": "2026-12-11T03:35:53Z",
+  "review": {
+    "state": "corrected",
+    "at": "2026-12-11T03:36:00Z",
+    "first_at": "2026-12-11T03:36:00Z",
+    "note": "stronger than the source: exec said data theft and follow-up attacks; now only the RAT run in memory. Title, date, 46 countries, tools, advice checked against SC Media.",
+    "flags": [],
+    "categories": [
+      "overstated",
+      "misstated"
+    ]
+  },
+  "qa_checked_at": "2026-12-11T03:36:00Z"
 }

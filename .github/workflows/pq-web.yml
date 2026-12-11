@@ -1,0 +1,58 @@
+name: Post-quantum page engine (WebAssembly)
+# The Post-quantum check page's rules (crates/pq-core, module page) as WebAssembly (crates/pq-web; owner, 2026-12-10).
+# Built here, not in the site deploy, so a Rust build can never hold up or break a deploy of fresh data: on main the
+# build is checked against the pinned answers and published to the data branch (data/web/pq/), and scripts/build.mjs
+# copies the last good one into site/pq/ at every deploy. Pull requests build and check only.
+on:
+  pull_request:
+    paths: ["crates/pq-core/**", "crates/pq-web/**", ".github/workflows/pq-web.yml"]
+  push:
+    branches: [main]
+    paths: ["crates/pq-core/**", "crates/pq-web/**", ".github/workflows/pq-web.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pq-web
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /*
+            !/data/
+          sparse-checkout-cone-mode: false
+      - name: Mount the data branch at ./data
+        uses: ./.github/actions/data
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Library tests (the pinned page answers among them)
+        working-directory: crates/pq-core
+        run: cargo test
+      - name: Build the WebAssembly
+        working-directory: crates/pq-web
+        run: |
+          rustup target add wasm32-unknown-unknown
+          cargo install -q wasm-bindgen-cli --version 0.2.100 --locked
+          cargo build --release --target wasm32-unknown-unknown
+          wasm-bindgen --target no-modules --no-typescript --out-dir out target/wasm32-unknown-unknown/release/pq_web.wasm
+          ls -la out
+      - name: Check the build against the pinned answers
+        run: node crates/pq-web/check.mjs crates/pq-web/out
+      - name: Publish to the data branch
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p data/web/pq
+          cp crates/pq-web/out/pq_web.js crates/pq-web/out/pq_web_bg.wasm data/web/pq/
+          node -e 'const fs=require("fs");fs.writeFileSync("data/web/pq/manifest.json",JSON.stringify({abi:1,built_from:process.env.GITHUB_SHA.slice(0,12),built_at:new Date().toISOString().replace(/\.\d+Z$/,"Z"),sha256:{js:require("crypto").createHash("sha256").update(fs.readFileSync("data/web/pq/pq_web.js")).digest("hex"),wasm:require("crypto").createHash("sha256").update(fs.readFileSync("data/web/pq/pq_web_bg.wasm")).digest("hex")}},null,1)+"\n")'
+          node scripts/data-commit.mjs "web: Post-quantum page engine (WebAssembly) from ${GITHUB_SHA::12}" data/web/pq

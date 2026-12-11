@@ -1,0 +1,72 @@
+{
+  "title": "Google says PLUME CASTLE used FLASHHILL bootkit and COLDSTART framework against telecom and aerospace targets",
+  "date": "2026-12-10",
+  "date_note": "Date of Google Threat Intelligence Group's report; the page gives no earlier public day.",
+  "category": "incident",
+  "severity": 3,
+  "status": "confirmed",
+  "sectors": {
+    "values": ["communications", "critical-manufacturing"],
+    "basis": "inferred"
+  },
+  "surface": {
+    "value": "unknown",
+    "basis": "inferred"
+  },
+  "org": "Telecommunications and aerospace organizations",
+  "country": "United States",
+  "lat": 37.4220,
+  "lng": -122.0841,
+  "pin_type": "hq",
+  "geo_basis": "Report published by Google Threat Intelligence Group and Mandiant; victims are described only as organizations in North America and Europe.",
+  "actor": "PLUME CASTLE",
+  "attribution": {
+    "actor": "PLUME CASTLE",
+    "by": "Google Threat Intelligence Group",
+    "by_type": "investigator",
+    "origin_country": "China",
+    "lat": 35.8617,
+    "lng": 104.1954,
+    "url": "https://cloud.google.com/blog/topics/threat-intelligence/from-edge-appliances-to-fileless-windows-residency-plume-castle-deploys-flashhill-bootkit-and-coldstart-memory-only-framework"
+  },
+  "attack": ["malware"],
+  "tags": ["espionage", "zero-day", "malware"],
+  "products": ["Citrix NetScaler", "Microsoft SharePoint"],
+  "cves": ["CVE-2026-56164"],
+  "summary": "Google Threat Intelligence Group and Mandiant say PLUME CASTLE, a suspected PRC-nexus espionage cluster, ran intrusions between July 2025 and July 2026 using Citrix NetScaler and SharePoint exploitation. GTIG says it exploited SharePoint flaw CVE-2026-56164 as a zero-day in May 2026, before Microsoft's July 2026 update. It says the FLASHHILL bootkit and the COLDSTART framework, with nine core modules and 30 plugins, were used.",
+  "plain": "Google says a suspected China-linked spying group broke into telecom and aerospace organizations for months, using a hidden NetScaler bootkit and an in-memory toolkit. It says SharePoint flaw CVE-2026-56164 was used as a zero-day.",
+  "exec": "Google says the group exploited SharePoint as a zero-day in May 2026 and that patching or rebooting alone will not evict it once access is established.",
+  "action": "Google advises patching SharePoint to the fixed builds across all farm nodes, rotating ASP.NET MachineKey values twice, and rebuilding compromised NetScaler VPX instances from trusted media rather than cleaning them in place.",
+  "sources": [
+    {
+      "name": "Google Cloud Threat Intelligence",
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/from-edge-appliances-to-fileless-windows-residency-plume-castle-deploys-flashhill-bootkit-and-coldstart-memory-only-framework",
+      "published": "2026-12-10",
+      "read_depth": "full"
+    },
+    {
+      "name": "GBHackers",
+      "url": "https://gbhackers.com/flashhill-and-coldstart-malware/",
+      "published": "2026-12-11",
+      "read_depth": "full"
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/from-edge-appliances-to-fileless-windows-residency-plume-castle-deploys-flashhill-bootkit-and-coldstart-memory-only-framework",
+      "quote": "Comprising nine core modules and 30 plugins, COLDSTART is one of the most expansive modular post-exploitation frameworks observed across Mandiant incident response investigations in 2026 to date."
+    },
+    {
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/from-edge-appliances-to-fileless-windows-residency-plume-castle-deploys-flashhill-bootkit-and-coldstart-memory-only-framework",
+      "quote": "as a zero-day in May 2026 (prior to Microsoft's July 2026 security update)."
+    }
+  ],
+  "source_tier": "primary",
+  "validation": {
+    "state": "primary",
+    "checked_at": "2026-12-11T05:41:34Z",
+    "note": "Google Threat Intelligence Group's own report is the primary source; GBHackers relays it."
+  },
+  "first_seen": "2026-12-11T05:41:34Z",
+  "updated_at": "2026-12-11T05:41:34Z"
+}

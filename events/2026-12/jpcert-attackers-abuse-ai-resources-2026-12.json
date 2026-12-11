@@ -1,0 +1,53 @@
+{
+  "id": "jpcert-attackers-abuse-ai-resources-2026-12",
+  "title": "JPCERT/CC describes attackers abusing other organizations' AI resources, including leaked cloud credentials used for Amazon Bedrock",
+  "category": "report",
+  "status": "confirmed",
+  "severity": 2,
+  "date": "2026-12-10",
+  "date_note": "Day JPCERT/CC published its blog post; the page gives no earlier day.",
+  "summary": "JPCERT/CC's blog post describes cases in which attackers used other organizations' AI resources. In one, leaked AWS IAM credentials were used for Amazon Bedrock models and the cost was billed to the victim; in another, a compromised Amazon EC2 instance was used to attack third-party systems with Claude Code. The post says reports of bills of several million yen are increasing.",
+  "plain": "Japan's CERT says attackers are using stolen cloud logins to run AI services at other organizations' expense, and to attack others from hijacked servers. It says reports of bills of several million yen are increasing.",
+  "exec": "JPCERT/CC says leaked cloud credentials are being used for AI services billed to the victim; it reports bills of several million yen are increasing.",
+  "action": "JPCERT/CC advises reducing long-lived access keys, monitoring usage and cost anomalies, checking that AI servers are not exposed to the internet, and revoking or rotating credentials if compromise is suspected.",
+  "sectors": { "values": ["cross-sector"], "basis": "inferred" },
+  "surface": { "value": "unknown", "basis": "inferred" },
+  "validation": {
+    "state": "corroborated",
+    "note": "JPCERT/CC's own blog post (primary) states the cases; Excite News (syndicated from Otakuma Keizai Shimbun) relays the report."
+  },
+  "source_tier": "primary",
+  "geo_basis": "Publisher JPCERT/CC is based in Japan; no victim location stated",
+  "pin_type": "country",
+  "lat": 36.2048,
+  "lng": 138.2529,
+  "country": "Japan",
+  "org": "JPCERT/CC (report); victims unnamed",
+  "attack": ["leaked cloud credentials used for AI services", "compromised EC2 instance used as a relay"],
+  "products": ["Amazon Bedrock", "Amazon EC2", "Claude Code"],
+  "tags": ["ai-enabled", "cloud", "identity"],
+  "cves": [],
+  "sources": [
+    {
+      "name": "JPCERT/CC",
+      "url": "https://blogs.jpcert.or.jp/ja/2026/12/ai_resource_hijacking.html",
+      "published": "2026-12-10",
+      "read_depth": "full"
+    },
+    {
+      "name": "Excite News (Otakuma Keizai Shimbun)",
+      "url": "https://www.excite.co.jp/news/article/Otakuma_6066271/",
+      "published": "2026-12-11",
+      "read_depth": "full"
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://blogs.jpcert.or.jp/ja/2026/12/ai_resource_hijacking.html",
+      "quote": "漏えいした認証情報を使ってLLMサービスを大量に使用され、数百万円の利用料金が請求される事例の報告が増えています。"
+    }
+  ],
+  "first_seen": "2026-12-11T05:50:10Z",
+  "updated_at": "2026-12-11T05:50:10Z",
+  "checked_at": "2026-12-11T05:50:10Z"
+}

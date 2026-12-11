@@ -1,0 +1,46 @@
+{
+  "job": "sweep-r9",
+  "started_at": "2026-12-11T20:25:00Z",
+  "finished_at": "2026-12-11T20:45:00Z",
+  "model": "claude-sonnet-5-5",
+  "searches": [
+    "US at risk of crippling AI attacks, congressional panel told",
+    "Hacker Claims Passport Data Leak Of Politicians, Celebrities"
+  ],
+  "pages_read": [],
+  "added": [],
+  "updated": [],
+  "skipped": [
+    {
+      "title": "CVE-2026-148488 - OpenStack Ironic Information Disclosure Vulnerability (13c99a23)",
+      "url": "https://seclists.org/oss-sec/2026/q4/1054",
+      "reason": "routine OpenStack Ironic advisory (OSSA-2026-056); the leads state no exploitation, public exploit code or urgent notice. The fuse.mjs done call timed out and may not have registered."
+    }
+  ],
+  "open_leads": [
+    {
+      "title": "Hacker Claims Passport Data Leak Of Politicians, Celebrities",
+      "url": "",
+      "note": "story c005ec2a: fuse.mjs show timed out (120 s, background), so no source list was seen; two web searches found no matching article. No near duplicate on file (dupes 0.57 only for unrelated Rajya Sabha and La Boite a Pizza claims).",
+      "priority": "normal"
+    },
+    {
+      "title": "US at risk of crippling AI attacks, congressional panel told",
+      "url": "",
+      "note": "story d077ec4f: fuse.mjs show timed out; no source list seen. Web search did not find the exact article. No duplicate on file.",
+      "priority": "normal"
+    },
+    {
+      "title": "13c99a23 close",
+      "url": "",
+      "note": "fuse.mjs done 13c99a23 hung in background; recheck it is closed.",
+      "priority": "low"
+    }
+  ],
+  "failed_sites": [
+    "scripts/fuse.mjs (show and done hung past the 120 s timeout)"
+  ],
+  "notes": "fuse.mjs hung on every call, so the two other stories were not read or written. No events written, so the build was not run.",
+  "worker_role": "researcher-deep",
+  "worker_model": "sonnet"
+}

@@ -8,8 +8,11 @@ const dir = process.argv[2] || "crates/pq-web/out";
 const ctx = { console, TextEncoder, TextDecoder, WebAssembly, URL, self: {} };
 ctx.window = ctx; ctx.globalThis = ctx;
 vm.createContext(ctx);
-vm.runInContext(readFileSync(join(dir, "pq_web.js"), "utf8") + "\nglobalThis.wasm_bindgen = wasm_bindgen;", ctx);
-const w = ctx.wasm_bindgen;
+// as in the browser: the build declares `let wasm_bindgen`, a global name that later scripts see but not a property of
+// window, so nothing is copied onto the global object here (that hid a loader bug once)
+vm.runInContext(readFileSync(join(dir, "pq_web.js"), "utf8"), ctx);
+const w = vm.runInContext("wasm_bindgen", ctx);
+if (ctx.wasm_bindgen !== undefined) { console.error("the build now puts wasm_bindgen on window: check site/pq-lib.js still finds it"); process.exit(1); }
 // the argument is made inside the sandbox: wasm-bindgen tells its options object from raw bytes by its prototype, and an
 // object made out here has this realm's Object.prototype, so it would be taken for the bytes themselves
 ctx.__bytes = readFileSync(join(dir, "pq_web_bg.wasm"));

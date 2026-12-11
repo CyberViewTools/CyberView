@@ -23,7 +23,9 @@
     });
     return L;
   }
-  var w = root.wasm_bindgen;
+  // pq_web.js (wasm-bindgen --target no-modules) declares `let wasm_bindgen`: a global name every later script sees,
+  // but not a property of window, so it is read by name
+  var w = typeof wasm_bindgen === "function" ? wasm_bindgen : null;
   root.CVPQReady = !w ? Promise.reject(new Error("post-quantum engine not loaded")) :
     Promise.resolve(w({ module_or_path: "pq/pq_web_bg.wasm" })).then(function () {
       if (w.abi() !== ABI) throw new Error("post-quantum engine interface " + w.abi() + ", this page needs " + ABI);

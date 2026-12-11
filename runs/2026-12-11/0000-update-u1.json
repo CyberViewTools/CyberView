@@ -1,26 +1,27 @@
 {
-  "job": "update-u1",
+  "job": "updater",
   "started_at": "2026-12-11",
   "finished_at": "2026-12-11",
   "model": "claude-sonnet-5-5",
   "searches": [],
-  "pages_read": [
-    {
-      "url": "https://sploitus.com/exploit?id=8379C3E8-1DB7-539E-8CFD-2165D6B2E085",
-      "title": "Sploitus CVE-2026-105519",
-      "used_in": "unchanged: passive recon tool, not an exploit"
-    }
-  ],
+  "pages_read": [],
   "added": [],
   "updated": [],
-  "unchanged": [
-    "microsoft-december-2026-security-updates-jpcert-2026-12"
-  ],
+  "unchanged": [],
   "unrelated": [],
   "skipped": [],
-  "open_leads": [],
-  "failed_sites": [],
-  "notes": "Sploitus entry is a passive detection script, no PoC. A shell command with redirection was refused by the guard.",
+  "open_leads": [
+    {
+      "title": "JVNDB-2026-047473 Apache HTTP Server 2.4",
+      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-047473.html",
+      "note": "404 on ja and en URLs; retry later",
+      "priority": "low"
+    }
+  ],
+  "failed_sites": [
+    "jvndb.jvn.jp"
+  ],
+  "notes": "Only assigned page returned 404; marked unreachable. Redirection in a command was refused by the guard, so the run log was written with the Write tool.",
   "worker_role": "updater-deep",
   "worker_model": "sonnet"
 }

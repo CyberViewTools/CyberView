@@ -1,37 +1,49 @@
 {
-  "job": "updater",
-  "started_at": "2026-12-12T15:55:00Z",
-  "finished_at": "2026-12-12T16:05:00Z",
+  "job": "update-u1",
   "model": "claude-sonnet-5-5",
-  "updated": [],
+  "updated": [
+    {
+      "id": "biznes-gov-pl-cyberattack-portal-offline-2026-12",
+      "what": "added ABW notification (PC Format)"
+    }
+  ],
   "unchanged": [
-    "maryland (6 pages)",
-    "ryanair (gazetteherald)",
-    "wizz (gazetteherald)"
+    "denbighshirefreepress Ryanair",
+    "tportal Ryanair"
   ],
   "unrelated": [],
   "pages_read": [
-    "breitbart",
-    "magyarhirlap",
-    "ziuanews",
-    "dawan.africa",
-    "rtp.pt",
-    "stiripesurse",
-    "gazetteherald x2"
+    {
+      "url": "https://pcformat.pl/cyberatak-na-portal-biznes-gov-pl/",
+      "title": "PC Format",
+      "used_in": "biznes-gov-pl-cyberattack-portal-offline-2026-12"
+    },
+    {
+      "url": "https://www.denbighshirefreepress.co.uk/news/national/26812906.ryanair-jet2-hit-data-breach-involving-575-000-passengers/",
+      "title": "Denbighshire Free Press",
+      "used_in": "unchanged"
+    },
+    {
+      "url": "https://www.tportal.hr/tehno/clanak/nije-samo-ryanair-u-problemu-jos-dvije-kompanije-prijavile-ozbiljan-hakerski-napad-20261212",
+      "title": "tportal",
+      "used_in": "unchanged"
+    }
   ],
   "failed_sites": [
-    "hampshirechronicle.co.uk",
-    "bridgwatermercury.co.uk (fetch blocked; same articles as gazetteherald)"
+    "salisburyjournal.co.uk",
+    "nwemail.co.uk",
+    "pulshr.pl (403)",
+    "guardian-series.co.uk (not read, same PA article as Denbighshire)"
   ],
   "open_leads": [
     {
-      "title": "Maryland: AP-sourced 17 states targeted, 7 offline; CGI investigating incident",
-      "url": "https://www.rtp.pt/noticias/mundo/maryland-declara-estado-de-emergencia-devido-a-ciberataques-nos-eua_n1785000",
-      "note": "Secondary relays only; no verbatim English quote for evidence. Check AP/WaPo original and CGI statement.",
+      "title": "biznes.gov.pl restored with difficulties",
+      "url": "https://www.pulshr.pl/kadry-w-administracji/cyberatak-na-rzadowy-portal-biznes-gov-pl-przywrocony-ale-sa-utrudnienia,123948.html",
+      "note": "403; find the ministry restoration notice",
       "priority": "medium"
     }
   ],
-  "notes": "No record changed. Shell variables and redirection were refused by the worker guard, so the log was written with the file tool.",
+  "notes": "Worker guard refused a python/redirection command; edits redone with Edit/Write.",
   "worker_role": "updater",
   "worker_model": "sonnet"
 }

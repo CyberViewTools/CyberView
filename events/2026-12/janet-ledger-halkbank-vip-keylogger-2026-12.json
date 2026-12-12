@@ -1,5 +1,4 @@
 {
-  "id": "janet-ledger-halkbank-vip-keylogger-2026-12",
   "title": "Securonix details JANET#LEDGER phishing campaign using fake Halkbank statements to deliver VIP Keylogger",
   "date": "2026-12-09",
   "date_note": "The Securonix post is listed on its blog index under 9 December; no earlier day is given for when the campaign began. The email Securonix analyzed was dated 2 December.",
@@ -8,20 +7,37 @@
   "severity": 2,
   "summary": "Securonix Threat Research documented JANET#LEDGER, a phishing campaign that impersonates Halkbank with a fake account-statement email carrying a ZIP archive renamed with a .z extension. Its batch file runs a Janet interpreter and a LuaJIT DLL that load VIP Keylogger in memory. Securonix assesses the activity as opportunistic and found no supply chain compromise; it says the exfiltration channel is unconfirmed.",
   "plain": "Criminals emailed a fake Halkbank statement with a booby-trapped attachment. Opening it installs a password-stealing keylogger. Securonix says the campaign is opportunistic and aimed at Turkish banking customers.",
-  "exec": "Securonix reports a bank-themed phishing chain that installs a credential-stealing keylogger in memory, so file scanning alone may miss it.",
+  "exec": "Securonix reports a bank-themed phishing chain that loads a credential-stealing keylogger in memory, according to Securonix.",
   "action": "Securonix advises quarantining archives with unusual extensions such as .z, enforcing DMARC reject for bank domains, and isolating (but keeping powered on) any host that ran the script.",
-  "attack": ["phishing", "malware"],
+  "attack": [
+    "phishing",
+    "malware"
+  ],
   "actor": null,
-  "products": ["VIP Keylogger"],
-  "tags": ["phishing", "malware"],
+  "products": [
+    "VIP Keylogger"
+  ],
+  "tags": [
+    "phishing",
+    "malware"
+  ],
   "cves": [],
   "country": "Turkey",
   "lat": 38.9637,
   "lng": 35.2433,
   "pin_type": "country",
   "geo_basis": "Securonix assesses the lure is aimed at Turkish banking customers; the email impersonated Halkbank, a Turkish bank.",
-  "sectors": { "values": ["individuals", "financial-services"], "basis": "inferred" },
-  "surface": { "value": "email-phishing", "basis": "stated" },
+  "sectors": {
+    "values": [
+      "individuals",
+      "financial-services"
+    ],
+    "basis": "inferred"
+  },
+  "surface": {
+    "value": "email-phishing",
+    "basis": "stated"
+  },
   "sources": [
     {
       "name": "Securonix",
@@ -48,5 +64,18 @@
   "source_tier": "primary",
   "evidence": [],
   "first_seen": "2026-12-12T04:02:37Z",
-  "updated_at": "2026-12-12T04:02:37Z"
+  "updated_at": "2026-12-12T04:07:15Z",
+  "review": {
+    "state": "corrected",
+    "at": "2026-12-12T04:07:59Z",
+    "first_at": "2026-12-12T04:07:59Z",
+    "note": "Exec said file scanning may miss it, which no page states (unsourced addition); now attributes the in-memory loading to Securonix. Rest matches Securonix, HackRead, GBHackers.",
+    "flags": [],
+    "categories": [
+      "unsourced",
+      "attribution",
+      "misstated"
+    ]
+  },
+  "qa_checked_at": "2026-12-12T04:07:59Z"
 }

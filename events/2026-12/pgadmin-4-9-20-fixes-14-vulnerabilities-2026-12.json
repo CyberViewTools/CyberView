@@ -61,10 +61,10 @@
     }
   ],
   "status": "confirmed",
-  "summary": "The pgAdmin 9.20 release notes, dated 10 December, list fixes for 14 CVEs. They include Kerberos logins accepted without a ticket, second-factor checks skipped on many server-mode routes, unlimited MFA code attempts, and shared-server owners' secrets copied to other users. Sempre Update says no active exploitation was established in the sources it consulted.",
+  "summary": "The pgAdmin 9.20 release notes, dated 10 December, list fixes for 14 CVEs. They include Kerberos logins accepted without a ticket, second-factor checks not enforced on many HTTP routes and Socket.IO handlers, unlimited MFA code attempts, and shared-server owners' secrets copied to other users. Sempre Update says no active exploitation was established in the sources it consulted.",
   "tags": [],
   "title": "pgAdmin 9.20 fixes 14 vulnerabilities, including Kerberos login and MFA flaws",
-  "updated_at": "2026-12-12T21:30:25Z",
+  "updated_at": "2026-12-12T21:37:37Z",
   "validation": {
     "checked_at": "2026-12-12T21:30:25Z",
     "note": "pgAdmin's own release notes read in full; Sempre Update describes the same release.",
@@ -79,5 +79,18 @@
   "surface": {
     "value": "unknown",
     "basis": "inferred"
-  }
+  },
+  "review": {
+    "state": "corrected",
+    "at": "2026-12-12T21:37:51Z",
+    "first_at": "2026-12-12T21:37:51Z",
+    "note": "stronger than the source: MFA flaw said skipped on server-mode routes; release notes say not enforced on many HTTP routes and Socket.IO handlers. Date, 14 CVEs checked",
+    "flags": [
+      "no-cve-meta"
+    ],
+    "categories": [
+      "overstated"
+    ]
+  },
+  "qa_checked_at": "2026-12-12T21:37:51Z"
 }

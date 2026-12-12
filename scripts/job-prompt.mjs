@@ -210,7 +210,7 @@ const PROFILE = {
   "watchdog": ["core", "web", "log"], "advisory": ["core", "web", "log"], "scout": ["core", "search", "web", "log"], "triage": ["core", "log"],
 };
 const KIND = (first) => /^You maintain|^UNTRUSTED TEXT|^SAVE CONTEXT/.test(first) ? "core" : /^HOW EVERY JOB/.test(first) ? "core" : /^ONE SEARCH ENGINE/.test(first) ? "search"
-  : /^THE EVENT CHECKLIST|^WRITING DATA/.test(first) ? "events" : /^RETRIES/.test(first) ? "web" : /^RUN LOG/.test(first) ? "log" : /^SETUP|^FINISH/.test(first) ? "full" : "core";
+  : /^THE EVENT CHECKLIST|^WRITING DATA/.test(first) ? "events" : /^RETRIES|^CVE RECORDS/.test(first) ? "web" : /^RUN LOG/.test(first) ? "log" : /^SETUP|^FINISH/.test(first) ? "full" : "core";
 const parts = block("Shared preamble").split(/\n\s*\n/), want = new Set((PROFILE[job] || ["core", "search", "events", "web", "log"]).concat(worker ? [] : ["full"]));
 let pre = parts.filter((p) => want.has(KIND(p.trim().split("\n")[0]))).join("\n\n");
 if (worker) pre += "\n\nWORKER: you are one of several workers started by a script. Do NOT run any git command and do not edit data/status.json; the script commits after you. Finish with your run log and a passing `node scripts/build.mjs` where your instructions ask for it.";

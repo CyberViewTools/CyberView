@@ -1,0 +1,49 @@
+{
+  "id": "pyxcp-pypi-maintainer-account-malicious-releases-2026-12",
+  "title": "pyxcp PyPI releases carried an import-time dropper after a maintainer GitHub account was misused, Flatt Security and Endor Labs say",
+  "date": "2026-12-09",
+  "date_note": "Both write-ups put the first malicious PyPI upload on 9 December (UTC).",
+  "category": "incident",
+  "status": "developing",
+  "severity": 2,
+  "summary": "GMO Flatt Security says pyxcp 0.31.1 and 0.31.2 on PyPI were malicious, after a malicious commit was pushed to master from the maintainer's GitHub account and published automatically. Endor Labs says 0.31.1 started a downloader when imported and that 0.31.0 is the last clean release. Neither says how the account was accessed or names an actor.",
+  "plain": "Two security firms say a Python library for automotive tools, pyxcp, was published with malicious code on PyPI after the maintainer's GitHub account was misused. Version 0.31.0 is described as clean.",
+  "exec": "Flatt Security and Endor Labs report pyxcp releases on PyPI carried malicious code; systems that installed and imported them are to be treated as compromised.",
+  "action": "Flatt Security and Endor Labs advise checking for pyxcp 0.31.1 or 0.31.2, reinstalling 0.31.0, and treating any host that ran the malicious code as compromised: rebuild it and rotate its secrets.",
+  "attack": ["supply-chain", "malware"],
+  "tags": ["supply-chain", "malware", "identity"],
+  "products": ["pyxcp", "PyPI"],
+  "cves": [],
+  "actor": "",
+  "org": "pyxcp (PyPI package)",
+  "country": "",
+  "pin_type": "country",
+  "lat": null,
+  "lng": null,
+  "geo_basis": "The sources give no place for the project or maintainer",
+  "sectors": {"values": ["information-technology"], "basis": "inferred"},
+  "surface": {"value": "supply-chain", "basis": "stated"},
+  "source_tier": "established",
+  "validation": {
+    "state": "corroborated",
+    "checked_at": "2026-12-12T04:33:57Z",
+    "note": "Two independent publishers, GMO Flatt Security and Endor Labs, both state that a pyxcp release on PyPI was malicious after the maintainer's GitHub account was misused. They differ on versions: Flatt lists 0.31.1 and 0.31.2, Endor Labs (updated 11 December) only 0.31.1. PyPI's and the maintainer's own pages were not read."
+  },
+  "sources": [
+    {
+      "name": "GMO Flatt Security",
+      "url": "https://blog.flatt.tech/entry/pyxcp_compromise",
+      "published": "2026-12-10",
+      "read_depth": "full"
+    },
+    {
+      "name": "Endor Labs",
+      "url": "https://www.endorlabs.com/learn/pyxcp-0-31-1-a-hijacked-maintainer-account-turned-a-signed-pypi-release-into-an-import-time-dropper",
+      "published": "2026-12-09",
+      "read_depth": "full"
+    }
+  ],
+  "evidence": [],
+  "first_seen": "2026-12-12T04:33:57Z",
+  "updated_at": "2026-12-12T04:33:57Z"
+}

@@ -18,9 +18,11 @@ import { deepReason } from "./lib/routing.mjs";
 const cfg = (readJson(join(ROOT, "config", "pipeline.json"), {}).sweep) || {};
 // the cap on researchers per run (sweep.researchers) is the owner's dial; the code allows up to 16 (owner, 2026-11-21: "use
 // whatever it needs", the usage stop level is the only protection left)
+// 12 December (owner: "Faster"): up to 32. A researcher now takes about a minute (#522), so 16 of them were done long before
+// the cycle's planning and commit were; they still run at most max_parallel (18) at a time
 // SWEEP_PER and SWEEP_RESEARCHERS override stories_per_researcher and researchers for one plan (catch-up mode too): dispatch.mjs sets it to sweep.subagent_stories_per_researcher
 // when researcher subagents (no 10-minute cap) take the batches (scripts/lib/research-mode.mjs)
-export const PER = Math.max(1, Math.min(12, Number(process.env.SWEEP_PER) || Number(cfg.stories_per_researcher) || 6)), BATCHES = Math.max(1, Math.min(16, Number(process.env.SWEEP_RESEARCHERS) || Number(cfg.researchers) || 2)), MAX_STORIES = BATCHES * PER, THIN = ["africa", "latin-america", "middle-east", "south-asia", "southeast-asia"];
+export const PER = Math.max(1, Math.min(12, Number(process.env.SWEEP_PER) || Number(cfg.stories_per_researcher) || 6)), BATCHES = Math.max(1, Math.min(32, Number(process.env.SWEEP_RESEARCHERS) || Number(cfg.researchers) || 2)), MAX_STORIES = BATCHES * PER, THIN = ["africa", "latin-america", "middle-east", "south-asia", "southeast-asia"];
 
 /** Pure: open stories (already sorted strongest first) -> the stories to work this run. */
 export function pick(stories, max = MAX_STORIES, now = Date.now(), freshHours = 24) {

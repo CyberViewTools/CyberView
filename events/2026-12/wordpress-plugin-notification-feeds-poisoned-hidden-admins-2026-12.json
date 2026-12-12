@@ -1,13 +1,13 @@
 {
-  "title": "Wordfence: attackers poisoned remote notification feeds of eight WordPress plugins to plant hidden admin accounts",
+  "title": "Wordfence: attacker-controlled notices on two vendor feeds reach eight WordPress plugins, with hidden admin accounts via Kubio",
   "date": "2026-12-06",
   "date_note": "The Hacker News, citing Wordfence, says the first confirmed compromise was reported on 6 December 2026.",
   "category": "incident",
   "status": "developing",
   "severity": 2,
-  "summary": "According to Wordfence, as relayed by The Hacker News, attackers controlled the remote notification feeds of eight WordPress plugins and used them to run JavaScript in an administrator's browser that creates rogue admin accounts. Wordfence says plugin code on WordPress.org was not modified. It says the malicious notice has so far executed only on Kubio. The Hacker News says downloads were disabled for six plugins; webhosting.today says all eight listings were closed.",
-  "plain": "Wordfence says attackers tampered with message feeds used by eight WordPress plugins, so that an administrator viewing a notice could trigger the creation of hidden admin accounts on the site.",
-  "exec": "Per Wordfence, the plugin vendor's own notification feeds were controlled by attackers, so sites using the eight plugins could get hidden admin accounts without any plugin update.",
+  "summary": "According to Wordfence, as relayed by The Hacker News, attacker-controlled records appeared on two vendor-run notification feeds serving eight WordPress plugins; the notice runs JavaScript in an administrator's browser that creates rogue admin accounts. Plugin code on WordPress.org was not modified, and the notice has so far executed only on Kubio. The Hacker News says downloads were disabled for six plugins; webhosting.today says all eight listings were closed.",
+  "plain": "Wordfence says attacker-controlled notices on two vendor feeds reached eight plugins. An administrator viewing the notice could trigger hidden admin accounts; so far it has executed only on Kubio.",
+  "exec": "Per Wordfence, attacker-controlled notices on the plugin vendor's own feeds could create hidden admin accounts; the notice has so far executed only on Kubio.",
   "action": "Wordfence advises checking for suspicious admin accounts and unexpected files; if found, remove them, rotate all administrator passwords and invalidate active sessions.",
   "attack": [
     "supply-chain"
@@ -70,13 +70,17 @@
     }
   ],
   "first_seen": "2026-12-10T18:07:51Z",
-  "updated_at": "2026-12-12T19:50:39Z",
+  "updated_at": "2026-12-12T19:54:26Z",
   "review": {
-    "state": "passed",
-    "at": "2026-12-10T18:42:04Z",
+    "state": "corrected",
+    "at": "2026-12-12T19:54:47Z",
     "first_at": "2026-12-10T18:42:04Z",
-    "note": "Compared title, date 6 Dec, eight plugins, Kubio-only execution, six downloads disabled and Wordfence advice with The Hacker News page",
-    "flags": []
+    "note": "Stronger than the source: title, summary, plain and exec said attackers controlled the feeds of eight plugins. The sources say attacker-controlled records appeared on two vendor feeds serving eight plugins, feeds for three plugins were clean when checked, and Wordfence has not established how the at",
+    "flags": [],
+    "categories": [
+      "overstated",
+      "misstated"
+    ]
   },
-  "qa_checked_at": "2026-12-10T18:42:04Z"
+  "qa_checked_at": "2026-12-12T19:54:47Z"
 }

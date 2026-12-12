@@ -1,16 +1,50 @@
 {
-  "generated_at": "2026-12-12T08:00:00Z",
+  "generated_at": "2026-12-12T12:15:00Z",
   "date": "2026-12-12",
-  "headline": "Microsoft .NET and IIS flaws are under active attack; patching alone does not remove intruders",
-  "plain_summary": "Two Microsoft web-server flaws, one in .NET Framework and one in IIS, are being actively exploited, and a separate F5 BIG-IP flaw is also exploited. Patches exist, but a patch does not remove an attacker who already got in. Australia has activated a national coordination mechanism after a wave of attacks, and Maryland has declared a state of emergency. Organizations running these products should patch and check for compromise.",
+  "headline": "Fortinet and F5 flaws are exploited; CISA lists six more known-exploited flaws",
+  "plain_summary": "Attackers are using flaws in Fortinet FortiManager, F5 BIG-IP APM and Microsoft .NET Framework, and fixes or workarounds exist for each. Ryanair says a payment provider breach affected about 500,000 customers, and Ziggo says an August modem outage was a cyberattack. Czech health services were shut down over a suspected attack, and the cause is not confirmed. Organizations running the affected products should patch now.",
   "items": [
-    {"title": "NCSC warns of active exploitation of ASP.NET flaw CVE-2026-142748", "why": "The flaw is on CISA's exploited list, Check Point reports more than 625,000 attempts in the first 30 hours, and Huntress has seen 3,247 servers affected.", "action": "Install Microsoft's security updates and follow its mitigation guidance; patching alone does not remediate an existing compromise, so check for webshells and rotate machine keys.", "event_id": "dotnet-aspnet-cve-2026-142748-ncsc-warning-2026-12"},
-    {"title": "Microsoft issues out-of-band IIS update for exploited CVE-2026-105519", "why": "Microsoft is aware of active exploitation and says an unauthenticated attacker could bypass access restrictions, with possible remote code execution.", "action": "Microsoft advises installing the security update, and says to rotate exposed ASP.NET machine keys if compromise is suspected; rotation alone does not remove attacker access.", "event_id": "microsoft-iis-cve-2026-105519-out-of-band-exploited-2026-12"},
-    {"title": "F5 BIG-IP APM flaw CVE-2026-145717 exploited, rated CVSS 9.8", "why": "CERT-EU says F5 reports exploitation before a fix was available, and an unauthenticated attacker can run code when a VDI profile is configured.", "action": "CERT-EU advises installing the matching F5 engineering hotfix as soon as possible, starting with internet-facing APM instances with a VDI profile, and checking every affected device for indicators of compromise.", "event_id": "f5-big-ip-apm-cve-2026-145717-exploited-vdi-2026-12-09"},
-    {"title": "CISA adds six exploited flaws to its catalogue, including .NET and F5", "why": "The additions cover WhatsApp, the Linux kernel, Cisco Secure Email Gateway, .NET Framework and two F5 products, and carry federal remediation deadlines.", "action": "Apply each vendor's fix; for the .NET flaw, also hunt for webshells and rotate MachineKeys.", "event_id": "cisa-kev-six-additions-whatsapp-linux-cisco-dotnet-f5-2026-12-09"},
-    {"title": "Maryland declares state of emergency; unemployment system offline", "why": "The governor cites a wave of what the state calls AI-driven cyber incidents; the BEACON system is offline with no restoration time, and the attacker has not been identified.", "action": "Claimants should use the Unemployment Insurance website for updates; the system is not accepting new claims.", "event_id": "maryland-state-of-emergency-ai-driven-cyber-incidents-beacon-2026-12"},
-    {"title": "Ryanair says a payment provider breach affected about 500,000 customers", "why": "The breach at third party APEXX exposed names, contact details and booking references, with no payment information affected, and Ryanair says its own systems were not affected.", "action": "Ryanair says it is notifying all affected customers and implementing measures to protect these bookings from unauthorised interference.", "event_id": "ryanair-apexx-third-party-data-breach-2026-12"},
-    {"title": "Citrix publishes critical bulletin for NetScaler ADC, Gateway and SVM", "why": "The bulletin lists CVE-2026-141110 to CVE-2026-141121 with scores up to 9.4; CERT-EU says there are no public reports of exploitation.", "action": "Citrix strongly urges affected customers to upgrade to 14.1-73.64 or 13.1-64.43 (or later); CERT-EU adds that management interfaces should not be exposed to the internet.", "event_id": "citrix-netscaler-adc-gateway-svm-critical-bulletin-ctx697390-2026-12"},
-    {"title": "Trump orders federal civilian cybersecurity review and grant security rules", "why": "AP reports the memorandum would require states receiving some federal grants to follow basic security protocols, which changes obligations for those states.", "action": "No action needed; for awareness.", "event_id": "trump-presidential-memorandum-federal-cybersecurity-review-2026-12"}
+    {
+      "title": "F5 BIG-IP APM flaw CVE-2026-145717 is exploited",
+      "why": "CERT-EU says an unauthenticated attacker can run code on BIG-IP APM with a VDI profile, and exploitation began before a fix existed.",
+      "action": "CERT-EU advises installing the matching F5 engineering hotfix as soon as possible, starting with internet-facing APM instances with a VDI profile, and checking every affected device for indicators of compromise.",
+      "event_id": "f5-big-ip-apm-cve-2026-145717-exploited-vdi-2026-12-09"
+    },
+    {
+      "title": "FortiManager flaw CVE-2026-147577 is exploited in the wild",
+      "why": "Fortinet says an unauthenticated attacker may run unauthorized code or commands, and exploitation was seen on FortiManager.",
+      "action": "Fortinet advises upgrading to 7.6.9 or 8.0.3 or later, or restricting administrative access with local-in policies or trusted hosts, or disabling the HTTP/HTTPS interface.",
+      "event_id": "fortimanager-fortianalyzer-auth-bypass-exploited-cve-2026-147577-2026-12"
+    },
+    {
+      "title": "CISA adds six flaws, including .NET Framework, to its exploited list",
+      "why": "CISA's 9 December alert covers WhatsApp, Linux kernel, Cisco, .NET Framework and two F5 products; LAC says it has seen attacks on the .NET flaw.",
+      "action": "Apply each vendor's fix; for the .NET flaw, SOCRadar adds that patching alone is insufficient: hunt for webshells and rotate MachineKeys.",
+      "event_id": "cisa-kev-six-additions-whatsapp-linux-cisco-dotnet-f5-2026-12-09"
+    },
+    {
+      "title": "Ryanair says payment provider breach affected about 500,000 customers",
+      "why": "Data at payment provider APEXX included names, contact details and booking references, with no payment information affected, per RTE; Ryanair says its own systems were not affected.",
+      "action": "Ryanair says it is notifying all affected customers and implementing measures to protect these bookings from unauthorised interference.",
+      "event_id": "ryanair-apexx-third-party-data-breach-2026-12"
+    },
+    {
+      "title": "Ziggo modem outage in August was a zero-day cyberattack, Techzine reports",
+      "why": "Forensic research shows an attacker exploited a zero-day in the modem software, and all Ubee 1318ZG modems were replaced as a precaution.",
+      "action": "VodafoneZiggo says customers do not need to do anything themselves, as no modem with the vulnerability is still in use.",
+      "event_id": "ziggo-zakelijk-modem-outage-zero-day-attack-2026-12"
+    },
+    {
+      "title": "Czech drug agency shuts down eRecept over a suspected cyberattack",
+      "why": "SÚKL says its monitoring detected anomalies; the attack is suspected, not confirmed, and no link to the separate Interior Ministry attack is established.",
+      "action": "SÚKL advises healthcare facilities to use paper prescriptions during the outage.",
+      "event_id": "sukl-erecept-shutdown-suspected-cyberattack-2026-12"
+    },
+    {
+      "title": "White House issues NSPM-19 on federal cybersecurity exposure",
+      "why": "It directs federal agencies to assess risk and remove exposure in internet-facing IT and operational technology, and tells CISA to run an outreach campaign for critical infrastructure operators.",
+      "action": "No action needed; for awareness.",
+      "event_id": "white-house-nspm-19-federal-cybersecurity-review-ai-era-2026-12"
+    }
   ]
 }

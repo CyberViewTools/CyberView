@@ -1,0 +1,58 @@
+{
+  "job": "sweep-r6",
+  "started_at": "2026-12-12T20:55:00Z",
+  "finished_at": "2026-12-12T21:10:00Z",
+  "model": "claude-sonnet-5-5",
+  "searches": [
+    "UKAEA cybersecurity incident statement",
+    "UK Atomic Energy Authority cyber incident Microsoft services"
+  ],
+  "pages_read": [
+    {
+      "url": "https://zn.ua/WORLD/volna-kiberatak-v-velikobritanii-ahentstvo-po-jadernoj-enerhetike-chastichno-priostanovilo-rabotu.html",
+      "title": "zn.ua UKAEA",
+      "used_in": "closed as duplicate"
+    },
+    {
+      "url": "https://vulnerability.circl.lu/vuln/debian-cve-2026-150108",
+      "title": "CVE-2026-150108",
+      "used_in": "skipped"
+    },
+    {
+      "url": "https://sploitus.com/exploit?id=CVE-2026-150675",
+      "title": "CVE-2026-150675 listing",
+      "used_in": "open lead"
+    }
+  ],
+  "added": [],
+  "updated": [],
+  "skipped": [
+    {
+      "title": "CVE-2026-150108 389-ds-base",
+      "url": "https://vulnerability.circl.lu/vuln/debian-cve-2026-150108",
+      "reason": "CVSS 5.9 Medium; no exploitation, exploit code or urgent notice stated"
+    },
+    {
+      "title": "UKAEA wave of attacks (zn.ua)",
+      "url": "https://zn.ua/WORLD/volna-kiberatak-v-velikobritanii-ahentstvo-po-jadernoj-enerhetike-chastichno-priostanovilo-rabotu.html",
+      "reason": "already on file: ukaea-cyberattack-suspends-activities-2026-12"
+    }
+  ],
+  "open_leads": [
+    {
+      "title": "CVE-2026-150675 better-auth electron 2FA bypass (CVSS 9.1)",
+      "url": "https://github.com/better-auth/better-auth/security/advisories/GHSA-9p5w-h4pr-fcrc",
+      "note": "GitHub advisory and VulDB 403; Sploitus lists only a text summary (VulnCheck advisory, fixed in 1.7.16 / 1.8.0-beta.5). Needs the advisory read before writing.",
+      "priority": "low"
+    }
+  ],
+  "failed_sites": [
+    "github.com advisory (403)",
+    "vuldb.com (403)",
+    "theguardian.com (unreachable)",
+    "cve.org (no content)"
+  ],
+  "notes": "Search-based dupes missed the UKAEA event; found by q.mjs find. Build check not run (no events written).",
+  "worker_role": "researcher-deep",
+  "worker_model": "sonnet"
+}

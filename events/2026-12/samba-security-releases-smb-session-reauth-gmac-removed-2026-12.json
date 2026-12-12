@@ -1,0 +1,80 @@
+{
+  "title": "Samba releases security fixes, including an SMB session reauthentication flaw, and removes AES-128-GMAC signing",
+  "category": "vuln",
+  "status": "confirmed",
+  "severity": 2,
+  "date": "2026-12-10",
+  "first_seen": "2026-12-12T20:30:16Z",
+  "updated_at": "2026-12-12T20:30:16Z",
+  "summary": "The Samba project released versions 4.25.3, 4.24.10 and 4.23.14 on 10 December 2026 with security fixes. Its advisory for CVE-2026-120972 gives a CVSS score of 9.8: the file server did not check that an SMB session reauthentication was for the same user. The release notes also remove AES-128-GMAC signing, which they say 'can't be fixed without a protocol change'; the defaults are now AES-128-CMAC and HMAC-SHA256.",
+  "plain": "Samba, the file-sharing software, has new releases that fix security flaws. One flaw let a client take over an SMB session as another user. The old AES-128-GMAC signing option is removed.",
+  "exec": "Samba's advisory rates CVE-2026-120972 at CVSS 9.8 and says it affects all versions of Samba; the fixed releases are 4.25.3, 4.24.10 and 4.23.14.",
+  "action": "Samba's advisory says there is no complete workaround for CVE-2026-120972; install 4.25.3, 4.24.10 or 4.23.14. Review any 'smb3 signing algorithms' settings that list only AES-128-GMAC.",
+  "attack": [
+    "unknown"
+  ],
+  "products": [
+    "Samba"
+  ],
+  "tags": [],
+  "cves": [
+    "CVE-2026-120972",
+    "CVE-2026-110538",
+    "CVE-2026-126983",
+    "CVE-2026-120378",
+    "CVE-2026-125627",
+    "CVE-2026-125628",
+    "CVE-2026-125635"
+  ],
+  "sources": [
+    {
+      "name": "Samba project (CVE-2026-120972 advisory)",
+      "url": "https://www.samba.org/samba/security/CVE-2026-120972.html",
+      "read_depth": "full"
+    },
+    {
+      "name": "Samba project (4.24.10 release notes)",
+      "url": "https://www.samba.org/samba/history/samba-4.24.10.html",
+      "published": "2026-12-10",
+      "read_depth": "full"
+    },
+    {
+      "name": "Sempre Update",
+      "url": "https://sempreupdate.com.br/samba-vulnerabilidades-remocao-aes-128-gmac/",
+      "published": "2026-12-12",
+      "read_depth": "full"
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://www.samba.org/samba/security/CVE-2026-120972.html",
+      "quote": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H (9.8)"
+    },
+    {
+      "url": "https://sempreupdate.com.br/samba-vulnerabilidades-remocao-aes-128-gmac/",
+      "quote": "O projeto Samba publicou em 10 de dezembro de 2026 as versões 4.25.3, 4.24.10 e 4.23.14"
+    }
+  ],
+  "validation": {
+    "state": "corroborated",
+    "checked_at": "2026-12-12T20:31:00Z",
+    "note": "Primary source: the Samba project's own advisory and release notes; Sempre Update independently reports the same releases."
+  },
+  "source_tier": "primary",
+  "sectors": {
+    "values": [
+      "cross-sector"
+    ],
+    "basis": "inferred"
+  },
+  "surface": {
+    "value": "endpoint",
+    "basis": "inferred"
+  },
+  "country": "Unknown",
+  "geo_basis": "Samba is a software project; the pages give no location, so no pin is set.",
+  "pin_type": "agency",
+  "org": "Samba project",
+  "time_basis": "published",
+  "date_note": "The release notes give 10 December 2026 as the release day."
+}

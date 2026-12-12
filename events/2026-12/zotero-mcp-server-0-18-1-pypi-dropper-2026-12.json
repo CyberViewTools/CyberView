@@ -26,7 +26,7 @@
     "supply-chain",
     "malware"
   ],
-  "summary": "Endor Labs reports that version 0.18.1 of the zotero-mcp-server MCP server contained a dropper after someone with access to the maintainer's GitHub account pushed two commits and a tag. On macOS and Windows, the first run downloaded and started a hidden program; Linux was not targeted. Socket says the maintainer believes the account's credentials were stolen and confirmed the unauthorized activity on 11 December; Socket has not confirmed the cause forensically. Neither names a threat actor.",
+  "summary": "Endor Labs reports zotero-mcp-server 0.18.1 on PyPI contained a dropper after someone with access to the maintainer's GitHub account pushed commits and a tag. On macOS and Windows, the first run downloaded and started a hidden program; Linux was not targeted. Arnica says PyPI quarantined 0.18.1 on 10 December and the maintainer confirmed it was unauthorized; Arnica reports no confirmed victims as of 12 December. No actor is named.",
   "plain": "Endor Labs says a release of the zotero-mcp-server MCP server carried a hidden downloader for macOS and Windows after the maintainer's GitHub account was misused.",
   "exec": "Endor Labs says a published release of a popular MCP server ran a hidden downloader on macOS and Windows; machines that ran it should be treated as compromised.",
   "action": "Endor Labs advises treating any macOS or Windows machine that ran 0.18.1 as compromised, reinstalling 0.18.0, not running 'zotero-mcp update' while 0.18.1 is installed, and rotating secrets.",
@@ -41,9 +41,19 @@
       "name": "Socket",
       "url": "https://socket.dev/blog/zotero-mcp-compromise",
       "published": "2026-12-11"
+    },
+    {
+      "name": "Arnica",
+      "url": "https://www.arnica.io/blog/zotero-mcp-server-compromise-affected-versions-fixes-and-where-to-look-first",
+      "published": "2026-12-12"
     }
   ],
-  "evidence": [],
+  "evidence": [
+    {
+      "url": "https://www.arnica.io/blog/zotero-mcp-server-compromise-affected-versions-fixes-and-where-to-look-first",
+      "quote": "We have seen no confirmed victims as of December 12, 2026."
+    }
+  ],
   "source_tier": "established",
   "validation": {
     "state": "corroborated",
@@ -61,7 +71,7 @@
     "basis": "stated"
   },
   "first_seen": "2026-12-11T18:26:18Z",
-  "updated_at": "2026-12-12T01:22:00Z",
+  "updated_at": "2026-12-12T20:28:45Z",
   "review": {
     "state": "passed",
     "at": "2026-12-12T01:44:04Z",

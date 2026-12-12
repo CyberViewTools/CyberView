@@ -1,0 +1,63 @@
+{
+  "title": "Red Hat warns of OLMv0 role-aggregation privilege escalation in OpenShift operators, including External Secrets Operator (CVE-2026-130877)",
+  "date": "2026-12-09",
+  "time_basis": "published",
+  "date_note": "Red Hat's bulletin RHSB-2026-022 gives 9 December 2026 as its publication day (updated 11 December); the page gives no earlier day.",
+  "category": "vuln",
+  "status": "confirmed",
+  "severity": 2,
+  "summary": "Red Hat's bulletin RHSB-2026-022 rates an OLMv0 role-aggregation flaw (CVE-2026-133354) Important. It says a tenant with namespace-scoped edit or admin can reach operator-managed resources cluster-wide, and for some operators gain cluster-admin. The bulletin lists operator-specific CVEs, and Red Hat's CVE page for CVE-2026-130877 covers External Secrets Operator. Red Hat says fixes are being expedited and recommends an OLMConfig mitigation.",
+  "plain": "Red Hat says a flaw in how OpenShift operators are installed can let a tenant with edit or admin rights gain far wider access, in some cases cluster-admin. Fixes are still being released.",
+  "exec": "Red Hat says some OpenShift operators installed through OLMv0 are affected, and updating alone does not fix existing clusters.",
+  "action": "Red Hat advises applying an OLMConfig resource named cluster with roleAggregation.disable set to true, after granting needed operator API access through direct Roles or RoleBindings.",
+  "org": "Red Hat",
+  "country": "United States",
+  "lat": 35.78,
+  "lng": -78.64,
+  "pin_type": "hq",
+  "geo_basis": "Vendor advisory from Red Hat (headquartered in Raleigh, North Carolina); no victim place.",
+  "sectors": {
+    "values": [
+      "cross-sector"
+    ],
+    "basis": "inferred"
+  },
+  "surface": {
+    "value": "unknown",
+    "basis": "inferred"
+  },
+  "attack": [],
+  "products": [
+    "Red Hat OpenShift Container Platform",
+    "External Secrets Operator for Red Hat OpenShift"
+  ],
+  "tags": [
+    "cloud"
+  ],
+  "cves": [
+    "CVE-2026-133354",
+    "CVE-2026-130877"
+  ],
+  "sources": [
+    {
+      "name": "Red Hat",
+      "url": "https://access.redhat.com/security/vulnerabilities/RHSB-2026-022",
+      "published": "2026-12-09",
+      "read_depth": "full"
+    },
+    {
+      "name": "Red Hat",
+      "url": "https://access.redhat.com/security/cve/CVE-2026-130877",
+      "read_depth": "full"
+    }
+  ],
+  "validation": {
+    "state": "corroborated",
+    "checked_at": "2026-12-12T20:31:00Z",
+    "note": "Primary: Red Hat's own security bulletin and CVE page. The bulletin does not state that exploitation has been observed."
+  },
+  "source_tier": "primary",
+  "first_seen": "2026-12-12T20:30:16Z",
+  "updated_at": "2026-12-12T20:30:16Z",
+  "evidence": []
+}

@@ -1,5 +1,4 @@
 {
-  "id": "posthog-attack-ai-provider-keys-2026-12",
   "title": "PostHog says an attacker took 329 third-party AI provider keys",
   "category": "incident",
   "status": "confirmed",
@@ -7,15 +6,21 @@
   "date": "2026-12-11",
   "date_note": "PostHog's disclosure date; the attacker's first successful request was on 6 December and the last on 8 December, according to PostHog.",
   "first_seen": "2026-12-12T14:59:42Z",
-  "updated_at": "2026-12-12T14:59:42Z",
+  "updated_at": "2026-12-12T15:08:00Z",
   "org": "PostHog",
   "summary": "PostHog says an attacker chained vulnerabilities in its systems between 6 and 8 December and took 329 third-party AI provider keys. It says the attacker also viewed names and email addresses for 321 customers, and that this affected fewer than 0.5% of organizations that use PostHog. PostHog says it has no evidence that customer analytics events or session recordings were downloaded.",
   "plain": "PostHog says an attacker got into its systems and took 329 AI provider keys that customers had sent to it. It says it has no evidence that customer analytics events or session recordings were downloaded.",
   "exec": "PostHog says 329 third-party AI provider keys were taken and names and email addresses for 321 customers were viewed; it says fewer than 0.5% of organizations that use PostHog were affected.",
   "action": "PostHog advises customers to review personal API keys and delete unused ones, never put a secret in a prompt, an event or a trace, and rotate any secret that was.",
-  "attack": ["chained vulnerabilities"],
-  "products": ["PostHog"],
-  "tags": ["data-breach", "ai-enabled", "cloud"],
+  "attack": [
+    "chained vulnerabilities"
+  ],
+  "products": [
+    "PostHog"
+  ],
+  "tags": [
+    "data-breach"
+  ],
   "cves": [],
   "sources": [
     {
@@ -26,9 +31,18 @@
     }
   ],
   "evidence": [
-    {"url": "https://posthog.com/blog/posthog-attack-dec-2026", "quote": "They searched our systems for secrets, and took 329 third-party AI provider keys."},
-    {"url": "https://posthog.com/blog/posthog-attack-dec-2026", "quote": "The attacker got elevated account access and used it to view names and email addresses for 321 customers."},
-    {"url": "https://posthog.com/blog/posthog-attack-dec-2026", "quote": "this affected fewer than 0.5% of organizations that use PostHog"}
+    {
+      "url": "https://posthog.com/blog/posthog-attack-dec-2026",
+      "quote": "They searched our systems for secrets, and took 329 third-party AI provider keys."
+    },
+    {
+      "url": "https://posthog.com/blog/posthog-attack-dec-2026",
+      "quote": "The attacker got elevated account access and used it to view names and email addresses for 321 customers."
+    },
+    {
+      "url": "https://posthog.com/blog/posthog-attack-dec-2026",
+      "quote": "this affected fewer than 0.5% of organizations that use PostHog"
+    }
   ],
   "validation": {
     "state": "corroborated",
@@ -36,7 +50,27 @@
     "note": "PostHog's own post, read in full; a Dev.to write-up relays the same account. All facts are PostHog's statement."
   },
   "source_tier": "primary",
-  "sectors": {"values": ["information-technology"], "basis": "inferred"},
-  "surface": {"value": "web-app", "basis": "inferred"},
-  "geo_basis": "PostHog's location is not stated in the page read; no pin"
+  "sectors": {
+    "values": [
+      "information-technology"
+    ],
+    "basis": "inferred"
+  },
+  "surface": {
+    "value": "web-app",
+    "basis": "inferred"
+  },
+  "geo_basis": "PostHog's location is not stated in the page read; no pin",
+  "review": {
+    "state": "corrected",
+    "at": "2026-12-12T15:08:35Z",
+    "first_at": "2026-12-12T15:08:35Z",
+    "note": "Tags: removed ai-enabled and cloud, which the PostHog post does not support (it does not say the attacker used AI). Figures 329, 321, 0.5% and the dates match the post.",
+    "flags": [],
+    "categories": [
+      "unsourced",
+      "tags"
+    ]
+  },
+  "qa_checked_at": "2026-12-12T15:08:35Z"
 }

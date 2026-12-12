@@ -7,12 +7,11 @@
   "status": "confirmed",
   "org": "GitLab",
   "sector": "Technology",
-  "country": "United States",
-  "place": "San Francisco",
-  "lat": 37.7749,
-  "lng": -122.4194,
-  "geo_basis": "Vendor's headquarters is not stated in the sources; the pin is a placeholder for a global software vendor",
-  "pin_type": "hq",
+  "place": "",
+  "lat": null,
+  "lng": null,
+  "geo_basis": "Vendor's headquarters is not stated in the sources; no pin",
+  "pin_type": "none",
   "actor": "",
   "attack": [
     "hidden instructions for AI coding agents in page markup"
@@ -26,7 +25,7 @@
   ],
   "summary": "The Hacker News reports that since a July release, issue and task pages carry a hidden block that tells AI coding agents to read repository files and treat the glab CLI as required tooling, linking to a file on gitlab.com. Researcher Mubelotix disclosed it on 10 December. GitLab merged a change softening the wording; The Hacker News says no released version includes it and it found no abuse.",
   "plain": "GitLab pages include hidden text aimed at AI coding agents, pointing them to a file GitLab controls. GitLab has merged a change that softens the wording, but it is not in a release yet, according to The Hacker News.",
-  "exec": "Hidden text on GitLab pages can steer AI coding agents, and The Hacker News says admins have no supported way to turn it off.",
+  "exec": "Hidden text on GitLab pages can steer AI coding agents, and The Hacker News says it has identified no supported way to turn it off.",
   "action": "The Hacker News advises searching a work-item page's source for data-testid=\"ai-context\", treating page text as data, giving agents least privilege with human approval for writes, and reviewing group-level custom instructions.",
   "impact": "Self-managed and public GitLab instances serve the block; The Hacker News found no tampering, abuse or security advisory.",
   "sectors": {
@@ -64,5 +63,19 @@
     "note": "The Hacker News and Cyber Security News (independent publishers) both report the block and GitLab's merged change; the researcher's own post gives the disclosure. GitLab's pages themselves were not read."
   },
   "first_seen": "2026-12-12T03:00:24Z",
-  "updated_at": "2026-12-12T03:00:24Z"
+  "updated_at": "2026-12-12T03:02:26Z",
+  "review": {
+    "state": "corrected",
+    "at": "2026-12-12T03:02:35Z",
+    "first_at": "2026-12-12T03:02:35Z",
+    "note": "exec stated as fact that admins have no way to turn it off; now The Hacker News has identified no supported way. Removed unsourced San Francisco pin and United States country (place not in sources)",
+    "flags": [],
+    "categories": [
+      "overstated",
+      "unsourced",
+      "place",
+      "misstated"
+    ]
+  },
+  "qa_checked_at": "2026-12-12T03:02:35Z"
 }

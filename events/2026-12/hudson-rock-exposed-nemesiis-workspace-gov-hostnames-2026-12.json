@@ -1,20 +1,27 @@
 {
   "actor": "",
   "attack": [],
-  "cves": ["CVE-2026-142748"],
-  "products": ["Microsoft Internet Information Services (IIS)"],
+  "cves": [
+    "CVE-2026-142748"
+  ],
+  "products": [
+    "Microsoft Internet Information Services (IIS)"
+  ],
   "severity": 2,
   "status": "developing",
   "source_tier": "established",
   "first_seen": "2026-12-12T02:58:58Z",
-  "updated_at": "2026-12-12T02:58:58Z",
+  "updated_at": "2026-12-12T03:02:17Z",
   "pin_type": "country",
   "validation": {
     "state": "single_source",
     "checked_at": "2026-12-12T02:58:58Z",
     "note": "Only the Hudson Rock (infostealers.com) report was read; it is the researcher's own analysis of an exposed server and no affected organization has confirmed it."
   },
-  "surface": {"value": "web-app", "basis": "inferred"},
+  "surface": {
+    "value": "web-app",
+    "basis": "inferred"
+  },
   "category": "report",
   "country": "US",
   "date": "2026-12-11",
@@ -28,10 +35,15 @@
   "summary": "Hudson Rock says it found an exposed server holding records of apparent exploitation of government-facing websites using NemesIIS (CVE-2026-142748). According to Hudson Rock, the access ledger covers 91 distinct hostnames, 90 of them ending in .gov. Hudson Rock says the counts describe the files and do not confirm breaches or current access, and it establishes no attribution.",
   "plain": "A security firm found an exposed attacker server listing 91 government website addresses. The firm says this does not confirm that any of them were breached.",
   "exec": "Hudson Rock says the exposed files list 91 distinct hostnames, 90 ending in .gov, but they do not confirm breaches or current access.",
-  "action": "General advice: government web teams should check IIS servers for CVE-2026-142748 exposure and apply the vendor's fix.",
+  "action": "Hudson Rock advises applying the applicable .NET Framework update and restarting as directed, and investigating webshells that may persist after patching.",
   "tags": [],
   "sector": "Government",
-  "sectors": {"values": ["government-facilities"], "basis": "stated"},
+  "sectors": {
+    "values": [
+      "government-facilities"
+    ],
+    "basis": "stated"
+  },
   "sources": [
     {
       "name": "Hudson Rock",
@@ -44,5 +56,19 @@
       "url": "https://www.infostealers.com/article/inside-an-exposed-nemesiis-workspace-targeting-government-systems/",
       "quote": "The access ledger covers 91 distinct URL hostnames, 90 of them ending in `.gov`."
     }
-  ]
+  ],
+  "review": {
+    "state": "corrected",
+    "at": "2026-12-12T03:02:22Z",
+    "first_at": "2026-12-12T03:02:22Z",
+    "note": "action advice: replaced unsourced general advice with Hudson Rock own advice (.NET Framework update, webshell check); title, date, 91/90 figure, caveats match the article",
+    "flags": [
+      "no-cve-meta"
+    ],
+    "categories": [
+      "unsourced",
+      "action"
+    ]
+  },
+  "qa_checked_at": "2026-12-12T03:02:22Z"
 }

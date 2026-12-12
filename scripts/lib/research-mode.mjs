@@ -101,3 +101,15 @@ export function runnerDelayMs(ms, code, failures = 0) {
   if (code === 0 && ms > 60000) return 20000;
   return Math.min(10 * 6e4, 30000 * 2 ** Math.min(5, Math.max(0, failures)));
 }
+
+/** The triagers' "EVENTS ALREADY ON THE MAP" list: every event filed in the last ON_FILE_DAYS days, newest first, at most
+ *  ON_FILE_MAX ids. It was the newest 400 until 2026-12-12; the map then took 1,313 events in ten days (404 in one day), so
+ *  the list reached back a day or two and for 18 of 60 traced duplicates the event a triager needed was not on it. An id is
+ *  a slug of about 56 characters, so the whole list is about 20,000 tokens for a Haiku triager. */
+export const ON_FILE_DAYS = 10, ON_FILE_MAX = 1500;
+/** Pure: events -> the ids for that list. */
+export function onFileList(events, now = Date.now(), days = ON_FILE_DAYS, max = ON_FILE_MAX) {
+  const since = now - days * 864e5;
+  return (events || []).filter((e) => e && e.id && !e.duplicate_of && Date.parse(e.first_seen || 0) > since)
+    .sort((a, b) => String(b.first_seen).localeCompare(String(a.first_seen))).slice(0, Math.max(0, max)).map((e) => e.id);
+}

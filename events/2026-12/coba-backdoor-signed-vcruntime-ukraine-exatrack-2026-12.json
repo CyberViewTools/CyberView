@@ -1,0 +1,56 @@
+{
+  "id": "coba-backdoor-signed-vcruntime-ukraine-exatrack-2026-12",
+  "title": "ExaTrack reports COBA backdoor hidden in a Microsoft-signed DLL in phishing aimed at Ukrainian defence and government bodies",
+  "category": "incident",
+  "status": "developing",
+  "severity": 2,
+  "date": "2026-12-10",
+  "date_note": "ExaTrack's report is dated 10 December 2026; the pages give no earlier disclosure day, and the phishing waves it describes began earlier.",
+  "time_basis": "published",
+  "first_seen": "2026-12-12T08:02:49Z",
+  "updated_at": "2026-12-12T08:02:49Z",
+  "summary": "ExaTrack reports a campaign against Ukrainian defence and government organizations that uses phishing archives to deliver a WebSocket implant it calls COBA. The loader hides the payload in the certificate directory of a Microsoft-signed vcruntime140.dll. ExaTrack says it cannot link the actor to a documented threat group. It lists domains and file artifacts for defenders.",
+  "plain": "Researchers at ExaTrack describe phishing emails to Ukrainian defence and government bodies that install a backdoor called COBA, hidden inside a genuine Microsoft-signed file. They could not tie it to a known group.",
+  "exec": "ExaTrack says the campaign targets Ukrainian defence and government organizations and hides its payload in a signed Microsoft file, which can slip past checks that trust signatures.",
+  "action": "ExaTrack advises checking signed vcruntime140.dll files for certificate tables larger than the PKCS#7 structure, flagging Office binaries in user profiles that load a local WWLIB.dll, and blocking its listed domains and hashes.",
+  "sources": [
+    {
+      "name": "ExaTrack",
+      "url": "https://exatrack.com/publications/coba-autumn-campaign.html",
+      "published": "2026-12-10",
+      "read_depth": "full"
+    },
+    {
+      "name": "GBHackers",
+      "url": "https://gbhackers.com/coba-malware-microsoft-signed-dlls/",
+      "published": "2026-12-12",
+      "read_depth": "full"
+    }
+  ],
+  "validation": {
+    "state": "primary",
+    "checked_at": "2026-12-12T08:02:49Z",
+    "note": "ExaTrack, the investigating firm, is the primary source; GBHackers independently relays the report. Findings are ExaTrack's own; no victim or authority statement was read."
+  },
+  "source_tier": "primary",
+  "sectors": {
+    "values": ["defense-industrial-base", "government-facilities"],
+    "basis": "stated"
+  },
+  "surface": {
+    "value": "email-phishing",
+    "basis": "stated"
+  },
+  "org": "Ukrainian defence and government organizations",
+  "country": "Ukraine",
+  "lat": 50.4501,
+  "lng": 30.5234,
+  "geo_basis": "Targets are Ukrainian organizations per ExaTrack; pin at Kyiv, the capital, not a stated victim city",
+  "pin_type": "country",
+  "attack": ["phishing", "malware"],
+  "products": ["Microsoft Office WWLIB.dll sideloading", "vcruntime140.dll"],
+  "tags": ["malware", "phishing"],
+  "cves": [],
+  "actor": "",
+  "evidence": []
+}

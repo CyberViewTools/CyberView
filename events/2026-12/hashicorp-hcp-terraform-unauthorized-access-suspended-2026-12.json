@@ -10,7 +10,7 @@
   "status": "confirmed",
   "source_tier": "primary",
   "first_seen": "2026-12-09T22:16:46Z",
-  "updated_at": "2026-12-11T04:13:30Z",
+  "updated_at": "2026-12-12T09:13:29Z",
   "pin_type": "hq",
   "validation": {
     "state": "primary",
@@ -32,9 +32,9 @@
   "lng": -122.4194,
   "geo_basis": "HashiCorp headquarters; the sources do not state a location",
   "title": "HashiCorp suspends HCP Terraform after identifying unauthorized access",
-  "summary": "HashiCorp's status page says it identified unauthorized access within HCP Terraform and suspended the service; the page lists a full outage. HashiCorp says self-managed products are not impacted and it found no evidence of compromise to published releases. Silicon.fr, relaying HashiCorp's bulletins, says HashiCorp found no evidence its signing key was compromised. Aikido says HashiCorp has not said how the attacker got in.",
-  "plain": "HashiCorp says someone gained unauthorized access to its hosted HCP Terraform service and it suspended the service. It says self-managed products are not affected and it will notify customers if it finds an impact to them or their data.",
-  "exec": "HCP Terraform is in a full outage on HashiCorp's status page after the company found unauthorized access; HashiCorp says it will notify customers if it finds an impact to them or their data.",
+  "summary": "HashiCorp's status page says it identified unauthorized access within HCP Terraform and suspended the service; the page lists a full outage. HashiCorp says self-managed products are not impacted. Decipher quotes HashiCorp saying a small subset of customers have been impacted and were notified directly, and that HCP Terraform stays suspended during security hardening. Aikido says HashiCorp has not said how the attacker got in.",
+  "plain": "HashiCorp says someone gained unauthorized access to its hosted HCP Terraform service and it suspended the service. It says self-managed products are not affected and, per Decipher, a small subset of customers have been impacted and notified directly.",
+  "exec": "HCP Terraform is in a full outage on HashiCorp's status page after the company found unauthorized access; Decipher quotes HashiCorp saying a small subset of customers have been impacted.",
   "action": "As Silicon.fr and Aikido report HashiCorp's recommendations: pin Terraform dependencies using lock files, obtain providers through official channels, temporarily avoid automated upgrades, and review logs for the indicators in HashiCorp's bulletin.",
   "tags": [
     "cloud"
@@ -46,7 +46,19 @@
     ],
     "basis": "inferred"
   },
+  "evidence": [
+   {
+    "url": "https://decipher.sc/2026/12/11/hashicorp-breach-leaves-many-in-limbo/",
+    "quote": "A small subset of customers have been impacted, and we have notified those customers directly."
+   }
+  ],
   "sources": [
+   {
+    "name": "Decipher",
+    "url": "https://decipher.sc/2026/12/11/hashicorp-breach-leaves-many-in-limbo/",
+    "published": "2026-12-11",
+    "read_depth": "full"
+   },
     {
       "name": "HashiCorp status page",
       "url": "https://status.hashicorp.com/incidents/01M9DS6RZCX399J3JDHHHVJ65W",

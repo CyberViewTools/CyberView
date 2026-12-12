@@ -44,6 +44,9 @@ const strict = process.argv.includes("--strict");   // CI can turn hygiene warni
 // site/data/health.json instead of stopping the build, so one bad record can never keep fresh data off the site.
 // Without the flag (what the jobs run before they commit) any broken record still fails the build.
 const quarantine = process.argv.includes("--quarantine");
+// --check (what a worker runs before it finishes): every record is validated exactly as above and nothing is written.
+// The full build took about 80 s; twenty workers running it at once at the end of a research span left none of them time to finish.
+const checkOnly = process.argv.includes("--check");
 const badEvents = new Set();
 
 function checkEvent(e, path) {
@@ -371,6 +374,7 @@ const quarantined = quarantine ? errors.splice(0).map((e) => String(e).slice(0, 
 if (quarantined.length) { quarantined.forEach((e) => console.error("quarantined: " + e)); console.error(`\n${quarantined.length} problem(s) quarantined: those records are left out of this build and listed in site/data/health.json. Everything else is published.`); }
 if (quarantine && allEvents.length === 0) errors.push("no valid events at all: refusing to publish an empty map");
 if (errors.length) { errors.forEach((e) => console.error("error: " + e)); console.error(`\nBuild failed: ${errors.length} problem(s). Nothing was written.`); process.exit(1); }
+if (checkOnly) { console.log(`Check passed: ${allEvents.length} events valid, ${warnings.length} hygiene warning(s). Nothing was written (the job's commit runs the full build).`); process.exit(0); }
 
 let backlogNow = null;   // how many stories are waiting for a decision (scripts/backlog.mjs); null when it could not be computed
 // reports the collectors have seen but research has not reached yet (no AI model; the app labels them "being checked").

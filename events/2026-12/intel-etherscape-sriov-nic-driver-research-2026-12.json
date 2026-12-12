@@ -5,18 +5,19 @@
     "CVE-2024-23497"
   ],
   "products": [
+    "Intel Ethernet controllers and adapters",
     "Intel 800 Series Ethernet Linux drivers"
   ],
   "severity": 2,
-  "status": "confirmed",
-  "source_tier": "established",
+  "status": "official",
+  "source_tier": "primary",
   "first_seen": "2026-12-12T03:06:18Z",
-  "updated_at": "2026-12-12T03:52:44Z",
+  "updated_at": "2026-12-12T14:05:00Z",
   "pin_type": "country",
   "validation": {
-    "state": "single_source",
-    "checked_at": "2026-12-12T03:06:18Z",
-    "note": "Only SC Media was read; Intel's own page was not found by search."
+    "state": "corroborated",
+    "checked_at": "2026-12-12T14:10:00Z",
+    "note": "Primary source: Intel's own newsroom page, read in full; SC Media independently reports the same research."
   },
   "surface": {
     "value": "cloud-saas",
@@ -24,18 +25,18 @@
   },
   "category": "report",
   "country": "United Kingdom",
-  "date": "2026-12-11",
-  "date_note": "SC Media gives only its publication day; the talk was at Black Hat Europe in London.",
+  "date": "2026-12-10",
+  "date_note": "Intel's page and the Black Hat Europe talk are both dated 10 December 2026; the pages give no earlier day.",
   "org": "Intel",
   "place": "London, United Kingdom",
   "lat": 51.507,
   "lng": -0.128,
-  "geo_basis": "Black Hat Europe in London, where SC Media says the research was presented",
+  "geo_basis": "Black Hat Europe in London, where Intel says its team presented the research",
   "title": "Intel researchers detail 'Etherscape' attack on cloud servers through network card drivers",
-  "summary": "SC Media reports that Intel security researchers presented 'Etherscape' at Black Hat Europe in London. It is described as a method for a malicious cloud tenant to take over a physical server from an unprivileged virtual machine through weaknesses in network card drivers. SC Media says the work found more than 25 high or critical severity flaws and that patches were issued, including for CVE-2024-23497.",
-  "plain": "Intel researchers described a way for a cloud customer to take over the host server through network card driver flaws. SC Media says patches exist, including for CVE-2024-23497.",
-  "exec": "SC Media says Intel found more than 25 high or critical severity flaws in this attack surface, with patches issued.",
-  "action": "General advice: apply the patches for the affected Intel Ethernet Linux drivers, including the one for CVE-2024-23497.",
+  "summary": "Intel's INT31 research team describes 'Etherscape', in which an unprivileged guest virtual machine abuses the SR-IOV control plane of a network accelerator to gain control of the host kernel. Intel says variant hunting uncovered more than 25 high- and critical-severity vulnerabilities, and that it deployed updates and mitigations for affected Ethernet controllers and adapters before disclosure. SC Media also names CVE-2024-23497.",
+  "plain": "Intel researchers showed how a cloud customer's virtual machine could take over the host server through network card control channels. Intel says it deployed updates and mitigations before disclosure.",
+  "exec": "Intel says variant hunting found more than 25 high- and critical-severity vulnerabilities, and that updates and mitigations were deployed.",
+  "action": "Intel advises treating virtualized accelerator drivers as part of the cloud security boundary and testing them systematically, including by fuzzing the control plane.",
   "tags": [
     "cloud"
   ],
@@ -48,12 +49,21 @@
   },
   "sources": [
     {
+      "name": "Intel",
+      "url": "https://www.intel.com/content/www/us/en/newsroom/news/client-computing/etherscape-network-cards-cloud-isolation.html",
+      "published": "2026-12-10"
+    },
+    {
       "name": "SC Media",
       "url": "https://www.scworld.com/brief/intel-researchers-detail-etherscape-cloud-security-vulnerability",
       "published": "2026-12-11"
     }
   ],
   "evidence": [
+    {
+      "url": "https://www.intel.com/content/www/us/en/newsroom/news/client-computing/etherscape-network-cards-cloud-isolation.html",
+      "quote": "Variant hunting uncovered more than 25 high- and critical-severity vulnerabilities."
+    },
     {
       "url": "https://www.scworld.com/brief/intel-researchers-detail-etherscape-cloud-security-vulnerability",
       "quote": "more than 25 high or critical severity flaws"
@@ -63,13 +73,22 @@
     "doc_id": "",
     "iocs_available": false,
     "key_findings": [
-      "Etherscape: a malicious tenant can compromise a physical server from an unprivileged virtual machine via SR-IOV network card driver flaws."
+      "Etherscape lets an unprivileged guest VM abuse the SR-IOV control plane of a network accelerator to reach the host kernel.",
+      "Public cloud tenants sharing a physical server are exposed, since host kernel compromise reaches co-located tenants' data.",
+      "The attack is not tied to a specific hypervisor, and the surface extends to other hardware-assisted accelerators.",
+      "Variant hunting found more than 25 high- and critical-severity vulnerabilities; Intel says updates and mitigations were deployed before disclosure.",
+      "Intel is releasing an open-source Syzkaller-based fuzzer for SR-IOV control planes."
     ],
-    "published": "2026-12-11",
-    "publisher": "SC Media",
-    "publisher_type": "news",
-    "read_depth": "summary",
-    "recommendations": []
+    "published": "2026-12-10",
+    "publisher": "Intel",
+    "publisher_type": "vendor",
+    "read_depth": "full",
+    "recommendations": [
+      "Treat virtualized accelerator drivers as part of the cloud security boundary.",
+      "Review and test these drivers systematically.",
+      "Use fuzzing to find flaws in virtual control planes."
+    ],
+    "url": "https://www.intel.com/content/www/us/en/newsroom/news/client-computing/etherscape-network-cards-cloud-isolation.html"
   },
   "review": {
     "state": "corrected",

@@ -290,3 +290,21 @@ test("CLI: plan --dry-run writes nothing; plan, apply and apply again; a bad fil
   writeFileSync(join(t, "data", "claims-out-x.json"), JSON.stringify({ plan_id: "cp-nope", batch: 1, results: [] }));
   assert.equal(run("apply", "claims-out-x.json").status, 1);
 });
+
+test("reportsOf: the same answers when asked again, and a lead added to the list is seen", async () => {
+  const { reportsOf } = await import("../../scripts/claims-desk.mjs");
+  const leads = [
+    { kind: "claim", title: "Claim: Akira lists Acme Widgets on its leak site", url: "https://example.org/c" },
+    { title: "Acme Widgets confirms ransomware attack", url: "https://news.example.org/1", source: "News" },
+    { title: "Acme Widgets confirms ransomware attack", url: "https://news.example.org/1", source: "News again" },
+    { title: "Acme Widgets opens a new plant", url: "https://news.example.org/2", source: "News" },
+    { title: "Acme Widgets breach", url: "http://news.example.org/3", source: "Not https" },
+  ];
+  const first = reportsOf("Acme Widgets, Inc.", leads);
+  assert.deepEqual(first.map((r) => r.url), ["https://news.example.org/1"]);
+  assert.deepEqual(reportsOf("Acme Widgets, Inc.", leads), first);
+  assert.deepEqual(reportsOf("Other Company", leads), []);
+  leads.push({ title: "Data breach at Acme Widgets, regulator says", url: "https://gov.example.org/4", source: "Regulator" });
+  assert.deepEqual(reportsOf("Acme Widgets", leads).map((r) => r.url), ["https://news.example.org/1", "https://gov.example.org/4"]);
+  assert.deepEqual(reportsOf("Acme Widgets", null), []);
+});

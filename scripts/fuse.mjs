@@ -5,12 +5,15 @@
 //   node scripts/fuse.mjs                         group, print a summary, write data/stories.json (working file, not committed)
 //   node scripts/fuse.mjs list [--limit 25] [--claims] [--region africa] [--min 2] [--json]   open stories, strongest first
 //   node scripts/fuse.mjs show <id>               one story with all its leads
+//   (show and done answer from the last build, kept in the temp folder, while the lead files are unchanged and it is under
+//    20 minutes old; every other call builds again and stores the result)
 //   node scripts/fuse.mjs done <id> "<event id, or why it is not an event>" [<id> "<reason>" ...]   close one or many stories in one call: every lead in them is logged as handled
 // Grouping is by shared CVE id, or by shared distinctive words in the headline (names, products, places), never by
 // generic words like "ransomware attack". Leak-site claims are grouped too but a story made only of claims stays low.
-import { existsSync, readdirSync, readFileSync, appendFileSync, mkdirSync, rmSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, appendFileSync, mkdirSync, rmSync, statSync, writeFileSync, renameSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { join } from "node:path";
+import { tmpdir } from "node:os";
 import { pathToFileURL } from "node:url";
 import { DATA, readJson, writeJson, listEventFiles, dayAgo, nowIso, forEachSkipped, readStatus, runDays } from "./lib/store.mjs";
 import { tokens, matchEvent, NOT_EVENT } from "./triage.mjs";
@@ -166,6 +169,36 @@ export function build() {
 }
 export const isOpen = (s) => s.open > 0 && !s.event;
 
+// The last build, kept in the temp folder (never in data/) for `show` and `done`. A research span starts twenty workers and
+// each ran show and done once per story; every call rebuilt all the stories, and twenty builds at once on a small machine
+// took minutes each, so researchers were cut off at the end of the span with nothing written (89% of them on 11 December).
+// A story's sources change only when a collection lands (the lead files' names and sizes, checked here), so these two read
+// the copy while it is under CACHE_MIN minutes old and build again for anything it does not hold. Its "ON FILE" and
+// "already handled" marks can be that many minutes old: a researcher runs q.mjs dupes before writing in any case.
+export const CACHE_MIN = 20;
+const cacheFile = () => join(tmpdir(), `cyberview-stories-${createHash("sha1").update(DATA).digest("hex").slice(0, 12)}.json`);
+/** The lead files a build reads, as names and sizes: any new lead changes it. */
+export function leadSig(dir = join(DATA, "leads")) {
+  if (!existsSync(dir)) return "";
+  return readdirSync(dir).filter((f) => f.endsWith(".jsonl") && f.slice(0, 10) >= dayAgo(4)).sort().map((f) => { try { return `${f}:${statSync(join(dir, f)).size}`; } catch { return f; } }).join("|");
+}
+/** Pure: may this stored build answer now? Same lead files, and under `maxMin` minutes old. */
+export const cacheFresh = (c, sig, now = Date.now(), maxMin = CACHE_MIN) => { const age = now - Date.parse((c && c.built_at) || "");
+  return !!c && Array.isArray(c.stories) && c.sig === sig && age >= 0 && age < maxMin * 6e4; };
+export function saveCache(d, file = cacheFile()) {
+  try { const tmp = `${file}.${process.pid}.tmp`; writeFileSync(tmp, JSON.stringify({ built_at: d.built_at, sig: leadSig(), leads: d.leads, stories: d.stories })); renameSync(tmp, file); } catch {}   // a cache: failing to write it costs time, never data
+  return d;
+}
+export function loadCache(file = cacheFile()) {
+  try { const c = JSON.parse(readFileSync(file, "utf8")); return cacheFresh(c, leadSig()) ? c : null; } catch { return null; }
+}
+/** The stories for show and done: the stored build when it holds every id asked for, else a new build (stored for the next call). */
+export function storiesFor(ids) {
+  const c = loadCache();
+  if (c && ids.every((id) => c.stories.some((s) => s.id === id))) return c;
+  return saveCache(build());
+}
+
 function fmt(s) {
   const tags = [s.cves.slice(0, 2).join(" "), s.regions.join(","), s.langs.filter((l) => l !== "en").join(","), s.claim_only ? "CLAIM ONLY" : s.kinds.includes("claim") ? "has claim" : "", s.kinds.includes("status") ? "status page" : ""].filter(Boolean).join(" · ");
   return `[${String(s.score).padStart(2)}] ${s.id}  ${s.title.slice(0, 110)}\n       ${s.publishers} publisher(s): ${[...new Set(s.leads.map((l) => l.source))].slice(0, 6).join(", ")}${s.more ? " +" + s.more + " more" : ""}${tags ? "  |  " + tags : ""}`;
@@ -185,7 +218,8 @@ export function donePairs(args) {
 
 function main() {
   const [cmd, ...rest] = process.argv.slice(2), opt = (k, d) => { const i = rest.indexOf("--" + k); return i >= 0 ? rest[i + 1] : d; };
-  const d = build(), open = d.stories.filter(isOpen);
+  const fast = cmd === "show" ? [rest[0]].filter(Boolean) : cmd === "done" ? donePairs(rest).map((p) => p.id) : null;
+  const d = fast && fast.length ? storiesFor(fast) : saveCache(build()), open = d.stories.filter(isOpen);
   if (cmd === "show") {
     const s = d.stories.find((x) => x.id === rest[0]); if (!s) { console.error("no such story (ids change as leads arrive; run list again)"); process.exit(1); }
     console.log(fmt(s) + `\n       why: ${s.why.join("; ")}${s.event ? "\n       ON FILE as " + s.event : ""}`);

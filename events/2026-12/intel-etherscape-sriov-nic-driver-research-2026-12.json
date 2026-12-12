@@ -11,7 +11,7 @@
   "status": "confirmed",
   "source_tier": "established",
   "first_seen": "2026-12-12T03:06:18Z",
-  "updated_at": "2026-12-12T03:44:17Z",
+  "updated_at": "2026-12-12T03:52:44Z",
   "pin_type": "country",
   "validation": {
     "state": "single_source",
@@ -37,8 +37,7 @@
   "exec": "SC Media says Intel found more than 25 high or critical severity flaws in this attack surface, with patches issued.",
   "action": "General advice: apply the patches for the affected Intel Ethernet Linux drivers, including the one for CVE-2024-23497.",
   "tags": [
-    "cloud",
-    "rce"
+    "cloud"
   ],
   "sector": "Information technology",
   "sectors": {
@@ -64,7 +63,7 @@
     "doc_id": "",
     "iocs_available": false,
     "key_findings": [
-      "Etherscape: a malicious tenant can run code with host kernel privileges via SR-IOV network card driver flaws."
+      "Etherscape: a malicious tenant can compromise a physical server from an unprivileged virtual machine via SR-IOV network card driver flaws."
     ],
     "published": "2026-12-11",
     "publisher": "SC Media",
@@ -73,15 +72,18 @@
     "recommendations": []
   },
   "review": {
-    "state": "passed",
-    "at": "2026-12-12T03:10:41Z",
+    "state": "corrected",
+    "at": "2026-12-12T03:52:49Z",
     "first_at": "2026-12-12T03:10:41Z",
-    "note": "Compared title, date, 25 flaws, CVE-2024-23497 and venue against SC Media",
-    "flags": [
-      "no-cve-meta"
+    "note": "stronger than the source: removed rce tag and the host kernel privileges wording, neither is on the SC Media page; title, date, 25 flaws, CVE-2024-23497 checked",
+    "flags": [],
+    "categories": [
+      "overstated",
+      "source",
+      "tags"
     ]
   },
-  "qa_checked_at": "2026-12-12T03:10:41Z",
+  "qa_checked_at": "2026-12-12T03:52:49Z",
   "cve_meta": [
     {
       "id": "CVE-2024-23497",

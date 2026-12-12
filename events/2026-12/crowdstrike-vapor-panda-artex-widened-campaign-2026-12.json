@@ -7,12 +7,12 @@
   "status": "confirmed",
   "source_tier": "primary",
   "first_seen": "2026-12-12T03:45:30Z",
-  "updated_at": "2026-12-12T03:48:11Z",
+  "updated_at": "2026-12-12T04:19:31Z",
   "pin_type": "country",
   "validation": {
     "state": "primary",
-    "checked_at": "2026-12-12T03:48:11Z",
-    "note": "CrowdStrike's own blog post (29 October) was read; its figures are the earlier ones. GBHackers (11 December) gives the larger, later figures in its own voice; the CrowdStrike page does not show them, so they are attributed to GBHackers only."
+    "checked_at": "2026-12-12T04:19:31Z",
+    "note": "CrowdStrike's own follow-up post (10 December) and October post were read; GBHackers (11 December) relays the larger figure."
   },
   "surface": {
     "value": "unknown",
@@ -20,18 +20,18 @@
   },
   "category": "report",
   "country": "United States",
-  "date": "2026-12-11",
-  "date_note": "GBHackers published its account of the widened campaign on 11 December; the page gives no earlier day. CrowdStrike's original post is dated 29 October.",
+  "date": "2026-12-10",
+  "date_note": "CrowdStrike's follow-up post is dated 10 December; the page gives no earlier day. Its original post is dated 29 October.",
   "org": "CrowdStrike",
   "place": "United States",
   "lat": 39.8,
   "lng": -98.6,
   "geo_basis": "country only: vendor report about a campaign against organizations worldwide",
-  "title": "GBHackers reports VAPOR PANDA has widened its use of the ARTEX AI framework to about 290 organizations",
-  "summary": "GBHackers reports that the China-nexus adversary VAPOR PANDA now targets about 290 organizations in nearly 60 countries and territories with the ARTEX agentic framework; that count is GBHackers' own, not in CrowdStrike's post. CrowdStrike's October post said the activity began on 17 October against more than 200 organizations, with post-exploitation confirmed at nine organizations where BLOODALCHEMY was deployed.",
-  "plain": "GBHackers reports a China-nexus group, VAPOR PANDA, now targets about 290 organizations in nearly 60 countries and territories using the AI framework ARTEX.",
-  "exec": "CrowdStrike's October post counted more than 200 organizations targeted with ARTEX, and GBHackers reports the campaign now reaches about 290 organizations.",
-  "action": "CrowdStrike advises patching internet-facing appliances, enforcing SAML signature validation, requiring IMDSv2, and hunting for 'artx' or 'artex' in command-line parameters.",
+  "title": "CrowdStrike: VAPOR PANDA used ARTEX AI framework against approximately 290 organizations",
+  "summary": "CrowdStrike's follow-up post says the China-nexus adversary VAPOR PANDA used the ARTEX agentic offensive framework to target \"approximately 290 organizations in almost 60 countries and territories\". Its October post had counted more than 200 organizations, with post-exploitation confirmed at nine. GBHackers relayed the larger figure on 11 December.",
+  "plain": "CrowdStrike says a China-nexus group, VAPOR PANDA, used the AI framework ARTEX against approximately 290 organizations in almost 60 countries and territories.",
+  "exec": "CrowdStrike's October post counted more than 200 organizations targeted with ARTEX; its follow-up says approximately 290 organizations in almost 60 countries and territories.",
+  "action": "CrowdStrike advises prioritizing identity-layer defences, full EDR coverage including Linux servers and domain controllers, blocking the Entra ID device code flow where not needed, and disabling SAML debug logging.",
   "tags": [
     "ai-enabled",
     "espionage",
@@ -47,6 +47,12 @@
   "sources": [
     {
       "name": "CrowdStrike",
+      "url": "https://www.crowdstrike.com/en-us/blog/new-details-vapor-panda-global-artex-campaign/",
+      "published": "2026-12-10",
+      "read_depth": "full"
+    },
+    {
+      "name": "CrowdStrike (October post)",
       "url": "https://www.crowdstrike.com/en-us/blog/vapor-panda-uses-artex-to-scale-global-campaign/",
       "published": "2026-10-29",
       "read_depth": "full"
@@ -69,8 +75,8 @@
   },
   "evidence": [
     {
-      "url": "https://gbhackers.com/vapor-panda-cyberattacks/",
-      "quote": "It now targets about 290 organizations in nearly 60 countries and territories"
+      "url": "https://www.crowdstrike.com/en-us/blog/new-details-vapor-panda-global-artex-campaign/",
+      "quote": "approximately 290 organizations in almost 60 countries and territories"
     },
     {
       "url": "https://www.crowdstrike.com/en-us/blog/vapor-panda-uses-artex-to-scale-global-campaign/",

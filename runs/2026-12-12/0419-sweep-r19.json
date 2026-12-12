@@ -1,0 +1,53 @@
+{
+  "job": "sweep-r19",
+  "started_at": "2026-12-12T04:10:00Z",
+  "finished_at": "2026-12-12T04:25:00Z",
+  "model": "claude-sonnet-5-5",
+  "searches": [
+    "F5 patches two exploited flaws BIG-IP AI security CVE December 2026"
+  ],
+  "pages_read": [
+    {
+      "url": "https://www.20min.ch/fr/story/cybersecurite-neuchatel-a-suspendu-mercredi-l-acces-a-ses-services-en-ligne-103682730",
+      "title": "Neuchâtel suspend ses services en ligne",
+      "used_in": "neuchatel-canton-online-services-offline-microsoft-flaw-2026-12"
+    },
+    {
+      "url": "https://securityonline.info/f5-december-2026-patches-cve-2026-145717/",
+      "title": "F5 December 2026 patches",
+      "used_in": "checked only; F5 already on file"
+    }
+  ],
+  "added": [],
+  "updated": [
+    "neuchatel-canton-online-services-offline-microsoft-flaw-2026-12"
+  ],
+  "skipped": [
+    {
+      "title": "F5 Patches Two Exploited Flaws",
+      "url": "https://the420.in/f5-patches-two-exploited-flaws-targeting-network-and-ai-security-products/",
+      "reason": "already on file: f5-big-ip-apm-cve-2026-145717-exploited-vdi-2026-12-09 (primary CERT-EU); second flaw in the CISA KEV event; the420.in returned 403"
+    }
+  ],
+  "open_leads": [
+    {
+      "title": "Persian khabaronline Windows flaw story f42dda32",
+      "url": "https://www.khabaronline.ir/news/2312987",
+      "note": "page failed to load twice (ECONNRESET); probably December Microsoft exploited flaw already on file",
+      "priority": "low"
+    },
+    {
+      "title": "CVE-2026-144435 F5 AI Guardrails SSRF exploited",
+      "url": "https://securityonline.info/f5-december-2026-patches-cve-2026-145717/",
+      "note": "F5 event on file does not cover this CVE in its own record; could be added from F5 advisory",
+      "priority": "low"
+    }
+  ],
+  "failed_sites": [
+    "the420.in (403)",
+    "khabaronline.ir (ECONNRESET)"
+  ],
+  "notes": "Worker guard refused chained shell commands; used single calls.",
+  "worker_role": "researcher",
+  "worker_model": "sonnet"
+}

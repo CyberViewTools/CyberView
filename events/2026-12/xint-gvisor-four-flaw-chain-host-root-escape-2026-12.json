@@ -1,0 +1,65 @@
+{
+  "title": "Xint researchers report four chained gVisor flaws that let a container escape to host root; no CVEs assigned",
+  "category": "vuln",
+  "date": "2026-12-08",
+  "date_note": "Both The Hacker News and the CSA note give 8 December 2026 as the date of the Xint technical write-up; the Xint page itself was not read.",
+  "org": "gVisor (Google)",
+  "country": "",
+  "place": "Global",
+  "lat": null,
+  "lng": null,
+  "pin_type": "none",
+  "geo_basis": "open-source product flaw, no location",
+  "actor": "",
+  "attack": [],
+  "products": [
+    "gVisor"
+  ],
+  "cves": [],
+  "severity": 2,
+  "status": "developing",
+  "summary": "Theori's Xint team says four gVisor bugs, three in systrap and one in DirectFS, can be chained so a test container gets read and write access to the host's root disk with no special configuration. According to the researchers, release-20261019.0 through release-20261109.0 are affected and release-20261130.0 blocks the chain. The Hacker News reports no CVEs for the chain and no attacks using it.",
+  "plain": "Researchers say four gVisor sandbox bugs can be chained to break out of a container and reach the host's disk. They say updating to release-20261130.0 or later blocks the chain.",
+  "exec": "Teams that run containers in gVisor and have not updated to release-20261130.0 may be exposed to a sandbox escape, according to the researchers.",
+  "action": "The researchers say to move to release-20261130.0 or later and update the whole installation, including the runsc binary, containerd shim and sidecar binaries, as The Hacker News and the Cloud Security Alliance note report.",
+  "tags": [],
+  "sources": [
+    {
+      "name": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/researchers-chain-four-gvisor-flaws-to.html",
+      "published": "2026-12-09",
+      "read_depth": "full"
+    },
+    {
+      "name": "Cloud Security Alliance",
+      "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-gvisor-sandbox-escape-agent-isolation-2026/",
+      "published": "2026-12-09",
+      "read_depth": "full"
+    }
+  ],
+  "source_tier": "established",
+  "time_basis": "published",
+  "validation": {
+    "state": "corroborated",
+    "checked_at": "2026-12-12T04:18:37Z",
+    "note": "The Hacker News and the Cloud Security Alliance each state the chain, affected releases and fixed release, both relaying the Xint write-up, which was not read. No gVisor or Google statement was read."
+  },
+  "evidence": [
+    {
+      "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-gvisor-sandbox-escape-agent-isolation-2026/",
+      "quote": "the whole installation must be updated, not just the `runsc` binary"
+    }
+  ],
+  "sectors": {
+    "values": [
+      "cross-sector"
+    ],
+    "basis": "inferred"
+  },
+  "surface": {
+    "value": "cloud-saas",
+    "basis": "inferred"
+  },
+  "first_seen": "2026-12-12T04:18:37Z",
+  "updated_at": "2026-12-12T04:18:37Z"
+}

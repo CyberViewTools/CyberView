@@ -1,28 +1,39 @@
 {
-  "title": "Fenris Creations says account data of EVE Online and EVE Vanguard players was stolen, ComputerBase reports",
+  "title": "Fenris Creations says a third party collected account data of EVE Online players; EVE Vanguard players may be affected",
   "category": "incident",
   "date": "2026-12-11",
-  "date_note": "ComputerBase relays the company's security update of 11 December; the article, published 12 December, gives that day for the company's statement.",
+  "date_note": "The company's security notice is dated 11 December and gives the intrusion as 5 December and its identification as 9 December; the notice is the disclosure day.",
   "country": "Iceland",
   "place": "Iceland",
   "lat": 64.9,
   "lng": -19,
-  "geo_basis": "ComputerBase says the company notified Iceland's data protection authority; the page read gives no city",
+  "geo_basis": "The company's notice says it is notifying the Icelandic Data Protection Authority; no city is given",
   "pin_type": "hq",
   "org": "Fenris Creations (formerly CCP Games)",
   "sector": "Gaming",
   "actor": "",
   "attack": [],
-  "products": ["EVE Online", "EVE Vanguard"],
+  "products": [
+    "EVE Online",
+    "EVE Vanguard"
+  ],
   "cves": [],
-  "tags": ["data-breach"],
+  "tags": [
+    "data-breach",
+    "identity"
+  ],
   "severity": 2,
   "status": "confirmed",
-  "summary": "ComputerBase reports, citing the company's security update of 11 December, that Fenris Creations (formerly CCP Games) had player data stolen from EVE Online and EVE Vanguard accounts. Per the company, most accounts lost email addresses, usernames and character names, and some also full names and dates of birth. The company says passwords and payment data were not affected and it has seen no sign of account takeovers.",
-  "plain": "The maker of EVE Online says attackers stole player account details such as emails and character names. The company says passwords and payment data were not affected, according to ComputerBase.",
-  "exec": "Fenris Creations says player identity data was stolen; it warns the data could be used in phishing. It says passwords and payment data were not affected.",
-  "action": "Fenris Creations advises players to log in only via the official website or launcher, change a reused EVE password, enable two-factor authentication on the game and email accounts, and expect phishing using real names.",
+  "summary": "The company's security notice says that on 5 December a third party used an internal credential for the login service, obtained through one of its websites, to collect account data at scale. It was identified on 9 December. Email addresses, usernames and character names were exposed for most accounts, and full names and dates of birth for some. The notice says passwords and payment information were not involved and EVE Vanguard players may be affected.",
+  "plain": "A third party collected EVE Online account details such as emails and character names. The company says passwords and payment information were not involved, and EVE Vanguard players may be affected.",
+  "exec": "The company says the collected data can link characters to accounts and in some cases to real people, and that it has found no evidence of account takeovers.",
+  "action": "As the company's notice advises: enable two-factor authentication on the EVE and email accounts, change the EVE password if reused elsewhere, and log in only via eveonline.com or the launcher.",
   "sources": [
+    {
+      "name": "EVE Online",
+      "url": "https://www.eveonline.com/news/view/important-eve-online-security-update-11-december-2026",
+      "published": "2026-12-11"
+    },
     {
       "name": "ComputerBase",
       "url": "https://www.computerbase.de/news/gaming/eve-online-und-vanguard-gehackt-datendiebstahl-legt-identitaet-von-spielern-offen.100790/",
@@ -31,24 +42,39 @@
   ],
   "evidence": [
     {
-      "url": "https://www.computerbase.de/news/gaming/eve-online-und-vanguard-gehackt-datendiebstahl-legt-identitaet-von-spielern-offen.100790/",
-      "quote": "Passwörter und Zahlungsdaten sollen vom Datendiebstahl nicht betroffen gewesen sein."
+      "url": "https://www.eveonline.com/news/view/important-eve-online-security-update-11-december-2026",
+      "quote": "Your password and payment information were not involved."
     }
   ],
   "validation": {
-    "state": "single_source",
-    "checked_at": "2026-12-12T20:29:13Z",
-    "note": "Only ComputerBase (one publisher) was read; it relays the company's 11 December statement. The company's own page was not found or read."
+    "state": "primary",
+    "checked_at": "2026-12-12T20:32:23Z",
+    "note": "The company's own security notice was read; ComputerBase relays it. Neither page gives the number of affected accounts."
   },
-  "source_tier": "established",
+  "source_tier": "primary",
   "sectors": {
-    "values": ["commercial-facilities", "individuals"],
+    "values": [
+      "commercial-facilities",
+      "individuals"
+    ],
     "basis": "inferred"
   },
   "surface": {
     "value": "identity",
-    "basis": "stated"
+    "basis": "inferred"
   },
   "first_seen": "2026-12-12T20:29:13Z",
-  "updated_at": "2026-12-12T20:29:13Z"
+  "updated_at": "2026-12-12T20:32:23Z",
+  "review": {
+    "state": "corrected",
+    "at": "2026-12-12T20:32:39Z",
+    "first_at": "2026-12-12T20:32:39Z",
+    "note": "validation and source: added the company notice as primary source, replaced the German evidence quote that did not match the page, rewrote title and summary from the notice (collected by a third party, not stolen per ComputerBase), merged the duplicate record",
+    "flags": [],
+    "categories": [
+      "validation",
+      "source"
+    ]
+  },
+  "qa_checked_at": "2026-12-12T20:32:39Z"
 }

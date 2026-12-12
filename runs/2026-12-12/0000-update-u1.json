@@ -1,19 +1,24 @@
 {
-  "job": "update-u1",
+  "job": "update",
+  "started_at": "2026-12-12",
   "model": "claude-sonnet-5-5",
+  "pages_read": [],
+  "added": [],
   "updated": [],
-  "unchanged": [
-    "mayweather-instagram-hack-claim-2026-12-08",
-    "iqsec-mexico-744-cybersecurity-incidents-2026-2026-12",
-    "avery-healthcare-2027-dataleaks-claim-2026-12"
-  ],
+  "unchanged": [],
   "unrelated": [],
-  "pages_read": [
-    "https://www.thenews.com.pk/latest/1427149-50-cent",
-    "https://esemanal.mx/2026/12/mexico-documenta-744-ciberataques-en-2026-ransomware-y-filtracion-de-datos-personales-perfilan-los-riesgos-para-2027/",
-    "https://www.breachsense.com/breaches/avery-healthcare-data-breach/"
+  "failed_sites": [
+    "jvndb.jvn.jp (404 twice)"
   ],
-  "notes": "All pages repeat existing claims; esemanal carries the same IQSEC text; Breachsense is a tracker with no Avery statement. One shell call with redirection was refused by the guard and not retried that way.",
-  "worker_role": "updater",
+  "open_leads": [
+    {
+      "title": "JVNDB-2026-047570",
+      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-047570.html",
+      "note": "404; unreachable",
+      "priority": "low"
+    }
+  ],
+  "notes": "Only assigned page returned 404 on two tries. A curl retry was refused by the worker guard.",
+  "worker_role": "updater-deep",
   "worker_model": "sonnet"
 }

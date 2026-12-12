@@ -5,12 +5,12 @@
   "category": "vuln",
   "status": "developing",
   "severity": 2,
-  "summary": "Huzaifa Sidhpurwala of Red Hat reported seven vulnerabilities in the zip4j Java library's archive-parsing and extraction code, with CVE-2026-149241 to CVE-2026-149247 assigned. He says the upstream maintainer fixed them in release v2.12.0 after several months without a response. He says findings 2 to 4 are pre-authentication denial-of-service issues reachable with sub-100-KB inputs.",
+  "summary": "Huzaifa Sidhpurwala of Red Hat reported seven vulnerabilities in the zip4j Java library's archive-parsing and extraction code, with CVE-2026-149241 to CVE-2026-149247 assigned. He says the upstream maintainer fixed them in release v2.12.0 after several months without a response. He says findings 2 to 4 are pre-authentication denial-of-service issues reachable with sub-100-KB inputs. The CVE-2026-149243 record lists affected versions 2.4.0 through 2.11.6.",
   "plain": "A Java library for ZIP files had seven flaws reported. A Red Hat engineer says the maintainer fixed them in version 2.12.0. Some can crash a program that opens a small, crafted file.",
   "exec": "A Red Hat engineer says seven flaws in the zip4j library are fixed in v2.12.0; software that opens untrusted ZIP files with it could be crashed.",
   "action": "The reporter says the fixes are in zip4j v2.12.0; update to that release.",
   "first_seen": "2026-12-12T04:19:28Z",
-  "updated_at": "2026-12-12T05:47:35Z",
+  "updated_at": "2026-12-12T14:59:30Z",
   "checked_at": "2026-12-12T04:19:28Z",
   "validation": {
     "state": "single_source",
@@ -47,12 +47,21 @@
   ],
   "sources": [
     {
+      "name": "Vulnerability-Lookup (CIRCL)",
+      "url": "https://vulnerability.circl.lu/vuln/debian-cve-2026-149243",
+      "published": "2026-12-10"
+    },
+    {
       "name": "oss-security mailing list",
       "url": "https://seclists.org/oss-sec/2026/q4/1078",
       "published": "2026-12-10"
     }
   ],
   "evidence": [
+    {
+      "url": "https://vulnerability.circl.lu/vuln/debian-cve-2026-149243",
+      "quote": "2.4.0 through 2.11.6"
+    },
     {
       "url": "https://seclists.org/oss-sec/2026/q4/1078",
       "quote": "Findings 2–4 are pre-authentication denial-of-service issues reachable with sub-100-KB inputs."

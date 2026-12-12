@@ -1,0 +1,80 @@
+{
+  "job": "sweep-r1",
+  "started_at": "2026-12-12T14:50:00Z",
+  "finished_at": "2026-12-12T15:10:00Z",
+  "model": "claude-sonnet-5-5",
+  "searches": [
+    "UK Atomic Energy Authority cyber incident",
+    "Czech Ministry of the Interior cyberattack Metnar",
+    "UKAEA NCSC Financial Times"
+  ],
+  "pages_read": [
+    {
+      "url": "https://brandefense.io/blog/tedious-cve-2026-150443-bulkload-sql-injection/",
+      "title": "Tedious BulkLoad SQL Injection",
+      "used_in": "closed, no event"
+    },
+    {
+      "url": "https://www.aa.com.tr/en/europe/cyber-breach-disrupts-work-at-uk-nuclear-energy-agency-report/4156842",
+      "title": "Anadolu UKAEA",
+      "used_in": "ukaea-cyber-breach-microsoft-services-shut-2026-12 (duplicate_of ukaea-cyberattack-suspends-activities-2026-12)"
+    },
+    {
+      "url": "https://www.blesk.cz/clanek/854664",
+      "title": "Blesk",
+      "used_in": "czech-interior-ministry-systems-disconnected-attack-2026-12"
+    },
+    {
+      "url": "https://www.tomshw.it/hardware/cyberattacco-in-cechia-il-ministero-dellinterno-spegne-i-sistemi",
+      "title": "Tom's Hardware Italia",
+      "used_in": "czech-interior-ministry-systems-disconnected-attack-2026-12"
+    },
+    {
+      "url": "https://www.eurointegration.com.ua/news/2026/12/10/7251879/",
+      "title": "European Pravda",
+      "used_in": "czech-interior-ministry-systems-disconnected-attack-2026-12"
+    },
+    {
+      "url": "https://www.graphic.com.gh/news/general-news/border-extortion-president-mahama-promises-action-against-corrupt-officials.html",
+      "title": "Graphic Online",
+      "used_in": "skipped"
+    }
+  ],
+  "added": [
+    "czech-interior-ministry-systems-disconnected-attack-2026-12"
+  ],
+  "updated": [],
+  "skipped": [
+    {
+      "title": "Border extortion: President Mahama",
+      "url": "https://www.graphic.com.gh/news/general-news/border-extortion-president-mahama-promises-action-against-corrupt-officials.html",
+      "reason": "not a cyber event"
+    },
+    {
+      "title": "CVE-2026-150443 tedious",
+      "url": "https://brandefense.io/blog/tedious-cve-2026-150443-bulkload-sql-injection/",
+      "reason": "no exploitation, no PoC, not in KEV per the only page read; widespread use not stated"
+    },
+    {
+      "title": "UKAEA breach (Anadolu)",
+      "url": "https://www.aa.com.tr/en/europe/cyber-breach-disrupts-work-at-uk-nuclear-energy-agency-report/4156842",
+      "reason": "same event already on file; my record marked duplicate_of"
+    }
+  ],
+  "open_leads": [
+    {
+      "title": "CVE-2026-150443 tedious BulkLoad SQL injection",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-150443",
+      "note": "NVD, CVE.org gave no content and VulDB/GitHub returned 403; revisit if exploitation or wide use is reported",
+      "priority": "low"
+    }
+  ],
+  "failed_sites": [
+    "vuldb.com (403)",
+    "github.com advisories (403)",
+    "nvd.nist.gov and cve.org (no content)"
+  ],
+  "notes": "Worker guard refused compound shell commands (loops, semicolons) on the first try; reran as single commands. Czech event: Metnar quotes from Tom's Hardware Italia deliberately left out of the summary.",
+  "worker_role": "researcher-deep",
+  "worker_model": "sonnet"
+}

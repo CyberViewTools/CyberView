@@ -11,6 +11,7 @@ import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { join } from "node:path";
 import { ROOT, DATA, readJson, listEventFiles, runDays } from "./lib/store.mjs";
+import { onFileList, ON_FILE_DAYS, ON_FILE_MAX } from "./lib/research-mode.mjs";
 
 const HEADINGS = {
   "sweep": "Sweep", "verify": "Verify", "report-review": "Report review", "analysis": "Analysis",
@@ -87,7 +88,7 @@ if (job === "researcher") {
   const resort = Number(plan.resort_from) > 0 && Number(batch) >= Number(plan.resort_from);
   assignment = (resort ? RESORT : "") + `YOUR ASSIGNMENT (backlog triager ${batch}${resort ? ", RE-SORT" : ""}): ${mine.length} stories. Answers file: ${join(DATA, (resort ? "backlog-triage-r" : "backlog-triage-") + batch + ".json")}\n`
     + mine.map((s) => `  ${s.id}  ${String(s.title).slice(0, 150)}  [${s.publishers} publisher${s.publishers === 1 ? "" : "s"}: ${(s.sources || []).join(", ").slice(0, 70)}${(s.kinds || []).includes("exploited") ? "; exploited" : ""}${(s.langs || []).some((l) => l && l !== "en") ? "; " + s.langs.join("/") : ""}; published ${String(s.published).slice(5, 16)}${s.dated ? "" : " (date not given)"}]`).join("\n")
-    + onFileIds(10, 400);
+    + onFileIds(ON_FILE_DAYS, ON_FILE_MAX);
 } else if (job === "updater") {
   const pf = /^update-plan(-[A-Za-z0-9-]+)?\.json$/.test(process.env.CYBERVIEW_UPDATE_PLAN || "") ? process.env.CYBERVIEW_UPDATE_PLAN : "update-plan.json";
   const plan = readJson(join(DATA, pf), { batches: [] }), mine = (plan.batches || [])[Number(batch) - 1] || [];
@@ -217,8 +218,7 @@ process.stdout.write(pre + "\n\n" + block(HEADINGS[job]) + "\n" + (assignment ? 
 
 /** The events on the map, newest first, by id (a descriptive slug), for the backlog triagers' "already on file" answers
  *  (2026-12-01: about a quarter of what researchers skipped on 30 November and 1 December was already on file). */
-function onFileIds(days, max) {
-  const since = Date.now() - days * 864e5, ids = listEventFiles().map((x) => x.e).filter((e) => e && e.id && !e.duplicate_of && Date.parse(e.first_seen || 0) > since)
-    .sort((a, b) => String(b.first_seen).localeCompare(String(a.first_seen))).slice(0, max).map((e) => e.id);
+function onFileIds(days, max) {   // ON_FILE_DAYS, ON_FILE_MAX: scripts/lib/research-mode.mjs
+  const ids = onFileList(listEventFiles().map((x) => x.e), Date.now(), days, max);
   return ids.length ? `\nEVENTS ALREADY ON THE MAP (filed in the last ${days} days, newest first; ids describe them):\n${ids.map((i) => "  " + i).join("\n")}` : "";
 }

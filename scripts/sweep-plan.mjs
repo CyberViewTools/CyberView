@@ -44,6 +44,9 @@ export const urgent = (s) => !!(s && (s.incident || (s.kinds || []).includes("ex
 /** Pure: a story a researcher reads without waiting for the sorter: an incident, an exploited flaw, a strong story, an
  *  official source, or one three or more publishers report. */
 export const readNow = (s) => !!(s && (s.incident || (s.kinds || []).includes("exploited") || s.score >= 12 || s.publishers >= 3 || (s.tiers || []).includes("gov")));
+/** Pure: a story told only in languages other than English that a triager is allowed to close (not exploited, under three
+ *  publishers: scripts/backlog.mjs triageVerdict). It is sorted before a researcher reads it even when it must be read now. */
+export const waitsForSort = (s) => !!(s && (s.langs || []).length > 0 && (s.langs || []).every((l) => l && l !== "en") && !(s.kinds || []).includes("exploited") && !(s.publishers >= 3));
 /** Pure: sort first (2026-12-05). From 2 to 5 December researchers skipped about 80% of the stories they were handed (on
  *  file already, not cyber, commentary, database rows), all with a web-reading model, while the Haiku triagers close about
  *  60% of what they sort for about a cent a batch. When the sorter ran within `freshMin` minutes (status last_sort_at, job
@@ -58,7 +61,11 @@ export function sortGate(queue, sorted = {}, lastSortAt = "", now = Date.now(), 
   // for a day and a half. So the sorter only counts as running when it also kept a story within keptMin minutes.
   const kept = Object.values(sorted || {}).reduce((m, v) => Math.max(m, Date.parse(v) || 0), 0);
   if (!(kept > 0) || now - kept > keptMin * 6e4) return { queue, held: 0, gated: false };
-  const keep = queue.filter((s) => readNow(s) || Object.prototype.hasOwnProperty.call(sorted || {}, s.id));
+  // 2026-12-12: 43% of the stories researchers handled that day ended "already on file", and 57 of 60 traced were retellings
+  // in another language of an event on the map, which no word rule can match; 34 of them never met a triager because they
+  // read like incidents. A story with no English headline now waits for the sorter (who reads every language and closes it
+  // against the event's id, handing its pages to the updater) unless a triager may not close it anyway (waitsForSort).
+  const keep = queue.filter((s) => (readNow(s) && !waitsForSort(s)) || Object.prototype.hasOwnProperty.call(sorted || {}, s.id));
   return { queue: keep, held: queue.length - keep.length, gated: true };
 }
 /** Pure: deal stories round-robin so every researcher gets a mix of strong and weak. */

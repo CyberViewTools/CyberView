@@ -1,5 +1,4 @@
 {
-  "id": "coba-backdoor-signed-vcruntime-ukraine-exatrack-2026-12",
   "title": "ExaTrack reports COBA backdoor hidden in a Microsoft-signed DLL in phishing aimed at Ukrainian defence and government bodies",
   "category": "incident",
   "status": "developing",
@@ -8,11 +7,11 @@
   "date_note": "ExaTrack's report is dated 10 December 2026; the pages give no earlier disclosure day, and the phishing waves it describes began earlier.",
   "time_basis": "published",
   "first_seen": "2026-12-12T08:02:49Z",
-  "updated_at": "2026-12-12T08:02:49Z",
+  "updated_at": "2026-12-12T08:06:36Z",
   "summary": "ExaTrack reports a campaign against Ukrainian defence and government organizations that uses phishing archives to deliver a WebSocket implant it calls COBA. The loader hides the payload in the certificate directory of a Microsoft-signed vcruntime140.dll. ExaTrack says it cannot link the actor to a documented threat group. It lists domains and file artifacts for defenders.",
   "plain": "Researchers at ExaTrack describe phishing emails to Ukrainian defence and government bodies that install a backdoor called COBA, hidden inside a genuine Microsoft-signed file. They could not tie it to a known group.",
   "exec": "ExaTrack says the campaign targets Ukrainian defence and government organizations and hides its payload in a signed Microsoft file, which can slip past checks that trust signatures.",
-  "action": "ExaTrack advises checking signed vcruntime140.dll files for certificate tables larger than the PKCS#7 structure, flagging Office binaries in user profiles that load a local WWLIB.dll, and blocking its listed domains and hashes.",
+  "action": "ExaTrack advises checking signed vcruntime140.dll files for certificate tables larger than the PKCS#7 structure, flagging WinWord.exe or renamed signed Office binaries running outside Program Files that load a local WWLIB.dll, and blocking its listed domains and hashes.",
   "sources": [
     {
       "name": "ExaTrack",
@@ -34,7 +33,10 @@
   },
   "source_tier": "primary",
   "sectors": {
-    "values": ["defense-industrial-base", "government-facilities"],
+    "values": [
+      "defense-industrial-base",
+      "government-facilities"
+    ],
     "basis": "stated"
   },
   "surface": {
@@ -47,10 +49,30 @@
   "lng": 30.5234,
   "geo_basis": "Targets are Ukrainian organizations per ExaTrack; pin at Kyiv, the capital, not a stated victim city",
   "pin_type": "country",
-  "attack": ["phishing", "malware"],
-  "products": ["Microsoft Office WWLIB.dll sideloading", "vcruntime140.dll"],
-  "tags": ["malware", "phishing"],
+  "attack": [
+    "phishing",
+    "malware"
+  ],
+  "products": [
+    "Microsoft Office WWLIB.dll sideloading",
+    "vcruntime140.dll"
+  ],
+  "tags": [
+    "malware",
+    "phishing"
+  ],
   "cves": [],
   "actor": "",
-  "evidence": []
+  "evidence": [],
+  "review": {
+    "state": "corrected",
+    "at": "2026-12-12T08:06:44Z",
+    "first_at": "2026-12-12T08:06:44Z",
+    "note": "Action advice: aligned Office-binary detection with ExaTrack wording (outside Program Files). Title, date, targets, attribution checked against ExaTrack and GBHackers",
+    "flags": [],
+    "categories": [
+      "action"
+    ]
+  },
+  "qa_checked_at": "2026-12-12T08:06:44Z"
 }

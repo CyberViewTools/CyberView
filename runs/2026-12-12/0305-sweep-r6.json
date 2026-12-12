@@ -1,0 +1,66 @@
+{
+  "job": "sweep-r6",
+  "started_at": "2026-12-12T03:05:00Z",
+  "finished_at": "2026-12-12T03:12:00Z",
+  "model": "claude-sonnet-5-5",
+  "searches": [
+    "CVE-2026-105697 Langflow MCP unauthenticated RCE",
+    "Podatki potnih listov na prepihu Pomanjkljiva kibernetska varnost",
+    "Banxico Circular 16/2026 SAIF seguridad DOF"
+  ],
+  "pages_read": [
+    {
+      "url": "https://puentelibre.mx/tecnologia/banxico-reglas-proteccion-seguridad-digital-bancos-saif/",
+      "title": "Ordena Banxico mayor ciberseguridad a bancos",
+      "used_in": "banxico-saif-cybersecurity-rules-banks-2026-12"
+    },
+    {
+      "url": "https://sploitus.com/exploit?id=ECB000B3-87BE-52A3-83A2-B8FBCD884AD3",
+      "title": "Exploit for CVE-2026-105697",
+      "used_in": "none"
+    },
+    {
+      "url": "https://vulmon.com/vulnerabilitydetails?qid=CVE-2026-105697",
+      "title": "CVE-2026-105697",
+      "used_in": "none"
+    }
+  ],
+  "added": [
+    "banxico-saif-cybersecurity-rules-banks-2026-12"
+  ],
+  "updated": [],
+  "skipped": [
+    {
+      "title": "Exploit for CVE-2026-105697",
+      "url": "https://sploitus.com/exploit?id=ECB000B3-87BE-52A3-83A2-B8FBCD884AD3",
+      "reason": "listing row only; Langflow advisory GHSA-w794-rj3p-xv45 returned 403; flaw publication date ambiguous (05/10/2026)"
+    }
+  ],
+  "open_leads": [
+    {
+      "title": "Podatki potnih listov na prepihu (Dnevnik)",
+      "url": "https://www.dnevnik.si/novice/svet/varnost-bez-podatkov-kot-svicarski-sir-2846862/",
+      "note": "page would not load; no other source found",
+      "priority": "low"
+    },
+    {
+      "title": "Langflow CVE-2026-105697",
+      "url": "https://vulmon.com/vulnerabilitydetails?qid=CVE-2026-105697",
+      "note": "needs the vendor advisory and the real publication date; a PoC was listed on 2026-12-11",
+      "priority": "medium"
+    },
+    {
+      "title": "Banxico circular",
+      "url": "",
+      "note": "DOF or Banxico original not found; the event is single_source",
+      "priority": "low"
+    }
+  ],
+  "failed_sites": [
+    "www.dnevnik.si",
+    "github.com advisory (403)"
+  ],
+  "notes": "Worker guard refused a compound shell loop once; reran as single commands.",
+  "worker_role": "researcher",
+  "worker_model": "sonnet"
+}

@@ -26,7 +26,7 @@
   "summary": "BleepingComputer reports, citing researcher MAT Armel of the Upstar site, that threat actors posted hundreds of fake GitHub repositories impersonating popular Windows applications. The repositories hold only READMEs that link to fake download sites, which use ClickFix to get visitors to run a PowerShell command that installs infostealer malware. Techzine, relaying the reporting, says GitHub confirmed on December 1 that abuse had occurred and removed 213 of the repositories within four days.",
   "plain": "BleepingComputer reports that fake GitHub pages posing as popular Windows apps send visitors to sites that trick them into running a command that installs password-stealing malware.",
   "exec": "Staff who download software from look-alike GitHub repositories could run a command that installs infostealer malware.",
-  "action": "BleepingComputer advises anyone who ran these commands to assume the device may be compromised: run a full malware scan, reset passwords from a clean device, and revoke active login sessions.",
+  "action": "General advice: do not paste commands from a download page into the Windows Run dialog or PowerShell; get software only from the vendor's own site.",
   "products": [
     "GitHub",
     "Windows"
@@ -56,26 +56,30 @@
   "evidence": [
     {
       "url": "https://www.techzine.eu/news/security/146384/hackers-are-abusing-github-to-spread-info-stealers/",
-      "quote": "GitHub removed 213 of the repositories within four days."
+      "quote": "GitHub removed 213 of these repositories within four days."
     }
   ],
   "source_tier": "established",
   "validation": {
     "state": "single_source",
     "checked_at": "2026-12-08T03:09:00Z",
-    "note": "Only BleepingComputer was read; the findings are attributed to researcher MAT Armel (Upstar) and BleepingComputer's own review of repositories. GitHub's own statement was not read."
+    "note": "Only Techzine could be read by the reviewer; BleepingComputer answered 403 and its page was not checked. Findings are attributed to researcher MAT Armel (Upstar). GitHub's own statement was not read."
   },
   "first_seen": "2026-12-08T03:09:00Z",
-  "updated_at": "2026-12-12T04:20:20Z",
+  "updated_at": "2026-12-12T04:23:05Z",
   "review": {
     "state": "corrected",
-    "at": "2026-12-08T03:36:53Z",
+    "at": "2026-12-12T04:23:13Z",
     "first_at": "2026-12-08T03:36:53Z",
-    "note": "surface was supply-chain but the page describes fake repositories and ClickFix download sites, not a supplier or update channel; now unknown (inferred)",
-    "flags": [],
+    "note": "Evidence quote reworded to match Techzine exactly; action advice attributed to BleepingComputer could not be checked (403) so replaced with General advice; validation note updated. Title, 213 removals and 1 December confirmation match Techzine.",
+    "flags": [
+      "possible-duplicate"
+    ],
     "categories": [
-      "unsourced"
+      "action",
+      "validation",
+      "attribution"
     ]
   },
-  "qa_checked_at": "2026-12-08T03:36:53Z"
+  "qa_checked_at": "2026-12-12T04:23:13Z"
 }

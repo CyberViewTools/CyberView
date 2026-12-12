@@ -113,3 +113,13 @@ test("jobs.md: the writer preamble lists every allowed tag, and no tag the valid
   const named = line.split(/[:.]/).flatMap((s) => s.split(",")).map((s) => s.trim()).filter((s) => /^[a-z][a-z-]+$/.test(s) && s.includes("-") === s.includes("-"));
   for (const s of named) if (/^(ransomware|data-breach|supply-chain|zero-day|ddos|espionage|critical-infrastructure|ai-enabled|third-party|phishing|insider|hacktivism|ot-ics|cloud|identity|fraud|takedown|regulation|funding|acquisition|malware|rce|poc-public)$/.test(s)) assert.ok(TAGS.includes(s), `the preamble names "${s}", which the validator would drop`);
 });
+
+test("job-prompt: researchers search for a second source, and every web reader gets the CVE record rule (2026-12-12)", () => {
+  const r = prompt(["researcher", "--batch", "1"]).stdout;
+  assert.match(r, /3b\. SECOND SOURCE/);
+  assert.match(r, /two WebSearch calls for that story, sent in one turn/);
+  assert.match(r, /Never more than two searches and one extra page a story/);
+  for (const job of ["researcher", "reviewer", "updater"]) assert.match(prompt([job, "--batch", "1"]).stdout, /CVE RECORDS: .*cveawg\.mitre\.org\/api\/cve\//, job);
+  // a triager opens no web page, so it does not carry the rule
+  assert.doesNotMatch(prompt(["backlog-triager", "--batch", "1"]).stdout, /CVE RECORDS/);
+});

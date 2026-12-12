@@ -26,7 +26,7 @@
     "supply-chain",
     "malware"
   ],
-  "summary": "Endor Labs reports that version 0.18.1 of the zotero-mcp-server MCP server contained a dropper after someone with access to the maintainer's GitHub account pushed two commits and a tag. On macOS and Windows, the first run downloaded and started a hidden program; Linux was not targeted. Endor Labs says the maintainer removed the code and PyPI quarantined the release. It names no threat actor.",
+  "summary": "Endor Labs reports that version 0.18.1 of the zotero-mcp-server MCP server contained a dropper after someone with access to the maintainer's GitHub account pushed two commits and a tag. On macOS and Windows, the first run downloaded and started a hidden program; Linux was not targeted. Socket says the maintainer believes the account's credentials were stolen and confirmed the unauthorized activity on 11 December; Socket has not confirmed the cause forensically. Neither names a threat actor.",
   "plain": "Endor Labs says a release of the zotero-mcp-server MCP server carried a hidden downloader for macOS and Windows after the maintainer's GitHub account was misused.",
   "exec": "Endor Labs says a published release of a popular MCP server ran a hidden downloader on macOS and Windows; machines that ran it should be treated as compromised.",
   "action": "Endor Labs advises treating any macOS or Windows machine that ran 0.18.1 as compromised, reinstalling 0.18.0, not running 'zotero-mcp update' while 0.18.1 is installed, and rotating secrets.",
@@ -36,14 +36,19 @@
       "name": "Endor Labs",
       "url": "https://www.endorlabs.com/learn/zotero-mcp-server-0-18-1-a-hijacked-maintainer-account-turned-a-popular-mcp-server-into-a-macos-and-windows-dropper",
       "published": "2026-12-11"
+    },
+    {
+      "name": "Socket",
+      "url": "https://socket.dev/blog/zotero-mcp-compromise",
+      "published": "2026-12-11"
     }
   ],
   "evidence": [],
   "source_tier": "established",
   "validation": {
-    "state": "single_source",
-    "checked_at": "2026-12-11T18:26:18Z",
-    "note": "Only Endor Labs' research post was read; the maintainer's and PyPI's own notices were not found."
+    "state": "corroborated",
+    "checked_at": "2026-12-12T01:22:00Z",
+    "note": "Two independent publishers, Endor Labs and Socket, both state that 0.18.1 carried a downloader after unauthorized commits and a release. The maintainer's and PyPI's own notices were not read."
   },
   "sectors": {
     "values": [
@@ -56,7 +61,7 @@
     "basis": "stated"
   },
   "first_seen": "2026-12-11T18:26:18Z",
-  "updated_at": "2026-12-11T18:56:42Z",
+  "updated_at": "2026-12-12T01:22:00Z",
   "review": {
     "state": "corrected",
     "at": "2026-12-11T18:57:26Z",

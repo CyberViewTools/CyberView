@@ -52,14 +52,17 @@ export const leaveCollectToActions = (left, lastCollectAt, freshMin = 25, now = 
 };
 /** Pure: the least time left before the hard stop at which a worker of this role is still started (else its item stays
  *  queued for the next span). Measured 23 to 25 November: researchers take 2 to 4 minutes (p75), reviewers, updaters
- *  and follow-ups 1.5 to 2.5; a worker cut off at the stop writes nothing but is still billed for what it read. */
+ *  and follow-ups 1.5 to 2.5; a worker cut off at the stop writes nothing but is still billed for what it read.
+ *  12 December: researchers were held to 9 minutes while the story and build calls were slow; with those fixed (#522) 96
+ *  researchers took 1.1 minutes at the median and 2.2 at most, and the 9-minute rule left the last third of every
+ *  28-minute span without research (16 of 23 workers not started in the 03:13 cycle). Now 4 minutes. */
 /** Pure: the sorting desk runs in the research span unless config/pipeline.json flow.sort_in_span is false. */
 export const sortInSpan = (pipe) => ((pipe || {}).flow || {}).sort_in_span !== false;
 /** Pure: triagers per span: catch_up.backlog_triagers (or 4), at most half the parallel slots and at least 1. */
 export const sortTriagers = (pipe, maxpar) => { const c = (pipe || {}).catch_up || {}, want = Number(c.backlog_triagers) || 4;
   return Math.max(1, Math.min(want, Math.floor((Number(maxpar) || 2) / 2))); };
 export const minStartMs = (role) => { const b = String(role || "").replace(/-deep$/, "");
-  return b === "researcher" || b === "gap" ? 9 * 6e4 : ["reviewer", "updater", "followup", "fixer"].includes(b) ? 150000 : 90000; };
+  return b === "researcher" || b === "gap" ? 4 * 6e4 : ["reviewer", "updater", "followup", "fixer"].includes(b) ? 150000 : 90000; };
 
 /** Pure: the built-in tools a toolset needs, by name ("Bash(node:*)" -> "Bash"), for claude's --tools. */
 export const builtinTools = (tools) => [...new Set((tools || []).map((t) => String(t).replace(/\(.*$/, "").trim()).filter(Boolean))];

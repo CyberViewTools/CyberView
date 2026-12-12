@@ -1,5 +1,7 @@
 # CyberView (formerly Cyber Watch Map): original handoff and build-out plan
 
+> **Historical, kept for reference.** This is the plan from 2026-11-17. The site moved to GitHub Pages behind Cloudflare, not Netlify, and the scheduled tasks and artifact described here are retired. For how things run now, read `CLAUDE.md`, `docs/layout.md` and `docs/orchestration/STATE.md`.
+
 Prepared 2026-11-17 for moving the project from a Claude artifact to **GitHub + Netlify**, maintained with **Claude Code**.
 
 ---
@@ -143,8 +145,6 @@ docs/schema.md       every field
 docs/jobs.md         shared preamble and the 8 job prompts for GitHub
 data/events/         28 events exported so far (see 5.1)
 data/kev/            24 known-exploited entries
-legacy/artifact-index.html          the artifact page as published (v1.0), for reference
-legacy/kev-catalog-2026-11-17.json  CISA catalog snapshot
 ```
 
 Verified in this environment: `node scripts/build.mjs` builds, and `python3 tests/test_all.py` gives **43 checks, ALL PASS** on the exported data.

@@ -9,7 +9,7 @@
 //   - quality guard: no cost-cutting change while second-review corrections+flags exceed 15% or the research queue is
 //     over its limit
 //   - min_tier in config/models.json: those roles never drop below their tier
-import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync } from "node:fs";
+import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { ROOT, DATA, readJson, writeJson, listEventFiles, nowIso, dayAgo, runDays } from "./lib/store.mjs";
@@ -28,6 +28,16 @@ const getPath = (o, p) => p.split(".").reduce((x, k) => (x == null ? x : x[k]), 
 const setPath = (o, p, v) => { const ks = p.split("."); let x = o; ks.slice(0, -1).forEach((k) => { x[k] = x[k] && typeof x[k] === "object" ? x[k] : {}; x = x[k]; }); x[ks.at(-1)] = v; };
 
 /** Pure: is this one change allowed? Returns "" or the reason it is refused. */
+/** The highest turn cap the improver may give each loop role (tests/unit/budget.test.mjs holds config/models.json to the same
+ *  table). Until 2026-12-12 only the test knew it: the improver raised researcher-deep to 55 on four days running (it read the
+ *  span's "timeout" endings as too few turns), CI failed each pull request on this cap, and none of its changes reached main. */
+export const TURN_CEILING = { researcher: 40, "researcher-deep": 48, reviewer: 40, gap: 24, updater: 28, "updater-deep": 34, outage: 16, claims: 16, grid: 16, followup: 22, "followup-deep": 20 };
+/** Pure: JSON text for a config file in the file's own indentation (config/models.json and config/pipeline.json use one
+ *  space). writeJson's two spaces rewrote every line, so a three-number change was an 850-line pull request. */
+export function jsonLike(obj, before = "") {
+  const m = /\n( +)"/.exec(String(before));
+  return JSON.stringify(obj, null, m ? m[1].length : 1) + "\n";
+}
 export function checkChange(c, cfg, models, guard, changedToday = new Set()) {
   if (!c || typeof c.key !== "string" || !c.reason || String(c.reason).length < 12) return "every change needs a key and a reason of a sentence";
   if (changedToday.has(c.key)) return `${c.key} was already changed today`;
@@ -43,6 +53,7 @@ export function checkChange(c, cfg, models, guard, changedToday = new Set()) {
       return "";
     }
     const from = role.max_turns, to = Number(c.to); if (!Number.isInteger(to) || to < 10 || to > 80) return "max_turns must be 10 to 80";
+    const top = TURN_CEILING[m[1]]; if (top && to > top) return `${m[1]} max_turns stays at ${top} or under (TURN_CEILING: the loop roles are capped near what their productive runs use, and CI refuses more). A run that ended as "timeout" was cut off by the clock, not by its turns: more turns do not help it`;
     if (Math.abs(to - from) > Math.max(1, Math.ceil(from / 4))) return "max_turns moves by at most a quarter";
     if (to < from && guard.blocked) return `quality guard: ${guard.why}`;
     return "";
@@ -144,7 +155,7 @@ function main() {
       appendFileSync(join(dir, "changes.jsonl"), JSON.stringify({ at: nowIso(), key: c.key, from, to: getPath(target, path), reason: String(c.reason).slice(0, 300), ...(evidenceFor(c.key, latest) ? { measured: evidenceFor(c.key, latest) } : {}) }) + "\n");
       console.log(`APPLIED ${c.key}: ${from} -> ${getPath(target, path)}`);
     }
-    if (n) { writeJson(pPath, cfg); writeJson(mPath, models); }
+    if (n) for (const [f, o] of [[pPath, cfg], [mPath, models]]) writeFileSync(f, jsonLike(o, existsSync(f) ? readFileSync(f, "utf8") : ""));
     if (prop.changes.length > 3) console.log(`ignored ${prop.changes.length - 3} change(s) beyond the 3 allowed per run`);
     return;
   }

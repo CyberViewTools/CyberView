@@ -62,7 +62,15 @@ export const sortInSpan = (pipe) => ((pipe || {}).flow || {}).sort_in_span !== f
 export const sortTriagers = (pipe, maxpar) => { const c = (pipe || {}).catch_up || {}, want = Number(c.backlog_triagers) || 4;
   return Math.max(1, Math.min(want, Math.floor((Number(maxpar) || 2) / 2))); };
 export const minStartMs = (role) => { const b = String(role || "").replace(/-deep$/, "");
-  return b === "researcher" || b === "gap" ? 4 * 6e4 : ["reviewer", "updater", "followup", "fixer"].includes(b) ? 150000 : 90000; };
+  return b === "exploit-analyst" ? 8 * 6e4 : b === "researcher" || b === "gap" ? 4 * 6e4 : ["reviewer", "updater", "followup", "fixer"].includes(b) ? 150000 : 90000; };
+/** Pure: is the exploit analyst due inside a research span? (2026-12-12) Since 5 December the analyst has no wake of its own and
+ *  rides the research wake, but only the "subagents" branch of scripts/dispatch.mjs started it; with flow.research_by "workers"
+ *  (since 8 December) nothing did: its last worker ran on 3 December and 13 flaws waited. Now the span plans it every
+ *  `everyMin` minutes (flow.analyst_every_minutes, default 120; 0 = off) by the usage ledger's clock, and looks at the plan
+ *  again after 30 minutes while nothing waits (a script, no AI model). */
+export const analystDue = (now, lastRun, lastPlan, everyMin) => everyMin > 0 && now - (lastRun || 0) > everyMin * 6e4 && now - (lastPlan || 0) > 30 * 6e4;
+/** Pure: flow.analyst_every_minutes -> minutes (0 = off; never under 30). */
+export const analystEvery = (pipe) => { const v = ((pipe || {}).flow || {}).analyst_every_minutes; return v === 0 || v === false ? 0 : Math.max(30, Number(v) || 120); };
 
 /** Pure: the built-in tools a toolset needs, by name ("Bash(node:*)" -> "Bash"), for claude's --tools. */
 export const builtinTools = (tools) => [...new Set((tools || []).map((t) => String(t).replace(/\(.*$/, "").trim()).filter(Boolean))];
@@ -595,7 +603,7 @@ function clocks(now = Date.now()) {
   let lines = []; try { lines = readUsage(now - 3 * 864e5, now); } catch {}
   const runs = [], dir = join(DATA, "runs");
   try { for (const d of readdirSync(dir).filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d)).sort().slice(-4)) for (const f of readdirSync(join(dir, d)).filter((f) => /^\d{4}-sweep-gap(-\d+)?\.json$/.test(f))) { const r = readJson(join(dir, d, f), null); if (r) runs.push({ at: r.finished_at || r.started_at, added: (r.added || []).length, updated: (r.updated || []).length }); } } catch {}
-  return { lastFollow: lastRunOf(lines, "followup"), lastGap: lastRunOf(lines, "gap"), gapDry: gapDryRun(runs) };
+  return { lastFollow: lastRunOf(lines, "followup"), lastGap: lastRunOf(lines, "gap"), gapDry: gapDryRun(runs), lastAnalyst: lastRunOf(lines, "exploit-analyst") };
 }
 async function flow() {
   const F = PIPE.flow || {}, LIFE = Math.max(1, Math.min(115, Number(process.env.FLOW_MINUTES) || Number(F.minutes) || 100)) * 6e4, MINCYCLE = Math.max(2, Math.min(15, Number(F.min_cycle_minutes) || 4)) * 6e4;
@@ -641,7 +649,7 @@ async function flow() {
   // the follow-up and gap clocks start from the ledger, not from zero: the loop restarts every few minutes
   // (flow.foreground_minutes), and a clock kept only in the process made both run at every restart
   const CK = clocks();
-  let newsChild = null, handedOver = false, lastGap = CK.lastGap, lastFollow = CK.lastFollow, lastFollowPlan = 0, gapDry = CK.gapDry, idle = 0, idleRun = 0, yielded = null, polled = 0;
+  let newsChild = null, handedOver = false, lastGap = CK.lastGap, lastFollow = CK.lastFollow, lastFollowPlan = 0, lastAnalyst = CK.lastAnalyst || 0, lastAnalystPlan = 0, gapDry = CK.gapDry, idle = 0, idleRun = 0, yielded = null, polled = 0;
   const total = { workers: 0, cost: 0, cycles: 0, idle: 0, tight: 0, stop: 0 };
   // a cycle starts only when it can end before END (judged by the last few cycles), so the loop is gone when the schedule comes
   const expect = () => Math.max(2 * 6e4, took.length ? took.slice(-3).reduce((s, x) => s + x, 0) / Math.min(3, took.length) : 3 * 6e4);
@@ -767,6 +775,18 @@ async function flow() {
     if (can.followup && Date.now() - lastFollow > FOLLOW && Date.now() - lastFollowPlan > 30 * 6e4) {
       lastFollowPlan = Date.now(); fd = followupDesk(run, true, ub.flat().map((c) => c.id)); if (fd.note) phase("followup-plan", fd.note);
       if (fd.work.length) { lastFollow = Date.now(); fd.work.forEach((w) => work.push(w)); }
+    }
+    // the exploit analyst (analystDue above): planned by a script; no flaw waiting, no worker. The plan running is the
+    // desk's heartbeat, as in scripts/dispatch.mjs
+    if (can.followup && analystDue(Date.now(), lastAnalyst, lastAnalystPlan, analystEvery(PIPE))) {
+      lastAnalystPlan = Date.now();
+      try {
+        const ac = PIPE.analyst || {};
+        phase("analyst-plan", sh("node", ["scripts/analyst.mjs", "plan", "--workers", String(Math.max(1, Math.min(4, Number(ac.workers) || 2))), "--per", String(Math.max(1, Math.min(5, Number(ac.per_worker) || 3)))], 60000).out[0] || "");
+        const an = ((plan("analyst-plan.json").batches) || []).filter((b) => b && b.length).length;
+        if (an) { lastAnalyst = Date.now(); for (let i = 1; i <= an; i++) work.push(["exploit-analyst", i]); }
+        const st = readStatus(); st.last_analyst_at = nowIso(); writeJson(join(DATA, "status.json"), st);
+      } catch (e) { phase("analyst-plan", `not planned: ${String(e && e.message || e).slice(0, 120)}`); }
     }
     { const n = gapCount(Date.now(), lastGap, PIPE.sweep || {}, B, TIGHT_CUTS, gapDry); if (n) { lastGap = Date.now(); for (let i = 1; i <= n; i++) work.push(["gap", i]); } else if (gapDry >= 4 && cycle === 1) phase("gap", `skipped: the last ${gapDry} gap run(s) added nothing; the next pass is ${gapEveryMinutes(gapDry, PIPE.sweep || {})} minutes after the last one`); }
     if (can.moderator && cycle % 6 === 1) {

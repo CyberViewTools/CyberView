@@ -3,6 +3,7 @@
 // Why: on 2026-11-22 a code-build swarm used the whole 5-hour window; 29 pipeline workers failed one after another with
 // "You've hit your 5-hour limit" and nothing was published for 2.5 hours.
 // Run: node --test tests/unit/
+import { TURN_CEILING } from "../../scripts/improve.mjs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { mkdtempSync, mkdirSync, copyFileSync, writeFileSync, readFileSync, appendFileSync } from "node:fs";
@@ -120,7 +121,7 @@ test("turn caps: every worker is told its budget, and a capped run leaves its un
   assert.match(unfinishedLog({ ...l, capped: false, error: "timeout" }, [{ id: "a-2026-11" }]).open_leads[0].note, /ran out of time/);
   // the caps in config/models.json: loop roles are capped near what their productive runs use (see its _note)
   const real = JSON.parse(readFileSync(join(repo, "config", "models.json"), "utf8")).roles;
-  for (const [role, max] of Object.entries({ researcher: 40, "researcher-deep": 48, reviewer: 40, gap: 24, updater: 28, "updater-deep": 34, outage: 16, claims: 16, grid: 16, followup: 22, "followup-deep": 20 }))
+  for (const [role, max] of Object.entries(TURN_CEILING))   // the improver is held to the same table (scripts/improve.mjs checkChange)
     assert.ok(real[role].max_turns >= 10 && real[role].max_turns <= max, `${role}: ${real[role].max_turns}`);
 });
 

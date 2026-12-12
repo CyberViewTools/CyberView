@@ -38,3 +38,17 @@ test("library roles are frozen: no model or max_turns change, up or down", () =>
     assert.match(checkChange({ key: `models.roles.${r}.max_turns`, to: 12, reason: why }, cfg, m, off), /frozen/);
   }
 });
+
+test("a turn cap above the loop role's ceiling is refused before it becomes a pull request CI would fail (2026-12-12)", async () => {
+  const { TURN_CEILING, jsonLike } = await import("../../scripts/improve.mjs");
+  const m = { roles: { "researcher-deep": { model: "sonnet", max_turns: 44 }, verify: { model: "sonnet", max_turns: 60 } } }, why = "536 of 1104 runs ended as timeout this week";
+  assert.match(checkChange({ key: "models.roles.researcher-deep.max_turns", to: 55, reason: why }, {}, m, { blocked: false }), /stays at 48 or under .*cut off by the clock/);
+  assert.equal(checkChange({ key: "models.roles.researcher-deep.max_turns", to: 48, reason: why }, {}, m, { blocked: false }), "");
+  assert.equal(checkChange({ key: "models.roles.verify.max_turns", to: 70, reason: why }, {}, m, { blocked: false }), "", "a role with no ceiling keeps the 10 to 80 bound");
+  assert.equal(TURN_CEILING["researcher-deep"], 48);
+  // the config files keep their own indentation, so a change is a few lines
+  const one = JSON.stringify({ a: { b: [1, 2] } }, null, 1) + "\n";
+  assert.equal(jsonLike({ a: { b: [1, 2] } }, one), one);
+  assert.equal(jsonLike({ a: { b: 1 } }, '{\n    "a": {}\n}\n'), JSON.stringify({ a: { b: 1 } }, null, 4) + "\n");
+  assert.equal(jsonLike({ a: 1 }), '{\n "a": 1\n}\n');
+});

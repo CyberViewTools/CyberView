@@ -1,199 +1,165 @@
 {
- "generated_at": "2026-12-11T13:40:00Z",
+ "generated_at": "2026-12-12T12:30:00Z",
  "items": [
-  {
-   "event_id": "microsoft-iis-cve-2026-105519-out-of-band-exploited-2026-12",
-   "basis": "stated",
-   "direct": [
-    "Microsoft rates IIS flaw CVE-2026-105519 Critical, says it is exploited and released an out-of-band update; an unauthenticated attacker can bypass application access restrictions and, depending on configuration, run code (stated). HKCERT says it is exploited in the wild (stated)."
-   ],
-   "downstream": [
-    "Web shells or stolen data on IIS servers compromised before the update (inferred).",
-    "Precautionary shutdowns of public web platforms while patching, as Romania did with SEAP after a national alert on Microsoft flaws (stated for Romania; which flaws were meant is not clear).",
-    "Combined use with the exploited ASP.NET flaw CVE-2026-142748 against the same Windows web servers (inferred)."
-   ],
-   "watch_for": [
-    "A CISA KEV listing and indicators of compromise",
-    "Incident notices naming IIS as the way in",
-    "Public exploit code"
-   ],
-   "who_should_care": [
-    "Anyone running internet-facing IIS",
-    "Hosting and managed service providers"
-   ]
-  },
   {
    "event_id": "dotnet-aspnet-cve-2026-142748-ncsc-warning-2026-12",
    "basis": "stated",
    "direct": [
-    "The UK NCSC says ASP.NET flaw CVE-2026-142748 in .NET Framework is actively exploited and may let an unauthenticated attacker run code; CISA added it to KEV on Dec 9 and LAC says public exploit code works in its test (stated)."
+    "The UK NCSC and CISA say ASP.NET flaw CVE-2026-142748 (NemesIIS) in .NET Framework is actively exploited. Huntress counts 3,247 affected servers in about 2,945 organizations, and Check Point saw more than 625,000 attempts in 30 hours (stated)."
    ],
    "downstream": [
-    "Web shells left on servers compromised before patching; Arctic Wolf says patching alone does not remove an existing compromise (stated).",
-    "Wider scanning and use by ransomware and data-theft groups now that exploit code is public (inferred)."
+    "Public services taken offline: Puerto Rico's Prits isolated servers, Serbia restricted eUprava, and Fort Wayne-Allen County took portals down while patching (stated by each).",
+    "Follow-on AI-agent activity: Bitdefender saw suspected agentic activity at about one in seven of 655 organizations, and Microsoft saw ARTEX in many ASP.NET attacks (stated by each vendor).",
+    "Ransomware use, per Security.nl citing the US government (stated); data theft notices naming NemesIIS in the coming weeks (inferred).",
+    "Access kept after patching through stolen machine keys and credentials (stated as a risk by Microsoft and Help Net Security)."
    ],
    "watch_for": [
-    "Incident notices naming this flaw",
-    "Responders' indicators of compromise and stolen-key guidance"
+    "Breach notices that name NemesIIS or CVE-2026-142748",
+    "Further exposed attacker workspaces and victim lists",
+    "Reports that ransomware groups have reached cloud tenants from compromised web servers"
    ],
    "who_should_care": [
-    "Anyone running internet-facing ASP.NET applications on .NET Framework",
+    "Anyone running ASP.NET on IIS that faces the internet, especially governments and local councils",
     "Hosting and managed service providers"
    ]
   },
   {
-   "event_id": "f5-big-ip-apm-cve-2026-145717-exploited-vdi-2026-12-09",
-   "basis": "stated",
+   "event_id": "microsoft-artex-ai-enabled-attacks-guidance-2026-12",
+   "basis": "inferred",
    "direct": [
-    "CERT-EU says CVE-2026-145717 (CVSS 9.8) lets an unauthenticated attacker run code on BIG-IP APM where a VDI profile is configured, and that F5 reports exploitation that began before a fix existed; CISA added it to KEV (stated)."
+    "Microsoft says the open-source ARTEX framework appeared in many ASP.NET attacks it reviewed and that one campaign reached privileged cloud access in under three hours (stated)."
    ],
    "downstream": [
-    "Access to internal networks through compromised remote-access gateways, with stolen sessions and credentials (inferred).",
-    "Devices patched now may already hold attacker persistence from before the fix (inferred from exploitation before a fix)."
+    "Shorter time from a public exploit to cloud compromise, leaving hours rather than days to patch (inferred from Microsoft's and Bitdefender's timings).",
+    "More victims who describe their incidents as AI-driven, as Maryland and Bedag did this week (stated by each; how they established it is not said).",
+    "Government programs aimed at faster patching, such as NSPM-19 and the 90-day federal review (stated as policy; that they respond to ARTEX is inferred)."
    ],
    "watch_for": [
-    "F5 indicators of compromise",
-    "Intrusion reports that start at a BIG-IP gateway"
+    "Indicators of compromise for ARTEX deployments",
+    "Vendor counts of organizations reached",
+    "Named victims linked to ARTEX by the victim itself"
    ],
    "who_should_care": [
-    "Organizations using BIG-IP APM for VPN or VDI access"
+    "Cloud and identity administrators",
+    "Security operations teams that set patch deadlines for internet-facing systems"
    ]
   },
   {
    "event_id": "illinois-state-payments-halted-cgi-advantage-offline-2026-12",
    "basis": "stated",
    "direct": [
-    "CGI took its hosted Advantage accounting environments offline amid a possible attack; Illinois could not pay employees, retirees or vendors, and Maine and Iowa report payment disruption from the same vendor, with Arizona and Colorado also said to be affected (stated). CGI says it has no evidence client data was taken (stated)."
+    "CGI took its hosted Advantage environments offline. Illinois, Maine, Iowa and Alaska could not run payments or payroll for a time; Illinois says it was restored on Dec 11 and CGI reported no data leaked (stated)."
    ],
    "downstream": [
-    "Late payroll, pension, vendor and Medicaid-provider payments in several states (stated for Illinois and Maine).",
-    "Fraudsters posing as state payment offices or CGI to change payees' bank details (inferred).",
-    "Reviews of state reliance on single hosted financial platforms (inferred)."
+    "Late payments to state staff, retirees, vendors and Medicaid providers (stated for Illinois and Maine).",
+    "Fraudsters posing as states or CGI to 'update' payee bank details while payments are delayed (inferred).",
+    "Reviews of hosted ERP dependence by other CGI Advantage customers (inferred)."
    ],
    "watch_for": [
-    "A CGI statement on cause and whether data was accessed",
-    "More states naming Advantage disruptions",
-    "Any link to the attacks on state unemployment portals (none stated)"
+    "CGI's account of what threatened the environment",
+    "Any data-exposure notice from a CGI client",
+    "Further states naming CGI"
    ],
    "who_should_care": [
-    "State and local governments using CGI Advantage",
-    "Vendors and providers paid by those states"
+    "State and local finance offices on hosted ERP platforms",
+    "Vendors paid by affected states"
    ]
   },
   {
-   "event_id": "plaid-karte-unauthorized-access-2026-11",
+   "event_id": "maryland-state-of-emergency-ai-driven-cyber-incidents-beacon-2026-12",
    "basis": "stated",
    "direct": [
-    "Unauthorized access to Plaid's KARTE customer-experience service; dozens of Japanese companies have said customer data leaked through it, most recently Rakuten Securities with up to 1.568 million records of registration information (stated)."
+    "Maryland declared a state of emergency over what it calls AI-driven incidents; the BEACON unemployment system is offline with no restoration date (stated)."
    ],
    "downstream": [
-    "More customer notices as companies finish their checks; Jiji, citing MM Research Institute, counts 52 outsourced-service breaches in November (stated).",
-    "Targeted phishing using leaked attributes and IDs (inferred).",
-    "Japanese firms reviewing what web-analytics and marketing tools keep after contracts end (inferred from Peach's notice that data was kept after its contract ended)."
+    "Delayed unemployment benefits in Maryland and other states whose portals are down (stated for Maryland; AP reports attacks in at least 17 states).",
+    "Benefit fraud and phishing that impersonate state labour departments (inferred).",
+    "Federal criminal investigation led by the Labor Department (stated)."
    ],
    "watch_for": [
-    "Plaid's final report on the attack path",
-    "Further named customers and PPC actions"
+    "Notices of data exposure from state labour departments",
+    "A named attacker or entry point",
+    "Federal guidance for state benefit systems"
    ],
    "who_should_care": [
-    "Japanese companies that use or used KARTE",
-    "Their customers"
+    "State labour and benefit agencies",
+    "People claiming unemployment benefits"
    ]
   },
   {
-   "event_id": "changi-airport-group-cloud-breach-passport-data-2026-12",
+   "event_id": "ryanair-apexx-third-party-data-breach-2026-12",
    "basis": "stated",
    "direct": [
-    "Changi Airport Group says unauthorized access to a cloud environment detected on Dec 6 involved passport information of about 1.7 million passengers, with no card data and no critical airport systems affected (stated). Singapore's aviation regulator told stakeholders to strengthen defences (stated)."
+    "Ryanair says a breach at payment provider APEXX exposed names, contact details and booking references of about 500,000 customers, with no payment information involved; Reuters, citing the FT, says about 75,000 Jet2 customers were also affected (stated)."
    ],
    "downstream": [
-    "Identity fraud and travel-themed phishing using passport details (inferred).",
-    "Security reviews of cloud tenants across Singapore aviation (inferred from the regulator's instruction)."
+    "Phishing that quotes real booking references to collect card details or 'refund' fees (inferred).",
+    "Further airlines or merchants naming APEXX (inferred)."
    ],
    "watch_for": [
-    "How the cloud environment was entered and whether a supplier ran it",
-    "Notices from airlines or ground handlers linked to the same data"
+    "APEXX's list of affected merchants",
+    "Regulator statements in Ireland and the UK"
    ],
    "who_should_care": [
-    "Passengers who travelled through Changi",
-    "Airports and airlines holding passenger data in cloud services"
+    "Airline and travel customers",
+    "Merchants using APEXX for payments"
    ]
   },
   {
-   "event_id": "lotte-on-data-leak-714-million-2026-12",
+   "event_id": "shihui-supplier-platform-member-data-hk-2026-12",
    "basis": "stated",
    "direct": [
-    "Lotte ON says unauthorized external access on Dec 5 leaked personal information of about 7.14 million people, 3.78 million with membership details (stated)."
+    "Hong Kong retailers say a supplier's platform is suspected hacked; the privacy commissioner's preliminary figure is about 1.34 million members' names, membership numbers and email addresses (stated)."
    ],
    "downstream": [
-    "Smishing and voice phishing quoting real order and membership details in Korea (inferred).",
-    "Regulatory action by the PIPC, alongside the government's wider response to the week's leaks (inferred)."
+    "Email phishing that quotes membership numbers (inferred).",
+    "More Hong Kong retailers naming the same supplier (inferred)."
    ],
    "watch_for": [
-    "PIPC investigation results and fines",
-    "Credential-stuffing against other Korean shopping sites"
+    "The supplier's name",
+    "The privacy commissioner's final count"
    ],
    "who_should_care": [
-    "Lotte ON customers",
-    "Korean online retailers"
+    "Hong Kong retail loyalty members",
+    "Retailers that outsource membership platforms"
    ]
   },
   {
-   "event_id": "hashicorp-hcp-terraform-unauthorized-access-suspended-2026-12",
+   "event_id": "oregonsaves-vestwell-third-party-breach-2026-12",
+   "basis": "stated",
+   "direct": [
+    "Oregon's treasury says a breach at Vestwell involved personal information of more than 650,000 OregonSaves savers; Vestwell says no money was withdrawn (stated)."
+   ],
+   "downstream": [
+    "Notices from other state savings programs or employers that use Vestwell (inferred).",
+    "Identity-theft and account-takeover attempts against retirement accounts (inferred)."
+   ],
+   "watch_for": [
+    "Other plans naming Vestwell",
+    "Details of which fields were taken"
+   ],
+   "who_should_care": [
+    "State auto-IRA and 529 program administrators",
+    "Account holders at Vestwell-administered plans"
+   ]
+  },
+  {
+   "event_id": "pst-investigates-norway-cooling-system-hacks-2026-12",
    "basis": "inferred",
    "direct": [
-    "HashiCorp identified unauthorized access within the HCP Terraform environment and suspended the service; it says self-managed products are not affected and it has no evidence published releases were compromised (stated)."
+    "Norway's PST took over the investigation of November hacks on two companies' cooling systems, suspected to have been done for a foreign state (stated)."
    ],
    "downstream": [
-    "Exposure of cloud credentials, workspace variables and state files held in HCP Terraform, and misuse of the cloud accounts they reach (inferred).",
-    "Paused infrastructure deployments for customers that rely on the service (inferred)."
+    "Spoiled food or medicines where refrigeration controllers are reachable online (inferred from earlier cases such as the Slovenian meat plant).",
+    "EU pressure on connected cooling equipment under the Cyber Resilience Act, as Virkkunen signalled (stated as concern; outcome inferred)."
    ],
    "watch_for": [
-    "HashiCorp's account of how access was gained and whether it links to the Dec 5 bot-account incident",
-    "Customer reports of cloud-account misuse"
+    "Attribution by Norwegian or French authorities",
+    "Vendor advisories for refrigeration and building controllers"
    ],
    "who_should_care": [
-    "HCP Terraform customers",
-    "Cloud teams whose credentials it held"
-   ]
-  },
-  {
-   "event_id": "australia-national-coordination-cyber-attacks-smartcompany-2026-12",
-   "basis": "stated",
-   "direct": [
-    "AAP reports Prime Minister Albanese said concurrent attacks on government departments helped trigger a national coordination mechanism, with the ASD chief putting attacks at about one every six minutes (stated)."
-   ],
-   "downstream": [
-    "New privacy laws in the new year, which Albanese has flagged (stated).",
-    "Closer supervision of banks, super funds and insurers after APRA and ASIC's briefing (inferred).",
-    "Scams quoting data from Woolworths, Australia Post, Bunnings, David Jones and the family dispute resolution register (inferred)."
-   ],
-   "watch_for": [
-    "An official account of who is behind the attacks; the only attribution on file is one report of Minister Burke naming Artex",
-    "Further notices from Australian retailers and agencies"
-   ],
-   "who_should_care": [
-    "Australian organizations and their customers",
-    "Suppliers to Australian retail, finance and government"
-   ]
-  },
-  {
-   "event_id": "anthropic-openai-joint-statement-cryptography-weaknesses-unreleased-models-2026-12",
-   "basis": "inferred",
-   "direct": [
-    "Anthropic and OpenAI say researchers at each company separately found weaknesses in some internet cryptography while testing unreleased models; NIST's post-quantum standards are not affected and there is no immediate threat to the public (stated)."
-   ],
-   "downstream": [
-    "Faster cryptography migration deadlines from agencies, regulators and vendors (stated for several; the link to this statement is inferred).",
-    "Crypto-asset custodians moving funds and dropping weak curves, as Binance, River and the Ethereum Foundation did (stated for each; motive inferred)."
-   ],
-   "watch_for": [
-    "Publication of which algorithms are affected",
-    "Vendor dates for post-quantum TLS, VPN and code signing"
-   ],
-   "who_should_care": [
-    "Owners of long-lived encrypted data and signing keys",
-    "Crypto-asset custodians"
+    "Supermarkets, food processors and pharmacies",
+    "Building and refrigeration service firms"
    ]
   }
  ]

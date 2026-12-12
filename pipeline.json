@@ -1,21 +1,11 @@
-{
- "generated_at": "2026-12-05T18:25:00Z",
- "week": "2026-11-29..2026-12-05",
- "findings": [
-  {"problem": "Second review still corrects or flags about a quarter to a third of events, mostly by the base researcher.", "evidence": "262 of 1069 corrected (24.5%), 65 flagged; researcher/sonnet 208 of 804 (25.9%); overstated 80, unsourced 69, misstated 60, action 56.", "action": "Reviewer capacity and turns raised; the same mistakes recur, so a rule-level fix is requested rather than another dial."},
-  {"problem": "Reviewers and researchers time out far too often.", "evidence": "reviewer 150 timeouts of 472 runs (ok 68%); researcher-deep 76 of 107 (ok 29%); researcher 47 of 75 (ok 36%); updater 42 of 215.", "action": "reviewer max_turns 36->45 and researcher-deep 44->55 re-applied: config showed the 12-04 values were not in place."},
-  {"problem": "Most stories wait; the strongest ones are not events.", "evidence": "2222 open stories in 72 h (151 with 2+ publishers); the top ones are commentary and a Mercado Livre leak claim with 19 publishers, still open.", "action": "No dial; the backlog desk already runs with leave_for_sweep 0."},
-  {"problem": "Half of events rest on one source, and the map is thin in places.", "evidence": "570 of 952 traced events single-source; africa 18, oceania 11, southeast-asia 22 events against east-asia 247.", "action": "Noted for the regional desk; no change."},
-  {"problem": "Many feeds fail with HTTP 403 every run.", "evidence": "over 100 feeds listed as failing, most 403 for automated readers, 24 to 26 runs each (e.g. HK TechNode Global, FBI national press releases, SecurityWeek ICS).", "action": "Left to the scout (Sundays); suggested pruning in REQUESTS."}
- ],
- "changes": [
-  "models.roles.reviewer.max_turns 36 -> 45 (150 timeouts of 472 runs)",
-  "models.roles.researcher-deep.max_turns 44 -> 55 (76 timeouts of 107 runs)",
-  "pipeline.review.reviewers 6 -> 8 (24.5% corrected, guard on)"
- ],
- "proposals": [
-  "Persistently failing 403 feeds should be paused automatically after N days of failures.",
-  "Promote tested warnings to errors only once the evals set holds corrected cases with the record as written (it holds 0 of 759 now, so precision cannot be measured)."
- ],
- "numbers": {"leads": 32865, "events": 1109, "median_hours": 0.9, "single_source_share": 0.6, "regions": 11, "reviewed": 1069, "corrected": 262, "flagged": 65}
-}
+{"generated_at":"2026-12-12T09:48:00Z","week":"2026-W50",
+"findings":[
+{"problem":"Second review still corrects or flags too many events (guard on)","evidence":"28% of 990 events corrected or flagged; top mistakes detail-not-in-source 158 (31% of corrections, checks caught 0%), action-not-from-source 90, who-said-it-missing 62","action":"filed validate.mjs requests for long-summary (precision 93.5%) and claim-no-evidence (warning only); watch evals score"},
+{"problem":"Deep researcher and updaters time out before finishing","evidence":"researcher-deep 536 timeouts of 1104 runs (ok 51%); updater 68 of 200; updater-deep 43 of 96","action":"raised max_turns: researcher-deep 55, updater 30, updater-deep 37"},
+{"problem":"Opus-tier deep role corrects no less than base role","evidence":"researcher-deep 92 of 364 reviewed corrected vs researcher 112 of 400 (both Sonnet now; no gain from the deep routing)","action":"none; noted for owner"},
+{"problem":"Half of the events rest on a single source","evidence":"990 events, 494 on a single source; open stories 127 with 0 having two or more publishers","action":"none this week; proposal below"},
+{"problem":"Regions thin","evidence":"southeast-asia 15, middle-east 23, africa 29 events vs europe 207; 128 unplaced","action":"proposal for scout/regional follow-up"},
+{"problem":"Config changes appear not to persist","evidence":"researcher-deep 44->55 applied on 12-05 and 12-11, config still showed 44 today","action":"request filed to check that improver changes reach main"}],
+"changes":["models.roles.researcher-deep.max_turns 44->55","models.roles.updater.max_turns 24->30","models.roles.updater-deep.max_turns 30->37"],
+"proposals":["validate.mjs: long-summary warning in writer validation","validate.mjs: claim-no-evidence warning","check why improver config changes revert"],
+"numbers":{"leads":50744,"events":990,"median_hours":8.7,"single_source_share":0.5,"regions":11,"reviewed":1846,"corrected":506,"flagged":0}}

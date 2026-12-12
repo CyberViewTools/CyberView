@@ -1,0 +1,60 @@
+{
+  "job": "sweep-r2",
+  "started_at": "2026-12-12T03:48:00Z",
+  "finished_at": "2026-12-12T03:55:00Z",
+  "model": "claude-sonnet-5-5",
+  "searches": [],
+  "pages_read": [
+    {
+      "url": "https://news.web.nhk/newsweb/na/nd-20261212de90540",
+      "title": "NHK Suntory shipments resume",
+      "used_in": "suntory-shipment-management-system-cyberattack-2026-12"
+    },
+    {
+      "url": "https://vulnerability.circl.lu/vuln/cve-2026-128875",
+      "title": "CVE-2026-128875 CIRCL",
+      "used_in": "cve-2026-128875-erlang-otp-inet-drv-heap-overflow"
+    }
+  ],
+  "added": [
+    "cve-2026-128875-erlang-otp-inet-drv-heap-overflow"
+  ],
+  "updated": [
+    "suntory-shipment-management-system-cyberattack-2026-12"
+  ],
+  "skipped": [
+    {
+      "title": "Laravel: Mehrere Schwachstellen",
+      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5158",
+      "reason": "advisory page returned no content; leads concern MongoDB drivers"
+    },
+    {
+      "title": "JetBrains YouTrack authentication vulnerabilities",
+      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-047369.html",
+      "reason": "JVN page 404; routine database rows, no exploitation read"
+    }
+  ],
+  "open_leads": [
+    {
+      "title": "Laravel/MongoDB drivers CERT-Bund WID-SEC-2026-5158",
+      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5158",
+      "note": "page unreadable",
+      "priority": "low"
+    },
+    {
+      "title": "YouTrack JVNDB-2026-047xxx",
+      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-047369.html",
+      "note": "404; vulners lists a GitHub exploit for incorrect authorization in YouTrack, unchecked",
+      "priority": "low"
+    }
+  ],
+  "failed_sites": [
+    "vuldb.com 403",
+    "github.com GHSA 403",
+    "jvndb 404",
+    "wid.cert-bund.de empty"
+  ],
+  "notes": "Worker guard refused cd/grep; used plain node commands. Erlang event is single_source on CIRCL CVE record relay.",
+  "worker_role": "researcher-deep",
+  "worker_model": "sonnet"
+}

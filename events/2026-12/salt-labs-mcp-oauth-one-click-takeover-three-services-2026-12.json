@@ -1,0 +1,84 @@
+{
+  "actor": "",
+  "attack": [],
+  "cves": [],
+  "products": [
+    "Model Context Protocol (MCP) servers",
+    "OAuth Dynamic Client Registration"
+  ],
+  "severity": 2,
+  "status": "confirmed",
+  "source_tier": "established",
+  "first_seen": "2026-12-12T04:12:56Z",
+  "updated_at": "2026-12-12T04:12:56Z",
+  "pin_type": "country",
+  "validation": {
+    "state": "corroborated",
+    "checked_at": "2026-12-12T04:12:56Z",
+    "note": "SecurityBrief (Australia, Asia, NZ editions: one publisher) and Unite.AI each report Salt Labs' findings. Salt's own publication was not read."
+  },
+  "surface": {
+    "value": "cloud-saas",
+    "basis": "inferred"
+  },
+  "category": "report",
+  "country": "United States",
+  "date": "2026-12-10",
+  "date_note": "SecurityBrief's article is dated 10 December; Unite.AI dated the Salt Labs research 1 December. The SecurityBrief page gives no earlier day.",
+  "org": "Salt Security",
+  "place": "United States",
+  "lat": 39.8,
+  "lng": -98.6,
+  "geo_basis": "country only: the three affected services are unnamed and the articles state no location",
+  "title": "Salt Labs reports one-click account takeover paths through open MCP OAuth registration at three unnamed services",
+  "summary": "Salt Labs says open OAuth Dynamic Client Registration in Model Context Protocol (MCP) servers let an attacker add a rogue app to the sign-in flow, and a second flaw at each of three unnamed services then gave access to user accounts. SecurityBrief says the issues could have affected services used by hundreds of millions of people. Salt disclosed them to the providers, who asked not to be named.",
+  "plain": "Salt Labs says attackers could add their own app to the sign-in process of three unnamed services, and a second flaw at each could then give access to user accounts. Salt says it disclosed the issues to the providers.",
+  "exec": "Salt Labs says its research found these sign-in flaws at three unnamed services that could have affected hundreds of millions of people, according to SecurityBrief.",
+  "action": "Salt advises operators to disable open registration where a known client set is possible, treat self-registered clients as untrusted and match redirect URIs exactly; users should review connected apps and revoke any they do not recognize.",
+  "tags": [
+    "ai-enabled",
+    "identity",
+    "cloud"
+  ],
+  "sector": "Cross-sector",
+  "sectors": {
+    "values": [
+      "cross-sector"
+    ],
+    "basis": "inferred"
+  },
+  "sources": [
+    {
+      "name": "SecurityBrief Australia",
+      "url": "https://securitybrief.com.au/story/salt-flags-ai-sign-in-takeover-risks-at-major-services",
+      "published": "2026-12-10"
+    },
+    {
+      "name": "Unite.AI",
+      "url": "https://www.unite.ai/salt-labs-details-one-click-account-takeover-paths-in-mcp-oauth/",
+      "published": "2026-12-01"
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://securitybrief.com.au/story/salt-flags-ai-sign-in-takeover-risks-at-major-services",
+      "quote": "The issues could have affected services used by hundreds of millions of people."
+    }
+  ],
+  "report": {
+    "doc_id": "",
+    "iocs_available": false,
+    "key_findings": [
+      "Open OAuth Dynamic Client Registration in MCP servers let an attacker join a legitimate sign-in flow; a second flaw at each of three unnamed services gave account access."
+    ],
+    "published": "2026-12-10",
+    "publisher": "SecurityBrief Australia",
+    "publisher_type": "news",
+    "read_depth": "full",
+    "recommendations": [
+      "Disable open registration where a known client set is supported",
+      "Validate redirect URIs by exact match",
+      "Review connected applications and revoke any not recognized"
+    ]
+  }
+}

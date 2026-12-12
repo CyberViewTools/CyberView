@@ -1,51 +1,76 @@
 {
- "id": "farfli-rat-fake-payment-documents-unit42-2026-12",
- "title": "Palo Alto Networks researchers describe campaign using fake payment documents to load Farfli RAT on Windows PCs, Cyber Security News reports",
- "category": "incident",
- "status": "developing",
- "severity": 2,
- "date": "2026-12-09",
- "date_note": "Date of the Cyber Security News article; the page gives no earlier day for the campaign report.",
- "actor": "",
- "attack": ["malware", "dll-side-loading"],
- "summary": "Cyber Security News, relaying research by Palo Alto Networks' threat intelligence team, reports ZIP archives disguised as payment summaries and account reconciliation reports. Each held a renamed signed executable and a malicious library that loads the Farfli remote access trojan into memory. The article says endpoint protection blocked execution in one case before the final stage. It does not say how many systems were compromised.",
- "plain": "Fake payment files sent in ZIP archives can install a remote access tool on Windows PCs when opened. The report says endpoint protection stopped one attempt.",
- "exec": "Finance staff who open fake payment files could give attackers remote access to a Windows PC, according to the report.",
- "action": "As the Cyber Security News article advises, confirm unexpected payment requests through a known vendor contact, show full file extensions in Windows, and check logs for unexpected library loads and connections to the listed servers if a file was run.",
- "impact": "No victim count or named victims are given in the article.",
- "org": "Windows users (targets not named)",
- "products": ["Windows"],
- "cves": [],
- "tags": ["malware", "phishing"],
- "country": "United States",
- "place": "Santa Clara",
- "pin_type": "headquarters",
- "geo_basis": "reporting firm HQ (Palo Alto Networks)",
- "lat": 37.3541,
- "lng": -121.9552,
- "sources": [
-  {
-   "name": "Cyber Security News",
-   "url": "https://cybersecuritynews.com/fake-payment-documents-farfli-rat/",
-   "published": "2026-12-09",
-   "read_depth": "full"
+  "title": "Palo Alto Networks researchers describe campaign using fake payment documents to load Farfli RAT on Windows PCs, Cyber Security News reports",
+  "category": "incident",
+  "status": "developing",
+  "severity": 2,
+  "date": "2026-12-09",
+  "date_note": "Date of the Cyber Security News article; the page gives no earlier day for the campaign report.",
+  "actor": "",
+  "attack": [
+    "malware",
+    "dll-side-loading"
+  ],
+  "summary": "Cyber Security News, relaying research by Palo Alto Networks' threat intelligence team, reports ZIP archives disguised as payment summaries and account reconciliation reports. Each held a renamed signed executable and a malicious library that loads the Farfli remote access trojan into memory. The article says endpoint protection blocked execution in one case before the final stage. It does not say how many systems were compromised.",
+  "plain": "Fake payment files sent in ZIP archives can install a remote access tool on Windows PCs when opened. The report says endpoint protection stopped one attempt.",
+  "exec": "Finance staff who open fake payment files could give attackers remote access to a Windows PC, according to the report.",
+  "action": "As the Cyber Security News article advises, confirm unexpected payment requests through a known vendor contact, show full file extensions in Windows, and check logs for unexpected library loads and connections to the listed servers if a file was run.",
+  "impact": "No victim count or named victims are given in the article.",
+  "org": "Windows users (targets not named)",
+  "products": [
+    "Windows"
+  ],
+  "cves": [],
+  "tags": [
+    "malware"
+  ],
+  "country": "United States",
+  "place": "Santa Clara",
+  "pin_type": "headquarters",
+  "geo_basis": "reporting firm HQ (Palo Alto Networks)",
+  "lat": 37.3541,
+  "lng": -121.9552,
+  "sources": [
+    {
+      "name": "Cyber Security News",
+      "url": "https://cybersecuritynews.com/fake-payment-documents-farfli-rat/",
+      "published": "2026-12-09",
+      "read_depth": "full"
+    },
+    {
+      "name": "GBHackers",
+      "url": "https://gbhackers.com/farfli-rat-malware-campaign/",
+      "published": "2026-12-09",
+      "read_depth": "full"
+    }
+  ],
+  "evidence": [],
+  "sectors": {
+    "values": [
+      "unknown"
+    ],
+    "basis": "inferred"
   },
-  {
-   "name": "GBHackers",
-   "url": "https://gbhackers.com/farfli-rat-malware-campaign/",
-   "published": "2026-12-09",
-   "read_depth": "full"
-  }
- ],
- "evidence": [],
- "sectors": {"values": ["unknown"], "basis": "inferred"},
- "surface": {"value": "endpoint", "basis": "inferred"},
- "source_tier": "established",
- "validation": {
-  "state": "single_source",
-  "note": "Cyber Security News and GBHackers were read; GBHackers does not name the research team, so both may relay one original report, which could not be found (guessed URL returned 404). Kept single_source."
- },
- "first_seen": "2026-12-12T04:07:15Z",
- "updated_at": "2026-12-12T04:08:51Z",
- "checked_at": "2026-12-12T04:08:51Z"
+  "surface": {
+    "value": "endpoint",
+    "basis": "inferred"
+  },
+  "source_tier": "established",
+  "validation": {
+    "state": "single_source",
+    "note": "Cyber Security News and GBHackers were read; GBHackers does not name the research team, so both may relay one original report, which could not be found (guessed URL returned 404). Kept single_source."
+  },
+  "first_seen": "2026-12-12T04:07:15Z",
+  "updated_at": "2026-12-12T04:13:17Z",
+  "checked_at": "2026-12-12T04:08:51Z",
+  "review": {
+    "state": "corrected",
+    "at": "2026-12-12T04:13:25Z",
+    "first_at": "2026-12-12T04:13:25Z",
+    "note": "tag: removed phishing, neither article says phishing; they say ZIPs came via a messaging platform. Rest compared with both articles.",
+    "flags": [],
+    "categories": [
+      "tags"
+    ]
+  },
+  "qa_checked_at": "2026-12-12T04:13:25Z"
 }

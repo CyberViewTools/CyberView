@@ -1,42 +1,91 @@
 {
- "id": "github-mops-stealer-dormant-accounts-socket-2026-12",
- "title": "Socket: Dormant GitHub accounts used to flood the site with Mops Stealer lures",
- "date": "2026-12-07",
- "date_note": "Socket's report is dated 7 December; the campaign it describes ran on 24-25 November.",
- "category": "incident",
- "status": "developing",
- "severity": 2,
- "summary": "Socket reports it identified more than 3,500 malicious repositories across more than 350 GitHub accounts that spread the Mops Stealer infostealer through fake game cheats and cracked software. According to Socket, the accounts were created in batches between June and September 2026, left unused for about two months, then used in a 22-hour window on 24-25 November. Socket says 112 repositories and more than 150 accounts had been removed when its scan finished.",
- "plain": "Researchers at Socket say attackers prepared hundreds of GitHub accounts months ahead, then posted thousands of fake cheat and cracked-software pages that spread an information-stealing program.",
- "exec": "Socket reports more than 3,500 malicious repositories across more than 350 accounts delivering an infostealer; software lures on GitHub can reach staff.",
- "action": "General advice: do not download game cheats or cracked software from GitHub repositories, and block the indicators in Socket's report.",
- "actor": "unknown",
- "attack": ["fake repositories", "infostealer", "dormant accounts"],
- "products": ["GitHub", "Mops Stealer"],
- "tags": ["malware"],
- "cves": [],
- "org": "GitHub",
- "country": "Global",
- "lat": null,
- "lng": null,
- "pin_type": "none",
- "geo_basis": "Campaign abuses GitHub worldwide; no victim location is stated.",
- "sectors": {"values": ["cross-sector"], "basis": "inferred"},
- "surface": {"value": "unknown", "basis": "inferred"},
- "validation": {
-  "state": "single_source",
-  "note": "Findings come from Socket's own analysis, relayed by Help Net Security; GitHub's own statement was not read.",
-  "checked_at": "2026-12-12T04:10:00Z"
- },
- "source_tier": "established",
- "sources": [
-  {"name": "Socket", "url": "https://socket.dev/blog/github-mops-stealer", "published": "2026-12-07"},
-  {"name": "Help Net Security", "url": "https://www.helpnetsecurity.com/2026/12/09/github-infostealer-campaign-mops-stealer/", "published": "2026-12-09"}
- ],
- "evidence": [
-  {"url": "https://socket.dev/blog/github-mops-stealer", "quote": "In total we identified more than 3,500 malicious repositories across more than 350 accounts."},
-  {"url": "https://socket.dev/blog/github-mops-stealer", "quote": "112 repositories and more than 150 accounts were gone"}
- ],
- "first_seen": "2026-12-12T04:10:00Z",
- "updated_at": "2026-12-12T04:10:00Z"
+  "title": "Socket: Dormant GitHub accounts used to flood the site with Mops Stealer lures",
+  "date": "2026-12-07",
+  "date_note": "Socket's report is dated 7 December; the campaign it describes ran on 24-25 November.",
+  "category": "incident",
+  "status": "developing",
+  "severity": 2,
+  "summary": "Socket reports it identified more than 3,500 malicious repositories across more than 350 GitHub accounts that spread the Mops Stealer infostealer via fake game cheats and cracked software. Socket says the accounts were created in batches between June and September 2026, left unused for about two months; nearly all the repositories were created within a 22-hour window on 24-25 November. Socket says 112 repositories and more than 150 accounts were gone by scan end.",
+  "plain": "Researchers at Socket say attackers prepared hundreds of GitHub accounts months ahead, then posted thousands of fake cheat and cracked-software pages that spread an information-stealing program.",
+  "exec": "Socket reports more than 3,500 malicious repositories across more than 350 accounts delivering an infostealer; software lures on GitHub can reach staff.",
+  "action": "General advice: do not download game cheats or cracked software from GitHub repositories, and block the indicators in Socket's report.",
+  "actor": "unknown",
+  "attack": [
+    "fake repositories",
+    "infostealer",
+    "dormant accounts"
+  ],
+  "products": [
+    "GitHub",
+    "Mops Stealer"
+  ],
+  "tags": [
+    "malware"
+  ],
+  "cves": [],
+  "org": "GitHub",
+  "country": "Global",
+  "lat": null,
+  "lng": null,
+  "pin_type": "none",
+  "geo_basis": "Campaign abuses GitHub worldwide; no victim location is stated.",
+  "sectors": {
+    "values": [
+      "cross-sector"
+    ],
+    "basis": "inferred"
+  },
+  "surface": {
+    "value": "unknown",
+    "basis": "inferred"
+  },
+  "validation": {
+    "state": "single_source",
+    "note": "Findings come from Socket's own analysis, relayed by Help Net Security; GitHub's own statement was not read.",
+    "checked_at": "2026-12-12T04:10:00Z"
+  },
+  "source_tier": "established",
+  "sources": [
+    {
+      "name": "Socket",
+      "url": "https://socket.dev/blog/github-mops-stealer",
+      "published": "2026-12-07"
+    },
+    {
+      "name": "Help Net Security",
+      "url": "https://www.helpnetsecurity.com/2026/12/09/github-infostealer-campaign-mops-stealer/",
+      "published": "2026-12-09"
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://socket.dev/blog/github-mops-stealer",
+      "quote": "In total we identified more than 3,500 malicious repositories across more than 350 accounts."
+    },
+    {
+      "url": "https://socket.dev/blog/github-mops-stealer",
+      "quote": "112 repositories and more than 150 accounts were gone"
+    },
+    {
+      "url": "https://socket.dev/blog/github-mops-stealer",
+      "quote": "Nearly all of the malicious repositories were created within a 22-hour window on 24-25 November."
+    }
+  ],
+  "first_seen": "2026-12-12T04:10:00Z",
+  "updated_at": "2026-12-12T04:13:02Z",
+  "review": {
+    "state": "corrected",
+    "at": "2026-12-12T04:13:34Z",
+    "first_at": "2026-12-12T04:13:34Z",
+    "note": "stronger than the source: summary said the accounts were used in a 22-hour window, but Socket says nearly all repositories were created in that window; fixed, added evidence quote, trimmed to 75 words; not a duplicate of the BleepingComputer ClickFix event (different campaign and researcher)",
+    "flags": [
+      "possible-duplicate"
+    ],
+    "categories": [
+      "overstated",
+      "summary",
+      "misstated"
+    ]
+  },
+  "qa_checked_at": "2026-12-12T04:13:34Z"
 }

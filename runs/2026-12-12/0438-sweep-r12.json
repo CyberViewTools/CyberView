@@ -1,0 +1,47 @@
+{
+  "job": "sweep-r12",
+  "started_at": "2026-12-12T04:35:00Z",
+  "finished_at": "2026-12-12T04:45:00Z",
+  "model": "claude-sonnet-5-5",
+  "searches": [],
+  "pages_read": [
+    {
+      "url": "https://www.bfm.ru/news/626384",
+      "title": "Beeline services down after global failure",
+      "used_in": "beeline-russia-services-down-after-global-failure-2026-12-08"
+    },
+    {
+      "url": "https://news.rthk.hk/rthk/ch/component/k2/1880917-20261209.htm",
+      "title": "RTHK: HK and Japan airport boarding systems briefly failed",
+      "used_in": "closed as same outage as the Amadeus event"
+    },
+    {
+      "url": "https://sploitus.com/exploit?id=57682857-A478-52D1-A742-7EC4D32A0688",
+      "title": "Kingdee-K3Cloud-SubmitTask-RCE",
+      "used_in": "closed, could not confirm"
+    }
+  ],
+  "added": [
+    "beeline-russia-services-down-after-global-failure-2026-12-08"
+  ],
+  "updated": [],
+  "skipped": [
+    {
+      "title": "RTHK HK/Japan boarding systems",
+      "url": "https://news.rthk.hk/rthk/ch/component/k2/1880917-20261209.htm",
+      "reason": "Likely the Amadeus outage already on file; RTHK names only a Spanish provider, so it was not added to that event. Hong Kong impact (Cathay delays) is not on file."
+    }
+  ],
+  "open_leads": [
+    {
+      "title": "Kingdee K3Cloud SubmitTask deserialization RCE PoC (d470a851)",
+      "url": "https://sploitus.com/exploit?id=57682857-A478-52D1-A742-7EC4D32A0688",
+      "note": "Only an aggregator listing (no CVE, no vendor advisory, repo not read). Look for Kingdee's advisory or the PoC repo.",
+      "priority": "low"
+    }
+  ],
+  "failed_sites": [],
+  "notes": "build --check failed on another researcher's file (balm-phishing-emails-invoice-2026-12.json: sectors value 'government' not on the list), not on mine. Worker guard refused a compound command with cd and a $(...)-style call early on; retried with plain node commands.",
+  "worker_role": "researcher",
+  "worker_model": "sonnet"
+}

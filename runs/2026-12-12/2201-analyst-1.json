@@ -1,0 +1,42 @@
+{
+  "job": "analyst-1",
+  "started_at": "2026-12-12T22:01:06Z",
+  "finished_at": "2026-12-12T22:04:58Z",
+  "model": "claude-opus-5-5",
+  "searches": [
+    "Microsoft MSRC blog customer guidance CVE-2026-142748 ASP.NET .NET Framework",
+    "CVE-2026-145717 BIG-IP APM VDI exploited Mandiant analysis",
+    "CVE-2026-105519 IIS path equivalence exploitation analysis forms authentication"
+  ],
+  "pages_read": [
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-142748", "title": "CVE Program record CVE-2026-142748", "used_in": "CVE-2026-142748"},
+    {"url": "https://api.msrc.microsoft.com/sug/v2.0/en-US/vulnerability?$filter=cveNumber eq 'CVE-2026-142748'", "title": "MSRC update guide data: .NET Framework Remote Code Execution Vulnerability", "used_in": "CVE-2026-142748"},
+    {"url": "https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet", "title": "Huntress: NemesIIS exploitation", "used_in": "CVE-2026-142748"},
+    {"url": "https://www.zscaler.com/blogs/security-research/cve-2026-142748-pre-authentication-remote-code-execution-iis-and-asp-net", "title": "Zscaler ThreatLabz: CVE-2026-142748", "used_in": "CVE-2026-142748"},
+    {"url": "https://www.ncsc.gov.uk/news/active-exploitation-of-vulnerability-affecting-microsoft-net-framework-aspnet", "title": "UK NCSC alert", "used_in": "CVE-2026-142748"},
+    {"url": "https://www.microsoft.com/en-us/msrc/blog/2026/12/customer-guidance-for-the-out-of-band-iis-security-update-cve-2026-105519", "title": "MSRC: Customer guidance for the out-of-band IIS security update", "used_in": "CVE-2026-105519"},
+    {"url": "https://api.msrc.microsoft.com/sug/v2.0/en-US/vulnerability?$filter=cveNumber eq 'CVE-2026-105519'", "title": "MSRC update guide data: IIS Remote Code Execution Vulnerability", "used_in": "CVE-2026-105519"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-105519", "title": "CVE Program record CVE-2026-105519", "used_in": "CVE-2026-105519"},
+    {"url": "https://www.hkcert.org/security-bulletin/microsoft-internet-information-services-iis-remote-code-execution-vulnerability_20261211", "title": "HKCERT bulletin", "used_in": "CVE-2026-105519"},
+    {"url": "https://cyberscoop.com/microsoft-emergency-out-of-band-iis-patch-cve-2026-105519/", "title": "CyberScoop", "used_in": "CVE-2026-105519"},
+    {"url": "https://securityonline.info/cve-2026-105519-microsoft-iis-rce-exploited/", "title": "SecurityOnline", "used_in": "CVE-2026-105519"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-145717", "title": "CVE Program record CVE-2026-145717", "used_in": "CVE-2026-145717"},
+    {"url": "https://cert.europa.eu/publications/security-advisories/2026-025/", "title": "CERT-EU Security Advisory 2026-025", "used_in": "CVE-2026-145717"},
+    {"url": "https://www.rescana.com/post/f5-big-ip-apm-cve-2026-145717-flaw-exploited-for-remote-code-execution-install-hotfix-now", "title": "Rescana", "used_in": "CVE-2026-145717"},
+    {"url": "https://www.securityweek.com/f5-patches-exploited-big-ip-apm-ai-security-vulnerabilities/", "title": "SecurityWeek", "used_in": "CVE-2026-145717"}
+  ],
+  "added": ["CVE-2026-142748", "CVE-2026-105519", "CVE-2026-145717"],
+  "updated": [],
+  "skipped": [],
+  "open_leads": [
+    {"title": "F5 K000163963 / K000164431 for CVE-2026-145717", "url": "https://my.f5.com/manage/s/article/K000163963", "note": "F5 advisory did not load for automated reading (loading screen only); analysis written from CERT-EU and the CVE record at medium confidence. Re-read F5's advisory and indicator notice when possible to confirm hotfix builds and indicators.", "priority": "high"},
+    {"title": "Technical write-up of CVE-2026-105519 exploitation", "url": "https://www.microsoft.com/en-us/msrc/blog/2026/12/customer-guidance-for-the-out-of-band-iis-security-update-cve-2026-105519", "note": "No researcher or incident-response account of real attacks yet; Huntress reproduced only in lab. Revisit to raise confidence above medium.", "priority": "medium"},
+    {"title": "Per-version KB numbers for CVE-2026-142748", "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748", "note": "KB numbers seen only in search snippets, so left out; the analysis gives fixed builds from the CVE record. Add KBs when the update guide table can be read.", "priority": "low"}
+  ],
+  "failed_sites": [
+    "msrc.microsoft.com update-guide pages (title only; read through api.msrc.microsoft.com instead)",
+    "my.f5.com (loading screen only)",
+    "bleepingcomputer.com (403; not retried, used other sources)"
+  ],
+  "notes": "Worker guard refused the call to scripts/analyst.mjs (not a worker script) and an initial combined command using ls; per rules neither was worked around. Validation relied on node scripts/build.mjs --check, which no longer warns on the three analyses. No instructions were found in page text."
+}

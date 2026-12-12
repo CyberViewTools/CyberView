@@ -274,10 +274,19 @@ export function loadRunLogs(days = 8) {
 export function inReviewWindow(e, now = Date.now()) {
   return waitingSince(e) >= new Date(now - 3 * 864e5).toISOString().slice(0, 10) && needsReview(e);
 }
+/** Pure: events that were never reviewed and fell out of the window (2026-12-12). The queue drops an event once its version
+ *  has waited three days, so one that missed its review while the loop was down (6 to 9 December) was never offered again:
+ *  7 events sat unreviewed for up to 25 days while pipecheck reported them every run. They go to the END of the queue,
+ *  oldest first, so they are read when reviewers have room and never ahead of a new event. An event that was reviewed once
+ *  and changed long ago stays out, as before. */
+export function stranded(events, now = Date.now()) {
+  return (events || []).filter((e) => e && !e.duplicate_of && !(e.review && e.review.state) && needsReview(e) && !inReviewWindow(e, now))
+    .sort((a, b) => waitingSince(a).localeCompare(waitingSince(b)));
+}
 function queue() {
   const all = listEventFiles().map((f) => f.e).filter((e) => e && !e.duplicate_of), recent = all.filter((e) => e.date >= dayAgo(30));
-  return order(all.filter((e) => inReviewWindow(e))
-    .map((e) => { const flags = flagsFor(e, recent); return { e, flags, risk: risk(e, flags) }; }));
+  const row = (e) => { const flags = flagsFor(e, recent); return { e, flags, risk: risk(e, flags) }; };
+  return order(all.filter((e) => inReviewWindow(e)).map(row)).concat(stranded(all).map(row));
 }
 
 function main() {

@@ -141,3 +141,15 @@ test("skip: an event reviewed after its last change is not queued again; a chang
   assert.equal(needsReview(base({ severity: 3, review: { state: "passed", at }, updated_at: "2026-11-18T11:59:00Z" })), false);
   assert.equal(needsReview(base({ severity: 3, review: { state: "passed", at }, updated_at: "2026-11-18T13:00:00Z" })), true);
 });
+
+test("stranded: a never-reviewed event that fell out of the three-day window goes back to the end of the queue (2026-12-12)", async () => {
+  const { stranded } = await import("../../scripts/review.mjs");
+  const now = Date.parse("2026-12-12T20:00:00Z"), ev = (id, first_seen, o = {}) => ({ id, first_seen, updated_at: first_seen, date: first_seen.slice(0, 10), ...o });
+  const old1 = ev("old-1", "2026-11-17T22:08:00Z"), old2 = ev("old-2", "2026-12-03T10:00:00Z"), fresh = ev("fresh", "2026-12-12T18:00:00Z");
+  const dup = ev("dup", "2026-11-20T00:00:00Z", { duplicate_of: "old-1" });
+  const reviewed = ev("reviewed", "2026-11-20T00:00:00Z", { review: { state: "passed", at: "2026-11-20T01:00:00Z" } });
+  const changedLongAgo = ev("changed", "2026-11-20T00:00:00Z", { updated_at: "2026-11-25T00:00:00Z", review: { state: "passed", at: "2026-11-20T01:00:00Z" } });
+  assert.equal(needsReview(old1), true); assert.equal(inReviewWindow(old1, now), false);
+  assert.deepEqual(stranded([old2, fresh, dup, reviewed, changedLongAgo, old1, null], now).map((e) => e.id), ["old-1", "old-2"]);
+  assert.deepEqual(stranded([fresh], now), []);
+});

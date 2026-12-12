@@ -28,7 +28,7 @@
     },
     {
       "url": "https://sempreupdate.com.br/pgadmin-4-9-20-vulnerabilidades-seguranca/",
-      "quote": "pgAdmin 4 9.20 corrige 14 vulnerabilidades"
+      "quote": "pgAdmin 4 corrige 14 vulnerabilidades"
     }
   ],
   "exec": "pgAdmin 9.20 fixes 14 flaws, including ones in sign-in, second-factor checks and shared-server secrets; the sources report no exploitation.",
@@ -61,10 +61,10 @@
     }
   ],
   "status": "confirmed",
-  "summary": "The pgAdmin 9.20 release notes, dated 10 December, list fixes for 14 CVEs. They include Kerberos logins accepted without a ticket, second-factor checks not enforced on many HTTP routes and Socket.IO handlers, unlimited MFA code attempts, and shared-server owners' secrets copied to other users. Sempre Update says no active exploitation was established in the sources it consulted.",
+  "summary": "The pgAdmin 9.20 release notes, dated 10 December, list fixes for 14 CVEs. They include Kerberos accepting some non-Negotiate headers (Sempre Update: logins without a valid ticket), second-factor checks missing on many HTTP routes and Socket.IO handlers, no limit on MFA attempts, and shared-server secrets visible to other users. Sempre Update says no active exploitation was established in the sources it consulted.",
   "tags": [],
   "title": "pgAdmin 9.20 fixes 14 vulnerabilities, including Kerberos login and MFA flaws",
-  "updated_at": "2026-12-12T22:44:37Z",
+  "updated_at": "2026-12-12T22:52:05Z",
   "validation": {
     "checked_at": "2026-12-12T21:30:25Z",
     "note": "pgAdmin's own release notes read in full; Sempre Update describes the same release.",
@@ -82,17 +82,16 @@
   },
   "review": {
     "state": "corrected",
-    "at": "2026-12-12T21:37:51Z",
+    "at": "2026-12-12T22:52:26Z",
     "first_at": "2026-12-12T21:37:51Z",
-    "note": "stronger than the source: MFA flaw said skipped on server-mode routes; release notes say not enforced on many HTTP routes and Socket.IO handlers. Date, 14 CVEs checked",
-    "flags": [
-      "no-cve-meta"
-    ],
+    "note": "stronger than the source: Kerberos wording and shared secrets now match release notes (non-Negotiate headers, secrets visible), ticket claim attributed to Sempre Update; evidence quote fixed to the exact headline",
+    "flags": [],
     "categories": [
-      "overstated"
+      "overstated",
+      "attribution"
     ]
   },
-  "qa_checked_at": "2026-12-12T21:37:51Z",
+  "qa_checked_at": "2026-12-12T22:52:26Z",
   "cve_meta": [
     {
       "id": "CVE-2026-145782",

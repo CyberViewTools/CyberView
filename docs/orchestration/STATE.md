@@ -2,6 +2,13 @@
 
 Durable working memory for the CyberView lead/build lane. Read this plus `docs/orchestration/BACKLOG.md` to pick up where the last session left off without reading any prior chat. The chat is a disposable driver; the repo is the memory. Rewrite this file in place (not append-only) as things change.
 
+## As of 2026-12-12 (03:00 UTC)
+
+- **Research spans were starving themselves (#522, merged 02:42 UTC).** On 11 December 347 of 429 researchers were cut off with nothing written; a span of 16 researchers and 48 stories published 2 to 5 events and the backlog reached about 1,300. Cause: every worker ran `fuse.mjs show` and `done` per story (a full story build each, 32 s) and then the full `build.mjs` (82 s), about twenty at once. Fixed: word and name lookups in `scripts/triage.mjs` (story build 32 s -> 4 s, same stories), a stored build for `fuse.mjs show`/`done` (0.1 s), report leads prepared once in `scripts/claims-desk.mjs` (validation 30 s -> 5 s), and `build.mjs --check` for workers (full build 82 s -> 26 s). First spans after the merge: 72 of 72 workers finished, a cycle every 3.5 to 4 minutes, 7 to 10 new events and about 15 updates a cycle, backlog 1,305 -> 1,116 in 19 minutes.
+- **The limit is now usage, not time.** A cycle costs about $5 and there are about 17 an hour; the stop level (`usage_budget.stop_pct` 120 of a $112 window) is reached well before the backlog is empty. Raising it is the owner's call (the real plan limit is unknown and the API fallback is off).
+- **One bad record fails CI for every pull request.** A worker left `attribution` half-written in one event (by and url only); the strict build in build.yml failed for all PRs until it was repaired on the data branch. `finish.mjs` committed it all the same: worth finding out how.
+- **Every deploy run is red, though the site is published.** `deploy-pages` succeeds; the step "Fail when the live site refuses GitHub's runners (Cloudflare HTTP 403)" fails (0 green of the last 28 runs). Owner: let GitHub Actions past Cloudflare's bot protection for cyberview.tools.
+
 ## As of 2026-12-11
 
 - **Research no longer runs from Actions.** The `Job:` workflows (research sweep, sorting desk, triage desk, improver, daily brief, analysis) are disabled. Research runs from the Claude Code session "CyberView launcher (scheduled jobs) v3" and a 48-hour watch routine, as chained spans (#501, #504). The older launcher, ops and standby sessions are archived.
@@ -11,7 +18,7 @@ Durable working memory for the CyberView lead/build lane. Read this plus `docs/o
 - **Owner to-dos.** Let GitHub's runners through Cloudflare bot protection (the post-deploy live check fails, so Pages deploys go red); add the `GH_DISPATCH_TOKEN` secret to the `cyberview` Worker so its clock can start collect every 15 minutes; remove the `sql-security-tests` required check so #396 (removes the account pages, Supabase and the email alerts workflow) can merge.
 - **Cleanup on 2026-12-11.** Closed the stale or duplicate PRs #149, #153, #157, #163, #167, #176, #479 and #487 (#493 carries the same change). Removed `legacy/` (the v1.0 artifact page and a 2026-11-17 CISA snapshot). Still here on purpose: `scanner/` (the old Node scanner; its tests, `scanner-release.yml` and `security-check.mjs` depend on it) and `cve-db.yml` (runs only by hand).
 
-## Earlier (as of 2026-11-26 evening)
+## Earlier (as of 2026-11-26, evening)
 
 Merged today (#207, #214, #215, #217, #219, #220, #221):
 - **Library live, billed only to the API key.** Routine `library` is on and `library.backfill` is true (the backlog follows the pilot). It runs from `.github/workflows/library.yml` (cron `17,37,57 * * * *` AND after every "Deploy to GitHub Pages" run, skipped until 5 minutes after the last run ended, because GitHub skipped the cron for hours). It bills only `CYBERVIEW_FALLBACK_ANTHROPIC_API_KEY`, never the subscription, within `library.api.monthly_usd_cap` ($75 a month, counted apart from the pipeline's fallback cap; `libraryServedNow` / `libraryDecision`). Waves: read 150, audit 150, write 16, review 16; `library.concurrency` 8/6/4/4; `library.run_minutes` 18 on a runner. First run: 150 reads, 109 cards passed the script checks (41 unread: quote or value not found word for word), 15 drafts, $0.66. By the evening the Library page showed reviewed stories.

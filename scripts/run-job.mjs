@@ -23,7 +23,11 @@ import { waitingSince, OVERDUE_MIN } from "./review.mjs";
 
 const MODELS = readJson(join(ROOT, "config", "models.json"), { roles: {}, toolsets: {}, deny: [] });
 const PIPE = readJson(join(ROOT, "config", "pipeline.json"), {});
-const MAXPAR = Math.max(1, Math.min(12, Number(PIPE.max_parallel) || 6));
+/** Pure: how many workers run at once (config/pipeline.json max_parallel, 1 to 18, default 6). The cap was 12 until
+ *  2026-12-11, when the owner chose more research per span to clear the backlog (about 1.5x usage): 16 researchers and
+ *  the span's reviewers, updaters and checkers no longer wait behind a 12-worker limit. */
+export const maxParallel = (pipe = {}) => Math.max(1, Math.min(18, Number((pipe || {}).max_parallel) || 6));
+const MAXPAR = maxParallel(PIPE);
 // owner, 2026-11-21: the "tight" usage level no longer cuts work unless usage_budget.tight_cuts_work is true
 const TIGHT_CUTS = tightCuts(PIPE.usage_budget || {});
 const sh = (cmd, args, ms = 300000, extraEnv = {}) => { const x = spawnSync(cmd, args, { cwd: ROOT, encoding: "utf8", timeout: ms, env: { ...process.env, ...extraEnv, NODE_USE_ENV_PROXY: "1", NO_HOUSEKEEPING: "1", NODE_NO_WARNINGS: "1" } }); return { ok: x.status === 0, stdout: String(x.stdout || ""), out: `${x.stdout || ""}${x.stderr || ""}`.trim().split("\n").filter(Boolean) }; };
@@ -48,14 +52,17 @@ export const leaveCollectToActions = (left, lastCollectAt, freshMin = 25, now = 
 };
 /** Pure: the least time left before the hard stop at which a worker of this role is still started (else its item stays
  *  queued for the next span). Measured 23 to 25 November: researchers take 2 to 4 minutes (p75), reviewers, updaters
- *  and follow-ups 1.5 to 2.5; a worker cut off at the stop writes nothing but is still billed for what it read. */
+ *  and follow-ups 1.5 to 2.5; a worker cut off at the stop writes nothing but is still billed for what it read.
+ *  12 December: researchers were held to 9 minutes while the story and build calls were slow; with those fixed (#522) 96
+ *  researchers took 1.1 minutes at the median and 2.2 at most, and the 9-minute rule left the last third of every
+ *  28-minute span without research (16 of 23 workers not started in the 03:13 cycle). Now 4 minutes. */
 /** Pure: the sorting desk runs in the research span unless config/pipeline.json flow.sort_in_span is false. */
 export const sortInSpan = (pipe) => ((pipe || {}).flow || {}).sort_in_span !== false;
 /** Pure: triagers per span: catch_up.backlog_triagers (or 4), at most half the parallel slots and at least 1. */
 export const sortTriagers = (pipe, maxpar) => { const c = (pipe || {}).catch_up || {}, want = Number(c.backlog_triagers) || 4;
   return Math.max(1, Math.min(want, Math.floor((Number(maxpar) || 2) / 2))); };
 export const minStartMs = (role) => { const b = String(role || "").replace(/-deep$/, "");
-  return b === "researcher" || b === "gap" ? 9 * 6e4 : ["reviewer", "updater", "followup", "fixer"].includes(b) ? 150000 : 90000; };
+  return b === "researcher" || b === "gap" ? 4 * 6e4 : ["reviewer", "updater", "followup", "fixer"].includes(b) ? 150000 : 90000; };
 
 /** Pure: the built-in tools a toolset needs, by name ("Bash(node:*)" -> "Bash"), for claude's --tools. */
 export const builtinTools = (tools) => [...new Set((tools || []).map((t) => String(t).replace(/\(.*$/, "").trim()).filter(Boolean))];
@@ -487,7 +494,7 @@ const planLevel = (b, now = Date.now()) => planLevelFor(b, servedNow(now));
 export function overdueOnly(batches, byId, now = Date.now(), min = OVERDUE_MIN) {
   return (batches || []).map((b) => b.filter((id) => { const e = byId.get(id); return e && now - Date.parse(waitingSince(e)) > min * 6e4; })).filter((b) => b.length);
 }
-/** Pure: the order a cycle starts its research and review workers in. pool() runs at most max_parallel (6) at a time in
+/** Pure: the order a cycle starts its research and review workers in. pool() runs at most max_parallel at a time in
  *  list order, so with researchers listed first a full research queue held every reviewer until the researchers were done
  *  (measured 2026-11-20: published -> second review p90 1099 min). Reviewer 1 (the newest events, review.mjs planBatches)
  *  starts first, then researchers and reviewers alternate. researchers, reviewers: [[role, batch]...]. */

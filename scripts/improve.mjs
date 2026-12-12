@@ -22,7 +22,7 @@ export const BOUNDS = {
   "pipeline.sweep.researchers": [1, 16], "pipeline.sweep.review_workers": [0, 8], "pipeline.sweep.stories_per_researcher": [2, 12], "pipeline.sweep.gap_workers": [0, 3],
   "pipeline.backlog.triagers": [1, 6], "pipeline.backlog.researchers": [1, 6], "pipeline.backlog.leave_for_sweep": [0, 0],
   "pipeline.analyst.workers": [1, 4], "pipeline.analyst.per_worker": [1, 5], "pipeline.review.reviewers": [1, 8], "pipeline.review.events_per_reviewer": [5, 15],
-  "pipeline.max_parallel": [2, 12],
+  "pipeline.max_parallel": [2, 18],
 };
 const getPath = (o, p) => p.split(".").reduce((x, k) => (x == null ? x : x[k]), o);
 const setPath = (o, p, v) => { const ks = p.split("."); let x = o; ks.slice(0, -1).forEach((k) => { x[k] = x[k] && typeof x[k] === "object" ? x[k] : {}; x = x[k]; }); x[ks.at(-1)] = v; };

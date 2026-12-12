@@ -52,3 +52,32 @@ test("scope: an out-of-scope story never reaches 'being checked' and is closed b
   assert.equal(cyber.out_of_scope, "");
   assert.equal(developing([cyber], NOW).length, 1);
 });
+
+test("scope: frauds and scams with no attack on systems are out (owner: 'it needs to be all cyber related')", () => {
+  for (const t of [
+    "Bareilly police arrest MBBS student over digital arrest fraud that cost a retired health worker Rs 80.20 lakh",
+    "Sri Lanka police arrest 119 foreign nationals in Colombo raids over suspected online scams",
+    "Palghar police arrest seven over fake call centre targeting US citizens",
+    "Gurugram police arrest Ludhiana man who allegedly sold his bank account to a cyber-fraud gang",
+    "Keralam Home Minister tells Assembly of 27,455 cyber financial fraud complaints",
+    "Powai police arrest man over fake house-rental fraud tied to more than 28 complaints",
+  ]) assert.match(scopeReason(t), /fraud or scam/, t);
+});
+
+test("scope: phishing, malicious apps, stolen data, BEC and crypto hacks stay in even when called fraud", () => {
+  for (const t of [
+    "Armenia's Cyber Police warn of fake debt SMS leading to phishing site",
+    "Goa police arrest two over fake e-challan APK fraud",
+    "Kosovo man indicted over stolen credit card data sales extradited to the US",
+    "Two men charged over alleged email scheme that diverted state payments",
+    "Hungarian police stop car with SMS blaster used for fake traffic-fine texts",
+    "Elliptic: 8,180 BTC from the Binance theft has gone into coinjoins",
+    "Socket reports 13 malicious NuGet packages targeting developers with fake job assessments",
+    "MAS raises alert level after cybersecurity incidents at two investment firms; urges customers to watch for scam emails",
+  ]) assert.equal(scopeReason(t), "", t);
+});
+
+test("scope: a flaw is always in scope", () => {
+  assert.equal(eventOutOfScope({ category: "vuln", title: "Erlang TLS flaw lets a man-in-the-middle impersonate servers in fraud schemes" }), "");
+  assert.equal(eventOutOfScope({ category: "report", cves: ["CVE-2026-1"], title: "Scam ring used CVE-2026-1" }), "");
+});

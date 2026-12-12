@@ -44,6 +44,9 @@ const strict = process.argv.includes("--strict");   // CI can turn hygiene warni
 // site/data/health.json instead of stopping the build, so one bad record can never keep fresh data off the site.
 // Without the flag (what the jobs run before they commit) any broken record still fails the build.
 const quarantine = process.argv.includes("--quarantine");
+// --check (what a worker runs before it finishes): every record is validated exactly as above and nothing is written.
+// The full build took about 80 s; twenty workers running it at once at the end of a research span left none of them time to finish.
+const checkOnly = process.argv.includes("--check");
 const badEvents = new Set();
 
 function checkEvent(e, path) {
@@ -131,7 +134,7 @@ if (!fx || !fx.rates || !Object.keys(fx.rates).length) warnings.push("fx/usd.jso
 const BUILD_DAY = new Date().toISOString().slice(0, 10);
 const usdMap = (m) => new Map([...m].map(([k, v]) => [k, deepUsd(v, BUILD_DAY, fx)]));   // the Library: the rate of the build day
 // scope (owner, 2026-12-10; scripts/lib/scope.mjs): a crime against people that only uses the internet as a channel
-// (sextortion, child sexual exploitation, romance and investment scams, harassment) is not a cyber event. Its file stays on
+// (sextortion, child sexual exploitation, harassment), and a fraud or scam with no attack on systems or data, is not a cyber event. Its file stays on
 // file (events are never deleted) but it is left out of everything the site shows: the map, the feeds, the archive and Hoot.
 const outOfScope = files.filter((f) => f.e && !f.e.duplicate_of && eventOutOfScope(f.e));
 if (outOfScope.length) warnings.push(`scope: ${outOfScope.length} event(s) on file are outside CyberView's scope and left off the site (scripts/lib/scope.mjs): ${outOfScope.slice(0, 5).map((f) => f.id).join(", ")}${outOfScope.length > 5 ? ", ..." : ""}`);
@@ -371,6 +374,7 @@ const quarantined = quarantine ? errors.splice(0).map((e) => String(e).slice(0, 
 if (quarantined.length) { quarantined.forEach((e) => console.error("quarantined: " + e)); console.error(`\n${quarantined.length} problem(s) quarantined: those records are left out of this build and listed in site/data/health.json. Everything else is published.`); }
 if (quarantine && allEvents.length === 0) errors.push("no valid events at all: refusing to publish an empty map");
 if (errors.length) { errors.forEach((e) => console.error("error: " + e)); console.error(`\nBuild failed: ${errors.length} problem(s). Nothing was written.`); process.exit(1); }
+if (checkOnly) { console.log(`Check passed: ${allEvents.length} events valid, ${warnings.length} hygiene warning(s). Nothing was written (the job's commit runs the full build).`); process.exit(0); }
 
 let backlogNow = null;   // how many stories are waiting for a decision (scripts/backlog.mjs); null when it could not be computed
 // reports the collectors have seen but research has not reached yet (no AI model; the app labels them "being checked").

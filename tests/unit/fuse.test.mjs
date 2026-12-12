@@ -72,3 +72,23 @@ test("donePairs: one or many closures per call (triage timed out closing 120 sto
   assert.equal(donePairs(["1720914f", "x".repeat(500)])[0].why.length, 200);
   assert.deepEqual(donePairs([]), []);
 });
+
+test("stored build: answers only while the lead files are the same and it is under the limit", async () => {
+  const { cacheFresh, saveCache, loadCache, leadSig, CACHE_MIN } = await import("../../scripts/fuse.mjs");
+  const at = Date.parse("2026-12-11T10:00:00Z"), c = { built_at: "2026-12-11T10:00:00Z", sig: "a.jsonl:10", stories: [] };
+  assert.equal(cacheFresh(c, "a.jsonl:10", at + 5 * 6e4), true);
+  assert.equal(cacheFresh(c, "a.jsonl:11", at + 5 * 6e4), false, "a new lead: build again");
+  assert.equal(cacheFresh(c, "a.jsonl:10", at + (CACHE_MIN + 1) * 6e4), false, "too old");
+  assert.equal(cacheFresh(c, "a.jsonl:10", at - 6e4), false, "a build from the future is not trusted");
+  assert.equal(cacheFresh(null, ""), false);
+  assert.equal(cacheFresh({ built_at: c.built_at, sig: c.sig }, c.sig, at), false, "no stories");
+  const { mkdtempSync, rmSync } = await import("node:fs"), { tmpdir } = await import("node:os"), { join } = await import("node:path");
+  const dir = mkdtempSync(join(tmpdir(), "cv-fuse-")), file = join(dir, "stories.json");
+  try {
+    assert.equal(loadCache(file), null, "nothing stored yet");
+    saveCache({ built_at: new Date().toISOString(), leads: 1, stories: [{ id: "0123abcd", urls: ["https://example.org/a"] }] }, file);
+    const back = loadCache(file);
+    assert.equal(back.stories[0].id, "0123abcd");
+    assert.equal(back.sig, leadSig());
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});

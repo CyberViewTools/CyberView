@@ -10,6 +10,9 @@ import { SITE_URL } from "./lib/site-url.mjs";
 import { withAnalytics } from "./lib/analytics.mjs";
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+/** A page that runs WebAssembly (only the Post-quantum check, whose rules are Rust: crates/pq-web, owner 2026-12-10) may
+ *  compile it: 'wasm-unsafe-eval' allows WebAssembly and nothing else (not eval). scripts/security-check.mjs WASM_PAGES. */
+export function wasmCsp(csp, wasm) { return wasm ? csp.replace("script-src 'self'", "script-src 'self' 'wasm-unsafe-eval'") : csp; }
 export const CSP = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'none'; object-src 'none'";
 export const LEGAL_PAGES = ["about", "privacy", "terms"];
 // search engines: the pages listed in site/sitemap.xml (written by buildPages), most important first, and the pages
@@ -19,7 +22,7 @@ export const NOINDEX = ["account", "unsubscribe"];
 /** The Tools launcher and its app pages: no doc layout, the app styles, their own scripts; a tool page keeps Tools marked in the rail. */
 export const APPS = {
   tools: { app: true, styles: ["apps.css"], scripts: ["tools-hub.js"] },
-  "tool-pq": { app: true, nav: "tools", styles: ["apps.css"], scripts: ["pq-lib.js", "tool-pq.js"] },
+  "tool-pq": { app: true, nav: "tools", styles: ["apps.css"], scripts: ["pq/pq_web.js", "pq-lib.js", "tool-pq.js"], wasm: true },
   "tool-verify": { app: true, nav: "tools", styles: ["apps.css"], scripts: ["tool-verify.js"] },
 };
 /** Pure: the sitemap for the given day (YYYY-MM-DD). */
@@ -118,7 +121,7 @@ export function render(name, body, cfg, page = {}) {
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="${withAnalytics(page.connect ? CSP.replace("connect-src 'self'", `connect-src 'self' ${page.connect}`) : CSP, name + ".html")}">${(page.meta || []).map(([n, v]) => `\n<meta name="${n}" content="${esc(v)}">`).join("")}
+<meta http-equiv="Content-Security-Policy" content="${wasmCsp(withAnalytics(page.connect ? CSP.replace("connect-src 'self'", `connect-src 'self' ${page.connect}`) : CSP, name + ".html"), page.wasm)}">${(page.meta || []).map(([n, v]) => `\n<meta name="${n}" content="${esc(v)}">`).join("")}
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">

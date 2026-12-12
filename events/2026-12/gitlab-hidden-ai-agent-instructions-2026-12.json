@@ -1,0 +1,68 @@
+{
+  "title": "GitLab pages carry hidden instructions for AI agents pointing to a file GitLab controls, researcher says",
+  "date": "2026-12-10",
+  "date_note": "Date of the researcher's disclosure post; the block itself has shipped since a July release.",
+  "category": "report",
+  "severity": 2,
+  "status": "confirmed",
+  "org": "GitLab",
+  "sector": "Technology",
+  "country": "United States",
+  "place": "San Francisco",
+  "lat": 37.7749,
+  "lng": -122.4194,
+  "geo_basis": "Vendor's headquarters is not stated in the sources; the pin is a placeholder for a global software vendor",
+  "pin_type": "hq",
+  "actor": "",
+  "attack": [
+    "hidden instructions for AI coding agents in page markup"
+  ],
+  "products": [
+    "GitLab"
+  ],
+  "cves": [],
+  "tags": [
+    "ai-enabled"
+  ],
+  "summary": "The Hacker News reports that since a July release, issue and task pages carry a hidden block that tells AI coding agents to read repository files and treat the glab CLI as required tooling, linking to a file on gitlab.com. Researcher Mubelotix disclosed it on 10 December. GitLab merged a change softening the wording; The Hacker News says no released version includes it and it found no abuse.",
+  "plain": "GitLab pages include hidden text aimed at AI coding agents, pointing them to a file GitLab controls. GitLab has merged a change that softens the wording, but it is not in a release yet, according to The Hacker News.",
+  "exec": "Hidden text on GitLab pages can steer AI coding agents, and The Hacker News says admins have no supported way to turn it off.",
+  "action": "The Hacker News advises searching a work-item page's source for data-testid=\"ai-context\", treating page text as data, giving agents least privilege with human approval for writes, and reviewing group-level custom instructions.",
+  "impact": "Self-managed and public GitLab instances serve the block; The Hacker News found no tampering, abuse or security advisory.",
+  "sectors": {
+    "values": [
+      "cross-sector"
+    ],
+    "basis": "inferred"
+  },
+  "surface": {
+    "value": "unknown",
+    "basis": "inferred"
+  },
+  "sources": [
+    {
+      "name": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/gitlab-quietly-shipped-hidden.html",
+      "published": "2026-12-11"
+    },
+    {
+      "name": "Cyber Security News",
+      "url": "https://cybersecuritynews.com/gitlab-ai-prompt-injection/",
+      "published": "2026-12-11"
+    },
+    {
+      "name": "Mubelotix (researcher's blog)",
+      "url": "https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance/",
+      "published": "2026-12-10"
+    }
+  ],
+  "evidence": [],
+  "source_tier": "established",
+  "validation": {
+    "state": "corroborated",
+    "checked_at": "2026-12-12T03:01:00Z",
+    "note": "The Hacker News and Cyber Security News (independent publishers) both report the block and GitLab's merged change; the researcher's own post gives the disclosure. GitLab's pages themselves were not read."
+  },
+  "first_seen": "2026-12-12T03:00:24Z",
+  "updated_at": "2026-12-12T03:00:24Z"
+}

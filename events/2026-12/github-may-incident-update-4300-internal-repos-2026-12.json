@@ -29,7 +29,7 @@
     "basis": "stated"
   },
   "org": "GitHub",
-  "summary": "GitHub's update on its May 2026 security incident says the attacker copied approximately 4,300 GitHub-internal repositories. GitHub says an employee's laptop had the Nx Console VS Code extension, which auto-updated to a malicious version that harvested a GitHub CLI OAuth token. GitHub says it found no evidence that the attacker accessed data in customer enterprises, organizations, or repositories. Some internal repositories held customer-provided information such as names and business contact details.",
+  "summary": "GitHub's update on its May 2026 security incident says the attacker copied approximately 4,300 GitHub-internal repositories. GitHub says a malicious Nx Console extension update harvested an employee's CLI OAuth token, and the attacker ran unauthorized Actions workflows in 11 internal repositories to extract secrets. It says it found no evidence customer enterprises, organizations or repositories were accessed. Some internal repositories held customer-provided information such as names and business contact details.",
   "plain": "GitHub says an attacker copied approximately 4,300 of its internal repositories after a poisoned code-editor extension leaked a token. It says it found no evidence customer-hosted data was accessed.",
   "exec": "GitHub says approximately 4,300 internal repositories were copied, and some held customer-provided information such as names and business contact details.",
   "action": "GitHub advises that most customers need take no action; those who received its notification should follow that guidance, and anyone using Nx Console should confirm the malicious version was never installed.",
@@ -40,6 +40,12 @@
   "country": "United States",
   "source_tier": "primary",
   "sources": [
+    {
+      "name": "GovInfoSecurity",
+      "url": "https://www.govinfosecurity.com/github-confirms-wider-impact-supply-chain-hack-in-may-a-33688",
+      "published": "2026-12-11",
+      "read_depth": "full"
+    },
     {
       "name": "GitHub Blog: Update on the May 2026 GitHub security incident",
       "url": "https://blog.github.com/security/update-on-the-may-2026-github-security-incident/",
@@ -56,6 +62,10 @@
   "evidence": [
     {
       "url": "https://blog.github.com/security/update-on-the-may-2026-github-security-incident/",
+      "quote": "ran unauthorized GitHub Actions workflows in 11 internal repositories to extract the secrets available to those workflows."
+    },
+    {
+      "url": "https://blog.github.com/security/update-on-the-may-2026-github-security-incident/",
       "quote": "copied approximately 4,300 GitHub-internal repositories"
     }
   ],
@@ -65,7 +75,7 @@
     "note": "GitHub's own post is the primary source; Techzine Europe independently reports the 4,300 figure from GitHub's analysis."
   },
   "first_seen": "2026-12-11T11:21:02Z",
-  "updated_at": "2026-12-11T11:34:24Z",
+  "updated_at": "2026-12-12T02:55:44Z",
   "review": {
     "state": "corrected",
     "at": "2026-12-11T11:34:45Z",

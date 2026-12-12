@@ -1,0 +1,33 @@
+{
+  "id": "home-assistant-2026-12-2-orjson-critical-update-2026-12",
+  "title": "Home Assistant 2026.12.2 fixes critical orjson vulnerabilities; remote access disabled for 2026.12.1 and older",
+  "date": "2026-12-10",
+  "category": "vuln",
+  "status": "confirmed",
+  "severity": 3,
+  "org": "Home Assistant",
+  "summary": "Home Assistant 2026.12.2 fixes critical security vulnerabilities in orjson, a Python JSON library that Trail of Bits disclosed on 10 December. The release replaces orjson with meteorjson, a fork by Trail of Bits that contains the fixes. Home Assistant says there is no evidence the vulnerabilities were exploited in any Home Assistant instance. As a precaution, Nabu Casa disabled remote access through Home Assistant Link for 2026.12.1 and older.",
+  "plain": "Home Assistant released 2026.12.2 to fix critical flaws in a library it uses. Home Assistant says there is no evidence of exploitation. Remote access is switched off for 2026.12.1 and older until users update.",
+  "exec": "Home Assistant says its critical orjson flaws are fixed in 2026.12.2; older versions lose remote access through Home Assistant Link until updated.",
+  "action": "Home Assistant advises updating to 2026.12.2 now; if remote access is disabled while away, re-enable it temporarily from the Nabu Casa Account page and start the update. Update Music Assistant and ESPHome too.",
+  "attack": ["rce"],
+  "products": ["Home Assistant", "orjson", "Music Assistant", "ESPHome"],
+  "tags": ["rce"],
+  "cves": [],
+  "actor": "",
+  "sectors": {"values": ["cross-sector"], "basis": "inferred"},
+  "surface": {"value": "unknown", "basis": "inferred"},
+  "pin_type": "none",
+  "geo_basis": "Home Assistant's location is not stated in the sources.",
+  "sources": [
+    {"name": "Home Assistant", "url": "https://www.home-assistant.io/blog/2026/12/11/critical-security-update-in-home-assistant-2026-12-2/", "published": "2026-12-11", "read_depth": "full"},
+    {"name": "Home Assistant (2026.12 release notes)", "url": "https://www.home-assistant.io/blog/2026/12/02/release-202612/", "published": "2026-12-10", "read_depth": "partial"},
+    {"name": "Cybersecurity News", "url": "https://securityonline.info/home-assistant-2026-12-2-orjson-security-update/", "published": "2026-12-12", "read_depth": "full"}
+  ],
+  "date_note": "The 2026.12.2 section of the release notes is headed 'December 10'; the security post is dated 11 December by its address.",
+  "validation": {"state": "corroborated", "note": "Home Assistant's own security post and release notes (primary) and Cybersecurity News agree on the update, the orjson fix and the remote-access cutoff.", "checked_at": "2026-12-12T02:55:33Z"},
+  "source_tier": "primary",
+  "evidence": [],
+  "first_seen": "2026-12-12T02:55:33Z",
+  "updated_at": "2026-12-12T02:55:33Z"
+}

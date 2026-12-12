@@ -1,82 +1,98 @@
 {
-  "title": "Microsoft says it has observed ARTEX in many of the ASP.NET attacks it reviewed and urges patching plus key and credential replacement",
-  "date": "2026-12-11",
-  "date_note": "Date of Microsoft's blog post; the page gives no earlier day.",
-  "category": "report",
-  "status": "confirmed",
-  "severity": 2,
-  "summary": "Microsoft's security blog says ARTEX, an open-source framework used by both nation-state actors and cybercriminals, belongs to a category of AI-agent offensive frameworks. Microsoft says it has observed ARTEX in many of the ASP.NET attacks it reviewed, and that in one campaign attackers went from initial targeting to highly privileged cloud access in less than three hours. It says attackers who obtain security keys and credentials could retain access after updates are applied.",
-  "plain": "Microsoft says attackers are using the open-source ARTEX AI framework in many of the ASP.NET attacks it reviewed. It warns that patching alone may not remove access if attackers already took keys and credentials.",
-  "exec": "Microsoft says AI-agent tools like ARTEX are speeding up attacks, and that stolen keys and credentials can keep access alive after patching.",
-  "action": "Microsoft advises applying both security updates and restarting servers, restricting network access meanwhile, hunting for persistence, and replacing potentially compromised machine keys and application secrets.",
-  "country": "US",
-  "location": "Redmond, Washington",
-  "lat": 47.674,
-  "lng": -122.1215,
-  "geo_basis": "Microsoft's own post; pin at the vendor's headquarters, Redmond",
-  "pin_type": "agency",
-  "actor": "",
-  "attack": [
-    "AI-agent offensive framework used against ASP.NET and IIS servers"
+ "title": "Microsoft says it has observed ARTEX in many of the ASP.NET attacks it reviewed and urges patching plus key and credential replacement",
+ "date": "2026-12-11",
+ "date_note": "Date of Microsoft's blog post; the page gives no earlier day.",
+ "category": "report",
+ "status": "confirmed",
+ "severity": 2,
+ "summary": "Microsoft's security blog says ARTEX, an open-source framework used by both nation-state actors and cybercriminals, belongs to a category of AI-agent offensive frameworks. Microsoft says it has observed ARTEX in many of the ASP.NET attacks it reviewed, and that in one campaign attackers went from initial targeting to highly privileged cloud access in less than three hours. It says attackers who obtain security keys and credentials could retain access after updates are applied.",
+ "plain": "Microsoft says attackers are using the open-source ARTEX AI framework in many of the ASP.NET attacks it reviewed. It warns that patching alone may not remove access if attackers already took keys and credentials.",
+ "exec": "Microsoft says AI-agent tools like ARTEX are speeding up attacks, and that stolen keys and credentials can keep access alive after patching.",
+ "action": "Microsoft advises applying both security updates and restarting servers, restricting network access meanwhile, hunting for persistence, and replacing potentially compromised machine keys and application secrets.",
+ "country": "US",
+ "location": "Redmond, Washington",
+ "lat": 47.674,
+ "lng": -122.1215,
+ "geo_basis": "Microsoft's own post; pin at the vendor's headquarters, Redmond",
+ "pin_type": "agency",
+ "actor": "",
+ "attack": [
+  "AI-agent offensive framework used against ASP.NET and IIS servers"
+ ],
+ "products": [
+  "ASP.NET",
+  "Internet Information Services (IIS)",
+  "ARTEX"
+ ],
+ "tags": [
+  "ai-enabled",
+  "rce"
+ ],
+ "cves": [
+  "CVE-2026-105519",
+  "CVE-2026-142748"
+ ],
+ "sectors": {
+  "values": [
+   "cross-sector"
   ],
-  "products": [
-    "ASP.NET",
-    "Internet Information Services (IIS)",
-    "ARTEX"
-  ],
-  "tags": [
-    "ai-enabled",
-    "rce"
-  ],
-  "cves": [
-    "CVE-2026-105519",
-    "CVE-2026-142748"
-  ],
-  "sectors": {
-    "values": [
-      "cross-sector"
-    ],
-    "basis": "inferred"
+  "basis": "inferred"
+ },
+ "surface": {
+  "value": "web-app",
+  "basis": "stated"
+ },
+ "sources": [
+  {
+   "name": "Microsoft Security Blog",
+   "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/beyond-patching-protecting-your-business-against-ai-enabled-attacks-like-artex/",
+   "published": "2026-12-11",
+   "read_depth": "full"
+  }
+ ],
+ "evidence": [
+  {
+   "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/beyond-patching-protecting-your-business-against-ai-enabled-attacks-like-artex/",
+   "quote": "In one campaign, attackers went from initial targeting to highly privileged cloud access in less than three hours."
   },
-  "surface": {
-    "value": "web-app",
-    "basis": "stated"
-  },
-  "sources": [
-    {
-      "name": "Microsoft Security Blog",
-      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/beyond-patching-protecting-your-business-against-ai-enabled-attacks-like-artex/",
-      "published": "2026-12-11",
-      "read_depth": "full"
-    }
-  ],
-  "evidence": [
-    {
-      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/beyond-patching-protecting-your-business-against-ai-enabled-attacks-like-artex/",
-      "quote": "In one campaign, attackers went from initial targeting to highly privileged cloud access in less than three hours."
-    },
-    {
-      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/beyond-patching-protecting-your-business-against-ai-enabled-attacks-like-artex/",
-      "quote": "We have observed ARTEX in many of the ASP.NET attacks we reviewed."
-    }
-  ],
-  "source_tier": "primary",
-  "validation": {
-    "state": "primary",
-    "checked_at": "2026-12-12T03:48:53Z",
-    "note": "Microsoft's own post is the only page read."
-  },
-  "first_seen": "2026-12-12T03:48:53Z",
-  "updated_at": "2026-12-12T03:48:53Z",
+  {
+   "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/beyond-patching-protecting-your-business-against-ai-enabled-attacks-like-artex/",
+   "quote": "We have observed ARTEX in many of the ASP.NET attacks we reviewed."
+  }
+ ],
+ "source_tier": "primary",
+ "validation": {
+  "state": "primary",
   "checked_at": "2026-12-12T03:48:53Z",
-  "review": {
-    "state": "passed",
-    "at": "2026-12-12T03:52:59Z",
-    "first_at": "2026-12-12T03:52:59Z",
-    "note": "Compared summary, both evidence quotes, date and action advice with the Microsoft blog post",
-    "flags": [
-      "no-cve-meta"
-    ]
+  "note": "Microsoft's own post is the only page read."
+ },
+ "first_seen": "2026-12-12T03:48:53Z",
+ "updated_at": "2026-12-12T03:55:17Z",
+ "checked_at": "2026-12-12T03:48:53Z",
+ "review": {
+  "state": "passed",
+  "at": "2026-12-12T03:52:59Z",
+  "first_at": "2026-12-12T03:52:59Z",
+  "note": "Compared summary, both evidence quotes, date and action advice with the Microsoft blog post",
+  "flags": [
+   "no-cve-meta"
+  ]
+ },
+ "qa_checked_at": "2026-12-12T03:52:59Z",
+ "cve_meta": [
+  {
+   "id": "CVE-2026-105519",
+   "cvss": 8.1,
+   "epss": 0.09476,
+   "kev": true,
+   "kev_due": "2026-12-13"
   },
-  "qa_checked_at": "2026-12-12T03:52:59Z"
+  {
+   "id": "CVE-2026-142748",
+   "cvss": 9.8,
+   "epss": 0.9999,
+   "kev": true,
+   "kev_due": "2026-12-12"
+  }
+ ]
 }

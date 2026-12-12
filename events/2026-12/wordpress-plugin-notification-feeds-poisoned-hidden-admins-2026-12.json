@@ -5,7 +5,7 @@
   "category": "incident",
   "status": "developing",
   "severity": 2,
-  "summary": "According to Wordfence, as relayed by The Hacker News, attackers controlled the remote notification feeds of eight WordPress plugins and used them to run JavaScript in an administrator's browser that creates rogue admin accounts. Wordfence says plugin source code on WordPress.org was not modified. It says the malicious notice has so far executed only on Kubio. The WordPress Plugins Team temporarily disabled downloads for six of the plugins.",
+  "summary": "According to Wordfence, as relayed by The Hacker News, attackers controlled the remote notification feeds of eight WordPress plugins and used them to run JavaScript in an administrator's browser that creates rogue admin accounts. Wordfence says plugin code on WordPress.org was not modified. It says the malicious notice has so far executed only on Kubio. The Hacker News says downloads were disabled for six plugins; webhosting.today says all eight listings were closed.",
   "plain": "Wordfence says attackers tampered with message feeds used by eight WordPress plugins, so that an administrator viewing a notice could trigger the creation of hidden admin accounts on the site.",
   "exec": "Per Wordfence, the plugin vendor's own notification feeds were controlled by attackers, so sites using the eight plugins could get hidden admin accounts without any plugin update.",
   "action": "Wordfence advises checking for suspicious admin accounts and unexpected files; if found, remove them, rotate all administrator passwords and invalidate active sessions.",
@@ -49,17 +49,28 @@
       "url": "https://thehackernews.com/2026/12/hackers-poison-wordpress-plugin.html",
       "published": "2026-12-09",
       "read_depth": "full"
+    },
+    {
+      "name": "webhosting.today",
+      "url": "https://webhosting.today/2026/12/07/attackers-used-notices-from-wordpress-plugin-kubio-to-add-hidden-admins/",
+      "published": "2026-12-07",
+      "read_depth": "full"
     }
   ],
   "validation": {
-    "state": "single_source",
-    "checked_at": "2026-12-10T18:07:51Z",
-    "note": "Only The Hacker News was read (relaying Wordfence). The Wordfence post and the cysecurity.news article did not load in this run."
+    "state": "corroborated",
+    "checked_at": "2026-12-12T19:50:39Z",
+    "note": "The Hacker News and webhosting.today, two publishers, each relay Wordfence's findings on the eight plugins and Kubio-only execution. The Wordfence post itself was not read. They differ on downloads: The Hacker News says six plugins were disabled, webhosting.today says WordPress.org closed all eight listings."
   },
   "source_tier": "established",
-  "evidence": [],
+  "evidence": [
+    {
+      "url": "https://webhosting.today/2026/12/07/attackers-used-notices-from-wordpress-plugin-kubio-to-add-hidden-admins/",
+      "quote": "Kubio AI Page Builder | Notice served and executed | 80,000+ | 2.9.5.1"
+    }
+  ],
   "first_seen": "2026-12-10T18:07:51Z",
-  "updated_at": "2026-12-10T18:07:51Z",
+  "updated_at": "2026-12-12T19:50:39Z",
   "review": {
     "state": "passed",
     "at": "2026-12-10T18:42:04Z",

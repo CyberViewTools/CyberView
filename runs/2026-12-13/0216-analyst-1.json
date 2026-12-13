@@ -1,0 +1,33 @@
+{
+  "job": "analyst-1",
+  "started_at": "2026-12-13T02:16:35Z",
+  "finished_at": "2026-12-13T02:19:13Z",
+  "model": "claude-opus-5-5",
+  "searches": [
+    "IIS2Bleed CVE-2026-145705 HTTP.sys",
+    "SANS ISC diary iis2bleed HTTP.sys December 2026",
+    "dnsc.ro alerta Microsoft CVE-2026-145705"
+  ],
+  "pages_read": [
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-145705", "title": "CVE Program record CVE-2026-145705", "used_in": "CVE-2026-145705"},
+    {"url": "https://api.msrc.microsoft.com/sug/v2.0/en-US/vulnerability?$filter=cveNumber eq 'CVE-2026-145705'", "title": "MSRC Security Update Guide data for CVE-2026-145705", "used_in": "CVE-2026-145705"},
+    {"url": "https://cert-portal.siemens.com/productcert/html/ssa-774070.html", "title": "Siemens SSA-774070", "used_in": "CVE-2026-145705"},
+    {"url": "https://orca.security/resources/blog/iis2bleed-windows-http-sys-flaw-chains-memory-leak-into-unauthenticated-rce-on-iis-servers/", "title": "Orca Security: IIS2Bleed", "used_in": "CVE-2026-145705"},
+    {"url": "https://thehackernews.com/2026/12/iis2bleed-researchers-turn-75-rated.html", "title": "The Hacker News: IIS2Bleed", "used_in": "CVE-2026-145705"}
+  ],
+  "added": ["CVE-2026-145705"],
+  "updated": [],
+  "skipped": [],
+  "open_leads": [
+    {"title": "DNSC primary alert on CVE-2026-142748 and CVE-2026-145705", "url": "https://dnsc.ro/citeste/", "note": "dnsc.ro returned 403; the alert is known only from Observator and Digi24. If a later run can read it, add it to the analysis as a government source.", "priority": "low"},
+    {"title": "IIS2Bleed researchers' exploit release", "url": "https://thehackernews.com/2026/12/iis2bleed-researchers-turn-75-rated.html", "note": "Researchers plan to publish their exploit later; when they do, update exploitation_status and raise the priority to immediate.", "priority": "high"},
+    {"title": "Hotpatch KB numbers for CVE-2026-145705", "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145705", "note": "Secondary sources disagree on the KB numbers (KB5134633 or KB5134635 for Server 2025); the MSRC page loaded empty, so they were left out.", "priority": "low"}
+  ],
+  "failed_sites": [
+    "msrc.microsoft.com update-guide page (loaded empty; read through the MSRC API instead)",
+    "bleepingcomputer.com (403)",
+    "dnsc.ro (403)",
+    "radar.cloudflare.com (403)"
+  ],
+  "notes": "Wrote the analysis for CVE-2026-145705 (IIS2Bleed). Exploitation status is 'none reported': the 'exploitation reported' flag in the assignment comes from the DNSC event, and that report concerns CVE-2026-142748 (NemesIIS). Priority is set to urgent, not immediate, because the flaw is internet-facing but has no known exploitation and no public exploit. The worker guard refused 'node scripts/analyst.mjs check CVE-2026-145705' because analyst.mjs is not on the worker script list. As a substitute, I ran 'node scripts/build.mjs --check', which lists the analysis's warnings. I fixed the four length warnings it named, and the check now passes with no warnings for this file. A first command that included 'ls' was also refused by the guard. I opened no exploit repositories."
+}

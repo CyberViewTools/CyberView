@@ -1,5 +1,6 @@
 {
-  "title": "Pulsedive: SCMBANKER PowerShell toolkit targets customers of Mexican financial institutions via ClickFix",  "date": "2026-12-08",
+  "title": "Pulsedive: SCMBANKER PowerShell toolkit targets customers of Mexican financial institutions via ClickFix",
+  "date": "2026-12-08",
   "date_note": "Dated by Pulsedive's analysis of 8 December 2026. Elastic Security Labs first published the research on 8 July 2026; this event records Pulsedive's December analysis.",
   "category": "report",
   "severity": 2,
@@ -39,7 +40,7 @@
   ],
   "cves": [],
   "summary": "Pulsedive's analysis, which credits Elastic, describes SCMBANKER, a PowerShell toolkit targeting customers of Mexican financial institutions. GBHackers reports that victims are lured to a fake CAPTCHA page using ClickFix instructions, and that clipboard modules swap copied bank account and card numbers for attacker-controlled values. Cybersecurity News says the group behind it is unknown.",
-  "plain": "A reported malware kit tricks Mexican bank users into pasting a command, then watches bank windows and swaps copied account and card numbers. The article says who is behind it is unknown.",
+  "plain": "A reported malware kit lures customers of Mexican financial institutions to a fake CAPTCHA page, and clipboard modules swap copied bank account and card numbers. Cybersecurity News says who is behind it is unknown.",
   "exec": "Customers of Mexican financial services are targeted by a PowerShell kit that redirects payments, according to Pulsedive's analysis as relayed by Cybersecurity News.",
   "action": "Pulsedive advises deploying mitigations against ClickFix, detecting calls that attempt to access clipboard data and enabling PowerShell Script Block Logging.",
   "sources": [
@@ -84,14 +85,19 @@
   },
   "source_tier": "established",
   "first_seen": "2026-12-12T04:02:44Z",
-  "updated_at": "2026-12-13T20:18:49Z",
+  "updated_at": "2026-12-13T20:22:56Z",
   "checked_at": "2026-12-13T20:18:49Z",
   "review": {
-    "state": "passed",
-    "at": "2026-12-12T04:07:25Z",
+    "state": "corrected",
+    "at": "2026-12-13T20:23:03Z",
     "first_at": "2026-12-12T04:07:25Z",
-    "note": "Compared targets, ClickFix delivery, clipboard swap, Elastic REF6045, unknown operators and advice against Cybersecurity News; single source stated correctly",
-    "flags": []
+    "note": "plain said bank windows are watched, a fact not in the summary; reworded to match the summary and attributed the unknown-actor point. Title, date, sources, advice and validation match Pulsedive, Elastic, GBHackers and Cybersecurity News",
+    "flags": [],
+    "categories": [
+      "unsourced",
+      "attribution",
+      "misstated"
+    ]
   },
-  "qa_checked_at": "2026-12-12T04:07:25Z"
+  "qa_checked_at": "2026-12-13T20:23:03Z"
 }

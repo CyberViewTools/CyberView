@@ -1,9 +1,9 @@
 {
   "title": "SOCRadar says a NemesIIS operator planted in-memory loaders on 532 IIS servers in 56 countries",
-  "summary": "SOCRadar says it analyzed files the operator left exposed on its own server and found the operator planted in-memory loaders on 532 internet-facing IIS servers in 56 countries. It says 23 organizations lost domain credential databases. SOCRadar says the operator is unattributed and that targeted attempts began on December 9, the day after Microsoft's fix.",
+  "summary": "SOCRadar says it analyzed files the operator left exposed on its own server and found the operator planted in-memory loaders on 532 internet-facing IIS servers in 56 countries. It says 23 organizations lost domain credential databases. Separately, Huntress says it has seen at least 3,395 servers in about 3,066 organizations affected, and does not attribute the activity to a named actor.",
   "plain": "A security firm says it found files an attacker left exposed, showing hidden code planted on 532 internet-facing IIS web servers in 56 countries. It says the attacker is unidentified.",
   "exec": "SOCRadar reports 532 internet-facing IIS servers in 56 countries were infected and 23 organizations lost domain credential databases; these are its own findings.",
-  "action": "SOCRadar advises applying the December 8 .NET Framework updates on every IIS server running classic ASP.NET, recycling application pools and restarting IIS on exposed servers, and checking IIS logs from December 4.",
+  "action": "Huntress advises installing both the December 8 .NET Framework update and the December 10 out-of-band IIS update, then rebooting; SOCRadar advises checking IIS logs from December 4.",
   "sectors": {
     "values": [
       "cross-sector"
@@ -38,6 +38,12 @@
       "url": "https://socradar.io/blog/global-nemesiis-pandemic/",
       "published": "2026-12-12",
       "read_depth": "full"
+    },
+    {
+      "name": "Huntress",
+      "url": "https://huntress.com/blog/nemesiis-exploitation-iis-aspnet",
+      "published": "2026-12-12",
+      "read_depth": "full"
     }
   ],
   "evidence": [
@@ -48,6 +54,10 @@
     {
       "url": "https://socradar.io/blog/global-nemesiis-pandemic/",
       "quote": "23 organizations lost domain credential databases"
+    },
+    {
+      "url": "https://huntress.com/blog/nemesiis-exploitation-iis-aspnet",
+      "quote": "As of December 12 at 13:33 UTC, we have seen at least 3,395 servers in about 3,066 organizations under 1,584 partners"
     }
   ],
   "category": "report",
@@ -58,7 +68,7 @@
   "severity": 3,
   "actor": "",
   "first_seen": "2026-12-12T17:07:24Z",
-  "updated_at": "2026-12-13T03:20:24Z",
+  "updated_at": "2026-12-13T22:38:36Z",
   "review": {
     "state": "passed",
     "at": "2026-12-13T03:38:45Z",

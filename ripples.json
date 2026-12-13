@@ -1,22 +1,22 @@
 {
- "generated_at": "2026-12-12T12:30:00Z",
+ "generated_at": "2026-12-13T11:50:00Z",
  "items": [
   {
    "event_id": "dotnet-aspnet-cve-2026-142748-ncsc-warning-2026-12",
    "basis": "stated",
    "direct": [
-    "The UK NCSC and CISA say ASP.NET flaw CVE-2026-142748 (NemesIIS) in .NET Framework is actively exploited. Huntress counts 3,247 affected servers in about 2,945 organizations, and Check Point saw more than 625,000 attempts in 30 hours (stated)."
+    "The UK NCSC and CISA say ASP.NET flaw CVE-2026-142748 (NemesIIS) in .NET Framework is actively exploited. Huntress counts 3,247 affected servers in about 2,945 organizations, and SOCRadar says one operator planted in-memory loaders on 532 IIS servers in 56 countries (stated)."
    ],
    "downstream": [
     "Public services taken offline: Puerto Rico's Prits isolated servers, Serbia restricted eUprava, and Fort Wayne-Allen County took portals down while patching (stated by each).",
-    "Follow-on AI-agent activity: Bitdefender saw suspected agentic activity at about one in seven of 655 organizations, and Microsoft saw ARTEX in many ASP.NET attacks (stated by each vendor).",
-    "Ransomware use, per Security.nl citing the US government (stated); data theft notices naming NemesIIS in the coming weeks (inferred).",
-    "Access kept after patching through stolen machine keys and credentials (stated as a risk by Microsoft and Help Net Security)."
+    "Domain credential databases taken from 23 organizations, per SOCRadar (stated), so access may outlast patching (inferred).",
+    "Follow-on AI-agent activity seen by Bitdefender and Microsoft (stated by each vendor).",
+    "Further government shutdowns citing an unnamed Microsoft flaw, such as France's Treasury (stated by the Treasury; the NemesIIS link is inferred)."
    ],
    "watch_for": [
     "Breach notices that name NemesIIS or CVE-2026-142748",
     "Further exposed attacker workspaces and victim lists",
-    "Reports that ransomware groups have reached cloud tenants from compromised web servers"
+    "Ransomware or domain-wide compromise traced to IIS servers"
    ],
    "who_should_care": [
     "Anyone running ASP.NET on IIS that faces the internet, especially governments and local councils",
@@ -31,13 +31,13 @@
    ],
    "downstream": [
     "Shorter time from a public exploit to cloud compromise, leaving hours rather than days to patch (inferred from Microsoft's and Bitdefender's timings).",
-    "More victims who describe their incidents as AI-driven, as Maryland and Bedag did this week (stated by each; how they established it is not said).",
-    "Government programs aimed at faster patching, such as NSPM-19 and the 90-day federal review (stated as policy; that they respond to ARTEX is inferred)."
+    "More victims who describe their incidents as AI-driven, as Maryland and Bedag did (stated by each; how they established it is not said).",
+    "Government pressure on AI companies and faster patch rules, such as NSPM-19 and Albanese's G20 push (stated as policy; that they respond to ARTEX is inferred)."
    ],
    "watch_for": [
     "Indicators of compromise for ARTEX deployments",
-    "Vendor counts of organizations reached",
-    "Named victims linked to ARTEX by the victim itself"
+    "Named victims linked to ARTEX by the victim itself",
+    "Commitments from AI companies after the G20 meeting"
    ],
    "who_should_care": [
     "Cloud and identity administrators",
@@ -48,15 +48,15 @@
    "event_id": "illinois-state-payments-halted-cgi-advantage-offline-2026-12",
    "basis": "stated",
    "direct": [
-    "CGI took its hosted Advantage environments offline. Illinois, Maine, Iowa and Alaska could not run payments or payroll for a time; Illinois says it was restored on Dec 11 and CGI reported no data leaked (stated)."
+    "CGI took hosted state accounting systems offline. Illinois, Maine, Iowa, Alaska and Massachusetts lost payment or accounting systems for a time; CGI says it is investigating an incident affecting US clients (stated)."
    ],
    "downstream": [
     "Late payments to state staff, retirees, vendors and Medicaid providers (stated for Illinois and Maine).",
     "Fraudsters posing as states or CGI to 'update' payee bank details while payments are delayed (inferred).",
-    "Reviews of hosted ERP dependence by other CGI Advantage customers (inferred)."
+    "Reviews of hosted ERP dependence by other CGI clients (inferred)."
    ],
    "watch_for": [
-    "CGI's account of what threatened the environment",
+    "CGI's account of what threatened its environment",
     "Any data-exposure notice from a CGI client",
     "Further states naming CGI"
    ],
@@ -66,20 +66,20 @@
    ]
   },
   {
-   "event_id": "maryland-state-of-emergency-ai-driven-cyber-incidents-beacon-2026-12",
+   "event_id": "ssa-cuts-state-unemployment-connections-cyberattacks-2026-12",
    "basis": "stated",
    "direct": [
-    "Maryland declared a state of emergency over what it calls AI-driven incidents; the BEACON unemployment system is offline with no restoration date (stated)."
+    "AP reports the Social Security Administration cut computer connections to state unemployment programs to protect its data from attacks on state systems; systems remained offline in Kansas, Maryland, Missouri and Texas (stated)."
    ],
    "downstream": [
-    "Delayed unemployment benefits in Maryland and other states whose portals are down (stated for Maryland; AP reports attacks in at least 17 states).",
+    "Slower identity checks and benefit payments in states that rely on SSA data (inferred).",
     "Benefit fraud and phishing that impersonate state labour departments (inferred).",
-    "Federal criminal investigation led by the Labor Department (stated)."
+    "A federal criminal investigation (stated)."
    ],
    "watch_for": [
+    "SSA's criteria for restoring access to each state",
     "Notices of data exposure from state labour departments",
-    "A named attacker or entry point",
-    "Federal guidance for state benefit systems"
+    "A named attacker or entry point"
    ],
    "who_should_care": [
     "State labour and benefit agencies",
@@ -90,7 +90,7 @@
    "event_id": "ryanair-apexx-third-party-data-breach-2026-12",
    "basis": "stated",
    "direct": [
-    "Ryanair says a breach at payment provider APEXX exposed names, contact details and booking references of about 500,000 customers, with no payment information involved; Reuters, citing the FT, says about 75,000 Jet2 customers were also affected (stated)."
+    "Ryanair says a breach at payment provider APEXX exposed names, contact details and booking references of about 500,000 customers; about 75,000 Jet2 and about 100 Virgin Atlantic customers are reported affected (stated, the latter two via the FT)."
    ],
    "downstream": [
     "Phishing that quotes real booking references to collect card details or 'refund' fees (inferred).",
@@ -103,6 +103,25 @@
    "who_should_care": [
     "Airline and travel customers",
     "Merchants using APEXX for payments"
+   ]
+  },
+  {
+   "event_id": "saxo-au10tix-identity-documents-data-breach-2026-12",
+   "basis": "inferred",
+   "direct": [
+    "Saxo says identity documents and other data held by verification provider AU10TIX were copied; AU10TIX says attackers used legitimate verification links issued to one of its customers and a since-fixed flaw (stated)."
+   ],
+   "downstream": [
+    "Disclosures by other firms that use AU10TIX for identity checks (inferred; no other client is named yet).",
+    "Identity documents reused for fraudulent account openings (inferred)."
+   ],
+   "watch_for": [
+    "AU10TIX's statement on how many clients were affected",
+    "Further firms naming AU10TIX"
+   ],
+   "who_should_care": [
+    "Banks, brokers and platforms that outsource identity checks",
+    "Customers who uploaded ID documents"
    ]
   },
   {
@@ -150,7 +169,7 @@
     "Norway's PST took over the investigation of November hacks on two companies' cooling systems, suspected to have been done for a foreign state (stated)."
    ],
    "downstream": [
-    "Spoiled food or medicines where refrigeration controllers are reachable online (inferred from earlier cases such as the Slovenian meat plant).",
+    "Spoiled food or medicines where refrigeration controllers are reachable online (inferred from earlier cases).",
     "EU pressure on connected cooling equipment under the Cyber Resilience Act, as Virkkunen signalled (stated as concern; outcome inferred)."
    ],
    "watch_for": [

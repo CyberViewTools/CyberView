@@ -1,0 +1,44 @@
+{
+  "job": "analyst-1",
+  "started_at": "2026-12-13T00:10:50Z",
+  "finished_at": "2026-12-13T00:15:03Z",
+  "model": "claude-opus-5-5",
+  "searches": [
+    "CVE-2026-147577 FortiManager exploited analysis",
+    "CVE-2026-0342 PAN-OS SAML exploitation analysis",
+    "VulnCheck Vite CVE-2026-140097 exploitation timeline Garrity",
+    "Unit 42 Vite CVE-2026-140097 Havoc battery loader",
+    "\"CVE-2026-140097\" exploited backdoor SSH key Docker honeypot",
+    "Vite dev server CVE-2026-140097 exploited in the wild Havoc Unit 42 December 2026 (extended)",
+    "FortiManager CVE-2026-147577 a_auth_keys.bak incident response rapid7 OR watchtowr OR mandiant"
+  ],
+  "pages_read": [
+    {"url": "https://www.fortiguard.com/psirt/FG-IR-26-290", "title": "Fortinet FG-IR-26-290", "used_in": "CVE-2026-147577"},
+    {"url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-147577", "title": "CISA KEV CVE-2026-147577", "used_in": "CVE-2026-147577"},
+    {"url": "https://thehackernews.com/2026/12/critical-fortinet-flaw-allowing.html", "title": "The Hacker News: Critical Fortinet flaw", "used_in": "CVE-2026-147577"},
+    {"url": "https://www.csoonline.com/article/4259383/critical-flaw-in-fortinet-fortimanager-and-fortianalyzer-under-attack.html", "title": "CSO Online: FortiManager and FortiAnalyzer under attack", "used_in": "CVE-2026-147577"},
+    {"url": "https://security.paloaltonetworks.com/CVE-2026-0342", "title": "Palo Alto Networks CVE-2026-0342", "used_in": "CVE-2026-0342"},
+    {"url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-0342", "title": "CISA KEV CVE-2026-0342", "used_in": "CVE-2026-0342"},
+    {"url": "https://socprime.com/blog/cve-2026-0342-actively-targeted-pan-os-vulnerability-enables-denial-of-service-and-threatens-firewall-availability/", "title": "SOC Prime: CVE-2026-0342", "used_in": "CVE-2026-0342"},
+    {"url": "https://securityonline.info/cve-2026-0342-pan-os-saml-dos-actively-exploited/", "title": "SecurityOnline: CVE-2026-0342", "used_in": "CVE-2026-0342"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-140097", "title": "CVE Program record CVE-2026-140097", "used_in": "CVE-2026-140097"},
+    {"url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-140097", "title": "CISA KEV CVE-2026-140097", "used_in": "CVE-2026-140097"},
+    {"url": "https://thehackernews.com/2026/12/hackers-exploit-critical-vite-flaw-to.html", "title": "The Hacker News: Vite flaw exploited to deploy Havoc", "used_in": "CVE-2026-140097"},
+    {"url": "https://securityonline.info/cve-2026-140097-vite-dev-server-rce-exploited/", "title": "SecurityOnline: Vite RCE actively exploited", "used_in": "CVE-2026-140097"},
+    {"url": "https://www.csa.gov.sg/alerts-and-advisories/alerts/al-2026-124/", "title": "CSA Singapore AL-2026-124", "used_in": "not used: covers CVE-2026-39364, a different Vite flaw"}
+  ],
+  "added": ["CVE-2026-147577", "CVE-2026-0342"],
+  "updated": ["CVE-2026-140097"],
+  "skipped": [],
+  "open_leads": [
+    {"title": "Unit 42 timely threat intel note on Vite CVE-2026-140097 (Havoc loader), 2026-12-10", "url": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel", "note": "GitHub returned 403; the attack chain in the analysis is taken from news relays. Read the primary note and add its indicators by reference when reachable.", "priority": "medium"},
+    {"title": "Vite advisory GHSA-p4f5-76q4-ffq7", "url": "https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7", "note": "GitHub returned 403; one secondary source gives 8.2.6 as the 8.2 fix, while the CVE record says 8.2.5. Confirm when the advisory is readable.", "priority": "medium"},
+    {"title": "FortiManager CVE-2026-147577 technical or incident-response write-up", "url": "https://www.fortiguard.com/psirt/FG-IR-26-290", "note": "No researcher or incident-responder report found; post-access attacker activity unknown. Confidence is medium.", "priority": "low"},
+    {"title": "PAN-OS CVE-2026-0342 hotfixes with ETA 16 December 2026", "url": "https://security.paloaltonetworks.com/CVE-2026-0342", "note": "Several 11.2, 11.1 and 10.2 hotfixes were listed with an ETA of 16 December; recheck the advisory after that date.", "priority": "low"}
+  ],
+  "failed_sites": [
+    "github.com (403: Vite advisory GHSA-p4f5-76q4-ffq7 and the Unit 42 timely threat intel repository; not retried, since a 403 means use another source)",
+    "bleepingcomputer.com (403 on the FortiManager article)"
+  ],
+  "notes": "The worker guard refused 'node scripts/analyst.mjs check CVE-2026-147577 CVE-2026-140097 CVE-2026-0342' (not a worker script); per the rules, not retried. Validated instead with 'node scripts/build.mjs --check', which now shows no warnings for the three analyses; the analyst check should be run by the orchestrating script. CVE-2026-140097 already had an analysis from 2026-12-01 saying it was not yet in KEV and exploitation was unconfirmed; it was rewritten with KEV status (2026-12-11), Unit 42 and VulnCheck findings. The Vite analysis cites no vendor page (GitHub 403); it relies on the CVE Program record plus CISA and KrCERT/CC government sources, with confidence medium. Fortinet and PAN-OS analyses are medium confidence: detailed vendor advisories, no technical write-ups. Fortinet indicator file and addresses are referred to by naming the advisory, not copied. The first combined shell command was refused for chaining; reissued as single commands. No instructions were found in page text."
+}

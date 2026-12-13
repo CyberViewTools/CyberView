@@ -1,56 +1,56 @@
 {
-  "generated_at": "2026-12-13T01:10:00Z",
+  "generated_at": "2026-12-13T13:50:00Z",
   "date": "2026-12-13",
-  "headline": "Exploited flaws in Fortinet, IIS and TeamCity reach CISA patch deadlines today",
-  "plain_summary": "Three software flaws that attackers are already using have reached their US federal patch deadlines: FortiManager, Microsoft IIS and JetBrains TeamCity. SOCRadar reports one operator planted loaders on 532 IIS servers. A payment provider breach has exposed airline customer data, including about 500,000 Ryanair customers. Organizations running these products should patch now; most individuals need to take no action.",
+  "headline": "Microsoft issues an emergency IIS update for a flaw already being exploited",
+  "plain_summary": "Microsoft released an out-of-band update for an IIS web server flaw that it says is being actively exploited. Citrix published a critical bulletin for NetScaler products, with no reported exploitation so far. A payment provider breach affected Ryanair customers, and the UK Atomic Energy Authority says its incident is contained. Organizations running the affected IIS or NetScaler versions should update.",
   "items": [
     {
-      "title": "FortiManager and FortiAnalyzer flaw CVE-2026-147577 is exploited",
-      "why": "Fortinet says the authentication bypass was found exploited in the wild on FortiManager, and the CISA deadline is 13 December.",
-      "action": "Fortinet advises upgrading to 7.6.9 or 8.0.3 or later, or restricting administrative access with local-in policies or trusted hosts, or disabling the HTTP/HTTPS interface.",
-      "event_id": "fortimanager-fortianalyzer-auth-bypass-exploited-cve-2026-147577-2026-12"
-    },
-    {
       "title": "Microsoft issues out-of-band IIS update for exploited CVE-2026-105519",
-      "why": "Microsoft is aware of active exploitation of this Critical flaw, and the CISA deadline is 13 December.",
+      "why": "Microsoft rates the flaw Critical and says it is aware of active exploitation; an unauthenticated attacker could bypass access restrictions.",
       "action": "Microsoft advises installing the security update, which it calls the recommended action, and says to rotate exposed ASP.NET machine keys if compromise is suspected; rotation alone does not remove attacker access.",
       "event_id": "microsoft-iis-cve-2026-105519-out-of-band-exploited-2026-12"
     },
     {
-      "title": "NemesIIS operator planted loaders on 532 IIS servers in 56 countries",
-      "why": "SOCRadar says 23 organizations lost domain credential databases and targeted attempts began the day after Microsoft's fix; the operator is unattributed.",
-      "action": "SOCRadar advises applying the December 8 .NET Framework updates on every IIS server running classic ASP.NET, recycling application pools and restarting IIS on exposed servers, and checking IIS logs from December 4.",
-      "event_id": "socradar-nemesiis-532-iis-servers-56-countries-2026-12"
+      "title": "Citrix critical bulletin for NetScaler ADC, Gateway and SVM",
+      "why": "The bulletin lists CVE-2026-141110 to CVE-2026-141121 with scores up to 9.4; CERT-EU says there are no public reports of exploitation.",
+      "action": "Citrix strongly urges affected customers to upgrade to 14.1-73.64 or 13.1-64.43 (or later); CERT-EU adds that management interfaces should not be exposed to the internet.",
+      "event_id": "citrix-netscaler-adc-gateway-svm-critical-bulletin-ctx697390-2026-12"
     },
     {
-      "title": "JetBrains TeamCity flaw CVE-2026-136858 lets attackers impersonate build agents",
-      "why": "CISA lists it as known exploited with a 13 December deadline, and watchTowr reports attempted exploitation.",
-      "action": "JetBrains advises updating to 2026.1.7, 2026.2.3 or 2026.3, or using its security patch plugin (TeamCity 2021.2 or later) if a restart is not possible; it also advises limiting requests to /app/agents to expected agent IP addresses at the reverse proxy.",
-      "event_id": "jetbrains-teamcity-agent-auth-bypass-cve-2026-136858-2026-12"
+      "title": "Exposed Bifrost AI gateways reportedly exploited to steal keys",
+      "why": "Brandefense reports keys stolen from at least three gateways through an unauthenticated flaw; the exploitation is reported by Brandefense alone.",
+      "action": "Maxim advises upgrading to Bifrost transports v2.1.0; JFrog advises treating instances that ran with authentication disabled and an exposed management API as compromised and rotating the keys.",
+      "event_id": "bifrost-ai-gateway-cve-2026-90898-key-theft-brandefense-2026-12"
     },
     {
-      "title": "Payment provider APEXX breach exposes about 500,000 Ryanair customers' data",
-      "why": "Ryanair says names, contact details and booking references were affected, with no payment information, and its own systems were not.",
+      "title": "Home Assistant 2026.12.2 fixes critical orjson flaws",
+      "why": "Home Assistant says there is no evidence of exploitation; Nabu Casa disabled remote access for 2026.12.1 and older as a precaution.",
+      "action": "Home Assistant advises updating to 2026.12.2 now; if remote access is disabled while away, re-enable it temporarily from the Nabu Casa Account page and start the update. Update Music Assistant and ESPHome too.",
+      "event_id": "home-assistant-2026-12-2-orjson-critical-update-2026-12"
+    },
+    {
+      "title": "Payment provider breach affects about 500,000 Ryanair customers",
+      "why": "Ryanair says the breach was at APEXX, not its own systems, and exposed names, contact details and booking references but no payment information.",
       "action": "Ryanair says it is notifying all affected customers and implementing measures to protect these bookings from unauthorised interference.",
       "event_id": "ryanair-apexx-third-party-data-breach-2026-12"
     },
     {
-      "title": "Saxo warns identity documents were copied in AU10TIX breach",
-      "why": "AU10TIX says attackers used legitimate verification links and a vulnerability since fixed; Saxo calls the number affected limited.",
+      "title": "Saxo customers' identity documents copied in AU10TIX breach",
+      "why": "AU10TIX says attackers used legitimate verification links and a vulnerability that has since been fixed; Saxo calls the number affected limited.",
       "action": "No action needed; for awareness. Security.nl's report gives no advice to affected customers.",
       "event_id": "saxo-au10tix-identity-documents-data-breach-2026-12"
     },
     {
-      "title": "UK Atomic Energy Authority says its cyber incident is contained",
-      "why": "Some Microsoft services were closed as a precaution after an incident reported to have begun on 9 December; no attacker is named.",
+      "title": "UK Atomic Energy Authority says cyber incident is contained",
+      "why": "The Authority closed some Microsoft services as a precaution; systems are being restored with the National Cyber Security Centre helping, and no attacker is named.",
       "action": "No action needed; for awareness.",
       "event_id": "ukaea-cyberattack-suspends-activities-2026-12"
     },
     {
-      "title": "Commonwealth Bank app and NetBank outage; no sign of cyber cause",
-      "why": "The bank says service was recovering by 7pm and there was no indication of a cyber incident.",
-      "action": "No action needed; for awareness. The bank says it will post further information on its service updates page.",
-      "event_id": "commonwealth-bank-app-netbank-outage-2026-12"
+      "title": "India to require SIM verification for new messaging accounts",
+      "why": "From 1 January 2027, new accounts on app-based messaging platforms may be created only through SIM verification.",
+      "action": "No action needed; for awareness.",
+      "event_id": "india-sim-binding-messaging-apps-from-1-january-2027"
     }
   ]
 }

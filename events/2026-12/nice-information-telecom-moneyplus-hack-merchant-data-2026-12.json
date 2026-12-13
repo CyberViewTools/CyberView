@@ -7,18 +7,19 @@
   "cves": [],
   "cve_meta": [],
   "products": [
-    "Money Plus"
+    "Money Plus",
+    "SAP ERP"
   ],
   "first_seen": "2026-12-12T10:30:11Z",
-  "updated_at": "2026-12-12T10:30:11Z",
+  "updated_at": "2026-12-13T13:22:21Z",
   "category": "incident",
-  "status": "developing",
+  "status": "confirmed",
   "attack": [
     "unauthorized-access"
   ],
   "geo_basis": "country; the payment gateway company is South Korean per Electronic Times (etnews); no city stated",
   "date": "2026-12-10",
-  "title": "Nice Information & Telecommunication reportedly confirms merchant data leaked in hack of its Money Plus service, Electronic Times says",
+  "title": "Nice Information & Telecommunication says an outsider accessed Money Plus and SAP ERP systems; 45,980 records leaked",
   "org": "Nice Information & Telecommunication",
   "sector": "Financial services (payment gateway)",
   "country": "South Korea",
@@ -28,11 +29,16 @@
   "pin_type": "country",
   "severity": 2,
   "source_tier": "established",
-  "summary": "Electronic Times (etnews), in an exclusive, reports that Nice Information & Telecommunication confirmed merchant information leaked in a hacking attack on its Money Plus service on 10 December. The paper says the company found signs of a second leak on 11 December and is analyzing access logs. It reports the company notified financial regulators and temporarily blocked outside access to some services.",
-  "plain": "Electronic Times reports that Korean payment company Nice Information & Telecommunication confirmed merchant information leaked in a hack of its Money Plus service and blocked outside access to some services.",
-  "exec": "Electronic Times reports a Korean payment gateway firm confirmed a merchant data leak from a hack of its Money Plus service, with signs of a second leak still being analyzed.",
-  "action": "No action needed; for awareness. Electronic Times says the company temporarily blocked outside access to some services while it analyzes access logs.",
+  "summary": "Digital Today reports that Nice Information & Telecommunication said an unauthorized outsider accessed its Money Plus merchant service and its terminal shipment management system (SAP ERP). The company says 45,980 personal-data records leaked and that card, account and resident registration numbers were not included. Electronic Times reported the company confirmed the leak on 10 December and notified financial regulators.",
+  "plain": "Korean payment company Nice Information & Telecommunication says an outsider accessed two of its systems and 45,980 personal-data records leaked. It says card and account numbers were not included.",
+  "exec": "The company says 45,980 personal-data records leaked from two systems, without card or account numbers, and it notified regulators.",
+  "action": "No action needed; for awareness. The company says it is notifying affected people individually.",
   "sources": [
+    {
+      "name": "Digital Today",
+      "url": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=722282",
+      "published": "2026-12-13"
+    },
     {
       "name": "Electronic Times (etnews)",
       "url": "https://www.etnews.com/20261212000034",
@@ -45,12 +51,24 @@
     {
       "url": "https://www.etnews.com/20261212000034",
       "quote": "나이스정보통신은 지난 10일 '머니플러스' 서비스를 대상으로 한 해킹 공격으로 가맹점 정보가 유출된 사실을 확인했다."
+    },
+    {
+      "url": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=722282",
+      "quote": "나이스정보통신, 가맹점·임직원 개인정보 4만5980건 유출"
+    },
+    {
+      "url": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=722282",
+      "quote": "권한 없는 외부인이 가맹점 부가서비스 '머니플러스'와 단말기 출고관리 시스템(SAP ERP)에 비정상적으로 접근했다."
+    },
+    {
+      "url": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=722282",
+      "quote": "카드번호, 계좌번호, 주민등록번호 등 금융거래 정보는 포함되지 않았다."
     }
   ],
   "validation": {
-    "state": "single_source",
-    "checked_at": "2026-12-12T10:30:11Z",
-    "note": "Only Electronic Times (etnews) read; the company's own notice and the regulators' statements were not read and no second publisher was found."
+    "state": "corroborated",
+    "checked_at": "2026-12-13T13:22:21Z",
+    "note": "Electronic Times (etnews) and Digital Today independently report the company's confirmation of the leak; the company's own notice was not read."
   },
   "sectors": {
     "values": [
@@ -61,13 +79,5 @@
   "surface": {
     "value": "unknown",
     "basis": "inferred"
-  },
-  "review": {
-    "state": "passed",
-    "at": "2026-12-12T10:33:37Z",
-    "first_at": "2026-12-12T10:33:37Z",
-    "note": "Compared 10 Dec date, merchant data leak, second leak signs on 11 Dec, FSC/FSS notice, blocked access and evidence quote with etnews",
-    "flags": []
-  },
-  "qa_checked_at": "2026-12-12T10:33:37Z"
+  }
 }

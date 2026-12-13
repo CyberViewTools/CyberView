@@ -12,16 +12,23 @@
   "skipped": [],
   "open_leads": [
     {
-      "title": "CVE-2026-33825 exploit on Sploitus",
-      "url": "https://sploitus.com/exploit?id=04235E12-FBF6-5D22-998C-EAE52D5C8EA7",
-      "note": "Sploitus refuses automated readers and is an exploit index, not a primary source; not opened. Find the original exploit repository report if needed.",
-      "priority": "low"
+      "title": "Israel Hayom Samsung 150,000 records",
+      "url": "https://www.israelhayom.co.il/tech/tech-news/article/22047635",
+      "note": "403 twice",
+      "priority": "medium"
+    },
+    {
+      "title": "La Vanguardia HM Hospitales",
+      "url": "https://www.lavanguardia.com/economia/20261213/11707295/hm-hospitales-alerta-filtracion-datos-personales-salud-pacientes.html",
+      "note": "fetch blocked twice; could be second publisher",
+      "priority": "medium"
     }
   ],
   "failed_sites": [
-    "sploitus.com (not opened per rule)"
+    "israelhayom.co.il",
+    "lavanguardia.com"
   ],
-  "notes": "Only assigned page was sploitus; recorded unreachable.",
-  "worker_role": "updater-deep",
+  "notes": "Both pages unreachable; no events changed. A shell command with a heredoc was refused by the worker guard (redirection), so the log was written with the file tool.",
+  "worker_role": "updater",
   "worker_model": "sonnet"
 }

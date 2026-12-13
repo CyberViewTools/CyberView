@@ -1,0 +1,28 @@
+{
+  "job": "advisory",
+  "started_at": "2026-12-13T05:40:00Z",
+  "finished_at": "2026-12-13T05:50:00Z",
+  "model": "claude-sonnet-5-5",
+  "searches": [],
+  "pages_read": [
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-140097", "title": "CVE Program record", "used_in": "CVE-2026-140097"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-145717", "title": "CVE Program record", "used_in": "CVE-2026-145717"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-136858", "title": "CVE Program record", "used_in": "CVE-2026-136858"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-142748", "title": "CVE Program record", "used_in": "none (no vendor advisory loaded, no guide written)"},
+    {"url": "https://techcommunity.microsoft.com/blog/integrationsonazureblog/rotating-credentials-in-azure-api-management/4575478", "title": "Rotating credentials in Azure API Management", "used_in": "none (general how-to, does not mention the CVE)"}
+  ],
+  "added": [],
+  "updated": [],
+  "skipped": [
+    {"title": "CVE-2026-139934 Azure APIM", "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-139934", "reason": "MSRC page empty; the linked Azure blog is a general credential-rotation guide, not the advisory"}
+  ],
+  "open_leads": [
+    {"title": "CVE-2026-142748 .NET Framework", "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748", "note": "MSRC page empty. CVE record cites Siemens SSA-774070 (https://cert-portal.siemens.com/productcert/html/ssa-774070.html) and a Huntress blog; no guide written", "priority": "high"},
+    {"title": "CVE-2026-144435 F5 AI Guardrails", "url": "https://my.f5.com/manage/s/article/K000163962", "note": "F5 page did not render; not tried via cveawg", "priority": "low"},
+    {"title": "CVE-2026-139934 Azure APIM", "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-139934", "note": "MSRC empty", "priority": "medium"},
+    {"title": "Re-read vendor pages for CVE-2026-136858, CVE-2026-140097, CVE-2026-145717", "url": "https://my.f5.com/manage/s/article/K000163963", "note": "Guides written from the CVE Program record only (summary depth) because JetBrains blog and GitHub returned 403 and F5 did not render. Upgrade to full guides (check steps, workarounds, compromise signs) when vendor pages load", "priority": "medium"},
+    {"title": "Other unguided KEV entries from the last 45 days", "url": "", "note": "CVE-2026-133968, CVE-2026-134624, CVE-2026-125350, CVE-2026-124194, CVE-2026-115731, CVE-2026-114713, CVE-2026-111497 not reached", "priority": "low"}
+  ],
+  "failed_sites": ["blog.jetbrains.com (403)", "github.com (403)", "my.f5.com (no render)", "msrc.microsoft.com (empty)"],
+  "notes": "Worker guard blocks ls and cat, so unguided CVEs were found with Glob and Read. Three guides written from the CVE Program record, as the CVE RECORDS rule allows when no advisory loads; they are marked summary and hold only what the record states. Exposure is 'internet' from the network vectors in the kev records; exploit_public false because no source read said code is public."
+}

@@ -1,0 +1,69 @@
+{
+  "job": "sweep-r2",
+  "started_at": "2026-12-13T01:10:00Z",
+  "finished_at": "2026-12-13T01:20:00Z",
+  "model": "claude-sonnet-5-5",
+  "searches": [
+    "国税庁 公売 電子入札システム 不正アクセス 232人 個人情報",
+    "National Tax Agency Japan unauthorized access public auction bidding system personal information 232",
+    "国税庁 公売システム 個人情報 漏えい 不正アクセス 12月11日"
+  ],
+  "pages_read": [
+    {
+      "url": "https://cybersecurity-jp.com/news/120758",
+      "title": "NTA public auction system leak",
+      "used_in": "japan-nta-public-auction-system-data-leak-2026-12"
+    },
+    {
+      "url": "https://kumanichi.com/articles/2067241",
+      "title": "Kyodo via Kumamoto Nichinichi: NTA website stopped",
+      "used_in": "context only"
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-150683",
+      "title": "CVE record Incus",
+      "used_in": "closed"
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-150464",
+      "title": "CVE record BeikeShop",
+      "used_in": "closed"
+    }
+  ],
+  "added": [
+    "japan-nta-public-auction-system-data-leak-2026-12"
+  ],
+  "updated": [],
+  "skipped": [
+    {
+      "title": "CVE-2026-150683 Incus",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-150683",
+      "reason": "no exploitation, urgent notice or wide use stated"
+    },
+    {
+      "title": "CVE-2026-150464 BeikeShop",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-150464",
+      "reason": "medium severity, niche product, no exploitation stated"
+    }
+  ],
+  "open_leads": [
+    {
+      "title": "Incus GHSA-9m5m-cr24-m367 / Vulners exploit listing",
+      "url": "https://github.com/lxc/incus/security/advisories/GHSA-9m5m-cr24-m367",
+      "note": "github.com answered 403; whether public exploit code exists is unconfirmed",
+      "priority": "low"
+    },
+    {
+      "title": "NTA own notice on public auction system leak",
+      "url": "https://www.nta.go.jp/",
+      "note": "not found; event is single_source; related outage event japan-nta-website-suspicious-communication-outage-2026-12 is separate",
+      "priority": "medium"
+    }
+  ],
+  "failed_sites": [
+    "github.com (403)"
+  ],
+  "notes": "Github advisories returned 403. Worker guard refused a command with $(...), no workaround attempted.",
+  "worker_role": "researcher-deep",
+  "worker_model": "sonnet"
+}

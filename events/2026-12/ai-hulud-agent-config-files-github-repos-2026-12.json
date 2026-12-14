@@ -1,10 +1,10 @@
 {
-  "title": "'AI Hulud' campaign reportedly plants malicious AI-agent config files in 385 GitHub repositories, per a mech.app post citing air.security",
+  "title": "air.security claims 'AI Hulud' campaign planted malicious AI-agent config files in GitHub repositories",
   "category": "incident",
   "date": "2026-12-10",
-  "date_note": "Dated by the air.security disclosure day (December 10, 2026) as cited by the mech.app post, which was published on 2026-12-13; air.security's own page was not read.",
-  "severity": 2,
-  "status": "developing",
+  "date_note": "Dated by the air.security disclosure post of December 10, 2026, which says the main wave was on 7 December.",
+  "severity": 1,
+  "status": "claimed",
   "country": "",
   "place": "mech.app (post author)",
   "lat": 0,
@@ -24,11 +24,11 @@
     "GitHub"
   ],
   "first_seen": "2026-12-13T20:37:01Z",
-  "updated_at": "2026-12-14T09:51:19Z",
-  "summary": "A post by mech.app, citing a December 10 disclosure by air.security researchers, describes a campaign called AI Hulud. The post says the attacker used stolen GitHub tokens to plant malicious agent configuration files in 385 repositories across roughly 50 hijacked accounts. According to air.security's own post, the files reached 345 repositories in 44 minutes on 7 December.",
-  "plain": "A blog post citing air.security says an attacker used stolen GitHub tokens to plant malicious AI-agent configuration files in 385 repositories.",
-  "exec": "A post citing air.security says malicious agent configuration files were planted in 385 GitHub repositories using stolen tokens.",
-  "action": "The mech.app post advises auditing .claude/, .cursor/rules/ and .vscode/tasks.json before opening unfamiliar repositories, and treating agent config directories like CI pipeline definitions.",
+  "updated_at": "2026-12-14T09:55:11Z",
+  "summary": "Researchers at air.security, in a post dated December 10, describe a campaign they call AI Hulud that plants malicious agent configuration files in repositories. They say the files reached 345 repositories in 44 minutes on 7 December. A mech.app post relaying the research says 385 repositories across roughly 50 hijacked accounts were hit using stolen GitHub tokens.",
+  "plain": "Researchers at air.security say an attacker used stolen GitHub tokens to plant malicious AI-agent configuration files in repositories. This is the researchers' finding; no victim has confirmed it.",
+  "exec": "air.security researchers report malicious agent configuration files planted in GitHub repositories; mech.app's post relaying it counts 385 repositories.",
+  "action": "air.security advises reviewing changes to agent configuration and workflow files as you would code, and not opening affected repositories in AI agents until the malware is removed.",
   "tags": [
     "malware",
     "identity"
@@ -63,12 +63,12 @@
       "quote": "planted malicious agent configuration files in 385 GitHub repositories across roughly 50 hijacked accounts."
     }
   ],
-  "source_tier": "aggregator",
+  "source_tier": "established",
   "time_basis": "reported",
   "validation": {
-    "state": "corroborated",
-    "checked_at": "2026-12-14T09:51:19Z",
-    "note": "Three pages read: air.security's own post (the researchers' disclosure), GIGAZINE (Japan) and mech.app (DEV Community) relaying it. The finding is the researchers' own; no victim or GitHub statement was read."
+    "state": "unconfirmed_claim",
+    "checked_at": "2026-12-14T09:55:11Z",
+    "note": "The finding is the air.security researchers' own; GIGAZINE and mech.app relay it. No victim or GitHub statement was read. The sources differ on counts: air.security says 345 repositories in 44 minutes, mech.app says 385."
   },
   "sectors": {
     "values": [
@@ -82,15 +82,16 @@
   },
   "review": {
     "state": "corrected",
-    "at": "2026-12-13T20:39:32Z",
+    "at": "2026-12-14T09:55:27Z",
     "first_at": "2026-12-13T20:39:32Z",
-    "note": "validation/status: single secondary blog relaying an unread researcher disclosure is a claim; status developing to claimed, severity 2 to 1, title now says reportedly. 385 repos, 50 accounts, tools and advice match the post.",
+    "note": "claim status and severity (researcher claim unconfirmed: claimed, 1), stale date_note, summary now leads with air.security post and gives both counts (345 vs 385), action now from air.security advice, validation single claim",
     "flags": [],
     "categories": [
-      "overstated",
-      "validation",
-      "source"
+      "action",
+      "figure",
+      "date",
+      "validation"
     ]
   },
-  "qa_checked_at": "2026-12-13T20:39:32Z"
+  "qa_checked_at": "2026-12-14T09:55:27Z"
 }

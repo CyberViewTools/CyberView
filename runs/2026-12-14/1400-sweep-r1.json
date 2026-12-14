@@ -1,28 +1,49 @@
 {
-  "job": "sweep-r1",
+  "job": "researcher",
   "started_at": "2026-12-14",
   "finished_at": "2026-12-14",
   "model": "claude-sonnet-5-5",
-  "searches": [],
+  "searches": [
+    "Origin Energy 1Bill cyber attack statement",
+    "1Bill app Origin Energy cyber attack second data breach December 2026"
+  ],
   "pages_read": [
     {
-      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-129838",
-      "title": "CVE record",
-      "used_in": "none"
+      "url": "https://www.financeasia.com/article/origin-energy-and-woolworths-hit-by-cyberattacks-in-australia/508868",
+      "title": "FinanceAsia",
+      "used_in": "none (body covers only Woolworths)"
     }
   ],
   "added": [],
   "updated": [],
   "skipped": [
     {
-      "title": "CVE-2026-129838",
-      "url": "https://vulnerability.circl.lu/vuln/debian-cve-2026-129838",
-      "reason": "low-severity rsyslog flaw, no exploitation or public exploit"
+      "title": "CVE-2026-150510 OneDev",
+      "url": "https://cvefeed.io/vuln/detail/CVE-2026-150510",
+      "reason": "no exploitation or urgent notice"
+    },
+    {
+      "title": "GITEX GLOBAL 2026 quantum",
+      "url": "https://www.intelligentcio.com/blog/2026/12/11/gitex-global-2026-the-battle-to-quantum-proof-the-worlds-infrastructure/",
+      "reason": "not a cyber event"
     }
   ],
-  "open_leads": [],
-  "failed_sites": [],
-  "notes": "curl refused by guard; used WebFetch.",
-  "worker_role": "researcher",
+  "open_leads": [
+    {
+      "title": "Origin Energy 1Bill app cyber attack, second data breach",
+      "url": "https://www.news.com.au/technology/online/hacking/origin-energy-hit-by-second-data-breach-after-cyber-attack-on-1bill-app/news-story/1b1ad72b5ece88d6c8dae6bb2a83502b",
+      "note": "all publisher pages (news.com.au, nine, dailymail, perthnow, couriermail) refused to load; find Origin's own notice or a loadable publisher",
+      "priority": "high"
+    }
+  ],
+  "failed_sites": [
+    "news.com.au",
+    "nine.com.au",
+    "dailymail.com",
+    "perthnow.com.au",
+    "couriermail.com.au"
+  ],
+  "notes": "Worker guard refused a compound shell loop once; reran single commands.",
+  "worker_role": "researcher-deep",
   "worker_model": "sonnet"
 }

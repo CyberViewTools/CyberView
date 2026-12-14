@@ -1,0 +1,56 @@
+{
+  "title": "Google says suspected China-linked PLUME CASTLE used FLASHHILL bootkit on NetScaler appliances that survives firmware upgrades",
+  "date": "2026-12-10",
+  "date_note": "Date of Google's report; the intrusions it describes ran between July 2025 and July 2026.",
+  "duplicate_of": "plume-castle-flashhill-coldstart-gtig-2026-12",
+  "category": "report",
+  "severity": 2,
+  "status": "confirmed",
+  "org": "Google Threat Intelligence Group",
+  "country": "United States",
+  "place": "Mountain View, California",
+  "lat": 37.422,
+  "lng": -122.0841,
+  "pin_type": "researcher",
+  "geo_basis": "Pin at Google's headquarters, the publisher of the report; the sources name no victim location beyond North America and Europe.",
+  "sector": "Telecommunications, aerospace",
+  "sectors": {
+    "values": ["communications", "defense-industrial-base"],
+    "basis": "inferred"
+  },
+  "surface": {
+    "value": "edge-appliance",
+    "basis": "stated"
+  },
+  "actor": "PLUME CASTLE (formerly UNC6851)",
+  "summary": "Google's Threat Intelligence Group describes PLUME CASTLE, a suspected PRC-nexus espionage cluster, and says it assesses with high confidence the activity was by that group. Google says its FLASHHILL bootkit on NetScaler appliances survives standard firmware upgrades and configuration resets. Intrusions between July 2025 and July 2026 targeted telecommunications, aerospace and other organizations in North America and Europe.",
+  "plain": "Google says a suspected China-linked espionage group planted a bootkit on NetScaler gateways that standard firmware upgrades and configuration resets do not remove. Targets were telecommunications, aerospace and others.",
+  "exec": "Google says the bootkit survives standard firmware upgrades and configuration resets on NetScaler appliances, so a normal fix may leave attackers in place.",
+  "action": "Google advises patching SharePoint to the fixed builds for CVE-2026-56164 and following NetScaler's CTX694799 guidance, rebuilding NetScaler appliances rather than cleaning them in place.",
+  "impact": "Telecommunications, aerospace and other organizations in North America and Europe.",
+  "products": ["Citrix NetScaler", "Microsoft SharePoint"],
+  "attack": [],
+  "tags": ["espionage", "malware", "zero-day"],
+  "cves": ["CVE-2026-56164"],
+  "sources": [
+    {
+      "name": "Google Cloud Threat Intelligence",
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/from-edge-appliances-to-fileless-windows-residency-plume-castle-deploys-flashhill-bootkit-and-coldstart-memory-only-framework",
+      "published": "2026-12-10"
+    },
+    {
+      "name": "CSO Online",
+      "url": "https://www.csoonline.com/article/4260369/new-china-linked-spyware-can-outlast-reboots-resets-and-firmware-updates.html",
+      "published": "2026-12-14"
+    }
+  ],
+  "evidence": [],
+  "source_tier": "primary",
+  "validation": {
+    "state": "corroborated",
+    "checked_at": "2026-12-14T13:50:55Z",
+    "note": "Google's own report (primary) read, plus CSO Online's article on it; CSO relays Google and adds comments from two security consultants."
+  },
+  "first_seen": "2026-12-14T13:50:55Z",
+  "updated_at": "2026-12-14T13:50:55Z"
+}

@@ -207,6 +207,7 @@
     d.appendChild(ln);
     return d;
   }
+  var QPAGE = 150, qShown = QPAGE;
   function renderQueue() { safe("queue", drawQueue); }
   function drawQueue() {
     var vis = visibleRows(), box = $("wbList"); box.textContent = ""; paneFill("wbDet", "", null);
@@ -218,9 +219,12 @@
     var over = rows.filter(function (r) { var n = dueLeft(r.f); return n !== null && n < 0; }).length;
     $("wbSummary").textContent = rows.length + " exploited or high-risk flaws ranked" + (inv.length ? " · " + mine + " affect versions you run" + (chk ? " · " + chk + " to check" : "") : "") + " · " + over + " past the federal deadline" + (builtAt ? " · data built " + builtAt.slice(0, 16).replace("T", " ") + " UTC" : "");
     $("wbnQueue").textContent = String(rows.length);
-    $("wbCount").textContent = vis.length === rows.length ? "Highest priority first." : vis.length + " of " + rows.length + " shown.";
+    // every row can be reached (owner, 2026-12-13: all of CISA's known-exploited catalogue): QPAGE rows at a time, with a
+    // button for the next ones, so a list of 1,800 does not stop at the first page
+    var lim = Math.min(vis.length, qShown), match = vis.length === rows.length ? "" : vis.length + " of " + rows.length + " match. ";
+    $("wbCount").textContent = match + (lim < vis.length ? "Showing the first " + lim + ", highest priority first." : "Highest priority first.");
     if (!vis.length) { box.appendChild(el("li", "empty", "Nothing matches. Clear the search or the filter.")); return; }
-    vis.slice(0, 150).forEach(function (r, i) {
+    vis.slice(0, lim).forEach(function (r, i) {
       var f = r.f, open = openCve === f.cve, li = el("li", "wbrow" + (r.m && r.m.state === "clear" ? " clear" : "") + (open ? " on" : ""));
       var b = el("button", "wbhead"); b.type = "button"; b.setAttribute("aria-expanded", open ? "true" : "false");
       var sc = el("span", "wbscore", String(r.score)); sc.title = "Patch queue rank: points out of 100 that order this list (not a CVSS score or the CyberView rating)"; b.appendChild(sc);
@@ -243,6 +247,10 @@
       if (open) paneFill("wbDet", f.cve + (f.name ? " · " + f.name : ""), detail(r));
       box.appendChild(li);
     });
+    if (lim < vis.length) {
+      var more = el("li", "more"), mb = el("button", "btn ghost sm", "Show " + Math.min(QPAGE, vis.length - lim) + " more (" + (vis.length - lim) + " left)"); mb.type = "button";
+      mb.addEventListener("click", function () { qShown += QPAGE; renderQueue(); }); more.appendChild(mb); box.appendChild(more);
+    }
   }
 
   /* ---- my software ---- */
@@ -941,9 +949,9 @@
   }
   VIEWS.forEach(function (k) { $("wbt-" + k).addEventListener("click", function () { tab(k); }); });
   $("wbGoInv").addEventListener("click", function () { tab("inv"); $("wbText").focus(); });
-  var qt = 0; $("wbQ").addEventListener("input", function () { clearTimeout(qt); qt = setTimeout(function () { if (cur === "all") { CV.page = 0; renderAll(); } else renderQueue(); }, 140); });
+  var qt = 0; $("wbQ").addEventListener("input", function () { clearTimeout(qt); qt = setTimeout(function () { if (cur === "all") { CV.page = 0; renderAll(); } else { qShown = QPAGE; renderQueue(); } }, 140); });
   $("wbQ").addEventListener("keydown", function (ev) { if (ev.key === "Enter" && cur === "all") { ev.preventDefault(); lookup(); } });
-  $("wbShow").addEventListener("change", function () { if ($("wbShow").value === "ot") ensureOt().then(renderQueue); else renderQueue(); });
+  $("wbShow").addEventListener("change", function () { qShown = QPAGE; if ($("wbShow").value === "ot") ensureOt().then(renderQueue); else renderQueue(); });
   $("wbFmt").addEventListener("change", function () { huntShown = 12; renderHunt(); });
   $("wbHuntMine").addEventListener("change", function () { huntShown = 12; renderHunt(); });
   $("wbHuntMore").addEventListener("click", function () { huntShown += 12; renderHunt(); });

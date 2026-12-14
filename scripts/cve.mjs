@@ -209,6 +209,7 @@ function site(out = join(ROOT, "site", "data", "cve")) {
     if (r.state === "P" && (r.pub >= since || r.upd >= since)) recent.push(r);
   }
   for (const [b, rows] of buckets) { const [y, k] = b.split("/"); mkdirSync(join(out, y), { recursive: true }); writeFileSync(join(out, y, `${k}.json`), JSON.stringify({ fields: FIELDS, rows })); }
+  const search = vendorSearch(out);
   recent.sort((a, b) => (b.pub || "").localeCompare(a.pub || "") || num(b.id) - num(a.id));
   const st = state();
   writeFileSync(join(out, "recent.json"), JSON.stringify({ fields: FIELDS, since, rows: recent.slice(0, 3000).map(toArr) }));
@@ -216,8 +217,49 @@ function site(out = join(ROOT, "site", "data", "cve")) {
   for (const y of Object.keys(files)) files[y].sort((a, b) => a - b);
   writeFileSync(join(out, "index.json"), JSON.stringify({ built_at: nowIso(), total, rejected, exploited, critical, by_year: byYear, buckets: buckets.size, files_by_year: files,
     critical_nvd: criticalNvd, rating_bands: ratingBands, critical_nvd_own: criticalNvdOwn, kev: kevN, cisa_active_not_kev: activeOnly, ransomware: ransom, scored_by_nvd_only: nvdOnly, unscored, with_ranges: withRanges, decisions, audit: st.audit || null, kev_catalog: st.kev_catalog ?? null,
-    sources: { cvelist: st.delta_at || st.baseline_at || null, epss: st.epss_date || null } }));
+    sources: { cvelist: st.delta_at || st.baseline_at || null, epss: st.epss_date || null },
+    search: { vendors: search.vendors, names: search.names, shards: search.shards, unmatched: search.unmatched } }));
+  console.log(`SITE: vendor search: ${search.vendors} vendor file(s), ${search.names} name(s) in ${search.shards.length} index slice(s); ${search.unmatched} CVE(s) name no vendor or product.`);
   console.log(`SITE: ${total} CVE(s) in ${buckets.size} lookup file(s); ${withRanges} with affected-version ranges; ${recent.length} published or changed since ${since}.`);
+}
+
+/** Vendor and product search over every CVE (owner, 2026-11-30): data/cve/v/<vendor key>.json holds every CVE of that vendor
+ *  (the lookup files' { fields, rows }), and data/cve/names/<shard>.json maps each vendor and product name, under the first
+ *  letter of each of its words, to the vendor files that hold it. A CVE's vendor is the first real name among the
+ *  assigner's, the CVE record's affected entries (assigner and CISA) and NVD's ranges. The rules are site/cvedb-lib.js's,
+ *  so the page and this build agree. A second pass over the corpus, so memory holds one vendor's rows at a time per file. */
+export function vendorSearch(out, rows = allRows()) {
+  const vdir = join(out, "v"), ndir = join(out, "names");
+  mkdirSync(vdir, { recursive: true }); mkdirSync(ndir, { recursive: true });
+  const byVendor = new Map(), names = new Map(); let unmatched = 0;
+  const addName = (raw, key) => {
+    const n = RATE.normName(raw); if (RATE.junkName(n)) return;
+    let m = names.get(n); if (!m) names.set(n, (m = new Map()));
+    m.set(key, (m.get(key) || 0) + 1);
+  };
+  for (const r of rows) {
+    if (r.state === "R") continue;
+    const ents = [{ vendor: r.vendor, product: r.product }, ...(Array.isArray(r.rng) ? r.rng : []), ...(Array.isArray(r.aff) ? r.aff : [])].filter((e) => e && typeof e === "object");
+    let key = "";
+    for (const e of ents) { key = RATE.vendorKey(e.vendor); if (key) break; }
+    if (!key) { unmatched++; continue; }
+    if (!byVendor.has(key)) byVendor.set(key, []);
+    byVendor.get(key).push(toArr(r));
+    const seen = new Set();
+    for (const e of ents) for (const raw of [e.vendor, e.product]) { const n = RATE.normName(raw); if (!seen.has(n)) { seen.add(n); addName(raw, key); } }
+  }
+  for (const [key, rows] of byVendor) writeFileSync(join(vdir, `${key}.json`), JSON.stringify({ fields: FIELDS, rows }));
+  // each name goes in the slice of every word's first letter, so "alto" finds "palo alto networks"; a name keeps its
+  // biggest vendor files (a product sold under several names stays findable without listing hundreds)
+  const shards = new Map();
+  for (const [n, m] of names) {
+    const keys = [...m.entries()].sort((a, b) => b[1] - a[1]).slice(0, 12), total = keys.reduce((s, x) => s + x[1], 0);
+    const entry = [n, keys.map((x) => x[0]), total];
+    for (const s of new Set(n.split(" ").map(RATE.shardOf).filter(Boolean))) { if (!shards.has(s)) shards.set(s, []); shards.get(s).push(entry); }
+  }
+  const built = nowIso();
+  for (const [s, list] of shards) { list.sort((a, b) => b[2] - a[2] || (a[0] < b[0] ? -1 : 1)); writeFileSync(join(ndir, `${s}.json`), JSON.stringify({ built_at: built, names: list })); }
+  return { vendors: byVendor.size, names: names.size, shards: [...shards.keys()].sort(), unmatched };
 }
 
 function stats() {

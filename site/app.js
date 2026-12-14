@@ -71,7 +71,7 @@ var BASIS={stated:"stated by the source",inferred:"inferred by "+AI_BY,keyword:"
 function basisNote(list,k){var b=k==="layer"?"layerBasis":"secgBasis",c={stated:0,inferred:0,keyword:0};list.forEach(function(e){if(own(c,e[b]))c[e[b]]++;});
   return (k==="layer"?"Attack surface":"Sector")+": "+c.stated+" "+BASIS.stated+", "+c.inferred+" "+BASIS.inferred+", "+c.keyword+" keyword-assigned from the wording (can be wrong).";}
 function basisEl(list,k){var p=el("p","cav basis",basisNote(list,k));p.dataset.basis=k;return p;}
-var BUILD={version:"2.22",date:"2026-12-10"};
+var BUILD={version:"2.24",date:"2026-12-14"};
 var viz={lane:"layer",mat:"layer"};
 var kev=[],ripples=null;
 function own(o,k){return typeof k==="string"&&Object.prototype.hasOwnProperty.call(o,k);}
@@ -2800,8 +2800,10 @@ $("rpEvent").addEventListener("click",function(){var s=rp.steps[rp.i];if(!s||!s.
 /* ---------- wall mode: a hands-off display for a team's wall screen ---------- */
 var wall={on:false,q:[],i:0,timer:0,tick:0,focus:null,lock:null,idle:0,seen:{}};
 function wallQueue(){
-  var cut=Date.now()-72*3600e3,old=ymd(daysAgo(2));
-  return events.filter(function(e){return e.status!=="claimed"&&e.lat!==null&&(e.severity>=3||e.kev)&&((Date.parse(e.firstSeen)||0)>cut||e.date>=old);})
+  // only events the globe is drawing (2026-12-14: an event dated before the map's window but first seen this week was
+  // flown to with nothing on the globe to highlight)
+  var cut=Date.now()-72*3600e3,old=ymd(daysAgo(2)),shown={};visible().forEach(function(e){shown[e.id]=1;});
+  return events.filter(function(e){return shown[e.id]&&e.status!=="claimed"&&e.lat!==null&&(e.severity>=3||e.kev)&&((Date.parse(e.firstSeen)||0)>cut||e.date>=old);})
     .sort(function(a,b){return (Date.parse(b.firstSeen)||b.t)-(Date.parse(a.firstSeen)||a.t);}).slice(0,24);
 }
 function wallStart(){
@@ -2834,7 +2836,8 @@ function wallNext(){
 }
 /* new high-severity arrivals jump the queue and are shown at once */
 function wallNew(added){
-  if(!wall.on)return;var hot=added.filter(function(e){return e.status!=="claimed"&&e.lat!==null&&(e.severity>=3||e.kev);});
+  if(!wall.on)return;var shown={};visible().forEach(function(e){shown[e.id]=1;});
+  var hot=added.filter(function(e){return shown[e.id]&&e.status!=="claimed"&&e.lat!==null&&(e.severity>=3||e.kev);});
   wall.q=wallQueue();if(!hot.length)return;
   hot.forEach(function(e){wall.q=wall.q.filter(function(x){return x.id!==e.id;});wall.q.unshift(e);});
   wall.i=0;clearInterval(wall.timer);wallNext();wall.timer=setInterval(function(){if(!document.hidden)wallNext();},15000);

@@ -13,7 +13,8 @@ import { gzipSync } from "node:zlib";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
-export const BUDGET_GZ = 400 * 1024;
+// 480 KB (was 400): every known-exploited CVE is in his notes since 2026-11-30 (owner); they load only when the chat is opened
+export const BUDGET_GZ = 480 * 1024;
 const DAY = 864e5;
 
 // The engine (site/hoot-engine.js) has the same tokenizer; tests/unit/hoot-engine.test.mjs checks they agree.
@@ -57,8 +58,14 @@ function eventDocs(bundle) {
     tags: [e.category, e.status, ...arr(e.sectors && e.sectors.values), e.surface && e.surface.value, e.sector].filter(Boolean), country: e.country,
     cves: e.cves, actor: e.actor, seen: e.first_seen }));
 }
-function kevDocs(bundle) {
-  return arr(bundle && bundle.kev).filter((k) => k && /^CVE-\d{4}-\d+$/.test(k.cve || "")).map((k) => doc({
+/** every entry of CISA's catalog CyberView holds (owner, 2026-11-30: all known exploited): the workbench's full list, with the
+ *  map's recent entries (which carry a description) taking precedence */
+function kevDocs(bundle, workbench) {
+  const recent = arr(bundle && bundle.kev).filter((k) => k && k.cve), seen = new Set(recent.map((k) => k.cve));
+  // older entries keep the name, vendor and product (what people ask by) and leave CISA's description to the linked record,
+  // so all of them fit Hoot's notes budget
+  const all = [...recent, ...arr(workbench && workbench.kev).filter((k) => k && k.cve && !seen.has(k.cve)).map((k) => ({ ...k, desc: "" }))];
+  return all.filter((k) => k && /^CVE-\d{4}-\d+$/.test(k.cve || "")).map((k) => doc({
     t: "kev", id: k.cve, title: `${k.cve}: ${k.name || [k.vendor, k.product].filter(Boolean).join(" ")}`, text: [k.vendor, k.product, k.desc].filter(Boolean).join(" "),
     url: `vulnerabilities.html#${k.cve}`, date: k.added, sev: 3, tags: ["exploited", "kev", k.ransomware === true ? "ransomware" : ""].filter(Boolean), cves: [k.cve] }));
 }
@@ -136,7 +143,7 @@ function facts(docs, now) {
 /** inputs: { bundle, actors, workbench, stories, chat, ics, pages: [{title, text, url}] }, any may be missing. */
 export function buildKb(inputs = {}, now = Date.now()) {
   const { bundle, actors, workbench, stories, chat, ics, pages } = inputs;
-  const kev = kevDocs(bundle), have = new Set(kev.map((d) => d.id));
+  const kev = kevDocs(bundle, workbench), have = new Set(kev.map((d) => d.id));
   const docs = [...eventDocs(bundle), ...kev, ...cveDocs(workbench, have), ...actorDocs(actors), ...storyDocs(stories), ...icsDocs(ics),
     ...contextDocs(bundle), ...communityDocs(chat), ...arr(pages).map((p, i) => doc({ t: "page", id: p.url || String(i), title: p.title, text: p.text, url: p.url, tags: ["page"] }))];
   const index = buildIndex(docs);

@@ -670,7 +670,7 @@
   }
   function drawAllRows() {
     var names = Object.keys(CV.sets).filter(function (k) { return CV.sets[k].state === "done"; }).sort().reverse();
-    $("cvLoaded").textContent = names.length ? "Loaded: " + names.map(function (k) { return k === "recent" ? "last two weeks" : k; }).join(", ") + " (" + fmtN(CV.pool.length) + " CVEs). Filters and search apply to these only." : "Nothing loaded yet. Choose a year (or the last two weeks) and load it to browse and filter, or look up one CVE above.";
+    $("cvLoaded").textContent = names.length ? "Loaded: " + names.map(function (k) { return k === "recent" ? "last two weeks" : k.indexOf("find:") === 0 ? "search \u201c" + k.slice(5) + "\u201d" : k; }).join(", ") + " (" + fmtN(CV.pool.length) + " CVEs). Filters and search apply to these only." : "Nothing loaded yet. Choose a year (or the last two weeks) and load it to browse and filter, or look up one CVE above.";
     var box = $("cvList"); box.textContent = "";
     $("cvYears").hidden = !!CV.pool.length;
     if (!CV.pool.length) { $("cvCount").textContent = "Nothing loaded yet: choose what to load."; $("cvPager").hidden = true; drawYears(); return; }
@@ -736,10 +736,40 @@
   }
   function loadYear() { loadSet($("cvYear").value); }
   function unloadYears() { CV.sets = {}; CV.pool = []; CV.page = 0; $("cvProg").textContent = "Unloaded."; rebuildPool(); renderAll(); }
+  /* vendor or product search over every CVE (owner, 2026-11-30): the name index slice for the first word typed
+     (data/cve/names/<letter>.json), then only the matching vendors' files (data/cve/v/<vendor>.json). The files are public
+     and the same for everyone; the search itself runs here and nothing typed is sent. */
+  CV.names = {};
+  function nameSlice(shard) {
+    // no slice for a letter means no name starts a word with it (404: an empty list, not an error)
+    if (!CV.names[shard]) { CV.names[shard] = fetch("data/cve/names/" + shard + ".json", { cache: "no-cache" }).then(function (r) { if (r.status === 404) return { names: [] }; if (!r.ok) throw new Error("http"); return r.json(); }).then(D.cleanNames); CV.names[shard].catch(function () { delete CV.names[shard]; }); }
+    return CV.names[shard];
+  }
+  function findVendor(words, msg) {
+    var qn = D.normName(words), shard = D.shardOf(qn.split(" ")[0] || "");
+    if (!shard) { msg.textContent = "Search by a vendor or product name (letters or digits), or a CVE id."; return Promise.resolve(); }
+    msg.textContent = "Searching every CVE for \u201c" + words.slice(0, 40) + "\u201d...";
+    return nameSlice(shard).then(function (names) {
+      var hits = D.findNames(names, qn), keys = D.vendorFiles(hits, 6);
+      if (!keys.length) { msg.textContent = "No vendor or product named \u201c" + words.slice(0, 40) + "\u201d in the CVE list. Try a shorter word, or load a year below to search descriptions too."; return; }
+      Object.keys(CV.sets).forEach(function (k) { if (k.indexOf("find:") === 0) delete CV.sets[k]; });
+      var set = CV.sets["find:" + qn] = { state: "loading", files: [], label: hits.slice(0, 3).map(function (h) { return h.name; }) };
+      return Promise.all(keys.map(function (k) { var f = "v/" + k + ".json"; return getFile(f).then(function () { set.files.push(f); }, function () { return null; }); })).then(function () {
+        if (!set.files.length) { delete CV.sets["find:" + qn]; msg.textContent = "The search files could not be loaded. Try again in a moment."; return; }
+        set.state = "done"; rebuildPool(); CV.page = 0; renderAll();
+        msg.textContent = fmtN(CV.list.length) + " CVEs match \u201c" + words.slice(0, 40) + "\u201d (" + set.label.join(", ") + (hits.length > 3 ? " and " + fmtN(hits.length - 3) + " more names" : "") + "), every year. Use the filters below to narrow them.";
+        if (narrow()) { try { $("cvCount").scrollIntoView({ block: "nearest" }); } catch (e) {} }
+      });
+    }, function () { msg.textContent = "The search index is not available right now. Try again in a moment, or look up a CVE by its id."; });
+  }
   function lookup() {
     var out = $("cvResult"), msg = $("cvLookMsg"); paneFill("cvResult", "", null); paneSync("cvPane"); msg.textContent = "";
     var id = D.normId($("wbQ").value);
-    if (!id) { msg.textContent = "Type a full CVE id in the search box, for example CVE-2024-3400."; return Promise.resolve(); }
+    if (!id) {
+      var words = $("wbQ").value.trim();
+      if (!words) { msg.textContent = "Type a CVE id, for example CVE-2024-3400, or a vendor or product, for example Fortinet or FortiOS."; return Promise.resolve(); }
+      return ensureIndex().then(function (ix) { if (ix) return findVendor(words, msg); });
+    }
     return ensureIndex().then(function (ix) {
       if (!ix) return;
       msg.textContent = "Looking up " + id + "...";
@@ -891,7 +921,7 @@
     }
     $("wbSearchBar").hidden = t !== "queue" && t !== "all";
     ["wbPane", "cvPane", "otPane"].forEach(paneSync);
-    $("wbSearchHint").textContent = t === "all" ? "Filters the years you have loaded. To look up one CVE, type its id and press Enter. Nothing you type is sent anywhere." : "Filters the list below. Nothing you type is sent anywhere.";
+    $("wbSearchHint").textContent = t === "all" ? "Type a CVE id, or a vendor or product, and press Enter: every CVE on file is searched. Nothing you type is sent anywhere." : "Filters the list below. Nothing you type is sent anywhere.";
     if (!keepHash) { try { history.replaceState(null, "", "#" + (t === "queue" ? "known" : t)); } catch (e) {} }
     if (t === "inv") renderInv(); if (t === "hunt") renderHunt();
     if (t === "all") ensureIndex().then(function () { renderAll(); });
@@ -902,6 +932,7 @@
   function goKnown(cve) { $("wbQ").value = cve; $("wbShow").value = "all"; openCve = cve; tab("queue"); showOpen(); try { history.replaceState(null, "", "#" + cve); } catch (e) {} }
   function route(h) {
     h = String(h || "").replace(/^#/, "");
+    if (/^q=/.test(h)) { var qv = ""; try { qv = decodeURIComponent(h.slice(2)).slice(0, 80); } catch (e) {} if (qv) { $("wbQ").value = qv; tab("all", true); lookup(); return; } }
     if (isCve(h)) {
       if (flaws.some(function (f) { return f.cve === h; })) { openCve = h; $("wbQ").value = h; tab("queue", true); renderQueue(); showOpen(); return; }
       $("wbQ").value = h; tab("all", true); lookup(); return;

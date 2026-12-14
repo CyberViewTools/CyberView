@@ -99,3 +99,10 @@ test("fixture is real and pinned", () => {
   assert.ok(f.docs.length > 500);
   assert.ok(!f.docs.some((d) => d.tags.includes("claimed")));
 });
+
+test("Hoot knows every known-exploited CVE the workbench holds, not only the map's recent ones (owner, 2026-11-30)", () => {
+  const kb = buildKb({ bundle: { events: [], kev: [{ cve: "CVE-2026-1", vendor: "Fortinet", product: "FortiOS", name: "Recent", added: "2026-11-29", desc: "recent one" }] },
+    workbench: { kev: [{ cve: "CVE-2026-1", vendor: "Fortinet", product: "FortiOS", name: "Recent", added: "2026-11-29" }, { cve: "CVE-2019-5591", vendor: "Fortinet", product: "FortiOS", name: "Old one", added: "2022-01-10" }] } }, NOW);
+  const k = kb.docs.filter((d) => d.t === "kev").map((d) => d.id).sort();
+  assert.deepEqual(k, ["CVE-2019-5591", "CVE-2026-1"], "each once");
+});

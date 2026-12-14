@@ -1446,9 +1446,15 @@ async def main():
             ok("replay: Esc closes and clears the pattern", await pg.locator("#replay").is_hidden() and await pg.evaluate("!document.body.classList.contains('replaying')"))
             # wall mode
             await pg.click("#wallBtn"); await pg.wait_for_timeout(3000)
+            # the flight to the first event takes 2.4 s; on a busy runner the ring is drawn a little later, so wait for it
+            # (up to 10 s) rather than for a fixed time
+            for _ in range(20):
+                if await pg.locator("#svg .ring.wallr, #svg .cl.sel").count() == 1: break
+                await pg.wait_for_timeout(500)
             ok("wall: overlay shown, controls hidden", await pg.locator("#wall").is_visible() and await pg.locator("header.glass").is_hidden() and await pg.locator("header.rail").is_hidden() and await pg.locator("aside").is_hidden())
             ok("wall: five counters and a clock", await pg.locator("#wStats .wstat").count() == 5 and ":" in await pg.locator("#wClock").text_content())
-            ok("wall: flies to a high-severity event", len((await pg.locator("#wCap h2").text_content() or "").strip()) > 5 and await pg.locator("#svg .ring.wallr, #svg .cl.sel").count() == 1)
+            wcap = (await pg.locator("#wCap").text_content() or "").strip(); wring = await pg.locator("#svg .ring.wallr, #svg .cl.sel").count()
+            ok("wall: flies to a high-severity event", len((await pg.locator("#wCap h2").text_content() or "").strip()) > 5 and wring == 1, f"caption={wcap[:160]!r} rings={wring}")
             ok("wall: headline ticker", await pg.locator("#wTrack .wit").count() >= 4)
             gb = await pg.locator("#svg .sphere").bounding_box()
             ok("wall: globe is large and centred", gb and gb["height"] > 560 and abs(gb["x"] + gb["width"] / 2 - 720) < 40, gb)
@@ -1899,8 +1905,19 @@ async def main():
             ok("v1.61: a known-exploited CVE keeps its CVSS score (Exploit Code Maturity High x 1.00)", await pg.locator("#cvResult .cvscorebox .cvbig").text_content() == "10.0" and "CyberView rating: 10.0 Critical" in res and "x 1.00 Exploit Code Maturity: High" in res, res[:600])
             await pg.fill("#wbQ", "CVE-2024-8000"); await pg.click("#cvLookup"); await pg.wait_for_timeout(300)
             ok("lookup: an id outside every file says so", "not in the CVE List" in await pg.locator("#cvLookMsg").text_content() and await pg.locator("#cvResult .cvrow").count() == 0)
-            await pg.fill("#wbQ", "log4shell"); await pg.click("#cvLookup"); await pg.wait_for_timeout(200)
-            ok("lookup: not an id asks for one", "full CVE id" in await pg.locator("#cvLookMsg").text_content())
+            await pg.fill("#wbQ", "log4shell"); await pg.click("#cvLookup"); await pg.wait_for_timeout(500)
+            ok("search: a name that is no vendor or product says so", "No vendor or product named" in await pg.locator("#cvLookMsg").text_content(), await pg.locator("#cvLookMsg").text_content())
+            # owner, 2026-11-30: search every CVE by vendor or product; only the name slice and that vendor's file are loaded
+            before = len([r for r in reqs if "/data/cve/" in r])
+            await pg.fill("#wbQ", "fortinet"); await pg.press("#wbQ", "Enter"); await pg.wait_for_timeout(800)
+            got = [r.split("/data/cve/")[1] for r in reqs if "/data/cve/" in r][before:]
+            ids = await pg.locator("#cvList .cvrow").all_text_contents()
+            ok("search: a vendor finds its CVEs in every year, loading only the name slice and that vendor's file", set(got) <= {"names/f.json", "v/fortinet.json"} and "v/fortinet.json" in got and any("CVE-2026-1001" in t for t in ids) and any("CVE-2024-" in t for t in ids) and all("Fortinet" in t or "FortiOS" in t for t in ids) and "CVEs match" in await pg.locator("#cvLookMsg").text_content(), (got, len(ids), await pg.locator("#cvLookMsg").text_content()))
+            await pg.fill("#wbQ", "fortios"); await pg.press("#wbQ", "Enter"); await pg.wait_for_timeout(600)
+            ok("search: a product name finds its vendor's CVEs", await pg.locator("#cvList .cvrow").count() > 0 and "FortiOS" in await pg.locator("#cvList").text_content())
+            await pg.evaluate("() => { location.hash = 'q=palo%20alto'; }"); await pg.wait_for_timeout(500)
+            ok("search: #q= in the address runs a search (Hoot links here)", await pg.locator("#wbQ").input_value() == "palo alto" and "No vendor or product named" in await pg.locator("#cvLookMsg").text_content())
+            await pg.fill("#wbQ", ""); await pg.click("#cvClearYears"); await pg.wait_for_timeout(200)
             await pg.fill("#wbQ", "CVE-2026-1001"); await pg.click("#cvLookup"); await pg.wait_for_timeout(400)
             res = await pg.locator("#cvResult").text_content()
             ok("lookup: a known-exploited CVE is flagged with a link to that view", "Known exploited" in res and "CISA's known-exploited list" in res)

@@ -17,7 +17,8 @@ test("pages.yml: code pushes and dispatches only (data commits dispatch; nothing
   assert.match(y, /ref: main\n\s+sparse-checkout/);
   assert.match(y, SPARSE);
   assert.match(y, /uses: \.\/\.github\/actions\/data/);
-  assert.match(y, /group: pages\n\s+cancel-in-progress: true/);
+  // a deploy in progress must finish: cancelling it for each newer request starved the site for hours (6 Dec 2026)
+  assert.match(y, /group: pages\n\s+cancel-in-progress: false/);
   assert.match(y, /verify-build\.mjs --against-live/);
   assert.match(y, /verify-build\.mjs --live/);
 });
@@ -34,4 +35,13 @@ test("collect, feeds and the pipeline check never share a concurrency group (a p
   const groups = ["collect.yml", "feeds.yml", "pipecheck.yml"].map((f) => /concurrency:[\s\S]*?group: (\S+)/.exec(read(f))[1]);
   assert.equal(new Set(groups).size, 3, `groups: ${groups.join(", ")}`);
   assert.ok(!groups.includes("data-writes"));
+});
+
+test("pages.yml: a live check Cloudflare blocks (HTTP 403) fails the run without a pointless second deploy", () => {
+  const y = read("pages.yml");
+  assert.match(y, /name: Deploy again when the live site did not take the build\n\s+if: steps\.live1\.outcome == 'failure' && steps\.live1\.outputs\.blocked != 'true'/);
+  assert.match(y, /if: steps\.live1\.outputs\.blocked == 'true'\n\s+run: \|\n[^\n]*\n\s+exit 1/);
+  const v = readFileSync(join(import.meta.dirname, "..", "..", "scripts", "verify-build.mjs"), "utf8");
+  assert.match(v, /refused >= 3/);
+  assert.match(v, /blocked=true/);
 });

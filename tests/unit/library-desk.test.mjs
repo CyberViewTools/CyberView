@@ -291,7 +291,7 @@ test("libraryBlock: cards, audit, stories, and tokens and estimated cost by role
 /* ---------- config, routine, heartbeat, roles ---------- */
 test("pipeline.json: the library block as the owner set it on 2026-11-26 (backfill on, bigger waves, API only) with every dial documented", () => {
   const L = rj("config/pipeline.json").library;
-  assert.equal(L.backfill, true); assert.equal(L.enabled, true);
+  assert.equal(L.backfill, true); assert.equal(L.enabled, false);   // owner, 2026-12-09: free only, the Library bills only the API key
   assert.deepEqual(L.pilot, { reports: 200, top_actors: 10, thin_actors: 5, loose: 5 });
   assert.deepEqual(L.wave, { read: 20, write: 16, review: 16, audit: 150 });   // 2026-11-27: read 20 for the $3 test (150 before)
   assert.deepEqual(L.api, { enabled: true, monthly_usd_cap: 75, month_caps: { "2026-11": 80 } });   // 2026-11-27 evening: a $3 test

@@ -55,12 +55,23 @@ export function noChangeRun(checks, updatedAt = 0) {
  *  firstHours: the wait before the FIRST follow-up of an event nobody has followed up yet, when it is longer than the
  *  base (followup_desk.sev3_quiet_hours 72 for an event that is in the pool only for its severity: a settled advisory).
  *  -> { plan, why, reason, n, last_at, next_at } (reason is the human line; why is "new-lead" | "due" | "never" | "wait") */
-export function followupGate(e, checks = [], newLeadAt = 0, now = Date.now(), cfg = {}, urgent = followupUrgent(e), firstHours = 0) {
+/** A routine single-source event (confirmed or official, severity 1-2, not deep): followed up only when a new lead
+ *  names it, never on a timer (owner, 2026-11-30: 923 events were due and the desk took 6 a run). */
+export function followupLeadOnly(e, deep = false) {
+  return !!e && !deep && !["developing", "claimed"].includes(e.status) && Number(e.severity || 1) < 3 && !!(e.validation && e.validation.state === "single_source");
+}
+export function followupGate(e, checks = [], newLeadAt = 0, now = Date.now(), cfg = {}, urgent = followupUrgent(e), firstHours = 0, leadOnly = false) {
   const c = { ...FOLLOWUP_DEFAULTS, ...(cfg || {}) }, { n, last } = noChangeRun(checks, e && e.updated_at);
   const touched = Math.max(last, ms(e && (e.updated_at || e.first_seen))), lead = ms(newLeadAt);
   const back = backoffHours(n, c.base_hours, urgent ? Math.min(num(c.urgent_max_hours, 24), num(c.max_hours, 168)) : c.max_hours);
   const wait = (!last ? Math.max(back, Number(firstHours) || 0) : back) * HOUR, next = touched + wait;
   const base = { n, last_at: last ? iso(last) : null, next_at: iso(next) };
+  if (leadOnly) {
+    // a look that did not finish ("unfinished": handed out, never read) does not count as having read the lead
+    const read = Math.max(ms(e && (e.updated_at || e.first_seen)), ...(checks || []).filter((x) => x && x.outcome !== "unfinished").map((x) => ms(x.at)));
+    if (lead && lead > read) return { ...base, plan: true, why: "new-lead", reason: `new reporting since ${iso(read).slice(0, 16).replace("T", " ")} UTC` };
+    return { ...base, next_at: null, plan: false, why: "wait", reason: "skipped: single source, waiting for a new lead that names it" };
+  }
   if (lead && lead > last && last) return { ...base, plan: true, why: "new-lead", reason: `new reporting since the last follow-up (${iso(last).slice(0, 16).replace("T", " ")} UTC)` };
   if (now >= next) return { ...base, plan: true, why: last ? "due" : "never", reason: last ? `last follow-up ${Math.round((now - last) / HOUR)} h ago, ${n} in a row without a change (wait ${wait / HOUR} h${urgent ? ", urgent" : ""})` : "never followed up" };
   return { ...base, plan: false, why: "wait", reason: `skipped: ${waitText(touched, next)}${n ? ` (${n} follow-up${n === 1 ? "" : "s"} in a row without a change)` : ""}` };

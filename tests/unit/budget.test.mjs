@@ -3,6 +3,7 @@
 // Why: on 2026-11-22 a code-build swarm used the whole 5-hour window; 29 pipeline workers failed one after another with
 // "You've hit your 5-hour limit" and nothing was published for 2.5 hours.
 // Run: node --test tests/unit/
+import { TURN_CEILING } from "../../scripts/improve.mjs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { mkdtempSync, mkdirSync, copyFileSync, writeFileSync, readFileSync, appendFileSync } from "node:fs";
@@ -120,7 +121,7 @@ test("turn caps: every worker is told its budget, and a capped run leaves its un
   assert.match(unfinishedLog({ ...l, capped: false, error: "timeout" }, [{ id: "a-2026-11" }]).open_leads[0].note, /ran out of time/);
   // the caps in config/models.json: loop roles are capped near what their productive runs use (see its _note)
   const real = JSON.parse(readFileSync(join(repo, "config", "models.json"), "utf8")).roles;
-  for (const [role, max] of Object.entries({ researcher: 40, "researcher-deep": 48, reviewer: 40, gap: 24, updater: 28, "updater-deep": 34, outage: 16, claims: 16, grid: 16, followup: 22, "followup-deep": 20 }))
+  for (const [role, max] of Object.entries(TURN_CEILING))   // the improver is held to the same table (scripts/improve.mjs checkChange)
     assert.ok(real[role].max_turns >= 10 && real[role].max_turns <= max, `${role}: ${real[role].max_turns}`);
 });
 
@@ -145,4 +146,17 @@ test("worker context: only the built-in tools its toolset names, no MCP servers,
   assert.deepEqual(a.slice(a.indexOf("--allowedTools") + 1, a.indexOf("--disallowedTools")), models.toolsets.research, "permissions unchanged");
   assert.equal(a[a.indexOf("--disallowedTools") + 1], "Bash(git:*)");
   assert.equal(workerEnv("subscription", "", {}).CLAUDE_CODE_DISABLE_CLAUDE_MDS, "1");
+});
+
+test("a worker stopped before it reported its usage gets an estimated cost from its role's measured rate (2026-12-05)", async () => {
+  const { roleRates, killedCost } = await import("../../scripts/lib/usage.mjs");
+  const done = [1, 2, 3].map((i) => ({ role: "reviewer", model: "sonnet", ms: 4 * 6e4, cost: 0.2 * i, ok: true }));
+  const r = roleRates(done.concat([{ role: "reviewer", model: "sonnet", ms: 6e4, cost: null }]));
+  assert.equal(+r.get("reviewer|sonnet").toFixed(4), 0.1);
+  assert.equal(killedCost({ role: "reviewer", model: "sonnet", ms: 3 * 6e4, cost: null, error: "timeout" }, r), 0.3);
+  assert.equal(killedCost({ role: "reviewer", model: "sonnet", ms: 10000, cost: null }, r), null);
+  assert.equal(killedCost({ role: "reviewer", model: "sonnet", ms: 3 * 6e4, cost: 0.5 }, r), null);
+  assert.equal(killedCost({ role: "claims", model: "sonnet", ms: 3 * 6e4, cost: null }, r), null);
+  // an estimate never feeds the rates
+  assert.equal(roleRates([{ role: "x", model: "m", ms: 6e4, cost: 9, cost_estimated: true }]).size, 0);
 });

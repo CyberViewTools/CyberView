@@ -4,7 +4,9 @@
 // checks only a reader can do (does the source really say this?).
 //   node scripts/review.mjs queue [--limit 30] [--json]   events added or changed in the last 72 hours that have no review
 //                                                         of their current version: any waiting over 20 minutes first
-//                                                         (oldest first), then highest risk, each with its flags
+//                                                         (oldest first), then highest risk, each with its flags. The output is
+//                                                         one summary line, then the shown items grouped Critical (severity 3),
+//                                                         High (exploited, patch immediately, or claimed), Routine (tier())
 //   node scripts/review.mjs flags <id>                    the mechanical flags for one event
 //   node scripts/review.mjs pass <id> "<what was checked>"            reviewed against its sources; nothing wrong
 //   node scripts/review.mjs corrected <id> "<what was wrong and is now fixed>"   reviewed; the reviewer fixed the record first
@@ -23,6 +25,7 @@ import { existsSync, readdirSync } from "node:fs";
 import { DATA, ROOT, readJson, writeJson, listEventFiles, saveEvent, findEvent, nowIso, dayAgo } from "./lib/store.mjs";
 import { tokens } from "./triage.mjs";
 import { checkEventQuality, sharedSourceProblems, ACCURACY_STRICT_FROM } from "./lib/validate.mjs";
+import { eventOutOfScope } from "./lib/scope.mjs";
 
 const REDIRECT = /^https?:\/\/(news\.google\.com|(www\.)?bing\.com|(www\.)?msn\.com\/[a-z-]+\/news\/other|t\.co|bit\.ly)\b/i;
 const ATTACK = /\b(cyber ?attack|hack(ed|ers?)?|ransomware|breach(ed)?|intrusion|malware)\b/i;
@@ -117,6 +120,24 @@ export function classifyCorrection(note) {
   return out.length || !text.trim() ? out : ["other"];
 }
 
+/** Display tier for the queue listing (display only; the queue order itself is unchanged, see order()).
+ *  critical: severity 3. high: known or public exploitation, an official "patch immediately", or an unconfirmed claim.
+ *  routine: everything else. */
+export const TIERS = ["critical", "high", "routine"];
+const EXPLOITED = /\b(actively exploited|exploited in the wild|known exploited|being exploited|patch immediately)\b/i;
+export function tier(e) {
+  if (Number(e.severity) >= 3) return "critical";
+  const kev = (e.cve_meta || []).some((c) => c && c.kev);
+  if (kev || EXPLOITED.test(`${e.title || ""} ${e.summary || ""} ${e.action || ""}`) || e.status === "claimed") return "high";
+  return "routine";
+}
+/** Pure: group queue rows ({e}) by tier, keeping their order inside each group. -> {critical, high, routine} arrays + counts. */
+export function groupByTier(rows) {
+  const g = { critical: [], high: [], routine: [] };
+  for (const r of rows) g[tier(r.e)].push(r);
+  return { groups: g, counts: { critical: g.critical.length, high: g.high.length, routine: g.routine.length } };
+}
+
 /** Risk order for the queue: high severity, more flags, serious flags first. */
 export function risk(e, flags) {
   const serious = flags.filter((x) => /source|claim|outage-as-attack|actor|number|duplicate|severity-3|future/.test(x.code)).length;
@@ -124,7 +145,7 @@ export function risk(e, flags) {
 }
 /** Does this event still need a review of its current version? */
 export function needsReview(e) {
-  if (e.duplicate_of) return false;
+  if (e.duplicate_of || eventOutOfScope(e)) return false;
   if (!e.review || !e.review.at) return true;
   return Date.parse(e.updated_at) - Date.parse(e.review.at) > 10 * 6e4;   // changed more than 10 minutes after its review
 }
@@ -134,9 +155,33 @@ export const waitingSince = (e) => String((e.review && e.review.at && e.updated_
 export const OVERDUE_MIN = 20;
 /** Pure: queue order. Anything waiting longer than OVERDUE_MIN minutes goes first, oldest first, so a run of high-risk
  *  events can never hold a quiet one back for hours; the rest by risk, then oldest first. items: [{e, risk}]. */
-export function order(items, now = Date.now()) {
+export function order(items, now = Date.now(), every = shareEvery()) {
   const late = (x) => now - Date.parse(waitingSince(x.e)) > OVERDUE_MIN * 6e4, older = (a, b) => waitingSince(a.e).localeCompare(waitingSince(b.e));
-  return items.slice().sort((a, b) => (late(b) - late(a)) || (late(a) ? older(a, b) : (b.risk - a.risk) || older(a, b)));
+  const rank = (x) => TIERS.indexOf(tier(x.e));
+  // tier first (critical, high, routine); inside a tier, overdue first (oldest), then risk, then oldest
+  const main = items.slice().sort((a, b) => (rank(a) - rank(b)) || (late(b) - late(a)) || (late(a) ? older(a, b) : (b.risk - a.risk) || older(a, b)));
+  return withOverdueShare(main, late, older, every);
+}
+/** Pure: the overdue share. Every `every`th slot of the queue goes to the oldest overdue item not yet placed (any tier), so
+ *  a steady stream of higher-tier events cannot hold an overdue routine event back. every 0 (or no overdue item) keeps main. */
+export function withOverdueShare(main, isLate, older, every) {
+  if (!(every >= 2)) return main;
+  const pool = main.filter(isLate).sort(older), used = new Set(), out = [];
+  let mi = 0, pi = 0;
+  while (out.length < main.length) {
+    const slot = out.length + 1;
+    let pick = null;
+    if (slot % every === 0) { while (pi < pool.length && used.has(pool[pi])) pi++; if (pi < pool.length) pick = pool[pi]; }
+    if (!pick) { while (mi < main.length && used.has(main[mi])) mi++; pick = main[mi]; }
+    used.add(pick); out.push(pick);
+  }
+  return out;
+}
+/** The overdue share from config (review.overdue_share_every: one slot in every N; 0 turns it off). Clamped to 2 to 10. */
+export function shareEvery() {
+  const v = Number((readJson(join(ROOT, "config", "pipeline.json"), {}).review || {}).overdue_share_every);
+  if (!Number.isFinite(v) || v <= 0) return v === 0 ? 0 : 3;
+  return Math.max(2, Math.min(10, Math.round(v)));
 }
 /** Pure: split the head of the queue between up to n reviewers, at most `per` events each, at least 4 per reviewer before
  *  another starts. With two or more reviewers the first takes the events that started waiting most recently (published
@@ -229,10 +274,19 @@ export function loadRunLogs(days = 8) {
 export function inReviewWindow(e, now = Date.now()) {
   return waitingSince(e) >= new Date(now - 3 * 864e5).toISOString().slice(0, 10) && needsReview(e);
 }
+/** Pure: events that were never reviewed and fell out of the window (2026-12-12). The queue drops an event once its version
+ *  has waited three days, so one that missed its review while the loop was down (6 to 9 December) was never offered again:
+ *  7 events sat unreviewed for up to 25 days while pipecheck reported them every run. They go to the END of the queue,
+ *  oldest first, so they are read when reviewers have room and never ahead of a new event. An event that was reviewed once
+ *  and changed long ago stays out, as before. */
+export function stranded(events, now = Date.now()) {
+  return (events || []).filter((e) => e && !e.duplicate_of && !(e.review && e.review.state) && needsReview(e) && !inReviewWindow(e, now))
+    .sort((a, b) => waitingSince(a).localeCompare(waitingSince(b)));
+}
 function queue() {
   const all = listEventFiles().map((f) => f.e).filter((e) => e && !e.duplicate_of), recent = all.filter((e) => e.date >= dayAgo(30));
-  return order(all.filter((e) => inReviewWindow(e))
-    .map((e) => { const flags = flagsFor(e, recent); return { e, flags, risk: risk(e, flags) }; }));
+  const row = (e) => { const flags = flagsFor(e, recent); return { e, flags, risk: risk(e, flags) }; };
+  return order(all.filter((e) => inReviewWindow(e)).map(row)).concat(stranded(all).map(row));
 }
 
 function main() {
@@ -248,9 +302,15 @@ function main() {
   }
   if (cmd === "queue") {
     const q = queue(), li = process.argv.indexOf("--limit"), lim = li > 0 ? Number(process.argv[li + 1]) : 30;
-    if (process.argv.includes("--json")) { console.log(JSON.stringify(q.slice(0, lim).map((x) => ({ id: x.e.id, severity: x.e.severity, status: x.e.status, category: x.e.category, title: x.e.title, flags: x.flags, sources: (x.e.sources || []).map((s) => s.url) })))); return; }
-    console.log(`${q.length} event(s) waiting for a second review (added or changed in the last 72 hours). Waiting over ${OVERDUE_MIN} minutes first, then highest risk:`);
-    q.slice(0, lim).forEach((x) => console.log(`[sev ${x.e.severity}${x.e.status === "claimed" ? " claim" : ""}] ${x.e.id}  ${String(x.e.title).slice(0, 90)}\n       ${x.flags.length ? "FLAGS: " + x.flags.map((f) => f.code).join(", ") : "no mechanical flags"}  |  ${(x.e.sources || []).length} source(s)`));
+    const shown = q.slice(0, lim), { groups, counts } = groupByTier(shown);
+    if (process.argv.includes("--json")) { console.log(JSON.stringify(shown.map((x) => ({ id: x.e.id, tier: tier(x.e), severity: x.e.severity, status: x.e.status, category: x.e.category, title: x.e.title, flags: x.flags, sources: (x.e.sources || []).map((s) => s.url) })))); return; }
+    // one summary line, then the shown items grouped Critical, High, Routine (the order inside each group is the queue order)
+    console.log(`REVIEW QUEUE: ${q.length} waiting (showing ${shown.length}): critical ${counts.critical}, high ${counts.high}, routine ${counts.routine}. Waiting over ${OVERDUE_MIN} minutes first, then highest risk.`);
+    for (const t of TIERS) {
+      if (!groups[t].length) continue;
+      console.log(`\n${t[0].toUpperCase() + t.slice(1)} (${groups[t].length}):`);
+      groups[t].forEach((x) => console.log(`[sev ${x.e.severity}${x.e.status === "claimed" ? " claim" : ""}] ${x.e.id}  ${String(x.e.title).slice(0, 90)}\n       ${x.flags.length ? "FLAGS: " + x.flags.map((f) => f.code).join(", ") : "no mechanical flags"}  |  ${(x.e.sources || []).length} source(s)`));
+    }
     return;
   }
   if (cmd === "errors") {   // what the second review corrects, by type and by the role and model that wrote the event

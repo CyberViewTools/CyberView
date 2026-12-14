@@ -16,6 +16,7 @@ import { matchEvent } from "./triage.mjs";
 import { leased } from "./lib/lease.mjs";
 import { deepEvent } from "./lib/routing.mjs";
 import { gateOnFile, onFileSlug } from "./lib/gates.mjs";
+import { eventOutOfScope } from "./lib/scope.mjs";
 
 const NOT_NEWS = new Set(["claim", "breach-db", "status", "cve"]);   // attackers' posts and database rows are not reporting
 const TIER = { gov: 3, vendor: 3, research: 2, news: 1 };
@@ -28,15 +29,16 @@ export const isRedirect = (u) => /^https:\/\/(news\.google\.com\/|(www\.)?bing\.
  *  opts.redirects (default false): keep aggregator redirects. An updater is never started for one (it is left out here,
  *  and counted by skippedRedirects for the plan line); the follow-up desk keeps them as a sign that a story moved. */
 export function candidates(leads, events, handled, now = Date.now(), hours = 48, opts = {}) {
-  const evs = events.filter((e) => e && !e.duplicate_of && e.id), since = new Date(now - hours * 36e5).toISOString();
+  const evs = events.filter((e) => e && !e.duplicate_of && !eventOutOfScope(e) && e.id), since = new Date(now - hours * 36e5).toISOString();
   const byCve = new Map(); for (const e of evs) for (const c of e.cves || []) if (!byCve.has(c)) byCve.set(c, e);
   const out = new Map();
   for (const l of leads) {
     if (!l || !/^https:\/\//.test(l.url || "") || NOT_NEWS.has(l.kind) || handled.has(l.url)) continue;
     if (!opts.redirects && isRedirect(l.url)) continue;
     const at = String(l.published || l.seen_at || ""); if (at < since) continue;
-    const m = matchEvent(String(l.title || ""), evs, l.published || l.seen_at);
-    const e = m ? evs.find((x) => x.id === m.id) : (String(l.title || "").match(CVE) || []).map((c) => byCve.get(c)).find(Boolean);
+    const pin = opts.onFile && opts.onFile.get(l.url);   // a story closed "already on file" by a triager names its event
+    const m = pin ? { id: pin } : matchEvent(String(l.title || ""), evs, l.published || l.seen_at);
+    const e = (m && evs.find((x) => x.id === m.id)) || (String(l.title || "").match(CVE) || []).map((c) => byCve.get(c)).find(Boolean);
     if (!e) continue;
     if ((e.sources || []).some((s) => (s && s.url) === l.url)) continue;
     if (at <= String(e.updated_at || e.first_seen || "")) continue;   // already there when the event was last written
@@ -87,9 +89,25 @@ export function recentLeads(days = 3) {
     for (const line of readFileSync(join(dir, f), "utf8").split("\n")) { try { out.push(JSON.parse(line)); } catch {} }
   return out;
 }
+/** Pure: closures.jsonl lines -> Map(lead url -> event id) for the stories closed "already on file: <event>" (the backlog
+ *  triagers' and fuse's own), so the updater reads their pages for new facts even when the headline matches no event by rule. */
+export function onFileLinks(lines) {
+  const m = new Map();
+  for (const c of lines) { const id = onFileSlug(c && c.reason); if (id) for (const u of (c.urls || [])) if (/^https:\/\//.test(u)) m.set(u, id); }
+  return m;
+}
+function closureLines(days = 3) {
+  const out = [], runs = join(DATA, "runs");
+  if (existsSync(runs)) for (const d of runDays(runs, dayAgo(days))) {
+    const f = join(runs, d, "closures.jsonl"); if (!existsSync(f)) continue;
+    for (const line of readFileSync(f, "utf8").split("\n")) { try { out.push(JSON.parse(line)); } catch {} }
+  }
+  return out;
+}
 export function current(opts = {}) {
   const events = listEventFiles().map((f) => f.e).filter((e) => e && e.date >= dayAgo(30));
-  return candidates(recentLeads(), events, handledUrls(), Date.now(), 48, opts);
+  let onFile = null; try { onFile = onFileLinks(closureLines()); } catch {}
+  return candidates(recentLeads(), events, handledUrls(), Date.now(), 48, { onFile, ...opts });
 }
 /** The latest "already on file: <event>" story closure of each event over the last `days` days (closures.jsonl, written by
  *  scripts/fuse.mjs and backlog.mjs auto), for the on-file gate: { <event id>: { at, reason } }. Read only. */

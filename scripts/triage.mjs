@@ -83,15 +83,28 @@ function nameIndex(evs) {
     if (w === w.toLowerCase() && /\p{Ll}/u.test(w)) lower.add(norm(w));
   const names = new Map();
   evs.forEach((e, i) => { for (const { name, orig } of eventNames(e)) if (coined(name, orig, lower)) { if (!names.has(name)) names.set(name, new Set()); names.get(name).add(i); } });
-  const unique = new Map();
+  const unique = new Map(), all = evs.map((_, j) => j);
+  const wordsOf = (list) => { const m = new Map(); list.forEach((t, j) => { for (const w of new Set(t.split(" "))) { if (!m.has(w)) m.set(w, []); m.get(w).push(j); } }); return m; };
+  const textsWith = wordsOf(texts), bodiesWith = wordsOf(bodies);
   for (const [name, own] of names) {
     if (own.size !== 1) continue;
     const i = [...own][0];
-    if (texts.some((t, j) => j !== i && hasName(t, name))) continue;                        // another event is about it too
-    if (bodies.filter((t, j) => j !== i && hasName(t, name)).length > 1) continue;           // or several others mention it
+    // a Latin name can only be in a text that has its first word, so only those texts are read (word -> texts, built once)
+    const latin = LATIN.test(name), w = name.split(" ")[0];
+    const inTexts = latin ? textsWith.get(w) || [] : all, inBodies = latin ? bodiesWith.get(w) || [] : all;
+    if (inTexts.some((j) => j !== i && hasName(texts[j], name))) continue;                   // another event is about it too
+    if (inBodies.filter((j) => j !== i && hasName(bodies[j], name)).length > 1) continue;    // or several others mention it
     unique.set(name, i);
   }
-  ix = { n: evs.length, unique };
+  // matchByName runs for every lead against every unique name: Latin names are looked up by their first word (a whole-word
+  // phrase can only be in a text that has that word), the rest (scripts without spaces) are tried one by one, in the same order
+  const byFirst = new Map(), others = [];
+  let k = 0;
+  for (const [name, i] of unique) {
+    const ent = { name, i, k: k++ };
+    if (LATIN.test(name)) { const w = name.split(" ")[0]; if (!byFirst.has(w)) byFirst.set(w, []); byFirst.get(w).push(ent); } else others.push(ent);
+  }
+  ix = { n: evs.length, unique, byFirst, others };
   nameIndex.cache.set(evs, ix);
   return ix;
 }
@@ -111,9 +124,12 @@ export function matchByName(title, evs, at = Date.now()) {
   const t = String(title || ""), text = norm(t);
   if (!text || /^Claim: /.test(t)) return null;
   const cves = t.toUpperCase().match(CVE_RE) || [];
-  const { unique } = nameIndex(evs);
+  const { byFirst, others } = nameIndex(evs);
+  const cand = others.slice();
+  for (const w of new Set(text.split(" "))) { const l = byFirst.get(w); if (l) cand.push(...l); }
+  cand.sort((x, y) => x.k - y.k);
   let best = null;
-  for (const [name, i] of unique) {
+  for (const { name, i } of cand) {
     if (!hasName(text, name) || !nearInTime(evs[i], at)) continue;
     if (cves.some((c) => !(evs[i].cves || []).includes(c))) continue;
     const len = name.length + (name.includes(" ") ? 4 : 0);
@@ -122,17 +138,35 @@ export function matchByName(title, evs, at = Date.now()) {
   return best ? { id: best.id, score: 1.5, by: `name "${best.name}"` } : null;
 }
 
+// word -> the events (by position) whose title, organisation, CVEs or actor carry it; built once per list of events
+function tokenIndex(evs) {
+  let ix = tokenIndex.cache.get(evs);
+  if (ix && ix.n === evs.length) return ix;
+  const post = new Map();
+  evs.forEach((e, i) => {
+    const t = e._tok || (e._tok = tokens(`${e.title} ${e.org || ""} ${(e.cves || []).join(" ")} ${e.actor || ""}`));
+    t.forEach((w) => { if (!post.has(w)) post.set(w, []); post.get(w).push(i); });
+  });
+  ix = { n: evs.length, post };
+  tokenIndex.cache.set(evs, ix);
+  return ix;
+}
+tokenIndex.cache = new WeakMap();
 /** Strong match only: most of the lead's words appear in one event, they share a CVE, or (matchByName) the lead names
  *  something only that event is known by. at: when the lead was published (ISO or ms); defaults to now. */
 export function matchEvent(title, evs, at = Date.now()) {
   const q = tokens(title);
   const named = () => matchByName(title, evs, at);
   if (q.size < 3) return named();   // a headline in a script without ASCII words can still carry a name
+  // only an event that shares a word with the headline can match, so the events are looked up by word (one index per list
+  // of events) instead of comparing every headline with every event: a story build fell from 34 s to a few seconds
+  const { post } = tokenIndex(evs), hits = new Map();
+  q.forEach((w) => { const l = post.get(w); if (l) for (const i of l) hits.set(i, (hits.get(i) || 0) + 1); });
+  const qCves = [...q].filter((w) => /^cve-\d{4}-\d+$/.test(w));
   let best = null;
-  for (const e of evs) {
-    const t = e._tok || (e._tok = tokens(`${e.title} ${e.org || ""} ${(e.cves || []).join(" ")} ${e.actor || ""}`));
-    let inter = 0; q.forEach((w) => t.has(w) && inter++);
-    const cve = [...q].some((w) => /^cve-\d{4}-\d+$/.test(w) && t.has(w));
+  for (const i of [...hits.keys()].sort((a, b) => a - b)) {
+    const e = evs[i], t = e._tok, inter = hits.get(i);
+    const cve = qCves.some((w) => t.has(w));
     const score = inter / Math.min(q.size, t.size || 1);
     // the organisation named in a recent incident or outage, plus a fair share of the same words, is the same story told again
     const org = e._org || (e._org = [...tokens(e.org || "")].filter((w) => w.length >= 4 && !COMMON_ORG.has(w)));

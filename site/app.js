@@ -71,7 +71,7 @@ var BASIS={stated:"stated by the source",inferred:"inferred by "+AI_BY,keyword:"
 function basisNote(list,k){var b=k==="layer"?"layerBasis":"secgBasis",c={stated:0,inferred:0,keyword:0};list.forEach(function(e){if(own(c,e[b]))c[e[b]]++;});
   return (k==="layer"?"Attack surface":"Sector")+": "+c.stated+" "+BASIS.stated+", "+c.inferred+" "+BASIS.inferred+", "+c.keyword+" keyword-assigned from the wording (can be wrong).";}
 function basisEl(list,k){var p=el("p","cav basis",basisNote(list,k));p.dataset.basis=k;return p;}
-var BUILD={version:"2.09",date:"2026-12-01"};
+var BUILD={version:"2.23",date:"2026-12-13"};
 var viz={lane:"layer",mat:"layer"};
 var kev=[],ripples=null;
 function own(o,k){return typeof k==="string"&&Object.prototype.hasOwnProperty.call(o,k);}
@@ -254,7 +254,7 @@ function servicesBlock(box){
   box.appendChild(el("p","lsrc","Source: "+services.ok+" of "+services.pages+" providers' status pages read"));
 }
 /* the claims desk's check of a leak-site claim (scripts/claims-desk.mjs; v1.63), shown on the event it names. The claim is the
-   group's word; "confirmed" names who confirmed it (the organisation, a regulator or a government); the link is the page that
+   group's word; "confirmed" names who confirmed it (the organization, a regulator or a government); the link is the page that
    says so, never a leak site or a claim tracker. Unknown decisions are dropped and the event shows no check. */
 var CLAIM_DEC={confirmed_by_victim:1,reported:1,denied:1,unconfirmed:1,not_found:1};
 var LEAK_HOST=/(^|\.)(onion|ransomware\.live|ransomlook\.io|ransomwatch\.telemetry\.ltd|ransomfeed\.it|ransom-db\.com|ransomdb\.io|t\.me|x\.com|twitter\.com)$/;
@@ -266,8 +266,8 @@ function cleanClaimCheck(c){
 }
 function claimLabel(c){
   var g=c.group+"\u2019s leak-site claim"+(c.claimed?" of "+fmtDay(c.claimed):"");
-  return "Checked by "+c.ai+": "+({confirmed_by_victim:"confirmed by "+c.by+" \u2014 "+g,reported:"reported by publishers, not confirmed by the organisation \u2014 "+g,
-    denied:"the organisation denies "+g,unconfirmed:"nothing beyond "+g+" was found; it will be checked again",not_found:"the organisation in "+g+" could not be identified"})[c.decision];
+  return "Checked by "+c.ai+": "+({confirmed_by_victim:"confirmed by "+c.by+" \u2014 "+g,reported:"reported by publishers, not confirmed by the organization \u2014 "+g,
+    denied:"the organization denies "+g,unconfirmed:"nothing beyond "+g+" was found; it will be checked again",not_found:"the organization in "+g+" could not be identified"})[c.decision];
 }
 function claimNode(c){
   var sm=el("small","aiby ccheck");sm.dataset.decision=c.decision;
@@ -727,6 +727,126 @@ function ctxHealth(c){
   if(!c.ok)return c.items.length?{k:"stale",t:"Stale"+(age?" · "+age:"")}:{k:"off",t:"Offline"};
   return h<=5?{k:"live",t:"Live · "+age}:{k:"stale",t:"Stale · "+age};
 }
+/* ---------- World cams (scripts/cams.mjs, no AI model; design docs/superpowers/specs/2026-12-01-world-cams-design.md) ----------
+   Agency traffic cameras published on purpose (London, California, Finland, Hong Kong). Shown only in the Cams view (owner, 2026-12-02: not a Map layer); data/cams.json is fetched only when the
+   view is first opened and carries no image URLs. Images load only when a camera is opened, from cyberview.tools
+   (/api/cams/img/<src>/<id>, the cams Worker), so camera operators never see the visitor. Neutral ink, dashed, never a
+   category colour, always labelled context, not a cyber event. Grouped into screen cells so thousands never draw at once. */
+var cams={data:null,loading:false,failed:false,open:null,timer:0},CAM_ID=/^[A-Za-z0-9._-]{1,60}$/,CAM_SRC=/^[a-z0-9]{1,20}$/,CAM_CELL=34;
+function cleanCams(d){
+  if(!d||typeof d!=="object"||!Array.isArray(d.items))return null;
+  var srcs={};Object.keys(d.sources||{}).slice(0,20).forEach(function(k){var v=d.sources[k];if(!CAM_SRC.test(k)||!v||typeof v!=="object")return;
+    srcs[k]={name:str(v.name,60),operator:str(v.operator,80),country:str(v.country,60),page:/^https:\/\//.test(str(v.page,200))?str(v.page,200):"",ok:v.ok===true,at:str(v.fetched_at,30),count:numIn(v.count,0,1e6)||0,attribution:str(d.attributions&&d.attributions[k],300)};});
+  var items=d.items.slice(0,20000).map(function(x){
+    if(!x||typeof x!=="object"||!CAM_ID.test(str(x.id,60))||!own(srcs,str(x.src,20)))return null;
+    var lat=numIn(x.lat,-90,90),lng=numIn(x.lng,-180,180);if(lat===null||lng===null)return null;
+    return {id:x.id,src:x.src,name:str(x.name,120)||x.id,lat:lat,lng:lng,refresh:Math.max(60,numIn(x.refresh_s,60,86400)||300)};
+  }).filter(Boolean);
+  return {at:str(d.fetched_at,30),sources:srcs,items:items};
+}
+function loadCams(){
+  if(cams.data||cams.loading)return;cams.loading=true;cams.failed=false;
+  fetch("data/cams.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json();})
+    .then(function(d){cams.data=cleanCams(d);if(!cams.data)cams.failed=true;})
+    .catch(function(){cams.failed=true;})
+    .then(function(){cams.loading=false;renderLayers();if(state.view==="cams")safe("cams panel",camPanel);if(onGlobe())renderSoon();});
+}
+function camImgUrl(c){return "/api/cams/img/"+encodeURIComponent(c.src)+"/"+encodeURIComponent(c.id)+"?t="+Math.floor(Date.now()/(c.refresh*1000));}
+function camClose(){clearInterval(cams.timer);cams.timer=0;cams.open=null;var k=$("camcard");if(k)k.remove();}
+/* the camera card: one camera (image, name, operator, attribution) or a group to pick from */
+function camCard(list){
+  camClose();if(!list.length||!cams.data)return;
+  /* phones: the card is a sheet fixed above the dock, so it lives on <body>, outside the map box that clips it (v2.17) */
+  var host=wide?$("tip").parentNode:document.body,k=el("section","camcard glass");k.id="camcard";k.setAttribute("aria-label","World cams");
+  var head=el("div","camhead"),ttl=el("h3");head.appendChild(ttl);
+  var x=el("button","camx","×");x.type="button";x.setAttribute("aria-label","Close camera");x.addEventListener("click",camClose);head.appendChild(x);k.appendChild(head);
+  if(list.length>1){
+    ttl.textContent=fmtNum(list.length)+" cameras here";
+    var ul=el("ul","camlist");
+    list.slice(0,12).forEach(function(c){var li=el("li"),b=el("button","camlink",c.name);b.type="button";b.addEventListener("click",function(){camCard([c]);});li.appendChild(b);
+      li.appendChild(el("span","muted"," · "+(cams.data.sources[c.src]||{}).name));ul.appendChild(li);});
+    k.appendChild(ul);
+    if(list.length>12)k.appendChild(el("p","lnote","and "+(list.length-12)+" more: zoom in to separate them."));
+    k.appendChild(el("p","lnote","Public cameras; context, not cyber events."));
+  }else{
+    var c=list[0],s=cams.data.sources[c.src]||{};cams.open=c;
+    ttl.textContent=c.name;
+    var fig=el("figure","camimg"),im=el("img");im.alt="Latest still image from "+c.name+" ("+(s.operator||s.name||"camera operator")+")";im.decoding="async";
+    var msg=el("figcaption","muted","Loading the latest image");
+    im.addEventListener("load",function(){msg.textContent="Updated about every "+Math.round(c.refresh/60)+" min · checked "+fmtTime(new Date().toISOString());});
+    im.addEventListener("error",function(){msg.textContent="The image is not available right now.";});
+    im.setAttribute("src",camImgUrl(c));fig.appendChild(im);fig.appendChild(msg);k.appendChild(fig);
+    var meta=el("p","lnote",(s.operator||s.name||"")+(s.country?" · "+s.country:"")+" · a public camera the operator publishes; context, not a cyber event.");k.appendChild(meta);
+    k.appendChild(el("p","lnote","The image comes through CyberView's own server, so the camera operator never sees you."));
+    if(s.attribution)k.appendChild(el("small","camattr",s.attribution));
+    if(s.page){var a=el("a",null,"Operator's page");a.href=safeUrl(s.page);a.target="_blank";a.rel="noopener noreferrer";var pa=el("p","lsrc");pa.appendChild(a);k.appendChild(pa);}
+    cams.timer=setInterval(function(){if(cams.open===c&&!document.hidden)im.setAttribute("src",camImgUrl(c));},c.refresh*1000);
+  }
+  host.appendChild(k);try{x.focus({preventScroll:true});}catch(e){x.focus();}
+}
+function drawCams(){
+  if(!cams.data||state.view!=="cams")return;
+  var cells={};
+  cams.data.items.forEach(function(c){
+    var p=proj(c.lng,c.lat);if(!p)return;var px=T.applyX(p[0]),py=T.applyY(p[1]),key=Math.floor(px/CAM_CELL)+","+Math.floor(py/CAM_CELL);
+    var g=cells[key]||(cells[key]={x:0,y:0,items:[]});g.x+=px;g.y+=py;g.items.push(c);
+  });
+  Object.keys(cells).forEach(function(key){
+    var g=cells[key],n=g.items.length,px=g.x/n,py=g.y/n,one=n===1,c=g.items[0];
+    var label=one?c.name+", public camera (context, not a cyber event; opens the latest image)":fmtNum(n)+" public cameras here (context, not cyber events)";
+    var m=gMarks.append("g").attr("class","camm"+(one?"":" grp")).attr("transform","translate("+px+","+py+")").attr("tabindex",0).attr("role","button").attr("aria-label",label);
+    if(one){m.append("rect").attr("x",-4.5).attr("y",-3.2).attr("width",7).attr("height",6.4).attr("rx",1.4);m.append("path").attr("d","M2.5,-1.4L5.2,-2.8V2.8L2.5,1.4");}
+    else{m.append("circle").attr("r",Math.min(13,6+Math.log2(n)*1.3));m.append("text").attr("dy","0.35em").text(n>999?Math.round(n/1000)+"k":String(n));}
+    var open=function(){hideTip();camCard(g.items);};
+    m.on("click",open).on("keydown",function(ev){if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();open();}});
+    m.on("pointerenter",function(){tip(px,py,one?c.name:fmtNum(n)+" public cameras",(one?(cams.data.sources[c.src]||{}).operator+" · ":"")+"context, not a cyber event");}).on("pointerleave",hideTip);
+  });
+}
+/* the Cams view (like Grid): the globe shows only cameras, the side panel lists them by place with a search; a row flies the
+   globe to the camera and opens it. Nothing typed in the search leaves the browser. */
+var camUi={src:"",q:"",n:100},camsPrevUrl=null;
+function camsHash(on){
+  try{
+    if(on){if(location.hash!=="#cams"){camsPrevUrl=location.pathname+location.search+location.hash;history.replaceState(history.state,"",location.pathname+location.search+"#cams");}}
+    else{if(location.hash==="#cams")history.replaceState(history.state,"",camsPrevUrl||location.pathname+location.search);camsPrevUrl=null;}
+  }catch(x){}
+}
+function camFocus(c){
+  if(!c)return;
+  if(!wide&&!wall.on)window.scrollTo(0,0);
+  var k=Math.max(T.k,3),tk=d3.zoomIdentity.translate(FX*(1-k),FY*(1-k)).scale(k);
+  flyGlobe(c.lng,c.lat,reduced?0:650,function(){drawMarks();});
+  (reduced?svg:svg.transition().duration(650)).call(zoom.transform,tk);
+  camCard([c]);
+}
+function camPanel(){
+  var d=cams.data,at=$("cAt"),cnt=$("cCount"),ul=$("cRows"),sel=$("cSrc"),srcUl=$("cSrcList");if(!ul)return;
+  ul.textContent="";
+  if(!d){at.textContent="";cnt.textContent=cams.failed?"The camera list is not available right now.":"Loading the camera list";return;}
+  at.textContent=d.at?"Camera list from "+ago(d.at)+" · "+fmtNum(d.items.length)+" cameras":fmtNum(d.items.length)+" cameras";
+  var keys=Object.keys(d.sources),skey=keys.join(",");
+  if(sel.dataset.k!==skey){sel.dataset.k=skey;while(sel.options.length>1)sel.remove(1);
+    keys.forEach(function(k){var s=d.sources[k],o=el("option",null,(s.country||s.name)+" · "+s.name+" ("+fmtNum(s.count)+")");o.value=k;sel.appendChild(o);});sel.value=camUi.src;}
+  var q=camUi.q.toLowerCase(),list=d.items.filter(function(c){return (!camUi.src||c.src===camUi.src)&&(!q||c.name.toLowerCase().indexOf(q)>=0);});
+  cnt.textContent=list.length?fmtNum(list.length)+" camera"+(list.length===1?"":"s")+(camUi.src||q?" match":"")+". Tap one to find it on the globe and see its latest image.":"No camera matches.";
+  list.slice(0,camUi.n).forEach(function(c){
+    var s=d.sources[c.src]||{},li=el("li");li.tabIndex=0;li.setAttribute("role","button");
+    var r1=el("div","gr1");r1.appendChild(el("span","gtag","Camera"));r1.appendChild(el("span","gop",s.operator||s.name||""));li.appendChild(r1);
+    li.appendChild(el("b","gname",c.name));li.appendChild(el("div","gplace",s.country||""));
+    var go=function(){camFocus(c);};li.addEventListener("click",go);li.addEventListener("keydown",function(ev){if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();go();}});
+    ul.appendChild(li);
+  });
+  if(list.length>camUi.n){var li=el("li","more"),b=el("button","btn ghost sm","Show "+Math.min(100,list.length-camUi.n)+" more");b.type="button";b.addEventListener("click",function(){camUi.n+=100;safe("cams panel",camPanel);});li.appendChild(b);ul.appendChild(li);}
+  if(srcUl.dataset.k!==skey+d.at){srcUl.dataset.k=skey+d.at;srcUl.textContent="";
+    keys.forEach(function(k){var s=d.sources[k],li=el("li"),h=s.ok?"live":"stale";
+      var top=el("div","gr1");if(s.page){var a=el("a","gop",s.name);a.href=safeUrl(s.page);a.target="_blank";a.rel="noopener noreferrer";top.appendChild(a);}else top.appendChild(el("span","gop",s.name));
+      top.appendChild(el("span","lh h-"+h,s.ok?"Live":"Last fetch failed"));li.appendChild(top);
+      li.appendChild(el("div","gplace",(s.operator?s.operator+" · ":"")+(s.country||"")+" · "+fmtNum(s.count)+" cameras"));
+      if(s.attribution)li.appendChild(el("small","camattr",s.attribution));
+      srcUl.appendChild(li);});}
+}
+$("cSrc").addEventListener("change",function(ev){camUi.src=CAM_SRC.test(ev.target.value)?ev.target.value:"";camUi.n=100;safe("cams panel",camPanel);});
+$("cQ").addEventListener("input",function(ev){camUi.q=str(ev.target.value,60);camUi.n=100;safe("cams panel",camPanel);});
 function renderLayers(){
   var box=$("layers");if(!box||box.hidden)return;box.textContent="";
   box.appendChild(el("h3",null,"Map layers"));
@@ -818,6 +938,7 @@ function normC(s){s=(s||"").toLowerCase().trim();return ALIAS[s]||s;}
 function clean(id,d){
   if(!d||typeof d!=="object")return null;
   if(typeof d.duplicate_of==="string"&&d.duplicate_of&&d.duplicate_of!==id)return null; /* flagged by the data-quality pass; the richer record is shown */
+  if(typeof d.out_of_scope==="string"&&d.out_of_scope)return null; /* outside CyberView's scope (scripts/lib/scope.mjs); the build leaves these out too */
   var date=str(d.date,10);if(!/^\d{4}-\d{2}-\d{2}$/.test(date))return null;
   var lat=typeof d.lat==="number"&&isFinite(d.lat)&&Math.abs(d.lat)<=90?d.lat:null;
   var lng=typeof d.lng==="number"&&isFinite(d.lng)&&Math.abs(d.lng)<=180?d.lng:null;
@@ -1169,7 +1290,7 @@ function card(e,open){
 }
 /* Every CVE a write-up calls out, from its CVE list and from the text itself (title, summary, impact, advice, the reviewed
    report's findings and recommendations), each with its records: the CVE.org record, the NVD record, CISA's known-exploited
-   catalog when CISA lists it, and CyberView's own "am I affected, how do I fix" check. Ids are validated before any link is
+   catalogue when CISA lists it, and CyberView's own "am I affected, how do I fix" check. Ids are validated before any link is
    built; nothing from the record is used as a URL. */
 var CVE_RE=/\bCVE-\d{4}-\d{4,7}\b/gi;
 function cvesOf(e){
@@ -1450,17 +1571,16 @@ function renderInsights(list){
   ab.appendChild(el("summary",null,"About this map: sources, method and limits"));
   var au=el("ul");
   ["What it is: a rolling seven-day picture of publicly reported cyber events, kept current by scheduled research tasks. It is not a complete record of everything that happened.",
-   "Sources: government agencies (CISA, FBI, NSA and counterparts abroad), security vendors' own reports, CISA's known-exploited catalog, NVD and EPSS scores, and established news outlets. Each event lists the sources it rests on.",
-   "Verification: a validation pass re-checks events against their sources. Events reviewed against an original government or vendor report carry a report badge. Attacker claims that the named organisation has not confirmed are hidden unless you turn them on.",
+   "Sources: government agencies (CISA, FBI, NSA and counterparts abroad), security vendors' own reports, CISA's known-exploited catalogue, NVD and EPSS scores, and established news outlets. Each event lists the sources it rests on.",
+   "Verification: a validation pass re-checks events against their sources. Events reviewed against an original government or vendor report carry a report badge. Attacker claims that the named organization has not confirmed are hidden unless you turn them on.",
    "Outages are recorded as outages and are never described as attacks unless an official source says so.",
    "Corrections: when an original source contradicts an entry, the entry is fixed and the change is listed under Corrections.",
    "Analysis views: patterns, chains and ripple effects are assembled by an analysis pass. Anything marked inferred or reasoned is a judgement, not a reported fact.",
    "Limits: coverage leans toward English-language and government sources; dates are mostly publication dates; counts reflect what was collected. Check the linked source before acting on any single entry.",
-   "This is an information aid, not professional security advice for your organisation."].forEach(function(t){au.appendChild(el("li",null,t));});
+   "This is an information aid, not professional security advice for your organization."].forEach(function(t){au.appendChild(el("li",null,t));});
   ab.appendChild(au);
   box.appendChild(ab);
   box.appendChild(el("div","empty","CyberView version "+BUILD.version+" · built "+fmtDay(BUILD.date)+(sweep&&sweep.data_version?" · data rules "+str(sweep.data_version,20):"")));
-  var subs=el("div","empty");subs.appendChild(document.createTextNode("Subscribe to high-priority events: "));var rl=el("a",null,"RSS");rl.href="data/feed.xml";subs.appendChild(rl);subs.appendChild(document.createTextNode(" · "));var jl=el("a",null,"JSON Feed");jl.href="data/feed.json";subs.appendChild(jl);subs.appendChild(document.createTextNode(" · "));var al=el("a",null,"Full archive");al.href="archive.html";subs.appendChild(al);box.appendChild(subs);
 }
 /* ---------- scam warnings (scripts/scams.mjs, no AI model; docs["scams/warnings"]) ----------
    Official warnings about scams and phishing from government bodies, police, regulators and national CERTs, by country.
@@ -1529,7 +1649,7 @@ function scamBlock(){
   return b;
 }
 /* #scams (the About page links here): the Insights tab, scrolled to the warnings */
-function scamOpen(){if(state.view==="grid")setView("map");setTab("ins");var b=$("scamWarnings");if(b&&b.scrollIntoView)b.scrollIntoView({block:"start"});}
+function scamOpen(){if(sideView(state.view))setView("map");setTab("ins");var b=$("scamWarnings");if(b&&b.scrollIntoView)b.scrollIntoView({block:"start"});}
 function scamRedraw(){var old=$("scamWarnings");if(!old)return;safe("scam warnings",function(){var n=scamBlock();old.parentNode.replaceChild(n,old);});}
 function histBlock(){
   var b=el("section","blk hist");b.appendChild(el("h3",null,"This week vs earlier"));
@@ -1590,9 +1710,47 @@ var svg=d3.select("#svg"),gMap=svg.append("g"),gArcs=svg.append("g").attr("class
 var globeProj=d3.geoOrthographic().clipAngle(90).precision(.4),globe=true,ROT0=[30,-28],rot=ROT0.slice(),spin=null,raf2=0;
 var projection=globeProj.rotate(rot),path=d3.geoPath(projection),T=d3.zoomIdentity,W=800,H=450,FX=400,FY=225,FW=600,FH=300,world=null,raf=0;
 var MAXK=60,R=17,wide=true;
-var zoom=d3.zoom().scaleExtent([.8,MAXK]).filter(function(ev){return state.view!=="time"&&(!ev.ctrlKey||ev.type==="wheel")&&!ev.button&&(!globe||ev.type==="wheel"||!!(ev.touches&&ev.touches.length>1));}).on("zoom",function(ev){T=ev.transform;
-  if(globe&&ev.sourceEvent){T=d3.zoomIdentity.translate(FX*(1-T.k),FY*(1-T.k)).scale(T.k);svg.node().__zoom=T;}
-  gMap.attr("transform",T);if(!raf)raf=requestAnimationFrame(function(){raf=0;drawMarks();});});
+/* The globe always zooms about its own centre (FX,FY) and turns to bring a place into the middle. The mouse wheel and a
+   trackpad pinch go through d3.zoom; touch never does (v2.13): d3.zoom only saw a pinch when both fingers landed in the
+   same instant, so on phones a pinch mostly did nothing, and a finger lifted mid-pinch left the gesture stuck. Touch is
+   handled by the one gesture handler further down (one finger turns, two fingers pinch and turn). */
+var TOUCH_K=1.15;   /* phones: zoomed in past this, a swipe in any direction moves the globe instead of scrolling the page */
+function zoomAt(k){k=Math.max(.8,Math.min(MAXK,k));return d3.zoomIdentity.translate(FX*(1-k),FY*(1-k)).scale(k);}
+var zoom=d3.zoom().scaleExtent([.8,MAXK]).filter(function(ev){return state.view!=="time"&&!ev.button&&(globe?ev.type==="wheel":(!ev.ctrlKey||ev.type==="wheel"));}).on("zoom",function(ev){var T0=T;T=ev.transform;
+  if(globe&&ev.sourceEvent){T=zoomAt(T.k);svg.node().__zoom=T;
+    var se=ev.sourceEvent;if(se.type==="wheel"&&T.k>T0.k)towards(se.clientX,se.clientY,T0,T.k);}   /* the wheel zooms in on the place under the pointer */
+  gMap.attr("transform",T);touchMode();if(!raf)raf=requestAnimationFrame(function(){raf=0;drawMarks();});});
+/* turn the globe part of the way toward the place under (cx,cy) as the zoom goes from T0.k to k1, so that place stays
+   under the pointer or the fingers instead of sliding away toward the edge */
+function towards(cx,cy,T0,k1){
+  if(!globe||!onGlobe()||!(k1>T0.k))return;
+  var p=d3.pointer({clientX:cx,clientY:cy},svg.node()),bx=T0.invertX(p[0]),by=T0.invertY(p[1]),ll=globeProj.invert&&globeProj.invert([bx,by]);
+  if(!ll||!isFinite(ll[0])||!isFinite(ll[1]))return;var back=globeProj(ll);
+  if(!back||Math.abs(back[0]-bx)>1.5||Math.abs(back[1]-by)>1.5)return;                       /* off the globe: zoom about the centre only */
+  /* solve for the turn that puts that place back under (cx,cy) at the new size: a few Newton steps on the two turn
+     angles, with the slopes measured numerically (near a pole a sideways turn moves a place far less than at the
+     equator, so a fixed drag step does not settle). Within half a pixel in two or three steps; the tilt limit can
+     stop it short right at a pole. */
+  var T1=zoomAt(k1);stopSpin();
+  var at=function(r){globeProj.rotate(r);var q=globeProj(ll);return q?[T1.applyX(q[0])-p[0],T1.applyY(q[1])-p[1]]:null;};
+  var r=rot.slice(),f=at(r),h=.01;
+  for(var i=0;i<8&&f&&Math.hypot(f[0],f[1])>.5;i++){
+    var fa=at([r[0]+h,r[1]]),fb=at([r[0],r[1]+h]);if(!fa||!fb)break;
+    var a11=(fa[0]-f[0])/h,a21=(fa[1]-f[1])/h,a12=(fb[0]-f[0])/h,a22=(fb[1]-f[1])/h,det=a11*a22-a12*a21;if(Math.abs(det)<1e-9)break;
+    var d0=(a22*f[0]-a12*f[1])/det,d1=(-a21*f[0]+a11*f[1])/det,sc=Math.min(1,20/Math.max(1e-9,Math.hypot(d0,d1)));   /* at most 20 degrees a step */
+    var r2=[r[0]-d0*sc,Math.max(-80,Math.min(80,r[1]-d1*sc))],f2=at(r2);if(!f2||Math.hypot(f2[0],f2[1])>=Math.hypot(f[0],f[1]))break;
+    r=r2;f=f2;}
+  /* a place near the rim would need a big swing to stay put; turn at most 10 degrees a step, so the globe eases
+     toward it instead of lurching (it gets there over the next few steps of the wheel or pinch) */
+  var c0=[-rot[0],-rot[1]],c1=[-r[0],-r[1]],dd=d3.geoDistance(c0,c1)*180/Math.PI;
+  if(dd>10){var cm=d3.geoInterpolate(c0,c1)(10/dd);r=[-cm[0],Math.max(-80,Math.min(80,-cm[1]))];}
+  rot=r;globeProj.rotate(rot);
+  frame();
+}
+/* phones: at the starting size an up or down swipe scrolls the page; zoomed in, the globe owns the finger */
+var touchModeV="",zoomHint=false;
+function touchMode(){var v=wide||wall.on||T.k>TOUCH_K?"none":"pan-y";if(v===touchModeV)return;touchModeV=v;svg.style("touch-action",v);
+  if(v==="none"&&!wide&&!wall.on&&!zoomHint&&coarse){zoomHint=true;toast("Zoomed in: drag in any direction to move the globe. Pinch out or tap \u2302 to scroll the page again.");}}
 svg.call(zoom).on("dblclick.zoom",null);
 /* double-click zooms in 2x on the spot clicked (the globe turns to it first); shift + double-click zooms out. d3's own
    double-click zoom stays off because it scales without turning the globe. The pair of clicks is detected here, not with
@@ -1625,7 +1783,7 @@ function layout(){
   svg.attr("viewBox","0 0 "+W+" "+H);
   gMarks.attr("filter",coarse||!wide?null:"url(#glow)");   /* the soft glow is costly to repaint on phones */
   /* d3.drag sets touch-action:none on the element itself; on the phone layout an up or down swipe must scroll the page */
-  svg.style("touch-action",wide||wall.on?"none":"pan-y");
+  touchModeV="";touchMode();
   projection.fitExtent([[x0,y0],[x1,y1]],{type:"Sphere"});
   zoom.translateExtent([[-W*.6,-H*.6],[W*1.6,H*1.6]]).extent([[0,0],[W,H]]);
   gMap.selectAll("*").remove();
@@ -1635,7 +1793,9 @@ function layout(){
   if(world)gMap.selectAll("path.country").data(world).join("path").attr("class","country").attr("d",path)
     .on("click",function(ev,f){var n=normC(f.properties.name);if(!f.__n||lastPointer==="touch")return;state.country=state.country===n?null:n;state.spot=null;render();})
     .append("title").text(function(f){return f.properties.name;});
-  svg.call(zoom.transform,d3.zoomIdentity);
+  /* a resize (a phone turning, the address bar, the filter rows opening) keeps the reader's zoom; views that start
+     fresh reset it themselves */
+  svg.call(zoom.transform,zoomAt(T.k));
   shade();
 }
 /* Redrawing the land is the expensive part of every frame. Two savings, both invisible:
@@ -1799,14 +1959,17 @@ function termMode(){var st=$("stage"),old=document.getElementById("termTxt");if(
 /* flick to spin: a fast swipe that lets go keeps the globe turning at the finger's speed (boosted, so one hard flick
    sends it round several times) and it slows down by itself. Runs on the spin timer, so the next touch catches it. */
 var flk=[];
-function flickNote(x){var n=performance.now();flk.push([n,x]);while(flk.length>1&&n-flk[0][0]>90)flk.shift();}
+function flickNote(x){var n=performance.now();flk.push([n,x]);while(flk.length>2&&n-flk[0][0]>220)flk.shift();}
 function flickGo(){
   var s=flk;flk=[];if(reduced||!globe||s.length<2)return;
-  var n=performance.now(),a=s[0],b=s[s.length-1];if(n-b[0]>60)return;      /* finger stopped before lifting: no flick */
-  var ms=Math.max(8,b[0]-a[0]),vx=(b[1]-a[1])/ms;                         /* px per ms */
-  if(Math.abs(vx)<.35)return;                                             /* a slow drag just stops where it is */
-  var d=180/(Math.PI*globeProj.scale()*T.k),v=vx*d*2.6;                   /* degrees per ms */
-  v=Math.max(-4.5,Math.min(4.5,v));                                       /* cap about 4500 degrees a second */
+  var n=performance.now(),b=s[s.length-1];if(n-b[0]>110)return;          /* finger held still before lifting: no flick */
+  /* the fastest stretch of the last 220 ms: a real swipe slows a little just before the finger lifts, so the average
+     right at the end undersells it */
+  var vx=0;[40,80,140,220].forEach(function(w){var a=null;for(var i=s.length-2;i>=0;i--){a=s[i];if(b[0]-s[i][0]>=w)break;}
+    if(!a)return;var ms=Math.max(8,b[0]-a[0]),v0=(b[1]-a[1])/ms;if(Math.abs(v0)>Math.abs(vx))vx=v0;});   /* px per ms */
+  if(Math.abs(vx)<.25)return;                                             /* a slow drag just stops where it is */
+  var d=180/(Math.PI*globeProj.scale()*T.k),v=vx*d*3.4;                   /* degrees per ms */
+  v=Math.max(-7,Math.min(7,v));                                           /* cap about 7000 degrees a second */
   stopSpin();var last=-1;
   spin=d3.timer(function(t){var dt=last<0?16:Math.min(64,t-last);last=t;
     if(!globe||document.hidden||!onGlobe()){stopSpin();settle();return;}
@@ -1814,22 +1977,67 @@ function flickGo(){
     if(Math.abs(v)<.004){stopSpin();settle();return;}
     globeProj.rotate(rot);frame();});
 }
-svg.call(d3.drag().filter(function(ev){var touch=/^touch/.test(ev.type)||ev.pointerType==="touch";return globe&&onGlobe()&&!ev.button&&!(ev.touches&&ev.touches.length>1)&&!(touch&&!wide);})
-  .on("start",function(ev){stopSpin();hideTip();flk=[];flickNote(ev.x);})
+/* mouse and pen: d3.drag (it follows the pointer on the window). Touch is handled below on every screen size. */
+svg.call(d3.drag().filter(function(ev){var touch=/^touch/.test(ev.type)||ev.pointerType==="touch";return globe&&onGlobe()&&!ev.button&&!touch;})
+  .on("start",function(ev){stopSpin();stopFly();svg.interrupt();hideTip();flk=[];flickNote(ev.x);})
   .on("drag",function(ev){turnBy(ev.dx,ev.dy);flickNote(ev.x);})
-  .on("end",function(ev){var se=ev.sourceEvent;if(se&&(se.pointerType==="touch"||/^touch/.test(se.type)))flickGo();else flk=[];}));
+  .on("end",function(){flk=[];}));
+/* Touch, one handler for every screen size (v2.13).
+   - One finger turns the globe. On the phone layout at the starting size a sideways swipe turns it and an up or down
+     swipe scrolls the page; zoomed in (or on a wide screen) a swipe in any direction turns it.
+   - Two fingers pinch to zoom about the globe's centre, turning toward the place between the fingers, and moving them
+     together turns the globe. The second finger can land any time after the first.
+   - Lifting one finger of a pinch carries on as a one-finger turn from where it is, with no jump; putting a second
+     finger back down starts a new pinch from the current size. Nothing is left half-way.
+   The browser sends every move of a touch to the element the finger first touched, and when that element is a marker
+   the globe redraws it as it turns: the moves then go to a node no longer in the page and never reach the globe, so a
+   gesture that began on a marker died after a few pixels. The move and end listeners are therefore put on each touched
+   element for the length of the gesture (each event is handled once, however many of them it passes through). */
 var tg=null;
-$("svg").addEventListener("touchstart",function(ev){tg=!wide&&globe&&onGlobe()&&ev.touches.length===1?{x:ev.touches[0].clientX,y:ev.touches[0].clientY,mode:""}:null;},{passive:true});
-$("svg").addEventListener("touchmove",function(ev){
-  if(!tg||ev.touches.length!==1){tg=null;return;}
-  var t=ev.touches[0],dx=t.clientX-tg.x,dy=t.clientY-tg.y;
-  if(!tg.mode){if(Math.abs(dx)<7&&Math.abs(dy)<7)return;tg.mode=Math.abs(dx)>=Math.abs(dy)?"turn":"scroll";if(tg.mode==="turn"){stopSpin();hideTip();flk=[];flickNote(tg.x);}}
+/* a turn the reader starts takes over from one the page started (a row or marker flying the globe to a place);
+   wall mode and campaign replay keep theirs */
+function stopFly(){if(flyT&&!rp.on&&!wall.on){flyT.stop();flyT=null;}}
+function tgPair(ts){var a=ts[0],b=ts[1];return {d:Math.max(12,Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)),x:(a.clientX+b.clientX)/2,y:(a.clientY+b.clientY)/2};}
+function tgListen(el){if(!el||!el.addEventListener||tg.els.indexOf(el)>=0)return;tg.els.push(el);
+  el.addEventListener("touchmove",tgMove,{passive:false});el.addEventListener("touchend",tgEnd,{passive:true});el.addEventListener("touchcancel",tgEnd,{passive:true});}
+/* start (or restart) the gesture from the fingers now down */
+function tgBase(ts){
+  if(ts.length>=2){var q=tgPair(ts);tg.pinch={d0:q.d,k0:T.k,x:q.x,y:q.y};tg.mode="pinch";stopSpin();hideTip();flk=[];return;}
+  if(ts.length===1){var was=tg.mode;tg.pinch=null;tg.x=ts[0].clientX;tg.y=ts[0].clientY;
+    tg.mode=was==="pinch"||was==="turn"?"turn":"";flk=[];if(tg.mode==="turn")flickNote(tg.x);}
+}
+function tgMove(ev){
+  if(!tg||ev.__cvg)return;ev.__cvg=1;var ts=ev.touches;
+  if(ts.length>=2){
+    if(!tg.pinch)tgBase(ts);
+    if(ev.cancelable)ev.preventDefault();
+    var q=tgPair(ts),p=tg.pinch,T0=T,k=Math.max(.8,Math.min(MAXK,p.k0*q.d/p.d0));
+    turnBy(q.x-p.x,q.y-p.y);p.x=q.x;p.y=q.y;
+    if(Math.abs(k-T.k)>T.k*.002){towards(q.x,q.y,T0,k);svg.call(zoom.transform,zoomAt(k));}
+    return;}
+  if(ts.length!==1)return;
+  var t=ts[0],dx=t.clientX-tg.x,dy=t.clientY-tg.y,free=wide||wall.on||T.k>TOUCH_K;
+  if(!tg.mode){var th=free?4:7;if(Math.abs(dx)<th&&Math.abs(dy)<th)return;
+    tg.mode=free||Math.abs(dx)>=Math.abs(dy)?"turn":"scroll";if(tg.mode==="turn"){stopSpin();hideTip();flk=[];flickNote(tg.x);}}
   if(tg.mode!=="turn")return;
   if(ev.cancelable)ev.preventDefault();
   tg.x=t.clientX;tg.y=t.clientY;turnBy(dx,dy);flickNote(t.clientX);
-},{passive:false});
-$("svg").addEventListener("touchend",function(){var f=tg&&tg.mode==="turn";tg=null;if(f)flickGo();else flk=[];},{passive:true});
-$("svg").addEventListener("touchcancel",function(){tg=null;flk=[];},{passive:true});
+}
+function tgEnd(ev){
+  if(!tg||ev.__cvg)return;ev.__cvg=1;var ts=ev.touches;
+  if(ts.length){tgBase(ts);return;}                                   /* a finger is still down: carry on from it */
+  var g=tg,f=ev.type==="touchend"&&g.mode==="turn";tg=null;
+  g.els.forEach(function(el){el.removeEventListener("touchmove",tgMove);el.removeEventListener("touchend",tgEnd);el.removeEventListener("touchcancel",tgEnd);});
+  if(f)flickGo();else flk=[];
+}
+$("svg").addEventListener("touchstart",function(ev){
+  if(!globe||!onGlobe()){return;}
+  if(!tg){svg.interrupt();stopFly();tg={els:[],mode:"",x:0,y:0,pinch:null};tgListen($("svg"));}   /* a zoom still easing in stops where it is */
+  for(var i=0;i<ev.changedTouches.length;i++)tgListen(ev.changedTouches[i].target);
+  tgBase(ev.touches);
+},{passive:true});
+/* older iOS Safari zooms the whole page on a pinch unless its own gesture events are refused */
+["gesturestart","gesturechange"].forEach(function(t){$("svg").addEventListener(t,function(ev){if(onGlobe())ev.preventDefault();},{passive:false});});
 $("svg").addEventListener("wheel",stopSpin,{passive:true,capture:true});
 /* While the globe moves, its markers are redrawn every frame, so a tap would land on a marker that is gone a moment later.
    The first touch or press freezes the globe exactly as it is; quality is restored after the tap has had time to finish. */
@@ -1844,7 +2052,7 @@ window.addEventListener("scroll",function(){if(wide)return;if(spin&&window.scrol
 $("toMap").addEventListener("click",function(){window.scrollTo(0,0);});
 function shade(){
   if(!world)return;
-  var gv=state.view==="grid",counts=new Map();if(!gv)scoped().forEach(function(e){var n=normC(e.country);if(n)counts.set(n,(counts.get(n)||0)+1);});
+  var gv=sideView(state.view),counts=new Map();if(!gv)scoped().forEach(function(e){var n=normC(e.country);if(n)counts.set(n,(counts.get(n)||0)+1);});
   var dis=new Map();if(!gv&&ctxOn.ioda&&ctx.ioda)ctx.ioda.items.forEach(function(x){if(x.map)dis.set(x.map,x);});
   gMap.selectAll("path.country").each(function(f){
     var n=normC(f.properties.name),c=counts.get(n)||0;f.__n=c;
@@ -1870,22 +2078,26 @@ function clusters(list){
 }
 var lastList=[];
 /* the views that draw the globe: the main map, and Grid (power grid outages only) */
-function onGlobe(){return state.view==="map"||state.view==="grid";}
+function onGlobe(){return state.view==="map"||state.view==="grid"||state.view==="cams";}
+function sideView(v){return v==="grid"||v==="cams";}
 function setView(v){
-  if(["map","time","graph","grid"].indexOf(v)<0)v="map";
-  var was=state.view,gl=v==="map"||v==="grid";
-  if(v==="grid"&&rp.on)replayStop();
+  if(["map","time","graph","grid","cams"].indexOf(v)<0)v="map";
+  var was=state.view,gl=v==="map"||sideView(v);
+  if(sideView(v)&&rp.on)replayStop();
   state.view=v;document.querySelectorAll("[data-view]").forEach(function(x){x.setAttribute("aria-pressed",x.dataset.view===v?"true":"false");});
+  (function(){var sg=$("viewseg"),pb=sg&&sg.querySelector('[aria-pressed="true"]');if(pb&&sg.scrollWidth>sg.clientWidth){var l=Math.max(0,pb.offsetLeft-(sg.clientWidth-pb.offsetWidth)/2);if(sg.scrollTo)sg.scrollTo({left:l,behavior:"smooth"});else sg.scrollLeft=l;}})();
   gMap.style("display",gl?null:"none");
   document.querySelector(".zoomer").style.display=gl?"":"none";if(v!=="map"){if(!gl)stopSpin();if(!$("layers").hidden)layersToggle(false);}$("key").style.display=v==="map"?"":"none";
   $("viz").hidden=gl;$("viz").scrollTop=0;document.body.dataset.view=v;
-  $("gridp").hidden=v!=="grid";
-  var aside=document.querySelector("aside");if(aside)aside.setAttribute("aria-label",v==="grid"?"Power grid outages":"Events and insights");
-  $("svg").setAttribute("aria-label",v==="grid"?"Globe with power grid outages (context, not cyber events)":"World map with event markers");
+  $("gridp").hidden=v!=="grid";$("camp").hidden=v!=="cams";
+  var aside=document.querySelector("aside");if(aside)aside.setAttribute("aria-label",v==="grid"?"Power grid outages":v==="cams"?"Public cameras":"Events and insights");
+  $("svg").setAttribute("aria-label",v==="grid"?"Globe with power grid outages (context, not cyber events)":v==="cams"?"Globe with public traffic cameras (context, not cyber events)":"World map with event markers");
+  if(v==="cams"&&was!=="cams"){camsHash(true);loadCams();}
+  if(was==="cams"&&v!=="cams"){camClose();hideTip();camsHash(false);}
   if(v==="grid"&&was!=="grid"){gridHash(true);loadGridHealth(false);}
   if(was==="grid"&&v!=="grid"){gridUi.sel=null;hideTip();gridHash(false);}
   svg.call(zoom.transform,d3.zoomIdentity);
-  if((v==="grid")!==(was==="grid"))layout();
+  if(sideView(v)!==sideView(was)||(v==="grid")!==(was==="grid"))layout();
   render();
 }
 function rings(g,e,k){
@@ -2065,7 +2277,7 @@ function vizTime(v,list){
   var openDl=kev.filter(function(k){var n=kevLeft(k);return n!==null&&n>=0;}).length,lateDl=kev.filter(function(k){var n=kevLeft(k);return n!==null&&n<0&&n>=-14;}).length;
   s3.appendChild(el("p",openDl||lateDl?null:"vnone",openDl||lateDl?openDl+(openDl===1?" known-exploited flaw has":" known-exploited flaws have")+" a federal deadline ahead and "+lateDl+" passed in the last two weeks. The full deadline chart, a calendar file and the fix steps are on the Vulnerabilities page.":"No known-exploited flaws with a deadline in the last two weeks or ahead."));
   var s3a=el("a","btn ghost sm","Open the deadline chart");s3a.href="vulnerabilities.html#known";s3.appendChild(s3a);
-  s3.appendChild(el("p","cav","Source: CISA Known Exploited Vulnerabilities catalog. The deadline binds US federal agencies only."));
+  s3.appendChild(el("p","cav","Source: CISA Known Exploited Vulnerabilities catalogue. The deadline binds US federal agencies only."));
   v.appendChild(s3);
 }
 function vizCorr(v,list){
@@ -2078,7 +2290,7 @@ function vizCorr(v,list){
   var sr=el("div","vsec");sr.appendChild(el("h3",null,"Ripple effects: if this is real, what follows?"));
   sr.appendChild(el("p","q","For the events with the widest reach, the analysis pass sets out the direct effect, what it can lead to downstream, and what to watch for. These are reasoned consequences, not reports that they have happened."));
   var rp=ripples?ripples.items.filter(function(r){return byId[r.id];}).slice(0,6):[];
-  if(!rp.length)sr.appendChild(el("p","vnone",ripples?"None of the analysed events are in this view.":"The analysis pass has not written ripple effects yet."));
+  if(!rp.length)sr.appendChild(el("p","vnone",ripples?"None of the analyzed events are in this view.":"The analysis pass has not written ripple effects yet."));
   else{var rw=el("div","rips");rp.forEach(function(r){var e=byId[r.id],c=el("div","rip"),rh=el("div","rh");
     var tb=el("button",null,e.title);tb.type="button";tb.addEventListener("click",function(){select(e.id,false);});rh.appendChild(tb);
     rh.appendChild(el("span","badge "+(r.basis==="stated"?"stated":"timing"),r.basis==="stated"?"Stated by sources":"Reasoned, not observed"));
@@ -2151,7 +2363,7 @@ function vizCorr(v,list){
       var hit=sg.append("g").attr("class","ev").attr("tabindex",0).attr("role","button").attr("aria-label",lab+", "+g.evs.length+" events");
       hit.append("rect").attr("class","lane").attr("x",0).attr("y",yy).attr("width",W0).attr("height",RH-4).attr("rx",8);
       hit.append("text").attr("class","lbl").attr("x",10).attr("y",yy+12).attr("font-size",11.5).text(lab.length>36?lab.slice(0,35)+"…":lab);
-      hit.append("text").attr("class","sublbl").attr("x",10).attr("y",yy+23).text(g.evs.length+" events · "+g.orgs+(g.orgs===1?" organisation":" organisations"));
+      hit.append("text").attr("class","sublbl").attr("x",10).attr("y",yy+23).text(g.evs.length+" events · "+g.orgs+(g.orgs===1?" organization":" organizations"));
       var go=function(){pickSet(g.evs.map(function(e){return e.id;}),lab);};
       hit.on("click",go).on("keydown",function(ev){if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();go();}});
       days.forEach(function(d){var c=g.evs.filter(function(e){return e.date===d;});var x0=X(d)+CW/2-(c.length-1)*7.5;
@@ -2230,7 +2442,7 @@ function renderKev(){
     var acts=el("div","acts"),a=el("a",null,"Check and fix steps");a.href="vulnerabilities.html#"+encodeURIComponent(k.cve);acts.appendChild(a);
     c.appendChild(acts);p.appendChild(c);
   });
-  p.appendChild(el("p","khead","Source: CISA Known Exploited Vulnerabilities catalog. Deadlines bind US federal agencies only; treat them as a sensible upper limit. A flaw that is not listed here can still be exploited."));
+  p.appendChild(el("p","khead","Source: CISA Known Exploited Vulnerabilities catalogue. Deadlines bind US federal agencies only; treat them as a sensible upper limit. A flaw that is not listed here can still be exploited."));
   p.scrollTop=st;
 }
 
@@ -2264,7 +2476,7 @@ function notifyKev(){
   kevSeen=ids;
 }
 
-function showKeys(){toast("Keys: J/K next and previous · O open source · / search · 1 2 3 4 views · drag to turn the globe · double-click to zoom in (shift: out) · L layers · W wall mode · R refresh · F full screen · Esc back");}
+function showKeys(){toast("Keys: J/K next and previous · O open source · / search · 1 2 3 4 views · drag to turn the globe · scroll, + or − to zoom · double-click to zoom in (shift: out) · L layers · W wall mode · R refresh · F full screen · Esc back");}
 /* ---------- modal dialogs: backdrop, focus moved in and restored, Tab kept inside, Esc closes ---------- */
 var modalOpen=null,modalReturn=null;
 function modalShow(id,open,opener){
@@ -2325,6 +2537,7 @@ function drawMarks(){
   gMarks.selectAll("*").remove();
   safe("arcs",drawArcs);
   if(state.view==="grid"){safe("grid layer",drawGrid);return;}
+  if(state.view==="cams"){safe("world cams",drawCams);return;}
   if(state.view!=="map")return;
   if(ctxOn.gdacs&&ctx.gdacs)ctx.gdacs.items.forEach(function(x){
     var p=proj(x.lng,x.lat);if(!p)return;var px=T.applyX(p[0]),py=T.applyY(p[1]);
@@ -2335,6 +2548,7 @@ function drawMarks(){
      .on("pointerenter",function(){tip(px,py,x.name,x.level+" disaster alert"+(x.country?" · "+x.country:"")+" · GDACS · context, not a cyber event");}).on("pointerleave",hideTip);
   });
   safe("grid layer",drawGrid);
+  safe("world cams",drawCams);
   var cs=clusters(lastList),recent=ymd(daysAgo(1));
   var cp=curPattern();
   if(cp&&cp.chain.length>1&&!rp.on){
@@ -2521,7 +2735,7 @@ function replaySteps(p){
   var cves={};evs.forEach(function(e){e.cves.forEach(function(c){cves[c]=1;});});
   kev.filter(function(k){return cves[k.cve];}).forEach(function(k){
     var s={e:null,id:"kev:"+k.cve,lng:CISA_PT.lng,lat:CISA_PT.lat,t:parseDay(k.added).getTime(),date:k.added,stage:"Listed as known exploited",
-      title:"CISA adds "+k.cve+([k.vendor,k.product].filter(Boolean).length?" ("+[k.vendor,k.product].filter(Boolean).join(" ")+")":"")+" to its known-exploited catalog",where:"CISA, United States (agency location)",kev:k};
+      title:"CISA adds "+k.cve+([k.vendor,k.product].filter(Boolean).length?" ("+[k.vendor,k.product].filter(Boolean).join(" ")+")":"")+" to its known-exploited catalogue",where:"CISA, United States (agency location)",kev:k};
     var at=steps.findIndex(function(x){return x.t>s.t;});if(at<0)steps.push(s);else steps.splice(at,0,s);
   });
   return steps.slice(0,24);
@@ -2610,7 +2824,7 @@ function wallStop(){
   try{if(wall.lock)wall.lock.release();}catch(x){}wall.lock=null;
   if(fsOn())try{(document.exitFullscreen||document.webkitExitFullscreen).call(document);}catch(x){}
   try{history.replaceState(null,"",location.pathname);}catch(x){}
-  layout();render();resetGlobe();$("wallBtn").focus();
+  layout();zoomHome();render();resetGlobe();$("wallBtn").focus();
 }
 function wallNext(){
   if(!wall.q.length)wall.q=wallQueue();
@@ -2677,6 +2891,7 @@ function render(){
   safe("map",function(){if(onGlobe()){shade();drawMarks();}else drawMarks();});
   if(!onGlobe())safe("analysis",function(){renderViz(list);});
   if(state.view==="grid")renderGridPanel();
+  if(state.view==="cams")safe("cams panel",camPanel);
   safe("legend",renderKey);
   safe("wire",function(){wireBuild();hudTick();});
   if(wall.on)safe("wall",wallStats);
@@ -2906,7 +3121,7 @@ function wlReport(){
   var kh=kev.filter(kevWl).sort(function(a,b){return (a.due||"9")<(b.due||"9")?-1:1;});
   var sec=el("section");sec.appendChild(el("h3",null,"Known-exploited flaws in your list ("+kh.length+")"));
   lines.push("Known-exploited flaws ("+kh.length+"):");
-  if(!kh.length)sec.appendChild(el("p","xr-none","None in the last 45 days of CISA's catalog."));
+  if(!kh.length)sec.appendChild(el("p","xr-none","None in the last 45 days of CISA's catalogue."));
   else{var ul=el("ul");kh.slice(0,12).forEach(function(k){
     var li=el("li"),over=k.due&&k.due<today;
     li.appendChild(document.createTextNode(k.cve+" · "+k.vendor+" "+k.product+" "));
@@ -2997,16 +3212,21 @@ $("filtersBtn").addEventListener("click",function(){var on=!document.body.classL
 $("keysBtn").addEventListener("click",showKeys);
 document.addEventListener("fullscreenchange",fsSync);document.addEventListener("webkitfullscreenchange",fsSync);
 $("refresh").addEventListener("click",refresh);
-$("zin").addEventListener("click",function(){svg.transition().duration(reduced?0:250).call(zoom.scaleBy,1.8);});
-$("zout").addEventListener("click",function(){svg.transition().duration(reduced?0:250).call(zoom.scaleBy,1/1.8);});
+/* the buttons zoom about the globe's centre (zoom.scaleBy alone used the middle of the whole map area, which on wide
+   screens is not where the globe sits, so the globe slid sideways and jumped back on the next wheel turn) */
+function zoomStep(f){svg.interrupt();svg.transition().duration(reduced?0:250).call(zoom.scaleBy,f,[FX,FY]);}
+$("zin").addEventListener("click",function(){zoomStep(1.8);});
+$("zout").addEventListener("click",function(){zoomStep(1/1.8);});
 $("zlayers").addEventListener("click",function(){layersToggle($("layers").hidden);});
 $("zreset").addEventListener("click",function(){state.spot=null;state.country=null;svg.transition().duration(reduced?0:350).call(zoom.transform,d3.zoomIdentity);render();});
 document.addEventListener("keydown",function(ev){
   var typing=/INPUT|SELECT|TEXTAREA/.test(document.activeElement&&document.activeElement.tagName);
   if(wall.on){if(ev.key==="Escape"||ev.key==="w"||ev.key==="W"){ev.preventDefault();wallStop();}else if(ev.key==="f"||ev.key==="F")toggleFs();else if(ev.key===" "||ev.key==="ArrowRight"){ev.preventDefault();wallNext();}return;}
   if(rp.on&&!typing){if(ev.key==="Escape"){replayStop();return;}if(ev.key==="ArrowRight"){ev.preventDefault();replayPlay(false);replayGo(rp.i+1);return;}if(ev.key==="ArrowLeft"){ev.preventDefault();replayPlay(false);replayGo(rp.i-1);return;}if(ev.key===" "&&document.activeElement===document.body){ev.preventDefault();replayPlay(!rp.timer);return;}}
+  if(ev.key==="Escape"&&$("camcard")){camClose();return;}
   if(ev.key==="Escape"&&!$("wlDlg").hidden){wlToggle(false);$("wlOpen").focus();return;}
   if(ev.key==="Escape"&&!$("layers").hidden){layersToggle(false);$("zlayers").focus();return;}
+  if(state.view==="cams"&&!typing&&!ev.metaKey&&!ev.ctrlKey&&!ev.altKey&&(/^[jkoJKOlLwW\/]$/.test(ev.key)||ev.key==="ArrowDown"||ev.key==="ArrowUp"))return;
   if(state.view==="grid"&&!typing&&!ev.metaKey&&!ev.ctrlKey&&!ev.altKey){
     if(ev.key==="Escape"){if(gridUi.sel){gridUi.sel=null;hideTip();gridMark();drawMarks();}return;}
     /* the event list, layers and wall mode are not part of the Grid view */
@@ -3017,12 +3237,14 @@ document.addEventListener("keydown",function(ev){
   else if(ev.key==="j"||(ev.key==="ArrowDown"&&state.sel)){ev.preventDefault();nav(1);}
   else if(ev.key==="k"||(ev.key==="ArrowUp"&&state.sel)){ev.preventDefault();nav(-1);}
   else if(ev.key==="o"&&state.sel){openSource(events.find(function(z){return z.id===state.sel;}));}
-  else if(ev.key==="1"||ev.key==="2"||ev.key==="3"||ev.key==="4"){setView(["map","time","graph","grid"][+ev.key-1]);}
+  else if(/^[1-5]$/.test(ev.key)){setView(["map","time","graph","grid","cams"][+ev.key-1]);}
   else if(ev.key==="?"){showKeys();}
   else if(!typing&&!ev.metaKey&&!ev.ctrlKey&&ev.key==="/"){ev.preventDefault();$("q").focus();}
   else if(!typing&&!ev.metaKey&&!ev.ctrlKey&&(ev.key==="r"||ev.key==="R")){refresh();}
   else if(!typing&&!ev.metaKey&&!ev.ctrlKey&&(ev.key==="f"||ev.key==="F")){toggleFs();}
   else if(!typing&&(ev.key==="l"||ev.key==="L")){layersToggle($("layers").hidden);}
+  else if(!typing&&onGlobe()&&(ev.key==="+"||ev.key==="=")){ev.preventDefault();zoomStep(1.8);}
+  else if(!typing&&onGlobe()&&(ev.key==="-"||ev.key==="_")){ev.preventDefault();zoomStep(1/1.8);}
   else if(!typing&&(ev.key==="w"||ev.key==="W")&&!modalOpen){wallStart();}
 });
 if(window.ResizeObserver){var rt=0;var rsz="";new ResizeObserver(function(){var r=$("stage").getBoundingClientRect(),k=Math.round(r.width)+"x"+Math.round(r.height)+"|"+(window.innerWidth>900);if(k===rsz)return;rsz=k;clearTimeout(rt);rt=setTimeout(function(){layout();render();},140);}).observe($("stage"));
@@ -3034,7 +3256,7 @@ var lastW=window.innerWidth;
 setInterval(function(){renderStats(lastList);if(state.tab==="ins")renderInsights(lastList);},60000);
 
 window.addEventListener("error",function(ev){if(!faults.page){faults.page=String(ev&&ev.message||"error").slice(0,160);fault();}});
-loadPrefs();syncControls();layout();setView(location.hash==="#grid"?"grid":state.view);
+loadPrefs();syncControls();layout();setView(location.hash==="#grid"?"grid":location.hash==="#cams"?"cams":state.view);
 fetch("world-110m.json").then(function(r){return r.json();}).then(function(topo){
   world=topojson.feature(topo,topo.objects.countries).features.filter(function(f){return f.id!=="010";});prepWorld();
   layout();drawMarks();startSpin();
@@ -3043,13 +3265,14 @@ fetch("world-110m.json").then(function(r){return r.json();}).then(function(topo)
 // every URL that comes from data passes through here before it becomes a link
 function safeUrl(u){u=String(u||"");return /^https?:\/\//i.test(u)?u:"about:blank";}
 /* ---------- permalinks: #e=<id> opens one event (plain #<id> from older links still works) ---------- */
-function hashId(){var h=location.hash.slice(1);try{h=decodeURIComponent(h);}catch(x){}if(h==="grid"||h==="scams")return "";if(h.indexOf("e=")===0)h=h.slice(2);return /^[a-z0-9][a-z0-9-]{2,119}$/.test(h)?h:"";}
+function hashId(){var h=location.hash.slice(1);try{h=decodeURIComponent(h);}catch(x){}if(h==="grid"||h==="cams"||h==="scams")return "";if(h.indexOf("e=")===0)h=h.slice(2);return /^[a-z0-9][a-z0-9-]{2,119}$/.test(h)?h:"";}
 function eventLink(id){return location.origin+location.pathname+"#e="+encodeURIComponent(id);}
 function openFromHash(){
   if(location.hash==="#grid"){if(state.view!=="grid")setView("grid");return;}
+  if(location.hash==="#cams"){if(state.view!=="cams")setView("cams");return;}
   if(location.hash==="#scams"){scamOpen();return;}
-  var h=hashId();if(!h){if(state.sel&&state.view!=="grid")select(null);return;}
-  if(state.view==="grid")setView("map");
+  var h=hashId();if(!h){if(state.sel&&!sideView(state.view))select(null);return;}
+  if(sideView(state.view))setView("map");
   if(h===state.sel)return;
   var he=events.find(function(e){return e.id===h;});
   if(!he){toast("That event is older than the map's window; opening it in the archive.");setTimeout(function(){location.href="archive.html#q="+encodeURIComponent(h);},900);return;}

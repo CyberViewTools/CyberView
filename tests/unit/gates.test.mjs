@@ -5,7 +5,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { backoffHours, waitText, noChangeRun, followupGate, followupUrgent, claimRecheck, outageRecheck, outageStronger, outageSeen, gapDryRun, gapEveryMinutes, lastRunOf, FOLLOWUP_DEFAULTS } from "../../scripts/lib/gates.mjs";
+import { backoffHours, waitText, noChangeRun, followupGate, followupUrgent, followupLeadOnly, claimRecheck, outageRecheck, outageStronger, outageSeen, gapDryRun, gapEveryMinutes, lastRunOf, FOLLOWUP_DEFAULTS } from "../../scripts/lib/gates.mjs";
 import { pool, historyFrom, gateAll, makePlan, planLine, cfgOf } from "../../scripts/followup-desk.mjs";
 
 const NOW = Date.parse("2026-11-23T12:00:00Z"), iso = (ms) => new Date(ms).toISOString().replace(/\.\d+Z$/, "Z"), h = (n) => iso(NOW - n * 36e5);
@@ -257,4 +257,44 @@ test("the gate's publisher helper stays in step with validate.mjs siteOf", async
     "https://lefaso.net/spip.php?page=backend", "https://habarileo.co.tz/feed/", "https://www.gob.mx/a", "https://x.gouv.fr/a",
     "not a url", "", "https://localhost/a"];
   for (const u of urls) assert.equal(ours(u), theirs(u), `siteOf disagrees for ${JSON.stringify(u)}`);
+});
+
+test("follow-up gate: a routine single-source event waits for a new lead (owner, 2026-11-30: narrow and raise)", () => {
+  const ss = (o) => ev({ status: "confirmed", severity: 2, validation: { state: "single_source" }, updated_at: h(30), ...o });
+  assert.equal(followupLeadOnly(ss()), true);
+  assert.equal(followupLeadOnly(ss({ severity: 3 })), false, "severity 3 keeps its timer");
+  assert.equal(followupLeadOnly(ss({ status: "developing" })), false, "developing keeps its timer");
+  assert.equal(followupLeadOnly(ss({ validation: { state: "corroborated" } })), false);
+  assert.equal(followupLeadOnly(ss(), true), false, "a deep event keeps its timer");
+  const quiet = followupGate(ss(), [], 0, NOW, {}, false, 0, true);
+  assert.deepEqual([quiet.plan, quiet.why], [false, "wait"]); assert.match(quiet.reason, /single source, waiting for a new lead/);
+  const lead = followupGate(ss(), [], h(1), NOW, {}, false, 0, true);
+  assert.deepEqual([lead.plan, lead.why], [true, "new-lead"]);
+  assert.equal(followupGate(ss(), [], h(40), NOW, {}, false, 0, true).plan, false, "a lead older than the event is not new");
+  assert.equal(followupGate(ss(), [], 0, NOW).plan, true, "without the flag: due as before");
+});
+
+test("follow-up pool: a date_note alone does not make an event due (97% of events carry one)", () => {
+  const e = (o) => ({ id: "x-" + Object.keys(o).join("-") + "-2026-11", date: "2026-11-22", status: "confirmed", severity: 2, validation: { state: "corroborated" }, ...o });
+  const ids = pool([e({ date_note: "The page gives only its publication day." }), e({ status: "developing", date_note: "x" }), e({ validation: { state: "single_source" }, date_note: "x" })], NOW).map((x) => x.id);
+  assert.deepEqual(ids, ["x-status-date_note-2026-11", "x-validation-date_note-2026-11"]);
+  assert.equal(followupLeadOnly({ status: "confirmed", severity: 2, validation: { state: "single_source" }, date_note: "x" }), true, "a date_note does not exempt a routine single-source event");
+});
+
+test("review fixes: a lead-only event handed out but unfinished comes back; its skip has no stale next_at", () => {
+  const ss = (o) => ev({ status: "confirmed", severity: 2, validation: { state: "single_source" }, updated_at: h(30), ...o });
+  const g = followupGate(ss(), [{ at: h(2), outcome: "unfinished" }], h(4), NOW, {}, false, 0, true);
+  assert.deepEqual([g.plan, g.why], [true, "new-lead"], "the lead was never read: an unfinished look does not count");
+  assert.equal(followupGate(ss(), [{ at: h(2), outcome: "unchanged" }], h(4), NOW, {}, false, 0, true).plan, false, "a finished look after the lead does");
+  assert.equal(followupGate(ss(), [], 0, NOW, {}, false, 0, true).next_at, null, "waiting for a lead has no due time");
+});
+
+test("review fixes: when lead matching failed, lead-only events fall back to their timers", () => {
+  const e = { id: "ss-event-2026-11", date: "2026-11-22", title: "x", status: "confirmed", severity: 2, validation: { state: "single_source" }, first_seen: h(30), updated_at: h(30) };
+  assert.equal(gateAll([e], new Map(), new Map(), NOW, {}).due.length, 0, "leads read fine: waits for a lead");
+  assert.equal(gateAll([e], new Map(), new Map(), NOW, {}, new Set(), false).due.length, 1, "leads unreadable: timer");
+});
+test("review fixes: the plan line says when leads could not be matched", () => {
+  assert.match(planLine({ batches: [], deep: [], left: [] }, { skipped: [], leads_error: "bad leads file" }), /leads could not be matched \(bad leads file\)/);
+  assert.doesNotMatch(planLine({ batches: [], deep: [], left: [] }, { skipped: [] }), /could not be matched/);
 });

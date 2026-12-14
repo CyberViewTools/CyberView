@@ -47,3 +47,17 @@ test("minStartMs: a worker starts only with time to finish before the hard stop"
   assert.equal(minStartMs("claims"), 90000);
   assert.equal(minStartMs(undefined), 90000);
 });
+
+test("the exploit analyst rides the research span by the ledger's clock (2026-12-12)", async () => {
+  const { analystDue, analystEvery, minStartMs } = await import("../../scripts/run-job.mjs");
+  const NOW = Date.parse("2026-12-12T20:00:00Z"), m = (n) => NOW - n * 6e4;
+  assert.equal(analystEvery({}), 120); assert.equal(analystEvery({ flow: { analyst_every_minutes: 0 } }), 0); assert.equal(analystEvery({ flow: { analyst_every_minutes: 5 } }), 30);
+  assert.equal(analystDue(NOW, 0, 0, 120), true, "never ran: due");
+  assert.equal(analystDue(NOW, m(60), 0, 120), false, "ran an hour ago");
+  assert.equal(analystDue(NOW, m(121), 0, 120), true);
+  assert.equal(analystDue(NOW, m(600), m(10), 120), false, "nothing waited ten minutes ago: the plan is looked at again after 30");
+  assert.equal(analystDue(NOW, m(600), m(31), 120), true);
+  assert.equal(analystDue(NOW, 0, 0, 0), false, "0 turns it off");
+  // an analyst takes about six and a half minutes (ledger, to 3 December): it starts only with eight left
+  assert.equal(minStartMs("exploit-analyst"), 8 * 6e4); assert.equal(minStartMs("researcher-deep"), 4 * 6e4);
+});

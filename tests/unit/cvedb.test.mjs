@@ -9,7 +9,7 @@ vm.runInNewContext(readFileSync(new URL("../../site/cvedb-lib.js", import.meta.u
 const D = sandbox.window.CVDB;
 const plain = (x) => JSON.parse(JSON.stringify(x));
 
-test("ids: validation and normalising what a visitor typed", () => {
+test("ids: validation and normalizing what a visitor typed", () => {
   assert.ok(D.isId("CVE-2024-12345") && D.isId("CVE-1999-0001"));
   for (const bad of ["cve-2024-1234", "CVE-2024-123", "CVE-24-12345", "CVE-2024-12345 ", "", null, "CVE-2024-1234x"]) assert.ok(!D.isId(bad), String(bad));
   assert.equal(D.normId("  cve-2024-12345 "), "CVE-2024-12345");
@@ -83,7 +83,7 @@ test("filter: vendor matches vendor or product text", () => {
   assert.deepEqual(ids(D.filter(S, { vendor: "acme widget" }, {}, "id")), ["CVE-2024-1000"]);
 });
 
-test("filter: exploited uses the row's own CISA flags and the joined catalog, own keys only", () => {
+test("filter: exploited uses the row's own CISA flags and the joined catalogue, own keys only", () => {
   assert.deepEqual(ids(D.filter(S, { exploited: true }, {}, "id")), ["CVE-2024-1003"]);
   assert.deepEqual(ids(D.filter(S, { exploited: true }, { "CVE-2024-1001": true }, "id")), ["CVE-2024-1001", "CVE-2024-1003"]);
   assert.deepEqual(ids(D.filter(S, { exploited: true }, null, "id")), ["CVE-2024-1003"]);
@@ -161,8 +161,8 @@ test("CyberView rating: CVSS base x CVSS v3.1 Exploit Code Maturity, CVSS Roundu
   // exploited in the wild (CISA KEV): E High x 1.00, the base score stands
   const kev = D.score({ id: "CVE-2026-1", cvss: 9.8, sev: "C", ver: "3.1", vec: v31, kev: "2026-10-01", epss: 0.9, pct: 0.99, ransom: true });
   assert.equal(kev.score, 9.8); assert.equal(kev.band, "Critical"); assert.equal(kev.e.label, "High"); assert.equal(kev.e.value, 1); assert.equal(kev.confidence, "High");
-  assert.equal(kev.text, "CVSS 9.8 (assigner or CISA, v3.1) x 1.00 Exploit Code Maturity: High (on CISA's Known Exploited Vulnerabilities catalog since 2026-10-01) = 9.8 Critical");
-  // CISA reports active exploitation, not in the KEV catalog: still High
+  assert.equal(kev.text, "CVSS 9.8 (assigner or CISA, v3.1) x 1.00 Exploit Code Maturity: High (on CISA's Known Exploited Vulnerabilities catalogue since 2026-10-01) = 9.8 Critical");
+  // CISA reports active exploitation, not in the KEV catalogue: still High
   assert.equal(D.score({ id: "CVE-2026-2", cvss: 8.1, expl: "active" }).score, 8.1);
   // the record states exploitation in the wild: High, labelled as the assigner's statement
   const wild = D.score({ id: "CVE-2026-3", cvss: 9.1, desc: "This flaw is being exploited in the wild." });
@@ -206,7 +206,7 @@ test("CyberView rating: filters by band floor and by CVSS base rating; default s
   assert.deepEqual(ids(D.filter(S, { baseSev: "High" }, {}, "id")), ["CVE-2024-1003"]);
   assert.deepEqual(ids(D.filter(S, { baseSev: "unscored" }, {}, "id")), []);
   assert.deepEqual(ids(D.filter(S, { status: "all" }, {}, "score")), ["CVE-2024-1000", "CVE-2024-1003", "CVE-2024-1001", "CVE-2024-1002"]);   // not scored last
-  // all three are Track for an organisation's ordinary systems, so the CyberView rating orders them
+  // all three are Track for an organization's ordinary systems, so the CyberView rating orders them
   assert.deepEqual(ids(D.filter(S, {}, {}, "priority")), ["CVE-2024-1000", "CVE-2024-1003", "CVE-2024-1001"]);
   // a higher priority beats a higher rating: known exploited 5.3 with total impact is Act/Attend, ahead of an unexploited 9.8
   const P = D.parseFile({ fields: F, rows: [row({ id: "CVE-2024-3001", cvss: 9.8, sev: "C", epss: 0.5 }), row({ id: "CVE-2024-3002", cvss: 5.3, sev: "M", kev: "2024-05-01", ti: "total", auto: "yes", epss: 0.01 })] });

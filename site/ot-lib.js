@@ -78,7 +78,7 @@
     o = o || {};
     var pts = [];
     if (a.notAffected) return { total: 0, points: [[0, "the vendor states its products are not affected"]] };
-    if (a.exploited === "kev") pts.push([40, "known exploited: a CVE it names is in CISA's KEV catalog"]);
+    if (a.exploited === "kev") pts.push([40, "known exploited: a CVE it names is in CISA's KEV catalogue"]);
     else if (a.exploited === "active") pts.push([30, "exploited, as the advisory states"]);
     else if (a.exploited === "poc") pts.push([10, "public exploit code, as the advisory states"]);
     if (a.cvss !== null) { if (a.cvss >= 9) pts.push([25, "CVSS " + a.cvss.toFixed(1) + " (Critical)"]); else if (a.cvss >= 7) pts.push([15, "CVSS " + a.cvss.toFixed(1) + " (High)"]); else if (a.cvss >= 4) pts.push([5, "CVSS " + a.cvss.toFixed(1) + " (Medium)"]); }

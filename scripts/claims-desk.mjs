@@ -106,13 +106,28 @@ export function matchedEvent(victim, events, at, cfg = {}) {
   }
   return "";
 }
+// The leads that can be a report at all (not a claim, an https page off the leak sites, an incident word in the headline),
+// each with its headline normalised, worked out once per list of leads. claimItems asks for every claim in turn, and doing
+// this again for every claim was 27 of the 31 seconds a build spent before it wrote anything (2026-12-11).
+const REPORT_LEADS = new WeakMap();
+function reportLeads(leads) {
+  if (!Array.isArray(leads)) return [];
+  const had = REPORT_LEADS.get(leads); if (had && had.n === leads.length) return had.list;
+  const list = [];
+  for (const l of leads) {
+    if (!l || l.kind === "claim" || !/^https:\/\//.test(l.url || "") || LEAK_HOST.test(hostOf(l.url))) continue;
+    if (!/ransom|attack|breach|hack|leak|extort|stolen|incident|cyber|outage|disrupt/i.test(l.title || "")) continue;
+    list.push({ l, text: norm(l.title) });
+  }
+  REPORT_LEADS.set(leads, { n: leads.length, list });
+  return list;
+}
 /** Pure: other reports (not claims) that name this victim in an incident headline: corroboration, and where a checker starts. */
 export function reportsOf(victim, leads) {
   const core = coreName(victim); if (!core || core.length < 4 || core.split(" ").every((w) => w.length < 4)) return [];
   const out = [], seen = new Set();
-  for (const l of leads || []) {
-    if (!l || l.kind === "claim" || !/^https:\/\//.test(l.url || "") || LEAK_HOST.test(hostOf(l.url)) || seen.has(l.url)) continue;
-    if (!/ransom|attack|breach|hack|leak|extort|stolen|incident|cyber|outage|disrupt/i.test(l.title || "") || !hasName(norm(l.title), core)) continue;
+  for (const { l, text } of reportLeads(leads)) {
+    if (seen.has(l.url) || !hasName(text, core)) continue;
     seen.add(l.url); out.push({ source: s(l.source, 80), title: s(l.title, 200), url: s(l.url, 400), seen_at: s(l.seen_at || l.published, 20) });
   }
   return out.slice(0, 5);

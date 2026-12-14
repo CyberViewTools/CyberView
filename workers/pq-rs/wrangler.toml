@@ -1,0 +1,14 @@
+# The post-quantum check's handshake test in Rust (workers/pq-rs over crates/pq-core; owner, 2026-12-10). A separate Worker
+# whose route, cyberview.tools/api/pq/probe*, is more specific than the JavaScript Worker's /api/pq/*, so it takes over that
+# one path and nothing else (Cloudflare: the most specific route pattern wins; the trailing * lets ?host= through).
+# Built by worker-build and deployed by .github/workflows/pq-worker-rs.yml, which passes the built entry file to wrangler.
+# Worker secrets PQ_PROBE_URL and PQ_PROBE_KEY (the copy outside Cloudflare) are set by .github/workflows/pq-probe.yml.
+name = "cyberview-pq-probe"
+compatibility_date = "2026-11-01"
+workers_dev = false
+routes = [
+  { pattern = "cyberview.tools/api/pq/probe*", zone_name = "cyberview.tools" }
+]
+
+[observability]
+enabled = false

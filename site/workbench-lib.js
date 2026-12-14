@@ -9,7 +9,7 @@
   function isVer(s) { return String(s).length <= 40 && /^v?\d+(?:[.\-_+~:][A-Za-z0-9]+)*$/i.test(s) && /\d/.test(s); }   // separators and parts never overlap: no catastrophic backtracking
   L.norm = norm;
 
-  /* ---- versions (match schema section 5: schemes, normalisation, equality, text patterns) ----
+  /* ---- versions (match schema section 5: schemes, normalization, equality, text patterns) ----
      Every comparison below answers -1, 0 or 1, or null when the scheme cannot order the two strings with confidence; a null
      always becomes "check", never a guess. Each scheme follows its own published rules and is tested against that scheme's
      own tool and a separate reference implementation (tests/unit/match-versions.test.mjs). */
@@ -242,7 +242,7 @@
   }
   L.schemeOf = function (versionType, productScheme) { return schemeInfo(versionType, productScheme).s; };
 
-  // 5.2 normalisation, the same on both sides: trim; drop a leading v or "version"; cut a trailing build tag in brackets
+  // 5.2 normalization, the same on both sides: trim; drop a leading v or "version"; cut a trailing build tag in brackets
   // ("5.4 (build 1234)": build kept apart); 1.2.x / 1.2.* is the range >= 1.2, < 1.3 and "*" is every version; rpm and deb keep
   // their distribution suffix (.el9, +deb12u1, ubuntu0.22.04.1) and report the distribution it names.
   function distroOf(s, scheme) {

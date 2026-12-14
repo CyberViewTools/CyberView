@@ -5,15 +5,24 @@
 //   node scripts/fuse.mjs                         group, print a summary, write data/stories.json (working file, not committed)
 //   node scripts/fuse.mjs list [--limit 25] [--claims] [--region africa] [--min 2] [--json]   open stories, strongest first
 //   node scripts/fuse.mjs show <id>               one story with all its leads
+//   (show and done answer from the last build, kept in the temp folder, while the lead files are unchanged and it is under
+//    20 minutes old; every other call builds again and stores the result)
 //   node scripts/fuse.mjs done <id> "<event id, or why it is not an event>" [<id> "<reason>" ...]   close one or many stories in one call: every lead in them is logged as handled
 // Grouping is by shared CVE id, or by shared distinctive words in the headline (names, products, places), never by
 // generic words like "ransomware attack". Leak-site claims are grouped too but a story made only of claims stays low.
-import { existsSync, readdirSync, readFileSync, appendFileSync, mkdirSync, rmSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, appendFileSync, mkdirSync, rmSync, statSync, writeFileSync, renameSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { join } from "node:path";
+import { tmpdir } from "node:os";
 import { pathToFileURL } from "node:url";
 import { DATA, readJson, writeJson, listEventFiles, dayAgo, nowIso, forEachSkipped, readStatus, runDays } from "./lib/store.mjs";
 import { tokens, matchEvent, NOT_EVENT } from "./triage.mjs";
+import { cyberNameOnly } from "./collect.mjs";
+import { scopeReason, eventOutOfScope } from "./lib/scope.mjs";
+// a lead that is "cyber" only by a product, place or shopping name (a Tesla Cybertruck crash) is not a cyber story
+/** Pure: a lead that is cyber only by a product, place or shopping name. Government and vendor leads are never dropped. */
+export const leadNameOnly = (l) => !["gov", "vendor"].includes(l && l.tier) && cyberNameOnly(`${l.title || ""} ${l.summary || ""}`);
+const nameOnly = leadNameOnly;
 
 // words too common in this field to tell two stories apart
 const GENERIC = new Set(("cyber cyberattack cyberattacks attack attacks attacked attacker attackers hack hacked hacker hackers hacking breach breaches breached data security ransomware malware vulnerability vulnerabilities flaw flaws bug exploit exploited exploits exploitation " +
@@ -85,7 +94,7 @@ const REDIRECT = /^https?:\/\/(news\.google\.com|(www\.)?bing\.com|(www\.)?msn\.
  *  (kind "breach-notice", scripts/breaches.mjs) is an official filing that agents read, but its headline is the
  *  collector's, not a publisher's: it never heads this list. */
 export function developing(stories, now = Date.now(), max = 30) {
-  return stories.filter((s) => isOpen(s) && !s.claim_only && !s.kinds.includes("claim") && (now - Date.parse(s.published)) < 36 * 36e5
+  return stories.filter((s) => isOpen(s) && !s.off_topic && !s.out_of_scope && !s.claim_only && !s.kinds.includes("claim") && (now - Date.parse(s.published)) < 36 * 36e5
       && s.leads.some((l) => !["cve", "breach-db", "status", "claim", "breach-notice"].includes(l.kind) && (!l.lang || l.lang === "en"))
       && !s.explainer && (s.dated || s.publishers >= 2) && (s.publishers >= 2 || s.kinds.includes("exploited") || (s.incident && s.tiers.some((t) => t === "gov" || t === "vendor"))) && !(s.routine && s.publishers < 3))
     .sort((a, b) => b.score - a.score || (a.published < b.published ? 1 : -1)).slice(0, max)
@@ -138,7 +147,7 @@ export function story(group, evs = [], now = Date.now()) {
   return {
     id: createHash("sha1").update(group.map((l) => l.url).sort()[0]).digest("hex").slice(0, 8), title: String(best.title).slice(0, 200), score, why: pts.map((p) => p[1]),
     publishers: publishers.size, vias: [...vias], tiers: [...tiers], kinds: [...kinds], cves, regions, langs, first_seen: new Date(first).toISOString().replace(/\.\d+Z$/, "Z"), waiting_since: new Date(waitingSince).toISOString().replace(/\.\d+Z$/, "Z"), last_seen: new Date(last).toISOString().replace(/\.\d+Z$/, "Z"),
-    claim_only: claimOnly, event: ev ? ev.id : "", open, published: new Date(newest).toISOString().replace(/\.\d+Z$/, "Z"), dated, incident: incident && !explainer, eventlike: (incident || EVENTLIKE.test(titles)) && !explainer, routine, explainer,
+    claim_only: claimOnly, event: ev ? ev.id : "", open, published: new Date(newest).toISOString().replace(/\.\d+Z$/, "Z"), dated, incident: incident && !explainer, eventlike: (incident || EVENTLIKE.test(titles)) && !explainer, routine, explainer, off_topic: group.every(nameOnly), out_of_scope: scopeReason(titles),
     leads: group.slice().sort((a, b) => (TIER_RANK[b.tier] || 0) - (TIER_RANK[a.tier] || 0)).slice(0, 14).map((l) => ({ source: l.source, tier: l.tier, via: l.via || "rss", ...(l.kind ? { kind: l.kind } : {}), ...(l.lang ? { lang: l.lang } : {}), title: String(l.title).slice(0, 160), url: l.url, open: !!l._open })),
     more: Math.max(0, group.length - 14), urls: group.map((l) => l.url), open_urls: group.filter((l) => l._open).map((l) => l.url),
   };
@@ -146,19 +155,49 @@ export function story(group, evs = [], now = Date.now()) {
 
 export function build() {
   const used = new Set(), rejected = new Set();
-  const evs = listEventFiles().map((f) => f.e).filter((e) => e && !e.duplicate_of);
+  const evs = listEventFiles().map((f) => f.e).filter((e) => e && !e.duplicate_of && !eventOutOfScope(e));
   evs.forEach((e) => (e.sources || []).forEach((s) => used.add(s.url)));
   forEachSkipped(14, (u) => rejected.add(u));
   const cutoff = Date.now() - 72 * 36e5, map = new Map(), dir = join(DATA, "leads");
   if (existsSync(dir)) for (const f of readdirSync(dir).filter((f) => f.endsWith(".jsonl") && f.slice(0, 10) >= dayAgo(4)))
     for (const line of readFileSync(join(dir, f), "utf8").split("\n")) {
-      try { const l = JSON.parse(line); if (!l.url || Date.parse(l.seen_at) < cutoff || NOT_EVENT.test(l.title || "")) continue; l._open = !used.has(l.url) && !rejected.has(l.url); map.set(l.url, l); } catch {}
+      try { const l = JSON.parse(line); if (!l.url || Date.parse(l.seen_at) < cutoff || NOT_EVENT.test(l.title || "") || nameOnly(l)) continue; l._open = !used.has(l.url) && !rejected.has(l.url); map.set(l.url, l); } catch {}
     }
   const recent = evs.filter((e) => e.date >= dayAgo(30));
   const stories = cluster([...map.values()]).map((g) => story(g, recent)).sort((a, b) => b.score - a.score || (a.last_seen < b.last_seen ? 1 : -1));
   return { built_at: nowIso(), leads: map.size, stories };
 }
 export const isOpen = (s) => s.open > 0 && !s.event;
+
+// The last build, kept in the temp folder (never in data/) for `show` and `done`. A research span starts twenty workers and
+// each ran show and done once per story; every call rebuilt all the stories, and twenty builds at once on a small machine
+// took minutes each, so researchers were cut off at the end of the span with nothing written (89% of them on 11 December).
+// A story's sources change only when a collection lands (the lead files' names and sizes, checked here), so these two read
+// the copy while it is under CACHE_MIN minutes old and build again for anything it does not hold. Its "ON FILE" and
+// "already handled" marks can be that many minutes old: a researcher runs q.mjs dupes before writing in any case.
+export const CACHE_MIN = 20;
+const cacheFile = () => join(tmpdir(), `cyberview-stories-${createHash("sha1").update(DATA).digest("hex").slice(0, 12)}.json`);
+/** The lead files a build reads, as names and sizes: any new lead changes it. */
+export function leadSig(dir = join(DATA, "leads")) {
+  if (!existsSync(dir)) return "";
+  return readdirSync(dir).filter((f) => f.endsWith(".jsonl") && f.slice(0, 10) >= dayAgo(4)).sort().map((f) => { try { return `${f}:${statSync(join(dir, f)).size}`; } catch { return f; } }).join("|");
+}
+/** Pure: may this stored build answer now? Same lead files, and under `maxMin` minutes old. */
+export const cacheFresh = (c, sig, now = Date.now(), maxMin = CACHE_MIN) => { const age = now - Date.parse((c && c.built_at) || "");
+  return !!c && Array.isArray(c.stories) && c.sig === sig && age >= 0 && age < maxMin * 6e4; };
+export function saveCache(d, file = cacheFile()) {
+  try { const tmp = `${file}.${process.pid}.tmp`; writeFileSync(tmp, JSON.stringify({ built_at: d.built_at, sig: leadSig(), leads: d.leads, stories: d.stories })); renameSync(tmp, file); } catch {}   // a cache: failing to write it costs time, never data
+  return d;
+}
+export function loadCache(file = cacheFile()) {
+  try { const c = JSON.parse(readFileSync(file, "utf8")); return cacheFresh(c, leadSig()) ? c : null; } catch { return null; }
+}
+/** The stories for show and done: the stored build when it holds every id asked for, else a new build (stored for the next call). */
+export function storiesFor(ids) {
+  const c = loadCache();
+  if (c && ids.every((id) => c.stories.some((s) => s.id === id))) return c;
+  return saveCache(build());
+}
 
 function fmt(s) {
   const tags = [s.cves.slice(0, 2).join(" "), s.regions.join(","), s.langs.filter((l) => l !== "en").join(","), s.claim_only ? "CLAIM ONLY" : s.kinds.includes("claim") ? "has claim" : "", s.kinds.includes("status") ? "status page" : ""].filter(Boolean).join(" · ");
@@ -179,7 +218,8 @@ export function donePairs(args) {
 
 function main() {
   const [cmd, ...rest] = process.argv.slice(2), opt = (k, d) => { const i = rest.indexOf("--" + k); return i >= 0 ? rest[i + 1] : d; };
-  const d = build(), open = d.stories.filter(isOpen);
+  const fast = cmd === "show" ? [rest[0]].filter(Boolean) : cmd === "done" ? donePairs(rest).map((p) => p.id) : null;
+  const d = fast && fast.length ? storiesFor(fast) : saveCache(build()), open = d.stories.filter(isOpen);
   if (cmd === "show") {
     const s = d.stories.find((x) => x.id === rest[0]); if (!s) { console.error("no such story (ids change as leads arrive; run list again)"); process.exit(1); }
     console.log(fmt(s) + `\n       why: ${s.why.join("; ")}${s.event ? "\n       ON FILE as " + s.event : ""}`);

@@ -1,0 +1,30 @@
+name: "Job: Sorting desk"
+
+# The sorting desk (scripts/run-job.mjs sort): Haiku triagers sort every waiting story before the research loop sees it, so
+# researchers read only what was kept (scripts/sweep-plan.mjs sortGate). Web-independent, billed to the API key (shared
+# steps: ai-job.yml). Keep the cron equal to routines.json. It also starts after every collection, because GitHub does not
+# reliably start schedules; the concurrency group keeps one run at a time and at most one waiting.
+on:
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_run:
+    workflows: ["Collect leads"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: write         # data commits on the data branch
+  issues: write           # pipeline alerts
+  actions: write          # finish.mjs starts the deploy after pushing data
+  pull-requests: write    # finish.mjs proposes config/ and docs/ changes (scripts/propose.mjs)
+
+concurrency:
+  group: job-sort
+  cancel-in-progress: false
+
+jobs:
+  sort:
+    uses: ./.github/workflows/ai-job.yml
+    with:
+      job: sort
+    secrets: inherit

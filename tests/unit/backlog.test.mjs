@@ -65,3 +65,66 @@ test("closing a story logs every still-open link, not the first 40 links (closur
   // a story without open_urls (an older plan file) still closes by all its links
   assert.equal(closeLines([{ s: { id: "x", title: "t", urls: ["https://a.example/1"] }, why: "w" }]).length, 1);
 });
+
+test("triageVerdict: an on-file answer closes only against an event that exists", async () => {
+  const { triageVerdict } = await import("../../scripts/backlog.mjs");
+  const s = { kinds: ["news"], publishers: 1 }, ids = new Set(["dwp-online-services-offline-2026-11"]);
+  assert.deepEqual(triageVerdict("already on file: dwp-online-services-offline-2026-11", s, ids), { act: "close", why: "triage: already on file: dwp-online-services-offline-2026-11", event: "dwp-online-services-offline-2026-11" });
+  assert.equal(triageVerdict("already on file: made-up-event-2026-11", s, ids).act, "keep");
+  assert.equal(triageVerdict("vendor marketing, not an event", s, ids).act, "close");
+  assert.equal(triageVerdict("vendor marketing, not an event", s, ids).event, "");
+  assert.equal(triageVerdict("short", s, ids).act, "keep");
+  assert.equal(triageVerdict("already on file: dwp-online-services-offline-2026-11", { kinds: ["exploited"], publishers: 1 }, ids).act, "keep");
+  assert.equal(triageVerdict("already on file: dwp-online-services-offline-2026-11", { kinds: [], publishers: 3 }, ids).act, "keep");
+});
+
+test("database rows only are closed even when three or more databases list the flaw; an exploited one or a report still goes to a reader (2026-12-05)", () => {
+  const row = (src, o = {}) => lead({ title: "CVE-2026-5555 in Example Library (CVSS 6.5)", kind: "cve", tier: "vendor", source: src, ...o });
+  const rows = mk(["NVD", "OSV", "GitHub Advisory"].map((s) => row(s)));
+  assert.ok(rows.publishers >= 3);
+  assert.match(autoReason(rows, NOW), /database row/);
+  assert.equal(autoReason(mk([row("NVD"), row("OSV"), row("CISA KEV", { kind: "exploited", tier: "gov" })]), NOW), "");
+  assert.equal(autoReason(mk([row("NVD"), row("OSV"), lead({ title: "Example Library flaw CVE-2026-5555 used in attacks", source: "News" })]), NOW), "");
+});
+
+test("the sorted record keeps what triagers kept while the story is open, for at most a week (2026-12-05)", async () => {
+  const { nextSorted } = await import("../../scripts/backlog.mjs");
+  const now = Date.parse("2026-12-05T20:00:00Z"), at = "2026-12-05T20:00:00Z";
+  const s = nextSorted({ a: "2026-12-05T10:00:00Z", b: "2026-11-20T00:00:00Z", c: "2026-12-05T11:00:00Z" }, ["d", "x"], new Set(["a", "b", "d"]), at, now);
+  assert.deepEqual(s, { a: "2026-12-05T10:00:00Z", d: at });
+});
+
+// reopened on file (10 Dec 2026): a story researchers closed as on file goes to the updater when it reopens, unless its pages changed
+import { reopenedOnFile, sameAsClosed } from "../../scripts/backlog.mjs";
+test("reopenedOnFile: latest on-file closure within the window, event must exist", () => {
+  const now = Date.parse("2026-12-10T14:30:00Z"), ids = new Set(["greece-tax-2026-12", "nestle-2026-12"]);
+  const lines = [
+    { at: "2026-12-10T13:06:00Z", story: "a", reason: "already on file: greece-tax-2026-12 (confirmed)", urls: ["https://x/1", "https://x/2"] },
+    { at: "2026-12-10T13:10:00Z", story: "b", reason: "already on file: nestle-2026-12", urls: ["https://y/1"] },
+    { at: "2026-12-10T14:10:00Z", story: "b", reason: "updated nestle-2026-12", urls: ["https://y/1"] },     // latest is not on file
+    { at: "2026-12-10T13:00:00Z", story: "c", reason: "already on file: missing-event-2026", urls: ["https://z/1"] }, // no such event
+    { at: "2026-12-07T13:00:00Z", story: "d", reason: "already on file: greece-tax-2026-12", urls: ["https://w/1"] }, // too old
+  ];
+  const m = reopenedOnFile(lines, ids, now);
+  assert.deepEqual([...m.keys()], ["a"]);
+  assert.equal(m.get("a").event, "greece-tax-2026-12");
+  assert.ok(m.get("a").urls.has("https://x/2"));
+});
+test("sameAsClosed: at least half the story's pages were in the closure", () => {
+  const prior = { event: "e", urls: new Set(["https://x/1", "https://x/2", "https://x/3"]) };
+  assert.equal(sameAsClosed({ urls: ["https://x/1", "https://x/2", "https://new/1"] }, prior), true);
+  assert.equal(sameAsClosed({ urls: ["https://x/1", "https://new/1", "https://new/2"] }, prior), false); // mostly new: research
+  assert.equal(sameAsClosed({ urls: [] }, prior), false);
+  assert.equal(sameAsClosed({ urls: ["https://x/1"] }, undefined), false);
+});
+
+// re-sort (10 Dec 2026): stories kept long ago are sorted once more with stricter rules, oldest keep first, never twice
+import { resortDue, resortAfterHours } from "../../scripts/backlog.mjs";
+test("resortDue: kept more than the threshold ago, never re-sorted, oldest keep first", () => {
+  const now = Date.parse("2026-12-10T17:00:00Z"), q = [{ id: "a" }, { id: "b" }, { id: "c" }, { id: "d" }, { id: "e" }];
+  const sorted = { a: "2026-12-10T10:00:00Z", b: "2026-12-09T08:00:00Z", c: "2026-12-10T16:30:00Z", d: "2026-12-09T20:00:00Z" };
+  assert.deepEqual(resortDue(q, sorted, { d: "2026-12-10T12:00:00Z" }, 6, now).map((s) => s.id), ["b", "a"]);
+  assert.deepEqual(resortDue(q, sorted, {}, 0, now), [], "0 turns it off");
+  assert.equal(resortAfterHours({ catch_up: { resort_after_hours: 12 } }), 12);
+  assert.equal(resortAfterHours({}), 0);
+});

@@ -16,14 +16,18 @@ import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { ROOT, DATA, readJson, readStatus, writeJson, nowIso, listEventFiles } from "./lib/store.mjs";
 import { claim, release, RUN_ID, readLeases, leaderOf, LEADER_MIN, hostId, leaderBlocks, yieldsTo, takeLock, leaderLease } from "./lib/lease.mjs";
-import { budgetState, budgetLine, tightCuts, readUsage, LIMIT_RE, resetFrom, fallbackConfig, fallbackDecision, actionsServed, fallbackSpend, apiPrimaryLive, libraryApiConfig, librarySpend, libraryDecision, MATCH_JOBS, matchDecision } from "./lib/usage.mjs";
+import { budgetState, budgetLine, tightCuts, readUsage, roleRates, killedCost, LIMIT_RE, resetFrom, fallbackConfig, fallbackDecision, actionsServed, fallbackSpend, apiPrimaryLive, libraryApiConfig, librarySpend, libraryDecision, MATCH_JOBS, matchDecision } from "./lib/usage.mjs";
 import { roleFor, baseRole } from "./lib/routing.mjs";
 import { lastRunOf, gapDryRun, gapEveryMinutes } from "./lib/gates.mjs";
 import { waitingSince, OVERDUE_MIN } from "./review.mjs";
 
 const MODELS = readJson(join(ROOT, "config", "models.json"), { roles: {}, toolsets: {}, deny: [] });
 const PIPE = readJson(join(ROOT, "config", "pipeline.json"), {});
-const MAXPAR = Math.max(1, Math.min(12, Number(PIPE.max_parallel) || 6));
+/** Pure: how many workers run at once (config/pipeline.json max_parallel, 1 to 18, default 6). The cap was 12 until
+ *  2026-12-11, when the owner chose more research per span to clear the backlog (about 1.5x usage): 16 researchers and
+ *  the span's reviewers, updaters and checkers no longer wait behind a 12-worker limit. */
+export const maxParallel = (pipe = {}) => Math.max(1, Math.min(18, Number((pipe || {}).max_parallel) || 6));
+const MAXPAR = maxParallel(PIPE);
 // owner, 2026-11-21: the "tight" usage level no longer cuts work unless usage_budget.tight_cuts_work is true
 const TIGHT_CUTS = tightCuts(PIPE.usage_budget || {});
 const sh = (cmd, args, ms = 300000, extraEnv = {}) => { const x = spawnSync(cmd, args, { cwd: ROOT, encoding: "utf8", timeout: ms, env: { ...process.env, ...extraEnv, NODE_USE_ENV_PROXY: "1", NO_HOUSEKEEPING: "1", NODE_NO_WARNINGS: "1" } }); return { ok: x.status === 0, stdout: String(x.stdout || ""), out: `${x.stdout || ""}${x.stderr || ""}`.trim().split("\n").filter(Boolean) }; };
@@ -48,9 +52,25 @@ export const leaveCollectToActions = (left, lastCollectAt, freshMin = 25, now = 
 };
 /** Pure: the least time left before the hard stop at which a worker of this role is still started (else its item stays
  *  queued for the next span). Measured 23 to 25 November: researchers take 2 to 4 minutes (p75), reviewers, updaters
- *  and follow-ups 1.5 to 2.5; a worker cut off at the stop writes nothing but is still billed for what it read. */
+ *  and follow-ups 1.5 to 2.5; a worker cut off at the stop writes nothing but is still billed for what it read.
+ *  12 December: researchers were held to 9 minutes while the story and build calls were slow; with those fixed (#522) 96
+ *  researchers took 1.1 minutes at the median and 2.2 at most, and the 9-minute rule left the last third of every
+ *  28-minute span without research (16 of 23 workers not started in the 03:13 cycle). Now 4 minutes. */
+/** Pure: the sorting desk runs in the research span unless config/pipeline.json flow.sort_in_span is false. */
+export const sortInSpan = (pipe) => ((pipe || {}).flow || {}).sort_in_span !== false;
+/** Pure: triagers per span: catch_up.backlog_triagers (or 4), at most half the parallel slots and at least 1. */
+export const sortTriagers = (pipe, maxpar) => { const c = (pipe || {}).catch_up || {}, want = Number(c.backlog_triagers) || 4;
+  return Math.max(1, Math.min(want, Math.floor((Number(maxpar) || 2) / 2))); };
 export const minStartMs = (role) => { const b = String(role || "").replace(/-deep$/, "");
-  return b === "researcher" || b === "gap" ? 4 * 6e4 : ["reviewer", "updater", "followup", "fixer"].includes(b) ? 150000 : 90000; };
+  return b === "exploit-analyst" ? 8 * 6e4 : b === "researcher" || b === "gap" ? 4 * 6e4 : ["reviewer", "updater", "followup", "fixer"].includes(b) ? 150000 : 90000; };
+/** Pure: is the exploit analyst due inside a research span? (2026-12-12) Since 5 December the analyst has no wake of its own and
+ *  rides the research wake, but only the "subagents" branch of scripts/dispatch.mjs started it; with flow.research_by "workers"
+ *  (since 8 December) nothing did: its last worker ran on 3 December and 13 flaws waited. Now the span plans it every
+ *  `everyMin` minutes (flow.analyst_every_minutes, default 120; 0 = off) by the usage ledger's clock, and looks at the plan
+ *  again after 30 minutes while nothing waits (a script, no AI model). */
+export const analystDue = (now, lastRun, lastPlan, everyMin) => everyMin > 0 && now - (lastRun || 0) > everyMin * 6e4 && now - (lastPlan || 0) > 30 * 6e4;
+/** Pure: flow.analyst_every_minutes -> minutes (0 = off; never under 30). */
+export const analystEvery = (pipe) => { const v = ((pipe || {}).flow || {}).analyst_every_minutes; return v === 0 || v === false ? 0 : Math.max(30, Number(v) || 120); };
 
 /** Pure: the built-in tools a toolset needs, by name ("Bash(node:*)" -> "Bash"), for claude's --tools. */
 export const builtinTools = (tools) => [...new Set((tools || []).map((t) => String(t).replace(/\(.*$/, "").trim()).filter(Boolean))];
@@ -96,7 +116,14 @@ export function unfinishedLog(l, items = [], done = new Set()) {
     open_leads: left.map((x) => ({ title: String(x.title || x.id).slice(0, 200), url: String(x.url || "").slice(0, 400), note: `${l.role}${l.batch != null ? " " + l.batch : ""} ${why} before it got to this (${x.id}); it is handed out again`, priority: "normal" })),
     notes: `Written by scripts/run-job.mjs: the ${l.role} worker${l.batch != null ? " " + l.batch : ""} ${why}. ${left.length} of ${items.length} assigned item(s) were not finished and stay in their queue.` };
 }
+let RATES = null;
 export function record(line) {
+  // a worker stopped before claude reported its usage gets an estimated cost (scripts/lib/usage.mjs killedCost), marked as
+  // such, so the window, the week and the efficiency report count the minutes it used
+  if (line && line.cost == null && Number(line.ms) >= 30000 && !line.limit) {
+    try { if (!RATES) RATES = roleRates(readUsage(Date.now() - 7 * 864e5, Date.now())); } catch { RATES = new Map(); }
+    const c = killedCost(line, RATES); if (c != null) { line.cost = c; line.cost_estimated = true; }
+  }
   const dir = join(DATA, "usage"); mkdirSync(dir, { recursive: true });
   appendFileSync(join(dir, `${line.at.slice(0, 7)}.jsonl`), JSON.stringify(line) + "\n");
 }
@@ -372,12 +399,20 @@ function finish(job) {
 // ---------- swarm phases: plan (frozen, with a plan_id) -> claim (leases) -> work -> check -> retry -> commit -> report ----------
 const RUN = (process.env.CYBERVIEW_RUN = RUN_ID());
 const WEB_ROLES = new Set(["researcher", "gap", "regional-researcher", "reviewer", "exploit-analyst", "verify", "report-review", "followup", "regional", "advisory", "scout", "watchdog", "fixer", "grid", "outage", "claims"]);
-/** Can a headless worker in this container open web pages? One tiny Haiku fetch, remembered for 6 hours. */
+/** The probe signs in exactly as a worker would right now (envFor(servedNow())): on a runner that is the API key
+ *  (usage_budget.api_fallback.api_on_actions), because the subscription token alone is refused there ("issue with the
+ *  selected model", 2026-12-06) and every sweep on Actions fell back to subagents. A parked state probes as before. */
+function probeEnv() {
+  let served = "subscription"; try { served = servedNow(); } catch {}
+  return served === "park" ? { ...process.env, CLAUDE_CODE_DISABLE_CLAUDE_MDS: "1" } : envFor(served);
+}
+/** Can a headless worker in this container open web pages? One tiny fetch on the researchers' model (Sonnet; Haiku is refused to this sign-in on a runner, 2026-12-06), remembered for 6 hours. */
 function webOk() {
   const f = "/tmp/cyberview-webprobe.json", c = readJson(f, null);
   if (c && Date.now() - Date.parse(c.at) < 6 * 36e5) return c.ok;
-  const r = spawnSync("claude", ["-p", "Use the WebFetch tool to open https://www.cisa.gov/news-events/cybersecurity-advisories and reply with only the word OK if the page loaded, or FAIL if it did not.", "--model", "haiku", "--max-turns", "3", "--output-format", "json", "--tools", "WebFetch", "--strict-mcp-config", "--allowedTools", "WebFetch"], { cwd: ROOT, encoding: "utf8", timeout: 120000, env: { ...process.env, CLAUDE_CODE_DISABLE_CLAUDE_MDS: "1" } });
-  let ok = false; try { const j = JSON.parse(r.stdout); ok = !j.is_error && /\bOK\b/.test(String(j.result)); } catch {}
+  const r = spawnSync("claude", ["-p", "Use the WebFetch tool to open https://www.cisa.gov/news-events/cybersecurity-advisories and reply with only the word OK if the page loaded, or FAIL if it did not.", "--model", "sonnet", "--max-turns", "3", "--output-format", "json", "--tools", "WebFetch", "--strict-mcp-config", "--allowedTools", "WebFetch"], { cwd: ROOT, encoding: "utf8", timeout: 120000, env: probeEnv() });
+  let ok = false, why = ""; try { const j = JSON.parse(r.stdout); ok = !j.is_error && /\bOK\b/.test(String(j.result)); if (!ok) why = `is_error=${!!j.is_error} result=${String(j.result || "").slice(0, 160)}`; } catch { why = `exit ${r.status}${r.error ? " " + r.error.code : ""}: ${String(r.stderr || r.stdout || "").replace(/\s+/g, " ").slice(0, 200)}`; }
+  if (!ok) log(`web probe failed (${why})`);   // why headless research fell back (2026-12-06), never a key or a token
   writeJson(f, { at: nowIso(), ok }); return ok;
 }
 const kindOf = { sweep: "story", backlog: "story", review: "event", analyst: "cve", outage: "outage" };
@@ -467,7 +502,7 @@ const planLevel = (b, now = Date.now()) => planLevelFor(b, servedNow(now));
 export function overdueOnly(batches, byId, now = Date.now(), min = OVERDUE_MIN) {
   return (batches || []).map((b) => b.filter((id) => { const e = byId.get(id); return e && now - Date.parse(waitingSince(e)) > min * 6e4; })).filter((b) => b.length);
 }
-/** Pure: the order a cycle starts its research and review workers in. pool() runs at most max_parallel (6) at a time in
+/** Pure: the order a cycle starts its research and review workers in. pool() runs at most max_parallel at a time in
  *  list order, so with researchers listed first a full research queue held every reviewer until the researchers were done
  *  (measured 2026-11-20: published -> second review p90 1099 min). Reviewer 1 (the newest events, review.mjs planBatches)
  *  starts first, then researchers and reviewers alternate. researchers, reviewers: [[role, batch]...]. */
@@ -568,7 +603,7 @@ function clocks(now = Date.now()) {
   let lines = []; try { lines = readUsage(now - 3 * 864e5, now); } catch {}
   const runs = [], dir = join(DATA, "runs");
   try { for (const d of readdirSync(dir).filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d)).sort().slice(-4)) for (const f of readdirSync(join(dir, d)).filter((f) => /^\d{4}-sweep-gap(-\d+)?\.json$/.test(f))) { const r = readJson(join(dir, d, f), null); if (r) runs.push({ at: r.finished_at || r.started_at, added: (r.added || []).length, updated: (r.updated || []).length }); } } catch {}
-  return { lastFollow: lastRunOf(lines, "followup"), lastGap: lastRunOf(lines, "gap"), gapDry: gapDryRun(runs) };
+  return { lastFollow: lastRunOf(lines, "followup"), lastGap: lastRunOf(lines, "gap"), gapDry: gapDryRun(runs), lastAnalyst: lastRunOf(lines, "exploit-analyst") };
 }
 async function flow() {
   const F = PIPE.flow || {}, LIFE = Math.max(1, Math.min(115, Number(process.env.FLOW_MINUTES) || Number(F.minutes) || 100)) * 6e4, MINCYCLE = Math.max(2, Math.min(15, Number(F.min_cycle_minutes) || 4)) * 6e4;
@@ -614,7 +649,7 @@ async function flow() {
   // the follow-up and gap clocks start from the ledger, not from zero: the loop restarts every few minutes
   // (flow.foreground_minutes), and a clock kept only in the process made both run at every restart
   const CK = clocks();
-  let newsChild = null, handedOver = false, lastGap = CK.lastGap, lastFollow = CK.lastFollow, lastFollowPlan = 0, gapDry = CK.gapDry, idle = 0, idleRun = 0, yielded = null, polled = 0;
+  let newsChild = null, handedOver = false, lastGap = CK.lastGap, lastFollow = CK.lastFollow, lastFollowPlan = 0, lastAnalyst = CK.lastAnalyst || 0, lastAnalystPlan = 0, gapDry = CK.gapDry, idle = 0, idleRun = 0, yielded = null, polled = 0;
   const total = { workers: 0, cost: 0, cycles: 0, idle: 0, tight: 0, stop: 0 };
   // a cycle starts only when it can end before END (judged by the last few cycles), so the loop is gone when the schedule comes
   const expect = () => Math.max(2 * 6e4, took.length ? took.slice(-3).reduce((s, x) => s + x, 0) / Math.min(3, took.length) : 3 * 6e4);
@@ -650,7 +685,7 @@ async function flow() {
       if ((plan("sweep-plan.json").stories || []).length) return true;
     }
     const q = sh("node", ["scripts/review.mjs", "queue", "--json", "--limit", "40"]); let items = []; try { items = JSON.parse(q.stdout.trim() || "[]"); } catch {}
-    return RW > 0 && items.length > 0;
+    return RW > 0 && items.length > 0 && process.env.FLOW_RESEARCH !== "subagents";
   };
   while (cycle === 0 || Date.now() + expect() < END) {
     cycle++; const cs = Date.now(), run = `${RUN}-c${cycle}`; process.env.CYBERVIEW_RUN = run;
@@ -686,7 +721,11 @@ async function flow() {
     }
     const pf = `review-plan-${run}.json`.replace(/[^A-Za-z0-9.-]/g, "-");
     let rb = [];
-    if (RW && can.reviewers) {
+    // research by subagents: reviewers and updaters are subagents too (dispatch.mjs plans them after this span). Inside the
+    // span they were started about 3 minutes in, after the planning, and stopped about 2.7 minutes later: from 2 to 5
+    // December 111 of 134 in-span reviewers and 45 of 70 updaters timed out, most with nothing written (2026-12-05)
+    const subW = process.env.FLOW_RESEARCH === "subagents";
+    if (RW && can.reviewers && !subW) {
       phase("review", sh("node", ["scripts/review.mjs", "plan", "--max", String(RW), "--file", pf]).out[0] || ""); rb = (readJson(join(DATA, pf), { batches: [] }).batches || []).filter((b) => b.length);
       // tight: only events past the 20-minute mark (the 15-minute target's tail); the rest wait for a normal cycle
       if (can.overdue_only && rb.length) {
@@ -698,7 +737,7 @@ async function flow() {
     // new reporting on events already published: updaters read it and update the event (the review then checks the update)
     const uf = `update-plan-${run}.json`.replace(/[^A-Za-z0-9.-]/g, "-");
     let ub = [], ud = [];
-    if (UW && can.updaters) { phase("updates", sh("node", ["scripts/updates.mjs", "plan", "--max", String(UW), "--per", String(UPER), "--file", uf]).out[0] || ""); const up = readJson(join(DATA, uf), { batches: [] }); ub = (up.batches || []).filter((b) => b.length); ud = Array.isArray(up.deep) ? up.deep : []; }
+    if (UW && can.updaters && !subW) { phase("updates", sh("node", ["scripts/updates.mjs", "plan", "--max", String(UW), "--per", String(UPER), "--file", uf]).out[0] || ""); const up = readJson(join(DATA, uf), { batches: [] }); ub = (up.batches || []).filter((b) => b.length); ud = Array.isArray(up.deep) ? up.deep : []; }
     // grid outages that need a cause: grid workers read the operator's and officials' statements (scripts/grid-desk.mjs)
     const gf = `grid-plan-${run}.json`.replace(/[^A-Za-z0-9.-]/g, "-");
     let gb = [];
@@ -710,6 +749,24 @@ async function flow() {
     // the model follows the work (scripts/lib/routing.mjs): deep batches of the sweep plan and the update plan run on the deep roles
     const work = mixWork(batches.map((b) => [researcherRole(sp, b), b]), rb.map((_, i) => ["reviewer", i + 1])).concat(ub.map((_, i) => [roleFor("updater", ud.includes(i + 1), MODELS), i + 1]), gb.map((b) => ["grid", b.batch]), ob.map((b) => ["outage", b.batch]));
     const core = work.length;                               // research, review, update, grid and outage work; the rest is scheduled
+    // the sorting desk rides the research span on the subscription (owner, 2026-12-08: "we change it to subscription"). Its
+    // GitHub copy (job-sort.yml) is refused every model on the runner's sign-in, so from 7 to 8 December no story was sorted
+    // and the backlog grew past 3,700. Once per span, the Haiku triagers sort up to 40 stories each alongside the researchers.
+    let sortN = 0;
+    if (cycle === 1 && process.env.FLOW_RESEARCH !== "subagents" && sortInSpan(PIPE)) {
+      try {
+        // one plan call only (about 30 s): the collect phase already ran the rules, and a status call would cost another
+        // 30 s. The first span (2026-12-09 03:06) spent 80 s here, queued the triagers behind 15 workers, and ran out of time
+        // before any worker started. Triagers (Haiku, about a minute) now go to the FRONT of the queue, at most half the
+        // parallel slots, so researchers start beside them.
+        const T = sortTriagers(PIPE, MAXPAR);
+        // headlines per triager: catch_up.sort_per (default 40); 60 since 2026-12-10 (owner: clear the backlog), each Haiku triager still takes about a minute
+        const SP = Math.max(10, Math.min(60, Number((PIPE.catch_up || {}).sort_per) || 40));
+        phase("sort-plan", sh("node", ["scripts/backlog.mjs", "plan", "--per", String(SP), "--max", String(T)]).out[0] || "");
+        sortN = ((plan("backlog-plan.json").batches) || []).filter((b) => b && b.length).length;
+        work.unshift(...Array.from({ length: sortN }, (_, i) => ["backlog-triager", i + 1]));
+      } catch (e) { phase("sort-plan", `not planned: ${String(e && e.message || e).slice(0, 120)}`); }
+    }
     // ransomware and extortion leak-site claims: claims checkers look for the victim's, a regulator's or the press's word
     const cd = claimsDesk(run, CW, CPER, can.claims); if (cd.note) phase("claims-plan", cd.note); cd.batches.forEach((b) => work.push(["claims", b.batch]));
     // the follow-up desk: every FOLLOW minutes a script plans the events that are due; no due event, no worker. While
@@ -718,6 +775,18 @@ async function flow() {
     if (can.followup && Date.now() - lastFollow > FOLLOW && Date.now() - lastFollowPlan > 30 * 6e4) {
       lastFollowPlan = Date.now(); fd = followupDesk(run, true, ub.flat().map((c) => c.id)); if (fd.note) phase("followup-plan", fd.note);
       if (fd.work.length) { lastFollow = Date.now(); fd.work.forEach((w) => work.push(w)); }
+    }
+    // the exploit analyst (analystDue above): planned by a script; no flaw waiting, no worker. The plan running is the
+    // desk's heartbeat, as in scripts/dispatch.mjs
+    if (can.followup && analystDue(Date.now(), lastAnalyst, lastAnalystPlan, analystEvery(PIPE))) {
+      lastAnalystPlan = Date.now();
+      try {
+        const ac = PIPE.analyst || {};
+        phase("analyst-plan", sh("node", ["scripts/analyst.mjs", "plan", "--workers", String(Math.max(1, Math.min(4, Number(ac.workers) || 2))), "--per", String(Math.max(1, Math.min(5, Number(ac.per_worker) || 3)))], 60000).out[0] || "");
+        const an = ((plan("analyst-plan.json").batches) || []).filter((b) => b && b.length).length;
+        if (an) { lastAnalyst = Date.now(); for (let i = 1; i <= an; i++) work.push(["exploit-analyst", i]); }
+        const st = readStatus(); st.last_analyst_at = nowIso(); writeJson(join(DATA, "status.json"), st);
+      } catch (e) { phase("analyst-plan", `not planned: ${String(e && e.message || e).slice(0, 120)}`); }
     }
     { const n = gapCount(Date.now(), lastGap, PIPE.sweep || {}, B, TIGHT_CUTS, gapDry); if (n) { lastGap = Date.now(); for (let i = 1; i <= n; i++) work.push(["gap", i]); } else if (gapDry >= 4 && cycle === 1) phase("gap", `skipped: the last ${gapDry} gap run(s) added nothing; the next pass is ${gapEveryMinutes(gapDry, PIPE.sweep || {})} minutes after the last one`); }
     if (can.moderator && cycle % 6 === 1) {
@@ -737,7 +806,13 @@ async function flow() {
       // record what the grid workers found (validated; a cyber cause becomes a lead for the next cycle's researchers)
       for (const b of gb) { try { if (existsSync(join(DATA, b.out))) phase("grid-apply", sh("node", ["scripts/grid-desk.mjs", "apply", b.out], 60000).out[0] || ""); else phase("grid-apply", `batch ${b.batch}: no out file`); } catch {} }
       if (ob.length) for (const n of outageApply(ob, oNote)) phase("outage-apply", n);
-      phase("work", `${res.filter((r) => r && r.ok).length} of ${work.length} worker(s) finished (${batches.length} researcher, ${rb.length} reviewer, ${ub.length} updater, ${gb.length} grid, ${ob.length} outage${work.some((w) => w[0] === "gap") ? `, ${work.filter((w) => w[0] === "gap").length} gap` : ""}${work.some((w) => baseRole(w[0]) === "followup") ? ", follow-up desk" : ""}${work.some((w) => /-deep$/.test(w[0])) ? `; ${work.filter((w) => /-deep$/.test(w[0])).length} on the deep model` : ""}); $${res.reduce((s, r) => s + ((r && r.cost) || 0), 0).toFixed(2)}`);
+      if (sortN) {
+        const sorted = res.filter((r) => r && r.ok && baseRole(r.role) === "backlog-triager").length;
+        phase("sort-apply", `${sorted} of ${sortN} triager(s) finished; ` + (sh("node", ["scripts/backlog.mjs", "apply", "--hold"]).out[0] || ""));
+        // the heartbeat only when a triager finished, so a failing sorter never looks like a running one
+        if (sorted) { try { const st = readStatus(); st.last_sort_at = nowIso(); writeJson(join(DATA, "status.json"), st); } catch {} }
+      }
+      phase("work", `${res.filter((r) => r && r.ok).length} of ${work.length} worker(s) finished (${batches.length} researcher, ${rb.length} reviewer, ${ub.length} updater, ${gb.length} grid, ${ob.length} outage${sortN ? `, ${sortN} triager` : ""}${work.some((w) => w[0] === "gap") ? `, ${work.filter((w) => w[0] === "gap").length} gap` : ""}${work.some((w) => baseRole(w[0]) === "followup") ? ", follow-up desk" : ""}${work.some((w) => /-deep$/.test(w[0])) ? `; ${work.filter((w) => /-deep$/.test(w[0])).length} on the deep model` : ""}); $${res.reduce((s, r) => s + ((r && r.cost) || 0), 0).toFixed(2)}`);
       if (batches.length) {
         const chk = sh("node", ["scripts/sweep-plan.mjs", "check"]); phase("check", chk.out[0] || "");
         // no retry while the pool is parked (the plan's limit holds and no API fallback is available): the stories stay in
@@ -867,16 +942,31 @@ async function main() {
     const st = JSON.parse(sh("node", ["scripts/backlog.mjs", "status", "--json"]).stdout.trim() || "{}");
     // catch-up mode (config/pipeline.json catch_up, scripts/lib/research-mode.mjs): more triagers and researchers while the
     // backlog is over its threshold; the normal backlog.triagers / backlog.researchers below it
-    const { catchUp } = await import("./lib/research-mode.mjs"), cu = catchUp(PIPE, st.waiting), T = cu.triagers, R = cu.backlog_researchers;
+    const { catchUp, backlogPer } = await import("./lib/research-mode.mjs"), cu = catchUp(PIPE, st.waiting), T = cu.triagers, R = cu.backlog_researchers;
     if (cu.on) phase("catch-up", `${st.waiting} waiting, over ${cu.above}: ${T} triager(s), up to ${R} researcher(s)`);
     if (!(st.waiting > Number(bc.leave_for_sweep ?? 0))) phase("plan", `only ${st.waiting ?? 0} waiting: the research runs cover it`);
     else {
       phase("plan", sh("node", ["scripts/backlog.mjs", "plan", "--per", "40", "--max", String(T)]).out[0] || "");
       const nb = ((plan("backlog-plan.json").batches) || []).length;
       phase("work", `${nb} triager(s)`); await pool(job, Array.from({ length: nb }, (_, i) => ["backlog-triager", i + 1]));
-      const ap = sh("node", ["scripts/backlog.mjs", "apply", "--per", "8", "--max", String(R)]); phase("plan", ap.out[0] || "");
-      ((ap.out.find((l) => /^RESEARCHER BATCHES:/.test(l)) || "").match(/\d+/g) || []).map(Number).forEach((b) => work.push([researcherRole(plan("sweep-plan.json"), b), b]));
+      // research by subagents (scripts/dispatch.mjs sets BACKLOG_RESEARCH): this run only triages and plans, with the
+      // subagent batch size, and the launcher starts one researcher subagent per batch, which no shell cap cuts off
+      const subR = process.env.BACKLOG_RESEARCH === "subagents";
+      const ap = sh("node", ["scripts/backlog.mjs", "apply", "--per", String(subR ? cu.per : backlogPer(PIPE)), "--max", String(R)]); phase("plan", ap.out[0] || "");
+      const rbs = ((ap.out.find((l) => /^RESEARCHER BATCHES:/.test(l)) || "").match(/\d+/g) || []).map(Number);
+      if (subR) phase("plan", `research left to researcher subagents: ${rbs.length} batch(es)`);
+      else rbs.forEach((b) => work.push([researcherRole(plan("sweep-plan.json"), b), b]));
     }
+  } else if (job === "sort") {
+    // sort first (2026-12-05): the backlog triagers (Haiku, no web) read every waiting headline and close what is not worth
+    // a researcher; what they keep goes to data/sorted.json, which the research plan takes first (scripts/sweep-plan.mjs
+    // sortGate). Web-independent, so it runs on GitHub Actions every 30 minutes, billed to the API key. No research here.
+    sh("node", ["scripts/triage.mjs"]); sh("node", ["scripts/backlog.mjs", "auto"]);
+    const st = JSON.parse(sh("node", ["scripts/backlog.mjs", "status", "--json"]).stdout.trim() || "{}");
+    const { catchUp } = await import("./lib/research-mode.mjs"), T = catchUp(PIPE, st.waiting).triagers;
+    phase("plan", sh("node", ["scripts/backlog.mjs", "plan", "--per", "40", "--max", String(T)]).out[0] || "");
+    const nb = ((plan("backlog-plan.json").batches) || []).length;
+    for (let i = 1; i <= nb; i++) work.push(["backlog-triager", i]);
   } else if (job === "deep-sweep") {
     sh("node", ["scripts/collect.mjs"]); sh("node", ["scripts/osint.mjs"]); sh("node", ["scripts/triage.mjs"]);
     ["a", "b", "c"].forEach((g) => work.push(["regional-researcher", g])); phase("plan", "three regional researchers");
@@ -887,6 +977,11 @@ async function main() {
   } else if (job === "followup") {
     followRun = followupDesk(RUN, true); phase("plan", followRun.note || "no plan");
     followRun.work.forEach((w) => work.push(w));
+  } else if (job === "report-review") {
+    // the planner lists the documents to read, Critical then High then Routine; the worker reads the plan and writes nothing else
+    const rp = sh("node", ["scripts/report-plan.mjs", "plan"]);
+    rp.out.forEach((l) => log(l));
+    phase("plan", rp.out[0] || "REPORT PLAN: no output"); work.push([job, null]);
   } else if (job === "moderator") {
     const waiting = sh("node", ["scripts/chat.mjs", "intake"]).out.filter((l) => /^(PENDING|REPORT) /.test(l)).length;
     if (waiting) work.push(["moderator", null]); phase("plan", `${waiting} post(s) waiting`);
@@ -900,6 +995,7 @@ async function main() {
   let res = work.length ? await pool(job, work) : [];
   if (outageRun) { for (const n of outageApply(outageRun.batches, outageRun.note)) phase("apply", n); try { unlinkSync(join(DATA, "outage-plan.json")); } catch {} for (const b of outageRun.batches) { try { unlinkSync(join(DATA, b.out)); } catch {} } }
   if (followRun) followRun.finish(res);
+  if (job === "sort" && work.length) phase("apply", sh("node", ["scripts/backlog.mjs", "apply", "--hold"]).out[0] || "");
   if (work.length) phase("work", `${res.filter((r) => r && r.ok).length} of ${work.length} worker(s) finished; $${res.reduce((s, r) => s + ((r && r.cost) || 0), 0).toFixed(2)}`);
   // 4. check and retry (only what is missing, once)
   if ((job === "sweep" || job === "backlog") && work.length) {
@@ -948,7 +1044,7 @@ async function main() {
   if (f.fixer) { if (!parked()) { phase("fix", "build failed: starting a fixer"); await pool(job, [["fixer", null]]); } else phase("fix", "build failed and the usage limit holds: committing; the deploy quarantines the broken record"); f = { out: sh("node", ["scripts/finish.mjs", job, "--force"], 600000).out }; }
   const last = f.out.filter((l) => /^CyberView|PUSH FAILED|COMMIT FAILED/.test(l)).pop() || f.out.slice(-1)[0] || "";
   phase("commit", last);
-  const b = job === "sweep" || job === "backlog" ? sh("node", ["scripts/backlog.mjs", "status"]).out[0] || "" : "";
+  const b = job === "sweep" || job === "backlog" || job === "sort" ? sh("node", ["scripts/backlog.mjs", "status"]).out[0] || "" : "";
   log(`CyberView ${job}: ${last.replace(/^CyberView [a-z-]+: /, "")}${b ? " | " + b.replace(/^BACKLOG: /, "queue: ").slice(0, 120) : ""} | ${work.length + extra} worker(s), $${rec.cost} | ${rec.minutes} min`);
 }
 

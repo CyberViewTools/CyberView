@@ -6,7 +6,6 @@
 //   site/data/archive/search.json    one compact row per event ever stored, for the archive page's search
 //   site/data/archive/events.jsonl   everything, one event per line, for download and analysis
 //   site/data/archive/kev.json       every known-exploited entry on file
-//   site/data/feed.xml, feed.json    RSS and JSON Feed of high-severity and known-exploited events
 //   site/data/trends.json            this week against last week by category, sector, country, actor, product, tag
 //   site/data/workbench.json         known-exploited flaws with affected versions, fix guides and detection resources
 //   site/data/psirt.json             vendor security advisories joined on CVE (scripts/psirt.mjs), for the Vulnerabilities page
@@ -19,7 +18,7 @@
 // Every record is validated first. Errors fail the build (exit 1) so bad data never reaches the site;
 // warnings are hygiene faults the jobs should fix (front-page sources, long summaries, missing lists).
 import { buildPages } from "./pages.mjs";
-import { writeFileSync, mkdirSync, existsSync, rmSync, readFileSync, readdirSync } from "node:fs";
+import { writeFileSync, mkdirSync, existsSync, rmSync, readFileSync, readdirSync, copyFileSync } from "node:fs";
 import { join } from "node:path";
 import { createHash } from "node:crypto";
 import { ROOT, DATA, readJson, listEventFiles, listDir, monthOf, dayAgo, runDays } from "./lib/store.mjs";
@@ -31,7 +30,8 @@ import { sectorsOf, surfaceOf, SECTOR, SURFACE } from "./lib/taxonomy.mjs";
 import { advisory as psirtAdvisory, byCve as psirtByCve } from "./lib/psirt.mjs";
 import { checkAttribution, checkLinks, checkTabletop, checkHunt, checkGuide, checkChat, checkAnalysis, checkEventQuality, sharedSourceProblems, QUALITY_STRICT_FROM, TAGS } from "./lib/validate.mjs";
 import { runLogAt, stripCosts } from "./lib/runlog.mjs";
-import { SITE_URL } from "./lib/site-url.mjs";
+import { usdEvent, deepUsd } from "./lib/usd.mjs";
+import { eventOutOfScope } from "./lib/scope.mjs";
 
 
 const OUT = join(ROOT, "site", "data"), ARCH = join(OUT, "archive");
@@ -44,6 +44,9 @@ const strict = process.argv.includes("--strict");   // CI can turn hygiene warni
 // site/data/health.json instead of stopping the build, so one bad record can never keep fresh data off the site.
 // Without the flag (what the jobs run before they commit) any broken record still fails the build.
 const quarantine = process.argv.includes("--quarantine");
+// --check (what a worker runs before it finishes): every record is validated exactly as above and nothing is written.
+// The full build took about 80 s; twenty workers running it at once at the end of a research span left none of them time to finish.
+const checkOnly = process.argv.includes("--check");
 const badEvents = new Set();
 
 function checkEvent(e, path) {
@@ -71,6 +74,7 @@ function checkEvent(e, path) {
   const words = String(e.summary || "").trim().split(/\s+/).filter(Boolean).length;
   if (words > 75) warnings.push(`${where}: summary is ${words} words; the limit is 75`);
   if (e.duplicate_of && typeof e.duplicate_of !== "string") errors.push(`${where}: duplicate_of must be an event id`);
+  if (e.out_of_scope != null && typeof e.out_of_scope !== "string") errors.push(`${where}: out_of_scope must be a reason (text)`);
   if (e.review != null && (typeof e.review !== "object" || !["passed", "corrected", "flagged"].includes(e.review.state) || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(e.review.at || ""))) errors.push(`${where}: review must be {state: passed|corrected|flagged, at, note} (written by scripts/review.mjs)`);
 }
 
@@ -106,7 +110,7 @@ for (const f of files) {
 // `node scripts/lib/validate.mjs <id>`), so history does not drown what a job can still fix
 {
   const recent = dayAgo(3), fresh = [], old = new Map();
-  const live = files.filter((f) => f.e && !f.e.duplicate_of), shared = sharedSourceProblems(live.map((f) => ({ ...f.e, id: f.id })));
+  const live = files.filter((f) => f.e && !f.e.duplicate_of && !eventOutOfScope(f.e)), shared = sharedSourceProblems(live.map((f) => ({ ...f.e, id: f.id })));
   for (const f of live) {
     const where = f.path.slice(DATA.length + 1), strictQ = String(f.e.first_seen || "") >= QUALITY_STRICT_FROM;
     const isFresh = String(f.e.first_seen || "") >= recent || String(f.e.updated_at || "") >= recent;
@@ -122,10 +126,23 @@ for (const f of files) {
   const bare = live.filter((f) => f.e.sectors == null || f.e.surface == null).length;
   if (bare) warnings.push(`classification: ${bare} of ${live.length} events have no sectors or surface yet; the analysis views place them by keyword (backfill: node scripts/classify.mjs plan)`);
 }
-const allEvents = files.filter((f) => f.e && !(quarantine && badEvents.has(f.path))).map((f) => f.e);
+// money is shown in US dollars (owner, 2026-11-30; scripts/lib/usd.mjs): the stored text keeps the source's own figures, the
+// pages show "about US$X (original)" at the rate of each event's day from data/fx/usd.json (scripts/fx.mjs); without a rate
+// on file an amount is shown as written
+const fx = readJson(join(DATA, "fx", "usd.json"));
+if (!fx || !fx.rates || !Object.keys(fx.rates).length) warnings.push("fx/usd.json: no exchange rates on file, amounts in other currencies are shown as written (node scripts/fx.mjs)");
+const BUILD_DAY = new Date().toISOString().slice(0, 10);
+const usdMap = (m) => new Map([...m].map(([k, v]) => [k, deepUsd(v, BUILD_DAY, fx)]));   // the Library: the rate of the build day
+// scope (owner, 2026-12-10; scripts/lib/scope.mjs): a crime against people that only uses the internet as a channel
+// (sextortion, child sexual exploitation, harassment), and a fraud or scam with no attack on systems or data, is not a cyber event. Its file stays on
+// file (events are never deleted) but it is left out of everything the site shows: the map, the feeds, the archive and Hoot.
+const outOfScope = files.filter((f) => f.e && !f.e.duplicate_of && eventOutOfScope(f.e));
+if (outOfScope.length) warnings.push(`scope: ${outOfScope.length} event(s) on file are outside CyberView's scope and left off the site (scripts/lib/scope.mjs): ${outOfScope.slice(0, 5).map((f) => f.id).join(", ")}${outOfScope.length > 5 ? ", ..." : ""}`);
+const allEvents = files.filter((f) => f.e && !(quarantine && badEvents.has(f.path)) && !eventOutOfScope(f.e)).map((f) => usdEvent(f.e, fx));
 const kevAll = listDir("kev").filter((x) => x.r).map((x) => x.r);
 listDir("kev").filter((x) => !x.r).forEach((x) => errors.push(`kev/${x.id}.json: not valid JSON (${x.error})`));
-const corrAll = listDir("corrections").filter((x) => x.r).map((x) => x.r);
+const outIds = new Set(outOfScope.map((f) => f.id));   // a correction to an event left off the site is left off too
+const corrAll = listDir("corrections").filter((x) => x.r && !outIds.has(x.r.event_id)).map((x) => deepUsd(x.r, String(x.r.at || BUILD_DAY), fx));
 
 const events = allEvents.filter((e) => e.date >= dayAgo(WINDOW_DAYS) && !e.duplicate_of);
 const kev = kevAll.filter((k) => (k.added || "") >= dayAgo(KEV_DAYS));
@@ -134,7 +151,7 @@ const docs = {};
 for (const [path, file] of [["meta/status", "status.json"], ["analysis/latest", "analysis.json"], ["analysis/ripples", "ripples.json"], ["brief/latest", "brief.json"], ["stats/history", "history.json"]]) {
   const p = join(DATA, file);
   if (!existsSync(p)) continue;
-  const d = readJson(p); if (d) docs[path] = d; else errors.push(`${file}: not valid JSON`);
+  const d = readJson(p); if (d) docs[path] = path === "meta/status" || path === "stats/history" ? d : deepUsd(d, BUILD_DAY, fx); else errors.push(`${file}: not valid JSON`);
 }
 
 // community posts: only reviewed ones are on file; removed ones stay on file but are not published
@@ -357,6 +374,7 @@ const quarantined = quarantine ? errors.splice(0).map((e) => String(e).slice(0, 
 if (quarantined.length) { quarantined.forEach((e) => console.error("quarantined: " + e)); console.error(`\n${quarantined.length} problem(s) quarantined: those records are left out of this build and listed in site/data/health.json. Everything else is published.`); }
 if (quarantine && allEvents.length === 0) errors.push("no valid events at all: refusing to publish an empty map");
 if (errors.length) { errors.forEach((e) => console.error("error: " + e)); console.error(`\nBuild failed: ${errors.length} problem(s). Nothing was written.`); process.exit(1); }
+if (checkOnly) { console.log(`Check passed: ${allEvents.length} events valid, ${warnings.length} hygiene warning(s). Nothing was written (the job's commit runs the full build).`); process.exit(0); }
 
 let backlogNow = null;   // how many stories are waiting for a decision (scripts/backlog.mjs); null when it could not be computed
 // reports the collectors have seen but research has not reached yet (no AI model; the app labels them "being checked").
@@ -372,6 +390,25 @@ try {
 mkdirSync(OUT, { recursive: true });
 const built_at = new Date().toISOString();
 writeFileSync(join(OUT, "bundle.json"), JSON.stringify({ built_at, events, kev, corrections, docs, context }));
+// World cams (scripts/cams.mjs, no AI model): kept out of the bundle (thousands of cameras, loaded only when the layer is
+// turned on). cams.json is what the page draws (no image URLs); cams-img.json is the cams Worker's lookup table. Optional:
+// a fault here leaves the layer empty, never the build.
+try {
+  const { cleanCamsForSite } = await import("./cams.mjs");
+  const cp = join(DATA, "cams", "cameras.json"), c = cleanCamsForSite(existsSync(cp) ? readJson(cp) : { items: [] });
+  writeFileSync(join(OUT, "cams-img.json"), JSON.stringify({ built_at: c.built_at, img: c.img }));
+  delete c.img;
+  writeFileSync(join(OUT, "cams.json"), JSON.stringify(c));
+} catch (e) { warnings.push(`cams: ${String(e && e.message || e).slice(0, 120)}, layer left empty`); }
+
+// the post-quantum readiness tracker (scripts/pq-tracker.mjs, no AI model): the weekly Radar results for the Post-quantum
+// check app's Tracker tab. Optional: missing or unreadable leaves the tab saying it has no results yet, never the build.
+try {
+  const { forSite, FILE } = await import("./pq-tracker.mjs");
+  const t = existsSync(FILE()) ? forSite(readJson(FILE())) : null;
+  if (t) writeFileSync(join(OUT, "pq-tracker.json"), JSON.stringify(t));
+  else if (existsSync(FILE())) warnings.push("pq/tracker.json: not readable, the tracker tab is left empty");
+} catch (e) { warnings.push(`pq-tracker: ${String(e && e.message || e).slice(0, 120)}, tracker tab left empty`); }
 
 // the workbench (site/data/workbench.json): every known-exploited entry on file with its affected-version ranges, recent
 // high-risk flaws that are not on CISA's list, the fix guides, and detection resources named by advisories and reports
@@ -415,7 +452,7 @@ try {
   try {
     const { reports, actors } = orkl.loadLibrary();
     const { loadCards } = await import("./library-read.mjs"), { loadStories } = await import("./library-write.mjs");
-    lib = orkl.publishLibrary({ reports, actors, loadCards: (bad) => loadCards(undefined, bad), loadStories: (bad) => loadStories(undefined, bad), outDir: OUT, builtAt: built_at, warn: (m) => warnings.push(m) });
+    lib = orkl.publishLibrary({ reports, actors, loadCards: (bad) => usdMap(loadCards(undefined, bad)), loadStories: (bad) => usdMap(loadStories(undefined, bad)), outDir: OUT, builtAt: built_at, warn: (m) => warnings.push(m) });
     if (!reports.length && d) warnings.push("orkl: no stored reports, the Library page is left empty");
   } catch (e) { warnings.push(`orkl index: ${String(e.message).slice(0, 80)}`); }
   const sd = d ? orkl.siteData(d, built_at, lib.counts) : null;
@@ -572,57 +609,22 @@ try {
   console.warn("warning: efficiency report not built: " + String((err && err.message) || err).slice(0, 200));
 }
 
-// subscribable feeds: high-severity and known-exploited events, newest first (unverified claims never included)
-const SITE = SITE_URL;
-const link = (id) => `${SITE}/#e=${encodeURIComponent(id)}`;
-const isKev = (e) => Array.isArray(e.cve_meta) && e.cve_meta.some((c) => c && c.kev);
-const when = (e) => (/^\d{4}-\d{2}-\d{2}T/.test(e.first_seen || "") ? e.first_seen : `${e.date}T12:00:00Z`);
-const picks = live.filter((e) => e.status !== "claimed" && (e.severity === 3 || isKev(e)))
-  .sort((a, b) => (when(a) < when(b) ? 1 : -1)).slice(0, 60);
-const text = (e) => [e.summary, e.action ? `What to do: ${e.action}` : "", (e.cves || []).length ? `CVEs: ${e.cves.join(", ")}` : ""].filter(Boolean).join("\n\n");
-const xml = (v) => String(v == null ? "" : v).replace(/[<>&'"]/g, (c) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", "'": "&apos;", '"': "&quot;" }[c])).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, "");
-const AI_BY = "CyberView Tools AI";   // who writes every summary: the site's AI agents
-const rss = `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
-<channel>
-<title>CyberView: high-priority cyber events</title>
-<link>${SITE}/</link>
-<atom:link href="${SITE}/data/feed.xml" rel="self" type="application/rss+xml"/>
-<description>High-severity incidents, exploited vulnerabilities and urgent advisories from CyberView, with what to do, researched and written by ${AI_BY}. Unverified claims are left out.</description>
-<language>en</language>
-<lastBuildDate>${new Date(built_at).toUTCString()}</lastBuildDate>
-${picks.map((e) => `<item>
-<title>${xml(e.title)}</title>
-<link>${xml(link(e.id))}</link>
-<guid isPermaLink="false">cyberview:${xml(e.id)}</guid>
-<pubDate>${new Date(when(e)).toUTCString()}</pubDate>
-<category>${xml(e.category)}</category>
-<description>${xml(text(e) + " (Written by " + AI_BY + ".)")}</description>
-</item>`).join("\n")}
-</channel>
-</rss>
-`;
-writeFileSync(join(OUT, "feed.xml"), rss);
-writeFileSync(join(OUT, "feed.json"), JSON.stringify({
-  version: "https://jsonfeed.org/version/1.1",
-  title: "CyberView: high-priority cyber events",
-  home_page_url: `${SITE}/`,
-  feed_url: `${SITE}/data/feed.json`,
-  description: `High-severity incidents, exploited vulnerabilities and urgent advisories, with what to do, researched and written by ${AI_BY}. Unverified claims are left out.`,
-  authors: [{ name: AI_BY, url: `${SITE}/about.html` }],
-  items: picks.map((e) => ({
-    id: `cyberview:${e.id}`, url: link(e.id), title: e.title, content_text: text(e), date_published: when(e),
-    date_modified: /^\d{4}-\d{2}-\d{2}T/.test(e.updated_at || "") ? e.updated_at : undefined,
-    tags: [e.category, ...(e.tags || [])], external_url: (e.sources && e.sources[0] && e.sources[0].url) || undefined,
-  })),
-}));
-
 console.log(`Built site/data/bundle.json: ${events.length} events (of ${allEvents.length} on file), ${kev.length} known-exploited, ${corrections.length} corrections, docs: ${Object.keys(docs).join(", ") || "none"}.`);
-console.log(`Feeds: ${picks.length} high-priority items in data/feed.xml and data/feed.json.`);
 console.log(`Archive: ${live.length} events in ${index.months.length} month(s), ${kevAll.length} known-exploited entries. ${warnings.length} hygiene warning(s).`);
 
 // legal pages and security.txt from legal/ and config/site.json
 console.log("Pages: " + (await buildPages()).join(", "));
+// the Post-quantum check page's engine (crates/pq-core as WebAssembly, owner 2026-12-10): built by pq-web.yml when the Rust
+// changes and kept on the data branch (data/web/pq/), so a Rust build never runs, or fails, in a deploy. Copied as is;
+// the page checks its interface version (site/pq-lib.js) and says so if it cannot load it.
+{
+  const from = join(DATA, "web", "pq"), to = join(ROOT, "site", "pq"), files = ["pq_web.js", "pq_web_bg.wasm", "manifest.json"];
+  if (files.every((f) => existsSync(join(from, f)))) {
+    mkdirSync(to, { recursive: true });
+    for (const f of files) copyFileSync(join(from, f), join(to, f));
+    console.log("Post-quantum engine: copied from data/web/pq (" + JSON.parse(readFileSync(join(from, "manifest.json"), "utf8")).built_from + ")");
+  } else console.log("Post-quantum engine: not on the data branch yet (pq-web.yml publishes it)");
+}
 
 // Hoot's knowledge file (scripts/hoot-build.mjs, no AI model): built from what was just written, so he knows everything
 // published the moment it goes live. Optional: a fault here is a warning and never holds back the deploy.

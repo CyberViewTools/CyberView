@@ -56,8 +56,8 @@ const size = (f) => { try { return statSync(f).size; } catch { return 0; } };
  *  packages, each document once. */
 export async function storedIdentities() {
   const csafProducts = [], osvPackages = [], seen = new Set();
-  for await (const d of readDocs(CSAF_FILE)) csafProducts.push(...(d.products || []));
-  for (const f of osvFiles()) for await (const d of readDocs(f)) { if (seen.has(d.doc)) continue; seen.add(d.doc); osvPackages.push(...(d.packages || [])); }
+  for await (const d of readDocs(CSAF_FILE)) for (const x of d.products || []) csafProducts.push(x);
+  for (const f of osvFiles()) for await (const d of readDocs(f)) { if (seen.has(d.doc)) continue; seen.add(d.doc); for (const x of d.packages || []) osvPackages.push(x); }
   return { csafProducts, osvPackages };
 }
 
@@ -135,7 +135,7 @@ const addStats = (agg, s) => { for (const [k, v] of Object.entries(s || {})) agg
 
 /** The ids modified since `since`: the head of modified_id.csv read in byte ranges until it reaches `since` (or the whole
  *  list when there is no checkpoint, the server ignores ranges, or the list turns out not to be newest first). */
-async function modifiedSince(url, since, chunk = 512 * 1024, maxBytes = 64e6) {
+export async function modifiedSince(url, since, chunk = 512 * 1024, maxBytes = 64e6) {
   const all = [];
   let off = 0, text = "";
   for (;;) {
@@ -146,7 +146,7 @@ async function modifiedSince(url, since, chunk = 512 * 1024, maxBytes = 64e6) {
     text += body; off += Buffer.byteLength(body);
     const cut = whole ? text.length : text.lastIndexOf("\n") + 1;
     const entries = R.parseModifiedIds(text.slice(0, cut)); text = text.slice(cut);
-    all.push(...entries);
+    for (const e of entries) all.push(e);   // never push(...entries): npm's list is longer than a call's argument limit
     if (whole || body.length < chunk) break;
     if (all.length > 1 && R.timeKey(all[0].at) < R.timeKey(all[all.length - 1].at)) return modifiedSince(url, "", chunk, maxBytes);   // not newest first: read it all
     if (R.osvChanged(entries, since).done || off >= maxBytes) break;

@@ -11,10 +11,11 @@ import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { join } from "node:path";
 import { ROOT, DATA, readJson, listEventFiles, runDays } from "./lib/store.mjs";
+import { onFileList, ON_FILE_DAYS, ON_FILE_MAX } from "./lib/research-mode.mjs";
 
 const HEADINGS = {
   "sweep": "Sweep", "verify": "Verify", "report-review": "Report review", "analysis": "Analysis",
-  "deep-sweep": "Deep sweep", "analyst": "Exploit analyst", "improver": "Improver", "brief": "Brief", "watchdog": "Watchdog", "security-review": "Security review", "triage": "Triage desk", "regional": "Regional desk", "followup": "Follow-up desk", "steward": "Data steward", "tabletop": "Tabletop", "advisory": "Advisory desk", "moderator": "Moderator", "scout": "Source scout", "editor": "Editor", "guardian": "Guardian", "review": "Review desk",
+  "deep-sweep": "Deep sweep", "analyst": "Exploit analyst", "improver": "Improver", "brief": "Brief", "watchdog": "Watchdog", "security-review": "Security review", "triage": "Triage desk", "regional": "Regional desk", "followup": "Follow-up desk", "steward": "Data steward", "tabletop": "Tabletop", "advisory": "Advisory desk", "moderator": "Moderator", "scout": "Source scout", "editor": "Editor", "guardian": "Guardian", "review": "Review desk", "backlog": "Backlog desk",
   // workers: started by the dispatcher (scripts/dispatch.mjs), one per batch; they never run git
   "researcher": "Researcher", "backlog-triager": "Backlog triager", "exploit-analyst": "Exploit analyst", "gap": "Gap researcher", "reviewer": "Reviewer", "updater": "Updater", "grid": "Grid researcher", "outage": "Outage checker", "claims": "Claims checker", "classifier": "Classifier", "regional-researcher": "Regional researcher",
 };
@@ -59,6 +60,19 @@ const block = (heading) => {
   return m[1];
 };
 // a worker's assignment comes from the plan a script wrote, never from the worker's own choice
+/** Re-sort rules (owner, 10 Dec 2026): for stories a triager kept more than catch_up.resort_after_hours ago that research has
+ *  not reached. They replace "keep when you cannot tell" for this batch only; the script still refuses to close an exploited
+ *  story or one of three or more publishers (triageVerdict in scripts/backlog.mjs). */
+const RESORT = `RE-SORT: every story below was kept once by a triager and has waited many hours without a researcher. The owner asked for the backlog to be cleared, so for THIS batch the rule "keep when you cannot tell" does not apply. Judge each one strictly:
+- KEEP only when the headline names an affected organization, system, product, government or attacker AND reports one concrete event: a breach, ransomware, intrusion, defacement, data theft or leak, outage or disruption, an arrest, charge, sentence, sanction, takedown or fine, a new law, rule or official order on cyber security, an exploited flaw or emergency patch, or a named new malware or campaign.
+- CLOSE "already on file: <event id>" when it is the same organization, product, actor or campaign as one of EVENTS ALREADY ON THE MAP and the same kind of incident, even if the headline adds a detail (a script hands its pages to an updater).
+- CLOSE "no specific event: <a few words>" for trends, statistics, surveys, warnings, advice, explainers, opinion, interviews, roundups of past incidents, and anything that names no affected party.
+- CLOSE "older than the map window" when the headline plainly reports something that happened more than 6 days ago.
+- CLOSE "not a cyber event" when "attack", "hack" or "breach" is used in another sense.
+- CLOSE "outside CyberView's scope" for crimes against people that only use the internet (sextortion, child sexual exploitation, harassment, blackmail) and for frauds and scams (call centres, "digital arrest", investment, rental, loan or job fraud, mule accounts, fraud figures) unless the headline also reports hacked accounts, malware or a malicious app, a breach or stolen data, phishing, business email compromise or a SIM swap.
+Every close needs its reason; nothing is lost, because closed stories are logged and pages on file reach the updater. Write your answers to the answers file named below (backlog-triage-r<batch>.json), in the same JSON shape as always.
+
+`;
 let assignment = "";
 const bi = process.argv.indexOf("--batch"), batch = bi > 0 ? String(process.argv[bi + 1] || "") : "";
 if (job === "researcher") {
@@ -71,8 +85,10 @@ if (job === "researcher") {
     + (mine.length ? `\nBEFORE YOU FINISH: run \`node scripts/analyst.mjs check ${mine.map((x) => x.cve).join(" ")}\` and fix every problem it prints (the build does not stop on these; an analysis that fails this check is left out of the workbench and handed out again). Rerun until it says they are valid, or log the CVE as skipped with the reason.` : "");
 } else if (job === "backlog-triager") {
   const plan = readJson(join(DATA, "backlog-plan.json"), { batches: [] }), mine = (plan.batches || [])[Number(batch) - 1] || [];
-  assignment = `YOUR ASSIGNMENT (backlog triager ${batch}): ${mine.length} stories. Answers file: ${join(DATA, "backlog-triage-" + batch + ".json")}\n`
-    + mine.map((s) => `  ${s.id}  ${String(s.title).slice(0, 150)}  [${s.publishers} publisher${s.publishers === 1 ? "" : "s"}: ${(s.sources || []).join(", ").slice(0, 70)}${(s.kinds || []).includes("exploited") ? "; exploited" : ""}${(s.langs || []).some((l) => l && l !== "en") ? "; " + s.langs.join("/") : ""}; published ${String(s.published).slice(5, 16)}${s.dated ? "" : " (date not given)"}]`).join("\n");
+  const resort = Number(plan.resort_from) > 0 && Number(batch) >= Number(plan.resort_from);
+  assignment = (resort ? RESORT : "") + `YOUR ASSIGNMENT (backlog triager ${batch}${resort ? ", RE-SORT" : ""}): ${mine.length} stories. Answers file: ${join(DATA, (resort ? "backlog-triage-r" : "backlog-triage-") + batch + ".json")}\n`
+    + mine.map((s) => `  ${s.id}  ${String(s.title).slice(0, 150)}  [${s.publishers} publisher${s.publishers === 1 ? "" : "s"}: ${(s.sources || []).join(", ").slice(0, 70)}${(s.kinds || []).includes("exploited") ? "; exploited" : ""}${(s.langs || []).some((l) => l && l !== "en") ? "; " + s.langs.join("/") : ""}; published ${String(s.published).slice(5, 16)}${s.dated ? "" : " (date not given)"}]`).join("\n")
+    + onFileIds(ON_FILE_DAYS, ON_FILE_MAX);
 } else if (job === "updater") {
   const pf = /^update-plan(-[A-Za-z0-9-]+)?\.json$/.test(process.env.CYBERVIEW_UPDATE_PLAN || "") ? process.env.CYBERVIEW_UPDATE_PLAN : "update-plan.json";
   const plan = readJson(join(DATA, pf), { batches: [] }), mine = (plan.batches || [])[Number(batch) - 1] || [];
@@ -194,8 +210,15 @@ const PROFILE = {
   "watchdog": ["core", "web", "log"], "advisory": ["core", "web", "log"], "scout": ["core", "search", "web", "log"], "triage": ["core", "log"],
 };
 const KIND = (first) => /^You maintain|^UNTRUSTED TEXT|^SAVE CONTEXT/.test(first) ? "core" : /^HOW EVERY JOB/.test(first) ? "core" : /^ONE SEARCH ENGINE/.test(first) ? "search"
-  : /^THE EVENT CHECKLIST|^WRITING DATA/.test(first) ? "events" : /^RETRIES/.test(first) ? "web" : /^RUN LOG/.test(first) ? "log" : /^SETUP|^FINISH/.test(first) ? "full" : "core";
+  : /^THE EVENT CHECKLIST|^WRITING DATA/.test(first) ? "events" : /^RETRIES|^CVE RECORDS/.test(first) ? "web" : /^RUN LOG/.test(first) ? "log" : /^SETUP|^FINISH/.test(first) ? "full" : "core";
 const parts = block("Shared preamble").split(/\n\s*\n/), want = new Set((PROFILE[job] || ["core", "search", "events", "web", "log"]).concat(worker ? [] : ["full"]));
 let pre = parts.filter((p) => want.has(KIND(p.trim().split("\n")[0]))).join("\n\n");
 if (worker) pre += "\n\nWORKER: you are one of several workers started by a script. Do NOT run any git command and do not edit data/status.json; the script commits after you. Finish with your run log and a passing `node scripts/build.mjs` where your instructions ask for it.";
 process.stdout.write(pre + "\n\n" + block(HEADINGS[job]) + "\n" + (assignment ? "\n" + assignment + "\n" : ""));
+
+/** The events on the map, newest first, by id (a descriptive slug), for the backlog triagers' "already on file" answers
+ *  (2026-12-01: about a quarter of what researchers skipped on 30 November and 1 December was already on file). */
+function onFileIds(days, max) {   // ON_FILE_DAYS, ON_FILE_MAX: scripts/lib/research-mode.mjs
+  const ids = onFileList(listEventFiles().map((x) => x.e), Date.now(), days, max);
+  return ids.length ? `\nEVENTS ALREADY ON THE MAP (filed in the last ${days} days, newest first; ids describe them):\n${ids.map((i) => "  " + i).join("\n")}` : "";
+}

@@ -7,6 +7,7 @@
 import { spawnSync } from "node:child_process";
 import { join } from "node:path";
 import { ROOT, DATA, readJson } from "./lib/store.mjs";
+import * as EB from "./lib/exec-budget.mjs";
 
 const job = process.argv[2];
 // --exec (owner, 2026-11-23: one fresh session per scheduled wake, as few tokens as possible): run a headless job right
@@ -21,16 +22,14 @@ const EXEC = process.argv.includes("--exec");
 const BASH_T0 = Date.now() - Math.round(process.uptime() * 1000);
 // On a GitHub Actions runner there is no 600 s tool call: the Library's run may take library.run_minutes (scripts/run-job.mjs libraryMinutes)
 // plus its commit; every other job keeps the launcher's budget.
-const execBudgetMs = (now, t0 = BASH_T0) => {
-  const rm = Number((PL.library || {}).run_minutes);
-  if (process.env.GITHUB_ACTIONS === "true" && job === "library" && Number.isFinite(rm) && rm > 0) return Math.max(60000, t0 + (Math.min(22, rm) + 3) * 60000 - now);
-  return Math.max(60000, t0 + 560000 - now);
-};
+// (scripts/lib/exec-budget.mjs: on a runner every job gets the workflow's time, not the launcher's 10-minute call)
+const execBudgetMs = (now, t0 = BASH_T0) => EB.execBudgetMs(job, now, t0, { onActions: process.env.GITHUB_ACTIONS === "true", libraryMin: Number((PL.library || {}).run_minutes) });
 function execHeadless(env, args, endLine) {
   const ms = execBudgetMs(Date.now());
   const x = spawnSync("node", args, { cwd: ROOT, encoding: "utf8", timeout: ms, env: { ...process.env, ...env, FLOW_HARD_AT: String(Date.now() + ms - 90000) } });
   const lines = `${x.stdout || ""}${x.stderr || ""}`.split("\n").filter((l) => l.trim());
   if (lines.some((l) => /HEADLESS UNAVAILABLE/.test(l))) {
+    lines.filter((l) => /HEADLESS UNAVAILABLE|web probe failed/.test(l)).forEach((l) => console.error(l));
     const f = spawnSync("node", [join(ROOT, "scripts", "dispatch.mjs"), job], { cwd: ROOT, encoding: "utf8", env: { ...process.env, CYBERVIEW_SUBAGENTS: "1" } });
     console.log(String(f.stdout || "").trim()); process.exit(0);
   }
@@ -77,11 +76,15 @@ if (job === "sweep" && (PL.flow || {}).enabled !== false && (PL.headless === tru
   // commit — it looked "running" by heartbeat while publishing nothing. A short foreground run finishes its cycles and
   // commits before the turn ends; the frequent sweep schedules give continuous coverage, and FLOW_LOCK still makes a
   // second session stand by. config/pipeline.json flow.foreground_minutes tunes the span (kept under the 10-min tool cap).
-  const fm = Math.max(2, Math.min(9, Number((PL.flow || {}).foreground_minutes) || 7)), tmo = Math.min(600000, (fm + 2) * 60000);
+  // On a GitHub Actions runner (job-sweep.yml) there is no 10-minute tool cap and no session to start subagents: the loop
+  // runs its own headless researchers for flow.actions_minutes (default 25), inside the workflow's 32-minute budget
+  // (scripts/lib/exec-budget.mjs). The persistent launcher session stopped running sweeps on 2026-12-06 (owner: "fix it").
+  const ON_ACTIONS = process.env.GITHUB_ACTIONS === "true";
+  const fm = ON_ACTIONS ? Math.max(5, Math.min(26, Number((PL.flow || {}).actions_minutes) || 25)) : Math.max(2, Math.min(9, Number((PL.flow || {}).foreground_minutes) || 7)), tmo = Math.min(600000, (fm + 2) * 60000);
   // research by subagents (owner, 2026-11-28; scripts/lib/research-mode.mjs): the bounded span runs every desk but research,
   // then the plan is made here and the launcher starts researcher subagents, which the 10-minute shell call cannot cut off
   const RM = await import("./lib/research-mode.mjs");
-  if (EXEC && RM.researchBy(PL) === "subagents") {
+  if (EXEC && !ON_ACTIONS && RM.researchBy(PL) === "subagents") {
     const ms = execBudgetMs(Date.now()) - 120000;          // two minutes kept for the plan and this output
     const x = spawnSync("node", [join(ROOT, "scripts", "run-job.mjs"), "flow"], { cwd: ROOT, encoding: "utf8", timeout: Math.max(60000, ms), env: { ...process.env, FLOW_MINUTES: String(fm), FLOW_RESEARCH: "subagents", FLOW_HARD_AT: String(Date.now() + Math.max(60000, ms) - 90000) } });
     const fl = `${x.stdout || ""}${x.stderr || ""}`.split("\n").filter((l) => l.trim());
@@ -97,7 +100,34 @@ if (job === "sweep" && (PL.flow || {}).enabled !== false && (PL.headless === tru
     const cu = RM.catchUp(PL, waiting);
     spawnSync("node", [join(ROOT, "scripts", "sweep-plan.mjs"), "plan", ...(B.level === "tight" ? ["--urgent"] : [])], { cwd: ROOT, encoding: "utf8", timeout: 120000, env: { ...process.env, SWEEP_PER: String(cu.per), SWEEP_RESEARCHERS: String(cu.researchers) } });
     const sp = readJson(join(DATA, "sweep-plan.json"), { stories: [] }), models = readJson(join(ROOT, "config", "models.json"), {});
-    console.log(RM.researchDispatchLines({ root: ROOT, plan: sp, models, flowTail: cu.on ? `${tail} [catch-up: ${waiting} waiting, over ${cu.above}]` : tail, fixer }).join("\n"));
+    // reviewers and updaters as subagents too (2026-12-05): the span no longer starts them (they were cut off), so they are
+    // planned here (data/review-plan.json, data/update-plan.json) and started in the same message as the researchers
+    const extra = [], RW = Math.max(0, Math.min(8, Number((PL.sweep || {}).review_workers ?? 2))), F = PL.flow || {}, UW = Math.max(0, Math.min(4, Number(F.update_workers ?? 2))), UPER = Math.max(1, Math.min(6, Number(F.updates_per_worker) || 3));
+    if (RW) { sh("node", ["scripts/review.mjs", "plan", "--max", String(RW)]); extra.push({ role: "reviewer", n: ((readJson(join(DATA, "review-plan.json"), { batches: [] }).batches) || []).filter((b) => b.length).length }); }
+    if (UW) { sh("node", ["scripts/updates.mjs", "plan", "--max", String(UW), "--per", String(UPER)]); const up = readJson(join(DATA, "update-plan.json"), { batches: [] }); extra.push({ role: "updater", n: ((up.batches) || []).filter((b) => b.length).length, deep: Array.isArray(up.deep) ? up.deep : [], deepRole: "updater-deep" }); }
+    // the exploit analyst rides the research wake too (2026-12-05): its own wakes found nothing on 25 of 28 runs, so it starts
+    // only when a flaw waits (scripts/analyst.mjs plan); the plan running is the desk's heartbeat (status last_analyst_at)
+    { const ac = PL.analyst || {}; sh("node", ["scripts/analyst.mjs", "plan", "--workers", String(Math.max(1, Math.min(4, Number(ac.workers) || 2))), "--per", String(Math.max(1, Math.min(5, Number(ac.per_worker) || 3)))]);
+      extra.push({ role: "exploit-analyst", n: ((readJson(join(DATA, "analyst-plan.json"), { batches: [] }).batches) || []).filter((b) => b && b.length).length });
+      try { const { readStatus, writeJson, nowIso } = await import("./lib/store.mjs"), st = readStatus(); st.last_analyst_at = nowIso(); writeJson(join(DATA, "status.json"), st); } catch {} }
+    console.log(RM.researchDispatchLines({ root: ROOT, plan: sp, models, flowTail: cu.on ? `${tail} [catch-up: ${waiting} waiting, over ${cu.above}]` : tail, fixer, extra }).join("\n"));
+    process.exit(0);
+  }
+  // Long span (owner, 2026-12-09: "fix it"; nothing was published that day): a researcher takes 6 to 10 minutes (median 598 s
+  // on 7 December) and the 7-minute span stopped every one of them (12 of 12 deep researchers, 24 of 27 reviewers and
+  // updaters timed out on 9 December). With flow.launcher_span_minutes set, the span runs detached for that long and the
+  // launcher waits on it with scripts/span-wait.mjs in several foreground calls of the same turn, all on the subscription.
+  const SPAN = Math.max(0, Math.min(40, Number((PL.flow || {}).launcher_span_minutes) || 0));
+  if (EXEC && !ON_ACTIONS && SPAN > fm) {
+    const { spawn } = await import("node:child_process"), { openSync, writeFileSync } = await import("node:fs"), SW = await import("./span-wait.mjs");
+    const now = Date.now(), hard = now + SPAN * 60000 - 90000, out = openSync(SW.SPAN_LOG, "w");
+    const c = spawn("node", [join(ROOT, "scripts", "run-job.mjs"), "flow"], { cwd: ROOT, detached: true, stdio: ["ignore", out, out], env: { ...process.env, FLOW_MINUTES: String(SPAN - 2), FLOW_HARD_AT: String(hard) } });
+    c.unref();
+    writeFileSync(SW.SPAN_FILE, JSON.stringify({ pid: c.pid, started: new Date(now).toISOString(), until: new Date(hard + 90000).toISOString() }));
+    console.log([`DISPATCH sweep (long research span, ${SPAN} minutes, started detached, pid ${c.pid}). The owner approved running jobs through scripts/run-job.mjs.`,
+      `1. Run \`node scripts/span-wait.mjs\` in the FOREGROUND (run_in_background false, timeout 600000). Do nothing else in between.`,
+      `2. While its output starts with "WAIT:", run that same command again, in this same turn. Do not end the turn while the span runs: it is stopped a few minutes after the turn ends.`,
+      `3. When the output no longer starts with "WAIT:", end with exactly its last line.`].join("\n"));
     process.exit(0);
   }
   if (EXEC) execHeadless({ FLOW_MINUTES: String(fm) }, [join(ROOT, "scripts", "run-job.mjs"), "flow"], "CyberView sweep:");
@@ -106,6 +136,28 @@ if (job === "sweep" && (PL.flow || {}).enabled !== false && (PL.headless === tru
     `   Run it in the foreground so the cycles finish and commit before this turn ends; do NOT background it (a backgrounded loop is reaped by the cloud session and publishes nothing).`,
     `2. If the output contains "HEADLESS UNAVAILABLE", run \`CYBERVIEW_SUBAGENTS=1 node scripts/dispatch.mjs sweep\` and do what it prints instead. Otherwise end with exactly its last line.`].join("\n"));
   process.exit(0);
+}
+// The backlog desk's research by subagents too (2026-11-30): its headless researchers ran inside this 10-minute call and
+// were stopped after about 6.5 minutes; on 30 November at 21:55, 23:56 and 00:55 UTC all 8 of them timed out with nothing
+// written while the queue grew. With flow.research_by "subagents" the run only triages and plans (BACKLOG_RESEARCH), and
+// the launcher starts one researcher subagent per batch, exactly as for the sweep (scripts/lib/research-mode.mjs).
+if (job === "backlog" && EXEC && (PL.headless === true || (PL.headless_jobs || []).includes("backlog")) && process.env.CYBERVIEW_SUBAGENTS !== "1") {
+  const RM = await import("./lib/research-mode.mjs");
+  if (RM.researchBy(PL) === "subagents") {
+    const t0 = new Date().toISOString().slice(0, 19) + "Z", ms = execBudgetMs(Date.now()) - 120000;
+    const x = spawnSync("node", [join(ROOT, "scripts", "run-job.mjs"), "backlog"], { cwd: ROOT, encoding: "utf8", timeout: Math.max(60000, ms), env: { ...process.env, BACKLOG_RESEARCH: "subagents", FLOW_HARD_AT: String(Date.now() + Math.max(60000, ms) - 90000) } });
+    const fl = `${x.stdout || ""}${x.stderr || ""}`.split("\n").filter((l) => l.trim());
+    if (fl.some((l) => /HEADLESS UNAVAILABLE/.test(l))) {
+      const f = spawnSync("node", [join(ROOT, "scripts", "dispatch.mjs"), job], { cwd: ROOT, encoding: "utf8", env: { ...process.env, CYBERVIEW_SUBAGENTS: "1" } });
+      console.log(String(f.stdout || "").trim()); process.exit(0);
+    }
+    const tail = fl.filter((l) => l.startsWith("CyberView backlog:")).pop() || fl.pop() || `CyberView backlog: run ended (exit ${x.status})`;
+    const sp = readJson(join(DATA, "sweep-plan.json"), { stories: [] });
+    const mine = sp.backlog === true && String(sp.planned_at || "") >= t0 ? sp : { stories: [] };   // only the plan this run wrote
+    const models = readJson(join(ROOT, "config", "models.json"), {});
+    console.log(RM.researchDispatchLines({ root: ROOT, plan: mine, models, flowTail: tail, fixer, job: "backlog" }).join("\n"));
+    process.exit(0);
+  }
 }
 if ((PL.headless === true || (Array.isArray(PL.headless_jobs) && PL.headless_jobs.includes(job))) && process.env.CYBERVIEW_SUBAGENTS !== "1") {
   // Run the job in the FOREGROUND, not the background. run-job.mjs plans, then runs its headless worker pool (triagers,

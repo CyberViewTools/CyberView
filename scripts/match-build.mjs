@@ -6,7 +6,7 @@
 //   inputs   CVE_CORPUS/<year>.jsonl (rng, nrng), CVE_CORPUS/ranges/ (csaf.jsonl, osv/*.jsonl, kev.jsonl), data/products/
 //            (MATCH_DICT), data/match/range/ (approved AI ranges, src "ai"), data/match/gold/*.json and data/match/silver/*.json
 //   output   --out (default CVE_CORPUS/match/, the corpus cache: a back-end output until the page switches to it in Round 4):
-//            meta.json, alias/<k>.json, purl.json, cpe.json, schemes.json, p/<shard>.json; swapped in whole, so a refused or
+//            meta.json, alias/<k>.json, cpe/<k>.json, purl.json, schemes.json, p/<shard>.json; swapped in whole, so a refused or
 //            failed build leaves the last good files in place
 //            data/match/meta.json: the same meta (coverage, decisive precision per stratum with sample sizes, the gates, the
 //            ground-truth report) for the owner and the pipeline check; on a refused build only its last_failure changes
@@ -248,9 +248,18 @@ function shardBy(items, keyOf, len, limit, size) {
   }
   return out;
 }
-/** p/<shard>.json, alias/<k>.json, purl.json, cpe.json and schemes.json into `dir`; throws when a file is over its limit. */
+/** The shard a CPE `vendor:product` lives in: the first `len` (at least 2) hex digits of its SHA-1, the rule product shards
+ *  use. Not the vendor: one vendor's CPEs can fill a shard alone, and a shared prefix could never be split. */
+export const cpeShard = (cpe, len = 2) => P.productHash(String(cpe)).slice(0, Math.max(2, len));
+/** The CPE lookup as shards cpe/<k>.json, each under `limit` bytes (cpe.json reached 11 MB on 2026-11-29). -> Map<k, {v, cpe}> */
+export function cpeShardFiles(cpeMap, limit = LIMITS.alias_shard) {
+  const items = [...cpeMap].sort((a, b) => sortStr(a[0], b[0])), out = new Map();
+  for (const [k, list] of shardBy(items, (it, len) => cpeShard(it[0], len), 2, limit, (l) => JSON.stringify(Object.fromEntries(l)).length + 16)) out.set(k, { v: V, cpe: Object.fromEntries(list) });
+  return out;
+}
+/** p/<shard>.json, alias/<k>.json, cpe/<k>.json, purl.json and schemes.json into `dir`; throws when a file is over its limit. */
 function writeLookup(dir, linesDir, dict, meta) {
-  const files = { product_shards: [], alias_shards: [], parts: 0 }, bytes = {};
+  const files = { product_shards: [], alias_shards: [], cpe_shards: [], parts: 0 }, bytes = {};
   const write = (rel, obj, limit = LIMITS.file) => { const body = JSON.stringify(obj); if (body.length > limit) throw Object.assign(new Error(`${rel} would be ${body.length} bytes, over its ${limit} byte limit`), { code: "too_large" }); mkdirSync(join(dir, rel, ".."), { recursive: true }); writeFileSync(join(dir, rel), body + "\n"); bytes[rel] = body.length + 1; };
   for (const f of readdirSync(linesDir).sort()) {
     const by = new Map();
@@ -272,10 +281,10 @@ function writeLookup(dir, linesDir, dict, meta) {
   const al = [...dict.aliases].map(([k, to]) => ({ k, to })).sort((a, b) => sortStr(a.k, b.k));
   for (const [k, list] of shardBy(al, (a, len) => P.aliasShard(a.k, len), 1, LIMITS.alias_shard, (l) => JSON.stringify(l).length)) { write(`alias/${k}.json`, { v: V, aliases: list }, LIMITS.alias_shard); files.alias_shards.push(k); }
   write("purl.json", { v: V, purl: Object.fromEntries([...dict.purl].sort((a, b) => sortStr(a[0], b[0]))) });
-  write("cpe.json", { v: V, cpe: Object.fromEntries([...dict.cpe].sort((a, b) => sortStr(a[0], b[0]))) });
+  for (const [k, obj] of cpeShardFiles(dict.cpe, LIMITS.alias_shard)) { write(`cpe/${k}.json`, obj, LIMITS.alias_shard); files.cpe_shards.push(k); }
   const sch = {}; for (const p of dict.products.values()) if ((p.scheme && p.scheme !== "generic") || arr(p.platforms).length || arr(p.editions).length) sch[p.id] = { scheme: p.scheme || "generic", platforms: arr(p.platforms), editions: arr(p.editions) };
   write("schemes.json", { v: V, products: Object.fromEntries(Object.entries(sch).sort((a, b) => sortStr(a[0], b[0]))) });
-  files.product_shards.sort(); files.alias_shards.sort();
+  files.product_shards.sort(); files.alias_shards.sort(); files.cpe_shards.sort();
   files.bytes_total = Object.values(bytes).reduce((a, b) => a + b, 0); files.largest = Object.entries(bytes).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([f, b]) => ({ file: f, bytes: b }));
   return files;
 }

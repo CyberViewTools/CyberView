@@ -1,0 +1,66 @@
+{
+  "title": "Ledger says a bias in its SDK's random numbers can expose keys of Taproot accounts that sent bitcoin",
+  "category": "vuln",
+  "date": "2026-12-11",
+  "date_note": "Day Ledger disclosed the flaw: The Hacker News, dated 12 December, says Ledger disclosed it 'yesterday'.",
+  "org": "Ledger",
+  "country": "",
+  "place": "Global",
+  "lat": null,
+  "lng": null,
+  "pin_type": "none",
+  "geo_basis": "product flaw, no location",
+  "actor": "",
+  "attack": [],
+  "products": [
+    "Ledger Bitcoin app",
+    "Ledger SDK"
+  ],
+  "cves": [],
+  "severity": 2,
+  "status": "confirmed",
+  "summary": "Ledger says its SDK converted random values unevenly, so some secret numbers used in Taproot signatures were slightly more likely than others. Ledger says that with enough signatures from the same key, the key can be recovered. The Ledger Bitcoin app before 2.6.0 is affected for Taproot accounts that have sent bitcoin; Malwarebytes also lists Kaspa, Qtum, Acre, Babylon Vault, Core, Hashi and Solar apps. Ledger advises moving funds.",
+  "plain": "Ledger says a small bias in the random numbers its software used can let someone recover the key of a Taproot account that has sent bitcoin. Ledger advises moving funds to a different account.",
+  "exec": "Ledger says affected Taproot accounts that have sent bitcoin can have their key recovered, and advises moving the funds.",
+  "action": "Ledger advises updating the Bitcoin app to 2.6.0 or later and moving funds to a different account or a bc1q address, as the next address in the same Taproot account is not enough.",
+  "tags": [
+    "identity"
+  ],
+  "sources": [
+    {
+      "name": "Malwarebytes",
+      "url": "https://www.malwarebytes.com/blog/bugs/2026/12/ledger-flaw-could-let-attackers-spend-your-bitcoin-remotely",
+      "published": "2026-12-14"
+    },
+    {
+      "name": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/ledger-urges-affected-users-to-move.html",
+      "published": "2026-12-12"
+    }
+  ],
+  "source_tier": "established",
+  "validation": {
+    "state": "corroborated",
+    "checked_at": "2026-12-14T13:37:02Z",
+    "note": "Malwarebytes and The Hacker News each state Ledger's statement and the affected Bitcoin app versions; Ledger's own pages (support article, X posts) could not be read."
+  },
+  "evidence": [
+    {
+      "url": "https://www.malwarebytes.com/blog/bugs/2026/12/ledger-flaw-could-let-attackers-spend-your-bitcoin-remotely",
+      "quote": "The bias is small but with enough signatures from the same key, it can be exploited to recover that key."
+    }
+  ],
+  "sectors": {
+    "values": [
+      "financial-services",
+      "individuals"
+    ],
+    "basis": "inferred"
+  },
+  "surface": {
+    "value": "endpoint",
+    "basis": "inferred"
+  },
+  "first_seen": "2026-12-14T13:37:02Z",
+  "updated_at": "2026-12-14T13:37:02Z"
+}

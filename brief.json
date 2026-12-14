@@ -1,57 +1,56 @@
 {
   "generated_at": "2026-12-14T12:00:00Z",
   "date": "2026-12-14",
-  "headline": "Attackers are exploiting the Vite flaw CVE-2026-140097 to steal AI coding tool credentials",
-  "plain_summary": "Security researchers report that attackers are exploiting a serious flaw in Vite development servers to steal credentials for AI coding tools. A tampered Mailbird installer and a poisoned Popup Maker WordPress notice feed were also reported. The UK says Russia's FSB carried out a June attack on its energy sector, which Russia calls groundless. Anyone running these products should update and rotate secrets."
-  ,
+  "headline": "Several exploited flaws need patching now, and about 80 US government bodies are reported hit through an IIS flaw",
+  "plain_summary": "Several software flaws are being used in real attacks, including in Microsoft .NET Framework, F5 BIG-IP, Palo Alto PAN-OS, Acronis Backup and Vite, and the fixes should be applied. Reuters reports that about 80 US government bodies were targeted through a Microsoft IIS flaw; the USPTO says its attempt was unsuccessful. A WordPress plugin update and a Japanese certificate revocation on 19 December also need action.",
   "items": [
     {
-      "title": "Vite flaw CVE-2026-140097 exploited to plant an implant that targets AI tool credentials",
-      "why": "The flaw is on the known-exploited list with a federal due date of 14 December, and Lupovis reports 48 addresses across 39 networks in 20 countries carry the implant.",
-      "action": "As reported by The Hacker News, users with exposed dev servers are advised to check for signs of compromise, and if found terminate them and rotate every secret accessible via an environment variable or configuration file.",
+      "title": "CISA adds six exploited flaws, including .NET Framework and F5 BIG-IP APM",
+      "why": "CISA's 9 December alert lists six flaws, and LAC says it has seen attacks on the .NET flaw since 9 December.",
+      "action": "Apply each vendor's fix; for the .NET flaw, SOCRadar adds that patching alone is insufficient: hunt for webshells and rotate MachineKeys.",
+      "event_id": "cisa-kev-six-additions-whatsapp-linux-cisco-dotnet-f5-2026-12-09"
+    },
+    {
+      "title": "Vite flaw CVE-2026-140097 exploited to plant an implant on dev servers",
+      "why": "Lupovis, via The Hacker News, says 48 addresses across 39 networks in 20 countries carry an implant that targets AI coding tool credentials.",
+      "action": "Users with exposed dev servers are advised to check for signs of compromise, and if found terminate them and rotate every secret accessible via an environment variable or configuration file.",
       "event_id": "vite-cve-2026-140097-lupovis-sw-rpc-implant-2026-12"
     },
     {
-      "title": "Fiji CERT alert covers .NET Framework, Exchange Server and F5 BIG-IP APM flaws",
-      "why": "Fiji CERT rates the three flaws critical, with risks including unauthorized access and remote code execution; the report lists no CVE identifiers.",
-      "action": "Fiji CERT advises applying the available security patches immediately, checking whether networks were already exposed, strengthening authentication and access controls, and monitoring networks closely.",
-      "event_id": "fiji-cert-alert-microsoft-net-exchange-f5-big-ip-apm-2026-12"
+      "title": "PAN-OS flaw CVE-2026-0342 faces exploit attempts on unpatched devices",
+      "why": "Palo Alto Networks says it is aware of exploit attempts against unpatched PAN-OS devices that lack mitigations.",
+      "action": "Palo Alto Networks lists fixed PAN-OS and Prisma Access releases in its advisory for each affected branch; check that your version is patched.",
+      "event_id": "palo-alto-pan-os-cve-2026-0342-signature-validation-exploit-attempts-2026-12"
     },
     {
-      "title": "Popup Maker WordPress plugin notice feed reportedly poisoned to install a backdoor",
-      "why": "Versions 1.17.1 through 1.24.0 are affected, and Wordfence first saw attacks on 13 December according to Security.nl.",
-      "action": "Per Cybersecurity News's account of Wordfence's advice: update to 1.25.0 through your host panel or WP-CLI, not wp-admin, and rotate passwords, revoke sessions and regenerate keys and salts.",
-      "event_id": "popup-maker-poisoned-notice-feed-supply-chain-2026-12"
+      "title": "Acronis Backup flaw CVE-2026-87887 exploited against cPanel & WHM",
+      "why": "CISA added it to its catalogue on 3 December, and Acronis confirmed limited, targeted exploitation of cPanel & WHM deployments.",
+      "action": "Apply the fixed Acronis Backup builds published for the cPanel & WHM plugin and the Plesk extension.",
+      "event_id": "acronis-backup-cpanel-plesk-cve-2026-87887-kev-2026-12"
     },
     {
-      "title": "Mailbird Next Windows installers and updates modified to include malware",
-      "why": "Mailbird says some official 64-bit installers and in-app updates were tampered with, cannot confirm use on any individual computer, and has not said how it happened.",
-      "action": "Mailbird advises updating to 4.39.1 or later and watching for the in-app alert, updating antivirus and running a full scan, and not reinstalling 4.38.2 or reusing old installers.",
-      "event_id": "mailbird-next-windows-installers-updates-malware-2026-12"
-    },
-    {
-      "title": "SECOM Trust to revoke certificates over predictable serial numbers on 19 December",
-      "why": "Affected TLS certificates did not meet the Baseline Requirements at issuance; JPRS and UPKI customers are affected and NII says no private key leaked.",
-      "action": "As the JPRS and NII notices cited by Cybersecurity.com (Japan) urge, reissue and replace affected server certificates before revocation on 19 December.",
-      "event_id": "secom-trust-serial-number-flaw-certificate-revocation-2026-12"
-    },
-    {
-      "title": "Reuters: US agencies hit through a recently disclosed IIS flaw using AI tools",
-      "why": "Reuters says NASA, the Department of Energy and the Patent Office were among those hit, with data from nearly 80 other agencies exposed online; NASA declined to comment.",
+      "title": "Reuters: about 80 US government bodies targeted through a Microsoft IIS flaw",
+      "why": "Records left online by two hackers list targets; the USPTO says its intrusion attempt was unsuccessful and Kentucky isolated a server.",
       "action": "No action needed; for awareness.",
       "event_id": "reuters-us-agencies-ai-hacking-wave-iis-2026-12"
     },
     {
-      "title": "Yodobashi Camera says 10,432,119 customer email addresses leaked",
-      "why": "The company says access ran from 18 November to 6 December and that no other personal information, passwords or card details leaked.",
-      "action": "Yodobashi Camera advises customers to be careful with emails that pretend to be from the company or others and that they do not recognize.",
-      "event_id": "yodobashi-camera-email-leak-10-million-2026-12"
+      "title": "Popup Maker WordPress plugin notice feed abused to install a backdoor",
+      "why": "Wordfence, as relayed by Security.nl, first saw attacks on 13 December; versions 1.17.1 through 1.24.0 are affected.",
+      "action": "Update to 1.25.0 through your host panel or WP-CLI, not wp-admin, and rotate passwords, revoke sessions and regenerate keys and salts.",
+      "event_id": "popup-maker-poisoned-notice-feed-supply-chain-2026-12"
     },
     {
-      "title": "UK says Russia's FSB 'almost certainly' carried out a June energy sector attack",
-      "why": "The UK sanctioned an FSB unit but gave no details and said the impact was limited; the Kremlin called the allegations groundless.",
-      "action": "No action needed; for awareness.",
-      "event_id": "uk-accuses-russia-fsb-june-energy-sector-cyber-attack-2026-12"
+      "title": "SECOM Trust to revoke certificates over predictable serial numbers on 19 December",
+      "why": "JPRS and UPKI services are affected; NII says no private key leaked.",
+      "action": "Reissue and replace affected server certificates before revocation on 19 December.",
+      "event_id": "secom-trust-serial-number-flaw-certificate-revocation-2026-12"
+    },
+    {
+      "title": "Redsys says a cyberattack took card data from its e-commerce gateway",
+      "why": "About 500,000 cards were affected; Redsys says no fraudulent operations have been identified so far.",
+      "action": "Redsys advises turning on card-transaction notifications, contacting your bank through its official channels about unknown charges, and giving no data or codes to suspicious contacts.",
+      "event_id": "redsys-card-data-theft-ecommerce-gateway-2026-12"
     }
   ]
 }

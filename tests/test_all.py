@@ -1446,9 +1446,15 @@ async def main():
             ok("replay: Esc closes and clears the pattern", await pg.locator("#replay").is_hidden() and await pg.evaluate("!document.body.classList.contains('replaying')"))
             # wall mode
             await pg.click("#wallBtn"); await pg.wait_for_timeout(3000)
+            # the flight to the first event takes 2.4 s; on a busy runner the ring is drawn a little later, so wait for it
+            # (up to 10 s) rather than for a fixed time
+            for _ in range(20):
+                if await pg.locator("#svg .ring.wallr, #svg .cl.sel").count() == 1: break
+                await pg.wait_for_timeout(500)
             ok("wall: overlay shown, controls hidden", await pg.locator("#wall").is_visible() and await pg.locator("header.glass").is_hidden() and await pg.locator("header.rail").is_hidden() and await pg.locator("aside").is_hidden())
             ok("wall: five counters and a clock", await pg.locator("#wStats .wstat").count() == 5 and ":" in await pg.locator("#wClock").text_content())
-            ok("wall: flies to a high-severity event", len((await pg.locator("#wCap h2").text_content() or "").strip()) > 5 and await pg.locator("#svg .ring.wallr, #svg .cl.sel").count() == 1)
+            wcap = (await pg.locator("#wCap").text_content() or "").strip(); wring = await pg.locator("#svg .ring.wallr, #svg .cl.sel").count()
+            ok("wall: flies to a high-severity event", len((await pg.locator("#wCap h2").text_content() or "").strip()) > 5 and wring == 1, f"caption={wcap[:160]!r} rings={wring}")
             ok("wall: headline ticker", await pg.locator("#wTrack .wit").count() >= 4)
             gb = await pg.locator("#svg .sphere").bounding_box()
             ok("wall: globe is large and centred", gb and gb["height"] > 560 and abs(gb["x"] + gb["width"] / 2 - 720) < 40, gb)

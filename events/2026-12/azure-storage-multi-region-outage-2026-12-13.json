@@ -6,7 +6,7 @@
   "date": "2026-12-13",
   "date_note": "Date of the incident entry on Azure's status page; the page gives no earlier day.",
   "first_seen": "2026-12-13T21:38:30Z",
-  "updated_at": "2026-12-14T09:55:08Z",
+  "updated_at": "2026-12-14T09:59:02Z",
   "org": "Microsoft",
   "country": "United States",
   "place": "Redmond, Washington",
@@ -23,9 +23,9 @@
     "cloud"
   ],
   "time_basis": "reported",
-  "summary": "Microsoft's Azure status page lists Azure Storage issues across multiple regions, with no evidence of a cybersecurity event. Cyber Security News reports more than 99.99% of affected virtual machines have recovered. WebIndia123 (ANI) says CTI put IndiGo's Monday cancellations at 269, nearly 12 per cent of its daily operations. Free Press Journal reports Microsoft said \"This is not a cyberattack\" and the outage lasted nearly six hours,.",
-  "plain": "Microsoft says Azure Storage is failing in several regions and that services relying on it, such as Azure SQL Database, are affected. It says it sees no evidence of a cybersecurity event. An early estimate was at least three hours; a later update gives no completion time.",
-  "exec": "Microsoft says Azure Storage and dependent services are affected across multiple regions; a recovery procedure is rolling out, with no completion time given.",
+  "summary": "Microsoft's Azure status page lists Azure Storage issues across multiple regions. Cyber Security News reports Microsoft's initial investigation found no evidence of a cybersecurity event, and that more than 99.99% of affected virtual machines have recovered. Free Press Journal quotes Microsoft: \"This is not a cyberattack\"; it says the outage lasted nearly six hours. CTI put IndiGo's Monday cancellations at 269, nearly 12 per cent of its daily operations (WebIndia123).",
+  "plain": "Microsoft's Azure Storage had problems in several regions. Cyber Security News says Microsoft's initial investigation found no evidence of a cybersecurity event, and more than 99.99% of affected virtual machines have recovered.",
+  "exec": "Azure Storage issues hit multiple regions; Free Press Journal says the outage lasted nearly six hours, and CTI put IndiGo's Monday cancellations at 269.",
   "action": "General advice: follow Microsoft's Azure status page and your subscription's Service Health alerts for updates.",
   "sources": [
     {
@@ -103,13 +103,19 @@
     "basis": "inferred"
   },
   "review": {
-    "state": "passed",
-    "at": "2026-12-14T06:58:30Z",
+    "state": "corrected",
+    "at": "2026-12-14T09:59:13Z",
     "first_at": "2026-12-13T21:41:11Z",
-    "note": "Re-checked 99.99% VM recovery and no-cyber-event wording against Cyber Security News, and 269 cancellations / nearly 12 per cent against WebIndia123 (CTI); possible-duplicate flag is not real: the M365 sign-in event of 12 Dec is a different incident",
+    "note": "summary had a stray \",.\" and plain/exec added unsupported claims (three-hour estimate, SQL Database, recovery procedure); rewrote them from Cyber Security News, Free Press Journal and WebIndia123 with each claim attributed; 99.99%, 269 and nearly 12 per cent figures checked; possible-duplicate flag ",
     "flags": [
       "possible-duplicate"
+    ],
+    "categories": [
+      "overstated",
+      "unsourced",
+      "figure",
+      "attribution"
     ]
   },
-  "qa_checked_at": "2026-12-14T06:58:30Z"
+  "qa_checked_at": "2026-12-14T09:59:13Z"
 }

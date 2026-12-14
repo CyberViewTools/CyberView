@@ -30,9 +30,9 @@
   "lat": null,
   "lng": null,
   "sector": "Technology",
-  "summary": "Notebookcheck reports that an unnamed researcher published, on Openwall, unpatched flaws and proof-of-concept exploit code for MediaTek's closed-source mt_wifi Wi-Fi driver. The most serious reportedly lets a nearby attacker join a WPA2 or WPA3 network without the password, even with WPS off. Notebookcheck names Asus, TP-Link, Xiaomi, GL.iNet and Cudy routers; the researcher tested only a GL.iNet Flint 2 and inferred other effects from code. No patch is reported.",
-  "plain": "A researcher published flaws and exploit code for a MediaTek Wi-Fi driver, and the worst reportedly lets someone nearby join a router's network without the password. Notebookcheck reports no patch.",
-  "exec": "Routers from several brands that use this MediaTek driver may let nearby attackers onto the network, according to Notebookcheck; no patch is reported.",
+  "summary": "Notebookcheck reports that a researcher published, on Openwall, unpatched flaws and proof-of-concept exploit code for MediaTek's closed-source mt_wifi Wi-Fi driver. The most serious reportedly lets a nearby attacker join a WPA2 or WPA3 network without the password. Notebookcheck names Asus, TP-Link, Xiaomi, GL.iNet and Cudy routers. In a later oss-sec post the researcher says the CVE record is still reserved and CERT/CC is coordinating.",
+  "plain": "A researcher published flaws and exploit code for a MediaTek Wi-Fi driver, and the worst reportedly lets someone nearby join a router's network without the password, according to Notebookcheck.",
+  "exec": "Routers from several brands that use this MediaTek driver may let nearby attackers onto the network, according to Notebookcheck.",
   "action": "The researcher, as reported by Notebookcheck, recommends switching to OpenWrt where the router supports it. General advice: watch for firmware updates from your router maker.",
   "impact": "",
   "source_tier": "established",
@@ -46,13 +46,18 @@
       "name": "GBHackers",
       "url": "https://gbhackers.com/mediatek-wi-fi-driver-flaws/",
       "published": "2026-12-14"
+    },
+    {
+      "name": "oss-security",
+      "url": "https://seclists.org/oss-sec/2026/q4/1156",
+      "published": "2026-12-14"
     }
   ],
   "evidence": [],
   "validation": {
     "state": "corroborated",
     "checked_at": "2026-12-14T11:45:28Z",
-    "note": "Notebookcheck and GBHackers each state that the researcher's flaws let an attacker join WPA2/WPA3 networks without the password. GBHackers names the researcher as Mohammed al-Ramadany (oss-sec post) and does not report a MediaTek response. iXBT relays Notebookcheck. The researcher's original post was not read."
+    "note": "Notebookcheck and GBHackers each state that the researcher's flaws let an attacker join WPA2/WPA3 networks without the password. GBHackers names the researcher as Mohammed al-Ramadany (oss-sec post) and does not report a MediaTek response. iXBT relays Notebookcheck. The researcher's original post was not read; a 14 December oss-sec follow-up post (the researcher's own words) was read and gives the CVE-reserved and CERT/CC status."
   },
   "sectors": {
     "values": [
@@ -65,7 +70,7 @@
     "basis": "inferred"
   },
   "first_seen": "2026-12-12T22:32:23Z",
-  "updated_at": "2026-12-14T11:45:28Z",
+  "updated_at": "2026-12-14T21:19:57Z",
   "review": {
     "state": "passed",
     "at": "2026-12-14T11:59:34Z",

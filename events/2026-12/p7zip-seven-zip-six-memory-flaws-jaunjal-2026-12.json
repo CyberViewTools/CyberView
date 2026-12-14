@@ -1,80 +1,124 @@
 {
-  "title": "Researcher discloses six memory-safety flaws in p7zip and older 7-Zip builds",
-  "date": "2026-12-07",
-  "date_note": "Date of the researcher's oss-security post; SoftZone covered it on 14 December 2026.",
-  "category": "vuln",
-  "severity": 2,
-  "status": "developing",
-  "org": "7-Zip / p7zip",
-  "sector": "Cross-sector",
-  "country": "",
-  "place": "",
-  "lat": null,
-  "lng": null,
-  "geo_basis": "Flaws in widely used archive software; no victim or organization location is stated.",
-  "pin_type": "none",
-  "actor": "",
-  "attack": [],
-  "products": [
-    "p7zip",
-    "7-Zip",
-    "p7zip-project"
+ "title": "Researcher discloses six memory-safety flaws in p7zip and older 7-Zip builds",
+ "date": "2026-12-07",
+ "date_note": "Date of the researcher's oss-security post; SoftZone covered it on 14 December 2026.",
+ "category": "vuln",
+ "severity": 2,
+ "status": "developing",
+ "org": "7-Zip / p7zip",
+ "sector": "Cross-sector",
+ "country": "",
+ "place": "",
+ "lat": null,
+ "lng": null,
+ "geo_basis": "Flaws in widely used archive software; no victim or organization location is stated.",
+ "pin_type": "none",
+ "actor": "",
+ "attack": [],
+ "products": [
+  "p7zip",
+  "7-Zip",
+  "p7zip-project"
+ ],
+ "tags": [],
+ "cves": [
+  "CVE-2026-138296",
+  "CVE-2026-139947",
+  "CVE-2026-139948",
+  "CVE-2026-139949",
+  "CVE-2026-139950",
+  "CVE-2026-139951"
+ ],
+ "summary": "Researcher Sujit Jaunjal's oss-security post lists six memory-safety flaws, in the SquashFS, Qcow, DMG, VHD, HFS+ and PE handlers, that affect the old p7zip and some older 7-Zip builds. The post says current 7-Zip is not affected and does not claim exploitation in the wild. It advises against running old p7zip on untrusted files and switching to a current 7zip package.",
+ "plain": "A researcher found six memory bugs in the old p7zip archive tool and older 7-Zip builds. The post says current 7-Zip is not affected and reports no attacks.",
+ "exec": "Systems still using old p7zip or older 7-Zip builds can hit these bugs when opening untrusted archives, according to the researcher.",
+ "action": "The researcher advises avoiding old p7zip on untrusted files and switching to a current 7zip package.",
+ "impact": "Opening a crafted archive or disk image with 7z l, t or x can reach the vulnerable code, per the researcher.",
+ "sectors": {
+  "values": [
+   "cross-sector"
   ],
-  "tags": [],
-  "cves": [
-    "CVE-2026-138296",
-    "CVE-2026-139947",
-    "CVE-2026-139948",
-    "CVE-2026-139949",
-    "CVE-2026-139950",
-    "CVE-2026-139951"
-  ],
-  "summary": "Researcher Sujit Jaunjal's oss-security post lists six memory-safety flaws, in the SquashFS, Qcow, DMG, VHD, HFS+ and PE handlers, that affect the old p7zip and some older 7-Zip builds. The post says current 7-Zip is not affected and does not claim exploitation in the wild. It advises against running old p7zip on untrusted files and switching to a current 7zip package.",
-  "plain": "A researcher found six memory bugs in the old p7zip archive tool and older 7-Zip builds. The post says current 7-Zip is not affected and reports no attacks.",
-  "exec": "Systems still using old p7zip or older 7-Zip builds can hit these bugs when opening untrusted archives, according to the researcher.",
-  "action": "The researcher advises avoiding old p7zip on untrusted files and switching to a current 7zip package.",
-  "impact": "Opening a crafted archive or disk image with 7z l, t or x can reach the vulnerable code, per the researcher.",
-  "sectors": {
-    "values": [
-      "cross-sector"
-    ],
-    "basis": "inferred"
+  "basis": "inferred"
+ },
+ "surface": {
+  "value": "endpoint",
+  "basis": "inferred"
+ },
+ "sources": [
+  {
+   "name": "oss-security (Openwall)",
+   "url": "https://openwall.com/lists/oss-security/2026/12/07/1",
+   "published": "2026-12-07",
+   "read_depth": "full"
   },
-  "surface": {
-    "value": "endpoint",
-    "basis": "inferred"
+  {
+   "name": "SoftZone",
+   "url": "https://www.softzone.es/noticias/seguridad/vulnerabilidades-7zip-p7zip-paquetes/",
+   "published": "2026-12-14",
+   "read_depth": "full"
+  }
+ ],
+ "evidence": [],
+ "source_tier": "established",
+ "validation": {
+  "state": "single_source",
+  "checked_at": "2026-12-14T20:13:00Z",
+  "note": "The researcher's own post and SoftZone, which relays it; no vendor or distribution advisory for these six CVEs was found in a search."
+ },
+ "first_seen": "2026-12-14T20:12:35Z",
+ "updated_at": "2026-12-14T20:15:27Z",
+ "review": {
+  "state": "passed",
+  "at": "2026-12-14T20:15:41Z",
+  "first_at": "2026-12-14T20:15:41Z",
+  "note": "Compared the six CVEs, handlers, the statement that current 7-Zip is unaffected, the advice and the 7 December post date against the oss-security post; SoftZone relays it.",
+  "flags": [
+   "no-cve-meta"
+  ]
+ },
+ "qa_checked_at": "2026-12-14T20:15:41Z",
+ "cve_meta": [
+  {
+   "id": "CVE-2026-138296",
+   "cvss": null,
+   "epss": 0.0035,
+   "kev": false,
+   "kev_due": ""
   },
-  "sources": [
-    {
-      "name": "oss-security (Openwall)",
-      "url": "https://openwall.com/lists/oss-security/2026/12/07/1",
-      "published": "2026-12-07",
-      "read_depth": "full"
-    },
-    {
-      "name": "SoftZone",
-      "url": "https://www.softzone.es/noticias/seguridad/vulnerabilidades-7zip-p7zip-paquetes/",
-      "published": "2026-12-14",
-      "read_depth": "full"
-    }
-  ],
-  "evidence": [],
-  "source_tier": "established",
-  "validation": {
-    "state": "single_source",
-    "checked_at": "2026-12-14T20:13:00Z",
-    "note": "The researcher's own post and SoftZone, which relays it; no vendor or distribution advisory for these six CVEs was found in a search."
+  {
+   "id": "CVE-2026-139947",
+   "cvss": null,
+   "epss": 0.00333,
+   "kev": false,
+   "kev_due": ""
   },
-  "first_seen": "2026-12-14T20:12:35Z",
-  "updated_at": "2026-12-14T20:12:35Z",
-  "review": {
-    "state": "passed",
-    "at": "2026-12-14T20:15:41Z",
-    "first_at": "2026-12-14T20:15:41Z",
-    "note": "Compared the six CVEs, handlers, the statement that current 7-Zip is unaffected, the advice and the 7 December post date against the oss-security post; SoftZone relays it.",
-    "flags": [
-      "no-cve-meta"
-    ]
+  {
+   "id": "CVE-2026-139948",
+   "cvss": null,
+   "epss": 0.00346,
+   "kev": false,
+   "kev_due": ""
   },
-  "qa_checked_at": "2026-12-14T20:15:41Z"
+  {
+   "id": "CVE-2026-139949",
+   "cvss": null,
+   "epss": 0.00349,
+   "kev": false,
+   "kev_due": ""
+  },
+  {
+   "id": "CVE-2026-139950",
+   "cvss": null,
+   "epss": 0.00267,
+   "kev": false,
+   "kev_due": ""
+  },
+  {
+   "id": "CVE-2026-139951",
+   "cvss": null,
+   "epss": 0.0032,
+   "kev": false,
+   "kev_due": ""
+  }
+ ]
 }

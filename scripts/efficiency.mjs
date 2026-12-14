@@ -469,7 +469,10 @@ async function feedList() {
 
 /** Pure: how many days a list of timestamps really covers before now (never more than `max`). */
 export function spanDays(times, max, now = Date.now()) {
-  const t = Math.min(...times.map((x) => Date.parse(x)).filter(isFinite));
+  // a loop, not Math.min(...list): spreading the week's leads (hundreds of thousands) overflowed the call stack and left the
+  // status page and the About overview with no report (2026-12-14)
+  let t = Infinity;
+  for (const x of times) { const v = Date.parse(x); if (v < t) t = v; }
   return isFinite(t) ? Math.min(max, days1(now - t)) : 0;
 }
 

@@ -1,16 +1,31 @@
 {
-  "action": "Guardio's post lists a detection combination for mail logs and headers (an H: IP that differs from the connecting IP, SFP:1501, FromEntityHeader: HybridOnPrem); Microsoft's fix is already deployed, per Guardio.",
-  "attack": ["phishing", "email spoofing"],
+  "action": "Guardio's post says to look in mail logs and headers for the SFP:1501 marker and FromEntityHeader: HybridOnPrem; Guardio says Microsoft's fix is already deployed.",
+  "attack": [
+    "phishing",
+    "email spoofing"
+  ],
   "category": "vuln",
   "country": "United States",
   "cves": [],
   "date": "2026-12-14",
   "date_note": "Date of Guardio's public write-up; the pages give Microsoft's fix as 6 December and the report to Microsoft as 9 November.",
   "evidence": [
-    {"url": "https://guard.io/labs/softseal---microsoft-365-flaw-let-attackers-forge-emails-from-major-brands", "quote": "SoftSeal - Microsoft 365 flaw let attackers forge emails from major brands"},
-    {"url": "https://guard.io/labs/softseal---microsoft-365-flaw-let-attackers-forge-emails-from-major-brands", "quote": "spoofed emails from 101 major brands"},
-    {"url": "https://guard.io/labs/softseal---microsoft-365-flaw-let-attackers-forge-emails-from-major-brands", "quote": "over 50K of these emails surfaced in Guardio's visibility alone"},
-    {"url": "https://guard.io/labs/softseal---microsoft-365-flaw-let-attackers-forge-emails-from-major-brands", "quote": "we estimate the campaign reached over 10 million users."}
+    {
+      "url": "https://guard.io/labs/softseal---microsoft-365-flaw-let-attackers-forge-emails-from-major-brands",
+      "quote": "SoftSeal - Microsoft 365 flaw let attackers forge emails from major brands"
+    },
+    {
+      "url": "https://guard.io/labs/softseal---microsoft-365-flaw-let-attackers-forge-emails-from-major-brands",
+      "quote": "spoofed emails from 101 major brands"
+    },
+    {
+      "url": "https://guard.io/labs/softseal---microsoft-365-flaw-let-attackers-forge-emails-from-major-brands",
+      "quote": "over 50K of these emails surfaced in Guardio's visibility alone"
+    },
+    {
+      "url": "https://guard.io/labs/softseal---microsoft-365-flaw-let-attackers-forge-emails-from-major-brands",
+      "quote": "we estimate the campaign reached over 10 million users."
+    }
   ],
   "exec": "Guardio says a Microsoft 365 flaw let phishing mail forged as 101 brands pass authentication checks; Guardio says Microsoft has fixed it.",
   "first_seen": "2026-12-14T17:07:22Z",
@@ -21,25 +36,56 @@
   "pin_type": "country",
   "place": "United States",
   "plain": "Guardio says a Microsoft 365 flaw let attackers send phishing emails that looked like they came from 101 major brands and passed email checks. Guardio says Microsoft has fixed the flaw.",
-  "products": ["Microsoft 365"],
+  "products": [
+    "Microsoft 365"
+  ],
   "sector": "Technology",
   "severity": 2,
   "source_tier": "established",
   "sources": [
-    {"name": "Guardio Labs", "url": "https://guard.io/labs/softseal---microsoft-365-flaw-let-attackers-forge-emails-from-major-brands", "published": "2026-12-14"},
-    {"name": "Techinside", "url": "https://www.techinside.com/microsoft-365-softseal-acigi-101-marka", "published": "2026-12-14"}
+    {
+      "name": "Guardio Labs",
+      "url": "https://guard.io/labs/softseal---microsoft-365-flaw-let-attackers-forge-emails-from-major-brands",
+      "published": "2026-12-14"
+    },
+    {
+      "name": "Techinside",
+      "url": "https://www.techinside.com/microsoft-365-softseal-acigi-101-marka",
+      "published": "2026-12-14"
+    }
   ],
   "status": "confirmed",
   "summary": "Guardio Labs says a Microsoft 365 flaw, which it calls SoftSeal, let a phishing campaign send mail as 101 major brands, including GitHub, Cisco and Hilton, since October 2026. Guardio says over 50K of these emails surfaced in its own visibility and it estimates the campaign reached over 10 million users. Guardio says Microsoft confirmed the flaw on December 5 and shipped an emergency out-of-band fix on December 6 (advisory ADV260002).",
-  "tags": ["phishing"],
+  "tags": [
+    "phishing"
+  ],
   "time_basis": "published",
   "title": "Guardio says Microsoft 365 flaw 'SoftSeal' let phishing mail be forged as 101 brands; Microsoft fixed it on 6 December",
-  "updated_at": "2026-12-14T17:07:22Z",
+  "updated_at": "2026-12-14T17:11:15Z",
   "validation": {
     "checked_at": "2026-12-14T17:07:22Z",
     "note": "Guardio Labs is the researcher's own post; Techinside relays it. Microsoft's confirmation is as reported by Guardio; Microsoft's own advisory was not read. A search found no second independent publisher.",
     "state": "single_source"
   },
-  "sectors": {"values": ["cross-sector"], "basis": "inferred"},
-  "surface": {"value": "unknown", "basis": "inferred"}
+  "sectors": {
+    "values": [
+      "cross-sector"
+    ],
+    "basis": "inferred"
+  },
+  "surface": {
+    "value": "unknown",
+    "basis": "inferred"
+  },
+  "review": {
+    "state": "corrected",
+    "at": "2026-12-14T17:11:22Z",
+    "first_at": "2026-12-14T17:11:22Z",
+    "note": "action advice: removed a detection signal (H: IP differs from connecting IP) not found on the Guardio page; kept SFP:1501 and HybridOnPrem. Title, 101 brands, 50K, 10 million, 5/6 Dec dates checked against Guardio and Techinside.",
+    "flags": [],
+    "categories": [
+      "action"
+    ]
+  },
+  "qa_checked_at": "2026-12-14T17:11:22Z"
 }

@@ -1,18 +1,18 @@
 {
-  "title": "Claim: The Cabal lists esports organization Fnatic on its leak site and posts an archive it says holds user and Slack data",
+  "title": "Fnatic confirms a data breach; Have I Been Pwned lists 270k unique email addresses",
   "category": "incident",
-  "status": "claimed",
-  "severity": 1,
+  "status": "confirmed",
+  "severity": 2,
   "date": "2026-12-11",
-  "date_note": "Privacy Affairs (published 11 December) says the listing appeared early on 11 December; the page gives no earlier day.",
+  "date_note": "Insider Gaming (published 11 December) quotes Fnatic's statement and says The Cabal claimed the attack that day; the page gives no earlier day.",
   "first_seen": "2026-12-11T11:16:23Z",
-  "updated_at": "2026-12-11T11:16:23Z",
+  "updated_at": "2026-12-14T20:22:14Z",
   "country": "United Kingdom",
   "place": "United Kingdom",
   "lat": 54,
   "lng": -2,
   "pin_type": "country",
-  "geo_basis": "country as listed by the claim tracker (GB); the source read states no city",
+  "geo_basis": "country as listed by the claim tracker (GB); the sources read state no city",
   "org": "Fnatic",
   "actor": "The Cabal (claimed)",
   "attack": [],
@@ -21,11 +21,23 @@
   "tags": [
     "data-breach"
   ],
-  "summary": "According to Privacy Affairs, a group calling itself The Cabal listed Fnatic on its leak site and posted an archive it describes as a full breach. The post claims it holds the fnatic.com database, a FusionAuth user database, a Slack export, cloud storage objects and secrets. Privacy Affairs says nobody it found has checked the archive, and Fnatic had made no public statement at the time of writing.",
-  "plain": "A group called The Cabal says it stole Fnatic's user database and Slack export and posted them. Privacy Affairs says nobody has checked the files, and Fnatic had not commented.",
-  "exec": "Unverified leak-site claim against Fnatic; Privacy Affairs reports no verification and no Fnatic statement.",
-  "action": "No action needed; for awareness.",
+  "summary": "Fnatic says it was the target of 'a sophisticated, AI-assisted cyber attack', and that fans' usernames, email addresses and hashed passwords were accessed, according to Insider Gaming's quote of its statement. Have I Been Pwned says the breach exposed 270k unique email addresses. A group called The Cabal had claimed the attack and posted an archive.",
+  "plain": "Fnatic says fans' usernames, email addresses and hashed passwords were accessed. Have I Been Pwned lists 270k unique email addresses. Fnatic advises changing the password on any other account that uses the same one.",
+  "exec": "Fnatic confirms user data was accessed; Have I Been Pwned lists 270k unique email addresses.",
+  "action": "Fnatic advises users to change the password on any other account that uses the same password.",
   "sources": [
+    {
+      "name": "Insider Gaming",
+      "url": "https://insider-gaming.com/fnatic-cyberattack-data-stolen-users/",
+      "published": "2026-12-11",
+      "read_depth": "full"
+    },
+    {
+      "name": "Have I Been Pwned",
+      "url": "https://haveibeenpwned.com/Breach/Fnatic",
+      "published": "2026-12-12",
+      "read_depth": "full"
+    },
     {
       "name": "Privacy Affairs",
       "url": "https://www.privacyaffairs.com/fnatic-data-breach-claim/",
@@ -33,12 +45,22 @@
       "read_depth": "full"
     }
   ],
+  "evidence": [
+    {
+      "url": "https://haveibeenpwned.com/Breach/Fnatic",
+      "quote": "In December 2026, the esports organisation Fnatic suffered a data breach that exposed 270k unique email addresses."
+    },
+    {
+      "url": "https://insider-gaming.com/fnatic-cyberattack-data-stolen-users/",
+      "quote": "Recently, Fnatic was the target of a sophisticated, AI-assisted cyber attack which impacted a number of our services."
+    }
+  ],
   "validation": {
-    "state": "unconfirmed_claim",
-    "checked_at": "2026-12-11T11:16:23Z",
-    "note": "Leak-site claim relayed by one publisher (Privacy Affairs); the ransomware.live listing was not opened. Privacy Affairs says it did not download the archive and found no one who had checked it."
+    "state": "corroborated",
+    "checked_at": "2026-12-14T20:22:14Z",
+    "note": "Insider Gaming (quoting Fnatic's statement) and Have I Been Pwned both state the breach; Privacy Affairs reported The Cabal's claim. Fnatic's own Reddit post was not read."
   },
-  "source_tier": "aggregator",
+  "source_tier": "established",
   "sectors": {
     "values": [
       "commercial-facilities"
@@ -48,13 +70,5 @@
   "surface": {
     "value": "unknown",
     "basis": "inferred"
-  },
-  "review": {
-    "state": "passed",
-    "at": "2026-12-11T11:34:15Z",
-    "first_at": "2026-12-11T11:34:15Z",
-    "note": "compared date, claim contents, no verification and no Fnatic statement against Privacy Affairs",
-    "flags": []
-  },
-  "qa_checked_at": "2026-12-11T11:34:15Z"
+  }
 }

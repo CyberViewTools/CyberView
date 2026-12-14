@@ -279,3 +279,8 @@ test("closed is reported per unit: stories and leads are never added", () => {
   const rep = report({ usage: [], leads: [], logs, jobruns: [], closures: [], byRule: new Set(), events: [], registry: reg, status: {}, osint: {} }, { now: NOW, days: 7, speed: null });
   assert.deepEqual(rep.totals.closed, { stories: 4635, leads: 113073 });
 });
+
+test("spanDays handles a very long list without overflowing the stack", () => {
+  const now = Date.parse("2026-12-14T00:00:00Z"), times = Array.from({ length: 500000 }, (_, i) => new Date(now - (i % 3) * 864e5).toISOString());
+  assert.equal(spanDays(times, 7, now), spanDays([new Date(now - 2 * 864e5).toISOString()], 7, now));
+});

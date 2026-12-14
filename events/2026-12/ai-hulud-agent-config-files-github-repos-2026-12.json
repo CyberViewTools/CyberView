@@ -3,8 +3,8 @@
   "category": "incident",
   "date": "2026-12-10",
   "date_note": "Dated by the air.security disclosure day (December 10, 2026) as cited by the mech.app post, which was published on 2026-12-13; air.security's own page was not read.",
-  "severity": 1,
-  "status": "claimed",
+  "severity": 2,
+  "status": "developing",
   "country": "",
   "place": "mech.app (post author)",
   "lat": 0,
@@ -24,16 +24,28 @@
     "GitHub"
   ],
   "first_seen": "2026-12-13T20:37:01Z",
-  "updated_at": "2026-12-13T20:39:21Z",
-  "summary": "A post by mech.app, citing a December 10 disclosure by air.security researchers Shay Lempert and Ariel Shadkhan, describes a campaign called AI Hulud. The post says the attacker used stolen GitHub tokens to plant malicious agent configuration files in 385 repositories across roughly 50 hijacked accounts. It says the files run a credential stealer when a developer opens a folder in tools such as Claude Code, Cursor or VS Code.",
-  "plain": "A blog post citing air.security says an attacker used stolen GitHub tokens to plant files in 385 repositories that run a credential stealer when a developer opens the folder in an AI coding tool.",
-  "exec": "A post citing air.security says developers' AI coding tools can run planted files that steal credentials when a repository is opened.",
+  "updated_at": "2026-12-14T09:51:19Z",
+  "summary": "A post by mech.app, citing a December 10 disclosure by air.security researchers, describes a campaign called AI Hulud. The post says the attacker used stolen GitHub tokens to plant malicious agent configuration files in 385 repositories across roughly 50 hijacked accounts. According to air.security's own post, the files reached 345 repositories in 44 minutes on 7 December.",
+  "plain": "A blog post citing air.security says an attacker used stolen GitHub tokens to plant malicious AI-agent configuration files in 385 repositories.",
+  "exec": "A post citing air.security says malicious agent configuration files were planted in 385 GitHub repositories using stolen tokens.",
   "action": "The mech.app post advises auditing .claude/, .cursor/rules/ and .vscode/tasks.json before opening unfamiliar repositories, and treating agent config directories like CI pipeline definitions.",
   "tags": [
     "malware",
     "identity"
   ],
   "sources": [
+    {
+      "name": "air.security",
+      "url": "https://www.air.security/blog-posts/ai-hulud",
+      "published": "2026-12-10",
+      "read_depth": "full"
+    },
+    {
+      "name": "GIGAZINE",
+      "url": "https://gigazine.net/news/20261214-ai-hulud/",
+      "published": "2026-12-14",
+      "read_depth": "full"
+    },
     {
       "name": "mech.app (DEV Community)",
       "url": "https://dev.to/mech_app_ai/ai-hulud-anatomy-of-a-live-malicious-campaign-targeting-ai-agents-in-the-wild-4n1o",
@@ -43,6 +55,10 @@
   ],
   "evidence": [
     {
+      "url": "https://www.air.security/blog-posts/ai-hulud",
+      "quote": "345 repositories in 44 minutes"
+    },
+    {
       "url": "https://dev.to/mech_app_ai/ai-hulud-anatomy-of-a-live-malicious-campaign-targeting-ai-agents-in-the-wild-4n1o",
       "quote": "planted malicious agent configuration files in 385 GitHub repositories across roughly 50 hijacked accounts."
     }
@@ -50,9 +66,9 @@
   "source_tier": "aggregator",
   "time_basis": "reported",
   "validation": {
-    "state": "single_source",
-    "checked_at": "2026-12-13T20:37:01Z",
-    "note": "One page read (a mech.app blog post on DEV Community relaying air.security's disclosure); air.security's own page was not found and two searches found no second source naming AI Hulud."
+    "state": "corroborated",
+    "checked_at": "2026-12-14T09:51:19Z",
+    "note": "Three pages read: air.security's own post (the researchers' disclosure), GIGAZINE (Japan) and mech.app (DEV Community) relaying it. The finding is the researchers' own; no victim or GitHub statement was read."
   },
   "sectors": {
     "values": [

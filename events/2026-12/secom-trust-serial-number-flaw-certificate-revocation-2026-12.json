@@ -7,7 +7,7 @@
   "severity": 2,
   "summary": "SECOM Trust Systems' incident report to Mozilla says certificate serial numbers came from a random generator seeded from system startup time. Mozilla's Ben Wilson wrote that the affected TLS certificates did not meet the TLS Baseline Requirements at issuance, and SECOM said it will revoke them. Cybersecurity.com (Japan) reports revocation is scheduled for 19 December, affecting JPRS and UPKI services; NII says no private key leaked.",
   "plain": "Some website certificates from SECOM Trust Systems were issued with serial numbers that could be predicted. They will be revoked on 19 December, so affected organizations must replace them.",
-  "exec": "Certificates under SECOM Trust Systems, including JPRS and UPKI ones, are to be revoked on 19 December, per Cybersecurity.com (Japan). Sites not replaced would fail.",
+  "exec": "Certificates under SECOM Trust Systems, including JPRS and UPKI ones, are to be revoked on 19 December, per Cybersecurity.com (Japan).",
   "action": "As the JPRS and NII notices cited by Cybersecurity.com (Japan) urge, reissue and replace affected server certificates before revocation on 19 December.",
   "attack": [],
   "products": [
@@ -19,7 +19,9 @@
   "cves": [],
   "actor": null,
   "sectors": {
-    "values": ["cross-sector"],
+    "values": [
+      "cross-sector"
+    ],
     "basis": "inferred"
   },
   "surface": {
@@ -52,5 +54,16 @@
   },
   "source_tier": "primary",
   "first_seen": "2026-12-14T03:47:28Z",
-  "updated_at": "2026-12-14T03:47:28Z"
+  "updated_at": "2026-12-14T03:51:08Z",
+  "review": {
+    "state": "corrected",
+    "at": "2026-12-14T03:51:14Z",
+    "first_at": "2026-12-14T03:51:14Z",
+    "note": "removed consequence in exec (\"sites not replaced would fail\") that no source states; other fields match Bugzilla and Cybersecurity.com",
+    "flags": [],
+    "categories": [
+      "unsourced"
+    ]
+  },
+  "qa_checked_at": "2026-12-14T03:51:14Z"
 }

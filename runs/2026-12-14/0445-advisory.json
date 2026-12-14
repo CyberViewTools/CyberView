@@ -1,0 +1,24 @@
+{
+  "job": "advisory",
+  "started_at": "2026-12-14T04:28:00Z",
+  "finished_at": "2026-12-14T04:45:00Z",
+  "model": "claude-sonnet-5-5",
+  "searches": [],
+  "pages_read": [
+    {"url": "https://www.openwall.com/lists/oss-security/2026/12/07/3", "title": "oss-security CVE-2026-143532", "used_in": "CVE-2026-143532"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-143532", "title": "CVE record", "used_in": "cross-check"},
+    {"url": "https://access.redhat.com/security/cve/cve-2026-143532", "title": "Red Hat CVE page", "used_in": "none (no fix list or mitigation)"}
+  ],
+  "added": ["CVE-2026-143532"],
+  "updated": [],
+  "skipped": [
+    {"title": "CVE-2026-139934 Azure API Management", "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-139934", "reason": "MSRC page loaded only headings, no content; no guide written"}
+  ],
+  "open_leads": [
+    {"title": "CVE-2026-139934 Azure API Management", "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-139934", "note": "MSRC page renders empty; retry", "priority": "medium"},
+    {"title": "Upgrade summary guides to full depth", "url": "https://support.pingidentity.com/s/article/PingIDM-SECADV202607", "note": "Vendor pages (F5, MSRC, Ping, Acronis, GitHub, git.kernel.org) did not load earlier; not retried this run", "priority": "low"},
+    {"title": "Severity 3 vuln events without a guide", "url": "", "note": "Home Assistant 2026.12.2 orjson fix and the Jordan NCSC IIS/ASP.NET warning not checked for CVE ids", "priority": "low"}
+  ],
+  "failed_sites": ["msrc.microsoft.com (empty render)"],
+  "notes": "All kev entries from the last 45 days already have guides except CVE-2026-139934 (vendor page empty). Worker guard refused shell pipelines with sed/tail, so the kev list came from q.mjs kev --days 45 compared to the guides glob (only the 100 newest kev files shown by glob). One guide written from the oss-security post by the finder."
+}

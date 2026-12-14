@@ -11,7 +11,7 @@
     "CVE-2026-141404"
   ],
   "date": "2026-12-09",
-  "exec": "Four flaws in Apache HTTP Server 2.4.17 to 2.4.71, three of them in HTTP/2, are fixed in 2.4.72; the Apache project rates one critical.",
+  "exec": "Apache HTTP Server 2.4.72 fixes several flaws, including HTTP/2 ones; the Apache project rates CVE-2026-137827 critical.",
   "first_seen": "2026-12-14T07:41:29Z",
   "geo_basis": "project/foundation country",
   "lat": 39,
@@ -19,7 +19,7 @@
   "org": "Apache Software Foundation",
   "pin_type": "country",
   "place": "United States",
-  "plain": "Apache released version 2.4.72 of its web server to fix four flaws. Some can crash the server's worker process, and one may allow remote code execution. The pages do not say they are exploited.",
+  "plain": "Apache released version 2.4.72 of its web server to fix several flaws. One, in HTTP/2 handling, may allow remote code execution under certain settings. The pages do not say they are exploited.",
   "products": [
     "Apache HTTP Server"
   ],
@@ -39,12 +39,12 @@
     }
   ],
   "status": "confirmed",
-  "summary": "The Apache HTTP Server project's vulnerability page lists four flaws fixed in 2.4.72, released 2026-12-09. It rates CVE-2026-137827, a mod_http2 missing-synchronization flaw that possibly leads to remote code execution when HTTP/2 and reverse DNS lookups are enabled, as critical. The other three are rated important. KrCERT/CC advised updating on December 14.",
+  "summary": "The Apache HTTP Server project's vulnerability page lists several flaws fixed in 2.4.72, released 2026-12-09, rated critical, important, moderate and low. It rates CVE-2026-137827, a mod_http2 missing-synchronization flaw that possibly leads to remote code execution when HTTP/2 and reverse DNS lookups are enabled, as critical. KrCERT/CC's December 14 advisory lists four of the CVEs and advises updating.",
   "tags": [
     "rce"
   ],
-  "title": "Apache HTTP Server 2.4.72 fixes four flaws, one rated critical",
-  "updated_at": "2026-12-14T07:41:29Z",
+  "title": "Apache HTTP Server 2.4.72 fixes several flaws, one rated critical",
+  "updated_at": "2026-12-14T07:44:28Z",
   "validation": {
     "checked_at": "2026-12-14T07:41:30Z",
     "note": "Apache project's own page and KrCERT/CC both read; neither states exploitation.",
@@ -59,5 +59,20 @@
   "surface": {
     "value": "web-app",
     "basis": "inferred"
-  }
+  },
+  "review": {
+    "state": "corrected",
+    "at": "2026-12-14T07:45:10Z",
+    "first_at": "2026-12-14T07:45:10Z",
+    "note": "figure: title and summary said four flaws; Apache page lists more (KrCERT lists four); reworded, removed unsupported exec details",
+    "flags": [
+      "no-cve-meta"
+    ],
+    "categories": [
+      "unsourced",
+      "figure",
+      "misstated"
+    ]
+  },
+  "qa_checked_at": "2026-12-14T07:45:10Z"
 }

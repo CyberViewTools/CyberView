@@ -1,0 +1,50 @@
+{
+  "job": "sweep-r10",
+  "started_at": "2026-12-14T21:40:00Z",
+  "finished_at": "2026-12-14T21:50:00Z",
+  "model": "claude-sonnet-5-5",
+  "searches": [
+    "labstack echo GHSA-w5j2-g3fc-pwr6 proxy rewrite path traversal v4.16.6 v5.4.7",
+    "Echo Go framework Static middleware sibling path vulnerability 4.16.6 advisory"
+  ],
+  "pages_read": [
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-93346",
+      "title": "CVE record",
+      "used_in": "94dbb48a"
+    },
+    {
+      "url": "https://securitycontext.com/cve/CVE-2026-93346",
+      "title": "securitycontext",
+      "used_in": "94dbb48a"
+    },
+    {
+      "url": "https://sploitus.com/exploit?id=8D5C8F3A-7196-5A41-9D84-192A2424A9E9",
+      "title": "Sploitus Echo PoC",
+      "used_in": "c7ee762b"
+    }
+  ],
+  "added": [],
+  "updated": [],
+  "skipped": [
+    {
+      "title": "CVE-2026-93346 Wazuh",
+      "url": "https://securitycontext.com/cve/CVE-2026-93346",
+      "reason": "older than map window (published 2026-10-13); listed exploits are advisories"
+    }
+  ],
+  "open_leads": [
+    {
+      "title": "Echo (labstack) access-control PoC, GHSA-w5j2-g3fc-pwr6 / GHSA-76qj-xf66-r429, fixed in v4.16.6 / v5.4.7",
+      "url": "https://sploitus.com/exploit?id=8D5C8F3A-7196-5A41-9D84-192A2424A9E9",
+      "note": "GitHub advisory and release pages 403; no second source found; needs vendor page",
+      "priority": "low"
+    }
+  ],
+  "failed_sites": [
+    "github.com/labstack/echo (403)"
+  ],
+  "notes": "Worker guard refused curl and a heredoc; used WebFetch and Write instead. Neither search result mentioned the Echo advisory ids.",
+  "worker_role": "researcher",
+  "worker_model": "sonnet"
+}

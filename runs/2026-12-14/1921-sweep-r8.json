@@ -1,0 +1,48 @@
+{
+  "job": "sweep-researcher",
+  "started_at": "2026-12-14T19:21:32Z",
+  "finished_at": "2026-12-14T19:30:00Z",
+  "model": "claude-sonnet-5-5",
+  "searches": [
+    "NemesIIS CVE-2026-142748 SOCRadar government servers exploited",
+    "NemesIIS luka CERT Polska ostrzeżenie zalecenie"
+  ],
+  "pages_read": [
+    {
+      "url": "https://www.komputerswiat.pl/nauka-i-technika/bezpieczenstwo/luka-nemesiis-wykorzystana-do-atakow-na-amerykanskie-urzedy-i-sady/1xvc382",
+      "title": "Komputer Swiat",
+      "used_in": "socradar-nemesiis-operator-logs-92-hosts-78-orgs-us-government-2026-12"
+    },
+    {
+      "url": "https://socradar.io/blog/us-government-exploitation-nemesiis-cve-2026-142748/",
+      "title": "SOCRadar US government NemesIIS",
+      "used_in": "socradar-nemesiis-operator-logs-92-hosts-78-orgs-us-government-2026-12"
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-142748",
+      "title": "CVE record",
+      "used_in": "context"
+    },
+    {
+      "url": "https://sploitus.com/exploit?id=E90A79AC-0DE2-5292-A1C4-BC222F0D7E8E",
+      "title": "Podinfo PoC listing",
+      "used_in": "closed as not an event"
+    }
+  ],
+  "added": [
+    "socradar-nemesiis-operator-logs-92-hosts-78-orgs-us-government-2026-12"
+  ],
+  "updated": [],
+  "skipped": [
+    {
+      "title": "Podinfo CVE-2025-70849 PoC",
+      "url": "https://sploitus.com/exploit?id=E90A79AC-0DE2-5292-A1C4-BC222F0D7E8E",
+      "reason": "medium-severity stored XSS PoC in a demo app, no exploitation or wide use reported"
+    }
+  ],
+  "open_leads": [],
+  "failed_sites": [],
+  "notes": "Story 52b1a926 overlaps many NemesIIS events; only the SOCRadar US-government figures (92 hosts, 78 orgs) were new. Written as claimed, single_source. Infrawatch figures in the Komputer Swiat article not used (already on file as a claim). Validator warns possible-duplicate with the CISA KEV event, which cites the same SOCRadar page; judged a distinct event.",
+  "worker_role": "researcher",
+  "worker_model": "sonnet"
+}

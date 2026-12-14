@@ -1,27 +1,56 @@
 {
-  "job": "sweep-r2",
-  "started_at": "2026-12-14",
-  "finished_at": "2026-12-14",
+  "job": "researcher",
+  "started_at": "2026-12-14T00:00:00Z",
+  "finished_at": "2026-12-14T00:30:00Z",
   "model": "claude-sonnet-5-5",
-  "searches": [],
-  "pages_read": [],
+  "searches": [
+    "Hackerangriff Berlin Senatskanzlei Daten abgeflossen Rhysida",
+    "Kaspersky Security Bulletin 2026 Middle East backdoor detections 17%",
+    "Berlin Hackerangriff Senatskanzlei Daten abgeflossen Dezember 2026"
+  ],
+  "pages_read": [
+    {
+      "url": "https://securitymiddleeastmag.com/cybersecurity/middle-east-backdoor-detections-rise-17-says-kaspersky/",
+      "title": "Middle East backdoor detections rise 17%",
+      "used_in": "none"
+    },
+    {
+      "url": "https://automaton-media.com/articles/newsjp/20261214-484880/",
+      "title": "AUTOMATON Tracebit game defence",
+      "used_in": "none"
+    },
+    {
+      "url": "https://www.zdfheute.de/panorama/kriminalitaet/berlin-hackerangriff-senat-daten-erpressung-100.html",
+      "title": "ZDF Berlin leak",
+      "used_in": "none"
+    }
+  ],
   "added": [],
   "updated": [],
   "skipped": [
     {
-      "title": "How Solid pods could reduce the risks of personal data breaches",
-      "url": "https://www.oberonreview.com.au/story/9408706/how-solid-pods-could-reduce-the-risks-of-personal-data-breaches/",
-      "reason": "commentary, not an event"
+      "title": "Middle East backdoor detections rise 17%",
+      "url": "https://securitymiddleeastmag.com/cybersecurity/middle-east-backdoor-detections-rise-17-says-kaspersky/",
+      "reason": "same Kaspersky release already on file"
     },
     {
-      "title": "Bos Microsoft peringatkan bahaya Neuralese",
-      "url": "https://www.lensaindonesia.com/bos-microsoft-peringatkan-bahaya-neuralese-bahasa-rahasia-ai-yang-picu-peretasan-tak-terkendali/",
-      "reason": "opinion/warning, no incident, single source"
+      "title": "Tracebit AI game defence",
+      "url": "https://automaton-media.com/articles/newsjp/20261214-484880/",
+      "reason": "lab experiment, not an event"
     }
   ],
-  "open_leads": [],
-  "failed_sites": [],
-  "notes": "Both closed from headlines as non-events; no pages opened.",
-  "worker_role": "researcher",
+  "open_leads": [
+    {
+      "title": "Hackerangriff in Berlin: Auch Daten aus Senatskanzlei abgeflossen",
+      "url": "https://www.rbb24.de/politik/beitrag/2026/12/berlin-hackerangriff-senatskanzlei-daten-verwaltung-rhysida.html",
+      "note": "rbb24 would not load; Rhysida attack on Berlin state network (14 Aug, leak 4 Sep 2026) not on file; new development on Senatskanzlei data needs a readable source",
+      "priority": "medium"
+    }
+  ],
+  "failed_sites": [
+    "rbb24.de"
+  ],
+  "notes": "Worker guard refused a compound command once; retried singly.",
+  "worker_role": "researcher-deep",
   "worker_model": "sonnet"
 }

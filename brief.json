@@ -1,56 +1,57 @@
 {
-  "generated_at": "2026-12-14T08:00:00Z",
+  "generated_at": "2026-12-14T12:00:00Z",
   "date": "2026-12-14",
-  "headline": "Attackers have compromised hundreds of IIS servers; install the December Microsoft updates",
-  "plain_summary": "Security firms report that attackers have planted code on internet-facing Microsoft IIS web servers; one firm counts 532 servers in 56 countries. Two more flaws in the US exploited-vulnerabilities catalogue, in Vite and Palo Alto PAN-OS, are being used against unpatched systems. A payment provider breach affects about 500,000 Ryanair customers. Administrators of those products should update now.",
+  "headline": "Attackers are exploiting the Vite flaw CVE-2026-140097 to steal AI coding tool credentials",
+  "plain_summary": "Security researchers report that attackers are exploiting a serious flaw in Vite development servers to steal credentials for AI coding tools. A tampered Mailbird installer and a poisoned Popup Maker WordPress notice feed were also reported. The UK says Russia's FSB carried out a June attack on its energy sector, which Russia calls groundless. Anyone running these products should update and rotate secrets."
+  ,
   "items": [
     {
-      "title": "NemesIIS: in-memory loaders found on 532 IIS servers in 56 countries",
-      "why": "SOCRadar says 23 organizations lost domain credential databases, and Huntress separately counts at least 3,395 affected servers.",
-      "action": "Huntress advises installing both the December 8 .NET Framework update and the December 10 out-of-band IIS update, then rebooting; SOCRadar advises checking IIS logs from December 4.",
-      "event_id": "socradar-nemesiis-532-iis-servers-56-countries-2026-12"
+      "title": "Vite flaw CVE-2026-140097 exploited to plant an implant that targets AI tool credentials",
+      "why": "The flaw is on the known-exploited list with a federal due date of 14 December, and Lupovis reports 48 addresses across 39 networks in 20 countries carry the implant.",
+      "action": "As reported by The Hacker News, users with exposed dev servers are advised to check for signs of compromise, and if found terminate them and rotate every secret accessible via an environment variable or configuration file.",
+      "event_id": "vite-cve-2026-140097-lupovis-sw-rpc-implant-2026-12"
     },
     {
-      "title": "Vite flaw CVE-2026-140097 exploited; CISA catalogue deadline is 14 December",
-      "why": "Attackers are exploiting network-exposed Vite dev servers to run a Havoc implant, and CISA added the flaw to its Known Exploited Vulnerabilities catalogue.",
-      "action": "Update vite to 8.3.7, 8.2.5, 8.1.7, 7.3.8 or 6.4.6 (vite-plus to 1.5.1); only servers exposed with --host or server.host are affected.",
-      "event_id": "vite-cve-2026-140097-havoc-battery-data-loader-campaign-2026-12"
+      "title": "Fiji CERT alert covers .NET Framework, Exchange Server and F5 BIG-IP APM flaws",
+      "why": "Fiji CERT rates the three flaws critical, with risks including unauthorized access and remote code execution; the report lists no CVE identifiers.",
+      "action": "Fiji CERT advises applying the available security patches immediately, checking whether networks were already exposed, strengthening authentication and access controls, and monitoring networks closely.",
+      "event_id": "fiji-cert-alert-microsoft-net-exchange-f5-big-ip-apm-2026-12"
     },
     {
-      "title": "Palo Alto PAN-OS CVE-2026-0342 faces exploit attempts; deadline 24 December",
-      "why": "The vendor says it is aware of exploit attempts against unpatched PAN-OS devices that lack mitigations.",
-      "action": "Install the fixed PAN-OS or Prisma Access release listed in Palo Alto Networks' advisory for each affected branch.",
-      "event_id": "palo-alto-pan-os-cve-2026-0342-signature-validation-exploit-attempts-2026-12"
+      "title": "Popup Maker WordPress plugin notice feed reportedly poisoned to install a backdoor",
+      "why": "Versions 1.17.1 through 1.24.0 are affected, and Wordfence first saw attacks on 13 December according to Security.nl.",
+      "action": "Per Cybersecurity News's account of Wordfence's advice: update to 1.25.0 through your host panel or WP-CLI, not wp-admin, and rotate passwords, revoke sessions and regenerate keys and salts.",
+      "event_id": "popup-maker-poisoned-notice-feed-supply-chain-2026-12"
     },
     {
-      "title": "Bifrost AI gateway flaw CVE-2026-90898 used to steal LLM keys",
-      "why": "Brandefense, the only source of the exploitation report, says provider, virtual and cloud keys were taken from at least three gateways.",
-      "action": "Upgrade Bifrost transports to v2.1.0; treat instances that ran with authentication disabled and an exposed management API as compromised and rotate the keys.",
-      "event_id": "bifrost-ai-gateway-cve-2026-90898-key-theft-brandefense-2026-12"
+      "title": "Mailbird Next Windows installers and updates modified to include malware",
+      "why": "Mailbird says some official 64-bit installers and in-app updates were tampered with, cannot confirm use on any individual computer, and has not said how it happened.",
+      "action": "Mailbird advises updating to 4.39.1 or later and watching for the in-app alert, updating antivirus and running a full scan, and not reinstalling 4.38.2 or reusing old installers.",
+      "event_id": "mailbird-next-windows-installers-updates-malware-2026-12"
     },
     {
-      "title": "Payment provider Apexx breach affects about 500,000 Ryanair customers",
-      "why": "Ryanair says names, contact details and booking references were affected, with no payment information, and its own systems were not.",
-      "action": "Ryanair says it is notifying all affected customers and implementing measures to protect these bookings from unauthorised interference.",
-      "event_id": "ryanair-apexx-third-party-data-breach-2026-12"
+      "title": "SECOM Trust to revoke certificates over predictable serial numbers on 19 December",
+      "why": "Affected TLS certificates did not meet the Baseline Requirements at issuance; JPRS and UPKI customers are affected and NII says no private key leaked.",
+      "action": "As the JPRS and NII notices cited by Cybersecurity.com (Japan) urge, reissue and replace affected server certificates before revocation on 19 December.",
+      "event_id": "secom-trust-serial-number-flaw-certificate-revocation-2026-12"
     },
     {
-      "title": "Pulmuone customer data leaked, about 570,000 people confirmed so far",
-      "why": "The leaked data includes about 5,800 building entrance passwords, according to Daily Secu.",
-      "action": "As Pulmuone advises, customers should change the entrance password saved in their delivery information and watch for smishing and voice phishing that impersonates Pulmuone.",
-      "event_id": "pulmuone-online-shop-personal-data-leak-2026-12"
-    },
-    {
-      "title": "Saxo customers' identity documents copied in AU10TIX breach",
-      "why": "AU10TIX says attackers used legitimate verification links and exploited a vulnerability that has since been fixed.",
-      "action": "No action needed; for awareness. Security.nl's report gives no advice to affected customers.",
-      "event_id": "saxo-au10tix-identity-documents-data-breach-2026-12"
-    },
-    {
-      "title": "UK Atomic Energy Authority says cyber incident is contained",
-      "why": "The Authority closed some Microsoft services as a precaution; no attacker is named and recovery is under way.",
+      "title": "Reuters: US agencies hit through a recently disclosed IIS flaw using AI tools",
+      "why": "Reuters says NASA, the Department of Energy and the Patent Office were among those hit, with data from nearly 80 other agencies exposed online; NASA declined to comment.",
       "action": "No action needed; for awareness.",
-      "event_id": "ukaea-cyberattack-suspends-activities-2026-12"
+      "event_id": "reuters-us-agencies-ai-hacking-wave-iis-2026-12"
+    },
+    {
+      "title": "Yodobashi Camera says 10,432,119 customer email addresses leaked",
+      "why": "The company says access ran from 18 November to 6 December and that no other personal information, passwords or card details leaked.",
+      "action": "Yodobashi Camera advises customers to be careful with emails that pretend to be from the company or others and that they do not recognize.",
+      "event_id": "yodobashi-camera-email-leak-10-million-2026-12"
+    },
+    {
+      "title": "UK says Russia's FSB 'almost certainly' carried out a June energy sector attack",
+      "why": "The UK sanctioned an FSB unit but gave no details and said the impact was limited; the Kremlin called the allegations groundless.",
+      "action": "No action needed; for awareness.",
+      "event_id": "uk-accuses-russia-fsb-june-energy-sector-cyber-attack-2026-12"
     }
   ]
 }

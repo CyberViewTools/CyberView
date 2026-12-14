@@ -1,0 +1,37 @@
+{
+ "id": "unit42-sorry-ransomware-nemesiis-exchange-honeypot-2026-12",
+ "title": "Palo Alto Networks says an attacker used NemesIIS to deploy Sorry ransomware on its unpatched Exchange honeypot",
+ "date": "2026-12-11",
+ "date_note": "Date of Unit 42's page, which gives 11 December as its publication day and was updated through 13 December; the page gives no earlier day for the ransomware observation.",
+ "category": "report",
+ "status": "confirmed",
+ "severity": 2,
+ "summary": "Palo Alto Networks' research team says it observed an attacker exploit CVE-2026-142748 (NemesIIS) to deploy ransomware to a vulnerable Exchange server, later described as its unpatched honeypot. The research team says the ransom note and the .sorry file extension match the Sorry ransomware family, and that encryption can begin within seconds of exploitation. The Register relayed the finding on 14 December.",
+ "plain": "Palo Alto Networks says an attacker used the NemesIIS flaw to install Sorry ransomware on an unpatched Exchange server it ran as a honeypot, and that encryption can begin within seconds.",
+ "exec": "Palo Alto Networks says ransomware can be deployed through NemesIIS with encryption starting within seconds of exploitation.",
+ "action": "Palo Alto Networks advises applying Microsoft's 8 December 2026 .NET Framework updates, rebooting, and rotating ASP.NET machineKey values.",
+ "attack": ["ransomware"],
+ "products": ["Microsoft Exchange Server", "Microsoft IIS", "ASP.NET Framework"],
+ "cves": ["CVE-2026-142748"],
+ "tags": ["ransomware", "malware"],
+ "actor": "",
+ "sectors": {"values": ["cross-sector"], "basis": "inferred"},
+ "surface": {"value": "web-app", "basis": "inferred"},
+ "pin_type": "country",
+ "lat": 37.3875,
+ "lng": -121.9636,
+ "geo_basis": "Palo Alto Networks (Santa Clara, US) is the vendor reporting a honeypot observation; the pin is a placeholder for the vendor, not a victim.",
+ "validation": {
+  "state": "primary",
+  "checked_at": "2026-12-14T19:13:05Z",
+  "note": "Unit 42's own page (primary) states the finding; The Register's article of 14 December relays it. DataBreaches.net page returned 403 and was not read."
+ },
+ "source_tier": "primary",
+ "sources": [
+  {"name": "Palo Alto Networks Unit 42", "url": "https://unit42.paloaltonetworks.com/nemesiis-cve-2026-142748.md", "published": "2026-12-11", "read_depth": "full"},
+  {"name": "The Register", "url": "https://www.theregister.com/cyber-crime/2026/12/14/microsofts-nemesiis-nightmare-deepens-as-ransomware-crews-pile-in/5316408", "published": "2026-12-14", "read_depth": "full"}
+ ],
+ "evidence": [{"url": "https://unit42.paloaltonetworks.com/nemesiis-cve-2026-142748.md", "quote": "Encryption can begin within seconds of exploitation."}, {"url": "https://unit42.paloaltonetworks.com/nemesiis-cve-2026-142748.md", "quote": "to deploy ransomware to a vulnerable Exchange server"}],
+ "first_seen": "2026-12-14T19:13:05Z",
+ "updated_at": "2026-12-14T19:13:05Z"
+}

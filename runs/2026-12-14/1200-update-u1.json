@@ -1,27 +1,41 @@
 {
   "job": "updater",
-  "started_at": "2026-12-14",
-  "finished_at": "2026-12-14",
+  "started_at": "2026-12-14T12:00:00Z",
+  "finished_at": "2026-12-14T12:05:00Z",
   "model": "claude-sonnet-5-5",
   "searches": [],
-  "pages_read": [],
+  "pages_read": [
+    {
+      "url": "https://thetechhacker.com/news/exchange-zero-day-cve-2026-145693-mitigation/",
+      "title": "Exchange Zero-Day CVE-2026-145693 Exploited, Still Unpatched",
+      "used_in": "none (secondary blog; relays Microsoft)"
+    }
+  ],
   "added": [],
   "updated": [],
-  "unchanged": [],
+  "unchanged": [
+    "microsoft-december-2026-security-updates-jpcert-2026-12"
+  ],
   "unrelated": [],
   "skipped": [],
   "open_leads": [
     {
-      "title": "finans.dk Lunar article",
-      "url": "https://finans.dk/finans/ECE19922749/lunar-ramt-af-alvorligt-hackerangreb-over-1000-danske-kunder-er-beroert/",
-      "note": "fetch refused (finans.dk unreachable); retry later",
+      "title": "CVE-2026-145693 Exchange OWA XSS mitigation details",
+      "url": "https://thetechhacker.com/news/exchange-zero-day-cve-2026-145693-mitigation/",
+      "note": "Blog says OWA XSS, Exchange SE only, mitigation via EM Service/EOMT; read Microsoft's own Exchange team post before adding",
+      "priority": "medium"
+    },
+    {
+      "title": "Infosecurity Magazine Vite article",
+      "url": "https://www.infosecurity-magazine.com/news/vite-flaw-ai-coding-tool-logins/",
+      "note": "403; retry later",
       "priority": "low"
     }
   ],
   "failed_sites": [
-    "finans.dk"
+    "infosecurity-magazine.com (403)"
   ],
-  "notes": "Page could not be loaded twice; event left unchanged. A shell command with redirection was refused by the worker guard and not retried.",
-  "worker_role": "updater",
+  "notes": "Infosecurity page answered 403; marked unreachable.",
+  "worker_role": "updater-deep",
   "worker_model": "sonnet"
 }

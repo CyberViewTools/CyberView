@@ -1,0 +1,37 @@
+{
+  "job": "verify",
+  "started_at": "2026-12-14T04:14:00Z",
+  "finished_at": "2026-12-14T04:25:00Z",
+  "model": "claude-sonnet-5-5",
+  "searches": ["ciberataque Direxis transport sanitari no urgent Catalunya SEM"],
+  "pages_read": [
+    {"url": "https://prtimes.jp/main/html/rd/p/000000077.000045349.html", "title": "CyCraft release", "used_in": "cycraft-artex-iis-attacks-37-customer-environments-2026-12"},
+    {"url": "https://unn.ua/news/rosiiski-khakery-zaiavyly-pro-vykradennia-danykh-sandu-i-shche-750-tys-hromadian-moldovy", "title": "UNN", "used_in": "moldova-evo-egov-data-claim-mash-2026-12"},
+    {"url": "https://www.xatakamovil.com/seguridad/roban-3-36-millones-euros-a-empresa-bilbao-truco-correo-que-tambien-usan-para-vaciar-cuentas-particulares", "title": "Xataka Movil", "used_in": "bilbao-firm-cfo-mailbox-takeover-transfers-2026-12"},
+    {"url": "https://www.escudodigital.com/ciberseguridad/el-sem-acota-a-la-matriz-de-direxis-el-ciberataque-en-las-ambulancias-catalanas-y-descarta-danos-en-el-servicio.html", "title": "Escudo Digital", "used_in": "catalonia-non-urgent-medical-transport-cyberattack-2026-12"}
+  ],
+  "added": [],
+  "updated": [
+    "cycraft-artex-iis-attacks-37-customer-environments-2026-12",
+    "moldova-evo-egov-data-claim-mash-2026-12",
+    "bilbao-firm-cfo-mailbox-takeover-transfers-2026-12",
+    "catalonia-non-urgent-medical-transport-cyberattack-2026-12",
+    "versity-versitygw-ldap-filter-injection-cve-2026-64854-2026-12",
+    "panchkula-retired-banker-digital-arrest-1-18-crore-2026-12",
+    "bareilly-mbbs-student-arrested-digital-arrest-fraud-rs-80-20-lakh-2026-12",
+    "lb-link-x-pro-cve-2026-19900-hardcoded-root-poc-2026-12",
+    "zoneminder-cve-2026-30971-device-command-injection-poc-2026-12",
+    "mc-pay-creator-payment-platform-unauthorized-access-2026-12",
+    "maritz-poev-rebate-program-data-breach-notice-2026-12"
+  ],
+  "skipped": [
+    {"title": "Langflow CVE-2026-5027 PoC", "url": "", "reason": "Sploitus listing dated 2026-10-01, so the event date is wrong and the file would need moving to 2026-10; a worker cannot git mv. Left disputed for a person."}
+  ],
+  "open_leads": [
+    {"title": "langflow-cve-2026-5027-public-poc-2026-12", "url": "", "note": "needs a person to correct the date/move file or retire the event", "priority": "medium"},
+    {"title": "Steps 4-6 (single-source corroboration, hygiene, duplicates)", "url": "", "note": "not reached in this run; the build also lists possible-duplicate warnings, e.g. PaperCut pair and Microsoft 365 vs Azure storage outage", "priority": "medium"},
+    {"title": "Issues #336, #305, #216, #150", "url": "", "note": "already have comments; not checked for 24 h recency", "priority": "low"}
+  ],
+  "failed_sites": ["hotnews.md (verification wall)", "bitlifemedia.com (403 to reviewers)", "the420.in", "github.com advisories (403)", "frenchbreaches.com", "oag.ca.gov PDF (compressed, unreadable)"],
+  "notes": "Guard refusals: scripts/guard.mjs is not a worker script, so health was not checked (status.health not written; workers do not edit status.json). No quarantine or event-report issues were listed. CyCraft severity raised to 3 (KEV plus public exploit code in the release), correction file added. Moldova: HotNews removed, claim stays unconfirmed_claim. Bilbao and Catalonia rewritten on the one source that loads (single_source); Bit Life Media figures dropped. Unreachable-source events set to source_unreachable. Replied on #540 and #536."
+}

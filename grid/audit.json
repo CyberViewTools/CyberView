@@ -1,20 +1,20 @@
 {
-  "updated_at": "2026-12-15T00:41:12Z",
+  "updated_at": "2026-12-15T00:44:58Z",
   "pipeline": {
     "stages": {
       "collect_min": 0,
-      "news_min": 130,
-      "research_min": 31,
+      "news_min": 134,
+      "research_min": 35,
       "analysis_min": 0
     },
     "open_incidents": 5,
     "waiting_for_research": 1,
-    "oldest_waiting_min": 401,
+    "oldest_waiting_min": 405,
     "sizes_kb": {
       "series": 7087,
       "history": 128,
       "news": 263,
-      "live": 196
+      "live": 193
     },
     "series_expected_kb": 31500,
     "flags": [
@@ -23,35 +23,31 @@
     ]
   },
   "flag_counts": {
+    "customers_fell": 1,
     "paused": 1,
+    "failing": 5,
     "not_connected": 1,
     "stale_data": 2,
-    "future_times": 4,
-    "failing": 4
+    "future_times": 4
   },
   "sources": {
     "hydroquebec": {
       "name": "Hydro-Québec",
       "ok": true,
       "error": "",
-      "fetched_at": "2026-12-15T00:41:10Z",
+      "fetched_at": "2026-12-15T00:44:55Z",
       "checks": {
-        "items": 12,
-        "customers": 1311,
-        "outages": 12,
+        "items": 11,
+        "customers": 1454,
+        "outages": 11,
         "no_location": 0,
         "far_from_country": 0,
         "future_start": 0,
-        "old_start": 1,
+        "old_start": 0,
         "dup_ids": 0,
         "no_customers": 0,
         "off_host_links": 0,
-        "examples": [
-          {
-            "check": "old_start",
-            "id": "hydroquebec:20251113174535--70.937,48.474"
-          }
-        ]
+        "examples": []
       },
       "flags": [],
       "history": [
@@ -391,11 +387,11 @@
       "name": "BC Hydro",
       "ok": true,
       "error": "",
-      "fetched_at": "2026-12-15T00:41:10Z",
+      "fetched_at": "2026-12-15T00:44:55Z",
       "checks": {
-        "items": 17,
-        "customers": 404,
-        "outages": 17,
+        "items": 14,
+        "customers": 319,
+        "outages": 14,
         "no_location": 0,
         "far_from_country": 0,
         "future_start": 0,
@@ -405,7 +401,9 @@
         "off_host_links": 0,
         "examples": []
       },
-      "flags": [],
+      "flags": [
+        "customers_fell"
+      ],
       "history": [
         {
           "h": "2026-12-12T07",
@@ -1097,7 +1095,7 @@
       "name": "Eskom",
       "ok": true,
       "error": "",
-      "fetched_at": "2026-12-15T00:41:10Z",
+      "fetched_at": "2026-12-15T00:44:55Z",
       "checks": {
         "items": 1,
         "customers": 0,
@@ -1449,7 +1447,7 @@
       "name": "ERCOT",
       "ok": true,
       "error": "",
-      "fetched_at": "2026-12-15T00:41:10Z",
+      "fetched_at": "2026-12-15T00:44:55Z",
       "checks": {
         "items": 1,
         "customers": 0,
@@ -1801,7 +1799,7 @@
       "name": "AEMO",
       "ok": true,
       "error": "",
-      "fetched_at": "2026-12-15T00:41:10Z",
+      "fetched_at": "2026-12-15T00:44:55Z",
       "checks": {
         "items": 0,
         "customers": 0,
@@ -2153,7 +2151,7 @@
       "name": "EIA hourly electric grid monitor",
       "ok": true,
       "error": "",
-      "fetched_at": "2026-12-15T00:41:10Z",
+      "fetched_at": "2026-12-15T00:44:55Z",
       "checks": {
         "items": 0,
         "customers": 0,
@@ -2503,8 +2501,8 @@
     },
     "cfradar": {
       "name": "Cloudflare Radar outage center",
-      "ok": true,
-      "error": "",
+      "ok": false,
+      "error": "http_429",
       "fetched_at": "2026-12-15T00:41:10Z",
       "checks": {
         "items": 0,
@@ -2519,7 +2517,9 @@
         "off_host_links": 0,
         "examples": []
       },
-      "flags": [],
+      "flags": [
+        "failing"
+      ],
       "history": [
         {
           "h": "2026-12-12T07",
@@ -3211,7 +3211,7 @@
       "name": "Rwanda Energy Group (REG)",
       "ok": true,
       "error": "stale: the operator's data is from 2026-11-25T08:06:00Z",
-      "fetched_at": "2026-12-15T00:41:10Z",
+      "fetched_at": "2026-12-15T00:44:55Z",
       "checks": {
         "items": 0,
         "customers": 0,
@@ -3565,7 +3565,7 @@
       "name": "Central Electricity Board (CEB)",
       "ok": true,
       "error": "",
-      "fetched_at": "2026-12-15T00:41:10Z",
+      "fetched_at": "2026-12-15T00:44:55Z",
       "checks": {
         "items": 2,
         "customers": 0,
@@ -3928,7 +3928,7 @@
       "name": "Nelson Mandela Bay Municipality (Electricity and Energy)",
       "ok": true,
       "error": "",
-      "fetched_at": "2026-12-15T00:41:10Z",
+      "fetched_at": "2026-12-15T00:44:55Z",
       "checks": {
         "items": 0,
         "customers": 0,
@@ -4280,7 +4280,7 @@
       "name": "Pennsylvania (PEMA)",
       "ok": true,
       "error": "",
-      "fetched_at": "2026-12-15T00:41:10Z",
+      "fetched_at": "2026-12-15T00:44:55Z",
       "checks": {
         "items": 41,
         "customers": 5955,
@@ -4632,7 +4632,7 @@
       "name": "Maryland (MDEM)",
       "ok": true,
       "error": "",
-      "fetched_at": "2026-12-15T00:41:10Z",
+      "fetched_at": "2026-12-15T00:44:55Z",
       "checks": {
         "items": 17,
         "customers": 2423,
@@ -4984,10 +4984,10 @@
       "name": "SEC Chile (via SENAPRED)",
       "ok": true,
       "error": "",
-      "fetched_at": "2026-12-15T00:41:10Z",
+      "fetched_at": "2026-12-15T00:44:55Z",
       "checks": {
         "items": 13,
-        "customers": 17020,
+        "customers": 17098,
         "outages": 13,
         "no_location": 0,
         "far_from_country": 0,
@@ -5336,7 +5336,7 @@
       "name": "MainPower (North Canterbury)",
       "ok": true,
       "error": "",
-      "fetched_at": "2026-12-15T00:41:10Z",
+      "fetched_at": "2026-12-15T00:44:55Z",
       "checks": {
         "items": 7,
         "customers": 98,
@@ -5688,7 +5688,7 @@
       "name": "Top Energy (Far North)",
       "ok": true,
       "error": "",
-      "fetched_at": "2026-12-15T00:41:10Z",
+      "fetched_at": "2026-12-15T00:44:55Z",
       "checks": {
         "items": 0,
         "customers": 0,
@@ -6040,7 +6040,7 @@
       "name": "The Lines Company (King Country)",
       "ok": true,
       "error": "",
-      "fetched_at": "2026-12-15T00:41:10Z",
+      "fetched_at": "2026-12-15T00:44:55Z",
       "checks": {
         "items": 0,
         "customers": 0,
@@ -6392,7 +6392,7 @@
       "name": "EA Networks (Ashburton)",
       "ok": true,
       "error": "",
-      "fetched_at": "2026-12-15T00:41:10Z",
+      "fetched_at": "2026-12-15T00:44:55Z",
       "checks": {
         "items": 1,
         "customers": 68,
@@ -6744,7 +6744,7 @@
       "name": "AEMO market advisories (Western Australia)",
       "ok": true,
       "error": "",
-      "fetched_at": "2026-12-15T00:41:10Z",
+      "fetched_at": "2026-12-15T00:44:55Z",
       "checks": {
         "items": 0,
         "customers": 0,
@@ -7096,7 +7096,7 @@
       "name": "London Hydro",
       "ok": true,
       "error": "",
-      "fetched_at": "2026-12-15T00:41:10Z",
+      "fetched_at": "2026-12-15T00:44:55Z",
       "checks": {
         "items": 0,
         "customers": 0,
@@ -7448,7 +7448,7 @@
       "name": "AESO Grid Alert",
       "ok": true,
       "error": "",
-      "fetched_at": "2026-12-15T00:41:10Z",
+      "fetched_at": "2026-12-15T00:44:55Z",
       "checks": {
         "items": 0,
         "customers": 0,
@@ -7800,7 +7800,7 @@
       "name": "IESO emergency advisories",
       "ok": true,
       "error": "",
-      "fetched_at": "2026-12-15T00:41:10Z",
+      "fetched_at": "2026-12-15T00:44:55Z",
       "checks": {
         "items": 0,
         "customers": 0,
@@ -8152,7 +8152,7 @@
       "name": "IESO same-day advisories",
       "ok": true,
       "error": "",
-      "fetched_at": "2026-12-15T00:41:10Z",
+      "fetched_at": "2026-12-15T00:44:55Z",
       "checks": {
         "items": 0,
         "customers": 0,
@@ -8504,7 +8504,7 @@
       "name": "IESO advisories, days 1-34",
       "ok": true,
       "error": "",
-      "fetched_at": "2026-12-15T00:41:10Z",
+      "fetched_at": "2026-12-15T00:44:55Z",
       "checks": {
         "items": 0,
         "customers": 0,
@@ -8856,7 +8856,7 @@
       "name": "Lvivoblenergo",
       "ok": true,
       "error": "stale: the operator's data is from 2026-12-14T20:51:00Z",
-      "fetched_at": "2026-12-15T00:41:10Z",
+      "fetched_at": "2026-12-15T00:44:55Z",
       "checks": {
         "items": 23,
         "customers": 0,
@@ -9236,7 +9236,7 @@
       "name": "Khmelnytskoblenergo",
       "ok": true,
       "error": "",
-      "fetched_at": "2026-12-15T00:41:10Z",
+      "fetched_at": "2026-12-15T00:44:55Z",
       "checks": {
         "items": 40,
         "customers": 0,
@@ -9615,7 +9615,7 @@
       "name": "Rivneoblenergo",
       "ok": true,
       "error": "",
-      "fetched_at": "2026-12-15T00:41:10Z",
+      "fetched_at": "2026-12-15T00:44:55Z",
       "checks": {
         "items": 20,
         "customers": 0,
@@ -9994,7 +9994,7 @@
       "name": "Elenia",
       "ok": true,
       "error": "",
-      "fetched_at": "2026-12-15T00:41:10Z",
+      "fetched_at": "2026-12-15T00:44:55Z",
       "checks": {
         "items": 1,
         "customers": 1,
@@ -10346,11 +10346,11 @@
       "name": "SSEN Distribution",
       "ok": true,
       "error": "",
-      "fetched_at": "2026-12-15T00:41:10Z",
+      "fetched_at": "2026-12-15T00:44:55Z",
       "checks": {
-        "items": 13,
-        "customers": 112,
-        "outages": 13,
+        "items": 12,
+        "customers": 96,
+        "outages": 12,
         "no_location": 0,
         "far_from_country": 0,
         "future_start": 0,
@@ -10698,7 +10698,7 @@
       "name": "National Grid Electricity Distribution",
       "ok": true,
       "error": "",
-      "fetched_at": "2026-12-15T00:41:10Z",
+      "fetched_at": "2026-12-15T00:44:55Z",
       "checks": {
         "items": 8,
         "customers": 115,
@@ -11050,7 +11050,7 @@
       "name": "NESO system warnings (Elexon BMRS)",
       "ok": true,
       "error": "",
-      "fetched_at": "2026-12-15T00:41:10Z",
+      "fetched_at": "2026-12-15T00:44:55Z",
       "checks": {
         "items": 0,
         "customers": 0,
@@ -11402,7 +11402,7 @@
       "name": "NESO demand control instructions (Elexon BMRS)",
       "ok": true,
       "error": "",
-      "fetched_at": "2026-12-15T00:41:10Z",
+      "fetched_at": "2026-12-15T00:44:55Z",
       "checks": {
         "items": 0,
         "customers": 0,
@@ -11754,7 +11754,7 @@
       "name": "Liander",
       "ok": true,
       "error": "",
-      "fetched_at": "2026-12-15T00:41:10Z",
+      "fetched_at": "2026-12-15T00:44:55Z",
       "checks": {
         "items": 3,
         "customers": 75,
@@ -12106,7 +12106,7 @@
       "name": "TAURON Dystrybucja",
       "ok": true,
       "error": "",
-      "fetched_at": "2026-12-15T00:41:10Z",
+      "fetched_at": "2026-12-15T00:44:55Z",
       "checks": {
         "items": 6,
         "customers": 0,
@@ -12458,7 +12458,7 @@
       "name": "Elvia",
       "ok": true,
       "error": "",
-      "fetched_at": "2026-12-15T00:41:10Z",
+      "fetched_at": "2026-12-15T00:44:55Z",
       "checks": {
         "items": 3,
         "customers": 24,
@@ -12810,7 +12810,7 @@
       "name": "OCCTO wide-area reserve (Japan)",
       "ok": true,
       "error": "",
-      "fetched_at": "2026-12-15T00:41:10Z",
+      "fetched_at": "2026-12-15T00:44:55Z",
       "checks": {
         "items": 10,
         "customers": 0,
@@ -13162,7 +13162,7 @@
       "name": "Fingrid power system state",
       "ok": true,
       "error": "",
-      "fetched_at": "2026-12-15T00:41:10Z",
+      "fetched_at": "2026-12-15T00:44:55Z",
       "checks": {
         "items": 1,
         "customers": 0,
@@ -13514,7 +13514,7 @@
       "name": "RTE Ecowatt",
       "ok": true,
       "error": "",
-      "fetched_at": "2026-12-15T00:41:10Z",
+      "fetched_at": "2026-12-15T00:44:55Z",
       "checks": {
         "items": 1,
         "customers": 0,
@@ -13866,7 +13866,7 @@
       "name": "KPX real-time supply (Korea Power Exchange)",
       "ok": true,
       "error": "",
-      "fetched_at": "2026-12-15T00:41:10Z",
+      "fetched_at": "2026-12-15T00:44:55Z",
       "checks": {
         "items": 1,
         "customers": 0,
@@ -14218,7 +14218,7 @@
       "name": "Compañía Nacional de Fuerza y Luz (CNFL)",
       "ok": true,
       "error": "",
-      "fetched_at": "2026-12-15T00:41:10Z",
+      "fetched_at": "2026-12-15T00:44:55Z",
       "checks": {
         "items": 0,
         "customers": 0,
@@ -14570,7 +14570,7 @@
       "name": "Edesur Dominicana",
       "ok": true,
       "error": "",
-      "fetched_at": "2026-12-15T00:41:10Z",
+      "fetched_at": "2026-12-15T00:44:55Z",
       "checks": {
         "items": 0,
         "customers": 0,
@@ -14922,7 +14922,7 @@
       "name": "Empresa Eléctrica de Guatemala (EEGSA)",
       "ok": true,
       "error": "",
-      "fetched_at": "2026-12-15T00:41:10Z",
+      "fetched_at": "2026-12-15T00:44:55Z",
       "checks": {
         "items": 0,
         "customers": 0,
@@ -15274,7 +15274,7 @@
       "name": "Southwest Power Pool",
       "ok": true,
       "error": "",
-      "fetched_at": "2026-12-15T00:41:10Z",
+      "fetched_at": "2026-12-15T00:44:55Z",
       "checks": {
         "items": 2,
         "customers": 0,
@@ -15626,7 +15626,7 @@
       "name": "Riverside Public Utilities",
       "ok": true,
       "error": "",
-      "fetched_at": "2026-12-15T00:41:10Z",
+      "fetched_at": "2026-12-15T00:44:55Z",
       "checks": {
         "items": 0,
         "customers": 0,
@@ -15978,12 +15978,12 @@
       "name": "Eversource",
       "ok": true,
       "error": "",
-      "fetched_at": "2026-12-15T00:41:10Z",
+      "fetched_at": "2026-12-15T00:44:55Z",
       "checks": {
-        "items": 27,
-        "customers": 1844,
-        "outages": 27,
-        "no_location": 27,
+        "items": 26,
+        "customers": 1843,
+        "outages": 26,
+        "no_location": 26,
         "far_from_country": 0,
         "future_start": 0,
         "old_start": 0,
@@ -16330,7 +16330,7 @@
       "name": "Nashville Electric Service",
       "ok": true,
       "error": "",
-      "fetched_at": "2026-12-15T00:41:10Z",
+      "fetched_at": "2026-12-15T00:44:55Z",
       "checks": {
         "items": 8,
         "customers": 116,
@@ -16682,7 +16682,7 @@
       "name": "Rocky Mountain Power",
       "ok": true,
       "error": "",
-      "fetched_at": "2026-12-15T00:41:10Z",
+      "fetched_at": "2026-12-15T00:44:55Z",
       "checks": {
         "items": 12,
         "customers": 108,
@@ -17034,7 +17034,7 @@
       "name": "Pacific Power",
       "ok": true,
       "error": "",
-      "fetched_at": "2026-12-15T00:41:10Z",
+      "fetched_at": "2026-12-15T00:44:55Z",
       "checks": {
         "items": 7,
         "customers": 20,
@@ -17386,7 +17386,7 @@
       "name": "LADWP",
       "ok": true,
       "error": "",
-      "fetched_at": "2026-12-15T00:41:10Z",
+      "fetched_at": "2026-12-15T00:44:55Z",
       "checks": {
         "items": 0,
         "customers": 0,
@@ -18092,7 +18092,7 @@
       "name": "California ISO",
       "ok": true,
       "error": "",
-      "fetched_at": "2026-12-15T00:41:10Z",
+      "fetched_at": "2026-12-15T00:44:55Z",
       "checks": {
         "items": 0,
         "customers": 0,
@@ -18444,7 +18444,7 @@
       "name": "NYISO",
       "ok": true,
       "error": "",
-      "fetched_at": "2026-12-15T00:41:10Z",
+      "fetched_at": "2026-12-15T00:44:55Z",
       "checks": {
         "items": 1,
         "customers": 0,
@@ -18796,7 +18796,7 @@
       "name": "Endeavour Energy",
       "ok": true,
       "error": "",
-      "fetched_at": "2026-12-15T00:41:10Z",
+      "fetched_at": "2026-12-15T00:44:55Z",
       "checks": {
         "items": 38,
         "customers": 472,
@@ -19148,7 +19148,7 @@
       "name": "TasNetworks",
       "ok": true,
       "error": "",
-      "fetched_at": "2026-12-15T00:41:10Z",
+      "fetched_at": "2026-12-15T00:44:55Z",
       "checks": {
         "items": 11,
         "customers": 949,
@@ -19500,7 +19500,7 @@
       "name": "Taiwan Power Company",
       "ok": true,
       "error": "",
-      "fetched_at": "2026-12-15T00:41:10Z",
+      "fetched_at": "2026-12-15T00:44:55Z",
       "checks": {
         "items": 1,
         "customers": 0,
@@ -20914,7 +20914,7 @@
       "name": "ONS (Brazil grid operator)",
       "ok": true,
       "error": "",
-      "fetched_at": "2026-12-15T00:41:10Z",
+      "fetched_at": "2026-12-15T00:44:55Z",
       "checks": {
         "items": 4,
         "customers": 0,

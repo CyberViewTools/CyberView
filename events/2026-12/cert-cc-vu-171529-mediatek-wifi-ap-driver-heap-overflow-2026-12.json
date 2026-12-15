@@ -1,83 +1,85 @@
 {
-  "title": "CERT/CC: MediaTek WiFi AP driver heap buffer overflow in WiFi fragment reassembly",
-  "date": "2026-12-15",
-  "date_note": "CERT/CC's note is dated 15 December 2026; the page gives no earlier day.",
-  "category": "vuln",
-  "severity": 2,
-  "status": "confirmed",
-  "sectors": {
-    "values": [
-      "cross-sector"
-    ],
-    "basis": "inferred"
+ "title": "CERT/CC: MediaTek WiFi AP driver heap buffer overflow in WiFi fragment reassembly",
+ "date": "2026-12-15",
+ "date_note": "CERT/CC's note is dated 15 December 2026; the page gives no earlier day.",
+ "category": "vuln",
+ "severity": 2,
+ "status": "confirmed",
+ "sectors": {
+  "values": [
+   "cross-sector"
+  ],
+  "basis": "inferred"
+ },
+ "surface": {
+  "value": "edge-appliance",
+  "basis": "inferred"
+ },
+ "org": "MediaTek",
+ "country": "United States",
+ "lat": 40.4406,
+ "lng": -79.9959,
+ "pin_type": "agency",
+ "geo_basis": "Advisory published by CERT/CC (Carnegie Mellon, Pittsburgh); the flaw is not tied to a place.",
+ "actor": "",
+ "attack": [
+  "rce"
+ ],
+ "tags": [
+  "rce"
+ ],
+ "products": [
+  "MediaTek WiFi AP drivers",
+  "MT7628",
+  "MT7613",
+  "MT7915"
+ ],
+ "cves": [
+  "CVE-2026-79062"
+ ],
+ "summary": "CERT/CC says multiple generations of MediaTek WiFi AP drivers contain a heap-based buffer overflow in WiFi fragment reassembly that an attacker within wireless range can trigger before authentication, and that may allow remote code execution with kernel privileges. CERT/CC lists MediaTek as affected, with a vendor statement dated December 9, 2026 saying it is fixed and patches went to OEM partners. CERT/CC says Keenetic released a patched driver in KeeneticOS 5.2 on November 5, 2026.",
+ "plain": "CERT/CC says some MediaTek WiFi router drivers have a flaw that someone in wireless range could use, without logging in, to possibly run code on the device. MediaTek says it is fixed.",
+ "exec": "CERT/CC says routers built on affected MediaTek WiFi drivers could be taken over by a nearby attacker; the fix has to come from each device maker.",
+ "action": "CERT/CC advises updating drivers, monitoring vendor advisories and placing affected devices behind additional network controls; MediaTek's statement says end users should contact their device makers.",
+ "sources": [
+  {
+   "name": "CERT/CC",
+   "url": "https://kb.cert.org/vuls/id/171529",
+   "published": "2026-12-15",
+   "read_depth": "full"
   },
-  "surface": {
-    "value": "edge-appliance",
-    "basis": "inferred"
-  },
-  "org": "MediaTek",
-  "country": "United States",
-  "lat": 40.4406,
-  "lng": -79.9959,
-  "pin_type": "agency",
-  "geo_basis": "Advisory published by CERT/CC (Carnegie Mellon, Pittsburgh); the flaw is not tied to a place.",
-  "actor": "",
-  "attack": [
-    "rce"
-  ],
-  "tags": [
-    "rce"
-  ],
-  "products": [
-    "MediaTek WiFi AP drivers",
-    "MT7628",
-    "MT7613",
-    "MT7915"
-  ],
-  "cves": [
-    "CVE-2026-79062"
-  ],
-  "summary": "CERT/CC says multiple generations of MediaTek WiFi AP drivers contain a heap-based buffer overflow in WiFi fragment reassembly that an attacker within wireless range can trigger before authentication, and that may allow remote code execution with kernel privileges. CERT/CC lists MediaTek as affected, with a vendor statement dated December 9, 2026 saying it is fixed and patches went to OEM partners. CERT/CC says Keenetic released a patched driver in KeeneticOS 5.2 on November 5, 2026.",
-  "plain": "CERT/CC says some MediaTek WiFi router drivers have a flaw that someone in wireless range could use, without logging in, to possibly run code on the device. MediaTek says it is fixed.",
-  "exec": "CERT/CC says routers built on affected MediaTek WiFi drivers could be taken over by a nearby attacker; the fix has to come from each device maker.",
-  "action": "CERT/CC advises updating drivers, monitoring vendor advisories and placing affected devices behind additional network controls; MediaTek's statement says end users should contact their device makers.",
-  "sources": [
-    {
-      "name": "CERT/CC",
-      "url": "https://kb.cert.org/vuls/id/171529",
-      "published": "2026-12-15",
-      "read_depth": "full"
-    },
-    {
-      "name": "CVE Program",
-      "url": "https://www.cve.org/CVERecord?id=CVE-2026-79062",
-      "published": "2026-12-14",
-      "read_depth": "full"
-    }
-  ],
-  "evidence": [],
-  "source_tier": "primary",
-  "validation": {
-    "state": "single_source",
-    "note": "Only CERT/CC's own note (a coordinating authority, carrying MediaTek's statement) was read; no second search was run because the original is on file. 15 Dec: the CVE Program record CVE-2026-79062 (MediaTek as CNA, published 14 Dec) was read; it lists VU#171529 among its references, so the CVE is attached. It describes a heap-based buffer overflow in wlan (possible out-of-bounds write from a missing bounds check) in chipsets MT7613, MT7615, MT7629, MT7915, MT7916, MT7981, MT7986, MT7990, MT7992 and MT7996; CISA's note rates exploitation as none."
-  },
-  "first_seen": "2026-12-15T15:53:07Z",
-  "updated_at": "2026-12-15T19:50:53Z",
-  "review": {
-    "state": "passed",
-    "at": "2026-12-15T15:59:22Z",
-    "first_at": "2026-12-15T15:59:22Z",
-    "note": "Compared title, date, chips, MediaTek statement of 9 Dec, Keenetic 5.2 on 5 Nov and recommendations against the CERT/CC note; CVE left empty as the note field is a placeholder",
-    "flags": []
-  },
-  "qa_checked_at": "2026-12-15T15:59:22Z",
-  "cve_meta": [
-    {
-      "id": "CVE-2026-79062",
-      "cvss": null,
-      "epss": 0.00246,
-      "kev": false,
-      "kev_due": ""
-    }
+  {
+   "name": "CVE Program",
+   "url": "https://www.cve.org/CVERecord?id=CVE-2026-79062",
+   "published": "2026-12-14",
+   "read_depth": "full"
+  }
+ ],
+ "evidence": [],
+ "source_tier": "primary",
+ "validation": {
+  "state": "single_source",
+  "note": "Only CERT/CC's own note (a coordinating authority, carrying MediaTek's statement) was read; no second search was run because the original is on file. 15 Dec: the CVE Program record CVE-2026-79062 (MediaTek as CNA, published 14 Dec) was read; it lists VU#171529 among its references, so the CVE is attached. It describes a heap-based buffer overflow in wlan (possible out-of-bounds write from a missing bounds check) in chipsets MT7613, MT7615, MT7629, MT7915, MT7916, MT7981, MT7986, MT7990, MT7992 and MT7996; CISA's note rates exploitation as none."
+ },
+ "first_seen": "2026-12-15T15:53:07Z",
+ "updated_at": "2026-12-15T19:50:53Z",
+ "review": {
+  "state": "passed",
+  "at": "2026-12-15T19:52:21Z",
+  "first_at": "2026-12-15T15:59:22Z",
+  "note": "Compared title, date, MediaTek 9 Dec statement, Keenetic 5.2 on 5 Nov, CVE and advice against the CERT/CC note",
+  "flags": [
+   "no-cve-meta"
   ]
+ },
+ "qa_checked_at": "2026-12-15T19:52:21Z",
+ "cve_meta": [
+  {
+   "id": "CVE-2026-79062",
+   "cvss": null,
+   "epss": 0.00246,
+   "kev": false,
+   "kev_due": ""
+  }
+ ]
 }

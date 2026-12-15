@@ -1,0 +1,48 @@
+{
+  "job": "researcher",
+  "started_at": "2026-12-15T01:00:00Z",
+  "finished_at": "2026-12-15T01:02:00Z",
+  "model": "claude-sonnet-5-5",
+  "searches": [],
+  "pages_read": [
+    {
+      "url": "https://vulnerability.circl.lu/vuln/dhi-iynj-iayw-gdr6-432g",
+      "title": "protobufjs CVE-2026-137194",
+      "used_in": "closed"
+    },
+    {
+      "url": "https://vulnerability.circl.lu/vuln/dhi-ueqg-iays-5fag-n6fr",
+      "title": "go-jose CVE-2026-116585",
+      "used_in": "closed"
+    },
+    {
+      "url": "https://vulnerability.circl.lu/vuln/dhi-xzus-iww3-wcuc-bpgq",
+      "title": "pkg/sftp GHSA-2cq8-f6vp-3rjq",
+      "used_in": "closed"
+    }
+  ],
+  "added": [],
+  "updated": [],
+  "skipped": [
+    {
+      "title": "pkg/sftp RequestServer race",
+      "url": "https://vulnerability.circl.lu/vuln/dhi-xzus-iww3-wcuc-bpgq",
+      "reason": "authenticated DoS, no exploitation or PoC"
+    },
+    {
+      "title": "go-jose CBC-HMAC panic",
+      "url": "https://vulnerability.circl.lu/vuln/dhi-ueqg-iays-5fag-n6fr",
+      "reason": "older than map window (CVE published 2026-10-26); no exploitation"
+    },
+    {
+      "title": "protobufjs Any.fromObject recursion",
+      "url": "https://vulnerability.circl.lu/vuln/dhi-iynj-iayw-gdr6-432g",
+      "reason": "medium DoS, SSVC exploitation none, no PoC"
+    }
+  ],
+  "open_leads": [],
+  "failed_sites": [],
+  "notes": "All three are database rows for ordinary library flaws; none met the exploitation/urgent/wide-impact bar.",
+  "worker_role": "researcher",
+  "worker_model": "sonnet"
+}

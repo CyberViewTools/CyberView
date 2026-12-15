@@ -1,14 +1,23 @@
 {
-  "checked_at": "2026-12-15T13:30:49Z",
+  "checked_at": "2026-12-15T14:33:56Z",
   "problems": [
     {
       "id": "stage-grid-news",
       "level": "warn",
       "threshold_min": 30,
       "heal": "collect.yml",
-      "text": "power outages in the news last ran 15 hours ago (limit 2 h)",
+      "text": "power outages in the news last ran 16 hours ago (limit 2 h)",
       "since": "2026-12-15T01:13:26Z",
       "over": true
+    },
+    {
+      "id": "stage-cams",
+      "level": "warn",
+      "threshold_min": 30,
+      "heal": "feeds.yml",
+      "text": "the World cams camera list (TfL, Caltrans, Fintraffic, Hong Kong TD) last ran 37 hours ago (limit 36 h)",
+      "since": "2026-12-15T14:33:56Z",
+      "over": false
     },
     {
       "id": "stage-pq-tracker",
@@ -73,7 +82,7 @@
       "level": "warn",
       "page": false,
       "threshold_min": 360,
-      "text": "the speed target fails: 26 min for nine in ten (351 events, last 168 h) (goal: under 15 min, nine times in ten)",
+      "text": "the speed target fails: 28 min for nine in ten (370 events, last 168 h) (goal: under 15 min, nine times in ten)",
       "since": "2026-12-14T03:56:01Z",
       "over": true
     },
@@ -82,7 +91,7 @@
       "level": "warn",
       "page": false,
       "threshold_min": 360,
-      "text": "the accuracy target fails: 28.7% corrected (328 of 1143, last 7 days); 8 more flagged (goal: second review corrects under 10%)",
+      "text": "the accuracy target fails: 29.1% corrected (338 of 1163, last 7 days); 8 more flagged (goal: second review corrects under 10%)",
       "since": "2026-12-14T03:56:01Z",
       "over": true
     },
@@ -91,7 +100,7 @@
       "level": "warn",
       "page": false,
       "threshold_min": 360,
-      "text": "the usage target fails: 62% of the estimated 5-hour window, 79% of the estimated week (level ok), headless workers only (the dispatcher and interactive sessions share the window and ar (goal: never run out of the 5-hour or weekly window)",
+      "text": "the usage target fails: 65% of the estimated 5-hour window, 80% of the estimated week (level ok), headless workers only (the dispatcher and interactive sessions share the window and ar (goal: never run out of the 5-hour or weekly window)",
       "since": "2026-12-14T03:56:01Z",
       "over": true
     },
@@ -100,7 +109,7 @@
       "level": "warn",
       "page": false,
       "threshold_min": 360,
-      "text": "the earns its place target fails: 17 routine(s) and 5189 feed(s) with nothing useful in 26.9 day(s) of data (goal: every feed and routine useful within 14 days)",
+      "text": "the earns its place target fails: 17 routine(s) and 5185 feed(s) with nothing useful in 26.9 day(s) of data (goal: every feed and routine useful within 14 days)",
       "since": "2026-12-14T03:56:01Z",
       "over": true
     },
@@ -117,9 +126,9 @@
     {
       "key": "collect",
       "label": "the lead collector (RSS feeds)",
-      "last_at": "2026-12-15T13:18:16Z",
+      "last_at": "2026-12-15T13:57:39Z",
       "max_min": 180,
-      "age_min": 13,
+      "age_min": 36,
       "state": "ok",
       "heal": "collect.yml"
     },
@@ -128,115 +137,115 @@
       "label": "the other open-source collectors",
       "last_at": "2026-12-15T13:21:41Z",
       "max_min": 180,
-      "age_min": 9,
+      "age_min": 72,
       "state": "ok",
       "heal": "collect.yml"
     },
     {
       "key": "x-leads",
       "label": "X (Twitter) lead ingest (Grok handoff)",
-      "last_at": "2026-12-15T13:19:47Z",
+      "last_at": "2026-12-15T14:02:16Z",
       "max_min": 360,
-      "age_min": 11,
+      "age_min": 32,
       "state": "ok",
       "heal": "collect.yml"
     },
     {
       "key": "lead-triage",
       "label": "the rules that clear leads already on file",
-      "last_at": "2026-12-15T13:23:09Z",
+      "last_at": "2026-12-15T14:29:46Z",
       "max_min": 180,
-      "age_min": 8,
+      "age_min": 4,
       "state": "ok",
       "heal": "collect.yml"
     },
     {
       "key": "fuse",
       "label": "grouping leads into stories",
-      "last_at": "2026-12-15T13:23:13Z",
+      "last_at": "2026-12-15T14:29:52Z",
       "max_min": 180,
-      "age_min": 8,
+      "age_min": 4,
       "state": "ok",
       "heal": "collect.yml"
     },
     {
       "key": "backlog-auto",
       "label": "the rules that close routine items",
-      "last_at": "2026-12-15T13:23:18Z",
+      "last_at": "2026-12-15T14:29:57Z",
       "max_min": 180,
-      "age_min": 8,
+      "age_min": 4,
       "state": "ok",
       "heal": "collect.yml"
     },
     {
       "key": "sweep",
       "label": "the research loop (commits)",
-      "last_at": "2026-12-15T13:27:31Z",
+      "last_at": "2026-12-15T14:33:00Z",
       "max_min": 240,
-      "age_min": 3,
+      "age_min": 1,
       "state": "ok",
       "heal": ""
     },
     {
       "key": "researchers",
       "label": "researchers",
-      "last_at": "2026-12-15T13:27:31Z",
+      "last_at": "2026-12-15T14:25:19Z",
       "max_min": 1440,
-      "age_min": 3,
+      "age_min": 9,
       "state": "ok",
       "heal": ""
     },
     {
       "key": "reviewers",
       "label": "second reviewers in the loop",
-      "last_at": "2026-12-15T13:17:30Z",
+      "last_at": "2026-12-15T14:33:00Z",
       "max_min": 1440,
-      "age_min": 13,
+      "age_min": 1,
       "state": "ok",
       "heal": ""
     },
     {
       "key": "review-desk",
       "label": "the review desk",
-      "last_at": "2026-12-15T03:03:33Z",
+      "last_at": "2026-12-15T13:38:19Z",
       "max_min": 840,
-      "age_min": 627,
+      "age_min": 56,
       "state": "ok",
       "heal": ""
     },
     {
       "key": "library",
       "label": "the Library desk (ORKL report cards and stories)",
-      "last_at": "2026-12-15T13:27:09Z",
+      "last_at": "2026-12-15T14:22:11Z",
       "max_min": 360,
-      "age_min": 4,
+      "age_min": 12,
       "state": "ok",
       "heal": ""
     },
     {
       "key": "updaters",
       "label": "updaters",
-      "last_at": "2026-12-15T13:27:31Z",
+      "last_at": "2026-12-15T14:33:00Z",
       "max_min": 2880,
-      "age_min": 3,
+      "age_min": 1,
       "state": "ok",
       "heal": ""
     },
     {
       "key": "followup",
       "label": "the follow-up desk",
-      "last_at": "2026-12-15T12:43:49Z",
+      "last_at": "2026-12-15T13:47:55Z",
       "max_min": 360,
-      "age_min": 47,
+      "age_min": 46,
       "state": "ok",
       "heal": ""
     },
     {
       "key": "grid",
       "label": "the power grid collector",
-      "last_at": "2026-12-15T13:24:03Z",
+      "last_at": "2026-12-15T14:30:39Z",
       "max_min": 120,
-      "age_min": 7,
+      "age_min": 3,
       "state": "ok",
       "heal": "collect.yml"
     },
@@ -245,16 +254,16 @@
       "label": "power outages in the news",
       "last_at": "2026-12-14T22:30:51Z",
       "max_min": 120,
-      "age_min": 900,
+      "age_min": 963,
       "state": "late",
       "heal": "collect.yml"
     },
     {
       "key": "grid-analysis",
       "label": "the power grid analysis",
-      "last_at": "2026-12-15T13:24:03Z",
+      "last_at": "2026-12-15T14:30:39Z",
       "max_min": 120,
-      "age_min": 7,
+      "age_min": 3,
       "state": "ok",
       "heal": "collect.yml"
     },
@@ -263,43 +272,43 @@
       "label": "the grid researchers",
       "last_at": "2026-12-15T06:52:17Z",
       "max_min": 1440,
-      "age_min": 399,
+      "age_min": 462,
       "state": "ok",
       "heal": ""
     },
     {
       "key": "outage",
       "label": "the outage desk",
-      "last_at": "2026-12-15T13:26:25Z",
+      "last_at": "2026-12-15T14:31:58Z",
       "max_min": 360,
-      "age_min": 4,
+      "age_min": 2,
       "state": "ok",
       "heal": ""
     },
     {
       "key": "cve",
       "label": "the CVE corpus",
-      "last_at": "2026-12-15T11:50:10Z",
+      "last_at": "2026-12-15T13:30:59Z",
       "max_min": 180,
-      "age_min": 101,
+      "age_min": 63,
       "state": "ok",
       "heal": "cve.yml"
     },
     {
       "key": "products",
       "label": "the product dictionary (My software matching)",
-      "last_at": "2026-12-15T11:24:55Z",
+      "last_at": "2026-12-15T12:58:11Z",
       "max_min": 360,
-      "age_min": 126,
+      "age_min": 96,
       "state": "ok",
       "heal": "cve.yml"
     },
     {
       "key": "ranges",
       "label": "the CSAF, OSV and KEV range sources (My software matching)",
-      "last_at": "2026-12-15T11:25:02Z",
+      "last_at": "2026-12-15T12:58:22Z",
       "max_min": 360,
-      "age_min": 126,
+      "age_min": 96,
       "state": "ok",
       "heal": "cve.yml"
     },
@@ -308,34 +317,34 @@
       "label": "the My software match build (verdicts measured on the gold set, gates, lookup files)",
       "last_at": "2026-12-15T11:45:45Z",
       "max_min": 360,
-      "age_min": 105,
+      "age_min": 168,
       "state": "ok",
       "heal": "cve.yml"
     },
     {
       "key": "feeds",
       "label": "the vulnerability feeds",
-      "last_at": "2026-12-15T12:52:37Z",
+      "last_at": "2026-12-15T13:44:41Z",
       "max_min": 300,
-      "age_min": 38,
+      "age_min": 49,
       "state": "ok",
       "heal": "feeds.yml"
     },
     {
       "key": "kev",
       "label": "CISA's known-exploited catalog",
-      "last_at": "2026-12-15T12:52:37Z",
+      "last_at": "2026-12-15T13:44:41Z",
       "max_min": 480,
-      "age_min": 38,
+      "age_min": 49,
       "state": "ok",
       "heal": "feeds.yml"
     },
     {
       "key": "context",
       "label": "the map context layers (IODA, GDACS)",
-      "last_at": "2026-12-15T12:52:45Z",
+      "last_at": "2026-12-15T13:46:16Z",
       "max_min": 360,
-      "age_min": 38,
+      "age_min": 48,
       "state": "ok",
       "heal": "feeds.yml"
     },
@@ -344,16 +353,16 @@
       "label": "the World cams camera list (TfL, Caltrans, Fintraffic, Hong Kong TD)",
       "last_at": "2026-12-14T01:48:02Z",
       "max_min": 2160,
-      "age_min": 2143,
-      "state": "ok",
+      "age_min": 2206,
+      "state": "late",
       "heal": "feeds.yml"
     },
     {
       "key": "exploits",
       "label": "the exploit watch",
-      "last_at": "2026-12-15T12:54:29Z",
+      "last_at": "2026-12-15T13:47:48Z",
       "max_min": 480,
-      "age_min": 36,
+      "age_min": 46,
       "state": "ok",
       "heal": "feeds.yml"
     },
@@ -362,14 +371,14 @@
       "label": "the source link check",
       "last_at": "2026-12-13T19:25:55Z",
       "max_min": 12000,
-      "age_min": 2525,
+      "age_min": 2588,
       "state": "ok",
       "heal": "linkcheck.yml"
     },
     {
       "key": "pipecheck",
       "label": "the pipeline check",
-      "last_at": "2026-12-15T13:30:49.533Z",
+      "last_at": "2026-12-15T14:33:56.059Z",
       "max_min": 180,
       "age_min": 0,
       "state": "ok",
@@ -378,9 +387,9 @@
     {
       "key": "breach-registers",
       "label": "the Breach notification registers routine",
-      "last_at": "2026-12-15T13:22:52Z",
+      "last_at": "2026-12-15T14:02:13Z",
       "max_min": 180,
-      "age_min": 8,
+      "age_min": 32,
       "state": "ok",
       "heal": "",
       "derived": true,
@@ -389,9 +398,9 @@
     {
       "key": "crypto-hacks",
       "label": "the Crypto hacks and exploits routine",
-      "last_at": "2026-12-15T13:22:52Z",
+      "last_at": "2026-12-15T14:02:16Z",
       "max_min": 180,
-      "age_min": 8,
+      "age_min": 32,
       "state": "ok",
       "heal": "",
       "derived": true,
@@ -400,9 +409,9 @@
     {
       "key": "psirt",
       "label": "the Vendor security advisories routine",
-      "last_at": "2026-12-15T12:54:50Z",
+      "last_at": "2026-12-15T13:48:06Z",
       "max_min": 480,
-      "age_min": 36,
+      "age_min": 46,
       "state": "ok",
       "heal": "",
       "derived": true,
@@ -411,9 +420,9 @@
     {
       "key": "ics",
       "label": "the Industrial advisories routine",
-      "last_at": "2026-12-15T12:54:29Z",
+      "last_at": "2026-12-15T13:47:48Z",
       "max_min": 480,
-      "age_min": 36,
+      "age_min": 46,
       "state": "ok",
       "heal": "",
       "derived": true,
@@ -422,9 +431,9 @@
     {
       "key": "orkl",
       "label": "the ORKL threat-report library routine",
-      "last_at": "2026-12-15T12:54:39Z",
+      "last_at": "2026-12-15T13:47:57Z",
       "max_min": 1440,
-      "age_min": 36,
+      "age_min": 46,
       "state": "ok",
       "heal": "",
       "derived": true,
@@ -433,9 +442,9 @@
     {
       "key": "scams",
       "label": "the Scam warnings routine",
-      "last_at": "2026-12-15T12:52:45Z",
+      "last_at": "2026-12-15T13:46:16Z",
       "max_min": 480,
-      "age_min": 38,
+      "age_min": 48,
       "state": "ok",
       "heal": "",
       "derived": true,
@@ -446,7 +455,7 @@
       "label": "the Post-quantum readiness tracker routine",
       "last_at": "2026-12-06T01:06:12Z",
       "max_min": 11520,
-      "age_min": 13705,
+      "age_min": 13768,
       "state": "late",
       "heal": "",
       "derived": true,
@@ -455,9 +464,9 @@
     {
       "key": "sort",
       "label": "the Sorting desk routine",
-      "last_at": "2026-12-15T13:16:24Z",
+      "last_at": "2026-12-15T14:31:58Z",
       "max_min": 120,
-      "age_min": 14,
+      "age_min": 2,
       "state": "ok",
       "heal": "",
       "derived": true,
@@ -468,7 +477,7 @@
       "label": "the Verify routine",
       "last_at": "2026-12-15T04:49:39Z",
       "max_min": 1080,
-      "age_min": 521,
+      "age_min": 584,
       "state": "ok",
       "heal": "",
       "derived": true,
@@ -477,9 +486,9 @@
     {
       "key": "report-review",
       "label": "the Report review routine",
-      "last_at": "2026-12-14T14:03:20Z",
+      "last_at": "2026-12-15T13:36:28Z",
       "max_min": 1800,
-      "age_min": 1407,
+      "age_min": 57,
       "state": "ok",
       "heal": "",
       "derived": true,
@@ -490,7 +499,7 @@
       "label": "the Analysis routine",
       "last_at": "2026-12-15T11:26:45Z",
       "max_min": 1800,
-      "age_min": 124,
+      "age_min": 187,
       "state": "ok",
       "heal": "",
       "derived": true,
@@ -501,7 +510,7 @@
       "label": "the Daily brief routine",
       "last_at": "2026-12-15T13:29:57Z",
       "max_min": 840,
-      "age_min": 1,
+      "age_min": 64,
       "state": "ok",
       "heal": "",
       "derived": true,
@@ -512,7 +521,7 @@
       "label": "the Security review routine",
       "last_at": "2026-12-07T21:27:59Z",
       "max_min": 12000,
-      "age_min": 11043,
+      "age_min": 11106,
       "state": "ok",
       "heal": "",
       "derived": true,
@@ -521,9 +530,9 @@
     {
       "key": "triage",
       "label": "the Triage desk routine",
-      "last_at": "2026-12-15T06:56:26Z",
+      "last_at": "2026-12-15T13:32:55Z",
       "max_min": 780,
-      "age_min": 394,
+      "age_min": 61,
       "state": "ok",
       "heal": "",
       "derived": true,
@@ -534,7 +543,7 @@
       "label": "the Regional desk routine",
       "last_at": "2026-12-15T06:59:39Z",
       "max_min": 1800,
-      "age_min": 391,
+      "age_min": 454,
       "state": "ok",
       "heal": "",
       "derived": true,
@@ -545,7 +554,7 @@
       "label": "the Tabletop exercise routine",
       "last_at": "2026-12-04T22:46:18Z",
       "max_min": 12000,
-      "age_min": 15285,
+      "age_min": 15348,
       "state": "late",
       "heal": "",
       "derived": true,
@@ -556,7 +565,7 @@
       "label": "the Advisory desk routine",
       "last_at": "2026-12-15T04:51:41Z",
       "max_min": 1080,
-      "age_min": 519,
+      "age_min": 582,
       "state": "ok",
       "heal": "",
       "derived": true,
@@ -565,9 +574,9 @@
     {
       "key": "analyst",
       "label": "the Exploit analyst routine",
-      "last_at": "2026-12-15T11:28:43Z",
+      "last_at": "2026-12-15T14:31:09Z",
       "max_min": 840,
-      "age_min": 122,
+      "age_min": 3,
       "state": "ok",
       "heal": "",
       "derived": true,
@@ -578,7 +587,7 @@
       "label": "the Source scout routine",
       "last_at": "2026-12-13T05:48:40Z",
       "max_min": 12000,
-      "age_min": 3342,
+      "age_min": 3405,
       "state": "ok",
       "heal": "",
       "derived": true,
@@ -589,7 +598,7 @@
       "label": "the Improver routine",
       "last_at": "2026-12-15T11:18:04Z",
       "max_min": 1800,
-      "age_min": 133,
+      "age_min": 196,
       "state": "ok",
       "heal": "",
       "derived": true,
@@ -597,95 +606,95 @@
     }
   ],
   "status_keys": {
-    "last_collect_at": "2026-12-15T13:30:49Z",
-    "last_collect_new": "2026-12-15T13:30:49Z",
-    "collect_feeds": "2026-12-15T13:30:49Z",
-    "collect_feeds_ok": "2026-12-15T13:30:49Z",
-    "collect_failed": "2026-12-15T13:30:49Z",
-    "last_osint_at": "2026-12-15T13:30:49Z",
-    "last_osint_new": "2026-12-15T13:30:49Z",
-    "last_grid_at": "2026-12-15T13:30:49Z",
-    "last_grid_news_at": "2026-12-15T13:30:49Z",
-    "sweep_planned": "2026-12-15T13:30:49Z",
-    "sweep_handled": "2026-12-15T13:30:49Z",
-    "last_sweep_at": "2026-12-15T13:30:49Z",
-    "last_sweep_added": "2026-12-15T13:30:49Z",
-    "last_sweep_updated": "2026-12-15T13:30:49Z",
-    "last_cve_at": "2026-12-15T13:30:49Z",
-    "cve_total": "2026-12-15T13:30:49Z",
-    "cve_note": "2026-12-15T13:30:49Z",
-    "last_backlog_at": "2026-12-15T13:30:49Z",
-    "last_kev_at": "2026-12-15T13:30:49Z",
-    "last_feeds_at": "2026-12-15T13:30:49Z",
-    "last_context_at": "2026-12-15T13:30:49Z",
-    "last_exploits_at": "2026-12-15T13:30:49Z",
-    "last_followup_at": "2026-12-15T13:30:49Z",
-    "followup_note": "2026-12-15T13:30:49Z",
-    "last_fuse_at": "2026-12-15T13:30:49Z",
-    "stories_open": "2026-12-15T13:30:49Z",
-    "stories_corroborated": "2026-12-15T13:30:49Z",
-    "stories_claims": "2026-12-15T13:30:49Z",
-    "leads_72h": "2026-12-15T13:30:49Z",
-    "last_triage_at": "2026-12-15T13:30:49Z",
-    "last_review_at": "2026-12-15T13:30:49Z",
-    "last_analyst_at": "2026-12-15T13:30:49Z",
-    "last_linkcheck_at": "2026-12-15T13:30:49Z",
-    "last_validation_at": "2026-12-15T13:30:49Z",
-    "last_reports_at": "2026-12-15T13:30:49Z",
-    "last_analysis_at": "2026-12-15T13:30:49Z",
-    "last_brief_at": "2026-12-15T13:30:49Z",
-    "last_regional_at": "2026-12-15T13:30:49Z",
-    "last_tabletop_at": "2026-12-15T13:30:49Z",
-    "last_advisory_at": "2026-12-15T13:30:49Z",
-    "last_improver_at": "2026-12-15T13:30:49Z",
-    "last_grid_research_at": "2026-12-15T13:30:49Z",
-    "last_outage_at": "2026-12-15T13:30:49Z",
-    "outage_note": "2026-12-15T13:30:49Z",
-    "last_moderator_at": "2026-12-15T13:30:49Z",
-    "moderator_note": "2026-12-15T13:30:49Z",
-    "last_validation_checked": "2026-12-15T13:30:49Z",
-    "validation_note": "2026-12-15T13:30:49Z",
-    "health": "2026-12-15T13:30:49Z",
-    "last_breaches_at": "2026-12-15T13:30:49Z",
-    "last_breaches_new": "2026-12-15T13:30:49Z",
-    "last_lead_triage_at": "2026-12-15T13:30:49Z",
-    "last_backlog_auto_at": "2026-12-15T13:30:49Z",
-    "last_researcher_at": "2026-12-15T13:30:49Z",
-    "last_updater_at": "2026-12-15T13:30:49Z",
-    "last_claims_at": "2026-12-15T13:30:49Z",
-    "claims_note": "2026-12-15T13:30:49Z",
-    "last_reviewer_at": "2026-12-15T13:30:49Z",
-    "last_gdelt_gkg_at": "2026-12-15T13:30:49Z",
-    "last_gdelt_gkg_new": "2026-12-15T13:30:49Z",
-    "last_pipecheck_at": "2026-12-15T13:30:49Z",
-    "pipecheck_note": "2026-12-15T13:30:49Z",
-    "last_scams_at": "2026-12-15T13:30:49Z",
-    "scams_sources_ok": "2026-12-15T13:30:49Z",
-    "scams_sources": "2026-12-15T13:30:49Z",
-    "last_ics_at": "2026-12-15T13:30:49Z",
-    "last_psirt_at": "2026-12-15T13:30:49Z",
-    "psirt_note": "2026-12-15T13:30:49Z",
-    "last_x_leads_at": "2026-12-15T13:30:49Z",
-    "last_security_review_at": "2026-12-15T13:30:49Z",
-    "last_scout_at": "2026-12-15T13:30:49Z",
-    "last_crypto_hacks_at": "2026-12-15T13:30:49Z",
-    "last_crypto_hacks_new": "2026-12-15T13:30:49Z",
-    "last_orkl_at": "2026-12-15T13:30:49Z",
-    "last_library_at": "2026-12-15T13:30:49Z",
-    "library_note": "2026-12-15T13:30:49Z",
-    "last_products_at": "2026-12-15T13:30:49Z",
-    "products_note": "2026-12-15T13:30:49Z",
-    "last_ranges_at": "2026-12-15T13:30:49Z",
-    "ranges_note": "2026-12-15T13:30:49Z",
-    "match_build_note": "2026-12-15T13:30:49Z",
-    "last_match_alias_at": "2026-12-15T13:30:49Z",
-    "match_alias_note": "2026-12-15T13:30:49Z",
-    "last_match_range_at": "2026-12-15T13:30:49Z",
-    "match_range_note": "2026-12-15T13:30:49Z",
-    "last_match_build_at": "2026-12-15T13:30:49Z",
-    "last_cams_at": "2026-12-15T13:30:49Z",
-    "last_sort_at": "2026-12-15T13:30:49Z",
-    "last_pq_tracker_at": "2026-12-15T13:30:49Z"
+    "last_collect_at": "2026-12-15T14:33:56Z",
+    "last_collect_new": "2026-12-15T14:33:56Z",
+    "collect_feeds": "2026-12-15T14:33:56Z",
+    "collect_feeds_ok": "2026-12-15T14:33:56Z",
+    "collect_failed": "2026-12-15T14:33:56Z",
+    "last_osint_at": "2026-12-15T14:33:56Z",
+    "last_osint_new": "2026-12-15T14:33:56Z",
+    "last_grid_at": "2026-12-15T14:33:56Z",
+    "last_grid_news_at": "2026-12-15T14:33:56Z",
+    "sweep_planned": "2026-12-15T14:33:56Z",
+    "sweep_handled": "2026-12-15T14:33:56Z",
+    "last_sweep_at": "2026-12-15T14:33:56Z",
+    "last_sweep_added": "2026-12-15T14:33:56Z",
+    "last_sweep_updated": "2026-12-15T14:33:56Z",
+    "last_cve_at": "2026-12-15T14:33:56Z",
+    "cve_total": "2026-12-15T14:33:56Z",
+    "cve_note": "2026-12-15T14:33:56Z",
+    "last_backlog_at": "2026-12-15T14:33:56Z",
+    "last_kev_at": "2026-12-15T14:33:56Z",
+    "last_feeds_at": "2026-12-15T14:33:56Z",
+    "last_context_at": "2026-12-15T14:33:56Z",
+    "last_exploits_at": "2026-12-15T14:33:56Z",
+    "last_followup_at": "2026-12-15T14:33:56Z",
+    "followup_note": "2026-12-15T14:33:56Z",
+    "last_fuse_at": "2026-12-15T14:33:56Z",
+    "stories_open": "2026-12-15T14:33:56Z",
+    "stories_corroborated": "2026-12-15T14:33:56Z",
+    "stories_claims": "2026-12-15T14:33:56Z",
+    "leads_72h": "2026-12-15T14:33:56Z",
+    "last_triage_at": "2026-12-15T14:33:56Z",
+    "last_review_at": "2026-12-15T14:33:56Z",
+    "last_analyst_at": "2026-12-15T14:33:56Z",
+    "last_linkcheck_at": "2026-12-15T14:33:56Z",
+    "last_validation_at": "2026-12-15T14:33:56Z",
+    "last_reports_at": "2026-12-15T14:33:56Z",
+    "last_analysis_at": "2026-12-15T14:33:56Z",
+    "last_brief_at": "2026-12-15T14:33:56Z",
+    "last_regional_at": "2026-12-15T14:33:56Z",
+    "last_tabletop_at": "2026-12-15T14:33:56Z",
+    "last_advisory_at": "2026-12-15T14:33:56Z",
+    "last_improver_at": "2026-12-15T14:33:56Z",
+    "last_grid_research_at": "2026-12-15T14:33:56Z",
+    "last_outage_at": "2026-12-15T14:33:56Z",
+    "outage_note": "2026-12-15T14:33:56Z",
+    "last_moderator_at": "2026-12-15T14:33:56Z",
+    "moderator_note": "2026-12-15T14:33:56Z",
+    "last_validation_checked": "2026-12-15T14:33:56Z",
+    "validation_note": "2026-12-15T14:33:56Z",
+    "health": "2026-12-15T14:33:56Z",
+    "last_breaches_at": "2026-12-15T14:33:56Z",
+    "last_breaches_new": "2026-12-15T14:33:56Z",
+    "last_lead_triage_at": "2026-12-15T14:33:56Z",
+    "last_backlog_auto_at": "2026-12-15T14:33:56Z",
+    "last_researcher_at": "2026-12-15T14:33:56Z",
+    "last_updater_at": "2026-12-15T14:33:56Z",
+    "last_claims_at": "2026-12-15T14:33:56Z",
+    "claims_note": "2026-12-15T14:33:56Z",
+    "last_reviewer_at": "2026-12-15T14:33:56Z",
+    "last_gdelt_gkg_at": "2026-12-15T14:33:56Z",
+    "last_gdelt_gkg_new": "2026-12-15T14:33:56Z",
+    "last_pipecheck_at": "2026-12-15T14:33:56Z",
+    "pipecheck_note": "2026-12-15T14:33:56Z",
+    "last_scams_at": "2026-12-15T14:33:56Z",
+    "scams_sources_ok": "2026-12-15T14:33:56Z",
+    "scams_sources": "2026-12-15T14:33:56Z",
+    "last_ics_at": "2026-12-15T14:33:56Z",
+    "last_psirt_at": "2026-12-15T14:33:56Z",
+    "psirt_note": "2026-12-15T14:33:56Z",
+    "last_x_leads_at": "2026-12-15T14:33:56Z",
+    "last_security_review_at": "2026-12-15T14:33:56Z",
+    "last_scout_at": "2026-12-15T14:33:56Z",
+    "last_crypto_hacks_at": "2026-12-15T14:33:56Z",
+    "last_crypto_hacks_new": "2026-12-15T14:33:56Z",
+    "last_orkl_at": "2026-12-15T14:33:56Z",
+    "last_library_at": "2026-12-15T14:33:56Z",
+    "library_note": "2026-12-15T14:33:56Z",
+    "last_products_at": "2026-12-15T14:33:56Z",
+    "products_note": "2026-12-15T14:33:56Z",
+    "last_ranges_at": "2026-12-15T14:33:56Z",
+    "ranges_note": "2026-12-15T14:33:56Z",
+    "match_build_note": "2026-12-15T14:33:56Z",
+    "last_match_alias_at": "2026-12-15T14:33:56Z",
+    "match_alias_note": "2026-12-15T14:33:56Z",
+    "last_match_range_at": "2026-12-15T14:33:56Z",
+    "match_range_note": "2026-12-15T14:33:56Z",
+    "last_match_build_at": "2026-12-15T14:33:56Z",
+    "last_cams_at": "2026-12-15T14:33:56Z",
+    "last_sort_at": "2026-12-15T14:33:56Z",
+    "last_pq_tracker_at": "2026-12-15T14:33:56Z"
   },
   "status_key_count": 89,
   "unreviewed": {
@@ -706,9 +715,9 @@
     }
   ],
   "leads": {
-    "today": 4916,
+    "today": 5112,
     "median": 8641,
-    "projected": 8731,
+    "projected": 8423,
     "abnormal": false
   },
   "size_history": [
@@ -806,7 +815,7 @@
     },
     {
       "date": "2026-12-15",
-      "bytes": 474590314
+      "bytes": 475170184
     }
   ],
   "feeds_failing": [
@@ -815,7 +824,7 @@
       "fails": 25,
       "since": "2026-12-05T00:25:53Z",
       "error": "HTTP 403 (refuses automated readers; not retried)",
-      "days": 10.5,
+      "days": 10.6,
       "next_try_at": "2026-12-15T20:38:29Z"
     },
     {
@@ -831,7 +840,7 @@
       "fails": 31,
       "since": "2026-12-01T21:58:42Z",
       "error": "HTTP 403 (refuses automated readers; not retried)",
-      "days": 13.6,
+      "days": 13.7,
       "next_try_at": "2026-12-15T20:38:29Z"
     },
     {
@@ -887,7 +896,7 @@
       "fails": 40,
       "since": "2026-11-26T17:51:54Z",
       "error": "HTTP 403 (refuses automated readers; not retried)",
-      "days": 18.8,
+      "days": 18.9,
       "next_try_at": "2026-12-15T20:38:29Z"
     },
     {
@@ -911,7 +920,7 @@
       "fails": 7,
       "since": "2026-12-15T00:39:13Z",
       "error": "HTTP 403 (refuses automated readers; not retried)",
-      "days": 0.5,
+      "days": 0.6,
       "next_try_at": "2026-12-15T20:19:53Z"
     },
     {
@@ -919,7 +928,7 @@
       "fails": 6,
       "since": "2026-12-15T05:19:31Z",
       "error": "HTTP 403 (refuses automated readers; not retried)",
-      "days": 0.3,
+      "days": 0.4,
       "next_try_at": "2026-12-15T16:38:07Z"
     },
     {
@@ -927,7 +936,7 @@
       "fails": 6,
       "since": "2026-12-15T05:19:31Z",
       "error": "HTTP 403 (refuses automated readers; not retried)",
-      "days": 0.3,
+      "days": 0.4,
       "next_try_at": "2026-12-15T16:38:07Z"
     },
     {
@@ -935,7 +944,7 @@
       "fails": 7,
       "since": "2026-12-15T00:39:13Z",
       "error": "HTTP 403 (refuses automated readers; not retried)",
-      "days": 0.5,
+      "days": 0.6,
       "next_try_at": "2026-12-15T20:19:53Z"
     },
     {
@@ -951,7 +960,7 @@
       "fails": 7,
       "since": "2026-12-15T00:39:13Z",
       "error": "HTTP 403 (refuses automated readers; not retried)",
-      "days": 0.5,
+      "days": 0.6,
       "next_try_at": "2026-12-15T20:19:53Z"
     },
     {
@@ -959,7 +968,7 @@
       "fails": 9,
       "since": "2026-12-14T03:41:40Z",
       "error": "UND_ERR_CONNECT_TIMEOUT",
-      "days": 1.4,
+      "days": 1.5,
       "next_try_at": "2026-12-16T00:19:53Z"
     },
     {
@@ -975,7 +984,7 @@
       "fails": 7,
       "since": "2026-12-15T03:31:17Z",
       "error": "HTTP 403 (refuses automated readers; not retried)",
-      "days": 0.4,
+      "days": 0.5,
       "next_try_at": "2026-12-15T21:21:39Z"
     },
     {
@@ -991,7 +1000,7 @@
       "fails": 9,
       "since": "2026-12-14T05:27:52Z",
       "error": "HTTP 403 (refuses automated readers; not retried)",
-      "days": 1.3,
+      "days": 1.4,
       "next_try_at": "2026-12-16T01:21:39Z"
     },
     {
@@ -999,7 +1008,7 @@
       "fails": 12,
       "since": "2026-12-12T17:42:08Z",
       "error": "HTTP 502",
-      "days": 2.8,
+      "days": 2.9,
       "next_try_at": "2026-12-16T01:21:39Z"
     },
     {
@@ -1015,7 +1024,7 @@
       "fails": 7,
       "since": "2026-12-15T00:39:13Z",
       "error": "HTTP 403 (refuses automated readers; not retried)",
-      "days": 0.5,
+      "days": 0.6,
       "next_try_at": "2026-12-15T20:19:53Z"
     },
     {
@@ -1031,7 +1040,7 @@
       "fails": 7,
       "since": "2026-12-15T00:39:13Z",
       "error": "HTTP 403 (refuses automated readers; not retried)",
-      "days": 0.5,
+      "days": 0.6,
       "next_try_at": "2026-12-15T20:19:53Z"
     },
     {
@@ -1047,7 +1056,7 @@
       "fails": 7,
       "since": "2026-12-15T00:39:13Z",
       "error": "HTTP 403 (refuses automated readers; not retried)",
-      "days": 0.5,
+      "days": 0.6,
       "next_try_at": "2026-12-15T20:19:53Z"
     },
     {
@@ -1060,18 +1069,18 @@
     },
     {
       "name": "The Red Guild",
-      "fails": 5,
+      "fails": 6,
       "since": "2026-12-15T06:29:43Z",
       "error": "HTTP 403 (refuses automated readers; not retried)",
       "days": 0.3,
-      "next_try_at": "2026-12-15T13:30:51Z"
+      "next_try_at": "2026-12-15T18:01:00Z"
     },
     {
       "name": "Coinpedia Hacks",
       "fails": 8,
       "since": "2026-12-14T05:27:52Z",
       "error": "HTTP 403 (refuses automated readers; not retried)",
-      "days": 1.3,
+      "days": 1.4,
       "next_try_at": "2026-12-15T14:00:17Z"
     },
     {
@@ -1127,7 +1136,7 @@
       "fails": 7,
       "since": "2026-12-15T03:31:17Z",
       "error": "HTTP 403 (refuses automated readers; not retried)",
-      "days": 0.4,
+      "days": 0.5,
       "next_try_at": "2026-12-15T21:21:39Z"
     },
     {
@@ -1167,31 +1176,31 @@
       "fails": 8,
       "since": "2026-12-14T12:42:34Z",
       "error": "HTTP 403 (refuses automated readers; not retried)",
-      "days": 1,
+      "days": 1.1,
       "next_try_at": "2026-12-15T23:30:51Z"
     },
     {
       "name": "Pobjeda (Montenegro)",
-      "fails": 3,
+      "fails": 4,
       "since": "2026-12-15T10:08:31Z",
       "error": "HTTP 403 (refuses automated readers; not retried)",
-      "days": 0.1,
-      "next_try_at": "2026-12-15T13:08:07Z"
+      "days": 0.2,
+      "next_try_at": "2026-12-15T15:01:00Z"
     },
     {
       "name": "Ziare.com (Romania)",
-      "fails": 3,
+      "fails": 4,
       "since": "2026-12-15T10:08:31Z",
       "error": "HTTP 403 (refuses automated readers; not retried)",
-      "days": 0.1,
-      "next_try_at": "2026-12-15T13:08:07Z"
+      "days": 0.2,
+      "next_try_at": "2026-12-15T15:01:00Z"
     },
     {
       "name": "Wall-Street Tech (Romania)",
       "fails": 19,
       "since": "2026-12-08T09:54:52Z",
       "error": "HTTP 403 (refuses automated readers; not retried)",
-      "days": 7.1,
+      "days": 7.2,
       "next_try_at": "2026-12-15T17:11:56Z"
     },
     {
@@ -1215,7 +1224,7 @@
       "fails": 8,
       "since": "2026-12-14T05:27:52Z",
       "error": "HTTP 403 (refuses automated readers; not retried)",
-      "days": 1.3,
+      "days": 1.4,
       "next_try_at": "2026-12-15T14:00:17Z"
     },
     {
@@ -1239,7 +1248,7 @@
       "fails": 8,
       "since": "2026-12-14T05:27:52Z",
       "error": "HTTP 403 (refuses automated readers; not retried)",
-      "days": 1.3,
+      "days": 1.4,
       "next_try_at": "2026-12-15T14:00:17Z"
     },
     {
@@ -1287,7 +1296,7 @@
       "fails": 15,
       "since": "2026-12-10T17:54:53Z",
       "error": "HTTP 404",
-      "days": 4.8,
+      "days": 4.9,
       "next_try_at": "2026-12-15T19:43:04Z"
     },
     {
@@ -1303,7 +1312,7 @@
       "fails": 9,
       "since": "2026-12-13T22:43:51Z",
       "error": "HTTP 404",
-      "days": 1.6,
+      "days": 1.7,
       "next_try_at": "2026-12-15T20:08:03Z"
     },
     {
@@ -1319,7 +1328,7 @@
       "fails": 8,
       "since": "2026-12-14T12:42:34Z",
       "error": "HTTP 403 (refuses automated readers; not retried)",
-      "days": 1,
+      "days": 1.1,
       "next_try_at": "2026-12-15T23:30:51Z"
     },
     {
@@ -1327,23 +1336,15 @@
       "fails": 8,
       "since": "2026-12-14T12:42:34Z",
       "error": "HTTP 403 (refuses automated readers; not retried)",
-      "days": 1,
+      "days": 1.1,
       "next_try_at": "2026-12-15T23:30:51Z"
-    },
-    {
-      "name": "Bolivia Bolivia Verifica",
-      "fails": 3,
-      "since": "2026-12-15T10:08:31Z",
-      "error": "UND_ERR_CONNECT_TIMEOUT",
-      "days": 0.1,
-      "next_try_at": "2026-12-15T13:08:07Z"
     },
     {
       "name": "Mexico News Daily tech",
       "fails": 21,
       "since": "2026-12-07T15:27:10Z",
       "error": "HTTP 403 (refuses automated readers; not retried)",
-      "days": 7.9,
+      "days": 8,
       "next_try_at": "2026-12-15T20:38:29Z"
     },
     {
@@ -1367,7 +1368,7 @@
       "fails": 9,
       "since": "2026-12-14T00:31:55Z",
       "error": "HTTP 404",
-      "days": 1.5,
+      "days": 1.6,
       "next_try_at": "2026-12-15T22:01:37Z"
     },
     {
@@ -1388,18 +1389,18 @@
     },
     {
       "name": "Zaman Al Wasl (Syria)",
-      "fails": 3,
+      "fails": 4,
       "since": "2026-12-15T10:08:31Z",
       "error": "HTTP 403 (refuses automated readers; not retried)",
-      "days": 0.1,
-      "next_try_at": "2026-12-15T13:08:07Z"
+      "days": 0.2,
+      "next_try_at": "2026-12-15T15:01:00Z"
     },
     {
       "name": "Turkmenistan.gov.tm",
       "fails": 19,
       "since": "2026-12-08T07:54:34Z",
       "error": "HTTP 404",
-      "days": 7.2,
+      "days": 7.3,
       "next_try_at": "2026-12-15T17:11:56Z"
     },
     {
@@ -1407,16 +1408,16 @@
       "fails": 8,
       "since": "2026-12-14T12:42:34Z",
       "error": "HTTP 403 (refuses automated readers; not retried)",
-      "days": 1,
+      "days": 1.1,
       "next_try_at": "2026-12-15T23:30:51Z"
     },
     {
       "name": "TeknoBurada (Turkey)",
-      "fails": 3,
+      "fails": 4,
       "since": "2026-12-15T10:08:31Z",
       "error": "HTTP 403 (refuses automated readers; not retried)",
-      "days": 0.1,
-      "next_try_at": "2026-12-15T13:08:07Z"
+      "days": 0.2,
+      "next_try_at": "2026-12-15T15:01:00Z"
     },
     {
       "name": "Public Radio Armenia",
@@ -1455,7 +1456,7 @@
       "fails": 45,
       "since": "2026-11-24T08:09:34Z",
       "error": "HTTP 403 (refuses automated readers; not retried)",
-      "days": 21.2,
+      "days": 21.3,
       "next_try_at": "2026-12-15T20:38:29Z"
     },
     {
@@ -1519,7 +1520,7 @@
       "fails": 44,
       "since": "2026-11-24T13:09:59Z",
       "error": "HTTP 403 (refuses automated readers; not retried)",
-      "days": 21,
+      "days": 21.1,
       "next_try_at": "2026-12-15T20:38:29Z"
     },
     {
@@ -1559,7 +1560,7 @@
       "fails": 8,
       "since": "2026-12-14T07:33:31Z",
       "error": "HTTP 403 (refuses automated readers; not retried)",
-      "days": 1.2,
+      "days": 1.3,
       "next_try_at": "2026-12-15T17:19:31Z"
     },
     {
@@ -1567,7 +1568,7 @@
       "fails": 15,
       "since": "2026-12-10T19:42:48Z",
       "error": "HTTP 403 (refuses automated readers; not retried)",
-      "days": 4.7,
+      "days": 4.8,
       "next_try_at": "2026-12-15T23:30:51Z"
     },
     {
@@ -1583,7 +1584,7 @@
       "fails": 3,
       "since": "2026-12-15T10:20:45Z",
       "error": "HTTP 429",
-      "days": 0.1,
+      "days": 0.2,
       "next_try_at": "2026-12-15T13:51:40Z"
     },
     {
@@ -1591,7 +1592,7 @@
       "fails": 8,
       "since": "2026-12-14T07:33:31Z",
       "error": "HTTP 403 (refuses automated readers; not retried)",
-      "days": 1.2,
+      "days": 1.3,
       "next_try_at": "2026-12-15T18:29:43Z"
     },
     {
@@ -1604,11 +1605,11 @@
     },
     {
       "name": "Medical Brief (ZA)",
-      "fails": 4,
+      "fails": 5,
       "since": "2026-12-15T08:08:03Z",
       "error": "HTTP 403 (refuses automated readers; not retried)",
-      "days": 0.2,
-      "next_try_at": "2026-12-15T13:19:53Z"
+      "days": 0.3,
+      "next_try_at": "2026-12-15T16:01:00Z"
     },
     {
       "name": "Sedona Red Rock News (Sedona, AZ)",
@@ -1623,7 +1624,7 @@
       "fails": 8,
       "since": "2026-12-14T07:33:31Z",
       "error": "HTTP 403 (refuses automated readers; not retried)",
-      "days": 1.2,
+      "days": 1.3,
       "next_try_at": "2026-12-15T18:29:43Z"
     },
     {
@@ -1639,7 +1640,7 @@
       "fails": 24,
       "since": "2026-12-05T10:39:28Z",
       "error": "HTTP 403 (refuses automated readers; not retried)",
-      "days": 10.1,
+      "days": 10.2,
       "next_try_at": "2026-12-15T20:38:29Z"
     },
     {
@@ -1647,7 +1648,7 @@
       "fails": 8,
       "since": "2026-12-14T08:13:49Z",
       "error": "HTTP 403 (refuses automated readers; not retried)",
-      "days": 1.2,
+      "days": 1.3,
       "next_try_at": "2026-12-15T18:29:43Z"
     },
     {
@@ -1671,7 +1672,7 @@
       "fails": 8,
       "since": "2026-12-14T08:13:49Z",
       "error": "HTTP 403 (refuses automated readers; not retried)",
-      "days": 1.2,
+      "days": 1.3,
       "next_try_at": "2026-12-15T18:29:43Z"
     },
     {
@@ -1687,7 +1688,7 @@
       "fails": 8,
       "since": "2026-12-14T08:13:49Z",
       "error": "HTTP 403 (refuses automated readers; not retried)",
-      "days": 1.2,
+      "days": 1.3,
       "next_try_at": "2026-12-15T18:29:43Z"
     },
     {
@@ -1719,7 +1720,7 @@
       "fails": 8,
       "since": "2026-12-14T08:13:49Z",
       "error": "HTTP 403 (refuses automated readers; not retried)",
-      "days": 1.2,
+      "days": 1.3,
       "next_try_at": "2026-12-15T18:29:43Z"
     },
     {
@@ -1727,7 +1728,7 @@
       "fails": 37,
       "since": "2026-11-28T22:09:03Z",
       "error": "HTTP 403 (refuses automated readers; not retried)",
-      "days": 16.6,
+      "days": 16.7,
       "next_try_at": "2026-12-15T20:38:29Z"
     },
     {
@@ -1735,7 +1736,7 @@
       "fails": 9,
       "since": "2026-12-14T03:20:27Z",
       "error": "HTTP 403 (refuses automated readers; not retried)",
-      "days": 1.4,
+      "days": 1.5,
       "next_try_at": "2026-12-16T00:19:53Z"
     },
     {
@@ -1743,7 +1744,7 @@
       "fails": 41,
       "since": "2026-11-25T22:31:37Z",
       "error": "UNABLE_TO_VERIFY_LEAF_SIGNATURE",
-      "days": 19.6,
+      "days": 19.7,
       "next_try_at": "2026-12-15T20:38:29Z"
     },
     {
@@ -1759,7 +1760,7 @@
       "fails": 8,
       "since": "2026-12-14T08:13:49Z",
       "error": "HTTP 403 (refuses automated readers; not retried)",
-      "days": 1.2,
+      "days": 1.3,
       "next_try_at": "2026-12-15T18:29:43Z"
     },
     {
@@ -1791,7 +1792,7 @@
       "fails": 43,
       "since": "2026-11-25T02:49:47Z",
       "error": "HTTP 403 (refuses automated readers; not retried)",
-      "days": 20.4,
+      "days": 20.5,
       "next_try_at": "2026-12-15T20:38:29Z"
     },
     {
@@ -1807,7 +1808,7 @@
       "fails": 15,
       "since": "2026-12-10T19:42:47Z",
       "error": "HTTP 404",
-      "days": 4.7,
+      "days": 4.8,
       "next_try_at": "2026-12-15T20:38:29Z"
     },
     {
@@ -1815,7 +1816,7 @@
       "fails": 25,
       "since": "2026-12-04T00:23:48Z",
       "error": "HTTP 403 (refuses automated readers; not retried)",
-      "days": 11.5,
+      "days": 11.6,
       "next_try_at": "2026-12-15T20:38:29Z"
     },
     {
@@ -1823,7 +1824,7 @@
       "fails": 15,
       "since": "2026-12-10T19:42:47Z",
       "error": "HTTP 404",
-      "days": 4.7,
+      "days": 4.8,
       "next_try_at": "2026-12-15T23:30:51Z"
     },
     {
@@ -1831,7 +1832,7 @@
       "fails": 15,
       "since": "2026-12-10T19:42:47Z",
       "error": "HTTP 404",
-      "days": 4.7,
+      "days": 4.8,
       "next_try_at": "2026-12-15T23:30:51Z"
     },
     {
@@ -1855,7 +1856,7 @@
       "fails": 17,
       "since": "2026-12-09T14:55:05Z",
       "error": "UND_ERR_CONNECT_TIMEOUT",
-      "days": 5.9,
+      "days": 6,
       "next_try_at": "2026-12-15T20:38:29Z"
     },
     {
@@ -1871,7 +1872,7 @@
       "fails": 7,
       "since": "2026-12-15T00:39:13Z",
       "error": "HTTP 403 (refuses automated readers; not retried)",
-      "days": 0.5,
+      "days": 0.6,
       "next_try_at": "2026-12-15T20:19:53Z"
     },
     {
@@ -1887,7 +1888,7 @@
       "fails": 7,
       "since": "2026-12-15T00:39:13Z",
       "error": "HTTP 403 (refuses automated readers; not retried)",
-      "days": 0.5,
+      "days": 0.6,
       "next_try_at": "2026-12-15T20:19:53Z"
     },
     {
@@ -1895,7 +1896,7 @@
       "fails": 7,
       "since": "2026-12-15T00:39:13Z",
       "error": "HTTP 403 (refuses automated readers; not retried)",
-      "days": 0.5,
+      "days": 0.6,
       "next_try_at": "2026-12-15T20:19:53Z"
     },
     {
@@ -1903,7 +1904,7 @@
       "fails": 7,
       "since": "2026-12-15T00:39:13Z",
       "error": "HTTP 403 (refuses automated readers; not retried)",
-      "days": 0.5,
+      "days": 0.6,
       "next_try_at": "2026-12-15T20:19:53Z"
     },
     {
@@ -1911,7 +1912,7 @@
       "fails": 7,
       "since": "2026-12-15T00:39:13Z",
       "error": "HTTP 403 (refuses automated readers; not retried)",
-      "days": 0.5,
+      "days": 0.6,
       "next_try_at": "2026-12-15T20:19:53Z"
     },
     {
@@ -1919,7 +1920,7 @@
       "fails": 8,
       "since": "2026-12-14T12:42:34Z",
       "error": "HTTP 403 (refuses automated readers; not retried)",
-      "days": 1,
+      "days": 1.1,
       "next_try_at": "2026-12-15T23:30:51Z"
     },
     {
@@ -1927,7 +1928,7 @@
       "fails": 8,
       "since": "2026-12-14T12:42:34Z",
       "error": "HTTP 403 (refuses automated readers; not retried)",
-      "days": 1,
+      "days": 1.1,
       "next_try_at": "2026-12-15T23:30:51Z"
     },
     {
@@ -1935,7 +1936,7 @@
       "fails": 8,
       "since": "2026-12-14T12:42:34Z",
       "error": "HTTP 403 (refuses automated readers; not retried)",
-      "days": 1,
+      "days": 1.1,
       "next_try_at": "2026-12-15T23:30:51Z"
     },
     {
@@ -1943,7 +1944,7 @@
       "fails": 8,
       "since": "2026-12-14T12:42:34Z",
       "error": "HTTP 403 (refuses automated readers; not retried)",
-      "days": 1,
+      "days": 1.1,
       "next_try_at": "2026-12-15T23:30:51Z"
     },
     {
@@ -1956,35 +1957,43 @@
     },
     {
       "name": "iWitness News Politics (St Vincent)",
-      "fails": 5,
+      "fails": 6,
       "since": "2026-12-15T06:29:43Z",
       "error": "HTTP 403 (refuses automated readers; not retried)",
       "days": 0.3,
-      "next_try_at": "2026-12-15T13:30:51Z"
+      "next_try_at": "2026-12-15T18:01:00Z"
     },
     {
       "name": "TT Chamber of Commerce (Trinidad and Tobago)",
-      "fails": 5,
+      "fails": 6,
       "since": "2026-12-15T06:29:43Z",
       "error": "HTTP 403 (refuses automated readers; not retried)",
       "days": 0.3,
-      "next_try_at": "2026-12-15T13:30:51Z"
+      "next_try_at": "2026-12-15T18:01:00Z"
     },
     {
       "name": "Dagblad De West (Suriname)",
-      "fails": 5,
+      "fails": 6,
       "since": "2026-12-15T06:29:43Z",
       "error": "HTTP 403 (refuses automated readers; not retried)",
       "days": 0.3,
-      "next_try_at": "2026-12-15T13:30:51Z"
+      "next_try_at": "2026-12-15T18:01:00Z"
     },
     {
       "name": "Royal University of Bhutan (Bhutan)",
       "fails": 8,
       "since": "2026-12-14T05:27:52Z",
       "error": "ETIMEDOUT",
-      "days": 1.3,
+      "days": 1.4,
       "next_try_at": "2026-12-15T14:00:17Z"
+    },
+    {
+      "name": "Radio Monaco (Monaco)",
+      "fails": 3,
+      "since": "2026-12-15T11:30:51Z",
+      "error": "HTTP 403 (refuses automated readers; not retried)",
+      "days": 0.1,
+      "next_try_at": "2026-12-15T14:31:00Z"
     },
     {
       "name": "Comu d'Ordino (Andorra)",
@@ -2405,12 +2414,12 @@
     "broken": 3
   },
   "healed": {
-    "feeds.yml": "2026-12-14T01:01:06Z",
-    "collect.yml": "2026-12-15T12:33:57Z",
+    "feeds.yml": "2026-12-15T14:34:09Z",
+    "collect.yml": "2026-12-15T14:34:09Z",
     "cve.yml": "2026-12-15T11:32:36Z"
   },
   "alerts": {
-    "at": "2026-12-15T13:31:08Z",
+    "at": "2026-12-15T14:34:13Z",
     "open": 9
   }
 }

@@ -1,34 +1,42 @@
 {
-  "job": "updater",
+  "job": "update-u1",
   "started_at": "2026-12-15",
   "finished_at": "2026-12-15",
-  "model": "claude-sonnet-5-5",
   "updated": [],
   "unchanged": [
-    "dailyherald.com (AP copy, already cited via AOL)"
+    "telemundo (AP copy)",
+    "sploitus PoC listing (aggregator, original repo not read)"
   ],
   "unrelated": [],
-  "unreachable": [
-    "eptrail.com",
-    "mudgeeguardian.com.au (403)",
-    "maitlandmercury.com.au (403)"
-  ],
   "pages_read": [
     {
-      "url": "https://www.dailyherald.com/2026/12/14/cyberattacks-government-agencies/",
-      "title": "AP copy",
-      "used_in": "reuters-us-agencies-ai-hacking-wave-iis-2026-12"
+      "url": "https://www.telemundohouston.com/noticias/eeuu/hackers-falla-seguridad-microsoft-ataque-agencias/2595543/",
+      "title": "Hackers explotan falla de Microsoft",
+      "used_in": "none"
     }
   ],
-  "notes": "build --check fails only on another job's file (cve-2026-151413-weison-tech-yii2-cms-rbac-ruleName-2026-12.json: file name has capitals); not touched. eptrail.com could not be fetched by the tool; the two Australian AAP copies returned 403.",
   "open_leads": [
     {
-      "title": "AP adds firm figures (Infrawatch: more than 80 servers; SOCRadar: more than 30 states)",
-      "url": "https://www.dailyherald.com/2026/12/14/cyberattacks-government-agencies/",
-      "note": "not added; could be added to the IIS event",
+      "title": "OpenNMS CVE-2026-149771 public PoC",
+      "url": "https://sploitus.com/exploit?id=9C7B5659-091C-5640-BD4D-25E56344DEE1",
+      "note": "Sploitus lists a PoC; find original repo before adding poc-public",
+      "priority": "medium"
+    },
+    {
+      "title": "AP agencies IIS: Infrawatch/SOCRadar/Hudson Rock details, Microsoft disclosure 8 Dec",
+      "url": "https://www.aol.com/articles/hackers-exploited-microsoft-flaw-target-232546000.html",
+      "note": "possible update from AP English text",
       "priority": "low"
     }
   ],
+  "failed_sites": [
+    "chicagotribune.com",
+    "dailylocal.com",
+    "twincities.com",
+    "perthnow.com.au",
+    "moreechampion.com.au (403)"
+  ],
+  "notes": "Fetch tool refused several domains; those pages recorded unreachable.",
   "worker_role": "updater",
   "worker_model": "sonnet"
 }

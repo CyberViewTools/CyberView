@@ -1,0 +1,25 @@
+{
+  "job": "analyst-1",
+  "started_at": "2026-12-15T11:25:00Z",
+  "finished_at": "2026-12-15T11:30:24Z",
+  "model": "claude-opus-5-5",
+  "searches": [
+    "CVE-2026-151084 ExifTool GitLab",
+    "ExifTool 13.68 eval injection JSON XiaomiSettings Struct tagsFromFile vulnerability",
+    "GitLab 19.6.4 critical patch ExifTool code execution December 2026"
+  ],
+  "pages_read": [
+    {"url": "https://docs.gitlab.com/releases/patches/patch-release-gitlab-19-6-4-released/", "title": "GitLab Patch Release: 19.6.4, 19.5.11, 19.4.13", "used_in": "CVE-2026-151084"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-151084", "title": "CVE Program record CVE-2026-151084", "used_in": "CVE-2026-151084"},
+    {"url": "https://www.openwall.com/lists/oss-security/2026/12/13/3", "title": "oss-security: CPANSec advisory on Image::ExifTool", "used_in": "CVE-2026-151084"},
+    {"url": "https://metacpan.org/release/EXIFTOOL/Image-ExifTool-13.68/changes", "title": "Image-ExifTool 13.68 changes", "used_in": "CVE-2026-151084"}
+  ],
+  "added": ["CVE-2026-151084"],
+  "updated": [],
+  "skipped": [],
+  "open_leads": [
+    {"title": "CVE-2026-151084: which GitLab feature reaches ExifTool, and whether an account is needed", "url": "https://docs.gitlab.com/releases/patches/patch-release-gitlab-19-6-4-released/", "note": "GitLab says only 'under certain conditions'. No technical write-up was found; confidence is medium. Look again for a GitLab issue or a researcher write-up once one is published, and for any report of exploitation.", "priority": "medium"}
+  ],
+  "failed_sites": [],
+  "notes": "CVE-2026-151084 is not in KEV. No exploitation or public exploit reported, so priority is 'urgent', not 'immediate'. The build check flagged exploitation_status and caveats as too long; I shortened both and the warnings for this file are gone. The build check still fails on one error outside this job's scope: events/2026-12/cve-2026-151413-weison-tech-yii2-cms-rbac-ruleName-2026-12.json has an upper-case letter in its file name. It was left untouched because workers may change only their assigned analysis files. The worker guard refused the call to 'node scripts/analyst.mjs check CVE-2026-151084' because analyst.mjs is not on its WORKER_SCRIPTS list. The refusal is final, so the analyst check was not run. The guard also refused an 'ls' command."
+}

@@ -12,9 +12,9 @@
   "lng": null,
   "geo_basis": "software flaw with no single location",
   "pin_type": "none",
-  "summary": "CISA advisory ICSA-26-349-04 covers Schneider Electric products affected by CVE-2026-127148, an out-of-bounds write in the CODESYS Control runtime that lets an unauthenticated remote attacker execute arbitrary code with a crafted packet. All versions of the listed Modicon, PacDrive 3, EcoStruxure Microgrid and battery storage products are affected. The advisory says no fixed firmware is available yet for most. It does not state that the flaw is exploited.",
-  "plain": "CISA says a flaw in the CODESYS software inside several Schneider Electric industrial controllers could let an attacker with network access run code without logging in. Fixes are not yet out for most products.",
-  "exec": "CISA's advisory says an unauthenticated remote attacker could execute arbitrary code on affected Schneider controllers, and fixed firmware is not yet available for most.",
+  "summary": "CISA advisory ICSA-26-349-04 covers Schneider products affected by CVE-2026-127148, an out-of-bounds write in the CODESYS Control runtime that lets an unauthenticated remote attacker execute arbitrary code with a crafted packet. All versions of the listed Modicon, PacDrive 3, EcoStruxure Microgrid and battery storage products are affected. The advisory lists fixes as planned for most products and says none is available yet; two are end of life. It does not state that the flaw is exploited.",
+  "plain": "CISA says a flaw in the CODESYS software inside several Schneider Electric industrial controllers could let an attacker with network access run code without logging in. No fix is out yet; fixes are planned for most products.",
+  "exec": "CISA's advisory says an unauthenticated remote attacker could execute arbitrary code on affected Schneider controllers, and no fixed firmware is available yet.",
   "action": "Schneider Electric's mitigations, relayed by CISA: restrict access to the programming ports, keep devices off external networks and behind firewalls, and apply the EcoStruxure Machine Expert hardening guidance.",
   "products": [
     "Schneider Electric Modicon M241",
@@ -51,11 +51,11 @@
   "source_tier": "primary",
   "validation": {
     "state": "primary",
-    "checked_at": "2026-12-15T16:40:00Z",
+    "checked_at": "2026-12-15T16:36:15Z",
     "note": "CISA advisory read directly. Related CODESYS advisory on file: codesys-vde-2026-169-171-control-rte-2026-11."
   },
   "first_seen": "2026-12-15T16:32:32Z",
-  "updated_at": "2026-12-15T16:32:32Z",
+  "updated_at": "2026-12-15T16:36:15Z",
   "sectors": {
     "values": [
       "cross-sector"
@@ -65,5 +65,19 @@
   "surface": {
     "value": "ot-ics",
     "basis": "inferred"
-  }
+  },
+  "review": {
+    "state": "corrected",
+    "at": "2026-12-15T16:36:32Z",
+    "first_at": "2026-12-15T16:36:32Z",
+    "note": "stronger/weaker than source: no fix available for any product (planned for most, two end of life); checked_at was ahead of clock",
+    "flags": [
+      "long-summary",
+      "no-cve-meta"
+    ],
+    "categories": [
+      "overstated"
+    ]
+  },
+  "qa_checked_at": "2026-12-15T16:36:32Z"
 }

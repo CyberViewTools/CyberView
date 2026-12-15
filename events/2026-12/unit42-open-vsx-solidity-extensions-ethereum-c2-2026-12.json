@@ -1,0 +1,58 @@
+{
+  "title": "Palo Alto Networks reports 16 malicious Open VSX Solidity extensions that read their next-stage address from an Ethereum smart contract",
+  "date": "2026-12-15",
+  "date_note": "The Unit 42 page gives only its publication day; the report says the investigation began in April 2026.",
+  "category": "report",
+  "severity": 2,
+  "status": "confirmed",
+  "org": "Open VSX (Solidity developers)",
+  "country": "United States",
+  "place": "Santa Clara",
+  "lat": 37.3541,
+  "lng": -121.9552,
+  "geo_basis": "location of the reporting vendor, Palo Alto Networks (Unit 42); the victims are developers worldwide and no city is stated",
+  "pin_type": "headquarters",
+  "sectors": {
+    "values": ["information-technology"],
+    "basis": "inferred"
+  },
+  "surface": {
+    "value": "supply-chain",
+    "basis": "stated"
+  },
+  "actor": "",
+  "summary": "Palo Alto Networks' researchers report 16 malicious Open VSX extensions that impersonated popular Solidity extensions while working as Solidity linters. On Windows, one variant reads the next-stage URL from an Ethereum smart contract. They say the extensions had over 200,000 installs, which they assess were artificially inflated, and had been removed from Open VSX by April 2026. The report does not attribute the campaign to an actor.",
+  "plain": "Palo Alto Networks' researchers found 16 fake Solidity extensions on Open VSX that worked as linters but carried malware. They had been removed from Open VSX by April 2026. No actor is named.",
+  "exec": "Developer machines that installed look-alike editor extensions may have run malware; the researchers say the install counts were likely inflated.",
+  "action": "Palo Alto Networks' researchers advise checking environments for the listed extensions and removing them; if compromise is suspected, assume credentials are exposed, isolate systems and rotate secrets.",
+  "attack": ["malicious extensions", "Ethereum smart-contract C2"],
+  "products": ["Open VSX", "Solidity extensions"],
+  "tags": ["supply-chain", "malware"],
+  "cves": [],
+  "sources": [
+    {
+      "name": "Unit 42 (Palo Alto Networks)",
+      "url": "https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/",
+      "published": "2026-12-15",
+      "read_depth": "full"
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/",
+      "quote": "over 200,000 installs in a short period of time"
+    },
+    {
+      "url": "https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/",
+      "quote": "16 malicious Open VSX extensions that impersonated popular Solidity extensions"
+    }
+  ],
+  "source_tier": "primary",
+  "validation": {
+    "state": "single_source",
+    "checked_at": "2026-12-15T15:31:00Z",
+    "note": "Only Unit 42's own research report was read; no second publisher was sought because the story is the vendor's original research."
+  },
+  "first_seen": "2026-12-15T15:31:00Z",
+  "updated_at": "2026-12-15T15:31:00Z"
+}

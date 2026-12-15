@@ -1,26 +1,39 @@
 {
-  "job": "update-u1",
+  "job": "updater",
   "started_at": "2026-12-15",
   "finished_at": "2026-12-15",
-  "searches": [],
-  "pages_read": [],
-  "added": [],
+  "model": "claude-sonnet-5-5",
   "updated": [],
-  "unchanged": [],
-  "unrelated": [],
+  "unchanged": [
+    "scworld NHN Payco brief"
+  ],
+  "unrelated": [
+    "milliyet Australia cyberattacks"
+  ],
+  "pages_read": [
+    {
+      "url": "https://www.scworld.com/brief/data-breach-at-nhn-payco-exposes-millions-of-user-records",
+      "title": "SC Media brief",
+      "used_in": "unchanged"
+    },
+    {
+      "url": "https://www.milliyet.com.tr/teknoloji/siber-saldirilar-yasayan-avustralya-teknoloji-devlerinden-yardim-istedi-7721444",
+      "title": "Milliyet",
+      "used_in": "unrelated"
+    }
+  ],
+  "added": [],
   "skipped": [],
   "open_leads": [
     {
-      "title": "Flair dailyhive page",
-      "url": "https://dailyhive.com/canada/flair-airlines-phishing-data-breach",
-      "note": "403 to automated reader",
-      "priority": "low"
+      "title": "NHN Payco cause: NVIDIA GPU driver flaw, start 29 Nov, Gwangju data centre",
+      "url": "https://www.scworld.com/brief/data-breach-at-nhn-payco-exposes-millions-of-user-records",
+      "note": "SC Media relays Biometric Update; primary not read; conflicts with detection on 6 Dec; needs Biometric Update or NHN notice",
+      "priority": "medium"
     }
   ],
-  "failed_sites": [
-    "dailyhive.com"
-  ],
-  "notes": "Only page blocked (403); no change made. build --check fails on an unrelated file name (cve-2026-151413-weison-tech-yii2-cms-rbac-ruleName-2026-12.json has uppercase letters); not touched, outside assignment.",
+  "failed_sites": [],
+  "notes": "build --check fails on another job's file cve-2026-151413-weison-tech-yii2-cms-rbac-ruleName-2026-12.json (uppercase in file name); not touched.SC brief adds only secondary-sourced cause details; not written in.",
   "worker_role": "updater",
   "worker_model": "sonnet"
 }

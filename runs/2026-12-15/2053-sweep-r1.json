@@ -1,0 +1,48 @@
+{
+  "job": "sweep-r1",
+  "started_at": "2026-12-15T20:50:00Z",
+  "finished_at": "2026-12-15T21:05:00Z",
+  "model": "claude-sonnet-5-5",
+  "searches": [
+    "compliance vendor exposed S3 bucket payroll employee records 45 Indian organisations CloudSEK",
+    "Woolworths cyberattack investigators probe criminal gangs police AFP ASD"
+  ],
+  "pages_read": [
+    {
+      "url": "https://www.cloudsek.com/blog/indian-payroll-data-exposure-45-organisations-compliance-vendor",
+      "title": "CloudSEK payroll exposure",
+      "used_in": "cloudsek-india-compliance-vendor-open-s3-payroll-2026-12"
+    },
+    {
+      "url": "https://www.whec.com/ap-top-news/cyberattack-leaves-shelves-empty-and-halts-online-shopping-at-australias-woolworths-grocery-stores/",
+      "title": "AP via WHEC on Woolworths",
+      "used_in": "closed as on file"
+    }
+  ],
+  "added": [
+    "cloudsek-india-compliance-vendor-open-s3-payroll-2026-12"
+  ],
+  "updated": [],
+  "skipped": [
+    {
+      "title": "Cyberattack leaves shelves empty ... Woolworths",
+      "url": "https://www.whec.com/ap-top-news/cyberattack-leaves-shelves-empty-and-halts-online-shopping-at-australias-woolworths-grocery-stores/",
+      "reason": "Woolworths already covered by several events on file"
+    }
+  ],
+  "open_leads": [
+    {
+      "title": "Authorities target criminal gangs in cyberattack probe (SMH/WAtoday)",
+      "url": "https://www.smh.com.au/national/authorities-target-criminal-gangs-in-cyberattack-probe-20261216-p61mry.html",
+      "note": "pages would not load; the claim that investigators are probing criminal gangs is unverified",
+      "priority": "low"
+    }
+  ],
+  "failed_sites": [
+    "smh.com.au",
+    "watoday.com.au"
+  ],
+  "notes": "build --check fails only on another researcher's file, cve-2026-151413-weison-tech-yii2-cms-rbac-ruleName-2026-12.json, whose name has an uppercase letter; I left it alone. My own event has no validate or flag problems. The CloudSEK event is single_source: a search found no second publisher. Several early shell commands were refused by the worker guard for loops and redirection; retried as single commands.",
+  "worker_role": "researcher-deep",
+  "worker_model": "sonnet"
+}

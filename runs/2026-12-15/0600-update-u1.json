@@ -1,21 +1,45 @@
 {
-  "job": "update-u1",
+  "job": "updater",
   "started_at": "2026-12-15",
   "finished_at": "2026-12-15",
   "model": "claude-sonnet-5-5",
   "updated": [],
-  "unchanged": [],
-  "unrelated": [],
-  "pages_read": [],
-  "failed_sites": [
-    "economictimes.indiatimes.com",
-    "dailynews.com",
-    "republicanherald.com",
-    "ocregister.com",
-    "the420.in (403)",
-    "dailymail.com"
+  "unchanged": [
+    "dropbear-2026-95-ecdsa-timing-cve-2026-146431-2026-12",
+    "codeigniter4-sql-injection-named-binds-cve-2026-142150-2026-12"
   ],
-  "notes": "All assigned pages blocked or unfetchable; no events changed; all recorded unreachable.",
+  "unrelated": [],
+  "pages_read": [
+    {
+      "url": "https://securitycontext.com/cve/CVE-2026-146431",
+      "title": "securitycontext Dropbear",
+      "used_in": "unchanged"
+    },
+    {
+      "url": "https://securitycontext.com/cve/CVE-2026-142150",
+      "title": "securitycontext CodeIgniter4",
+      "used_in": "unchanged"
+    }
+  ],
+  "open_leads": [
+    {
+      "title": "Dropbear PoC on GitHub (pppkz/cve-2026-146431-dropbear)",
+      "url": "https://github.com/pppkz/cve-2026-146431-dropbear",
+      "note": "aggregator reports a public PoC; GitHub returned 403, not verified",
+      "priority": "low"
+    },
+    {
+      "title": "CodeIgniter4 CVE-2026-142150 VulnCheck KEV listing",
+      "url": "https://securitycontext.com/cve/CVE-2026-142150",
+      "note": "only an aggregator relays it; no VulnCheck page read",
+      "priority": "low"
+    }
+  ],
+  "failed_sites": [
+    "economictimes.indiatimes.com (fetch blocked)",
+    "github.com (403)"
+  ],
+  "notes": "Aggregator-only claims not written into events.",
   "worker_role": "updater",
   "worker_model": "sonnet"
 }

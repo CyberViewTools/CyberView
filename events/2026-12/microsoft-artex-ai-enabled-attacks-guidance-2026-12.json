@@ -5,10 +5,10 @@
   "category": "report",
   "status": "confirmed",
   "severity": 2,
-  "summary": "Microsoft's security blog says ARTEX, an open-source framework used by both nation-state actors and cybercriminals, belongs to a category of AI-agent offensive frameworks. Microsoft says it has observed ARTEX in many of the ASP.NET attacks it reviewed, and that in one campaign attackers went from initial targeting to highly privileged cloud access in less than three hours. It says attackers who obtain security keys and credentials could retain access after updates are applied.",
+  "summary": "Microsoft's security blog says ARTEX, an open-source framework used by both nation-state actors and cybercriminals, belongs to a category it calls agentic offensive frameworks. Microsoft says it has observed ARTEX in many of the ASP.NET attacks it reviewed, and that in one campaign attackers went from initial targeting to highly privileged cloud access in less than three hours. It says attackers who obtain security keys and credentials could retain access after updates are applied.",
   "plain": "Microsoft says attackers are using the open-source ARTEX AI framework in many of the ASP.NET attacks it reviewed. It warns that patching alone may not remove access if attackers already took keys and credentials.",
   "exec": "Microsoft says AI-agent tools like ARTEX are speeding up attacks, and that stolen keys and credentials can keep access alive after patching.",
-  "action": "Microsoft advises applying both security updates and restarting servers, restricting network access meanwhile, hunting for persistence, and replacing potentially compromised machine keys and application secrets.",
+  "action": "Microsoft advises applying both security updates and restarting servers, restricting network access meanwhile, checking for signs of compromise and persistent attacker access, and replacing potentially compromised machine keys and application secrets.",
   "country": "US",
   "location": "Redmond, Washington",
   "lat": 47.674,
@@ -67,16 +67,20 @@
     "note": "Microsoft's own post is the only page read."
   },
   "first_seen": "2026-12-12T03:48:53Z",
-  "updated_at": "2026-12-15T15:27:03Z",
+  "updated_at": "2026-12-15T15:43:44Z",
   "checked_at": "2026-12-12T03:48:53Z",
   "review": {
-    "state": "passed",
-    "at": "2026-12-12T14:59:29Z",
+    "state": "corrected",
+    "at": "2026-12-15T15:43:53Z",
     "first_at": "2026-12-12T03:52:59Z",
-    "note": "Compared title, date, ARTEX wording, three-hour figure, CVEs and action with the Microsoft post",
-    "flags": []
+    "note": "stronger than the source: action said hunting for persistence, now checking for signs of compromise and persistent access; summary now uses Microsoft term agentic offensive frameworks",
+    "flags": [],
+    "categories": [
+      "overstated",
+      "action"
+    ]
   },
-  "qa_checked_at": "2026-12-12T14:59:29Z",
+  "qa_checked_at": "2026-12-15T15:43:53Z",
   "cve_meta": [
     {
       "id": "CVE-2026-105519",

@@ -23,7 +23,7 @@
   "summary": "The MIT Kerberos Team released krb5-1.22.4 on 14 December 2026, listing seven security fixes, including an account lockout bypass (CVE-2026-138338) and a KDC TGS checksum bypass (CVE-2026-131918). The announcement says the issues were found with the aid of large language models. CIRCL's records give CVSS 3.1 scores of 8.6 (CVE-2026-144714), 8.2 (CVE-2026-144713) and 6.3 (CVE-2026-144716).",
   "plain": "The Kerberos authentication software has a new release that fixes seven security problems, including ways to get around account lockout and a ticket check. The announcement mentions no attacks.",
   "exec": "krb5-1.22.4 corrects seven security issues in Kerberos, which handles sign-in; the release notes report no exploitation.",
-  "action": "The MIT Kerberos Team's release notes list the fixes in krb5-1.22.4; upgrade to that release.",
+  "action": "General advice: upgrade to krb5-1.22.4; the MIT Kerberos Team's release notes list the seven fixes it contains.",
   "products": [
     "MIT Kerberos (krb5)"
   ],
@@ -75,6 +75,10 @@
       "quote": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:H/I:H/A:N"
     },
     {
+      "url": "https://vulnerability.circl.lu/vuln/debian-cve-2026-144716",
+      "quote": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:H/I:N/A:N"
+    },
+    {
       "url": "https://seclists.org/oss-sec/2026/q4/1159",
       "quote": "This is a bug fix release, correcting another batch of security issues discovered with the aid of large language models."
     }
@@ -86,15 +90,18 @@
     "note": "Primary source: the MIT Kerberos release notes page, matched by the team's announcement forwarded to oss-security. Neither page reports exploitation; the CVE Program records for these IDs did not load (404); CVSS scores for three CVEs come from CIRCL records."
   },
   "first_seen": "2026-12-15T00:54:33Z",
-  "updated_at": "2026-12-15T15:27:03Z",
+  "updated_at": "2026-12-15T15:45:10Z",
   "review": {
-    "state": "passed",
-    "at": "2026-12-15T07:53:01Z",
+    "state": "corrected",
+    "at": "2026-12-15T15:45:40Z",
     "first_at": "2026-12-15T01:01:42Z",
-    "note": "Compared date, seven CVE descriptions, LLM quote against MIT release page and oss-security; CVSS 8.6, 8.2, 6.3 against CIRCL pages",
-    "flags": []
+    "note": "action advice: upgrade advice is not in the release notes, now marked General advice; added missing evidence for the 6.3 CVSS vector",
+    "flags": [],
+    "categories": [
+      "action"
+    ]
   },
-  "qa_checked_at": "2026-12-15T07:53:01Z",
+  "qa_checked_at": "2026-12-15T15:45:40Z",
   "cve_meta": [
     {
       "id": "CVE-2026-138338",

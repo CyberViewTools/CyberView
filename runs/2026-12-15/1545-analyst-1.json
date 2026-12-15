@@ -1,0 +1,30 @@
+{
+  "job": "analyst-1",
+  "started_at": "2026-12-15T15:45:11Z",
+  "finished_at": "2026-12-15T15:48:09Z",
+  "model": "claude-opus-5-5",
+  "searches": ["\"Use-After-Rebirth\" Linux kernel Hyunwoo Kim oss-security"],
+  "pages_read": [
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-143204", "title": "CVE Program record CVE-2026-143204", "used_in": "CVE-2026-143204"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-143466", "title": "CVE Program record CVE-2026-143466", "used_in": "CVE-2026-143466"},
+    {"url": "https://ubuntu.com/security/CVE-2026-143204", "title": "Ubuntu CVE-2026-143204", "used_in": "CVE-2026-143204"},
+    {"url": "https://ubuntu.com/security/CVE-2026-143466", "title": "Ubuntu CVE-2026-143466", "used_in": "CVE-2026-143466"},
+    {"url": "https://security-tracker.debian.org/tracker/CVE-2026-143204", "title": "Debian tracker CVE-2026-143204", "used_in": "CVE-2026-143204"},
+    {"url": "https://security-tracker.debian.org/tracker/CVE-2026-143466", "title": "Debian tracker CVE-2026-143466", "used_in": "CVE-2026-143466"},
+    {"url": "https://access.redhat.com/security/cve/CVE-2026-143204", "title": "Red Hat CVE-2026-143204", "used_in": "CVE-2026-143204"},
+    {"url": "https://www.thaicert.or.th/2026/12/15/%e0%b9%81%e0%b8%88%e0%b9%89%e0%b8%87%e0%b9%80%e0%b8%95%e0%b8%b7%e0%b8%ad%e0%b8%99-%e0%b8%9e%e0%b8%9a-2-%e0%b8%8a%e0%b9%88%e0%b8%ad%e0%b8%87%e0%b9%82%e0%b8%ab%e0%b8%a7%e0%b9%88%e0%b9%83%e0%b8%99-linux/", "title": "ThaiCERT alert on two Linux flaws", "used_in": "CVE-2026-143204, CVE-2026-143466"},
+    {"url": "https://sempreupdate.com.br/use-after-rebirth-kernel-linux-acesso-root/", "title": "Sempre Update: Use-After-Rebirth", "used_in": "CVE-2026-143204, CVE-2026-143466"},
+    {"url": "https://tuxcare.com/blog/use-after-rebirth-cve-2026-143204-linux-root/", "title": "TuxCare: Use-After-Rebirth", "used_in": "CVE-2026-143204, CVE-2026-143466"}
+  ],
+  "added": ["CVE-2026-143204", "CVE-2026-143466"],
+  "updated": [],
+  "skipped": [],
+  "open_leads": [
+    {"title": "Ubuntu and Red Hat fixed kernels for Use-After-Rebirth", "url": "https://ubuntu.com/security/CVE-2026-143466", "note": "On 2026-12-15 no Ubuntu or Red Hat fix had been released; update fixed_versions in both analyses when they are.", "priority": "high"},
+    {"title": "Red Hat CVE-2026-143466 page not read", "url": "https://access.redhat.com/security/cve/CVE-2026-143466", "note": "Read it to confirm Red Hat's impact statement and product status for this CVE.", "priority": "medium"},
+    {"title": "Upstream fixed versions differ between the two CVEs", "url": "https://www.cve.org/CVERecord?id=CVE-2026-143204", "note": "The CVE records give 6.12.120, 6.18.66 and 7.3.7 for 143204 but 6.12.121, 6.18.67 and 7.3.8 for 143466; TuxCare gives the later set for both. The analyses follow the CVE records.", "priority": "low"},
+    {"title": "Build error in another worker's event file", "url": "", "note": "build --check fails only on events/2026-12/cve-2026-151413-weison-tech-yii2-cms-rbac-ruleName-2026-12.json (file name has uppercase letters). It is outside this job's scope and was not touched. Both analyses pass with no warnings.", "priority": "high"}
+  ],
+  "failed_sites": [],
+  "notes": "Both analyses written with medium confidence. The worker guard refused 'node scripts/analyst.mjs check' because analyst.mjs is not a listed worker script; the refusal is final, so the check was not run. build --check shows no warnings for either analysis file. ThaiCERT and TuxCare disagree on whether user namespaces are needed (recorded in caveats). Exploit repositories and the researcher's oss-security post (which carries the exploits) were deliberately not opened. A guard refusal of 'ls' at the start was also final; Glob was used instead."
+}

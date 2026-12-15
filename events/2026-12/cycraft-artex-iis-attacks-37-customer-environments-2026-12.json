@@ -11,7 +11,7 @@
   "status": "developing",
   "source_tier": "established",
   "first_seen": "2026-12-14T02:01:29Z",
-  "updated_at": "2026-12-15T15:27:03Z",
+  "updated_at": "2026-12-15T15:45:33Z",
   "pin_type": "country",
   "validation": {
     "state": "single_source",
@@ -32,7 +32,7 @@
   "lng": 121.5654,
   "geo_basis": "CyCraft is described as a Taiwan-based firm; country-level pin for a vendor report with no single victim place",
   "title": "CyCraft says ARTEX attacks hit 122 hosts in 37 customer environments within 21 hours",
-  "summary": "CyCraft says that within 21 hours of the attacks starting it confirmed impact on a total of 122 hosts in 37 customer environments. CyCraft says web attacks and reconnaissance were seen on 31 of those hosts and that no data leakage had been confirmed at the time of writing. The firm links the activity to the ARTEX AI autonomous attack tool and the IIS flaw CVE-2026-142748.",
+  "summary": "CyCraft says that within 21 hours of the attacks starting it confirmed impact on a total of 122 hosts in 37 customer environments. CyCraft says web attacks and reconnaissance were seen on 31 of those hosts and that no data leakage had been confirmed at the time of writing. It says exploit code for the IIS flaw CVE-2026-142748 was built into the AI agent of ARTEX, an open-source AI penetration-testing framework.",
   "plain": "A security firm says its customers' systems were hit by AI-driven attacks on a Microsoft web server flaw: 122 hosts in 37 customer environments within 21 hours, with no data leakage confirmed so far.",
   "exec": "CyCraft says 122 hosts in 37 customer environments were affected within 21 hours, and that it had confirmed no data leakage at the time of writing.",
   "action": "CyCraft advises inventorying IIS servers, applying Microsoft's December 2026 security update, and checking IIS logs and w3wp.exe child processes for signs of compromise.",
@@ -66,15 +66,20 @@
     }
   ],
   "review": {
-    "state": "passed",
-    "at": "2026-12-14T04:37:17Z",
+    "state": "corrected",
+    "at": "2026-12-15T15:45:17Z",
     "first_at": "2026-12-14T02:03:41Z",
-    "note": "compared 122 hosts, 37 environments, 21 hours, 31 hosts, no data leakage, 9 Dec date, advice and severity 3 against the CyCraft release",
+    "note": "description of ARTEX: summary called it an 'AI autonomous attack tool'; CyCraft describes it as an open-source AI autonomous penetration-testing framework with exploit code built into its agent; figures 122/37/21h/31, date, advice checked",
     "flags": [
       "single-source-high"
+    ],
+    "categories": [
+      "action",
+      "figure",
+      "misstated"
     ]
   },
-  "qa_checked_at": "2026-12-14T04:37:17Z",
+  "qa_checked_at": "2026-12-15T15:45:17Z",
   "cve_meta": [
     {
       "id": "CVE-2026-142748",

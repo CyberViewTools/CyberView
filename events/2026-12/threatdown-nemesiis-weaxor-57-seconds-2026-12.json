@@ -6,7 +6,7 @@
   "date": "2026-12-14",
   "date_note": "ThreatDown's post is dated 14 December 2026; it describes an intrusion that began on 10 December 2026.",
   "first_seen": "2026-12-14T21:31:28Z",
-  "updated_at": "2026-12-15T15:27:03Z",
+  "updated_at": "2026-12-15T15:44:09Z",
   "org": "ThreatDown",
   "country": "Global",
   "place": "Global",
@@ -27,9 +27,9 @@
     "rce"
   ],
   "time_basis": "published",
-  "summary": "ThreatDown says it observed an intrusion on 10 December 2026 in which exploitation of NemesIIS led to the first encrypted file 57 seconds later. ThreatDown says the ransomware appended the .ROX extension, and that encrypted files rose from 232 to 441 within 11 seconds. The post does not name the victim.",
-  "plain": "Security firm ThreatDown says a monitored computer was hit by ransomware 57 seconds after NemesIIS exploitation began.",
-  "exec": "ThreatDown says exploitation to first encrypted file took 57 seconds, so prevention alone and periodic log reviews are not enough.",
+  "summary": "ThreatDown says it observed an intrusion on 10 December 2026 in which ThreatDown's EDR detected ransomware 57 seconds after the first inbound packet, in an attack using NemesIIS. ThreatDown says the ransomware appended the .ROX extension, and that encrypted files rose from 232 to 441 within 11 seconds. The post does not name the victim.",
+  "plain": "Security firm ThreatDown says its tools detected ransomware 57 seconds after the first inbound packet in an attack using NemesIIS.",
+  "exec": "ThreatDown says the time from exploitation to ransomware was 57 seconds, so prevention alone and periodic log reviews are not enough.",
   "action": "ThreatDown advises applying Microsoft's December 8, 2026 .NET Framework security updates across all Windows servers running IIS.",
   "sources": [
     {
@@ -40,6 +40,10 @@
     }
   ],
   "evidence": [
+    {
+      "url": "https://www.threatdown.com/blog/from-nemesiis-exploit-to-weaxor-ransomware-in-57-seconds/",
+      "quote": "57 seconds from first inbound packet to first ransomware detection"
+    },
     {
       "url": "https://www.threatdown.com/blog/from-nemesiis-exploit-to-weaxor-ransomware-in-57-seconds/",
       "quote": "when exploitation to first encrypted file takes 57 seconds, prevention alone and periodic log reviews are not enough."
@@ -70,15 +74,19 @@
     "basis": "inferred"
   },
   "review": {
-    "state": "passed",
-    "at": "2026-12-14T22:18:02Z",
+    "state": "corrected",
+    "at": "2026-12-15T15:45:43Z",
     "first_at": "2026-12-14T21:37:03Z",
-    "note": "Compared title, 10 Dec date, 57 seconds, 232 to 441 files in 11 seconds, .ROX, CVE and Dec 8 patch advice against ThreatDown post; unnamed victim; severity left at 2 (CVE is on KEV; owner may consider 3)",
+    "note": "stronger than the source: ThreatDown says 57 seconds from first inbound packet to first ransomware detection (232 files already encrypted); summary, plain, exec said first encrypted file; added evidence quote",
     "flags": [
       "no-pin"
+    ],
+    "categories": [
+      "overstated",
+      "misstated"
     ]
   },
-  "qa_checked_at": "2026-12-14T22:18:02Z",
+  "qa_checked_at": "2026-12-15T15:45:43Z",
   "cve_meta": [
     {
       "id": "CVE-2026-142748",

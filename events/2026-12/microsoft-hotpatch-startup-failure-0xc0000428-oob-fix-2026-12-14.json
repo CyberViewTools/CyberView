@@ -4,10 +4,13 @@
   "tags": [],
   "cves": [],
   "cve_meta": [],
-  "products": ["Windows 11", "Windows Server 2025"],
+  "products": [
+    "Windows 11",
+    "Windows Server 2025"
+  ],
   "time_basis": "published",
   "first_seen": "2026-12-15T15:59:16Z",
-  "updated_at": "2026-12-15T15:59:16Z",
+  "updated_at": "2026-12-15T16:03:55Z",
   "category": "outage",
   "status": "confirmed",
   "attack": [],
@@ -27,7 +30,7 @@
   "summary": "Microsoft's KB5144098 page says that on a limited number of devices Windows might fail to start with error 0xC0000428 after restarting a device that installed hotpatches released on or after 8 December 2026. Microsoft says it has observed this only on a limited number of enterprise devices in its own environment, with no reports outside it. The 14 December out-of-band non-security update, which Cyber Security News also covers, fixes it without a restart.",
   "plain": "Microsoft says some Windows 11 devices that installed December hotpatches may fail to start with error 0xC0000428. It released an out-of-band update on 14 December to fix it.",
   "exec": "Microsoft says the startup failure was seen only on a limited number of its own enterprise devices; the fix is the out-of-band hotpatch KB5144098.",
-  "action": "Microsoft's KB5144098 page says the update installs without a restart and requires baseline KB5127648; install it on hotpatch-enrolled Windows 11 devices.",
+  "action": "Microsoft's KB5144098 page says the update installs without a restart and requires baseline KB5127648; the page also says Windows will install it automatically as a precaution.",
   "sources": [
     {
       "name": "Microsoft Support",
@@ -49,11 +52,26 @@
     "note": "Microsoft's own KB page (primary) and Cyber Security News both state the startup failure and the 14 December fix."
   },
   "sectors": {
-    "values": ["cross-sector"],
+    "values": [
+      "cross-sector"
+    ],
     "basis": "inferred"
   },
   "surface": {
     "value": "endpoint",
     "basis": "inferred"
-  }
+  },
+  "review": {
+    "state": "corrected",
+    "at": "2026-12-15T16:04:03Z",
+    "first_at": "2026-12-15T16:04:03Z",
+    "note": "action advice: replaced the install instruction with what the KB page says (automatic install as a precaution, baseline KB5127648); date, scope and fix match KB5144098 and Cyber Security News",
+    "flags": [
+      "possible-duplicate"
+    ],
+    "categories": [
+      "action"
+    ]
+  },
+  "qa_checked_at": "2026-12-15T16:04:03Z"
 }

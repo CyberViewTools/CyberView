@@ -1,0 +1,39 @@
+{
+ "id": "microsoft-365-connector-email-spoofing-adv260002-2026-12",
+ "actor": "unknown",
+ "attack": ["phishing"],
+ "cves": [],
+ "products": ["Microsoft 365", "Exchange Online", "Microsoft Defender for Office 365"],
+ "severity": 2,
+ "status": "confirmed",
+ "source_tier": "established",
+ "first_seen": "2026-12-15T10:10:52Z",
+ "updated_at": "2026-12-15T10:10:52Z",
+ "pin_type": "hq",
+ "validation": {
+  "state": "corroborated",
+  "checked_at": "2026-12-15T10:10:52Z",
+  "note": "SecurityLab.ru and smtpedia.com each report Microsoft advisory ADV260002 and Guardio's disclosure. Microsoft's own advisory page (msrc.microsoft.com) loaded without its text, so it was not read and is not cited."
+ },
+ "surface": {"value": "cloud-saas", "basis": "stated"},
+ "category": "vuln",
+ "country": "US",
+ "date": "2026-12-10",
+ "org": "Microsoft",
+ "place": "Redmond, United States",
+ "lat": 47.674,
+ "lng": -122.1215,
+ "geo_basis": "Microsoft headquarters; the advisory concerns a worldwide service",
+ "title": "Attackers abused Exchange Online connector setups to send spoofed mail that passed SPF and DMARC, Microsoft advisory says",
+ "summary": "Microsoft's advisory ADV260002, dated 10 December, says attackers used their own Microsoft tenants to send mail appearing to come from other organizations' domains, and that under certain inbound connector configurations some of it passed SPF and DMARC. Guardio, which reported it, says Microsoft deployed a fix on 6 December. Microsoft says it deployed a worldwide containment rule in Defender for Office 365 and acted against the attacker tenants.",
+ "plain": "Attackers used their own Microsoft accounts to send mail that looked like it came from other companies and passed email checks. Microsoft says it has put a protection rule in place.",
+ "exec": "Spoofed mail can pass SPF and DMARC checks, so a domain owner's own logs would show nothing, according to the advisory as relayed by smtpedia.",
+ "action": "Microsoft advises, as relayed by smtpedia, that no customer action is needed for the containment fix and that Enhanced Filtering for Connectors should not be disabled; it recommends DKIM signing and enforced DMARC.",
+ "tags": ["phishing", "cloud"],
+ "sector": "Cross-sector",
+ "sectors": {"values": ["cross-sector"], "basis": "inferred"},
+ "sources": [
+  {"name": "SecurityLab.ru", "url": "https://www.securitylab.ru/news/585590.php", "published": "2026-12-15", "read_depth": "full"},
+  {"name": "smtpedia", "url": "https://smtpedia.com/microsoft-adv260002-exchange-online-inbound-connector-spoofing-spf-dmarc/", "read_depth": "full"}
+ ]
+}

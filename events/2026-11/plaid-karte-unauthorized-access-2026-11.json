@@ -14,7 +14,7 @@
   "geo_basis": "hq",
   "time_basis": "published",
   "first_seen": "2026-11-18T19:12:06Z",
-  "updated_at": "2026-12-15T08:52:00Z",
+  "updated_at": "2026-12-15T08:55:43Z",
   "category": "incident",
   "date": "2026-11-13",
   "date_note": "Detected Nov 13; coverage Nov 15-18.",
@@ -29,8 +29,16 @@
   "severity": 2,
   "status": "confirmed",
   "source_tier": "primary",
-  "summary": "PLAID suspended all KARTE services after unauthorized access on November 13. Its November 20 release says a vulnerability was exploited and 79,249 account emails and 45,816 contact records of its own were taken. Some customer data was also affected (570, 487, up to 409 and 754 companies by category), including ended contracts. PLAID targets mid-January 2027 for a phased resumption. J-CAST reported on December 15 that PLAID said it has not deleted that data.",
+  "summary": "PLAID suspended all KARTE services after unauthorized access on November 13. Its notices say 79,249 account emails and 45,816 contact records of its own were leaked, and customer data was affected (570, 487, up to 409 and 754 companies by category), including ended contracts. PLAID targets mid-January 2027 for phased resumption. J-CAST reported on December 15 that PLAID has not deleted that data.",
   "evidence": [
+    {
+      "url": "https://plaid.co.jp/news/20261120/",
+      "quote": "当社の営業活動、当社のサービス利用をサポートするための活動で、ご連絡先をいただいていた方の情報（氏名、メールアドレスなど） | 45,816件 | 本プレスリリース"
+    },
+    {
+      "url": "https://plaid.co.jp/news/20261116/",
+      "quote": "① KARTEのアカウントとして登録されているメールアドレス：79,249件"
+    },
     {
       "url": "https://www.j-cast.com/2026/12/15519862.html",
       "quote": "該当の情報は検証のため記録を残しており、現時点では削除しておりません"
@@ -42,19 +50,23 @@
   "sources": [
     {
       "name": "PLAID release, 20 Nov 2026 (investigation results and outlook for resuming service)",
-      "url": "https://plaid.co.jp/news/20261120/"
+      "url": "https://plaid.co.jp/news/20261120/",
+      "published": "2026-11-20"
     },
     {
       "name": "INTERNET Watch, 20 Nov 2026",
-      "url": "https://internet.watch.impress.co.jp/docs/news/2158284.html"
+      "url": "https://internet.watch.impress.co.jp/docs/news/2158284.html",
+      "published": "2026-11-20"
     },
     {
       "name": "PLAID notice, 16 Nov 2026 (leak of information possibly including personal data)",
-      "url": "https://plaid.co.jp/news/20261116/"
+      "url": "https://plaid.co.jp/news/20261116/",
+      "published": "2026-11-16"
     },
     {
       "name": "PLAID notice, 13 Nov 2026 (report on unauthorized access)",
-      "url": "https://plaid.co.jp/news/20261113/"
+      "url": "https://plaid.co.jp/news/20261113/",
+      "published": "2026-11-13"
     },
     {
       "name": "J-CAST News, 15 Dec 2026",
@@ -73,14 +85,20 @@
   },
   "review": {
     "state": "corrected",
-    "at": "2026-11-20T19:50:22Z",
+    "at": "2026-12-15T08:56:12Z",
     "first_at": "2026-11-19T13:29:35Z",
-    "note": "Compared with PLAID 20 Nov release and INTERNET Watch: fixed 570 to 754 companies into four non-additive categories (570, 487, up to 409, 754); removed unsourced credential-rotation advice; figures 79,249, 45,816, mid-Jan 2027, Nov 24 match",
+    "note": "figure evidence: added quotes for 79,249 (16 Nov notice) and 45,816 (20 Nov release); summary said taken, sources say leaked, reworded and shortened; added source published days",
     "flags": [
-      "roundup-source"
+      "figure-no-evidence",
+      "source-published-partial"
+    ],
+    "categories": [
+      "figure",
+      "source",
+      "misstated"
     ]
   },
-  "qa_checked_at": "2026-11-20T19:50:22Z",
+  "qa_checked_at": "2026-12-15T08:56:12Z",
   "links": [
     {
       "to": "dhc-karte-19-million-customer-data-leak-2026-11",

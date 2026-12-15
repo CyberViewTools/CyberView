@@ -1,0 +1,54 @@
+{
+ "id": "cert-agid-pec-payment-reminders-mintsloader-2026-12",
+ "title": "CERT-AGID reports fake payment reminders sent over PEC to spread a MintsLoader-like chain on Windows",
+ "category": "incident",
+ "status": "confirmed",
+ "severity": 2,
+ "date": "2026-12-14",
+ "date_note": "CERT-AGID's page of 15 December says it detected the campaign on 14 December 2026.",
+ "time_basis": "reported",
+ "first_seen": "2026-12-15T17:22:01Z",
+ "updated_at": "2026-12-15T17:22:01Z",
+ "org": "CERT-AGID (Italy)",
+ "summary": "CERT-AGID, Italy's agency CERT, reports a new malspam campaign of fake payment reminders sent over certified email (PEC) to Windows users. It says the messages carry a ZIP with an HTML page that leads to JavaScript and hidden PowerShell in a chain similar to MintsLoader. CERT-AGID says hundreds of compromised PEC mailboxes were used to send them.",
+ "plain": "Italy's CERT-AGID says fake overdue-payment emails sent through PEC mailboxes lead Windows users to run a script that downloads more malware.",
+ "exec": "CERT-AGID says hundreds of compromised PEC mailboxes sent the lures, and that PEC certification does not attest the safety of attachments.",
+ "action": "CERT-AGID advises caution with unexpected urgent PEC payment demands, verifying them by another channel, and isolating the device from the network if the JavaScript was run.",
+ "attack": ["phishing", "malware"],
+ "products": [],
+ "tags": ["phishing", "malware"],
+ "cves": [],
+ "actor": null,
+ "sources": [
+  {
+   "name": "CERT-AGID",
+   "url": "https://cert-agid.gov.it/news/falsi-solleciti-di-pagamento-via-pec-allegati-html-per-distribuire-il-malware-mintsloader-su-windows/",
+   "published": "2026-12-15",
+   "read_depth": "full"
+  }
+ ],
+ "evidence": [
+  {
+   "url": "https://cert-agid.gov.it/news/falsi-solleciti-di-pagamento-via-pec-allegati-html-per-distribuire-il-malware-mintsloader-su-windows/",
+   "quote": "centinaia di caselle PEC compromesse"
+  }
+ ],
+ "validation": {
+  "state": "primary",
+  "note": "CERT-AGID's own page is the only source read; it is the authority's statement. A search for a second source was not run for this primary-source story.",
+  "checked_at": "2026-12-15T17:22:01Z"
+ },
+ "source_tier": "primary",
+ "sectors": {
+  "values": ["cross-sector"],
+  "basis": "inferred"
+ },
+ "surface": {
+  "value": "email-phishing",
+  "basis": "stated"
+ },
+ "pin_type": "country",
+ "geo_basis": "Campaign reported by Italy's CERT-AGID; pin placed at Rome",
+ "lat": 41.9028,
+ "lng": 12.4964
+}

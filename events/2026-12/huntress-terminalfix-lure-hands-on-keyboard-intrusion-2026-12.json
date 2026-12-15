@@ -1,5 +1,4 @@
 {
-  "id": "huntress-terminalfix-lure-hands-on-keyboard-intrusion-2026-12",
   "title": "Huntress details a TerminalFix lure that led to a hands-on-keyboard intrusion",
   "date": "2026-12-15",
   "date_note": "Dated by Huntress's report, published 15 December 2026; the report says the attack took place in September and the page gives no earlier day for the write-up.",
@@ -11,9 +10,22 @@
   "pin_type": "unknown",
   "geo_basis": "the report does not name the victim or its location",
   "actor": "",
-  "attack": ["ClickFix", "TerminalFix", "DLL sideloading", "credential theft", "lateral movement"],
-  "products": ["Windows Terminal", "Windows Defender"],
-  "tags": ["malware", "phishing", "identity"],
+  "attack": [
+    "ClickFix",
+    "TerminalFix",
+    "DLL sideloading",
+    "credential theft",
+    "lateral movement"
+  ],
+  "products": [
+    "Windows Terminal",
+    "Windows Defender"
+  ],
+  "tags": [
+    "malware",
+    "phishing",
+    "identity"
+  ],
   "cves": [],
   "summary": "Huntress reports a September intrusion in which a victim saw a fake Cloudflare 'verify you are human' page on a compromised business website and pasted a command into Windows Terminal. According to Huntress, a loader sideloaded a malicious DLL, and about an hour later an operator began hands-on-keyboard activity, including credential theft and lateral movement. Huntress names no threat actor and says the intrusion was contained before any ransomware stage.",
   "plain": "Huntress says a fake human-check page tricked a user into pasting a command, which let an attacker work by hand inside the network about an hour later. It was contained before any ransomware stage.",
@@ -24,8 +36,16 @@
     "note": "Only Huntress's own report was read; two searches found Microsoft, Sophos and Malwarebytes coverage of the TerminalFix campaign in general but no second report of this intrusion."
   },
   "source_tier": "primary",
-  "sectors": { "values": ["unknown"], "basis": "inferred" },
-  "surface": { "value": "unknown", "basis": "inferred" },
+  "sectors": {
+    "values": [
+      "unknown"
+    ],
+    "basis": "inferred"
+  },
+  "surface": {
+    "value": "unknown",
+    "basis": "inferred"
+  },
   "evidence": [
     {
       "url": "https://www.huntress.com/blog/terminalfix-lure-hands-on-keyboard-intrusion",
@@ -42,5 +62,13 @@
   ],
   "first_seen": "2026-12-15T15:44:07Z",
   "updated_at": "2026-12-15T15:44:07Z",
-  "checked_at": "2026-12-15T15:44:07Z"
+  "checked_at": "2026-12-15T15:44:07Z",
+  "review": {
+    "state": "passed",
+    "at": "2026-12-15T15:52:57Z",
+    "first_at": "2026-12-15T15:52:57Z",
+    "note": "Compared September intrusion, fake Cloudflare page, sideloaded DLL, about-an-hour timing, no actor named, containment and advice with the Huntress report",
+    "flags": []
+  },
+  "qa_checked_at": "2026-12-15T15:52:57Z"
 }

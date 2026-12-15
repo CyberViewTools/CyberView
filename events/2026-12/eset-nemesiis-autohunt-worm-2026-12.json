@@ -1,12 +1,14 @@
 {
   "title": "ESET identifies self-spreading worm that exploits NemesIIS flaw CVE-2026-142748 on IIS servers, Security Affairs reports",
-  "date": "2026-12-15",
-  "date_note": "Security Affairs, published 15 December, relays the ESET findings; the page read gives no earlier day for the finding itself.",
+  "date": "2026-12-14",
+  "date_note": "Security Affairs, published 15 December, says ESET published its posts on 14 December; the ESET original was not read.",
   "category": "report",
   "severity": 2,
   "status": "developing",
   "sectors": {
-    "values": ["cross-sector"],
+    "values": [
+      "cross-sector"
+    ],
     "basis": "inferred"
   },
   "surface": {
@@ -20,14 +22,26 @@
   "pin_type": "hq",
   "geo_basis": "Findings published by ESET; pin placed at its headquarters in Bratislava, as no victim location is stated.",
   "actor": "",
-  "attack": ["rce", "malware"],
-  "tags": ["malware", "rce"],
-  "products": ["Microsoft .NET Framework", "ASP.NET", "IIS"],
-  "cves": ["CVE-2026-142748"],
+  "attack": [
+    "rce",
+    "malware"
+  ],
+  "tags": [
+    "malware",
+    "rce"
+  ],
+  "products": [
+    "Microsoft .NET Framework",
+    "ASP.NET",
+    "IIS"
+  ],
+  "cves": [
+    "CVE-2026-142748"
+  ],
   "summary": "Security Affairs reports that ESET identified a self-spreading worm, which its authors call NemesIIS Autohunt, that scans for internet-facing IIS/ASP.NET servers and exploits CVE-2026-142748 to run code without logging in. According to ESET, its main purpose is to download and install further malware. ESET believes a Chinese-speaking author wrote it, because its status messages are in Simplified Chinese.",
   "plain": "Security researchers at ESET say a worm is now spreading on its own to web servers that have the NemesIIS flaw, and it installs more malware on them.",
   "exec": "ESET says the worm automatically finds and exploits vulnerable IIS web servers, then installs further malware.",
-  "action": "ESET advises, per Security Affairs: apply the December 2026 updates to internet-facing IIS servers and restart them, audit for web shells, and rotate credentials where compromise is suspected.",
+  "action": "Security Affairs' report advises: apply the December 2026 updates to internet-facing IIS servers and restart them, audit for web shells, and rotate credentials where compromise is suspected.",
   "sources": [
     {
       "name": "Security Affairs",
@@ -44,5 +58,20 @@
     "note": "Only Security Affairs could be read. BleepingComputer's report answered 403 and a search found no ESET page describing the worm, so the ESET original was not read."
   },
   "first_seen": "2026-12-15T11:42:05Z",
-  "updated_at": "2026-12-15T11:42:05Z"
+  "updated_at": "2026-12-15T11:45:51Z",
+  "review": {
+    "state": "corrected",
+    "at": "2026-12-15T11:46:00Z",
+    "first_at": "2026-12-15T11:46:00Z",
+    "note": "date: Security Affairs says ESET published on 14 December, so date is now 14 December; action advice now credited to Security Affairs, not ESET",
+    "flags": [
+      "no-cve-meta"
+    ],
+    "categories": [
+      "action",
+      "date",
+      "attribution"
+    ]
+  },
+  "qa_checked_at": "2026-12-15T11:46:00Z"
 }

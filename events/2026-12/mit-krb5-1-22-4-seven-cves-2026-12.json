@@ -1,0 +1,67 @@
+{
+  "title": "MIT Kerberos krb5 1.22.4 fixes seven CVEs, including an account lockout bypass and a TGS checksum bypass",
+  "date": "2026-12-14",
+  "category": "vuln",
+  "severity": 2,
+  "status": "confirmed",
+  "org": "MIT Kerberos Team",
+  "sectors": {
+    "values": [
+      "cross-sector"
+    ],
+    "basis": "inferred"
+  },
+  "surface": {
+    "value": "identity",
+    "basis": "inferred"
+  },
+  "lat": null,
+  "lng": null,
+  "geo_basis": "a software release not tied to a place; the sources give no location",
+  "pin_type": "none",
+  "actor": "",
+  "summary": "The MIT Kerberos Team released krb5-1.22.4 on 14 December 2026. Its notes list seven security fixes: an account lockout bypass (CVE-2026-138338), a KDC TGS checksum bypass (CVE-2026-131918), a kadmind name-matching issue (CVE-2026-144716), an auth_to_local bug allowing impersonation by a rogue KDC in a connected realm (CVE-2026-144713) and three denial-of-service flaws. The announcement says the issues were discovered with the aid of large language models.",
+  "plain": "The Kerberos authentication software has a new release that fixes seven security problems, including ways to get around account lockout and a ticket check. The announcement mentions no attacks.",
+  "exec": "krb5-1.22.4 corrects seven security issues in Kerberos, which handles sign-in; the release notes report no exploitation.",
+  "action": "The MIT Kerberos Team's release notes list the fixes in krb5-1.22.4; upgrade to that release.",
+  "products": [
+    "MIT Kerberos (krb5)"
+  ],
+  "attack": [],
+  "tags": [],
+  "cves": [
+    "CVE-2026-138338",
+    "CVE-2026-131918",
+    "CVE-2026-144716",
+    "CVE-2026-144713",
+    "CVE-2026-131917",
+    "CVE-2026-137717",
+    "CVE-2026-144714"
+  ],
+  "sources": [
+    {
+      "name": "MIT Kerberos",
+      "url": "https://web.mit.edu/kerberos/krb5-1.22/",
+      "published": "2026-12-14"
+    },
+    {
+      "name": "oss-security",
+      "url": "https://seclists.org/oss-sec/2026/q4/1159",
+      "published": "2026-12-14"
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://seclists.org/oss-sec/2026/q4/1159",
+      "quote": "This is a bug fix release, correcting another batch of security issues discovered with the aid of large language models."
+    }
+  ],
+  "source_tier": "primary",
+  "validation": {
+    "state": "corroborated",
+    "checked_at": "2026-12-15T00:55:00Z",
+    "note": "Primary source: the MIT Kerberos release notes page, matched by the team's announcement forwarded to oss-security. Neither page reports exploitation; the CVE Program records for these IDs did not load (404), so no CVSS or affected-version range is given."
+  },
+  "first_seen": "2026-12-15T00:54:33Z",
+  "updated_at": "2026-12-15T00:54:33Z"
+}

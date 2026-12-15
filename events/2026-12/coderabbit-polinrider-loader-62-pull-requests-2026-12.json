@@ -1,67 +1,78 @@
 {
- "id": "coderabbit-polinrider-loader-62-pull-requests-2026-12",
- "title": "CodeRabbit reports PolinRider loader variants in 62 pull requests across 19 public repositories",
- "date": "2026-12-14",
- "date_note": "Date of CodeRabbit's report; the page gives no earlier day for the disclosure.",
- "category": "incident",
- "severity": 2,
- "status": "developing",
- "org": "CodeRabbit",
- "summary": "CodeRabbit reports that its reviews matched variants of the PolinRider loader in 62 pull requests across 19 public repositories, an obfuscated JavaScript payload added to build configuration files. It says that in one case a contributor reported a compromised GitHub CLI token was used to force-push to their pull request. CodeRabbit says that in two cases a merge came after it flagged the loader.",
- "plain": "Code-review firm CodeRabbit says it found a malicious loader hidden in 62 pull requests across 19 public repositories, in two cases merged after it flagged the code.",
- "exec": "CodeRabbit reports malicious build-configuration changes in 62 pull requests across 19 public repositories, including two merges after it flagged the loader.",
- "action": "CodeRabbit advises comparing an updated branch with the last reviewed commit after any force-push, building published artifacts from a reviewed revision, and treating rewritten commits as unverified.",
- "attack": [
-  "malware"
- ],
- "products": [
-  "GitHub"
- ],
- "tags": [
-  "malware"
- ],
- "cves": [],
- "sources": [
-  {
-   "name": "CodeRabbit",
-   "url": "https://coderabbit.ai/blog/polinrider-malware",
-   "published": "2026-12-14",
-   "read_depth": "full"
-  },
-  {
-   "name": "Hanging Context",
-   "url": "https://hangingcontext.com/stories/2026-12-15/coding-agents-need-proof-before-the-merge/",
-   "published": "2026-12-15",
-   "read_depth": "full"
-  }
- ],
- "evidence": [
-  {
-   "url": "https://hangingcontext.com/stories/2026-12-15/coding-agents-need-proof-before-the-merge/",
-   "quote": "identified 62 pull requests across 19 public repositories containing variants of the PolinRider loader"
-  }
- ],
- "validation": {
-  "state": "single_source",
-  "checked_at": "2026-12-15T13:41:36Z",
-  "note": "CodeRabbit is the original report and Hanging Context relays it, so they are not independent. No maintainer or GitHub statement was read. Related earlier event on file: polinrider-malware-github-pull-requests-2026-11 (StepSecurity)."
- },
- "source_tier": "established",
- "sectors": {
-  "values": [
-   "information-technology"
+  "title": "CodeRabbit reports PolinRider loader variants in 62 pull requests across 19 public repositories",
+  "date": "2026-12-14",
+  "date_note": "Date of CodeRabbit's report; the page gives no earlier day for the disclosure.",
+  "category": "incident",
+  "severity": 2,
+  "status": "developing",
+  "org": "CodeRabbit",
+  "summary": "CodeRabbit reports that its reviews matched variants of the PolinRider loader in 62 pull requests across 19 public repositories, an obfuscated JavaScript payload added to build configuration files. It says that in one case a contributor reported a compromised GitHub CLI token was used to force-push to their pull request. CodeRabbit says that in two cases a merge came after it flagged the loader.",
+  "plain": "Code-review firm CodeRabbit says it found a malicious loader hidden in 62 pull requests across 19 public repositories, in two cases merged after it flagged the code.",
+  "exec": "CodeRabbit reports malicious build-configuration changes in 62 pull requests across 19 public repositories, including two merges after it flagged the loader.",
+  "action": "CodeRabbit advises comparing an updated branch with the last reviewed commit after a force-push before running it locally or approving it in CI, and having CI build published artifacts from a revision you have reviewed.",
+  "attack": [
+    "malware"
   ],
-  "basis": "inferred"
- },
- "surface": {
-  "value": "supply-chain",
-  "basis": "inferred"
- },
- "lat": null,
- "lng": null,
- "pin_type": "none",
- "geo_basis": "no location stated by the sources",
- "first_seen": "2026-12-15T13:41:36Z",
- "updated_at": "2026-12-15T13:41:36Z",
- "country": "Unknown"
+  "products": [
+    "GitHub"
+  ],
+  "tags": [
+    "malware"
+  ],
+  "cves": [],
+  "sources": [
+    {
+      "name": "CodeRabbit",
+      "url": "https://coderabbit.ai/blog/polinrider-malware",
+      "published": "2026-12-14",
+      "read_depth": "full"
+    },
+    {
+      "name": "Hanging Context",
+      "url": "https://hangingcontext.com/stories/2026-12-15/coding-agents-need-proof-before-the-merge/",
+      "published": "2026-12-15",
+      "read_depth": "full"
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://hangingcontext.com/stories/2026-12-15/coding-agents-need-proof-before-the-merge/",
+      "quote": "identified 62 pull requests across 19 public repositories containing variants of the PolinRider loader"
+    }
+  ],
+  "validation": {
+    "state": "single_source",
+    "checked_at": "2026-12-15T13:41:36Z",
+    "note": "CodeRabbit is the original report and Hanging Context relays it, so they are not independent. No maintainer or GitHub statement was read. Related earlier event on file: polinrider-malware-github-pull-requests-2026-11 (StepSecurity)."
+  },
+  "source_tier": "established",
+  "sectors": {
+    "values": [
+      "information-technology"
+    ],
+    "basis": "inferred"
+  },
+  "surface": {
+    "value": "supply-chain",
+    "basis": "inferred"
+  },
+  "lat": null,
+  "lng": null,
+  "pin_type": "none",
+  "geo_basis": "no location stated by the sources",
+  "first_seen": "2026-12-15T13:41:36Z",
+  "updated_at": "2026-12-15T13:45:58Z",
+  "country": "Unknown",
+  "review": {
+    "state": "corrected",
+    "at": "2026-12-15T13:46:02Z",
+    "first_at": "2026-12-15T13:46:02Z",
+    "note": "action advice: removed \"treating rewritten commits as unverified\" (not in CodeRabbit page); now the page advice. Figures, date, quotes checked.",
+    "flags": [],
+    "categories": [
+      "action",
+      "figure"
+    ]
+  },
+  "qa_checked_at": "2026-12-15T13:46:02Z"
 }

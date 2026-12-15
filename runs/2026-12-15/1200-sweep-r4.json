@@ -1,43 +1,49 @@
 {
   "job": "researcher",
   "started_at": "2026-12-15T12:00:00Z",
-  "finished_at": "2026-12-15T12:05:00Z",
+  "finished_at": "2026-12-15T12:30:00Z",
   "model": "claude-sonnet-5-5",
-  "searches": [],
+  "searches": [
+    "loi d'habilitation RDC cyberdéfense ANR DGM Assemblée nationale décembre 2026"
+  ],
   "pages_read": [
     {
-      "url": "https://www.breachsense.com/breaches/envoy-source-data-breach/",
-      "title": "Envoy Source",
-      "used_in": "none"
+      "url": "https://www.fakt.pl/pieniadze/wyciek-danych-w-douglas-klienci-w-polsce-otrzymuja-powiadomienia/w5dhbf3",
+      "title": "Fakt: Douglas data leak",
+      "used_in": "none (already on file)"
     },
     {
-      "url": "https://www.breachsense.com/breaches/swanson-martin-and-bell-data-breach/",
-      "title": "Swanson, Martin & Bell",
-      "used_in": "none"
+      "url": "https://www.haberler.com/haberler/ingiltere-savas-kitabini-seneler-sonra-yeniden-20527443-haberi/",
+      "title": "haberler.com: UK war book",
+      "used_in": "none (cyber part already on file)"
     }
   ],
   "added": [],
   "updated": [],
   "skipped": [
     {
-      "title": "2027 Dataleaks claims (McCready Law and others)",
-      "url": "https://www.dexpose.io/2027-dataleaks-compromises-mccready-law/",
-      "reason": "tracker-only leak-site claim, small firm, not of public importance"
+      "title": "UK reopens war book",
+      "url": "https://www.haberler.com/haberler/ingiltere-savas-kitabini-seneler-sonra-yeniden-20527443-haberi/",
+      "reason": "military planning story; the cyber attack it mentions is on file as uk-accuses-russia-fsb-june-energy-sector-cyber-attack-2026-12"
     },
     {
-      "title": "Envoy Source",
-      "url": "https://www.breachsense.com/breaches/envoy-source-data-breach/",
-      "reason": "Akira claim, trackers only, unconfirmed"
-    },
-    {
-      "title": "Swanson, Martin & Bell",
-      "url": "https://www.breachsense.com/breaches/swanson-martin-and-bell-data-breach/",
-      "reason": "2027Dataleaks claim, trackers only, unconfirmed"
+      "title": "Douglas data leak (Fakt)",
+      "url": "https://www.fakt.pl/pieniadze/wyciek-danych-w-douglas-klienci-w-polsce-otrzymuja-powiadomienia/w5dhbf3",
+      "reason": "already on file: douglas-customer-data-breach-email-2026-12, corroborated"
     }
   ],
-  "open_leads": [],
-  "failed_sites": [],
-  "notes": "All three closed as not events. McCready Law page not opened.",
-  "worker_role": "researcher-deep",
+  "open_leads": [
+    {
+      "title": "04d16170 DR Congo enabling law: DGM, ANR and cyberdefence reform",
+      "url": "https://actualite.cd/2026/12/15/projet-de-loi-dhabilitation-la-reforme-de-la-dgm-de-lanr-et-de-la-cyberdefense-recalee",
+      "note": "page returned HTTP 500 twice; a search found no second source; unclear whether it is a cyber event",
+      "priority": "low"
+    }
+  ],
+  "failed_sites": [
+    "actualite.cd (HTTP 500)"
+  ],
+  "notes": "The first batch call was refused by the worker guard because of redirection or substitution in the command; I reran each command on its own.",
+  "worker_role": "researcher",
   "worker_model": "sonnet"
 }

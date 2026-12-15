@@ -1,0 +1,75 @@
+{
+  "title": "Microsoft says attackers used DEUTZ's SerDia update channel to push credential-stealing malware, apparently with an agentic framework",
+  "duplicate_of": "field-effect-vbs-credential-stealer-deutz-references-2026-12",
+  "category": "incident",
+  "date": "2026-12-14",
+  "date_note": "Microsoft's post of 14 December is the disclosure the pages give; it says beacons began installing on 2 December 2026 at 19:00 UTC.",
+  "summary": "Microsoft says attackers breached the hosting service for the update channel of SerDia, the engine-diagnostic software of DEUTZ AG, and pushed rapidly changing malicious updates that collected and exfiltrated credentials. Microsoft says the attack impacted over a thousand devices across hundreds of enterprises, and assessed that an agentic offensive framework automated it, with lower confidence in naming the framework. Microsoft names no threat actor.",
+  "plain": "Microsoft says criminals broke into the system that delivers updates for DEUTZ's SerDia engine-diagnostic software and used it to steal credentials from over a thousand devices at hundreds of enterprises.",
+  "exec": "Microsoft says a trusted update channel delivered credential-stealing malware to over a thousand devices across hundreds of enterprises, so stolen logins may need to be replaced.",
+  "action": "Microsoft advises isolating confirmed-infected devices, blocking or disabling the affected updater until the vendor publishes verified recovery guidance, and rotating and revoking credentials that were accessible on affected endpoints.",
+  "org": "DEUTZ AG",
+  "place": "Cologne, Germany",
+  "country": "DE",
+  "lat": 50.9375,
+  "lng": 6.9603,
+  "pin_type": "hq",
+  "geo_basis": "Headquarters of DEUTZ AG in Cologne, as stated by Borns IT- und Windows-Blog.",
+  "sector": "Manufacturing",
+  "sectors": {
+    "values": [
+      "cross-sector"
+    ],
+    "basis": "inferred"
+  },
+  "surface": {
+    "value": "supply-chain",
+    "basis": "stated"
+  },
+  "products": [
+    "SerDia"
+  ],
+  "attack": [
+    "supply-chain",
+    "credential theft"
+  ],
+  "tags": [
+    "supply-chain",
+    "malware",
+    "ai-enabled"
+  ],
+  "cves": [],
+  "actor": "",
+  "severity": 2,
+  "status": "confirmed",
+  "source_tier": "primary",
+  "sources": [
+    {
+      "name": "Microsoft Security Blog",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/",
+      "published": "2026-12-14"
+    },
+    {
+      "name": "Borns IT- und Windows-Blog",
+      "url": "https://borncity.com/blog/2026/12/15/ki-gestuetzter-supply-chain-angriff-ueber-deutz-ag-software/",
+      "published": "2026-12-15"
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/",
+      "quote": "In total, the attack impacted over a thousand devices across hundreds of enterprises."
+    },
+    {
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/",
+      "quote": "We observed the revision and re-delivery of the collection script seven times in under two hours."
+    }
+  ],
+  "validation": {
+    "state": "corroborated",
+    "checked_at": "2026-12-15T12:40:00Z",
+    "note": "Microsoft's own analysis (the investigating firm) was read and is the primary source; Borns IT- und Windows-Blog relays it and Field Effect's first report. The Field Effect report itself was not read, and neither page states a DEUTZ response."
+  },
+  "first_seen": "2026-12-15T12:36:22Z",
+  "updated_at": "2026-12-15T12:36:22Z"
+}

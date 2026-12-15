@@ -1,20 +1,20 @@
 {
-  "title": "Palo Alto Networks researchers describe campaign using fake payment documents to load Farfli RAT on Windows PCs, Cyber Security News reports",
+  "title": "Palo Alto Networks researchers describe campaign using financial-themed ZIP archives to deliver Farfli RAT on Windows PCs",
   "category": "incident",
   "status": "developing",
   "severity": 2,
-  "date": "2026-12-09",
-  "date_note": "Date of the Cyber Security News article; the page gives no earlier day for the campaign report.",
+  "date": "2026-12-08",
+  "date_note": "Date of the Unit 42 report; the page gives no earlier day for the report. The campaign ran 17 Nov to 1 Dec 2026, per Unit 42.",
   "actor": "",
   "attack": [
     "malware",
     "dll-side-loading"
   ],
-  "summary": "Cyber Security News, relaying research by Palo Alto Networks' threat intelligence team, reports ZIP archives disguised as payment summaries and account reconciliation reports. Each held a renamed signed executable and a malicious library that loads the Farfli remote access trojan into memory. The article says endpoint protection blocked execution in one case before the final stage. It does not say how many systems were compromised.",
-  "plain": "Fake payment files sent in ZIP archives can install a remote access tool on Windows PCs when opened. The report says endpoint protection stopped one attempt.",
-  "exec": "Finance staff who open fake payment files could give attackers remote access to a Windows PC, according to the report.",
-  "action": "As the Cyber Security News article advises, confirm unexpected payment requests through a known vendor contact, show full file extensions in Windows, and check logs for unexpected library loads and connections to the listed servers if a file was run.",
-  "impact": "No victim count or named victims are given in the article.",
+  "summary": "Palo Alto Networks researchers say they observed a campaign from 17 November to 1 December 2026 that delivered a 64-bit Farfli RAT through financial-themed ZIP archives sent via a messaging platform. A renamed signed executable side-loads a trojanized library that loads the RAT into memory. In the one case they describe, endpoint protection blocked execution. The report gives no victim count.",
+  "plain": "Fake payment files in ZIP archives can install a remote access tool on Windows PCs when opened. The researchers say endpoint protection blocked one attempt they describe.",
+  "exec": "Staff who open fake payment files could give attackers remote access to a Windows PC, according to Palo Alto Networks researchers.",
+  "action": "Palo Alto Networks advises hunting for financial-named executables run from temporary or staging paths, unexpected outbound connections to unlisted IPs, and the config.vbe file or related registry changes.",
+  "impact": "The report gives no victim count or named victims.",
   "org": "Windows users (targets not named)",
   "products": [
     "Windows"
@@ -31,6 +31,12 @@
   "lng": -121.9552,
   "sources": [
     {
+      "name": "Palo Alto Networks Unit 42",
+      "url": "https://raw.githubusercontent.com/PaloAltoNetworks/Unit42-timely-threat-intel/main/2026-12-08-Farfli-RAT.txt",
+      "published": "2026-12-08",
+      "read_depth": "full"
+    },
+    {
       "name": "Cyber Security News",
       "url": "https://cybersecuritynews.com/fake-payment-documents-farfli-rat/",
       "published": "2026-12-09",
@@ -43,7 +49,12 @@
       "read_depth": "full"
     }
   ],
-  "evidence": [],
+  "evidence": [
+    {
+      "url": "https://raw.githubusercontent.com/PaloAltoNetworks/Unit42-timely-threat-intel/main/2026-12-08-Farfli-RAT.txt",
+      "quote": "Between Nov. 17 and Dec. 1, 2026, we observed an active campaign delivering a 64-bit version of Farfli RAT"
+    }
+  ],
   "sectors": {
     "values": [
       "unknown"
@@ -54,14 +65,14 @@
     "value": "endpoint",
     "basis": "inferred"
   },
-  "source_tier": "established",
+  "source_tier": "primary",
   "validation": {
-    "state": "single_source",
-    "note": "Cyber Security News and GBHackers were read; GBHackers does not name the research team, so both may relay one original report, which could not be found (guessed URL returned 404). Kept single_source."
+    "state": "primary",
+    "note": "Unit 42's own report was read; Cyber Security News and GBHackers relay it."
   },
   "first_seen": "2026-12-12T04:07:15Z",
-  "updated_at": "2026-12-12T04:13:17Z",
-  "checked_at": "2026-12-12T04:08:51Z",
+  "updated_at": "2026-12-15T14:49:24Z",
+  "checked_at": "2026-12-15T14:49:24Z",
   "review": {
     "state": "corrected",
     "at": "2026-12-12T04:13:25Z",

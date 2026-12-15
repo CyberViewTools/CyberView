@@ -1,28 +1,34 @@
 {
-  "job": "update-u1",
+  "job": "updater",
+  "started_at": "2026-12-15",
+  "finished_at": "2026-12-15",
   "model": "claude-sonnet-5-5",
   "updated": [],
   "unchanged": [
-    "executivedigest.sapo.pt",
-    "socialnetlink.org"
+    "dailyherald.com (AP copy, already cited via AOL)"
   ],
   "unrelated": [],
+  "unreachable": [
+    "eptrail.com",
+    "mudgeeguardian.com.au (403)",
+    "maitlandmercury.com.au (403)"
+  ],
   "pages_read": [
     {
-      "url": "https://executivedigest.sapo.pt/hackers-exploraram-falha-da-microsoft-para-atacar-agencias-norte-americanas-investigacao/",
-      "used_in": "none"
-    },
-    {
-      "url": "https://www.socialnetlink.org/2026/12/15/piratage-ia-la-nasa-et-80-agences-americaines-touchees-via-une-faille-microsoft-iis/",
-      "used_in": "none"
+      "url": "https://www.dailyherald.com/2026/12/14/cyberattacks-government-agencies/",
+      "title": "AP copy",
+      "used_in": "reuters-us-agencies-ai-hacking-wave-iis-2026-12"
     }
   ],
-  "failed_sites": [
-    "courant.com",
-    "greeleytribune.com",
-    "oberonreview.com.au (403)"
+  "notes": "build --check fails only on another job's file (cve-2026-151413-weison-tech-yii2-cms-rbac-ruleName-2026-12.json: file name has capitals); not touched. eptrail.com could not be fetched by the tool; the two Australian AAP copies returned 403.",
+  "open_leads": [
+    {
+      "title": "AP adds firm figures (Infrawatch: more than 80 servers; SOCRadar: more than 30 states)",
+      "url": "https://www.dailyherald.com/2026/12/14/cyberattacks-government-agencies/",
+      "note": "not added; could be added to the IIS event",
+      "priority": "low"
+    }
   ],
-  "notes": "Relays of Reuters/AP; nothing new. Courant and Greeley are AP copies that could not be fetched.",
   "worker_role": "updater",
   "worker_model": "sonnet"
 }

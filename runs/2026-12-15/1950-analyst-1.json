@@ -1,0 +1,38 @@
+{
+  "job": "analyst-1",
+  "started_at": "2026-12-15T19:50:00Z",
+  "finished_at": "2026-12-15T19:59:46Z",
+  "model": "claude-opus-5-5",
+  "searches": [
+    "CVE-2026-142119 ONLYOFFICE ViewState exploited",
+    "CISA adds known exploited vulnerabilities CVE-2026-123903 CVE-2026-142119",
+    "Netis NC63 CVE-2026-152161",
+    "Airbus Security Lab ONLYOFFICE Workspace ViewState Mono remote code execution",
+    "Netis NC63 ping traceroute command injection firmware advisory December 2026",
+    "ONLYOFFICE Workspace 12.9 ViewState Mono security update help center upgrade machineKey"
+  ],
+  "pages_read": [
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-123903", "title": "CVE Program record CVE-2026-123903", "used_in": "CVE-2026-123903"},
+    {"url": "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39626", "title": "Broadcom VMSA-2026-0011", "used_in": "CVE-2026-123903"},
+    {"url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-123903", "title": "CISA KEV entry CVE-2026-123903", "used_in": "CVE-2026-123903"},
+    {"url": "https://www.hivepro.com/threat-advisory/ai-driven-actor-hijacks-vcenter-sso-via-cve-2026-123903", "title": "Hive Pro TA2026374", "used_in": "CVE-2026-123903"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-142119", "title": "CVE Program record CVE-2026-142119", "used_in": "CVE-2026-142119"},
+    {"url": "https://www.onlyoffice.com/blog/2026/11/onlyoffice-workspace-12-9", "title": "ONLYOFFICE Workspace v12.9.0 release", "used_in": "CVE-2026-142119"},
+    {"url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-142119", "title": "CISA KEV entry CVE-2026-142119", "used_in": "CVE-2026-142119"},
+    {"url": "https://kb.cert.org/vuls/id/943094", "title": "CERT/CC VU#943094 (ONLYOFFICE ownCloud plugin SSRF, unrelated)", "used_in": "none"},
+    {"url": "https://helpcenter.onlyoffice.com/workspace/workspace-changelog.aspx", "title": "ONLYOFFICE Workspace changelog (12.9 entry not in the part read)", "used_in": "none"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-152161", "title": "CVE Program record CVE-2026-152161", "used_in": "skipped"}
+  ],
+  "added": ["CVE-2026-142119"],
+  "updated": ["CVE-2026-123903"],
+  "skipped": [
+    {"title": "CVE-2026-152161 Netis NC63 OS command injection", "url": "https://www.cve.org/CVERecord?id=CVE-2026-152161", "reason": "No vendor advisory (the CVE record says Netis did not respond) and no government source found; the job requires one of them. Only the VulDB-issued CVE record and an exploit repository (not opened) exist."}
+  ],
+  "open_leads": [
+    {"title": "CVE-2026-152161 Netis NC63: analyse once Netis or a CERT publishes", "url": "https://www.cve.org/CVERecord?id=CVE-2026-152161", "note": "Recheck for a Netis firmware update or a national CERT bulletin; the same firmware 3.0.0.3327 also has CVE-2026-76070, CVE-2026-76071 and CVE-2026-73673.", "priority": "medium"},
+    {"title": "CVE-2026-142119 technical write-up by Barricade Cyber (finder) refused automated reading", "url": "https://barricadecyber.com/onlyoffice-community-server-viewstate-rce/", "note": "403; not worked around. A readable write-up or incident report could raise confidence and add attack and detection detail.", "priority": "medium"},
+    {"title": "CVE-2026-123903 Broadcom FAQ may add exploitation notes", "url": "https://brcm.tech/vmsa-2026-0011-qna", "note": "Advisory header shows a 2 Dec update with no change-log entry and no mention of exploitation; FAQ not read.", "priority": "low"}
+  ],
+  "failed_sites": ["barricadecyber.com (403, not retried as it is a block)"],
+  "notes": "CVE-2026-123903: existing analysis (25 Nov) updated for CISA KEV listing (15 Dec) and Hive Pro's report of in-the-wild exploitation from 29 Nov; confidence raised to high. CVE-2026-142119: new analysis from vendor release post, CISA KEV and CVE record; confidence medium. The worker guard refused 'node scripts/analyst.mjs check' (not a worker script), so that check could not be run; an earlier combined shell command was refused for redirection. build.mjs --check shows no warnings for my analyses but fails on one error outside my scope: events/2026-12/cve-2026-151413-weison-tech-yii2-cms-rbac-ruleName-2026-12.json has an uppercase letter in its file name (left for its owning job)."
+}

@@ -1,0 +1,41 @@
+{
+  "title": "CISA republishes Siemens advisory: no fix for two denial-of-service flaws in SCALANCE LPE9403 and LPE9423",
+  "category": "vuln",
+  "date": "2026-12-15",
+  "date_note": "Date is CISA's release of ICSA-26-349-10; the page says Siemens' initial release was 8 December 2026.",
+  "org": "Siemens",
+  "country": "DE",
+  "place": "Germany",
+  "lat": 48.14,
+  "lng": 11.58,
+  "pin_type": "hq",
+  "geo_basis": "vendor headquarters; the advisory names no victim",
+  "actor": "",
+  "attack": [],
+  "products": ["SCALANCE LPE9403", "SCALANCE LPE9423"],
+  "cves": ["CVE-2026-101197", "CVE-2026-101198"],
+  "severity": 2,
+  "status": "confirmed",
+  "summary": "CISA's advisory ICSA-26-349-10 relays Siemens' notice on CVE-2026-101197, an out-of-bounds write, and CVE-2026-101198, an integer underflow, in SCALANCE LPE9403 and LPE9423 firmware up to V5.0. An unauthenticated attacker with adjacent network access could cause denial of service. The advisory lists no fix and says setting DCP to read-only blocks exploitation.",
+  "plain": "Two Siemens industrial network devices have flaws that a nearby attacker could use to knock them offline. No fix exists; Siemens points to a setting that blocks the attack.",
+  "exec": "Two Siemens SCALANCE models have no fix for denial-of-service flaws reachable from the adjacent network.",
+  "action": "Siemens advises setting DCP to read-only with 'sudo ipconfig –dcp=ro', as the product manual describes.",
+  "tags": ["ot-ics"],
+  "sources": [
+    {
+      "name": "CISA",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-10",
+      "published": "2026-12-15"
+    }
+  ],
+  "source_tier": "primary",
+  "validation": {
+    "state": "single_source",
+    "checked_at": "2026-12-15T16:31:20Z",
+    "note": "CISA advisory is a government primary page; Siemens ProductCERT original SSA-778413 was not opened. The advisory does not say whether the flaws are exploited."
+  },
+  "sectors": {"values": ["cross-sector"], "basis": "inferred"},
+  "surface": {"value": "ot-ics", "basis": "inferred"},
+  "first_seen": "2026-12-15T16:31:20Z",
+  "updated_at": "2026-12-15T16:31:20Z"
+}

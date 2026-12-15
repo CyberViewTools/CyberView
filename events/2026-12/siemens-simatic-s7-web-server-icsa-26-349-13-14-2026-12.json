@@ -1,0 +1,75 @@
+{
+  "title": "Siemens SIMATIC S7 PLC web server flaws in CISA advisories ICSA-26-349-13 and ICSA-26-349-14",
+  "category": "vuln",
+  "status": "confirmed",
+  "severity": 2,
+  "date": "2026-12-15",
+  "date_note": "CISA's release day; the pages give no earlier day.",
+  "time_basis": "published",
+  "org": "Siemens",
+  "sector": "Industrial control systems",
+  "country": "Germany",
+  "place": "Germany",
+  "pin_type": "hq",
+  "geo_basis": "headquarters: the CISA advisory lists Germany as the company headquarters location",
+  "lat": 48.14,
+  "lng": 11.58,
+  "attack": [
+    "path-traversal",
+    "csrf",
+    "request-smuggling"
+  ],
+  "products": [
+    "SIMATIC S7-1500",
+    "SIMATIC ET 200SP",
+    "SIMATIC Drive Controller",
+    "SIMATIC PLCSIM Advanced"
+  ],
+  "cves": [
+    "CVE-2026-133110",
+    "CVE-2026-135681",
+    "CVE-2026-136204",
+    "CVE-2026-64978",
+    "CVE-2026-64979"
+  ],
+  "tags": [
+    "ot-ics"
+  ],
+  "summary": "CISA released two advisories on 15 December on the web server of Siemens SIMATIC S7 PLCs. ICSA-26-349-13 lists CVE-2026-133110, which lets an authenticated user with file permissions read, write or delete files on the SIMATIC Memory Card, plus two more flaws (weakness types include cross-site request forgery and insufficient session expiration). ICSA-26-349-14 lists two HTTP request smuggling flaws. The pages do not say any is exploited; many products have no fix yet.",
+  "plain": "CISA published two advisories on Siemens S7 controller web servers. The pages do not say the flaws are being exploited, and many products have no fix yet, so Siemens' workarounds apply.",
+  "exec": "Siemens SIMATIC S7 controllers have web server flaws, and many products have no fix yet, according to the CISA advisories.",
+  "action": "Siemens' advisory steps, relayed by CISA: deactivate the integrated web server if unneeded, limit web server access to trusted IP addresses, and do not deploy it behind a reverse proxy.",
+  "sources": [
+    {
+      "name": "CISA ICSA-26-349-13",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-13",
+      "published": "2026-12-15",
+      "read_depth": "full"
+    },
+    {
+      "name": "CISA ICSA-26-349-14",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-14",
+      "published": "2026-12-15",
+      "read_depth": "full"
+    }
+  ],
+  "evidence": [],
+  "validation": {
+    "state": "primary",
+    "checked_at": "2026-12-15T16:31:16Z",
+    "note": "CISA's own advisories (republishing Siemens'); ICSA-26-349-15 for SIMATIC S7-1500 was not read."
+  },
+  "source_tier": "primary",
+  "sectors": {
+    "values": [
+      "manufacturing"
+    ],
+    "basis": "stated"
+  },
+  "surface": {
+    "value": "ot-ics",
+    "basis": "inferred"
+  },
+  "first_seen": "2026-12-15T16:31:16Z",
+  "updated_at": "2026-12-15T16:31:16Z"
+}

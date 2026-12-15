@@ -5,11 +5,11 @@
   "severity": 2,
   "date": "2026-12-10",
   "first_seen": "2026-12-12T20:30:16Z",
-  "updated_at": "2026-12-15T04:24:25Z",
+  "updated_at": "2026-12-15T04:27:49Z",
   "summary": "The Samba project released versions 4.25.3, 4.24.10 and 4.23.14 on 10 December 2026 with security fixes. Its advisory for CVE-2026-120972 gives a CVSS score of 9.8: the file server did not check that an SMB session reauthentication was for the same user. The release notes also remove AES-128-GMAC signing, which they say 'can't be fixed without a protocol change'; the defaults are now AES-128-CMAC and HMAC-SHA256.",
   "plain": "Samba, the file-sharing software, has new releases that fix security flaws. One flaw let a client take over an SMB session as another user. The old AES-128-GMAC signing option is removed.",
   "exec": "Samba's advisory rates CVE-2026-120972 at CVSS 9.8 and says it affects all versions of Samba; the fixed releases are 4.25.3, 4.24.10 and 4.23.14.",
-  "action": "Samba's advisory says there is no complete workaround for CVE-2026-120972; install 4.25.3, 4.24.10 or 4.23.14. Ubuntu's USN-9791-1 lists fixed samba packages for CVE-2026-125628 on its LTS releases. Review any 'smb3 signing algorithms' settings that list only AES-128-GMAC.",
+  "action": "Samba's advisory says there is no complete workaround for CVE-2026-120972; install 4.25.3, 4.24.10 or 4.23.14. Ubuntu's USN-9791-1 lists fixed samba packages for CVE-2026-125628 on its LTS releases. The release notes say settings that still list AES-128-GMAC are ignored with a warning.",
   "attack": [
     "unknown"
   ],
@@ -84,16 +84,20 @@
   "time_basis": "published",
   "date_note": "The release notes give 10 December 2026 as the release day.",
   "review": {
-    "state": "passed",
-    "at": "2026-12-12T20:55:12Z",
+    "state": "corrected",
+    "at": "2026-12-15T04:27:55Z",
     "first_at": "2026-12-12T20:32:35Z",
-    "note": "Compared CVSS 9.8, all versions affected, fixed releases, no complete workaround, GMAC removal and defaults against the Samba advisory and 4.24.10 notes; advisory page shows no date so source published left out",
+    "note": "action advice: replaced unsourced review-your-settings advice with the release notes statement that GMAC entries are ignored with a warning; title, date, CVSS 9.8, versions, workaround checked against Samba pages, Ubuntu and Sempre Update",
     "flags": [
       "no-pin",
       "source-published-partial"
+    ],
+    "categories": [
+      "unsourced",
+      "action"
     ]
   },
-  "qa_checked_at": "2026-12-12T20:55:12Z",
+  "qa_checked_at": "2026-12-15T04:27:55Z",
   "cve_meta": [
     {
       "id": "CVE-2026-120972",

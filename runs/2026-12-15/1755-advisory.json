@@ -1,0 +1,25 @@
+{
+  "job": "advisory",
+  "started_at": "2026-12-15T17:34:00Z",
+  "finished_at": "2026-12-15T17:55:00Z",
+  "model": "claude-sonnet-5-5",
+  "searches": ["q.mjs kev --since 2026-11-01", "q.mjs find --cat vuln --sev 3 --since 2026-12-08"],
+  "pages_read": [
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2023-25914", "title": "CVE record", "used_in": "CVE-2023-25914"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2023-25915", "title": "CVE record", "used_in": "CVE-2023-25915"},
+    {"url": "https://csirt.divd.nl/cves/CVE-2023-25914/", "title": "DIVD advisory", "used_in": "CVE-2023-25914 (cross-check)"},
+    {"url": "https://docs.gitlab.com/releases/patches/patch-release-gitlab-19-6-4-released/", "title": "GitLab patch release", "used_in": "CVE-2026-151084"}
+  ],
+  "added": ["CVE-2026-151084", "CVE-2023-25914", "CVE-2023-25915"],
+  "updated": [],
+  "skipped": [
+    {"title": "Netis NC63 CVE-2026-152161", "url": "", "reason": "not looked up; no vendor advisory known, low priority"}
+  ],
+  "open_leads": [
+    {"title": "Danfoss DSA-2023-08-01 (CVE-2023-25914, CVE-2023-25915)", "url": "https://www.danfoss.com/en/service-and-support/coordinated-vulnerability-disclosure/danfoss-security-advisories/dsa-2023-08-01", "note": "vendor page returned 403; guides written from CVE Program record (summary depth); retry for fuller guides", "priority": "P2"},
+    {"title": "CVE-2026-152161 Netis NC63 guide", "url": "", "note": "not reached", "priority": "P3"}
+  ],
+  "failed_sites": ["danfoss.com (403)"],
+  "build_check": "build.mjs --check fails with one error, not from guides: events/2026-12/cve-2026-151413-weison-tech-yii2-cms-rbac-ruleName-2026-12.json has an uppercase letter in its file name (another job's event; not touched).",
+  "notes": "All other KEV entries from the last 45 days already had guides. Danfoss guides cite the CVE Program record as the vendor page was blocked; the DIVD page marks CVE-2023-25914 as 9.9 and path traversal, matching the record text, whose vector gives 8.8 (kept to the record). GitLab 'Workhorse ExifTool strip Perl error' detection named on the page but no URL given, so hunt is empty."
+}

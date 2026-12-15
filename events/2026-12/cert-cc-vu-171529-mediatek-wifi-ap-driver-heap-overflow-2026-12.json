@@ -6,7 +6,9 @@
   "severity": 2,
   "status": "confirmed",
   "sectors": {
-    "values": ["cross-sector"],
+    "values": [
+      "cross-sector"
+    ],
     "basis": "inferred"
   },
   "surface": {
@@ -20,9 +22,18 @@
   "pin_type": "agency",
   "geo_basis": "Advisory published by CERT/CC (Carnegie Mellon, Pittsburgh); the flaw is not tied to a place.",
   "actor": "",
-  "attack": ["rce"],
-  "tags": ["rce"],
-  "products": ["MediaTek WiFi AP drivers", "MT7628", "MT7613", "MT7915"],
+  "attack": [
+    "rce"
+  ],
+  "tags": [
+    "rce"
+  ],
+  "products": [
+    "MediaTek WiFi AP drivers",
+    "MT7628",
+    "MT7613",
+    "MT7915"
+  ],
   "cves": [],
   "summary": "CERT/CC says multiple generations of MediaTek WiFi AP drivers contain a heap-based buffer overflow in WiFi fragment reassembly that an attacker within wireless range can trigger before authentication, and that may allow remote code execution with kernel privileges. CERT/CC lists MediaTek as affected, with a vendor statement dated December 9, 2026 saying it is fixed and patches went to OEM partners. CERT/CC says Keenetic released a patched driver in KeeneticOS 5.2 on November 5, 2026.",
   "plain": "CERT/CC says some MediaTek WiFi router drivers have a flaw that someone in wireless range could use, without logging in, to possibly run code on the device. MediaTek says it is fixed.",
@@ -43,5 +54,13 @@
     "note": "Only CERT/CC's own note (a coordinating authority, carrying MediaTek's statement) was read; no second search was run because the original is on file. The page's CVE field is malformed, so no CVE is recorded."
   },
   "first_seen": "2026-12-15T15:53:07Z",
-  "updated_at": "2026-12-15T15:53:07Z"
+  "updated_at": "2026-12-15T15:53:07Z",
+  "review": {
+    "state": "passed",
+    "at": "2026-12-15T15:59:22Z",
+    "first_at": "2026-12-15T15:59:22Z",
+    "note": "Compared title, date, chips, MediaTek statement of 9 Dec, Keenetic 5.2 on 5 Nov and recommendations against the CERT/CC note; CVE left empty as the note field is a placeholder",
+    "flags": []
+  },
+  "qa_checked_at": "2026-12-15T15:59:22Z"
 }

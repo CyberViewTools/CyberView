@@ -1,18 +1,29 @@
 {
-  "id": "pickbucket-s3-compatible-storage-presigned-copy-flaw-2026-12",
   "title": "Act Security names PickBucket flaw in more than 30 S3-compatible storage products",
   "date": "2026-12-15",
   "date_note": "Both articles are dated 15 December 2026 and give no earlier disclosure day; Act Security told vendors privately in September 2026.",
   "category": "vuln",
-  "status": "confirmed",
+  "status": "developing",
   "severity": 2,
   "summary": "Act Security says PickBucket lets someone holding a presigned upload link add an x-amz-copy-source header and copy files they cannot read into their own upload space, because vulnerable servers do not check headers outside the signature. Help Net Security reports more than 30 S3-compatible products are affected, including MinIO, Supabase Storage, CoreWeave, Lambda and Gcore. Five CVEs were assigned. Supabase Storage is fixed in v1.89.10; no fix is listed for MinIO.",
   "plain": "A flaw in more than 30 cloud storage products lets a holder of an upload link copy private files out of a storage bucket, according to Act Security. Several vendors have fixed it.",
   "exec": "Act Security says more than 30 S3-compatible storage products are affected, including MinIO; the reach depends on the permissions of the key that signed the upload link.",
   "action": "Act Security advises limiting the key behind upload links to the access the upload actually needs; apply vendor fixes where listed, such as Supabase Storage v1.89.10.",
-  "attack": ["presigned-URL header injection (CopyObject)"],
-  "products": ["MinIO", "Supabase Storage", "CoreWeave", "Lambda", "Gcore", "Ceph", "OpenStack Swift"],
-  "tags": ["cloud"],
+  "attack": [
+    "presigned-URL header injection (CopyObject)"
+  ],
+  "products": [
+    "MinIO",
+    "Supabase Storage",
+    "CoreWeave",
+    "Lambda",
+    "Gcore",
+    "Ceph",
+    "OpenStack Swift"
+  ],
+  "tags": [
+    "cloud"
+  ],
   "cves": [],
   "org": "Act Security",
   "sources": [
@@ -28,22 +39,47 @@
     }
   ],
   "evidence": [
-    {"url": "https://www.helpnetsecurity.com/2026/12/15/act-security-pickbucket-flaw/", "quote": "more than 30"},
-    {"url": "https://thenextweb.com/news/act-security-pickbucket-vulnerability-storage", "quote": "more than 30 storage implementations"}
+    {
+      "url": "https://www.helpnetsecurity.com/2026/12/15/act-security-pickbucket-flaw/",
+      "quote": "more than 30"
+    },
+    {
+      "url": "https://thenextweb.com/news/act-security-pickbucket-vulnerability-storage",
+      "quote": "more than 30 storage implementations"
+    }
   ],
   "validation": {
-    "state": "corroborated",
-    "note": "Help Net Security and The Next Web (a contributed article) each describe the flaw and the 30-plus products from Act Security's research; neither the Act Security original nor a vendor advisory was read.",
+    "state": "single_source",
+    "note": "Both pages relay Act Security's own research (The Next Web's page is a contributed article by Act Security), so they are not independent; neither the Act Security original nor a vendor advisory was read.",
     "checked_at": "2026-12-15T15:53:06Z"
   },
   "source_tier": "established",
-  "sectors": {"values": ["cross-sector"], "basis": "inferred"},
-  "surface": {"value": "web-app", "basis": "inferred"},
+  "sectors": {
+    "values": [
+      "cross-sector"
+    ],
+    "basis": "inferred"
+  },
+  "surface": {
+    "value": "web-app",
+    "basis": "inferred"
+  },
   "geo_basis": "Act Security's location is not stated in the sources; no pin assumed",
   "pin_type": "country",
   "lat": 0,
   "lng": 0,
   "first_seen": "2026-12-15T15:53:06Z",
-  "updated_at": "2026-12-15T15:53:06Z",
-  "checked_at": "2026-12-15T15:53:06Z"
+  "updated_at": "2026-12-15T15:59:30Z",
+  "checked_at": "2026-12-15T15:53:06Z",
+  "review": {
+    "state": "corrected",
+    "at": "2026-12-15T15:59:21Z",
+    "first_at": "2026-12-15T15:59:21Z",
+    "note": "validation: The Next Web page is a contributed article by Act Security, so not independent; now single_source and status developing (no vendor statement read). Facts and figures match both pages",
+    "flags": [],
+    "categories": [
+      "validation"
+    ]
+  },
+  "qa_checked_at": "2026-12-15T15:59:21Z"
 }

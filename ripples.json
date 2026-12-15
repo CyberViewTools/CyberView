@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-14T12:30:00Z",
+ "generated_at": "2026-12-15T11:45:00Z",
  "items": [
   {
    "event_id": "dotnet-aspnet-cve-2026-142748-ncsc-warning-2026-12",
@@ -8,193 +8,174 @@
     "The UK NCSC and CISA say ASP.NET flaw CVE-2026-142748 (NemesIIS) in .NET Framework is actively exploited. Kaspersky says attacks on more than a thousand organizations began within hours of the fix, and SOCRadar says one operator planted in-memory loaders on 532 IIS servers in 56 countries (stated)."
    ],
    "downstream": [
-    "Public services taken offline: Puerto Rico's Prits, Serbia's eUprava and Fort Wayne-Allen County portals (stated by each).",
-    "Etherscan says NemesIIS and IIS2Bleed were exploited on some of its servers and is rotating keys and credentials (stated).",
-    "Stolen ASP.NET machine keys and domain credentials let attackers return after patching (Kaspersky and SOCRadar state the theft; persistence is inferred).",
-    "US federal agencies hit through an IIS flaw, per Reuters (stated by Reuters; that it is NemesIIS is inferred)."
+    "US government bodies targeted using NemesIIS and the ARTEX kit, per The Register; Reuters' review of attacker records lists about 80 (stated).",
+    "ThreatDown saw one NemesIIS exploitation reach Weaxor ransomware encryption in 57 seconds (stated).",
+    "Etherscan says NemesIIS and IIS2Bleed were exploited on some of its servers (stated); Puerto Rico, Serbia and Fort Wayne took services offline (stated).",
+    "Stolen machine keys and domain credentials let attackers return after patching (theft stated by Kaspersky and SOCRadar; persistence is inferred)."
    ],
    "watch_for": [
     "Breach notices that name NemesIIS, IIS2Bleed or CVE-2026-142748",
-    "Further exposed attacker workspaces and victim lists",
-    "Ransomware or domain-wide compromise traced to IIS servers"
+    "Ransomware incidents traced to IIS servers",
+    "Further exposed attacker workspaces and victim lists"
    ],
    "who_should_care": [
-    "Anyone running ASP.NET on IIS that faces the internet, especially governments and local councils",
+    "Anyone running ASP.NET on IIS that faces the internet, especially governments, courts and local councils",
     "Hosting and managed service providers"
    ]
   },
   {
-   "event_id": "reuters-us-agencies-ai-hacking-wave-iis-2026-12",
+   "event_id": "reuters-ai-hacking-records-approx-80-us-government-bodies-2026-12",
    "basis": "stated",
    "direct": [
-    "Reuters reports NASA, the Department of Energy and the Patent Office were among US agencies hit by AI-assisted intrusions using a recently disclosed IIS flaw; data exposed by two hackers lists nearly 80 other government agencies (stated by Reuters)."
+    "Reuters and The Register report that attackers using AI and the NemesIIS flaw targeted US government bodies; records left online list about 80, including NASA. The Patent Office says an intrusion attempt failed, and Kentucky confirmed malicious activity on an energy management server (stated)."
    ],
    "downstream": [
-    "Federal, state and local agencies on the list will need to check for compromise (inferred).",
-    "More pressure behind NSPM-19 and the 90-day review of internet-facing systems (inferred; neither is said to respond to this report)."
+    "The San Diego Superior Court says it was one of several dozen agencies affected, with public services briefly disrupted (stated by the court; that it is the same wave is inferred).",
+    "Other governments raise readiness: South Korea raised its national alert to 'Caution' citing AI-abusing attacks worldwide (stated); a direct response to this report is not stated."
    ],
    "watch_for": [
-    "Agencies confirming or denying they were on the list",
-    "CISA guidance or emergency directives on IIS"
+    "Agencies named in the records confirming or denying access",
+    "Federal guidance or emergency directives on IIS servers"
    ],
    "who_should_care": [
-    "US federal, state and local government IT teams",
+    "US federal, state and local agencies and courts",
     "Contractors that host government web applications"
-   ]
-  },
-  {
-   "event_id": "microsoft-artex-ai-enabled-attacks-guidance-2026-12",
-   "basis": "inferred",
-   "direct": [
-    "Microsoft says the open-source ARTEX framework appeared in many ASP.NET attacks it reviewed and that one campaign reached privileged cloud access in under three hours (stated)."
-   ],
-   "downstream": [
-    "The tool is spreading: StealthMole tracks about 2,500 ARTEX-linked servers and The Elec counts more than 1,000 forks (stated by each; StealthMole says a detected server is not necessarily malicious).",
-    "Attack servers go inactive within two to three days, per JPCERT/CC, so indicators age fast (stated by JPCERT for AI-assisted tools generally).",
-    "More victims who describe their incidents as AI-driven, such as Finnish Customs and Maryland (stated by each; how they established it is not said)."
-   ],
-   "watch_for": [
-    "Indicators of compromise for ARTEX deployments, shared quickly",
-    "Named victims linked to ARTEX by the victim itself"
-   ],
-   "who_should_care": [
-    "Security operations teams",
-    "Organizations with internet-facing web applications and cloud tokens on servers"
-   ]
-  },
-  {
-   "event_id": "us-state-unemployment-portals-offline-cyberattacks-2026-12",
-   "basis": "stated",
-   "direct": [
-    "AP reports attacks on unemployment systems in at least 17 US states; several took portals offline (stated, one unnamed official for the count)."
-   ],
-   "downstream": [
-    "The Social Security Administration cut its connections to state unemployment programs (stated).",
-    "Mississippi took its system offline on Dec 13, saying the attack was part of the nationwide activity (stated).",
-    "Delayed benefit payments and identity-theft risk for claimants where data was reached, as in South Carolina and New Jersey (stated for those states)."
-   ],
-   "watch_for": [
-    "Other states naming the same activity",
-    "Fraudulent claims or payee changes using stolen data"
-   ],
-   "who_should_care": [
-    "State labour and benefit agencies",
-    "Claimants and employers in affected states"
    ]
   },
   {
    "event_id": "illinois-state-payments-halted-cgi-advantage-offline-2026-12",
    "basis": "stated",
    "direct": [
-    "CGI took hosted Advantage environments offline, stopping state payments in Illinois (stated)."
+    "CGI took hosted Advantage environments offline after a potential security issue, stopping state payments in Illinois (stated)."
    ],
    "downstream": [
-    "Maine, Iowa, Alaska and Massachusetts lost payment or accounting systems in the same shutdown (stated).",
-    "Late payments to suppliers, grantees and possibly staff while manual processes run (inferred).",
-    "Arizona payroll for nearly 40,000 workers hit by an unnamed vendor (the CGI link is inferred)."
+    "Maine, Iowa, Alaska, Massachusetts, Colorado and Utah lost payment, accounting or payroll systems in the same shutdown (stated by each state or by Illinois' comptroller).",
+    "Vendors, MaineCare providers and state employees face delayed payments; Utah says its staff will be paid on Dec 18 (stated).",
+    "Arizona's vendor-related payroll problem may be part of this (inferred)."
    ],
    "watch_for": [
-    "CGI's account of how its environment was threatened",
-    "Fraudulent payment or bank-detail changes during the outage"
+    "CGI explaining what happened and whether data was taken",
+    "Payment-diversion fraud aimed at state vendors during the outage"
    ],
    "who_should_care": [
-    "State and local governments on hosted ERP or accounting platforms",
-    "Suppliers awaiting state payments"
+    "State finance, payroll and procurement offices",
+    "Suppliers and health providers paid by these states"
    ]
   },
   {
-   "event_id": "eu-sanctions-irgc-electronic-warfare-units-supermarket-cyberattacks-2026-12",
+   "event_id": "us-state-unemployment-portals-offline-cyberattacks-2026-12",
    "basis": "stated",
    "direct": [
-    "The EU sanctioned Iranian Revolutionary Guard electronic warfare departments and three individuals over the October attacks on French supermarkets (stated)."
+    "AP reports attacks on state unemployment systems in at least 17 states, with portals taken offline (stated)."
    ],
    "downstream": [
-    "Germany rates the risk of copycat attacks on supermarket refrigeration as high and says the vulnerabilities are public (stated).",
-    "Possible retaliation or renewed activity against European retailers (inferred)."
+    "The Social Security Administration cut its connections to state unemployment programs (stated).",
+    "Mississippi says its Dec 13 shutdown was part of this nationwide activity (stated).",
+    "Connecticut shut ReEmployCT on Dec 14 over fraud using stolen identities, stopping payments and new claims (stated); that it is part of the same activity is inferred."
    ],
    "watch_for": [
-    "New attacks on connected refrigeration or building controllers",
-    "Further attributions in the Norwegian and German cases"
+    "More states shutting claim systems or reporting fraudulent claims",
+    "Delayed benefit payments over the holidays"
    ],
    "who_should_care": [
-    "Retailers, food distributors and cold-chain operators",
-    "Vendors and integrators of refrigeration controls"
+    "State labour and workforce agencies",
+    "Employers and claimants whose identity data may be misused"
+   ]
+  },
+  {
+   "event_id": "woolworths-online-shopping-rewards-shut-further-incident-2026-12",
+   "basis": "stated",
+   "direct": [
+    "Woolworths shut online shopping and Everyday Rewards after a further cyber incident (stated)."
+   ],
+   "downstream": [
+    "Supplier Inghams withdrew its FY27 guidance, estimating A$10 million to A$20 million of disruption in the half-year (stated).",
+    "Armaguard says cash orders rose after the attack (stated by Armaguard via AFR).",
+    "The federal government held an emergency meeting with supermarkets (stated)."
+   ],
+   "watch_for": [
+    "Other suppliers revising forecasts",
+    "Scams quoting Everyday Rewards details"
+   ],
+   "who_should_care": [
+    "Food and grocery suppliers to Australian retailers",
+    "Woolworths customers and Everyday Rewards members"
    ]
   },
   {
    "event_id": "uk-accuses-russia-fsb-june-energy-sector-cyber-attack-2026-12",
    "basis": "stated",
    "direct": [
-    "The UK says Russia's FSB 'almost certainly' carried out a June attack on its energy infrastructure, calls it destructive with limited impact, and sanctions the FSB unit (stated)."
+    "The UK says Russia's FSB 'almost certainly' carried out a June cyber-attack on British energy infrastructure and sanctioned the FSB unit (stated)."
    ],
    "downstream": [
-    "Energy operators will be asked to review their exposure, though no technical details are public (inferred).",
-    "Possible further tit-for-tat activity after the sanctions (inferred)."
+    "Ofgem urged energy companies, networks and generators to adopt cyber resilience measures ahead of new licence conditions (stated).",
+    "Allied attributions or advisories on Russian activity against energy may follow (inferred)."
    ],
    "watch_for": [
-    "NCSC technical advisory on the June attack",
-    "Similar attributions by allies"
+    "Technical details or indicators from the NCSC",
+    "New licence conditions for UK energy firms"
    ],
    "who_should_care": [
-    "Energy and utility operators in the UK and Europe",
-    "OT security teams"
+    "UK energy generators, networks and suppliers",
+    "Operators of industrial control systems in Europe"
    ]
   },
   {
-   "event_id": "wowow-karte-plaid-5-31-million-records-2026-12",
+   "event_id": "barnes-noble-paper-source-yotpo-breach-2026-12",
    "basis": "stated",
    "direct": [
-    "WOWOW says 5,312,081 records may have leaked after unauthorized access to Plaid's KARTE marketing tool (stated)."
+    "Yotpo, a reviews and loyalty provider, says a third party obtained unauthorized access to its data; Barnes & Noble says customer names, emails, phone numbers and order details may be involved (stated)."
    ],
    "downstream": [
-    "Rakuten Securities says up to 1.568 million records leaked through the same tool (stated).",
-    "Other KARTE customers may disclose (inferred)."
+    "Finnish retailer Ruohonjuuri says a large part of its customer base was exposed in the attack on Yotpo (stated); whether it is the same intrusion is inferred.",
+    "More Yotpo customers worldwide may notify their customers (inferred)."
    ],
    "watch_for": [
-    "Plaid's list of affected customers",
-    "Phishing using the leaked attributes"
+    "Further retailers naming Yotpo",
+    "Phishing that quotes real orders"
    ],
    "who_should_care": [
-    "Japanese companies using third-party marketing and analytics tools",
-    "Customers of WOWOW and Rakuten Securities"
+    "Online retailers using Yotpo for reviews or loyalty",
+    "Their customers"
    ]
   },
   {
-   "event_id": "ryanair-apexx-third-party-data-breach-2026-12",
+   "event_id": "redsys-card-data-theft-ecommerce-gateway-2026-12",
    "basis": "stated",
    "direct": [
-    "Ryanair says a breach at payment provider APEXX exposed data of about 500,000 customers (stated)."
+    "Redsys says an attack took card data from payments on its e-commerce gateway (stated)."
    ],
    "downstream": [
-    "Jet2 and Virgin Atlantic customers also affected (stated by reports and the airlines).",
-    "Phishing that quotes real booking references (inferred)."
+    "Card fraud on cards used online with Spanish merchants (inferred).",
+    "Banks reissuing cards (inferred)."
    ],
    "watch_for": [
-    "Further airlines or travel firms naming APEXX",
-    "Regulator action on the payment provider"
+    "Redsys or banks stating how many cards and which dates are affected",
+    "Fraud alerts from Spanish banks"
    ],
    "who_should_care": [
-    "Airlines and travel firms using shared payment processors",
-    "Passengers of affected airlines"
+    "Card issuers and Spanish e-commerce merchants",
+    "Shoppers who bought online in Spain since late November"
    ]
   },
   {
-   "event_id": "mailbird-next-windows-installers-updates-malware-2026-12",
+   "event_id": "korea-ncsc-cyber-crisis-alert-raised-caution-ai-hacking-2026-12",
    "basis": "stated",
    "direct": [
-    "Mailbird says some official Mailbird Next Windows installers and in-app updates were modified to include malware (stated)."
+    "South Korea's National Cyber Security Center raised the national cyber crisis alert from 'Interest' to 'Caution', citing AI-abusing attacks worldwide, government disruption abroad and domestic leaks (stated)."
    ],
    "downstream": [
-    "Mail credentials and data on machines that installed the tampered builds may be exposed (inferred).",
-    "Organizations must find and clean affected installs; version 4.39.1 removes the malware (stated)."
+    "Public agencies are asked to run vulnerability checks, patch quickly and report signs of attack (stated).",
+    "Tighter checks on suppliers to the public sector (inferred)."
    ],
    "watch_for": [
-    "Mailbird's account of how its build or update channel was entered",
-    "Indicators of compromise for the malware"
+    "A further raise to 'Alert'",
+    "Korean agencies reporting incidents found in the checks"
    ],
    "who_should_care": [
-    "Mailbird users and IT teams managing Windows desktops",
-    "Software vendors with self-hosted update channels"
+    "Korean public bodies and their IT suppliers",
+    "Companies with Korean operations"
    ]
   }
  ]

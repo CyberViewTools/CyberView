@@ -27,7 +27,7 @@
   "summary": "Researcher Mohammed al-Ramadany posted to oss-security that MediaTek's mt_wifi access point driver has flaws including a WPA2/WPA3 authentication bypass, SAE key recovery and a pre-authentication denial of service. The post says it was published without prior coordination with MediaTek. In a reply, Mark Esler says he sent the write-up to MediaTek and the router makers it names and asked for CVE IDs.",
   "plain": "A researcher says the Wi-Fi driver that MediaTek supplies for routers has several weaknesses, including ways to join protected networks without the password. MediaTek has not been shown to have responded.",
   "exec": "A researcher reports flaws in a Wi-Fi driver used in routers from several brands; the claims come from one unreviewed post.",
-  "action": "General advice: watch for firmware updates from your router vendor and MediaTek advisories; no vendor fix is cited in the post.",
+  "action": "The researcher says a fix appears in MediaTek's 7.6.7.3 source but not in the 7.6.x firmware images he examined, and suggests OpenWrt with the open-source mt76 driver where supported.",
   "impact": "",
   "source_tier": "established",
   "sources": [
@@ -58,13 +58,17 @@
     "basis": "stated"
   },
   "first_seen": "2026-12-12T09:21:00Z",
-  "updated_at": "2026-12-15T06:14:55Z",
+  "updated_at": "2026-12-15T06:19:11Z",
   "review": {
-    "state": "passed",
-    "at": "2026-12-12T09:29:43Z",
+    "state": "corrected",
+    "at": "2026-12-15T06:19:18Z",
     "first_at": "2026-12-12T09:29:43Z",
-    "note": "Compared title, summary, claimed status, severity 1, date and no-coordination and firmware statements with the oss-security post; no figures to check",
-    "flags": []
+    "note": "action advice: said no fix cited, but the post says a fix is in MediaTek 7.6.7.3 source not in examined firmware and suggests OpenWrt mt76; action now says that. Title, date, claimed status checked against both posts",
+    "flags": [],
+    "categories": [
+      "action",
+      "misstated"
+    ]
   },
-  "qa_checked_at": "2026-12-12T09:29:43Z"
+  "qa_checked_at": "2026-12-15T06:19:18Z"
 }

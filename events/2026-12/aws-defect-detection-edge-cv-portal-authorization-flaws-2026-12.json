@@ -1,41 +1,87 @@
 {
- "id": "aws-defect-detection-edge-cv-portal-authorization-flaws-2026-12",
- "title": "AWS discloses three authorization flaws in Defect Detection Application's Edge CV Portal",
- "category": "vuln",
- "status": "confirmed",
- "severity": 2,
- "date": "2026-12-14",
- "date_note": "Both articles say Amazon Web Services disclosed the flaws on 14 December 2026; the AWS page itself was not found.",
- "first_seen": "2026-12-15T12:26:25Z",
- "updated_at": "2026-12-15T12:26:25Z",
- "summary": "Cyber Security News and GBHackers report that Amazon Web Services disclosed three authorization vulnerabilities in the Edge CV Portal of its open-source Defect Detection Application. CVE-2026-150291 is rated 9.9 and lets a signed-in user gain portal administrator access; CVE-2026-150126 is rated 9.6 and CVE-2026-150290 is rated 6.4. GBHackers says fixes arrived in September and October.",
- "plain": "AWS disclosed three flaws in the Edge CV Portal of its Defect Detection Application. Per the reports, a signed-in user could gain administrator access, read or change files, or start jobs they should not.",
- "exec": "Reports say a signed-in user could gain administrator access in a portal customers deploy in their own AWS accounts; one flaw is rated 9.9.",
- "action": "AWS advises upgrading to the latest version; for CVE-2026-150291, populate the role registry, set PORTAL_REGISTRY_ENFORCED to true and redeploy, as the articles relay.",
- "org": "Amazon Web Services",
- "products": ["AWS Defect Detection Application", "Edge CV Portal"],
- "cves": ["CVE-2026-150291", "CVE-2026-150126", "CVE-2026-150290"],
- "attack": [],
- "tags": ["cloud", "identity"],
- "sectors": {"values": ["cross-sector"], "basis": "inferred"},
- "surface": {"value": "cloud-saas", "basis": "inferred"},
- "country": "United States",
- "pin_type": "hq",
- "geo_basis": "AWS headquarters; the articles state no location",
- "lat": 47.6062,
- "lng": -122.3321,
- "validation": {
-  "state": "corroborated",
-  "checked_at": "2026-12-15T12:26:25Z",
-  "note": "Cyber Security News and GBHackers each state the core fact (AWS disclosed the three flaws). The AWS bulletin was searched for and not found, so no primary page was read."
- },
- "source_tier": "established",
- "sources": [
-  {"name": "Cyber Security News", "url": "https://cybersecuritynews.com/aws-ai-application-flaws/", "published": "2026-12-15", "read_depth": "full"},
-  {"name": "GBHackers", "url": "https://gbhackers.com/critical-aws-vulnerabilities/", "published": "2026-12-15", "read_depth": "full"}
- ],
- "evidence": [
-  {"url": "https://cybersecuritynews.com/aws-ai-application-flaws/", "quote": "rated 9.9 on the CVSS 3.1 severity scale"},
-  {"url": "https://gbhackers.com/critical-aws-vulnerabilities/", "quote": "Amazon Web Services revealed three authorization vulnerabilities"}
- ]
+  "title": "AWS discloses three authorization flaws in Defect Detection Application's Edge CV Portal",
+  "category": "vuln",
+  "status": "developing",
+  "severity": 2,
+  "date": "2026-12-14",
+  "date_note": "Both articles say Amazon Web Services disclosed the flaws on 14 December 2026; the AWS page itself was not found.",
+  "first_seen": "2026-12-15T12:26:25Z",
+  "updated_at": "2026-12-15T12:31:13Z",
+  "summary": "Cyber Security News and GBHackers report that Amazon Web Services disclosed three authorization vulnerabilities in the Edge CV Portal of its open-source Defect Detection Application. CVE-2026-150291 is rated 9.9 and lets a signed-in user gain portal administrator access; CVE-2026-150126 is rated 9.6 and CVE-2026-150290 is rated 6.4. GBHackers says fixes arrived in September and October.",
+  "plain": "AWS disclosed three flaws in the Edge CV Portal of its Defect Detection Application. Per the reports, a signed-in user could gain administrator access, read or change files, or start jobs they should not.",
+  "exec": "Reports say a signed-in user could gain administrator access in a portal customers deploy in their own AWS accounts; one flaw is rated 9.9.",
+  "action": "AWS advises upgrading to the latest version; for CVE-2026-150291, populate the role registry, set PORTAL_REGISTRY_ENFORCED to true and redeploy, as the articles relay.",
+  "org": "Amazon Web Services",
+  "products": [
+    "AWS Defect Detection Application",
+    "Edge CV Portal"
+  ],
+  "cves": [
+    "CVE-2026-150291",
+    "CVE-2026-150126",
+    "CVE-2026-150290"
+  ],
+  "attack": [],
+  "tags": [
+    "cloud",
+    "identity"
+  ],
+  "sectors": {
+    "values": [
+      "cross-sector"
+    ],
+    "basis": "inferred"
+  },
+  "surface": {
+    "value": "cloud-saas",
+    "basis": "inferred"
+  },
+  "country": "United States",
+  "pin_type": "hq",
+  "geo_basis": "AWS headquarters; the articles state no location",
+  "lat": 47.6062,
+  "lng": -122.3321,
+  "validation": {
+    "state": "single_source",
+    "checked_at": "2026-12-15T12:31:13Z",
+    "note": "Cyber Security News and GBHackers are sister sites and count as one publisher; both state that AWS disclosed the three flaws. The AWS bulletin was searched for and not found, so no primary page was read."
+  },
+  "source_tier": "established",
+  "sources": [
+    {
+      "name": "Cyber Security News",
+      "url": "https://cybersecuritynews.com/aws-ai-application-flaws/",
+      "published": "2026-12-15",
+      "read_depth": "full"
+    },
+    {
+      "name": "GBHackers",
+      "url": "https://gbhackers.com/critical-aws-vulnerabilities/",
+      "published": "2026-12-15",
+      "read_depth": "full"
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://cybersecuritynews.com/aws-ai-application-flaws/",
+      "quote": "rated 9.9 on the CVSS 3.1 severity scale"
+    },
+    {
+      "url": "https://gbhackers.com/critical-aws-vulnerabilities/",
+      "quote": "Amazon Web Services revealed three authorization vulnerabilities"
+    }
+  ],
+  "review": {
+    "state": "corrected",
+    "at": "2026-12-15T12:31:29Z",
+    "first_at": "2026-12-15T12:31:29Z",
+    "note": "validation: Cyber Security News and GBHackers are sister sites (one publisher), so corroborated became single_source; status confirmed became developing as no AWS page was read. Summary, CVSS figures, action checked against both articles.",
+    "flags": [
+      "no-cve-meta"
+    ],
+    "categories": [
+      "validation"
+    ]
+  },
+  "qa_checked_at": "2026-12-15T12:31:29Z"
 }

@@ -1,0 +1,73 @@
+{
+  "title": "DeceptionPro honeynet report: ClickFix paste led to trojanized Outline VPN client, HijackLoader and SnappyClient",
+  "date": "2026-12-15",
+  "date_note": "The DeceptionPro post is dated 15 December 2026 and gives no earlier disclosure day.",
+  "category": "report",
+  "status": "confirmed",
+  "severity": 2,
+  "country": "",
+  "place": "",
+  "pin_type": "none",
+  "geo_basis": "The sources do not state where the honeynet or the compromised law-firm website is located.",
+  "lat": null,
+  "lng": null,
+  "org": "DeceptionPro",
+  "actor": "",
+  "attack": [
+    "ClickFix fake verification prompt",
+    "trojanized Outline VPN client",
+    "HijackLoader and SnappyClient remote access malware"
+  ],
+  "cves": [],
+  "products": [
+    "Outline VPN"
+  ],
+  "tags": [
+    "malware",
+    "phishing"
+  ],
+  "summary": "DeceptionPro says a user in one of its honeynets visited a law firm's website, saw a fake verification prompt and pasted one line into an admin terminal. The report says this led to a trojanized Outline VPN client, HijackLoader and SnappyClient. DeceptionPro says the time from paste to exfiltration was two minutes and 19 seconds, and the total observed duration was 121 hours. GBHackers relays the report.",
+  "plain": "Researchers watching a decoy network say one pasted command on a fake verification page led to a fake VPN app and remote access malware. Data left in two minutes and 19 seconds.",
+  "exec": "DeceptionPro says a single pasted command in a honeynet led to remote access malware; the total observed duration was 121 hours.",
+  "action": "General advice: do not paste commands from web pages into a terminal, and restrict admin terminal access where possible.",
+  "sources": [
+    {
+      "name": "DeceptionPro",
+      "url": "https://blog.deception.pro/blog/clickfix-snappyclient-dec2026",
+      "published": "2026-12-15"
+    },
+    {
+      "name": "GBHackers",
+      "url": "https://gbhackers.com/snappyclient-malware-delivery/",
+      "published": "2026-12-16"
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://blog.deception.pro/blog/clickfix-snappyclient-dec2026",
+      "quote": "From paste to exfil: two minutes and 19 seconds."
+    },
+    {
+      "url": "https://blog.deception.pro/blog/clickfix-snappyclient-dec2026",
+      "quote": "Total observed duration: ~ 121 hours"
+    }
+  ],
+  "source_tier": "primary",
+  "validation": {
+    "state": "corroborated",
+    "checked_at": "2026-12-16T07:33:20Z",
+    "note": "DeceptionPro's own report (primary) and GBHackers both describe the chain; GBHackers relays the report, so the facts rest on DeceptionPro's honeynet observation."
+  },
+  "sectors": {
+    "values": [
+      "cross-sector"
+    ],
+    "basis": "inferred"
+  },
+  "surface": {
+    "value": "unknown",
+    "basis": "inferred"
+  },
+  "first_seen": "2026-12-16T07:33:20Z",
+  "updated_at": "2026-12-16T07:33:20Z"
+}

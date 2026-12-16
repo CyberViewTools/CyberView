@@ -1,0 +1,62 @@
+{
+  "actor": "",
+  "impact": "",
+  "tags": [],
+  "cves": [],
+  "products": ["Microsoft Exchange Server Subscription Edition", "Microsoft Exchange Server 2016", "Microsoft Exchange Server 2019"],
+  "first_seen": "2026-12-16T17:29:08Z",
+  "updated_at": "2026-12-16T17:29:08Z",
+  "category": "report",
+  "status": "confirmed",
+  "attack": [],
+  "geo_basis": "vendor HQ",
+  "date": "2026-12-15",
+  "time_basis": "published",
+  "title": "Microsoft publishes Reset-ExchangeAspNetKeys.ps1 script to rotate ASP.NET keys on Exchange servers",
+  "org": "Microsoft",
+  "sector": "Technology",
+  "country": "United States",
+  "place": "Redmond, WA",
+  "lat": 47.64,
+  "lng": -122.13,
+  "pin_type": "hq",
+  "severity": 1,
+  "source_tier": "primary",
+  "summary": "Microsoft's Exchange team published a PowerShell script, Reset-ExchangeAspNetKeys.ps1, that rotates the ASP.NET keys on Exchange servers. Microsoft says to use it when the keys may have been exposed, for example through a vulnerability that gave access to a server's registry or files, and to fix that vulnerability first. It is written and tested for Exchange Server Subscription Edition RTM and CU1; on 2016 and 2019 it is untested and shows a warning.",
+  "plain": "Microsoft released a script that replaces the secret keys Exchange servers use for web applications. It is meant for cases where those keys may have been exposed, after the underlying flaw is fixed.",
+  "exec": "Microsoft says to rotate Exchange ASP.NET keys when they may have been exposed; the script is tested on Exchange SE only.",
+  "action": "Microsoft advises applying the latest cumulative and security updates first, scheduling a maintenance window because all Exchange web protocols are unavailable while IIS is stopped, and running the script on each Mailbox server.",
+  "sources": [
+    {
+      "name": "Microsoft Tech Community (Exchange Team)",
+      "url": "https://techcommunity.microsoft.com/blog/exchange/resetting-asp-net-keys-on-exchange-servers/4581608",
+      "published": "2026-12-15",
+      "read_depth": "full"
+    },
+    {
+      "name": "Borns IT Blog",
+      "url": "https://borncity.com/blog/2026/12/16/microsofts-key-rotate-script-reset-exchangeaspnetkeys-ps1/",
+      "published": "2026-12-16",
+      "read_depth": "full"
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://techcommunity.microsoft.com/blog/exchange/resetting-asp-net-keys-on-exchange-servers/4581608",
+      "quote": "All Exchange web protocols are unavailable while IIS is stopped"
+    }
+  ],
+  "validation": {
+    "checked_at": "2026-12-16T17:29:08Z",
+    "state": "corroborated",
+    "note": "Microsoft's own Exchange team post is the primary source; Borns IT Blog (Germany) independently describes the same script. The Microsoft post names no CVE."
+  },
+  "sectors": {
+    "values": ["cross-sector"],
+    "basis": "inferred"
+  },
+  "surface": {
+    "value": "unknown",
+    "basis": "inferred"
+  }
+}

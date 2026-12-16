@@ -1,65 +1,73 @@
 {
- "title": "rsyslog omusrmsg flaw lets local users make rsyslogd overwrite files as root (GHSA-2vfx-pj53-8x2c)",
- "date": "2026-12-15",
- "date_note": "Dated by the rsyslog security team's posting to oss-security; the page gives no earlier day.",
- "category": "vuln",
- "severity": 2,
- "status": "confirmed",
- "org": "rsyslog",
- "sector": "Cross-sector",
- "country": "Global",
- "place": "Global (software project)",
- "lat": 0,
- "lng": 0,
- "geo_basis": "no location: a flaw in open-source software",
- "pin_type": "country",
- "summary": "The rsyslog security team published advisory GHSA-2vfx-pj53-8x2c, rated High (CVSS 3.1 7.8), saying local users can make rsyslogd overwrite files as root through the omusrmsg module. The advisory says it affects every version with omusrmsg up to and including 8.2612.15 and was fixed in 8.2612.16. It lists the CVE as pending.",
- "plain": "A flaw in the Linux logging daemon rsyslog lets a local user make it overwrite the start of a file as root. The rsyslog team says a fix is in version 8.2612.16.",
- "exec": "Local users on hosts running affected rsyslog versions could have files overwritten as root, according to the rsyslog security team's advisory.",
- "action": "The rsyslog security team advises updating to 8.2612.16 or the next scheduled stable release; its workarounds are to remove omusrmsg actions or name only specific users.",
- "tags": [],
- "cves": [],
- "products": [
-  "rsyslog omusrmsg module"
- ],
- "attack": [],
- "sources": [
-  {
-   "name": "oss-security (rsyslog security team advisory)",
-   "url": "https://seclists.org/oss-sec/2026/q4/1162",
-   "published": "2026-12-15"
-  }
- ],
- "source_tier": "primary",
- "validation": {
-  "state": "primary",
-  "checked_at": "2026-12-16T00:39:03Z",
-  "note": "The rsyslog security team's own advisory, posted to oss-security, was read. A search found no second publisher; no CVE id is assigned yet (the advisory says CVE pending)."
- },
- "evidence": [
-  {
-   "url": "https://seclists.org/oss-sec/2026/q4/1162",
-   "quote": "Severity: High, CVSS 3.1 7.8 (CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H)"
-  },
-  {
-   "url": "https://seclists.org/oss-sec/2026/q4/1162",
-   "quote": "Affected: every version with omusrmsg up to and including 8.2612.15;"
-  },
-  {
-   "url": "https://seclists.org/oss-sec/2026/q4/1162",
-   "quote": "Fixed in rsyslog 8.2612.16 (daily stable of 2026-12-16, the first build"
-  }
- ],
- "first_seen": "2026-12-16T00:39:03Z",
- "updated_at": "2026-12-16T00:39:03Z",
- "sectors": {
-  "values": [
-   "cross-sector"
+  "title": "rsyslog omusrmsg flaw lets local users make rsyslogd overwrite files as root (GHSA-2vfx-pj53-8x2c)",
+  "date": "2026-12-15",
+  "date_note": "Dated by the rsyslog security team's posting to oss-security; the page gives no earlier day.",
+  "category": "vuln",
+  "severity": 2,
+  "status": "confirmed",
+  "org": "rsyslog",
+  "sector": "Cross-sector",
+  "country": "Global",
+  "place": "Global (software project)",
+  "lat": 0,
+  "lng": 0,
+  "geo_basis": "no location: a flaw in open-source software",
+  "pin_type": "country",
+  "summary": "The rsyslog security team published advisory GHSA-2vfx-pj53-8x2c, rated High (CVSS 3.1 7.8), saying local users can make rsyslogd overwrite files as root through the omusrmsg module. The advisory says it affects every version with omusrmsg up to and including 8.2612.15 and was fixed in 8.2612.16. It lists the CVE as pending.",
+  "plain": "A flaw in the Linux logging daemon rsyslog lets a local user make it overwrite the start of a file as root. The rsyslog team says a fix is in version 8.2612.16.",
+  "exec": "Local users on hosts running affected rsyslog versions could have files overwritten as root, according to the rsyslog security team's advisory.",
+  "action": "The rsyslog security team advises updating to 8.2612.16 or the next scheduled stable release; its workarounds are to remove omusrmsg actions or name only specific users.",
+  "tags": [],
+  "cves": [],
+  "products": [
+    "rsyslog omusrmsg module"
   ],
-  "basis": "inferred"
- },
- "surface": {
-  "value": "endpoint",
-  "basis": "inferred"
- }
+  "attack": [],
+  "sources": [
+    {
+      "name": "oss-security (rsyslog security team advisory)",
+      "url": "https://seclists.org/oss-sec/2026/q4/1162",
+      "published": "2026-12-15"
+    }
+  ],
+  "source_tier": "primary",
+  "validation": {
+    "state": "primary",
+    "checked_at": "2026-12-16T00:39:03Z",
+    "note": "The rsyslog security team's own advisory, posted to oss-security, was read. A search found no second publisher; no CVE id is assigned yet (the advisory says CVE pending)."
+  },
+  "evidence": [
+    {
+      "url": "https://seclists.org/oss-sec/2026/q4/1162",
+      "quote": "Severity: High, CVSS 3.1 7.8 (CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H)"
+    },
+    {
+      "url": "https://seclists.org/oss-sec/2026/q4/1162",
+      "quote": "Affected: every version with omusrmsg up to and including 8.2612.15;"
+    },
+    {
+      "url": "https://seclists.org/oss-sec/2026/q4/1162",
+      "quote": "Fixed in rsyslog 8.2612.16 (daily stable of 2026-12-16, the first build"
+    }
+  ],
+  "first_seen": "2026-12-16T00:39:03Z",
+  "updated_at": "2026-12-16T00:39:03Z",
+  "sectors": {
+    "values": [
+      "cross-sector"
+    ],
+    "basis": "inferred"
+  },
+  "surface": {
+    "value": "endpoint",
+    "basis": "inferred"
+  },
+  "review": {
+    "state": "passed",
+    "at": "2026-12-16T00:43:54Z",
+    "first_at": "2026-12-16T00:43:54Z",
+    "note": "Compared title, CVSS 7.8, affected and fixed versions, CVE pending, workarounds and date (sent 15 Dec) against the oss-security advisory.",
+    "flags": []
+  },
+  "qa_checked_at": "2026-12-16T00:43:54Z"
 }

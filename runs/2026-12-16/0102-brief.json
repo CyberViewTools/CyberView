@@ -1,0 +1,19 @@
+{
+  "job": "brief",
+  "started_at": "2026-12-16T01:02:00Z",
+  "finished_at": "2026-12-16T01:10:00Z",
+  "model": "claude-sonnet-5-5",
+  "searches": ["q.mjs find --since 2026-12-14", "q.mjs kev", "q.mjs find --cve for 4 CVEs", "q.mjs find --cat incident/policy", "q.mjs find per category for 2026-12-15"],
+  "pages_read": [],
+  "added": [],
+  "updated": [],
+  "skipped": [
+    {"title": "Statens It network outage (Denmark)", "url": "", "reason": "outage, no cyber cause; lower priority than exploited flaws"},
+    {"title": "Claimed events (Woolworths vault, iOS Private Relay, etc.)", "url": "", "reason": "status claimed, excluded from brief and history counts"}
+  ],
+  "open_leads": [
+    {"title": "build.mjs fails on events/2026-12/cve-2026-151413-weison-tech-yii2-cms-rbac-ruleName-2026-12.json", "url": "", "note": "file name has an uppercase letter (ruleName); not touched by this job, needs rename by an owner or event-writing job", "priority": "high"}
+  ],
+  "failed_sites": [],
+  "notes": "Brief written with 8 items from stored events only. Counts for 2026-12-15 added to history.json (claimed excluded; duplicates not removed as no flag was available in the counts). Some commands (awk, ls, grep on files, loops with pipes) were refused by the worker guard and not retried. node scripts/build.mjs failed with one error unrelated to this job (file name rule above), so the build did not pass."
+}

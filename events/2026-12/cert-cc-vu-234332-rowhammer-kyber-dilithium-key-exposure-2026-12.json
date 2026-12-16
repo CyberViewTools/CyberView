@@ -31,7 +31,7 @@
   "cves": [],
   "summary": "CERT/CC's note VU#234332 says a Rowhammer-induced bit flip during key generation can cause nonce reuse or change PRF inputs in CRYSTALS-Kyber and CRYSTALS-Dilithium, and the corruption persists in the generated keys. It says the attack needs only code execution on the target and implementations that strictly follow the standards are likely susceptible. The note lists no CVE and says OpenSSL considers physical local fault attacks outside its threat model.",
   "plain": "CERT/CC says a memory-corruption trick called Rowhammer could weaken keys made by two post-quantum encryption standards, if an attacker can run code on the machine. It lists no CVE.",
-  "exec": "CERT/CC says implementations that strictly follow the Kyber and Dilithium standards are likely susceptible, so keys generated on shared hardware may be at risk.",
+  "exec": "CERT/CC says implementations that strictly follow the Kyber and Dilithium standards are likely susceptible, and the note says an attacker with code execution on the target could exploit it.",
   "action": "CERT/CC advises software hardening with redundant computation and consistency checks, memory isolation and ECC memory, and points to NIST and Open Quantum Safe for patches.",
   "sources": [
     {
@@ -48,5 +48,17 @@
     "note": "Only CERT/CC's own note was read; its vendor list shows some vendors not affected and most unknown. No second search was run because the original is on file."
   },
   "first_seen": "2026-12-16T18:23:32Z",
-  "updated_at": "2026-12-16T18:23:32Z"
+  "updated_at": "2026-12-16T18:27:22Z",
+  "review": {
+    "state": "corrected",
+    "at": "2026-12-16T18:27:29Z",
+    "first_at": "2026-12-16T18:27:29Z",
+    "note": "Removed unsourced claim in exec (shared hardware); now restates the note: likely susceptible, attacker with code execution",
+    "flags": [],
+    "categories": [
+      "overstated",
+      "unsourced"
+    ]
+  },
+  "qa_checked_at": "2026-12-16T18:27:29Z"
 }

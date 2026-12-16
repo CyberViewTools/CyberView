@@ -4,7 +4,7 @@
   "date_note": "Security Affairs, published 15 December, says ESET published its posts on 14 December; the ESET original was not read.",
   "category": "report",
   "severity": 2,
-  "status": "developing",
+  "status": "confirmed",
   "sectors": {
     "values": [
       "cross-sector"
@@ -38,11 +38,17 @@
   "cves": [
     "CVE-2026-142748"
   ],
-  "summary": "Security Affairs reports that ESET identified a self-spreading worm, which its authors call NemesIIS Autohunt, that scans for internet-facing IIS/ASP.NET servers and exploits CVE-2026-142748 to run code without logging in. According to ESET, its main purpose is to download and install further malware. ESET believes a Chinese-speaking author wrote it, because its status messages are in Simplified Chinese.",
+  "summary": "Security Affairs reports that ESET identified a self-spreading worm, which its authors call NemesIIS Autohunt, that scans for internet-facing IIS/ASP.NET servers and exploits CVE-2026-142748 to run code without logging in. ESET says it mainly installs further malware. ESET believes a Chinese-speaking author wrote it, because its status messages are in Simplified Chinese. In a 15 December update to its advisory, Microsoft said it has observed a self-propagating worm targeting internet-facing IIS servers.",
   "plain": "Security researchers at ESET say a worm is now spreading on its own to web servers that have the NemesIIS flaw, and it installs more malware on them.",
   "exec": "ESET says the worm automatically finds and exploits vulnerable IIS web servers, then installs further malware.",
-  "action": "Security Affairs' report advises: apply the December 2026 updates to internet-facing IIS servers and restart them, audit for web shells, and rotate credentials where compromise is suspected.",
+  "action": "Microsoft advises isolating compromised systems and following its recovery and machine-key replacement guidance, and notes that patching does not remove existing malware or persistence.",
   "sources": [
+    {
+      "name": "Microsoft Security Blog",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/",
+      "published": "2026-12-11",
+      "read_depth": "full"
+    },
     {
       "name": "Security Affairs",
       "url": "https://securityaffairs.com/205607/hacking/eset-identified-a-self-spreading-worm-that-exploits-the-nemesiis-vulnerability.html",
@@ -57,14 +63,14 @@
     }
   ],
   "evidence": [],
-  "source_tier": "established",
+  "source_tier": "primary",
   "validation": {
     "state": "corroborated",
-    "checked_at": "2026-12-15T15:45:03Z",
-    "note": "Security Affairs and Cyber Security News each report ESET's finding of the worm. BleepingComputer answered 403 and the ESET original was not read."
+    "checked_at": "2026-12-16T15:38:00Z",
+    "note": "Microsoft's own advisory (updated 15 December) states a self-propagating worm targets IIS servers; Security Affairs and Cyber Security News each report ESET's finding. The ESET original was not read."
   },
   "first_seen": "2026-12-15T11:42:05Z",
-  "updated_at": "2026-12-15T15:45:03Z",
+  "updated_at": "2026-12-16T15:38:00Z",
   "review": {
     "state": "passed",
     "at": "2026-12-15T15:43:51Z",

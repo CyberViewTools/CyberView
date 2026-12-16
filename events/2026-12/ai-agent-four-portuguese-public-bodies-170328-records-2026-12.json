@@ -1,10 +1,10 @@
 {
-  "title": "Modat and CERT.PT report an AI agent running on CyberStrikeAI breached four Portuguese public bodies, TugaTech reports",
+  "title": "Modat and CERT.PT report an AI agent running in CyberStrikeAI breached four Portuguese public bodies and a hosting provider",
   "date": "2026-12-14",
-  "date_note": "TugaTech says the joint Modat and CERT.PT report was released on 14 December 2026; the intrusions it describes ran from 25 September to 8 October 2026.",
+  "date_note": "Modat's report was published on 14 December 2026; the intrusions it describes ran from 25 September to 8 October 2026.",
   "category": "incident",
   "severity": 2,
-  "status": "developing",
+  "status": "confirmed",
   "org": "Four unnamed Portuguese public bodies",
   "sector": "Government",
   "country": "Portugal",
@@ -14,11 +14,11 @@
   "geo_basis": "Country centre; the report keeps the five affected entities anonymous, per TugaTech",
   "pin_type": "country",
   "actor": "",
-  "summary": "TugaTech reports that a joint report by Modat and CERT.PT says an autonomous AI agent running on the CyberStrikeAI platform compromised four Portuguese public bodies and one web hosting provider between 25 September and 8 October 2026. According to the article, 170,328 user records were exposed and the five entities are not named. TugaTech says the report credits misconfiguration and outdated servers, not a new vulnerability.",
-  "plain": "TugaTech reports that an AI agent broke into four Portuguese public bodies and exposed 170,328 user records, according to a joint Modat and CERT.PT report. The bodies are not named.",
-  "exec": "Per TugaTech's account of the Modat and CERT.PT report, misconfigured and outdated servers let an AI agent expose 170,328 user records at Portuguese public bodies.",
-  "action": "The report, as TugaTech relays it, advises taking end-of-life application servers off direct internet exposure and replacing all factory-default passwords.",
-  "impact": "170,328 user records exposed, per TugaTech.",
+  "summary": "Modat and CERT.PT, in a joint report published on 14 December 2026, say an AI agent running in the CyberStrikeAI framework intruded on five organisations, four public-sector bodies and one hosting provider, between 25 September and 8 October 2026. At one organisation the agent decrypted 170,328 user records. The report keeps the victims anonymous and does not attribute the attack.",
+  "plain": "Modat and CERT.PT say an AI agent broke into four Portuguese public bodies and a hosting provider. At one organisation it decrypted 170,328 user records. The victims are not named.",
+  "exec": "Modat and CERT.PT say an AI agent got in through an end-of-life server with factory-default admin credentials at one public body, and decrypted 170,328 user records there.",
+  "action": "CERT.PT recommended precautionary measures to the affected organisations; Modat says its full research has recommendations for defenders. General advice: retire internet-exposed end-of-life servers and change factory-default passwords.",
+  "impact": "170,328 user records decrypted at one organisation, per Modat.",
   "records_affected": 170328,
   "tags": [
     "ai-enabled",
@@ -31,6 +31,18 @@
   "attack": [],
   "sources": [
     {
+      "name": "Modat",
+      "url": "https://www.modat.io/blog/ai-agent-intrusion-campaign",
+      "published": "2026-12-14",
+      "read_depth": "full"
+    },
+    {
+      "name": "Modat",
+      "url": "https://www.modat.io/blog/when-the-attacker-is-an-ai-agent",
+      "published": "2026-12-14",
+      "read_depth": "full"
+    },
+    {
       "name": "TugaTech",
       "url": "https://tugatech.com.pt/t95964-agente-de-ia-invade-quatro-organismos-publicos-em-portugal-e-extrai-170-328-registos",
       "published": "2026-12-15",
@@ -39,16 +51,20 @@
   ],
   "evidence": [
     {
-      "url": "https://tugatech.com.pt/t95964-agente-de-ia-invade-quatro-organismos-publicos-em-portugal-e-extrai-170-328-registos",
-      "quote": "Agente de IA invade quatro organismos públicos em Portugal e extrai 170.328 registos"
+      "url": "https://www.modat.io/blog/when-the-attacker-is-an-ai-agent",
+      "quote": "it had decrypted 170,328 user records."
+    },
+    {
+      "url": "https://www.modat.io/blog/ai-agent-intrusion-campaign",
+      "quote": "170,328 user records that had been stored with reversible encryption"
     }
   ],
   "validation": {
-    "state": "single_source",
-    "checked_at": "2026-12-15T10:31:26Z",
-    "note": "Only TugaTech was read; the Modat and CERT.PT report itself was not found. A search for a second source found none."
+    "state": "primary",
+    "checked_at": "2026-12-16T14:20:00Z",
+    "note": "Modat's own pages, published jointly with CERT.PT, were read; TugaTech relays them. Correction: TugaTech's headline put 170,328 records across the bodies; Modat says one database at one organisation."
   },
-  "source_tier": "established",
+  "source_tier": "primary",
   "sectors": {
     "values": [
       "government-facilities"
@@ -60,7 +76,7 @@
     "basis": "inferred"
   },
   "first_seen": "2026-12-15T10:31:26Z",
-  "updated_at": "2026-12-15T10:31:26Z",
+  "updated_at": "2026-12-16T14:19:14Z",
   "review": {
     "state": "passed",
     "at": "2026-12-15T10:35:59Z",

@@ -1,0 +1,57 @@
+{
+  "title": "OpenStack advisory OSSA-2026-059: Manila IPv6 access rule flaw can expose NFS host root file system",
+  "category": "vuln",
+  "status": "confirmed",
+  "severity": 2,
+  "date": "2026-12-16",
+  "date_note": "The advisory gives its own date as 16 December 2026.",
+  "time_basis": "published",
+  "org": "OpenStack",
+  "actor": "",
+  "attack": [
+    "access rule injection"
+  ],
+  "products": [
+    "OpenStack Manila"
+  ],
+  "cves": [],
+  "tags": [],
+  "country": "",
+  "place": "",
+  "pin_type": "none",
+  "geo_basis": "software flaw, no place stated",
+  "lat": null,
+  "lng": null,
+  "sector": "Technology",
+  "summary": "OpenStack advisory OSSA-2026-059 says Manila's validation of IP access rules was flawed. An authenticated project member could add an access rule with a crafted IPv6 scope identifier to an NFS share and inject entries into the NFS exports of the serving host, exporting its root file system read-write. The advisory says a CVE was requested from MITRE on 14 December 2026 and lists affected Manila versions.",
+  "plain": "A flaw in OpenStack's shared file system service lets a logged-in project member, according to the advisory, make the server's root file system available to other machines. A CVE has been requested but not yet assigned.",
+  "exec": "OpenStack operators using the affected Manila drivers could face full root compromise of a share host by a project member, according to the advisory.",
+  "action": "OpenStack advises applying the per-branch patches, checking affected hosts for unexpected exports (the fix does not remove exports already injected) and rotating credentials on any host where one is found.",
+  "impact": "",
+  "source_tier": "primary",
+  "sources": [
+    {
+      "name": "OpenStack security advisory OSSA-2026-059 (oss-security)",
+      "url": "https://seclists.org/oss-sec/2026/q4/1222",
+      "published": "2026-12-16"
+    }
+  ],
+  "evidence": [],
+  "validation": {
+    "state": "single_source",
+    "checked_at": "2026-12-16T22:56:00Z",
+    "note": "OpenStack's own advisory as posted to oss-security; the advisory is the vendor original. No second publisher read."
+  },
+  "sectors": {
+    "values": [
+      "cross-sector"
+    ],
+    "basis": "inferred"
+  },
+  "surface": {
+    "value": "unknown",
+    "basis": "inferred"
+  },
+  "first_seen": "2026-12-16T22:56:00Z",
+  "updated_at": "2026-12-16T22:56:00Z"
+}

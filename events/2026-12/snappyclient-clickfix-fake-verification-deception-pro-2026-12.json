@@ -28,9 +28,9 @@
   "lng": -98.6,
   "geo_basis": "Cyber Press says the monitored honeynet replicated a U.S. insurer's network; no city stated",
   "sector": "Cross-sector",
-  "summary": "Cyber Press reports that Deception.Pro researchers watched an intrusion in a honeynet. According to the researchers, a fake verification prompt on a compromised law firm WordPress site used ClickFix to get a user to run a command. The command led through a tampered Outline VPN package and HijackLoader to SnappyClient, which the researchers say steals browser credentials and session cookies.",
-  "plain": "Researchers say a fake \"verify you are human\" page tricked a test user into running a command. That led to malware that steals saved browser passwords and cookies.",
-  "exec": "Researchers describe a ClickFix chain that ends in browser credential and session cookie theft on Windows.",
+  "summary": "Cyber Press reports that Deception.Pro researchers watched an intrusion in a honeynet. According to the researchers, a fake verification prompt on a compromised law firm WordPress site used ClickFix to get a user to run a command. The command led through a tampered Outline VPN package and HijackLoader to SnappyClient, which the researchers say appeared to attempt bypassing Chrome's protection for stored browser data, aiming to steal credentials and session cookies.",
+  "plain": "Researchers say a fake \"verify you are human\" page tricked a test user into running a command. That led to malware that, the researchers say, aimed to steal saved browser passwords and cookies.",
+  "exec": "Researchers describe a ClickFix chain that aims at browser credential and session cookie theft on Windows.",
   "action": "General advice: do not paste commands from web verification prompts; hunt for worktogetherr[.]com, the domain Cyber Press lists from the researchers.",
   "sources": [
     {
@@ -43,11 +43,11 @@
   "validation": {
     "state": "single_source",
     "note": "One publisher (Cyber Press) relaying Deception.Pro's write-up; a search found no second source and the Deception.Pro blog itself was not read.",
-    "checked_at": "2026-12-16T08:20:00Z"
+    "checked_at": "2026-12-16T08:19:11Z"
   },
   "source_tier": "established",
   "first_seen": "2026-12-16T08:15:27Z",
-  "updated_at": "2026-12-16T08:15:27Z",
+  "updated_at": "2026-12-16T08:19:11Z",
   "sectors": {
     "values": [
       "cross-sector"
@@ -57,5 +57,16 @@
   "surface": {
     "value": "endpoint",
     "basis": "inferred"
-  }
+  },
+  "review": {
+    "state": "corrected",
+    "at": "2026-12-16T08:19:21Z",
+    "first_at": "2026-12-16T08:19:21Z",
+    "note": "stronger than the source: SnappyClient was said to steal credentials; Cyber Press says it appeared to attempt bypassing Chrome protection, aiming to steal; softened summary, plain, exec",
+    "flags": [],
+    "categories": [
+      "overstated"
+    ]
+  },
+  "qa_checked_at": "2026-12-16T08:19:21Z"
 }

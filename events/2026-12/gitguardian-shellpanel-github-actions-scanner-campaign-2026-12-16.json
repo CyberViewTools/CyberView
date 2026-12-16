@@ -2,16 +2,14 @@
   "title": "GitGuardian reports Shellpanel campaign using hijacked GitHub accounts to run an internet scanner in GitHub Actions",
   "summary": "GitGuardian reports that the Shellpanel campaign uses hijacked GitHub accounts to run an internet scanner inside GitHub Actions. It says this wave has infected 144 additional repositories, and it observed 937 such repositories across 772 victim accounts. In 627 logged scanner runs sampled from 116 live victim repositories, the scanner exploited CVE-2026-41940 1,167 times and collected 195,501 credentials. GitGuardian does not name the actor.",
   "plain": "GitGuardian says attackers took over GitHub accounts and used their automated build runs to scan the internet for weak servers and collect credentials. The researchers do not name who is behind it.",
-  "exec": "GitGuardian reports the campaign runs inside victims' GitHub Actions and has collected 195,501 credentials from exploited servers, so organizations with GitHub repositories may be affected.",
+  "exec": "GitGuardian reports the campaign runs inside victims' GitHub Actions and collected 195,501 credentials in the sampled scanner runs.",
   "action": "GitGuardian advises knowing where your secrets live and revoking exposed ones quickly, checking for public repositories named ghprobe- or shellpanel-public-smoke-, and reviewing workflow and build files for ci-init or ci-run steps.",
   "date": "2026-12-16",
   "date_note": "GitGuardian's page gives only its publication day, 16 December.",
   "category": "report",
   "status": "developing",
   "severity": 2,
-  "attack": [
-    "supply-chain"
-  ],
+  "attack": [],
   "products": [
     "GitHub Actions",
     "cPanel/WHM"
@@ -34,7 +32,7 @@
     "basis": "inferred"
   },
   "surface": {
-    "value": "supply-chain",
+    "value": "unknown",
     "basis": "inferred"
   },
   "sources": [
@@ -82,5 +80,20 @@
   },
   "source_tier": "established",
   "first_seen": "2026-12-16T16:21:23Z",
-  "updated_at": "2026-12-16T16:21:23Z"
+  "updated_at": "2026-12-16T16:25:20Z",
+  "review": {
+    "state": "corrected",
+    "at": "2026-12-16T16:25:33Z",
+    "first_at": "2026-12-16T16:25:33Z",
+    "note": "stronger than the source: removed supply-chain attack type and surface (GitGuardian does not call it supply-chain), removed unsourced exec consequence; figures match GitGuardian",
+    "flags": [
+      "no-cve-meta"
+    ],
+    "categories": [
+      "overstated",
+      "unsourced",
+      "source"
+    ]
+  },
+  "qa_checked_at": "2026-12-16T16:25:33Z"
 }

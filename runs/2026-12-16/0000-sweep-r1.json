@@ -1,28 +1,42 @@
 {
-  "job": "sweep",
-  "started_at": "2026-12-16",
-  "finished_at": "2026-12-16",
+  "job": "sweep-r1",
+  "started_at": "2026-12-16T00:00:00Z",
+  "finished_at": "2026-12-16T00:10:00Z",
   "model": "claude-sonnet-5-5",
   "searches": [],
   "pages_read": [
     {
-      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-152981",
-      "title": "CVE record",
-      "used_in": "none"
+      "url": "https://www.dailyherald.com/2026/12/15/australia-supermarket-hack/",
+      "title": "AP via Daily Herald",
+      "used_in": "closing check"
     }
   ],
   "added": [],
   "updated": [],
   "skipped": [
     {
-      "title": "CVE-2026-152981 libetpan",
-      "url": "https://www.cve.org/CVERecord?id=CVE-2026-152981",
-      "reason": "no exploitation, PoC or urgent notice"
+      "title": "Cyberattacks could lead to data collection overhaul",
+      "url": "https://www.newcastleherald.com.au/story/9410167/cyberattacks-could-lead-to-data-collection-overhaul/",
+      "reason": "a lawmaker's remark, not a cyber event; Newcastle Herald and PerthNow could not be read (403 / blocked)"
+    },
+    {
+      "title": "Woolworths cyber attacks hit group sales by $180 million",
+      "url": "https://www.stockandland.com.au/story/9409664/woolworths-cyber-attacks-hit-group-sales-by-180-million/",
+      "reason": "already on file: woolworths-online-shopping-rewards-shut-further-incident-2026-12 (Stock & Land 403)"
+    },
+    {
+      "title": "Cyberattack leaves shelves empty (Daily Herald, AP)",
+      "url": "https://www.dailyherald.com/2026/12/15/australia-supermarket-hack/",
+      "reason": "already on file: same event, AP already cited"
     }
   ],
   "open_leads": [],
-  "failed_sites": [],
-  "notes": "curl refused by guard; used WebFetch",
+  "failed_sites": [
+    "newcastleherald.com.au",
+    "stockandland.com.au",
+    "perthnow.com.au"
+  ],
+  "notes": "All three closed without writing. build --check fails on one file I did not touch: events/2026-12/cve-2026-151413-weison-tech-yii2-cms-rbac-ruleName-2026-12.json (uppercase in file name); other warnings are not mine.",
   "worker_role": "researcher-deep",
   "worker_model": "sonnet"
 }

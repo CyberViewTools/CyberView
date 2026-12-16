@@ -1,0 +1,25 @@
+{
+  "job": "advisory",
+  "started_at": "2026-12-16T04:27:00Z",
+  "finished_at": "2026-12-16T04:42:00Z",
+  "model": "claude-sonnet-5-5",
+  "searches": [],
+  "pages_read": [
+    {"url": "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39626", "title": "Broadcom VMSA-2026-0011", "used_in": "CVE-2026-123903"},
+    {"url": "https://help.whmcs.com/m/125386/l/2159363-cve-2026-138269-whmcs-security-update-2026-12-14", "title": "WHMCS security update", "used_in": "CVE-2026-138269"},
+    {"url": "https://www.onlyoffice.com/blog/2026/11/onlyoffice-workspace-12-9", "title": "ONLYOFFICE Workspace 12.9 release", "used_in": "none (no CVE or detail)"}
+  ],
+  "added": [],
+  "updated": [],
+  "skipped": [
+    {"title": "CVE-2026-142119 ONLYOFFICE Workspace", "url": "https://www.onlyoffice.com/blog/2026/11/onlyoffice-workspace-12-9", "reason": "Vendor release post does not name the CVE or give check/compromise detail; no guide written from third-party coverage"},
+    {"title": "CVE-2026-152161 Netis NC63", "url": "", "reason": "No vendor advisory looked for; low priority router flaw"}
+  ],
+  "open_leads": [
+    {"title": "CVE-2026-142119 ONLYOFFICE Workspace guide", "url": "https://github.com/ONLYOFFICE/CommunityServer/releases", "note": "Need vendor changelog/advisory naming the CVE; CISA KEV entry added 2026-12-15", "priority": "high"},
+    {"title": "CVE-2026-123903 vCenter: Broadcom FAQ not read", "url": "https://github.com/vmware/vcf-security-and-compliance-guidelines/blob/main/security-advisories/vmsa-2026-0011/README.md", "note": "Returned 403; may hold version-check, exploitation and compromise guidance to add to the guide", "priority": "medium"},
+    {"title": "CVE-2026-152161 Netis NC63 and CVE-2026-143204/143466 Linux kernel", "url": "", "note": "sev 3 vuln events without guides; not reached", "priority": "low"}
+  ],
+  "failed_sites": ["github.com (403)", "cveawg.mitre.org CVE-2026-138269 (404)"],
+  "notes": "Worker guard blocks ls/find, so unguided KEV entries were found with q.mjs kev --since 2026-12-01 and the guides folder listing. 2 of 18 December KEV entries lacked a guide. Broadcom and WHMCS pages were read through a summarizing fetch, so read_depth is summary. Build check passed."
+}

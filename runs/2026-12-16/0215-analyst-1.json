@@ -1,0 +1,27 @@
+{
+  "job": "analyst-1",
+  "started_at": "2026-12-16T02:00:00Z",
+  "finished_at": "2026-12-16T02:16:00Z",
+  "model": "claude-opus-5-5",
+  "searches": [
+    "Netis NC63 firmware security advisory command injection",
+    "netis-systems.com NC63 firmware download"
+  ],
+  "pages_read": [
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-152161", "title": "CVE-2026-152161 record (CVE Program)", "used_in": "analyses/CVE-2026-152161"},
+    {"url": "https://www.incibe.es/en/incibe-cert/early-warning/vulnerabilities/cve-2026-152161", "title": "INCIBE-CERT CVE-2026-152161", "used_in": "analyses/CVE-2026-152161"},
+    {"url": "https://netis-systems.com/support/downinfo.html?id=35", "title": "Netis NC63 firmware downloads", "used_in": "analyses/CVE-2026-152161"}
+  ],
+  "added": ["CVE-2026-152161"],
+  "updated": [],
+  "skipped": [],
+  "open_leads": [
+    {"title": "Netis fix for CVE-2026-152161 (NC63 diagnostic tool command injection)", "url": "https://netis-systems.com/support/downinfo.html?id=35", "note": "No vendor advisory or fixed version. Latest firmware V4.0.1.8237 (2026-10-22) predates disclosure and does not mention this flaw. Recheck for a release naming the CVE and update fixed_versions.", "priority": "medium"},
+    {"title": "Build failure from another job's event file name", "url": "", "note": "build --check fails only on events/2026-12/cve-2026-151413-weison-tech-yii2-cms-rbac-ruleName-2026-12.json (uppercase letters in file name). This job may not touch it. The file belongs to another job and needs renaming to lowercase.", "priority": "high"}
+  ],
+  "failed_sites": [
+    "netis-systems.com/Suppory/downloads.html (404, wrong URL)",
+    "netis-systems.com/support/downinfo.html?id=35 timed out once, loaded on retry (the 60-second wait could not be done because the worker guard refused sleep)"
+  ],
+  "notes": "Analysis written with confidence low: Netis published no advisory (vendor did not respond to the reporter); government source is INCIBE-CERT. The researcher's GitHub reference is an exploit repository and was not opened. The worker guard refused three calls and none was retried: 'ls' (not allowed), 'sleep' (not allowed), and 'node scripts/analyst.mjs check CVE-2026-152161' (scripts/analyst.mjs is not in WORKER_SCRIPTS). The required analyst check could not be run, so validity rests on build.mjs --check, which shows no warnings or errors for analyses/CVE-2026-152161.json after three length fixes. The build overall still fails on one other job's event file name, logged under open_leads."
+}

@@ -1,37 +1,37 @@
 {
- "generated_at": "2026-12-15T11:45:00Z",
+ "generated_at": "2026-12-16T13:05:00Z",
  "items": [
   {
    "event_id": "dotnet-aspnet-cve-2026-142748-ncsc-warning-2026-12",
    "basis": "stated",
    "direct": [
-    "The UK NCSC and CISA say ASP.NET flaw CVE-2026-142748 (NemesIIS) in .NET Framework is actively exploited. Kaspersky says attacks on more than a thousand organizations began within hours of the fix, and SOCRadar says one operator planted in-memory loaders on 532 IIS servers in 56 countries (stated)."
+    "The UK NCSC and CISA say ASP.NET flaw CVE-2026-142748 (NemesIIS) in .NET Framework is actively exploited. Kaspersky says attacks on more than a thousand organizations began within hours of the fix, and Wiz found payloads on more than 6,000 cloud VMs by Dec 13 (stated)."
    ],
    "downstream": [
     "US government bodies targeted using NemesIIS and the ARTEX kit, per The Register; Reuters' review of attacker records lists about 80 (stated).",
-    "ThreatDown saw one NemesIIS exploitation reach Weaxor ransomware encryption in 57 seconds (stated).",
-    "Etherscan says NemesIIS and IIS2Bleed were exploited on some of its servers (stated); Puerto Rico, Serbia and Fort Wayne took services offline (stated).",
-    "Stolen machine keys and domain credentials let attackers return after patching (theft stated by Kaspersky and SOCRadar; persistence is inferred)."
+    "Trend Micro says partner portal data, including passwords, leaked from an IIS server in NemesIIS attacks; CronUp confirms three Chilean intrusions (stated).",
+    "ESET found a self-spreading worm that exploits the flaw, and ThreatDown saw one exploitation reach ransomware in 57 seconds (stated).",
+    "Remote-access tools and stolen secrets let attackers return after patching (CronUp and Wiz state the risk; how often it happens is not known)."
    ],
    "watch_for": [
     "Breach notices that name NemesIIS, IIS2Bleed or CVE-2026-142748",
-    "Ransomware incidents traced to IIS servers",
-    "Further exposed attacker workspaces and victim lists"
+    "Ransomware or worm infections traced to IIS servers",
+    "Partner and customer phishing using credentials leaked from vendor portals"
    ],
    "who_should_care": [
     "Anyone running ASP.NET on IIS that faces the internet, especially governments, courts and local councils",
-    "Hosting and managed service providers"
+    "Hosting providers, cloud tenants and security vendors' partners"
    ]
   },
   {
    "event_id": "reuters-ai-hacking-records-approx-80-us-government-bodies-2026-12",
    "basis": "stated",
    "direct": [
-    "Reuters and The Register report that attackers using AI and the NemesIIS flaw targeted US government bodies; records left online list about 80, including NASA. The Patent Office says an intrusion attempt failed, and Kentucky confirmed malicious activity on an energy management server (stated)."
+    "Reuters and The Register report that attackers using AI and the NemesIIS flaw targeted US government bodies; records left online list about 80, including NASA. The Patent Office says an intrusion attempt failed (stated)."
    ],
    "downstream": [
-    "The San Diego Superior Court says it was one of several dozen agencies affected, with public services briefly disrupted (stated by the court; that it is the same wave is inferred).",
-    "Other governments raise readiness: South Korea raised its national alert to 'Caution' citing AI-abusing attacks worldwide (stated); a direct response to this report is not stated."
+    "The San Diego Superior Court says it was one of several dozen agencies affected (stated by the court; that it is the same wave is inferred).",
+    "States declare emergencies and open watch centres (Missouri, Virginia); a direct response to this report is not stated."
    ],
    "watch_for": [
     "Agencies named in the records confirming or denying access",
@@ -50,8 +50,7 @@
    ],
    "downstream": [
     "Maine, Iowa, Alaska, Massachusetts, Colorado and Utah lost payment, accounting or payroll systems in the same shutdown (stated by each state or by Illinois' comptroller).",
-    "Vendors, MaineCare providers and state employees face delayed payments; Utah says its staff will be paid on Dec 18 (stated).",
-    "Arizona's vendor-related payroll problem may be part of this (inferred)."
+    "Vendors, health providers and state employees face delayed payments (stated)."
    ],
    "watch_for": [
     "CGI explaining what happened and whether data was taken",
@@ -70,8 +69,8 @@
    ],
    "downstream": [
     "The Social Security Administration cut its connections to state unemployment programs (stated).",
-    "Mississippi says its Dec 13 shutdown was part of this nationwide activity (stated).",
-    "Connecticut shut ReEmployCT on Dec 14 over fraud using stolen identities, stopping payments and new claims (stated); that it is part of the same activity is inferred."
+    "Mississippi says its shutdown was part of this activity (stated); Connecticut, Maine and Missouri also shut or restricted systems, and Maine says no payments will go out this week (stated by each; that they are the same activity is inferred).",
+    "Missouri declared a state of emergency over cyber threats (stated)."
    ],
    "watch_for": [
     "More states shutting claim systems or reporting fraudulent claims",
@@ -79,27 +78,66 @@
    ],
    "who_should_care": [
     "State labour and workforce agencies",
-    "Employers and claimants whose identity data may be misused"
+    "Claimants and employers whose identity data may be misused"
+   ]
+  },
+  {
+   "event_id": "yotpo-breach-new-zealand-retailers-2026-12",
+   "basis": "stated",
+   "direct": [
+    "Reviews and loyalty provider Yotpo says a third party obtained unauthorized access to its data; the access was contained on Dec 14 (stated)."
+   ],
+   "downstream": [
+    "Retailers in New Zealand, Australia, the US, Finland, Canada, the UK, Ireland and Israel told customers that names, emails, phone numbers and order or cart details may be involved, including Barnes & Noble, Indigo, Wimbledon Shop, Brown Thomas Arnotts and Super-Pharm (stated by each).",
+    "Phishing that quotes real orders from these stores (inferred)."
+   ],
+   "watch_for": [
+    "Further retailers naming Yotpo",
+    "Yotpo publishing a cause and a customer count",
+    "Data protection authorities opening inquiries (Ireland's DPC is assessing a notification)"
+   ],
+   "who_should_care": [
+    "Online retailers using Yotpo, who should rotate Yotpo API keys",
+    "Their customers"
    ]
   },
   {
    "event_id": "woolworths-online-shopping-rewards-shut-further-incident-2026-12",
    "basis": "stated",
    "direct": [
-    "Woolworths shut online shopping and Everyday Rewards after a further cyber incident (stated)."
+    "Woolworths shut online shopping and Everyday Rewards in Australia and New Zealand after a further cyber incident; sales to Dec 13 were hit by about 180 million Australian dollars (stated)."
    ],
    "downstream": [
-    "Supplier Inghams withdrew its FY27 guidance, estimating A$10 million to A$20 million of disruption in the half-year (stated).",
-    "Armaguard says cash orders rose after the attack (stated by Armaguard via AFR).",
-    "The federal government held an emergency meeting with supermarkets (stated)."
+    "Supplier Inghams withdrew its FY27 guidance, estimating A$10 million to A$20 million of disruption (stated).",
+    "Some growers have not been paid for more than a week and suppliers were asked to pause dispatch, per FreshPlaza (stated).",
+    "The federal government met supermarkets and will convene a national cabinet on cyber attacks (stated; the cabinet cites the wave of attacks, not Woolworths alone)."
    ],
    "watch_for": [
-    "Other suppliers revising forecasts",
+    "Other suppliers revising forecasts or reporting cash-flow strain",
     "Scams quoting Everyday Rewards details"
    ],
    "who_should_care": [
-    "Food and grocery suppliers to Australian retailers",
+    "Food and grocery suppliers to Australian and New Zealand retailers",
     "Woolworths customers and Everyday Rewards members"
+   ]
+  },
+  {
+   "event_id": "allstate-ai-driven-cyberattacks-8k-2026-12",
+   "basis": "stated",
+   "direct": [
+    "Allstate told the SEC it took applications offline and restricted systems after attacks it believes were AI-driven, disrupting customer service, agent support and new policy sales (stated)."
+   ],
+   "downstream": [
+    "Agents and policyholders face slower service; claims and roadside assistance run on backup plans (stated).",
+    "Other insurers and their agent networks may see similar attempts (inferred)."
+   ],
+   "watch_for": [
+    "Allstate stating whether customer data was taken",
+    "Phishing that poses as Allstate agents or claims staff"
+   ],
+   "who_should_care": [
+    "US insurers and independent agents",
+    "Allstate policyholders"
    ]
   },
   {
@@ -110,7 +148,7 @@
    ],
    "downstream": [
     "Ofgem urged energy companies, networks and generators to adopt cyber resilience measures ahead of new licence conditions (stated).",
-    "Allied attributions or advisories on Russian activity against energy may follow (inferred)."
+    "The UK Prime Minister urged banks and businesses to plan for a cyberattack on the financial system (stated; not said to follow from the attribution)."
    ],
    "watch_for": [
     "Technical details or indicators from the NCSC",
@@ -122,41 +160,22 @@
    ]
   },
   {
-   "event_id": "barnes-noble-paper-source-yotpo-breach-2026-12",
+   "event_id": "canada-federal-plan-prepare-cyberattack-outages-2026-12",
    "basis": "stated",
    "direct": [
-    "Yotpo, a reviews and loyalty provider, says a third party obtained unauthorized access to its data; Barnes & Noble says customer names, emails, phone numbers and order details may be involved (stated)."
+    "Canada's federal government published a plan advising households to prepare for digital disruptions: cash on hand, an emergency kit, printed bank statements and a family 'safe word' for money requests (stated)."
    ],
    "downstream": [
-    "Finnish retailer Ruohonjuuri says a large part of its customer base was exposed in the attack on Yotpo (stated); whether it is the same intrusion is inferred.",
-    "More Yotpo customers worldwide may notify their customers (inferred)."
+    "Customers asking banks, utilities and retailers how they would operate during an outage (inferred).",
+    "Scammers posing as government preparedness programs (inferred)."
    ],
    "watch_for": [
-    "Further retailers naming Yotpo",
-    "Phishing that quotes real orders"
+    "Guidance aimed at businesses and critical infrastructure operators",
+    "Similar household plans from other governments (New Zealand's NEMA issued one the same day)"
    ],
    "who_should_care": [
-    "Online retailers using Yotpo for reviews or loyalty",
-    "Their customers"
-   ]
-  },
-  {
-   "event_id": "redsys-card-data-theft-ecommerce-gateway-2026-12",
-   "basis": "stated",
-   "direct": [
-    "Redsys says an attack took card data from payments on its e-commerce gateway (stated)."
-   ],
-   "downstream": [
-    "Card fraud on cards used online with Spanish merchants (inferred).",
-    "Banks reissuing cards (inferred)."
-   ],
-   "watch_for": [
-    "Redsys or banks stating how many cards and which dates are affected",
-    "Fraud alerts from Spanish banks"
-   ],
-   "who_should_care": [
-    "Card issuers and Spanish e-commerce merchants",
-    "Shoppers who bought online in Spain since late November"
+    "Canadian banks, utilities, retailers and public services",
+    "Households in Canada"
    ]
   },
   {
@@ -167,7 +186,7 @@
    ],
    "downstream": [
     "Public agencies are asked to run vulnerability checks, patch quickly and report signs of attack (stated).",
-    "Tighter checks on suppliers to the public sector (inferred)."
+    "Financial regulators add a Digital Financial Security Bureau and 24/7 monitoring for 380 smaller financial firms (stated; not said to follow from the alert)."
    ],
    "watch_for": [
     "A further raise to 'Alert'",

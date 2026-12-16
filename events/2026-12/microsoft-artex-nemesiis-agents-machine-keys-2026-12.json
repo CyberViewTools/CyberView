@@ -1,0 +1,80 @@
+{
+  "title": "Microsoft says ARTEX agents were used in NemesIIS attacks to search servers for secrets",
+  "category": "report",
+  "date": "2026-12-11",
+  "date_note": "The day Microsoft's post is dated; the page gives no earlier day.",
+  "severity": 2,
+  "status": "confirmed",
+  "summary": "Microsoft's security blog says ARTEX agents were used against servers compromised through NemesIIS (CVE-2026-142748). On one server the first command ran about one second after the attackers' code compiled, and the agents then spent 21 minutes exploring what the application could reach. Microsoft says to replace machine keys if compromise is suspected, because patching alone does not remove access gained with stolen keys.",
+  "plain": "Microsoft says automated AI agents were used on web servers hit through the NemesIIS flaw. Fixing the flaw does not remove access if attackers already stole the server's secret keys.",
+  "exec": "Microsoft says patching alone does not remove attacker access gained with stolen machine keys, so a patched server can still be compromised.",
+  "action": "Microsoft advises replacing machine keys if compromise is suspected, since patching alone does not remove access gained with stolen keys.",
+  "tags": [
+    "ai-enabled",
+    "rce",
+    "malware"
+  ],
+  "products": [
+    "Microsoft Internet Information Services (IIS)",
+    "ASP.NET Framework"
+  ],
+  "cves": [
+    "CVE-2026-142748"
+  ],
+  "attack": [],
+  "actor": "",
+  "org": "Microsoft",
+  "country": "US",
+  "lat": 47.6396,
+  "lng": -122.1283,
+  "geo_basis": "Microsoft headquarters, Redmond; vendor report with no single victim place",
+  "pin_type": "hq",
+  "sectors": {
+    "values": [
+      "cross-sector"
+    ],
+    "basis": "inferred"
+  },
+  "surface": {
+    "value": "web-app",
+    "basis": "inferred"
+  },
+  "source_tier": "primary",
+  "validation": {
+    "state": "primary",
+    "note": "Microsoft's own post was read (it states the ARTEX activity and advice); The Hacker News and Xakep.ru relay it and were read for the wider context only.",
+    "checked_at": "2026-12-16T16:20:00Z"
+  },
+  "sources": [
+    {
+      "name": "Microsoft Security Blog",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/",
+      "published": "2026-12-11",
+      "read_depth": "full"
+    },
+    {
+      "name": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/nemesiis-hackers-use-artex-ai-to-hunt.html",
+      "published": "2026-12-12",
+      "read_depth": "full"
+    },
+    {
+      "name": "Xakep.ru",
+      "url": "https://xakep.ru/2026/12/16/nemesiis-artex/",
+      "published": "2026-12-16",
+      "read_depth": "full"
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/",
+      "quote": "Over the following 21 minutes, ARTEX agents explored what the application context could reach."
+    },
+    {
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/",
+      "quote": "Replace machine keys if compromise is suspected; patching alone does not remove attacker access gained with stolen keys."
+    }
+  ],
+  "first_seen": "2026-12-16T16:17:02Z",
+  "updated_at": "2026-12-16T16:17:02Z"
+}

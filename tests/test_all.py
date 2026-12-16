@@ -2530,6 +2530,24 @@ async def main():
             ok("verify app: shows the key id and the public key link", await pg.locator("#vf-cli ~ p code, #vfCli code").first.text_content() not in ("", "(no key published yet)") and await pg.locator("#vfCli a[href='.well-known/cyberview-mldsa-65.pem']").count() == 1)
             ok("verify app: no script errors", not errs, errs)
             await pg.context.close()
+            # the Subscription tracker app (site/tool-subs-lib.js, site/tool-subs.js): four tabs, the list renders, the
+            # permissions show every yes/no and the fixed never list, Find has the store-text box, no sideways scroll on a phone
+            pg, errs = await open_page(browser, url.replace("index.html", "tool-subs.html"), wait=600)
+            ok("subs app: four tabs", await pg.locator("#stTabs [role=tab]").count() == 4, await pg.locator("#stTabs [role=tab]").count())
+            for _ in range(60):
+                if await pg.locator("#stLoading").count() == 0 or await pg.locator("#stLoading").is_hidden(): break
+                await pg.wait_for_timeout(100)
+            ok("subs app: the list renders with its yearly total", await pg.locator("#stView .st-total").count() >= 1)
+            await pg.click("#st-tab-perm"); await pg.wait_for_timeout(200)
+            ok("subs app: permissions show every yes/no and the never list", await pg.locator(".st-perm").count() >= 6 and await pg.locator(".st-never").count() >= 1, await pg.locator(".st-perm").count())
+            await pg.click("#st-tab-find"); await pg.wait_for_timeout(200)
+            ok("subs app: Find has the store subscription text box", await pg.locator("textarea#stStoreText").count() == 1)
+            ok("subs app: no script errors", not errs, errs)
+            await pg.context.close()
+            pg, errs = await open_page(browser, url.replace("index.html", "tool-subs.html"), w=390, h=844, wait=900)
+            ok("subs app: phone width has no sideways scroll", await pg.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"))
+            ok("subs app: no script errors on a phone", not errs, errs)
+            await pg.context.close()
             pg, errs = await open_page(browser, url.replace("index.html", "tools.html"), w=390, h=844, wait=600)
             ok("tools: phone width has no sideways scroll", await pg.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"))
             ok("tools: phone shows More in the dock; Tools is in its sheet", await pg.locator("#navBtn").is_visible() and await pg.locator("header .sitenav a[href='tools.html']").is_hidden())

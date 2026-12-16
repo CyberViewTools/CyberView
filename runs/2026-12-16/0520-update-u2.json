@@ -1,0 +1,45 @@
+{
+  "job": "updater",
+  "started_at": "2026-12-16T05:10:00Z",
+  "finished_at": "2026-12-16T05:25:00Z",
+  "model": "claude-sonnet-5-5",
+  "updated": [
+    {
+      "id": "trend-micro-partner-portal-password-leak-2026-12",
+      "what": "Added The Register as a source and Trend Micro's figure of over 50,000 assets vulnerable to NemesIIS, as The Register reports it."
+    }
+  ],
+  "unchanged": [
+    "trend-micro-partner-portal-password-leak-2026-12: cnbeta, ascii.jp (both URLs), boannews, etnews",
+    "citrix-netscaler-console-ctx697402-2026-12: securitycontext.com"
+  ],
+  "unrelated": [],
+  "pages_read": [
+    "theregister (via tollbit redirect)",
+    "ascii.jp",
+    "boannews",
+    "etnews",
+    "cnbeta",
+    "securitycontext.com"
+  ],
+  "failed_sites": [
+    "github.com/dinosn/CVE-2026-141123 (403)"
+  ],
+  "open_leads": [
+    {
+      "title": "CVE-2026-141123 public PoC",
+      "url": "https://securitycontext.com/cve/CVE-2026-141123",
+      "note": "The aggregator lists a GitHub PoC added 2026-12-15, but the repository page returned 403 and could not be read. poc-public was not added to the Citrix event.",
+      "priority": "medium"
+    },
+    {
+      "title": "Trend Micro NemesIIS CVE number",
+      "url": "https://ascii.jp/elem/000/004/461/4461299/",
+      "note": "ASCII gives CVE-2026-142748 for NemesIIS. Trend Micro's own notice and the CVE record were not read, so no CVE was added.",
+      "priority": "low"
+    }
+  ],
+  "notes": "A first edit broke the JSON with unescaped quotes. Fixed it, and validate and flags pass. Trend Micro's own notice is still unread.",
+  "worker_role": "updater",
+  "worker_model": "sonnet"
+}

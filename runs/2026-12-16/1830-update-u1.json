@@ -1,29 +1,41 @@
 {
   "job": "updater",
   "started_at": "2026-12-16T18:25:00Z",
-  "finished_at": "2026-12-16T18:30:00Z",
+  "finished_at": "2026-12-16T18:35:00Z",
   "model": "claude-sonnet-5-5",
   "searches": [],
-  "pages_read": [],
+  "pages_read": [
+    {
+      "url": "https://cve.now/CVE-2025-29927",
+      "title": "CVE-2025-29927",
+      "used_in": "none"
+    },
+    {
+      "url": "https://cve.now/CVE-2026-58073",
+      "title": "CVE-2026-58073",
+      "used_in": "none"
+    }
+  ],
   "added": [],
   "updated": [],
-  "unchanged": [],
+  "unchanged": [
+    "react2steal-github-actions-campaign-2026-11",
+    "veeam-vspc-cve-2026-58072-58073-exploited-2026-12"
+  ],
   "unrelated": [],
   "skipped": [],
   "open_leads": [
     {
-      "title": "3 assigned pages (rtl.lu, uk.pcmag.com, whtimes.co.uk)",
+      "title": "CISA KEV additions 2026-12-16: CVE-2025-29927, CVE-2026-58072/58073",
       "url": "",
-      "note": "Fetch tool refused all three hosts; recorded unreachable for retry",
-      "priority": "normal"
+      "note": "Trackers say added to KEV on 2026-12-16 (local kev data agrees); CISA's own page not found (guessed alert URL 404), so events not updated; cve_meta.kev flag carries it",
+      "priority": "low"
     }
   ],
   "failed_sites": [
-    "infos.rtl.lu",
-    "uk.pcmag.com",
-    "www.whtimes.co.uk"
+    "cisa.gov alert guess 404"
   ],
-  "notes": "No event changed. The first bash call was refused by the worker guard (a compound loop); no other route was tried.",
-  "worker_role": "updater",
+  "notes": "Tracker pages cannot be cited as sources. Worker guard refused a curl and a redirection.",
+  "worker_role": "updater-deep",
   "worker_model": "sonnet"
 }

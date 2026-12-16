@@ -1,56 +1,50 @@
 {
-  "generated_at": "2026-12-16T01:05:00Z",
-  "date": "2026-12-16",
-  "headline": "VMware vCenter flaw added to CISA's exploited list as ASP.NET attacks continue",
-  "plain_summary": "Attackers are exploiting a serious flaw in VMware vCenter, and CISA lists it as exploited with a federal deadline of 18 December. Attacks on a critical ASP.NET flaw in Microsoft's .NET Framework are also continuing, and patching does not remove an existing intrusion. Exploitation of flaws in Palo Alto Networks PAN-OS and ONLYOFFICE Workspace is also reported. Organizations running these products should apply the fixes.",
-  "items": [
-    {
-      "title": "VMware vCenter flaw CVE-2026-123903 exploited, on CISA list",
-      "why": "CISA added the 9.8-rated authentication bypass to its Known Exploited Vulnerabilities catalogue on 15 December, with an 18 December deadline.",
-      "action": "Broadcom lists fixes in the CVE record: vCenter 9.1.2, 9.0.2.0300 and 8.0 U3m, and VMware Cloud Foundation 5.2.5. Apply the fix for your version.",
-      "event_id": "vmware-vcenter-cve-2026-123903-exploited-sso-directory-2026-12"
-    },
-    {
-      "title": "UK NCSC warns of active exploitation of ASP.NET flaw CVE-2026-142748",
-      "why": "The NCSC confirms active exploitation, and Huntress says 3,247 servers in about 2,945 organizations have been affected by NemesIIS exploitation.",
-      "action": "Install Microsoft's security updates and follow its mitigation guidance; patching alone does not remediate an existing compromise, and a stolen key stays valid after patching.",
-      "event_id": "dotnet-aspnet-cve-2026-142748-ncsc-warning-2026-12"
-    },
-    {
-      "title": "US government bodies targeted through NemesIIS; USPTO confirms attempt",
-      "why": "Reuters' review identified approximately 80 government bodies on target lists; the USPTO said its intrusion attempt was unsuccessful.",
-      "action": "Microsoft urged customers to install its latest security update, the Associated Press reports.",
-      "event_id": "reuters-ai-hacking-records-approx-80-us-government-bodies-2026-12"
-    },
-    {
-      "title": "Trend Micro partner portal data leaked from an IIS server",
-      "why": "Trend Micro says portal data including passwords leaked in NemesIIS attacks, found no unauthorized logins using it and reset all affected passwords.",
-      "action": "Change the exposed password anywhere else it was reused and watch for phishing emails impersonating Trend Micro.",
-      "event_id": "trend-micro-partner-portal-password-leak-2026-12"
-    },
-    {
-      "title": "Palo Alto Networks PAN-OS flaw CVE-2026-0342 faces exploit attempts",
-      "why": "The vendor says it is aware of exploit attempts against unpatched PAN-OS devices that lack mitigations; CISA's deadline is 24 December.",
-      "action": "Palo Alto Networks lists fixed PAN-OS and Prisma Access releases in its advisory for each affected branch; check that your version is patched.",
-      "event_id": "palo-alto-pan-os-cve-2026-0342-signature-validation-exploit-attempts-2026-12"
-    },
-    {
-      "title": "ONLYOFFICE Workspace flaw CVE-2026-142119 allows remote code execution",
-      "why": "CISA data lists exploitation of this 9.8-rated flaw as active, and its KEV deadline is 18 December.",
-      "action": "Upgrade to ONLYOFFICE Workspace 12.9.0 or later; the release turns on ViewState MAC validation for portals on Mono.",
-      "event_id": "onlyoffice-workspace-viewstate-rce-cve-2026-142119-2026-12"
-    },
-    {
-      "title": "Indigo customer data accessed in breach at supplier Yotpo",
-      "why": "Indigo says its own systems were not compromised; names, email addresses and phone numbers were accessed at its service provider.",
-      "action": "Indigo says account holders do not need to take any steps at this time to protect their information.",
-      "event_id": "indigo-yotpo-third-party-account-data-2026-12"
-    },
-    {
-      "title": "France adopts law transposing NIS 2 with reporting duties and fines",
-      "why": "AFP reports the law sets risk-management and incident-reporting duties with fines, and strengthens ANSSI's powers; many details await decrees.",
-      "action": "No action needed; for awareness.",
-      "event_id": "france-parliament-adopts-cyber-resilience-law-2026-12-15"
-    }
-  ]
+ "generated_at": "2026-12-16T12:00:00Z",
+ "date": "2026-12-16",
+ "headline": "VMware vCenter flaw CVE-2026-123903 is exploited; CISA's deadline to patch is 18 December",
+ "plain_summary": "An authentication flaw in VMware vCenter is being exploited, and CISA lists it as a known exploited flaw with a patch deadline of 18 December. One analysis says an attacker dumped the directory of user accounts in 69 seconds, but that comes from a single analyst's report. Oracle and Samba also released fixes for serious flaws. Anyone running these products should apply the updates.",
+ "items": [
+  {
+   "title": "VMware vCenter CVE-2026-123903 exploited; CISA lists it",
+   "why": "CISA added the authentication bypass (CVSS 9.8) to its exploited-flaws catalogue on 15 December, and Hive Pro reports the SSO directory was dumped.",
+   "action": "Broadcom lists fixes in the CVE record: vCenter 9.1.2, 9.0.2.0300 and 8.0 U3m, and VMware Cloud Foundation 5.2.5. Apply the fix for your version.",
+   "event_id": "vmware-vcenter-cve-2026-123903-exploited-sso-directory-2026-12"
+  },
+  {
+   "title": "Oracle Database XML DB flaw CVE-2026-127507 fixed",
+   "why": "An unauthenticated attacker with HTTPS access can compromise the XML Database component; it is not in CISA's exploited-flaws catalogue.",
+   "action": "KrCERT/CC advises users of affected versions to update to the fixed version; versions older than those listed may also be affected.",
+   "event_id": "kisa-oracle-database-cve-2026-127507-2026-12"
+  },
+  {
+   "title": "Samba AD DC flaw CVE-2026-58221 allows domain takeover",
+   "why": "A low-privilege domain user can add themselves to protected administrator groups; no exploitation is rated, though a public proof of concept is reported.",
+   "action": "The Samba advisory says no workaround is known and recommends applying the security updates or patches as soon as possible; it also suggests enabling the dsdb_audit log levels to identify accounts making the changes.",
+   "event_id": "samba-ad-dc-cve-2026-58221-ldb-special-records-takeover-2026-12"
+  },
+  {
+   "title": "Emergency IIS update KB5143579 fails on some Windows 11",
+   "why": "Microsoft confirmed the update for the NemesIIS flaw can fail with error 0x800f081f and has no official workaround yet.",
+   "action": "No action needed; for awareness. Microsoft says it has no official workaround yet and has promised more information, per Winfuture.",
+   "event_id": "microsoft-kb5143579-oob-update-install-failure-2026-12"
+  },
+  {
+   "title": "Terre des hommes donor data stolen via contractor's provider",
+   "why": "The charity says its own systems were not breached; the data came from a contractor's provider, and bank, card and password data were not affected.",
+   "action": "Terre des hommes advises being wary of phishing, distrusting unexpected calls, emails or SMS, verifying the sender, and not opening suspicious links or attachments.",
+   "event_id": "terre-des-hommes-donor-data-contractor-provider-2026-12"
+  },
+  {
+   "title": "Hong Kong proposes 48-hour data breach notification",
+   "why": "Proposals sent to the Legislative Council on 16 December would add fines of up to HK$8 million, or 10% of local turnover where that turnover exceeds HK$80 million; it is not yet law.",
+   "action": "General advice: organizations handling Hong Kong residents' data may want to check whether they can report a breach within 48 hours; the proposal is not yet law.",
+   "event_id": "hk-pdpo-mandatory-breach-notification-48-hours-proposal-2026-12"
+  },
+  {
+   "title": "Australia to hold virtual national cabinet on AI and cyber attacks",
+   "why": "The prime minister said the meeting follows the Woolworths and Australia Post hacks, and that the Australian Signals Directorate has not suggested China is behind them.",
+   "action": "No action needed; for awareness.",
+   "event_id": "australia-national-cabinet-cyberattacks-ai-2026-12"
+  }
+ ]
 }

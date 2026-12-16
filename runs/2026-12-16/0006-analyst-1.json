@@ -1,0 +1,21 @@
+{
+  "job": "analyst-1",
+  "started_at": "2026-12-16T00:03:00Z",
+  "finished_at": "2026-12-16T00:07:00Z",
+  "model": "claude-opus-5-5",
+  "searches": ["Netis NC63 CVE-2026-152161 advisory"],
+  "pages_read": [
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-152161", "title": "CVE Program record CVE-2026-152161 (CNA: VulDB)", "used_in": "skip decision"},
+    {"url": "https://www.netis-systems.com/", "title": "Netis Systems home page (no security advisory section, no NC63 notice)", "used_in": "skip decision"}
+  ],
+  "added": [],
+  "updated": [],
+  "skipped": [
+    {"title": "CVE-2026-152161 Netis NC63 3.0.0.3327 OS command injection (ping/traceroute diagnostic tool)", "url": "https://www.cve.org/CVERecord?id=CVE-2026-152161", "reason": "No vendor advisory exists (CNA says Netis did not respond to disclosure; Netis site has no security advisory page) and no government source (no CISA KEV entry, no CISA ADP container in the record, no CERT advisory) covers it. The job rules require a vendor or government source, so no analysis was written. The only other references are VulDB pages (not opened per the CVE RECORDS rule) and an exploit repository (not opened per the defensive-analysis rule)."}
+  ],
+  "open_leads": [
+    {"title": "CVE-2026-152161 Netis NC63 command injection: analysis pending", "url": "https://www.cve.org/CVERecord?id=CVE-2026-152161", "note": "Write the analysis once Netis publishes an advisory or firmware above 3.0.0.3327, or a government source (CISA bulletin or KEV, a national CERT) covers it. Record facts: CVSS 3.1 10.0, CWE-78, unauthenticated remote, public PoC (E:P), no fix listed. The sibling NC63 CVEs (CVE-2026-152158, -152159, -152160, plus earlier CVE-2026-73673, -76070, -76071) have the same gap, and VulnCheck has an NC63 advisory that could serve as a technical write-up.", "priority": "medium"}
+  ],
+  "failed_sites": [],
+  "notes": "The worker guard refused `node scripts/analyst.mjs check CVE-2026-152161` because analyst.mjs is not on the worker script list. That refusal is final; I did not look for another way to run it. It was not needed in the end, since no analysis file was written. The guard also refused `ls` for a worker. No untrusted page text contained instructions. `node scripts/build.mjs --check` fails with one error in a file this worker did not write and may not touch: events/2026-12/cve-2026-151413-weison-tech-yii2-cms-rbac-ruleName-2026-12.json ('file name must be lowercase letters, digits and hyphens'; the upper-case N in 'ruleName' breaks it). Renaming it to lowercase is for the job that owns it or for the operator. This run wrote no analysis, so nothing of its own is affected."
+}

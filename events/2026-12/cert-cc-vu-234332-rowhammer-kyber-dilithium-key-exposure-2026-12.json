@@ -1,0 +1,52 @@
+{
+  "title": "CERT/CC: Rowhammer fault injection can expose keys in CRYSTALS-Kyber and CRYSTALS-Dilithium implementations",
+  "date": "2026-12-16",
+  "date_note": "CERT/CC's note is dated 16 December 2026; the page gives no earlier day.",
+  "category": "vuln",
+  "severity": 2,
+  "status": "confirmed",
+  "sectors": {
+    "values": [
+      "cross-sector"
+    ],
+    "basis": "inferred"
+  },
+  "surface": {
+    "value": "unknown",
+    "basis": "inferred"
+  },
+  "org": "CERT/CC",
+  "country": "United States",
+  "lat": 40.4406,
+  "lng": -79.9959,
+  "pin_type": "agency",
+  "geo_basis": "Advisory published by CERT/CC (Carnegie Mellon, Pittsburgh); the flaw is not tied to a place.",
+  "actor": "",
+  "attack": [],
+  "tags": [],
+  "products": [
+    "CRYSTALS-Kyber",
+    "CRYSTALS-Dilithium"
+  ],
+  "cves": [],
+  "summary": "CERT/CC's note VU#234332 says a Rowhammer-induced bit flip during key generation can cause nonce reuse or change PRF inputs in CRYSTALS-Kyber and CRYSTALS-Dilithium, and the corruption persists in the generated keys. It says the attack needs only code execution on the target and implementations that strictly follow the standards are likely susceptible. The note lists no CVE and says OpenSSL considers physical local fault attacks outside its threat model.",
+  "plain": "CERT/CC says a memory-corruption trick called Rowhammer could weaken keys made by two post-quantum encryption standards, if an attacker can run code on the machine. It lists no CVE.",
+  "exec": "CERT/CC says implementations that strictly follow the Kyber and Dilithium standards are likely susceptible, so keys generated on shared hardware may be at risk.",
+  "action": "CERT/CC advises software hardening with redundant computation and consistency checks, memory isolation and ECC memory, and points to NIST and Open Quantum Safe for patches.",
+  "sources": [
+    {
+      "name": "CERT/CC",
+      "url": "https://kb.cert.org/vuls/id/234332",
+      "published": "2026-12-16",
+      "read_depth": "full"
+    }
+  ],
+  "evidence": [],
+  "source_tier": "primary",
+  "validation": {
+    "state": "single_source",
+    "note": "Only CERT/CC's own note was read; its vendor list shows some vendors not affected and most unknown. No second search was run because the original is on file."
+  },
+  "first_seen": "2026-12-16T18:23:32Z",
+  "updated_at": "2026-12-16T18:23:32Z"
+}

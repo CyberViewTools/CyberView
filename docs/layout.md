@@ -6,7 +6,7 @@ Reference for the CyberView codebase: what each file, script, data path and work
 
 ```
 site/index.html, app.js  the globe page (markup and styles; script in app.js so the CSP can forbid inline scripts); a flick keeps the globe spinning, and its easter eggs: 1,000 turns becomes Hoot, Point Nemo on a double-click or double-tap, whoami and sudo in the search box, the Konami code turns it into a green terminal
-site/nav.js              site navigation on every page: inline links on wide screens, a menu sheet on phones
+site/nav.js              site navigation on every page: inline links on wide screens, a menu sheet on phones; also shows the no-cookies note once per visit (styled in rail.css, gone after five seconds, one session-storage flag "cv.jar")
 site/hoot-engine.js      Hoot's engine (owner, 2026-11-29): understanding (typo-tolerant words, CVEs, actors, countries, sectors, dates), intents and answer templates from config/hoot/, BM25 search over data/hoot.json, moods; pure, no DOM, no network, no AI model; runs in hoot-worker.js and in Node for the tests (scripts/lib/hoot-load.mjs)
 site/hoot-worker.js      Hoot's Web Worker: loads data/hoot.json once and answers with hoot-engine.js off the main thread; the notes file is its only request
 site/hoot-chat.js, hoot.css, hoot-face.svg   Hoot's chat panel and his face (the logo's heart-shaped face alone, used on Ask Hoot and in the panel), loaded on the first tap of the Ask Hoot bubble: glass panel beside the rail (wide screens) or a sheet above the dock (phones), typing beat, cards and links (CyberView pages and allowlisted official reporting pages only), chips, Esc and focus trap; nothing typed is sent or stored (one sessionStorage flag, hoot.seen, picks the greeting)

@@ -26,6 +26,19 @@
   var bar = document.querySelector("header.bar, .bar");
   function barh() { if (bar && getComputedStyle(bar).position === "sticky") document.documentElement.style.setProperty("--barh", bar.offsetHeight + "px"); }
   if (bar && !document.getElementById("stage")) { barh(); window.addEventListener("resize", barh); }
+  // the no-cookies note (owner, 2026-12-15): shown once when a visit starts, slides up from the bottom and is gone after five
+  // seconds. One session-storage flag, "cv.jar", so it does not come back on every page; nothing is sent or counted.
+  (function () {
+    try { if (sessionStorage.getItem("cv.jar")) return; sessionStorage.setItem("cv.jar", "1"); } catch (e) {}
+    if (!document.body) return;
+    var n = document.createElement("div"), b = document.createElement("strong"), t = document.createElement("span");
+    n.className = "jar"; n.setAttribute("role", "status");
+    b.textContent = "We don\u2019t want your cookies.";
+    t.textContent = " Watch who\u2019s got a hand in your cookie jar.";
+    n.appendChild(b); n.appendChild(t); document.body.appendChild(n);
+    requestAnimationFrame(function () { requestAnimationFrame(function () { n.classList.add("on"); }); });
+    setTimeout(function () { n.classList.remove("on"); setTimeout(function () { if (n.parentNode) n.parentNode.removeChild(n); }, 600); }, 5000);
+  })();
   var btn = document.getElementById("navBtn"), sheet = document.getElementById("navSheet");
   if (!btn || !sheet) return;
   function set(open) {

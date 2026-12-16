@@ -1,0 +1,26 @@
+{
+  "job": "analyst-1",
+  "started_at": "2026-12-16T16:29:37Z",
+  "finished_at": "2026-12-16T16:31:36Z",
+  "model": "claude-opus-5-5",
+  "searches": [
+    "CVE-2026-131524 Cisco ASA FTD exploitation",
+    "CISA Cisco ASA FTD VPN web server December 2026 known exploited",
+    "\"CVE-2026-131524\""
+  ],
+  "pages_read": [
+    {"url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-vpn-rce-r4rHZ4QV", "title": "Cisco advisory: ASA and FTD VPN Web Server Remote Code Execution Vulnerability", "used_in": "CVE-2026-131524"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-131524", "title": "CVE Program record CVE-2026-131524", "used_in": "CVE-2026-131524"},
+    {"url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-authbypass-h79qD82x", "title": "Cisco advisory: ASA and FTD SSL VPN Vulnerabilities (fixed software)", "used_in": "CVE-2026-131524"},
+    {"url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-hardening-asaftdfmc-uvpPROhN", "title": "Cisco advisory: ASA, FTD and FMC Hardening Release, September 2026", "used_in": "CVE-2026-131524"}
+  ],
+  "added": ["CVE-2026-131524"],
+  "updated": [],
+  "skipped": [],
+  "open_leads": [
+    {"title": "CVE-2026-131524: watch for CISA KEV listing, a government alert, or researcher/incident-responder write-up", "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-vpn-rce-r4rHZ4QV", "note": "The advisory was published at 16:00 GMT on 16 Dec 2026, 30 minutes before this run, so no independent write-up, indicators or attribution existed yet. The analysis is medium confidence. Add CISA KEV and any technical write-up and raise the confidence once they appear.", "priority": "high"},
+    {"title": "CVE-2026-131524 fixed versions are taken from related Cisco advisories", "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-hardening-asaftdfmc-uvpPROhN", "note": "The main advisory lists no versions. The hardening advisory's ASA 9.18 row (fix 9.18.4.94 lower than affected hot fix 9.18.4.135) is unusual; recheck if Cisco updates the advisory.", "priority": "medium"}
+  ],
+  "failed_sites": [],
+  "notes": "The worker guard refused `node scripts/analyst.mjs check CVE-2026-131524` because analyst.mjs is not on the worker script list. The refusal is final and was not worked around, so the analyst check did not run. build.mjs --check passes. The first check gave three length warnings for the analysis (exploitation_status, fixed_versions items, caveats); all were fixed and no longer appear. The guard also refused one `ls` call, which was replaced by a Glob. No CISA KEV entry is on file for the CVE (q.mjs kev returned 0) and the CVE record has no CISA ADP note."
+}

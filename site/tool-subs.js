@@ -3,6 +3,7 @@
 // Privacy: everything runs here. Files and text the visitor gives are read in the browser and never sent; the list is
 // kept in localStorage ("cv.subs") encrypted with AES-GCM 256 under a non-extractable key held in IndexedDB
 // ("cv-subs"/"keys"), so the readable list is never written to disk. No AI model, no network calls, no cookies.
+// Backup and move: an encrypted file the visitor keeps (AES-GCM 256, key from a one-time recovery code); no account.
 // Built with textContent only; every view renders inside safe().
 (function () {
   "use strict";
@@ -77,6 +78,7 @@
   function unb64(s) { var b = atob(s), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
   var saving = null;
   function save() {
+    if (S.lastBackup && !save.quiet) S.changedSince = true;
     if (!storeOk) return;
     var copy = JSON.stringify(S);
     saving = (saving || Promise.resolve()).then(function () {
@@ -102,8 +104,73 @@
   }
   function eraseAll() {
     try { localStorage.removeItem(KEY); } catch (e) {}
-    var done = function () { cryptoKey = null; S = blank(); msgs = {}; chat = []; decoded = null; pendingStore = null; render(); };
+    var done = function () { cryptoKey = null; S = blank(); msgs = {}; chat = []; decoded = null; pendingStore = null; bk = { step: null }; render(); };
     try { var r = indexedDB.deleteDatabase("cv-subs"); r.onsuccess = r.onerror = r.onblocked = done; } catch (e) { done(); }
+  }
+  /* ---------- Back up and move: an encrypted file the visitor keeps (no account, nothing sent) ----------
+     The list is sealed with AES-GCM 256 under a key made from a 20-character recovery code (about 100 bits) with
+     PBKDF2-SHA256, 600,000 rounds. The code is shown once and never stored; the file is safe to keep in iCloud Drive or
+     Google Drive. A file read back in goes through cleanSub() before anything is shown. */
+  var B32 = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", BACKUP_FORMAT = "cyberview-subscription-tracker-backup", ITER = 600000;
+  function newCode() { var b = crypto.getRandomValues(new Uint8Array(20)), out = ""; for (var i = 0; i < 20; i++) { out += B32[b[i] % 32]; if (i % 5 === 4 && i < 19) out += "-"; } return out; }
+  function normCode(c) { return String(c || "").toUpperCase().replace(/[^A-Z0-9]/g, "").replace(/[O]/g, "0").replace(/[I]/g, "1"); }
+  function codeKey(code, salt) {
+    return crypto.subtle.importKey("raw", new TextEncoder().encode(normCode(code)), "PBKDF2", false, ["deriveKey"]).then(function (k) {
+      return crypto.subtle.deriveKey({ name: "PBKDF2", salt: salt, iterations: ITER, hash: "SHA-256" }, k, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
+    });
+  }
+  function sealBackup(code) {
+    var salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+    var body = JSON.stringify({ subs: S.subs.filter(function (x) { return !x.example; }), ignored: S.ignored, learned: S.learned, perms: S.perms });
+    return codeKey(code, salt).then(function (k) { return crypto.subtle.encrypt({ name: "AES-GCM", iv: iv }, k, new TextEncoder().encode(body)); }).then(function (ct) {
+      return JSON.stringify({ format: BACKUP_FORMAT, v: 1, kdf: "PBKDF2-SHA256", iterations: ITER, cipher: "AES-GCM-256", made: new Date().toISOString().slice(0, 10), salt: b64(salt), iv: b64(iv), data: b64(ct) });
+    });
+  }
+  function openBackup(text, code) {
+    var box; try { box = JSON.parse(text); } catch (e) { return Promise.reject(new Error("notbackup")); }
+    if (!box || box.format !== BACKUP_FORMAT || box.v !== 1 || typeof box.data !== "string") return Promise.reject(new Error("notbackup"));
+    return codeKey(code, unb64(box.salt)).then(function (k) { return crypto.subtle.decrypt({ name: "AES-GCM", iv: unb64(box.iv) }, k, unb64(box.data)); })
+      .then(function (pt) { return JSON.parse(new TextDecoder().decode(pt)); }, function () { throw new Error("wrongcode"); });
+  }
+  // every record from a file is rebuilt field by field, with limits, before it is used
+  var STATUS = ["paid", "trial", "unconfirmed", "free", "cancelled"], CYCLES = ["month", "year", "week"], SOURCES = ["mail", "store", "passwords", "bill", "manual"];
+  function str(v, n) { return typeof v === "string" ? v.slice(0, n) : ""; }
+  function num(v, lo, hi) { return typeof v === "number" && isFinite(v) && v >= lo && v <= hi ? v : null; }
+  function cleanSub(x) {
+    if (!x || typeof x !== "object" || !str(x.name, 80).trim()) return null;
+    var o = { id: str(x.id, 160) || "restored|" + str(x.name, 80), name: str(x.name, 80).trim(), status: STATUS.indexOf(x.status) >= 0 ? x.status : "unconfirmed",
+      amount: num(x.amount, 0, 1e6), cycle: CYCLES.indexOf(x.cycle) >= 0 ? x.cycle : "month", next: num(x.next, 0, 4102444800000), source: SOURCES.indexOf(x.source) >= 0 ? x.source : "manual",
+      tier: x.tier === "paid" ? "paid" : "mixed", via: ["Apple", "Google Play", "Amazon", "PayPal", "Google"].indexOf(x.via) >= 0 ? x.via : null, from: str(x.from, 120) || null,
+      known: x.known === false ? false : undefined, bill: x.bill === true, kind: str(x.kind, 20) || undefined, share: num(x.share, 0, 1), rate: num(x.rate, 0, 100),
+      autopay: typeof x.autopay === "boolean" ? x.autopay : null, cancel: /^https:\/\//.test(str(x.cancel, 300)) ? str(x.cancel, 300) : null, hint: str(x.hint, 300) || null,
+      history: (Array.isArray(x.history) ? x.history : []).slice(-24).map(function (hh) { return hh && { t: num(hh.t, 0, 4102444800000), amount: num(hh.amount, 0, 1e6) }; }).filter(function (hh) { return hh && hh.amount != null; }),
+      plain: (Array.isArray(x.plain) ? x.plain : []).slice(0, 5).map(function (t) { return str(t, 300); }).filter(Boolean),
+      watch: (Array.isArray(x.watch) ? x.watch : []).slice(0, 3).map(function (t) { return str(t, 300); }).filter(Boolean),
+      breakdown: (Array.isArray(x.breakdown) ? x.breakdown : []).slice(0, 6).map(function (b) { return b && { label: str(b.label, 60), amount: num(b.amount, 0, 1e6) }; }).filter(function (b) { return b && b.label && b.amount != null; }) };
+    if (o.share == null) delete o.share;
+    return o;
+  }
+  function restore(data, mode) {
+    var subs = (Array.isArray(data.subs) ? data.subs : []).slice(0, 2000).map(cleanSub).filter(Boolean);
+    if (mode === "replace" || S.example) { S.subs = []; S.example = false; }
+    var added = 0; subs.forEach(function (x) { if (L.mergeEntry(S.subs, x) === "added") added++; });
+    (Array.isArray(data.ignored) ? data.ignored : []).slice(0, 500).forEach(function (n) { n = str(n, 80); if (n && S.ignored.indexOf(n) < 0) S.ignored.push(n); });
+    var ld = data.learned && typeof data.learned === "object" ? data.learned : {};
+    Object.keys(ld).slice(0, 500).forEach(function (k) { var v = str(ld[k], 60); if (/^[a-z0-9.-]{3,80}$/.test(k) && v) { S.learned[k] = v; L.reg(k, v, "paid"); } });
+    return { read: subs.length, added: added };
+  }
+  // hands the file to the phone's share sheet (Save to Files, Google Drive) where it can, otherwise saves it as a download
+  function blobUrl(blob) { return URL.createObjectURL(blob); }
+  function deliver(name, text) {
+    var file = null; try { file = new File([text], name, { type: "application/json" }); } catch (e) {}
+    if (file && navigator.canShare && navigator.share && /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) && navigator.canShare({ files: [file] }))
+      return navigator.share({ files: [file], title: "Subscription tracker backup" }).then(function () { return "shared"; }, function (e) { if (e && e.name === "AbortError") return "cancelled"; return saveFile(name, text); });
+    return Promise.resolve(saveFile(name, text));
+  }
+  function saveFile(name, text) {
+    var a = document.createElement("a");
+    a.href = blobUrl(new Blob([text], { type: "application/json" })); a.download = name; document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 2000); return "saved";
   }
   function learnAll() { for (var d in (S.learned || {})) L.reg(d, S.learned[d], "paid"); }
   function addFound(e) { if ((S.ignored || []).indexOf(L.norm(e.name)) >= 0) return "ignored"; return L.mergeEntry(S.subs, e); }
@@ -149,6 +216,10 @@
   /* ---------- My list ---------- */
   function listView() {
     var out = [exampleNote()], subs = S.subs, t0 = now();
+    var mineN = subs.filter(function (x) { return !x.example; }).length;
+    if (mineN >= 3 && (!S.lastBackup || S.changedSince)) out.push(panel(null, "st-wide", h("div", { cls: "st-alert" }, h("span", { cls: "pill warn" }, "Backup"),
+      h("span", null, S.lastBackup ? "Your list has changed since your last backup." : "Your list lives only in this browser. Keep a backup so you do not lose it or to open it on another device."),
+      btn("Back up now", function () { location.hash = "#perm"; bk = { step: "code", code: newCode(), saved: false }; render(); }, "primary"))));
     var paid = subs.filter(function (s) { return s.status === "paid" && !s.bill; });
     var m = paid.reduce(function (a, s) { return a + L.mine(s); }, 0);
     out.push(panel(null, "st-wide", h("p", { cls: "st-sub" }, "You are paying about"),
@@ -410,6 +481,55 @@
     return out;
   }
 
+  var bk = { step: null, code: null, saved: false, file: null, text: null, msg: null, bad: false };
+  function backupPanel() {
+    var n = S.subs.filter(function (x) { return !x.example; }).length, last = S.lastBackup;
+    var p = panel("Back up and move to another device", "st-wide", h("p", null, "No account is needed. A backup is one encrypted file that you keep: save it to iCloud Drive, Google Drive or anywhere you like, and open it on any device to bring your list back. It can only be opened with the recovery code shown when you make it; CyberView never sees the file or the code."),
+      h("p", { cls: "st-meta", id: "stBackupState" }, n ? (last ? "Last backup " + L.dayName(last) + (S.changedSince ? ". Your list has changed since then." : ". Up to date.") : "Not backed up yet. " + n + " item" + (n === 1 ? "" : "s") + " would be lost if this browser's data were cleared.") : "Your list is empty, so there is nothing to back up yet."));
+    var row = h("div", { cls: "appactions" });
+    if (bk.step === "code") {
+      p.appendChild(h("p", null, "Your recovery code. Write it down or keep it in your password manager. It is not stored anywhere, and without it the backup cannot be opened by anyone."));
+      p.appendChild(h("p", { cls: "st-code", id: "stCode" }, bk.code));
+      var copy = btn("Copy the code", function () { var done = function () { copy.textContent = "Copied"; }; try { navigator.clipboard.writeText(bk.code).then(done, function () { selectCode(); }); } catch (e) { selectCode(); } });
+      var ok = h("input", { type: "checkbox", id: "stCodeSaved", onchange: function (e) { bk.saved = e.target.checked; save2.disabled = !bk.saved; } });
+      var save2 = btn("Save the backup file", function () {
+        save2.disabled = true;
+        sealBackup(bk.code).then(function (text) { return deliver("cyberview-subscriptions-" + new Date().toISOString().slice(0, 10) + ".json", text); }).then(function (how) {
+          if (how === "cancelled") { save2.disabled = false; return; }
+          S.lastBackup = now(); S.changedSince = false; save.quiet = true; bk = { step: null, msg: (how === "shared" ? "Backup handed to your phone. Choose Save to Files or Drive if you have not." : "Backup saved to your downloads. Move it to iCloud Drive or Google Drive to keep it safe.") + " Keep your recovery code with it.", bad: false }; save(); save.quiet = false; render();
+        }, function () { bk.msg = "The backup could not be made in this browser."; bk.bad = true; render(); });
+      }, "primary");
+      save2.disabled = !bk.saved;
+      p.appendChild(h("label", { cls: "appcheck", for: "stCodeSaved" }, ok, "I have kept this code somewhere safe"));
+      row.appendChild(copy); row.appendChild(save2); row.appendChild(btn("Cancel", function () { bk = { step: null }; render(); }));
+    } else if (bk.step === "open") {
+      var codeIn = h("input", { type: "text", id: "stRestoreCode", autocomplete: "off", spellcheck: "false", placeholder: "XXXXX-XXXXX-XXXXX-XXXXX", "aria-label": "Recovery code" });
+      p.appendChild(h("p", null, "Backup file: " + bk.file + ". Type the recovery code that was shown when it was made."));
+      p.appendChild(h("div", { cls: "st-field appform" }, codeIn));
+      var go = function (mode) {
+        openBackup(bk.text, codeIn.value).then(function (data) {
+          var r = restore(data, mode); bk = { step: null, msg: "Restored " + r.read + " item" + (r.read === 1 ? "" : "s") + (mode === "add" ? " (" + r.added + " new to this list)" : "") + " from the backup. The backup file is unchanged.", bad: false };
+          S.lastBackup = now(); S.changedSince = false; save.quiet = true; save(); save.quiet = false; render();
+        }, function (e) { bk.msg = e && e.message === "wrongcode" ? "That code does not open this backup. Check it and try again." : "That file is not a Subscription tracker backup."; bk.bad = true; render(); var c = $("stRestoreCode"); if (c) c.value = codeIn.value; });
+      };
+      var hasList = S.subs.some(function (x) { return !x.example; });
+      if (hasList) { row.appendChild(btn("Replace my list with the backup", function () { go("replace"); }, "primary")); row.appendChild(btn("Add the backup to my list", function () { go("add"); })); }
+      else row.appendChild(btn("Restore my list", function () { go("replace"); }, "primary"));
+      row.appendChild(btn("Cancel", function () { bk = { step: null }; render(); }));
+    } else {
+      var pick = h("input", { type: "file", id: "stRestoreFile", accept: ".json,application/json", hidden: true, onchange: function (e) {
+        var f = e.target.files && e.target.files[0]; e.target.value = ""; if (!f) return;
+        if (f.size > 5 * 1024 * 1024) { bk = { step: null, msg: "That file is too large to be a backup.", bad: true }; render(); return; }
+        f.text().then(function (t) { bk = { step: "open", file: f.name, text: t }; render(); var c = $("stRestoreCode"); if (c) c.focus(); });
+      } });
+      if (n) row.appendChild(btn("Make a backup", function () { if (!(window.crypto && crypto.subtle)) { bk = { msg: "This browser cannot make an encrypted backup.", bad: true }; render(); return; } bk = { step: "code", code: newCode(), saved: false }; render(); }, "primary"));
+      row.appendChild(pick); row.appendChild(btn("Open a backup", function () { pick.click(); }));
+    }
+    p.appendChild(row);
+    if (bk.msg) p.appendChild(h("p", { cls: "appmsg" + (bk.bad ? " bad" : " good"), "aria-live": "polite" }, bk.msg));
+    return p;
+  }
+  function selectCode() { var e = $("stCode"); if (!e) return; var r = document.createRange(); r.selectNodeContents(e); var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r); }
   /* ---------- Permissions ---------- */
   function permView() {
     var yn = function (p) {
@@ -423,7 +543,8 @@
     return [
       panel("What you allow", null, h("p", { cls: "st-sub" }, "Each answer changes what the tool does, and you can change it at any time."), h("div", { cls: "st-list" }, PERMS.map(function (p) { return h("div", { cls: "st-perm" }, h("div", null, h("b", null, p.label), h("p", null, p.why)), yn(p)); }))),
       panel("What the tool never does", null, h("p", { cls: "st-sub" }, "These are fixed. No setting turns them on."), h("div", { cls: "st-list" }, NEVER.map(function (n) { return h("div", { cls: "st-perm" }, h("div", null, n), h("span", { cls: "st-never" }, "Never")); }))),
-      panel("Where your list is kept", "st-wide", h("p", null, storeOk ? "On this device only, in this browser, encrypted with AES-256 under a key this browser created and cannot export. CyberView does not store it and cannot see it. Another browser or device starts empty." : "This browser does not allow saving here (private browsing or blocked storage), so your list lasts only until you close this tab. Nothing is sent anywhere."), erase)
+      backupPanel(),
+      panel("Where your list is kept", "st-wide", h("p", null, storeOk ? "On this device only, in this browser, encrypted with AES-256 under a key this browser created and cannot export. CyberView does not store it and cannot see it, and there is no account. Clearing this browser's data, or opening the tool in another browser or on another device, starts empty: use Back up and move to keep a copy." : "This browser does not allow saving here (private browsing or blocked storage), so your list lasts only until you close this tab. Nothing is sent anywhere. Use Back up and move to keep a copy."), erase)
     ];
   }
 

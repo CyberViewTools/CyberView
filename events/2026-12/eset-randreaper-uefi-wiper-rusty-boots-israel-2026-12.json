@@ -13,8 +13,16 @@
   "lng": 34.8,
   "geo_basis": "Country stated by ESET; the company's city is not named",
   "pin_type": "country",
-  "sectors": {"values": ["manufacturing"], "basis": "stated"},
-  "surface": {"value": "endpoint", "basis": "inferred"},
+  "sectors": {
+    "values": [
+      "manufacturing"
+    ],
+    "basis": "stated"
+  },
+  "surface": {
+    "value": "endpoint",
+    "basis": "inferred"
+  },
   "actor": "Rusty Boots (named by ESET)",
   "attribution": {
     "actor": "Rusty Boots",
@@ -25,21 +33,56 @@
     "by_type": "investigator",
     "url": "https://www.eset.com/blog/de/research/wie-randreaper-daten-loscht-bevor-windows-uberhaupt-startet"
   },
-  "summary": "ESET describes RandReaper, a wiper written in Rust that runs before Windows starts and overwrites storage media. ESET found it on several machines of an Israeli construction and device-manufacturing company at the end of March 2026. ESET calls the actor, Rusty Boots, suspected to be Iran-linked, and says it found no sign of a Secure Boot bypass; it is unclear how much data was destroyed.",
-  "plain": "Security firm ESET found a data-wiping program that runs before Windows loads. It hit several computers at an Israeli company. ESET suspects an Iran-linked actor. How much data was lost is unclear.",
+  "summary": "ESET describes RandReaper, a wiper written in Rust that runs before Windows starts and overwrites storage media. ESET found it on several machines of an Israeli construction and device-manufacturing company at the end of March 2026. ESET names the actor Rusty Boots and tentatively describes it as Iran-linked. ESET says its telemetry shows no sign of a Secure Boot bypass.",
+  "plain": "Security firm ESET found a data-wiping program that runs before Windows loads. It was found on several computers at an Israeli company. ESET tentatively describes the actor as Iran-linked.",
   "exec": "ESET reports a boot-stage wiper used on an Israeli company; ESET says even less skilled attackers can target the UEFI boot process.",
-  "action": "ESET's researcher says firmware security deserves as much attention as other security; ESET notes the wiper is unsigned, so UEFI Secure Boot should block it.",
-  "impact": "Several machines of one company; ESET says how much data was destroyed is unclear.",
-  "products": ["UEFI", "Windows"],
-  "attack": ["wiper", "UEFI boot-stage wiping", "fake Outlook installer"],
-  "tags": ["malware"],
+  "action": "ESET advises enabling Secure Boot, which should block the unsigned wiper, installing firmware updates promptly, and monitoring the boot chain and EFI partition for unexpected changes.",
+  "impact": "Several machines of one company, according to ESET.",
+  "products": [
+    "UEFI",
+    "Windows"
+  ],
+  "attack": [
+    "wiper",
+    "UEFI boot-stage wiping",
+    "fake Outlook installer"
+  ],
+  "tags": [
+    "malware"
+  ],
   "sources": [
-    {"name": "ESET", "url": "https://www.eset.com/blog/de/research/wie-randreaper-daten-loscht-bevor-windows-uberhaupt-startet", "published": "2026-12-16"},
-    {"name": "pressetext", "url": "https://www.pressetext.com/news/eset-entdeckt-schadsoftware-die-daten-loescht-bevor-windows-startet.html", "published": "2026-12-16"}
+    {
+      "name": "ESET",
+      "url": "https://www.eset.com/blog/de/research/wie-randreaper-daten-loscht-bevor-windows-uberhaupt-startet",
+      "published": "2026-12-16"
+    },
+    {
+      "name": "pressetext",
+      "url": "https://www.pressetext.com/news/eset-entdeckt-schadsoftware-die-daten-loescht-bevor-windows-startet.html",
+      "published": "2026-12-16"
+    }
   ],
   "evidence": [],
   "source_tier": "primary",
-  "validation": {"state": "corroborated", "checked_at": "2026-12-16T11:20:24Z", "note": "ESET's own research post (primary) and ESET's press release as published by pressetext; both ESET material, so the facts are ESET's own findings."},
+  "validation": {
+    "state": "corroborated",
+    "checked_at": "2026-12-16T11:20:24Z",
+    "note": "ESET's own research post (primary) and ESET's press release as published by pressetext; both ESET material, so the facts are ESET's own findings."
+  },
   "first_seen": "2026-12-16T11:20:24Z",
-  "updated_at": "2026-12-16T11:20:24Z"
+  "updated_at": "2026-12-16T11:24:09Z",
+  "review": {
+    "state": "corrected",
+    "at": "2026-12-16T11:24:22Z",
+    "first_at": "2026-12-16T11:24:22Z",
+    "note": "stronger than the source: removed \"unclear how much data was destroyed\" (neither ESET page says it), reworded Iran link as ESET tentative, action now ESET advice; validation corroborated left as is since both pages are ESET material (note says so)",
+    "flags": [],
+    "categories": [
+      "overstated",
+      "action",
+      "validation",
+      "source"
+    ]
+  },
+  "qa_checked_at": "2026-12-16T11:24:22Z"
 }

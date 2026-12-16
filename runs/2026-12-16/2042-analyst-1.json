@@ -1,0 +1,43 @@
+{
+  "job": "analyst-1",
+  "started_at": "2026-12-16T20:42:38Z",
+  "finished_at": "2026-12-16T20:46:20Z",
+  "model": "claude-opus-5-5",
+  "searches": [
+    "CVE-2022-0342 Zyxel authentication bypass CGI analysis",
+    "CVE-2023-45648 Tomcat trailer header request smuggling analysis"
+  ],
+  "pages_read": [
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2025-29927", "title": "CVE Program record CVE-2025-29927", "used_in": "CVE-2025-29927"},
+    {"url": "https://vercel.com/blog/postmortem-on-next-js-middleware-bypass", "title": "Vercel: Postmortem on Next.js middleware bypass", "used_in": "CVE-2025-29927"},
+    {"url": "https://securitylabs.datadoghq.com/articles/nextjs-middleware-auth-bypass/", "title": "Datadog Security Labs: Next.js middleware auth bypass", "used_in": "CVE-2025-29927"},
+    {"url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-29927", "title": "CISA KEV CVE-2025-29927", "used_in": "CVE-2025-29927"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2022-0342", "title": "CVE Program record CVE-2022-0342", "used_in": "CVE-2022-0342"},
+    {"url": "https://www.zyxel.com/global/en/support/security-advisories/zyxel-security-advisory-for-authentication-bypass-vulnerability-of-firewalls", "title": "Zyxel security advisory for authentication bypass vulnerability of firewalls", "used_in": "CVE-2022-0342"},
+    {"url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2022-0342", "title": "CISA KEV CVE-2022-0342", "used_in": "CVE-2022-0342"},
+    {"url": "https://www.rapid7.com/db/vulnerabilities/cve-2022-0342/", "title": "Rapid7 CVE-2022-0342", "used_in": "CVE-2022-0342"},
+    {"url": "https://www.malwarebytes.com/blog/exploits-and-vulnerabilities/2022/04/update-now-zyxel-patches-critical-firewall-bypass-vulnerability", "title": "Malwarebytes: Zyxel patches critical firewall bypass vulnerability", "used_in": "CVE-2022-0342"},
+    {"url": "https://tomcat.apache.org/security-9", "title": "Apache Tomcat 9 security page", "used_in": "CVE-2023-45648"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2023-45648", "title": "CVE Program record CVE-2023-45648", "used_in": "CVE-2023-45648"},
+    {"url": "https://www.openwall.com/lists/oss-security/2023/10/10/10", "title": "oss-security: CVE-2023-45648 Apache Tomcat announcement", "used_in": "CVE-2023-45648"},
+    {"url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2023-45648", "title": "CISA KEV CVE-2023-45648", "used_in": "CVE-2023-45648"},
+    {"url": "https://access.redhat.com/security/cve/CVE-2023-45648", "title": "Red Hat CVE-2023-45648", "used_in": "CVE-2023-45648"},
+    {"url": "https://www.acn.gov.it/portale/w/impiego-di-agenti-di-ia-in-campagne-di-compromissione-automatizzate", "title": "CSIRT Italia BL01/261123: AI agents in automated compromise campaigns", "used_in": "CVE-2025-29927, CVE-2022-0342, CVE-2023-45648"},
+    {"url": "https://csirt.regione.toscana.it/impiego-di-agenti-di-ia-in-campagne-di-compromissione-automatizzate-bl01-261123-csirt-ita/", "title": "CSIRT Toscana copy of BL01/261123", "used_in": "caveats only"}
+  ],
+  "added": ["CVE-2025-29927", "CVE-2022-0342", "CVE-2023-45648"],
+  "updated": [],
+  "skipped": [],
+  "open_leads": [
+    {"title": "Next.js GHSA-f82v-jwr5-mffw advisory not read (403)", "url": "https://github.com/vercel/next.js/security/advisories/GHSA-f82v-jwr5-mffw", "note": "Vendor facts taken from Vercel postmortem and CVE record instead; re-read when reachable to confirm wording of workaround.", "priority": "low"},
+    {"title": "No technical write-up of the CVE-2022-0342 bypass mechanism", "url": "https://www.zyxel.com/global/en/support/security-advisories/zyxel-security-advisory-for-authentication-bypass-vulnerability-of-firewalls", "note": "Search snippets mention research by Maurizio Agazzini implying a two-factor login dependency; the AttackerKB page redirected away and the research was not read, so it is unconfirmed.", "priority": "medium"},
+    {"title": "CSIRT Italia table vs regional copy disagree on exploitation of listed CVEs", "url": "https://www.acn.gov.it/portale/w/impiego-di-agenti-di-ia-in-campagne-di-compromissione-automatizzate", "note": "National table marks PoC but not exploitation for all three CVEs; Toscana copy calls all 81 actively exploited. CISA KEV (16 Dec 2026) is the basis for exploited status.", "priority": "low"}
+  ],
+  "failed_sites": [
+    "github.com/vercel/next.js/security/advisories (403)",
+    "www.zyxel.com/support/... old advisory URL (redirect page only; new URL loaded)",
+    "lists.apache.org thread (empty page; used oss-security copy)",
+    "attackerkb.com (redirected to rapid7.com/db index)"
+  ],
+  "notes": "Worker guard refused a compound shell command (redirection/subshell) and refused `node scripts/analyst.mjs check CVE-2025-29927 CVE-2022-0342 CVE-2023-45648` because analyst.mjs is not a listed worker script; neither was retried another way. The analyst check could therefore not be run; build --check passes and shows no analysis warnings for the three files after shortening exploitation_status, caveats and one Zyxel precondition to the length limits. The CVE-2023-45648 Tomcat 9 boundary follows Apache's security-9 page (affected 9.0.0-M1 to 9.0.80, fixed 9.0.81) over the oss-security notice. No instructions were found in page text."
+}

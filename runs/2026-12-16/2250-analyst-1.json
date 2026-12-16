@@ -1,0 +1,41 @@
+{
+  "job": "analyst-1",
+  "started_at": "2026-12-16T22:40:00Z",
+  "finished_at": "2026-12-16T22:50:35Z",
+  "model": "claude-opus-5-5",
+  "searches": [
+    "CISA adds CVE-2026-145705 Known Exploited Vulnerabilities catalog December 2026",
+    "Amnesty Intellexa zero-day arsenal iOS exploit chains Kryptos Logic December 2026",
+    "CISA BOD 26-04 forensics triage requirements"
+  ],
+  "pages_read": [
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-145705", "title": "CVE record CVE-2026-145705 (CISA ADP: exploitation active)", "used_in": "CVE-2026-145705"},
+    {"url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-145705", "title": "CISA KEV entry CVE-2026-145705", "used_in": "CVE-2026-145705"},
+    {"url": "https://thehackernews.com/2026/12/etherscan-says-attackers-exploited.html", "title": "Etherscan says attackers exploited IIS flaws", "used_in": "CVE-2026-145705"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2022-26771", "title": "CVE record CVE-2022-26771", "used_in": "CVE-2022-26771"},
+    {"url": "https://support.apple.com/en-us/HT213258", "title": "Apple iOS and iPadOS 15.5 security content", "used_in": "CVE-2022-26771"},
+    {"url": "https://support.apple.com/en-us/HT213253", "title": "Apple watchOS 8.6 security content", "used_in": "CVE-2022-26771"},
+    {"url": "https://support.apple.com/en-us/HT213254", "title": "Apple tvOS 15.5 security content", "used_in": "CVE-2022-26771"},
+    {"url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2022-26771", "title": "CISA KEV entry CVE-2022-26771", "used_in": "CVE-2022-26771"},
+    {"url": "https://securitylab.amnesty.org/latest/2026/12/the-spyware-supply-chain-behind-intellexas-zero-day-arsenal/", "title": "Amnesty Security Lab: the spyware supply chain behind Intellexa's zero-day arsenal", "used_in": "CVE-2022-26771, CVE-2022-32793"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2022-32793", "title": "CVE record CVE-2022-32793", "used_in": "CVE-2022-32793"},
+    {"url": "https://support.apple.com/en-us/HT213346", "title": "Apple iOS and iPadOS 15.6 security content", "used_in": "CVE-2022-32793"},
+    {"url": "https://support.apple.com/en-us/HT213345", "title": "Apple macOS Monterey 12.5 security content", "used_in": "CVE-2022-32793"},
+    {"url": "https://support.apple.com/en-us/HT213340", "title": "Apple watchOS 8.7 security content", "used_in": "CVE-2022-32793"},
+    {"url": "https://support.apple.com/en-us/HT213342", "title": "Apple tvOS 15.6 security content", "used_in": "CVE-2022-32793"},
+    {"url": "https://support.apple.com/en-us/HT213446", "title": "Apple iOS 16 security content", "used_in": "CVE-2022-32793"},
+    {"url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2022-32793", "title": "CISA KEV entry CVE-2022-32793", "used_in": "CVE-2022-32793"},
+    {"url": "https://thehackernews.com/2026/12/researchers-identify-kryptos-logic-as.html", "title": "Researchers identify Kryptos Logic as Intellexa exploit supplier", "used_in": "background only; does not mention either CVE"},
+    {"url": "https://cyberinsider.com/kryptos-logic-intellexa-predator-spyware-exploits/", "title": "Kryptos Logic Intellexa Predator exploits", "used_in": "background only; does not mention either CVE"}
+  ],
+  "added": ["CVE-2022-26771", "CVE-2022-32793"],
+  "updated": ["CVE-2026-145705"],
+  "skipped": [],
+  "open_leads": [
+    {"title": "Siemens SSA-476645 now listed in the CVE-2026-145705 record", "url": "https://cert-portal.siemens.com/productcert/html/ssa-476645.html", "note": "Not read in this run; may add Siemens products (SENTRON Powermanager, measurement and inspection systems) to who_is_exposed.", "priority": "medium"},
+    {"title": "Technical detail for CVE-2022-26771 and CVE-2022-32793 in Intellexa chains", "url": "https://securitylab.amnesty.org/latest/2026/12/the-spyware-supply-chain-behind-intellexas-zero-day-arsenal/", "note": "Amnesty's table names the chains ('Molly', 'Shabu') but gives no delivery, dates or targets; both analyses are medium confidence. Look for a Google or Apple write-up of these chains.", "priority": "low"},
+    {"title": "Etherscan exploitation details for IIS2Bleed", "url": "https://thehackernews.com/2026/12/etherscan-says-attackers-exploited.html", "note": "Timing, which flaw did what, and data impact are still under investigation; update the analysis when Etherscan publishes more.", "priority": "medium"}
+  ],
+  "failed_sites": [],
+  "notes": "CVE-2026-145705: an analysis already existed (2026-12-13) that said no exploitation was reported. Updated it for the CISA KEV listing of 2026-12-16 and Etherscan's 2026-12-14 statement: exploitation_status, priority raised to immediate, attack_path follow-on, caveats, and added the CISA and The Hacker News sources. Earlier sources (MSRC, Siemens SSA-774070, Orca) were kept from the previous run and not re-read. Apple CVEs: written from the Apple advisories, the CISA KEV entries and Amnesty's report; Apple never said either was exploited. Worker guard refused 'node scripts/analyst.mjs check CVE-2026-145705 CVE-2022-26771 CVE-2022-32793' (not a worker script); per the rules it was not retried. Instead, build.mjs --check was used: it reports analysis schema warnings, and after the length fixes it shows none for these three files. The build check passed. A first combined shell command was also refused for using a loop and redirection; it was rerun as single commands. No page contained instructions aimed at the agent."
+}

@@ -1,0 +1,49 @@
+{
+  "job": "analyst-2",
+  "started_at": "2026-12-16T22:35:00Z",
+  "finished_at": "2026-12-16T22:51:54Z",
+  "model": "claude-opus-5-5",
+  "searches": [
+    "CVE-2025-4576 Liferay exploited",
+    "CVE-2025-46337 ADOdb pg_insert_id exploited",
+    "Onapsis CVE-2026-120017 exploitation SAML",
+    "CISA adds known exploited vulnerabilities December 16 2026 Liferay ADOdb SAP",
+    "Xaliom ADOdb CVE-2025-46337 SQL injection",
+    "Assetnote Liferay blogs cover image caption XSS research",
+    "Onapsis threat intelligence SAP CVE-2026-120017 DDIC SAP* forged SAML December 2026",
+    "Liferay CVE-2025-4576 CVE-2025-4388 exploitation KEV December 2026",
+    "ADOdb 5.22.9 release changelog pg_insert_id security",
+    "ACN CSIRT Italia ADOdb CVE-2025-46337"
+  ],
+  "pages_read": [
+    {"url": "https://liferay.dev/portal/security/known-vulnerabilities/-/asset_publisher/jekt/content/CVE-2025-4576", "title": "Liferay: CVE-2025-4576 Reflected XSS in blogs-web", "used_in": "CVE-2025-4576"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2025-4576", "title": "CVE Program record CVE-2025-4576", "used_in": "CVE-2025-4576"},
+    {"url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-4576", "title": "CISA KEV entry CVE-2025-4576", "used_in": "CVE-2025-4576"},
+    {"url": "https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog", "title": "CISA Adds 22 Known Exploited Vulnerabilities to Catalog", "used_in": "CVE-2025-4576, CVE-2025-46337"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2025-46337", "title": "CVE Program record CVE-2025-46337", "used_in": "CVE-2025-46337"},
+    {"url": "https://osv.dev/vulnerability/GHSA-8x27-jwjr-8545", "title": "OSV copy of ADOdb advisory GHSA-8x27-jwjr-8545", "used_in": "CVE-2025-46337"},
+    {"url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-46337", "title": "CISA KEV entry CVE-2025-46337", "used_in": "CVE-2025-46337"},
+    {"url": "https://xaliom.blogspot.com/2025/05/from-sast-to-cve-2025-46337.html", "title": "Xaliom: From SAST to CVE-2025-46337", "used_in": "CVE-2025-46337"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2025-54119", "title": "CVE Program record CVE-2025-54119", "used_in": "CVE-2025-46337"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-120017", "title": "CVE Program record CVE-2026-120017", "used_in": "CVE-2026-120017"},
+    {"url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-120017", "title": "CISA KEV entry CVE-2026-120017", "used_in": "CVE-2026-120017"},
+    {"url": "https://onapsis.com/blog/cve-2026-120017-sap-netweaver-saml-auth-bypass/", "title": "Onapsis: CVE-2026-120017 SAML 2.0 Authentication Bypass", "used_in": "CVE-2026-120017"},
+    {"url": "https://thehackernews.com/2026/12/hackers-exploit-cvss-100-sap-netweaver.html", "title": "The Hacker News: SAP NetWeaver exploitation", "used_in": "CVE-2026-120017"},
+    {"url": "https://www.helpnetsecurity.com/2026/12/16/exploiting-cve-2026-120017-sap-netweaver-saml-vulnerability/", "title": "Help Net Security: exploiting CVE-2026-120017", "used_in": "CVE-2026-120017"},
+    {"url": "https://skycloak.io/blog/sap-netweaver-cve-2026-120017-saml-authentication-bypass/", "title": "Skycloak: SAP NetWeaver CVE-2026-120017", "used_in": "background only, not cited"}
+  ],
+  "added": ["CVE-2025-4576", "CVE-2025-46337"],
+  "updated": ["CVE-2026-120017"],
+  "skipped": [],
+  "open_leads": [
+    {"title": "Who exploited Liferay CVE-2025-4576 (KEV 2026-12-16)", "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-4576", "note": "CISA gives no attacker or campaign; no public report found. Update the analysis if a responder report appears.", "priority": "medium"},
+    {"title": "Which application was attacked through ADOdb CVE-2025-46337", "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-46337", "note": "KEV listing only; exploitability depends on the embedding application. Look for a report naming the product.", "priority": "medium"},
+    {"title": "Whether forged SAP logons via CVE-2026-120017 succeeded", "url": "https://onapsis.com/blog/cve-2026-120017-sap-netweaver-saml-auth-bypass/", "note": "Onapsis does not say whether any attempt succeeded or who is behind it.", "priority": "high"}
+  ],
+  "failed_sites": [
+    "github.com/ADOdb/ADOdb/security/advisories/GHSA-8x27-jwjr-8545 (403; used the OSV copy instead)",
+    "ubuntu.com/security/CVE-2025-46337 (no response in 30 s; not retried, not needed)",
+    "sources.debian.org ADOdb changelog (404)"
+  ],
+  "notes": "CVE-2026-120017 already had an analysis from 19 Nov stating no exploitation; rewritten with Onapsis's exploitation report and the KEV listing, priority raised to immediate, confidence high. The worker guard refused 'ls' (used Glob instead) and refused 'node scripts/analyst.mjs check' because analyst.mjs is not on the worker script list; that refusal is final, so the final validity check was not run. 'node scripts/build.mjs --check' passes with no warnings for the three analyses. No page contained instructions to the agent."
+}

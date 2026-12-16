@@ -2465,7 +2465,10 @@ async def main():
             ok("tools: no Scanner link left in the nav", await pg.locator("a[href='scanner.html']").count() == 0)
             # the Tools launcher (owner, 2026-12-05): one app tile per tool; the post-quantum check and data verification are apps
             ok("tools: the launcher shows app tiles", await pg.locator(".appgrid .appcard").count() >= 7)
-            ok("tools: the CyberView app is a coming-soon tile with no link", await pg.locator(".appcard.soon").count() == 1 and "Coming soon" in await pg.locator(".appcard.soon").text_content() and await pg.locator(".appcard.soon a, a.appcard.soon").count() == 0)
+            ok("tools: the CyberView app is a coming-soon banner with no link", await pg.locator(".appbanner").count() == 1 and "Coming soon" in await pg.locator(".appbanner").text_content() and await pg.locator(".appbanner a").count() == 0)
+            ok("tools: the launcher has Your tools and Research groups", await pg.locator(".appgroup h2").all_text_contents() == ["Your tools", "Research"])
+            ok("tools: the subscription tracker has a tile", await pg.locator(".appcard[href='tool-subs.html']").count() == 1)
+            ok("tools: no badge wraps or spills past its card", await pg.evaluate("[...document.querySelectorAll('.appcard .appbadge')].every(b => { const c = b.closest('.appcard').getBoundingClientRect(), r = b.getBoundingClientRect(); return r.height < 30 && r.right <= c.right + 0.5 })"))
             ok("tools: says the tools run in the browser with nothing to download", "nothing to download" in await pg.text_content(".apphead"))
             ok("tools: tiles open the two new apps", await pg.locator(".appcard[href='tool-pq.html']").count() == 1 and await pg.locator(".appcard[href='tool-verify.html']").count() == 1)
             ok("tools: no script errors", not errs, errs)

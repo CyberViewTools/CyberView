@@ -1,0 +1,47 @@
+{
+ "id": "asec-maritime-cargo-document-phishing-remcos-2026-12",
+ "title": "AhnLab reports phishing emails posing as maritime cargo transport document requests that deliver Remcos RAT",
+ "date": "2026-12-16",
+ "date_note": "The ASEC page gives no earlier day than its publication day.",
+ "category": "incident",
+ "status": "confirmed",
+ "severity": 1,
+ "summary": "AhnLab's ASEC says it identified phishing emails disguised as requests to review a maritime cargo transport document, asking the recipient to approve a draft or reply with changes. An attached XLS file with a hidden OLE object connects to an attacker's server, which leads through an HTA script and PowerShell to Remcos RAT being injected into aspnet_compiler.exe. ASEC says Remcos can log keystrokes, capture the screen and manipulate files.",
+ "plain": "AhnLab says fake emails about shipping documents carry an Excel file that, once opened, can install the Remcos remote-access tool, which AhnLab says can log keystrokes and capture the screen.",
+ "exec": "AhnLab says the lure targets people handling maritime cargo paperwork; the payload is a remote-access tool that, per AhnLab, logs keystrokes and captures screens.",
+ "action": "AhnLab advises checking the sender's address and domain, inspecting links and attachments before opening them, and reporting suspicious messages to the security team.",
+ "attack": ["phishing", "malware"],
+ "products": ["Remcos RAT"],
+ "tags": ["phishing", "malware"],
+ "cves": [],
+ "org": "AhnLab ASEC",
+ "country": "KR",
+ "pin_type": "country",
+ "lat": 37.5665,
+ "lng": 126.978,
+ "geo_basis": "The report is by AhnLab (South Korea); the post names no victim, so the pin is a country-level placeholder at Seoul",
+ "sectors": {
+  "values": ["unknown"],
+  "basis": "inferred"
+ },
+ "surface": {
+  "value": "email-phishing",
+  "basis": "stated"
+ },
+ "validation": {
+  "state": "primary",
+  "checked_at": "2026-12-16T02:43:57Z",
+  "note": "Only AhnLab's own ASEC post was read; English and Korean searches found no second report of this campaign."
+ },
+ "source_tier": "primary",
+ "sources": [
+  {
+   "name": "AhnLab ASEC",
+   "url": "https://asec.ahnlab.com/ko/97143/",
+   "published": "2026-12-16",
+   "read_depth": "full"
+  }
+ ],
+ "first_seen": "2026-12-16T02:43:57Z",
+ "updated_at": "2026-12-16T02:43:57Z"
+}

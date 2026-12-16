@@ -1,70 +1,83 @@
 {
-  "title": "Binance warns iPhone users of 'Hotd0g' iOS flaw that could expose crypto wallet files, per Bitcoinsistemi",
-  "category": "vuln",
-  "status": "developing",
-  "severity": 2,
-  "date": "2026-12-14",
-  "date_note": "The only page read, Bitcoinsistemi, was published 14 December 2026 and gives no earlier day for Binance's warning.",
-  "time_basis": "published",
-  "org": "Binance",
-  "actor": "",
-  "attack": [
-    "iOS app-isolation bypass"
-  ],
-  "products": [
-    "Apple iOS"
-  ],
-  "cves": [],
-  "tags": [],
-  "country": "",
-  "place": "",
-  "pin_type": "none",
-  "geo_basis": "software flaw, no place stated",
-  "lat": null,
-  "lng": null,
-  "sector": "Finance",
-  "summary": "Bitcoinsistemi reports that Binance warned iPhone users about an iOS flaw called Hotd0g, which breaks the separation between apps. According to the article, a malicious app already installed on an iPhone could read and modify other apps' files, including crypto wallet data. The article says researcher Simon Münch published his findings with no fix available and that it knows of no report of use in real attacks. The article gives no CVE.",
-  "plain": "Bitcoinsistemi reports Binance warned that an iPhone flaw could let a malicious app already installed on the phone read and change other apps' files, including crypto wallet data. No real attacks are reported.",
-  "exec": "Crypto holders on iPhones may be exposed if a malicious app is installed, per Bitcoinsistemi's report of Binance's warning; the article says no fix existed when the findings were published.",
-  "action": "Binance advises removing apps installed from outside the App Store and storing wallet access information securely, as Bitcoinsistemi reports.",
-  "impact": "",
-  "source_tier": "established",
-  "sources": [
-    {
-      "name": "Bitcoinsistemi",
-      "url": "https://www.bitcoinsistemi.com/binance-iphoneda-kripto-cuzdan-dosyalarini-tehdit-eden-aciga-karsi-uyardi/",
-      "published": "2026-12-14"
-    }
-  ],
-  "evidence": [
-    {
-      "url": "https://www.bitcoinsistemi.com/binance-iphoneda-kripto-cuzdan-dosyalarini-tehdit-eden-aciga-karsi-uyardi/",
-      "quote": "Açığın kötüye kullanılabilmesi için iPhone'da kötü amaçlı bir uygulamanın kurulu olması gerekiyor."
-    }
-  ],
-  "validation": {
-    "state": "single_source",
-    "checked_at": "2026-12-14T19:22:19Z",
-    "note": "One publisher (Bitcoinsistemi) read. A search for the flaw name found no second page; Binance's own warning was not found."
+ "id": "binance-warns-ios-hotd0g-app-isolation-flaw-2026-12",
+ "title": "Researcher publishes exploit for unpatched 'Hotd0g' iOS app-isolation flaw; Binance warning reported",
+ "category": "vuln",
+ "status": "developing",
+ "severity": 3,
+ "date": "2026-12-14",
+ "date_note": "CyberInsider (published 14 December 2026) says the exploit was posted on GitHub 'over the weekend' without an exact day; 14 December is the earliest page date read.",
+ "time_basis": "published",
+ "org": "Apple",
+ "actor": "",
+ "attack": [
+  "iOS app-isolation bypass"
+ ],
+ "products": [
+  "Apple iOS"
+ ],
+ "cves": [],
+ "tags": [
+  "poc-public"
+ ],
+ "country": "",
+ "place": "",
+ "pin_type": "none",
+ "geo_basis": "software flaw, no place stated",
+ "lat": null,
+ "lng": null,
+ "sector": "Cross-sector",
+ "summary": "CyberInsider reports that a researcher known as lostfnm published exploit code on GitHub for 'Hotd0g', an iOS flaw that lets code already running on an iPhone reach other apps' data. The researcher says it was reported to Apple on 24 July 2026 and affects iOS 15.0 through 27.3 Release Candidate. CyberInsider says Apple's security releases page listed no fix and it found no reports of malicious use. Bitcoinsistemi reports a Binance warning to iPhone users.",
+ "plain": "A researcher published code for an iPhone flaw that lets a malicious app already installed read other apps' data. CyberInsider says Apple's security page listed no fix and it found no reports of attacks.",
+ "exec": "Per CyberInsider, public exploit code exists for an iOS flaw with no fix listed by Apple; it needs code already running on the device.",
+ "action": "DonanimHaber advises avoiding apps from untrusted developers, removing suspicious apps and installing Apple updates when released.",
+ "impact": "",
+ "source_tier": "established",
+ "sources": [
+  {
+   "name": "CyberInsider",
+   "url": "https://cyberinsider.com/hotd0g-ios-sandbox-escape-zero-day-exploit/",
+   "published": "2026-12-14"
   },
-  "sectors": {
-    "values": [
-      "individuals"
-    ],
-    "basis": "inferred"
+  {
+   "name": "DonanimHaber",
+   "url": "https://www.donanimhaber.com/iphone-larda-hotd0g-acigi-apple-in-uygulama-izolasyonu-coktu--214212",
+   "published": "2026-12-15"
   },
-  "surface": {
-    "value": "mobile",
-    "basis": "inferred"
+  {
+   "name": "Bitcoinsistemi",
+   "url": "https://www.bitcoinsistemi.com/binance-iphoneda-kripto-cuzdan-dosyalarini-tehdit-eden-aciga-karsi-uyardi/",
+   "published": "2026-12-14"
+  }
+ ],
+ "evidence": [
+  {
+   "url": "https://cyberinsider.com/hotd0g-ios-sandbox-escape-zero-day-exploit/",
+   "quote": "it affects iOS versions 15.0 through 27.3 Release Candidate (RC)."
   },
-  "first_seen": "2026-12-14T19:22:19Z",
-  "updated_at": "2026-12-14T19:22:19Z",
-  "review": {
-    "state": "passed",
-    "at": "2026-12-14T19:26:04Z",
-    "first_at": "2026-12-14T19:26:04Z",
-    "note": "Compared title, date, no-fix, no-CVE, malicious-app requirement and advice with the Bitcoinsistemi page; single source stated as such",
-    "flags": []
+  {
+   "url": "https://cyberinsider.com/hotd0g-ios-sandbox-escape-zero-day-exploit/",
+   "quote": "The researcher claims to have discovered and reported the vulnerability to Apple on July 24, 2026."
   },
-  "qa_checked_at": "2026-12-14T19:26:04Z"
+  {
+   "url": "https://cyberinsider.com/hotd0g-ios-sandbox-escape-zero-day-exploit/",
+   "quote": "At the time of writing, Apple's security releases page lists no fix for hotd0g."
+  }
+ ],
+ "validation": {
+  "state": "corroborated",
+  "checked_at": "2026-12-16T07:29:00Z",
+  "note": "CyberInsider, DonanimHaber and Bitcoinsistemi, independent publishers, each state the flaw and the lack of a fix; no Apple statement was found."
+ },
+ "sectors": {
+  "values": [
+   "cross-sector"
+  ],
+  "basis": "inferred"
+ },
+ "surface": {
+  "value": "mobile",
+  "basis": "inferred"
+ },
+ "first_seen": "2026-12-14T19:22:19Z",
+ "updated_at": "2026-12-16T07:29:00Z"
 }

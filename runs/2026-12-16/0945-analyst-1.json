@@ -1,0 +1,23 @@
+{
+  "job": "analyst-1",
+  "started_at": "2026-12-16T09:45:11Z",
+  "finished_at": "2026-12-16T09:46:44Z",
+  "model": "claude-opus-5-5",
+  "searches": ["CVE-2026-112445 macOS root Coiffeur write-up"],
+  "pages_read": [
+    {"url": "https://support.apple.com/en-us/150144", "title": "About the security content of macOS Tahoe 26.7.4", "used_in": "CVE-2026-112445"},
+    {"url": "https://support.apple.com/en-us/150145", "title": "About the security content of macOS Sequoia 15.8.4", "used_in": "CVE-2026-112445"},
+    {"url": "https://support.apple.com/en-us/149521", "title": "About the security content of macOS Golden Gate 27.2", "used_in": "CVE-2026-112445"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-112445", "title": "CVE Program record CVE-2026-112445", "used_in": "CVE-2026-112445"},
+    {"url": "https://securityonline.info/macos-privilege-escalation-poc-cve-2026-112445/", "title": "SecurityOnline: macOS privilege escalation PoC CVE-2026-112445", "used_in": "CVE-2026-112445"},
+    {"url": "https://dailysecurityreview.com/resources/public-exploit-released-for-decade-old-macos-root-flaw/", "title": "Daily Security Review: Public exploit released for decade-old macOS root flaw", "used_in": "CVE-2026-112445"}
+  ],
+  "added": ["CVE-2026-112445"],
+  "updated": [],
+  "skipped": [],
+  "open_leads": [
+    {"title": "CVE-2026-112445: conflicting technical accounts", "url": "https://securityonline.info/macos-privilege-escalation-poc-cve-2026-112445/", "note": "SecurityOnline (dated 2026-11-04) credits Mas0nShi and describes a launchd job-control flaw fixed only in 27.2. Daily Security Review (2026-12-16) credits Coiffeur and describes XNU terminal input injection. Apple says only libxpc permissions issue. Look for a CERT or security-firm write-up without exploit code to settle this and raise confidence above medium.", "priority": "medium"}
+  ],
+  "failed_sites": [],
+  "notes": "Wrote analysis for CVE-2026-112445 (priority urgent: local root escalation with public exploit, no in-the-wild use, not in KEV, CISA SSVC exploitation none on 2026-12-15). Confidence medium because the vendor advisory is terse and the two news reports disagree on root cause and credit. The researcher's own write-up was not opened because it is hosted alongside exploit code. build.mjs --check passes; the two length warnings on the analysis were fixed. The worker guard refused 'node scripts/analyst.mjs check CVE-2026-112445' because analyst.mjs is not a listed worker script; per the rules that refusal is final, so the check was not run. A 'ls' call was also refused by the guard. No page tried to give instructions."
+}

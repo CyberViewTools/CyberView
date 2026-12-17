@@ -1,0 +1,50 @@
+{
+  "title": "FortiGuard Labs describes VShell campaign exploiting CVE-2025-9387 and CVE-2023-30135 on DCN gateways and Tenda routers",
+  "date": "2026-12-17",
+  "date_note": "Fortinet's post is dated 17 December 2026; the page gives no earlier day for the activity.",
+  "category": "report",
+  "status": "confirmed",
+  "severity": 2,
+  "country": "United States",
+  "place": "Sunnyvale, California",
+  "pin_type": "hq",
+  "geo_basis": "Fortinet headquarters; the post lists targets in Vietnam, Brazil, India, South Africa and Indonesia",
+  "lat": 37.3688,
+  "lng": -122.0363,
+  "org": "Fortinet (FortiGuard Labs)",
+  "actor": "unknown",
+  "attack": [
+    "Command injection in DCN DCME-720 gateways and Tenda AC18 routers, followed by installation of the VShell remote access trojan"
+  ],
+  "cves": ["CVE-2025-9387", "CVE-2023-30135"],
+  "products": ["DCN DCME-720", "Tenda AC18"],
+  "tags": ["malware", "rce"],
+  "summary": "FortiGuard Labs says it identified an operation that exploits CVE-2025-9387 on DCN DCME-720 gateways and CVE-2023-30135 on Tenda AC18 routers, then installs VShell, a Go-based remote access trojan. According to the post, a shell-script downloader picks the build matching the device's CPU architecture and adds a line to /etc/rc.local. FortiGuard names no threat actor and says targets are in Vietnam, Brazil, India, South Africa and Indonesia.",
+  "plain": "Fortinet's researchers found attackers using two known flaws in a gateway and a router to install a remote-access trojan, VShell. They name no attacker. Targets are in Vietnam, Brazil, India, South Africa and Indonesia.",
+  "exec": "Fortinet reports edge devices with command-injection flaws being used to install the VShell trojan; targets span several countries and sectors.",
+  "action": "Fortinet advises defenders to update or retire affected devices, keep administrative web panels off the internet, check /etc/rc.local for unexpected entries and block the listed indicators.",
+  "sources": [
+    {
+      "name": "Fortinet",
+      "url": "https://www.fortinet.com/blog/threat-research/from-edge-device-to-backdoor-inside-multi-architecture-vshell-campaign",
+      "published": "2026-12-17"
+    }
+  ],
+  "evidence": [],
+  "source_tier": "primary",
+  "validation": {
+    "state": "single_source",
+    "checked_at": "2026-12-17T15:43:45Z",
+    "note": "Only Fortinet's own research post was read; a search found no second source."
+  },
+  "sectors": {
+    "values": ["cross-sector"],
+    "basis": "inferred"
+  },
+  "surface": {
+    "value": "edge-appliance",
+    "basis": "inferred"
+  },
+  "first_seen": "2026-12-17T15:43:45Z",
+  "updated_at": "2026-12-17T15:43:45Z"
+}

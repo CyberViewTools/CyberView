@@ -1,15 +1,50 @@
 {
-  "generated_at": "2026-12-17T12:10:00Z",
+  "generated_at": "2026-12-17T23:55:00Z",
   "date": "2026-12-17",
-  "headline": "Cisco, SAP and VMware flaws are under attack; CISA deadlines fall on 19 December",
-  "plain_summary": "Attackers are exploiting serious flaws in Cisco firewalls, SAP business software and VMware vCenter, and CISA lists most of them with a 19 December fix deadline. Each is confirmed as exploited, and fixes exist. Separately, customer data was exposed at Pizza Hut Japan and, through a vendor, at VodafoneZiggo. Organizations running these products should patch now.",
+  "headline": "Cisco ASA and FTD VPN flaw is exploited; CISA due date is 19 December",
+  "plain_summary": "Cisco says a critical flaw in the VPN web server of its ASA and Threat Defense firewalls is being exploited, and no workaround exists. CISA added 22 exploited flaws to its catalogue on 16 December, most due 19 December. Onapsis reports exploitation of a maximum-severity SAP NetWeaver flaw, and Trellix HX Console flaws are also exploited. Organizations running these products should patch and check for compromise.",
   "items": [
-    {"title": "Cisco ASA and FTD VPN flaw CVE-2026-131524 exploited", "why": "Cisco says an unauthenticated attacker can run code as root on the VPN web server and that exploitation began in November 2026, with no workarounds.", "action": "Cisco strongly recommends upgrading to a fixed release; use the Cisco Software Checker for release-specific fixes, as Cisco's advisory directs.", "event_id": "cisco-asa-ftd-vpn-rce-cve-2026-131524-exploited-2026-12-16"},
-    {"title": "SAP NetWeaver CVSS 10.0 flaw CVE-2026-120017 exploited", "why": "Onapsis says forged SAML responses naming the users DDIC and SAP* were seen in the second week of December, and SAP states there is no workaround.", "action": "Onapsis advises applying SAP's security note for this flaw now, restricting internet access to /sap/saml2/ endpoints where SAML SSO is not needed, and assessing for compromise systems that were reachable and unpatched since 10 November 2026.", "event_id": "sap-netweaver-cve-2026-120017-exploited-onapsis"},
-    {"title": "VMware vCenter CVE-2026-123903 exploited; SSO directory dumped", "why": "CISA lists the authentication bypass (CVSS 9.8) and Hive Pro reports an attacker dumped the SSO directory within 69 seconds.", "action": "Broadcom lists fixes in the CVE record: vCenter 9.1.2, 9.0.2.0300 and 8.0 U3m, and VMware Cloud Foundation 5.2.5. Apply the fix for your version.", "event_id": "vmware-vcenter-cve-2026-123903-exploited-sso-directory-2026-12"},
-    {"title": "CISA adds 22 exploited flaws, most due 19 December", "why": "The additions include Cisco ASA/FTD, Fortinet FortiWeb, SAP NetWeaver, Windows, Apache and Next.js, with due dates of 19 December for most and 30 December for others.", "action": "General advice: check the catalogue entries against your products and apply each vendor's fix; Korea IT Daily advises checking internet-facing firewalls, VPNs and web servers for unauthorized admin accounts.", "event_id": "cisa-kev-22-additions-bod-26-04-deadlines-2026-12-16"},
-    {"title": "Pizza Hut Japan says 4,074,382 customer records leaked", "why": "The company now says card last four digits and expiry dates were in 14,570 transaction records, after first saying no card information was included.", "action": "Pizza Hut Japan's October notice advises customers to be wary of emails, SMS or calls impersonating the company and not to open links or attachments in unexpected messages.", "event_id": "pizza-hut-japan-online-ordering-breach-update-2026-12"},
-    {"title": "VodafoneZiggo vendor breach exposes about 148,000 people", "why": "A cyberattack on a third-party voucher vendor exposed personal data of customers and employees, and the data may already have been exfiltrated.", "action": "VodafoneZiggo advises affected people to be extra vigilant for potentially fraudulent messages and phone calls.", "event_id": "vodafoneziggo-frontwave-voucher-vendor-breach-2026-12"},
-    {"title": "Austria NISG 2026 registration closes 4 January 2027", "why": "Covered entities must check themselves whether they are covered, as the authority will not send a separate notice.", "action": "The BCS advises checking whether your organization is covered and registering, mainly through the 'NIS2 Services' application, before the Christmas holidays.", "event_id": "austria-nisg-2026-registration-deadline-2026-12"}
+    {
+      "title": "Cisco ASA and FTD VPN flaw CVE-2026-131524 under active exploitation",
+      "why": "Cisco says an unauthenticated attacker could execute code as root and that no workarounds exist.",
+      "action": "Cisco strongly recommends upgrading to a fixed release; use the Cisco Software Checker for release-specific fixes, as Cisco's advisory directs.",
+      "event_id": "cisco-asa-ftd-vpn-rce-cve-2026-131524-exploited-2026-12-16"
+    },
+    {
+      "title": "CISA adds 22 exploited flaws to its catalogue, most due 19 December",
+      "why": "The additions include Cisco ASA/FTD, FortiWeb, SAP NetWeaver, Windows, Apache and Next.js, with due dates of 19 or 30 December.",
+      "action": "General advice: check the catalogue entries against your products and apply each vendor's fix; Korea IT Daily advises checking internet-facing firewalls, VPNs and web servers for unauthorized admin accounts.",
+      "event_id": "cisa-kev-22-additions-bod-26-04-deadlines-2026-12-16"
+    },
+    {
+      "title": "Onapsis reports exploitation of SAP NetWeaver flaw CVE-2026-120017",
+      "why": "Onapsis says forged SAML responses named the users DDIC and SAP*, the flaw is rated CVSS 10.0, and SAP states there is no workaround.",
+      "action": "Apply SAP's security note now, restrict internet access to /sap/saml2/ endpoints where SAML SSO is not needed, and assess systems that were reachable and unpatched since 10 November 2026.",
+      "event_id": "sap-netweaver-cve-2026-120017-exploited-onapsis"
+    },
+    {
+      "title": "Trellix HX Console flaws confirmed exploited, Hungary's NKI warns",
+      "why": "Three critical flaws allow authentication bypass, file upload and remote command execution, and the vendor confirmed exploitation on 5 December.",
+      "action": "Install Hotfix 25 on every HX system, limit internet access to HX controllers, review historical logs, and if compromise is suspected, isolate systems and follow the vendor's reimaging steps.",
+      "event_id": "trellix-hx-console-critical-flaws-exploited-nki-alert-2026-12"
+    },
+    {
+      "title": "UserWay widget script reportedly altered to load card skimmers",
+      "why": "Report URI says the widget file loaded skimmers aimed at ten online businesses; it could not yet say how the file was changed and reports no response from UserWay.",
+      "action": "Check whether cdn.userway.org/widget.js still references userway-static, and temporarily disable the widget or enforce a CSP that blocks the malicious dependency.",
+      "event_id": "userway-widget-magecart-skimmer-2026-12"
+    },
+    {
+      "title": "Polish energy attack reportedly began at unpatched FortiGate devices",
+      "why": "GovInfoSecurity reports investigators say attackers moved through cellular routers to a power plant, where an EDR tool blocked the DynoWiper malware.",
+      "action": "As CERT Polska's Marcin Dudek advises in the article, enable client isolation on private APNs.",
+      "event_id": "poland-energy-fortigate-dynowiper-cert-polska-review-2026-12-17"
+    },
+    {
+      "title": "Woori Bank says 14,175 personal records leaked from a partner system",
+      "why": "SBS reports names, user IDs, phone numbers and email addresses of 738 applicants and 13,437 bank employees were exposed.",
+      "action": "No action needed; for awareness.",
+      "event_id": "woori-bank-partner-service-system-hack-14175-2026-12"
+    }
   ]
 }

@@ -1,64 +1,74 @@
 {
- "id": "symantec-mooncrack-ai-gateway-honeypot-2026-12",
- "title": "Symantec describes 'Mooncrack' attacker probing LiteLLM and MCP endpoints on an AI honeypot",
- "category": "report",
- "date": "2026-12-17",
- "date_note": "Symantec's post is dated 17 December; it describes activity recorded from 10 October. The page gives no earlier publication day.",
- "summary": "Symantec Threat Hunter says an AI honeypot recorded an attacker, which it named Mooncrack, from 10 October targeting LiteLLM proxies and Model Context Protocol (MCP) tool endpoints. The activity included token spraying, SSRF toward the AWS metadata address, code and SQL injection attempts, and repeated requests for /.git/config. Symantec assesses the aim was likely cloud account takeover and theft of AI credentials. It says no payload executed.",
- "plain": "Symantec says an attacker it calls Mooncrack tried to break into a decoy AI gateway system. It assesses the aim was likely to take over a cloud account and steal AI credentials. Symantec says none of its payloads ran.",
- "exec": "Symantec says AI gateway and tool endpoints exposed to the internet are being probed for cloud credentials; it saw only a honeypot hit.",
- "action": "Symantec advises keeping admin, test and actuator endpoints off the public internet, requiring authentication on MCP endpoints, rotating default or exposed keys, and enforcing IMDSv2 with a hop limit of one.",
- "first_seen": "2026-12-17T12:52:00Z",
- "updated_at": "2026-12-17T12:52:00Z",
- "status": "confirmed",
- "severity": 2,
- "validation": {
-  "state": "single_source",
-  "checked_at": "2026-12-17T12:52:00Z",
-  "note": "Only Symantec's own post was read; a search found no second publisher covering Mooncrack. The findings are Symantec's."
- },
- "source_tier": "primary",
- "org": "Symantec Threat Hunter",
- "actor": null,
- "attack": [
-  "malware"
- ],
- "products": [
-  "LiteLLM",
-  "Model Context Protocol"
- ],
- "tags": [
-  "cloud",
-  "ai-enabled"
- ],
- "cves": [],
- "sectors": {
-  "values": [
-   "cross-sector"
+  "title": "Symantec describes 'Mooncrack' attacker probing LiteLLM and MCP endpoints on an AI honeypot",
+  "category": "report",
+  "date": "2026-12-17",
+  "date_note": "Symantec's post is dated 17 December; it describes activity recorded from 10 October. The page gives no earlier publication day.",
+  "summary": "Symantec Threat Hunter says an AI honeypot recorded an attacker, which it named Mooncrack, from 10 October targeting LiteLLM proxies and Model Context Protocol (MCP) tool endpoints. The activity included token spraying, SSRF toward the AWS metadata address, code and SQL injection attempts, and repeated requests for /.git/config. Symantec assesses the aim was likely cloud account takeover and theft of AI credentials. It says no payload executed.",
+  "plain": "Symantec says an attacker it calls Mooncrack tried to break into a decoy AI gateway system. It assesses the aim was likely to take over a cloud account and steal AI credentials. Symantec says none of its payloads ran.",
+  "exec": "Symantec says AI gateway and tool endpoints exposed to the internet are being probed for cloud credentials; it saw only a honeypot hit.",
+  "action": "Symantec advises keeping management, test and setup endpoints off the public internet, requiring authentication on MCP and tool endpoints, replacing default master keys, and enforcing IMDSv2 or blocking metadata access.",
+  "first_seen": "2026-12-17T12:52:00Z",
+  "updated_at": "2026-12-17T12:55:14Z",
+  "status": "confirmed",
+  "severity": 2,
+  "validation": {
+    "state": "single_source",
+    "checked_at": "2026-12-17T12:52:00Z",
+    "note": "Only Symantec's own post was read; a search found no second publisher covering Mooncrack. The findings are Symantec's."
+  },
+  "source_tier": "primary",
+  "org": "Symantec Threat Hunter",
+  "actor": null,
+  "attack": [
+    "malware"
   ],
-  "basis": "inferred"
- },
- "surface": {
-  "value": "web-app",
-  "basis": "inferred"
- },
- "pin_type": "hq",
- "country": "United States",
- "lat": 37.4,
- "lng": -122.1,
- "geo_basis": "Symantec's post names the source IP as hosted by HostPapa in the United States; no victim location is stated, the victim being a honeypot.",
- "sources": [
-  {
-   "name": "Symantec Threat Hunter",
-   "url": "https://www.security.com/threat-intelligence/mooncrack-ai-gateway-credential-theft",
-   "published": "2026-12-17",
-   "read_depth": "full"
-  }
- ],
- "evidence": [
-  {
-   "url": "https://www.security.com/threat-intelligence/mooncrack-ai-gateway-credential-theft",
-   "quote": "sent 267 requests"
-  }
- ]
+  "products": [
+    "LiteLLM",
+    "Model Context Protocol"
+  ],
+  "tags": [
+    "cloud",
+    "ai-enabled"
+  ],
+  "cves": [],
+  "sectors": {
+    "values": [
+      "cross-sector"
+    ],
+    "basis": "inferred"
+  },
+  "surface": {
+    "value": "web-app",
+    "basis": "inferred"
+  },
+  "pin_type": "hq",
+  "country": "United States",
+  "lat": 37.4,
+  "lng": -122.1,
+  "geo_basis": "Symantec's post names the source IP as hosted by HostPapa in the United States; no victim location is stated, the victim being a honeypot.",
+  "sources": [
+    {
+      "name": "Symantec Threat Hunter",
+      "url": "https://www.security.com/threat-intelligence/mooncrack-ai-gateway-credential-theft",
+      "published": "2026-12-17",
+      "read_depth": "full"
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://www.security.com/threat-intelligence/mooncrack-ai-gateway-credential-theft",
+      "quote": "sent 267 requests"
+    }
+  ],
+  "review": {
+    "state": "corrected",
+    "at": "2026-12-17T12:55:25Z",
+    "first_at": "2026-12-17T12:55:25Z",
+    "note": "action advice reworded to what Symantec lists (management/test/setup endpoints, replace default master keys, IMDSv2 or block metadata); hop-limit detail not found on page",
+    "flags": [],
+    "categories": [
+      "action"
+    ]
+  },
+  "qa_checked_at": "2026-12-17T12:55:25Z"
 }

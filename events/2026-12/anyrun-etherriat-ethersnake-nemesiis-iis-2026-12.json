@@ -1,0 +1,48 @@
+{
+  "title": "ANY.RUN says NemesIIS attackers on IIS servers install EtherSnake, a Python backdoor that reads its C2 address from an Ethereum smart contract",
+  "date": "2026-12-17",
+  "date_note": "ANY.RUN's post is dated 17 December and gives no earlier day for the findings.",
+  "category": "report",
+  "severity": 2,
+  "status": "developing",
+  "sectors": {
+    "values": ["cross-sector"],
+    "basis": "inferred"
+  },
+  "surface": {
+    "value": "web-app",
+    "basis": "inferred"
+  },
+  "org": "ANY.RUN",
+  "country": "",
+  "lat": 0,
+  "lng": 0,
+  "pin_type": "hq",
+  "geo_basis": "Research published by ANY.RUN; no victim location is stated and the page gives no headquarters.",
+  "actor": "",
+  "attack": ["rce", "malware"],
+  "tags": ["malware", "rce"],
+  "products": ["Microsoft IIS", "ASP.NET"],
+  "cves": ["CVE-2026-142748"],
+  "summary": "ANY.RUN reports that attackers exploiting NemesIIS (CVE-2026-142748) run an encoded PowerShell command on internet-facing IIS servers. It downloads a loader that installs EtherSnake, a Python backdoor that reads its command-and-control address from an Ethereum smart contract and runs operator-supplied Python code. ANY.RUN says none of its findings identifies the operator.",
+  "plain": "ANY.RUN says attackers using the NemesIIS flaw install a backdoor on web servers that can change where it takes orders from, using an Ethereum smart contract.",
+  "exec": "ANY.RUN says the backdoor's control address can be changed quickly, so blocklists alone are not enough.",
+  "action": "ANY.RUN advises reviewing telemetry from 9 December on exposed IIS servers, including patched ones, hunting for w3wp.exe launching cmd.exe or PowerShell, and not relying only on blocklists.",
+  "sources": [
+    {
+      "name": "ANY.RUN",
+      "url": "https://any.run/cybersecurity-blog/nemesiis-ethersnake-backdoor/",
+      "published": "2026-12-17",
+      "read_depth": "full"
+    }
+  ],
+  "evidence": [],
+  "source_tier": "established",
+  "validation": {
+    "state": "single_source",
+    "checked_at": "2026-12-17T13:41:00Z",
+    "note": "Only ANY.RUN's own post was read; two searches found no second publisher naming EtherSnake. ANY.RUN credits Field Effect and eSentire for related observations; those pages were not read."
+  },
+  "first_seen": "2026-12-17T13:41:00Z",
+  "updated_at": "2026-12-17T13:41:00Z"
+}

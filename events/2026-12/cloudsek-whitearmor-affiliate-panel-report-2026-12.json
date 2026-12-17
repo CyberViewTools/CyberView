@@ -1,0 +1,41 @@
+{
+  "id": "cloudsek-whitearmor-affiliate-panel-report-2026-12",
+  "title": "CloudSEK reports on WhiteArmor ransomware affiliate panel and its per-victim encryptors",
+  "category": "report",
+  "severity": 2,
+  "status": "developing",
+  "date": "2026-12-17",
+  "date_note": "The page gives only its publication day, 17 December 2026.",
+  "summary": "CloudSEK published research on the WhiteArmor ransomware and extortion group, saying it obtained access to the group's affiliate panel in November 2026. CloudSEK says the panel builds a separate Rust encryptor for each victim, and that partial and header-only modes mean paying the ransom does not bring that data back. It also says the Windows payload loads a vulnerable Prevx driver (CVE-2025-60349) to stop Bitdefender processes.",
+  "plain": "Security firm CloudSEK says it got into the WhiteArmor ransomware group's control panel. It says the group's encryptors can destroy part of each file, so paying may not restore the data.",
+  "exec": "CloudSEK says WhiteArmor's partial-encryption modes mean paying a ransom may not restore data, and its payload tries to switch off security tools.",
+  "action": "CloudSEK advises blocking the vulnerable pxscan.sys driver by hash, keeping offline immutable backups, and alerting on mass shadow copy deletion and event log clearing.",
+  "attack": ["ransomware"],
+  "products": ["Prevx pxscan.sys driver", "Bitdefender"],
+  "tags": ["ransomware", "malware"],
+  "cves": ["CVE-2025-60349"],
+  "org": "CloudSEK",
+  "country": "Global",
+  "pin_type": "country",
+  "geo_basis": "no single location; global report",
+  "lat": 20,
+  "lng": 0,
+  "sectors": {"values": ["cross-sector"], "basis": "inferred"},
+  "surface": {"value": "unknown", "basis": "inferred"},
+  "sources": [
+    {
+      "name": "CloudSEK",
+      "url": "https://www.cloudsek.com/blog/whitearmor-ransomware-affiliate-panel-inside-extortion-operations",
+      "published": "2026-12-17",
+      "read_depth": "full"
+    }
+  ],
+  "validation": {
+    "state": "single_source",
+    "checked_at": "2026-12-17T13:41:02Z",
+    "note": "Single vendor research report (CloudSEK, its own research); no independent publisher read. Findings are CloudSEK's."
+  },
+  "source_tier": "established",
+  "first_seen": "2026-12-17T13:41:02Z",
+  "updated_at": "2026-12-17T13:41:02Z"
+}

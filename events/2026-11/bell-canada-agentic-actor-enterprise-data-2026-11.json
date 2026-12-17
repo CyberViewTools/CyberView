@@ -1,7 +1,7 @@
 {
-  "title": "Bell Canada says 'agentic' threat actor stole enterprise customer data; residential customers also affected",
+  "title": "Bell Canada says 'agentic' threat actor may have stolen enterprise customer data; residential customers also affected",
   "date": "2026-11-17",
-  "date_note": "Date of the incident as stated in Bell's statement to BleepingComputer; the article was published 20 November.",
+  "date_note": "Date of the incident as stated in Bell's statement reported by The Globe and Mail (published 23 November).",
   "category": "incident",
   "severity": 2,
   "status": "confirmed",
@@ -14,25 +14,18 @@
   "geo_basis": "country; the article gives no city",
   "pin_type": "country",
   "actor": "",
-  "summary": "Bell says an agentic threat actor accessed some systems on 17 November and took some enterprise customer data from a pre-production Maximo environment (BleepingComputer, per a customer notice). The Globe and Mail reports residential customers were also affected. MobileSyrup reports Privacy Commissioner Philippe Dufresne has opened an investigation; his office declined further details. Bell did not confirm The Cabal's claim.",
-  "plain": "Bell Canada says an attacker it calls 'agentic' took some business customer data and also affected residential customers. Bell says no credit card or bank details were taken and services were not affected.",
-  "exec": "Bell says some enterprise customer data was taken and residential customers were also affected; Bell says no credit card or bank information was affected and customer services were not impacted.",
+  "summary": "Bell says an agentic threat actor accessed some internal systems on 17 November, and CBC News (relayed by Europe Says) reports Bell said some enterprise client data may have been stolen. The Globe and Mail reports residential customers were also affected. MobileSyrup reports Privacy Commissioner Philippe Dufresne has opened an investigation; his office declined further details. Bell did not confirm The Cabal's claim.",
+  "plain": "Bell Canada says an attacker it calls 'agentic' may have stolen some business customer data and also affected residential customers. Bell says no credit card or bank details were taken and services were not affected.",
+  "exec": "Bell says some enterprise customer data may have been stolen and residential customers were also affected; Bell says no credit card or bank information was affected and customer services were not impacted.",
   "action": "General advice: Bell enterprise customers should follow Bell's notification and check the indicators of compromise Bell says it shared with customers and the Canadian Centre for Cyber Security.",
-  "impact": "Some enterprise customer data exfiltrated and residential customers affected (names, addresses, phone numbers, emails, account details, per Bell); Bell reports no impact to customer services.",
+  "impact": "Some enterprise customer data may have been stolen and residential customers affected (names, addresses, phone numbers, emails, account details, per Bell); Bell reports no impact to customer services.",
   "tags": [
     "data-breach"
   ],
   "cves": [],
-  "products": [
-    "Maximo"
-  ],
+  "products": [],
   "attack": [],
   "sources": [
-    {
-      "name": "BleepingComputer: Bell Canada says 'agentic' hacker stole enterprise customer data",
-      "url": "https://www.bleepingcomputer.com/news/security/bell-canada-says-agentic-hacker-stole-enterprise-customer-data/",
-      "published": "2026-11-20"
-    },
     {
       "name": "Europe Says (relaying CBC News): Bell says it's investigating cyberattack that led to potential theft of business customer data",
       "url": "https://www.europesays.com/3392273/",
@@ -61,18 +54,21 @@
     "note": "Second review: source unreachable: BleepingComputer returned 403, so the pre-production Maximo detail could not be rechecked; date 17 Nov, agentic actor, enterprise data, residential impact, no card or bank data and The Cabal claim match Gl"
   },
   "first_seen": "2026-11-20T18:56:57Z",
-  "updated_at": "2026-12-17T17:26:20Z",
+  "updated_at": "2026-12-17T17:30:30Z",
   "review": {
-    "state": "flagged",
-    "at": "2026-12-11T20:57:22Z",
+    "state": "corrected",
+    "at": "2026-12-17T17:30:15Z",
     "first_at": "2026-11-20T19:00:43Z",
-    "note": "source unreachable: BleepingComputer returned 403, so the pre-production Maximo detail could not be rechecked; date 17 Nov, agentic actor, enterprise data, residential impact, no card or bank data and The Cabal claim match Globe and Mail, MobileSyrup and Europe Says",
-    "flags": [],
+    "note": "stronger than the source and source not read: BleepingComputer 403 so removed it and the unverified pre-production Maximo detail; Europe Says (CBC) says enterprise data may have been stolen, so wording softened; date 17 Nov, residential impact, no card or bank data and Cabal non-confirmation match G",
+    "flags": [
+      "possible-duplicate"
+    ],
     "categories": [
-      "date"
+      "overstated",
+      "source"
     ]
   },
-  "qa_checked_at": "2026-12-11T20:57:22Z",
+  "qa_checked_at": "2026-12-17T17:30:15Z",
   "sectors": {
     "values": [
       "communications"

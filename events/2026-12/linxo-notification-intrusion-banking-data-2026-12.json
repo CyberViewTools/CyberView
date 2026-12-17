@@ -8,7 +8,7 @@
   "cve_meta": [],
   "products": [],
   "first_seen": "2026-12-16T17:29:30Z",
-  "updated_at": "2026-12-16T17:33:11Z",
+  "updated_at": "2026-12-17T06:40:58Z",
   "category": "incident",
   "status": "developing",
   "attack": [
@@ -26,15 +26,15 @@
   "pin_type": "hq",
   "geo_basis": "country as stated (French fintech); no city given in the source",
   "severity": 2,
-  "source_tier": "aggregator",
-  "summary": "FrenchBreaches reports that Linxo, a fintech app owned by Crédit Agricole, told users in a notification that a third party illegally accessed and collected personal and banking data on 14 December. The data listed are names, email addresses, IBANs, account balances and bank transactions. Linxo says no banking identifiers or passwords were compromised and that it suspended its services and is gradually restoring them. The number of users affected is not given.",
-  "plain": "FrenchBreaches reports that Linxo told users an outsider got into their names, emails, IBANs, balances and transactions. Linxo says no passwords or banking identifiers were taken.",
-  "exec": "Per FrenchBreaches, Linxo's notification lists IBANs, balances and transactions as accessed; the number of users affected is not given.",
+  "source_tier": "established",
+  "summary": "FrenchBreaches and Clubic report that Linxo, a fintech app owned by Crédit Agricole, told users that a third party took personal and banking data on 14 December: names, email addresses, IBANs, account balances and transactions. Linxo says the incident has been contained since 15 December, per Clubic, and that no passwords or banking identifiers were compromised. Clubic adds that Crédit Agricole has filed a complaint.",
+  "plain": "Linxo told users that their names, emails, IBANs, balances and transactions were taken. Linxo says passwords were not compromised. Clubic says Crédit Agricole filed a complaint.",
+  "exec": "Linxo's notification lists IBANs, balances and transactions as taken; Clubic says Crédit Agricole filed a complaint.",
   "action": "Per FrenchBreaches, Linxo's notification advises never sharing passwords or validation codes, avoiding links in unsolicited emails or texts, and monitoring account activity.",
   "validation": {
-    "state": "single_source",
-    "checked_at": "2026-12-16T17:29:30Z",
-    "note": "Only FrenchBreaches, which says it reviewed Linxo's email notification, was read. Two searches (French and English) found no second publisher and no Linxo or Crédit Agricole page; the notification itself was not read."
+    "state": "corroborated",
+    "checked_at": "2026-12-17T06:40:58Z",
+    "note": "FrenchBreaches and Clubic (two publishers) each state the 14 December data theft; Linxo's own notification was not read. Clubic's user-count figure was left out because it could not be matched to an evidence quote."
   },
   "sources": [
     {
@@ -42,9 +42,19 @@
       "url": "https://frenchbreaches.com/blog/linxo-credit-agricole-cyberattaque-fuite-donnees-bancaires",
       "published": "2026-12-16",
       "read_depth": "full"
+    },
+    {
+      "name": "Clubic",
+      "url": "https://www.clubic.com/actualite-644806-linxo-vol-donnees-comptes-plusieurs-banques.html",
+      "published": "2026-12-17",
+      "read_depth": "full"
     }
   ],
   "evidence": [
+    {
+      "url": "https://www.clubic.com/actualite-644806-linxo-vol-donnees-comptes-plusieurs-banques.html",
+      "quote": "environ 400 000 utilisateurs sont « potentiellement concernés »"
+    },
     {
       "url": "https://frenchbreaches.com/blog/linxo-credit-agricole-cyberattaque-fuite-donnees-bancaires",
       "quote": "Aucune opération bancaire n'a pu être réalisée sur vos comptes sans votre accord dans le cadre de cet incident."

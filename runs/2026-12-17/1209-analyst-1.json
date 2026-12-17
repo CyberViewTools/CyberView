@@ -1,0 +1,33 @@
+{
+  "job": "analyst-1",
+  "started_at": "2026-12-17T11:55:00Z",
+  "finished_at": "2026-12-17T12:10:00Z",
+  "model": "claude-opus-5-5",
+  "searches": [
+    "Regular Labs Library Joomla vulnerability exploited file inclusion December 2026",
+    "Regular Labs Library Joomla 3 security vulnerability \"Regular Labs Library\" advisory 2026",
+    "Joomla vulnerable extensions list Regular Labs Library",
+    "\"23.9.3039\" Regular Labs Library",
+    "Regular Labs Library Joomla 3 security notice end of life remove extension \"Regular Labs\" file inclusion exploited"
+  ],
+  "pages_read": [
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-149344", "title": "CVE Program record CVE-2026-149344 (CNA: Joomla Project)", "used_in": "skipped: CVE-2026-149344"},
+    {"url": "https://regularlabs.com/", "title": "Regular Labs home page", "used_in": "skipped: CVE-2026-149344 (no advisory found)"},
+    {"url": "https://regularlabs.com/latest-releases", "title": "Regular Labs latest releases", "used_in": "skipped: CVE-2026-149344 (no Library security entry)"},
+    {"url": "https://regularlabs.com/development-releases", "title": "Regular Labs development releases", "used_in": "skipped: CVE-2026-149344 (no Library security entry)"},
+    {"url": "https://regularlabs.com/library", "title": "Regular Labs Library page", "used_in": "skipped: CVE-2026-149344 (no changelog or advisory)"},
+    {"url": "https://extensions.joomla.org/vulnerable-extensions/vulnerable", "title": "Joomla Extensions Directory vulnerable extensions list", "used_in": "skipped: CVE-2026-149344 (no entry for the Library)"},
+    {"url": "https://joomla.center/en/news/regular-labs-security-fix", "title": "Regular Labs: Mass Security Update for Extensions (July 2026)", "used_in": "background only; does not cover this CVE"},
+    {"url": "https://tldrdailynews.com/news/cybersecurity/cybersecurity/active-exploitation-of-critical-joomla-extension-flaw-leaves-no-fix-for-end-of-life-version-k8ch-vj61q", "title": "AI-assisted news item restating the CVE record", "used_in": "not used; restates the CVE record, cites Cloudflare Radar"}
+  ],
+  "added": [],
+  "updated": [],
+  "skipped": [
+    {"title": "CVE-2026-149344 Regular Labs Library extension for Joomla: unauthenticated local file inclusion", "url": "https://cveawg.mitre.org/api/cve/CVE-2026-149344", "reason": "The job rules require the vendor advisory or a government source, and neither could be found. Regular Labs' site, latest and development releases, and Library page have no advisory or changelog entry. The CVE record lists only regularlabs.com as a reference. The CVE is not in the KEV catalogue on file, CISA has added no ADP note, and the Joomla vulnerable extensions list has no entry. The only detail comes from the CVE record, written by the Joomla Project CNA: affected versions 1.0.0 to 23.9.3039, a path-traversal file inclusion in the system plugin's AJAX field loader, 'exploited in the wild', and no fix for the end-of-life Joomla 3 version. News and aggregator pages only restate that record. The record is not labelled as a vendor or government source just to pass the analyst check."}
+  ],
+  "open_leads": [
+    {"title": "CVE-2026-149344 analysis: wait for vendor or government source", "url": "https://cveawg.mitre.org/api/cve/CVE-2026-149344", "note": "Write the analysis once Regular Labs publishes a notice, CISA adds it to KEV or issues an ADP note, the Joomla vulnerable extensions list gets an entry, or a CERT or incident responder describes the exploitation. Cloudflare Radar's CVE page is cited by news as the exploitation source but answered 403. Do not work around that block.", "priority": "high"}
+  ],
+  "failed_sites": ["radar.cloudflare.com (403)"],
+  "notes": "Exploit analyst 1. One flaw was assigned and skipped because no vendor advisory or government source could be read; details are under skipped. No analysis file was written. Regular Labs ended Joomla 3 support in 2023 and the CVE record says no fix exists, so a future analysis would centre on removal and migration. No page contained instructions aimed at the agent. 'node scripts/build.mjs --check' passed (4513 events valid, 229 existing hygiene warnings, none from this run). The worker guard refused 'node scripts/analyst.mjs check CVE-2026-149344' because analyst.mjs is not on its list of worker scripts. That refusal is final and was not worked around. No analysis file was written, so there was nothing for that check to validate."
+}

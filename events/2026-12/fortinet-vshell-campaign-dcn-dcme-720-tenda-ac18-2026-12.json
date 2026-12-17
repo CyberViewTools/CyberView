@@ -16,9 +16,18 @@
   "attack": [
     "Command injection in DCN DCME-720 gateways and Tenda AC18 routers, followed by installation of the VShell remote access trojan"
   ],
-  "cves": ["CVE-2025-9387", "CVE-2023-30135"],
-  "products": ["DCN DCME-720", "Tenda AC18"],
-  "tags": ["malware", "rce"],
+  "cves": [
+    "CVE-2025-9387",
+    "CVE-2023-30135"
+  ],
+  "products": [
+    "DCN DCME-720",
+    "Tenda AC18"
+  ],
+  "tags": [
+    "malware",
+    "rce"
+  ],
   "summary": "FortiGuard Labs says it identified an operation that exploits CVE-2025-9387 on DCN DCME-720 gateways and CVE-2023-30135 on Tenda AC18 routers, then installs VShell, a Go-based remote access trojan. According to the post, a shell-script downloader picks the build matching the device's CPU architecture and adds a line to /etc/rc.local. FortiGuard names no threat actor and says targets are in Vietnam, Brazil, India, South Africa and Indonesia.",
   "plain": "Fortinet's researchers found attackers using two known flaws in a gateway and a router to install a remote-access trojan, VShell. They name no attacker. Targets are in Vietnam, Brazil, India, South Africa and Indonesia.",
   "exec": "Fortinet reports edge devices with command-injection flaws being used to install the VShell trojan; targets span several countries and sectors.",
@@ -38,7 +47,9 @@
     "note": "Only Fortinet's own research post was read; a search found no second source."
   },
   "sectors": {
-    "values": ["cross-sector"],
+    "values": [
+      "cross-sector"
+    ],
     "basis": "inferred"
   },
   "surface": {
@@ -46,5 +57,15 @@
     "basis": "inferred"
   },
   "first_seen": "2026-12-17T15:43:45Z",
-  "updated_at": "2026-12-17T15:43:45Z"
+  "updated_at": "2026-12-17T15:43:45Z",
+  "review": {
+    "state": "passed",
+    "at": "2026-12-17T15:46:43Z",
+    "first_at": "2026-12-17T15:46:43Z",
+    "note": "Compared CVEs, products, rc.local detail, no attribution, target countries and advice against the Fortinet post; no-cve-meta flag is the feeds job and both CVEs appear on the page",
+    "flags": [
+      "no-cve-meta"
+    ]
+  },
+  "qa_checked_at": "2026-12-17T15:46:43Z"
 }

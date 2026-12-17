@@ -1,35 +1,75 @@
 {
-"title": "AdminVPS says an attacker abused a client-panel flaw to add SSH keys to some customer VPS",
-"date": "2026-12-16",
-"date_note": "AdminVPS's notice is dated 16 December; the page gives no earlier day.",
-"category": "incident",
-"severity": 2,
-"status": "confirmed",
-"org": "AdminVPS",
-"sector": "Hosting provider",
-"country": "",
-"pin_type": "none",
-"lat": null,
-"lng": null,
-"geo_basis": "location not stated in the sources",
-"actor": "",
-"summary": "AdminVPS says it found signs of compromise in an internal component that adds SSH keys to VPS instances through qemu-agent from the client panel. Its notice says an attacker used a flaw in the client-panel module to request key insertions. The company says a limited number of VPS were potentially affected on a preliminary estimate, with no signs of mass compromise, and that its infrastructure and physical nodes were not hit.",
-"plain": "Hosting company AdminVPS says an attacker used a flaw in its client panel to put SSH keys on some customers' virtual servers. It says only a limited number were potentially affected.",
-"exec": "AdminVPS says a limited number of customer VPS were potentially affected, with no signs of mass compromise.",
-"action": "AdminVPS advises customers to remove unknown keys from ~/.ssh/authorized_keys, check login logs for 45.128.206.69, change root and user passwords, and restrict SSH by IP.",
-"attack": ["Client-panel flaw used to insert SSH keys via qemu-agent"],
-"products": ["AdminVPS client panel", "qemu-agent"],
-"tags": ["third-party"],
-"cves": [],
-"sectors": {"values": ["information-technology"], "basis": "stated"},
-"surface": {"value": "web-app", "basis": "inferred"},
-"sources": [
-{"name": "AdminVPS", "url": "https://adminvps.ru/blog/vnimanie-vazhnoe-uvedomlenie-o-bezopasnosti-vashih-vps/", "published": "2026-12-16", "read_depth": "full"},
-{"name": "Kod Durova", "url": "https://kod.ru/adminvps-vzlom-ssh-klyuchi", "published": "2026-12-17", "read_depth": "full"}
-],
-"evidence": [],
-"source_tier": "primary",
-"validation": {"state": "corroborated", "checked_at": "2026-12-17T08:00:30Z", "note": "AdminVPS's own notice (primary) and Kod Durova both state the core fact. Searches for a further publisher found none."},
-"first_seen": "2026-12-17T08:00:30Z",
-"updated_at": "2026-12-17T08:00:30Z"
+  "title": "AdminVPS says an attacker abused a client-panel flaw to add SSH keys to some customer VPS",
+  "date": "2026-12-16",
+  "date_note": "AdminVPS's notice is dated 16 December; the page gives no earlier day.",
+  "category": "incident",
+  "severity": 2,
+  "status": "confirmed",
+  "org": "AdminVPS",
+  "sector": "Hosting provider",
+  "country": "",
+  "pin_type": "none",
+  "lat": null,
+  "lng": null,
+  "geo_basis": "location not stated in the sources",
+  "actor": "",
+  "summary": "AdminVPS says it found signs of compromise in an internal component that adds SSH keys to VPS instances through qemu-agent from the client panel. Its notice says an attacker used a flaw in the client-panel module to request key insertions. The company says a limited number of VPS were potentially affected on a preliminary estimate, with no signs of mass compromise, and that its infrastructure and physical nodes were not hit.",
+  "plain": "Hosting company AdminVPS says an attacker used a flaw in its client panel to put SSH keys on some customers' virtual servers. It says only a limited number were potentially affected.",
+  "exec": "AdminVPS says a limited number of customer VPS were potentially affected, with no signs of mass compromise.",
+  "action": "AdminVPS advises customers to remove unknown keys from ~/.ssh/authorized_keys, check login logs for 45.128.206.69, change root and user passwords, and restrict SSH by IP.",
+  "attack": [
+    "Client-panel flaw used to insert SSH keys via qemu-agent"
+  ],
+  "products": [
+    "AdminVPS client panel",
+    "qemu-agent"
+  ],
+  "tags": [],
+  "cves": [],
+  "sectors": {
+    "values": [
+      "information-technology"
+    ],
+    "basis": "stated"
+  },
+  "surface": {
+    "value": "web-app",
+    "basis": "inferred"
+  },
+  "sources": [
+    {
+      "name": "AdminVPS",
+      "url": "https://adminvps.ru/blog/vnimanie-vazhnoe-uvedomlenie-o-bezopasnosti-vashih-vps/",
+      "published": "2026-12-16",
+      "read_depth": "full"
+    },
+    {
+      "name": "Kod Durova",
+      "url": "https://kod.ru/adminvps-vzlom-ssh-klyuchi",
+      "published": "2026-12-17",
+      "read_depth": "full"
+    }
+  ],
+  "evidence": [],
+  "source_tier": "primary",
+  "validation": {
+    "state": "corroborated",
+    "checked_at": "2026-12-17T08:00:30Z",
+    "note": "AdminVPS's own notice (primary) and Kod Durova both state the core fact. Searches for a further publisher found none."
+  },
+  "first_seen": "2026-12-17T08:00:30Z",
+  "updated_at": "2026-12-17T08:04:38Z",
+  "review": {
+    "state": "corrected",
+    "at": "2026-12-17T08:04:47Z",
+    "first_at": "2026-12-17T08:04:47Z",
+    "note": "Removed the third-party tag, which no source supports. Title, date, limited-number wording, IP and advice match the AdminVPS notice and Kod Durova.",
+    "flags": [],
+    "categories": [
+      "unsourced",
+      "source",
+      "tags"
+    ]
+  },
+  "qa_checked_at": "2026-12-17T08:04:47Z"
 }

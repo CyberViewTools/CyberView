@@ -14,7 +14,7 @@
   "products": [
     "OpenStack Manila"
   ],
-  "cves": [],
+  "cves": ["CVE-2026-154844"],
   "tags": [],
   "country": "",
   "place": "",
@@ -23,8 +23,8 @@
   "lat": null,
   "lng": null,
   "sector": "Technology",
-  "summary": "OpenStack advisory OSSA-2026-059 says Manila's validation of IP access rules was flawed. An authenticated project member could add an access rule with a crafted IPv6 scope identifier to an NFS share and inject entries into the NFS exports of the serving host, exporting its root file system read-write. The advisory says a CVE was requested from MITRE on 14 December 2026 and lists affected Manila versions.",
-  "plain": "A flaw in OpenStack's shared file system service lets a logged-in project member, according to the advisory, make the server's root file system available to other machines. A CVE has been requested but not yet assigned.",
+  "summary": "OpenStack advisory OSSA-2026-059 says Manila's validation of IP access rules was flawed. An authenticated project member could add an access rule with a crafted IPv6 scope identifier to an NFS share and inject entries into the NFS exports of the serving host, exporting its root file system read-write. The CVE Program record, published 17 December 2026, lists the flaw as CVE-2026-154844.",
+  "plain": "A flaw in OpenStack's shared file system service lets a logged-in project member, according to the advisory, make the server's root file system available to other machines. It is tracked as CVE-2026-154844.",
   "exec": "OpenStack operators using the affected Manila drivers could face full root compromise of a share host by a project member, according to the advisory.",
   "action": "OpenStack advises applying the per-branch patches, checking affected hosts for unexpected exports (the fix does not remove exports already injected) and rotating credentials on any host where one is found.",
   "impact": "",
@@ -34,6 +34,11 @@
       "name": "OpenStack security advisory OSSA-2026-059 (oss-security)",
       "url": "https://seclists.org/oss-sec/2026/q4/1222",
       "published": "2026-12-16"
+    },
+    {
+      "name": "CVE Program",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-154844",
+      "published": "2026-12-17"
     }
   ],
   "evidence": [],
@@ -53,7 +58,7 @@
     "basis": "inferred"
   },
   "first_seen": "2026-12-16T22:56:00Z",
-  "updated_at": "2026-12-16T22:56:00Z",
+  "updated_at": "2026-12-17T20:13:38Z",
   "review": {
     "state": "passed",
     "at": "2026-12-16T23:17:07Z",

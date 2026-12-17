@@ -4,7 +4,7 @@
   "date_note": "Date is the day The Record published; the page gives no earlier day for ESET's research.",
   "category": "incident",
   "severity": 2,
-  "status": "developing",
+  "status": "confirmed",
   "org": "AuroraEx",
   "sector": "Individuals",
   "country": "",
@@ -24,10 +24,10 @@
   "geo_basis": "The source states no victim location or geographic distribution",
   "pin_type": "none",
   "actor": "",
-  "summary": "According to ESET research reported by The Record, GhostBroker (Android) spies on victims, steals credentials and gives attackers remote control, while DarkSwordBroker (iOS) tries to collect data from Apple's Keychain, Apple Notes and 150 cryptocurrency wallet apps. The malware was spread through AuroraEx, an invitation-only investment platform that had been around for nearly two years; operators began distributing malicious mobile apps in late October. Researchers could not determine the number of victims.",
-  "plain": "ESET says two new mobile malware families, GhostBroker for Android and DarkSwordBroker for iOS, were spread through an investment platform called AuroraEx and target crypto wallet apps. Victim numbers are unknown.",
-  "exec": "ESET reports mobile malware aimed at crypto wallets and credentials, spread via a fake investment platform; the number of victims is unknown.",
-  "action": "No action needed; for awareness.",
+  "summary": "According to ESET, GhostBroker (Android) comes bundled with 133 exploit profiles, which ESET says do not mean 133 distinct vulnerabilities, and uses CVE-2026-43499 and CVE-2026-43284. DarkSwordBroker (iOS) targets Keychain data, Apple Notes and cryptocurrency wallet apps. Both were spread through AuroraEx, an invitation-only investment platform. ESET could not determine the number of victims.",
+  "plain": "ESET says two new mobile malware families, GhostBroker for Android and DarkSwordBroker for iOS, were spread through an investment platform called AuroraEx and target crypto wallet apps. ESET could not determine the number of victims.",
+  "exec": "ESET reports mobile malware aimed at crypto wallets and credentials, spread via a fake investment platform; ESET could not determine the number of victims.",
+  "action": "ESET advises Android users to deactivate the AURORAEX device admin app, uninstall it and install the latest security updates, and iOS users to delete the AuraTunnel app and install the latest iOS updates.",
   "attack": [
     "mobile malware",
     "fake investment platform"
@@ -39,8 +39,13 @@
     "Android",
     "iOS"
   ],
-  "cves": [],
+  "cves": ["CVE-2026-43499", "CVE-2026-43284"],
   "sources": [
+   {
+    "name": "ESET",
+    "url": "https://www.eset.com/blog/en/research/trading-trouble-ghostbroker-roots-android-devices-darkswordbroker-targets-ios/",
+    "published": "2026-12-17"
+   },
     {
       "name": "The Record",
       "url": "https://therecord.media/scam-malware-android-ios-ghostbroker-darkswordbroker",
@@ -49,22 +54,18 @@
   ],
   "evidence": [
     {
-      "url": "https://therecord.media/scam-malware-android-ios-ghostbroker-darkswordbroker",
-      "quote": "as well as from Apple Notes and 150 cryptocurrency wallet apps, including Trust Wallet, MetaMask, Coinbase and Phantom."
-    },
-    {
-      "url": "https://therecord.media/scam-malware-android-ios-ghostbroker-darkswordbroker",
-      "quote": "The invitation-only platform had been around for nearly two years"
+      "url": "https://www.eset.com/blog/en/research/trading-trouble-ghostbroker-roots-android-devices-darkswordbroker-targets-ios/",
+      "quote": "GhostBroker comes bundled with 133 exploit profiles targeting various device models, firmware builds, and kernel versions."
     }
   ],
-  "source_tier": "established",
+  "source_tier": "primary",
   "validation": {
-    "state": "single_source",
-    "checked_at": "2026-12-17T12:12:52Z",
-    "note": "One publisher read (The Record). Two searches did not find ESET's own report or a second publisher."
+    "state": "corroborated",
+    "checked_at": "2026-12-17T20:14:19Z",
+    "note": "ESET's own report (primary) and The Record both state the core facts."
   },
   "first_seen": "2026-12-17T12:12:52Z",
-  "updated_at": "2026-12-17T12:12:52Z",
+  "updated_at": "2026-12-17T20:14:19Z",
   "review": {
     "state": "passed",
     "at": "2026-12-17T12:16:46Z",

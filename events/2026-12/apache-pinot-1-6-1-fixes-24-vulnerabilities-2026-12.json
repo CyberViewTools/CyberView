@@ -1,0 +1,53 @@
+{
+ "id": "apache-pinot-1-6-1-fixes-24-vulnerabilities-2026-12",
+ "title": "Apache Pinot 1.6.1 fixes 24 vulnerabilities, including one rated Critical",
+ "category": "vuln",
+ "status": "confirmed",
+ "severity": 2,
+ "date": "2026-12-16",
+ "date_note": "Release date given in the Apache Pinot PMC's advisory, posted to oss-security on 17 December 2026.",
+ "org": "Apache Pinot",
+ "sector": "Software",
+ "country": "United States",
+ "place": "Apache Software Foundation project (advisory by the Pinot PMC)",
+ "pin_type": "agency",
+ "geo_basis": "vendor advisory by the Apache Pinot PMC; no victim location stated; pin set at the United States as the project's host organization is the Apache Software Foundation",
+ "lat": 39.8283,
+ "lng": -98.5795,
+ "attack": [],
+ "products": ["Apache Pinot"],
+ "cves": ["CVE-2026-138352", "CVE-2026-136456", "CVE-2026-136583", "CVE-2026-138348", "CVE-2026-138349", "CVE-2026-138350", "CVE-2026-138351", "CVE-2026-140135", "CVE-2026-140173", "CVE-2026-148701", "CVE-2026-145482", "CVE-2026-149217"],
+ "tags": ["rce"],
+ "summary": "The Apache Pinot PMC's advisory says release 1.6.1 fixes 24 vulnerabilities, including code execution and authorization bypasses. The Critical flaw, CVE-2026-138352, lets users who can configure a realtime table and supply a JAR run code on Servers. The advisory recommends that users of affected versions upgrade to 1.6.1.",
+ "plain": "The Apache Pinot project released version 1.6.1, which fixes 24 security flaws, including one rated Critical that could allow code execution on servers. It recommends upgrading.",
+ "exec": "Pinot's maintainers rate one of the fixed flaws Critical; the advisory recommends users of affected versions upgrade to 1.6.1.",
+ "action": "The Apache Pinot PMC recommends upgrading to 1.6.1; if you use ZooKeeper-backed Basic Auth, it says to rotate default admin credentials, as upgrading does not rotate existing passwords.",
+ "sources": [
+  {
+   "name": "oss-security (Apache Pinot PMC)",
+   "url": "https://seclists.org/oss-sec/2026/q4/1229",
+   "published": "2026-12-17",
+   "read_depth": "full"
+  }
+ ],
+ "evidence": [
+  {
+   "url": "https://seclists.org/oss-sec/2026/q4/1229",
+   "quote": "Apache Pinot 1.6.1 fixes 24 vulnerabilities including code execution and authorization bypasses"
+  },
+  {
+   "url": "https://seclists.org/oss-sec/2026/q4/1229",
+   "quote": "We recommend that users of affected versions upgrade to 1.6.1."
+  }
+ ],
+ "validation": {
+  "state": "single_source",
+  "checked_at": "2026-12-17T07:05:21Z",
+  "note": "The Apache Pinot PMC's own advisory is the source; two searches found no second publisher or CVE Program record to cite. The advisory does not say whether any flaw is exploited."
+ },
+ "source_tier": "primary",
+ "sectors": {"values": ["cross-sector"], "basis": "inferred"},
+ "surface": {"value": "unknown", "basis": "inferred"},
+ "first_seen": "2026-12-17T07:05:21Z",
+ "updated_at": "2026-12-17T07:05:21Z"
+}

@@ -1,10 +1,10 @@
 {
   "actor": "",
-  "attack": ["infostealer"],
+  "attack": [],
   "cves": [],
   "products": [],
   "first_seen": "2026-12-17T09:27:43Z",
-  "updated_at": "2026-12-17T09:27:43Z",
+  "updated_at": "2026-12-17T09:32:06Z",
   "date": "2026-12-17",
   "date_note": "Date is the publication day of the Hacker Journal article; the page gives no earlier day for the Revolut requests.",
   "time_basis": "published",
@@ -18,15 +18,27 @@
   "lng": 15.6473,
   "pin_type": "victim",
   "geo_basis": "victim city stated in the article (Prefettura di Reggio Calabria)",
-  "sectors": {"values": ["government-facilities", "financial-services"], "basis": "stated"},
-  "surface": {"value": "unknown", "basis": "inferred"},
-  "summary": "Hacker Journal, relaying an IrpiMedia investigation with researchers from Abissi Group, reports that a password for the certified email (PEC) of the Reggio Calabria prefecture was found in an archive shared on Telegram. It says criminals used the mailbox to send fake investigative requests to Revolut, which handed over customer documents. It says CSIRT Italia confirmed the mailbox was compromised; Revolut says its systems and customer funds were not affected.",
+  "sectors": {
+    "values": [
+      "government-facilities",
+      "financial-services"
+    ],
+    "basis": "stated"
+  },
+  "surface": {
+    "value": "unknown",
+    "basis": "inferred"
+  },
+  "summary": "Hacker Journal, relaying IrpiMedia and Abissi Group, reports that a password for the certified email (PEC) of the Reggio Calabria prefecture was found in an archive shared on Telegram, which Abissi considers the most likely source but cannot prove. Criminals used the mailbox to send fake investigative requests to Revolut, which handed over customer documents. CSIRT Italia confirmed the compromise; Revolut says its systems and customer funds were not affected.",
   "plain": "Hacker Journal reports that a stolen password for an Italian prefecture's official email was used to send fake requests to Revolut, which handed over customer data. Revolut says its systems and funds were not affected.",
   "exec": "Hacker Journal reports that a compromised government mailbox was used to pose as investigators and obtain customer data from a financial firm; Revolut says its systems were not affected.",
   "action": "General advice: confirm sensitive requests from institutional addresses by calling the office on a contact you already know, and enable multi-factor authentication on institutional mailboxes.",
   "severity": 2,
   "status": "confirmed",
-  "tags": ["data-breach", "identity", "malware"],
+  "tags": [
+    "data-breach",
+    "identity"
+  ],
   "source_tier": "established",
   "validation": {
     "state": "single_source",
@@ -41,5 +53,19 @@
     }
   ],
   "evidence": [],
-  "checked_at": "2026-12-17T09:27:43Z"
+  "checked_at": "2026-12-17T09:27:43Z",
+  "review": {
+    "state": "corrected",
+    "at": "2026-12-17T09:32:21Z",
+    "first_at": "2026-12-17T09:32:21Z",
+    "note": "stronger than the source: removed infostealer/malware label (page says Telegram archive is only the most likely source, unproven); added that caveat",
+    "flags": [
+      "long-summary"
+    ],
+    "categories": [
+      "overstated",
+      "source"
+    ]
+  },
+  "qa_checked_at": "2026-12-17T09:32:21Z"
 }

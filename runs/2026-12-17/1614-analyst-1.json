@@ -1,0 +1,40 @@
+{
+  "job": "analyst-1",
+  "started_at": "2026-12-17T16:14:44Z",
+  "finished_at": "2026-12-17T16:22:00Z",
+  "model": "claude-opus-5-5",
+  "searches": [
+    "Regular Labs Library Joomla 3 vulnerability file inclusion exploited",
+    "CVE-2026-149344",
+    "Regular Labs Library security update December 2026 Joomla 3 end of life AJAX field",
+    "\"CVE-2026-149344\" CERT OR CSIRT OR BSI OR \"cyber.gc.ca\" OR \"CCB\" advisory"
+  ],
+  "pages_read": [
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-149344", "title": "CVE Program record CVE-2026-149344 (CNA: Joomla! Project)", "used_in": "none (skipped)"},
+    {"url": "https://regularlabs.com/", "title": "Regular Labs home page", "used_in": "none: no security notice"},
+    {"url": "https://regularlabs.com/latest-releases", "title": "Regular Labs latest releases", "used_in": "none: lists CVE-2026-129425, -102802, -102801, -100750 but nothing on this flaw or Joomla 3"},
+    {"url": "https://securityonline.info/regular-labs-cve-2026-149344-joomla-rce/", "title": "Regular Labs Zero-Day CVE-2026-149344 Exploited in the Wild", "used_in": "none (news only; restates CVE record, cites Rapid7)"},
+    {"url": "https://www.strix.ai/cve/CVE-2026-149344", "title": "Strix CVE page", "used_in": "none (restates CVE record)"},
+    {"url": "https://www.rapid7.com/db/vulnerabilities/cve-2026-149344/", "title": "Rapid7 vulnerability database entry", "used_in": "none (restates CVE record)"},
+    {"url": "https://extensions.joomla.org/vulnerable-extensions/about/", "title": "Joomla Vulnerable Extensions List", "used_in": "none: no entry for Regular Labs Library"}
+  ],
+  "added": [],
+  "updated": [],
+  "skipped": [
+    {
+      "title": "CVE-2026-149344 Regular Labs Library for Joomla: unauthenticated file inclusion, exploited in the wild",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-149344",
+      "reason": "No analysis written. Under the analyst rules an analysis needs a readable vendor advisory or government source. Regular Labs has published no advisory (its home and latest-releases pages have no notice about the Library, the AJAX loader or Joomla 3). The flaw is not in the CISA catalogue (q.mjs kev: 0 entries). No CERT, CISA or national CSIRT advisory was found. The Joomla VEL has no entry. The only primary source is the CVE record from the Joomla! Project CNA, published 2026-12-17. It says the flaw is exploited in the wild, gives affected versions 1.0.0-23.9.3039 and CVSS 4.0 9.2, says code execution depends on the server setup, and says no fix exists for the end-of-life Joomla 3 library. Every other page found (SecurityOnline, Strix, Rapid7) only restates that record."
+    }
+  ],
+  "open_leads": [
+    {
+      "title": "CVE-2026-149344 Regular Labs Library (Joomla 3) file inclusion: retry the analysis once a vendor or government source exists",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-149344",
+      "note": "Recheck regularlabs.com/latest-releases, the Joomla Security Centre or VEL, CISA KEV and CERT advisories (CERT-EU, BSI, Canadian Cyber Centre). Workarounds reported only by secondary sources: disable the Regular Labs system plugin, block unauthenticated AJAX calls at a WAF, remove unused PEAR files, migrate off Joomla 3. Confirm these with an authoritative source before publishing them. Also check whether any Joomla 4/5/6 library version is affected, since the record does not say.",
+      "priority": "high"
+    }
+  ],
+  "failed_sites": [],
+  "notes": "Worker guard refused a compound command that included 'ls'. The worker guard also refused 'node scripts/analyst.mjs check CVE-2026-149344' because analyst.mjs is not on its list of worker scripts. That refusal is final, so the check was not run. It would not have applied anyway, since no analysis file was written. 'node scripts/build.mjs --check' passed (4581 events valid, 229 hygiene warnings, none in files from this run). I did not retry the 'ls' call and used the Glob tool to check data/guides and data/analyses (no file for this CVE). The CVE record has no ADP container, so there is no CISA note on exploitation. No exploit repositories were opened. No page contained instructions to the agent."
+}

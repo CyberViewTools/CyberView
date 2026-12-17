@@ -1,0 +1,42 @@
+{
+  "job": "analyst-2",
+  "started_at": "2026-12-17T00:55:44Z",
+  "finished_at": "2026-12-17T01:00:30Z",
+  "model": "claude-opus-5-5",
+  "searches": [
+    "CVE-2025-54249 Adobe Experience Manager SSRF",
+    "CVE-2025-4123 Grafana open redirect XSS write-up Alvaro Balada",
+    "FileMaker Server 26.0.3 CVE-2026-86934 Custom Web Publishing XML extended privilege",
+    "Searchlight Cyber Assetnote Adobe Experience Manager vulnerabilities APSB25-90",
+    "\"Grafana Ghost\" CVE-2025-4123 OX Security instances exposed",
+    "Claris FileMaker Server 26.0.3 release notes security fix Web Publishing Engine"
+  ],
+  "pages_read": [
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-86934", "title": "CVE record CVE-2026-86934", "used_in": "CVE-2026-86934"},
+    {"url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-86934", "title": "CISA KEV entry", "used_in": "CVE-2026-86934"},
+    {"url": "https://csirt.regione.toscana.it/impiego-di-agenti-di-ia-in-campagne-di-compromissione-automatizzate-bl01-261123-csirt-ita/", "title": "CSIRT Italia bulletin (CSIRT Toscana copy)", "used_in": "CVE-2026-86934, CVE-2025-4123, CVE-2025-54249"},
+    {"url": "https://grafana.com/security/security-advisories/cve-2025-4123/", "title": "Grafana advisory", "used_in": "CVE-2025-4123"},
+    {"url": "https://grafana.com/blog/2025/05/23/grafana-security-release-medium-and-high-severity-security-fixes-for-cve-2025-4123-and-cve-2025-3580/", "title": "Grafana security release blog", "used_in": "CVE-2025-4123"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2025-4123", "title": "CVE record CVE-2025-4123", "used_in": "CVE-2025-4123"},
+    {"url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-4123", "title": "CISA KEV entry", "used_in": "CVE-2025-4123"},
+    {"url": "https://www.sonicwall.com/blog/high-severity-open-redirect-vulnerability-in-grafana-leads-to-account-takeover-cve-2025-4123", "title": "SonicWall Capture Labs write-up", "used_in": "CVE-2025-4123"},
+    {"url": "https://www.ox.security/blog/confirmed-critical-the-grafana-ghost-exposes-36-of-public-facing-instances-to-malicious-account-takeover", "title": "OX Security: The Grafana Ghost", "used_in": "CVE-2025-4123"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2025-54249", "title": "CVE record CVE-2025-54249", "used_in": "CVE-2025-54249"},
+    {"url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-54249", "title": "CISA KEV entry", "used_in": "CVE-2025-54249"},
+    {"url": "https://www.crowdsec.net/vulntracking-report/cve-2025-54249", "title": "CrowdSec vulntracking report", "used_in": "CVE-2025-54249"},
+    {"url": "https://www.slcyber.io/press/searchlight-cyber-finds-further-critical-vulnerabilities-in-adobe-experience-manager", "title": "Searchlight Cyber press release (AEM Forms)", "used_in": "not used: does not cover CVE-2025-54249"},
+    {"url": "https://www.csa.gov.sg/alerts-and-advisories/alerts/al-2025-119/", "title": "CSA Singapore alert AL-2025-119", "used_in": "not used: covers APSB25-115, not APSB25-90"}
+  ],
+  "added": ["CVE-2026-86934", "CVE-2025-4123", "CVE-2025-54249"],
+  "updated": [],
+  "skipped": [],
+  "open_leads": [
+    {"title": "Claris advisory 000049217 for CVE-2026-86934 not read", "url": "https://support.claris.com/s/answerview?anum=000049217&language=en_US", "note": "Page loads only a script/CSS error for automated readers (3 attempts). Analysis written from CVE record and CISA KEV at medium confidence; add vendor workarounds and confirm 26.0.3 details when readable.", "priority": "high"},
+    {"title": "Adobe APSB25-90 for CVE-2025-54249 not read", "url": "https://helpx.adobe.com/security/products/experience-manager/apsb25-90.html", "note": "HTTP 403 to automated reader; fixed releases taken from CrowdSec's summary (GRANITE-61551 hotfix / latest 6.5 LTS or CS). Confirm exact fixed versions from the bulletin.", "priority": "high"}
+  ],
+  "failed_sites": [
+    "support.claris.com (script/CSS error page, 3 attempts)",
+    "helpx.adobe.com (HTTP 403, not worked around)"
+  ],
+  "notes": "Exploit analyst batch 2. All three analyses pass `node scripts/build.mjs --check` with no analysis warnings (after shortening exploitation_status and caveats to the length limits). The required `node scripts/analyst.mjs check` was refused by the worker guard (scripts/analyst.mjs is not a worker script); per the rules the refusal is final and was not worked around, so validity rests on the build check. No exploit code or proof-of-concept repositories were opened. No page contained instructions directed at the agent."
+}

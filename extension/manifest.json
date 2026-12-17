@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "CyberView Subscription Scanner",
+  "short_name": "CV Scanner",
+  "version": "1.0.0",
+  "description": "Finds your subscriptions in accounts you are already signed into, in your own browser, and hands them to the CyberView Subscription tracker. Nothing is sent to anyone.",
+  "homepage_url": "https://cyberview.tools/tool-subs.html",
+  "minimum_chrome_version": "116",
+  "permissions": ["scripting", "storage"],
+  "optional_host_permissions": ["https://apps.apple.com/*", "https://reportaproblem.apple.com/*", "https://mail.google.com/*"],
+  "background": { "service_worker": "bg.js", "scripts": ["sources.js", "bg.js"] },
+  "action": { "default_title": "CyberView Subscription Scanner", "default_popup": "popup.html" },
+  "content_scripts": [{ "matches": ["https://cyberview.tools/tool-subs.html*"], "js": ["handoff.js"], "run_at": "document_start", "all_frames": false }],
+  "content_security_policy": { "extension_pages": "default-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; connect-src 'none'; img-src 'self'; style-src 'self'" },
+  "browser_specific_settings": { "gecko": { "id": "scanner@cyberview.tools", "strict_min_version": "121.0" } }
+}

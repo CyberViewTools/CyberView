@@ -39,11 +39,12 @@
   var PERMS = [
     { key: "store", label: "Read subscription lists you paste", why: "Reads the text of your Apple, Google Play, Amazon, PayPal or Google subscriptions screen, which you copy and paste here. Covers charges that never send an email.", def: true },
     { key: "passwords", label: "Read site names from a saved-passwords export", why: "Shows every service you have a login for. Only the site column is read; passwords are never read, kept or sent.", def: false },
-    { key: "headers", label: "Read who sent each email, and the subject", why: "For mail you export and choose here. Finds which services have an account with you. Without it, mail is not read at all.", def: true },
+    { key: "headers", label: "Read who sent each email, and the subject", why: "For mail you export and choose here, or that the Scanner reads for you. Finds which services have an account with you. Without it, mail is not read at all.", def: true },
     { key: "knownBodies", label: "Open billing emails from known services", why: "Needed for price and renewal date. Without it, accounts are found but their cost is not confirmed.", def: true },
     { key: "unknownBodies", label: "Open billing emails from unfamiliar senders", why: "Catches small merchants such as a local gym. Off unless you turn it on.", def: false },
     { key: "lookup", label: "Explain charges you type in", why: "You type lines from a statement. The tool never connects to a bank.", def: true },
     { key: "bills", label: "Read bills you paste", why: "Rent, mortgage, power, insurance: the text you paste is read here and explained in plain words. Account numbers are ignored.", def: true },
+    { key: "scanner", label: "Take in scans from the CyberView Scanner", why: "The Scanner is a browser extension that reads Apple and Gmail in your own signed-in browser and hands the result to this page, once. You choose in the extension which places it may read.", def: true },
     { key: "notify", label: "Show renewal, trial and price alerts", why: "Shown at the top of My list when you open the tool.", def: true }
   ];
   var NEVER = ["Connect to a bank or card account", "Read mail from banks, card issuers or card networks", "Read or keep card numbers, security codes or expiry dates",
@@ -225,6 +226,8 @@
     out.push(panel(null, "st-wide", h("p", { cls: "st-sub" }, "You are paying about"),
       h("p", { cls: "st-total" }, money(m * 12), h("small", null, " a year")),
       h("p", { cls: "st-sub" }, money(m) + " a month across " + paid.length + " confirmed subscription" + (paid.length === 1 ? "" : "s") + ". Cancel one and this number drops.")));
+    if (S.lastScan) out.push(scanReport(S.lastScan));
+    if (S.apple && S.apple.invoices && S.apple.invoices.length) out.push(applePanel());
     if (S.perms.notify) {
       var alerts = [];
       subs.forEach(function (s) {
@@ -319,6 +322,7 @@
   function findView() {
     var out = [exampleNote()];
     out.push(panel(null, "st-wide", h("p", { cls: "st-sub" }, "No company keeps one list of everything you pay for, so the tool builds it from the places that each hold part of it. Every source is optional, read in this browser and never sent anywhere.")));
+    out.push(scannerPanel());
 
     // 1. store lists
     var pick = h("select", { id: "stStoreWhich", "aria-label": "Which list" }, STORES.map(function (s) { return h("option", { value: s.id, selected: (pendingStore || "apple") === s.id }, s.title); }));
@@ -340,14 +344,14 @@
     var scans = Object.keys(S.sources).filter(function (k) { return k.indexOf("mail:") === 0; }).map(function (k) { return walk(S.sources[k]); });
     out.push(panel("3. Your email", null,
       h("p", null, "Export your mail and choose the file here: Gmail through Google Takeout (Mail, .mbox), Outlook, Apple Mail or Thunderbird (.mbox or saved .eml messages). It is read in this browser, never uploaded."),
-      h("p", { cls: "st-meta" }, "Bank and card mail is skipped without being opened, card numbers are removed before anything is read, and only billing emails are opened. The CyberView app on your phone will connect to your inbox directly, with your permission."),
+      h("p", { cls: "st-meta" }, "Bank and card mail is skipped without being opened, card numbers are removed before anything is read, and only billing emails are opened. The CyberView Scanner (Scan automatically, above) reads Gmail for you without an export."),
       off("headers"), S.perms.headers ? h("div", { cls: "appform" }, mail) : null, msg("mail"), scans));
 
     // 4. charges
     var lines = h("textarea", { id: "stLines", rows: "4", placeholder: "APPLE.COM/BILL 4.51\nAPPLE.COM/BILL 1.46\nAMZN PRIME 11.29", "aria-label": "Statement lines" });
     out.push(panel("4. Charges you cannot place", null,
       h("p", null, "Type the lines you do not recognize from a statement, one per line, with the amount. Each is matched to your list, allowing for sales tax and for two charges billed together. Leave out card and account numbers; any that appear are removed first."),
-      off("lookup"), S.perms.lookup ? h("div", { cls: "appform" }, lines, h("div", { cls: "appactions" }, btn("Explain these charges", function () { decoded = L.decodeCharges(lines.value, S.subs); render(); }, "primary"))) : null,
+      off("lookup"), S.perms.lookup ? h("div", { cls: "appform" }, lines, h("div", { cls: "appactions" }, btn("Explain these charges", function () { decoded = L.decodeCharges(lines.value, S.subs, S.apple && S.apple.invoices); render(); }, "primary"))) : null,
       decoded && decoded.length ? h("ul", { cls: "st-list" }, decoded.map(function (r) {
         var tag = r.kind === "exact" || r.kind === "tax" ? ["yes", "Matched"] : r.kind === "sum" ? ["yes", "Combined"] : r.kind === "likely" ? ["warn", "Likely"] : r.biller ? ["warn", "Not placed"] : ["crit", "Unknown"];
         return h("li", { cls: "st-alert" }, h("span", { cls: "pill " + tag[0] }, tag[1]), h("span", null, h("b", null, r.line), h("span", { cls: "st-meta" }, (r.biller ? r.biller + ". " : "Not in the built-in list. ") + (r.note || ""))));
@@ -530,6 +534,85 @@
     return p;
   }
   function selectCode() { var e = $("stCode"); if (!e) return; var r = document.createRange(); r.selectNodeContents(e); var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r); }
+  /* ---------- The CyberView Scanner (browser extension, extension/ in the repository) ----------
+     The extension reads Apple and Gmail in the visitor's own signed-in browser and hands its result to this page once,
+     through window.postMessage from its content script on this page only. Everything in it is treated as untrusted:
+     every field is cut to a fixed length and parsed by the same rules as pasted text; nothing is stored but the
+     resulting list (encrypted, as always), the Apple receipts (date, total, item names and prices) and the scan report. */
+  var booted = false, wantReady = false;
+  function scannerHere() { return document.documentElement.getAttribute("data-cv-scanner"); }
+  function askScanner() { if (!booted) { wantReady = true; return; } window.postMessage({ cvPage: "ready" }, location.origin); }
+  window.addEventListener("message", function (e) {
+    if (e.source !== window || e.origin !== location.origin || !e.data || e.data.cvScanner !== 1) return;
+    if (e.data.hello) { askScanner(); return; }
+    if (e.data.pkg) safe(function () { importScan(e.data.pkg); });
+  });
+  function day(t) { return new Date(t).toDateString().slice(4); }
+  var SCAN_WORDS = { ok: "Read", empty: "Read, nothing found", signin: "Not read: you were not signed in. Sign in in the tab the Scanner opened, then scan again", off: "Not read: turned off in the Scanner" };
+  function importScan(pkg) {
+    if (!pkg || typeof pkg !== "object" || pkg.v !== 1 || !pkg.sources || typeof pkg.sources !== "object") return;
+    var t0 = now(), src = pkg.sources, report = { at: t0, parts: [] };
+    var status = function (x) { return x && ["ok", "empty", "signin", "off"].indexOf(x.status) >= 0 ? x.status : "empty"; };
+    if (!S.perms.scanner) { report.parts.push({ title: "Scan", text: "Not taken in: scans from the Scanner are turned off on the Permissions tab." }); S.lastScan = report; save(); render(); return; }
+    clearExample();
+    var a = src.apple_subs;
+    if (a && typeof a === "object") {
+      if (status(a) === "ok") {
+        var items = L.parseStoreText(str(a.text, 60000), t0).slice(0, 200), r1 = items.map(function (it) {
+          var cat = L.catalogFor(it.name);
+          return addFound({ id: "apple|" + it.name, name: it.name, source: "store", via: "Apple", tier: "paid", status: it.trial ? "trial" : it.amount != null ? "paid" : "unconfirmed", amount: it.amount, cycle: it.cycle || "month",
+            next: it.next || (it.amount != null ? t0 + 30 * DAY : null), history: [], cancel: cat ? cat.cancel : null });
+        });
+        S.sources["store:apple"] = { at: t0, n: items.length };
+        report.parts.push({ title: "Apple subscriptions", text: "Read the subscriptions list on your Apple account: " + items.length + " found" + (items.length ? " (" + items.map(function (i) { return i.name; }).join(", ").slice(0, 160) + ")" : "") + ", " + tally(count(r1)) + "." });
+      } else report.parts.push({ title: "Apple subscriptions", text: SCAN_WORDS[status(a)] + "." });
+    }
+    var hh = src.apple_history;
+    if (hh && typeof hh === "object") {
+      if (status(hh) === "ok") {
+        var inv = L.parseApplePurchases(str(hh.text, 120000), t0).slice(0, 300).map(function (v) {
+          return { t: num(v.t, 0, 4102444800000) || t0, total: num(v.total, 0, 1e5) || 0, items: v.items.slice(0, 20).map(function (x) { return { name: str(x.name, 90), amount: num(x.amount, 0, 1e5) || 0 }; }) };
+        });
+        S.apple = { at: t0, invoices: inv };
+        var renew = L.appleRenewals(inv), r2 = renew.map(function (x) {
+          return addFound({ id: "apple|" + x.name, name: x.name, source: "store", via: "Apple", tier: "paid", status: "paid", amount: x.amount, cycle: x.cycle, next: L.rollForward(x.last, x.cycle, t0), history: [], cancel: null });
+        });
+        var small = inv.filter(function (v) { return v.total > 0 && v.total < 5; }).length;
+        report.parts.push({ title: "Apple purchase history", text: "Read " + inv.length + " Apple receipts. " + renew.length + (renew.length === 1 ? " renews" : " renew") + " on a schedule (" + tally(count(r2)) + "); " + small + " were under " + money(5) + ". Each receipt's total is the amount on your card; see Your Apple charges below." });
+      } else report.parts.push({ title: "Apple purchase history", text: SCAN_WORDS[status(hh)] + "." });
+    }
+    var g = src.gmail;
+    if (g && typeof g === "object") {
+      if (status(g) === "ok" && S.perms.headers) {
+        var mail = (Array.isArray(g.messages) ? g.messages : []).slice(0, 300).map(function (m) { return m && typeof m === "object" ? { from: str(m.from, 300), subject: str(m.subject, 200), t: num(m.t, 0, 4102444800000), body: str(m.body, 400) } : null; }).filter(Boolean);
+        var res = L.scanMessages(mail, "Gmail", S.perms, t0), skipped = num(g.skippedBank, 0, 100000) || 0;
+        S.subs = S.subs.filter(function (x) { return !(x.source === "mail" && x.from === "Gmail"); });
+        var r3 = res.subs.map(addFound);
+        S.sources["mail:Gmail"] = { at: t0, label: "Gmail (read by the Scanner)", report: { examined: res.report.examined + skipped, blockedBank: res.report.blockedBank + skipped, bodiesRead: res.report.bodiesRead, redactions: res.report.redactions, accounts: res.report.accounts }, trace: res.report.trace.slice(0, 120) };
+        report.parts.push({ title: "Gmail", text: "Searched your inbox for receipts and renewals: " + (res.report.examined + skipped) + " results, " + (res.report.blockedBank + skipped) + " bank or card message" + ((res.report.blockedBank + skipped) === 1 ? "" : "s") + " skipped, no email opened. " + res.report.accounts + " services found, " + tally(count(r3)) + "." });
+      } else report.parts.push({ title: "Gmail", text: status(g) === "ok" ? "Not taken in: reading senders and subjects is turned off on the Permissions tab." : SCAN_WORDS[status(g)] + "." });
+    }
+    S.lastScan = report; save(); history.replaceState(null, "", "#list"); render();
+  }
+  function scanReport(rep) {
+    return panel("What the Scanner read on " + day(rep.at), "st-wide", h("ul", { cls: "st-steps" }, (rep.parts || []).slice(0, 6).map(function (x) { return h("li", null, h("b", null, str(x.title, 40) + ": "), str(x.text, 400)); })),
+      h("p", { cls: "st-meta" }, "The pages it read were not kept. Only your list and the Apple receipts it found are saved, encrypted in this browser."),
+      h("div", { cls: "appactions" }, btn("Dismiss", function () { S.lastScan = null; save(); render(); })));
+  }
+  function scannerPanel() {
+    var here = scannerHere();
+    return panel("Scan automatically", "st-wide",
+      h("p", null, here ? "The CyberView Scanner is installed. Click its icon in your browser's toolbar, say yes to the places it may read, and press Scan now. What it finds is added here by itself."
+        : "The CyberView Scanner is a browser extension that reads your Apple subscriptions, your Apple purchase history and your Gmail receipts, in your own signed-in browser, and fills this list for you. You type nothing, and nothing is sent to CyberView or anyone else."),
+      here ? null : h("p", { cls: "st-meta" }, "Coming soon to the Chrome Web Store and Firefox Add-ons. Until then, use the sources below."));
+  }
+  function applePanel() {
+    return panel("Your Apple charges", null, h("p", { cls: "st-sub" }, "Each line is one charge on your card (APPLE.COM/BILL) and what it was for."),
+      h("ul", { cls: "st-list" }, S.apple.invoices.slice(0, 8).map(function (v) {
+        return h("li", { cls: "st-alert" }, h("span", { cls: "pill" + (v.total < 5 ? " warn" : "") }, money(v.total)), h("span", null, h("b", null, day(v.t)), h("span", { cls: "st-meta" }, " " + v.items.map(function (x) { return x.name + " " + money(x.amount); }).join(", "))));
+      })));
+  }
+
   /* ---------- Permissions ---------- */
   function permView() {
     var yn = function (p) {
@@ -549,5 +632,6 @@
   }
 
   /* ---------- Start ---------- */
-  load().then(function (had) { learnAll(); if (!had && !S.subs.length) loadExample(); render(); }, function () { loadExample(); render(); });
+  var boot = function () { booted = true; if (wantReady || scannerHere()) askScanner(); };
+  load().then(function (had) { learnAll(); if (!had && !S.subs.length) loadExample(); render(); boot(); }, function () { loadExample(); render(); boot(); });
 })();

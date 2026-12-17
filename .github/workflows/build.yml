@@ -68,6 +68,8 @@ jobs:
         run: node scripts/about.mjs check
       - name: Documentation matches the code (docs/layout.md, docs/jobs.md, stated counts)
         run: node scripts/docs-check.mjs
+      - name: The Subscription Scanner extension follows its security rules (extension/)
+        run: node scripts/extension.mjs check
       - name: Unit tests
         run: node --test tests/unit/*.test.mjs
       - name: Hoot's content rules and test set (config/hoot/, against the pinned fixture)

@@ -2545,6 +2545,17 @@ async def main():
             ok("subs app: permissions show every yes/no and the never list", await pg.locator(".st-perm").count() >= 6 and await pg.locator(".st-never").count() >= 1, await pg.locator(".st-perm").count())
             await pg.click("#st-tab-find"); await pg.wait_for_timeout(200)
             ok("subs app: Find has the store subscription text box", await pg.locator("textarea#stStoreText").count() == 1)
+            ok("subs app: Find offers the Scanner", await pg.locator("#stView h2", has_text="Scan automatically").count() == 1)
+            # a scan handed over by the CyberView Scanner extension (extension/handoff.js posts it to this page): taken in,
+            # reported, and its text treated as text, never markup
+            await pg.evaluate("""() => window.postMessage({ cvScanner: 1, pkg: { v: 1, at: Date.now(), sources: {
+              apple_subs: { status: "ok", text: "Disney+\\nRenews January 3\\n$11.99/month\\n<img src=x id=cvxss>\\nRenews January 9\\n$2.99/month" },
+              apple_history: { status: "ok", text: "Dec 3, 2026\\nCandy Crush Saga\\nGold Bar Pack\\n$0.52\\niCloud+\\n$3.99\\nTotal $4.51" },
+              gmail: { status: "signin" } } } }, location.origin)""")
+            await pg.wait_for_timeout(600)
+            txt = await pg.locator("#stView").inner_text()
+            ok("subs app: a Scanner hand-over is added and reported", "What the Scanner read" in txt and "Disney+" in txt and "Your Apple charges" in txt and "not signed in" in txt, txt[:300])
+            ok("subs app: Scanner text is shown as text, never markup", await pg.locator("#cvxss").count() == 0)
             ok("subs app: no script errors", not errs, errs)
             await pg.context.close()
             pg, errs = await open_page(browser, url.replace("index.html", "tool-subs.html"), w=390, h=844, wait=900)

@@ -290,7 +290,7 @@
   var APPLE_POINTS = [[1.29, "iCloud+ 50 GB"], [3.99, "iCloud+ 200 GB"], [12.99, "iCloud+ 2 TB"], [16.95, "Apple One Individual"], [22.95, "Apple One Family"]];
   /** Does a charge of `amount` fit a price, exactly or with sales tax (4% to 16%) on top? */
   function priceFits(amount, price) { if (price == null || !(price > 0)) return null; if (Math.abs(amount - price) < 0.02) return "exact"; var r = amount / price; return r > 1.04 && r < 1.16 ? "tax" : null; }
-  function decodeCharges(text, subs) {
+  function decodeCharges(text, subs, appleInvoices) {
     var out = [];
     String(text || "").split(/\n/).forEach(function (rawLine) {
       var line = redact(rawLine).text.trim().slice(0, 120); if (!line) return;
@@ -299,6 +299,8 @@
       if (who && amount != null) {
         var store = ["Apple", "Google Play", "Amazon", "PayPal"].indexOf(who.name) >= 0;
         var pool = subs.filter(function (s) { return s.amount != null && (s.status === "paid" || s.status === "trial") && (store ? (s.via === who.name || sameName(s.name, who.name)) : sameName(s.name, who.name)); });
+        var rc = who.name === "Apple" ? appleReceiptFor(amount, appleInvoices) : null;
+        if (rc) { res.kind = "exact"; res.matches = rc.items.map(function (x) { return x.name; }); res.note = "Your Apple receipt of " + new Date(rc.t).toDateString().slice(4) + ": " + rc.items.map(function (x) { return x.name + " (" + x.amount.toFixed(2) + ")"; }).join(", ").slice(0, 300) + "."; out.push(res); return; }
         var one = null; for (var i = 0; i < pool.length; i++) if (priceFits(amount, pool[i].amount)) { one = pool[i]; break; }
         if (one) { res.kind = priceFits(amount, one.amount); res.matches = [one.name]; res.note = res.kind === "tax" ? "Matches " + one.name + " at " + one.amount.toFixed(2) + " plus sales tax." : "Matches " + one.name + "."; }
         else {
@@ -316,6 +318,52 @@
       out.push(res);
     });
     return out;
+  }
+
+  /* ---------- Source 6: Apple's purchase history (reportaproblem.apple.com), read by the CyberView Scanner extension
+     from the page text in the visitor's own signed-in browser. Each receipt is one charge on the card statement: its
+     total is the APPLE.COM/BILL amount, its lines say what that charge was for. ---------- */
+  var APPLE_SKIP = /^(order id|document no|report a problem|purchase history|billed to|apple account|apple id|load more|search|request a refund|subscriptions|receipt|view receipt|sign out|account|cancel|done|more|less|free|get|pending|refunded)\b/i;
+  var CARDISH = /\b(visa|mastercard|master card|amex|american express|discover|interac|apple card|paypal|apple pay|card ending|ending in|[•*·]{2,}\s*\d{2,4})\b/i;
+  /** Text of the purchase-history page -> [{t, total, items: [{name, amount}]}], newest first, at most 300. */
+  function parseApplePurchases(text, now) {
+    var lines = redact(text).text.split(/\r?\n/).map(function (l) { return l.replace(/\s+/g, " ").trim(); }).filter(Boolean);
+    var out = [], inv = null, name = [];
+    var close = function () { if (inv && inv.items.length) { if (inv.total == null) inv.total = Math.round(inv.items.reduce(function (a, b) { return a + b.amount; }, 0) * 100) / 100; out.push(inv); } inv = null; name = []; };
+    for (var i = 0; i < lines.length && out.length < 300; i++) {
+      var l = lines[i].slice(0, 160), amt = amountOf(l), when = /\d/.test(l) && l.length < 40 && amt == null ? dateIn(l, now + 400 * DAY) : null;
+      if (when && !/[a-z]{3,}\s+[a-z]{3,}\s+[a-z]{3,}/i.test(l.replace(/^[a-z]+day,?\s*/i, ""))) { close(); inv = { t: when > now + DAY ? when - 365 * DAY : when, total: null, items: [] }; continue; }
+      if (CARDISH.test(l)) continue;
+      if (/^(total|billed|order total|amount)\b/i.test(l)) { var tt = amt != null ? amt : (lines[i + 1] ? amountOf(lines[i + 1]) : null); if (inv && tt != null) inv.total = tt; if (amt == null) i++; continue; }
+      if (/^(subtotal|tax|gst|hst|pst|qst|vat|sales tax)\b/i.test(l)) { if (amt == null) i++; continue; }
+      if (amt != null) {
+        var before = l.slice(0, l.search(/(?:CA|US|C|A|NZ)?\$/)).trim(), nm = (before.length > 1 ? before : name.length === 2 && name[1].toLowerCase().indexOf(name[0].toLowerCase()) === 0 ? name[1] : name.join(" — ")).slice(0, 90);
+        if (inv && nm && amt >= 0 && amt < 5000) inv.items.push({ name: nm, amount: amt });
+        name = []; continue;
+      }
+      if (APPLE_SKIP.test(l) && l.length < 30) continue;
+      if (/^[\d\s.,:/-]+$/.test(l) || !/[a-z0-9]/i.test(l)) continue;
+      if (name.length < 2) name.push(l); else name = [name[1], l];
+    }
+    close();
+    return out.sort(function (a, b) { return b.t - a.t; });
+  }
+  /** Items that renew: the same name in receipts at least 25 days apart. -> [{name, amount, cycle, last}] */
+  function appleRenewals(invoices) {
+    var by = {};
+    invoices.forEach(function (inv) { inv.items.forEach(function (it) { if (!(it.amount > 0)) return; var k = norm(it.name.split(" — ")[0]) || norm(it.name); (by[k] = by[k] || { name: it.name.split(" — ")[0], seen: [] }).seen.push({ t: inv.t, amount: it.amount }); }); });
+    var out = [];
+    Object.keys(by).forEach(function (k) {
+      var x = by[k]; if (x.seen.length < 2) return; x.seen.sort(function (a, b) { return a.t - b.t; });
+      var gap = (x.seen[x.seen.length - 1].t - x.seen[0].t) / (x.seen.length - 1) / DAY; if (gap < 25) return;
+      out.push({ name: x.name.slice(0, 80), amount: x.seen[x.seen.length - 1].amount, cycle: gap > 300 ? "year" : gap < 10 ? "week" : "month", last: x.seen[x.seen.length - 1].t });
+    });
+    return out;
+  }
+  /** An Apple statement amount -> the receipt with that total (exact, newest first), or null. */
+  function appleReceiptFor(amount, invoices) {
+    for (var i = 0; i < (invoices || []).length; i++) if (Math.abs(invoices[i].total - amount) < 0.005) return invoices[i];
+    return null;
   }
 
   /* ---------- Source 5: any other bill, pasted as text. Rule-based, no AI model. ---------- */
@@ -411,7 +459,7 @@
   var api = { DAY: DAY, CATALOG: CATALOG, reg: reg, registrable: registrable, domainOf: domainOf, redact: redact, guard: guard, cycleOf: cycleOf, amountOf: amountOf,
     monthly: monthly, rollForward: rollForward, dateIn: dateIn, norm: norm, sameName: sameName, mergeEntry: mergeEntry, catalogFor: catalogFor,
     parseStoreText: parseStoreText, sitesFromPasswordExport: sitesFromPasswordExport, parseMessage: parseMessage, splitMbox: splitMbox, scanMessages: scanMessages,
-    lookupLine: lookupLine, decodeCharges: decodeCharges, parseBill: parseBill, priceRise: priceRise, overlaps: overlaps, share: share, mine: mine,
+    lookupLine: lookupLine, decodeCharges: decodeCharges, parseApplePurchases: parseApplePurchases, appleRenewals: appleRenewals, appleReceiptFor: appleReceiptFor, parseBill: parseBill, priceRise: priceRise, overlaps: overlaps, share: share, mine: mine,
     cancelSteps: cancelSteps, answer: answer, money: money, dayName: dayName, inDays: inDays, KIND_WORDS: KIND_WORDS };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.SubsLib = api;
 })(this);

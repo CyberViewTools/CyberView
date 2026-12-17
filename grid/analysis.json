@@ -1,18 +1,32 @@
 {
-  "updated_at": "2026-12-17T22:14:57Z",
+  "updated_at": "2026-12-17T22:19:28Z",
   "anomalies": [
     {
       "id": "grid-enre-edesur-buenos-aires-202612171735",
       "source": "enre-edesur",
       "region": "Buenos Aires",
       "name": "Buenos Aires (Edesur area)",
-      "at": "2026-12-17T22:00:00Z",
+      "at": "2026-12-17T22:15:00Z",
       "kind": "customers",
-      "value": 5532,
+      "value": 6689,
       "median": 555,
       "mad": 535,
-      "z": 6.3,
-      "points": 797,
+      "z": 7.7,
+      "points": 798,
+      "basis": "all_hours"
+    },
+    {
+      "id": "grid-hydroquebec-quebec-202612172218",
+      "source": "hydroquebec",
+      "region": "Quebec",
+      "name": "Quebec",
+      "at": "2026-12-17T22:15:00Z",
+      "kind": "customers",
+      "value": 9838,
+      "median": 913,
+      "mad": 787,
+      "z": 7.6,
+      "points": 1163,
       "basis": "all_hours"
     }
   ],
@@ -59,7 +73,7 @@
         {
           "kind": "operator",
           "source": "sec-chile-senapred",
-          "detail": "SEC Chile (via SENAPRED): 2,932 customers without power",
+          "detail": "SEC Chile (via SENAPRED): 1,782 customers without power",
           "url": "https://www.arcgis.com/home/item.html?id=6cfc6313f3214b7d953f38fe5857bd4d"
         }
       ],
@@ -71,7 +85,7 @@
         {
           "kind": "operator",
           "source": "enre-edesur",
-          "detail": "ENRE (Edesur area): 6,752 customers without power",
+          "detail": "ENRE (Edesur area): 7,937 customers without power",
           "url": "https://www.enre.gov.ar/paginacorte/tabla_cortes_edesur.html"
         }
       ],
@@ -88,19 +102,31 @@
         }
       ],
       "score": 1
+    },
+    {
+      "id": "grid-hydroquebec-quebec-202612172218",
+      "signals": [
+        {
+          "kind": "operator",
+          "source": "hydroquebec",
+          "detail": "Hydro-Québec: 9,889 customers without power",
+          "url": "https://infopannes.solutions.hydroquebec.com/"
+        }
+      ],
+      "score": 1
     }
   ],
   "trends": {
     "window_days": 30,
-    "from": "2026-11-17T22:14:57Z",
-    "to": "2026-12-17T22:14:57Z",
+    "from": "2026-11-17T22:19:28Z",
+    "to": "2026-12-17T22:19:28Z",
     "regions": {
       "enre-edesur|Buenos Aires": {
         "source": "enre-edesur",
         "region": "Buenos Aires",
         "name": "Buenos Aires (Edesur area)",
         "incidents": 13,
-        "customer_hours": 608714,
+        "customer_hours": 609215,
         "coverage": 0.45,
         "largest": {
           "id": "grid-enre-edesur-buenos-aires-202611302147",
@@ -116,7 +142,7 @@
           },
           {
             "cause": "medium-voltage fault, low-voltage fault",
-            "customers": 13238
+            "customers": 14418
           },
           {
             "cause": "low-voltage fault",
@@ -134,7 +160,7 @@
         "region": "Connecticut",
         "name": "Connecticut",
         "incidents": 4,
-        "customer_hours": 457315,
+        "customer_hours": 457338,
         "coverage": 0.67,
         "largest": {
           "id": "grid-eversource-connecticut-202611270038",
@@ -150,8 +176,8 @@
         "source": "hydroquebec",
         "region": "Quebec",
         "name": "Quebec",
-        "incidents": 14,
-        "customer_hours": 1812279,
+        "incidents": 15,
+        "customer_hours": 1813013,
         "coverage": 0.65,
         "largest": {
           "id": "grid-hydroquebec-quebec-202612070320",
@@ -163,7 +189,11 @@
         "causes": [
           {
             "cause": "Power system repair or improvement",
-            "customers": 14410
+            "customers": 14461
+          },
+          {
+            "cause": "Protection of public safety",
+            "customers": 9375
           },
           {
             "cause": "Damage caused by vegetation",
@@ -174,12 +204,8 @@
             "customers": 1532
           },
           {
-            "cause": "Protection of public safety",
-            "customers": 898
-          },
-          {
-            "cause": "Vegetation control work",
-            "customers": 601
+            "cause": "Collision with a pole",
+            "customers": 1442
           }
         ],
         "week": null
@@ -240,7 +266,7 @@
         "region": "Buenos Aires",
         "name": "Buenos Aires (Edenor area)",
         "incidents": 3,
-        "customer_hours": 176730,
+        "customer_hours": 176773,
         "coverage": 0.45,
         "largest": {
           "id": "grid-enre-edenor-buenos-aires-202611302147",
@@ -270,7 +296,7 @@
         "region": "La Araucanía",
         "name": "La Araucanía",
         "incidents": 12,
-        "customer_hours": 905191,
+        "customer_hours": 905326,
         "coverage": 0.61,
         "largest": {
           "id": "grid-sec-chile-senapred-la-araucania-202612121124",
@@ -304,7 +330,7 @@
         "region": "Coquimbo",
         "name": "Coquimbo",
         "incidents": 5,
-        "customer_hours": 221720,
+        "customer_hours": 221730,
         "coverage": 0.61,
         "largest": {
           "id": "grid-sec-chile-senapred-coquimbo-202612051708",
@@ -321,7 +347,7 @@
         "region": "Arica y Parinacota",
         "name": "Arica y Parinacota",
         "incidents": 2,
-        "customer_hours": 162958,
+        "customer_hours": 162962,
         "coverage": 0.61,
         "largest": {
           "id": "grid-sec-chile-senapred-arica-y-parinacota-202611220812",
@@ -338,7 +364,7 @@
         "region": "Central southern England",
         "name": "Central southern England (SSEN, SEPD)",
         "incidents": 1,
-        "customer_hours": 155298,
+        "customer_hours": 155307,
         "coverage": 0.67,
         "largest": {
           "id": "grid-ssen-powertrack-central-southern-england-202611221013",
@@ -368,7 +394,7 @@
         "region": "Antofagasta",
         "name": "Antofagasta",
         "incidents": 7,
-        "customer_hours": 174294,
+        "customer_hours": 174295,
         "coverage": 0.61,
         "largest": {
           "id": "grid-sec-chile-senapred-antofagasta-202611271856",
@@ -402,7 +428,7 @@
         "region": "Ñuble",
         "name": "Ñuble",
         "incidents": 7,
-        "customer_hours": 324288,
+        "customer_hours": 324304,
         "coverage": 0.61,
         "largest": {
           "id": "grid-sec-chile-senapred-nuble-202611262306",
@@ -419,7 +445,7 @@
         "region": "Maule",
         "name": "Maule",
         "incidents": 10,
-        "customer_hours": 760810,
+        "customer_hours": 760878,
         "coverage": 0.61,
         "largest": {
           "id": "grid-sec-chile-senapred-maule-202612120736",
@@ -436,7 +462,7 @@
         "region": "Atacama",
         "name": "Atacama",
         "incidents": 3,
-        "customer_hours": 137350,
+        "customer_hours": 137351,
         "coverage": 0.61,
         "largest": {
           "id": "grid-sec-chile-senapred-atacama-202612150413",
@@ -453,7 +479,7 @@
         "region": "Los Ríos",
         "name": "Los Ríos",
         "incidents": 3,
-        "customer_hours": 542480,
+        "customer_hours": 542605,
         "coverage": 0.61,
         "largest": {
           "id": "grid-sec-chile-senapred-los-rios-202612121333",
@@ -470,7 +496,7 @@
         "region": "Santiago Metropolitan",
         "name": "Santiago Metropolitan",
         "incidents": 20,
-        "customer_hours": 1475480,
+        "customer_hours": 1475570,
         "coverage": 0.61,
         "largest": {
           "id": "grid-sec-chile-senapred-santiago-metropolitan-202612120736",
@@ -587,7 +613,7 @@
         "region": "Biobío",
         "name": "Biobío",
         "incidents": 8,
-        "customer_hours": 501227,
+        "customer_hours": 501254,
         "coverage": 0.61,
         "largest": {
           "id": "grid-sec-chile-senapred-biobio-202612022119",
@@ -681,7 +707,7 @@
         "region": "British Columbia",
         "name": "British Columbia",
         "incidents": 11,
-        "customer_hours": 1538611,
+        "customer_hours": 1538686,
         "coverage": 0.68,
         "largest": {
           "id": "grid-bchydro-british-columbia-202612100627",
@@ -753,7 +779,7 @@
         "region": "Tarapacá",
         "name": "Tarapacá",
         "incidents": 3,
-        "customer_hours": 111156,
+        "customer_hours": 111169,
         "coverage": 0.61,
         "largest": {
           "id": "grid-sec-chile-senapred-tarapaca-202611261642",
@@ -770,7 +796,7 @@
         "region": "Valparaíso",
         "name": "Valparaíso",
         "incidents": 9,
-        "customer_hours": 461343,
+        "customer_hours": 461413,
         "coverage": 0.61,
         "largest": {
           "id": "grid-sec-chile-senapred-valparaiso-202612101553",
@@ -787,7 +813,7 @@
         "region": "Los Lagos",
         "name": "Los Lagos",
         "incidents": 9,
-        "customer_hours": 973609,
+        "customer_hours": 973733,
         "coverage": 0.61,
         "largest": {
           "id": "grid-sec-chile-senapred-los-lagos-202612121640",
@@ -821,7 +847,7 @@
         "region": "Massachusetts",
         "name": "Massachusetts",
         "incidents": 1,
-        "customer_hours": 178059,
+        "customer_hours": 178070,
         "coverage": 0.67,
         "largest": {
           "id": "grid-eversource-massachusetts-202611270454",
@@ -915,7 +941,7 @@
         "region": "Pennsylvania",
         "name": "Pennsylvania",
         "incidents": 9,
-        "customer_hours": 6652748,
+        "customer_hours": 6652806,
         "coverage": 0.6,
         "largest": {
           "id": "grid-pema-pa-pennsylvania-202612141800",
@@ -932,7 +958,7 @@
         "region": "Maryland",
         "name": "Maryland",
         "incidents": 3,
-        "customer_hours": 3623578,
+        "customer_hours": 3623593,
         "coverage": 0.61,
         "largest": {
           "id": "grid-mdem-md-maryland-202611261416",
@@ -949,7 +975,7 @@
         "region": "Oregon",
         "name": "Oregon",
         "incidents": 3,
-        "customer_hours": 161062,
+        "customer_hours": 161407,
         "coverage": 0.67,
         "largest": {
           "id": "grid-pacific-power-oregon-202611301445",
@@ -1000,7 +1026,7 @@
         "region": "Los Angeles",
         "name": "Los Angeles",
         "incidents": 2,
-        "customer_hours": 137795,
+        "customer_hours": 137797,
         "coverage": 0.67,
         "largest": {
           "id": "grid-ladwp-los-angeles-202612020301",
@@ -1017,7 +1043,7 @@
         "region": "Endeavour Energy area",
         "name": "Western Sydney, Illawarra and South Coast (NSW)",
         "incidents": 5,
-        "customer_hours": 329104,
+        "customer_hours": 329109,
         "coverage": 0.67,
         "largest": {
           "id": "grid-endeavour-energy-endeavour-energy-area-202612150441",
@@ -1081,7 +1107,7 @@
         "region": "New Hampshire",
         "name": "New Hampshire",
         "incidents": 3,
-        "customer_hours": 516068,
+        "customer_hours": 516377,
         "coverage": 0.67,
         "largest": {
           "id": "grid-eversource-new-hampshire-202612170909",
@@ -1098,7 +1124,7 @@
         "region": "South West",
         "name": "South West England (NGED)",
         "incidents": 1,
-        "customer_hours": 87256,
+        "customer_hours": 87275,
         "coverage": 0.55,
         "largest": {
           "id": "grid-nged-live-power-cuts-south-west-202612090952",
@@ -1128,7 +1154,7 @@
         "region": "Utah",
         "name": "Utah",
         "incidents": 1,
-        "customer_hours": 93928,
+        "customer_hours": 93931,
         "coverage": 0.67,
         "largest": {
           "id": "grid-rocky-mountain-power-utah-202612091952",
@@ -1145,7 +1171,7 @@
         "region": "Aysén",
         "name": "Aysén",
         "incidents": 1,
-        "customer_hours": 41597,
+        "customer_hours": 41601,
         "coverage": 0.61,
         "largest": {
           "id": "grid-sec-chile-senapred-aysen-202612121134",
@@ -1162,7 +1188,7 @@
         "region": "West Midlands",
         "name": "West Midlands (NGED)",
         "incidents": 1,
-        "customer_hours": 87602,
+        "customer_hours": 87614,
         "coverage": 0.55,
         "largest": {
           "id": "grid-nged-live-power-cuts-west-midlands-202612151241",
@@ -1720,7 +1746,7 @@
         "region": "North of Scotland",
         "name": "North of Scotland (SSEN, SHEPD)",
         "incidents": 0,
-        "customer_hours": 43998,
+        "customer_hours": 43999,
         "coverage": 0.67,
         "largest": null,
         "causes": [],
@@ -1731,7 +1757,7 @@
         "region": "South Wales",
         "name": "South Wales (NGED)",
         "incidents": 0,
-        "customer_hours": 34827,
+        "customer_hours": 34856,
         "coverage": 0.55,
         "largest": null,
         "causes": [],
@@ -1742,7 +1768,7 @@
         "region": "East Midlands",
         "name": "East Midlands (NGED)",
         "incidents": 0,
-        "customer_hours": 88097,
+        "customer_hours": 88111,
         "coverage": 0.55,
         "largest": null,
         "causes": [],
@@ -1786,7 +1812,7 @@
         "region": "Nashville",
         "name": "Nashville and Middle Tennessee (NES)",
         "incidents": 0,
-        "customer_hours": 32100,
+        "customer_hours": 32123,
         "coverage": 0.67,
         "largest": null,
         "causes": [],
@@ -1808,7 +1834,7 @@
         "region": "Idaho",
         "name": "Idaho (south-east)",
         "incidents": 0,
-        "customer_hours": 29187,
+        "customer_hours": 29188,
         "coverage": 0.67,
         "largest": null,
         "causes": [],
@@ -1819,7 +1845,7 @@
         "region": "Washington",
         "name": "Washington (south-central)",
         "incidents": 0,
-        "customer_hours": 4381,
+        "customer_hours": 4407,
         "coverage": 0.67,
         "largest": null,
         "causes": [],
@@ -3282,7 +3308,7 @@
     },
     "entsoe": {
       "ok": false,
-      "error": "http_599"
+      "error": "timeout"
     },
     "reg-rwanda": {
       "ok": true,

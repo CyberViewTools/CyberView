@@ -1,40 +1,62 @@
 {
- "id": "eclypsium-linux-pam-backdoors-network-edge-2026-12",
- "title": "Eclypsium says attackers who target network gear also backdoor Linux PAM on nearby servers",
- "category": "report",
- "status": "confirmed",
- "severity": 2,
- "date": "2026-12-17",
- "date_note": "The Eclypsium post is dated 17 December and gives no earlier day for its analysis.",
- "first_seen": "2026-12-17T19:19:38Z",
- "updated_at": "2026-12-17T19:19:38Z",
- "org": "Eclypsium",
- "sector": "Cross-sector",
- "sectors": {"values": ["cross-sector"], "basis": "inferred"},
- "surface": {"value": "unknown", "basis": "inferred"},
- "country": "United States",
- "place": "United States",
- "pin_type": "researcher",
- "geo_basis": "Eclypsium is the publisher of the research; the post names no location",
- "lat": 39.8283,
- "lng": -98.5795,
- "actor": "",
- "attack": [],
- "products": [],
- "tags": ["malware", "identity"],
- "cves": [],
- "summary": "Eclypsium says China-nexus groups that attack network appliances have also tampered with Linux Pluggable Authentication Modules (PAM) on nearby servers to capture passwords and keep access. The post says public reports describe the backdoors on those servers, not on the appliances. It cites Sygnia's finding of nine distinct backdoored builds of pam_unix.so in a segregated critical infrastructure network.",
- "plain": "Eclypsium says attackers who break into network gear have also altered the Linux login system on nearby servers to steal passwords and stay in. It cites Sygnia's finding of nine backdoored builds of one login module.",
- "exec": "Eclypsium says backdoored login modules on servers near network appliances can capture passwords and keep attackers inside, so resetting passwords alone may not remove them.",
- "action": "Eclypsium advises auditing /etc/pam.d and /etc/ld.so.preload, verifying PAM modules against vendor packages, alerting on changes to them, and requiring multi-factor authentication for administrative access.",
- "validation": {
-  "state": "single_source",
-  "checked_at": "2026-12-17T19:19:38Z",
-  "note": "Only Eclypsium's own research post was read; it relays reports by Sygnia and others that were not opened."
- },
- "source_tier": "primary",
- "sources": [
-  {"name": "Eclypsium", "url": "https://eclypsium.com/blog/linux-pam-backdoors-network-edge/", "published": "2026-12-17"}
- ],
- "evidence": []
+  "title": "Eclypsium says attackers who target network gear also backdoor Linux PAM on nearby servers",
+  "category": "report",
+  "status": "confirmed",
+  "severity": 2,
+  "date": "2026-12-17",
+  "date_note": "The Eclypsium post is dated 17 December and gives no earlier day for its analysis.",
+  "first_seen": "2026-12-17T19:19:38Z",
+  "updated_at": "2026-12-17T19:19:38Z",
+  "org": "Eclypsium",
+  "sector": "Cross-sector",
+  "sectors": {
+    "values": [
+      "cross-sector"
+    ],
+    "basis": "inferred"
+  },
+  "surface": {
+    "value": "unknown",
+    "basis": "inferred"
+  },
+  "country": "United States",
+  "place": "United States",
+  "pin_type": "researcher",
+  "geo_basis": "Eclypsium is the publisher of the research; the post names no location",
+  "lat": 39.8283,
+  "lng": -98.5795,
+  "actor": "",
+  "attack": [],
+  "products": [],
+  "tags": [
+    "malware",
+    "identity"
+  ],
+  "cves": [],
+  "summary": "Eclypsium says China-nexus groups that attack network appliances have also tampered with Linux Pluggable Authentication Modules (PAM) on nearby servers to capture passwords and keep access. The post says public reports describe the backdoors on those servers, not on the appliances. It cites Sygnia's finding of nine distinct backdoored builds of pam_unix.so in a segregated critical infrastructure network.",
+  "plain": "Eclypsium says attackers who break into network gear have also altered the Linux login system on nearby servers to steal passwords and stay in. It cites Sygnia's finding of nine backdoored builds of one login module.",
+  "exec": "Eclypsium says backdoored login modules on servers near network appliances can capture passwords and keep attackers inside, so resetting passwords alone may not remove them.",
+  "action": "Eclypsium advises auditing /etc/pam.d and /etc/ld.so.preload, verifying PAM modules against vendor packages, alerting on changes to them, and requiring multi-factor authentication for administrative access.",
+  "validation": {
+    "state": "single_source",
+    "checked_at": "2026-12-17T19:19:38Z",
+    "note": "Only Eclypsium's own research post was read; it relays reports by Sygnia and others that were not opened."
+  },
+  "source_tier": "primary",
+  "sources": [
+    {
+      "name": "Eclypsium",
+      "url": "https://eclypsium.com/blog/linux-pam-backdoors-network-edge/",
+      "published": "2026-12-17"
+    }
+  ],
+  "evidence": [],
+  "review": {
+    "state": "passed",
+    "at": "2026-12-17T19:23:31Z",
+    "first_at": "2026-12-17T19:23:31Z",
+    "note": "Compared title, date, China-nexus, nine pam_unix.so builds and action list with the Eclypsium post",
+    "flags": []
+  },
+  "qa_checked_at": "2026-12-17T19:23:31Z"
 }

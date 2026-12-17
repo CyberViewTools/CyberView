@@ -1,5 +1,5 @@
 {
-  "title": "PHP Foundation announces security release for all supported PHP versions on 17 December, highest severity critical",
+  "title": "PHP releases security fixes for all supported branches on 17 December, including critical-rated flaws",
   "category": "vuln",
   "status": "confirmed",
   "severity": 2,
@@ -12,8 +12,15 @@
   "products": [
     "PHP"
   ],
-  "cves": [],
-  "tags": [],
+  "cves": [
+    "CVE-2026-150691",
+    "CVE-2026-150630",
+    "CVE-2026-128988",
+    "CVE-2026-151070"
+  ],
+  "tags": [
+    "rce"
+  ],
   "country": "",
   "place": "",
   "pin_type": "none",
@@ -21,13 +28,19 @@
   "lat": null,
   "lng": null,
   "sector": "Technology",
-  "summary": "The PHP maintainers' advisory, reported by The Hacker News, says a release on 17 December between 2:00 and 2:30 p.m. UTC will address security vulnerabilities affecting all supported PHP versions. The advisory states that the highest severity is critical, and that the critical-rated issues require non-default configuration or uncommon setups. The article does not say these issues are being exploited.",
-  "plain": "PHP's maintainers announced a security update for all supported PHP versions, with at least one critical-rated issue. They say the critical issues need non-default or uncommon setups.",
-  "exec": "Organizations running PHP may need to schedule an upgrade, as the advisory says the release covers all supported PHP versions.",
-  "action": "The PHP advisory, as reported by The Hacker News, advises users to prepare to upgrade promptly once the release is published.",
+  "summary": "The PHP maintainers' advisory, reported by The Hacker News, announced a 17 December release for all supported PHP versions, with highest severity critical. GovCERT Bulgaria's notice of 17 December lists fixed versions for the 8.2 to 8.6 branches and flaws including possible remote code execution in OPcache JIT, mod_php and shell escaping. The page does not say whether any are exploited.",
+  "plain": "PHP released updates for all supported branches. GovCERT Bulgaria lists flaws that could allow remote code execution in some setups; its page does not say they are exploited.",
+  "exec": "Organizations running PHP should plan an upgrade: GovCERT Bulgaria lists fixed versions for the 8.2 to 8.6 branches.",
+  "action": "GovCERT Bulgaria's notice lists fixed versions for each PHP branch (8.2 to 8.6); upgrade to the fixed version for your branch.",
   "impact": "",
-  "source_tier": "established",
+  "source_tier": "primary",
   "sources": [
+    {
+      "name": "GovCERT Bulgaria",
+      "url": "https://www.govcert.bg/warnings/php-security-update-17-12-2026/",
+      "published": "2026-12-17",
+      "read_depth": "full"
+    },
     {
       "name": "The Hacker News",
       "url": "https://thehackernews.com/2026/12/to-me-my-php-admins-get-ready-for.html",
@@ -42,8 +55,8 @@
   "evidence": [],
   "validation": {
     "state": "corroborated",
-    "checked_at": "2026-12-17T10:19:21Z",
-    "note": "The Hacker News and Aikido, two independent publishers, each state that PHP announced a critical-severity security release for all supported branches on 17 December between 14:00 and 14:30 UTC; php.net's own page was not read."
+    "checked_at": "2026-12-17T16:46:13Z",
+    "note": "GovCERT Bulgaria (a government CERT), The Hacker News and Aikido state the 17 December PHP security release; php.net's own page was not read."
   },
   "sectors": {
     "values": [
@@ -56,7 +69,7 @@
     "basis": "inferred"
   },
   "first_seen": "2026-12-17T10:07:36Z",
-  "updated_at": "2026-12-17T10:19:21Z",
+  "updated_at": "2026-12-17T16:46:13Z",
   "review": {
     "state": "passed",
     "at": "2026-12-17T10:11:49Z",

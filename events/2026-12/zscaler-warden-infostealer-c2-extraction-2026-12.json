@@ -14,16 +14,30 @@
   "geo_basis": "Zscaler headquarters; the research publisher, not a victim",
   "pin_type": "researcher",
   "actor": "",
-  "summary": "Zscaler ThreatLabz published research on Warden, a Rust-based infostealer that, according to the post, has been sold on Russian-speaking underground forums since July 2026. ThreatLabz says Warden's string keys and constants change between builds, and describes a parser it built with Unicorn emulation and the Miasm framework to extract its C2 configuration. It lists a Zscaler detection name and two sample hashes.",
-  "plain": "Zscaler researchers explain how they pull command-and-control details out of Warden, a data-stealing program sold on underground forums, even though its code changes between builds.",
-  "exec": "Zscaler says Warden's code changes between builds, which complicates signature-based detection.",
+  "summary": "Zscaler ThreatLabz published research on Warden, a Rust-based infostealer that, according to the post, has been sold on Russian-speaking underground forums since July 2026. ThreatLabz says Warden changes its decryption constants and character set with every build, and describes a parser it built with Unicorn emulation and the Miasm framework to extract its C2 configuration. It lists a Zscaler detection name and two sample hashes.",
+  "plain": "Zscaler researchers explain how they pull command-and-control details out of Warden, a data-stealing program sold on underground forums, which changes its decryption constants and character set with every build.",
+  "exec": "Zscaler says Warden changes its decryption constants and character set with every build.",
   "action": "Zscaler ThreatLabz lists detection name Win64.PWS.Warden and two SHA256 sample hashes in its post; use them to hunt for Warden.",
-  "attack": ["infostealer"],
-  "products": ["Warden"],
-  "tags": ["malware"],
+  "attack": [
+    "infostealer"
+  ],
+  "products": [
+    "Warden"
+  ],
+  "tags": [
+    "malware"
+  ],
   "cves": [],
-  "sectors": {"values": ["cross-sector"], "basis": "inferred"},
-  "surface": {"value": "endpoint", "basis": "inferred"},
+  "sectors": {
+    "values": [
+      "cross-sector"
+    ],
+    "basis": "inferred"
+  },
+  "surface": {
+    "value": "endpoint",
+    "basis": "inferred"
+  },
   "sources": [
     {
       "name": "Zscaler ThreatLabz",
@@ -34,7 +48,7 @@
   "evidence": [
     {
       "url": "https://www.zscaler.com/blogs/security-research/automated-c2-extraction-warden-information-stealer",
-      "quote": "Warden is a Rust-based infostealer that has been sold on Russian-speaking underground forums since July 2026."
+      "quote": "Warden is an infostealer written in Rust that has been sold on Russian-speaking underground forums since July 2026."
     }
   ],
   "source_tier": "primary",
@@ -44,5 +58,17 @@
     "note": "Only the vendor's own research post was read; it is the primary source for its own findings. No independent publisher was searched for."
   },
   "first_seen": "2026-12-17T18:06:39Z",
-  "updated_at": "2026-12-17T18:06:39Z"
+  "updated_at": "2026-12-17T18:10:18Z",
+  "review": {
+    "state": "corrected",
+    "at": "2026-12-17T18:10:28Z",
+    "first_at": "2026-12-17T18:10:28Z",
+    "note": "Stronger than the source: the post says decryption constants and character set change with every build, not string keys or code; removed the unsupported claim about signature detection in exec; evidence quote now matches the page wording",
+    "flags": [],
+    "categories": [
+      "overstated",
+      "unsourced"
+    ]
+  },
+  "qa_checked_at": "2026-12-17T18:10:28Z"
 }

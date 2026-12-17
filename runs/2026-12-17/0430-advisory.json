@@ -1,0 +1,31 @@
+{
+  "job": "advisory",
+  "started_at": "2026-12-17T04:28:00Z",
+  "finished_at": "2026-12-17T04:46:00Z",
+  "model": "claude-sonnet-5-5",
+  "searches": ["q.mjs find --cat vuln --sev 3 --since 2026-12-10"],
+  "pages_read": [
+    {"url": "https://www.fortiguard.com/psirt/FG-IR-26-280", "title": "FortiWeb FG-IR-26-280", "used_in": "CVE-2026-142383"},
+    {"url": "https://www.drupal.org/sa-core-2026-020", "title": "SA-CORE-2026-020", "used_in": "CVE-2026-154269"},
+    {"url": "https://trust.barracuda.com/security/cve-2026-151754", "title": "Barracuda ESG CVE-2026-151754", "used_in": "CVE-2026-151754"},
+    {"url": "https://httpd.apache.org/security/vulnerabilities_24.html", "title": "Apache httpd 2.4 vulnerabilities", "used_in": "CVE-2024-38474"}
+  ],
+  "added": [],
+  "updated": [],
+  "skipped": [
+    {"title": "CVE-2026-145705 Windows HTTP.sys", "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145705", "reason": "MSRC page loads only a title (JavaScript-only)"},
+    {"title": "CVE-2026-120017 SAP NetWeaver", "url": "https://me.sap.com/notes/3849308", "reason": "SAP note needs a login; not read"},
+    {"title": "CVE-2026-86934 Claris FileMaker Server", "url": "https://support.claris.com/s/answerview?anum=000049217&language=en_US", "reason": "page loads only a script error"},
+    {"title": "CVE-2026-41225 F5 BIG-IP", "url": "https://my.f5.com/manage/s/article/K000160916", "reason": "page loads only a script error; retried once"}
+  ],
+  "open_leads": [
+    {"title": "CVE-2026-145705", "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145705", "note": "KEV 2026-12-16; vendor page unreadable", "priority": "high"},
+    {"title": "CVE-2026-120017", "url": "https://me.sap.com/notes/3849308", "note": "KEV 2026-12-16; SAP note unreadable", "priority": "high"},
+    {"title": "CVE-2026-86934", "url": "https://support.claris.com/s/answerview?anum=000049217&language=en_US", "note": "KEV 2026-12-16; retry", "priority": "medium"},
+    {"title": "CVE-2026-41225", "url": "https://my.f5.com/manage/s/article/K000160916", "note": "KEV 2026-12-16; retry", "priority": "medium"},
+    {"title": "Older KEV entries without guides (e.g. CVE-2026-102764, CVE-2026-104935, CVE-2026-111497, CVE-2026-88779)", "url": "", "note": "not reached; 8-guide limit not the constraint, turns spent on vendor pages", "priority": "low"},
+    {"title": "Trellix HX Console flaws, Cisco ASA CVE-2026-131524 (has guide), Apple CVE-2026-112445", "url": "", "note": "sev 3 events not checked for guides", "priority": "low"}
+  ],
+  "failed_sites": ["msrc.microsoft.com", "me.sap.com", "support.claris.com", "my.f5.com"],
+  "notes": "Wrote 4 guides: CVE-2026-142383, CVE-2026-154269, CVE-2026-151754, CVE-2024-38474 (Apache page read in part, depth summary). CVE-2024-38474 kev record exists. The exact exploit status of CVE-2026-142383 per Fortinet: not marked exploited on its page."
+}

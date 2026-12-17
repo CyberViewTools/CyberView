@@ -15,12 +15,14 @@
   "pin_type": "none",
   "actor": "",
   "summary": "Endor Labs says it found two vulnerabilities in the Odysseus AI workspace: a prompt injection in scheduled check-ins, rated critical by the advisory, and a document-title cross-site scripting flaw, rated moderate. Per Endor Labs, versions 1.0.3 and earlier are affected and the fix is in the interim development build 1.0.4-dev.s1. It says the stable branch and 1.0.3 image remain affected as of 16 December.",
-  "plain": "Security firm Endor Labs says two flaws in the Odysseus AI workspace could let a news headline trick it into running commands. A fix exists only in an interim development build.",
+  "plain": "Security firm Endor Labs says it found two flaws in the Odysseus AI workspace, one a prompt injection in scheduled check-ins. A fix exists only in an interim development build.",
   "exec": "Endor Labs says the stable Odysseus release remains affected as of 16 December; the fix is in an interim development build.",
-  "action": "Endor Labs' article points to the interim security build 1.0.4-dev.s1 as the fix; its guidance on dev-tracking deployments is inconsistent, so check the project's advisories before updating.",
+  "action": "Endor Labs says the interim security build 1.0.4-dev.s1 fixes both flaws; if you cannot update, it says the advisories suggest limiting scheduled task creation to trusted administrators.",
   "tags": [],
   "cves": [],
-  "products": ["Odysseus"],
+  "products": [
+    "Odysseus"
+  ],
   "attack": [],
   "sources": [
     {
@@ -42,7 +44,28 @@
     }
   ],
   "first_seen": "2026-12-17T06:53:01Z",
-  "updated_at": "2026-12-17T06:53:01Z",
-  "sectors": { "values": ["cross-sector"], "basis": "inferred" },
-  "surface": { "value": "web-app", "basis": "inferred" }
+  "updated_at": "2026-12-17T06:57:12Z",
+  "sectors": {
+    "values": [
+      "cross-sector"
+    ],
+    "basis": "inferred"
+  },
+  "surface": {
+    "value": "web-app",
+    "basis": "inferred"
+  },
+  "review": {
+    "state": "corrected",
+    "at": "2026-12-17T06:57:19Z",
+    "first_at": "2026-12-17T06:57:19Z",
+    "note": "plain said a news headline could trick it into running commands (not in source; command execution from XSS unverified): reworded; action advice made sourced to Endor Labs",
+    "flags": [],
+    "categories": [
+      "unsourced",
+      "action",
+      "misstated"
+    ]
+  },
+  "qa_checked_at": "2026-12-17T06:57:19Z"
 }

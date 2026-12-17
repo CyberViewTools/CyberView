@@ -1,50 +1,50 @@
 {
- "generated_at": "2026-12-16T12:00:00Z",
- "date": "2026-12-16",
- "headline": "VMware vCenter flaw CVE-2026-123903 is exploited; CISA's deadline to patch is 18 December",
- "plain_summary": "An authentication flaw in VMware vCenter is being exploited, and CISA lists it as a known exploited flaw with a patch deadline of 18 December. One analysis says an attacker dumped the directory of user accounts in 69 seconds, but that comes from a single analyst's report. Oracle and Samba also released fixes for serious flaws. Anyone running these products should apply the updates.",
- "items": [
-  {
-   "title": "VMware vCenter CVE-2026-123903 exploited; CISA lists it",
-   "why": "CISA added the authentication bypass (CVSS 9.8) to its exploited-flaws catalogue on 15 December, and Hive Pro reports the SSO directory was dumped.",
-   "action": "Broadcom lists fixes in the CVE record: vCenter 9.1.2, 9.0.2.0300 and 8.0 U3m, and VMware Cloud Foundation 5.2.5. Apply the fix for your version.",
-   "event_id": "vmware-vcenter-cve-2026-123903-exploited-sso-directory-2026-12"
-  },
-  {
-   "title": "Oracle Database XML DB flaw CVE-2026-127507 fixed",
-   "why": "An unauthenticated attacker with HTTPS access can compromise the XML Database component; it is not in CISA's exploited-flaws catalogue.",
-   "action": "KrCERT/CC advises users of affected versions to update to the fixed version; versions older than those listed may also be affected.",
-   "event_id": "kisa-oracle-database-cve-2026-127507-2026-12"
-  },
-  {
-   "title": "Samba AD DC flaw CVE-2026-58221 allows domain takeover",
-   "why": "A low-privilege domain user can add themselves to protected administrator groups; no exploitation is rated, though a public proof of concept is reported.",
-   "action": "The Samba advisory says no workaround is known and recommends applying the security updates or patches as soon as possible; it also suggests enabling the dsdb_audit log levels to identify accounts making the changes.",
-   "event_id": "samba-ad-dc-cve-2026-58221-ldb-special-records-takeover-2026-12"
-  },
-  {
-   "title": "Emergency IIS update KB5143579 fails on some Windows 11",
-   "why": "Microsoft confirmed the update for the NemesIIS flaw can fail with error 0x800f081f and has no official workaround yet.",
-   "action": "No action needed; for awareness. Microsoft says it has no official workaround yet and has promised more information, per Winfuture.",
-   "event_id": "microsoft-kb5143579-oob-update-install-failure-2026-12"
-  },
-  {
-   "title": "Terre des hommes donor data stolen via contractor's provider",
-   "why": "The charity says its own systems were not breached; the data came from a contractor's provider, and bank, card and password data were not affected.",
-   "action": "Terre des hommes advises being wary of phishing, distrusting unexpected calls, emails or SMS, verifying the sender, and not opening suspicious links or attachments.",
-   "event_id": "terre-des-hommes-donor-data-contractor-provider-2026-12"
-  },
-  {
-   "title": "Hong Kong proposes 48-hour data breach notification",
-   "why": "Proposals sent to the Legislative Council on 16 December would add fines of up to HK$8 million, or 10% of local turnover where that turnover exceeds HK$80 million; it is not yet law.",
-   "action": "General advice: organizations handling Hong Kong residents' data may want to check whether they can report a breach within 48 hours; the proposal is not yet law.",
-   "event_id": "hk-pdpo-mandatory-breach-notification-48-hours-proposal-2026-12"
-  },
-  {
-   "title": "Australia to hold virtual national cabinet on AI and cyber attacks",
-   "why": "The prime minister said the meeting follows the Woolworths and Australia Post hacks, and that the Australian Signals Directorate has not suggested China is behind them.",
-   "action": "No action needed; for awareness.",
-   "event_id": "australia-national-cabinet-cyberattacks-ai-2026-12"
-  }
- ]
+  "generated_at": "2026-12-17T01:20:00Z",
+  "date": "2026-12-17",
+  "headline": "Four exploited flaws in Cisco, VMware, SAP and Microsoft IIS have patches due or urgent now.",
+  "plain_summary": "Several widely used products are being attacked through confirmed flaws: Cisco firewalls, VMware vCenter, SAP NetWeaver and Microsoft's ASP.NET on IIS web servers. Fixes exist for each. For the Microsoft flaw, patching does not remove an attacker who is already inside. Separately, a vendor breach exposed data on about 148,000 VodafoneZiggo customers and employees. Organizations running these products should act now.",
+  "items": [
+    {
+      "title": "Cisco ASA and FTD VPN flaw CVE-2026-131524 is under active exploitation",
+      "why": "Cisco says an unauthenticated attacker could run code as root, it learned of exploitation in November 2026, and no workarounds exist.",
+      "action": "Cisco strongly recommends upgrading to a fixed release; use the Cisco Software Checker for release-specific fixes, as Cisco's advisory directs.",
+      "event_id": "cisco-asa-ftd-vpn-rce-cve-2026-131524-exploited-2026-12-16"
+    },
+    {
+      "title": "VMware vCenter auth bypass CVE-2026-123903 exploited; CISA lists it",
+      "why": "A report says an attacker dumped the SSO directory within 69 seconds, and the CISA deadline is 18 December.",
+      "action": "Broadcom lists fixes in the CVE record: vCenter 9.1.2, 9.0.2.0300 and 8.0 U3m, and VMware Cloud Foundation 5.2.5. Apply the fix for your version.",
+      "event_id": "vmware-vcenter-cve-2026-123903-exploited-sso-directory-2026-12"
+    },
+    {
+      "title": "SAP NetWeaver CVSS 10.0 flaw CVE-2026-120017 exploited, Onapsis says",
+      "why": "Forged SAML responses naming the users DDIC and SAP* were seen, SAP states there is no workaround, and CISA's deadline is 19 December.",
+      "action": "Onapsis advises applying SAP's security note for this flaw now, restricting internet access to /sap/saml2/ endpoints where SAML SSO is not needed, and assessing for compromise systems that were reachable and unpatched since 10 November 2026.",
+      "event_id": "sap-netweaver-cve-2026-120017-exploited-onapsis"
+    },
+    {
+      "title": "ASP.NET flaw CVE-2026-142748 (NemesIIS) is actively exploited",
+      "why": "The UK NCSC warned of exploitation on 9 December, and Huntress counts 3,247 servers in about 2,945 organizations impacted.",
+      "action": "As the NCSC urges (per Reuters), install Microsoft's security updates and follow its mitigation guidance; Arctic Wolf notes patching alone does not remediate an existing compromise.",
+      "event_id": "dotnet-aspnet-cve-2026-142748-ncsc-warning-2026-12"
+    },
+    {
+      "title": "Trend Micro partner portal data leaked from an IIS server in NemesIIS attacks",
+      "why": "A security vendor is among the victims; Trend Micro says it reset affected passwords and has confirmed no unauthorized logins using the leaked data.",
+      "action": "As Security Affairs advises, change the exposed password anywhere else it was reused and watch for phishing emails impersonating Trend Micro.",
+      "event_id": "trend-micro-partner-portal-password-leak-2026-12"
+    },
+    {
+      "title": "VodafoneZiggo vendor breach exposes data of about 148,000 people",
+      "why": "Techzine reports a third-party vendor attack exposed voucher-programme data, and that the data may already have been copied.",
+      "action": "VodafoneZiggo advises: \"We advise them to be extra vigilant for potentially fraudulent messages and phone calls.\"",
+      "event_id": "vodafoneziggo-frontwave-voucher-vendor-breach-2026-12"
+    },
+    {
+      "title": "Hong Kong proposes 48-hour mandatory data breach notification",
+      "why": "Proposals submitted on 16 December would set fines of up to HK$8 million, or 10% of local turnover above HK$80 million; the proposal is not yet law.",
+      "action": "General advice: organizations handling Hong Kong residents' data may want to check whether they can report a breach within 48 hours; the proposal is not yet law.",
+      "event_id": "hk-pdpo-mandatory-breach-notification-48-hours-proposal-2026-12"
+    }
+  ]
 }

@@ -1,45 +1,46 @@
 {
- "generated_at": "2026-12-16T13:05:00Z",
+ "generated_at": "2026-12-17T12:10:00Z",
  "items": [
   {
    "event_id": "dotnet-aspnet-cve-2026-142748-ncsc-warning-2026-12",
    "basis": "stated",
    "direct": [
-    "The UK NCSC and CISA say ASP.NET flaw CVE-2026-142748 (NemesIIS) in .NET Framework is actively exploited. Kaspersky says attacks on more than a thousand organizations began within hours of the fix, and Wiz found payloads on more than 6,000 cloud VMs by Dec 13 (stated)."
+    "The UK NCSC and CISA say ASP.NET flaw CVE-2026-142748 (NemesIIS) in .NET Framework is actively exploited. AhnLab collected 7,366 webshells from Dec 9 to 16 and says attacks had not declined a week after the fix (stated)."
    ],
    "downstream": [
-    "US government bodies targeted using NemesIIS and the ARTEX kit, per The Register; Reuters' review of attacker records lists about 80 (stated).",
-    "Trend Micro says partner portal data, including passwords, leaked from an IIS server in NemesIIS attacks; CronUp confirms three Chilean intrusions (stated).",
-    "ESET found a self-spreading worm that exploits the flaw, and ThreatDown saw one exploitation reach ransomware in 57 seconds (stated).",
-    "Remote-access tools and stolen secrets let attackers return after patching (CronUp and Wiz state the risk; how often it happens is not known)."
+    "US government bodies targeted using NemesIIS and the ARTEX kit, per The Register; Trend Micro partner portal passwords leaked; CronUp confirms three Chilean intrusions (stated).",
+    "Siemens says the flaw and IIS2Bleed affect SIMATIC PCS 7 and SIMATIC IPC products, so plant networks running these Windows hosts are exposed (stated; no attacks on them are reported).",
+    "A self-spreading worm and one ransomware case 57 seconds after exploitation (stated by ESET and ThreatDown).",
+    "Webshells and remote-access tools let attackers return after patching (CronUp and Wiz state the risk; how often it happens is not known)."
    ],
    "watch_for": [
     "Breach notices that name NemesIIS, IIS2Bleed or CVE-2026-142748",
-    "Ransomware or worm infections traced to IIS servers",
-    "Partner and customer phishing using credentials leaked from vendor portals"
+    "Other industrial vendors listing affected products",
+    "Ransomware or worm infections traced to IIS servers over the holidays"
    ],
    "who_should_care": [
     "Anyone running ASP.NET on IIS that faces the internet, especially governments, courts and local councils",
+    "Operators of Siemens SIMATIC and other Windows-based industrial systems",
     "Hosting providers, cloud tenants and security vendors' partners"
    ]
   },
   {
-   "event_id": "reuters-ai-hacking-records-approx-80-us-government-bodies-2026-12",
-   "basis": "stated",
+   "event_id": "cert-eu-warns-ai-attacks-likelier-over-holidays-2026-12",
+   "basis": "inferred",
    "direct": [
-    "Reuters and The Register report that attackers using AI and the NemesIIS flaw targeted US government bodies; records left online list about 80, including NASA. The Patent Office says an intrusion attempt failed (stated)."
+    "CERT-EU says it has handled incidents at EU bodies where AI drove the attack itself, and expects AI-driven supply-chain attacks to increase in the short term; it lists eight steps to take before the year-end break (stated)."
    ],
    "downstream": [
-    "The San Diego Superior Court says it was one of several dozen agencies affected (stated by the court; that it is the same wave is inferred).",
-    "States declare emergencies and open watch centres (Missouri, Virginia); a direct response to this report is not stated."
+    "Palo Alto Networks ties extortion group Inception to the ARTEX framework, so AI-run tooling is reaching criminal extortion crews as well as state-linked groups (stated by Palo Alto; the trend is our inference).",
+    "Victims such as Allstate and Woori Bank describe AI-driven attacks (stated by each; not linked to ARTEX in our record)."
    ],
    "watch_for": [
-    "Agencies named in the records confirming or denying access",
-    "Federal guidance or emergency directives on IIS servers"
+    "Intrusions during the holiday break with short times from entry to privileged access",
+    "'Bug bounty' or similar demands after an intrusion, which Coveware calls extortion"
    ],
    "who_should_care": [
-    "US federal, state and local agencies and courts",
-    "Contractors that host government web applications"
+    "EU institutions and their suppliers",
+    "Any organization with reduced staffing over the holidays"
    ]
   },
   {
@@ -69,7 +70,7 @@
    ],
    "downstream": [
     "The Social Security Administration cut its connections to state unemployment programs (stated).",
-    "Mississippi says its shutdown was part of this activity (stated); Connecticut, Maine and Missouri also shut or restricted systems, and Maine says no payments will go out this week (stated by each; that they are the same activity is inferred).",
+    "Mississippi says its shutdown was part of this activity (stated); Connecticut, Maine and Missouri also shut or restricted systems (stated by each; that they are the same activity is inferred).",
     "Missouri declared a state of emergency over cyber threats (stated)."
    ],
    "watch_for": [
@@ -88,13 +89,13 @@
     "Reviews and loyalty provider Yotpo says a third party obtained unauthorized access to its data; the access was contained on Dec 14 (stated)."
    ],
    "downstream": [
-    "Retailers in New Zealand, Australia, the US, Finland, Canada, the UK, Ireland and Israel told customers that names, emails, phone numbers and order or cart details may be involved, including Barnes & Noble, Indigo, Wimbledon Shop, Brown Thomas Arnotts and Super-Pharm (stated by each).",
+    "Retailers and clubs in New Zealand, Australia, the US, Finland, Canada, the UK, Ireland and Israel told customers that names, emails, phone numbers and order details may be involved; on Dec 16 and 17 Liverpool FC, Scamp & Dude, Meshki, Bargain Chemist and Mocka were added (stated by each).",
     "Phishing that quotes real orders from these stores (inferred)."
    ],
    "watch_for": [
     "Further retailers naming Yotpo",
     "Yotpo publishing a cause and a customer count",
-    "Data protection authorities opening inquiries (Ireland's DPC is assessing a notification)"
+    "Data protection authorities opening inquiries"
    ],
    "who_should_care": [
     "Online retailers using Yotpo, who should rotate Yotpo API keys",
@@ -105,11 +106,11 @@
    "event_id": "woolworths-online-shopping-rewards-shut-further-incident-2026-12",
    "basis": "stated",
    "direct": [
-    "Woolworths shut online shopping and Everyday Rewards in Australia and New Zealand after a further cyber incident; sales to Dec 13 were hit by about 180 million Australian dollars (stated)."
+    "Woolworths shut online shopping and Everyday Rewards after a further cyber incident; its CEO says systems are unlikely to be restored before the new year (stated)."
    ],
    "downstream": [
-    "Supplier Inghams withdrew its FY27 guidance, estimating A$10 million to A$20 million of disruption (stated).",
-    "Some growers have not been paid for more than a week and suppliers were asked to pause dispatch, per FreshPlaza (stated).",
+    "Supplier Inghams withdrew its FY27 guidance, estimating A$10 million to A$20 million of disruption, and some growers have not been paid for more than a week (stated).",
+    "The opposition plans to summon Woolworths executives to Parliament, likely early in the new year (stated).",
     "The federal government met supermarkets and will convene a national cabinet on cyber attacks (stated; the cabinet cites the wave of attacks, not Woolworths alone)."
    ],
    "watch_for": [
@@ -119,6 +120,43 @@
    "who_should_care": [
     "Food and grocery suppliers to Australian and New Zealand retailers",
     "Woolworths customers and Everyday Rewards members"
+   ]
+  },
+  {
+   "event_id": "ontong-daejeon-card-data-leak-2026-12",
+   "basis": "stated",
+   "direct": [
+    "Daejeon and operator NICE Information & Telecommunication say card information of 12,259 Ontong Daejeon members leaked after abnormal access to the operator's server (stated)."
+   ],
+   "downstream": [
+    "Gongju says about 622 Gongju Pay users are affected and that 13,516 card records across seven local governments are suspected (stated).",
+    "Gimje says details of 18 gift cards, including CVCs, may have leaked from NICE's system (stated; that it is the same intrusion is inferred)."
+   ],
+   "watch_for": [
+    "The remaining local governments naming themselves",
+    "Card fraud on reissued or unreissued gift cards"
+   ],
+   "who_should_care": [
+    "Korean local governments and banks that issue local gift currency through NICE",
+    "Holders of local gift cards"
+   ]
+  },
+  {
+   "event_id": "sap-netweaver-cve-2026-120017-exploited-onapsis",
+   "basis": "stated",
+   "direct": [
+    "Onapsis says CVE-2026-120017, a CVSS 10.0 SAML authentication bypass in SAP NetWeaver AS ABAP with no workaround, was exploited in the second week of December with forged logins as DDIC and SAP* (stated)."
+   ],
+   "downstream": [
+    "Attackers with these accounts could read or change ERP data such as payments and supplier bank details (inferred from the accounts named)."
+   ],
+   "watch_for": [
+    "A CISA KEV listing and victims naming the flaw",
+    "Unexpected logins as DDIC or SAP* in SAP security logs"
+   ],
+   "who_should_care": [
+    "Companies running SAP NetWeaver ABAP with SAML single sign-on",
+    "SAP hosting and managed-service providers"
    ]
   },
   {
@@ -157,44 +195,6 @@
    "who_should_care": [
     "UK energy generators, networks and suppliers",
     "Operators of industrial control systems in Europe"
-   ]
-  },
-  {
-   "event_id": "canada-federal-plan-prepare-cyberattack-outages-2026-12",
-   "basis": "stated",
-   "direct": [
-    "Canada's federal government published a plan advising households to prepare for digital disruptions: cash on hand, an emergency kit, printed bank statements and a family 'safe word' for money requests (stated)."
-   ],
-   "downstream": [
-    "Customers asking banks, utilities and retailers how they would operate during an outage (inferred).",
-    "Scammers posing as government preparedness programs (inferred)."
-   ],
-   "watch_for": [
-    "Guidance aimed at businesses and critical infrastructure operators",
-    "Similar household plans from other governments (New Zealand's NEMA issued one the same day)"
-   ],
-   "who_should_care": [
-    "Canadian banks, utilities, retailers and public services",
-    "Households in Canada"
-   ]
-  },
-  {
-   "event_id": "korea-ncsc-cyber-crisis-alert-raised-caution-ai-hacking-2026-12",
-   "basis": "stated",
-   "direct": [
-    "South Korea's National Cyber Security Center raised the national cyber crisis alert from 'Interest' to 'Caution', citing AI-abusing attacks worldwide, government disruption abroad and domestic leaks (stated)."
-   ],
-   "downstream": [
-    "Public agencies are asked to run vulnerability checks, patch quickly and report signs of attack (stated).",
-    "Financial regulators add a Digital Financial Security Bureau and 24/7 monitoring for 380 smaller financial firms (stated; not said to follow from the alert)."
-   ],
-   "watch_for": [
-    "A further raise to 'Alert'",
-    "Korean agencies reporting incidents found in the checks"
-   ],
-   "who_should_care": [
-    "Korean public bodies and their IT suppliers",
-    "Companies with Korean operations"
    ]
   }
  ]

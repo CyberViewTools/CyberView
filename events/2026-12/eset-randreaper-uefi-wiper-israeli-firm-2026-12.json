@@ -1,7 +1,7 @@
 {
   "title": "ESET describes RandReaper UEFI wiper used in a March attack on an Israeli construction and manufacturing firm",
   "date": "2026-12-16",
-  "date_note": "The attack was in March; CyberScoop's article of 16 December gives no earlier day for ESET's report.",
+  "date_note": "The attack was in late March; ESET's report, published 16 December, gives no earlier day for the disclosure.",
   "category": "incident",
   "severity": 2,
   "status": "developing",
@@ -24,10 +24,10 @@
   "geo_basis": "Country as stated by CyberScoop; the firm and its city are not named",
   "pin_type": "country",
   "actor": "",
-  "summary": "CyberScoop reports that ESET researchers said a March cyberattack on an Israeli construction and manufacturing firm used a new UEFI wiper written in Rust, called RandReaper, deployed on multiple computers. ESET does not attribute it to a known group, but says the malware overlaps technically with earlier Iranian destructive campaigns. ESET does not know how the attackers got in.",
-  "plain": "ESET says a new wiper called RandReaper destroyed computers at an Israeli firm in March. ESET does not name an attacker and does not know how the intruders got in.",
-  "exec": "ESET describes a wiper that works below the operating system; it says the victim was a firm that appears to support Israeli military operations indirectly.",
-  "action": "No action needed; for awareness. CyberScoop's article gives no advice from ESET.",
+  "summary": "ESET's report says a UEFI wiper written in Rust, RandReaper, was deployed on multiple computers of an Israeli construction and manufacturing firm in late March. ESET tracks the actor as Rusty Boots, a suspected Iran-aligned actor, and says it could not attribute the activity to any known APT group. ESET does not confirm the wipe finished on any machine and says the initial access vector is unknown.",
+  "plain": "ESET says a new wiper called RandReaper was deployed on computers at an Israeli firm in March. ESET suspects an Iran-aligned actor but could not tie it to a known group, and does not know how the intruders got in.",
+  "exec": "ESET describes a wiper that works below the operating system; it says the victim was a firm with indirect ties to Israeli military activity.",
+  "action": "ESET advises that organizations make sure UEFI Secure Boot is enabled wherever possible, apply firmware updates promptly, retire unsupported hardware and monitor for unexpected changes to the boot chain and EFI System Partition.",
   "impact": "",
   "attack": [
     "malware"
@@ -38,21 +38,32 @@
   ],
   "sources": [
     {
+      "name": "ESET",
+      "url": "https://www.eset.com/blog/en/research/randreaper-uefi-wiper-targets-israeli-company/",
+      "published": "2026-12-16",
+      "read_depth": "full"
+    },
+    {
       "name": "CyberScoop",
       "url": "https://cyberscoop.com/eset-randreaper-uefi-wiper-malware-israeli-firm-iran-aligned/",
       "published": "2026-12-16",
       "read_depth": "full"
+    },
+    {
+      "name": "CyberDefence24",
+      "url": "https://cyberdefence24.pl/cyberbezpieczenstwo/cyberataki/cyberatak-na-izrael-wirus-mial-niszczyc-komputery-jeszcze-przed-startem-systemu",
+      "published": "2026-12-17"
     }
   ],
   "evidence": [],
-  "source_tier": "established",
+  "source_tier": "primary",
   "validation": {
-    "state": "single_source",
-    "checked_at": "2026-12-16T22:03:06Z",
-    "note": "Only CyberScoop's report of ESET's findings was read; a search found no second publisher and ESET's own page was not found."
+    "state": "primary",
+    "checked_at": "2026-12-17T16:11:15Z",
+    "note": "ESET's own research page was read, plus CyberScoop and CyberDefence24 relaying it."
   },
   "first_seen": "2026-12-16T22:03:06Z",
-  "updated_at": "2026-12-16T22:03:06Z",
+  "updated_at": "2026-12-17T16:11:15Z",
   "review": {
     "state": "passed",
     "at": "2026-12-16T22:07:37Z",

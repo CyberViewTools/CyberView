@@ -1,0 +1,77 @@
+{
+  "title": "Immich 3.4.3 fixes critical ExifTool code-execution flaw, German outlets report",
+  "date": "2026-12-16",
+  "date_note": "LinuxNews.de, dated 16 December 2026, is the earliest page read; it gives no release day.",
+  "category": "vuln",
+  "severity": 2,
+  "status": "confirmed",
+  "org": "Immich",
+  "sector": "Information technology",
+  "country": "Unknown",
+  "place": "Unknown",
+  "sectors": {
+    "values": [
+      "cross-sector"
+    ],
+    "basis": "inferred"
+  },
+  "surface": {
+    "value": "web-app",
+    "basis": "inferred"
+  },
+  "lat": 0,
+  "lng": 0,
+  "geo_basis": "No location is given on the pages read; no pin is drawn.",
+  "pin_type": "country",
+  "actor": "",
+  "summary": "Immich released 3.4.3, an unscheduled security update, according to LinuxNews.de. It closes a critical flaw that allows code to be run remotely when files are uploaded, through the ExifTool library. Caschys Blog says the developers urge users to update quickly. The CVE Program record for CVE-2026-151084 covers ExifTool versions 13.20 before 13.68.",
+  "plain": "A new Immich release fixes a critical flaw that could let someone run code on the server through a file upload. German outlets report that the developers urge users to update quickly.",
+  "exec": "Caschys Blog says the developers urge users to install the update quickly, most of all for instances exposed to the internet or open to uploads.",
+  "action": "Caschys Blog reports the developers urge installing Immich 3.4.3 quickly; for Docker Compose, LinuxNews.de says to update IMMICH_VERSION in the .env file.",
+  "impact": "According to LinuxNews.de, public share links with upload permission let people without an account upload files, which widens the exposure.",
+  "products": [
+    "Immich",
+    "ExifTool"
+  ],
+  "attack": [],
+  "tags": [
+    "rce"
+  ],
+  "cves": [
+    "CVE-2026-151084"
+  ],
+  "sources": [
+    {
+      "name": "LinuxNews.de",
+      "url": "https://linuxnews.de/immich-3-4-3-schliesst-kritische-sicherheitsluecke/",
+      "published": "2026-12-16",
+      "read_depth": "full"
+    },
+    {
+      "name": "Caschys Blog",
+      "url": "https://stadt-bremerhaven.de/immich-3-4-3-update-schliesst-kritische-sicherheitsluecke/",
+      "published": "2026-12-17",
+      "read_depth": "full"
+    },
+    {
+      "name": "CVE Program",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-151084",
+      "published": "2026-12-13",
+      "read_depth": "full"
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-151084",
+      "quote": "Image::ExifTool versions 13.20 through 13.68 (exclusive) evaluate Perl code from a JSON object in image metadata when copying tags."
+    }
+  ],
+  "source_tier": "established",
+  "validation": {
+    "state": "corroborated",
+    "checked_at": "2026-12-17T16:11:13Z",
+    "note": "LinuxNews.de and Caschys Blog each state the fix and the code-execution flaw; the CVE Program record was read. Immich's own release page and pull request returned 403 and were not read. The CVE record's CISA entry lists exploitation as none."
+  },
+  "first_seen": "2026-12-17T16:11:13Z",
+  "updated_at": "2026-12-17T16:11:13Z"
+}

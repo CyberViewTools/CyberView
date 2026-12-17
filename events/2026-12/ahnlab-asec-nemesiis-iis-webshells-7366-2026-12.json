@@ -7,7 +7,7 @@
   "severity": 2,
   "summary": "AhnLab's ASEC blog says the webshell files it collected totalled 7,366 from 9 to 16 December. It reports that in a seven-day honeypot, 3,451 attack requests came from 77 IPs. ASEC says Microsoft released a security update for NemesIIS (CVE-2026-142748) on 8 December, and that attacks had not declined a week later.",
   "plain": "Security firm AhnLab says it collected 7,366 webshells from 9 to 16 December in NemesIIS attacks, and that attacks had not declined a week after Microsoft's security update.",
-  "exec": "AhnLab says attacks on unpatched IIS servers using NemesIIS (CVE-2026-142748) had not declined a week after Microsoft's 8 December update.",
+  "exec": "AhnLab says attacks using NemesIIS (CVE-2026-142748) on IIS servers had not declined a week after Microsoft's 8 December update.",
   "action": "AhnLab advises applying Microsoft's 8 December 2026 .NET Framework update, blocking or restricting outside access to IIS servers that need not be exposed, and checking for recently created or changed webshell-like files.",
   "evidence": [
     {
@@ -66,21 +66,20 @@
   },
   "source_tier": "primary",
   "first_seen": "2026-12-17T06:53:00Z",
-  "updated_at": "2026-12-17T07:26:16Z",
+  "updated_at": "2026-12-17T07:33:04Z",
   "review": {
     "state": "corrected",
-    "at": "2026-12-17T06:57:20Z",
+    "at": "2026-12-17T07:33:09Z",
     "first_at": "2026-12-17T06:57:20Z",
-    "note": "action advice: removed rebooting and prioritizing not in the page, now restrict exposure and check files; plain: removed unsourced \"became public\"",
-    "flags": [
-      "no-cve-meta"
-    ],
+    "note": "stronger than the source: exec said \"unpatched\" servers, which the ASEC page does not say; removed. Date, 7,366, 3,451/77 figures, CVE, action checked against ASEC post",
+    "flags": [],
     "categories": [
+      "overstated",
       "unsourced",
-      "action"
+      "misstated"
     ]
   },
-  "qa_checked_at": "2026-12-17T06:57:20Z",
+  "qa_checked_at": "2026-12-17T07:33:09Z",
   "cve_meta": [
     {
       "id": "CVE-2026-142748",

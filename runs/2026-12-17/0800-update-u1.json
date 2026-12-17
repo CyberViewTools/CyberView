@@ -1,26 +1,48 @@
 {
   "job": "updater",
-  "started_at": "2026-12-17",
-  "finished_at": "2026-12-17",
-  "updated": [],
+  "started_at": "2026-12-17T07:55:00Z",
+  "finished_at": "2026-12-17T08:05:00Z",
+  "model": "claude-sonnet-5-5",
+  "updated": [
+    {
+      "id": "sc-first-woori-bank-data-leak-hacking-2026-12",
+      "what": "added Etnews source; summary now says both banks reported no confirmed financial transactions using the leaked data"
+    },
+    {
+      "id": "tmoney-mobility-pg-payment-data-leak-2026-12",
+      "what": "added AI Times Korea; transit unaffected, no fraud reported so far; now corroborated"
+    }
+  ],
   "unchanged": [
-    "cisa-kev-22-additions-bod-26-04-deadlines-2026-12-16",
-    "barracuda-esg-cve-2026-151754-exploited-2026-12"
+    "koreatimes SC/Woori"
   ],
   "unrelated": [],
   "pages_read": [
     {
-      "url": "https://gbhackers.com/barracuda-email-security-gateway-vulnerability/",
-      "title": "GBHackers Barracuda ESG",
-      "used_in": "unchanged"
+      "url": "https://www.etnews.com/20261217000392",
+      "used_in": "sc-first"
     },
     {
-      "url": "thaicert FortiWeb page",
-      "title": "ThaiCERT FortiWeb CVE-2026-142383",
-      "used_in": "unchanged"
+      "url": "https://www.koreatimes.co.kr/business/banking-finance/20261217/personal-info-leaked-from-2-more-banks-in-hacks",
+      "used_in": "sc-first"
+    },
+    {
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218574",
+      "used_in": "tmoney"
+    },
+    {
+      "url": "https://zdnet.co.kr/view/?no=20261217155740",
+      "used_in": "tmoney (read, but recorded unreachable by mistake)"
     }
   ],
-  "notes": "ThaiCERT page details one FortiWeb CVE (patch 9 Dec, PoC 13 Dec); a possible separate event, needs a primary source.",
-  "worker_role": "updater-deep",
+  "open_leads": [
+    {
+      "title": "Remaining Korean pages (getnews, fnnews, kmib, etoday, itdaily 243766, datanet, newsis) not opened this run",
+      "note": "recorded unreachable so they are retried",
+      "priority": "low"
+    }
+  ],
+  "notes": "Etnews says SC First hack was on 13th, found 14th, via an internet-banking add-on service; Woori found 16th; these dates not added to the record.",
+  "worker_role": "updater",
   "worker_model": "sonnet"
 }

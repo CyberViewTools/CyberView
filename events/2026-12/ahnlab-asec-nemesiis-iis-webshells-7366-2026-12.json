@@ -1,0 +1,51 @@
+{
+ "id": "ahnlab-asec-nemesiis-iis-webshells-7366-2026-12",
+ "title": "AhnLab says it collected 7,366 webshells from 9 to 16 December in NemesIIS attacks on IIS servers",
+ "category": "report",
+ "date": "2026-12-17",
+ "date_note": "AhnLab's ASEC post is dated 17 December and covers 9 to 16 December; the page gives no earlier publication day.",
+ "status": "confirmed",
+ "severity": 2,
+ "summary": "AhnLab's ASEC blog says the webshell files it collected totalled 7,366 from 9 to 16 December. It reports that in a seven-day honeypot, 3,451 attack requests came from 77 IPs. ASEC says Microsoft released a security update for NemesIIS (CVE-2026-142748) on 8 December, and that attacks had not declined a week later.",
+ "plain": "Security firm AhnLab says it collected 7,366 webshells from 9 to 16 December after the NemesIIS flaw in IIS servers became public, and that attacks had not declined a week after the fix.",
+ "exec": "AhnLab says attacks on unpatched IIS servers using NemesIIS (CVE-2026-142748) had not declined a week after Microsoft's 8 December update.",
+ "action": "AhnLab advises applying Microsoft's 8 December 2026 .NET Framework update and rebooting, prioritizing internet-facing servers, and checking IIS servers for new webshell-like files.",
+ "evidence": [
+  {
+   "url": "https://asec.ahnlab.com/ko/97157/",
+   "quote": "자사에서 수집한 이 웹셸 파일은 12월 9일부터 16일까지 총 7,366개다."
+  },
+  {
+   "url": "https://asec.ahnlab.com/ko/97157/",
+   "quote": "7일 동안 77개 IP에서 3,451건의 공격 요청이 들어왔다."
+  }
+ ],
+ "sources": [
+  {
+   "name": "AhnLab ASEC",
+   "url": "https://asec.ahnlab.com/ko/97157/",
+   "published": "2026-12-17",
+   "read_depth": "full"
+  }
+ ],
+ "org": "AhnLab",
+ "country": "South Korea",
+ "lat": 37.4,
+ "lng": 127.1,
+ "pin_type": "hq",
+ "geo_basis": "Findings published by AhnLab's ASEC blog; pin placed at South Korea, as no victim location is stated.",
+ "products": ["Microsoft .NET Framework", "ASP.NET", "IIS"],
+ "cves": ["CVE-2026-142748"],
+ "attack": ["rce", "malware"],
+ "tags": ["malware", "rce"],
+ "sectors": {"values": ["cross-sector"], "basis": "inferred"},
+ "surface": {"value": "web-app", "basis": "inferred"},
+ "validation": {
+  "state": "single_source",
+  "checked_at": "2026-12-17T06:53:00Z",
+  "note": "Only AhnLab's own ASEC post was read; the figures are AhnLab's. Many other NemesIIS reports are on file."
+ },
+ "source_tier": "primary",
+ "first_seen": "2026-12-17T06:53:00Z",
+ "updated_at": "2026-12-17T06:53:00Z"
+}

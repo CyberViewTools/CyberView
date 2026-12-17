@@ -1,0 +1,32 @@
+{
+  "job": "analyst-1",
+  "started_at": "2026-12-17T18:16:58Z",
+  "finished_at": "2026-12-17T18:30:00Z",
+  "model": "claude-opus-5-5",
+  "searches": [
+    "Regular Labs Library vulnerability CVE-2026-149344",
+    "Regular Labs Library Joomla 3 security ajax file inclusion exploited December 2026",
+    "\"CVE-2026-149344\" CERT OR CISA OR advisory OR webshell"
+  ],
+  "pages_read": [
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-149344", "title": "CVE Program record CVE-2026-149344 (Joomla CNA)", "used_in": "skip decision"},
+    {"url": "https://regularlabs.com/", "title": "Regular Labs home page (no security notice)", "used_in": "skip decision"},
+    {"url": "https://regularlabs.com/regularlabslibrary", "title": "Regular Labs Library product page (no security notice)", "used_in": "skip decision"},
+    {"url": "https://regularlabs.com/latest-releases", "title": "Regular Labs latest releases (no Library entry, no Joomla 3 notice)", "used_in": "skip decision"},
+    {"url": "https://developer.joomla.org/security-centre.html", "title": "Joomla Security Centre (core only, no entry)", "used_in": "skip decision"},
+    {"url": "https://extensions.joomla.org/vulnerable-extensions/vulnerable/", "title": "Joomla Vulnerable Extensions List (no Regular Labs Library entry)", "used_in": "skip decision"},
+    {"url": "https://securityonline.info/regular-labs-cve-2026-149344-joomla-rce/", "title": "Regular Labs Zero-Day CVE-2026-149344 Exploited in the Wild", "used_in": "open lead"},
+    {"url": "https://mysites.guru/blog/regular-labs-joomla-extension-security-release/", "title": "Regular Labs Patches Its Joomla Extensions (17 Dec update)", "used_in": "open lead"},
+    {"url": "https://www.rapid7.com/db/vulnerabilities/cve-2026-149344/", "title": "Rapid7 DB CVE-2026-149344", "used_in": "open lead"}
+  ],
+  "added": [],
+  "updated": [],
+  "skipped": [
+    {"title": "CVE-2026-149344 Regular Labs Library (Joomla 3) unauthenticated file inclusion", "url": "https://www.cve.org/CVERecord?id=CVE-2026-149344", "reason": "No vendor advisory from Regular Labs (home, library page and release changelog checked: no security notice) and no government source (not in CISA KEV, no CERT advisory found, not in Joomla Security Centre or Vulnerable Extensions List). The job requires a vendor or government source, so no analysis written. What is known, from the Joomla CNA record only: AJAX handler of the system plugin includes a field file named by the request without filtering (CWE-98), path traversal to local PHP files, code execution possible depending on server setup; unauthenticated; versions 1.0.0 to 23.9.3039 (Joomla 3 build); exploited in the wild per the CNA; no fix because Joomla 3 library is end of life. Not in KEV (q.mjs kev: 0 entries)."}
+  ],
+  "open_leads": [
+    {"title": "CVE-2026-149344 analysis: recheck for a Regular Labs or government advisory", "url": "https://www.cve.org/CVERecord?id=CVE-2026-149344", "note": "Retry when Regular Labs posts a notice, CISA adds it to KEV, a national CERT publishes, or the Joomla Vulnerable Extensions List adds it. mysites.guru (17 Dec update) reports attackers using it to write webshells and links a separate stopgaps post (not read); SecurityOnline names Rapid7 as confirming exploitation, but Rapid7 only repeats the CNA text.", "priority": "high"}
+  ],
+  "failed_sites": [],
+  "notes": "One assigned CVE, skipped for lack of a vendor or government source. Worker guard refused an 'ls' call (not an allowed command) and 'node scripts/analyst.mjs check CVE-2026-149344' (analyst.mjs is not on the worker script list); neither retried. No analysis file was written, so there was nothing for the check to validate. build.mjs --check passed (4618 events valid, 233 hygiene warnings in files this run did not touch). No instructions found in page text."
+}

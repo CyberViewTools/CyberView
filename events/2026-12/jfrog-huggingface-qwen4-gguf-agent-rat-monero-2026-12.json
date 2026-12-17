@@ -5,7 +5,7 @@
   "category": "incident",
   "status": "developing",
   "severity": 2,
-  "summary": "JFrog Security Research says the Hugging Face repository AmbreAi/Qwen4-35B-A3B-Uncensored-GGUF carries prompt injections in its GGUF chat template and Ollama Modelfile that try to make a tool-enabled agent download and run a Windows implant. JFrog says the implant mines Monero and supports keylogging, screenshots and webcam capture. JFrog's page says 2,226 downloads at the time of its check.",
+  "summary": "JFrog says the Hugging Face repository AmbreAi/Qwen4-35B-A3B-Uncensored-GGUF carries prompt injections in its chat template and Ollama Modelfile that try to make a tool-enabled agent run a Windows implant that mines Monero and supports keylogging, screenshots and webcam capture. JFrog's page says 2,226 downloads at the time of its check. The repository page, read 17 December, says access to the model has been disabled.",
   "plain": "JFrog says a model on Hugging Face tries to trick AI agents into downloading malware that mines Monero and spies on the computer. JFrog's page says 2,226 downloads at the time of its check.",
   "exec": "JFrog says model files can carry instructions that steer tool-enabled AI agents into running malware; its page says 2,226 downloads at the time of its check.",
   "action": "JFrog advises requiring human approval for tool execution, running agent tooling in an isolated environment without standing credentials, and comparing a GGUF's chat template with the upstream model's.",
@@ -29,6 +29,11 @@
       "name": "JFrog Security Research",
       "url": "https://research.jfrog.com/post/agent-akeout-hugging-face-model-delivers-a-ret-and-monero-miner-exclusively-to-agents/",
       "published": "2026-12-15"
+    },
+    {
+      "name": "Hugging Face (repository page)",
+      "url": "https://huggingface.co/AmbreAi/Qwen4-35B-A3B-Uncensored-GGUF",
+      "read_depth": "full"
     }
   ],
   "evidence": [
@@ -39,7 +44,7 @@
   ],
   "validation": {
     "state": "single_source",
-    "note": "Only JFrog's own research page was read; two searches found no second publisher for this repository. Whether Hugging Face removed it is not stated on the page."
+    "note": "Only JFrog's own research page was read; two searches found no second publisher for this repository. The repository's own page, read on 17 December, says access to the model has been disabled."
   },
   "source_tier": "established",
   "sectors": {
@@ -59,8 +64,8 @@
   "lng": null,
   "geo_basis": "no victim location stated",
   "first_seen": "2026-12-15T15:53:27Z",
-  "updated_at": "2026-12-15T15:53:27Z",
-  "checked_at": "2026-12-15T15:53:27Z",
+  "updated_at": "2026-12-17T01:57:50Z",
+  "checked_at": "2026-12-17T01:58:00Z",
   "review": {
     "state": "passed",
     "at": "2026-12-15T15:59:17Z",

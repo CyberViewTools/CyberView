@@ -1,0 +1,60 @@
+{
+  "job": "sweep-r12",
+  "started_at": "2026-12-18T06:38:00Z",
+  "finished_at": "2026-12-18T06:41:00Z",
+  "model": "claude-sonnet-5-5",
+  "searches": [],
+  "pages_read": [
+    {
+      "url": "https://thehackernews.com/2026/12/four-critical-vmware-flaws-could-enable.html",
+      "title": "The Hacker News: VMware flaws",
+      "used_in": "vmware-esx-svga-cve-2026-149556-2026-12"
+    },
+    {
+      "url": "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39937",
+      "title": "VMSA-2026-0012",
+      "used_in": "vmware-esx-svga-cve-2026-149556-2026-12"
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-129280",
+      "title": "CVE record",
+      "used_in": "closed as on file"
+    },
+    {
+      "url": "https://securitycontext.com/cve/CVE-2026-129280",
+      "title": "securitycontext",
+      "used_in": "closed as on file"
+    }
+  ],
+  "added": [],
+  "updated": [
+    "vmware-esx-svga-cve-2026-149556-2026-12"
+  ],
+  "skipped": [
+    {
+      "title": "CVE-2026-129280 public exploit",
+      "url": "https://securitycontext.com/cve/CVE-2026-129280",
+      "reason": "already on file: n-able-n-central-zero-day-exploitation-2026-11"
+    }
+  ],
+  "open_leads": [
+    {
+      "title": "CVE-2026-129280 public PoC on GitHub (sweetpotatohack)",
+      "url": "https://github.com/sweetpotatohack/CVE-2026-129280",
+      "note": "GitHub returned 403; PoC stated only by an aggregator, so not added to the N-central event",
+      "priority": "low"
+    },
+    {
+      "title": "VMSA-2026-0012 other CVEs (vCenter 149565-149567 etc.)",
+      "url": "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39937",
+      "note": "Event covers only 149556 and 149558; THN gives 149568 as 9.3 while the advisory page read gives 8.8, so it was left out",
+      "priority": "low"
+    }
+  ],
+  "failed_sites": [
+    "github.com (403)"
+  ],
+  "notes": "The worker guard refused curl, ls and sed; I used WebFetch instead.",
+  "worker_role": "researcher",
+  "worker_model": "sonnet"
+}

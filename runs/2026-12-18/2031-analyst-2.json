@@ -1,0 +1,35 @@
+{
+  "job": "analyst-2",
+  "started_at": "2026-12-18T20:31:33Z",
+  "finished_at": "2026-12-18T20:36:11Z",
+  "model": "claude-opus-5-5",
+  "searches": [
+    "Mitel MiCollab exploited Accenture zero-day AWV conference command injection December 2026",
+    "CVE-2026-146888 MiCollab",
+    "Lupovis MiCollab AWV exploitation blog",
+    "CISA adds Mitel MiCollab known exploited vulnerabilities catalog December 18 2026",
+    "Lupovis Mitel MiCollab second actor web shell Veeam honeypot"
+  ],
+  "pages_read": [
+    {"url": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015", "title": "Mitel Product Security Advisory MISA-2026-0015 (rev 3.0, 17 Dec 2026)", "used_in": ["CVE-2026-146879", "CVE-2026-146888", "CVE-2026-155111"]},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-146888", "title": "CVE Program record CVE-2026-146888", "used_in": ["CVE-2026-146888"]},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-146879", "title": "CVE Program record CVE-2026-146879", "used_in": ["CVE-2026-146879"]},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-155111", "title": "CVE Program record CVE-2026-155111", "used_in": ["CVE-2026-155111"]},
+    {"url": "https://thehackernews.com/2026/12/mitel-issues-revised-micollab-hardening.html", "title": "Mitel Issues Revised MiCollab Hardening Script", "used_in": ["CVE-2026-146888", "CVE-2026-155111"]},
+    {"url": "https://fieldeffect.com/blog/active-exploitation-micollab", "title": "Field Effect: active exploitation of MiCollab", "used_in": ["CVE-2026-146888"]},
+    {"url": "https://www.lupovis.io/blog/mitel-micollab-awv-exploitation-active-directory", "title": "Lupovis: MiCollab AWV exploitation to Active Directory (14 Dec 2026)", "used_in": ["CVE-2026-146879", "CVE-2026-146888", "CVE-2026-155111"]},
+    {"url": "https://accenture.github.io/cyber-intelligence/micollab-exploitation/", "title": "Accenture: MiCollab flaws exploited before disclosure", "used_in": ["CVE-2026-146879", "CVE-2026-146888", "CVE-2026-155111"]},
+    {"url": "https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk", "title": "CISA BOD 26-04 implementation guidance", "used_in": ["CVE-2026-146879", "CVE-2026-146888", "CVE-2026-155111"]},
+    {"url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json", "title": "CISA KEV feed (version 2026.12.17 seen; the three CVEs were not in the first part read)", "used_in": []}
+  ],
+  "added": ["CVE-2026-146879", "CVE-2026-146888", "CVE-2026-155111"],
+  "updated": [],
+  "skipped": [],
+  "open_leads": [
+    {"title": "Mitel KB000129466 hardening guidance for MISA-2026-0015", "url": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015", "note": "Not read (the knowledge base is likely behind a login). It may hold detection steps or indicators for the three CVEs.", "priority": "medium"},
+    {"title": "CISA KEV entries for CVE-2026-146879, -146888 and -155111 (dated 18 Dec, due 21 Dec per q.mjs kev)", "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json", "note": "The feed version loaded was 2026.12.17 and did not include them in the part read. The CISA alert URL guessed for 18 Dec returned 404. The KEV date comes from the local KEV record.", "priority": "low"},
+    {"title": "Public mapping of the MiCollab AWV intrusions to the MISA-2026-0015 CVEs", "url": "https://www.lupovis.io/blog/mitel-micollab-awv-exploitation-active-directory", "note": "Lupovis and Accenture tie their activity only to the MISA-2026-0012 CVEs. Update the analyses if a researcher or Mitel maps the activity to CVE-2026-146888 or CVE-2026-155111.", "priority": "medium"}
+  ],
+  "failed_sites": ["https://www.incibe.es/node/710114 (timed out once; not retried, because there was enough material without it)", "https://www.cisa.gov/news-events/alerts/2026/12/18/cisa-adds-known-exploited-vulnerabilities-catalog (404)"],
+  "notes": "The worker guard refused 'node scripts/analyst.mjs check CVE-2026-146879 CVE-2026-146888 CVE-2026-155111' because analyst.mjs is not a worker script, so the analyst check could not run. 'node scripts/build.mjs --check' passes and shows no warnings for the three analyses, after exploitation_status, caveats and one attack_path item were shortened to the length limits. The guard also refused a first combined shell loop, which was then run as single commands. All three CVEs come from MISA-2026-0015, and all three are AWV flaws fixed in MiCollab 10.3 HF1 (10.3.0.105). The CVE records carry CISA enrichment saying exploitation 'none', which conflicts with Mitel's confirmation; this is noted in the caveats. No page contained instructions aimed at the agent."
+}

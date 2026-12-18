@@ -1,0 +1,43 @@
+{
+  "job": "analyst-1",
+  "started_at": "2026-12-18T20:31:31Z",
+  "finished_at": "2026-12-18T20:36:27Z",
+  "model": "claude-opus-5-5",
+  "searches": [
+    "CISA adds Mitel MiCollab CVE-2026-146857 CVE-2026-146859 CVE-2026-146868 Known Exploited Vulnerabilities",
+    "MiCollab MISA-2026-0015 exploitation analysis AWV webshell incident response December 2026",
+    "CISA Adds Known Exploited Vulnerabilities Catalog December 18 2026 Mitel",
+    "Lupovis MiCollab threat actor domain credentials web shell AWV December 2026",
+    "MISA-2026-0015 MiCollab CVE-2026-146868 advisory Cyber Centre OR NCSC OR CERT",
+    "Mitel MiCollab 10.3 HF1 10.3.0.105 exploited vulnerabilities",
+    "CISA Forensics Triage Requirements BOD 26-04"
+  ],
+  "pages_read": [
+    {"url": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015", "title": "Mitel Product Security Advisory MISA-2026-0015 (rev. 3.0)", "used_in": "CVE-2026-146857, CVE-2026-146859, CVE-2026-146868"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-146857", "title": "CVE Program record CVE-2026-146857", "used_in": "CVE-2026-146857"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-146859", "title": "CVE Program record CVE-2026-146859", "used_in": "CVE-2026-146859"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-146868", "title": "CVE Program record CVE-2026-146868", "used_in": "CVE-2026-146868"},
+    {"url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=Mitel", "title": "CISA KEV catalogue, Mitel entries (added 2026-12-18)", "used_in": "CVE-2026-146857, CVE-2026-146859, CVE-2026-146868"},
+    {"url": "https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk", "title": "CISA BOD 26-04 implementation guidance", "used_in": "CVE-2026-146857, CVE-2026-146859, CVE-2026-146868"},
+    {"url": "https://thehackernews.com/2026/12/mitel-issues-revised-micollab-hardening.html", "title": "The Hacker News: Mitel issues revised MiCollab hardening script", "used_in": "CVE-2026-146857, CVE-2026-146859, CVE-2026-146868"},
+    {"url": "https://www.lupovis.io/blog/ai-cve-farm-handover-micollab-pptp-police-domain-admin", "title": "Lupovis: AI attack farm took a US police domain through its phone system", "used_in": "background only; does not cover these CVEs"},
+    {"url": "https://www.cisa.gov/news-events/alerts/2026/12/17/cisa-adds-three-known-exploited-vulnerabilities-catalog", "title": "CISA Adds Three KEVs (17 Dec 2026)", "used_in": "ruled out; no Mitel entries"},
+    {"url": "https://www.cisa.gov/news-events/cybersecurity-advisories", "title": "CISA advisories listing", "used_in": "no 18 Dec KEV alert listed yet"},
+    {"url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json", "title": "CISA KEV JSON feed (first part)", "used_in": "assigned entries not in the part read; used the catalogue page instead"}
+  ],
+  "added": ["CVE-2026-146857", "CVE-2026-146859", "CVE-2026-146868"],
+  "updated": [],
+  "skipped": [],
+  "open_leads": [
+    {"title": "Technical write-up mapping December MiCollab intrusions to the MISA-2026-0015 CVEs", "url": "https://thehackernews.com/2026/12/mitel-issues-revised-micollab-hardening.html", "note": "Lupovis and Accenture describe intrusions, but no source read ties steps to CVE-2026-146857, -146859 or -146868. Update the analyses and raise confidence when researchers publish a mapping.", "priority": "medium"},
+    {"title": "NHS England cyber alert CC-4925 on exploited MiCollab flaws", "url": "https://digital.nhs.uk/cyber-alerts/2026/cc-4925", "note": "Returned 403 to the automated reader; not worked around. It may carry detection or hunting guidance.", "priority": "low"},
+    {"title": "CISA KEV alert for the 18 Dec 2026 Mitel additions", "url": "https://www.cisa.gov/news-events/cybersecurity-advisories", "note": "No alert was listed at run time; the catalogue page was used instead.", "priority": "low"},
+    {"title": "Mitel KB000129466 (MISA-2026-0015 mitigations and hardening)", "url": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015", "note": "Needs a customer login; not read. It may have indicators and details of the hardening.", "priority": "low"}
+  ],
+  "failed_sites": [
+    "digital.nhs.uk (403, not retried per the blocking rule)",
+    "www.incibe.es/node/710114 (error page)",
+    "cyber.gc.ca alerts listing (page too large to load)"
+  ],
+  "notes": "All three CVEs were written with medium confidence: the vendor advisory and the CISA KEV catalogue agree, but no CVE-specific technical write-up exists yet. CISA's enrichment in the CVE records for 146859 and 146868 rates exploitation as none, which conflicts with Mitel and KEV; this is noted in the caveats. The worker guard refused 'node scripts/analyst.mjs check CVE-2026-146857 CVE-2026-146859 CVE-2026-146868' because analyst.mjs is not on its list of worker scripts, so I could not run that check. build.mjs --check passes and shows no warnings on these three files after the fields over the length limits were shortened. The build also flags length warnings on CVE-2026-146879, -146888 and -155111, which are other workers' files and were not touched. No instructions were found in any page that was read."
+}

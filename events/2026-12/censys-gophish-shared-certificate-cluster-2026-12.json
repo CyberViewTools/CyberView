@@ -1,0 +1,52 @@
+{
+  "attack": ["phishing"],
+  "cves": [],
+  "products": ["Gophish", "Evilgophish"],
+  "source_tier": "established",
+  "first_seen": "2026-12-18T14:40:38Z",
+  "updated_at": "2026-12-18T14:40:38Z",
+  "title": "Censys traces Gophish phishing infrastructure across several countries, and does not say whether it is criminal or a simulation",
+  "category": "report",
+  "status": "developing",
+  "severity": 1,
+  "date": "2026-12-18",
+  "date_note": "Censys's blog page gives only its publication day, 18 December 2026; its scan data was collected on 8 and 9 December 2026.",
+  "summary": "Censys researchers report that exactly eight hosts in six countries present one self-signed Gophish certificate, which Censys says suggests the panels were likely cloned or redeployed from the same files. Six of the eight carry Censys's Evilgophish label, a toolkit that adds an adversary-in-the-middle proxy able to capture session cookies. Censys does not conclude whether the activity is criminal or a red-team or phishing-simulation service.",
+  "plain": "Censys found eight servers in six countries sharing one Gophish certificate, some with tooling that can capture login sessions. Censys does not say if it is criminal or an authorized test.",
+  "exec": "Censys says some of the infrastructure can capture session cookies, which can defeat code-based MFA, though it does not conclude the activity is malicious.",
+  "action": "Censys advises hunting mail and proxy logs for the listed domains and hosts, using phishing-resistant MFA such as FIDO2 keys, and checking for an approved phishing exercise before escalating.",
+  "org": "Censys",
+  "sector": "Cross-sector",
+  "country": "Global",
+  "place": "Global",
+  "lat": 20,
+  "lng": 0,
+  "pin_type": "none",
+  "geo_basis": "no victim stated; infrastructure spread across several countries per Censys",
+  "tags": ["phishing", "identity"],
+  "sources": [
+    {
+      "name": "Censys",
+      "url": "https://censys.com/blog/gophish-at-global-scale-tracing-a-multi-continent-phishing-campaign/",
+      "published": "2026-12-18",
+      "read_depth": "full"
+    }
+  ],
+  "report": {
+    "read_depth": "full"
+  },
+  "evidence": [],
+  "validation": {
+    "state": "single_source",
+    "checked_at": "2026-12-18T14:40:38Z",
+    "note": "Only Censys's own post was read; two searches (English and Spanish) found no second publisher or independent coverage."
+  },
+  "sectors": {
+    "values": ["cross-sector"],
+    "basis": "inferred"
+  },
+  "surface": {
+    "value": "email-phishing",
+    "basis": "stated"
+  }
+}

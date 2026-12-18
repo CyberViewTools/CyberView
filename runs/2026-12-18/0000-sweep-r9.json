@@ -1,52 +1,47 @@
 {
-  "job": "researcher",
-  "started_at": "2026-12-18",
-  "finished_at": "2026-12-18",
+  "job": "sweep-r9",
+  "started_at": "2026-12-18T00:00:00Z",
+  "finished_at": "2026-12-18T00:05:00Z",
   "model": "claude-sonnet-5-5",
-  "searches": [
-    "Drupal second flaw found by Anthropic exploited",
-    "Wallix Bastion vulnerability Synacktiv exploit AI",
-    "Wallix Bastion faille critique Synacktiv exploit IA",
-    "Synacktiv Wallix Bastion CVE-2026 pre-auth"
-  ],
+  "searches": [],
   "pages_read": [
     {
-      "url": "https://blog.elhacker.net/2026/12/atacan-segundo-fallo-de-drupal-hallado.html",
-      "title": "Atacan segundo fallo de Drupal",
-      "used_in": "none (no article body)"
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-151739",
+      "title": "CVE record Symfony",
+      "used_in": "closed not event"
     },
     {
-      "url": "https://sploitus.com/exploit?id=C6429F76-7D7B-5B6C-A460-54A622457229",
-      "title": "TRENDNET TEW752DRU PoC generator",
-      "used_in": "none"
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-155682",
+      "title": "CVE record Nextcloud",
+      "used_in": "open lead"
     }
   ],
   "added": [],
   "updated": [],
   "skipped": [
     {
-      "title": "Drupal second flaw",
-      "url": "https://blog.elhacker.net/2026/12/atacan-segundo-fallo-de-drupal-hallado.html",
-      "reason": "already on file: drupal-core-sa-core-2026-019-access-bypass-exploited-2026-11"
+      "title": "CVE-2026-151739 Symfony",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-151739",
+      "reason": "low severity, no exploitation"
     },
     {
-      "title": "TRENDNET TEW752DRU PoC generator",
-      "url": "https://sploitus.com/exploit?id=C6429F76-7D7B-5B6C-A460-54A622457229",
-      "reason": "not an event: no CVE, no exploitation reported"
+      "title": "CVE-2026-148728 WP Create",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-148728",
+      "reason": "ordinary plugin SQLi, no exploitation"
     }
   ],
   "open_leads": [
     {
-      "title": "Wallix Bastion critical flaw, Synacktiv AI-developed exploit",
-      "url": "https://www.zdnet.fr/actualites/faille-critique-dans-wallix-bastion-synacktiv-publie-un-exploit-developpe-avec-lia-510546.htm",
-      "note": "zdnet.fr could not be read; searches found no second source. Check Synacktiv blog and Wallix advisory.",
+      "title": "CVE-2026-155682 Nextcloud 2FA bypass via NUL byte (CVSS 8.1/8.6)",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-155682",
+      "note": "widely used software; need vendor advisory (GitHub release 403)",
       "priority": "medium"
     }
   ],
   "failed_sites": [
-    "zdnet.fr"
+    "github.com release page 403"
   ],
-  "notes": "No events written.",
-  "worker_role": "researcher",
+  "notes": "Story 7e3c1850 not found by fuse show or done (id gone). build --check fails only on events/2026-12/deloitte-us-payroll-data-breach-2026-12.json (invalid JSON, another worker's file; not touched).",
+  "worker_role": "researcher-deep",
   "worker_model": "sonnet"
 }

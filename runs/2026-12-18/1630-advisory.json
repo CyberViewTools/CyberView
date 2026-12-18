@@ -1,0 +1,34 @@
+{
+  "job": "advisory",
+  "started_at": "2026-12-18T16:28:00Z",
+  "finished_at": "2026-12-18T16:40:00Z",
+  "model": "claude-sonnet-5-5",
+  "searches": [],
+  "pages_read": [
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-86934", "title": "CVE record", "used_in": "none (no guide written)"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-41225", "title": "CVE record", "used_in": "none"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2025-46337", "title": "CVE record", "used_in": "none"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2024-37152", "title": "CVE record", "used_in": "none"}
+  ],
+  "added": [],
+  "updated": [],
+  "skipped": [
+    {"title": "CVE-2026-86934 Claris FileMaker Server", "url": "https://support.claris.com/s/answerview?anum=000049217&language=en_US", "reason": "vendor page loads only a loading screen; no guide from the CVE record alone"},
+    {"title": "CVE-2026-41225 F5 BIG-IP", "url": "https://my.f5.com/manage/s/article/K000160916", "reason": "vendor page loads only a loading screen"},
+    {"title": "CVE-2025-46337 ADOdb", "url": "https://github.com/ADOdb/ADOdb/security/advisories/GHSA-8x27-jwjr-8545", "reason": "403"},
+    {"title": "CVE-2024-37152 Argo CD", "url": "https://github.com/argoproj/argo-cd/security/advisories/GHSA-87p9-x75h-p4j2", "reason": "403"},
+    {"title": "CVE-2025-54249 Adobe Experience Manager", "url": "https://helpx.adobe.com/security/products/experience-manager/apsb25-82.html", "reason": "403 (bulletin id was a guess)"}
+  ],
+  "open_leads": [
+    {"title": "CVE-2026-86934 Claris FileMaker Server", "url": "https://support.claris.com/s/answerview?anum=000049217&language=en_US", "note": "KEV exploited; fixed in 26.0.3 per CVE record; vendor page empty", "priority": "high"},
+    {"title": "CVE-2026-41225 F5 BIG-IP", "url": "https://my.f5.com/manage/s/article/K000160916", "note": "KEV exploited; fixed 21.0.0.2, 17.5.1.6, 17.1.3.2 per CVE record; vendor page empty", "priority": "high"},
+    {"title": "CVE-2025-46337 ADOdb", "url": "https://github.com/ADOdb/ADOdb/security/advisories/GHSA-8x27-jwjr-8545", "note": "403; fixed 5.22.9 per CVE record", "priority": "medium"},
+    {"title": "CVE-2024-37152 Argo CD", "url": "https://github.com/argoproj/argo-cd/security/advisories/GHSA-87p9-x75h-p4j2", "note": "403", "priority": "medium"},
+    {"title": "CVE-2025-54249 Adobe Experience Manager", "url": "", "note": "find the Adobe bulletin", "priority": "medium"},
+    {"title": "CVE-2025-4576 / 4388 / 2024-25608 Liferay", "url": "", "note": "advisory page not found", "priority": "low"},
+    {"title": "CVE-2026-120017 SAP, CVE-2026-145705 Windows, CVE-2026-133146 PingAM, CVE-2026-102764 BeyondTrust", "url": "", "note": "carried over from earlier run; vendor pages empty or 403", "priority": "high"},
+    {"title": "CVE-2024-3157 Chromium, CVE-2022-32793, CVE-2022-26771, CVE-2022-0342", "url": "", "note": "not reached", "priority": "low"}
+  ],
+  "failed_sites": ["support.claris.com", "my.f5.com", "github.com (403)", "helpx.adobe.com (403)", "learn.liferay.com (404)"],
+  "notes": "No guides written: every vendor advisory tried loaded empty or returned 403, and guides are not written from CVE records or news. Pages were not retried after waits."
+}

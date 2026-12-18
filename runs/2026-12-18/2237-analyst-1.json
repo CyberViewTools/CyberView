@@ -1,0 +1,43 @@
+{
+  "job": "analyst-1",
+  "started_at": "2026-12-18T22:37:18Z",
+  "finished_at": "2026-12-18T22:40:56Z",
+  "model": "claude-opus-5-5",
+  "searches": [
+    "Mitel MiCollab MISA-2026-0015 exploited AWV NuPoint vulnerabilities",
+    "Acronis Backup plugin cPanel WHM CVE-2026-152079 exploited",
+    "\"CVE-2026-152079\"",
+    "Lupovis MiCollab AWV toolkit web shell December 2026",
+    "Acronis cPanel plugin CVE-2026-152070 CVE-2026-152079 SEC-12778 build 1.9.3.1039",
+    "Mitel KB000129466 MiCollab hardening script"
+  ],
+  "pages_read": [
+    {"url": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015", "title": "Mitel MISA-2026-0015 (rev 3.0)", "used_in": "CVE-2026-155112, CVE-2026-155117"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-155112", "title": "CVE record CVE-2026-155112", "used_in": "CVE-2026-155112"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-155117", "title": "CVE record CVE-2026-155117", "used_in": "CVE-2026-155117"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-152079", "title": "CVE record CVE-2026-152079", "used_in": "CVE-2026-152079"},
+    {"url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-155112", "title": "CISA KEV CVE-2026-155112", "used_in": "CVE-2026-155112"},
+    {"url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-155117", "title": "CISA KEV CVE-2026-155117", "used_in": "CVE-2026-155117"},
+    {"url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-152079", "title": "CISA KEV CVE-2026-152079", "used_in": "CVE-2026-152079"},
+    {"url": "https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk", "title": "BOD 26-04 implementation guidance", "used_in": "CVE-2026-155112, CVE-2026-155117"},
+    {"url": "https://thehackernews.com/2026/12/mitel-issues-revised-micollab-hardening.html", "title": "Mitel issues revised MiCollab hardening script", "used_in": "CVE-2026-155112, CVE-2026-155117"},
+    {"url": "https://fieldeffect.com/blog/active-exploitation-micollab", "title": "Field Effect: active exploitation of MiCollab", "used_in": "CVE-2026-155112"},
+    {"url": "https://security-advisory.acronis.com/api/v1/advisories/SEC-12778", "title": "Acronis SEC-12778", "used_in": "CVE-2026-152079"},
+    {"url": "https://security-advisory.acronis.com/api/v1/updates/UPD-2612-a721-d5bc", "title": "Acronis update 1.9.3 HF5", "used_in": "CVE-2026-152079"},
+    {"url": "https://helpnetsecurity.com/2026/12/16/acronis-backup-plugin-cpanel-vulnerabilities-exploited", "title": "Help Net Security: two more Acronis plugin flaws exploited", "used_in": "CVE-2026-152079"},
+    {"url": "https://securityonline.info/acronis-cpanel-plugin-flaws-cve-2026-152070-exploited/", "title": "SecurityOnline: Acronis cPanel plugin flaws", "used_in": "CVE-2026-152079"}
+  ],
+  "added": ["CVE-2026-155112", "CVE-2026-155117", "CVE-2026-152079"],
+  "updated": [],
+  "skipped": [],
+  "open_leads": [
+    {"title": "Mitel KB000129466 hardening guide (partner login)", "url": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015", "note": "Workaround details for MiCollab and MiVB SVI are behind a partner login; the analyses describe them only as the advisory does.", "priority": "low"},
+    {"title": "Researcher write-up tying intrusions to CVE-2026-155112 or CVE-2026-155117", "url": "https://thehackernews.com/2026/12/mitel-issues-revised-micollab-hardening.html", "note": "Lupovis and Accenture reports describe MiCollab campaigns without naming these CVEs; update the analyses if a write-up names them and confidence could rise to high.", "priority": "medium"},
+    {"title": "Acronis Backup plugin 1.9.4 fixed build", "url": "https://security-advisory.acronis.com/api/v1/updates/UPD-2612-a721-d5bc", "note": "No fixed 1.9.4 build when the advisory was issued; add it to fixed_versions for CVE-2026-152079 when released.", "priority": "medium"}
+  ],
+  "failed_sites": [
+    "security-advisory.acronis.com/advisories/SEC-12778 (HTML page loads empty three times; the api/v1 document link loaded)",
+    "digital.nhs.uk/cyber-alerts/2026/cc-4908 (403; not retried, per rules)"
+  ],
+  "notes": "All three analyses written with confidence medium: the vendor advisories give no technical detail and no researcher write-up names these CVEs. Fixed build for CVE-2026-152079 follows Acronis (1.9.3.1039); Help Net Security said 1.9.3.1036. Refused by the worker guard and not retried: a combined shell loop for kev/find lookups (redirection/subshell), and 'node scripts/analyst.mjs check' (not a worker script), so the final analyst check could not be run; build.mjs --check passes with no warnings on these three files after shortening fields."
+}

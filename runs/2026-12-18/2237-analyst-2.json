@@ -1,0 +1,30 @@
+{
+  "job": "analyst-2",
+  "started_at": "2026-12-18T22:37:19Z",
+  "finished_at": "2026-12-18T22:39:19Z",
+  "model": "claude-opus-5-5",
+  "searches": [
+    "Acronis Backup plugin cPanel WHM 1.9.3.1039 HF5 exploited SEC-12765",
+    "Canadian Centre for Cyber Security Acronis Backup plugin cPanel advisory December 2026"
+  ],
+  "pages_read": [
+    {"url": "https://security-advisory.acronis.com/advisories/SEC-12765", "title": "Acronis Advisory Database (page rendered empty; used the API version)", "used_in": "CVE-2026-152070"},
+    {"url": "https://security-advisory.acronis.com/api/v1/advisories/SEC-12765", "title": "Acronis SEC-12765", "used_in": "CVE-2026-152070"},
+    {"url": "https://security-advisory.acronis.com/api/v1/updates/UPD-2612-a721-d5bc", "title": "Acronis Backup plugin for cPanel & WHM 1.9.3 HF5", "used_in": "CVE-2026-152070"},
+    {"url": "https://www.acronis.com/en-us/support/updates/changes.html?p=41411", "title": "Acronis Backup plugin for cPanel & WHM release notes", "used_in": "CVE-2026-152070"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-152070", "title": "CVE Program record CVE-2026-152070", "used_in": "CVE-2026-152070"},
+    {"url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-152070", "title": "CISA KEV entry CVE-2026-152070", "used_in": "CVE-2026-152070"},
+    {"url": "https://www.helpnetsecurity.com/2026/12/16/acronis-backup-plugin-cpanel-vulnerabilities-exploited/", "title": "Help Net Security: two more Acronis Backup plugin flaws exploited", "used_in": "CVE-2026-152070"},
+    {"url": "https://dailysecurityreview.com/resources/attackers-exploit-two-acronis-cpanel-backup-plugin-flaws/", "title": "Daily Security Review: attackers exploit two Acronis cPanel backup plugin flaws", "used_in": "CVE-2026-152070"}
+  ],
+  "added": ["CVE-2026-152070"],
+  "updated": [],
+  "skipped": [],
+  "open_leads": [
+    {"title": "Acronis fixed 1.9.4 build for the cPanel & WHM plugin (SEC-12765/SEC-12778)", "url": "https://www.acronis.com/en-us/support/updates/changes.html?p=41411", "note": "No fixed 1.9.4 build at the time of the advisory; when one ships, update fixed_versions in data/analyses/CVE-2026-152070.json.", "priority": "high"},
+    {"title": "Fixed build discrepancy for the event acronis-backup-cpanel-sec-12765-sec-12778-exploited-2026-12", "url": "https://security-advisory.acronis.com/api/v1/updates/UPD-2612-a721-d5bc", "note": "Help Net Security says 1.9.3.1036, but Acronis's advisory and release notes say 1.9.3.1039 (HF5). The event summary could cite the vendor advisory to settle this (outside this job's scope).", "priority": "medium"},
+    {"title": "Canadian Centre for Cyber Security alert on SEC-12765/SEC-12778", "url": "", "note": "Daily Security Review says CCCS issued an alert the same day; not located (AV26-1230 covers the earlier CVE-2026-87887). It could add a government source.", "priority": "low"}
+  ],
+  "failed_sites": ["www.bleepingcomputer.com (403, not retried, per the rules)"],
+  "notes": "The worker guard refused 'node scripts/analyst.mjs check CVE-2026-152070' (not a worker script), so it was not run; that refusal is final. A first command combining several commands was also refused because it used ls. build.mjs --check passes, and the three length warnings it raised on the analysis (exploitation_status, attack_path, caveats) were fixed. The Acronis advisory HTML rendered empty, so its JSON API was read instead. Vendor guidance includes rpm and python commands; deliberately not copied into the analysis (remediation is described in words). Confidence is medium: there is no technical write-up from researchers or responders."
+}

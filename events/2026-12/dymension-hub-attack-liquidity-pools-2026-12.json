@@ -33,11 +33,17 @@
   ],
   "tags": [],
   "cves": [],
-  "summary": "Dymension said in a post on X, relayed by ChainCatcher, that the Dymension Hub was attacked at around 2:13 a.m. Beijing time. USDC, USDT and WETH were stolen, about 379,000 US dollars according to the report. Dymension says the DYM token, staked funds and Rollapp funds were not affected, and a post-mortem is planned. Blockchainmedia, citing Anceta Research, says the attacker took over a RollApp inactive for about six weeks.",
-  "plain": "Dymension says its Hub was attacked and about 379,000 US dollars in stablecoin and WETH assets was stolen. It plans to publish a full post-mortem.",
-  "exec": "Dymension says an attack on its Hub took about 379,000 US dollars from liquidity pools and cross-chain assets; DYM and staked funds were not affected.",
-  "action": "General advice: users of Dymension Hub should watch the project's official channels for the post-mortem and fix plan it says it will publish in the coming days.",
+  "summary": "Dymension said in a post on X, relayed by ChainCatcher, that the Dymension Hub was attacked, with about 379,000 US dollars stolen. Dymension says the DYM token, staked funds and Rollapp funds were not affected. CertiK's analysis says the Hub (v4.0.3) lacked a success check on finalized transfers, and that by 17 December Dymension had released a rolling v4.0.4 validator security update and opened voting on governance proposal Prop 46 on user compensation.",
+  "plain": "Dymension says its Hub was attacked and about 379,000 US dollars was stolen. CertiK says a missing check in v4.0.3 was the cause, and a v4.0.4 update has been released.",
+  "exec": "Dymension says an attack on its Hub took about 379,000 US dollars; DYM and staked funds were not affected. CertiK traces it to a missing check in v4.0.3.",
+  "action": "General advice: validators should check Dymension's channels for the v4.0.4 update CertiK says was released, and users can follow governance proposal Prop 46 on compensation.",
   "sources": [
+    {
+      "name": "CertiK",
+      "url": "https://www.certik.com/blog/dymension-hub-incident-analysis",
+      "published": "2026-12-17",
+      "read_depth": "full"
+    },
     {
       "name": "ChainCatcher",
       "url": "https://www.chaincatcher.com/article/2312941",
@@ -58,6 +64,22 @@
     }
   ],
   "evidence": [
+   {
+    "url": "https://www.certik.com/blog/dymension-hub-incident-analysis",
+    "quote": "approximately $379k in bridged cross-chain assets"
+   },
+   {
+    "url": "https://www.certik.com/blog/dymension-hub-incident-analysis",
+    "quote": "The delayed finalizer then calls `finalizeCompletionHook` without evaluating `ack.Success()`."
+   },
+   {
+    "url": "https://www.certik.com/blog/dymension-hub-incident-analysis",
+    "quote": "released a rolling v4.0.4 validator security update"
+   },
+   {
+    "url": "https://www.certik.com/blog/dymension-hub-incident-analysis",
+    "quote": "opened voting on governance proposal Prop 46 to address user compensation and liquidity pool exit arrangements"
+   },
     {
       "url": "https://www.chaincatcher.com/article/2312941",
       "quote": "Dymension 披露遭遇攻击，损失约 37.9 万美元"
@@ -73,7 +95,7 @@
   },
   "source_tier": "established",
   "first_seen": "2026-12-15T01:05:00Z",
-  "updated_at": "2026-12-15T13:46:00Z",
+  "updated_at": "2026-12-18T10:37:01Z",
   "checked_at": "2026-12-15T01:05:00Z",
   "review": {
     "state": "passed",

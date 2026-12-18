@@ -2,7 +2,7 @@
   "title": "PHP releases security fixes for all supported branches on 17 December, including critical-rated flaws",
   "category": "vuln",
   "status": "confirmed",
-  "severity": 2,
+  "severity": 3,
   "date": "2026-12-16",
   "date_note": "The Hacker News says the advisory was issued on Wednesday (16 December); the article is dated 17 December.",
   "time_basis": "reported",
@@ -19,7 +19,8 @@
     "CVE-2026-151070"
   ],
   "tags": [
-    "rce"
+    "rce",
+    "poc-public"
   ],
   "country": "",
   "place": "",
@@ -28,9 +29,9 @@
   "lat": null,
   "lng": null,
   "sector": "Technology",
-  "summary": "The PHP maintainers' advisory, reported by The Hacker News, announced a 17 December release for all supported PHP versions, with highest severity critical. GovCERT Bulgaria's notice of 17 December lists fixed versions for the 8.2 to 8.6 branches and flaws including possible remote code execution in OPcache JIT, mod_php and shell escaping. The page does not say whether any are exploited.",
-  "plain": "PHP released updates for all supported branches. GovCERT Bulgaria lists flaws that could allow remote code execution in some setups; its page does not say they are exploited.",
-  "exec": "Organizations running PHP should plan an upgrade: GovCERT Bulgaria lists fixed versions for the 8.2 to 8.6 branches.",
+  "summary": "The PHP maintainers' advisory, reported by The Hacker News, announced a 17 December release for all supported PHP versions, with highest severity critical. GovCERT Bulgaria lists fixed versions for the 8.2 to 8.6 branches. securitycontext.com lists two public proof-of-concept exploits on GitHub for CVE-2026-128988, a shell escaping command injection, and reports no known exploited entries.",
+  "plain": "PHP released updates for all supported branches. securitycontext.com lists public proof-of-concept exploits for CVE-2026-128988, a shell escaping flaw that can lead to command injection.",
+  "exec": "Organizations running PHP should plan an upgrade: GovCERT Bulgaria lists fixed versions for the 8.2 to 8.6 branches, and public proof-of-concept exploits are listed for CVE-2026-128988.",
   "action": "GovCERT Bulgaria's notice lists fixed versions for each PHP branch (8.2 to 8.6); upgrade to the fixed version for your branch.",
   "impact": "",
   "source_tier": "primary",
@@ -50,9 +51,24 @@
       "name": "Aikido",
       "url": "https://www.aikido.dev/blog/php-security-release-17-december-2026",
       "published": "2026-12-17"
+    },
+    {
+      "name": "Picus Security",
+      "url": "https://www.picussecurity.com/resource/blog/critical-vulnerabilities-in-php-cve-2026-128988-and-cve-2026-151070",
+      "published": "2026-12-18"
+    },
+    {
+      "name": "securitycontext.com",
+      "url": "https://securitycontext.com/cve/CVE-2026-128988",
+      "published": "2026-12-17"
     }
   ],
-  "evidence": [],
+  "evidence": [
+    {
+      "url": "https://securitycontext.com/cve/CVE-2026-128988",
+      "quote": "Shell escaping bypass with legacy charsets can lead to command injection."
+    }
+  ],
   "validation": {
     "state": "corroborated",
     "checked_at": "2026-12-17T16:46:13Z",
@@ -69,7 +85,7 @@
     "basis": "inferred"
   },
   "first_seen": "2026-12-17T10:07:36Z",
-  "updated_at": "2026-12-17T16:56:50Z",
+  "updated_at": "2026-12-18T08:26:34Z",
   "review": {
     "state": "passed",
     "at": "2026-12-17T16:49:51Z",

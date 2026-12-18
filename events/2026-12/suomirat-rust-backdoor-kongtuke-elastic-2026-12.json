@@ -1,69 +1,79 @@
 {
- "id": "suomirat-rust-backdoor-kongtuke-elastic-2026-12",
- "title": "Elastic: SUOMIRAT Rust backdoor with an operator-triggered worm module is delivered through KongTuke ClickFix lures",
- "date": "2026-12-17",
- "date_note": "Elastic Security Labs' report is dated 17 December 2026; the page gives no earlier day.",
- "category": "report",
- "status": "confirmed",
- "severity": 2,
- "summary": "Elastic Security Labs says SUOMIRAT, a Rust-based backdoor, is delivered through ClickFix lures that use the KongTuke traffic distribution system, tracked as REF1732. Elastic says it includes an operator-triggered worm module. Elastic says sinkholing its domain-generation-algorithm domains showed beacon traffic from 170 unique IP addresses across 10 countries over two weeks, mostly in the United States (79%) and Canada (14%). Elastic names no actor.",
- "plain": "Elastic says a new Rust backdoor called SUOMIRAT is spread through fake-prompt (ClickFix) lures and can spread to other machines when its operator triggers it. Elastic names no actor.",
- "exec": "Elastic says its sinkhole saw beacon traffic from 170 unique IP addresses across 10 countries over two weeks, including education, government and telecommunications networks.",
- "action": "Elastic's report advises deploying its detection rules and hunting for vclreg.exe file creation in user Themes folders, and lists IOCs and DGA domains to block or track.",
- "attack": [
-  "malware"
- ],
- "products": [
-  "SUOMIRAT",
-  "KongTuke"
- ],
- "tags": [
-  "malware"
- ],
- "cves": [],
- "actor": null,
- "org": "Elastic Security Labs",
- "sector": "not stated",
- "sectors": {
-  "values": [
-   "unknown"
+  "title": "Elastic: SUOMIRAT Rust backdoor with an operator-triggered worm module is delivered through KongTuke ClickFix lures",
+  "date": "2026-12-17",
+  "date_note": "Elastic Security Labs' report is dated 17 December 2026; the page gives no earlier day.",
+  "category": "report",
+  "status": "confirmed",
+  "severity": 2,
+  "summary": "Elastic Security Labs says SUOMIRAT, a Rust-based backdoor, is delivered through ClickFix lures that use the KongTuke traffic distribution system, tracked as REF1732. Elastic says it includes an operator-triggered worm module. Elastic says sinkholing its domain-generation-algorithm domains showed beacon traffic from 170 unique IP addresses across 10 countries over two weeks; the United States and Canada accounted for the majority of observed victims, at 79% and 14%. Elastic names no actor.",
+  "plain": "Elastic says a new Rust backdoor called SUOMIRAT is spread through fake-prompt (ClickFix) lures and can spread to other machines when its operator triggers it. Elastic names no actor.",
+  "exec": "Elastic says its sinkhole saw beacon traffic from 170 unique IP addresses across 10 countries over two weeks, including education, government and telecommunications networks.",
+  "action": "Elastic's report advises deploying its detection rules and hunting for vclreg.exe file creation in user Themes folders, and lists IOCs and DGA domains to block or track.",
+  "attack": [
+    "malware"
   ],
-  "basis": "inferred"
- },
- "surface": {
-  "value": "endpoint",
-  "basis": "inferred"
- },
- "country": "United States",
- "place": "United States",
- "pin_type": "country",
- "lat": 39.8,
- "lng": -98.6,
- "geo_basis": "country; the report is a vendor research publication; most observed victims were in the United States",
- "sources": [
-  {
-   "name": "Elastic Security Labs",
-   "url": "https://www.elastic.co/security-labs/threat-command/suomirat-rust-backdoor-clickfix-kongtuke",
-   "published": "2026-12-17"
-  }
- ],
- "evidence": [
-  {
-   "url": "https://www.elastic.co/security-labs/threat-command/suomirat-rust-backdoor-clickfix-kongtuke",
-   "quote": "Over the next two weeks, we observed beacon traffic from 170 unique IP addresses across 10 countries."
+  "products": [
+    "SUOMIRAT",
+    "KongTuke"
+  ],
+  "tags": [
+    "malware"
+  ],
+  "cves": [],
+  "actor": null,
+  "org": "Elastic Security Labs",
+  "sector": "not stated",
+  "sectors": {
+    "values": [
+      "unknown"
+    ],
+    "basis": "inferred"
   },
-  {
-   "url": "https://www.elastic.co/security-labs/threat-command/suomirat-rust-backdoor-clickfix-kongtuke",
-   "quote": "The United States and Canada accounted for the majority of observed victims at 79% and 14%, respectively."
-  }
- ],
- "validation": {
-  "state": "primary",
+  "surface": {
+    "value": "endpoint",
+    "basis": "inferred"
+  },
+  "country": "United States",
+  "place": "United States",
+  "pin_type": "country",
+  "lat": 39.8,
+  "lng": -98.6,
+  "geo_basis": "country; the report is a vendor research publication; most observed victims were in the United States",
+  "sources": [
+    {
+      "name": "Elastic Security Labs",
+      "url": "https://www.elastic.co/security-labs/threat-command/suomirat-rust-backdoor-clickfix-kongtuke",
+      "published": "2026-12-17"
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://www.elastic.co/security-labs/threat-command/suomirat-rust-backdoor-clickfix-kongtuke",
+      "quote": "Over the next two weeks, we observed beacon traffic from 170 unique IP addresses across 10 countries."
+    },
+    {
+      "url": "https://www.elastic.co/security-labs/threat-command/suomirat-rust-backdoor-clickfix-kongtuke",
+      "quote": "The United States and Canada accounted for the majority of observed victims at 79% and 14%, respectively."
+    }
+  ],
+  "validation": {
+    "state": "primary",
+    "checked_at": "2026-12-18T17:29:24Z",
+    "note": "Elastic Security Labs' own report was read. A search found no second publisher."
+  },
+  "source_tier": "primary",
+  "first_seen": "2026-12-18T17:29:24Z",
+  "updated_at": "2026-12-18T17:32:50Z",
   "checked_at": "2026-12-18T17:29:24Z",
-  "note": "Elastic Security Labs' own report was read. A search found no second publisher."
- },
- "source_tier": "primary",
- "first_seen": "2026-12-18T17:29:24Z",
- "updated_at": "2026-12-18T17:29:24Z",
- "checked_at": "2026-12-18T17:29:24Z"
+  "review": {
+    "state": "corrected",
+    "at": "2026-12-18T17:32:57Z",
+    "first_at": "2026-12-18T17:32:57Z",
+    "note": "figure wording: 79% and 14% are shares of observed victims per Elastic, not of IP addresses; rest checked against Elastic report",
+    "flags": [],
+    "categories": [
+      "figure"
+    ]
+  },
+  "qa_checked_at": "2026-12-18T17:32:57Z"
 }

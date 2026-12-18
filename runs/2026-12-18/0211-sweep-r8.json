@@ -1,0 +1,50 @@
+{
+  "job": "researcher",
+  "started_at": "2026-12-18T02:10:00Z",
+  "finished_at": "2026-12-18T02:20:00Z",
+  "model": "claude-sonnet-5-5",
+  "searches": [
+    "MediaTek DA exploit bypass toolchain github"
+  ],
+  "pages_read": [
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-134913",
+      "title": "CVE-2026-134913 record (Yamaha WLX APs)",
+      "used_in": "closed, not an event"
+    },
+    {
+      "url": "https://www.security-next.com/194409",
+      "title": "Security NEXT Chrome update",
+      "used_in": "chrome-159-0-8154-113-16-fixes-fileapi-critical-2026-12"
+    },
+    {
+      "url": "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01147941507.html",
+      "title": "Chrome Releases post (no body loaded)",
+      "used_in": "not cited"
+    }
+  ],
+  "added": [
+    "chrome-159-0-8154-113-16-fixes-fileapi-critical-2026-12"
+  ],
+  "updated": [],
+  "skipped": [
+    {
+      "title": "CVE-2026-134913",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-134913",
+      "reason": "Yamaha WLX APs, authenticated WebGUI command injection; no exploitation, exploit code or urgent notice"
+    },
+    {
+      "title": "MediaTek DA Exploit and Bypass Toolchain",
+      "url": "https://sploitus.com/exploit?id=6305F24E-BE12-5827-8C69-193987E73200",
+      "reason": "Sploitus listing refuses automated readers; no original found; not an event"
+    }
+  ],
+  "open_leads": [],
+  "failed_sites": [
+    "sploitus.com (not opened per rules)",
+    "chromereleases.googleblog.com (post body empty)"
+  ],
+  "notes": "Chrome event is single_source because Google's post body did not load. validate.mjs clean; review flags only no-cve-meta (feeds job fills it). build --check not run: guard allows only listed scripts, see below.",
+  "worker_role": "researcher",
+  "worker_model": "sonnet"
+}

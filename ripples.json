@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-17T12:10:00Z",
+ "generated_at": "2026-12-18T12:20:00Z",
  "items": [
   {
    "event_id": "dotnet-aspnet-cve-2026-142748-ncsc-warning-2026-12",
@@ -8,15 +8,15 @@
     "The UK NCSC and CISA say ASP.NET flaw CVE-2026-142748 (NemesIIS) in .NET Framework is actively exploited. AhnLab collected 7,366 webshells from Dec 9 to 16 and says attacks had not declined a week after the fix (stated)."
    ],
    "downstream": [
+    "ANY.RUN says attackers install EtherSnake, a Python backdoor that reads its command server address from an Ethereum smart contract, so blocking one server address does not cut it off (stated by ANY.RUN).",
     "US government bodies targeted using NemesIIS and the ARTEX kit, per The Register; Trend Micro partner portal passwords leaked; CronUp confirms three Chilean intrusions (stated).",
-    "Siemens says the flaw and IIS2Bleed affect SIMATIC PCS 7 and SIMATIC IPC products, so plant networks running these Windows hosts are exposed (stated; no attacks on them are reported).",
-    "A self-spreading worm and one ransomware case 57 seconds after exploitation (stated by ESET and ThreatDown).",
-    "Webshells and remote-access tools let attackers return after patching (CronUp and Wiz state the risk; how often it happens is not known)."
+    "Siemens says the flaw and IIS2Bleed affect SIMATIC PCS 7 and SIMATIC IPC products (stated; no attacks on them are reported).",
+    "The US State Department took systems offline while it was patching an IIS flaw (stated); that the flaw caused its incident is not stated."
    ],
    "watch_for": [
+    "Python processes under IIS application pools and outbound calls to Ethereum RPC endpoints",
     "Breach notices that name NemesIIS, IIS2Bleed or CVE-2026-142748",
-    "Other industrial vendors listing affected products",
-    "Ransomware or worm infections traced to IIS servers over the holidays"
+    "Ransomware or worm infections traced to IIS servers over the holidays, especially in countries with many unpatched servers"
    ],
    "who_should_care": [
     "Anyone running ASP.NET on IIS that faces the internet, especially governments, courts and local councils",
@@ -25,21 +25,22 @@
    ]
   },
   {
-   "event_id": "cert-eu-warns-ai-attacks-likelier-over-holidays-2026-12",
+   "event_id": "flare-lola-ai-agent-storm-3358-artex-2026-12",
    "basis": "inferred",
    "direct": [
-    "CERT-EU says it has handled incidents at EU bodies where AI drove the attack itself, and expects AI-driven supply-chain attacks to increase in the short term; it lists eight steps to take before the year-end break (stated)."
+    "Flare says logs from an open Storm-3358 server show an AI agent, LOLA, doing most of the hands-on work in ARTEX-driven bank intrusions; it says the victim list is unverified and the agent sometimes claimed access it did not have (stated)."
    ],
    "downstream": [
-    "Palo Alto Networks ties extortion group Inception to the ARTEX framework, so AI-run tooling is reaching criminal extortion crews as well as state-linked groups (stated by Palo Alto; the trend is our inference).",
-    "Victims such as Allstate and Woori Bank describe AI-driven attacks (stated by each; not linked to ARTEX in our record)."
+    "The WSJ reports that US bank executives are rattled by AI-agent attacks, many reportedly using ARTEX (stated by the WSJ via Gizmodo; that these are the same intrusions is not stated).",
+    "CERT-EU expects AI-driven supply-chain attacks to increase over the year-end break, and Allstate and Woori Bank describe AI-driven attacks (stated by each; a common trend is our inference)."
    ],
    "watch_for": [
-    "Intrusions during the holiday break with short times from entry to privileged access",
-    "'Bug bounty' or similar demands after an intrusion, which Coveware calls extortion"
+    "Banks disclosing intrusions with short times from entry to privileged access",
+    "'Bug bounty' or similar demands after an intrusion, which Coveware calls extortion",
+    "New cloud tokens or admin accounts created outside working hours over the holidays"
    ],
    "who_should_care": [
-    "EU institutions and their suppliers",
+    "Banks, insurers and payment firms",
     "Any organization with reduced staffing over the holidays"
    ]
   },
@@ -70,8 +71,8 @@
    ],
    "downstream": [
     "The Social Security Administration cut its connections to state unemployment programs (stated).",
-    "Mississippi says its shutdown was part of this activity (stated); Connecticut, Maine and Missouri also shut or restricted systems (stated by each; that they are the same activity is inferred).",
-    "Missouri declared a state of emergency over cyber threats (stated)."
+    "Mississippi says its shutdown was part of this activity (stated); Connecticut, Maine, Missouri and, on Dec 17, Georgia also shut or restricted systems (stated by each; that they are the same activity is inferred).",
+    "Several states restricting access is cited alongside weekly jobless claims of 181,000 (stated by the report; how much the restrictions affect the count is not established)."
    ],
    "watch_for": [
     "More states shutting claim systems or reporting fraudulent claims",
@@ -89,17 +90,18 @@
     "Reviews and loyalty provider Yotpo says a third party obtained unauthorized access to its data; the access was contained on Dec 14 (stated)."
    ],
    "downstream": [
-    "Retailers and clubs in New Zealand, Australia, the US, Finland, Canada, the UK, Ireland and Israel told customers that names, emails, phone numbers and order details may be involved; on Dec 16 and 17 Liverpool FC, Scamp & Dude, Meshki, Bargain Chemist and Mocka were added (stated by each).",
+    "Retailers and clubs in at least ten countries told customers that names, emails, phone numbers and order details may be involved; Dospara (907,217 email addresses), Ledger, Robinsons, Filter by Molly-Mae, Flaconi and Lampenwelt were added from Dec 16 to 18 (stated by each).",
+    "Ledger customers are a known target for wallet-draining phishing, so order data tied to Ledger purchases carries more risk than ordinary retail data (inferred).",
     "Phishing that quotes real orders from these stores (inferred)."
    ],
    "watch_for": [
     "Further retailers naming Yotpo",
     "Yotpo publishing a cause and a customer count",
-    "Data protection authorities opening inquiries"
+    "Data protection authorities opening inquiries (Singapore's PDPC is already asking questions)"
    ],
    "who_should_care": [
     "Online retailers using Yotpo, who should rotate Yotpo API keys",
-    "Their customers"
+    "Their customers, especially hardware-wallet buyers"
    ]
   },
   {
@@ -109,17 +111,38 @@
     "Woolworths shut online shopping and Everyday Rewards after a further cyber incident; its CEO says systems are unlikely to be restored before the new year (stated)."
    ],
    "downstream": [
+    "Woolworths says New Zealand customers' names, contact details, addresses and dates of birth may have been accessed (stated).",
     "Supplier Inghams withdrew its FY27 guidance, estimating A$10 million to A$20 million of disruption, and some growers have not been paid for more than a week (stated).",
-    "The opposition plans to summon Woolworths executives to Parliament, likely early in the new year (stated).",
-    "The federal government met supermarkets and will convene a national cabinet on cyber attacks (stated; the cabinet cites the wave of attacks, not Woolworths alone)."
+    "The opposition plans to summon Woolworths executives to Parliament (stated)."
    ],
    "watch_for": [
     "Other suppliers revising forecasts or reporting cash-flow strain",
-    "Scams quoting Everyday Rewards details"
+    "Scams quoting Everyday Rewards details, names and dates of birth"
    ],
    "who_should_care": [
     "Food and grocery suppliers to Australian and New Zealand retailers",
-    "Woolworths customers and Everyday Rewards members"
+    "Woolworths customers in Australia and New Zealand"
+   ]
+  },
+  {
+   "event_id": "orlen-tauron-cyberattacks-poland-lithuania-czechia-2026-12-17",
+   "basis": "stated",
+   "direct": [
+    "Attackers hit Orlen on Dec 17, disconnecting the Płock refinery from IT systems and disrupting filling stations, including in Lithuania and the Czech Republic; Tauron says a large number of customers' personal data was compromised (stated by press reports and the companies)."
+   ],
+   "downstream": [
+    "Prime Minister Tusk cites the attacks and says the government will issue security recommendations to ministries, services and state-owned companies (stated).",
+    "A Polish minister says Russia is in all likelihood responsible (stated; no technical evidence published in our record).",
+    "Fuel retail in neighbouring countries can be disrupted by an attack on one regional supplier (inferred from the Lithuanian and Czech station problems)."
+   ],
+   "watch_for": [
+    "Orlen and Tauron stating the entry point and whether data left the network",
+    "Phishing aimed at Tauron customers",
+    "Similar attacks on energy firms in the Baltics and Central Europe"
+   ],
+   "who_should_care": [
+    "Energy and fuel companies in Poland and neighbouring countries",
+    "Tauron customers"
    ]
   },
   {
@@ -130,7 +153,8 @@
    ],
    "downstream": [
     "Gongju says about 622 Gongju Pay users are affected and that 13,516 card records across seven local governments are suspected (stated).",
-    "Gimje says details of 18 gift cards, including CVCs, may have leaked from NICE's system (stated; that it is the same intrusion is inferred)."
+    "Gimje says details of 18 gift cards may have leaked from NICE's system (stated; that it is the same intrusion is inferred).",
+    "South Korea's new plan would double maximum prison terms for hacking and raise fines for hiding breach evidence (stated; not said to respond to this breach)."
    ],
    "watch_for": [
     "The remaining local governments naming themselves",
@@ -142,40 +166,22 @@
    ]
   },
   {
-   "event_id": "sap-netweaver-cve-2026-120017-exploited-onapsis",
+   "event_id": "servicenow-ai-platform-sandbox-escape-cve-2026-138442-exploited-2026-12",
    "basis": "stated",
    "direct": [
-    "Onapsis says CVE-2026-120017, a CVSS 10.0 SAML authentication bypass in SAP NetWeaver AS ABAP with no workaround, was exploited in the second week of December with forged logins as DDIC and SAP* (stated)."
+    "ServiceNow says it detected limited exploitation of CVE-2026-138442, an unauthenticated sandbox escape that runs arbitrary code on an instance, before it updated hosted instances (stated)."
    ],
    "downstream": [
-    "Attackers with these accounts could read or change ERP data such as payments and supplier bank details (inferred from the accounts named)."
+    "Self-hosted and partner-run instances stay exposed until their operators apply the update (stated: ServiceNow provided it to them).",
+    "ServiceNow instances hold IT tickets, credentials and integration keys, so code execution there could reach other systems (inferred)."
    ],
    "watch_for": [
-    "A CISA KEV listing and victims naming the flaw",
-    "Unexpected logins as DDIC or SAP* in SAP security logs"
+    "A CISA KEV listing and customers naming the flaw",
+    "Unexpected scripts or integration keys used from new addresses"
    ],
    "who_should_care": [
-    "Companies running SAP NetWeaver ABAP with SAML single sign-on",
-    "SAP hosting and managed-service providers"
-   ]
-  },
-  {
-   "event_id": "allstate-ai-driven-cyberattacks-8k-2026-12",
-   "basis": "stated",
-   "direct": [
-    "Allstate told the SEC it took applications offline and restricted systems after attacks it believes were AI-driven, disrupting customer service, agent support and new policy sales (stated)."
-   ],
-   "downstream": [
-    "Agents and policyholders face slower service; claims and roadside assistance run on backup plans (stated).",
-    "Other insurers and their agent networks may see similar attempts (inferred)."
-   ],
-   "watch_for": [
-    "Allstate stating whether customer data was taken",
-    "Phishing that poses as Allstate agents or claims staff"
-   ],
-   "who_should_care": [
-    "US insurers and independent agents",
-    "Allstate policyholders"
+    "Organizations running self-hosted ServiceNow or using partner-run instances",
+    "Security teams that store secrets in ITSM integrations"
    ]
   },
   {
@@ -186,15 +192,15 @@
    ],
    "downstream": [
     "Ofgem urged energy companies, networks and generators to adopt cyber resilience measures ahead of new licence conditions (stated).",
-    "The UK Prime Minister urged banks and businesses to plan for a cyberattack on the financial system (stated; not said to follow from the attribution)."
+    "A review of the December 2025 attack on Polish energy sites points to unpatched internet-exposed firewalls at wind farms as the entry point (stated by the review; not linked to the UK case)."
    ],
    "watch_for": [
     "Technical details or indicators from the NCSC",
     "New licence conditions for UK energy firms"
    ],
    "who_should_care": [
-    "UK energy generators, networks and suppliers",
-    "Operators of industrial control systems in Europe"
+    "UK and European energy generators, networks and suppliers",
+    "Operators of remote renewable sites with internet-exposed firewalls"
    ]
   }
  ]

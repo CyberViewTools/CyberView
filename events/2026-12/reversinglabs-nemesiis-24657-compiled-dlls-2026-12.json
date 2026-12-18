@@ -1,0 +1,74 @@
+{
+  "title": "ReversingLabs says it collected 24,657 compiled NemesIIS DLLs from 9 to 17 December",
+  "category": "report",
+  "date": "2026-12-18",
+  "date_note": "ReversingLabs' blog post is dated 18 December; the page gives no earlier publication day.",
+  "status": "confirmed",
+  "severity": 2,
+  "summary": "ReversingLabs says it collected 24,657 compiled NemesIIS (CVE-2026-142748) DLLs between 9 and 17 December 2026. It says the DLLs include command execution (35%) and stealing environment secrets and configuration files (23%), and that 150 DLLs match the Sorry ransomware deployer delivery. ReversingLabs advises inspecting Temporary ASP.NET Files directories for suspicious App_Web assemblies.",
+  "plain": "ReversingLabs says it collected 24,657 compiled NemesIIS DLLs between 9 and 17 December, many of them running commands or stealing secrets, and 150 of them match Sorry ransomware delivery.",
+  "exec": "ReversingLabs' data shows NemesIIS (CVE-2026-142748) exploitation on IIS servers includes command execution (35%) and theft of secrets and configuration files (23%).",
+  "action": "ReversingLabs advises inspecting Temporary ASP.NET Files directories for suspicious App_Web assemblies.",
+  "evidence": [
+    {
+      "url": "https://www.reversinglabs.com/blog/threat-researchers-notebook-what-24000-compiled-exploitation-dlls-reveal-about-nemesiis-attacks",
+      "quote": "ReversingLabs collected 24,657 compiled NemesIIS (CVE-2026-142748) DLLs between December 9 and December 17, 2026."
+    },
+    {
+      "url": "https://www.reversinglabs.com/blog/threat-researchers-notebook-what-24000-compiled-exploitation-dlls-reveal-about-nemesiis-attacks",
+      "quote": "including command execution (35%), stealing environment secrets and configuration files (23%)"
+    },
+    {
+      "url": "https://www.reversinglabs.com/blog/threat-researchers-notebook-what-24000-compiled-exploitation-dlls-reveal-about-nemesiis-attacks",
+      "quote": "The second rule identifies the Sorry ransomware deployer delivery (150 DLLs in our dataset)."
+    }
+  ],
+  "sources": [
+    {
+      "name": "ReversingLabs",
+      "url": "https://www.reversinglabs.com/blog/threat-researchers-notebook-what-24000-compiled-exploitation-dlls-reveal-about-nemesiis-attacks",
+      "published": "2026-12-18",
+      "read_depth": "full"
+    }
+  ],
+  "org": "ReversingLabs",
+  "country": "United States",
+  "lat": 42.36,
+  "lng": -71.06,
+  "pin_type": "hq",
+  "geo_basis": "Research published by ReversingLabs; pin placed at the United States as no victim location is stated.",
+  "products": [
+    "Microsoft .NET Framework",
+    "ASP.NET",
+    "IIS"
+  ],
+  "cves": [
+    "CVE-2026-142748"
+  ],
+  "attack": [
+    "rce",
+    "malware"
+  ],
+  "tags": [
+    "malware",
+    "rce"
+  ],
+  "sectors": {
+    "values": [
+      "cross-sector"
+    ],
+    "basis": "inferred"
+  },
+  "surface": {
+    "value": "web-app",
+    "basis": "inferred"
+  },
+  "validation": {
+    "state": "single_source",
+    "checked_at": "2026-12-18T20:02:56Z",
+    "note": "Only ReversingLabs' own blog post was read; the figures are ReversingLabs'. Many other NemesIIS reports are on file."
+  },
+  "source_tier": "primary",
+  "first_seen": "2026-12-18T20:02:56Z",
+  "updated_at": "2026-12-18T20:02:56Z"
+}

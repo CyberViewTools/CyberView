@@ -25,10 +25,10 @@
   "geo_basis": "country named by the source; the company's city is not stated",
   "pin_type": "country",
   "actor": "",
-  "summary": "Walla Tech reports that ESET disclosed a new wiper, RandReaper, used in late March 2026 against an unnamed Israeli construction and device-manufacturing company with defence-industry ties. The malware showed a Hebrew message, which Walla's page translates as saying the authors do not intend to kill the reader. Walla says ESET attributes the attack to an Iran-linked group it calls Rusty Boots; the entry route and damage are unknown.",
-  "plain": "A wiper called RandReaper was used against an Israeli company with defence ties. Walla says ESET attributes it to an Iran-linked group; the damage and entry route are unknown.",
-  "exec": "Wipers destroy data rather than seek payment; defence-linked suppliers in Israel are reported as targets.",
-  "action": "No action needed; for awareness.",
+  "summary": "ESET Research says a wiper it calls RandReaper was deployed in late March 2026 across multiple machines at an Israeli construction and device-manufacturing company that appears to indirectly support Israeli military operations. ESET tracks the activity as 'Rusty Boots', a suspected Iran-aligned actor, and could not link it to a known group. The entry vector is unknown. Walla Tech also reported it.",
+  "plain": "ESET says a wiper called RandReaper was deployed on multiple machines at an Israeli company in late March 2026. ESET suspects an Iran-aligned actor; how the attackers got in is unknown.",
+  "exec": "ESET says the wiper was aimed at making systems inoperable; the entry vector is unknown.",
+  "action": "General advice: keep UEFI Secure Boot enabled; ESET says it should block the unsigned wiper and it saw no sign of a bypass.",
   "products": [
     "RandReaper"
   ],
@@ -40,20 +40,26 @@
   ],
   "sources": [
     {
+      "name": "ESET",
+      "url": "https://www.eset.com/blog/en/research/randreaper-uefi-wiper-targets-israeli-company/",
+      "published": "2026-12-16",
+      "read_depth": "full"
+    },
+    {
       "name": "Walla Tech",
       "url": "https://www.walla.co.il/tech/privacy-and-security/383966270",
       "published": "2026-12-16"
     }
   ],
   "evidence": [],
-  "source_tier": "established",
+  "source_tier": "primary",
   "validation": {
-    "state": "single_source",
-    "checked_at": "2026-12-16T09:41:37Z",
-    "note": "Only Walla Tech (in Hebrew) was read; searches found no ESET page or second publisher. ESET's own report was not read."
+    "state": "primary",
+    "checked_at": "2026-12-18T01:19:00Z",
+    "note": "ESET Research's own report was read; Walla Tech relays it."
   },
   "first_seen": "2026-12-16T09:41:37Z",
-  "updated_at": "2026-12-16T09:45:46Z",
+  "updated_at": "2026-12-18T01:18:42Z",
   "review": {
     "state": "corrected",
     "at": "2026-12-16T09:45:55Z",

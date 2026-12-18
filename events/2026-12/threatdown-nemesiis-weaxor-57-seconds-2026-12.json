@@ -1,12 +1,12 @@
 {
-  "title": "ThreatDown says an IIS server went from NemesIIS exploitation to Weaxor ransomware encryption in 57 seconds",
+  "title": "ThreatDown says an IIS server went from NemesIIS exploitation to Weaxor ransomware detection in 57 seconds",
   "category": "report",
   "status": "confirmed",
   "severity": 2,
   "date": "2026-12-14",
   "date_note": "ThreatDown's post is dated 14 December 2026; it describes an intrusion that began on 10 December 2026.",
   "first_seen": "2026-12-14T21:31:28Z",
-  "updated_at": "2026-12-18T14:49:49Z",
+  "updated_at": "2026-12-18T14:56:00Z",
   "org": "ThreatDown",
   "country": "Global",
   "place": "Global",
@@ -29,7 +29,7 @@
   "time_basis": "published",
   "summary": "ThreatDown says it observed an intrusion on 10 December 2026 in which ThreatDown's EDR detected ransomware 57 seconds after the first inbound packet, in an attack using NemesIIS. ThreatDown says the ransomware appended the .ROX extension, and that encrypted files rose from 232 to 441 within 11 seconds. The post does not name the victim.",
   "plain": "Security firm ThreatDown says its tools detected ransomware 57 seconds after the first inbound packet in an attack using NemesIIS.",
-  "exec": "ThreatDown says the time from exploitation to ransomware was 57 seconds, so prevention alone and periodic log reviews are not enough.",
+  "exec": "ThreatDown says ransomware was detected 57 seconds after the first inbound packet, so prevention alone and periodic log reviews are not enough.",
   "action": "ThreatDown advises applying Microsoft's December 8, 2026 .NET Framework security updates across all Windows servers running IIS.",
   "sources": [
     {
@@ -74,15 +74,19 @@
     "basis": "inferred"
   },
   "review": {
-    "state": "passed",
-    "at": "2026-12-17T15:22:39Z",
+    "state": "corrected",
+    "at": "2026-12-18T14:57:12Z",
     "first_at": "2026-12-14T21:37:03Z",
-    "note": "Compared date, 57 seconds, .ROX, 232 to 441 files in 11 seconds, intrusion start 10 Dec, unnamed victim and advice against ThreatDown post",
+    "note": "stronger than the source: title and exec said ransomware encryption in 57 seconds; ThreatDown timeline says first ransomware detection 57 seconds after first inbound packet. Other figures match",
     "flags": [
       "no-pin"
+    ],
+    "categories": [
+      "overstated",
+      "misstated"
     ]
   },
-  "qa_checked_at": "2026-12-17T15:22:39Z",
+  "qa_checked_at": "2026-12-18T14:57:12Z",
   "cve_meta": [
     {
       "id": "CVE-2026-142748",

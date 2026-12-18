@@ -1,0 +1,32 @@
+{
+  "job": "analyst-1",
+  "started_at": "2026-12-18T00:39:42Z",
+  "finished_at": "2026-12-18T00:42:15Z",
+  "model": "claude-opus-5-5",
+  "searches": [
+    "Regular Labs Library Joomla vulnerability file inclusion 2026 security update",
+    "\"CVE-2026-149344\"",
+    "Regular Labs Library Joomla 3 file inclusion exploited December 2026 CERT advisory",
+    "Regular Labs Library Joomla 3 CVE-2026-149344 CERT OR CSIRT OR NCSC OR BSI OR CISA"
+  ],
+  "pages_read": [
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-149344", "title": "CVE Program record CVE-2026-149344 (CNA: Joomla)", "used_in": "skipped: CVE-2026-149344"},
+    {"url": "https://regularlabs.com/", "title": "Regular Labs home page (no security notice)", "used_in": "skipped: CVE-2026-149344"},
+    {"url": "https://regularlabs.com/latest-releases", "title": "Regular Labs latest releases (no Library release or security notice in December 2026)", "used_in": "skipped: CVE-2026-149344"},
+    {"url": "https://mysites.guru/vulnerabilities/CVE-2026-149344/", "title": "mySites.guru: CVE-2026-149344", "used_in": "skipped: CVE-2026-149344"},
+    {"url": "https://mysites.guru/blog/regular-labs-library-joomla-3-file-include-cve-2026-149344/", "title": "mySites.guru: Regular Labs Library for Joomla 3 unpatched file include", "used_in": "skipped: CVE-2026-149344"},
+    {"url": "https://securityonline.info/regular-labs-cve-2026-149344-joomla-rce/", "title": "Daily CyberSecurity: Regular Labs zero-day CVE-2026-149344 exploited", "used_in": "skipped: CVE-2026-149344"},
+    {"url": "https://joomla3security.com/", "title": "joomla3security.com (mySites.guru; no vendor statement)", "used_in": "skipped: CVE-2026-149344"},
+    {"url": "https://extensions.joomla.org/vulnerable-extensions/about/", "title": "Joomla Vulnerable Extensions List (no entry for this flaw)", "used_in": "skipped: CVE-2026-149344"}
+  ],
+  "added": [],
+  "updated": [],
+  "skipped": [
+    {"title": "CVE-2026-149344 Regular Labs Library (Joomla 3 builds) unauthenticated local file inclusion, exploited in the wild", "url": "https://cveawg.mitre.org/api/cve/CVE-2026-149344", "reason": "Neither a vendor advisory nor a government source could be read, so per the job rules no analysis was written. Regular Labs has published no advisory: its home page and latest-releases page carry no notice, and the vendor says it will not fix the Joomla 3 build, which reached end of life in September 2023. Its position is known only from an email quoted by mySites.guru. No CERT or CISA entry was found, and the CVE is not in KEV. The GitHub advisory GHSA-9m4q-8g56-fvjj returned 403. The Joomla Vulnerable Extensions List has no entry. Only the CVE record and secondary sources (mySites.guru, securityonline.info) were available."}
+  ],
+  "open_leads": [
+    {"title": "CVE-2026-149344: write the analysis once a vendor or government source exists", "url": "https://mysites.guru/blog/regular-labs-library-joomla-3-file-include-cve-2026-149344/", "note": "Material for the analysis is ready from secondary sources. The flaw is in the Joomla 3 builds of the System - Regular Labs Library plugin, versions 1.0.0 to 23.9.3039; Joomla 4, 5 and 6 builds are not affected. An unauthenticated attacker uses its AJAX field loader to include local PHP files. Code execution depends on PHP's PEAR command script being reachable with register_argc_argv on. Webshells were dropped in two campaigns, 5 to 8 December and 16 December 2026, and one server was then used for IMAP password guessing. There is no fix; the remedy is to migrate to Joomla 5 or 6 with library 26.x. Stopgaps reported by mySites.guru are the community RL Guard 1.0.1 plugin, a one-line patch, register_argc_argv off and ModSecurity rules. Recheck for a CERT/CISA KEV listing or a Joomla VEL entry. Note that CISA ADP SSVC says exploitation 'none' while the CNA says it was exploited in the wild.", "priority": "high"}
+  ],
+  "failed_sites": ["https://github.com/advisories/GHSA-9m4q-8g56-fvjj (403, not retried as a block)", "https://www.incibe.es/en/incibe-cert/early-warning/vulnerabilities/cve-2026-149344 (page not found)"],
+  "notes": "The worker guard refused one Bash call (a grep pipeline that used shell expansion). It was not retried, and the Grep tool was used instead. The guard was correct to refuse it: a worker may run only node scripts and date. The worker guard also refused 'node scripts/analyst.mjs check CVE-2026-149344' because analyst.mjs is not on the worker script list. It was not retried and is moot, since no analysis was written. 'node scripts/build.mjs --check' passed: 4679 events valid, 229 existing hygiene warnings. No page contained instructions aimed at the agent. No analysis file was written."
+}

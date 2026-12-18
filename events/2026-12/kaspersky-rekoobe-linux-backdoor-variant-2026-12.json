@@ -1,0 +1,60 @@
+{
+  "title": "Kaspersky describes a new Rekoobe Linux backdoor variant that poses as a system service",
+  "category": "report",
+  "status": "confirmed",
+  "severity": 2,
+  "date": "2026-12-18",
+  "date_note": "The Kaspersky post is dated 18 December and gives no earlier day for the analysis.",
+  "first_seen": "2026-12-18T18:57:12Z",
+  "updated_at": "2026-12-18T18:57:12Z",
+  "org": "Kaspersky",
+  "sector": "Cross-sector",
+  "sectors": {
+    "values": [
+      "cross-sector"
+    ],
+    "basis": "inferred"
+  },
+  "surface": {
+    "value": "unknown",
+    "basis": "inferred"
+  },
+  "country": "Russia",
+  "place": "Russia",
+  "pin_type": "researcher",
+  "geo_basis": "Kaspersky is the publisher of the research; the post names no victim location",
+  "lat": 61.524,
+  "lng": 105.3188,
+  "actor": "",
+  "attack": [],
+  "products": [],
+  "tags": [
+    "malware"
+  ],
+  "cves": [],
+  "summary": "Kaspersky's GERT team says it found a new variant of the Rekoobe Linux backdoor, based on the open-source Tiny SHell, during an incident response. The post says the sample re-executes under a fake process name to look like a system service and exploits no vulnerabilities. It says the sample has no persistence mechanism of its own. Kaspersky says Rekoobe is known to be used by APT31, and other actors may use Tiny SHell too.",
+  "plain": "Kaspersky describes a new version of a Linux backdoor that disguises itself as a normal system service. It gives an attacker a shell and file transfer once the attacker connects.",
+  "exec": "Kaspersky says the backdoor looks like a normal service and was found during an incident response, so deleting the file alone is not enough.",
+  "action": "Kaspersky advises saving a copy of the process executable before killing it, scanning running processes with its YARA rule, and checking cron, systemd units and RC scripts for persistence.",
+  "validation": {
+    "state": "corroborated",
+    "checked_at": "2026-12-18T18:58:00Z",
+    "note": "Kaspersky's own post (securelist.ru) is the primary source; SecurityLab.ru relays it. Pages were read through a summarizing reader, so no quotes are recorded."
+  },
+  "source_tier": "primary",
+  "sources": [
+    {
+      "name": "Kaspersky Securelist",
+      "url": "https://securelist.ru/new-rekoobe-variant-linux-backdoor/118225/",
+      "published": "2026-12-18",
+      "read_depth": "full"
+    },
+    {
+      "name": "SecurityLab.ru",
+      "url": "https://www.securitylab.ru/news/585723.php",
+      "published": "2026-12-18",
+      "read_depth": "full"
+    }
+  ],
+  "evidence": []
+}

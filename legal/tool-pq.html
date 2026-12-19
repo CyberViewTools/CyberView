@@ -26,27 +26,31 @@
       <input type="text" id="pqHost" name="host" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="300" placeholder="example.com">
       <button type="submit" class="btn primary" id="pqGo">Check</button>
     </div>
-    <label class="appcheck"><input type="checkbox" id="pqSubs" checked> Subdomains too: common names (api, login, mail and more) and names found in public certificate logs</label>
-    <label class="appcheck"><input type="checkbox" id="pqPorts"> Other ports too (admin 8443, DNS over TLS 853, mail 993, 995, 465 and STARTTLS 587, 143, 110, SSL VPN 10443 and 4443, SSH 22)</label>
+    <label class="pqtoggle"><input type="checkbox" role="switch" id="pqSubs" checked><span class="pqsw" aria-hidden="true"></span><span class="pqtext"><strong>Subdomains too</strong> <span>common names (api, login, mail and more) and public certificate logs</span></span></label>
+    <label class="pqtoggle"><input type="checkbox" role="switch" id="pqPorts"><span class="pqsw" aria-hidden="true"></span><span class="pqtext"><strong>Other ports too</strong> <span>mail 465, 587, 993, 995, 143, 110 · SSL VPN 4443, 10443 · admin 8443 · DNS over TLS 853 · SSH 22</span></span></label>
   </form>
   <p class="appmsg" id="pqOut" aria-live="polite"></p>
   <section class="pqprog" id="pqProg" hidden aria-labelledby="pqProgTitle">
     <div class="pqproghead"><strong id="pqProgTitle">Checking</strong><span class="pqpct" id="pqProgPct">0%</span></div>
     <div class="pqbar" id="pqBar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-labelledby="pqProgTitle"><span class="pqbarfill" id="pqBarFill"></span></div>
     <p class="pqnow" id="pqNow" aria-live="polite"></p>
-    <div class="pqproggrid">
-      <ol class="pqstages" id="pqStages"></ol>
-      <ul class="pqfeed" id="pqFeed" aria-label="Latest answers"></ul>
-    </div>
+    <ol class="pqstages" id="pqStages"></ol>
   </section>
   <div class="pqresult" id="pqResult" hidden>
     <p class="printonly" id="pqPrintHead"></p>
     <section class="pqhero" aria-labelledby="pqHeadline">
-      <div class="pqgradebox">
-        <span class="pqgrade" id="pqGrade" aria-label="Post-quantum grade"></span>
-        <div><strong id="pqHeadline"></strong><span id="pqSummary"></span></div>
+      <div class="pqherotop">
+        <div class="pqring" id="pqRing" role="img" aria-label="Quantum readiness score">
+          <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle class="pqringbg" cx="50" cy="50" r="42"></circle><circle class="pqringarc" id="pqRingArc" cx="50" cy="50" r="42" stroke-dasharray="0 264"></circle></svg>
+          <span class="pqringnum"><strong id="pqRingNum">–</strong><span>/ 100</span></span>
+        </div>
+        <div class="pqherotext">
+          <span class="pqeyebrow">Quantum readiness score</span>
+          <div class="pqheroname"><strong id="pqHeadline"></strong><span class="pqgrade" id="pqGrade" aria-label="Post-quantum grade"></span></div>
+          <span class="pqsummary" id="pqSummary"></span>
+        </div>
+        <div class="pqstats" id="pqStats" aria-label="Post-quantum by kind of service"></div>
       </div>
-      <div class="pqstats" id="pqStats"></div>
       <p class="pqheronote" id="pqProbe" aria-live="polite"></p>
       <div class="appactions">
         <button type="button" class="btn" id="pqRetest">Retest</button>
@@ -56,25 +60,26 @@
       </div>
     </section>
 
+    <section class="pqcard" id="pqNamesSec" aria-labelledby="pqNamesH">
+      <div class="pqcardhead"><h3 id="pqNamesH">Names and ports tested</h3><span class="pqstd">ML-KEM · NIST FIPS 203</span><span class="pqsecstat" id="pqNamesStat"></span></div>
+      <div class="tablewrap"><table class="apptable pqrows" id="pqTable"><thead><tr><th scope="col">Service</th><th scope="col">Name and port</th><th scope="col">Post-quantum</th><th scope="col">Key exchange</th><th scope="col">Standard</th><th scope="col"><span class="vh">Details</span></th></tr></thead><tbody></tbody></table></div>
+      <details class="pqmissing" id="pqClosed" hidden><summary id="pqClosedSum"></summary><p class="mono" id="pqClosedList"></p></details>
+      <details class="pqmissing" id="pqMissing" hidden><summary id="pqMissingSum"></summary><p class="mono" id="pqMissingList"></p></details>
+      <p class="note" id="pqFound"></p>
+      <p class="note" id="pqEngines"></p>
+    </section>
+
     <section class="pqcard" id="pqTodoSec" hidden aria-labelledby="pqTodoH">
       <h3 id="pqTodoH">What to do</h3>
       <ol class="pqsteps" id="pqSteps"></ol>
+      <button type="button" class="btn pqmore" id="pqStepsMore" hidden></button>
     </section>
 
     <div id="pqPlan" hidden>
-      <details class="pqsec" id="pqScoreSec" open>
-        <summary><span class="pqsectitle">Quantum readiness score</span><span class="pqsecstat" id="pqScoreStat"></span></summary>
+      <details class="pqsec" id="pqScoreSec">
+        <summary><span class="pqsectitle">How the score is worked out</span><span class="pqsecstat" id="pqScoreStat"></span></summary>
         <div class="pqscore" id="pqScore"></div>
         <p class="note">CyberView's own scoring, shown so it can be checked: four areas out of 100 and their mean. Anything a test could not read is left out, never counted against the domain. See How it works.</p>
-      </details>
-
-      <details class="pqsec" id="pqNamesSec" open>
-        <summary><span class="pqsectitle">Names and ports tested</span><span class="pqsecstat" id="pqNamesStat"></span></summary>
-        <div class="pqsvc" id="pqSvc" aria-label="Post-quantum by kind of service"></div>
-        <div class="tablewrap"><table class="apptable pqrows" id="pqTable"><thead><tr><th scope="col">Name</th><th scope="col">Port</th><th scope="col">Post-quantum</th><th scope="col">Key exchange</th><th scope="col">Notes</th></tr></thead><tbody></tbody></table></div>
-        <details class="pqmissing" id="pqMissing" hidden><summary id="pqMissingSum"></summary><p class="mono" id="pqMissingList"></p></details>
-        <p class="note" id="pqFound"></p>
-        <p class="note" id="pqEngines"></p>
       </details>
 
       <details class="pqsec" id="pqClientsSec">

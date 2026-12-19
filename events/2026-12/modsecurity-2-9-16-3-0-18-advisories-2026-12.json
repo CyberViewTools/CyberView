@@ -11,7 +11,7 @@
   "lat": 0,
   "lng": 0,
   "geo_basis": "software advisory; no victim location",
-  "summary": "Cyber Security News reports three ModSecurity advisories without CVE identifiers. The Apache module flaw GHSA-9qx2-v93v-6hh8, rated 9.1 out of 10, can expose internal data in the Location header and crash an Apache process; it is fixed in mod_security2 2.9.16. Two further flaws are fixed in 2.9.16 and libModSecurity 3.0.18. The article reports no exploitation in the wild.",
+  "summary": "Cyber Security News reports three ModSecurity advisories without CVE identifiers; Daily Security Review and SecurityOnline say the releases fix 24 in all. The Apache module flaw GHSA-9qx2-v93v-6hh8, rated 9.1 out of 10, can expose internal data in the Location header and crash an Apache process; it is fixed in mod_security2 2.9.16. libModSecurity 3.0.18 is the fixed version for that library. No exploitation in the wild is reported.",
   "plain": "Three flaws in the ModSecurity web firewall were fixed. The worst, rated 9.1 out of 10, can expose internal server data and crash Apache. Cyber Security News reports no attacks in the wild.",
   "exec": "A web firewall used with Apache has a flaw rated 9.1 out of 10, which Cyber Security News says is fixed in 2.9.16; it reports no exploitation in the wild.",
   "action": "Cyber Security News advises that administrators running the Apache module install version 2.9.16; it lists 3.0.18 as the fixed libModSecurity 3 version.",
@@ -45,9 +45,25 @@
       "url": "https://gbhackers.com/critical-modsecurity-waf-flaws/",
       "published": "2026-12-15",
       "read_depth": "full"
+    },
+    {
+      "name": "Daily Security Review",
+      "url": "https://dailysecurityreview.com/resources/modsecurity-2-9-16-and-libmodsecurity-3-0-18-fix-24-flaws/",
+      "published": "2026-12-15",
+      "read_depth": "full"
+    },
+    {
+      "name": "SecurityOnline",
+      "url": "https://securityonline.info/modsecurity-2-9-16-libmodsecurity-3-0-18-security-update/",
+      "published": "2026-12-15",
+      "read_depth": "full"
     }
   ],
   "evidence": [
+    {
+      "url": "https://dailysecurityreview.com/resources/modsecurity-2-9-16-and-libmodsecurity-3-0-18-fix-24-flaws/",
+      "quote": "None of the 24 have CVE identifiers yet, and the most serious carries a CVSS score of 9.1."
+    },
     {
       "url": "https://cybersecuritynews.com/modsecurity-vulnerabilities-patched/",
       "quote": "rated 9.1 out of 10"
@@ -58,14 +74,14 @@
     }
   ],
   "validation": {
-    "state": "single_source",
+    "state": "corroborated",
     "source_tier": "established",
-    "checked_at": "2026-12-15T12:26:36Z",
-    "note": "Cyber Security News and GBHackers are sister sites and counted as one publisher. The GitHub advisories and release page returned 403; a search found no independent page or release notes."
+    "checked_at": "2026-12-19T04:31:13Z",
+    "note": "Corroborated by Cyber Security News (with sister site GBHackers, one publisher), Daily Security Review and SecurityOnline, which each state the 9.1 advisory GHSA-9qx2-v93v-6hh8 and fixes in 2.9.16 and 3.0.18. They differ on the advisory count (three vs 24). The GitHub advisories returned 403 earlier; not re-read."
   },
   "first_seen": "2026-12-15T12:26:36Z",
-  "updated_at": "2026-12-15T12:26:36Z",
-  "checked_at": "2026-12-15T12:26:36Z",
+  "updated_at": "2026-12-19T04:31:13Z",
+  "checked_at": "2026-12-19T04:31:13Z",
   "source_tier": "established",
   "review": {
     "state": "passed",

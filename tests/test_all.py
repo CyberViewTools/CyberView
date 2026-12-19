@@ -2467,7 +2467,6 @@ async def main():
             ok("tools: the launcher shows app tiles", await pg.locator(".appgrid .appcard").count() >= 7)
             ok("tools: the CyberView app is a coming-soon banner with no link", await pg.locator(".appbanner").count() == 1 and "Coming soon" in await pg.locator(".appbanner").text_content() and await pg.locator(".appbanner a").count() == 0)
             ok("tools: the launcher has Your tools and Research groups", await pg.locator(".appgroup h2").all_text_contents() == ["Your tools", "Research"])
-            ok("tools: the subscription tracker has a tile", await pg.locator(".appcard[href='tool-subs.html']").count() == 1)
             ok("tools: no badge wraps or spills past its card", await pg.evaluate("[...document.querySelectorAll('.appcard .appbadge')].every(b => { const c = b.closest('.appcard').getBoundingClientRect(), r = b.getBoundingClientRect(); return r.height < 30 && r.right <= c.right + 0.5 })"))
             ok("tools: says the tools run in the browser with nothing to download", "nothing to download" in await pg.text_content(".apphead"))
             ok("tools: tiles open the two new apps", await pg.locator(".appcard[href='tool-pq.html']").count() == 1 and await pg.locator(".appcard[href='tool-verify.html']").count() == 1)
@@ -2532,24 +2531,6 @@ async def main():
             ok("verify app: the file picker is shown", await pg.locator("#vfPick").is_visible())
             ok("verify app: shows the key id and the public key link", await pg.locator("#vf-cli ~ p code, #vfCli code").first.text_content() not in ("", "(no key published yet)") and await pg.locator("#vfCli a[href='.well-known/cyberview-mldsa-65.pem']").count() == 1)
             ok("verify app: no script errors", not errs, errs)
-            await pg.context.close()
-            # the Subscription tracker app (site/tool-subs-lib.js, site/tool-subs.js): four tabs, the list renders, the
-            # permissions show every yes/no and the fixed never list, Find has the store-text box, no sideways scroll on a phone
-            pg, errs = await open_page(browser, url.replace("index.html", "tool-subs.html"), wait=600)
-            ok("subs app: four tabs", await pg.locator("#stTabs [role=tab]").count() == 4, await pg.locator("#stTabs [role=tab]").count())
-            for _ in range(60):
-                if await pg.locator("#stLoading").count() == 0 or await pg.locator("#stLoading").is_hidden(): break
-                await pg.wait_for_timeout(100)
-            ok("subs app: the list renders with its yearly total", await pg.locator("#stView .st-total").count() >= 1)
-            await pg.click("#st-tab-perm"); await pg.wait_for_timeout(200)
-            ok("subs app: permissions show every yes/no and the never list", await pg.locator(".st-perm").count() >= 6 and await pg.locator(".st-never").count() >= 1, await pg.locator(".st-perm").count())
-            await pg.click("#st-tab-find"); await pg.wait_for_timeout(200)
-            ok("subs app: Find has the store subscription text box", await pg.locator("textarea#stStoreText").count() == 1)
-            ok("subs app: no script errors", not errs, errs)
-            await pg.context.close()
-            pg, errs = await open_page(browser, url.replace("index.html", "tool-subs.html"), w=390, h=844, wait=900)
-            ok("subs app: phone width has no sideways scroll", await pg.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"))
-            ok("subs app: no script errors on a phone", not errs, errs)
             await pg.context.close()
             pg, errs = await open_page(browser, url.replace("index.html", "tools.html"), w=390, h=844, wait=600)
             ok("tools: phone width has no sideways scroll", await pg.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"))

@@ -1,11 +1,10 @@
-{"generated_at":"2026-12-12T09:48:00Z","week":"2026-W50",
-"findings":[
-{"problem":"Second review still corrects or flags too many events (guard on)","evidence":"28% of 990 events corrected or flagged; top mistakes detail-not-in-source 158 (31% of corrections, checks caught 0%), action-not-from-source 90, who-said-it-missing 62","action":"filed validate.mjs requests for long-summary (precision 93.5%) and claim-no-evidence (warning only); watch evals score"},
-{"problem":"Deep researcher and updaters time out before finishing","evidence":"researcher-deep 536 timeouts of 1104 runs (ok 51%); updater 68 of 200; updater-deep 43 of 96","action":"raised max_turns: researcher-deep 55, updater 30, updater-deep 37"},
-{"problem":"Opus-tier deep role corrects no less than base role","evidence":"researcher-deep 92 of 364 reviewed corrected vs researcher 112 of 400 (both Sonnet now; no gain from the deep routing)","action":"none; noted for owner"},
-{"problem":"Half of the events rest on a single source","evidence":"990 events, 494 on a single source; open stories 127 with 0 having two or more publishers","action":"none this week; proposal below"},
-{"problem":"Regions thin","evidence":"southeast-asia 15, middle-east 23, africa 29 events vs europe 207; 128 unplaced","action":"proposal for scout/regional follow-up"},
-{"problem":"Config changes appear not to persist","evidence":"researcher-deep 44->55 applied on 12-05 and 12-11, config still showed 44 today","action":"request filed to check that improver changes reach main"}],
-"changes":["models.roles.researcher-deep.max_turns 44->55","models.roles.updater.max_turns 24->30","models.roles.updater-deep.max_turns 30->37"],
-"proposals":["validate.mjs: long-summary warning in writer validation","validate.mjs: claim-no-evidence warning","check why improver config changes revert"],
-"numbers":{"leads":50744,"events":990,"median_hours":8.7,"single_source_share":0.5,"regions":11,"reviewed":1846,"corrected":506,"flagged":0}}
+{"generated_at":"2026-12-19T10:00:00Z","week":"2026-12-13/2026-12-19","findings":[
+{"problem":"Second review corrects or flags too many events","evidence":"28% of 1722 reviewed events in 7 days; top mistakes detail-not-in-source 271 (29.3% of corrections), action-not-from-source 172, who-said-it-missing 106; mechanical checks caught 0%, 0%, 0.9%","action":"review capacity raised 6 -> 8 (reviewers and review_workers); long-summary check promoted by request"},
+{"problem":"The review-capacity dials do not stay changed","evidence":"improve.mjs history shows reviewers 6 -> 8 applied on 8 days between 8 and 18 Dec, yet config reads 6 today","action":"request filed in swarm/REQUESTS.md to find why applied changes do not reach main"},
+{"problem":"Many events rest on a single source","evidence":"metrics: 893 of 1364 traced events rest on a single source; VulDB 498 and Vulners 288 events lead the source list","action":"no dial change; the follow-up desk handles corroboration"},
+{"problem":"Thin regions","evidence":"events by region: africa 16, southeast-asia 30, south-asia 36, latin-america 47 against europe 369; 325 unplaced; many African and Pacific feeds fail with 403 or timeouts","action":"left to the regional desk and Sunday scout"},
+{"problem":"Opus analysis role always times out","evidence":"role analysis: 7 runs, ok 0%, 7 timeouts at 7.8 min","action":"request filed for smaller batches or longer clock"},
+{"problem":"A shared source-list check is half wrong","evidence":"source-published-partial: precision 53.3%, 143 on file, 28 review flags","action":"keep as warning; not promoted"}],
+"changes":["pipeline.review.reviewers 6 -> 8","pipeline.sweep.review_workers 6 -> 8"],
+"proposals":["promote long-summary to a validate.mjs error (precision 95.2%)","find why improver changes do not persist","analysis role batch size or clock"],
+"numbers":{"leads":52947,"events":1729,"median_hours":0.2,"single_source_share":0.65,"regions":11,"reviewed":1722,"corrected":481,"flagged":0}}

@@ -1,0 +1,9 @@
+{"generated_at":"2026-12-19T10:00:00Z","week":"2026-12-13/2026-12-19","findings":[
+{"problem":"Second review corrects or flags too many events","evidence":"28% of 1722 reviewed events in 7 days; top mistakes detail-not-in-source 271 (29.3% of corrections), action-not-from-source 172, who-said-it-missing 106; mechanical checks caught 0%, 0%, 0.9%","action":"review capacity raised 6 -> 8 (reviewers and review_workers); long-summary check promoted by request"},
+{"problem":"The review-capacity dials do not stay changed","evidence":"improve.mjs history shows reviewers 6 -> 8 applied on 8 days between 8 and 18 Dec, yet config reads 6 today","action":"request filed in swarm/REQUESTS.md to find why applied changes do not reach main"},
+{"problem":"Many events rest on a single source","evidence":"metrics: 893 of 1364 traced events rest on a single source","action":"no dial change"},
+{"problem":"Thin regions","evidence":"africa 16, southeast-asia 30, south-asia 36 events against europe 369","action":"left to the regional desk and scout"},
+{"problem":"Opus analysis role always times out","evidence":"7 runs, ok 0%, 7 timeouts","action":"request filed"}],
+"changes":["pipeline.review.reviewers 6 -> 8","pipeline.sweep.review_workers 6 -> 8"],
+"proposals":["promote long-summary to a validate.mjs error","find why improver changes do not persist","analysis role batch size or clock"],
+"numbers":{"leads":52947,"events":1729,"median_hours":0.2,"single_source_share":0.65,"regions":11,"reviewed":1722,"corrected":481,"flagged":0}}

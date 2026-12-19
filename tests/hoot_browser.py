@@ -54,7 +54,7 @@ async def run(browser, ok, serve, make_site, open_page, bundle):
         await pg.keyboard.press("Escape"); await pg.wait_for_timeout(300)
         ok("hoot: Escape closes the panel", await pg.locator("#hootPanel").is_hidden())
         ok("hoot: focus returns to the bubble", await pg.evaluate("document.activeElement && document.activeElement.classList.contains('askhoot')"))
-        ok("hoot: nothing typed was stored", await pg.evaluate("Object.keys(localStorage).every(k => k === 'cv.subs' || !/hoot/i.test(k) || (k === 'hoot.greeted' && /^[a-z]+:[0-9-]+$/.test(localStorage.getItem(k)))) && Object.keys(sessionStorage).every(k => k === 'hoot.seen' || (k === 'cv.jar' && sessionStorage.getItem(k) === '1'))"))
+        ok("hoot: nothing typed was stored", await pg.evaluate("Object.keys(localStorage).every(k => !/hoot/i.test(k) || (k === 'hoot.greeted' && /^[a-z]+:[0-9-]+$/.test(localStorage.getItem(k)))) && Object.keys(sessionStorage).every(k => k === 'hoot.seen' || (k === 'cv.jar' && sessionStorage.getItem(k) === '1'))"))
         ok("hoot: no script errors (desktop)", not errs, errs)
         await pg.context.close()
     await serve(hoot_files(make_site(bundle)), desktop)

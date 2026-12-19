@@ -17,14 +17,13 @@ export const CSP = "default-src 'self'; script-src 'self'; style-src 'self' 'uns
 export const LEGAL_PAGES = ["about", "privacy", "terms"];
 // search engines: the pages listed in site/sitemap.xml (written by buildPages), most important first, and the pages
 // kept out of search results (personal account pages; the two "this page moved" stubs carry their own noindex)
-export const SITEMAP = ["", "vulnerabilities.html", "tools.html", "tool-pq.html", "tool-verify.html", "tool-subs.html", "library.html", "trends.html", "tabletop.html", "community.html", "actors.html", "archive.html", "about.html", "access.html", "privacy.html", "terms.html"];
+export const SITEMAP = ["", "vulnerabilities.html", "tools.html", "tool-pq.html", "tool-verify.html", "library.html", "trends.html", "tabletop.html", "community.html", "actors.html", "archive.html", "about.html", "access.html", "privacy.html", "terms.html"];
 export const NOINDEX = ["account", "unsubscribe"];
 /** The Tools launcher and its app pages: no doc layout, the app styles, their own scripts; a tool page keeps Tools marked in the rail. */
 export const APPS = {
   tools: { app: true, styles: ["apps.css"], scripts: ["tools-hub.js"] },
   "tool-pq": { app: true, nav: "tools", styles: ["apps.css"], scripts: ["pq/pq_web.js", "pq-lib.js", "tool-pq.js"], wasm: true },
   "tool-verify": { app: true, nav: "tools", styles: ["apps.css"], scripts: ["tool-verify.js"] },
-  "tool-subs": { app: true, nav: "tools", styles: ["apps.css"], scripts: ["tool-subs-lib.js", "tool-subs.js"] },
 };
 /** Pure: the sitemap for the given day (YYYY-MM-DD). */
 export const sitemapXml = (day) => `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${SITEMAP.map((p) => `  <url><loc>https://cyberview.tools/${p}</loc><lastmod>${day}</lastmod></url>`).join("\n")}\n</urlset>\n`;

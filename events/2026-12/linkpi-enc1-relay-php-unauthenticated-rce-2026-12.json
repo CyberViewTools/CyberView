@@ -8,15 +8,29 @@
   "org": "LinkPi",
   "actor": "",
   "attack": [],
-  "products": ["LinkPi ENC1"],
-  "cves": ["CVE-2026-155911"],
-  "tags": ["rce"],
-  "summary": "Quarkslab's Mathieu Farrell reports that the web interface of LinkPi ENC1 encoders has unauthenticated endpoints that allow command injection as root with one HTTP request. The CVE record for CVE-2026-155911 covers /link/relay.php in ENC1 builds 20231130 through 20260930 and scores it CVSS 9.3. Quarkslab's post publishes the exploit steps and request payloads and advises isolating the devices from production networks.",
+  "products": [
+    "LinkPi ENC1"
+  ],
+  "cves": [
+    "CVE-2026-155911"
+  ],
+  "tags": [
+    "rce"
+  ],
+  "summary": "Quarkslab's Mathieu Farrell reports that the web interface of LinkPi ENC1 encoders has unauthenticated endpoints that allow command injection as root with one HTTP request. The CVE record for CVE-2026-155911 covers /link/relay.php in ENC1 builds 20231130 through 20260930 and rates it critical. Quarkslab's post publishes the exploit steps and request payloads and advises isolating the devices from production networks.",
   "plain": "A researcher found that LinkPi ENC1 video encoders let anyone who can reach their web page run commands as root. Quarkslab advises keeping the devices off production networks.",
-  "exec": "A critical flaw (CVSS 9.3) in a video encoder gives full control to anyone who can reach its web interface, and Quarkslab's post includes the request payloads.",
+  "exec": "A flaw rated critical in a video encoder gives full control to anyone who can reach its web interface, and Quarkslab's post includes the request payloads.",
   "action": "Quarkslab advises isolating these devices on a separate network and not connecting them to a production network.",
-  "sectors": {"values": ["unknown"], "basis": "inferred"},
-  "surface": {"value": "web-app", "basis": "stated"},
+  "sectors": {
+    "values": [
+      "unknown"
+    ],
+    "basis": "inferred"
+  },
+  "surface": {
+    "value": "web-app",
+    "basis": "stated"
+  },
   "lat": 48.8566,
   "lng": 2.3522,
   "pin_type": "agency",
@@ -28,13 +42,44 @@
   },
   "source_tier": "primary",
   "sources": [
-    {"name": "CVE Program", "url": "https://www.cve.org/CVERecord?id=CVE-2026-155911", "published": "2026-12-18", "read_depth": "full"},
-    {"name": "Quarkslab", "url": "https://blog.quarkslab.com/linkpi-enc1-youre-live-as-root.html", "published": "2026-12-17", "read_depth": "full"},
-    {"name": "VulnCheck", "url": "https://www.vulncheck.com/advisories/linkpi-enc1-builds-20231130-through-20260930-unauthenticated-rce-via-link-relay-php", "published": "2026-12-18", "read_depth": "full"}
+    {
+      "name": "CVE Program",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-155911",
+      "published": "2026-12-18",
+      "read_depth": "full"
+    },
+    {
+      "name": "Quarkslab",
+      "url": "https://blog.quarkslab.com/linkpi-enc1-youre-live-as-root.html",
+      "published": "2026-12-17",
+      "read_depth": "full"
+    },
+    {
+      "name": "VulnCheck",
+      "url": "https://www.vulncheck.com/advisories/linkpi-enc1-builds-20231130-through-20260930-unauthenticated-rce-via-link-relay-php",
+      "published": "2026-12-18",
+      "read_depth": "full"
+    }
   ],
   "evidence": [
-    {"url": "https://www.cve.org/CVERecord?id=CVE-2026-155911", "quote": "LinkPi ENC1 builds 20231130 through 20260930 contain a missing authentication vulnerability in /link/relay.php"}
+    {
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-155911",
+      "quote": "LinkPi ENC1 builds 20231130 through 20260930 contain a missing authentication vulnerability in /link/relay.php"
+    }
   ],
   "first_seen": "2026-12-19T01:46:34Z",
-  "updated_at": "2026-12-19T01:46:34Z"
+  "updated_at": "2026-12-19T01:49:41Z",
+  "review": {
+    "state": "corrected",
+    "at": "2026-12-19T01:49:55Z",
+    "first_at": "2026-12-19T01:49:55Z",
+    "note": "figure: removed CVSS 9.3 (no evidence quote; CVE record has v4.0 9.3 and v3.1 9.8), now says rated critical; title, date, advice, builds checked against CVE record, Quarkslab, VulnCheck",
+    "flags": [
+      "no-cve-meta"
+    ],
+    "categories": [
+      "figure"
+    ]
+  },
+  "qa_checked_at": "2026-12-19T01:49:55Z"
 }

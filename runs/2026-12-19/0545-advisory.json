@@ -1,0 +1,23 @@
+{
+  "job": "advisory",
+  "started_at": "2026-12-19T05:40:00Z",
+  "finished_at": "2026-12-19T05:50:00Z",
+  "model": "claude-sonnet-5-5",
+  "searches": [],
+  "pages_read": [
+    {"url": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015", "title": "MISA-2026-0015", "used_in": ["CVE-2026-146868", "CVE-2026-146888", "CVE-2026-155112", "CVE-2026-155111", "CVE-2026-146879", "CVE-2026-146859", "CVE-2026-146857", "CVE-2026-155117"]}
+  ],
+  "added": [],
+  "updated": [],
+  "skipped": [
+    {"title": "Acronis CVE-2026-152079 and CVE-2026-152070", "url": "https://security-advisory.acronis.com/advisories/SEC-12778", "reason": "page returned only its title (script-rendered); no advisory text"},
+    {"title": "Ping Identity CVE-2026-133146", "url": "https://support.pingidentity.com/s/article/SECADV202609-Privilege-Escalation-through-Self-Service-Registration-in-PingAM-and-ForgeOps-Platform-deployments", "reason": "page returned no content"}
+  ],
+  "open_leads": [
+    {"title": "Acronis CVE-2026-152079 / CVE-2026-152070 guide", "url": "https://security-advisory.acronis.com/advisories/SEC-12778", "note": "advisory text did not load; retry", "priority": 2},
+    {"title": "Ping Identity PingAM CVE-2026-133146 guide", "url": "https://support.pingidentity.com/s/article/SECADV202609-Privilege-Escalation-through-Self-Service-Registration-in-PingAM-and-ForgeOps-Platform-deployments", "note": "page empty; retry", "priority": 2},
+    {"title": "Guides still missing for kev entries CVE-2026-86934 (Claris), CVE-2026-41225 (F5), CVE-2026-145705 (Windows), CVE-2026-120017 (SAP), CVE-2025-46337 (ADOdb), CVE-2025-4576 and CVE-2025-4388 (Liferay), CVE-2025-54249 (Adobe)", "url": "", "note": "not reached: 8-guide limit used by Mitel", "priority": 2}
+  ],
+  "failed_sites": ["security-advisory.acronis.com", "support.pingidentity.com"],
+  "notes": "Wrote 8 guides, all from the one Mitel advisory MISA-2026-0015, read as a summary through the page reader (read_depth summary). The advisory lists no signs of compromise, no hunt files and no public-exploit statement, so those are empty or false. `build.mjs --check` fails on data/status.json being invalid JSON; workers may not edit it, so it needs fixing by the script owner. No guide errors were reported before that failure."
+}

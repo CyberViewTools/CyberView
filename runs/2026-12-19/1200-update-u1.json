@@ -1,24 +1,38 @@
 {
   "job": "updater",
-  "started_at": "2026-12-19",
-  "finished_at": "2026-12-19",
+  "started_at": "2026-12-19T12:00:00Z",
+  "finished_at": "2026-12-19T12:05:00Z",
   "model": "claude-sonnet-5-5",
-  "updated": [],
-  "unchanged": [],
-  "unrelated": [],
-  "pages_read": [],
-  "failed_sites": [
-    "watoday.com.au (fetch refused)"
-  ],
-  "open_leads": [
+  "searches": [],
+  "pages_read": [
     {
-      "title": "watoday Kmart/Aldi article",
-      "url": "https://www.watoday.com.au/national/aldi-struck-by-security-incident-hours-after-kmart-cyber-attack-20261219-p61nqc.html",
-      "note": "unreachable; retry later",
-      "priority": "low"
+      "url": "https://n.yam.com/Article/20261218739844",
+      "title": "AI agent breaches Dutch security group in 1.3 seconds",
+      "used_in": "none"
+    },
+    {
+      "url": "https://leho.com.tw/archives/456454",
+      "title": "same article",
+      "used_in": "none"
     }
   ],
-  "notes": "No change made. A curl retry was refused by the worker guard.",
-  "worker_role": "updater",
+  "added": [],
+  "updated": [],
+  "unchanged": [
+    "divd-forensic-report-zammad-arp-spoofing-2026-11"
+  ],
+  "unrelated": [],
+  "skipped": [],
+  "open_leads": [
+    {
+      "title": "ARTEX AI framework claim vs DIVD breach",
+      "url": "https://n.yam.com/Article/20261218739844",
+      "note": "Both pages relay Palo Alto Networks' claim that an AI framework called ARTEX hit DIVD (1.3 s session hijack, 990 scripts, 2,806 files, 4,121 emails) without naming Zammad or ARP spoofing. Only secondary relays were read; the Palo Alto and DIVD originals were not. Check them before updating or adding an event.",
+      "priority": "medium"
+    }
+  ],
+  "failed_sites": [],
+  "notes": "Secondary, vendor-sourced relays; no primary page read, so no update made. A shell redirection was refused by the guard; the log was written with the file tool.",
+  "worker_role": "updater-deep",
   "worker_model": "sonnet"
 }

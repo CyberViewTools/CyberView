@@ -25,7 +25,7 @@
   "lat": null,
   "lng": null,
   "sector": "Technology",
-  "summary": "OpenStack advisory OSSA-2026-059 says Manila's validation of IP access rules was flawed. An authenticated project member could add an access rule with a crafted IPv6 scope identifier to an NFS share and inject entries into the NFS exports of the serving host, exporting its root file system read-write. The CVE Program record, published 17 December 2026, lists the flaw as CVE-2026-154844.",
+  "summary": "OpenStack advisory OSSA-2026-059 says Manila's validation of IP access rules was flawed. An authenticated project member could add an access rule with a crafted IPv6 scope identifier to an NFS share and inject entries into the NFS exports of the serving host, exporting its root file system read-write with the LVM driver. The CVE Program record, published 17 December 2026, lists the flaw as CVE-2026-154844.",
   "plain": "A flaw in OpenStack's shared file system service lets a logged-in project member, according to the advisory, make the server's root file system available to other machines. It is tracked as CVE-2026-154844.",
   "exec": "OpenStack operators using the affected Manila drivers could face full root compromise of a share host by a project member, according to the advisory.",
   "action": "OpenStack advises applying the per-branch patches, checking affected hosts for unexpected exports (the fix does not remove exports already injected) and rotating credentials on any host where one is found.",
@@ -60,15 +60,20 @@
     "basis": "inferred"
   },
   "first_seen": "2026-12-16T22:56:00Z",
-  "updated_at": "2026-12-19T15:21:13Z",
+  "updated_at": "2026-12-19T15:34:13Z",
   "review": {
-    "state": "passed",
-    "at": "2026-12-17T20:50:54Z",
+    "state": "corrected",
+    "at": "2026-12-19T15:34:22Z",
     "first_at": "2026-12-16T23:17:07Z",
-    "note": "Re-checked advisory date, flaw, CVE via CVE Program record, patches, no-removal of injected exports and advice",
-    "flags": []
+    "note": "stronger than the source: summary now says the root file system export is with the LVM driver, as the advisory and CVE record state; date, patches, advice checked",
+    "flags": [],
+    "categories": [
+      "overstated",
+      "action",
+      "summary"
+    ]
   },
-  "qa_checked_at": "2026-12-17T20:50:54Z",
+  "qa_checked_at": "2026-12-19T15:34:22Z",
   "cve_meta": [
     {
       "id": "CVE-2026-154844",

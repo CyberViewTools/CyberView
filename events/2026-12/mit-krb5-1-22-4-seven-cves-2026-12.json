@@ -1,5 +1,5 @@
 {
-  "title": "MIT Kerberos krb5 1.22.4 fixes seven CVEs, including an account lockout bypass and a TGS checksum bypass",
+  "title": "MIT Kerberos krb5 1.22.4 fixes eight CVEs, including an account lockout bypass and a TGS checksum bypass",
   "date": "2026-12-14",
   "category": "vuln",
   "severity": 2,
@@ -20,10 +20,10 @@
   "geo_basis": "a software release not tied to a place; the sources give no location",
   "pin_type": "none",
   "actor": "",
-  "summary": "The MIT Kerberos Team released krb5-1.22.4 on 14 December 2026, listing seven security fixes, including an account lockout bypass (CVE-2026-138338) and a KDC TGS checksum bypass (CVE-2026-131918). The announcement says the issues were found with the aid of large language models. CIRCL's records give CVSS 3.1 scores of 8.6 (CVE-2026-144714), 8.2 (CVE-2026-144713) and 6.3 (CVE-2026-144716).",
-  "plain": "The Kerberos authentication software has a new release that fixes seven security problems, including ways to get around account lockout and a ticket check. The announcement mentions no attacks.",
-  "exec": "krb5-1.22.4 corrects seven security issues in Kerberos, which handles sign-in; the release notes report no exploitation.",
-  "action": "General advice: upgrade to krb5-1.22.4; the MIT Kerberos Team's release notes list the seven fixes it contains.",
+  "summary": "The MIT Kerberos Team released krb5-1.22.4 on 14 December 2026, listing eight CVE security fixes (the announcement on oss-security lists seven, without CVE-2026-144715), including an account lockout bypass (CVE-2026-138338) and a KDC TGS checksum bypass (CVE-2026-131918). The announcement says the issues were found with the aid of large language models. CIRCL's records give CVSS 3.1 scores of 8.6 (CVE-2026-144714), 8.2 (CVE-2026-144713) and 6.3 (CVE-2026-144716).",
+  "plain": "The Kerberos authentication software has a new release that fixes eight security problems, including ways to get around account lockout and a ticket check. The announcement mentions no attacks.",
+  "exec": "krb5-1.22.4 corrects eight security issues in Kerberos, which handles sign-in; the release notes report no exploitation.",
+  "action": "General advice: upgrade to krb5-1.22.4; the MIT Kerberos Team's release notes list the eight CVE fixes it contains.",
   "products": [
     "MIT Kerberos (krb5)"
   ],
@@ -36,7 +36,8 @@
     "CVE-2026-144713",
     "CVE-2026-131917",
     "CVE-2026-137717",
-    "CVE-2026-144714"
+    "CVE-2026-144714",
+    "CVE-2026-144715"
   ],
   "sources": [
     {
@@ -90,15 +91,19 @@
     "note": "Primary source: the MIT Kerberos release notes page, matched by the team's announcement forwarded to oss-security. Neither page reports exploitation; the CVE Program records for these IDs did not load (404); CVSS scores for three CVEs come from CIRCL records."
   },
   "first_seen": "2026-12-15T00:54:33Z",
-  "updated_at": "2026-12-19T15:21:13Z",
+  "updated_at": "2026-12-19T15:34:00Z",
   "review": {
-    "state": "passed",
-    "at": "2026-12-16T15:51:02Z",
+    "state": "corrected",
+    "at": "2026-12-19T15:34:10Z",
     "first_at": "2026-12-15T01:01:42Z",
-    "note": "Compared release date, seven CVE descriptions, no-exploitation and the 8.6, 8.2, 6.3 scores (shown with vectors on CIRCL pages) with MIT release notes and CIRCL",
-    "flags": []
+    "note": "figure: MIT release notes list eight CVE fixes (adds CVE-2026-144715); the oss-security announcement lists seven. Title, summary, plain, exec, action and cves now say eight and note the difference. Scores 8.6, 8.2 and 6.3 and the LLM quote match the sources.",
+    "flags": [],
+    "categories": [
+      "action",
+      "figure"
+    ]
   },
-  "qa_checked_at": "2026-12-16T15:51:02Z",
+  "qa_checked_at": "2026-12-19T15:34:10Z",
   "cve_meta": [
     {
       "id": "CVE-2026-138338",

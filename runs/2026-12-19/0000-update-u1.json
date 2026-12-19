@@ -1,25 +1,43 @@
 {
-  "job": "updater",
-  "started_at": "2026-12-19",
-  "finished_at": "2026-12-19",
-  "model": "claude-sonnet-5-5",
+  "job": "update-u1",
+  "model": "sonnet-5-5",
+  "updated": [],
+  "unchanged": [
+    "korea-fsc (Herald, fnnews)"
+  ],
+  "unrelated": [
+    "chrome-159 (Bremerhaven page covers a later 159.0.8154.112 update with 16 fixes: new event for the research loop)"
+  ],
   "pages_read": [
     {
-      "url": "https://sploitus.com/exploit?id=8338C9EF-2325-5C9F-B2AC-59A74F301B6E",
-      "title": "Sploitus PoC listing",
+      "url": "https://www.koreaherald.com/article/10974299",
+      "title": "Korea Herald",
+      "used_in": "unchanged"
+    },
+    {
+      "url": "https://www.fnnews.com/news/202612180819324844",
+      "title": "fnnews",
+      "used_in": "unchanged"
+    },
+    {
+      "url": "https://stadt-bremerhaven.de/chrome-159-update-schliesst-16-sicherheitsluecken-eine-davon-kritisch/",
+      "title": "Chrome 159 update",
       "used_in": "unrelated"
     }
   ],
-  "added": [],
-  "updated": [],
-  "unchanged": [],
-  "unrelated": [
-    "react2keys-react2shell-credential-theft-2026-11"
+  "failed_sites": [
+    "world.kbs.co.kr",
+    "it.chosun.com"
   ],
-  "skipped": [],
-  "open_leads": [],
-  "failed_sites": [],
-  "notes": "Generic CVE-2025-55182 PoC lab listing; does not mention React2Keys.",
-  "worker_role": "updater-deep",
+  "open_leads": [
+    {
+      "title": "Chrome 159.0.8154.112 update, 16 fixes, critical FileAPI use-after-free",
+      "url": "https://stadt-bremerhaven.de/chrome-159-update-schliesst-16-sicherheitsluecken-eine-davon-kritisch/",
+      "note": "needs Google's Chrome Releases post",
+      "priority": "medium"
+    }
+  ],
+  "notes": "Page reads were by fetch summary, so no new figures were added.",
+  "worker_role": "updater",
   "worker_model": "sonnet"
 }

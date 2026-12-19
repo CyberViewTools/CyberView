@@ -19,9 +19,9 @@
     "Curve Twocrypto pools"
   ],
   "tags": [],
-  "summary": "Banteg, a Yearn developer, disclosed in a post on X, as relayed by PANews and ChainCatcher, a critical withdrawal flaw in Curve Twocrypto pools. The articles say the pools' math contract returns wrong results at certain balance ratios, so a single-coin withdrawal can take more than the user's share at other liquidity providers' expense. Banteg says no losses were found and risk was reduced through parameter changes. The two outlets give different pool counts.",
-  "plain": "A developer says some Curve pools had a bug that could let a user withdraw more than their share. He says no losses were found and the risk has been reduced by changing pool settings.",
-  "exec": "Banteg says no losses were found; the flaw would have shifted losses onto other liquidity providers, and the affected pools could not be upgraded.",
+  "summary": "Banteg, a Yearn developer, disclosed in a post on X, relayed by PANews and ChainCatcher, a critical withdrawal flaw in Curve Twocrypto pools. The articles say a single-coin withdrawal can take more than the user's share at other liquidity providers' expense. Banteg says no losses were found. BigGo says 75 pools across 7 networks, holding roughly $670,000, were exposed on 5 November, and that the Ethereum mainnet factory switch still awaits a governance vote.",
+  "plain": "A developer says some Curve pools had a bug that could let a user withdraw more than their share. He says no losses were found.",
+  "exec": "Banteg says no losses were found; the articles say the flaw lets a withdrawal come at other liquidity providers' expense.",
   "action": "General advice: liquidity providers in Curve Twocrypto pools should follow Curve's own announcements for the pool-level fix.",
   "sources": [
     {
@@ -35,13 +35,24 @@
       "url": "https://www.chaincatcher.com/article/2314007",
       "published": "2026-12-18",
       "read_depth": "full"
+    },
+    {
+      "name": "BigGo Finance",
+      "url": "https://finance.biggo.com/news/77a426ae-9893-47dd-bcef-594d323a5cc0",
+      "published": "2026-12-18",
+      "read_depth": "full"
     }
   ],
-  "evidence": [],
+  "evidence": [
+   {
+    "url": "https://finance.biggo.com/news/77a426ae-9893-47dd-bcef-594d323a5cc0",
+    "quote": "75 pools across 7 networks were exposed to the vulnerability, holding a combined roughly $670,000."
+   }
+  ],
   "validation": {
     "state": "single_source",
     "checked_at": "2026-12-18T11:11:01Z",
-    "note": "PANews and ChainCatcher both relay one post by banteg on X, so they are one origin; neither Curve's own statement nor the post was read (a search found no other source). The outlets differ on pool counts and on the date of the fix."
+    "note": "PANews and ChainCatcher both relay one post by banteg on X, so they are one origin; neither Curve's own statement nor the post was read (a search found no other source). BigGo (read 19 Dec) relays the same disclosure; it and Coinfea differ on the fixed contract's version, so the fix details are left out."
   },
   "source_tier": "established",
   "sectors": {
@@ -55,7 +66,7 @@
     "basis": "inferred"
   },
   "first_seen": "2026-12-18T11:11:01Z",
-  "updated_at": "2026-12-18T11:11:01Z",
+  "updated_at": "2026-12-19T15:42:27Z",
   "review": {
     "state": "passed",
     "at": "2026-12-18T11:15:19Z",

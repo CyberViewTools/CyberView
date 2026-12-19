@@ -26,27 +26,31 @@
       <input type="text" id="pqHost" name="host" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="300" placeholder="example.com">
       <button type="submit" class="btn primary" id="pqGo">Check</button>
     </div>
-    <label class="appcheck"><input type="checkbox" id="pqSubs" checked> Subdomains too: common names (api, login, mail and more) and names found in public certificate logs</label>
-    <label class="appcheck"><input type="checkbox" id="pqPorts"> Other ports too (admin 8443, DNS over TLS 853, mail 993, 995, 465 and STARTTLS 587, 143, 110, SSL VPN 10443 and 4443, SSH 22)</label>
+    <label class="pqtoggle"><input type="checkbox" role="switch" id="pqSubs" checked><span class="pqsw" aria-hidden="true"></span><span class="pqtext"><strong>Subdomains too</strong> <span>common names (api, login, mail and more) and public certificate logs</span></span></label>
+    <label class="pqtoggle"><input type="checkbox" role="switch" id="pqPorts"><span class="pqsw" aria-hidden="true"></span><span class="pqtext"><strong>Other ports too</strong> <span>mail 465, 587, 993, 995, 143, 110 · SSL VPN 4443, 10443 · admin 8443 · DNS over TLS 853 · SSH 22</span></span></label>
   </form>
   <p class="appmsg" id="pqOut" aria-live="polite"></p>
   <section class="pqprog" id="pqProg" hidden aria-labelledby="pqProgTitle">
     <div class="pqproghead"><strong id="pqProgTitle">Checking</strong><span class="pqpct" id="pqProgPct">0%</span></div>
     <div class="pqbar" id="pqBar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-labelledby="pqProgTitle"><span class="pqbarfill" id="pqBarFill"></span></div>
     <p class="pqnow" id="pqNow" aria-live="polite"></p>
-    <div class="pqproggrid">
-      <ol class="pqstages" id="pqStages"></ol>
-      <ul class="pqfeed" id="pqFeed" aria-label="Latest answers"></ul>
-    </div>
+    <ol class="pqstages" id="pqStages"></ol>
   </section>
   <div class="pqresult" id="pqResult" hidden>
     <p class="printonly" id="pqPrintHead"></p>
     <section class="pqhero" aria-labelledby="pqHeadline">
-      <div class="pqgradebox">
-        <span class="pqgrade" id="pqGrade" aria-label="Post-quantum grade"></span>
-        <div><strong id="pqHeadline"></strong><span id="pqSummary"></span></div>
+      <div class="pqherotop">
+        <div class="pqring" id="pqRing" role="img" aria-label="Quantum readiness score">
+          <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle class="pqringbg" cx="50" cy="50" r="42"></circle><circle class="pqringarc" id="pqRingArc" cx="50" cy="50" r="42" stroke-dasharray="0 264"></circle></svg>
+          <span class="pqringnum"><strong id="pqRingNum">–</strong><span>/ 100</span></span>
+        </div>
+        <div class="pqherotext">
+          <span class="pqeyebrow">Quantum readiness score</span>
+          <div class="pqheroname"><strong id="pqHeadline"></strong><span class="pqgrade" id="pqGrade" aria-label="Post-quantum grade"></span></div>
+          <span class="pqsummary" id="pqSummary"></span>
+        </div>
+        <div class="pqstats" id="pqStats" aria-label="Post-quantum by kind of service"></div>
       </div>
-      <div class="pqstats" id="pqStats"></div>
       <p class="pqheronote" id="pqProbe" aria-live="polite"></p>
       <div class="appactions">
         <button type="button" class="btn" id="pqRetest">Retest</button>
@@ -56,25 +60,26 @@
       </div>
     </section>
 
+    <section class="pqcard" id="pqNamesSec" aria-labelledby="pqNamesH">
+      <div class="pqcardhead"><h3 id="pqNamesH">Names and ports tested</h3><span class="pqstd">ML-KEM · NIST FIPS 203</span><span class="pqsecstat" id="pqNamesStat"></span></div>
+      <div class="tablewrap"><table class="apptable pqrows" id="pqTable"><thead><tr><th scope="col">Service</th><th scope="col">Name and port</th><th scope="col">Post-quantum</th><th scope="col">Key exchange</th><th scope="col">Standard</th><th scope="col"><span class="vh">Details</span></th></tr></thead><tbody></tbody></table></div>
+      <details class="pqmissing" id="pqClosed" hidden><summary id="pqClosedSum"></summary><p class="mono" id="pqClosedList"></p></details>
+      <details class="pqmissing" id="pqMissing" hidden><summary id="pqMissingSum"></summary><p class="mono" id="pqMissingList"></p></details>
+      <p class="note" id="pqFound"></p>
+      <p class="note" id="pqEngines"></p>
+    </section>
+
     <section class="pqcard" id="pqTodoSec" hidden aria-labelledby="pqTodoH">
       <h3 id="pqTodoH">What to do</h3>
       <ol class="pqsteps" id="pqSteps"></ol>
+      <button type="button" class="btn pqmore" id="pqStepsMore" hidden></button>
     </section>
 
     <div id="pqPlan" hidden>
-      <details class="pqsec" id="pqScoreSec" open>
-        <summary><span class="pqsectitle">Quantum readiness score</span><span class="pqsecstat" id="pqScoreStat"></span></summary>
+      <details class="pqsec" id="pqScoreSec">
+        <summary><span class="pqsectitle">How the score is worked out</span><span class="pqsecstat" id="pqScoreStat"></span></summary>
         <div class="pqscore" id="pqScore"></div>
         <p class="note">CyberView's own scoring, shown so it can be checked: four areas out of 100 and their mean. Anything a test could not read is left out, never counted against the domain. See How it works.</p>
-      </details>
-
-      <details class="pqsec" id="pqNamesSec" open>
-        <summary><span class="pqsectitle">Names and ports tested</span><span class="pqsecstat" id="pqNamesStat"></span></summary>
-        <div class="pqsvc" id="pqSvc" aria-label="Post-quantum by kind of service"></div>
-        <div class="tablewrap"><table class="apptable pqrows" id="pqTable"><thead><tr><th scope="col">Name</th><th scope="col">Port</th><th scope="col">Post-quantum</th><th scope="col">Key exchange</th><th scope="col">Notes</th></tr></thead><tbody></tbody></table></div>
-        <details class="pqmissing" id="pqMissing" hidden><summary id="pqMissingSum"></summary><p class="mono" id="pqMissingList"></p></details>
-        <p class="note" id="pqFound"></p>
-        <p class="note" id="pqEngines"></p>
       </details>
 
       <details class="pqsec" id="pqClientsSec">
@@ -151,7 +156,7 @@
   <p>Your own connection is read from the handshake your browser just made with CyberView. A domain is tested by Cloudflare Radar, which opens a TLS 1.3 connection to each name and port and reports the key exchange the server picks. Any post-quantum group counts (X25519MLKEM768, SecP256r1MLKEM768, SecP384r1MLKEM1024 or pure ML-KEM), not only the one Radar's own yes/no covers. A name with no address in DNS is skipped without a test. With "Common subdomains" on, CyberView also tries www, api, app, login, auth, sso, my, portal, secure, admin, vpn and mail; names that do not exist are listed as such.</p>
   <h2 id="pq-own">CyberView's own handshake test</h2>
   <p>Alongside Radar, CyberView's server opens its own connection to the main name and sends one TLS greeting that lists post-quantum and classical groups but offers no key. A TLS 1.3 server must answer by naming the group it picks, so this shows which one it prefers when a client offers both, and, with a second greeting listing only post-quantum groups, whether it supports one at all (X25519MLKEM768, SecP256r1MLKEM768, SecP384r1MLKEM1024, pure ML-KEM, or the obsolete Kyber draft). No key is exchanged and the connection is closed after that first answer. It also stands in for Radar on a name Radar's test could not reach, and says so on that row. Cloudflare does not let its Workers connect to addresses on its own network, so for sites behind Cloudflare the same test runs from CyberView's own server outside Cloudflare's network (on Google Cloud Run) and gives the same answers; only if that cannot connect either are they tested by Radar alone.</p>
-  <p>The test repeats with each post-quantum group it found taken out, so it lists every one the server supports, in its order of preference, including ML-KEM-1024 (which CNSA 2.0 and Australia's ISM require) when X25519MLKEM768 comes first. With "Other ports too" on, mail.&lt;domain&gt; is also tested on the STARTTLS mail ports (587 SMTP submission, 143 IMAP, 110 POP3), which Radar cannot reach, VPN-looking names (vpn, remote, sslvpn, gateway) on the SSL VPN ports 10443 and 4443, and the domain's SSH port (22) is read the same way: the server's first message lists the key exchanges it offers, and mlkem768x25519-sha256 (OpenSSH 9.9 and later, the default since 10.0) or sntrup761x25519-sha512 (since 9.0) is post-quantum. CyberView never starts a key exchange and never logs in.</p>
+  <p>The test repeats with each post-quantum group it found taken out, so it lists every one the server supports, in its order of preference, including ML-KEM-1024 (which CNSA 2.0 and Australia's ISM require) when X25519MLKEM768 comes first. With "Other ports too" on, mail.&lt;domain&gt; and up to three of the domain's own mail servers named in its MX records are also tested on the STARTTLS mail ports (587 SMTP submission, 143 IMAP, 110 POP3), which Radar cannot reach (a mail provider's servers, such as Google's or Microsoft's, are not tested: they are not the domain's to change), VPN-looking names (vpn, remote, sslvpn, gateway) on the SSL VPN ports 10443 and 4443, and the domain's SSH port (22) is read the same way: the server's first message lists the key exchanges it offers, and mlkem768x25519-sha256 (OpenSSH 9.9 and later, the default since 10.0) or sntrup761x25519-sha512 (since 9.0) is post-quantum. CyberView never starts a key exchange and never logs in.</p>
   <h2 id="pq-score">The readiness scorecard</h2>
   <p>CyberView's own scoring, shown so it can be checked. Four areas, each out of 100, and their mean. Harvest-now exposure: the post-quantum share of tested services, with remote access, mail, SSH and sign-in counted three times and APIs, admin panels and DNS over TLS twice as much as websites. Configuration: three checks, worth 50, 25 and 25 points: the main name picks post-quantum when a client offers both (read by CyberView's own test, or, where that test cannot connect, by Radar, which offers both key shares as browsers do), no name answers with TLS 1.2 only, and the two engines agree everywhere both read. A check that could not be read is left out and the score is the share of the points that could be measured, so a site on Cloudflare's network, which CyberView's own test cannot reach, is not marked down for it. Crypto agility: 100 when the newest certificate is valid for 100 days or less, 60 for up to 200 days, otherwise 20 (short lifetimes mean automated renewal, which is how certificates will move to post-quantum signatures). Rules: the share met of the chosen jurisdiction's checks (every high-risk service post-quantum, every service post-quantum, and ML-KEM-1024 where it is required). Each area lists its checks with a tick, a cross or a dash for not measured. An area that could not be measured is left out of the mean. "How you compare" sets the main site beside the organizations in the weekly Tracker.</p>
   <h2 id="pq-engines">Two engines</h2>
@@ -163,7 +168,7 @@
   <h2 id="pq-plan">The readiness plan</h2>
   <p>Every name and port is sorted into a kind of service: remote access (VPN), mail, SSH and sign-in carry long-lived secrets and come first, then APIs, admin panels and DNS over TLS, then public websites. The plan lists what to change in that order, using what terminates the encryption: a content network (Cloudflare, Akamai, Fastly and others, told by the server's own header, a CNAME or the network that routes it) or the server software its header names (nginx, Apache, Windows, Java), with the vendor's own guidance. It adds ML-KEM-1024 where the rules you pick require it (US national security systems and Australia), and shows the migration deadlines of Canada, the US, the EU, the UK and Australia from their official roadmaps. "Is traffic recorded today at risk?" applies Mosca's rule to the years your data must stay secret and your migration will take, against the expert survey ranges of the Global Risk Institute's Quantum Threat Timeline Report. The CBOM download is a CycloneDX 1.6 cryptographic bill of materials of what was found.</p>
   <h2 id="pq-found">Names found in certificate logs</h2>
-  <p>Every public HTTPS certificate is recorded in open certificate transparency logs. With "Subdomains too" on, CyberView looks up the names under the domain that certificates were issued for (through Cert Spotter and crt.sh), keeps up to 15 that still have an address in DNS, the shortest and most often certified first, and tests them too. Names the public uses are tested first; names that look internal, pre-production or test (corp, staging, test, beta and the like) only fill the list. Names that are not in DNS are folded into one line under the table.</p>
+  <p>Every public HTTPS certificate is recorded in open certificate transparency logs. With "Subdomains too" on, CyberView looks up the names under the domain that certificates were issued for (through Cert Spotter and crt.sh), keeps up to 40 that still have an address in DNS, the shortest and most often certified first, and tests them too. Names the public uses are tested first; names that look internal, pre-production or test (corp, staging, test, beta and the like) only fill the list. Names that are not in DNS are folded into one line under the table.</p>
   <h2 id="pq-takeover">Subdomain takeover risk</h2>
   <p>Names with no address are checked for a CNAME that points at a cloud service name (Azure, Amazon S3, Heroku, GitHub Pages and others) that no longer exists. Whoever registers that name on the service could then publish on the domain. CyberView gives the count and the services, never the names, so the result is not a list of targets; the owner finds them in their own DNS.</p>
   <h2 id="pq-internal">Internal names in public view</h2>

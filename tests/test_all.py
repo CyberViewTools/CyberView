@@ -627,7 +627,9 @@ async def main():
             await pg.mouse.dblclick(gx, gy)
             k1 = await zoom_settled(2 * k0)
             ok("globe: double-click zooms in 2x and turns to the spot", abs(k1 - 2 * k0) < 0.01 and await pg.get_attribute("path.grat", "d") != d1, (k0, k1))
-            await pg.keyboard.down("Shift"); await pg.mouse.dblclick(gx, gy); await pg.keyboard.up("Shift")
+            # the zoom turned the globe, so a marker may now sit under the first spot: find a clear one again
+            spot2 = await pg.evaluate(SPOT_JS, box)
+            await pg.keyboard.down("Shift"); await pg.mouse.dblclick(spot2[0], spot2[1]); await pg.keyboard.up("Shift")
             k2 = await zoom_settled(k1 / 2)
             ok("globe: shift + double-click zooms back out", abs(k2 - k1 / 2) < 0.01, (k1, k2))
             # the double-clicks turned the globe, so a marker or cluster from the live data may now sit under the first spot,

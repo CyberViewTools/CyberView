@@ -5,10 +5,10 @@
   "category": "vuln",
   "status": "developing",
   "severity": 2,
-  "summary": "Adevarul reports that a team of six German security specialists recovered the private keys of 678 Bitcoin Taproot wallets, tied to weak randomness in transaction signatures. According to The Hacker News, as relayed by Adevarul, the researchers did not use or publish the keys. The article does not report thefts from those wallets, according to its reading of the study.",
-  "plain": "Researchers say they could work out the private keys of 678 Bitcoin Taproot wallets because of weak randomness when signing. They did not use or publish the keys, the article says.",
-  "exec": "Adevarul reports researchers recovered keys of 678 Taproot wallets; they did not use them.",
-  "action": "No action needed; for awareness. Adevarul reports Ledger advises affected users to update their apps and move funds to a new recovery phrase.",
+  "summary": "The Hacker News reports that six researchers at Fraunhofer SIT, Ruhr University Bochum and other German institutions recovered 678 Bitcoin Taproot private keys from nearly 310 million Taproot signatures. The keys held about 102.83 BTC in August, and the paper reports no theft from them, according to The Hacker News. Ledger separately advised updating its Bitcoin app and moving funds; the article says neither it nor the study links the two.",
+  "plain": "German researchers say they recovered the private keys of 678 Bitcoin Taproot wallets by analyzing nearly 310 million signatures. The paper reports no theft from them, according to The Hacker News.",
+  "exec": "Researchers recovered 678 Taproot private keys that held about 102.83 BTC in August; The Hacker News says the paper reports no theft from them.",
+  "action": "Ledger advises users to update the app first and then move their funds right away, as The Hacker News reports; the article notes updating does not protect an address that signed before the update.",
   "attack": [],
   "products": [],
   "tags": [],
@@ -35,9 +35,15 @@
   "validation": {
     "state": "single_source",
     "checked_at": "2026-12-15T18:56:59Z",
-    "note": "Only Adevarul was read; it cites The Hacker News, which was not read. A search for a second source found none."
+    "note": "The Hacker News and Adevarul were read; Adevarul cites The Hacker News, so they are not independent. The arXiv paper was not read."
   },
   "sources": [
+    {
+      "name": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/flawed-signatures-let-researchers.html",
+      "published": "2026-12-15",
+      "read_depth": "full"
+    },
     {
       "name": "Adevarul",
       "url": "https://adevarul.ro/stil-de-viata/tehnologie/o-bresa-de-securitate-cibernetica-a-expus-2579428.html",
@@ -46,6 +52,14 @@
     }
   ],
   "evidence": [
+    {
+      "url": "https://thehackernews.com/2026/12/flawed-signatures-let-researchers.html",
+      "quote": "nearly 310 million Taproot signatures"
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/flawed-signatures-let-researchers.html",
+      "quote": "about 102.83 BTC in August"
+    },
     {
       "url": "https://adevarul.ro/stil-de-viata/tehnologie/o-bresa-de-securitate-cibernetica-a-expus-2579428.html",
       "quote": "cheile private ale 678 de portofele Bitcoin"
@@ -60,7 +74,7 @@
     }
   ],
   "first_seen": "2026-12-15T18:56:59Z",
-  "updated_at": "2026-12-15T18:56:59Z",
+  "updated_at": "2026-12-19T14:02:20Z",
   "review": {
     "state": "passed",
     "at": "2026-12-15T19:00:59Z",

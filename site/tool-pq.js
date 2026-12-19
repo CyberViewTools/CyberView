@@ -253,7 +253,7 @@
     runAll(names.map(function (h) { return { host: h, port: 443 }; }), fresh, progress, starting).then(function () {
       progNow("Reading names from public certificate logs…");
       return found.then(function (f) {
-        var more = f && Array.isArray(f.names) ? f.names.map(P.clean).filter(function (h) { return h && h.slice(-(b.length + 1)) === "." + b && names.indexOf(h) < 0; }).slice(0, 15) : [];
+        var more = f && Array.isArray(f.names) ? f.names.map(P.clean).filter(function (h) { return h && h.slice(-(b.length + 1)) === "." + b && names.indexOf(h) < 0; }).slice(0, 40) : [];
         if (f && Array.isArray(f.names)) msg($("pqFound"), more.length ? "Also tested " + more.length + " name" + (more.length === 1 ? "" : "s") + " found in public certificate logs" + (f.source ? " (" + String(f.source).slice(0, 40) + ")" : "") + "." : "No other names found in public certificate logs.");
         total += more.length; stage("pq", null, done, total);
         return runAll(more.map(function (h) { return { host: h, port: 443 }; }), fresh, progress, starting);
@@ -289,13 +289,22 @@
       if (ports && rows.some(function (r) { return r.host === b && r.exists !== false; })) {
         own(b + ":22", getJson("/api/pq/probe?host=" + encodeURIComponent(b) + "&port=22" + q).then(function (x) { var row = P.sshRow(b, x); if (row) { rows.push(row); progFeed(row); } }));
       }
-      if (ports && rows.some(function (r) { return r.host === "mail." + b && r.port === 443 && r.exists !== false; })) {
-        P.STARTTLS_PORTS.forEach(function (port) {
-          own("mail." + b + ":" + port, getJson("/api/pq/probe?host=" + encodeURIComponent("mail." + b) + "&port=" + port + q).then(function (x) {
-            var row = P.starttlsRow("mail." + b, port, x); if (row) { rows.push(row); progFeed(row); }
-          }));
+      // mail: mail.<domain> when it exists, and the domain's own mail servers from its MX records (up to three on the domain
+      // itself; a provider's servers, such as Google's or Microsoft's, are not the domain's to change and are not tested)
+      var mailHosts = [];
+      if (rows.some(function (r) { return r.host === "mail." + b && r.port === 443 && r.exists !== false; })) mailHosts.push("mail." + b);
+      var mailDone = !ports ? Promise.resolve() : facts.then(function (f) {
+        var mx = f && Array.isArray(f.mx_hosts) ? f.mx_hosts.map(P.clean).filter(function (h) { return h && h.slice(-(b.length + 1)) === "." + b && mailHosts.indexOf(h) < 0; }).slice(0, 3) : [];
+        mailHosts = mailHosts.concat(mx);
+        if (current.domain !== b) return;
+        mailHosts.forEach(function (mh) {
+          P.STARTTLS_PORTS.forEach(function (port) {
+            own(mh + ":" + port, getJson("/api/pq/probe?host=" + encodeURIComponent(mh) + "&port=" + port + q).then(function (x) {
+              var row = P.starttlsRow(mh, port, x); if (row) { rows.push(row); progFeed(row); }
+            }));
+          });
         });
-      }
+      });
       // the second engine on every other name and port Radar answered (the main name's answer is reused)
       var second = rows.filter(function (r) { return typeof r.pq === "boolean" && !r.by && !(r.host === mainHost && r.port === 443); }).slice(0, SECOND_OPINIONS);
       var secondDone = 0;
@@ -307,7 +316,7 @@
         });
       }));
       stage("own", "run", 0, jobs.length - 1 + second.length);
-      return Promise.all(jobs).then(function () {
+      return mailDone.then(function () { return Promise.all(jobs); }).then(function () {
         var mr = rows.filter(function (r) { return r.host === mainHost && r.port === 443; })[0];
         if (mr && st.probe) mr.own = st.probe.tls ? st.probe.tls : { error: st.probe.error || "no-answer" };
       });

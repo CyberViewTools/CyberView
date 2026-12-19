@@ -540,6 +540,7 @@ export async function posture(domain, radarToken = "") {
     dmarc_at: dm && dmarcAt !== domain ? dmarcAt : null,
     mta_sts: sts ? hasSts : null,
     mta_sts_mode: hasSts ? (stsText ? stsMode(stsText) || "unknown" : "unreadable") : null,
+    mx_hosts: mxNames.slice(0, 10),
     mta_sts_uncovered: hasSts && stsText && mxNames.length ? stsUncovered(mxNames, stsPatterns).slice(0, 5) : null,
     ipv6: aaaa ? (Array.isArray(aaaa.Answer) && aaaa.Answer.some((x) => x && x.type === 28)) : null,
     hsts_preload_list: pre && typeof pre.status === "string" ? pre.status.slice(0, 20) : null,

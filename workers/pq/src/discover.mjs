@@ -9,9 +9,9 @@
 // for defenders. These names are already public in the logs; nothing beyond a DNS lookup is done to them.
 export const CERTSPOTTER = "https://api.certspotter.com/v1/issuances";
 export const CRTSH = "https://crt.sh/";
-export const MAX_NAMES = 15;
+export const MAX_NAMES = 40;
 const MAX_BYTES = 3 * 1024 * 1024;
-const MAX_DNS_CHECKS = 24;
+const MAX_DNS_CHECKS = 60;
 const MAX_INTERNAL_CHECKS = 30;     // internal-looking names checked in DNS for the exposure finding
 const MAX_INTERNAL_SHOWN = 10;
 const MAX_DANGLING_CHECKS = 30;    // names with no address whose CNAME is checked for a takeover risk

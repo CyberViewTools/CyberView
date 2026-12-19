@@ -7,12 +7,12 @@
   "status": "developing",
   "org": "Microsoft",
   "sector": "Technology",
-  "country": "Italy",
-  "place": "Italy",
-  "lat": 41.8719,
-  "lng": 12.5674,
-  "geo_basis": "reporting publisher is Italian; the affected PCs are not tied to a place",
-  "pin_type": "country",
+  "country": "United States",
+  "place": "Redmond, United States",
+  "lat": 47.674,
+  "lng": -122.1215,
+  "geo_basis": "vendor headquarters; the affected PCs are not tied to a place",
+  "pin_type": "hq",
   "summary": "Hardware Upgrade reports that Microsoft Defender's antimalware engine crashed repeatedly on Windows PCs with older processors after engine 1.1.26110.6, leaving real-time protection off. The article says the build made SSE4.2 and POPCNT instructions mandatory. It says engine 1.1.26110.10 fixed this from 14 December, and that Microsoft did not mention the problem in its public documents.",
   "plain": "Hardware Upgrade reports that Defender stopped working on older PCs after an engine update, and that a newer engine fixed it from 14 December.",
   "exec": "Hardware Upgrade reports that older PCs lost Defender real-time protection after an engine update; a fixed engine is out.",
@@ -20,7 +20,11 @@
   "impact": "Older PCs reportedly lost Defender real-time protection until the fixed engine arrived.",
   "tags": [],
   "cves": [],
-  "products": ["Microsoft Defender Antivirus", "Windows 10", "Windows 11"],
+  "products": [
+    "Microsoft Defender Antivirus",
+    "Windows 10",
+    "Windows 11"
+  ],
   "attack": [],
   "sources": [
     {
@@ -37,13 +41,30 @@
     "note": "One publisher (Hardware Upgrade) read; two searches, in English and Italian, found no second source and no Microsoft page; Microsoft's own documents were not read."
   },
   "first_seen": "2026-12-19T08:21:08Z",
-  "updated_at": "2026-12-19T08:21:08Z",
+  "updated_at": "2026-12-19T08:26:02Z",
   "sectors": {
-    "values": ["cross-sector"],
+    "values": [
+      "cross-sector"
+    ],
     "basis": "inferred"
   },
   "surface": {
     "value": "unknown",
     "basis": "inferred"
-  }
+  },
+  "review": {
+    "state": "corrected",
+    "at": "2026-12-19T08:26:20Z",
+    "first_at": "2026-12-19T08:26:20Z",
+    "note": "place: pinned to Italy from the publisher language; moved to vendor HQ. Facts, versions, 14 December fix and advice match Hardware Upgrade. Possible-duplicate flag is a separate Microsoft 365 sign-in event.",
+    "flags": [
+      "possible-duplicate"
+    ],
+    "categories": [
+      "overstated",
+      "action",
+      "place"
+    ]
+  },
+  "qa_checked_at": "2026-12-19T08:26:20Z"
 }

@@ -1,56 +1,51 @@
 {
-  "generated_at": "2026-12-18T11:58:00Z",
-  "date": "2026-12-18",
-  "headline": "Cisco, SAP and Barracuda confirm active exploitation of critical flaws; patch now",
-  "plain_summary": "Three vendors say attackers are already exploiting serious flaws in widely used business products: Cisco firewalls, SAP NetWeaver and Barracuda email gateways. SonicWall reports suspected, but unconfirmed, attempts against its remote-access product. Organizations running these products should apply the vendors' fixes. Separately, TU Delft says research data was stolen and suspects a state actor, but names no country.",
+  "generated_at": "2026-12-19T00:05:00Z",
+  "date": "2026-12-19",
+  "headline": "Exploited flaws in Cisco ASA/FTD VPN, PingAM and Acronis Backup need patching now",
+  "plain_summary": "Three software flaws are being used in real attacks: Cisco VPN firewalls, Ping Identity's PingAM login software, and Acronis's backup plugin for cPanel. Separately, Orlen in Poland has confirmed ransomware, while who is behind it has not been publicly attributed. Nova Scotia says a hacker posing as IT support stole files. Organizations running the affected products should update."
+  ,
   "items": [
     {
-      "title": "Cisco ASA and FTD VPN flaw CVE-2026-131524 is under active exploitation",
-      "why": "Cisco says an unauthenticated attacker could cause a denial of service or run code as root, and that no workarounds exist.",
-      "action": "Cisco strongly recommends upgrading to a fixed release; use the Cisco Software Checker for release-specific fixes, as Cisco's advisory directs.",
-      "event_id": "cisco-asa-ftd-vpn-rce-cve-2026-131524-exploited-2026-12-16"
+      "title": "Greece warns Cisco ASA and FTD VPN flaw was exploited before disclosure",
+      "why": "Greece's cybersecurity authority says attackers used the flaw before it was public, and it found internet-facing Cisco SSL VPN gateways in Greece.",
+      "action": "As the authority advises: update immediately, prioritizing internet-facing devices, using Cisco's Software Checker; look for crashes, new accounts and unusual outbound connections; report incidents to incident@cyber.gov.gr.",
+      "event_id": "greece-ncsa-warns-cisco-asa-ftd-vpn-flaw-2026-12"
     },
     {
-      "title": "SAP NetWeaver flaw CVE-2026-120017 exploited, per Onapsis",
-      "why": "Onapsis says forged SAML responses naming the users DDIC and SAP* were seen in the second week of December 2026, and SAP states there is no workaround.",
-      "action": "Onapsis advises applying SAP's security note for this flaw now, restricting internet access to /sap/saml2/ endpoints where SAML SSO is not needed, and assessing for compromise systems that were reachable and unpatched since 10 November 2026.",
-      "event_id": "sap-netweaver-cve-2026-120017-exploited-onapsis"
-    },
-    {
-      "title": "Barracuda Email Security Gateway flaw CVE-2026-151754 exploited",
-      "why": "Barracuda says a limited number of appliances were hit, with root access, persistent files and deleted log entries observed; no patch will be released for 9.1.x and earlier.",
-      "action": "Barracuda advises applying patch BNSF-40690 on 9.2.x to 9.4.x, upgrading 9.1.x and earlier to firmware 9.4.0.033, restricting web interface access to trusted networks, and contacting Barracuda Support if signs of compromise appear.",
-      "event_id": "barracuda-esg-cve-2026-151754-exploited-2026-12"
-    },
-    {
-      "title": "CISA lists Ping Identity PingAM flaw CVE-2026-133146 as exploited",
-      "why": "The flaw affects default, unhardened self-hosted deployments with self-service registration exposed, and can give temporary elevated access.",
+      "title": "CISA adds Ping Identity PingAM flaw CVE-2026-133146 to exploited list",
+      "why": "CISA cites active exploitation in default self-hosted setups where self-service registration is exposed, which can give temporary elevated access.",
       "action": "Apply the fix in Ping Identity's advisory SECADV202609, which the CVE record lists; the record names it, and the advisory page itself was not read.",
       "event_id": "pingam-cve-2026-133146-kev-self-service-registration-2026-12"
     },
     {
-      "title": "SonicWall warns of suspected attacks on SMA 1000 flaw CVE-2026-152654",
-      "why": "SonicWall has seen suspected exploitation attempts against a CVSS 9.8 authentication bypass; exploitation against customers is unconfirmed.",
-      "action": "SonicWall's advisory, as relayed by The Hacker News, advises updating to 12.4.3-04052 (platform-hotfix) or higher, restricting management access to trusted administrative networks and limiting SSH to specific administrator addresses.",
-      "event_id": "sonicwall-sma1000-auth-bypass-cve-2026-152654-2026-12"
+      "title": "Acronis Backup plugin for cPanel: two more flaws exploited in targeted attacks",
+      "why": "Acronis says CVE-2026-152070 and CVE-2026-152079, local privilege escalation flaws, were used in limited, targeted attacks.",
+      "action": "General advice: check the Acronis advisories SEC-12765 and SEC-12778 and update the Backup plugin to a build at or after 1.9.3.1039, the build the CVE records name as unaffected.",
+      "event_id": "acronis-backup-cpanel-sec-12765-sec-12778-exploited-2026-12"
     },
     {
-      "title": "Woolworths says New Zealand customer data may have been accessed",
-      "why": "Names, email addresses, phone numbers, addresses and dates of birth may be exposed; Woolworths does not currently believe card, bank or password data was accessed.",
-      "action": "Woolworths advises customers to stay alert for phishing emails, texts or scam calls impersonating Woolworths or Everyday Rewards, and says it will never ask for your password or banking details.",
-      "event_id": "woolworths-nz-customer-data-may-have-been-accessed-2026-12"
+      "title": "Broadcom fixes critical VMware ESX SVGA flaw CVE-2026-149556",
+      "why": "The heap flaw is rated CVSS 9.3 and may allow code execution on the host; the advisory does not say whether it is exploited.",
+      "action": "Broadcom's advisory VMSA-2026-0012 lists no workarounds and advises applying the fixed versions, such as ESXi 9.1.2.0, ESXi 9.0.2.0200 or ESXi 8.0U3m.",
+      "event_id": "vmware-esx-svga-cve-2026-149556-2026-12"
     },
     {
-      "title": "TU Delft says lab research data was stolen; state actor suspected",
-      "why": "The attack was detected in October; the university suspects a state actor from the methods but names no country and has not said what was taken.",
-      "action": "As reported by EFE, TU Delft asked staff to be especially careful about possible fraudulent emails over the Christmas holidays.",
-      "event_id": "tu-delft-cyberattack-lab-research-data-state-actor-suspected-2026-12-18"
+      "title": "Ransomware confirmed at Orlen; Tauron says customer data may be taken",
+      "why": "Poland's minister confirmed ransomware at Orlen, which disrupted stations abroad; authorities have not publicly attributed either attack.",
+      "action": "No action needed; for awareness.",
+      "event_id": "orlen-tauron-cyberattacks-poland-lithuania-czechia-2026-12-17"
     },
     {
-      "title": "Austria: NISG 2026 registration closes 4 January 2027",
-      "why": "Covered entities must check themselves whether they are covered, as the authority will not send a separate notice.",
-      "action": "The BCS advises checking whether your organization is covered and registering, mainly through the 'NIS2 Services' application, before the Christmas holidays.",
-      "event_id": "austria-nisg-2026-registration-deadline-2026-12"
+      "title": "Nova Scotia: hacker posing as IT support stole 17,007 files",
+      "why": "An employee clicked a link after a fake IT-support approach; officials see no sign of a ransomware group's claim that a million patients were affected.",
+      "action": "As the province's deputy minister urged, use multi-factor authentication and double-check before clicking links.",
+      "event_id": "nova-scotia-government-it-support-impersonation-17007-files-2026-12"
+    },
+    {
+      "title": "ASD advises taking non-essential systems offline over the holidays",
+      "why": "The advice from the Australian Signals Directorate tells organizations to reduce what is exposed during the holidays.",
+      "action": "ASD advises taking systems not needed for business operations offline over the holidays, updating internet-facing systems before the break and limiting access outside working hours where not required.",
+      "event_id": "asd-holiday-advice-take-systems-offline-2026-12"
     }
   ]
 }

@@ -1,0 +1,19 @@
+{
+  "job": "brief",
+  "started_at": "2026-12-19T00:01:00Z",
+  "finished_at": "2026-12-19T00:08:00Z",
+  "model": "claude-sonnet-5-5",
+  "searches": ["q.mjs find --since 2026-12-17 --limit 300", "q.mjs kev", "q.mjs find exploited/ransomware/acronis/mitel", "q.mjs find --since 2026-12-18 --until 2026-12-18 per category"],
+  "pages_read": [],
+  "added": [],
+  "updated": ["brief.json", "history.json", "snapshots/brief/2026-12-19.json"],
+  "skipped": [
+    {"title": "Mitel MiCollab KEV entries (due 2026-12-21)", "url": "", "reason": "no event on file for them, and the brief may not add new research"},
+    {"title": "Claimed events (Qilin, n0n, WhiteArmor etc.)", "url": "", "reason": "claims are not included unless confirmed"}
+  ],
+  "open_leads": [
+    {"title": "Mitel MiCollab/MiVoice KEV additions, due 2026-12-21", "url": "", "note": "several CVEs (up to CVSS 9.9) are in the KEV catalogue but no event covers them; a researcher run should add one", "priority": "high"}
+  ],
+  "failed_sites": [],
+  "notes": "Worker guard refused a compound command (cd) and a piped command; reran as plain node calls. The first find output was too large to read from the saved file, so category searches were used instead. History counts for 2026-12-18 exclude claimed events but include events marked duplicate (find's own listing). Build passed with hygiene warnings only."
+}

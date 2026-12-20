@@ -1,7 +1,7 @@
 {
   "title": "SOCRadar says a NemesIIS operator planted in-memory loaders on 532 IIS servers in 56 countries",
   "summary": "SOCRadar says files the operator left exposed show it planted in-memory loaders on 532 internet-facing IIS servers in 56 countries. It says 23 organizations lost domain credential databases. A 15 December update says a second server of the operator shows code execution or deeper access at 52 hosts across 26 organizations. Separately, Huntress says it has seen at least 3,722 servers in about 3,354 organizations impacted as of December 15.",
-  "plain": "A security firm says it found files an attacker left exposed, showing hidden code planted on 532 internet-facing IIS web servers in 56 countries. It says the attacker is unidentified.",
+  "plain": "A security firm says it found files an attacker left exposed, showing hidden code planted on 532 internet-facing IIS web servers in 56 countries.",
   "exec": "SOCRadar reports 532 internet-facing IIS servers in 56 countries were infected and 23 organizations lost domain credential databases; these are its own findings.",
   "action": "Huntress advises installing both the December 8 .NET Framework update and the December 10 out-of-band IIS update, then rebooting; SOCRadar advises checking IIS logs from December 4.",
   "sectors": {
@@ -72,17 +72,22 @@
   "severity": 3,
   "actor": "",
   "first_seen": "2026-12-12T17:07:24Z",
-  "updated_at": "2026-12-20T22:08:15Z",
+  "updated_at": "2026-12-20T22:11:45Z",
   "review": {
-    "state": "passed",
-    "at": "2026-12-19T15:29:53Z",
+    "state": "corrected",
+    "at": "2026-12-20T22:11:56Z",
     "first_at": "2026-12-12T17:11:10Z",
-    "note": "Compared 532/56/23, unattributed operator and Dec 4 log advice against SOCRadar; 3,722/3,354 as of Dec 15 and patch plus reboot advice against Huntress",
+    "note": "unsourced claim: removed \"attacker is unidentified\" from plain, which the summary does not state; 532/56/23, 52/26, 3,722/3,354 as of 15 Dec and patch advice verified against SOCRadar and Huntress; possible-duplicate with the NCSC vuln event judged separate (infection report vs advisory)",
     "flags": [
       "possible-duplicate"
+    ],
+    "categories": [
+      "overstated",
+      "unsourced",
+      "action"
     ]
   },
-  "qa_checked_at": "2026-12-19T15:29:53Z",
+  "qa_checked_at": "2026-12-20T22:11:56Z",
   "cve_meta": [
     {
       "id": "CVE-2026-142748",

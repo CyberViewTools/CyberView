@@ -4,8 +4,8 @@
   "date_note": "The page gives only its publication day, 14 December 2026.",
   "category": "incident",
   "status": "developing",
-  "severity": 2,
-  "summary": "Reuters reports NASA, the Department of Energy and the Patent Office were among US agencies hit using AI tools and a recently disclosed Microsoft IIS flaw. The AP says Infrawatch found hackers accessed more than 80 US government servers over about 13 hours. Reuters says Hudson Rock and SocRadar put potential victims above 300; the Energy Department says it secured its systems. Microsoft urged applying its latest update.",
+  "severity": 3,
+  "summary": "Reuters reports NASA, the Department of Energy and the Patent Office were among US agencies hit using AI tools and a recently disclosed Microsoft IIS flaw. The AP says Infrawatch found hackers accessed more than 80 US government servers over about 13 hours; Reuters says Hudson Rock and SocRadar put potential victims above 300. The CyberWire names the flaw CVE-2026-142748. Microsoft urged applying its latest update.",
   "plain": "Reuters reports that hackers used AI tools and a recent Microsoft IIS flaw to hit US agencies including NASA, the Department of Energy and the Patent Office. The Patent Office told the AP the impact was very limited.",
   "exec": "Reuters reports AI-assisted intrusions into US government agencies through an IIS flaw; the AP says Infrawatch found access to more than 80 US government servers over about 13 hours.",
   "action": "Microsoft urges customers to apply the latest security update in its advisory for the IIS flaw, as the AP reports.",
@@ -16,9 +16,12 @@
     "ai-enabled"
   ],
   "products": [
-    "Microsoft Internet Information Services (IIS)"
+    "Microsoft Internet Information Services (IIS)",
+    "Microsoft .NET Framework"
   ],
-  "cves": [],
+  "cves": [
+    "CVE-2026-142748"
+  ],
   "actor": "",
   "org": "US federal, state and local government agencies",
   "country": "US",
@@ -78,6 +81,18 @@
       "url": "https://mymotherlode.com/news/national/general-election/11390497/hackers-exploited-microsoft-flaw-to-target-federal-state-and-local-agencies-security-firms-say.html",
       "published": "2026-12-14",
       "read_depth": "full"
+    },
+    {
+      "name": "CVE Program",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-142748",
+      "published": "2026-12-08",
+      "read_depth": "full"
+    },
+    {
+      "name": "The CyberWire",
+      "url": "https://thecyberwire.com/newsletters/week-that-was/10/48",
+      "published": "2026-12-19",
+      "read_depth": "full"
     }
   ],
   "evidence": [
@@ -109,13 +124,20 @@
   },
   "source_tier": "established",
   "first_seen": "2026-12-14T11:45:45Z",
-  "updated_at": "2026-12-15T13:42:15Z",
+  "updated_at": "2026-12-20T11:28:50Z",
   "review": {
-    "state": "passed",
-    "at": "2026-12-15T13:46:23Z",
+    "state": "corrected",
+    "at": "2026-12-20T11:28:56Z",
     "first_at": "2026-12-14T11:59:35Z",
-    "note": "Re-compared agencies, IIS flaw, more than 300 potential victims, Energy Dept statement against Reuters (WKZO) and more than 80 servers, 13 hours, Microsoft advice, Patent Office against AP (AOL); all match",
-    "flags": []
+    "note": "attribution: the figure above 300 potential victims is given by Hudson Rock and SocRadar in Reuters, not by Reuters itself; summary now says so. Added Microsoft .NET Framework to products, as the CVE Program record names that product. Other facts match the Reuters and AP pages.",
+    "flags": [
+      "no-cve-meta"
+    ],
+    "categories": [
+      "overstated",
+      "figure",
+      "attribution"
+    ]
   },
-  "qa_checked_at": "2026-12-15T13:46:23Z"
+  "qa_checked_at": "2026-12-20T11:28:56Z"
 }

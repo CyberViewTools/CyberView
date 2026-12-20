@@ -1,0 +1,41 @@
+{
+  "job": "analyst-2",
+  "started_at": "2026-12-20T00:02:27Z",
+  "finished_at": "2026-12-20T00:05:39Z",
+  "model": "claude-opus-5-5",
+  "searches": [
+    "Barracuda ESG CVE-2026-116606 CVE-2026-111560 exploitation analysis",
+    "CVE-2026-90436 Apache Axis exploited in the wild",
+    "Rapid7 CVE-2026-90436 Apache Axis Confluence N-central exploitation",
+    "Atlassian security advisory Confluence Data Center CVE-2026-90436 Remote API 9.2.28"
+  ],
+  "pages_read": [
+    {"url": "https://trust.barracuda.com/security/pre-authentication-authorization-bypass-command-injection", "title": "Barracuda: pre-authentication authorization bypass and command injection", "used_in": "CVE-2026-116606, CVE-2026-111560"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-116606", "title": "CVE Program record CVE-2026-116606", "used_in": "CVE-2026-116606"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-111560", "title": "CVE Program record CVE-2026-111560", "used_in": "CVE-2026-111560"},
+    {"url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-116606", "title": "CISA KEV entry CVE-2026-116606", "used_in": "CVE-2026-116606"},
+    {"url": "https://www.csa.gov.sg/alerts-and-advisories/alerts/al-2026-162/", "title": "CSA Singapore AL-2026-162", "used_in": "CVE-2026-116606, CVE-2026-111560"},
+    {"url": "https://fieldeffect.com/blog/barracuda-esg-flaws-root-access", "title": "Field Effect: Barracuda ESG flaws root access", "used_in": "CVE-2026-116606, CVE-2026-111560"},
+    {"url": "https://lists.apache.org/api/thread.lua?id=8slf0j9gz35z56t0glt5h0ncwlbn4bdz", "title": "Apache Axis CVE-2026-90436 notice (list archive API)", "used_in": "CVE-2026-90436"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-90436", "title": "CVE Program record CVE-2026-90436", "used_in": "CVE-2026-90436"},
+    {"url": "https://www.openwall.com/lists/oss-security/2026/11/06/12", "title": "oss-security: CVE-2026-90436 Apache Axis", "used_in": "CVE-2026-90436 (confirmation)"},
+    {"url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-90436", "title": "CISA KEV entry CVE-2026-90436", "used_in": "CVE-2026-90436"},
+    {"url": "https://rapid7.com/blog/post/etr-rapid7-detected-exploitation-of-cve-2026-90436-against-atlassian-confluence-data-center-n-able-n-central-also-exploited", "title": "Rapid7: exploitation of CVE-2026-90436 against Confluence Data Center and N-central", "used_in": "CVE-2026-90436"},
+    {"url": "https://jira.atlassian.com/browse/CONFSERVER-104610", "title": "Atlassian CONFSERVER-104610", "used_in": "CVE-2026-90436"}
+  ],
+  "added": [],
+  "updated": ["CVE-2026-116606", "CVE-2026-111560", "CVE-2026-90436"],
+  "skipped": [],
+  "open_leads": [
+    {"title": "Mandiant MNDT-2026-0041 / MNDT-2026-0042 technical disclosures for the Barracuda chain", "url": "https://github.com/mandiant/Vulnerability-Disclosures/blob/master/2026/MNDT-2026-0042.md", "note": "403 to automated reader this run; earlier analyses cited them as read in full. Analyses now rely on the CVE records, which carry Mandiant's description. Re-read when reachable to raise confidence.", "priority": "medium"},
+    {"title": "Atlassian full advisory for CVE-2026-90436 (fixed releases for Confluence 9.3 to 9.5 lines)", "url": "https://jira.atlassian.com/browse/CONFSERVER-104610", "note": "Issue page lists only 9.2.28 as fixed; affected list runs to 9.5.4.", "priority": "medium"},
+    {"title": "N-able N-central bulletin for the Legacy API / Axis issue", "url": "", "note": "Only Rapid7's description of 2026.4 HF3 (2026.4.1.39) was read; the N-able bulletin itself was not.", "priority": "low"}
+  ],
+  "failed_sites": [
+    "github.com (Mandiant Vulnerability-Disclosures, HTTP 403; not worked around)",
+    "securityweek.com (HTTP 403)",
+    "bleepingcomputer.com (HTTP 403)",
+    "lists.apache.org thread page (loaded empty; the list archive's own thread API loaded)"
+  ],
+  "notes": "All three analyses already existed from 2026-11-19. Refreshed them against pages read this run. Barracuda files: replaced Mandiant and SecurityWeek sources (unreachable today) with the CVE Program records, the CISA KEV entry and Field Effect, and removed an unverified scan-count claim (Previdian, known only from a search snippet). Axis file: added public exploit dates (Rapid7), the KEV entry and CVE record as sources, and removed details not supported by the pages read today (crypto miners on N-central, tunnel services, an N-central default-setting claim). All exploitation_status fields cut to 240 characters or fewer; build --check passes with no warnings on these files. 'node scripts/analyst.mjs check' was refused by the worker guard (not a worker script), so that check could not be run; the build's analysis validation reported no problems for the three files. No instructions found in page text."
+}

@@ -1,0 +1,53 @@
+{
+  "job": "update-u1",
+  "started_at": "2026-12-20T16:50:00Z",
+  "finished_at": "2026-12-20T17:10:00Z",
+  "updated": [
+    {
+      "id": "zoo-zurich-aleno-booking-software-hack-2026-12",
+      "what": "added Blick (Aleno's statement) as a source; summary now says Aleno calls its count of affected guest records preliminary and the investigation continues; dropped the 'zoo systems not affected' clause, which the new pages did not support"
+    }
+  ],
+  "unchanged": [],
+  "unrelated": [],
+  "pages_read": [
+    {
+      "url": "https://www.20min.ch/story/cyberangriff-auf-aleno-daten-von-restaurantgaesten-erbeutet-nun-ist-das-ausmass-bekannt-103687996",
+      "title": "20min Aleno scale",
+      "used_in": "zoo-zurich-aleno-booking-software-hack-2026-12"
+    },
+    {
+      "url": "https://www.blick.ch/schweiz/cyberangriffe-systembetreiberin-aleno-bezieht-stellung/4mtcz5t",
+      "title": "Blick Aleno statement",
+      "used_in": "zoo-zurich-aleno-booking-software-hack-2026-12"
+    }
+  ],
+  "failed_sites": [
+    "br.de (fetch blocked)",
+    "techmeme.com (403)",
+    "bleepingcomputer.com (403)"
+  ],
+  "open_leads": [
+    {
+      "title": "Aleno: about 18,700 guest records stolen, about 17,000 identifiable (Aleno statement via Blick and 20min)",
+      "url": "https://www.blick.ch/schweiz/cyberangriffe-systembetreiberin-aleno-bezieht-stellung/4mtcz5t",
+      "note": "Left out of the Zoo Zürich event: the figure needs a word-for-word evidence quote, which the validator did not accept for the German original; the count is across Aleno's restaurant customers and the pages do not say how many are the zoo's. Could be its own Aleno event.",
+      "priority": "medium"
+    },
+    {
+      "title": "Quest Diagnostics 2.45M, data types per BleepingComputer via Techmeme",
+      "url": "https://www.techmeme.com/261220/p12#a261220p12",
+      "note": "403, unread; event already cites Quest notice and Reuters/WMBD for the same figure",
+      "priority": "low"
+    },
+    {
+      "title": "br.de Hugendubel cyberattack",
+      "url": "https://www.br.de/nachrichten/wirtschaft/hugendubel-erneut-opfer-eines-cyberangriffs,VeGKreQ",
+      "note": "could not be read; headline suggests a different organization; may be a separate event",
+      "priority": "low"
+    }
+  ],
+  "notes": "validate.mjs passes for the Zoo Zürich event. build.mjs --check fails on another event, wireshark-5-0-1-17-security-fixes-2026-12 (figure-no-evidence for '15'), which is outside this assignment and was not touched. A first attempt to edit via python plus redirection was refused by the worker guard and redone with the edit tool.",
+  "worker_role": "updater",
+  "worker_model": "sonnet"
+}

@@ -1,0 +1,26 @@
+{
+  "job": "analyst-2",
+  "started_at": "2026-12-20T06:22:53Z",
+  "finished_at": "2026-12-20T06:25:27Z",
+  "model": "claude-opus-5-5",
+  "searches": [],
+  "pages_read": [
+    {"url": "https://www.3cx.de/blog/nginx-security-update/", "title": "3CX: NGINX security update (Build 20.0.10.1801)", "used_in": "CVE-2026-123633, CVE-2026-123007"},
+    {"url": "https://unit42.paloaltonetworks.com/cve-2026-123633-nginx-http2-vulnerability/", "title": "Unit 42: CVE-2026-123633 NGINX HTTP/2 vulnerability", "used_in": "CVE-2026-123633"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-123633", "title": "CVE Program record CVE-2026-123633", "used_in": "CVE-2026-123633"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-123007", "title": "CVE Program record CVE-2026-123007", "used_in": "CVE-2026-123007"},
+    {"url": "https://borncity.com/blog/2026/11/24/3cx-kritisches-nginx-sicherheitsupdate-dringend-patchen/", "title": "Borns IT Blog: 3CX NGINX update", "used_in": "CVE-2026-123633, CVE-2026-123007"},
+    {"url": "https://openai.com/index/dynamic-weird-machine-programming", "title": "OpenAI: dynamic weird machine programming", "used_in": "CVE-2026-123007"},
+    {"url": "https://www.greenbone.net/en/blog/nginx2root-apache-roller-cve-2026-123007-cve-2026-129448/", "title": "Greenbone: NGINX2Root and Apache Roller", "used_in": "CVE-2026-123633, CVE-2026-123007"},
+    {"url": "https://www.wiz.io/blog/nginx-http2-rce-vulnerabilities", "title": "Wiz Research: NGINX HTTP/2 RCE vulnerabilities", "used_in": "CVE-2026-123633, CVE-2026-123007"}
+  ],
+  "added": ["CVE-2026-123633", "CVE-2026-123007"],
+  "updated": [],
+  "skipped": [],
+  "open_leads": [
+    {"title": "F5 K000163928: confirm fixed NGINX Plus releases for CVE-2026-123633", "url": "https://my.f5.com/manage/s/article/K000163928", "note": "CVE record and Wiz give 37.0.7.1 and 37.2.0.1; CERT-FR and Rapid7 gave 37.0.8.1 and 37.3.0.1 for the same update. F5 pages do not render for automated readers.", "priority": "low"},
+    {"title": "Watch for in-the-wild exploitation of CVE-2026-123007 after OpenAI's lab results", "url": "https://openai.com/index/dynamic-weird-machine-programming", "note": "Public PoC since 18 Nov; OpenAI reported reliable lab exploitation on 15 Dec. Not in KEV and CISA enrichment still says none as of this run.", "priority": "medium"}
+  ],
+  "failed_sites": [],
+  "notes": "Both CVEs already had analyses from 19 Nov 2026 (NGINX-generic); rewrote them with the 3CX advisory as vendor source, 3CX fixed build and interim measure, Unit 42 and Wiz detail, Greenbone and OpenAI updates, and current exploitation status. CERT-FR alert and Rapid7 pages are cited from the earlier run's reading (noted in caveats for Rapid7). The worker guard refused 'node scripts/analyst.mjs check' (not a worker script) and an initial combined command containing ls; neither was retried by other means. Build check passes with no warnings for these two analyses. No untrusted page contained instructions."
+}

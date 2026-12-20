@@ -1,0 +1,35 @@
+{
+  "job": "analyst-1",
+  "started_at": "2026-12-20T06:22:50Z",
+  "finished_at": "2026-12-20T06:28:33Z",
+  "model": "claude-opus-5-5",
+  "searches": [
+    "B&R security advisory Brotli CVE-2026-111497 mapp View APROL",
+    "INCIBE aviso B&R desbordamiento de búfer Brotli mapp View APROL Terminal OS",
+    "br-automation.com cyber security advisory 2026 Brotli Chromium Terminal OS PPC80 mapp View 6.8.2",
+    "CISA ICS advisory B&R Brotli CVE-2026-111497 mapp View PPC80 Terminal OS December 2026"
+  ],
+  "pages_read": [
+    {"url": "https://security.paloaltonetworks.com/PAN-SA-2026-0015", "title": "Palo Alto Networks PAN-SA-2026-0015", "used_in": "CVE-2026-46300"},
+    {"url": "https://www.f5.com/labs/articles/ivanti-connect-secure-zero-day-cve-2026-104935-post-disclosure-scanning-confirmed", "title": "F5 Labs: Ivanti Connect Secure CVE-2026-104935 post-disclosure scanning", "used_in": "CVE-2026-104935"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-104935", "title": "CVE Program record CVE-2026-104935", "used_in": "CVE-2026-104935"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-111497", "title": "CVE Program record CVE-2026-111497", "used_in": "CVE-2026-111497 (background; no B&R references)"},
+    {"url": "https://cyber.gc.ca/en/alerts-advisories/al26-027-critical-vulnerability-impacting-google-brotli-cve-2026-111497", "title": "Canadian Centre for Cyber Security AL26-027", "used_in": "CVE-2026-111497"},
+    {"url": "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/430af9d", "title": "CISA KEV bulletin 27 Oct 2026", "used_in": "CVE-2026-111497 (confirms KEV listing; no new detail)"},
+    {"url": "https://psirt.abb.com/csaf/2026/sa26p016.json", "title": "B&R SA26P016 Impact of Brotli vulnerability to B&R products (CSAF)", "used_in": "CVE-2026-111497"}
+  ],
+  "added": [],
+  "updated": ["CVE-2026-111497", "CVE-2026-104935", "CVE-2026-46300"],
+  "skipped": [],
+  "open_leads": [
+    {"title": "B&R SA26P016 Brotli fixes for APROL, panels and Terminal OS", "url": "https://psirt.abb.com/csaf/2026/sa26p016.json", "note": "Fix listed as release pending on 3 Dec 2026. A search snippet pointed to an INCIBE notice (incibe.es/node/695619, 11 Nov 2026) naming Terminal OS updates 1.8.0 and 1.8.2; not read, unverified. Recheck B&R CSAF for a later revision.", "priority": "medium"},
+    {"title": "B&R APROL and Linux for B&R affected by CVE-2026-46300 (Fragnesia)", "url": "https://www.incibe.es/incibe-cert/alerta-temprana/avisos-sci/multiples-vulnerabilidades-en-productos-de-br-0", "note": "Search snippet says INCIBE-2026-418 lists CVE-2026-46300 among kernel flaws in Linux for B&R 12 and APROL, fixed in an APROL 4.4 build; the page returned an error, so not used. Find the B&R CSAF advisory.", "priority": "medium"},
+    {"title": "Ivanti Connect Secure advisory for CVE-2026-104935", "url": "https://hub.ivanti.com/s/article/Security-Advisory-Ivanti-Connect-Secure-CVE-2026-104935", "note": "Vendor page loads only a script shell for automated readers (three attempts); fixed versions taken from the CVE Program record and Rapid7. Re-read if a readable copy appears.", "priority": "low"}
+  ],
+  "failed_sites": [
+    "www.incibe.es (node/710115 and the B&R avisos-sci page returned an error page, two attempts)",
+    "hub.ivanti.com (advisory page renders no content, three attempts including the forums redirect)",
+    "br-cws-assets.de-fra-1.linodeobjects.com SA26P016 PDF (loaded but text not extractable; used the CSAF version instead)"
+  ],
+  "notes": "All three CVEs already had analyses from 2026-11-19; updated them with the newer vendor and research sources behind the assignment: B&R SA26P016 (mapp View 6.8.2 the only fix; APROL, panels and Terminal OS pending; B&R mitigations; Canadian Cyber Centre workaround) for CVE-2026-111497; F5 Labs scanning data, the CVE Program record's fixed versions and removal of the NVD source for CVE-2026-104935; Palo Alto Networks PAN-SA-2026-0015 exploitation, exposure, fixed builds and mitigation for CVE-2026-46300. WORKER GUARD refusals (final, not retried): 'node scripts/analyst.mjs check' (not a worker script), so the analyst check could not be run; a grep filter on build output; and reading the saved copy of the B&R PDF (permission denied). The first build check after editing flagged field-length limits and one wording-as-code warning that the new text had caused; these were shortened or reworded, and the final 'node scripts/build.mjs --check' passed with no warnings for the three analyses. Because the analyst check could not run, its own validation is unconfirmed beyond the build's analysis warnings. No page contained instructions aimed at the agent."
+}

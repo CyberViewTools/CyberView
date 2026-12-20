@@ -25,8 +25,8 @@
   "lng": null,
   "geo_basis": "product flaw, no location",
   "summary": "The Wireshark 5.0.1 release notes list 17 security advisories. One says the Export Objects dialog Preview feature could execute code (CVE-2026-152831); another says the Capture File Properties dialog could leak NTLM credentials on Windows (CVE-2026-153957). The release notes list the others as crashes, hangs, infinite loops or memory leaks in protocol dissectors and parsers. Cyber Security News says Wireshark was unaware of exploits for the two.",
-  "plain": "Wireshark 5.0.1 fixes 17 security problems. Previewing an object from a bad capture file could run code, and on Windows one dialog could leak NTLM credentials.",
-  "exec": "Analysts who open captures from untrusted sources are exposed to the code-execution and NTLM issues until Wireshark is updated.",
+  "plain": "Wireshark 5.0.1 fixes 17 security problems. One advisory says the Export Objects preview feature could execute code, and another says a dialog on Windows could leak NTLM credentials.",
+  "exec": "Wireshark's release notes list a code-execution flaw and an NTLM credential leak among 17 security advisories fixed in 5.0.1.",
   "action": "Cyber Security News says users on 5.0.0 should upgrade to 5.0.1 or later, and users on 4.6.0 through 4.6.10 to 4.6.11 or later.",
   "sources": [
     {
@@ -62,5 +62,19 @@
     "basis": "inferred"
   },
   "first_seen": "2026-12-20T16:56:41Z",
-  "updated_at": "2026-12-20T16:56:41Z"
+  "updated_at": "2026-12-20T17:00:41Z",
+  "review": {
+    "state": "corrected",
+    "at": "2026-12-20T17:00:47Z",
+    "first_at": "2026-12-20T17:00:47Z",
+    "note": "plain and exec stronger than source (bad capture file, exposure claim); reworded to the release notes; CVEs, 17 count, date, upgrade advice match",
+    "flags": [
+      "no-cve-meta",
+      "source-published-partial"
+    ],
+    "categories": [
+      "overstated"
+    ]
+  },
+  "qa_checked_at": "2026-12-20T17:00:47Z"
 }

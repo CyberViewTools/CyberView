@@ -1,23 +1,38 @@
 {
-  "job": "sweep-r11",
+  "job": "researcher",
+  "started_at": "2026-12-20",
+  "finished_at": "2026-12-20",
   "model": "claude-sonnet-5-5",
   "searches": [],
-  "pages_read": [],
+  "pages_read": [
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-154164",
+      "title": "CVE record freeDiameter",
+      "used_in": "closed"
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-149375",
+      "title": "CVE record librepo",
+      "used_in": "closed"
+    }
+  ],
   "added": [],
   "updated": [],
   "skipped": [
     {
-      "title": "644dc52a Imam Ali birth article",
-      "reason": "not cyber"
+      "title": "CVE-2026-154164",
+      "url": "https://vulnerability.circl.lu/vuln/debian-cve-2026-154164",
+      "reason": "no exploitation, niche software, no urgent notice"
     },
     {
-      "title": "a391b84f PP TUNAS child protection feature",
-      "reason": "outside CyberView's scope; no new event; decided from headline and snippet"
+      "title": "CVE-2026-149375",
+      "url": "https://vulnerability.circl.lu/vuln/debian-cve-2026-149375",
+      "reason": "low severity, no exploitation, published 10 Dec"
     }
   ],
   "open_leads": [],
   "failed_sites": [],
-  "notes": "Both closed as not events without opening pages.",
+  "notes": "curl and shell redirection refused by worker guard; used WebFetch for CVE records. Story closes: the first fuse.mjs done call in the refused compound command did not run, so rerun below.",
   "worker_role": "researcher",
   "worker_model": "sonnet"
 }

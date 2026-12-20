@@ -1,0 +1,39 @@
+{
+  "job": "exploit-analyst-1",
+  "started_at": "2026-12-20T04:10:00Z",
+  "finished_at": "2026-12-20T04:25:00Z",
+  "model": "claude-opus-5-5",
+  "searches": [
+    "CVE-2026-125350 libxslt exploited",
+    "CVE-2026-19868 SonicWall SAML SSLVPN",
+    "CVE-2026-123039 Check Point Dynamic CLI",
+    "SNWLID-2026-0014 SonicOS 7.3.4-7013 8.2.3 workaround SAML"
+  ],
+  "pages_read": [
+    {"url": "https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0014", "title": "SonicWall advisory (rendered title only)", "used_in": "none"},
+    {"url": "https://psirt.global.sonicwall.com/api/v1/vulnerability/SNWLID-2026-0014/", "title": "SonicWall advisory data (rendered title only)", "used_in": "none"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-19868", "title": "CVE record CVE-2026-19868", "used_in": "CVE-2026-19868"},
+    {"url": "https://www.helpnetsecurity.com/?p=390676", "title": "Help Net Security: SonicWall SAML MFA bypass", "used_in": "CVE-2026-19868"},
+    {"url": "https://www.cisecurity.org/advisory/multiple-vulnerabilities-in-sonicwall-sonicos-could-allow-for-authentication-bypass_2026-126", "title": "MS-ISAC advisory 2026-126", "used_in": "CVE-2026-19868"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-125350", "title": "CVE record CVE-2026-125350", "used_in": "CVE-2026-125350"},
+    {"url": "https://chromereleases.googleblog.com/2026/11/stable-channel-update-for-desktop_018223192.html", "title": "Chrome Releases 9 Nov 2026 (security notes did not render)", "used_in": "CVE-2026-125350"},
+    {"url": "https://support.apple.com/en-us/150141", "title": "Apple iOS 27.3 security content", "used_in": "CVE-2026-125350"},
+    {"url": "https://safe.security/resources/blog/cve-2026-125350-inside-the-xslt-pattern-cache-and-chromes-use-after-free-flaw/", "title": "Safe Security technical write-up", "used_in": "CVE-2026-125350"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-123039", "title": "CVE record CVE-2026-123039", "used_in": "CVE-2026-123039"},
+    {"url": "https://support.checkpoint.com/results/sk/sk1000362", "title": "Check Point sk1000362", "used_in": "CVE-2026-123039"},
+    {"url": "https://www.csoonline.com/article/4248693/the-firewall-becomes-the-foothold-attackers-turn-check-point-gateways-against-customers.html", "title": "CSO Online on Check Point gateway attacks", "used_in": "CVE-2026-123039"}
+  ],
+  "added": [],
+  "updated": ["CVE-2026-19868", "CVE-2026-125350", "CVE-2026-123039"],
+  "skipped": [],
+  "open_leads": [
+    {"title": "SonicWall SNWLID-2026-0014 fixed builds unconfirmed from vendor page", "url": "https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0014", "note": "Advisory renders empty for automated readers; fixed builds 7.3.4-7013 / 8.2.3-8015 come from Help Net Security. Confirm from the vendor page when it loads.", "priority": "medium"},
+    {"title": "Chrome Releases post for CVE-2026-125350 security notes did not render", "url": "https://chromereleases.googleblog.com/2026/11/stable-channel-update-for-desktop_018223192.html", "note": "In-the-wild statement relies on the earlier reading and Bitdefender.", "priority": "low"}
+  ],
+  "failed_sites": [
+    "psirt.global.sonicwall.com (advisory page and data feed render empty)",
+    "securityweek.com (403, not retried per rules)",
+    "chromereleases.googleblog.com (post body not rendered)"
+  ],
+  "notes": "All three analyses were on file but over 30 days old (analyzed 2026-11-19), so the queue reassigned them; refreshed with re-read sources. Check Point sk1000362 now loads and replaced press relays for fixed takes and workaround; confidence high. Chrome analysis adds Apple's iOS 27.3 fix for the same libxslt CVE and Safe Security's technical description (double free in the XSLT pattern cache); confidence raised to high. SonicWall unchanged in substance, still medium (vendor page unreadable). The worker guard refused 'node scripts/analyst.mjs check' (not a worker script) and an initial shell loop (expansion in double quotes); both refusals accepted as final, so the analyses were validated only with 'node scripts/build.mjs --check', which applies the same checkAnalysis rules to analyses. No instructions found in page text."
+}

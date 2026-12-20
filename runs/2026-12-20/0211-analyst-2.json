@@ -1,0 +1,38 @@
+{
+  "job": "analyst-2",
+  "started_at": "2026-12-20T02:11:31Z",
+  "finished_at": "2026-12-20T02:16:00Z",
+  "model": "claude-opus-5-5",
+  "searches": [
+    "GPUStack CVE-2026-102895 exploitation",
+    "Puppet CVE-2026-115731 exploited report deserialization",
+    "UnrealIRCd CVE-2026-114713 label exploited",
+    "Neodyme Puppet RCE report CVE-2026-115732 blog",
+    "ccb.belgium.be advisory Puppet CVE-2026-115731",
+    "neodyme.io blog Puppet Server report deserialization"
+  ],
+  "pages_read": [
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-102895", "title": "CVE Program record CVE-2026-102895", "used_in": "CVE-2026-102895"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-115731", "title": "CVE Program record CVE-2026-115731", "used_in": "CVE-2026-115731"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-114713", "title": "CVE Program record CVE-2026-114713", "used_in": "CVE-2026-114713"},
+    {"url": "https://www.helpnetsecurity.com/2026/11/19/puppet-enterprise-vulnerability-cve-2026-115731/", "title": "Help Net Security: exploited Puppet flaw", "used_in": "CVE-2026-115731"},
+    {"url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-puppet-cve-2026-115731-kev-20261122-csa/", "title": "CSA research note: Puppet CVE-2026-115731 KEV", "used_in": "CVE-2026-115731"},
+    {"url": "https://www.openwall.com/lists/oss-security/2026/11/23/16", "title": "UnrealIRCd advisory forwarded to oss-security", "used_in": "CVE-2026-114713"},
+    {"url": "https://www.unrealircd.org/index/news", "title": "UnrealIRCd news", "used_in": "CVE-2026-114713"}
+  ],
+  "added": [],
+  "updated": ["CVE-2026-102895", "CVE-2026-115731", "CVE-2026-114713"],
+  "skipped": [],
+  "open_leads": [
+    {"title": "Neodyme AG write-up on the Puppet report-deserialization RCE (CVE-2026-115731/115732)", "url": "https://www.helpnetsecurity.com/2026/11/19/puppet-enterprise-vulnerability-cve-2026-115731/", "note": "Cited by Help Net Security; the blog URL was not found by search. It would be the researcher's technical source for the Puppet analysis.", "priority": "low"},
+    {"title": "CCB (Belgium) warning on CVE-2026-115731, reportedly 18 Nov 2026", "url": "https://ccb.belgium.be/fr/advisories?page=2", "note": "A secondary report says CCB called it actively exploited with a public PoC; the CCB page itself was not found. It would add a government source.", "priority": "low"},
+    {"title": "Puppet Core 8.x fixed build: 8.22.1 or 8.22.2", "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-puppet-cve-2026-115731-kev-20261122-csa/", "note": "Sources disagree; Perforce release notes would settle it, but the Perforce portal does not render for automated readers.", "priority": "medium"}
+  ],
+  "failed_sites": [
+    "github.com/gpustack/gpustack/security/advisories/GHSA-gj9m-f8ph-pmhr (403; the content was confirmed through the CVE record instead)",
+    "www.securityweek.com (403 on both the Puppet and UnrealIRCd articles; not retried, per the 403 rule)",
+    "portal.perforce.com (loads only a script shell with no advisory text)",
+    "labs.cloudsecurityalliance.org Puppet PDF (binary, unreadable; the HTML version was read instead)"
+  ],
+  "notes": "The three CVEs already had valid analyses from 19 Nov 2026. They were handed out again because the analyses were more than 30 days old. Rechecked each one and refreshed analyzed_at. GPUStack: no new developments; added the CVE record (CISA ADP: exploitation active, automatable) as a source. Puppet: added that a public proof of concept is in the OpenVox advisory (not opened), that Perforce says it knows of no attacks on its customers (CSA), the escalation through the Puppet Enterprise orchestrator, community Puppet through 8.10.0 having no fix, port restrictions (8140/8142), re-testing authorization rules after the companion CVE-2026-115732 fix, and wider secret rotation. UnrealIRCd: added the maintainer's 23 Nov guidance that 3.2.x, 4 and 5 should be treated as unsafe, 6.2.8 (27 Nov) as a later fixed release, and the CVE record's wider version range; no new exploitation detail. The worker guard refused `node scripts/analyst.mjs check` because it is not on the worker script list. Per the rules this was not attempted another way. Instead, field lengths were checked against the documented limits, and `node scripts/build.mjs --check` passed with no warnings for these three files (the build reports invalid analyses as warnings). No instructions were found in any page read."
+}

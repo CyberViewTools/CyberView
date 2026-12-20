@@ -1,18 +1,41 @@
 {
-  "job": "update-u1",
+  "job": "updater",
+  "started_at": "2026-12-20T14:00:00Z",
+  "finished_at": "2026-12-20T14:05:00Z",
+  "model": "claude-sonnet-5-5",
   "updated": [],
   "unchanged": [
-    "cisa-kev-22-additions-bod-26-04-deadlines-2026-12-16"
+    "cve-2026-151113-php-apache-module-use-after-free-2026-12",
+    "iota-evm-withdrawal-only-shutdown-2026-12"
   ],
   "unrelated": [],
   "pages_read": [
     {
-      "url": "https://dev.to/stark_zhuang_df5076f35c68/saml-metadata-and-acs-discovery-mapping-the-reachable-surface-behind-cve-2026-120017-11ai",
-      "title": "SAML Metadata and ACS Discovery",
-      "used_in": "unchanged"
+      "url": "https://sploitus.com/exploit?id=9A9BE486-ABBF-54BE-9F53-02AB1506EE05",
+      "title": "Sploitus PoC listing",
+      "used_in": "none"
+    },
+    {
+      "url": "https://coinfea.com/iota-set-to-take-evm-chain-offline-after-530k-exploits/",
+      "title": "Coinfea IOTA",
+      "used_in": "none"
     }
   ],
-  "notes": "Page only restates the KEV addition and due date. One shell call with redirection was refused by the guard and not retried.",
-  "worker_role": "updater-deep",
+  "open_leads": [
+    {
+      "title": "PHP CVE-2026-151113 public PoC",
+      "url": "https://sploitus.com/exploit?id=9A9BE486-ABBF-54BE-9F53-02AB1506EE05",
+      "note": "Aggregator lists a third-party PoC (Docker/ASan test setup); original repo not read, so poc-public tag and severity not changed",
+      "priority": "medium"
+    },
+    {
+      "title": "IOTA EVM exploit details",
+      "url": "https://coinfea.com/iota-set-to-take-evm-chain-offline-after-530k-exploits/",
+      "note": "Secondary article gives loss figures for two exploits; verbatim evidence quotes not obtainable with available tools; find the IOTA Foundation incident report of 18 Dec",
+      "priority": "medium"
+    }
+  ],
+  "notes": "No changes made.",
+  "worker_role": "updater",
   "worker_model": "sonnet"
 }

@@ -20,11 +20,16 @@
   "tags": [],
   "severity": 2,
   "status": "developing",
-  "summary": "A Panda Security post on DEV Community says attackers drained about $165K on Ethereum on 15 December 2026 from two old PoolTogether Pod contracts and users' stale token approvals. According to the post, an EIP-7702 authorization from the old deployer account delegated it to Multicall3, and the deployer still owned the admin contract of the two Pod proxies. The post cites no statement from PoolTogether.",
-  "plain": "A security blog says attackers took about $165K from two old PoolTogether Pod contracts and from users who had left old token approvals in place. The post cites no statement from PoolTogether.",
-  "exec": "A Panda Security post says about $165K was drained from old PoolTogether Pod contracts and users' stale approvals; it cites no statement from PoolTogether.",
-  "action": "No action needed; for awareness.",
+  "summary": "A Panda Security post on DEV Community says attackers drained about $165K on Ethereum on 15 December 2026 from two old PoolTogether Pod contracts and users' stale token approvals. According to the post, an EIP-7702 authorization delegated the old deployer account to Multicall3, and it still owned the Pod proxies' admin contract. Phemex reports that co-founder Leighton Cusack urged users to revoke USDC and DAI approvals for the legacy Pod contract.",
+  "plain": "A security blog says attackers took about $165K from two old PoolTogether Pod contracts and from users who had left old token approvals in place. Phemex reports a co-founder urged users to revoke old approvals.",
+  "exec": "A Panda Security post says about $165K was drained from old PoolTogether Pod contracts and users' stale approvals; Phemex reports a co-founder urged revoking approvals.",
+  "action": "As Phemex reports PoolTogether co-founder Leighton Cusack urging, revoke USDC and DAI approvals granted to the legacy Pod contract.",
   "sources": [
+    {
+      "name": "Phemex",
+      "url": "https://phemex.com/news/article/pooltogether-legacy-contract-exploit-drains-165k-in-stablecoins-via-valid-approvals-106841",
+      "published": "2026-12-17"
+    },
     {
       "name": "Panda Security (DEV Community)",
       "url": "https://dev.to/pandasecurity/pooltogether-pod-exploit-eip-7702-delegation-drains-165k-56m5",
@@ -44,7 +49,7 @@
   "validation": {
     "state": "single_source",
     "checked_at": "2026-12-16T11:15:00Z",
-    "note": "Only the Panda Security post on DEV Community was read; a search for a second source found none, and no PoolTogether statement was found."
+    "note": "The Panda Security post on DEV Community gives the EIP-7702 mechanism. Phemex (citing another outlet) relays the co-founder's advice but does not mention EIP-7702; no PoolTogether statement page was read."
   },
   "source_tier": "established",
   "sectors": {
@@ -58,7 +63,7 @@
     "basis": "inferred"
   },
   "first_seen": "2026-12-16T11:13:12Z",
-  "updated_at": "2026-12-16T11:16:32Z",
+  "updated_at": "2026-12-20T04:56:19Z",
   "review": {
     "state": "corrected",
     "at": "2026-12-16T11:16:38Z",

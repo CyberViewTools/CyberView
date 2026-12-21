@@ -1,0 +1,64 @@
+{
+  "title": "SafeDep reports npm packages hid a Windows installer for the CryBound trojan inside an SVG logo",
+  "category": "incident",
+  "severity": 2,
+  "status": "developing",
+  "date": "2026-12-18",
+  "date_note": "Cyber Press says the packages appeared on 18 December 2026; its own page is dated 21 December 2026.",
+  "org": "npm",
+  "summary": "According to SafeDep, as relayed by Cyber Press, two public npm packages, raster-svg and raster-decode, published under the account lofy0001 on 18 December, hid an encrypted Windows installer inside an SVG logo. SafeDep links the campaign, which it calls CryRaster, to the CryBound remote access trojan. Neither public package ran the installer automatically, and SafeDep found no packages depending on them.",
+  "plain": "SafeDep says two npm packages hid a Windows installer inside an image file. The packages did not run it on their own, and SafeDep found nothing that depended on them.",
+  "exec": "SafeDep reports npm packages carrying a hidden installer for the CryBound trojan; it found no packages depending on them.",
+  "action": "General advice: check whether raster-svg@1.0.0 or raster-decode@1.0.0, the indicators Cyber Press lists, appear in your projects or dependency trees.",
+  "attack": [
+    "supply-chain",
+    "malware"
+  ],
+  "products": [
+    "npm",
+    "raster-svg",
+    "raster-decode"
+  ],
+  "tags": [
+    "supply-chain",
+    "malware"
+  ],
+  "cves": [],
+  "actor": null,
+  "sectors": {
+    "values": [
+      "cross-sector"
+    ],
+    "basis": "inferred"
+  },
+  "surface": {
+    "value": "unknown",
+    "basis": "inferred"
+  },
+  "pin_type": "country",
+  "lat": 38,
+  "lng": -97,
+  "geo_basis": "No location is stated on the page read; the United States is shown as a placeholder only",
+  "sources": [
+    {
+      "name": "Cyber Press",
+      "url": "https://cyberpress.org/npm-svgs-conceal-password-stealer/",
+      "published": "2026-12-21",
+      "read_depth": "full"
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://cyberpress.org/npm-svgs-conceal-password-stealer/",
+      "quote": "Neither public package automatically ran the installer, an important distinction for teams assessing exposure."
+    }
+  ],
+  "validation": {
+    "state": "single_source",
+    "checked_at": "2026-12-21T07:12:24Z",
+    "note": "Only Cyber Press, relaying SafeDep's analysis, was read; two searches found no second publisher and SafeDep's own post was not found."
+  },
+  "source_tier": "established",
+  "first_seen": "2026-12-21T07:12:24Z",
+  "updated_at": "2026-12-21T07:12:24Z"
+}

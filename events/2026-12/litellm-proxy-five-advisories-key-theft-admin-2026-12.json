@@ -3,7 +3,7 @@
   "date": "2026-12-18",
   "date_note": "The Hacker News page gives only its publication day; the advisories' own dates were not read (GitHub returned 403).",
   "category": "vuln",
-  "severity": 2,
+  "severity": 3,
   "status": "confirmed",
   "org": "LiteLLM",
   "sector": "AI software",
@@ -13,14 +13,15 @@
   "lng": null,
   "geo_basis": "software flaw; no location stated",
   "pin_type": "none",
-  "summary": "The Hacker News reports five LiteLLM Proxy security advisories, none with a CVE identifier. According to the article, one lets any virtual key retrieve provider API keys and environment secrets including the master key, and another chains spend-log fields into a proxy_admin user and code execution. The article says the advisories do not state whether the flaws were exploited, and that fixed releases exist.",
-  "plain": "The Hacker News says LiteLLM published advisories on flaws that could let a low-privilege key expose AI provider keys and lead to admin takeover. Fixed releases exist; no exploitation is stated.",
+  "summary": "The Hacker News reports five LiteLLM Proxy security advisories, none with a CVE identifier. According to the article, one lets any virtual key retrieve provider API keys and environment secrets including the master key, and another chains spend-log fields into a proxy_admin user and code execution. ThaiCERT says public exploit code (a proof-of-concept) has been published for the virtual-key flaw. Fixed releases exist.",
+  "plain": "LiteLLM published advisories on flaws that could let a low-privilege key expose AI provider keys and lead to admin takeover. ThaiCERT says a proof-of-concept is published for one. Fixed releases exist.",
   "exec": "According to The Hacker News, the flaws could expose AI provider keys and the proxy master key; fixes are available.",
-  "action": "As The Hacker News relays from the LiteLLM advisories, upgrade to a fixed release named in them; the article also lists stopgaps for each flaw if you cannot upgrade.",
-  "impact": "The advisories, as reported, do not say whether any of the flaws has been exploited.",
+  "action": "ThaiCERT advises upgrading to a fixed release as soon as possible, or applying the stopgaps it lists if you cannot; it also advises checking for unauthorized proxy_admin accounts and rotating the master key and provider keys if compromise is suspected.",
+  "impact": "ThaiCERT says a proof-of-concept has been published for the virtual-key flaw; the sources do not say whether any flaw was exploited.",
   "tags": [
     "rce",
-    "identity"
+    "identity",
+    "poc-public"
   ],
   "cves": [],
   "products": [
@@ -40,16 +41,21 @@
       "name": "GBHackers",
       "url": "https://gbhackers.com/critical-litellm-proxy-vulnerability/",
       "published": "2026-12-19"
+    },
+    {
+      "name": "ThaiCERT",
+      "url": "https://www.thaicert.or.th/2026/12/21/%e0%b9%81%e0%b8%88%e0%b9%89%e0%b8%87%e0%b9%80%e0%b8%95%e0%b8%b7%e0%b8%ad%e0%b8%99%e0%b8%8a%e0%b9%88%e0%b8%ad%e0%b8%87%e0%b9%82%e0%b8%ab%e0%b8%a7%e0%b9%88%e0%b8%a3%e0%b8%b0%e0%b8%94%e0%b8%b1%e0%b8%9a-8/",
+      "published": "2026-12-21"
     }
   ],
   "source_tier": "established",
   "validation": {
-    "state": "single_source",
-    "checked_at": "2026-12-21T03:41:43Z",
-    "note": "The Hacker News covers all five advisories; GBHackers (read 21 December) covers only one of them (GHSA-6g5v-v6mm-qqfv, a Content-Type parsing flaw, fixed in 1.108.33, 1.112.9, 1.113.7 and 1.114.1) and gives no CVE. The GitHub advisories returned 403 earlier, so the set as a whole stays single-source."
+    "state": "corroborated",
+    "checked_at": "2026-12-21T07:12:18Z",
+    "note": "The Hacker News and ThaiCERT (a government CERT, read 21 December) each cover the five advisories and report no CVE; GBHackers covers one. The GitHub advisories returned 403."
   },
   "first_seen": "2026-12-18T13:19:56Z",
-  "updated_at": "2026-12-21T03:41:43Z",
+  "updated_at": "2026-12-21T07:12:18Z",
   "sectors": {
     "values": [
       "cross-sector"

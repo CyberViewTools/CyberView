@@ -5,7 +5,7 @@
   "category": "vuln",
   "status": "developing",
   "severity": 2,
-  "summary": "Act Security says PickBucket lets someone holding a presigned upload link add an x-amz-copy-source header and copy files they cannot read, as vulnerable servers do not check unsigned headers. Help Net Security reports more than 30 S3-compatible products are affected, including MinIO and Supabase Storage. Five CVEs were assigned. The CVE Program record for CVE-2026-97731 says MinIO through commit 7aac2a2 is affected and that its repository was archived in April 2026. Supabase Storage is fixed in v1.89.10.",
+  "summary": "Act Security says PickBucket lets someone holding a presigned upload link add an x-amz-copy-source header and copy files they cannot read, as vulnerable servers do not check unsigned headers. Help Net Security reports more than 30 S3-compatible products are affected, including MinIO and Supabase Storage, and five CVEs were assigned. The CVE Program record for CVE-2026-97731 says MinIO through commit 7aac2a2 is affected. Supabase Storage is fixed in v1.89.10.",
   "plain": "A flaw in more than 30 cloud storage products lets a holder of an upload link copy private files out of a storage bucket, according to Act Security. Several vendors have fixed it.",
   "exec": "Act Security says more than 30 S3-compatible storage products are affected, including MinIO; the reach depends on the permissions of the key that signed the upload link.",
   "action": "Act Security advises limiting the key behind upload links to the access the upload actually needs; apply vendor fixes where listed, such as Supabase Storage v1.89.10.",
@@ -24,7 +24,9 @@
   "tags": [
     "cloud"
   ],
-  "cves": ["CVE-2026-97731"],
+  "cves": [
+    "CVE-2026-97731"
+  ],
   "org": "Act Security",
   "sources": [
     {
@@ -74,17 +76,21 @@
   "lat": 0,
   "lng": 0,
   "first_seen": "2026-12-15T15:53:06Z",
-  "updated_at": "2026-12-21T22:12:45Z",
+  "updated_at": "2026-12-21T22:17:57Z",
   "checked_at": "2026-12-15T15:53:06Z",
   "review": {
     "state": "corrected",
-    "at": "2026-12-15T15:59:21Z",
+    "at": "2026-12-21T22:18:14Z",
     "first_at": "2026-12-15T15:59:21Z",
-    "note": "validation: The Next Web page is a contributed article by Act Security, so not independent; now single_source and status developing (no vendor statement read). Facts and figures match both pages",
-    "flags": [],
+    "note": "summary length: trimmed to under 75 words and dropped the MinIO archived-April-2026 clause; figures, CVE record, Supabase v1.89.10 fix and advice match Help Net Security, The Next Web and the CVE Program record",
+    "flags": [
+      "no-cve-meta"
+    ],
     "categories": [
-      "validation"
+      "action",
+      "figure",
+      "summary"
     ]
   },
-  "qa_checked_at": "2026-12-15T15:59:21Z"
+  "qa_checked_at": "2026-12-21T22:18:14Z"
 }

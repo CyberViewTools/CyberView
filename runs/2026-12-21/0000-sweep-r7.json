@@ -6,8 +6,23 @@
   "searches": [],
   "pages_read": [
     {
-      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-156417",
-      "title": "CVE Program record",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-156125",
+      "title": "CVE record",
+      "used_in": "none"
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-77861",
+      "title": "CVE record",
+      "used_in": "none"
+    },
+    {
+      "url": "https://brandefense.io/blog/external-attack-surface-assessment/",
+      "title": "guide",
+      "used_in": "none"
+    },
+    {
+      "url": "https://www.vulncheck.com/advisories/snipe-it-before-8.8.1-authentication-bypass-via-remote-user-header-spoofing",
+      "title": "VulnCheck",
       "used_in": "none"
     }
   ],
@@ -15,19 +30,33 @@
   "updated": [],
   "skipped": [
     {
-      "title": "CVE-2026-156417 FFmpeg whisper filter overflow",
-      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-156417",
-      "reason": "no exploitation, public exploit or urgent notice; only non-default builds"
+      "title": "CVE-2026-156125 Snipe-IT",
+      "url": "https://securitycontext.com/cve/CVE-2026-156125",
+      "reason": "no exploitation read; PoC repo 403"
     },
     {
-      "title": "US forces divert 174 vessels (CENTCOM)",
-      "url": "https://english.khabarhub.com/2026/21/580244/",
-      "reason": "outside CyberView's scope"
+      "title": "OpenRiak CVEs",
+      "url": "https://vulnerability.circl.lu/vuln/cve-2026-77861",
+      "reason": "niche DoS, no exploitation"
+    },
+    {
+      "title": "Brandefense EASM guide",
+      "url": "https://brandefense.io/blog/external-attack-surface-assessment/",
+      "reason": "not an incident"
     }
   ],
-  "open_leads": [],
-  "failed_sites": [],
-  "notes": "curl was refused by the worker guard; used WebFetch for the CVE record. No events written.",
+  "open_leads": [
+    {
+      "title": "Snipe-IT CVE-2026-156125 public PoC github.com/googlesky/CVE-2026-156125",
+      "url": "https://securitycontext.com/cve/CVE-2026-156125",
+      "note": "PoC listed by tracker, repo unreadable; revisit if exploited",
+      "priority": "low"
+    }
+  ],
+  "failed_sites": [
+    "github.com (403)"
+  ],
+  "notes": "Nothing written as events. Shell redirection refused by guard once; used Write tool for this log.",
   "worker_role": "researcher-deep",
   "worker_model": "sonnet"
 }

@@ -1,0 +1,37 @@
+{
+  "job": "sweep-r11",
+  "started_at": "2026-12-21T17:56:00Z",
+  "finished_at": "2026-12-21T18:00:00Z",
+  "model": "claude-sonnet-5-5",
+  "searches": [],
+  "pages_read": [
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-156530",
+      "title": "CVE Program record",
+      "used_in": "openpanel-cve-2026-156530-webhook-sandbox-escape-2026-12"
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-156568",
+      "title": "CVE Program record",
+      "used_in": "not an event"
+    }
+  ],
+  "added": [
+    "openpanel-cve-2026-156530-webhook-sandbox-escape-2026-12"
+  ],
+  "updated": [],
+  "skipped": [
+    {
+      "title": "CVE-2026-156568 node-canvas heap overflow",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-156568",
+      "reason": "only 4.0.0-rc1 to rc5 affected; record gives no exploit, no PoC, no urgent notice"
+    }
+  ],
+  "open_leads": [],
+  "failed_sites": [
+    "github.com GHSA-8vg5-8rxw-wx38 (403)"
+  ],
+  "notes": "No second-source searches run; the only source is the CVE record, so the OpenPanel event is single_source. curl was refused by the worker guard, so WebFetch was used. Its cve_meta is filled by the feeds job.",
+  "worker_role": "researcher-deep",
+  "worker_model": "sonnet"
+}

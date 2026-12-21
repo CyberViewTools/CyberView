@@ -5,9 +5,9 @@
   "category": "report",
   "status": "confirmed",
   "severity": 2,
-  "summary": "Push Security says it is tracking an 'InstallFix' campaign with fake install pages for at least 12 developer and AI tools, including Claude Code and Codex CLI, reached through poisoned organic Bing results. Push says Windows visitors received an attacker's command that runs an infostealer, while most Linux visitors got the vendor's genuine one. Push says stolen cookies can give account access without a password or MFA prompt.",
-  "plain": "Push Security says fake install pages for at least 12 developer and AI tools show up in Bing results, and that following their commands on Windows can run an infostealer that takes passwords and cookies.",
-  "exec": "Push Security says developer machines running the fake install commands can lose browser credentials, cookies and SSH keys to an infostealer, which can give attackers account access.",
+  "summary": "Push Security says it tracks an 'InstallFix' campaign with fake install pages for at least 12 developer and AI tools, including Claude Code, reached through poisoned Bing results. Windows visitors got an attacker's command running an infostealer; most Linux visitors got the vendor's genuine one. Push says it takes browser passwords, cookies and SSH private keys, and stolen cookies can give access without a password or MFA prompt.",
+  "plain": "Push Security says fake install pages for at least 12 developer and AI tools show up in Bing results, and that following their commands on Windows can run an infostealer that takes browser passwords, cookies and SSH private keys.",
+  "exec": "Push Security says the fake install commands run an infostealer that takes browser passwords, cookies and SSH private keys, and stolen cookies can give account access without a password or MFA prompt.",
   "action": "Push Security gives no general guidance and says its indicators are more useful for hunting than for blocking; General advice: install tools only from the vendor's own site and read any command before pasting it.",
   "attack": [
     "malware",
@@ -63,11 +63,23 @@
   "lat": 39.8,
   "lng": -98.6,
   "first_seen": "2026-12-21T10:37:16Z",
-  "updated_at": "2026-12-21T10:37:16Z",
+  "updated_at": "2026-12-21T10:41:44Z",
   "evidence": [
     {
       "url": "https://pushsecurity.com/blog/installfix-campaign-teardown-fake-install-pages-bing-seo-poisoning",
       "quote": "Push researchers are tracking an InstallFix campaign with fake install pages for at least 12 developer and AI tools."
     }
-  ]
+  ],
+  "review": {
+    "state": "corrected",
+    "at": "2026-12-21T10:42:00Z",
+    "first_at": "2026-12-21T10:42:00Z",
+    "note": "Stronger than the summary: plain and exec named passwords, cookies and SSH keys that the summary lacked. Added them to the summary, citing Push Security, and trimmed it to the word limit.",
+    "flags": [],
+    "categories": [
+      "overstated",
+      "summary"
+    ]
+  },
+  "qa_checked_at": "2026-12-21T10:42:00Z"
 }

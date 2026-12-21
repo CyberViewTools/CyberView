@@ -1,8 +1,15 @@
 {
   "actor": "",
-  "attack": ["malicious AI coding-agent skills", "loader run on install", "Windows infostealer"],
+  "attack": [
+    "malicious AI coding-agent skills",
+    "loader run on install",
+    "Windows infostealer"
+  ],
   "cves": [],
-  "products": ["skills.sh", "surge.sh"],
+  "products": [
+    "skills.sh",
+    "surge.sh"
+  ],
   "first_seen": "2026-12-21T12:32:51Z",
   "updated_at": "2026-12-21T12:32:51Z",
   "date": "2026-12-21",
@@ -18,15 +25,25 @@
   "lng": -98.5795,
   "pin_type": "country",
   "geo_basis": "country: the JFrog post names no location for the platform or the operator; placed at a generic point",
-  "sectors": {"values": ["cross-sector"], "basis": "inferred"},
-  "surface": {"value": "supply-chain", "basis": "inferred"},
+  "sectors": {
+    "values": [
+      "cross-sector"
+    ],
+    "basis": "inferred"
+  },
+  "surface": {
+    "value": "supply-chain",
+    "basis": "inferred"
+  },
   "summary": "JFrog Security Research reports a campaign it calls LeaderboardCoup, in which an operator published fake coding-agent skills whose loader, run on install, delivers a Windows infostealer. JFrog's post title cites 4,000+ \"top rated\" malicious skills, and it says the fakes took over the top of the skills.sh Hot and Trending leaderboards. JFrog says it reported the campaign to skills.sh and surge.sh and calls the attack ongoing.",
   "plain": "Security firm JFrog says fake coding-assistant add-ons on the skills.sh directory, 4,000+ in its post title, install a password-stealing program on Windows PCs. JFrog says the attack is ongoing.",
   "exec": "JFrog says 4,000+ fake skills reached skills.sh's top leaderboards; developers who installed them on Windows may have had credentials stolen.",
   "action": "JFrog advises treating a Windows machine that ran these skills as compromised: isolate it, look for dxgibudget.exe and icmhost.exe under %LOCALAPPDATA%, change passwords from a clean device and check skills before installing them.",
   "severity": 2,
   "status": "developing",
-  "tags": ["malware"],
+  "tags": [
+    "malware"
+  ],
   "source_tier": "established",
   "validation": {
     "state": "single_source",
@@ -47,5 +64,15 @@
       "quote": "LeaderboardCoup - Massive skills.sh campaign uses 4,000+ “top rated” malicious skills to deliver a Windows infostealer"
     }
   ],
-  "checked_at": "2026-12-21T12:32:51Z"
+  "checked_at": "2026-12-21T12:32:51Z",
+  "review": {
+    "state": "passed",
+    "at": "2026-12-21T12:36:46Z",
+    "first_at": "2026-12-21T12:36:46Z",
+    "note": "Compared title, date, loader behaviour, report to skills.sh and surge.sh, and action with the JFrog post. The 4,000+ figure is the post title own wording, so the figure-plus flag is a false positive.",
+    "flags": [
+      "figure-plus"
+    ]
+  },
+  "qa_checked_at": "2026-12-21T12:36:46Z"
 }

@@ -5,7 +5,7 @@
   "category": "vuln",
   "status": "developing",
   "severity": 2,
-  "summary": "Act Security says PickBucket lets someone holding a presigned upload link add an x-amz-copy-source header and copy files they cannot read into their own upload space, because vulnerable servers do not check headers outside the signature. Help Net Security reports more than 30 S3-compatible products are affected, including MinIO, Supabase Storage, CoreWeave, Lambda and Gcore. Five CVEs were assigned. Supabase Storage is fixed in v1.89.10; no fix is listed for MinIO.",
+  "summary": "Act Security says PickBucket lets someone holding a presigned upload link add an x-amz-copy-source header and copy files they cannot read, as vulnerable servers do not check unsigned headers. Help Net Security reports more than 30 S3-compatible products are affected, including MinIO and Supabase Storage. Five CVEs were assigned. The CVE Program record for CVE-2026-97731 says MinIO through commit 7aac2a2 is affected and that its repository was archived in April 2026. Supabase Storage is fixed in v1.89.10.",
   "plain": "A flaw in more than 30 cloud storage products lets a holder of an upload link copy private files out of a storage bucket, according to Act Security. Several vendors have fixed it.",
   "exec": "Act Security says more than 30 S3-compatible storage products are affected, including MinIO; the reach depends on the permissions of the key that signed the upload link.",
   "action": "Act Security advises limiting the key behind upload links to the access the upload actually needs; apply vendor fixes where listed, such as Supabase Storage v1.89.10.",
@@ -24,7 +24,7 @@
   "tags": [
     "cloud"
   ],
-  "cves": [],
+  "cves": ["CVE-2026-97731"],
   "org": "Act Security",
   "sources": [
     {
@@ -36,6 +36,11 @@
       "name": "The Next Web",
       "url": "https://thenextweb.com/news/act-security-pickbucket-vulnerability-storage",
       "published": "2026-12-15"
+    },
+    {
+      "name": "CVE Program",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-97731",
+      "published": "2026-09-25"
     }
   ],
   "evidence": [
@@ -69,7 +74,7 @@
   "lat": 0,
   "lng": 0,
   "first_seen": "2026-12-15T15:53:06Z",
-  "updated_at": "2026-12-15T15:59:30Z",
+  "updated_at": "2026-12-21T22:12:45Z",
   "checked_at": "2026-12-15T15:53:06Z",
   "review": {
     "state": "corrected",

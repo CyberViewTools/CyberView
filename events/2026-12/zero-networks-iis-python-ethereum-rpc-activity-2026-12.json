@@ -1,7 +1,7 @@
 {
   "title": "Zero Networks reports Python activity under IIS application pools that connects to Ethereum RPC services",
-  "date": "2026-12-18",
-  "date_note": "SecurityBrief's article is dated 18 December and gives no earlier day for Zero Networks' findings.",
+  "date": "2026-12-11",
+  "date_note": "Zero Networks' own post is dated 11 December and gives no earlier day for its findings; SecurityBrief covered it on 18 December.",
   "category": "report",
   "severity": 2,
   "status": "developing",
@@ -35,11 +35,17 @@
   "cves": [
     "CVE-2026-142748"
   ],
-  "summary": "SecurityBrief reports that Zero Networks, which calls the ASP.NET flaw CVE-2026-142748 'NemesIIS', saw suspicious Python runtimes under IIS application pool identities followed by connections to public Ethereum RPC services. Zero Networks says this could point to Maximal Extractable Value activity but network traffic alone does not prove it. It says it saw no lateral movement and no evidence that AI was involved.",
+  "summary": "Zero Networks, which calls the ASP.NET flaw CVE-2026-142748 'NemesIIS', says it saw suspicious Python runtimes under IIS application pool identities followed by connections to public Ethereum RPC services. It says this could point to Maximal Extractable Value activity but network traffic alone does not confirm it. It says it saw no lateral movement in its telemetry and no evidence that AI was involved.",
   "plain": "Zero Networks says it saw Python programs running under web server identities and then contacting public Ethereum services. It says the traffic alone does not prove what the activity was for.",
   "exec": "Zero Networks says suspicious activity also appeared on internal IIS servers not exposed to the internet.",
   "action": "Zero Networks recommends restricting administrative protocols (RDP, SMB, WinRM, WMI, SSH) by default to reduce post-compromise routes.",
   "sources": [
+    {
+      "name": "Zero Networks",
+      "url": "https://zeronetworks.com/blog/nemesiis-are-attackers-hijacking-enterprise-servers-for-blockchain-profits",
+      "published": "2026-12-11",
+      "read_depth": "full"
+    },
     {
       "name": "SecurityBrief Australia",
       "url": "https://securitybrief.com.au/story/zero-networks-warns-of-iis-flaw-tied-to-ethereum-activity",
@@ -48,15 +54,15 @@
     }
   ],
   "evidence": [],
-  "source_tier": "established",
+  "source_tier": "primary",
   "validation": {
-    "state": "single_source",
-    "checked_at": "2026-12-18T08:30:00Z",
-    "note": "Only SecurityBrief's article (also syndicated on its Asia and New Zealand sites, one publisher) was read; two searches found no Zero Networks page or second publisher."
+    "state": "primary",
+    "checked_at": "2026-12-21T02:38:07Z",
+    "note": "Zero Networks' own post was read in full; SecurityBrief's article relays it."
   },
   "first_seen": "2026-12-18T08:27:32Z",
-  "updated_at": "2026-12-19T15:21:13Z",
-  "checked_at": "2026-12-18T08:30:00Z",
+  "updated_at": "2026-12-21T02:38:07Z",
+  "checked_at": "2026-12-21T02:38:07Z",
   "review": {
     "state": "passed",
     "at": "2026-12-19T15:29:45Z",

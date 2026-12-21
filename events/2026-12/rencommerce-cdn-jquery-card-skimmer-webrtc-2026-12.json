@@ -1,0 +1,75 @@
+{
+  "title": "Modified jQuery file on RenCommerce's CDN carries a WebRTC card skimmer, Report URI says",
+  "category": "incident",
+  "status": "developing",
+  "severity": 2,
+  "date": "2026-12-18",
+  "date_note": "Report URI says Sansec published on 18 December and Report URI reported the problem to RenCommerce that day; the file was likely modified on 25 November.",
+  "time_basis": "reported",
+  "org": "RenCommerce",
+  "actor": "",
+  "attack": [
+    "card skimmer",
+    "WebRTC exfiltration"
+  ],
+  "products": [
+    "RenCommerce CDN jquery.min.js"
+  ],
+  "cves": [],
+  "tags": [
+    "malware"
+  ],
+  "summary": "Report URI's Scott Helme says a jQuery file on RenCommerce's CDN was modified to carry a card skimmer that connects over WebRTC when a shopper clicks Place order. Report URI identified 304 hostnames loading the file, deduplicated to 285 distinct storefronts; Cybersecurity News, citing Sansec, says 220 stores are affected. Report URI says it found no published RenCommerce security contact and the modified file was still served on 18 December.",
+  "plain": "A shared script file on RenCommerce's content network was altered to steal card details at checkout, according to Report URI. It says 285 distinct storefronts loaded it.",
+  "exec": "Report URI says 285 distinct storefronts loaded a tampered RenCommerce script that can take card details; Cybersecurity News, citing Sansec, says 220.",
+  "action": "Report URI advises affected stores to compare the served file's SHA-256 with the clean copy, suspend card payments if the modified file is still in use, and contact their payment provider.",
+  "country": "",
+  "place": "",
+  "lat": null,
+  "lng": null,
+  "pin_type": "none",
+  "geo_basis": "the pages do not state where RenCommerce is based",
+  "sector": "Retail",
+  "source_tier": "established",
+  "sources": [
+    {
+      "name": "Report URI",
+      "url": "https://blog.report-uri.com/one-jquery-file-285-stores-the-rencommerce-card-skimmer/",
+      "published": "2026-12-19",
+      "read_depth": "full"
+    },
+    {
+      "name": "Cybersecurity News",
+      "url": "https://securityonline.info/webrtc-card-skimmer-rencommerce-cdn/",
+      "published": "2026-12-21",
+      "read_depth": "full"
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://blog.report-uri.com/one-jquery-file-285-stores-the-rencommerce-card-skimmer/",
+      "quote": "we identified 304 hostnames loading the modified file, which we deduplicated to 285 distinct storefronts."
+    },
+    {
+      "url": "https://securityonline.info/webrtc-card-skimmer-rencommerce-cdn/",
+      "quote": "impacting 220 online furniture and appliance stores"
+    }
+  ],
+  "validation": {
+    "state": "corroborated",
+    "checked_at": "2026-12-21T03:10:00Z",
+    "note": "Report URI and Cybersecurity News (relaying Sansec) both state the tampered RenCommerce jQuery file and skimmer; they give different store counts. RenCommerce's own statement was not found; Report URI says it found no published security contact."
+  },
+  "sectors": {
+    "values": [
+      "commercial-facilities"
+    ],
+    "basis": "inferred"
+  },
+  "surface": {
+    "value": "unknown",
+    "basis": "inferred"
+  },
+  "first_seen": "2026-12-21T03:04:32Z",
+  "updated_at": "2026-12-21T03:04:32Z"
+}

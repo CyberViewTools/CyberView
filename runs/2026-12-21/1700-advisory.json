@@ -1,0 +1,26 @@
+{
+  "job": "advisory",
+  "started_at": "2026-12-21T16:47:00Z",
+  "finished_at": "2026-12-21T17:00:00Z",
+  "model": "claude-sonnet-5-5",
+  "searches": [],
+  "pages_read": [
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2023-20867", "title": "CVE Program record", "used_in": "CVE-2023-20867"},
+    {"url": "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/23675", "title": "VMSA-2023-0013", "used_in": "CVE-2023-20867"}
+  ],
+  "added": [],
+  "updated": [],
+  "skipped": [
+    {"title": "CVE-2025-54249 Adobe Experience Manager", "url": "https://helpx.adobe.com/security/products/experience-manager/apsb25-90.html", "reason": "Adobe page returned 403 again; no guide written"},
+    {"title": "CVE-2024-3157 Chrome", "url": "https://chromereleases.googleblog.com/2024/04/stable-channel-update-for-desktop_10.html", "reason": "post body did not load (header only)"},
+    {"title": "CVE-2026-152161 Netis NC63", "url": "", "reason": "no vendor advisory found; not attempted"}
+  ],
+  "open_leads": [
+    {"title": "CVE-2025-54249 guide", "url": "https://helpx.adobe.com/security/products/experience-manager/apsb25-90.html", "note": "Adobe APSB25-90 blocked (403) on three runs; retry", "priority": "high"},
+    {"title": "CVE-2024-3157 guide", "url": "https://chromereleases.googleblog.com/2024/04/stable-channel-update-for-desktop_10.html", "note": "post body did not load again; KEV entry added 2026-12-16; try Chrome Enterprise release notes or CISA entry", "priority": "medium"},
+    {"title": "CVE-2026-156441 Quantum CatDV", "url": "https://www.quantum.com/en/service-support/security-bulletins/", "note": "guide is from the summary; upgrade when full bulletin loads", "priority": "low"},
+    {"title": "Severity 3 CVEs without guides, not attempted", "url": "", "note": "CVE-2026-152161 Netis NC63, Trellix HX Console flaws (NKI alert, CVE not identified), PHP 17 December release, Samba 4.25.4 release", "priority": "low"}
+  ],
+  "failed_sites": ["helpx.adobe.com (403)", "chromereleases.googleblog.com (body empty)"],
+  "notes": "Wrote 1 guide: CVE-2023-20867 (VMSA-2023-0013, read_depth summary; the advisory gives no version-check command or compromise signs, so those are stated as absent). Other KEV entries from the last 45 days already had guides, except those listed in open_leads."
+}

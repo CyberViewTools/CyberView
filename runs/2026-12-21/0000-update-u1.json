@@ -1,5 +1,5 @@
 {
-  "job": "updater",
+  "job": "update-u1",
   "started_at": "2026-12-21",
   "finished_at": "2026-12-21",
   "model": "claude-sonnet-5-5",
@@ -8,10 +8,17 @@
   "unrelated": [],
   "pages_read": [],
   "failed_sites": [
-    "jvndb.jvn.jp (404 on 048951, 048950, 048946; the other three assigned pages were not fetched)"
+    "jvndb.jvn.jp (404 on both pages)"
   ],
-  "open_leads": [],
-  "notes": "JVN iPedia pages are memory-corruption CVE entries by title, not about the sign-in outage, but they returned 404, so all six are recorded unreachable.",
+  "open_leads": [
+    {
+      "title": "JVNDB-2026-048918/048919 Microsoft 365 Apps memory flaws",
+      "url": "https://jvndb.jvn.jp/ja/contents/2026/JVNDB-2026-048919.html",
+      "note": "404; titles describe vulnerabilities, apparently unrelated to the sign-in outage",
+      "priority": "low"
+    }
+  ],
+  "notes": "Both pages returned 404; recorded unreachable.",
   "worker_role": "updater",
   "worker_model": "sonnet"
 }

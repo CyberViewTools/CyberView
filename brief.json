@@ -1,50 +1,44 @@
 {
-  "generated_at": "2026-12-21T00:03:30Z",
+  "generated_at": "2026-12-21T14:30:00Z",
   "date": "2026-12-21",
-  "headline": "Acronis cPanel backup flaws are exploited and Samba has a critical unauthenticated flaw",
-  "plain_summary": "Acronis says two flaws in its cPanel backup plugin were used in limited, targeted attacks, and organizations running it should update. Samba published a critical fix for domain controllers, with no workaround. Belgium confirmed stolen taxpayer data, and Malaysian banks capped some transfers after a raised cyber threat level. The Bank of Maharashtra theft is confirmed, and its size is still being reported differently.",
+  "headline": "Exploitation of the ASP.NET flaw CVE-2026-142748 continues, now including memory-only ransomware",
+  "plain_summary": "A flaw in Microsoft's ASP.NET software, which the UK NCSC says is being actively exploited, is still being used against web servers. A security firm now describes ransomware loaded from memory after one such break-in. Patching stops new attacks but does not remove access gained earlier. Separate fixes are available for Nextcloud and Quantum CatDV, and Sompo Japan says a contractor's system may have exposed customer records.",
   "items": [
     {
-      "title": "Acronis cPanel backup plugin flaws exploited in targeted attacks",
-      "why": "Acronis says exploitation of SEC-12765 and SEC-12778 (CVE-2026-152070 and CVE-2026-152079) was detected in limited, targeted attacks, and both have a catalogue deadline of 2027-01-01.",
-      "action": "General advice: check the Acronis advisories SEC-12765 and SEC-12778 and update the Backup plugin to a build at or after 1.9.3.1039, the build the CVE records name as unaffected.",
-      "event_id": "acronis-backup-cpanel-sec-12765-sec-12778-exploited-2026-12"
+      "title": "UK NCSC warns of active exploitation of ASP.NET flaw CVE-2026-142748",
+      "why": "The NCSC reports active exploitation of a critical flaw in Microsoft .NET Framework.",
+      "action": "As the NCSC urges (per Reuters), install Microsoft's security updates; SentinelOne advises a reboot afterwards, as recycling application pools is not enough, and says patching does not remove earlier access.",
+      "event_id": "dotnet-aspnet-cve-2026-142748-ncsc-warning-2026-12"
     },
     {
-      "title": "Samba AD domain controller LDAP flaw rated CVSS 9.8",
-      "why": "The advisory says an unauthenticated client can crash the process and may gain code execution as root, in all versions since 4.0.0 on 64-bit systems.",
-      "action": "Samba advises upgrading to 4.25.4, 4.24.11 or 4.23.15, or applying its posted patches; the advisory says there is no workaround.",
-      "event_id": "samba-ad-dc-ldap-cve-2026-135113-2026-12-19"
+      "title": "Seqrite: Sorry ransomware run from memory after NemesIIS exploitation",
+      "why": "Seqrite describes one IIS server compromise in which ransomware was loaded in memory, so no ransomware file lands on disk.",
+      "action": "Seqrite's post advises detecting this activity by correlating behaviours, such as MSBuild.exe running as SYSTEM and DeviceHealth task and folder activity; it lists IPs and hashes as indicators.",
+      "event_id": "seqrite-sorry-ransomware-nemesiis-memory-only-2026-12"
     },
     {
-      "title": "ConnectWise R1Soft backup agent authentication flaw, CVSS 9.8",
-      "why": "An unauthenticated remote attacker could pose as a trusted Backup Manager and run commands; no confirmed exploitation has been reported yet.",
-      "action": "ConnectWise's CVE record advises updating to 6.18.8.275 (Backup Manager, Linux agent) or 6.18.8.274 (Windows agent), and, for exposed clients, limiting inbound access to trusted management networks.",
-      "event_id": "connectwise-r1soft-agent-auth-bypass-cve-2026-155756-2026-12"
+      "title": "Quantum CatDV Server flaw CVE-2026-156441 reportedly exploited",
+      "why": "The CVE record says a remote attacker can create accounts and that the flaw was exploited in the wild.",
+      "action": "The CVE record lists version 10.8.1 as the one that fixes the flaw; check Quantum's security bulletins for its guidance and upgrade CatDV Server.",
+      "event_id": "quantum-catdv-server-cve-2026-156441-account-creation-2026-12-21"
     },
     {
-      "title": "Belgian finance administration data theft affects about 600,000 taxpayers",
-      "why": "The agency says stolen data, including bank account numbers, cannot alone open a bank account but could make targeted fraud more credible.",
-      "action": "General advice: be wary of unexpected messages that cite your tax or bank details, as the agency warns the data could make targeted fraud more credible.",
-      "event_id": "belgium-fps-finance-taxpayer-data-theft-600000-2026-12"
+      "title": "Nextcloud Server flaw CVE-2026-155682 allows 2FA bypass",
+      "why": "A confirmed flaw lets an attacker get around two-factor authentication, and updates are available.",
+      "action": "ACN advises updating to the fixed versions it lists, following the vendor's release notes.",
+      "event_id": "nextcloud-server-cve-2026-155682-2fa-bypass-2026-12"
     },
     {
-      "title": "Bank of Maharashtra says fraudsters took funds; most reportedly restored",
-      "why": "Police say an intrusion between December 14 and 17 siphoned off Rs 92 crore, while the bank told exchanges it expects no material impact and reports differ on amounts recovered.",
-      "action": "No action needed; for awareness.",
-      "event_id": "bank-of-maharashtra-cybersecurity-incident-2026-12"
+      "title": "Sompo Japan: up to 27.57 million records may have leaked via contractor",
+      "why": "Unauthorized access to a contractor's survey system may have exposed customer records.",
+      "action": "Sompo warns, per ITmedia, of phishing calls, emails and suspicious links impersonating Sompo, and says it will contact affected customers individually once they are identified.",
+      "event_id": "sompo-japan-i-entry-up-to-27-57-million-records-2026-12"
     },
     {
-      "title": "Malaysian banks cap instant transfers at RM10,000 after threat level rise",
-      "why": "The temporary limit follows the National Security Council raising the cyber threat level, and a minister said no cyberattack has so far led to stolen savings.",
-      "action": "As the joint statement advises, use IBG or RENTAS for larger amounts, and contact your bank if you have standing instructions above RM10,000.",
-      "event_id": "malaysia-duitnow-rm10000-transaction-cap-2026-12"
-    },
-    {
-      "title": "Fake fixes in GitHub issue comments push a PowerShell command",
-      "why": "Techinside reports comments on several projects' issues tell users to paste a command that runs downloaded content in memory, and one user ran it; the story is still developing.",
-      "action": "General advice: do not run a command from an issue comment you cannot verify, and check it with the project's maintainers first.",
-      "event_id": "github-issue-comments-fake-fix-powershell-malware-codex-claude-code-2026-12-19"
+      "title": "Hong Kong SFC issues three cybersecurity circulars",
+      "why": "The circulars cover cybersecurity controls, incident reporting and virtual asset withdrawals.",
+      "action": "As the SFC's circular urges, as relayed by RTHK, notify the SFC immediately of an actual or suspected cybersecurity incident and inform clients promptly.",
+      "event_id": "hk-sfc-three-circulars-cybersecurity-resilience-2026-12-21"
     }
   ]
 }

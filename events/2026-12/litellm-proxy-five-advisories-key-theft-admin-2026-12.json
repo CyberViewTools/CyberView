@@ -13,11 +13,11 @@
   "lng": null,
   "geo_basis": "software flaw; no location stated",
   "pin_type": "none",
-  "summary": "The Hacker News reports five LiteLLM Proxy security advisories, none with a CVE identifier. According to the article, one lets any virtual key retrieve provider API keys and environment secrets including the master key, and another chains spend-log fields into a proxy_admin user and code execution. ThaiCERT says public exploit code (a proof-of-concept) has been published for the virtual-key flaw. Fixed releases exist.",
-  "plain": "LiteLLM published advisories on flaws that could let a low-privilege key expose AI provider keys and lead to admin takeover. ThaiCERT says a proof-of-concept is published for one. Fixed releases exist.",
+  "summary": "The Hacker News reports five LiteLLM Proxy security advisories, none with a CVE identifier. According to the article, one lets any valid virtual key retrieve provider API keys and environment secrets including the master key, and another chains spend-log fields into a proxy_admin user and code execution. The article says Vero Security published a proof-of-concept for the virtual-key flaw. Fixed releases exist.",
+  "plain": "LiteLLM published advisories on flaws that could let a low-privilege key expose AI provider keys and lead to admin takeover. The Hacker News says Vero Security published a proof-of-concept for one. Fixed releases exist.",
   "exec": "According to The Hacker News, the flaws could expose AI provider keys and the proxy master key; fixes are available.",
   "action": "ThaiCERT advises upgrading to a fixed release as soon as possible, or applying the stopgaps it lists if you cannot; it also advises checking for unauthorized proxy_admin accounts and rotating the master key and provider keys if compromise is suspected.",
-  "impact": "ThaiCERT says a proof-of-concept has been published for the virtual-key flaw; the sources do not say whether any flaw was exploited.",
+  "impact": "The Hacker News says Vero Security published a proof-of-concept for the virtual-key flaw; the sources do not say whether any flaw was exploited.",
   "tags": [
     "rce",
     "identity",
@@ -55,7 +55,7 @@
     "note": "The Hacker News and ThaiCERT (a government CERT, read 21 December) each cover the five advisories and report no CVE; GBHackers covers one. The GitHub advisories returned 403."
   },
   "first_seen": "2026-12-18T13:19:56Z",
-  "updated_at": "2026-12-21T07:12:18Z",
+  "updated_at": "2026-12-21T07:16:52Z",
   "sectors": {
     "values": [
       "cross-sector"
@@ -67,11 +67,17 @@
     "basis": "inferred"
   },
   "review": {
-    "state": "passed",
-    "at": "2026-12-21T03:50:48Z",
+    "state": "corrected",
+    "at": "2026-12-21T07:17:04Z",
     "first_at": "2026-12-18T13:24:33Z",
-    "note": "Compared summary, no-CVE, fixed releases, exploitation not stated against The Hacker News and GBHackers; single_source right",
-    "flags": []
+    "note": "attribution: PoC was published by Vero Security per The Hacker News, not stated as ThaiCERT fact; wording any valid virtual key",
+    "flags": [
+      "severity-3-reason"
+    ],
+    "categories": [
+      "unsourced",
+      "attribution"
+    ]
   },
-  "qa_checked_at": "2026-12-21T03:50:48Z"
+  "qa_checked_at": "2026-12-21T07:17:04Z"
 }

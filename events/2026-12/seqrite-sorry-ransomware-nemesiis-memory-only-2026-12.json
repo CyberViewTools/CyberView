@@ -1,0 +1,59 @@
+{
+  "title": "Seqrite describes Sorry ransomware deployed from memory after NemesIIS exploitation of an IIS server",
+  "category": "report",
+  "status": "confirmed",
+  "severity": 2,
+  "date": "2026-12-21",
+  "date_note": "Seqrite's post is dated 21 December 2026; it describes exploitation waves on 12 and 13 December. The page gives no earlier publication day.",
+  "first_seen": "2026-12-21T07:57:30Z",
+  "updated_at": "2026-12-21T07:57:30Z",
+  "org": "Seqrite",
+  "country": "India",
+  "place": "India",
+  "pin_type": "country",
+  "geo_basis": "Seqrite (Quick Heal Technologies) is an Indian security firm; the post does not say where the affected server is.",
+  "lat": 20.59,
+  "lng": 78.96,
+  "attack": [],
+  "products": [
+    "Microsoft Internet Information Services (IIS)"
+  ],
+  "cves": [
+    "CVE-2026-142748"
+  ],
+  "tags": [
+    "ransomware",
+    "malware",
+    "rce"
+  ],
+  "time_basis": "published",
+  "summary": "Seqrite Labs says attackers exploited the NemesIIS flaw against an internet-exposed Windows Server running IIS, in four waves. Seqrite says they escalated to SYSTEM and used MSBuild.exe and a scheduled task to load the Sorry ransomware payload in memory, which appended .sorry to encrypted files. Seqrite names no threat actor group.",
+  "plain": "Security firm Seqrite says attackers used the NemesIIS flaw on an internet-exposed IIS server and ran Sorry ransomware from memory.",
+  "exec": "Seqrite says the ransomware was loaded in memory through MSBuild.exe and a scheduled task, so detection has to watch those behaviours.",
+  "action": "Seqrite's post advises hunting for DeviceHealth folders in C:\\ProgramData, alerting on SYSTEM-level MSBuild.exe launched by the Task Scheduler, and blocking the listed IPs and hashes.",
+  "sources": [
+    {
+      "name": "Seqrite",
+      "url": "https://www.seqrite.com/blog/anatomy-of-a-memory-only-sorry-ransomware-deployment-nemesiis/",
+      "published": "2026-12-21",
+      "read_depth": "full"
+    }
+  ],
+  "evidence": [],
+  "validation": {
+    "state": "single_source",
+    "note": "Only Seqrite's own post was read (its text was read through a summarizing fetch); no second search was run.",
+    "checked_at": "2026-12-21T07:57:30Z"
+  },
+  "source_tier": "primary",
+  "sectors": {
+    "values": [
+      "unknown"
+    ],
+    "basis": "inferred"
+  },
+  "surface": {
+    "value": "web-app",
+    "basis": "inferred"
+  }
+}

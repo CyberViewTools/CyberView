@@ -1,32 +1,55 @@
 {
-  "job": "sweep-r1",
+  "job": "researcher",
   "started_at": "2026-12-21T14:00:00Z",
-  "finished_at": "2026-12-21T14:05:00Z",
+  "finished_at": "2026-12-21T14:10:00Z",
   "model": "claude-sonnet-5-5",
   "searches": [],
-  "pages_read": [],
+  "pages_read": [
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-156569",
+      "title": "CVE record",
+      "used_in": "none"
+    },
+    {
+      "url": "https://vulncheck.com/advisories/webmin-through-2.680-authentication-bypass-via-pam-conversation-login-field-injection",
+      "title": "VulnCheck advisory",
+      "used_in": "none"
+    },
+    {
+      "url": "https://securitycontext.com/cve/CVE-2026-156569",
+      "title": "securitycontext",
+      "used_in": "none"
+    }
+  ],
   "added": [],
   "updated": [],
   "skipped": [
     {
-      "title": "Istanbul billboards",
-      "url": "",
-      "reason": "already on file, corroborated: istanbul-digital-billboards-hacked-fascism-message-2026-12-21"
-    },
-    {
-      "title": "BCE banks cyberattacks doubled (sapo.pt)",
+      "title": "ECB cash advice",
       "url": "",
       "reason": "already on file: ecb-supervisor-tuominen-cyber-incidents-doubled-cash-advice-2026-12"
     },
     {
-      "title": "EZB-Aufseherin Bargeld (vol.at)",
-      "url": "",
-      "reason": "already on file: same event"
+      "title": "Banks reel from cyberattack threat",
+      "url": "https://www.tbsnews.net/economy/banking/banks-reel-cyberattack-threat-1639546",
+      "reason": "already on file: bangladesh-banks-restrict-digital-services-cyberattack-warnings-2026-12 (corroborated)"
+    },
+    {
+      "title": "CVE-2026-156569 Webmin",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-156569",
+      "reason": "no exploitation, no public exploit, no urgent notice, no fixed release named"
     }
   ],
-  "open_leads": [],
+  "open_leads": [
+    {
+      "title": "CVE-2026-156569 Webmin PAM auth bypass",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-156569",
+      "note": "recheck if a fixed release, exploitation or PoC appears; Webmin is widely used, CVSS 9.3",
+      "priority": "low"
+    }
+  ],
   "failed_sites": [],
-  "notes": "All three stories were already on file as confirmed events; closed without opening pages.",
+  "notes": "First combined shell command was refused by the guard; ran commands singly.",
   "worker_role": "researcher-deep",
   "worker_model": "sonnet"
 }

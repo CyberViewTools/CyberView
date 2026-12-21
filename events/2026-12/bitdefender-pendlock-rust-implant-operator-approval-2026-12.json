@@ -1,0 +1,43 @@
+{
+ "id": "bitdefender-pendlock-rust-implant-operator-approval-2026-12",
+ "title": "Bitdefender describes Pendlock, a Rust implant that runs only after the operator approves each host",
+ "date": "2026-12-15",
+ "date_note": "Bitdefender's research post is dated 15 December 2026; the page gives no earlier disclosure day.",
+ "category": "report",
+ "severity": 2,
+ "status": "confirmed",
+ "org": "Bitdefender",
+ "sector": "Technology",
+ "country": "United Kingdom",
+ "place": "United Kingdom",
+ "lat": 54.0,
+ "lng": -2.0,
+ "geo_basis": "Country of the intrusion where Bitdefender found the implant, as its post states; the victim's city is not given",
+ "pin_type": "country",
+ "actor": "",
+ "summary": "Bitdefender Labs says it found Pendlock in October 2026 while investigating an intrusion at a UK organization; it also links it to an earlier compromise in Italy. In Bitdefender's description, a stager registers the host and it sits in 'pending' until the operator releases the implant, which exits if copied to another machine. Bitdefender says endpoint protection blocked the loader on every attempt in the UK.",
+ "plain": "Bitdefender describes a Windows implant that only receives its main payload after an attacker approves each infected computer. Bitdefender says its protection blocked it at the UK organization.",
+ "exec": "Bitdefender says a hands-on operator approves each host, so file-hash detection is weak; it advises blocking suspicious process behaviour.",
+ "action": "Bitdefender advises blocking suspicious sacrificial-process behaviour rather than files, and patching and closely monitoring backup infrastructure.",
+ "impact": "Bitdefender found no evidence the implant ran at the UK organization; in Italy, it says the implants ran, based on memory dumps from a third party.",
+ "attack": ["malware"],
+ "products": [],
+ "cves": [],
+ "tags": ["malware"],
+ "sectors": {"values": ["unknown"], "basis": "inferred"},
+ "surface": {"value": "unknown", "basis": "inferred"},
+ "sources": [
+  {"name": "Bitdefender", "url": "https://www.bitdefender.com/en-au/blog/businessinsights/pendlock-rust-implant-malware-research", "published": "2026-12-15"},
+  {"name": "The Hacker News", "url": "https://thehackernews.com/2026/12/new-pendlock-rust-backdoor-runs-only-on.html", "published": "2026-12-16"},
+  {"name": "iTWire", "url": "https://itwire.com/business-it-news/security/new-pendlock-malware-waits-for-the-attackers-approval-before-it-strikes", "published": "2026-12-21"}
+ ],
+ "evidence": [],
+ "source_tier": "primary",
+ "validation": {
+  "state": "corroborated",
+  "checked_at": "2026-12-21T03:55:30Z",
+  "note": "Bitdefender's own research post is the primary source; The Hacker News and iTWire relay it."
+ },
+ "first_seen": "2026-12-21T03:55:30Z",
+ "updated_at": "2026-12-21T03:55:30Z"
+}

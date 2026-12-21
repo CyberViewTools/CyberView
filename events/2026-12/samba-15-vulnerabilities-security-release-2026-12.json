@@ -1,44 +1,97 @@
 {
- "id": "samba-15-vulnerabilities-security-release-2026-12",
- "title": "Samba releases 4.25.4, 4.24.11 and 4.23.15 fixing 15 vulnerabilities, including a 9.8-rated memory disclosure",
- "date": "2026-12-17",
- "date_note": "The 17 December security release date listed on the Samba security releases page; the advisory page itself shows no publication day.",
- "category": "vuln",
- "status": "confirmed",
- "severity": 3,
- "summary": "The Samba Team's advisory for CVE-2026-125632, rated 9.8 (CVSS 3.1), describes unauthenticated disclosure of heap memory in the svcctl service that can expose password hashes and a domain controller's machine account password. Samba advises upgrading to 4.25.4, 4.24.11 or 4.23.15 or applying the patch as soon as possible. Cyber Security News counts 15 vulnerabilities in the release and says the reports it reviewed did not confirm exploitation in the wild.",
- "plain": "Samba fixed 15 flaws. The worst, rated 9.8, can leak password hashes without a login. Samba says to upgrade or patch as soon as possible.",
- "exec": "Samba's advisory says the worst of 15 fixed flaws, rated 9.8, can leak password hashes, including a domain controller's machine password.",
- "action": "Samba advises upgrading to 4.25.4, 4.24.11 or 4.23.15 or applying the patch as soon as possible; its advisory says hashes and machine passwords stolen before the update stay valid, so rotate them if exploitation is suspected.",
- "actor": null,
- "attack": ["memory disclosure", "domain takeover"],
- "products": ["Samba"],
- "tags": ["rce"],
- "cves": ["CVE-2026-125632"],
- "org": "Samba Team",
- "sectors": {"values": ["cross-sector"], "basis": "inferred"},
- "surface": {"value": "endpoint", "basis": "inferred"},
- "validation": {
-  "state": "corroborated",
-  "checked_at": "2026-12-21T08:57:23Z",
-  "note": "Samba's own advisory (primary) and the Samba security releases page; Cyber Security News independently reports the release."
- },
- "source_tier": "primary",
- "sources": [
-  {"name": "Samba Team", "url": "https://www.samba.org/samba/security/CVE-2026-125632.html", "read_depth": "full"},
-  {"name": "Samba Team (security releases)", "url": "https://devel.samba.org/samba/history/security.html", "read_depth": "full"},
-  {"name": "Cyber Security News", "url": "https://cybersecuritynews.com/samba-discloses-vulnerabilities/", "published": "2026-12-21", "read_depth": "full"}
- ],
- "geo_basis": "Open-source project; no location stated.",
- "pin_type": "country",
- "lat": null,
- "lng": null,
- "first_seen": "2026-12-21T08:57:23Z",
- "updated_at": "2026-12-21T08:57:23Z",
- "evidence": [
-  {"url": "https://cybersecuritynews.com/samba-discloses-vulnerabilities/", "quote": "Samba Discloses 15 Vulnerabilities Enabling Domain Takeover, RCE and Credential Theft"},
-  {"url": "https://cybersecuritynews.com/samba-discloses-vulnerabilities/", "quote": "CVE-2026-125632, rated 9.8 on the CVSS severity scale, exposes memory from Samba’s service control interface."},
-  {"url": "https://www.samba.org/samba/security/CVE-2026-125632.html", "quote": "Samba administrators are advised to upgrade to these releases or apply the patch as soon as possible."},
-  {"url": "https://www.samba.org/samba/security/CVE-2026-125632.html", "quote": "Password hashes and machine passwords stolen before the update stay valid after it."}
- ]
+  "title": "Samba releases 4.25.4, 4.24.11 and 4.23.15 fixing 15 vulnerabilities, including a 9.8-rated memory disclosure",
+  "date": "2026-12-17",
+  "date_note": "The 17 December security release date listed on the Samba security releases page; the advisory page itself shows no publication day.",
+  "category": "vuln",
+  "status": "confirmed",
+  "severity": 3,
+  "summary": "The Samba Team's advisory for CVE-2026-125632, rated 9.8 (CVSS 3.1), describes unauthenticated disclosure of heap memory in the svcctl service that can expose password hashes and a domain controller's machine account password. Samba advises upgrading to 4.25.4, 4.24.11 or 4.23.15 or applying the patch as soon as possible. Cyber Security News counts 15 vulnerabilities in the release and says the reports it reviewed did not confirm exploitation in the wild.",
+  "plain": "Samba fixed 15 flaws. The worst, rated 9.8, can leak password hashes without a login. Samba says to upgrade or patch as soon as possible.",
+  "exec": "Samba's advisory says the worst of 15 fixed flaws, rated 9.8, can leak password hashes, including a domain controller's machine password.",
+  "action": "Samba advises upgrading to 4.25.4, 4.24.11 or 4.23.15 or applying the patch as soon as possible; its advisory says hashes and machine passwords stolen before the update stay valid, so rotate them if exploitation is suspected.",
+  "actor": null,
+  "attack": [
+    "memory disclosure",
+    "domain takeover"
+  ],
+  "products": [
+    "Samba"
+  ],
+  "tags": [],
+  "cves": [
+    "CVE-2026-125632"
+  ],
+  "org": "Samba Team",
+  "sectors": {
+    "values": [
+      "cross-sector"
+    ],
+    "basis": "inferred"
+  },
+  "surface": {
+    "value": "endpoint",
+    "basis": "inferred"
+  },
+  "validation": {
+    "state": "corroborated",
+    "checked_at": "2026-12-21T08:57:23Z",
+    "note": "Samba's own advisory (primary) and the Samba security releases page; Cyber Security News independently reports the release."
+  },
+  "source_tier": "primary",
+  "sources": [
+    {
+      "name": "Samba Team",
+      "url": "https://www.samba.org/samba/security/CVE-2026-125632.html",
+      "read_depth": "full"
+    },
+    {
+      "name": "Samba Team (security releases)",
+      "url": "https://devel.samba.org/samba/history/security.html",
+      "read_depth": "full"
+    },
+    {
+      "name": "Cyber Security News",
+      "url": "https://cybersecuritynews.com/samba-discloses-vulnerabilities/",
+      "published": "2026-12-21",
+      "read_depth": "full"
+    }
+  ],
+  "geo_basis": "Open-source project; no location stated.",
+  "pin_type": "country",
+  "lat": null,
+  "lng": null,
+  "first_seen": "2026-12-21T08:57:23Z",
+  "updated_at": "2026-12-21T09:02:40Z",
+  "evidence": [
+    {
+      "url": "https://cybersecuritynews.com/samba-discloses-vulnerabilities/",
+      "quote": "Samba Discloses 15 Vulnerabilities Enabling Domain Takeover, RCE and Credential Theft"
+    },
+    {
+      "url": "https://cybersecuritynews.com/samba-discloses-vulnerabilities/",
+      "quote": "CVE-2026-125632, rated 9.8 on the CVSS severity scale, exposes memory from Samba’s service control interface."
+    },
+    {
+      "url": "https://www.samba.org/samba/security/CVE-2026-125632.html",
+      "quote": "Samba administrators are advised to upgrade to these releases or apply the patch as soon as possible."
+    },
+    {
+      "url": "https://www.samba.org/samba/security/CVE-2026-125632.html",
+      "quote": "Password hashes and machine passwords stolen before the update stay valid after it."
+    }
+  ],
+  "review": {
+    "state": "corrected",
+    "at": "2026-12-21T09:02:48Z",
+    "first_at": "2026-12-21T09:02:48Z",
+    "note": "tag: removed rce, since the summary describes only a memory disclosure and the code-execution flaw is not in the record; other fields match the Samba advisory and Cyber Security News",
+    "flags": [
+      "no-cve-meta",
+      "source-published-partial"
+    ],
+    "categories": [
+      "tags"
+    ]
+  },
+  "qa_checked_at": "2026-12-21T09:02:48Z"
 }

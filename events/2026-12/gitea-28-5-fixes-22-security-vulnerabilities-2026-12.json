@@ -4,7 +4,7 @@
   "category": "vuln",
   "severity": 2,
   "status": "confirmed",
-  "summary": "Gitea's release post for 28.5.0 says the release contains 22 security fixes and lists 22 CVEs. Linuxiac reports that one of them, CVE-2026-72504, could allow a regular user to execute commands on the server with the privileges of the Gitea system account. The maintainers say they strongly recommend that all users upgrade.",
+  "summary": "Gitea's release post for 28.5.0 says the release contains 22 security fixes and lists 22 CVEs for Gitea itself. Linuxiac reports that one of them, CVE-2026-72504, could allow a regular user to execute commands on the server with the privileges of the Gitea system account. The maintainers say they strongly recommend that all users upgrade.",
   "plain": "Gitea, a self-hosted code platform, has released version 28.5.0 with 22 security fixes. Its maintainers strongly recommend that all users upgrade.",
   "exec": "Gitea's maintainers say 28.5.0 contains 22 security fixes and strongly recommend that all users upgrade.",
   "action": "The Gitea maintainers strongly recommend that all users upgrade to 28.5.0 as soon as possible.",
@@ -64,15 +64,18 @@
     }
   ],
   "first_seen": "2026-12-19T09:33:05Z",
-  "updated_at": "2026-12-21T14:42:29Z",
+  "updated_at": "2026-12-21T14:52:21Z",
   "review": {
-    "state": "passed",
-    "at": "2026-12-19T15:33:51Z",
+    "state": "corrected",
+    "at": "2026-12-21T14:53:09Z",
     "first_at": "2026-12-19T09:37:26Z",
-    "note": "Compared 22 fixes, CVE-2026-72504 wording, upgrade advice and dates against Gitea post and Linuxiac",
-    "flags": []
+    "note": "figure: the post lists 22 Gitea CVEs plus six Go library CVEs; summary now says 22 CVEs for Gitea itself",
+    "flags": [],
+    "categories": [
+      "figure"
+    ]
   },
-  "qa_checked_at": "2026-12-19T15:33:51Z",
+  "qa_checked_at": "2026-12-21T14:53:09Z",
   "cve_meta": [
     {
       "id": "CVE-2026-72504",

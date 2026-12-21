@@ -1,0 +1,57 @@
+{
+  "job": "sweep-r4",
+  "started_at": "2026-12-21T03:58:00Z",
+  "finished_at": "2026-12-21T04:10:00Z",
+  "model": "claude-sonnet-5-5",
+  "searches": [
+    "Pan Pacific International Holdings majica unauthorized access 748,000 customers",
+    "パン・パシフィック majica 不正アクセス 個人情報 流出"
+  ],
+  "pages_read": [
+    {
+      "url": "https://vulnerability.circl.lu/vuln/dhi-hhtv-jtey-cxhj-obrt",
+      "title": "DHI-hhtv-jtey-cxhj-obrt",
+      "used_in": "none (aggregator only)"
+    },
+    {
+      "url": "https://www.panewslab.com/zh/articles/01a2968d-2b85-73a6-a430-58db9c8d58dc",
+      "title": "PANews SlowMist 23pds on Coruna/DarkSword",
+      "used_in": "none"
+    },
+    {
+      "url": "https://www.jawapos.com/bisnis/2612210120/server-diretas-748-ribu-data-kartu-kredit-hingga-paspor-pelanggan-donki-jepang-bocor",
+      "title": "Jawa Pos Donki",
+      "used_in": "pan-pacific-majica-unauthorized-access-2026-12 (duplicate stub)"
+    }
+  ],
+  "added": [
+    "pan-pacific-majica-unauthorized-access-2026-12"
+  ],
+  "updated": [],
+  "skipped": [
+    {
+      "title": "Donki majica breach (ae40c7d8)",
+      "url": "https://www.jawapos.com/bisnis/2612210120/server-diretas-748-ribu-data-kartu-kredit-hingga-paspor-pelanggan-donki-jepang-bocor",
+      "reason": "already on file as majica-pan-pacific-unauthorized-access-2026-12 (corroborated); the dupes check missed it, so I wrote a stub and marked it duplicate_of"
+    },
+    {
+      "title": "SlowMist 23pds on Coruna/DarkSword (91b35c39)",
+      "url": "https://www.panewslab.com/zh/articles/01a2968d-2b85-73a6-a430-58db9c8d58dc",
+      "reason": "general commentary relayed from an X post; no incident or primary source"
+    }
+  ],
+  "open_leads": [
+    {
+      "title": "Next.js GHSA-673q-mjm6-r5xr (DHI-hhtv-jtey-cxhj-obrt)",
+      "url": "https://vulnerability.circl.lu/vuln/dhi-hhtv-jtey-cxhj-obrt",
+      "note": "CVSS 9.5 RCE, fixed in Next.js 16.4.1; only the CIRCL aggregator loaded, GitHub advisory returned 403, no exploitation seen. Recheck with the vendor advisory.",
+      "priority": "medium"
+    }
+  ],
+  "failed_sites": [
+    "github.com advisory GHSA-673q-mjm6-r5xr (403)"
+  ],
+  "notes": "The worker guard refused a combined command, a grep and node -e; none was retried.",
+  "worker_role": "researcher",
+  "worker_model": "sonnet"
+}

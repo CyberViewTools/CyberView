@@ -1,0 +1,45 @@
+{
+ "id": "forescout-nemesiis-attacker-arsenal-iis-portainer-2026-12",
+ "title": "Forescout analyzes attacker records from NemesIIS exploitation of IIS servers, with Portainer exploit code found",
+ "category": "report",
+ "status": "confirmed",
+ "severity": 2,
+ "date": "2026-12-21",
+ "date_note": "The Forescout page gives only its publication day.",
+ "summary": "Forescout Research (Vedere Labs) analyzed exposed attacker directories tied to exploitation of the IIS flaw Microsoft patched on 8 December. Its deployment records contained 5,435 positive exploitation checks across 30,703 service endpoints. Two deployment waves recorded 73 positive persistence verifications across 2,164 distinct attempted endpoints. Forescout says successful Portainer exploitation was not established.",
+ "plain": "Forescout studied files left exposed by attackers who target Microsoft IIS web servers. It found 5,435 positive exploitation checks across 30,703 service endpoints, and says it did not establish a successful Portainer attack.",
+ "exec": "Forescout's analysis of attacker records shows 5,435 positive exploitation checks across 30,703 service endpoints, so unpatched IIS servers are being probed.",
+ "action": "Forescout advises applying the relevant IIS, ASP.NET, .NET and Windows updates, then rotating potentially exposed application secrets and hunting for IIS persistence.",
+ "attack": [],
+ "products": ["Microsoft IIS", "Portainer"],
+ "tags": ["malware", "rce"],
+ "cves": ["CVE-2026-142748"],
+ "org": "Forescout",
+ "sources": [
+  {
+   "name": "Forescout",
+   "url": "https://www.forescout.com/blog/behind-nemesiis-analysis-of-attacker-arsenal-targeting-iis-and-portainer/",
+   "published": "2026-12-21",
+   "read_depth": "full"
+  }
+ ],
+ "evidence": [
+  {"url": "https://www.forescout.com/blog/behind-nemesiis-analysis-of-attacker-arsenal-targeting-iis-and-portainer/", "quote": "The deployment records contained 5,435 positive exploitation checks across 30,703 service endpoints."},
+  {"url": "https://www.forescout.com/blog/behind-nemesiis-analysis-of-attacker-arsenal-targeting-iis-and-portainer/", "quote": "Two deployment waves recorded 73 positive persistence verifications across 2,164 distinct attempted endpoints."},
+  {"url": "https://www.forescout.com/blog/behind-nemesiis-analysis-of-attacker-arsenal-targeting-iis-and-portainer/", "quote": "On December 8, Microsoft patched a pre-authentication remote code execution vulnerability affecting IIS web servers."}
+ ],
+ "validation": {
+  "state": "single_source",
+  "note": "Only Forescout's own research post was read; it is the vendor's primary report of its findings."
+ },
+ "source_tier": "primary",
+ "sectors": {"values": ["cross-sector"], "basis": "inferred"},
+ "surface": {"value": "web-app", "basis": "inferred"},
+ "pin_type": "hq",
+ "geo_basis": "Research published by Forescout; pin placed at its headquarters in San Jose, as no victim location is stated.",
+ "lat": 37.3382,
+ "lng": -121.8863,
+ "first_seen": "2026-12-21T13:52:32Z",
+ "updated_at": "2026-12-21T13:52:32Z",
+ "checked_at": "2026-12-21T13:52:32Z"
+}

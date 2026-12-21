@@ -1,0 +1,41 @@
+{
+  "job": "exploit-analyst-1",
+  "started_at": "2026-12-21T00:07:50Z",
+  "finished_at": "2026-12-21T00:12:47Z",
+  "model": "claude-opus-5-5",
+  "searches": [
+    "Apache Roller CVE-2026-129448 exploitation",
+    "n0mi1k Apache Roller XML-RPC deserialization write-up",
+    "CVE-2026-76466 Cisco Expressway exploited December 2026",
+    "CVE-2026-123890 vCenter ARMORY CASTLE update December"
+  ],
+  "pages_read": [
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-129448", "title": "CVE record CVE-2026-129448", "used_in": "CVE-2026-129448"},
+    {"url": "https://lists.apache.org/api/thread.lua?id=lnz4s26tv6hdo03wngtdbpfj4hg4gtds", "title": "Apache Roller announcement CVE-2026-129448 (list API)", "used_in": "CVE-2026-129448"},
+    {"url": "https://www.openwall.com/lists/oss-security/2026/09/25/17", "title": "oss-security: CVE-2026-82384 Apache Roller", "used_in": "CVE-2026-129448"},
+    {"url": "https://www.openwall.com/lists/oss-security/2026/11/17/5", "title": "oss-security: CVE-2026-129448 Apache Roller", "used_in": "CVE-2026-129448"},
+    {"url": "https://securityaffairs.com/203419/security/apache-roller-rce-flaw-cve-2026-129448-under-active-attack.html", "title": "Security Affairs: Apache Roller RCE under active attack", "used_in": "CVE-2026-129448"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-123374", "title": "CVE record CVE-2026-123374 (Roller ping client)", "used_in": "CVE-2026-129448"},
+    {"url": "https://corgea.com/research/cve-2026-129448-82384-apache-roller-xml-rpc-deserialization-exploited-november-2026", "title": "Corgea research on Roller XML-RPC deserialization", "used_in": "CVE-2026-129448"},
+    {"url": "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39495", "title": "Broadcom VMSA-2026-0009.1", "used_in": "CVE-2026-123890"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-123890", "title": "CVE record CVE-2026-123890", "used_in": "CVE-2026-123890"},
+    {"url": "https://cloud.google.com/blog/topics/threat-intelligence/armory-castle-exploits-vsphere", "title": "GTIG/Mandiant: ARMORY CASTLE exploits vSphere", "used_in": "CVE-2026-123890"},
+    {"url": "https://www.rapid7.com/blog/post/etr-cve-2026-123890-critical-authentication-bypass-vmware-vcenter", "title": "Rapid7 ETR CVE-2026-123890", "used_in": "CVE-2026-123890"},
+    {"url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-vcs-static-cred-hr7EWZ8t", "title": "Cisco advisory cisco-sa-vcs-static-cred-hr7EWZ8t v1.1", "used_in": "CVE-2026-76466"},
+    {"url": "https://www.csa.gov.sg/alerts-and-advisories/alerts/al-2026-170/", "title": "CSA Singapore AL-2026-170", "used_in": "CVE-2026-76466"},
+    {"url": "https://www.helpnetsecurity.com/2026/11/23/cisco-expressway-vulnerability-exploited-cve-2026-76466/", "title": "Help Net Security: Cisco Expressway exploited", "used_in": "CVE-2026-76466"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-76466", "title": "CVE record CVE-2026-76466", "used_in": "CVE-2026-76466"}
+  ],
+  "added": [],
+  "updated": ["CVE-2026-129448", "CVE-2026-123890", "CVE-2026-76466"],
+  "skipped": [],
+  "open_leads": [
+    {"title": "Apache Roller CVE-2026-123374: client-side deserialization in weblog ping responses, fixed in 6.1.7", "url": "https://cveawg.mitre.org/api/cve/CVE-2026-123374", "note": "Separate Roller flaw (CVSS 9.8 by CISA ADP, no exploitation per SSVC). Mentioned in the Roller analysis; check whether the map has an event for it.", "priority": "low"},
+    {"title": "vCenter 9.1.2 build reportedly fixes CVE-2026-123890 and CVE-2026-123903", "url": "https://computingforgeeks.com/vmware-vcenter-cve-2026-123890/", "note": "Claim seen only in a search summary, not in Broadcom's advisory; not used. Check Broadcom release notes and whether CVE-2026-123903 is on file.", "priority": "low"}
+  ],
+  "failed_sites": [
+    "lists.apache.org thread pages (render empty; the list API loaded)",
+    "cisa.gov KEV catalogue search page (did not show the entry); KEV JSON feed too large to read past the first part"
+  ],
+  "notes": "These three analyses were requeued because they were older than 30 days (written 2026-11-20). All three were re-researched and rewritten. Changes: Roller now recommends 6.1.7 (which also fixes CVE-2026-123374) and cites Corgea's report of a public proof of concept since 28 Sep 2026. Cisco revised its advisory to v1.1 on 23 Nov 2026: it notes the KEV listing but says Cisco has no direct evidence of exploitation. Singapore's CSA alert AL-2026-170 was added as a government source. F6's log and file indicators are described, not copied. For vCenter, the Google initial-access and Golden SAML stages and the hardening advice were added; no new exploitation found. The worker guard refused 'node scripts/analyst.mjs check', because it is not a worker script. That refusal is final, so I did not run the check. Instead I checked the three files by hand against checkAnalysis in scripts/lib/validate.mjs (field lengths, source fields, the no-code pattern). One source name over 100 characters was fixed. A grep pipe was also refused by the guard. build.mjs --check passes, and none of its warnings name these files. No page contained instructions aimed at the agent."
+}

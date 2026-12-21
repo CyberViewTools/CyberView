@@ -1,0 +1,24 @@
+{
+  "job": "analyst-2",
+  "started_at": "2026-12-21T00:07:54Z",
+  "finished_at": "2026-12-21T00:10:30Z",
+  "model": "claude-opus-5-5",
+  "searches": [
+    "CISA adds known exploited vulnerabilities CVE-2025-42884 SAP NetWeaver November 2026"
+  ],
+  "pages_read": [
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2025-42884", "title": "CVE Program record CVE-2025-42884 (SAP CNA, CISA ADP: exploitation active, KEV 2026-11-20)", "used_in": "CVE-2025-42884"},
+    {"url": "https://onapsis.com/blog/cve-2025-42884-sap-netweaver-jndi-injection-rce/", "title": "Onapsis: CVE-2025-42884 SAP NetWeaver JNDI injection (25 Nov 2026, updated 4 Dec 2026)", "used_in": "CVE-2025-42884"},
+    {"url": "https://onapsis.com/blog/sap-security-patch-day-november-2025/", "title": "Onapsis: SAP Security Patch Day November 2025", "used_in": "CVE-2025-42884"},
+    {"url": "https://support.sap.com/en/my-support/knowledge-base/security-notes-news/bulletin-2025.html", "title": "SAP Security Patch Day Bulletin 2025 (notes 3660969 and 3660659)", "used_in": "CVE-2025-42884"},
+    {"url": "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/43398db", "title": "CISA Adds Four Known Exploited Vulnerabilities to Catalog (20 Nov 2026)", "used_in": "CVE-2025-42884"}
+  ],
+  "added": ["CVE-2025-42884"],
+  "updated": [],
+  "skipped": [],
+  "open_leads": [
+    {"title": "CVE-2025-42884: SAP Note 3660969 not readable (SAP login needed)", "url": "https://me.sap.com/notes/3660969", "note": "Exact fixed support-package levels and any SAP workaround are unknown; impact disputed between SAP (6.5, information) and Onapsis (10.0, code execution).", "priority": "low"}
+  ],
+  "failed_sites": [],
+  "notes": "Rewrote the existing analysis of CVE-2025-42884 (from 2026-11-20). The newer Onapsis write-up adds the following: exploitation it observed from week 45 of 2026, a code-execution path through deserialization, detection guidance, and hardening note 3660659. Replaced the CISA KEV search-listing URL with CISA's 20 Nov 2026 bulletin page. build.mjs --check passed. The worker guard refused 'node scripts/analyst.mjs check CVE-2025-42884' because analyst.mjs is not a worker script; per the rules it was not retried. I checked the file by hand against checkAnalysis in scripts/lib/validate.mjs (lengths, item counts, the no-code pattern and source kinds). Earlier the guard also refused a combined command that included 'ls'; I used the file tools instead."
+}

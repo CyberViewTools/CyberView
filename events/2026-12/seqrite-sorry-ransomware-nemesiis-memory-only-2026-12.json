@@ -6,7 +6,7 @@
   "date": "2026-12-21",
   "date_note": "Seqrite's post is dated 21 December 2026; it describes exploitation waves on 12 and 13 December. The page gives no earlier publication day.",
   "first_seen": "2026-12-21T07:57:30Z",
-  "updated_at": "2026-12-21T07:57:30Z",
+  "updated_at": "2026-12-21T08:01:13Z",
   "org": "Seqrite",
   "country": "India",
   "place": "India",
@@ -23,14 +23,13 @@
   ],
   "tags": [
     "ransomware",
-    "malware",
-    "rce"
+    "malware"
   ],
   "time_basis": "published",
   "summary": "Seqrite Labs says attackers exploited the NemesIIS flaw against an internet-exposed Windows Server running IIS, in four waves. Seqrite says they escalated to SYSTEM and used MSBuild.exe and a scheduled task to load the Sorry ransomware payload in memory, which appended .sorry to encrypted files. Seqrite names no threat actor group.",
   "plain": "Security firm Seqrite says attackers used the NemesIIS flaw on an internet-exposed IIS server and ran Sorry ransomware from memory.",
   "exec": "Seqrite says the ransomware was loaded in memory through MSBuild.exe and a scheduled task, so detection has to watch those behaviours.",
-  "action": "Seqrite's post advises hunting for DeviceHealth folders in C:\\ProgramData, alerting on SYSTEM-level MSBuild.exe launched by the Task Scheduler, and blocking the listed IPs and hashes.",
+  "action": "Seqrite's post advises detecting this activity by correlating behaviours, such as MSBuild.exe running as SYSTEM and DeviceHealth task and folder activity; it lists IPs and hashes as indicators.",
   "sources": [
     {
       "name": "Seqrite",
@@ -55,5 +54,20 @@
   "surface": {
     "value": "web-app",
     "basis": "inferred"
-  }
+  },
+  "review": {
+    "state": "corrected",
+    "at": "2026-12-21T08:01:28Z",
+    "first_at": "2026-12-21T08:01:28Z",
+    "note": "action advice: post gives no block advice, reworded to its detection guidance; unsupported rce tag removed",
+    "flags": [
+      "no-cve-meta"
+    ],
+    "categories": [
+      "unsourced",
+      "action",
+      "tags"
+    ]
+  },
+  "qa_checked_at": "2026-12-21T08:01:28Z"
 }

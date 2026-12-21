@@ -1,0 +1,28 @@
+{
+  "job": "analyst-1",
+  "started_at": "2026-12-21T09:38:49Z",
+  "finished_at": "2026-12-21T09:41:16Z",
+  "model": "claude-opus-5-5",
+  "searches": [
+    "Samba svcctl QueryServiceStatusEx heap disclosure CVE-2026-125632",
+    "TrueNAS Samba CVE-2026-125632 impact statement",
+    "Samba svcctl CVE-2026-125632 CERT advisory December 2026"
+  ],
+  "pages_read": [
+    {"url": "https://www.samba.org/samba/security/CVE-2026-125632.html", "title": "Samba advisory CVE-2026-125632", "used_in": "CVE-2026-125632"},
+    {"url": "https://devel.samba.org/samba/history/security.html", "title": "Samba security releases", "used_in": "CVE-2026-125632"},
+    {"url": "https://ubuntu.com/security/notices/USN-9885-1", "title": "USN-9885-1: Samba vulnerabilities", "used_in": "CVE-2026-125632"},
+    {"url": "https://cybersecuritynews.com/samba-discloses-vulnerabilities/", "title": "Cyber Security News: Samba discloses vulnerabilities", "used_in": "CVE-2026-125632"},
+    {"url": "https://securityonline.info/samba-security-updates-15-flaws-cve-2026-135113/", "title": "Daily CyberSecurity: Samba security updates, 15 flaws", "used_in": "CVE-2026-125632"},
+    {"url": "https://www.linuxcompatible.org/story/samba-4254-42411-and-42315-patches-15-flaws-several-enabling-full-domain-takeover/", "title": "LinuxCompatible: Samba 4.25.4, 4.24.11 and 4.23.15 patch 15 flaws", "used_in": "CVE-2026-125632"}
+  ],
+  "added": ["CVE-2026-125632"],
+  "updated": [],
+  "skipped": [],
+  "open_leads": [
+    {"title": "CVE-2026-125632 exploitation claim", "url": "https://www.linuxcompatible.org/story/samba-4254-42411-and-42315-patches-15-flaws-several-enabling-full-domain-takeover/", "note": "LinuxCompatible says the flaw is actively exploited but names no source; Samba, CISA KEV, Cyber Security News and Daily CyberSecurity report none. The assignment's 'exploitation or exploit code reported' is not supported by a primary source; recheck the KEV listing and Samba advisory. The map event should not say exploited on this basis.", "priority": "high"},
+    {"title": "CVE-2026-125632 CVE record and TrueNAS impact statement", "url": "https://cveawg.mitre.org/api/cve/CVE-2026-125632", "note": "The CVE record returned 404 on 2026-12-21; the TrueNAS impact statement cited by Cyber Security News was not found on security.truenas.com. Add either when it is published, and a researcher write-up if the reporters publish one.", "priority": "low"}
+  ],
+  "failed_sites": ["cveawg.mitre.org (404 for CVE-2026-125632)"],
+  "notes": "The worker guard refused 'node scripts/analyst.mjs check CVE-2026-125632' because analyst.mjs is not on the worker script list, so that check could not be run. The guard also refused an 'ls' call. Instead, build.mjs --check was used: its first run flagged five over-length fields in the analysis (exploitation_status, preconditions, detect, remediation.steps, caveats). These were shortened, and the rerun passed with no warnings for this file. Priority is 'urgent', not 'immediate', because exploitation is not confirmed and no public exploit code is reported."
+}

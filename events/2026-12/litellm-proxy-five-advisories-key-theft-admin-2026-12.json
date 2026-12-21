@@ -1,7 +1,13 @@
 {
   "title": "LiteLLM Proxy advisories describe flaws allowing provider API key exposure and admin escalation; fixes released",
   "date": "2026-12-18",
-  "date_note": "The Hacker News page gives only its publication day; the advisories' own dates were not read (GitHub returned 403).",
+  "date_note": "Sonatype says BerriAI published the advisories on 18 December 2026; the GitHub advisories themselves returned 403 to us.",
+ "evidence": [
+  {
+   "url": "https://www.sonatype.com/blog/litellm-proxy-vulnerabilities-put-ai-credentials-at-risk",
+   "quote": "The advisories did not report confirmed exploitation in the wild at publication."
+  }
+ ],
   "category": "vuln",
   "severity": 3,
   "status": "confirmed",
@@ -17,7 +23,7 @@
   "plain": "LiteLLM published advisories on flaws that could let a low-privilege key expose AI provider keys and lead to admin takeover. The Hacker News says Vero Security published a proof-of-concept for one. Fixed releases exist.",
   "exec": "According to The Hacker News, the flaws could expose AI provider keys and the proxy master key; fixes are available.",
   "action": "ThaiCERT advises upgrading to a fixed release as soon as possible, or applying the stopgaps it lists if you cannot; it also advises checking for unauthorized proxy_admin accounts and rotating the master key and provider keys if compromise is suspected.",
-  "impact": "The Hacker News says Vero Security published a proof-of-concept for the virtual-key flaw; the sources do not say whether any flaw was exploited.",
+  "impact": "The Hacker News says Vero Security published a proof-of-concept for the virtual-key flaw. Sonatype says the advisories did not report confirmed exploitation in the wild at publication.",
   "tags": [
     "rce",
     "identity",
@@ -38,7 +44,12 @@
       "published": "2026-12-18"
     },
     {
-      "name": "GBHackers",
+      "name": "Sonatype",
+   "url": "https://www.sonatype.com/blog/litellm-proxy-vulnerabilities-put-ai-credentials-at-risk",
+   "published": "2026-12-21"
+  },
+  {
+   "name": "GBHackers",
       "url": "https://gbhackers.com/critical-litellm-proxy-vulnerability/",
       "published": "2026-12-19"
     },
@@ -52,10 +63,10 @@
   "validation": {
     "state": "corroborated",
     "checked_at": "2026-12-21T07:12:18Z",
-    "note": "The Hacker News and ThaiCERT (a government CERT, read 21 December) each cover the five advisories and report no CVE; GBHackers covers one. The GitHub advisories returned 403."
+    "note": "The Hacker News, Sonatype and ThaiCERT (a government CERT, read 21 December) each cover the five advisories and report no CVE; GBHackers covers one. The GitHub advisories returned 403."
   },
   "first_seen": "2026-12-18T13:19:56Z",
-  "updated_at": "2026-12-21T07:16:52Z",
+  "updated_at": "2026-12-21T22:22:08Z",
   "sectors": {
     "values": [
       "cross-sector"

@@ -1,0 +1,39 @@
+{
+ "id": "bancor-lm-fnd-flash-loan-attack-slowmist-2026-12",
+ "title": "Claim: SlowMist reports a flash loan attack on Bancor LM (FND)",
+ "date": "2026-12-22",
+ "date_note": "PANews's report is dated 22 December and gives no separate day for the attack.",
+ "category": "incident",
+ "severity": 1,
+ "status": "claimed",
+ "org": "Bancor LM (FND)",
+ "country": "",
+ "place": "",
+ "lat": null,
+ "lng": null,
+ "geo_basis": "On-chain exploit; no organization location stated",
+ "pin_type": "none",
+ "sectors": {"values": ["financial-services"], "basis": "inferred"},
+ "surface": {"value": "unknown", "basis": "inferred"},
+ "actor": "",
+ "summary": "According to SlowMist monitoring, reported by PANews, Bancor LM (FND) was attacked and lost about 13,977 US dollars. PANews says the attacker borrowed 19,794.56 WETH through a Morpho flash loan and extracted about 80% of the contract's assets. The report traces the flaw to the FND contract's deposit() function, which calculated shares from an instant expected exchange price obtained through 1inch.",
+ "plain": "A security firm, SlowMist, reports that an attacker used a flash loan to take about 13,977 US dollars from a crypto contract called Bancor LM (FND).",
+ "exec": "A contract that priced deposits from an instant exchange quote was exploited with a flash loan, according to SlowMist's finding as reported by PANews.",
+ "action": "General advice: contracts should not price deposits or shares from a single instant quote that a large trade can move.",
+ "attack": ["flash loan", "smart contract exploit"],
+ "products": ["Bancor LM (FND)"],
+ "tags": [],
+ "cves": [],
+ "sources": [
+  {"name": "PANews", "url": "https://www.panewslab.com/zh/articles/01a29c5d-42e5-7408-ac67-908377a79fdd", "published": "2026-12-22", "read_depth": "full"}
+ ],
+ "evidence": [
+  {"url": "https://www.panewslab.com/zh/articles/01a29c5d-42e5-7408-ac67-908377a79fdd", "quote": "Bancor LM（FND）遭攻击，损失约13,977美元"},
+  {"url": "https://www.panewslab.com/zh/articles/01a29c5d-42e5-7408-ac67-908377a79fdd", "quote": "攻击者通过Morpho闪电贷借入19,794.56枚WETH"},
+  {"url": "https://www.panewslab.com/zh/articles/01a29c5d-42e5-7408-ac67-908377a79fdd", "quote": "并提取合约约80%的资产"}
+ ],
+ "source_tier": "established",
+ "validation": {"state": "unconfirmed_claim", "checked_at": "2026-12-22T07:05:42Z", "note": "Only PANews's report of SlowMist's monitoring was read; no statement from the project was found. Two searches found no second source."},
+ "first_seen": "2026-12-22T07:05:42Z",
+ "updated_at": "2026-12-22T07:05:42Z"
+}

@@ -1,0 +1,63 @@
+{
+  "job": "sweep-r1",
+  "started_at": "2026-12-22T04:49:46Z",
+  "finished_at": "2026-12-22T04:51:20Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "Redis Commander authentication bypass SSO CVE-2026-157031 fixed 1.0.2",
+    "redis-commander npm package Redis web management tool advisory GHSA-ffqj-cp2f-gx9w",
+    "OpenSign account takeover OTP brute force CVE-2026-157032 AuthLoginAsMail 3.3.1",
+    "OpenSignLabs OpenSign open source e-signature security advisory OTP proof of concept"
+  ],
+  "pages_read": [
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-157031",
+      "title": "CVE-2026-157031 record",
+      "used_in": "redis-commander-cve-2026-157031-sso-missing-authentication-2026-12"
+    },
+    {
+      "url": "https://www.vulncheck.com/advisories/redis-commander-0.7.0-before-1.0.2-missing-authentication-via-sso-only-configuration",
+      "title": "VulnCheck: Redis Commander missing authentication",
+      "used_in": "redis-commander-cve-2026-157031-sso-missing-authentication-2026-12"
+    },
+    {
+      "url": "https://api.npmjs.org/downloads/point/last-week/redis-commander",
+      "title": "npm weekly downloads for redis-commander",
+      "used_in": "triage only (wide use)"
+    },
+    {
+      "url": "https://hub.docker.com/v2/repositories/rediscommander/redis-commander/",
+      "title": "Docker Hub pull count for redis-commander",
+      "used_in": "triage only (wide use)"
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-157032",
+      "title": "CVE-2026-157032 record",
+      "used_in": "skipped"
+    },
+    {
+      "url": "https://www.vulncheck.com/advisories/opensign-before-3.3.1-account-takeover-via-brute-forceable-otp-in-authloginasmail",
+      "title": "VulnCheck: OpenSign account takeover",
+      "used_in": "skipped"
+    }
+  ],
+  "added": [
+    "redis-commander-cve-2026-157031-sso-missing-authentication-2026-12"
+  ],
+  "updated": [],
+  "skipped": [
+    {
+      "title": "CVE-2026-157032: OpenSign before 3.3.1 account takeover via brute-forceable OTP",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-157032",
+      "reason": "No exploitation or public exploit code stated in the record or VulnCheck's advisory, no urgent vendor or agency notice read, wide use not established; record gives 19 October as the public date, before the map window."
+    }
+  ],
+  "open_leads": [],
+  "failed_sites": [
+    "github.com (403: redis-commander advisory and v1.0.2 release, OpenSign issue 2271 and v3.3.1 release)",
+    "npmjs.com (403: package page)"
+  ],
+  "notes": "Worker guard refused one 'mkdir' call; not retried (the file tool creates folders). Wide use of Redis Commander judged from the Docker Hub pull count (about 43.5 million, deprecated image); the figure is not used in the event. build.mjs --check passed.",
+  "worker_role": "researcher-deep",
+  "worker_model": "sonnet"
+}

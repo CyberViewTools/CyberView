@@ -1,0 +1,30 @@
+{
+  "job": "analyst-1",
+  "started_at": "2026-12-22T23:18:04Z",
+  "finished_at": "2026-12-22T23:19:55Z",
+  "model": "claude-opus-5-6",
+  "searches": [
+    "CVE-2026-128050 Mirth Connect BridgeLink Open Integration Engine security advisory",
+    "Open Integration Engine security advisory default admin password ICSMA-26-335-01 4.6.1 release CVE-2026-128050"
+  ],
+  "pages_read": [
+    {"url": "https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-335-01", "title": "CISA ICSMA-26-335-01 (Update A)", "used_in": "CVE-2026-128050"},
+    {"url": "https://raw.githubusercontent.com/PaloAltoNetworks/Unit42-timely-threat-intel/main/2026-12-22-CVE-2026-128050-in-the-wild-exploitation.txt", "title": "Unit 42: first observed in-the-wild exploitation", "used_in": "CVE-2026-128050"},
+    {"url": "https://fieldeffect.com/blog/critical-mirth-connect-vulnerability-exploited", "title": "Field Effect: Critical Mirth Connect vulnerability exploited", "used_in": "CVE-2026-128050"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-128050", "title": "CVE Program record", "used_in": "CVE-2026-128050"},
+    {"url": "https://www.hipaajournal.com/critical-vulnerability-mirth-connect-bridgelink-open-integration-engine/", "title": "HIPAA Journal: critical vulnerability in Mirth Connect, BridgeLink and Open Integration Engine", "used_in": "CVE-2026-128050"}
+  ],
+  "added": ["CVE-2026-128050"],
+  "updated": [],
+  "skipped": [],
+  "open_leads": [
+    {"title": "Vendor release notes for Mirth Connect 4.7.0, BridgeLink 26.3.1 and Open Integration Engine 4.6.1", "url": "https://github.com/Innovar-Healthcare/BridgeLink/releases/tag/v26.3.1", "note": "Vendor pages answered 403 to automated reading. Still to confirm: whether an upgrade replaces an existing default administrator password.", "priority": "medium"},
+    {"title": "CISA stance on exploitation of CVE-2026-128050", "url": "https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-335-01", "note": "The 10 December update reports no known exploitation; Unit 42 reported it on 22 December. Watch for a new revision or a KEV listing.", "priority": "medium"}
+  ],
+  "failed_sites": [
+    "github.com (403: GHSA-j772-rfrg-8g2j, BridgeLink release page, Mirth Connect wiki)",
+    "forums.mirthproject.io (403)",
+    "digital.nhs.uk (403)"
+  ],
+  "notes": "The analysis file carries model claude-opus-5-5 because the job instructions fix that value; the model that ran was claude-opus-5-6. The worker guard refused two calls, neither retried: ls to list recent files, and the required 'node scripts/analyst.mjs check CVE-2026-128050' (not a listed worker script), so that check has not been run; the build check was used instead. The first build check flagged seven attack_path items (limit six); two were merged. Pages were read through a fetch tool that summarizes them."
+}

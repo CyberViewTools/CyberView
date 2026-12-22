@@ -1,13 +1,13 @@
 {
-  "action": "ReliaQuest's findings, as relayed by SecurityBrief, advise defenders to look for files beginning with 'i' and a short number in temporary, user and web-root folders, and to watch for web servers spawning shells.",
+  "action": "ReliaQuest advises hunting for files named 'i' plus a short number and a label word in temporary, user and web-root folders, checking identity logs for throwaway accounts, and escalating when the names appear with activity such as a web server spawning a shell.",
   "actor": "",
   "attack": [],
   "category": "report",
   "country": "United States",
   "cves": [],
-  "date": "2026-12-18",
-  "date_note": "The page gives only its publication day, 18 December 2026; ReliaQuest's own report was not found.",
-  "exec": "ReliaQuest says ARTEX-linked activity can be traced by a repeatable file naming pattern, but its link rests on trace structure, not the tool itself.",
+  "date": "2026-12-09",
+  "date_note": "ReliaQuest's report is dated 9 December 2026; SecurityBrief's coverage followed on 18 December.",
+  "exec": "ReliaQuest says ARTEX-linked activity can be hunted by a repeatable naming pattern, though a matching name on its own is only a lead.",
   "first_seen": "2026-12-18T14:41:00Z",
   "geo_basis": "country as stated by none; vendor assumed not; pin set at country level for the report topic",
   "lat": 38.9,
@@ -15,41 +15,46 @@
   "org": "ReliaQuest",
   "pin_type": "agency",
   "place": "United States",
-  "plain": "Security firm ReliaQuest says an AI hacking tool called ARTEX leaves files and accounts with a repeatable naming pattern, which defenders can use to link its activity.",
+  "plain": "Security firm ReliaQuest says an AI tool called ARTEX, used to break into web applications, leaves files and accounts with a repeatable naming pattern that defenders can hunt for.",
   "products": [
     "ARTEX"
   ],
   "severity": 2,
-  "source_tier": "established",
+  "source_tier": "primary",
   "sources": [
+    {
+      "name": "ReliaQuest",
+      "url": "https://reliaquest.com/threat-research/threat-report/why-ai-pen-testing-tool-artex-leaves-a-huntable-naming-pattern",
+      "published": "2026-12-09"
+    },
     {
       "name": "SecurityBrief Australia",
       "url": "https://securitybrief.com.au/story/reliaquest-spots-artex-naming-pattern-in-ai-attacks",
       "published": "2026-12-18"
     }
   ],
-  "status": "developing",
-  "summary": "SecurityBrief reports that ReliaQuest found ARTEX, an open-source AI penetration-testing tool reported in attacks on web applications, leaves files and accounts named with an 'i' followed by a number and a word. ReliaQuest reviewed 865 forks that had pushed code, and says the strict form matched confirmed ARTEX-linked activity about 70% of the time. ReliaQuest did not recover the tool itself, and says a name match is a lead, not proof.",
+  "status": "confirmed",
+  "summary": "ReliaQuest reports that attackers using ARTEX, a free AI penetration-testing tool, leave files and accounts named with an 'i' followed by a number. All 865 forks it checked that had pushed code still build the numbered folder. It says the strict form matched confirmed ARTEX activity about 70% of the time. ReliaQuest did not recover the tool itself, and says a matching name on its own is only a lead.",
   "tags": [
     "ai-enabled",
     "malware"
   ],
   "time_basis": "published",
   "title": "ReliaQuest says AI attack tool ARTEX leaves a repeatable file naming pattern",
-  "updated_at": "2026-12-18T14:41:00Z",
+  "updated_at": "2026-12-22T03:37:54Z",
   "validation": {
-    "checked_at": "2026-12-18T14:41:00Z",
-    "note": "Only SecurityBrief (four regional editions, one publisher) read; ReliaQuest's own report was not found by a search or its blog index.",
-    "state": "single_source"
+    "checked_at": "2026-12-22T03:37:54Z",
+    "note": "ReliaQuest's own report (the primary source) was read; SecurityBrief relays it.",
+    "state": "corroborated"
   },
   "evidence": [
     {
-      "url": "https://securitybrief.com.au/story/reliaquest-spots-artex-naming-pattern-in-ai-attacks",
-      "quote": "865 forks of ARTEX that had pushed code"
+      "url": "https://reliaquest.com/threat-research/threat-report/why-ai-pen-testing-tool-artex-leaves-a-huntable-naming-pattern",
+      "quote": "All 865 forks we checked that had pushed code still build the numbered folder, and only 20 had edited the file that does it."
     },
     {
-      "url": "https://securitybrief.com.au/story/reliaquest-spots-artex-naming-pattern-in-ai-attacks",
-      "quote": "about 70% of the time"
+      "url": "https://reliaquest.com/threat-research/threat-report/why-ai-pen-testing-tool-artex-leaves-a-huntable-naming-pattern",
+      "quote": "matched confirmed ARTEX activity about 70% of the time"
     }
   ],
   "sectors": {

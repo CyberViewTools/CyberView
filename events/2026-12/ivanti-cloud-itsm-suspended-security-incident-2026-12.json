@@ -1,5 +1,5 @@
 {
-  "action": "IT Daily reports Ivanti advises customers to replace passwords and API keys of linked integrations and block suspicious IPs; The Hacker News reports advice to look for unusual Microsoft Graph activity from 17 December onward.",
+  "action": "Ivanti urges customers to rotate the credentials in its advisory immediately, Cyber Security News reports; that article also advises reviewing Entra service principal sign-in and audit logs for unapproved credentials.",
   "actor": "",
   "attack": [],
   "category": "incident",
@@ -7,7 +7,13 @@
   "cves": [],
   "date": "2026-12-21",
   "date_note": "Both articles are dated 21 December and report the suspension as current; Ivanti's status-page time of 03:22 UTC is given without a day in the page text read.",
-  "exec": "Ivanti's cloud IT service desk is suspended with no restoration date, and Ivanti says a handful of customers may have been affected.",
+  "evidence": [
+    {
+      "url": "https://cybersecuritynews.com/ivanti-cloud-itsm-security-incident/",
+      "quote": "reporting that attackers used credentials tied to Ivanti integrations to access Microsoft 365"
+    }
+  ],
+  "exec":"Ivanti's cloud IT service desk is suspended with no restoration date, and Ivanti says a handful of customers may have been affected.",
   "first_seen": "2026-12-21T19:12:33Z",
   "geo_basis": "vendor headquarters",
   "lat": 40.562,
@@ -42,17 +48,22 @@
       "name": "Decipher",
       "url": "https://decipher.sc/2026/12/21/ivanti-itsm-offline-after-security-incident/",
       "published": "2026-12-21"
+    },
+    {
+      "name": "Cyber Security News",
+      "url": "https://cybersecuritynews.com/ivanti-cloud-itsm-security-incident/",
+      "published": "2026-12-22"
     }
   ],
   "status": "confirmed",
-  "summary": "Ivanti suspended its cloud ITSM service \"to contain a Security Incident\". Ivanti says attackers accessed a database of credentials shared with the platform, with first activity on 17 December and suspicious logins from Hong Kong, China and Singapore on 20 December, as relayed by Borns IT Blog. Ivanti says a handful of customers may be affected and does not believe a zero-day is involved. No restoration estimate is given.",
+  "summary": "Ivanti suspended its cloud ITSM service \"to contain a Security Incident\". Ivanti says attackers accessed a database of credentials shared with the platform and used AI-driven tools including ARTEX. Cyber Security News reports Microsoft found that application credentials tied to Ivanti integrations were used to access Microsoft 365 and search mailboxes. Ivanti says a handful of customers may be affected, does not currently believe a zero-day is involved, and gives no restoration estimate.",
   "tags": [
     "ai-enabled",
     "cloud",
     "identity"
   ],
   "title": "Ivanti suspends cloud ITSM after attackers access shared credentials",
-  "updated_at": "2026-12-22T01:36:30Z",
+  "updated_at": "2026-12-22T03:19:41Z",
   "validation": {
     "state": "corroborated",
     "checked_at": "2026-12-21T19:14:00Z",

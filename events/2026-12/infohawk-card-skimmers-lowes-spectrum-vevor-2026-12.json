@@ -21,10 +21,10 @@
     "malware",
     "fraud"
   ],
-  "summary": "InfoHawk reports finding card-skimming code on the Lowe's, Spectrum and VEVOR websites. On Lowe's and Spectrum, it says a loader opens an encrypted WebRTC channel to the attacker's server. InfoHawk says the three sites had 77 million visitors between them in November. Its update says the code has since been removed from all three; it does not know whether card details were taken from general visitors.",
+  "summary": "InfoHawk reports finding card-skimming code on the Lowe's, Spectrum and VEVOR websites. On Lowe's and Spectrum, it says a loader opens an encrypted WebRTC channel to the attacker's server. InfoHawk says the three sites had 77 million visitors between them in November. Its update says the code was removed from Lowe's and Spectrum and VEVOR's CDN replaced the altered file on 18 December; it does not know whether card details were taken from general visitors.",
   "plain": "A security firm says it found code that can steal payment card details on three large websites. It says it does not know whether any card details were taken from general visitors.",
   "exec": "InfoHawk says the three sites had 77 million visitors between them in November.",
-  "action": "General advice: review the third-party and first-party scripts loaded on payment pages and watch for unexpected outbound connections.",
+  "action": "InfoHawk advises websites that take payments to check every script on their checkout pages, including files on their own servers, and shoppers to review card statements for charges they do not recognize.",
   "sectors": {
     "values": [
       "commercial-facilities"
@@ -36,7 +36,7 @@
     "basis": "inferred"
   },
   "first_seen": "2026-12-20T12:23:54Z",
-  "updated_at": "2026-12-22T02:28:47Z",
+  "updated_at": "2026-12-22T02:32:46Z",
   "sources": [
     {
       "name": "InfoHawk",
@@ -62,11 +62,18 @@
   },
   "source_tier": "established",
   "review": {
-    "state": "passed",
-    "at": "2026-12-20T12:33:23Z",
+    "state": "corrected",
+    "at": "2026-12-22T02:32:53Z",
     "first_at": "2026-12-20T12:33:23Z",
-    "note": "title, date, 77 million and 64 figures, WebRTC loader and unknown card theft checked against InfoHawk report and SecurityLab",
-    "flags": []
+    "note": "stronger than the source: VEVOR file was replaced by its CDN on 18 December, not simply removed; action advice now attributed to InfoHawk own advice",
+    "flags": [
+      "long-summary"
+    ],
+    "categories": [
+      "overstated",
+      "action",
+      "attribution"
+    ]
   },
-  "qa_checked_at": "2026-12-20T12:33:23Z"
+  "qa_checked_at": "2026-12-22T02:32:53Z"
 }

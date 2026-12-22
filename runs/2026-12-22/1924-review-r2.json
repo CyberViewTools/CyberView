@@ -1,0 +1,36 @@
+{
+  "job": "reviewer",
+  "started_at": "2026-12-22T19:20:00Z",
+  "finished_at": "2026-12-22T19:24:00Z",
+  "model": "claude-sonnet-5-6",
+  "reviewed": [
+    {"id": "lucee-admin-cfc-unauth-rce-cve-2026-157914-2026-12", "verdict": "passed", "note": "Matches the VulnCheck advisory and the CVE record."},
+    {"id": "edimax-br-6428ns-cve-2026-156912-missing-authentication-2026-12", "verdict": "corrected", "note": "date: 22 December changed to 21 December, the disclosure day in the CVE record."},
+    {"id": "apache-couchdb-354-fixes-cve-2026-147198-147196-2026-12", "verdict": "corrected", "note": "stronger than the source: memory exhaustion removed for CVE-2026-147205; its advisory says gzip compression."},
+    {"id": "red-hat-openshift-critical-updates-bsi-2026-12", "verdict": "passed", "note": "Matches the three Red Hat advisories and the BSI CSAF file."}
+  ],
+  "pages_read": [
+    {"url": "https://www.vulncheck.com/advisories/lucee-before-5.4.4.22-and-6.0-before-6.0.1.1-unauthenticated-rce-via-admin-cfc-invoke", "title": "VulnCheck Lucee advisory", "used_in": "lucee"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-157914", "title": "CVE record", "used_in": "lucee"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-156912", "title": "CVE record", "used_in": "edimax"},
+    {"url": "https://seclists.org/oss-sec/2026/q4/1281", "title": "CouchDB notice", "used_in": "couchdb"},
+    {"url": "https://seclists.org/oss-sec/2026/q4/1282", "title": "CouchDB notice", "used_in": "couchdb"},
+    {"url": "https://seclists.org/oss-sec/2026/q4/1283", "title": "CouchDB notice", "used_in": "couchdb"},
+    {"url": "https://seclists.org/oss-sec/2026/q4/1284", "title": "CouchDB notice", "used_in": "couchdb"},
+    {"url": "https://seclists.org/oss-sec/2026/q4/1285", "title": "CouchDB notice", "used_in": "couchdb"},
+    {"url": "https://seclists.org/oss-sec/2026/q4/1286", "title": "CouchDB notice", "used_in": "couchdb"},
+    {"url": "https://seclists.org/oss-sec/2026/q4/1287", "title": "CouchDB notice", "used_in": "couchdb"},
+    {"url": "https://seclists.org/oss-sec/2026/q4/1288", "title": "CouchDB notice", "used_in": "couchdb"},
+    {"url": "https://seclists.org/oss-sec/2026/q4/1289", "title": "CouchDB notice", "used_in": "couchdb"},
+    {"url": "https://seclists.org/oss-sec/2026/q4/1280", "title": "hashcat post (checked for a tenth CouchDB notice)", "used_in": ""},
+    {"url": "https://www.cve.org/CVERecord?id=CVE-2026-147196", "title": "CVE record page (loaded empty)", "used_in": ""},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-147196", "title": "CVE record", "used_in": "couchdb"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-147205", "title": "CVE record", "used_in": "couchdb"},
+    {"url": "https://access.redhat.com/errata/RHSA-2026:115812", "title": "Red Hat advisory", "used_in": "openshift"},
+    {"url": "https://access.redhat.com/errata/RHSA-2026:115935", "title": "Red Hat advisory", "used_in": "openshift"},
+    {"url": "https://access.redhat.com/errata/RHSA-2026:116565", "title": "Red Hat advisory", "used_in": "openshift"},
+    {"url": "https://wid.cert-bund.de/.well-known/csaf/white/2026/wid-sec-w-2026-5457.json", "title": "BSI CERT-Bund advisory", "used_in": "openshift"}
+  ],
+  "open_leads": [],
+  "notes": "The worker guard refused one first command (a shell loop with expansion inside double quotes); the listed scripts were then run one per id as plain commands. https://seclists.org/oss-sec/2026/q4/1290 redirected to the site front page and was not followed. build.mjs --check passed."
+}

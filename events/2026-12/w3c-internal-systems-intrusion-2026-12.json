@@ -26,11 +26,11 @@
   "geo_basis": "Country-level pin for the organization's headquarters country; the pages read state no location.",
   "pin_type": "country",
   "actor": "",
-  "summary": "W3C says an attacker accessed part of its internal infrastructure on 19 and 20 December through a vulnerability in its public Nu HTML Checker, then in the next 32 hours moved to other systems. Hashed passwords, member and participant records, some mailboxes and source code could be read, W3C says; it reset all passwords and has no evidence so far of misuse. The Hacker News reports that the flaw, GHSA-h42g-x9f9-rgvr, is fixed in version 26.12.22.",
-  "plain": "W3C, a web standards body, says an attacker broke into some of its internal systems and could read data including scrambled account passwords. It has reset all account passwords.",
-  "exec": "W3C says an attacker could read member and participant records and some mailboxes, and that it has no evidence so far of misuse.",
-  "action": "The Hacker News reports the maintainers' advice: Nu HTML Checker operators should upgrade to version 26.12.22 and treat an exposed server as possibly compromised. W3C advises changing your W3C password and any reused copy.",
-  "impact": "According to W3C, hashed passwords, internal databases including member and participant records, some staff and board mailboxes, internal documents, support tickets, source code and configurations could be read. The HTML validator and other validator services are offline or suspended.",
+  "summary": "W3C says an attacker accessed part of its internal infrastructure on 19 and 20 December through a vulnerability in its Nu HTML Checker, then over the next 32 hours moved to other systems. The attacker copied account password hashes and searched stolen mail for payment, banking and cryptocurrency terms, W3C says; it reset all passwords and has no evidence so far of misuse. The Hacker News reports the flaw, GHSA-h42g-x9f9-rgvr, is fixed in version 26.12.22.",
+  "plain": "W3C, a web standards body, says an attacker broke into some of its internal systems and copied scrambled account passwords. It has reset all account passwords.",
+  "exec": "W3C says the attacker copied account password hashes and searched stolen mail for payment terms; it has no evidence so far of misuse.",
+  "action": "The Hacker News reports the maintainers' advice: Nu HTML Checker operators should upgrade to version 26.12.22 and treat an exposed server as possibly compromised. W3C advises changing your W3C password and any reused copy, and watching for phishing.",
+  "impact": "According to W3C, the attacker copied the directory storing account credentials, with passwords in hashed form, and a number of staff and board mailboxes were copied or read. Internal databases including member and participant records, internal documents, support tickets, source code and configurations could be read. W3C says it has seen no attacker activity since 20 December at 16:40 UTC. The HTML validator and other validator services are offline or suspended.",
   "products": [
     "Nu HTML Checker"
   ],
@@ -67,6 +67,12 @@
       "url": "https://thehackernews.com/2026/12/hacker-breaches-w3c-via-critical-html.html",
       "published": "2026-12-22",
       "read_depth": "full"
+    },
+    {
+      "name": "Brandefense",
+      "url": "https://brandefense.io/security-news/w3c-html-validator-breach-response/",
+      "published": "2026-12-22",
+      "read_depth": "summary"
     }
   ],
   "source_tier": "primary",
@@ -87,10 +93,14 @@
     {
       "url": "https://thehackernews.com/2026/12/hacker-breaches-w3c-via-critical-html.html",
       "quote": "The fix is in version 26.12.22."
+    },
+    {
+      "url": "https://www.w3.org/blog/2026/security-incident-of-19-20-december-2026/",
+      "quote": "We have seen no attacker activity since 20 December at 16:40 UTC."
     }
   ],
   "first_seen": "2026-12-22T15:20:58Z",
-  "updated_at": "2026-12-22T18:19:05Z",
+  "updated_at": "2026-12-22T21:21:25Z",
   "review": {
     "state": "passed",
     "at": "2026-12-22T18:24:54Z",

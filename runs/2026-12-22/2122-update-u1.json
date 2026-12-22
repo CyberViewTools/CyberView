@@ -1,0 +1,85 @@
+{
+  "job": "update-u1",
+  "started_at": "2026-12-22T21:20:24Z",
+  "finished_at": "2026-12-22T21:22:09Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "pages_read": [
+    {
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/22/cisa-adds-two-known-exploited-vulnerabilities-catalog",
+      "title": "CISA Adds Two Known Exploited Vulnerabilities to Catalog",
+      "used_in": "servicenow-ai-platform-sandbox-escape-cve-2026-138442-exploited-2026-12"
+    },
+    {
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-138442",
+      "title": "CISA KEV entry CVE-2026-138442",
+      "used_in": "servicenow-ai-platform-sandbox-escape-cve-2026-138442-exploited-2026-12"
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-138442",
+      "title": "CVE Program record CVE-2026-138442",
+      "used_in": "servicenow-ai-platform-sandbox-escape-cve-2026-138442-exploited-2026-12"
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/critical-servicenow-ai-platform-bug.html",
+      "title": "The Hacker News on the ServiceNow flaw",
+      "used_in": "servicenow-ai-platform-sandbox-escape-cve-2026-138442-exploited-2026-12"
+    },
+    {
+      "url": "https://brandefense.io/security-news/w3c-html-validator-breach-response/",
+      "title": "W3C HTML Validator Intrusion Exposed Account Hashes and Internal Systems",
+      "used_in": "w3c-internal-systems-intrusion-2026-12"
+    },
+    {
+      "url": "https://www.w3.org/blog/2026/security-incident-of-19-20-december-2026/",
+      "title": "W3C: Security incident of 19-20 December 2026",
+      "used_in": "w3c-internal-systems-intrusion-2026-12"
+    },
+    {
+      "url": "https://status.w3.org/incidents/rldclvrkyfxb",
+      "title": "W3C status page incident",
+      "used_in": "w3c-internal-systems-intrusion-2026-12"
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/hacker-breaches-w3c-via-critical-html.html",
+      "title": "The Hacker News on the W3C intrusion",
+      "used_in": "w3c-internal-systems-intrusion-2026-12"
+    }
+  ],
+  "added": [],
+  "updated": [
+    {
+      "id": "servicenow-ai-platform-sandbox-escape-cve-2026-138442-exploited-2026-12",
+      "what": "added CISA KEV listing of 22 December with due date 25 December (from the CISA alert assigned under the PingIDM event and the catalogue entry)"
+    },
+    {
+      "id": "w3c-internal-systems-intrusion-2026-12",
+      "what": "password hashes copied, stolen mail searched for payment terms, no attacker activity since 20 December 16:40 UTC (checked against the W3C post)"
+    }
+  ],
+  "unchanged": [],
+  "unrelated": [
+    "https://www.cisa.gov/news-events/alerts/2026/12/22/cisa-adds-two-known-exploited-vulnerabilities-catalog (for the PingIDM event: it adds ServiceNow and Apple CVEs)"
+  ],
+  "skipped": [],
+  "open_leads": [
+    {
+      "title": "CISA added Apple CVE-2026-145459 to KEV on 22 December",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/22/cisa-adds-two-known-exploited-vulnerabilities-catalog",
+      "note": "check that apple-ios-27-3-1-mobilebackup-cve-2026-145459-exploited-2026-12 records the KEV listing; not in this worker's assignment",
+      "priority": "medium"
+    },
+    {
+      "title": "CSIRT Panama notice on ServiceNow CVE-2026-138442",
+      "url": "https://cert.pa/?p=6653",
+      "note": "socket hang up on every attempt, feed too; recorded unreachable",
+      "priority": "low"
+    }
+  ],
+  "failed_sites": [
+    "cert.pa"
+  ],
+  "notes": "Worker guard refused two calls (ls, sleep); neither was retried in another form, so cert.pa retries were spaced by other work instead of timed waits. The q.mjs commands bundled with the refused ls were run again on their own.",
+  "worker_role": "updater-deep",
+  "worker_model": "sonnet"
+}

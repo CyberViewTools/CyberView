@@ -1,21 +1,24 @@
 {
   "category": "vuln",
-  "status": "claimed",
-  "severity": 1,
-  "title": "Researchers claim iOS 27.3 brings back a bug that exposes real IP addresses despite iCloud Private Relay",
-  "summary": "The Hacker News reports that researchers Talal Haj Bakry and Tommy Mysk say iOS 27.3 reintroduces a WebTransport bug that reveals a device's real IP address with iCloud Private Relay on. The article says it had been fixed in iOS 26.6.1 and macOS 26.6.2. It says Apple had not responded to its request for comment and no patch had been released as of publication.",
-  "plain": "Researchers say the latest iPhone update lets some websites see your real IP address even with Private Relay on. The Hacker News says no patch was out when it published.",
-  "exec": "Researchers say Private Relay no longer hides users' real IP addresses on iOS 27.3; The Hacker News reports no official patch yet.",
-  "action": "The Hacker News advises that enabling Lockdown Mode, which disables WebTransport, makes the attack ineffective until a fix ships.",
+  "status": "confirmed",
+  "severity": 2,
+  "title": "Apple fixes macOS 27.3.1 flaw that let websites learn a real IP address with Private Relay on",
+  "summary": "Apple's security notes for macOS 27.3.1, released 21 December, list a WebKit flaw (CVE-2026-145443) where a website may be able to determine a user's IP address with Private Relay turned on. Apple says it addressed an information disclosure issue with improved state management and credits Talal Haj Bakry and Tommy Mysk. Earlier, The Hacker News reported the researchers' claim that iOS 27.3 reintroduced the bug.",
+  "plain": "Apple's macOS 27.3.1 update fixes a flaw that could let a website see a user's real IP address even with iCloud Private Relay turned on.",
+  "exec": "Apple lists a fix for a flaw that could expose users' real IP addresses despite Private Relay.",
+  "action": "Apple's notes list the fix in macOS 27.3.1; install that update.",
   "attack": [
     "unknown"
   ],
   "products": [
-    "Apple iOS",
+    "Apple macOS",
+    "WebKit",
     "iCloud Private Relay"
   ],
   "tags": [],
-  "cves": [],
+  "cves": [
+    "CVE-2026-145443"
+  ],
   "org": "Apple",
   "country": "United States",
   "lat": 37.3349,
@@ -33,16 +36,21 @@
     "basis": "inferred"
   },
   "validation": {
-    "state": "unconfirmed_claim",
-    "checked_at": "2026-12-15T15:52:54Z",
-    "note": "The Hacker News and Borns IT Blog (which cites Tommy Mysk and deskmodder.de) both report the claim; neither carries an Apple statement, so it stays an unconfirmed claim."
+    "state": "primary",
+    "checked_at": "2026-12-22T00:31:00Z",
+    "note": "Apple's own security notes for macOS 27.3.1 list the flaw and credit the researchers; the earlier claim came from The Hacker News and Borns IT Blog."
   },
-  "source_tier": "established",
+  "source_tier": "primary",
   "date": "2026-12-15",
-  "date_note": "The Hacker News article of 15 December gives no earlier disclosure day",
+  "date_note": "The Hacker News article of 15 December gives no earlier disclosure day; Apple's fix notes followed on 21 December",
   "first_seen": "2026-12-15T15:52:54Z",
-  "updated_at": "2026-12-15T17:43:28Z",
+  "updated_at": "2026-12-22T00:31:00Z",
   "sources": [
+    {
+      "name": "Apple Support",
+      "url": "https://support.apple.com/en-us/150285",
+      "published": "2026-12-21"
+    },
     {
       "name": "The Hacker News",
       "url": "https://thehackernews.com/2026/12/apple-ios-273-brings-back-icloud.html",
@@ -55,13 +63,5 @@
     }
   ],
   "evidence": [],
-  "actor": "",
-  "review": {
-    "state": "passed",
-    "at": "2026-12-15T17:47:18Z",
-    "first_at": "2026-12-15T15:59:20Z",
-    "note": "Compared title, researchers, fix history, Apple no comment, no patch, Lockdown Mode advice, claimed/severity 1 against The Hacker News and Borns IT Blog",
-    "flags": []
-  },
-  "qa_checked_at": "2026-12-15T17:47:18Z"
+  "actor": ""
 }

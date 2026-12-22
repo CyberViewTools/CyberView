@@ -1,0 +1,32 @@
+{
+  "job": "advisory",
+  "started_at": "2026-12-22T05:06:34Z",
+  "finished_at": "2026-12-22T05:09:30Z",
+  "model": "claude-sonnet-5-6",
+  "searches": ["Trellix HX Console security bulletin CVE-2026-13403 CVE-2026-107101 hotfix 25"],
+  "pages_read": [
+    {"url": "https://support.apple.com/en-us/150281", "title": "Apple iOS 27.3.1 / iPadOS 27.3.1", "used_in": "CVE-2026-145459"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-145459", "title": "CVE Program record", "used_in": "CVE-2026-145459"},
+    {"url": "https://nki.gov.hu/figyelmeztetesek/riasztas/riasztas-a-trellix-hx-vegpontvedelmi-platform-kritikus-serulekenysegerol/", "title": "NKI alert on Trellix HX", "used_in": "CVE-2026-13403, CVE-2026-107105, CVE-2026-107101"},
+    {"url": "https://www.govcert.bg/warnings/trellix-hx-console-vuln/", "title": "GovCERT Bulgaria on Trellix HX", "used_in": "cross-check of CVE-2026-107105"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-13403", "title": "CVE Program record", "used_in": "CVE-2026-13403"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-107101", "title": "CVE Program record", "used_in": "CVE-2026-107101"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-107105", "title": "CVE Program record", "used_in": "CVE-2026-107105"},
+    {"url": "https://www.samba.org/samba/security/CVE-2026-125632.html", "title": "Samba advisory", "used_in": "CVE-2026-125632"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2025-54249", "title": "CVE Program record", "used_in": "CVE-2025-54249"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2024-3157", "title": "CVE Program record", "used_in": "CVE-2024-3157"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-152161", "title": "CVE Program record", "used_in": "CVE-2026-152161"}
+  ],
+  "added": [],
+  "updated": [],
+  "skipped": [],
+  "open_leads": [
+    {"title": "CVE-2026-13403, CVE-2026-107105, CVE-2026-107101 Trellix HX: upgrade guides from the vendor advisory", "url": "https://support.trellix.com/s/article/000015975", "note": "Vendor article loaded empty and trellix.com answered 403; guides cite the NKI alert", "priority": 2},
+    {"title": "CVE-2025-54249 Adobe AEM: add fixed versions", "url": "https://helpx.adobe.com/security/products/experience-manager/apsb25-90.html", "note": "Adobe answered 403; guide written from the CVE record, with no fixed version", "priority": 3},
+    {"title": "CVE-2024-3157 Chrome: replace record-based guide with the vendor post", "url": "https://chromereleases.googleblog.com/2024/04/stable-channel-update-for-desktop_10.html", "note": "Post body did not load", "priority": 3},
+    {"title": "CVE-2026-156441 Quantum CatDV: upgrade guide from the full bulletin", "url": "https://www.quantum.com/en/service-support/security-bulletins/", "note": "Not retried this run; guide is from the summary", "priority": 3},
+    {"title": "Severity 3 items still without guides", "url": "", "note": "PHP 17 December security release and LiteLLM Proxy advisories (no CVE on the events); not attempted", "priority": 3}
+  ],
+  "failed_sites": ["www.trellix.com (403)", "support.trellix.com (empty page)", "helpx.adobe.com (403)", "chromereleases.googleblog.com (post body empty)"],
+  "notes": "Wrote 8 guides: CVE-2026-145459, CVE-2026-13403, CVE-2026-107105, CVE-2026-107101, CVE-2026-125632, CVE-2025-54249, CVE-2024-3157, CVE-2026-152161. All read_depth summary (pages read through a summarizing fetch tool). KEV entries since 2026-12-18 that were spot-checked already had guides; earlier ones rely on the 2026-12-21 run log saying they were covered. The worker guard refused two Bash calls containing 'ls' (guides and kev listing, and run folder listing); they were not retried, and guide existence was checked with the file search and read tools instead. status.json left to the script. advisory_note: 8 guides written; Trellix HX guides cite the NKI alert and three guides cite the CVE Program record because vendor pages did not load. build.mjs --check passed."
+}

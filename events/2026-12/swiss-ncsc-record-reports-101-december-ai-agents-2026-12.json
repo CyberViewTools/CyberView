@@ -5,11 +5,11 @@
   "severity": 2,
   "date": "2026-12-16",
   "time_basis": "published",
-  "date_note": "ZeroHedge dates the Swiss cyber centre's statement to 16 December; the Record and Netzwoche articles are dated 17 December.",
-  "summary": "Switzerland's federal cybersecurity office (NCSC/BACS) received 101 cyberattack reports from critical infrastructure operators in the first two weeks of December, against 82 in November, Netzwoche says. The Record reports the office said no known attack caused an outage by itself; disruption came only where systems were taken offline as a precaution. Netzwoche says the office advises closing critical internet-facing flaws immediately, within 24 hours at the latest.",
-  "plain": "Switzerland's cyber office got 101 cyberattack reports from critical infrastructure operators in the first two weeks of December, up from 82 in November. It advises closing critical flaws within 24 hours at the latest.",
-  "exec": "Netzwoche says Switzerland's cyber office got 101 cyberattack reports from critical infrastructure operators in early December, against 82 in November.",
-  "action": "The Swiss federal cybersecurity office advises closing critical vulnerabilities in internet-facing systems immediately, within 24 hours at the latest, and taking a system off the network if it cannot be patched quickly.",
+  "date_note": "The Swiss cyber centre published its statement on 16 December; the Record and Netzwoche articles are dated 17 December.",
+  "summary": "Switzerland's National Cyber Security Centre (NCSC) says it received 101 reports from critical infrastructure operators in the first two weeks of December, against 82 in November. It says none of the attacks known to it has resulted in outages, and disruptions occurred only where systems were taken offline as a precaution. It advises remediating critical flaws in internet-facing systems immediately, or within 24 hours at the latest.",
+  "plain": "Switzerland's cyber office got 101 reports from critical infrastructure operators in the first two weeks of December, up from 82 in November. It advises fixing critical flaws within 24 hours at the latest.",
+  "exec": "Switzerland's cyber office got 101 reports from critical infrastructure operators in the first two weeks of December, against 82 in November.",
+  "action": "Switzerland's NCSC advises remediating critical vulnerabilities in internet-facing systems immediately, or within 24 hours at the latest, and restricting public access or taking a system offline if updates cannot be installed quickly.",
   "attack": [],
   "products": [],
   "tags": [
@@ -18,6 +18,12 @@
   ],
   "cves": [],
   "sources": [
+    {
+      "name": "Swiss National Cyber Security Centre (NCSC)",
+      "url": "https://www.bacs.admin.ch/en/newnsb/e49tO-t4z6Nk",
+      "published": "2026-12-16",
+      "read_depth": "full"
+    },
     {
       "name": "Netzwoche",
       "url": "https://www.netzwoche.ch/news/2026-12-17/mehr-gemeldete-cyberangriffe-denn-je-ki-agenten-verschaerfen-die-lage",
@@ -39,24 +45,20 @@
   ],
   "evidence": [
     {
-      "url": "https://www.netzwoche.ch/news/2026-12-17/mehr-gemeldete-cyberangriffe-denn-je-ki-agenten-verschaerfen-die-lage",
-      "quote": "registrierte das Bundesamt bereits 101 solcher Meldungen"
+      "url": "https://www.bacs.admin.ch/en/newnsb/e49tO-t4z6Nk",
+      "quote": "In November, the NCSC received 82 reports, and in the first two weeks of December alone, it received 101."
     },
     {
-      "url": "https://www.netzwoche.ch/news/2026-12-17/mehr-gemeldete-cyberangriffe-denn-je-ki-agenten-verschaerfen-die-lage",
-      "quote": "82 Meldungen zu Cyberangriffen von Betreibern kritischer Infrastrukturen ein"
-    },
-    {
-      "url": "https://www.netzwoche.ch/news/2026-12-17/mehr-gemeldete-cyberangriffe-denn-je-ki-agenten-verschaerfen-die-lage",
-      "quote": "spätestens aber innert 24 Stunden zu schliessen"
+      "url": "https://www.bacs.admin.ch/en/newnsb/e49tO-t4z6Nk",
+      "quote": "Remediate critical vulnerabilities in internet-facing systems immediately, or within 24 hours at the latest."
     }
   ],
   "validation": {
     "state": "corroborated",
     "checked_at": "2026-12-22T05:00:35Z",
-    "note": "Verify desk: Netzwoche loaded today and states 101 and 82 reports from critical infrastructure operators and the 24-hour advice; The Record states the outage point; ZeroHedge (a repost) repeats the figures and the advice but is not counted."
+    "note": "The NCSC's own statement gives the 101 and 82 figures, the outage point and the 24-hour advice; Netzwoche and The Record report the same."
   },
-  "source_tier": "established",
+  "source_tier": "primary",
   "org": "Swiss Federal Office for Cybersecurity (NCSC/BACS)",
   "country": "Switzerland",
   "pin_type": "country",
@@ -74,17 +76,17 @@
     "basis": "inferred"
   },
   "first_seen": "2026-12-21T15:41:51Z",
-  "updated_at": "2026-12-22T05:00:35Z",
+  "updated_at": "2026-12-22T05:14:19Z",
   "review": {
-    "state": "flagged",
-    "at": "2026-12-21T15:47:07Z",
+    "state": "corrected",
+    "at": "2026-12-22T05:14:28Z",
     "first_at": "2026-12-21T15:47:07Z",
-    "note": "source unreachable: Netzwoche (holds the evidence quotes and the close-critical-flaws advice) did not load after retries; exec line had an unsupported claim and was fixed; 101/82 and outage statement match The Record",
+    "note": "source not read and action advice: added the NCSC own statement as first source with its sentences as evidence; summary, plain and exec now rest on it; action now includes restricting public access as an alternative to taking a system offline",
     "flags": [],
     "categories": [
-      "unsourced",
-      "action"
+      "action",
+      "source"
     ]
   },
-  "qa_checked_at": "2026-12-21T15:47:07Z"
+  "qa_checked_at": "2026-12-22T05:14:28Z"
 }

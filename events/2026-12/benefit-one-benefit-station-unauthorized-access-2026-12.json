@@ -1,14 +1,14 @@
 {
   "title": "Benefit One says unauthorized access to its Benefit Station management system leaked customer information, per Weekly ASCII",
   "date": "2026-12-18",
-  "date_note": "The page gives only its own publication day (18 December) as the announcement day.",
+  "date_note": "18 December is the day Benefit One announced the incident; Cybersecurity.com dates the access itself to 11 to 12 December.",
   "category": "incident",
   "status": "confirmed",
   "severity": 2,
   "org": "Benefit One",
   "country": "JP",
-  "summary": "Weekly ASCII reports that Benefit One announced on 18 December that the management system of its Benefit Station employee-benefits service was accessed without authorization and some customer information leaked. The leaked data is customer numbers and purchased voucher codes. Benefit One says 2,161 people were affected as of that day, and some voucher codes appear to have been used before the buyers used them. The company says its investigation continues.",
-  "plain": "A Japanese employee-benefits service says hackers got in and some customer numbers and voucher codes leaked. Some codes seem to have been used by others before the buyers could use them.",
+  "summary": "Weekly ASCII reports that Benefit One announced on 18 December that unauthorized access to its Benefit Station management system leaked customer numbers and purchased voucher codes, affecting 2,161 people as of that day; some codes appear to have been used before buyers used them. According to Cybersecurity.com, the access occurred from 11 to 12 December through a system vulnerability, and the company plans to compensate for used QUO Card Pay. Benefit One is still investigating.",
+  "plain": "A Japanese employee-benefits service says some customer numbers and voucher codes leaked after unauthorized access. Some codes seem to have been used by others before the buyers could use them.",
   "exec": "Benefit One says 2,161 people were affected as of 18 December; some purchased voucher codes appear to have been used by others first.",
   "action": "Benefit One advises users who bought a voucher code, have not used it and cannot redeem it to contact its inquiry desk.",
   "attack": [
@@ -26,18 +26,27 @@
       "name": "Weekly ASCII",
       "url": "https://weekly.ascii.jp/elem/000/004/462/4462262/",
       "published": "2026-12-18"
+    },
+    {
+      "name": "Cybersecurity.com (Japan)",
+      "url": "https://cybersecurity-jp.com/news/121194",
+      "published": "2026-12-21"
     }
   ],
   "evidence": [
     {
       "url": "https://weekly.ascii.jp/elem/000/004/462/4462262/",
       "quote": "対象人数は同日時点で2161人にのぼり、"
+    },
+    {
+      "url": "https://cybersecurity-jp.com/news/121194",
+      "quote": "12月11日から12日にかけて、サービスの管理システムに不正アクセスが発生した。"
     }
   ],
   "validation": {
-    "state": "single_source",
-    "checked_at": "2026-12-18T05:04:26Z",
-    "note": "Only Weekly ASCII, relaying Benefit One's announcement, could be read. Two searches found no second report and Benefit One's own site answered 403."
+    "state": "corroborated",
+    "checked_at": "2026-12-22T05:13:07Z",
+    "note": "Weekly ASCII and Cybersecurity.com (Japan) each report Benefit One's announcement of the leak. The access dates, cause and compensation plan are from Cybersecurity.com alone. Benefit One's own notice was not read."
   },
   "source_tier": "established",
   "geo_basis": "Country only; Benefit One is a Japanese company; no city stated on the page.",
@@ -51,11 +60,11 @@
     "basis": "inferred"
   },
   "surface": {
-    "value": "unknown",
+    "value": "web-app",
     "basis": "inferred"
   },
   "first_seen": "2026-12-18T05:04:26Z",
-  "updated_at": "2026-12-18T05:04:26Z",
+  "updated_at": "2026-12-22T05:13:07Z",
   "review": {
     "state": "passed",
     "at": "2026-12-18T05:08:38Z",

@@ -1,7 +1,7 @@
 {
   "title": "Certo reports a ClickFix Builder tool sold on a hacking forum from US$130 a month",
-  "date": "2026-12-15",
-  "date_note": "Hackread's article of 15 December 2026 is the earliest page read; it gives no earlier day for Certo's finding.",
+  "date": "2026-12-14",
+  "date_note": "Certo published its report on 14 December 2026; Hackread's article followed on 15 December.",
   "category": "report",
   "severity": 2,
   "status": "confirmed",
@@ -18,15 +18,21 @@
     "ClickFix Builder"
   ],
   "attack": [],
-  "summary": "Hackread reports that Certo identified ClickFix Builder, sold by a hacking-forum user called uykucuDEV, which makes fake verification pages that trick Windows, macOS, Linux and Android users into running commands. Subscriptions start at $130 per month, with 70 page templates in 11 categories. The seller advertises AES-256 encryption for PowerShell commands, an AMSI bypass and a 'Smart Gate' against scanners; Certo could not confirm how well they work.",
-  "plain": "A forum seller offers a kit that builds fake verification pages to trick people into running harmful commands. Certo says it starts at $130 per month and lists features it could not confirm work.",
-  "exec": "Per Hackread, Certo found a kit for building fake verification pages that starts at $130 per month and has 70 templates in 11 categories.",
-  "action": "Hackread's article advises closing any page that asks you to paste a command into the Windows Run box or a terminal, and, if you may have run one, disconnecting the device and scanning it for malware.",
+  "summary": "Certo reports that a hacking-forum user called uykucuDEV is selling ClickFix Builder, which makes fake verification pages that trick people into running commands, with claimed support for Windows, macOS, Linux and Android. It costs $130 for a month, and the seller advertises 70 templates across 11 categories, AES-256 encryption of PowerShell commands, an AMSI bypass and a 'Smart Gate' against scanners. According to Hackread, Certo cannot confirm how well these work.",
+  "plain": "A forum seller offers a kit that builds fake verification pages to trick people into running harmful commands. Certo says it costs $130 for a month.",
+  "exec": "Certo reports a kit for building fake verification pages that costs $130 for a month; its seller advertises 70 templates across 11 categories.",
+  "action": "Certo advises closing any prompt that asks you to paste something into the Run box or a terminal and, if you already ran a suspicious command, disconnecting the device and running a full scan.",
   "tags": [
     "malware",
     "phishing"
   ],
   "sources": [
+    {
+      "name": "Certo",
+      "url": "https://www.certosoftware.com/insights/for-130-a-month-anyone-can-launch-a-fake-captcha-attack/",
+      "published": "2026-12-14",
+      "read_depth": "full"
+    },
     {
       "name": "Hackread",
       "url": "https://hackread.com/clickfix-builder-mac-windows-attacks-listed-130/",
@@ -40,14 +46,14 @@
       "read_depth": "full"
     }
   ],
-  "source_tier": "established",
+  "source_tier": "primary",
   "validation": {
     "state": "single_source",
     "checked_at": "2026-12-22T05:00:35Z",
-    "note": "Verify desk: Hackread loaded today and states the seller name, price, templates, the unconfirmed features and the advice; SC Media gives the same price and templates. Both relay the one Certo finding, so single_source."
+    "note": "Certo's own report states the seller name, price, templates, platforms, claimed features and advice; Hackread and SC Media relay the one Certo finding."
   },
   "first_seen": "2026-12-16T15:57:48Z",
-  "updated_at": "2026-12-22T05:00:35Z",
+  "updated_at": "2026-12-22T05:14:19Z",
   "sectors": {
     "values": [
       "cross-sector"
@@ -60,23 +66,25 @@
   },
   "evidence": [
     {
-      "url": "https://hackread.com/clickfix-builder-mac-windows-attacks-listed-130/",
-      "quote": "Subscriptions start at $130 per month."
+      "url": "https://www.certosoftware.com/insights/for-130-a-month-anyone-can-launch-a-fake-captcha-attack/",
+      "quote": "$130 for a month, $300 for three, $450 for six or $720 for a year"
     },
     {
-      "url": "https://hackread.com/clickfix-builder-mac-windows-attacks-listed-130/",
-      "quote": "70 page templates in 11 categories"
+      "url": "https://www.certosoftware.com/insights/for-130-a-month-anyone-can-launch-a-fake-captcha-attack/",
+      "quote": "The seller advertises 70 templates across 11 categories."
     }
   ],
   "review": {
-    "state": "flagged",
-    "at": "2026-12-16T16:10:46Z",
+    "state": "corrected",
+    "at": "2026-12-22T05:14:27Z",
     "first_at": "2026-12-16T16:10:46Z",
-    "note": "source unreachable: Hackread returned only a verification wait page, so seller name uykucuDEV, Certo could not confirm features, action advice and 15 Dec date could not be checked; SC Media (16 Dec) confirms Certo, 70 templates in 11 categories, from $130 per month, platforms and features",
+    "note": "date, source and figure: added Certo own report of 14 December as first source and moved the date from 15 to 14 December; replaced an evidence quote that was not on the Hackread page with Certo sentences; action advice now quotes Certo; summary now says the features are claimed and, per Hackread, un",
     "flags": [],
     "categories": [
-      "action"
+      "action",
+      "figure",
+      "summary"
     ]
   },
-  "qa_checked_at": "2026-12-16T16:10:46Z"
+  "qa_checked_at": "2026-12-22T05:14:27Z"
 }

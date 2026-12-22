@@ -1,0 +1,35 @@
+{
+  "job": "advisory",
+  "started_at": "2026-12-22T16:25:00Z",
+  "finished_at": "2026-12-22T16:30:30Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "pages_read": [
+    {"url": "https://www.php.net/ChangeLog-8.php", "title": "PHP 8 ChangeLog (first part only: 8.6.1 and 8.5.14)", "used_in": "CVE-2026-128988, CVE-2026-151070, CVE-2026-150630, CVE-2026-150691"},
+    {"url": "https://www.php.net/releases/8_4_29.php", "title": "PHP 8.4.29 release", "used_in": "confirms security release"},
+    {"url": "https://www.php.net/releases/8_3_38.php", "title": "PHP 8.3.38 release", "used_in": "confirms security release"},
+    {"url": "https://www.php.net/releases/8_2_37.php", "title": "PHP 8.2.37 release", "used_in": "confirms security release"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-128988", "title": "CVE Program record", "used_in": "CVE-2026-128988"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-151070", "title": "CVE Program record", "used_in": "CVE-2026-151070"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-150630", "title": "CVE Program record", "used_in": "CVE-2026-150630"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-150691", "title": "CVE Program record", "used_in": "CVE-2026-150691"},
+    {"url": "https://www.samba.org/samba/security/CVE-2026-135113.html", "title": "Samba advisory", "used_in": "CVE-2026-135113"},
+    {"url": "https://www.samba.org/samba/security/CVE-2026-135115.html", "title": "Samba advisory", "used_in": "CVE-2026-135115"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-155920", "title": "CVE Program record", "used_in": "CVE-2026-155920"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-142548", "title": "CVE Program record", "used_in": ""},
+    {"url": "https://www.quantum.com/en/service-support/security-bulletins/", "title": "Quantum security bulletins", "used_in": "CVE-2026-156441"},
+    {"url": "https://www.quantum.com/en/service-support/security-bulletins/december-2026-zero-day-catdv-vulnerability?hsLang=en", "title": "Quantum CatDV zero-day bulletin", "used_in": "CVE-2026-156441"}
+  ],
+  "added": [],
+  "updated": [],
+  "skipped": [],
+  "open_leads": [
+    {"title": "CVE-2026-142548 jackson-databind: guide not written (8-guide limit)", "url": "https://cveawg.mitre.org/api/cve/CVE-2026-142548", "note": "Record lists fixed 2.18.13, 2.21.9, 2.23.1; CVSS 5.6; GitHub advisory GHSA-x6mh-m44j-q5vw answered 403", "priority": 3},
+    {"title": "LiteLLM Proxy advisories: severity 3 event has no CVE ids, so no guide", "url": "https://www.sonatype.com/blog/litellm-proxy-vulnerabilities-put-ai-credentials-at-risk", "note": "Needs CVE ids and a vendor advisory", "priority": 3},
+    {"title": "CVE-2026-13403, CVE-2026-107105, CVE-2026-107101 Trellix HX: upgrade guides from the vendor advisory", "url": "https://support.trellix.com/s/article/000015975", "note": "Not retried this run; vendor answered 403 earlier; guides cite the NKI alert", "priority": 3},
+    {"title": "CVE-2025-54249 Adobe AEM: add fixed versions", "url": "https://helpx.adobe.com/security/products/experience-manager/apsb25-90.html", "note": "Not retried: Adobe has answered 403", "priority": 3},
+    {"title": "CVE-2024-3157 Chrome: replace record-based guide with the vendor post", "url": "https://chromereleases.googleblog.com/2024/04/stable-channel-update-for-desktop_10.html", "note": "Not retried this run; post body did not load earlier", "priority": 3}
+  ],
+  "failed_sites": ["github.com security advisory pages (403: php-src and jackson-databind)"],
+  "notes": "Wrote 7 new guides (CVE-2026-135113, CVE-2026-135115, CVE-2026-128988, CVE-2026-151070, CVE-2026-150630, CVE-2026-150691, CVE-2026-155920) and replaced the CVE-2026-156441 guide using Quantum's full bulletin (it names no CVE id; the link to the flaw is the one already on file). All read_depth summary (summarizing fetch tool). All 94 known-exploited entries added since 2026-11-07 already had guides. PHP fixed versions for 8.2 to 8.4 come from the CVE records; the ChangeLog part read covers 8.5 and 8.6. CVE-2026-155920 has no vendor advisory among the record references, so the guide cites the CVE record and lists no fixed version. The worker guard refused one Bash call that began with 'ls'; it was not retried as a command, and guide and run log existence was checked with the file search tools."
+}

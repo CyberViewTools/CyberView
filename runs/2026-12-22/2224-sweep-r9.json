@@ -1,0 +1,55 @@
+{
+  "job": "sweep-r9",
+  "started_at": "2026-12-22T22:24:08Z",
+  "finished_at": "2026-12-22T22:25:18Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "Banco Central vazamento chaves Pix Neon dezembro 2026 comunicado",
+    "Brazil central bank Neon Pix keys data leak statement December 2026"
+  ],
+  "pages_read": [
+    {
+      "url": "https://vulnerability.circl.lu/vuln/dhi-p7wo-4hjy-n4rt-sv6x",
+      "title": "DHI-p7wo-4hjy-n4rt-sv6x (CVE-2026-145156, sanitize-html)",
+      "used_in": "story 64571dd4, closed"
+    },
+    {
+      "url": "https://vulnerability.circl.lu/vuln/dhi-ghvg-j3i3-sl32-7cb6",
+      "title": "DHI-ghvg-j3i3-sl32-7cb6 (CVE-2026-145165, domutils)",
+      "used_in": "story 4ff0d595, closed"
+    },
+    {
+      "url": "https://www.bcb.gov.br/estabilidadefinanceira/comunicacaoincidentes",
+      "title": "Banco Central do Brasil incidents page (loaded with a heading only)",
+      "used_in": "none"
+    }
+  ],
+  "added": [],
+  "updated": [],
+  "skipped": [
+    {
+      "title": "sanitize-html cross-site scripting (DHI-p7wo-4hjy-n4rt-sv6x)",
+      "url": "https://vulnerability.circl.lu/vuln/dhi-p7wo-4hjy-n4rt-sv6x",
+      "reason": "older than the map window: relists CVE-2026-145156, published 4 Dec; no exploitation or public exploit reported on the page"
+    },
+    {
+      "title": "domutils removeSubsets() CPU exhaustion (DHI-ghvg-j3i3-sl32-7cb6)",
+      "url": "https://vulnerability.circl.lu/vuln/dhi-ghvg-j3i3-sl32-7cb6",
+      "reason": "older than the map window: relists CVE-2026-145165, published 4 Dec; the CVE record's SSVC data says exploitation 'poc', no exploitation in the wild reported on the page"
+    }
+  ],
+  "open_leads": [
+    {
+      "title": "dd4f2205 Banco Central comunica vazamento de dados cadastrais de chaves Pix da Neon",
+      "url": "https://oglobo.globo.com/economia/noticia/2026/12/22/banco-central-comunica-vazamento-de-dados-cadastrais-de-chaves-pix-da-neon.ghtml",
+      "note": "Could not confirm: the fetch tool could not fetch oglobo.globo.com, and two searches and the BCB incidents page showed no Neon notice. Look for the Banco Central's or Neon's own statement, or another publisher.",
+      "priority": "high"
+    }
+  ],
+  "failed_sites": [
+    "oglobo.globo.com"
+  ],
+  "notes": "No events written. First two shell calls were refused by the worker guard because they started with 'cd'; rerun without it. All three stories were closed before this log was written. Build check passed (284 hygiene warnings, none in files from this run).",
+  "worker_role": "researcher",
+  "worker_model": "sonnet"
+}

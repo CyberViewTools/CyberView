@@ -1,0 +1,38 @@
+{
+  "id": "cloudsek-mott-adb-android-botnet-report-2026-12",
+  "title": "CloudSEK reports MOTT.ADB botnet targeting Android devices with exposed debugging service",
+  "date": "2026-12-22",
+  "date_note": "CloudSEK's post is dated 22 December 2026; the page gives no earlier day for the report.",
+  "category": "report",
+  "status": "confirmed",
+  "severity": 2,
+  "summary": "CloudSEK says an exposed attacker server showed a botnet it calls MOTT.ADB, which targets Android phones and TV boxes through reachable Android Debug Bridge (ADB) services on TCP port 5555. It reports 2,720 reported victims across 83 countries and territories. The malware includes DDoS attack routines, but CloudSEK says its logs show no execution of them.",
+  "plain": "Researchers at CloudSEK found a botnet that gets into Android phones and TV boxes left open to remote debugging. It is built to flood targets with traffic, but the logs show no such attack.",
+  "exec": "CloudSEK says Android devices with a reachable debugging service can be taken over and fitted with malware that includes DDoS attack routines.",
+  "action": "CloudSEK advises disabling ADB over TCP/5555 on internet-facing devices, revoking or rotating potentially exposed ADB keys, and isolating and reimaging devices that show signs of infection.",
+  "attack": ["Botnet", "Exposed debugging service abuse"],
+  "products": ["Android Debug Bridge", "Android TV boxes"],
+  "cves": [],
+  "tags": ["malware", "ddos"],
+  "sectors": {"values": ["individuals"], "basis": "inferred"},
+  "surface": {"value": "mobile", "basis": "inferred"},
+  "sources": [
+    {"name": "CloudSEK", "url": "https://www.cloudsek.com/blog/mott-adb-botnet-android-devices-ddos-attacks", "published": "2026-12-22", "read_depth": "full"}
+  ],
+  "validation": {
+    "state": "single_source",
+    "checked_at": "2026-12-22T14:10:18Z",
+    "note": "Only CloudSEK's own research post was read; two searches found no second source."
+  },
+  "source_tier": "primary",
+  "evidence": [
+    {"url": "https://www.cloudsek.com/blog/mott-adb-botnet-android-devices-ddos-attacks", "quote": "2,720 reported MOTT ADB botnet victims across 83 countries and territories"},
+    {"url": "https://www.cloudsek.com/blog/mott-adb-botnet-android-devices-ddos-attacks", "quote": "scanning using masscan to discover exposed ADB services on TCP 5555."}
+  ],
+  "lat": null,
+  "lng": null,
+  "pin_type": "none",
+  "geo_basis": "no place stated; attacker unknown; reported victims in many countries",
+  "first_seen": "2026-12-22T14:10:18Z",
+  "updated_at": "2026-12-22T14:10:18Z"
+}

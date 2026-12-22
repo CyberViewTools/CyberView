@@ -4,7 +4,7 @@
   "date_note": "W3C says the unauthorized access happened on 19 and 20 December; it published its notice on 21 December.",
   "time_basis": "occurred",
   "category": "incident",
-  "severity": 2,
+  "severity": 3,
   "status": "confirmed",
   "org": "World Wide Web Consortium (W3C)",
   "sector": "Web standards organization",
@@ -26,10 +26,10 @@
   "geo_basis": "Country-level pin for the organization's headquarters country; the pages read state no location.",
   "pin_type": "country",
   "actor": "",
-  "summary": "W3C says an attacker gained unauthorized access to part of its internal infrastructure on 19 and 20 December through a vulnerability in its public Nu HTML Checker. According to W3C, the attacker could read hashed account passwords, internal databases including member and participant records, some mailboxes, documents and source code. W3C reset all account passwords, suspended several validator services and says it has no evidence so far of misuse.",
+  "summary": "W3C says an attacker accessed part of its internal infrastructure on 19 and 20 December through a vulnerability in its public Nu HTML Checker, then in the next 32 hours moved to other systems. Hashed passwords, member and participant records, some mailboxes and source code could be read, W3C says; it reset all passwords and has no evidence so far of misuse. The Hacker News reports that the flaw, GHSA-h42g-x9f9-rgvr, is fixed in version 26.12.22.",
   "plain": "W3C, a web standards body, says an attacker broke into some of its internal systems and could read data including scrambled account passwords. It has reset all account passwords.",
   "exec": "W3C says an attacker could read member and participant records and some mailboxes, and that it has no evidence so far of misuse.",
-  "action": "W3C advises changing your W3C password and any reused copy, confirming requests to change bank details or pay urgently through a trusted channel, and watching for phishing.",
+  "action": "The Hacker News reports the maintainers' advice: Nu HTML Checker operators should upgrade to version 26.12.22 and treat an exposed server as possibly compromised. W3C advises changing your W3C password and any reused copy.",
   "impact": "According to W3C, hashed passwords, internal databases including member and participant records, some staff and board mailboxes, internal documents, support tickets, source code and configurations could be read. The HTML validator and other validator services are offline or suspended.",
   "products": [
     "Nu HTML Checker"
@@ -40,7 +40,8 @@
   ],
   "cves": [],
   "tags": [
-    "data-breach"
+    "data-breach",
+    "rce"
   ],
   "sources": [
     {
@@ -60,22 +61,36 @@
       "url": "https://www.ithome.com/1/045/949.htm",
       "published": "2026-12-22",
       "read_depth": "full"
+    },
+    {
+      "name": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/hacker-breaches-w3c-via-critical-html.html",
+      "published": "2026-12-22",
+      "read_depth": "full"
     }
   ],
   "source_tier": "primary",
   "validation": {
     "state": "corroborated",
-    "checked_at": "2026-12-22T15:20:58Z",
-    "note": "W3C (primary source: blog post and status page) and IT Home (China) each state the intrusion; IT Home relays W3C's account and is not independent of it."
+    "checked_at": "2026-12-22T18:19:05Z",
+    "note": "W3C (primary source: blog post and status page), IT Home (China) and The Hacker News each state the intrusion; the latter two relay W3C's account. The fixed version is from The Hacker News; the GitHub advisory could not be read."
   },
   "evidence": [
     {
       "url": "https://www.w3.org/blog/2026/security-incident-of-19-20-december-2026/",
       "quote": "On 19 and 20 December 2026, an attacker gained unauthorized access to part of W3C’s internal infrastructure."
+    },
+    {
+      "url": "https://www.w3.org/blog/2026/security-incident-of-19-20-december-2026/",
+      "quote": "over the next 32 hours, they moved to other internal systems."
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/hacker-breaches-w3c-via-critical-html.html",
+      "quote": "The fix is in version 26.12.22."
     }
   ],
   "first_seen": "2026-12-22T15:20:58Z",
-  "updated_at": "2026-12-22T15:25:33Z",
+  "updated_at": "2026-12-22T18:19:05Z",
   "review": {
     "state": "corrected",
     "at": "2026-12-22T15:25:50Z",

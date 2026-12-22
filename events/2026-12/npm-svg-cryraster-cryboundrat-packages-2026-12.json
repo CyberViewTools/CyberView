@@ -4,12 +4,12 @@
   "severity": 2,
   "status": "developing",
   "date": "2026-12-18",
-  "date_note": "Cyber Press says the packages appeared on 18 December 2026; its own page is dated 21 December 2026.",
+  "date_note": "SafeDep's post says the packages were published on 18 December 2026.",
   "org": "npm",
-  "summary": "According to SafeDep, as relayed by Cyber Press, two public npm packages appeared on 18 December under the account lofy0001. raster-svg hid an encrypted Windows installer in an SVG logo and raster-decode recovers it. SafeDep links the campaign, which it calls CryRaster, to the CryBound remote access trojan. Neither public package ran the installer automatically, and researchers found no packages depending on them.",
-  "plain": "SafeDep says an npm package hid a Windows installer inside an image file and a companion package recovers it. Neither ran it on their own, and researchers found nothing that depended on them.",
-  "exec": "SafeDep reports npm packages carrying a hidden installer for the CryBound trojan; researchers found no packages depending on them.",
-  "action": "General advice: check whether raster-svg@1.0.0 or raster-decode@1.0.0, the indicators Cyber Press lists, appear in your projects or dependency trees.",
+  "summary": "According to SafeDep, a new npm account, lofy0001, published packages on 18 December that hid an encrypted 64 MB Windows installer in raster-svg's SVG logo, which raster-decode recovers. The final stage, the CryBound remote access trojan, steals Discord accounts, browser passwords and cookies, and cryptocurrency wallets, SafeDep says. Neither public package runs anything on install, and deps.dev listed no dependents.",
+  "plain": "SafeDep says an npm package hid a Windows installer inside an image file and a companion package recovers it. The malware it leads to steals passwords and crypto wallets. Neither package runs it on install.",
+  "exec": "SafeDep reports npm packages carrying a hidden installer for the CryBound trojan, which steals passwords and cryptocurrency wallets.",
+  "action": "SafeDep advises removing raster-svg and raster-decode; if the installer ran, treat the Windows host as compromised and, from a clean device, change Discord and saved browser passwords, redo Discord two-factor, end sessions and move cryptocurrency to a new wallet.",
   "attack": [
     "supply-chain",
     "malware"
@@ -41,6 +41,12 @@
   "geo_basis": "No location is stated on the page read; the United States is shown as a placeholder only",
   "sources": [
     {
+      "name": "SafeDep",
+      "url": "https://safedep.io/blog/raster-svg-npm-svg-dropper",
+      "published": "2026-12-18",
+      "read_depth": "full"
+    },
+    {
       "name": "Cyber Press",
       "url": "https://cyberpress.org/npm-svgs-conceal-password-stealer/",
       "published": "2026-12-21",
@@ -61,18 +67,22 @@
   ],
   "evidence": [
     {
-      "url": "https://cyberpress.org/npm-svgs-conceal-password-stealer/",
-      "quote": "Neither public package automatically ran the installer, an important distinction for teams assessing exposure."
+      "url": "https://safedep.io/blog/raster-svg-npm-svg-dropper",
+      "quote": "Its <metadata> block contains an encrypted 64 MB Windows installer."
+    },
+    {
+      "url": "https://safedep.io/blog/raster-svg-npm-svg-dropper",
+      "quote": "No public package runs anything."
     }
   ],
   "validation": {
     "state": "corroborated",
-    "checked_at": "2026-12-21T12:15:26Z",
-    "note": "Cyber Press, GBHackers and Cyber Security News each report SafeDep's analysis of the two packages; SafeDep's own post was not read, so all three relay one researcher."
+    "checked_at": "2026-12-22T14:04:20Z",
+    "note": "SafeDep's own post was read; Cyber Press, GBHackers and Cyber Security News report its analysis, so the findings rest on one researcher."
   },
   "source_tier": "established",
   "first_seen": "2026-12-21T07:12:24Z",
-  "updated_at": "2026-12-21T12:15:26Z",
+  "updated_at": "2026-12-22T14:04:20Z",
   "review": {
     "state": "passed",
     "at": "2026-12-21T12:21:08Z",

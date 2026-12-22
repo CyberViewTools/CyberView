@@ -23,10 +23,10 @@
   "tags": [
     "malware"
   ],
-  "summary": "Dev.ua, citing Cyber Press, reports that malware researcher Robin Dost analyzed files a group called DoberGroup uploaded to MalwareBazaar. The fake 'Ukrainian Queens' app has an Android version that installs CamelSpy, which takes contacts, call logs, location and all images, and a Windows version that installs the SilentLoop PowerShell backdoor. The researcher links it to UAC-0244 with medium-to-high confidence. The number of infected devices is unknown.",
+  "summary": "Dev.ua, citing Cyber Press, reports that malware researcher Robin Dost analyzed files a group called DoberGroup uploaded to MalwareBazaar. The fake 'Ukrainian Queens' app installs CamelSpy on Android, which takes contacts, call logs, location and all images, and the SilentLoop PowerShell backdoor on Windows, where SOC Prime says a Python-based reverse SOCKS5 proxy also arrives. The researcher links it to UAC-0244 with medium-to-high confidence. The number of infected devices is unknown.",
   "plain": "A fake dating app called 'Ukrainian Queens' reportedly installs spyware that takes photos and contacts on Android, and a backdoor on Windows. The number of victims is unknown.",
   "exec": "A researcher's analysis, relayed by dev.ua, says the fake dating app installs data-stealing malware on Android and a backdoor on Windows; the number of victims is unknown.",
-  "action": "Dev.ua lists indicators for Windows: check for a scheduled task named MicrosoftEdgeUpdateMachineUA and review the log file C:\\ProgramData\\ua\\client.log.",
+  "action": "Check Windows for a scheduled task named MicrosoftEdgeUpdateMachineUA and the log file C:\\ProgramData\\ua\\client.log, as dev.ua lists; SOC Prime advises isolating compromised Windows and Android devices immediately.",
   "sources": [
     {
       "name": "Dev.ua",
@@ -37,6 +37,11 @@
       "name": "GBHackers",
       "url": "https://gbhackers.com/fake-ukrainian-dating-app/",
       "published": "2026-12-14"
+    },
+    {
+      "name": "SOC Prime",
+      "url": "https://socprime.com/active-threats/uac-0244s-ukrainian-queens-campaign-dating-themed-lures-deliver-silentloop/",
+      "published": "2026-12-17"
     }
   ],
   "evidence": [],
@@ -57,7 +62,7 @@
     "basis": "inferred"
   },
   "first_seen": "2026-12-14T15:05:17Z",
-  "updated_at": "2026-12-14T17:44:12Z",
+  "updated_at": "2026-12-22T12:42:43Z",
   "review": {
     "state": "passed",
     "at": "2026-12-14T17:47:44Z",

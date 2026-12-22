@@ -23,10 +23,10 @@
     "basis": "inferred"
   },
   "actor": "",
-  "summary": "According to Shelly's announcements as relayed by heise, unauthorized third parties accessed part of its IT infrastructure that runs Shelly Cloud, including backup copies of the cloud account database holding email addresses and device IP addresses. heise's English article adds stored passwords were hashed. Winfuture says Shelly stopped the attack the same day, found no manipulated firmware, paused firmware updates and has not said how many accounts are affected. Users must reset passwords.",
+  "summary": "Shelly says unauthorized third parties accessed part of its IT infrastructure running Shelly Cloud, heise reports. Netzwelt says the attackers copied database backups before access was blocked, holding email addresses, device IP addresses and, apparently, encrypted or obfuscated passwords. Winfuture says Shelly found no manipulated firmware, paused firmware updates and has not said how many accounts are affected. Users must reset passwords.",
   "plain": "Shelly says outsiders got into part of the systems behind its cloud service. Users are asked to set a new password in the Shelly app.",
-  "exec": "Shelly says backups with customer email and device IP addresses were accessed, and it has paused firmware updates.",
-  "action": "Shelly advises changing the password in the Shelly app (not via links in emails or messages), changing it elsewhere if reused, installing firmware only through the official app or device interface, and re-linking cloud integrations.",
+  "exec": "Netzwelt says attackers copied backups holding customer email and device IP addresses; Shelly has paused firmware updates.",
+  "action": "Shelly advises, according to Netzwelt: update the Shelly Smart Control app to 4.1.15 and set a new password, change it elsewhere if reused, reconnect cloud integrations and install updates only through official channels.",
   "attack": [
     "unauthorized access"
   ],
@@ -63,22 +63,36 @@
       "name": "Winfuture",
       "url": "https://winfuture.de/news,163441.html",
       "published": "2026-12-20"
+    },
+    {
+      "name": "Netzwelt",
+      "url": "https://www.netzwelt.de/news/262459-cyberangriff-shelly-smart-home-geraete-herstellers-nutzt-muss-handeln.html",
+      "published": "2026-12-22",
+      "read_depth": "full"
     }
   ],
   "evidence": [
     {
       "url": "https://www.heise.de/news/Shelly-Cloud-Ruecksetzen-der-Zugangsdaten-nach-Cybervorfall-11566942.html",
       "quote": "Die enthalten E-Mail-Adressen und IP-Adressen von Shelly-Geräten."
+    },
+    {
+      "url": "https://www.netzwelt.de/news/262459-cyberangriff-shelly-smart-home-geraete-herstellers-nutzt-muss-handeln.html",
+      "quote": "Bevor das passiert ist, konnten die Angreifer aber schon Sicherungskopien der Datenbank abgreifen."
+    },
+    {
+      "url": "https://www.netzwelt.de/news/262459-cyberangriff-shelly-smart-home-geraete-herstellers-nutzt-muss-handeln.html",
+      "quote": "Dafür solltet ihr zuerst die App Shelly Smart Control auf Version 4.1.15 updaten."
     }
   ],
   "source_tier": "established",
   "validation": {
     "state": "single_source",
-    "checked_at": "2026-12-19T13:14:00Z",
-    "note": "heise (partly paywalled; visible text read) and ComputerBase both relay Shelly's own forum announcement, so they are one underlying statement; no independent confirmation or Shelly original was read."
+    "checked_at": "2026-12-22T12:43:05Z",
+    "note": "heise, ComputerBase and Netzwelt relay Shelly's own forum announcement, so they are one underlying statement; Shelly's notice itself answered 403 and was not read."
   },
   "first_seen": "2026-12-19T13:14:00Z",
-  "updated_at": "2026-12-21T11:06:34Z",
+  "updated_at": "2026-12-22T12:43:05Z",
   "review": {
     "state": "passed",
     "at": "2026-12-21T11:12:14Z",

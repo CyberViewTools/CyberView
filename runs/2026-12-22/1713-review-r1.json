@@ -1,0 +1,27 @@
+{
+  "job": "review-r1",
+  "started_at": "2026-12-22T17:12:00Z",
+  "finished_at": "2026-12-22T17:13:19Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "reviewed": [
+    {
+      "id": "kir-szafir-sales-service-hack-customer-data-2026-12",
+      "verdict": "corrected",
+      "note": "attribution: exec gave health data as possibly exposed without saying who; of the pages read only the PAP report (nettg.pl) lists it, so exec now says PAP reports."
+    }
+  ],
+  "pages_read": [
+    {"url": "https://sekurak.pl/incydent-bezpieczenstwa-w-krajowej-izbie-rozliczeniowej-kir-wyciek-danych-osobowych-w-tym-numerow-dokumentow-tozsamosci/", "title": "Sekurak: KIR security incident", "used_in": "kir-szafir-sales-service-hack-customer-data-2026-12"},
+    {"url": "https://itwiz.pl/cyberatak-na-kir-wyciekly-dane-klientow-w-tym-pesel/", "title": "ITwiz: cyberattack on KIR", "used_in": "kir-szafir-sales-service-hack-customer-data-2026-12"},
+    {"url": "https://nettg.pl/krajowa-izba-rozliczeniowa-wskutek-cyberataku-wyciekly-dane-czesci-klientow", "title": "nettg.pl (PAP): KIR customer data leaked", "used_in": "kir-szafir-sales-service-hack-customer-data-2026-12"}
+  ],
+  "added": [],
+  "updated": ["kir-szafir-sales-service-hack-customer-data-2026-12"],
+  "skipped": [],
+  "open_leads": [
+    {"title": "KIR's own incident notice", "url": "https://elektronicznypodpis.pl/", "note": "Front page failed to load (connection reset, one try), so the notice is still unread. It would settle whether health data is in KIR's list, which the PAP report includes and the Sekurak and ITwiz summaries do not.", "priority": "medium"}
+  ],
+  "failed_sites": ["elektronicznypodpis.pl (ECONNRESET, one try, not retried)"],
+  "notes": "Worker guard refused one Bash call (shell variable expansion inside double quotes; the call combined a sed edit of the event file, review.mjs corrected, validate.mjs and build.mjs). Nothing in it ran. sed is not a permitted worker command and should not have been used. The record was then edited with the Edit tool under data/ and the listed scripts were run one per call. Page reads were WebFetch summaries, not full text; the record has no evidence quotes to check. build.mjs --check passed with warnings on other events; none for this event were seen in the printed lines."
+}

@@ -1,18 +1,16 @@
 {
-  "title": "Attacker reportedly drains USDC from Saros AMM pools on Solana through its token-rescue instruction",
+  "title": "Saros reportedly says USDC moved from its Solana pools was not a hack, after Blockaid flagged an exploit",
   "date": "2026-12-21",
   "date_note": "Live Bitcoin News says the calls were made on 21 December; the page gives no earlier day.",
   "category": "incident",
   "status": "developing",
-  "severity": 2,
-  "summary": "Live Bitcoin News reports that an attacker used Saros's token-rescue instruction to pull USDC out of the Solana AMM's liquidity pools. It says about 135,600 USDC was in the attacker's wallet by 07:06 UTC after 25 calls. Blockaid flagged the exploit, the report says; no statement from Saros had surfaced by then and the cause was not stated.",
-  "plain": "A report says an attacker used a rescue function in Saros's Solana pools to take USDC. About 135,600 USDC was in the attacker's wallet. Saros had not commented.",
-  "exec": "Live Bitcoin News reports about 135,600 USDC drained from Saros AMM pools; Saros had not commented at the time.",
+  "severity": 1,
+  "summary": "Live Bitcoin News reported that Blockaid flagged an exploit as USDC left Saros's Solana AMM pools through a token-rescue instruction, with about 135,600 USDC in one wallet after 25 calls. KuCoin Insight later reported that Saros says it was not a hack: its own team upgraded the legacy pool contract to recover stuck liquidity.",
+  "plain": "A security firm flagged USDC leaving Saros's Solana pools as an attack. A later report says Saros denies any hack and says its own team was recovering stuck funds.",
+  "exec": "About 135,600 USDC left Saros pools; KuCoin Insight reports Saros says its own team moved it to recover stuck liquidity, not a hack.",
   "action": "No action needed; for awareness.",
   "actor": null,
-  "attack": [
-    "smart-contract exploit"
-  ],
+  "attack": [],
   "products": [
     "Saros AMM"
   ],
@@ -31,8 +29,8 @@
   },
   "validation": {
     "state": "single_source",
-    "checked_at": "2026-12-21T08:57:23Z",
-    "note": "Only Live Bitcoin News could be read; a search for a second source or a Saros or Blockaid statement found none."
+    "checked_at": "2026-12-22T20:01:02Z",
+    "note": "Live Bitcoin News and KuCoin Insight both report the movement of USDC; Saros's denial was read only as relayed by KuCoin Insight, not in Saros's own statement."
   },
   "source_tier": "established",
   "sources": [
@@ -41,6 +39,12 @@
       "url": "https://www.livebitcoinnews.com/saros-amm-token-rescue-exploit-solana-usdc/",
       "published": "2026-12-21",
       "read_depth": "full"
+    },
+    {
+      "name": "KuCoin Insight",
+      "url": "https://www.kucoin.com/news/insight/SOL/6b29dec833dda90007d3bc5a",
+      "published": "2026-12-22",
+      "read_depth": "full"
     }
   ],
   "geo_basis": "The source names no location for Saros.",
@@ -48,7 +52,7 @@
   "lat": null,
   "lng": null,
   "first_seen": "2026-12-21T08:57:23Z",
-  "updated_at": "2026-12-21T08:57:23Z",
+  "updated_at": "2026-12-22T20:01:02Z",
   "evidence": [
     {
       "url": "https://www.livebitcoinnews.com/saros-amm-token-rescue-exploit-solana-usdc/",
@@ -59,8 +63,8 @@
       "quote": "The last call landed at 07:03 UTC, bringing the count to 25 calls."
     },
     {
-      "url": "https://www.livebitcoinnews.com/saros-amm-token-rescue-exploit-solana-usdc/",
-      "quote": "No statement from Saros had surfaced by 07:06 UTC."
+      "url": "https://www.kucoin.com/news/insight/SOL/6b29dec833dda90007d3bc5a",
+      "quote": "Saros says it wasn't a hack — their own team upgraded the legacy pool contract to recover stuck liquidity."
     }
   ],
   "review": {

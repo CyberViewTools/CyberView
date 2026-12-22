@@ -1,9 +1,9 @@
 {
-  "title": "Popup Maker WordPress plugin's admin-notice feed reportedly poisoned to install a backdoor",
+  "title": "Popup Maker says its WordPress plugin's notice feed was compromised and could install a backdoor",
   "date": "2026-12-14",
   "date_note": "The page gives only its publication day, 14 December, and says Wordfence found the official feed still serving the malicious notice that day.",
   "category": "incident",
-  "status": "developing",
+  "status": "confirmed",
   "severity": 2,
   "country": "",
   "region": "global",
@@ -26,10 +26,10 @@
     "supply-chain",
     "malware"
   ],
-  "summary": "Cybersecurity News, heise and Security.nl, relaying Wordfence, report that attackers abused the Popup Maker notice feed to run script on wp-admin pages and install a backdoor plugin. Affected: Popup Maker Core 1.17.1 through 1.24.0; 1.25.0 removes the feed. Security.nl says attacks were first seen on 13 December. Detik Inet reports that the Popup Maker team said on Reddit that it had removed the malicious notification and that its investigation into the origin continues.",
-  "plain": "Cybersecurity News, heise and Security.nl, citing Wordfence, report that a poisoned notice feed in the Popup Maker WordPress plugin installed a backdoor on sites. Versions 1.17.1 through 1.24.0 are affected; 1.25.0 removes the feed.",
-  "exec": "Cybersecurity News, heise and Security.nl, citing Wordfence, report a backdoor was installed through the Popup Maker plugin's notice feed on affected WordPress sites.",
-  "action": "Per Cybersecurity News's account of Wordfence's advice: update to 1.25.0 through your host panel or WP-CLI, not wp-admin, and rotate passwords, revoke sessions and regenerate keys and salts.",
+  "summary": "Popup Maker's team says the notification feed used by older versions of its WordPress plugin was compromised, and that simply opening the dashboard could allow a malicious notice to install a backdoor. It says the malicious notices have been removed. Affected: Popup Maker Core 1.17.1 through 1.24.0; 1.25.0 had already removed the feed. Security.nl, relaying Wordfence, says attacks were first seen on 13 December.",
+  "plain": "Popup Maker's team says the notice feed used by older versions of its WordPress plugin was compromised, and opening the dashboard could allow a backdoor to be installed. Versions 1.17.1 through 1.24.0 are affected.",
+  "exec": "Popup Maker says opening the WordPress dashboard on an affected older version could allow a malicious notice to install a backdoor.",
+  "action": "Popup Maker advises updating Core to 1.25.0 or later, ideally through your host panel before opening WP Admin, and checking for unfamiliar administrators and plugins; an update alone will not remove a backdoor.",
   "sectors": {
     "values": [
       "cross-sector"
@@ -41,6 +41,11 @@
     "basis": "inferred"
   },
   "sources": [
+    {
+      "name": "Popup Maker",
+      "url": "https://wppopupmaker.com/announcements/security-update-for-sites-running-older-versions-of-popup-maker/",
+      "published": "2026-12-16"
+    },
     {
       "name": "Cybersecurity News",
       "url": "https://securityonline.info/popup-maker-supply-chain-attack/",
@@ -64,14 +69,14 @@
     }
   ],
   "evidence": [],
-  "source_tier": "established",
+  "source_tier": "primary",
   "validation": {
     "state": "corroborated",
-    "checked_at": "2026-12-14T09:44:25Z",
-    "note": "Cybersecurity News, heise and Security.nl are independent publishers that each state the core fact, relaying Wordfence; the Wordfence original was not read."
+    "checked_at": "2026-12-22T20:01:30Z",
+    "note": "Popup Maker's own 16 December announcement confirms the compromised notice feed. Cybersecurity News, heise and Security.nl are independent publishers that each state the core fact, relaying Wordfence; the Wordfence original was not read."
   },
   "first_seen": "2026-12-14T05:47:29Z",
-  "updated_at": "2026-12-15T02:22:20Z",
+  "updated_at": "2026-12-22T20:01:30Z",
   "checked_at": "2026-12-14T05:47:29Z",
   "review": {
     "state": "passed",

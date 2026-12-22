@@ -30,10 +30,10 @@
   "lat": null,
   "lng": null,
   "sector": "Technology",
-  "summary": "Notebookcheck reports that a researcher published unpatched flaws and exploit code for MediaTek's mt_wifi Wi-Fi driver. The most serious reportedly lets a nearby attacker join a WPA2 or WPA3 network without the password. A Qiita author could not reproduce them on one GL.iNet router. The researcher's 19 December oss-sec post says GL.iNet firmware 4.11.5 fixes some of the issues, but others remain, including some in MediaTek's own source.",
+  "summary": "Notebookcheck reports that a researcher published unpatched flaws and exploit code for MediaTek's mt_wifi Wi-Fi driver; the worst reportedly lets a nearby attacker join WPA2 or WPA3 networks without the password. A Qiita author could not reproduce them on one GL.iNet router. A GL.iNet forum post says MT6000 firmware 4.11.5 patches driver flaws, but the researcher's 19 December oss-sec post says some issues remain, including some in MediaTek's own source.",
   "plain": "A researcher published flaws and exploit code for a MediaTek Wi-Fi driver, and the worst reportedly lets someone nearby join a router's network without the password, according to Notebookcheck.",
   "exec": "Routers from several brands that use this MediaTek driver may let nearby attackers onto the network, according to Notebookcheck.",
-  "action": "The researcher, as reported by Notebookcheck, recommends switching to OpenWrt where the router supports it. As relayed by Piyolog, the researcher also advises applying a GL.iNet update once one is released.",
+  "action": "The researcher's 19 December post recommends moving to OpenWrt with the mt76 driver. A GL.iNet forum post announces firmware 4.11.5 for the MT6000, with other affected models to follow; the researcher says it fixes only some issues.",
   "impact": "",
   "source_tier": "established",
   "sources": [
@@ -66,13 +66,18 @@
       "name": "oss-security",
       "url": "https://seclists.org/oss-sec/2026/q4/1247",
       "published": "2026-12-19"
+    },
+    {
+      "name": "GL.iNet forum",
+      "url": "https://forum.gl-inet.com/t/wifi-auth-bypass-and-other-vulnerabilities-in-the-mediatek-wifi-driver/73842?page=5",
+      "published": "2026-12-18"
     }
   ],
   "evidence": [],
   "validation": {
     "state": "corroborated",
     "checked_at": "2026-12-14T11:45:28Z",
-    "note": "Notebookcheck and GBHackers each state that the researcher's flaws let an attacker join WPA2/WPA3 networks without the password. GBHackers names the researcher as Mohammed al-Ramadany (oss-sec post) and does not report a MediaTek response. iXBT relays Notebookcheck. The researcher's original post was not read; a 14 December oss-sec follow-up post (the researcher's own words) was read and gives the CVE-reserved and CERT/CC status. 17 Dec: piyolog (a Japanese blog relaying GL.iNet's forum replies; the forum itself was not read) and a Qiita test on one router were also read."
+    "note": "Notebookcheck and GBHackers each state that the researcher's flaws let an attacker join WPA2/WPA3 networks without the password. GBHackers names the researcher as Mohammed al-Ramadany (oss-sec post) and does not report a MediaTek response. iXBT relays Notebookcheck. The researcher's original post was not read; a 14 December oss-sec follow-up post (the researcher's own words) was read and gives the CVE-reserved and CERT/CC status. 17 Dec: piyolog (a Japanese blog relaying GL.iNet's forum replies; the forum itself was not read) and a Qiita test on one router were also read. 22 Dec: the GL.iNet forum thread was read; its 18 December posts announce firmware 4.11.5."
   },
   "sectors": {
     "values": [
@@ -85,7 +90,7 @@
     "basis": "inferred"
   },
   "first_seen": "2026-12-12T22:32:23Z",
-  "updated_at": "2026-12-19T00:58:00Z",
+  "updated_at": "2026-12-22T20:01:30Z",
   "review": {
     "state": "passed",
     "at": "2026-12-19T01:01:49Z",

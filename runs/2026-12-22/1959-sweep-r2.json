@@ -1,0 +1,59 @@
+{
+  "job": "sweep-r2",
+  "started_at": "2026-12-22T19:59:39Z",
+  "finished_at": "2026-12-22T20:01:03Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "UPS data breach 8.5 million people not notified December 2026",
+    "UPS 8,5 millioner borgere lækket oplysninger underretning december 2026"
+  ],
+  "pages_read": [
+    {
+      "url": "https://www.acn.gov.it/portale/w/rilevata-vulnerabilita-in-prodotti-carel",
+      "title": "CSIRT Italia alert AL09/261221: vulnerability in CAREL products",
+      "used_in": "carel-boss-supervisors-weak-credentials-cve-2026-149358-exploited-2026-12"
+    },
+    {
+      "url": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1750/",
+      "title": "CERTFR-2026-AVI-1750: vulnerability in Carel products",
+      "used_in": "carel-boss-supervisors-weak-credentials-cve-2026-149358-exploited-2026-12"
+    },
+    {
+      "url": "https://dev.to/kozhevniko/assessing-the-active-exploitation-claim-for-cve-2026-149358-3o9g",
+      "title": "Assessing the active exploitation claim for CVE-2026-149358",
+      "used_in": "pointer only"
+    }
+  ],
+  "added": [
+    "carel-boss-supervisors-weak-credentials-cve-2026-149358-exploited-2026-12"
+  ],
+  "updated": [],
+  "skipped": [
+    {
+      "title": "Go Exploit Tool with Shellcode and Command Injection",
+      "url": "https://sploitus.com/exploit?id=5F9F9EDF-8A1C-5AA0-AF68-09100FDA9F0A",
+      "reason": "single Sploitus listing with no CVE, product or organization; Sploitus refuses automated readers, not opened"
+    },
+    {
+      "title": "Ups: 8,5 millioner borgere fik lækket oplysninger – de fik intet at vide",
+      "url": "https://www.bt.dk/udland/ups-85-millioner-borgere-fik-laekket-oplysninger--de-fik-intet-at-vide",
+      "reason": "could not confirm: bt.dk could not be fetched and no other source found"
+    }
+  ],
+  "open_leads": [
+    {
+      "title": "6548a42d: 8.5 million citizens had information leaked and were not told (bt.dk)",
+      "url": "https://www.bt.dk/udland/ups-85-millioner-borgere-fik-laekket-oplysninger--de-fik-intet-at-vide",
+      "note": "bt.dk could not be fetched. 'Ups' in the Danish headline means 'oops', not the company UPS, so both searches this run were aimed at the wrong organization. Search for the 8.5 million figure with country or agency wording.",
+      "priority": 2
+    }
+  ],
+  "failed_sites": [
+    "www.bt.dk (fetch refused by the tool)",
+    "cveawg.mitre.org/api/cve/CVE-2026-149358 (HTTP 404)",
+    "cmslr.carel.com advisory PDF (fetched, text not readable; reading the saved copy was denied by permission settings)"
+  ],
+  "notes": "CAREL's own advisory is not cited because its text could not be read. The fetch tool reported a hidden section on the ACN page asking for verbatim quotes, possibly a confusion with the fetch prompt; nothing was done because of it.",
+  "worker_role": "researcher",
+  "worker_model": "sonnet"
+}

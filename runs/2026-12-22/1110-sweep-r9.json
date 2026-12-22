@@ -1,0 +1,60 @@
+{
+  "job": "sweep-r9",
+  "started_at": "2026-12-22T11:10:27Z",
+  "finished_at": "2026-12-22T11:12:40Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "HCL Commerce security bulletin CVE-2026-107939 information disclosure Transaction Server",
+    "HCL Commerce KB0135504 unauthenticated user profile information vulnerability advisory"
+  ],
+  "pages_read": [
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-156852",
+      "title": "CVE record CVE-2026-156852",
+      "used_in": "knot-dns-compression-pointer-dos-cve-2026-156850-2026-12"
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-156851",
+      "title": "CVE record CVE-2026-156851",
+      "used_in": "knot-dns-compression-pointer-dos-cve-2026-156850-2026-12"
+    },
+    {
+      "url": "https://www.knot-dns.cz/2026-10-21-version-362.html",
+      "title": "Knot DNS 3.6.2 release notes",
+      "used_in": "knot-dns-compression-pointer-dos-cve-2026-156850-2026-12"
+    },
+    {
+      "url": "https://www.vulncheck.com/advisories/knot-dns-3.4.0-before-3.5.10-and-3.6.0-before-3.6.2-dos-via-knot-tls-send",
+      "title": "VulnCheck advisory for CVE-2026-156852",
+      "used_in": "knot-dns-compression-pointer-dos-cve-2026-156850-2026-12"
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-107939",
+      "title": "CVE record CVE-2026-107939",
+      "used_in": ""
+    },
+    {
+      "url": "https://support.hcl-software.com/csm?id=kb_article&sysparm_article=KB0135504",
+      "title": "HCL bulletin for CVE-2026-107939 (only the title loaded)",
+      "used_in": ""
+    }
+  ],
+  "added": [],
+  "updated": [
+    "knot-dns-compression-pointer-dos-cve-2026-156850-2026-12"
+  ],
+  "skipped": [
+    {
+      "title": "CVE-2026-107939 HCL Commerce information disclosure",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-107939",
+      "reason": "The record and pages read give no exploitation, public exploit code or urgent official notice; wide use not established"
+    }
+  ],
+  "open_leads": [],
+  "failed_sites": [
+    "support.hcl-software.com (bulletin body did not load, title only)"
+  ],
+  "notes": "Added CVE-2026-156852 and CVE-2026-156851 to the existing Knot DNS event instead of creating a second one. The worker guard refused one Bash call (a heredoc redirect writing a Python edit script to /tmp); it was not retried, and the event was edited with the file write tool under data/. build.mjs --check passed.",
+  "worker_role": "researcher-deep",
+  "worker_model": "sonnet"
+}

@@ -17,18 +17,22 @@
     "Microsoft Windows",
     "Apache HTTP Server",
     "Apache Tomcat",
-    "Vercel Next.js"
+    "Vercel Next.js",
+    "Veeam Service Provider Console",
+    "F5 BIG-IP",
+    "Zyxel firewalls",
+    "Grafana"
   ],
   "severity": 3,
   "status": "confirmed",
   "source_tier": "primary",
   "first_seen": "2026-12-17T05:46:29Z",
-  "updated_at": "2026-12-20T15:18:43Z",
+  "updated_at": "2026-12-22T15:40:39Z",
   "pin_type": "none",
   "validation": {
     "state": "corroborated",
     "checked_at": "2026-12-17T05:46:30Z",
-    "note": "CISA's own catalogue (primary) shows entries added on 2026-12-16 with due dates of 2026-12-19 and 2026-12-30; Korea IT Daily reports the count of 22 and the BOD 26-04 context. A search found no second publisher for the count; the catalogue page read showed only 20 of the entries."
+    "note": "CISA's own catalogue (primary) shows entries added on 2026-12-16 with due dates of 2026-12-19 and 2026-12-30; Korea IT Daily and Security Insider each report the count of 22. The catalogue page shows only part of the entries."
   },
   "surface": {
     "value": "unknown",
@@ -43,9 +47,9 @@
   "lat": 38.8977,
   "lng": -77.0365,
   "geo_basis": "agency that published the catalogue entries; the flaws are in vendor products with no victim location stated",
-  "title": "Korea IT Daily says CISA added 22 exploited flaws to its Known Exploited Vulnerabilities catalogue, most with a 19 December due date",
-  "summary": "Korea IT Daily reports CISA listed 22 actively exploited vulnerabilities on 16 December. CISA's catalogue shows entries added that day, including Cisco ASA/FTD, FortiWeb, SAP NetWeaver, Windows, Apache and Next.js, due 19 December for most and 30 December for others. Borns IT Blog, relaying Cisco's advisory, says Cisco released updates for the ASA/FTD flaw and offers no workarounds. Help Net Security says Cisco became aware of exploitation of that flaw in November.",
-  "plain": "CISA listed 22 more flaws as exploited, according to Korea IT Daily. Most carry a 19 December deadline for US federal agencies.",
+  "title": "CISA added 22 exploited flaws to its Known Exploited Vulnerabilities catalogue; Korea IT Daily says 18 are due 19 December",
+  "summary": "Korea IT Daily and Security Insider report that CISA added 22 exploited vulnerabilities on 16 December; Korea IT Daily says 18 are due 19 December and four on 30 December. CISA's catalogue entries include Cisco ASA/FTD, FortiWeb and Windows; Security Insider also lists SAP NetWeaver, Veeam and F5 BIG-IP. Borns IT Blog, relaying Cisco, says updates fix the ASA/FTD flaw, with no workarounds; Help Net Security says Cisco learned of its exploitation in November.",
+  "plain": "CISA added 22 exploited flaws to its list, two news outlets report. Korea IT Daily says 18 of them have a 19 December deadline.",
   "exec": "Exploited flaws in firewalls, VPNs and web servers are on CISA's list, with short federal patch deadlines.",
   "action": "General advice: check the catalogue entries against your products and apply each vendor's fix; Korea IT Daily advises checking for abnormal admin accounts and leaked authentication keys as well as patching.",
   "tags": [],
@@ -80,9 +84,23 @@
       "url": "https://borncity.com/blog/2026/12/17/cve-2026-131524-bei-cisco-firewalls-asa-ftd-brennt-die-huette-cvss-10-0/",
       "published": "2026-12-17",
       "read_depth": "full"
+    },
+    {
+      "name": "Security Insider",
+      "url": "https://www.security-insider.de/cisa-kev-22-schwachstellen-cisco-windows-apple-chromium-a-b544055af44b5d6f7e770e3f47cb5da1/",
+      "published": "2026-12-22",
+      "read_depth": "full"
     }
   ],
   "evidence": [
+    {
+      "url": "https://www.security-insider.de/cisa-kev-22-schwachstellen-cisco-windows-apple-chromium-a-b544055af44b5d6f7e770e3f47cb5da1/",
+      "quote": "Die US-Behörde CISA hat am Mittwoch, 16. Dezember 2026, auf einen Schlag 22 Schwachstellen in ihren Katalog"
+    },
+    {
+      "url": "https://www.itdaily.kr/news/articleView.html?idxno=243749",
+      "quote": "CISA는 16일(현지시간) ‘알려진 악용 취약점(KEV)’ 목록에 22건을 추가하며 18건의 조치 시한을 이달 19일로 지정했다."
+    },
     {
       "url": "https://www.itdaily.kr/news/articleView.html?idxno=243749",
       "quote": "실제 해킹에 악용되고 있는 보안 취약점 22건을 한 번에 경고 목록에 올렸다."

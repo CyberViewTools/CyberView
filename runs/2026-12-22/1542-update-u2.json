@@ -1,0 +1,68 @@
+{
+  "job": "update-u2",
+  "started_at": "2026-12-22T15:40:13Z",
+  "finished_at": "2026-12-22T15:42:09Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "AU10TIX statement unauthorized access November 25 verification links",
+    "AU10TIX security update December 5 2026 (au10tix.com)"
+  ],
+  "pages_read": [
+    {
+      "url": "https://dev.to/loginsoft/tenant-isolation-lessons-from-the-coinbase-au10tix-breach-a04",
+      "title": "Tenant Isolation Lessons from the Coinbase AU10TIX Breach",
+      "used_in": "lead for coinbase-au10tix-customer-data-breach-2026-12"
+    },
+    {
+      "url": "https://www.au10tix.com/blog/security-incident-update/",
+      "title": "Security Incident Update",
+      "used_in": "coinbase-au10tix-customer-data-breach-2026-12"
+    },
+    {
+      "url": "https://www.techtarget.com/news/coinbase-drops-identity-vendor-after-third-party-breach/886529/",
+      "title": "Coinbase drops identity vendor after third-party breach",
+      "used_in": "coinbase-au10tix-customer-data-breach-2026-12"
+    },
+    {
+      "url": "https://blockchainreporter.net/coinbase-au10tix-identity-verification-incident/",
+      "title": "Coinbase AU10TIX identity verification incident",
+      "used_in": "only to find AU10TIX's own page"
+    },
+    {
+      "url": "https://www.lebensmittelzeitung.net/tech-logistik/nachrichten/datenleck-cyberangriff-auf-dienstleister-trifft-auch-flaconi-195020",
+      "title": "Cyberangriff auf Dienstleister trifft auch Flaconi",
+      "used_in": "none (paywalled teaser)"
+    },
+    {
+      "url": "https://baomoi.com/tin-tac-su-dung-ai-de-tan-cong-mang-nhung-thach-thuc-song-con-cua-nam-2027-c56822891.epi",
+      "title": "Tin tặc sử dụng AI để tấn công mạng",
+      "used_in": "none"
+    }
+  ],
+  "added": [],
+  "updated": [
+    {
+      "id": "coinbase-au10tix-customer-data-breach-2026-12",
+      "what": "Added the entry point from AU10TIX's own 5 December update (verification links from a customer account, then a since-fixed platform flaw); AU10TIX page added as first source; source_tier now primary. The dev.to page that pointed to this was not added: it is a secondary write-up and the primary page is cited instead."
+    }
+  ],
+  "unchanged": [
+    "flaconi-lampenwelt-yotpo-breach-2026-12"
+  ],
+  "unrelated": [
+    "tac-ton-bridge-exploit-bounty-2026-12"
+  ],
+  "skipped": [],
+  "open_leads": [
+    {
+      "title": "Lebensmittel Zeitung also names Flaconi in the Yotpo incident",
+      "url": "https://www.lebensmittelzeitung.net/tech-logistik/nachrichten/datenleck-cyberangriff-auf-dienstleister-trifft-auch-flaconi-195020",
+      "note": "Only the teaser is readable. It could be a second publisher for Flaconi (not Lampenwelt); the second review may wish to weigh it for the validation note, which says no second page names the shops.",
+      "priority": "low"
+    }
+  ],
+  "failed_sites": [],
+  "notes": "The worker guard refused one Bash call (a heredoc redirection to a script in /tmp used to edit the Coinbase record). It was not retried; the record was edited with the file editing tool, which writes under data/. build.mjs --check passed (5687 events valid, hygiene warnings on other events only in the lines shown).",
+  "worker_role": "updater",
+  "worker_model": "sonnet"
+}

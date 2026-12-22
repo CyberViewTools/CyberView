@@ -1,23 +1,20 @@
 {
-  "title": "HPE bulletins fix two critical flaws in iLO IPMI over LAN and EDK II PXE boot driver",
-  "date": "2026-12-21",
-  "date_note": "INCIBE-CERT's page gives 21/12/2026 as its publication day and no earlier day for the HPE bulletins.",
+  "title": "HPE fixes critical iLO IPMI over LAN flaw and other iLO vulnerabilities",
+  "date": "2026-12-18",
+  "date_note": "SecurityOnline says HPE disclosed the flaws on 18 December.",
   "category": "vuln",
   "status": "confirmed",
   "severity": 2,
   "attack": [
     "Authentication information exposure",
-    "Out-of-bounds write"
+    "Memory corruption"
   ],
   "products": [
-    "HPE Integrated Lights-Out (iLO) 5, 6 and 7",
-    "HPE Cray EX",
-    "NVIDIA GB200 NVL72 and GB300 NVL72 by HPE"
+    "HPE Integrated Lights-Out (iLO) 5, 6 and 7"
   ],
   "tags": [],
   "cves": [
     "CVE-2026-155706",
-    "CVE-2026-97631",
     "CVE-2026-155716",
     "CVE-2026-155714",
     "CVE-2026-155715"
@@ -29,29 +26,37 @@
   "lat": null,
   "lng": null,
   "sector": "Technology",
-  "summary": "INCIBE-CERT's advisory on HPE bulletins lists two critical flaws: CVE-2026-155706, where IPMI over LAN on iLO 5, 6 and 7 could expose authentication information to an unauthenticated remote attacker, and CVE-2026-97631, an out-of-bounds write in the EDK II PXE network boot driver. INCIBE-CERT's table marks both as not exploited. CERT-PY separately lists three iLO 7 flaws fixed in versions from 1.27.",
-  "plain": "HPE has released fixes for serious flaws in its server-management controllers and boot firmware. INCIBE-CERT's table marks the two critical ones as not exploited.",
-  "exec": "Server-management and boot firmware flaws rated critical by INCIBE-CERT; its table marks them as not exploited.",
-  "action": "INCIBE-CERT advises updating iLO 5 to 3.23, iLO 6 to 1.80 and iLO 7 to 1.27 or later, and keeping IPMI over LAN disabled when not in use.",
+  "summary": "According to SecurityOnline, HPE disclosed CVE-2026-155706, a critical flaw where IPMI over LAN on iLO 5, 6 and 7 may expose authentication information without authentication, and CVE-2026-155716, memory corruption in the iLO 7 Firmware Update Manager. CERT-PY lists iLO 7 versions before 1.27 as affected by CVE-2026-155716 and two other flaws. SecurityOnline quotes HPE as not aware of any exploitation at publication.",
+  "plain": "HPE has released fixes for serious flaws in the management controllers built into its servers. SecurityOnline quotes HPE as not aware of any attacks using them at publication.",
+  "exec": "Server management controllers have a flaw rated critical; SecurityOnline quotes HPE as not aware of exploitation at publication.",
+  "action": "SecurityOnline advises upgrading to iLO 7 1.27, iLO 6 1.80 or iLO 5 3.23 or later, and leaving IPMI over LAN disabled unless needed.",
   "impact": "",
   "source_tier": "established",
   "sources": [
     {
-      "name": "INCIBE-CERT",
-      "url": "https://www.incibe.es/incibe-cert/alerta-temprana/avisos/multiples-vulnerabilidades-en-productos-de-hpe-6",
-      "published": "2026-12-21"
+      "name": "SecurityOnline",
+      "url": "https://securityonline.info/hpe-ilo-vulnerabilities-cve-2026-155706-cve-2026-155716/",
+      "published": "2026-12-19",
+      "read_depth": "full"
     },
     {
       "name": "CERT-PY (Paraguay)",
       "url": "https://www.cert.gov.py/vulnerabilidades-en-productos-hpe-5/",
-      "published": "2026-12-21"
+      "published": "2026-12-21",
+      "read_depth": "full"
+    },
+    {
+      "name": "CVE Program",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-155706",
+      "published": "2026-12-18",
+      "read_depth": "full"
     }
   ],
   "evidence": [],
   "validation": {
-    "state": "disputed",
-    "checked_at": "2026-12-22T14:55:00Z",
-    "note": "Second review: source unreachable: the INCIBE-CERT page returned an error page on three tries, so the two critical CVEs, not-exploited marks, iLO 5 and 6 fixed versions and IPMI advice could not be checked. CERT-PY loads and supports only t"
+    "state": "single_source",
+    "checked_at": "2026-12-22T16:15:14Z",
+    "note": "INCIBE-CERT page still returns an error page, so it was removed with the EDK II item (CVE-2026-97631) that only it supported. Compared SecurityOnline, CERT-PY (three iLO 7 flaws before 1.27) and the CVE record for CVE-2026-155706. HPE bulletin page loads empty."
   },
   "sectors": {
     "values": [
@@ -64,7 +69,7 @@
     "basis": "inferred"
   },
   "first_seen": "2026-12-21T17:14:28Z",
-  "updated_at": "2026-12-22T14:41:18Z",
+  "updated_at": "2026-12-22T16:15:14Z",
   "review": {
     "state": "flagged",
     "at": "2026-12-22T14:55:00Z",
@@ -81,13 +86,6 @@
       "id": "CVE-2026-155706",
       "cvss": null,
       "epss": 0.00537,
-      "kev": false,
-      "kev_due": ""
-    },
-    {
-      "id": "CVE-2026-97631",
-      "cvss": null,
-      "epss": 0.01699,
       "kev": false,
       "kev_due": ""
     },

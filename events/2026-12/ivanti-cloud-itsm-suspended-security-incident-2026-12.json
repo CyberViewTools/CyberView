@@ -1,13 +1,17 @@
 {
-  "action": "Ivanti urges customers to rotate the credentials in its advisory immediately, Cyber Security News reports; that article also advises reviewing Entra service principal sign-in and audit logs for unapproved credentials.",
+  "action": "Ivanti urges customers to rotate the credentials in its advisory immediately; Microsoft advises reviewing service principal sign-ins for unusual activity and investigating unauthorized credential additions to applications, The Hacker News reports.",
   "actor": "",
   "attack": [],
   "category": "incident",
   "country": "United States",
   "cves": [],
   "date": "2026-12-21",
-  "date_note": "Both articles are dated 21 December and report the suspension as current; Ivanti's status-page time of 03:22 UTC is given without a day in the page text read.",
+  "date_note": "Ivanti's status page first posted the suspension on 21 December at 03:22 UTC. The campaign Microsoft describes began earlier, on 19 December.",
   "evidence": [
+    {
+      "url": "https://thehackernews.com/2026/12/microsoft-links-ivanti-credential-abuse.html",
+      "quote": "targeted Ivanti's service principals and application integrations created under Entra ID tenants since December 19, 2026."
+    },
     {
       "url": "https://cybersecuritynews.com/ivanti-cloud-itsm-security-incident/",
       "quote": "reporting that attackers used credentials tied to Ivanti integrations to access Microsoft 365"
@@ -29,6 +33,16 @@
   "severity": 2,
   "source_tier": "established",
   "sources": [
+    {
+      "name": "Ivanti status page",
+      "url": "https://status.ivanticloud.com/incidents/7s1snlgcr914",
+      "published": "2026-12-21"
+    },
+    {
+      "name": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/microsoft-links-ivanti-credential-abuse.html",
+      "published": "2026-12-22"
+    },
     {
       "name": "Borns IT Blog",
       "url": "https://borncity.com/blog/2026/12/21/angriffe-auf-ivanti-it-service-management-20-21-12-2026/",
@@ -56,18 +70,18 @@
     }
   ],
   "status": "confirmed",
-  "summary": "Ivanti suspended its cloud ITSM service \"to contain a Security Incident\". Ivanti says attackers accessed a database of credentials shared with the platform and used AI-driven tools including ARTEX. Cyber Security News reports Microsoft found that application credentials tied to Ivanti integrations were used to access Microsoft 365 and search mailboxes. Ivanti says a handful of customers may be affected, does not currently believe a zero-day is involved, and gives no restoration estimate.",
+  "summary": "Ivanti suspended its cloud ITSM service \"to contain a Security Incident\" and says attackers accessed a database of shared credentials, using AI-driven tools including ARTEX. Microsoft, The Hacker News reports, tracks an AI-assisted campaign as Storm-3429 that has targeted Ivanti's service principals and application integrations in Entra ID tenants since 19 December. Ivanti says a handful of customers may be affected, does not currently believe a zero-day is involved, and gives no restoration estimate.",
   "tags": [
     "ai-enabled",
     "cloud",
     "identity"
   ],
   "title": "Ivanti suspends cloud ITSM after attackers access shared credentials",
-  "updated_at": "2026-12-22T03:19:41Z",
+  "updated_at": "2026-12-22T03:44:34Z",
   "validation": {
     "state": "corroborated",
-    "checked_at": "2026-12-21T19:14:00Z",
-    "note": "The Hacker News and Decipher (separate publishers) both report Ivanti's own statement about the suspension and the credential database. Ivanti's status page itself was not read."
+    "checked_at": "2026-12-22T03:44:34Z",
+    "note": "Ivanti's status page confirms the suspension; The Hacker News and Decipher (separate publishers) report Ivanti's statement about the credential database. The Storm-3429 name rests on The Hacker News alone."
   },
   "sectors": {
     "values": [

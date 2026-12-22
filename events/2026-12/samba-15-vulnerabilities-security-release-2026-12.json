@@ -1,120 +1,134 @@
 {
-  "title": "Samba releases 4.25.4, 4.24.11 and 4.23.15 fixing 15 vulnerabilities, including a 9.8-rated memory disclosure",
-  "date": "2026-12-17",
-  "date_note": "The 17 December security release date listed on the Samba security releases page; the advisory page itself shows no publication day.",
-  "category": "vuln",
-  "status": "confirmed",
-  "severity": 3,
-  "summary": "Samba's advisory for CVE-2026-125632, rated 9.8 (CVSS 3.1), describes unauthenticated heap memory disclosure that can expose password hashes. Another, for CVE-2026-135115, rated 8.8, says a local unprivileged user can gain SYSTEM rights, which on a domain controller can lead to domain takeover. Samba advises upgrading to 4.25.4, 4.24.11 or 4.23.15 or patching promptly. Cyber Security News counts 15 vulnerabilities and says reports it reviewed did not confirm exploitation in the wild.",
-  "plain": "Samba fixed 15 flaws. The worst, rated 9.8, can leak password hashes without a login. Samba says to upgrade or patch as soon as possible.",
-  "exec": "Samba's advisory says the worst of 15 fixed flaws, rated 9.8, can leak password hashes, including a domain controller's machine password.",
-  "action": "Samba advises upgrading to 4.25.4, 4.24.11 or 4.23.15 or patching promptly, and says stolen hashes stay valid after the update, so rotate them if exploitation is suspected. For CVE-2026-135115 it gives a partial workaround: disable unprivileged user namespaces.",
-  "actor": null,
-  "attack": [
-    "memory disclosure",
-    "domain takeover",
-    "privilege escalation"
+ "title": "Samba releases 4.25.4, 4.24.11 and 4.23.15 fixing 15 vulnerabilities, two of them rated 9.8",
+ "date": "2026-12-17",
+ "date_note": "The 17 December security release date listed on the Samba security releases page; the advisory page itself shows no publication day.",
+ "category": "vuln",
+ "status": "confirmed",
+ "severity": 3,
+ "summary": "Samba's advisories rate two flaws 9.8 (CVSS 3.1): CVE-2026-125632, an unauthenticated memory disclosure that can expose password hashes, and CVE-2026-135113, a heap overflow in the domain controller's LDAP server that may allow code execution as root. CVE-2026-135115, rated 8.8, can give a local user SYSTEM rights. Samba advises upgrading to 4.25.4, 4.24.11 or 4.23.15 or patching promptly. Cyber Security News counts 15 vulnerabilities; reports it reviewed did not confirm exploitation.",
+ "plain": "Samba fixed 15 flaws. Two are rated 9.8: one can leak password hashes without a login, and one may let an attacker run code on a domain controller. Samba says to upgrade or patch promptly.",
+ "exec": "Samba says two flaws rated 9.8 can expose password hashes without a login or may allow code execution as root on domain controllers.",
+ "action": "Samba advises upgrading to 4.25.4, 4.24.11 or 4.23.15 or patching promptly, and changing exposed passwords if exploitation is suspected. It says CVE-2026-135113 has no workaround; for CVE-2026-135115, disabling unprivileged user namespaces is a partial one.",
+ "actor": null,
+ "attack": [
+  "memory disclosure",
+  "heap overflow",
+  "domain takeover",
+  "privilege escalation"
+ ],
+ "products": [
+  "Samba"
+ ],
+ "tags": [],
+ "cves": [
+  "CVE-2026-125632",
+  "CVE-2026-135113",
+  "CVE-2026-135115"
+ ],
+ "org": "Samba Team",
+ "sectors": {
+  "values": [
+   "cross-sector"
   ],
-  "products": [
-    "Samba"
-  ],
-  "tags": [],
-  "cves": [
-    "CVE-2026-125632",
-    "CVE-2026-135115"
-  ],
-  "org": "Samba Team",
-  "sectors": {
-    "values": [
-      "cross-sector"
-    ],
-    "basis": "inferred"
+  "basis": "inferred"
+ },
+ "surface": {
+  "value": "endpoint",
+  "basis": "inferred"
+ },
+ "validation": {
+  "state": "corroborated",
+  "checked_at": "2026-12-22T09:02:59Z",
+  "note": "Samba's own advisories (primary) and the Samba security releases page; Cyber Security News independently reports the release."
+ },
+ "source_tier": "primary",
+ "sources": [
+  {
+   "name": "Samba Team",
+   "url": "https://www.samba.org/samba/security/CVE-2026-125632.html",
+   "read_depth": "full"
   },
-  "surface": {
-    "value": "endpoint",
-    "basis": "inferred"
+  {
+   "name": "Samba Team (CVE-2026-135113)",
+   "url": "https://www.samba.org/samba/security/CVE-2026-135113.html",
+   "read_depth": "full"
   },
-  "validation": {
-    "state": "corroborated",
-    "checked_at": "2026-12-21T08:57:23Z",
-    "note": "Samba's own advisory (primary) and the Samba security releases page; Cyber Security News independently reports the release."
+  {
+   "name": "Samba Team (CVE-2026-135115)",
+   "url": "https://www.samba.org/samba/security/CVE-2026-135115.html",
+   "read_depth": "full"
   },
-  "source_tier": "primary",
-  "sources": [
-    {
-      "name": "Samba Team",
-      "url": "https://www.samba.org/samba/security/CVE-2026-125632.html",
-      "read_depth": "full"
-    },
-    {
-      "name": "Samba Team (CVE-2026-135115)",
-      "url": "https://www.samba.org/samba/security/CVE-2026-135115.html",
-      "read_depth": "full"
-    },
-    {
-      "name": "Samba Team (security releases)",
-      "url": "https://devel.samba.org/samba/history/security.html",
-      "read_depth": "full"
-    },
-    {
-      "name": "Cyber Security News",
-      "url": "https://cybersecuritynews.com/samba-discloses-vulnerabilities/",
-      "published": "2026-12-21",
-      "read_depth": "full"
-    }
+  {
+   "name": "Samba Team (security releases)",
+   "url": "https://devel.samba.org/samba/history/security.html",
+   "read_depth": "full"
+  },
+  {
+   "name": "Cyber Security News",
+   "url": "https://cybersecuritynews.com/samba-discloses-vulnerabilities/",
+   "published": "2026-12-21",
+   "read_depth": "full"
+  }
+ ],
+ "geo_basis": "Open-source project; no location stated.",
+ "pin_type": "country",
+ "lat": null,
+ "lng": null,
+ "first_seen": "2026-12-21T08:57:23Z",
+ "updated_at": "2026-12-22T09:02:59Z",
+ "evidence": [
+  {
+   "url": "https://cybersecuritynews.com/samba-discloses-vulnerabilities/",
+   "quote": "Samba Discloses 15 Vulnerabilities Enabling Domain Takeover, RCE and Credential Theft"
+  },
+  {
+   "url": "https://cybersecuritynews.com/samba-discloses-vulnerabilities/",
+   "quote": "CVE-2026-125632, rated 9.8 on the CVSS severity scale, exposes memory from Samba’s service control interface."
+  },
+  {
+   "url": "https://www.samba.org/samba/security/CVE-2026-135113.html",
+   "quote": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H (9.8)"
+  },
+  {
+   "url": "https://www.samba.org/samba/security/CVE-2026-125632.html",
+   "quote": "Samba administrators are advised to upgrade to these releases or apply the patch as soon as possible."
+  },
+  {
+   "url": "https://www.samba.org/samba/security/CVE-2026-125632.html",
+   "quote": "Password hashes and machine passwords stolen before the update stay valid after it."
+  },
+  {
+   "url": "https://www.samba.org/samba/security/CVE-2026-135115.html",
+   "quote": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H (8.8)"
+  }
+ ],
+ "review": {
+  "state": "corrected",
+  "at": "2026-12-22T09:04:04Z",
+  "first_at": "2026-12-21T09:02:48Z",
+  "note": "figure and duplicate: two flaws are rated 9.8, not one worst flaw; added CVE-2026-135113 and its no-workaround statement from the Samba advisory, and marked the separate LDAP record as a duplicate of this one. Checked against the Samba advisories, releases page and Cyber Security News.",
+  "flags": [
+   "source-published-partial"
   ],
-  "geo_basis": "Open-source project; no location stated.",
-  "pin_type": "country",
-  "lat": null,
-  "lng": null,
-  "first_seen": "2026-12-21T08:57:23Z",
-  "updated_at": "2026-12-22T09:00:30Z",
-  "evidence": [
-    {
-      "url": "https://cybersecuritynews.com/samba-discloses-vulnerabilities/",
-      "quote": "Samba Discloses 15 Vulnerabilities Enabling Domain Takeover, RCE and Credential Theft"
-    },
-    {
-      "url": "https://cybersecuritynews.com/samba-discloses-vulnerabilities/",
-      "quote": "CVE-2026-125632, rated 9.8 on the CVSS severity scale, exposes memory from Samba’s service control interface."
-    },
-    {
-      "url": "https://www.samba.org/samba/security/CVE-2026-125632.html",
-      "quote": "Samba administrators are advised to upgrade to these releases or apply the patch as soon as possible."
-    },
-    {
-      "url": "https://www.samba.org/samba/security/CVE-2026-125632.html",
-      "quote": "Password hashes and machine passwords stolen before the update stay valid after it."
-    },
-    {
-      "url": "https://www.samba.org/samba/security/CVE-2026-135115.html",
-      "quote": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H (8.8)"
-    }
-  ],
-  "review": {
-    "state": "passed",
-    "at": "2026-12-21T09:38:06Z",
-    "first_at": "2026-12-21T09:02:48Z",
-    "note": "Compared title, 17 Dec date, 9.8 score, fixed versions, advice, and the 15 count and no-exploitation statement against the Samba advisory, the Samba security releases page and Cyber Security News; the two Samba pages show no publication day, so source-published-partial stays",
-    "flags": [
-      "source-published-partial"
-    ]
-  },
-  "qa_checked_at": "2026-12-21T09:38:06Z",
-  "cve_meta": [
-    {
-      "id": "CVE-2026-125632",
-      "cvss": null,
-      "epss": null,
-      "kev": false,
-      "kev_due": ""
-    },
-    {
-      "id": "CVE-2026-135115",
-      "cvss": null,
-      "epss": null,
-      "kev": false,
-      "kev_due": ""
-    }
+  "categories": [
+   "figure"
   ]
+ },
+ "qa_checked_at": "2026-12-22T09:04:04Z",
+ "cve_meta": [
+  {
+   "id": "CVE-2026-125632",
+   "cvss": null,
+   "epss": null,
+   "kev": false,
+   "kev_due": ""
+  },
+  {
+   "id": "CVE-2026-135115",
+   "cvss": null,
+   "epss": null,
+   "kev": false,
+   "kev_due": ""
+  }
+ ]
 }

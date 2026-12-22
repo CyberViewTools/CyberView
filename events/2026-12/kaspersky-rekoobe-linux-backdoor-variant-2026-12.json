@@ -6,7 +6,7 @@
   "date": "2026-12-18",
   "date_note": "The Kaspersky post is dated 18 December and gives no earlier day for the analysis.",
   "first_seen": "2026-12-18T18:57:12Z",
-  "updated_at": "2026-12-22T14:47:26Z",
+  "updated_at": "2026-12-22T14:55:00Z",
   "org": "Kaspersky",
   "sector": "Cross-sector",
   "sectors": {
@@ -33,8 +33,8 @@
   ],
   "cves": [],
   "summary": "Kaspersky's GERT team says it found a new variant of the Rekoobe Linux backdoor, based on Tiny SHell, during an incident response. The sample poses as a system service, exploits no vulnerabilities and has no persistence mechanism of its own, Kaspersky says. It says APT31 is known to use Rekoobe, and other actors may use Tiny SHell. Daily CyberSecurity reports that the malware targets Linux servers across Russia, China and India.",
-  "plain": "Kaspersky describes a new version of a Linux backdoor that disguises itself as a normal system service. It gives an attacker a shell and file transfer once the attacker connects.",
-  "exec": "Kaspersky says the backdoor looks like a normal service and was found during an incident response, so deleting the file alone is not enough.",
+  "plain": "Kaspersky describes a new version of a Linux backdoor that disguises itself as a normal system service. Kaspersky says it exploits no vulnerabilities.",
+  "exec": "Kaspersky says the Linux backdoor poses as a system service and was found during an incident response.",
   "action": "Kaspersky advises saving a copy of the process executable before killing it, scanning running processes with its YARA rule, and checking cron, systemd units and RC scripts for persistence.",
   "validation": {
     "state": "corroborated",
@@ -64,11 +64,16 @@
   ],
   "evidence": [],
   "review": {
-    "state": "passed",
-    "at": "2026-12-18T19:00:11Z",
+    "state": "corrected",
+    "at": "2026-12-22T14:55:30Z",
     "first_at": "2026-12-18T19:00:11Z",
-    "note": "Compared title, date, fake process, no vulnerabilities, no persistence, APT31, advice against Securelist and SecurityLab",
-    "flags": []
+    "note": "stronger than the source: removed that deleting the file is not enough (not in the Kaspersky post) and a plain sentence not in the summary; advice, APT31 and targets match.",
+    "flags": [],
+    "categories": [
+      "overstated",
+      "unsourced",
+      "source"
+    ]
   },
-  "qa_checked_at": "2026-12-18T19:00:11Z"
+  "qa_checked_at": "2026-12-22T14:55:30Z"
 }

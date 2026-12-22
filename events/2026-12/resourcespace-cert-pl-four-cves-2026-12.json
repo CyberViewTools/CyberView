@@ -15,7 +15,7 @@
   "pin_type": "none",
   "summary": "CERT Polska published an advisory on four vulnerabilities in ResourceSpace CMS: CVE-2026-133931 (blind SQL injection, needs a high-privilege authenticated attacker), CVE-2026-133932 (open redirect on login), CVE-2026-133933 (the API dispatcher lets unauthenticated attackers call API functions and retrieve data) and CVE-2026-137790 (no brute-force protection on the login API). It credits Marcin Węgłowski and Michał Majchrowicz of the AFINE Team.",
   "plain": "CERT Polska lists four flaws in ResourceSpace CMS, one of which lets an unauthenticated attacker call API functions and retrieve data.",
-  "exec": "An unauthenticated API flaw in a content system can expose its stored data.",
+  "exec": "CERT Polska says one ResourceSpace flaw lets unauthenticated attackers call API functions and retrieve data.",
   "action": "CERT Polska's advisory lists the fixed builds: r29767, r30122, r29770 and r30267 for the four flaws; update ResourceSpace to at least the build listed for each.",
   "impact": "Four flaws in ResourceSpace CMS: SQL injection, open redirect, authentication bypass and missing brute-force protection.",
   "tags": [],
@@ -47,7 +47,7 @@
     "note": "Only CERT Polska's advisory was read; no ResourceSpace vendor page was linked from it and no second search was run for this story."
   },
   "first_seen": "2026-12-21T12:52:48Z",
-  "updated_at": "2026-12-22T14:41:18Z",
+  "updated_at": "2026-12-22T14:54:04Z",
   "sectors": {
     "values": [
       "cross-sector"
@@ -59,13 +59,17 @@
     "basis": "stated"
   },
   "review": {
-    "state": "passed",
-    "at": "2026-12-21T13:48:47Z",
+    "state": "corrected",
+    "at": "2026-12-22T14:55:01Z",
     "first_at": "2026-12-21T12:57:34Z",
-    "note": "Compared four CVEs, descriptions, fixed builds, credits and date against the CERT Polska advisory",
-    "flags": []
+    "note": "stronger than the source: the business line said stored data can be exposed, with no attribution; it now says as CERT Polska does that unauthenticated attackers can call API functions and retrieve data. CVEs, fixed builds, credits and date match",
+    "flags": [],
+    "categories": [
+      "overstated",
+      "attribution"
+    ]
   },
-  "qa_checked_at": "2026-12-21T13:48:47Z",
+  "qa_checked_at": "2026-12-22T14:55:01Z",
   "cve_meta": [
     {
       "id": "CVE-2026-133931",

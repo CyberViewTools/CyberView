@@ -33,9 +33,9 @@
     "value": "web-app",
     "basis": "inferred"
   },
-  "summary": "Drupal's advisory SA-CORE-2026-020 rates an information disclosure flaw in core's JSON:API module as critical, citing insufficient access checks. Fixes are in Drupal 12.0.1, 11.5.1, 11.4.15 and 10.6.24. On 21 December, Drupal's Security Team reported increased exploitation. It says unpatched sites with JSON:API or GraphQL enabled should assume they may have been targeted and rotate stored secrets; updating alone will not protect data already stolen.",
+  "summary": "Drupal's advisory SA-CORE-2026-020 rates an information disclosure flaw in core's JSON:API module as critical, citing insufficient access checks. Fixes are in Drupal 12.0.1, 11.5.1, 11.4.15 and 10.6.24. On 21 December, Drupal's Security Team reported increased exploitation. It says unpatched sites with JSON:API or GraphQL enabled should assume they may have been targeted and rotate stored secrets; updating alone will not protect data that may already have been stolen.",
   "plain": "Drupal reports more attacks on a critical flaw in its JSON:API module. Sites with JSON:API or GraphQL that had not updated should assume they may have been targeted and change stored secrets and keys.",
-  "exec": "Drupal reports increased exploitation of the critical flaw and says updating alone will not protect data already stolen.",
+  "exec": "Drupal reports increased exploitation of the critical flaw and says updating alone will not protect data that may already have been stolen.",
   "action": "Drupal advises updating to 12.0.1, 11.5.1, 11.4.15 or 10.6.24 (or uninstalling JSON:API until then), checking logs for exposed secret data, and rotating secrets or API keys stored in site content or configuration.",
   "validation": {
     "state": "primary",
@@ -75,15 +75,18 @@
     }
   ],
   "first_seen": "2026-12-16T19:58:40Z",
-  "updated_at": "2026-12-22T14:48:04Z",
+  "updated_at": "2026-12-22T14:55:00Z",
   "review": {
-    "state": "passed",
-    "at": "2026-12-20T15:26:54Z",
+    "state": "corrected",
+    "at": "2026-12-22T14:55:31Z",
     "first_at": "2026-12-16T20:03:41Z",
-    "note": "Compared critical rating, exploited quote, CVE, fixed versions, uninstall workaround and date against the Drupal advisory and The Hacker News",
-    "flags": []
+    "note": "stronger than the source: data already stolen now reads data that may already have been stolen. Rating, versions, exploitation and date match the advisory, announcement and The Hacker News.",
+    "flags": [],
+    "categories": [
+      "overstated"
+    ]
   },
-  "qa_checked_at": "2026-12-20T15:26:54Z",
+  "qa_checked_at": "2026-12-22T14:55:31Z",
   "cve_meta": [
     {
       "id": "CVE-2026-154269",

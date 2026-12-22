@@ -2,15 +2,17 @@
   "category": "vuln",
   "status": "confirmed",
   "severity": 2,
-  "title": "Apple fixes macOS 27.3.1 flaw that let websites learn a real IP address with Private Relay on",
-  "summary": "Apple's security notes for macOS 27.3.1, released 21 December, list a WebKit flaw (CVE-2026-145443) where a website may be able to determine a user's IP address with Private Relay turned on. Apple says it addressed an information disclosure issue with improved state management and credits Talal Haj Bakry and Tommy Mysk. Earlier, The Hacker News reported the researchers' claim that iOS 27.3 reintroduced the bug.",
-  "plain": "Apple's macOS 27.3.1 update fixes a flaw that could let a website see a user's real IP address even with iCloud Private Relay turned on.",
+  "title": "Apple fixes iOS and macOS flaw that could reveal a real IP address with Private Relay on",
+  "summary": "Apple's security notes for iOS and iPadOS 27.3.1 and macOS 27.3.1, released 21 December, list a WebKit flaw (CVE-2026-145443): a website may be able to determine a user's IP address with Private Relay turned on. Apple says it addressed the issue with improved state management and credits Talal Haj Bakry and Tommy Mysk. On 15 December, The Hacker News reported the researchers' claim that iOS 27.3 reintroduced an IP leak.",
+  "plain": "Apple's 27.3.1 updates for iPhone, iPad and Mac fix a flaw that could let a website see a user's real IP address even with iCloud Private Relay turned on.",
   "exec": "Apple lists a fix for a flaw that could expose users' real IP addresses despite Private Relay.",
-  "action": "Apple's notes list the fix in macOS 27.3.1; install that update.",
+  "action": "Apple's notes list the fix in iOS and iPadOS 27.3.1 and macOS 27.3.1; install the update for your device.",
   "attack": [
     "unknown"
   ],
   "products": [
+    "Apple iOS",
+    "Apple iPadOS",
     "Apple macOS",
     "WebKit",
     "iCloud Private Relay"
@@ -38,14 +40,19 @@
   "validation": {
     "state": "primary",
     "checked_at": "2026-12-22T00:31:00Z",
-    "note": "Apple's own security notes for macOS 27.3.1 list the flaw and credit the researchers; the earlier claim came from The Hacker News and Borns IT Blog."
+    "note": "Apple's own security notes for iOS 27.3.1 and macOS 27.3.1 list the flaw and credit the researchers; the earlier claim came from The Hacker News and Borns IT Blog."
   },
   "source_tier": "primary",
   "date": "2026-12-15",
   "date_note": "The Hacker News article of 15 December gives no earlier disclosure day; Apple's fix notes followed on 21 December",
   "first_seen": "2026-12-15T15:52:54Z",
-  "updated_at": "2026-12-22T14:41:18Z",
+  "updated_at": "2026-12-22T14:54:04Z",
   "sources": [
+    {
+      "name": "Apple Support",
+      "url": "https://support.apple.com/en-us/150281",
+      "published": "2026-12-21"
+    },
     {
       "name": "Apple Support",
       "url": "https://support.apple.com/en-us/150285",
@@ -65,15 +72,20 @@
   "evidence": [],
   "actor": "",
   "review": {
-    "state": "passed",
-    "at": "2026-12-22T00:40:40Z",
+    "state": "corrected",
+    "at": "2026-12-22T14:54:50Z",
     "first_at": "2026-12-22T00:40:40Z",
-    "note": "Compared CVE, macOS 27.3.1 date 21 Dec, wording and credits against Apple notes; researchers claim of iOS 27.3 regression against The Hacker News; no-cve-meta flag is feeds job fill, CVE id taken from Apple",
+    "note": "source not read: Apple iOS and iPadOS 27.3.1 notes list the same CVE, but the record named only macOS; added that source and iOS to title, summary, plain, action and products. Possible-duplicate flag is a different flaw (CVE-2026-145459) on the same Apple page",
     "flags": [
-      "no-cve-meta"
+      "possible-duplicate"
+    ],
+    "categories": [
+      "overstated",
+      "action",
+      "source"
     ]
   },
-  "qa_checked_at": "2026-12-22T00:40:40Z",
+  "qa_checked_at": "2026-12-22T14:54:50Z",
   "cve_meta": [
     {
       "id": "CVE-2026-145443",

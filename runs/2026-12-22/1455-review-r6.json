@@ -1,0 +1,33 @@
+{
+"job":"review-r6","started_at":"2026-12-22T14:50:00Z","finished_at":"2026-12-22T14:55:30Z","model":"claude-sonnet-5-6",
+"reviewed":[
+{"id":"acronis-backup-cpanel-sec-12765-sec-12778-exploited-2026-12","verdict":"corrected","note":"Validation note wrongly said the CVE records do not mention exploitation. Both CVEs are on the known-exploited list but severity is 2; reviewers do not raise severity, so it needs an editor's look (checklist 6 would give 3)."},
+{"id":"d-link-dir-882-cve-2026-156833-tr069-stun-stack-overflow-2026-12","verdict":"passed","note":"Matches CVE record and researcher gist."},
+{"id":"praisonai-claude-code-authorization-cve-2026-156831-2026-12","verdict":"passed","note":"Matches CVE record."},
+{"id":"chrome-core-use-after-free-cve-2026-153260-2026-12","verdict":"passed","note":"Matches CVE record; duplicate flag is not a duplicate."},
+{"id":"perfex-crm-cve-2026-132058-unauth-rce-2026-12","verdict":"passed","note":"Matches CERT Polska and vendor changelog."},
+{"id":"apple-ios-18-7-13-boringssl-certificate-flaw-cve-2026-114015-2026-12","verdict":"passed","note":"Matches Apple and Weekly ASCII."},
+{"id":"cve-2026-155815-mcp-python-interpreter-unauthenticated-rce-2026-12","verdict":"corrected","note":"Now claimed, severity 1; unsupported map pin removed."},
+{"id":"dlink-dap-2310-exeshell-cve-2026-156216-2026-12","verdict":"corrected","note":"Now claimed, severity 1; date 19 December."},
+{"id":"hpe-ilo-7-firmware-signature-verification-bypass-cve-2026-155708-2026-12","verdict":"corrected","note":"Plain wording matched to the record."},
+{"id":"linksys-wrt320n-cve-2026-156219-apply-cgi-overflow-2026-12","verdict":"corrected","note":"Now claimed, severity 1; unsupported United States pin removed."},
+{"id":"redis-commander-cve-2026-157031-sso-missing-authentication-2026-12","verdict":"passed","note":"Matches CVE record and VulnCheck. Status left developing: a fixed release is listed."},
+{"id":"zone-wallet-app-account-takeover-flaws-2026-12","verdict":"passed","note":"Matches TWCERT/CC and CVE record."}
+],
+"pages_read":[
+{"url":"https://cveawg.mitre.org/api/cve/CVE-2026-152070"},{"url":"https://cveawg.mitre.org/api/cve/CVE-2026-152079"},
+{"url":"https://www.helpnetsecurity.com/2026/12/16/acronis-backup-plugin-cpanel-vulnerabilities-exploited/"},
+{"url":"https://dailysecurityreview.com/resources/attackers-exploit-two-acronis-cpanel-backup-plugin-flaws/"},
+{"url":"https://cveawg.mitre.org/api/cve/CVE-2026-156833"},{"url":"https://gist.github.com/wyxstarry/2f473e0146fdc5312197fe0a4713f79e"},
+{"url":"https://cveawg.mitre.org/api/cve/CVE-2026-156831"},{"url":"https://cveawg.mitre.org/api/cve/CVE-2026-153260"},
+{"url":"https://cert.pl/en/posts/2026/12/CVE-2026-132058/"},{"url":"https://perfexcrm.com/docs/classic/3.x/changelog/version-3-4-1-security-maintenance-release"},
+{"url":"https://support.apple.com/en-us/150283"},{"url":"https://weekly.ascii.jp/elem/000/004/463/4463272/"},
+{"url":"https://cveawg.mitre.org/api/cve/CVE-2026-155815"},{"url":"https://www.vulncheck.com/advisories/mcp-python-interpreter-through-1.2.5-unauthenticated-remote-code-execution-via-http-transport"},
+{"url":"https://cveawg.mitre.org/api/cve/CVE-2026-156216"},{"url":"https://cveawg.mitre.org/api/cve/CVE-2026-155708"},
+{"url":"https://cveawg.mitre.org/api/cve/CVE-2026-156219"},{"url":"https://cveawg.mitre.org/api/cve/CVE-2026-157031"},
+{"url":"https://www.vulncheck.com/advisories/redis-commander-0.7.0-before-1.0.2-missing-authentication-via-sso-only-configuration"},
+{"url":"https://www.twcert.org.tw/tw/cp-132-11609-8cdb1-1.html"},{"url":"https://cveawg.mitre.org/api/cve/CVE-2026-157037"}
+],
+"failed_sites":["github.com/joeferner/redis-commander release notes: HTTP 403, not retried or worked around"],
+"notes":"The worker guard refused two shell loops (expansion inside double quotes); the same node scripts were then run one by one. started_at is approximate."
+}

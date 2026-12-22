@@ -17,9 +17,9 @@
     "cloud",
     "identity"
   ],
-  "summary": "Researcher Sammy Azdoufal says the Govee Home app used its own name as a hard-coded key to verify login sessions, which let him share other users' devices with his account without notifying the owners. Malwarebytes reports that Govee called it an 'oversight in our development process' and has fixed the root cause. Govee told The Verge it had no evidence of hackers exploiting the flaw before the fix, as relayed by Security Affairs.",
-  "plain": "A researcher found that a key built into Govee's app could let someone take control of other people's smart devices. Govee says it has fixed the problem and has no evidence it was abused.",
-  "exec": "Govee says it fixed a flaw that a researcher says could have let outsiders control customers' devices; Govee reports no evidence of exploitation.",
+  "summary": "Researcher Sammy Azdoufal says a key hard-coded in the Govee Home app let him share other users' devices with his account unnoticed, and that he could have accessed 37 million devices. SC Media reports precise location data was also exposed, and that Govee fixed the token forgery and password-reset issues. Malwarebytes says remaining fixes are due by the end of Q1 2027. Govee told The Verge it had no evidence of exploitation, Security Affairs relays.",
+  "plain": "A researcher found that a key built into Govee's app could let someone take control of other people's smart devices. Govee says it has fixed the root cause and has found no evidence of abuse.",
+  "exec": "Govee says it fixed the root cause of a flaw that a researcher says could have let outsiders control customers' devices; Govee reports no evidence of exploitation.",
   "action": "No action needed; for awareness. Malwarebytes reports Govee says it has fixed the root cause.",
   "sectors": {
     "values": [
@@ -38,7 +38,7 @@
   "validation": {
     "state": "corroborated",
     "checked_at": "2026-12-18T21:49:07Z",
-    "note": "Malwarebytes and Security Affairs each report the researcher's findings and Govee's fix and no-exploitation statement; Security Affairs relays The Verge, whose page could not be read. Govee's own statement was not read directly."
+    "note": "Malwarebytes and Security Affairs each report the researcher's findings and Govee's fix and no-exploitation statement; Security Affairs relays The Verge, whose page could not be read. Govee's own statement was not read directly. SC Media's brief draws on Security Affairs and is not independent confirmation."
   },
   "source_tier": "established",
   "sources": [
@@ -53,11 +53,26 @@
       "url": "https://securityaffairs.com/205905/hacking/christmas-smart-lights-could-have-exposed-14-7-million-govee-users-to-hackers.html",
       "published": "2026-12-18",
       "read_depth": "full"
+    },
+    {
+      "name": "SC Media",
+      "url": "https://www.scworld.com/brief/govee-fixes-critical-security-flaw-in-smart-home-devices",
+      "published": "2026-12-20",
+      "read_depth": "full"
     }
   ],
-  "evidence": [],
+  "evidence": [
+    {
+      "url": "https://www.malwarebytes.com/blog/bugs/2026/12/a-not-so-secret-key-exposed-every-govee-smart-device-on-the-planet",
+      "quote": "Azdoufal says he could have accessed 37 million devices and collected 14.7 million email addresses."
+    },
+    {
+      "url": "https://www.malwarebytes.com/blog/bugs/2026/12/a-not-so-secret-key-exposed-every-govee-smart-device-on-the-planet",
+      "quote": "The remaining fixes are due by the end of Q1 2027."
+    }
+  ],
   "first_seen": "2026-12-18T21:49:07Z",
-  "updated_at": "2026-12-18T21:53:46Z",
+  "updated_at": "2026-12-22T12:15:55Z",
   "review": {
     "state": "corrected",
     "at": "2026-12-18T21:53:54Z",

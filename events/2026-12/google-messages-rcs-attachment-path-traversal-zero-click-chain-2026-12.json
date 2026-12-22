@@ -5,10 +5,10 @@
   "severity": 2,
   "status": "developing",
   "title": "Researcher reports RCS attachment flaw chain in Google Messages leading to zero-click code execution",
-  "summary": "The Hacker News reports that researcher Gabriele Digregorio chained a path traversal in how Google Messages saves incoming RCS attachments to zero-click native code execution inside the app, tested on a Pixel 9 Pro XL. According to the article, Google fixed the filename entry point and removed TinyScheme, but the researcher says a second path traversal and the memory-corruption bug remain. The article reports no real-world exploitation and no CVE.",
-  "plain": "A researcher showed that a specially crafted RCS message could run code inside Google Messages with no tap. The article says Google fixed part of the chain, but the researcher says other parts remain.",
-  "exec": "A researcher's chain reportedly gives zero-click code execution in Google Messages on a Pixel 9 Pro XL; the article says parts are fixed and parts remain, with no exploitation reported.",
-  "action": "General advice: keep Google Messages updated through the Play Store, since The Hacker News says fixes ship through the app.",
+  "summary": "The Hacker News reports that researcher Gabriele Digregorio chained a path traversal in how Google Messages saves incoming RCS attachments to zero-click native code execution inside the app, tested on a Pixel 9 Pro XL. Cyber Security News reports Google's fixes broke the demonstrated chain; the researcher says a second path traversal and memory-corruption bug remain, according to The Hacker News, which reports no CVE or real-world exploitation.",
+  "plain": "A researcher showed that a crafted RCS message could run code inside Google Messages with no tap. Google's fixes broke that attack chain, Cyber Security News reports, but the researcher says some flaws remain.",
+  "exec": "A researcher showed zero-click code execution in Google Messages on a Pixel 9 Pro XL; Cyber Security News reports fixes broke the chain, though the researcher says flaws remain.",
+  "action": "Cyber Security News advises updating Google Messages through Google Play and, if no update is available, temporarily turning off RCS chats.",
   "attack": [
     "rce"
   ],
@@ -42,17 +42,23 @@
       "url": "https://thehackernews.com/2026/12/researcher-chains-rcs-attachment-flaw.html",
       "published": "2026-12-21",
       "read_depth": "full"
+    },
+    {
+      "name": "Cyber Security News",
+      "url": "https://cybersecuritynews.com/google-messages-zero-click-flaw/",
+      "published": "2026-12-22",
+      "read_depth": "full"
     }
   ],
   "evidence": [],
   "validation": {
     "state": "single_source",
-    "checked_at": "2026-12-22T05:03:00Z",
-    "note": "Verify desk: The Hacker News reread; researcher, device, fixed and remaining parts, no CVE and no exploitation match. Another search found no second publisher."
+    "checked_at": "2026-12-22T12:16:30Z",
+    "note": "The Hacker News and Cyber Security News both relay the same researcher's disclosure, so it counts as one origin. The broken chain and RCS advice are from Cyber Security News. No Google page was read."
   },
   "source_tier": "established",
   "first_seen": "2026-12-21T19:20:01Z",
-  "updated_at": "2026-12-21T19:20:01Z",
+  "updated_at": "2026-12-22T12:16:30Z",
   "review": {
     "state": "passed",
     "at": "2026-12-21T19:23:45Z",

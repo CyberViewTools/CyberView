@@ -1,0 +1,36 @@
+{
+  "job": "review-r2",
+  "started_at": "2026-12-22T12:12:00Z",
+  "finished_at": "2026-12-22T12:17:00Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "Radio Prague International Czech towns web servers offline Microsoft vulnerability attack parking December 2026",
+    "Radio Prague International several Czech towns take web servers offline Microsoft software vulnerability NUKIB December 2026"
+  ],
+  "reviewed": [
+    {"id": "samba-15-vulnerabilities-security-release-2026-12", "verdict": "passed", "note": "Title, date, figures, versions, advice and evidence quotes match the six sources."},
+    {"id": "yii2-grid-export-file-upload-flaws-cert-polska-2026-12", "verdict": "passed", "note": "Matches CERT Polska, the CVE Program record and the BubbleUp guide."},
+    {"id": "czech-towns-web-servers-offline-microsoft-flaw-attacks-2026-12", "verdict": "corrected", "note": "Sources: added the original Radio Prague International report and cited it instead of the Anadolu relay."}
+  ],
+  "pages_read": [
+    {"url": "https://www.samba.org/samba/security/CVE-2026-125632.html", "title": "Samba CVE-2026-125632", "used_in": "samba-15-vulnerabilities-security-release-2026-12"},
+    {"url": "https://www.samba.org/samba/security/CVE-2026-135113.html", "title": "Samba CVE-2026-135113", "used_in": "samba-15-vulnerabilities-security-release-2026-12"},
+    {"url": "https://www.samba.org/samba/security/CVE-2026-135115.html", "title": "Samba CVE-2026-135115", "used_in": "samba-15-vulnerabilities-security-release-2026-12"},
+    {"url": "https://devel.samba.org/samba/history/security.html", "title": "Samba security releases", "used_in": "samba-15-vulnerabilities-security-release-2026-12"},
+    {"url": "https://cybersecuritynews.com/samba-discloses-vulnerabilities/", "title": "Cyber Security News on Samba", "used_in": "samba-15-vulnerabilities-security-release-2026-12"},
+    {"url": "https://dailysecurityreview.com/resources/public-poc-released-for-samba-svcctl-leak-cve-2026-125632/", "title": "Daily Security Review on Samba PoC", "used_in": "samba-15-vulnerabilities-security-release-2026-12"},
+    {"url": "https://cert.pl/en/posts/2026/12/CVE-2026-150101/", "title": "CERT Polska yii2-grid", "used_in": "yii2-grid-export-file-upload-flaws-cert-polska-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-151466", "title": "CVE Program record", "used_in": "yii2-grid-export-file-upload-flaws-cert-polska-2026-12"},
+    {"url": "https://www.bubbleup.net/security/yii2-grid-export-guide", "title": "BubbleUp mitigation guide", "used_in": "yii2-grid-export-file-upload-flaws-cert-polska-2026-12"},
+    {"url": "https://www.aa.com.tr/en/europe/cyberattacks-disrupt-municipal-services-in-several-czech-towns/4167235", "title": "Anadolu Agency on Czech towns", "used_in": "czech-towns-web-servers-offline-microsoft-flaw-attacks-2026-12"},
+    {"url": "https://english.radio.cz/cyberattacks-force-several-czech-towns-temporarily-shut-down-web-servers-8905930", "title": "Radio Prague International on Czech towns", "used_in": "czech-towns-web-servers-offline-microsoft-flaw-attacks-2026-12"}
+  ],
+  "added": [],
+  "updated": ["czech-towns-web-servers-offline-microsoft-flaw-attacks-2026-12"],
+  "skipped": [],
+  "open_leads": [
+    {"title": "build --check fails on two events outside this assignment", "url": "", "note": "figure-no-evidence: '48' in bangladesh-bdbl-sonali-islami-bank-cyber-attacks-2026-12 and '37 million' in govee-app-hardcoded-key-account-device-access-2026-12. Not changed by this reviewer.", "priority": "high"}
+  ],
+  "failed_sites": [],
+  "notes": "One Bash call was refused by the worker guard (expansion inside double quotes); the commands were rewritten without it. All three assigned events pass validate.mjs apart from source-published-partial warnings (Samba, yii2-grid) and no-cve-meta (yii2-grid); build.mjs --check does not pass because of the two errors listed under open_leads."
+}

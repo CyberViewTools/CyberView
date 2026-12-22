@@ -1,209 +1,123 @@
 {
- "generated_at": "2026-12-21T12:30:00Z",
+ "generated_at": "2026-12-22T11:35:00Z",
  "items": [
   {
    "event_id": "dotnet-aspnet-cve-2026-142748-ncsc-warning-2026-12",
    "basis": "stated",
-   "direct": [
-    "The UK NCSC and CISA say ASP.NET flaw CVE-2026-142748 (NemesIIS) in .NET Framework is actively exploited; AhnLab and ReversingLabs say attacks continued well after the fix (stated)."
-   ],
+   "direct": ["Attackers are exploiting ASP.NET flaw CVE-2026-142748 (NemesIIS); Huntress has seen 3,247 servers in about 2,945 organizations impacted (stated)."],
    "downstream": [
-    "Seqrite describes Sorry ransomware loaded from memory with MSBuild.exe and a scheduled task after NemesIIS exploitation, so no ransomware file lands on disk (stated by Seqrite).",
-    "ANY.RUN says attackers install EtherSnake, a backdoor that reads its command server address from an Ethereum smart contract (stated by ANY.RUN).",
-    "Named victims include Prits, eUprava, Fort Wayne and Allen County, Etherscan, Trend Micro's partner portal and three Chilean firms (stated by each or by CronUp).",
-    "Lithuania's registers and Feratel's booking software were reached through a Microsoft flaw (stated); that it is NemesIIS is inferred."
+    "Seqrite and ReversingLabs tie exploitation to Sorry ransomware, in one case loaded only in memory (stated by each).",
+    "Hong Kong's securities regulator says some suspected broker hacks used an unpatched Microsoft IIS vulnerability (stated); that it is this flaw is inferred.",
+    "Stolen machine keys and credentials can keep attackers inside after patching (stated by Microsoft)."
    ],
-   "watch_for": [
-    "MSBuild.exe or new scheduled tasks started by IIS worker processes",
-    "Python processes under IIS application pools calling Ethereum RPC endpoints",
-    "Ransomware traced to IIS servers over the holidays"
-   ],
-   "who_should_care": [
-    "Anyone running ASP.NET on IIS that faces the internet, especially governments and local councils",
-    "Operators of Siemens SIMATIC and other Windows-based industrial systems",
-    "Hosting providers and cloud tenants"
-   ]
+   "watch_for": ["MSBuild.exe or new scheduled tasks started by IIS worker processes", "Unauthorized trades traced to brokers' web servers", "Ransomware on IIS servers over the holidays"],
+   "who_should_care": ["Anyone running ASP.NET on internet-facing IIS", "Brokers and other firms with web trading systems", "Hosting providers"]
   },
   {
-   "event_id": "israel-hotels-booking-platform-breach-guest-data-2026-12",
+   "event_id": "ivanti-cloud-itsm-suspended-security-incident-2026-12",
    "basis": "stated",
-   "direct": [
-    "Hackers reportedly breached a booking platform used by most of Israel's large hotels and reached guest data; the hotel association reportedly confirmed it (stated by press reports)."
-   ],
+   "direct": ["Ivanti suspended its cloud ITSM service after attackers accessed a database of shared credentials; it gives no restoration estimate (stated)."],
    "downstream": [
-    "Israel's National Cyber Directorate warns of WhatsApp messages quoting real hotel names, dates and booking numbers that ask guests to pay or 'verify' card details (stated by Emess).",
-    "The same method follows breaches at Feratel's Deskline and Trivago Deals (stated by each source); that the three are connected is not stated, and none is linked to the others.",
-    "Holiday travellers, including staff on business trips, may pay fraudsters who quote genuine reservations (inferred)."
+    "The Hacker News reports that Microsoft sees a campaign targeting Ivanti's service principals and application integrations in Entra ID tenants since Dec 19 (stated).",
+    "IT teams that rely on the service desk have no ticketing or workflow tool until it returns (inferred).",
+    "Any system whose credentials were stored in the service could be reached with them (inferred)."
    ],
-   "watch_for": [
-    "The platform being named and other countries' hotels using it reporting the same scams",
-    "Payment requests by WhatsApp or text that quote real bookings"
-   ],
-   "who_should_care": [
-    "Hotels, booking platforms and travel agencies",
-    "Travellers and corporate travel teams"
-   ]
+   "watch_for": ["Unusual service principal sign-ins and credentials newly added to applications", "Ivanti naming more affected customers or a restoration date"],
+   "who_should_care": ["Ivanti cloud ITSM customers, who are urged to rotate credentials immediately", "Microsoft Entra ID administrators", "Managed service providers"]
   },
   {
-   "event_id": "lavazza-websites-ios-exploit-script-helme-infobae-2026-12",
-   "basis": "inferred",
-   "direct": [
-    "Security Affairs, relaying Ask Haris, says the DarkSword iPhone exploit kit was loaded on 30 Lavazza country websites through a script in the shared site template, aimed at iOS older than iOS 26 (stated; Lavazza is not quoted)."
-   ],
+   "event_id": "us-state-unemployment-portals-offline-cyberattacks-2026-12",
+   "basis": "stated",
+   "direct": ["Attacks on state unemployment systems forced at least seven states to take portals offline; later counts range from 30 to nearly 40 states affected (stated)."],
    "downstream": [
-    "SlowMist says the Coruna and DarkSword kits are now used indiscriminately on many kinds of websites, and Kaspersky describes a campaign stealing cryptocurrency and Instagram and Telegram accounts (stated by each; that these are the same operators is not stated).",
-    "Any visitor on an old iPhone could be exposed without clicking anything (inferred from how the kits are described).",
-    "SMBC will block its banking app on iOS versions before iOS 18 after a fraudulent transfer from an iOS 16 phone (stated); a link to these kits is not stated."
+    "Kansas says an AI agent obtained personal information and that people who filed claims since July 2018 may be affected (stated).",
+    "The Social Security Administration cut its connections to state unemployment programs (stated).",
+    "Claimants face late payments and a higher risk of identity fraud (inferred)."
    ],
-   "watch_for": [
-    "Other brands finding the same script in shared templates or tag managers",
-    "Banks and wallets setting minimum iOS versions for their apps"
-   ],
-   "who_should_care": [
-    "Website owners who load third-party scripts across many country sites",
-    "Mobile device teams with iPhones not on the latest iOS",
-    "Crypto holders and high-risk staff"
-   ]
+   "watch_for": ["More states sending breach notices", "Fake messages that offer to restore benefits", "Fraudulent claims filed with stolen identities"],
+   "who_should_care": ["State labour departments", "People who filed unemployment claims", "Employers and banks that verify identities"]
   },
   {
    "event_id": "illinois-state-payments-halted-cgi-advantage-offline-2026-12",
    "basis": "stated",
-   "direct": [
-    "CGI took hosted Advantage environments offline after a potential security issue, stopping state payments in Illinois (stated)."
-   ],
+   "direct": ["CGI took hosted systems offline over a possible attack, and Illinois could not pay employees, retirees or vendors until the system was restored (stated)."],
    "downstream": [
-    "Maine, Iowa, Alaska, Massachusetts, Colorado and Utah lost payment, accounting or payroll systems in the same shutdown (stated by each state or by Illinois' comptroller).",
-    "Vendors, health providers and state employees face delayed payments (stated).",
-    "Wyoming's web server incident on Dec 20 is separate, its auditor says (stated)."
+    "Maine, Iowa, Alaska, Massachusetts, Colorado, Utah, Arizona and Wyoming were also disrupted (stated).",
+    "Arizona's system is back online but limited to critical vendor payments (stated).",
+    "Small suppliers to these states may face cash-flow gaps over the holidays (inferred)."
    ],
-   "watch_for": [
-    "CGI explaining what happened and whether data was taken",
-    "Payment-diversion fraud aimed at state vendors during the outage"
-   ],
-   "who_should_care": [
-    "State finance, payroll and procurement offices",
-    "Suppliers and health providers paid by these states"
-   ]
+   "watch_for": ["CGI explaining the cause and whether data was taken", "Requests to change a supplier's bank details during the backlog"],
+   "who_should_care": ["State finance and payroll offices", "Suppliers paid by these states"]
   },
   {
    "event_id": "yotpo-breach-new-zealand-retailers-2026-12",
    "basis": "stated",
-   "direct": [
-    "Reviews and loyalty provider Yotpo says a third party obtained unauthorized access to its data; the access was contained on Dec 14 (stated)."
-   ],
+   "direct": ["Reviews and loyalty provider Yotpo says a third party gained unauthorized access to its data, since contained (stated)."],
    "downstream": [
-    "Retailers and clubs in more than ten countries, from Barnes & Noble and Liverpool FC to Dospara, Ledger, Kmart, IKEA France and Patagonia, told customers that names, emails, phone numbers and order details may be involved (stated by each or by press reports).",
-    "Ledger customers are a known target for wallet-draining phishing, so order data tied to Ledger purchases carries more risk than ordinary retail data (inferred).",
-    "Phishing that quotes real orders from these stores (inferred)."
+    "Retailers in many countries have warned customers, most recently Ikea and Ann Summers (stated).",
+    "Phishing that quotes real orders or reviews is likely to follow (inferred).",
+    "Ledger customers face extra risk because the data marks them as owners of crypto wallets (inferred)."
    ],
-   "watch_for": [
-    "Further retailers naming Yotpo",
-    "Yotpo publishing a cause and a customer count",
-    "Data protection authorities opening inquiries"
+   "watch_for": ["Further retailers naming Yotpo", "Yotpo publishing a cause and a customer count"],
+   "who_should_care": ["Online retailers that use Yotpo, who should rotate their API keys", "Their customers"]
+  },
+  {
+   "event_id": "lavazza-websites-ios-exploit-script-helme-infobae-2026-12",
+   "basis": "inferred",
+   "direct": ["An iPhone exploit kit was reported on about 30 national Lavazza websites, aimed at iOS older than iOS 26; the script was gone by Dec 20 (stated)."],
+   "downstream": [
+    "Similar code was reported on Volvo websites and a hacked online shop (stated); that one operator is behind them is inferred.",
+    "Japanese banks warn of compromised phones, and one will block its app below iOS 18 from Dec 23 (stated); a link to these kits is inferred."
    ],
-   "who_should_care": [
-    "Online retailers using Yotpo, who should rotate Yotpo API keys",
-    "Their customers, especially hardware-wallet buyers"
-   ]
+   "watch_for": ["Other brands finding injected scripts in shared templates", "More banks setting a minimum iOS version"],
+   "who_should_care": ["Owners of multi-country websites", "Mobile device managers", "People with older iPhones who bank or hold crypto on them"]
+  },
+  {
+   "event_id": "sompo-japan-i-entry-up-to-27-57-million-records-2026-12",
+   "basis": "stated",
+   "direct": ["Sompo Japan says up to 27.57 million records may have leaked after unauthorized access to a contractor's web-survey system; the count is still being verified (stated)."],
+   "downstream": [
+    "ITmedia reports that the same contractor's FAQ system was breached in October (stated).",
+    "Other clients of the contractor may need to check their own data (inferred).",
+    "Policyholders may receive convincing insurance-themed phishing (inferred)."
+   ],
+   "watch_for": ["Other companies naming the same contractor", "A corrected record count"],
+   "who_should_care": ["Insurers and other firms that outsource surveys", "Sompo Japan customers"]
+  },
+  {
+   "event_id": "bangladesh-22-banks-suspend-digital-services-cyber-risk-2026-12-20",
+   "basis": "stated",
+   "direct": ["At least 34 Bangladeshi banks suspended online services, and the central bank is investigating 12 banks (stated by The Daily Star; tallies differ)."],
+   "downstream": [
+    "The ICT minister says Tk 48 lakh was stolen from three unnamed banks (stated).",
+    "Banks and regulators are to prepare a joint defence plan (stated).",
+    "Remittances and online payments to and from Bangladesh may be delayed (inferred)."
+   ],
+   "watch_for": ["The central bank's findings on the 12 banks", "Scams that offer to restore suspended accounts"],
+   "who_should_care": ["Banks and remittance firms that deal with Bangladesh", "Businesses that pay suppliers or staff there"]
   },
   {
    "event_id": "woolworths-online-shopping-rewards-shut-further-incident-2026-12",
    "basis": "stated",
-   "direct": [
-    "Woolworths shut online shopping and Everyday Rewards after a further cyber incident; its CEO says systems are unlikely to be restored before the new year (stated)."
-   ],
+   "direct": ["Woolworths shut online shopping and Everyday Rewards; its CEO says full operational recovery will take many months (stated)."],
    "downstream": [
-    "Woolworths says New Zealand customers' names, contact details, addresses and dates of birth may have been accessed (stated).",
-    "Supplier Inghams withdrew its FY27 guidance, estimating A$10 million to A$20 million of disruption, and some growers have not been paid for more than a week (stated).",
-    "Charities such as Foodbank received a surge of fresh food (stated by ABC)."
+    "Supplier Inghams withdrew its earnings guidance and estimates A$10 million to A$20 million of disruption (stated).",
+    "New Zealand customers' contact details and dates of birth may have been accessed (stated).",
+    "Smaller suppliers that depend on one large retailer may face cash-flow strain (inferred)."
    ],
-   "watch_for": [
-    "Other suppliers revising forecasts or reporting cash-flow strain",
-    "Scams quoting Everyday Rewards details, names and dates of birth"
-   ],
-   "who_should_care": [
-    "Food and grocery suppliers to Australian and New Zealand retailers",
-    "Woolworths customers in Australia and New Zealand"
-   ]
-  },
-  {
-   "event_id": "bank-of-maharashtra-cybersecurity-incident-2026-12",
-   "basis": "stated",
-   "direct": [
-    "Bank of Maharashtra told stock exchanges of a cybersecurity incident it expects to have no material impact; PTI reports its OTP maker-checker system was tampered with, and Pune's police chief says ₹92 crore was siphoned between Dec 14 and 17 (stated)."
-   ],
-   "downstream": [
-    "The bank reportedly restored ₹90.06 crore, and police say about ₹17 crore was frozen or recovered (stated; figures come from different sources).",
-    "Other banks using similar OTP approval workflows for large institutional transfers may face the same technique (inferred; no source says the method has been used elsewhere)."
-   ],
-   "watch_for": [
-    "The bank or police stating how the OTP system was reached and whether insiders or a vendor were involved",
-    "Regulator guidance to Indian banks on approval workflows for large transfers"
-   ],
-   "who_should_care": [
-    "Indian banks and their large institutional and government account holders",
-    "Treasury teams that rely on bank-side OTP approval for high-value transfers"
-   ]
-  },
-  {
-   "event_id": "bangladesh-banks-restrict-digital-services-cyberattack-warnings-2026-12",
-   "basis": "stated",
-   "direct": [
-    "Bangladesh's finance minister says some financial services run on a limited basis as a precaution amid cyberattack fears; Sonali Bank suspended SWIFT and internet banking and says it was not attacked (stated)."
-   ],
-   "downstream": [
-    "About two dozen banks reportedly suspended online banking and e-commerce services, with ATMs and card terminals still working (stated; tallies differ).",
-    "bKash suspended five services, including bank transfers and remittances, at the banks' request (stated).",
-    "Remittances and online payments to and from Bangladesh may be delayed over the holidays (inferred)."
-   ],
-   "watch_for": [
-    "Bangladesh Bank naming the threat that prompted the shutdowns",
-    "Scams claiming to help customers 'restore' suspended online banking"
-   ],
-   "who_should_care": [
-    "Banks, payment firms and remittance providers dealing with Bangladesh",
-    "Businesses paying suppliers or staff in Bangladesh"
-   ]
+   "watch_for": ["Other suppliers revising forecasts", "Scams that use customers' contact details"],
+   "who_should_care": ["Food and grocery suppliers", "Woolworths customers in Australia and New Zealand"]
   },
   {
    "event_id": "orlen-tauron-cyberattacks-poland-lithuania-czechia-2026-12-17",
    "basis": "stated",
-   "direct": [
-    "Attackers hit Orlen on Dec 17, disconnecting the Płock refinery from IT systems and disrupting filling stations, including in Lithuania and the Czech Republic; Tauron says a large number of customers' personal data was compromised (stated by press reports and the companies)."
-   ],
+   "direct": ["An attack on Orlen, confirmed as ransomware by a minister, disrupted filling stations abroad; Tauron is investigating a possible breach of customer data (stated)."],
    "downstream": [
-    "Prime Minister Tusk cites the attacks and says the government will issue security recommendations to ministries, services and state-owned companies (stated).",
-    "A Polish minister says Russia is in all likelihood responsible (stated; no technical evidence published in our record).",
-    "Fuel retail in neighbouring countries can be disrupted by an attack on one regional supplier (inferred from the Lithuanian and Czech station problems)."
+    "Poland issued 19 cybersecurity recommendations for state-owned companies, and ministers want higher security spending (stated).",
+    "Fuel retail in neighbouring countries can be disrupted by an attack on one regional supplier (inferred)."
    ],
-   "watch_for": [
-    "Orlen and Tauron stating the entry point and whether data left the network",
-    "Phishing aimed at Tauron customers"
-   ],
-   "who_should_care": [
-    "Energy and fuel companies in Poland and neighbouring countries",
-    "Tauron customers"
-   ]
-  },
-  {
-   "event_id": "my-mkn-raises-national-cyber-threat-level-waspada-2026-12-18",
-   "basis": "stated",
-   "direct": [
-    "Malaysia's National Security Council will raise the national cyber threat level from 'moderate' to 'alert' from Dec 24 as a precaution (stated)."
-   ],
-   "downstream": [
-    "PayNet and Malaysian banking associations capped DuitNow and instant transfers at RM10,000 per transaction until further notice (stated, linked to the raised level by the banks' statement as reported).",
-    "The armed forces say they are at highest readiness and monitoring cyber defence around the clock (stated).",
-    "Businesses that pay suppliers or payroll by instant transfer may need to split or reschedule large payments (inferred)."
-   ],
-   "watch_for": [
-    "Scams that use the transfer cap as a pretext to ask customers to 'verify' accounts",
-    "When the cap is lifted"
-   ],
-   "who_should_care": [
-    "Malaysian banks, payment firms and their business customers",
-    "Critical service operators in Malaysia"
-   ]
+   "watch_for": ["Orlen stating the entry point", "Tauron confirming whether customer data was taken", "A formal attribution"],
+   "who_should_care": ["Energy and fuel companies in Poland and nearby countries", "Suppliers to Polish state-owned companies", "Tauron customers"]
   }
  ]
 }

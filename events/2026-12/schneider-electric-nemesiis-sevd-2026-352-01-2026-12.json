@@ -23,7 +23,9 @@
   "geo_basis": "Headquarters of Schneider Electric, the vendor that published the advisory, in Rueil-Malmaison, France",
   "actor": "",
   "attack": [],
-  "cves": ["CVE-2026-142748"],
+  "cves": [
+    "CVE-2026-142748"
+  ],
   "products": [
     "EcoStruxure Power Operations",
     "EcoStruxure Power Monitoring Expert",
@@ -35,15 +37,29 @@
     "LINEoptimize",
     "Plant iT / brewmaxx"
   ],
-  "tags": ["ot-ics", "rce", "poc-public"],
+  "tags": [
+    "ot-ics",
+    "rce",
+    "poc-public"
+  ],
   "summary": "Schneider Electric's advisory on the .NET Framework flaw CVE-2026-142748 (NemesIIS), which it says Microsoft tracks as actively exploited, covers EcoStruxure, Foxboro DCS and other industrial products. Schneider says public proof-of-concept code is available. It says PME is not directly affected and needs no product changes. It advises applying Microsoft's patches, though it is still qualifying them for the Foxboro DCS Mesh setup.",
   "plain": "Schneider Electric says a Microsoft software flaw that is being exploited concerns some of its industrial systems, and advises applying Microsoft's fixes.",
   "exec": "Schneider Electric links an actively exploited Microsoft flaw to its industrial software, so servers hosting these products may need Microsoft's update.",
   "action": "Schneider Electric advises applying Microsoft's December 8 .NET Framework update and rebooting affected servers; for Foxboro DCS Maintenance Advisor and Batch Management, restrict network access to potentially affected IIS-based applications as an interim step.",
   "impact": "Schneider warns that not applying the remediations may risk compromise of the affected products, which could let an unauthenticated attacker with network access run code remotely.",
   "evidence": [],
-  "sectors": {"values": ["energy", "critical-manufacturing", "food-agriculture"], "basis": "inferred"},
-  "surface": {"value": "ot-ics", "basis": "inferred"},
+  "sectors": {
+    "values": [
+      "energy",
+      "critical-manufacturing",
+      "food-agriculture"
+    ],
+    "basis": "inferred"
+  },
+  "surface": {
+    "value": "ot-ics",
+    "basis": "inferred"
+  },
   "sources": [
     {
       "name": "Schneider Electric",
@@ -51,5 +67,16 @@
       "published": "2026-12-18",
       "read_depth": "full"
     }
-  ]
+  ],
+  "review": {
+    "state": "passed",
+    "at": "2026-12-22T22:55:11Z",
+    "first_at": "2026-12-22T22:55:11Z",
+    "note": "Compared title, 18 December release date, product list, PME statement, proof-of-concept and exploitation statements, patch advice, interim step and risk statement against the Schneider Electric CSAF advisory.",
+    "flags": [
+      "single-source-high",
+      "no-cve-meta"
+    ]
+  },
+  "qa_checked_at": "2026-12-22T22:55:11Z"
 }

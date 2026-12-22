@@ -1,0 +1,60 @@
+{
+  "job": "sweep-r9",
+  "started_at": "2026-12-22T13:18:46Z",
+  "finished_at": "2026-12-22T13:20:03Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "require-node CVE-2019-25787 VulnCheck advisory path traversal remote code execution",
+    "Plasmic CVE-2026-156839 WAB server getOpEncryptionKey hard-coded encryption key",
+    "Plasmic visual builder security advisory December 2026 self-hosted secrets.ts vulnerability"
+  ],
+  "pages_read": [
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2019-25787",
+      "title": "CVE Program record CVE-2019-25787",
+      "used_in": "closed b80f2d8e"
+    },
+    {
+      "url": "https://security.snyk.io/vuln/SNYK-JS-REQUIRENODE-451045",
+      "title": "Snyk: Arbitrary Code Execution in require-node",
+      "used_in": "closed b80f2d8e"
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-156839",
+      "title": "CVE Program record CVE-2026-156839",
+      "used_in": "closed 4317cb52"
+    },
+    {
+      "url": "https://remedio.io/blog/artex-attacks/",
+      "title": "ARTEX Didn't Invent New Attacks. It Made Your Backlog an Attack Path.",
+      "used_in": "closed 38545031"
+    }
+  ],
+  "added": [],
+  "updated": [],
+  "skipped": [
+    {
+      "title": "CVE-2019-25787 require-node remote code execution",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2019-25787",
+      "reason": "older than the map window: flaw disclosed 20 June 2019 and fixed in 1.3.4 and 2.0.4; only the CVE ID is new; no exploitation reported on the pages read"
+    },
+    {
+      "title": "CVE-2026-156839 Plasmic WAB Server hard-coded credentials",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-156839",
+      "reason": "medium severity (CVSS 6.9) VulDB-submitted record; the record says the exploit is public, but the write-up could not be read; no exploitation, vendor advisory or urgent notice found"
+    },
+    {
+      "title": "ARTEX Didn't Invent New Attacks. It Made Your Backlog an Attack Path.",
+      "url": "https://remedio.io/blog/artex-attacks/",
+      "reason": "vendor marketing commentary, no new incident or finding"
+    }
+  ],
+  "open_leads": [],
+  "failed_sites": [
+    "https://github.com/advisories/GHSA-8j6j-4h2c-c65p (403)",
+    "https://github.com/FrosterDL/plasmic-security-findings/blob/main/PL-004-advisory.md (403)"
+  ],
+  "notes": "All 3 assigned stories closed; no events written or changed. The two GitHub pages answered 403 and were not retried by another route.",
+  "worker_role": "researcher-deep",
+  "worker_model": "sonnet"
+}

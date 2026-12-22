@@ -5,21 +5,23 @@
   "category": "vuln",
   "status": "confirmed",
   "severity": 3,
-  "summary": "The Samba Team's advisory for CVE-2026-125632, rated 9.8 (CVSS 3.1), describes unauthenticated disclosure of heap memory in the svcctl service that can expose password hashes and a domain controller's machine account password. Samba advises upgrading to 4.25.4, 4.24.11 or 4.23.15 or applying the patch as soon as possible. Cyber Security News counts 15 vulnerabilities in the release and says the reports it reviewed did not confirm exploitation in the wild.",
+  "summary": "Samba's advisory for CVE-2026-125632, rated 9.8 (CVSS 3.1), describes unauthenticated heap memory disclosure that can expose password hashes. Another, for CVE-2026-135115, rated 8.8, says a local unprivileged user can gain SYSTEM rights, which on a domain controller can lead to domain takeover. Samba advises upgrading to 4.25.4, 4.24.11 or 4.23.15 or patching promptly. Cyber Security News counts 15 vulnerabilities and says reports it reviewed did not confirm exploitation in the wild.",
   "plain": "Samba fixed 15 flaws. The worst, rated 9.8, can leak password hashes without a login. Samba says to upgrade or patch as soon as possible.",
   "exec": "Samba's advisory says the worst of 15 fixed flaws, rated 9.8, can leak password hashes, including a domain controller's machine password.",
-  "action": "Samba advises upgrading to 4.25.4, 4.24.11 or 4.23.15 or applying the patch as soon as possible; its advisory says hashes and machine passwords stolen before the update stay valid, so rotate them if exploitation is suspected.",
+  "action": "Samba advises upgrading to 4.25.4, 4.24.11 or 4.23.15 or patching promptly, and says stolen hashes stay valid after the update, so rotate them if exploitation is suspected. For CVE-2026-135115 it gives a partial workaround: disable unprivileged user namespaces.",
   "actor": null,
   "attack": [
     "memory disclosure",
-    "domain takeover"
+    "domain takeover",
+    "privilege escalation"
   ],
   "products": [
     "Samba"
   ],
   "tags": [],
   "cves": [
-    "CVE-2026-125632"
+    "CVE-2026-125632",
+    "CVE-2026-135115"
   ],
   "org": "Samba Team",
   "sectors": {
@@ -45,6 +47,11 @@
       "read_depth": "full"
     },
     {
+      "name": "Samba Team (CVE-2026-135115)",
+      "url": "https://www.samba.org/samba/security/CVE-2026-135115.html",
+      "read_depth": "full"
+    },
+    {
       "name": "Samba Team (security releases)",
       "url": "https://devel.samba.org/samba/history/security.html",
       "read_depth": "full"
@@ -61,7 +68,7 @@
   "lat": null,
   "lng": null,
   "first_seen": "2026-12-21T08:57:23Z",
-  "updated_at": "2026-12-21T09:28:15Z",
+  "updated_at": "2026-12-22T08:56:20Z",
   "evidence": [
     {
       "url": "https://cybersecuritynews.com/samba-discloses-vulnerabilities/",
@@ -78,6 +85,10 @@
     {
       "url": "https://www.samba.org/samba/security/CVE-2026-125632.html",
       "quote": "Password hashes and machine passwords stolen before the update stay valid after it."
+    },
+    {
+      "url": "https://www.samba.org/samba/security/CVE-2026-135115.html",
+      "quote": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H (8.8)"
     }
   ],
   "review": {

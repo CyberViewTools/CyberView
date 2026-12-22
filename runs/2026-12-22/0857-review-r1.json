@@ -1,0 +1,28 @@
+{
+  "job": "review-r1",
+  "started_at": "2026-12-22T08:53:00Z",
+  "finished_at": "2026-12-22T08:57:30Z",
+  "model": "claude-sonnet-5-6",
+  "searches": ["FCA cyber incidents record 89 November freedom of information AI hackers UK financial firms 241"],
+  "pages_read": [
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-156616", "title": "CVE-2026-156616 record", "used_in": "hrtl-6-softcrm-cve-2026-156616-156614-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-156615", "title": "CVE-2026-156615 record", "used_in": "hrtl-6-softcrm-cve-2026-156616-156614-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-156614", "title": "CVE-2026-156614 record", "used_in": "hrtl-6-softcrm-cve-2026-156616-156614-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-156518", "title": "CVE-2026-156518 record", "used_in": "zalando-postgres-operator-cve-2026-156518-sql-injection-2026-12"},
+    {"url": "https://www.twcert.org.tw/tw/cp-132-11609-8cdb1-1.html", "title": "TWCERT/CC TVN-202612013", "used_in": "zone-wallet-app-account-takeover-flaws-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-157037", "title": "CVE-2026-157037 record", "used_in": "zone-wallet-app-account-takeover-flaws-2026-12"},
+    {"url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-22/doc-inkeyxxu2555456.shtml", "title": "Sina Finance article on FCA cyber incident reports", "used_in": "uk-fca-record-cyber-incident-reports-november-2026-12"}
+  ],
+  "reviewed": [
+    {"id": "hrtl-6-softcrm-cve-2026-156616-156614-2026-12", "verdict": "corrected", "note": "source links changed from the raw CVE API to cve.org record pages; a third flaw added by another writer during the review was checked against its record"},
+    {"id": "zalando-postgres-operator-cve-2026-156518-sql-injection-2026-12", "verdict": "passed", "note": "matches the CVE Program record"},
+    {"id": "zone-wallet-app-account-takeover-flaws-2026-12", "verdict": "passed", "note": "matches the TWCERT/CC advisory and the CVE-2026-157037 record"},
+    {"id": "uk-fca-record-cyber-incident-reports-november-2026-12", "verdict": "passed", "note": "matches the Sina Finance article, both evidence quotes included; single source"}
+  ],
+  "added": [],
+  "updated": ["hrtl-6-softcrm-cve-2026-156616-156614-2026-12"],
+  "skipped": [],
+  "open_leads": [],
+  "failed_sites": [],
+  "notes": "The HRTL record was changed by another writer (08:56:26Z) just after the first verdict (08:56:21Z); the verdict was rewritten to cover the three-flaw version. One call using a shell loop was refused by the worker guard (expansion inside double quotes) and replaced with separate literal commands. build.mjs --check passed."
+}

@@ -1,0 +1,22 @@
+{
+  "job": "reviewer",
+  "started_at": "2026-12-22T15:19:49Z",
+  "finished_at": "2026-12-22T15:21:00Z",
+  "model": "claude-sonnet-5-6",
+  "reviewed": [
+    {"id": "dordrecht-unlawful-processing-personal-data-2026-11", "verdict": "passed", "note": "Matches Binnenlands Bestuur and both Security.nl pages; the two figure warnings are Dutch wording (ruim duizend, tot wel 21)."},
+    {"id": "nhk-one-account-system-unauthorized-access-2026-12", "verdict": "passed", "note": "Matches the NHK notice, the visible opening of NHK News, Kyodo on Iwate Nippo and piyolog."},
+    {"id": "cert-hr-kentbank-fake-data-confirmation-phishing-2026-12", "verdict": "passed", "note": "Matches the CERT.hr warning."}
+  ],
+  "pages_read": [
+    {"url": "https://www.binnenlandsbestuur.nl/digitaal/gegevens-1000-inwoners-dordrecht-jarenlang-onwettig-gedeeld", "used_in": "dordrecht-unlawful-processing-personal-data-2026-11"},
+    {"url": "https://www.security.nl/posting/962368/Dordrecht+schond+jarenlang+privacy+inwoners%3A+gegevens+illegaal+verwerkt", "used_in": "dordrecht-unlawful-processing-personal-data-2026-11"},
+    {"url": "https://www.security.nl/posting/967080/Autoriteit+Persoonsgegevens+staakt+onderzoek+naar+gemeente+Dordrecht", "used_in": "dordrecht-unlawful-processing-personal-data-2026-11"},
+    {"url": "https://www.web.nhk/notification/xc341fin_r00", "used_in": "nhk-one-account-system-unauthorized-access-2026-12"},
+    {"url": "https://news.web.nhk/newsweb/na/nd-20261222de95967", "used_in": "nhk-one-account-system-unauthorized-access-2026-12"},
+    {"url": "https://www.iwate-np.co.jp/article/kyodo/2026/12/22/1667178", "used_in": "nhk-one-account-system-unauthorized-access-2026-12"},
+    {"url": "https://piyolog.hatenadiary.jp/entry/2026/12/22/230245", "used_in": "nhk-one-account-system-unauthorized-access-2026-12"},
+    {"url": "https://cert.hr/en/novosti/lazne-poruke-u-ime-kentbanke-o-obveznoj-potvrdi-podataka-klijenata/", "used_in": "cert-hr-kentbank-fake-data-confirmation-phishing-2026-12"}
+  ],
+  "notes": "Pages were read through WebFetch, which summarizes; evidence quotes were checked with targeted quote requests or the returned opening text. NHK News shows only the article opening without a usage confirmation, which was not bypassed. One first command using a shell loop was refused by the worker guard and was replaced by separate plain calls."
+}

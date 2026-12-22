@@ -1,0 +1,33 @@
+{
+  "job": "review-r1",
+  "started_at": "2026-12-22T15:56:00Z",
+  "finished_at": "2026-12-22T15:58:23Z",
+  "model": "claude-sonnet-5-6",
+  "searches": ["Caseking Yotpo Kundendaten entwendet Sicherheitsvorfall"],
+  "reviewed": [
+    {"id": "caseking-yotpo-customer-data-2026-12", "verdict": "passed", "note": "Claims match the publisher's own feed entry; the Golem article page showed a consent wall, so only the teaser was read."},
+    {"id": "metis-andromeda-unauthorized-minting-bridge-paused-2026-12", "verdict": "corrected", "note": "Added the condition on the 12,025.04 METIS shortfall (if all pending redemptions are claimed) and attributed it to Metis; correction file written."},
+    {"id": "centro-poliklinika-vilnius-cyber-incident-2026-12", "verdict": "corrected", "note": "Surface changed from unknown to endpoint (inferred)."}
+  ],
+  "pages_read": [
+    {"url": "https://www.golem.de/news/sicherheitsvorfall-beim-bewertungsdienst-caseking-kundendaten-bei-dienstleister-yotpo-entwendet-2612-216662.html", "title": "Golem article (consent wall only)", "used_in": "caseking-yotpo-customer-data-2026-12"},
+    {"url": "https://rss.golem.de/rss.php?feed=ATOM1.0", "title": "Golem feed", "used_in": "caseking-yotpo-customer-data-2026-12"},
+    {"url": "https://retail-news.de/yotpo-cyberangriff-kundendaten-onlineshops/", "title": "Yotpo incident, no mention of Caseking", "used_in": null},
+    {"url": "https://www.chaincatcher.com/article/2314347", "title": "Metis investigation", "used_in": "metis-andromeda-unauthorized-minting-bridge-paused-2026-12"},
+    {"url": "https://www.chaincatcher.com/article/2314404", "title": "ChainCatcher morning brief", "used_in": "metis-andromeda-unauthorized-minting-bridge-paused-2026-12"},
+    {"url": "https://www.panewslab.com/zh/articles/01a29915-1590-73d8-93df-84f1cd961371", "title": "Metis bridge resumes", "used_in": "metis-andromeda-unauthorized-minting-bridge-paused-2026-12"},
+    {"url": "https://www.15min.lt/verslas/naujiena/mokslas-it/kibernetinio-saugumo-incidentas-centro-poliklinikoje-aiskinamasi-kokie-duomenys-buvo-paveikti-1290-2832052", "title": "15min: Centro poliklinika incident", "used_in": "centro-poliklinika-vilnius-cyber-incident-2026-12"},
+    {"url": "https://www.lrt.lt/naujienos/sveikata/682/3148192/po-kibernetinio-incidento-centro-poliklinika-aiskinasi-kokie-duomenys-buvo-paveikti", "title": "LRT, 18 December", "used_in": "centro-poliklinika-vilnius-cyber-incident-2026-12"},
+    {"url": "https://www.lrt.lt/naujienos/sveikata/682/3151325/per-kibernetine-ataka-galejo-nuteketi-per-120-tukst-centro-poliklinikos-pacientu-duomenu", "title": "LRT, 21 December", "used_in": "centro-poliklinika-vilnius-cyber-incident-2026-12"},
+    {"url": "https://www.respublika.lt/lt/naujienos/lietuva/kitos-lietuvos-zinios/per-kibernetini-incidenta-galejo-nuteketi-per-120-tukst-centro-poliklinikos-pacientu-duomenu/", "title": "Respublika, 21 December", "used_in": "centro-poliklinika-vilnius-cyber-incident-2026-12"}
+  ],
+  "added": [],
+  "updated": ["metis-andromeda-unauthorized-minting-bridge-paused-2026-12", "centro-poliklinika-vilnius-cyber-incident-2026-12"],
+  "skipped": [],
+  "open_leads": [
+    {"title": "Centro poliklinika: more than 120,000 patients", "url": "https://www.lrt.lt/naujienos/sveikata/682/3151325/per-kibernetine-ataka-galejo-nuteketi-per-120-tukst-centro-poliklinikos-pacientu-duomenu", "note": "LRT and Respublika (21 December) give more than 120,000 patients as possibly affected; the record does not state this figure. Add it with its attribution and an evidence quote.", "priority": "medium"},
+    {"title": "Metis record has lat/lng 0 and pin_type unknown", "url": "https://www.panewslab.com/zh/articles/01a29915-1590-73d8-93df-84f1cd961371", "note": "docs/schema.md lists none, not unknown; check how the map places it.", "priority": "low"}
+  ],
+  "failed_sites": ["golem.de article page (consent wall)"],
+  "notes": "No guard refusals. Page reads returned summaries and short quotes, not full page text; evidence quotes for Metis were confirmed by exact-sentence requests. build.mjs --check passed."
+}

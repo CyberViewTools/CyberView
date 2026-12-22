@@ -1,0 +1,32 @@
+{
+ "job": "review-r1",
+ "started_at": "2026-12-22T23:10:00Z",
+ "finished_at": "2026-12-22T23:13:35Z",
+ "model": "claude-sonnet-5-6",
+ "reviewed": [
+  {"id": "unit42-mirth-connect-cve-2026-128050-exploitation-2026-12", "verdict": "passed", "note": "Matches the Unit 42 note and Field Effect. possible-duplicate flag with the CISA advisory is not a real duplicate."},
+  {"id": "cny-fertility-data-event-lawsuits-2026-12", "verdict": "corrected", "note": "Removed the unsupported 2027 Dataleaks listing and claimed actor, and the notice page that did not load."},
+  {"id": "bangladesh-national-data-centre-attacks-banking-risk-report-2026-12-21", "verdict": "passed", "note": "Matches bdnews24 (English and Bangla), Manab Zamin and Inqilab."},
+  {"id": "jefferson-parish-phishing-vendor-payment-loss-audit-2026-12", "verdict": "passed", "note": "Matches FOX 8; both evidence quotes found."}
+ ],
+ "searches": ["\"CNY Fertility\" \"2027 Dataleaks\""],
+ "pages_read": [
+  {"url": "https://raw.githubusercontent.com/PaloAltoNetworks/Unit42-timely-threat-intel/main/2026-12-22-CVE-2026-128050-in-the-wild-exploitation.txt", "title": "Unit 42 timely threat intel: CVE-2026-128050", "used_in": "unit42-mirth-connect-cve-2026-128050-exploitation-2026-12"},
+  {"url": "https://fieldeffect.com/blog/critical-mirth-connect-vulnerability-exploited", "title": "Critical Mirth Connect vulnerability exploited", "used_in": "unit42-mirth-connect-cve-2026-128050-exploitation-2026-12"},
+  {"url": "https://cnycentral.com/news/local/lawsuits-filed-after-cny-fertility-says-data-breach-may-put-patients-information-at-risk", "title": "Lawsuits filed after CNY Fertility says data breach may put patients' information at risk", "used_in": "cny-fertility-data-event-lawsuits-2026-12"},
+  {"url": "https://www.cnyfertility.com/data-event-notice/", "title": "Data Event Notice (notice text did not load)", "used_in": ""},
+  {"url": "https://bdnews24.com/technology/pt3yae28fy", "title": "bdnews24 (English)", "used_in": "bangladesh-national-data-centre-attacks-banking-risk-report-2026-12-21"},
+  {"url": "https://bangla.bdnews24.com/business/n8mzv0d09k", "title": "bdnews24 (Bangla)", "used_in": "bangladesh-national-data-centre-attacks-banking-risk-report-2026-12-21"},
+  {"url": "https://www.mzamin.com/article/72814", "title": "Manab Zamin", "used_in": "bangladesh-national-data-centre-attacks-banking-risk-report-2026-12-21"},
+  {"url": "https://en.dailyinqilab.com/ai-assisted-cyberattack-hits-bangladesh-428-ip-addresses-and-72-servers-affected/", "title": "The Daily Inqilab (English)", "used_in": "bangladesh-national-data-centre-attacks-banking-risk-report-2026-12-21"},
+  {"url": "https://www.fox8live.com/2026/12/22/jefferson-parish-lost-nearly-1-million-phishing-scam-2025-according-audit/", "title": "Jefferson Parish lost nearly $1 million to phishing scam in 2025, according to audit", "used_in": "jefferson-parish-phishing-vendor-payment-loss-audit-2026-12"}
+ ],
+ "added": [],
+ "updated": ["cny-fertility-data-event-lawsuits-2026-12"],
+ "skipped": [],
+ "open_leads": [
+  {"title": "Duplicate record cny-fertility-patient-data-breach-2026-12 still carries the 2027 Dataleaks claim", "url": "https://cnycentral.com/news/local/lawsuits-filed-after-cny-fertility-says-data-breach-may-put-patients-information-at-risk", "note": "Not in this assignment. It is marked duplicate_of the reviewed record; CNYCentral does not mention the group, so its title-level claim, actor and Syracuse pin should not be merged back without a citable source. A search showed only tracker and law-firm lead pages naming the group.", "priority": "low"}
+ ],
+ "failed_sites": [],
+ "notes": "The worker guard refused one command (grep on data/runs files, searching leads for CNY Fertility); it was not retried. The CNY Fertility notice page showed only its title and site boilerplate."
+}

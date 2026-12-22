@@ -1,0 +1,55 @@
+{
+  "title": "Schneider Electric says NemesIIS .NET flaw concerns several industrial products",
+  "category": "vuln",
+  "date": "2026-12-18",
+  "date_note": "Initial release date in Schneider Electric's advisory SEVD-2026-352-01.",
+  "first_seen": "2026-12-22T22:44:11Z",
+  "updated_at": "2026-12-22T22:44:11Z",
+  "status": "confirmed",
+  "severity": 3,
+  "source_tier": "primary",
+  "validation": {
+    "state": "corroborated",
+    "checked_at": "2026-12-22T22:44:11Z",
+    "note": "Primary source: Schneider Electric's own advisory, read in its machine-readable (CSAF) form. The PDF version's text could not be read."
+  },
+  "org": "Schneider Electric",
+  "sector": "Industrial control systems",
+  "country": "France",
+  "place": "France",
+  "lat": 48.88,
+  "lng": 2.18,
+  "pin_type": "hq",
+  "geo_basis": "Headquarters of Schneider Electric, the vendor that published the advisory, in Rueil-Malmaison, France",
+  "actor": "",
+  "attack": [],
+  "cves": ["CVE-2026-142748"],
+  "products": [
+    "EcoStruxure Power Operations",
+    "EcoStruxure Power Monitoring Expert",
+    "EcoStruxure Site Server",
+    "EcoStruxure Foxboro DCS Maintenance Advisor",
+    "EcoStruxure Foxboro DCS Batch Management",
+    "EcoStruxure Geo SCADA Expert",
+    "Plant Integrate iT",
+    "LINEoptimize",
+    "Plant iT / brewmaxx"
+  ],
+  "tags": ["ot-ics", "rce", "poc-public"],
+  "summary": "Schneider Electric's advisory on the .NET Framework flaw CVE-2026-142748 (NemesIIS), which it says Microsoft tracks as actively exploited, covers EcoStruxure, Foxboro DCS and other industrial products. Schneider says public proof-of-concept code is available. It says PME is not directly affected and needs no product changes. It advises applying Microsoft's patches, though it is still qualifying them for the Foxboro DCS Mesh setup.",
+  "plain": "Schneider Electric says a Microsoft software flaw that is being exploited concerns some of its industrial systems, and advises applying Microsoft's fixes.",
+  "exec": "Schneider Electric links an actively exploited Microsoft flaw to its industrial software, so servers hosting these products may need Microsoft's update.",
+  "action": "Schneider Electric advises applying Microsoft's December 8 .NET Framework update and rebooting affected servers; for Foxboro DCS Maintenance Advisor and Batch Management, restrict network access to potentially affected IIS-based applications as an interim step.",
+  "impact": "Schneider warns that not applying the remediations may risk compromise of the affected products, which could let an unauthenticated attacker with network access run code remotely.",
+  "evidence": [],
+  "sectors": {"values": ["energy", "critical-manufacturing", "food-agriculture"], "basis": "inferred"},
+  "surface": {"value": "ot-ics", "basis": "inferred"},
+  "sources": [
+    {
+      "name": "Schneider Electric",
+      "url": "https://download.se.com/files?p_Doc_Ref=SEVD-2026-352-01&p_enDocType=Security+and+Safety+Notice&p_File_Name=sevd-2026-352-01.json",
+      "published": "2026-12-18",
+      "read_depth": "full"
+    }
+  ]
+}

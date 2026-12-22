@@ -1,0 +1,50 @@
+{
+  "job": "sweep-r5",
+  "started_at": "2026-12-22T22:42:13Z",
+  "finished_at": "2026-12-22T22:44:46Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "bpost communiqué vol de données cartes d'identité 292.000 Sign4Me cyberattaque",
+    "bpost cyberattack 292,000 identity card data stolen Sign4Me statement",
+    "CCIJP cyberattaque 156.839 comptes journalistes communiqué",
+    "French press card commission CCIJP cyberattack 156,839 accounts journalists"
+  ],
+  "pages_read": [
+    {
+      "url": "https://www.heise.de/news/Doxxing-fast-aller-Journalisten-Frankreichs-zurueck-bis-1945-11570119.html",
+      "title": "Doxxing fast aller Journalisten Frankreichs, zurück bis 1945",
+      "used_in": "ccijp-press-card-commission-data-theft-claim-paris-investigation-2026-12-21"
+    },
+    {
+      "url": "https://ccijp.fr/la-commission-de-la-carte-de-presse-victime-dune-cyberattaque-ayant-entraine-le-vol-de-donnees-personnelles/",
+      "title": "CCIJP statement on the cyberattack, 22 December",
+      "used_in": "ccijp-press-card-commission-data-theft-claim-paris-investigation-2026-12-21"
+    },
+    {
+      "url": "https://nos.nl/l/2645068",
+      "title": "Bijna 300.000 ID-kaartgegevens gestolen bij cyberaanval op Belgisch postbedrijf",
+      "used_in": ""
+    }
+  ],
+  "added": [],
+  "updated": [
+    "ccijp-press-card-commission-data-theft-claim-paris-investigation-2026-12-21"
+  ],
+  "skipped": [
+    {
+      "title": "Maroc Telecom agrees to acquire Dataprotect",
+      "url": "https://www.assahifa.com/",
+      "reason": "already on file: maroc-telecom-acquire-dataprotect-2026-12 (confirmed, corroborated); page not opened"
+    },
+    {
+      "title": "Nearly 300,000 ID card records stolen from bpost",
+      "url": "https://nos.nl/l/2645068",
+      "reason": "already on file: bpost-cyberattack-shipping-manager-offline-2026-12 (confirmed, corroborated, with the company's own release)"
+    }
+  ],
+  "open_leads": [],
+  "failed_sites": [],
+  "notes": "CCIJP claim updated to confirmed, severity 2, from the commission's own statement. The statement gives 156 839 accounts (French space grouping); the validator reads that as two numbers, so no evidence quote can back '156,839' and the figure was left out of the record. Worth teaching quoteCountables space-grouped thousands, then adding the figure. heise page shows no publication day, so that source has no 'published'. The first build.mjs --check failed on a file this run did not write (events/2026-12/earth-sciences-nz-niwa-cyber-incident-2026-12.json, sectors value 'education-research'); left untouched, and a rerun passed (5770 events valid). dupes did not match the bpost story by headline (q.mjs find bpost did).",
+  "worker_role": "researcher",
+  "worker_model": "sonnet"
+}

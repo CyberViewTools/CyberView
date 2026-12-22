@@ -1,0 +1,43 @@
+{
+  "job": "exploit-analyst-1",
+  "started_at": "2026-12-22T16:58:00Z",
+  "finished_at": "2026-12-22T17:08:00Z",
+  "model": "claude-opus-5-6",
+  "searches": [
+    "CVE-2026-156901 GL.iNet AstroWarp command injection",
+    "GL.iNet AstroWarp router docs enable AstroWarp SD-WAN virtual IP firmware requirement unbind device",
+    "GL.iNet November 2026 security advisory AstroWarp API root command injection virtual_ip_info Xusheng Li EMQX authorization bypass rtty",
+    "GL.iNet router security best practices disable remote access WAN admin panel firmware upgrade factory reset docs GoodCloud",
+    "GL.iNet AstroWarp malware incident November 2026 routers infected investigation vulnerability root cause",
+    "RemoteToHome Consulting GL.iNet GoodCloud AstroWarp router compromise findings analysis backdoor indicators",
+    "GL.iNet December 4 2026 update statement reverse shells breach response AstroWarp command injection CISA RemoteToHome official notice"
+  ],
+  "pages_read": [
+    { "url": "https://www.gl-inet.com/en-eu/blogs/security-updates/security-advisories-vulnerabilities-and-cves-nov-24-2026", "title": "GL.iNet security advisory, 24 November 2026", "used_in": "CVE-2026-156901" },
+    { "url": "https://cveawg.mitre.org/api/cve/CVE-2026-156901", "title": "CVE Program record", "used_in": "CVE-2026-156901" },
+    { "url": "https://gl-inet.com/en-gb/blogs/blog/glinet-security-notice-2026-11-20", "title": "GL.iNet security notice", "used_in": "CVE-2026-156901" },
+    { "url": "https://www.acn.gov.it/portale/w/accessi-non-autorizzati-a-dispositivi-gl.inet-connessi-a-goodcloud", "title": "CSIRT Italy bulletin", "used_in": "CVE-2026-156901" },
+    { "url": "https://thehackernews.com/2026/11/hackers-exploited-glinet-cloud-flaw-to.html", "title": "The Hacker News on the GoodCloud breach", "used_in": "CVE-2026-156901" },
+    { "url": "https://www.privacyguides.org/news/2026/12/08/gl-inet-used-reverse-shells-on-its-own-customers-routers-during-security-breach-response/", "title": "Privacy Guides on GL.iNet's breach response", "used_in": "CVE-2026-156901" },
+    { "url": "https://www.foxnews.com/tech/hackers-infect-home-travel-routers-malware.print", "title": "Fox News on infected GL.iNet routers", "used_in": "CVE-2026-156901" },
+    { "url": "https://forethreat.com/news/glinet-astrowarp-cve-2026-156901/", "title": "ForeThreat on CVE-2026-156901", "used_in": "CVE-2026-156901" },
+    { "url": "https://forum.gl-inet.com/t/security-notice-goodcloud-remote-management-incident/73056.md", "title": "GL.iNet forum copy of the security notice", "used_in": "" },
+    { "url": "https://helpnetsecurity.com/2026/11/23/gl-inet-cloud-compromise-malware-backdoors", "title": "Help Net Security on the GoodCloud compromise", "used_in": "CVE-2026-156901" },
+    { "url": "https://docs.gl-inet.com/router/en/4/interface_guide/astrowarp/", "title": "GL.iNet AstroWarp guide", "used_in": "" },
+    { "url": "https://gl-i.net/security/csa-2026-01/", "title": "CSA-2026-01 (unofficial community page)", "used_in": "" },
+    { "url": "https://wasteland.me/intel/CVE-2026-156901", "title": "Wasteland CVE page", "used_in": "" }
+  ],
+  "added": ["CVE-2026-156901"],
+  "updated": [],
+  "skipped": [
+    { "title": "GL.iNet CVE-issues report on GitHub", "url": "https://github.com/gl-inet/CVE-issues", "reason": "The CVE record tags this reference as an exploit; not opened, by rule." },
+    { "title": "Wasteland CVE page", "url": "https://wasteland.me/intel/CVE-2026-156901", "reason": "Contradicts itself on CISA listing; CyberView's catalogue copy has no entry for this CVE." }
+  ],
+  "open_leads": [
+    { "title": "Was CVE-2026-156901 used in the November GoodCloud breach?", "url": "https://github.com/RemoteToHome-io/gl-security-incident-2026/blob/main/docs/findings.md", "note": "RemoteToHome says attackers used this flaw; the GL.iNet notices read do not confirm it, and the researchers' page answered 403. If GL.iNet or CISA confirms it, update exploitation_status and link the CVE to the November incident event.", "priority": "high" },
+    { "title": "Unofficial community page says the code arrived in firmware 4.7.0 and a marker file shows past use", "url": "https://gl-i.net/security/csa-2026-01/", "note": "Not used: the page is unofficial and says it is AI-generated with some unverified findings. Look for a primary source.", "priority": "medium" },
+    { "title": "GL.iNet fixed versions differ between the advisory and the security notice", "url": "https://gl-inet.com/en-gb/blogs/blog/glinet-security-notice-2026-11-20", "note": "Differs for several models, including the GL-X3000 group and most KVM models. Recheck when GL.iNet updates either page.", "priority": "medium" }
+  ],
+  "failed_sites": ["github.com (403)", "www.bleepingcomputer.com (403)"],
+  "notes": "The job text asked for model claude-opus-5-5; the files name claude-opus-5-6, the model that actually wrote them. The advisory gives the flaw by title and submission number (1112997), which matches the CVE record. Pages were read through a fetch tool that returns extracts. Start and finish times are approximate. The worker guard refused 'node scripts/analyst.mjs check' (not in WORKER_SCRIPTS), so that check did NOT run; the file was compared with the rules in scripts/lib/validate.mjs by reading. Please run the check before relying on it, and consider adding the script to the guard's list."
+}

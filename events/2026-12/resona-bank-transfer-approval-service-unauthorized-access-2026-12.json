@@ -7,8 +7,17 @@
   "status": "confirmed",
   "org": "Resona Bank",
   "sector": "banking",
-  "sectors": {"values": ["financial-services", "commercial-facilities"], "basis": "inferred"},
-  "surface": {"value": "web-app", "basis": "inferred"},
+  "sectors": {
+    "values": [
+      "financial-services",
+      "commercial-facilities"
+    ],
+    "basis": "inferred"
+  },
+  "surface": {
+    "value": "web-app",
+    "basis": "inferred"
+  },
   "country": "Japan",
   "lat": 36.2,
   "lng": 138.25,
@@ -21,19 +30,58 @@
   "impact": "Security NEXT reports that data of 10 management companies and 4,077 associations may have leaked, and about 30,000 payee records may have been viewed.",
   "attack": [],
   "products": [],
-  "tags": ["data-breach"],
+  "tags": [
+    "data-breach"
+  ],
   "cves": [],
   "sources": [
-    {"name": "Security NEXT", "url": "https://www.security-next.com/194336", "published": "2026-12-22"},
-    {"name": "NHK", "url": "https://news.web.nhk/newsweb/na/nd-20261216de92678", "published": "2026-12-16"}
+    {
+      "name": "Security NEXT",
+      "url": "https://www.security-next.com/194336",
+      "published": "2026-12-22"
+    },
+    {
+      "name": "NHK",
+      "url": "https://news.web.nhk/newsweb/na/nd-20261216de92678",
+      "published": "2026-12-16"
+    },
+    {
+      "name": "Nikkei",
+      "url": "https://www.nikkei.com/article/DGXZQOUB168ZL0W6A211C2000000/",
+      "published": "2026-12-16"
+    }
   ],
   "evidence": [
-    {"url": "https://www.security-next.com/194336", "quote": "流出の可能性があるのは、マンション管理会社10社の会社名、ユーザーID、担当者の氏名やメールアドレス、電話番号。"},
-    {"url": "https://www.security-next.com/194336", "quote": "さらにマンション管理組合4077組合の組合名、ユーザーID、担当者の氏名やメールアドレス、電話番号、登録口座情報。"},
-    {"url": "https://www.security-next.com/194336", "quote": "また マンション管理組合の支払先金融機関名や支店名、口座番号、口座名義、支払金額など約3万件の情報が第三者によって参照されたおそれがある。"}
+    {
+      "url": "https://www.security-next.com/194336",
+      "quote": "流出の可能性があるのは、マンション管理会社10社の会社名、ユーザーID、担当者の氏名やメールアドレス、電話番号。"
+    },
+    {
+      "url": "https://www.security-next.com/194336",
+      "quote": "さらにマンション管理組合4077組合の組合名、ユーザーID、担当者の氏名やメールアドレス、電話番号、登録口座情報。"
+    },
+    {
+      "url": "https://www.security-next.com/194336",
+      "quote": "またマンション管理組合の支払先金融機関名や支店名、口座番号、口座名義、支払金額など約3万件の情報が第三者によって参照されたおそれがある。"
+    }
   ],
   "source_tier": "established",
-  "validation": {"state": "corroborated", "checked_at": "2026-12-22T16:52:18Z", "note": "Security NEXT and NHK each report Resona Bank's statement of unauthorized access and possible leak; the figures are from Security NEXT. The bank's own release was not read."},
+  "validation": {
+    "state": "corroborated",
+    "checked_at": "2026-12-22T16:59:04Z",
+    "note": "Security NEXT, NHK and Nikkei each report Resona Bank's statement of unauthorized access and possible leak; the figures are from Security NEXT and match Nikkei. That no transfer authentication data was included and no secondary harm was confirmed is from Nikkei. The bank's own release was not read."
+  },
   "first_seen": "2026-12-22T16:52:18Z",
-  "updated_at": "2026-12-22T16:52:18Z"
+  "updated_at": "2026-12-22T16:59:04Z",
+  "review": {
+    "state": "corrected",
+    "at": "2026-12-22T16:59:22Z",
+    "first_at": "2026-12-22T16:59:22Z",
+    "note": "source not read: the statements that no authentication data was included and no secondary harm was confirmed were on neither cited page that loaded; added Nikkei, which states both. Removed an extra space from one evidence quote.",
+    "flags": [],
+    "categories": [
+      "source"
+    ]
+  },
+  "qa_checked_at": "2026-12-22T16:59:22Z"
 }

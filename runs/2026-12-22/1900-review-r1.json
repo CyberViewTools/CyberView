@@ -1,0 +1,25 @@
+{
+  "job": "review-r1",
+  "started_at": "2026-12-22T18:59:01Z",
+  "finished_at": "2026-12-22T19:00:22Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "pages_read": [
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-152159", "title": "CVE Program record CVE-2026-152159", "used_in": "netis-nc63-skk-set-cgi-lanipaddr-stack-overflow-cve-2026-152159-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-152160", "title": "CVE Program record CVE-2026-152160", "used_in": "netis-nc63-wake-on-lan-command-injection-cve-2026-152160-2026-12"},
+    {"url": "https://www.netis-systems.com/support/downinfo.html?id=35", "title": "Netis NC63 firmware downloads", "used_in": "both Netis events"},
+    {"url": "https://dayakdaily.com/epf-temporarily-restricts-access-to-i-akaun-website-amid-cybersecurity-threats/", "title": "EPF temporarily restricts access to i-Akaun, website", "used_in": "my-epf-restricts-i-akaun-access-cyber-threats-2026-12"},
+    {"url": "https://www.sinarharian.com.my/article/809706/berita/nasional/kwsp-hadkan-sementara-akses-i-akaun-dan-laman-web-berkuat-kuasa-serta-merta", "title": "Sinar Harian (Bernama) on KWSP i-Akaun restriction", "used_in": "my-epf-restricts-i-akaun-access-cyber-threats-2026-12"}
+  ],
+  "reviewed": [
+    {"id": "netis-nc63-skk-set-cgi-lanipaddr-stack-overflow-cve-2026-152159-2026-12", "verdict": "corrected", "note": "Scope: added the affected versions (up to 3.0.0.3327) from the CVE record; correction file written."},
+    {"id": "netis-nc63-wake-on-lan-command-injection-cve-2026-152160-2026-12", "verdict": "passed", "note": "Matches the CVE record and Netis page; possible-duplicate is a different CVE and flaw."},
+    {"id": "my-epf-restricts-i-akaun-access-cyber-threats-2026-12", "verdict": "passed", "note": "Matches Dayak Daily and Sinar Harian (one Bernama report)."}
+  ],
+  "added": [],
+  "updated": ["netis-nc63-skk-set-cgi-lanipaddr-stack-overflow-cve-2026-152159-2026-12"],
+  "skipped": [],
+  "open_leads": [],
+  "failed_sites": [],
+  "notes": "The possible-duplicate flags on the two Netis events come from the shared Netis download page; they are separate flaws, so neither is marked duplicate_of. build.mjs --check passed with hygiene warnings, mostly on events outside this assignment."
+}

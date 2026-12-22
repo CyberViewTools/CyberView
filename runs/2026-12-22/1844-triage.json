@@ -1,0 +1,35 @@
+{
+  "job": "triage",
+  "started_at": "2026-12-22T18:44:09Z",
+  "finished_at": "2026-12-22T18:44:52Z",
+  "model": "claude-haiku-5-5",
+  "searches": [
+    "node scripts/fuse.mjs list --limit 80 (16 open stories, all leak-site claims; no news stories open)",
+    "node scripts/fuse.mjs list --claims --limit 40 (same 16 claim stories listed)",
+    "node scripts/q.mjs dupes '<title>' for each of the 16 claim stories (no match scored 1 or more; all results were generic similarity of 0.50 to 0.71 to other claims)"
+  ],
+  "pages_read": [],
+  "added": [],
+  "updated": [],
+  "skipped": [],
+  "open_leads": [
+    {"title": "Claim: morpheus lists Bay Area Community Health (US) on its leak site", "url": "story f9ed30c0 (ransomware.live)", "note": "Health provider; kept under the health rule. Single publisher, not confirmed by victim or another source.", "priority": 2},
+    {"title": "Claim: Spirals lists MediCard | AIA (PH) on its leak site", "url": "story 8648d4af (ransomware.live)", "note": "Health-card and insurance name; AIA is a listed group but the Philippine entity is unclear. Kept open because of the doubt. Single publisher.", "priority": 2},
+    {"title": "Claim: 2027 Dataleaks lists uq.edu.au (AU) on its leak site", "url": "story 060453d2 (ransomware.live)", "note": "University (education). Single publisher, not confirmed.", "priority": 2},
+    {"title": "Claim: 2027 Dataleaks lists sanatorium-kilchberg.ch (CH) on its leak site", "url": "story 475d1deb (ransomware.live)", "note": "Health facility (sanatorium). Single publisher, not confirmed.", "priority": 2},
+    {"title": "Claim: 2027 Dataleaks lists oceaniahealthcare.co.nz (NZ) on its leak site", "url": "story 127eed2f (ransomware.live)", "note": "Health and aged-care operator. Single publisher, not confirmed.", "priority": 2},
+    {"title": "Claim: 2027 Dataleaks lists niwa.co.nz (NZ) on its leak site", "url": "story 0a0967a8 (ransomware.live)", "note": "NIWA is a New Zealand Crown research institute (government). Single publisher, not confirmed.", "priority": 2},
+    {"title": "Claim: 2027 Dataleaks lists metlifecare.co.nz (NZ) on its leak site", "url": "story 2f9ea7d4 (ransomware.live)", "note": "Retirement-village operator, believed to be NZX-listed. Single publisher, not confirmed.", "priority": 2},
+    {"title": "Claim: 2027 Dataleaks lists fmg.co.nz (NZ) on its leak site", "url": "story ca5fea56 (ransomware.live)", "note": "Large NZ insurer. Single publisher, not confirmed.", "priority": 2},
+    {"title": "Claim: safepay lists apple.com (US) on its leak site", "url": "story 765dd746 (ransomware.live)", "note": "Large listed company. Single publisher; a claim against apple.com would need an official statement or a second source before it is written up.", "priority": 2},
+    {"title": "Claim: Eclipse lists Spanische Agentur für internationale Entwicklung (ES) on its leak site", "url": "story dd1f217b (ransomware.live)", "note": "Spanish government development agency (AECID). Single publisher, not confirmed.", "priority": 2},
+    {"title": "Claim: spacebears lists Royal Boskalis B.V. (Origin: SDJ Design Engineering Limited) (NL) on its leak site", "url": "story 494c008b (ransomware.live)", "note": "Boskalis is Euronext-listed. Single publisher, not confirmed.", "priority": 2},
+    {"title": "Claim: rhysida lists Somerset Academy of Las Vegas, Las Vegas, Nevada (US) on its leak site", "url": "story 197e5e1e (ransomware.live)", "note": "School (education). Single publisher, not confirmed.", "priority": 2},
+    {"title": "Claim: Syntax lists Bolttech (SG) on its leak site", "url": "story 184c9f02 (ransomware.live)", "note": "Singapore insurtech; private but large. Kept open because of the doubt. Single publisher.", "priority": 2},
+    {"title": "Claim: Shiba lists Brady (US) on its leak site", "url": "story d828d7cf (ransomware.live)", "note": "Brady Corporation is NYSE-listed. Single publisher, not confirmed.", "priority": 2},
+    {"title": "Claim: ven0m lists City of Liddes (CH) on its leak site", "url": "story f7ff080c (ransomware.live)", "note": "Swiss municipality (government). Single publisher, not confirmed.", "priority": 2},
+    {"title": "Claim: ven0m lists BTEE Airport Leak (CH) on its leak site", "url": "story cff6c060 (ransomware.live)", "note": "Airport (critical infrastructure). Single publisher, not confirmed.", "priority": 2}
+  ],
+  "failed_sites": [],
+  "notes": "Queue at start: 16 open stories, all leak-site claims from one publisher (ransomware.live); no news stories open. Closed: none. Left open: all 16, each kept under a rule for its kind of victim (health, education, government, critical infrastructure, or large or listed company); none is a small private organization with no other report. Dupe check found no existing event at score 1 or more, so none closed as already on file. No story has three or more publishers or a government source as its source, so no priority-1 leads. Not opened: no pages were read, because the titles and the victim categories were enough to decide. status.json timestamp, for the script to write (not edited by this worker): last_triage_at 2026-12-22T18:44:52Z; triage_note 'closed 0 (none); left 16 open, all single-publisher leak-site claims kept under health, education, government, critical-infrastructure or large-company rules; oldest open strong story: none (no story has 3+ publishers or a government source)'. No build was run, as the triage instructions do not ask for one; no events were written."
+}

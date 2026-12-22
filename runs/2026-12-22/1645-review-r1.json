@@ -1,0 +1,30 @@
+{
+ "job": "review-r1",
+ "started_at": "2026-12-22T16:40:00Z",
+ "finished_at": "2026-12-22T16:45:30Z",
+ "model": "claude-sonnet-5-6",
+ "searches": ["Santaros klinikos e. sveikata paslaugos kibernetinė ataka 2026 gruodžio 21"],
+ "reviewed": [
+  {"id": "hpe-ilo-edk2-critical-vulns-incibe-2026-12", "verdict": "passed", "note": "Matches SecurityOnline, CERT-PY and the CVE record; the unreachable INCIBE source had already been removed."},
+  {"id": "kabaya-foods-unauthorized-access-shipments-halted-2026-12", "verdict": "passed", "note": "Matches the NHK opening paragraph and Business+IT."},
+  {"id": "santaros-klinikos-eveikata-services-stall-2026-12", "verdict": "corrected", "note": "Summary and plain now attribute both the cyberattack link and the not-hit statement to the clinics."},
+  {"id": "taiwan-moda-ai-agent-attacks-widen-warning-2026-12", "verdict": "corrected", "note": "Order of the one million and 8 million figures fixed; correction file added."}
+ ],
+ "pages_read": [
+  {"url": "https://securityonline.info/hpe-ilo-vulnerabilities-cve-2026-155706-cve-2026-155716/", "title": "SecurityOnline: HPE iLO vulnerabilities", "used_in": "hpe-ilo-edk2-critical-vulns-incibe-2026-12"},
+  {"url": "http://www.cert.gov.py/vulnerabilidades-en-productos-hpe-5/", "title": "CERT-PY: vulnerabilidades en productos HPE", "used_in": "hpe-ilo-edk2-critical-vulns-incibe-2026-12"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-155706", "title": "CVE Program record", "used_in": "hpe-ilo-edk2-critical-vulns-incibe-2026-12"},
+  {"url": "https://news.web.nhk/newsweb/na/nd-20261218de94095", "title": "NHK: Kabaya Foods (opening paragraph only)", "used_in": "kabaya-foods-unauthorized-access-shipments-halted-2026-12"},
+  {"url": "https://www.sbbit.jp/article/st/189448", "title": "Business+IT: Kabaya Foods", "used_in": "kabaya-foods-unauthorized-access-shipments-halted-2026-12"},
+  {"url": "https://www.15min.lt/naujiena/aktualu/lietuva/santaros-klinikose-nutruko-kai-kurios-paslaugos-paaiskino-kas-nutiko-56-2833656", "title": "15min: Santaros klinikos", "used_in": "santaros-klinikos-eveikata-services-stall-2026-12"},
+  {"url": "https://udn.com/news/story/7238/9950780", "title": "United Daily News: AI agent attacks", "used_in": "taiwan-moda-ai-agent-attacks-widen-warning-2026-12"},
+  {"url": "https://www.ctee.com.tw/news/20261217701160-430502", "title": "Commercial Times: AI hacker attacks", "used_in": "taiwan-moda-ai-agent-attacks-widen-warning-2026-12"},
+  {"url": "https://news.pts.org.tw/article/840779", "title": "PTS: AI agent attacks", "used_in": "taiwan-moda-ai-agent-attacks-widen-warning-2026-12"}
+ ],
+ "added": [],
+ "updated": ["santaros-klinikos-eveikata-services-stall-2026-12", "taiwan-moda-ai-agent-attacks-widen-warning-2026-12"],
+ "skipped": [],
+ "open_leads": [],
+ "failed_sites": ["https://www.cert.gov.py (connection reset once over https; loaded on retry over http)"],
+ "notes": "One Bash call (a version check chained with date and a redirect) was refused by the worker guard; only date was then run on its own. build.mjs --check passed with existing hygiene warnings."
+}

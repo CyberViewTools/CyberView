@@ -1,0 +1,50 @@
+{
+  "job": "sweep-r11",
+  "started_at": "2026-12-22T16:45:01Z",
+  "finished_at": "2026-12-22T16:46:52Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "GL.iNet AstroWarp virtual_ip_info command injection CVE-2026-156901 advisory",
+    "GL.iNet security advisory AstroWarp cloud command injection firmware update December 2026"
+  ],
+  "pages_read": [
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-156901",
+      "title": "CVE Program record CVE-2026-156901",
+      "used_in": "glinet-astrowarp-command-injection-cve-2026-156901-2026-12"
+    },
+    {
+      "url": "https://www.gl-inet.com/en-eu/blogs/security-updates/security-advisories-vulnerabilities-and-cves-nov-24-2026",
+      "title": "GL.iNet Security Advisories (Vulnerabilities and CVEs) Nov 24 2026",
+      "used_in": "glinet-astrowarp-command-injection-cve-2026-156901-2026-12"
+    },
+    {
+      "url": "https://www.gl-inet.com/en-gb/blogs/blog/glinet-security-notice-2026-11-20",
+      "title": "GL.iNet security notice",
+      "used_in": ""
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-156659",
+      "title": "CVE Program record CVE-2026-156659",
+      "used_in": ""
+    }
+  ],
+  "added": [
+    "glinet-astrowarp-command-injection-cve-2026-156901-2026-12"
+  ],
+  "updated": [],
+  "skipped": [
+    {
+      "title": "CVE-2026-156659 (nbdkit IP filter loopback bypass)",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-156659",
+      "reason": "Red Hat rates it Moderate (CVSS 4.8); the record lists exploitation as none; no public exploit, urgent notice or wide-use signal"
+    }
+  ],
+  "open_leads": [],
+  "failed_sites": [
+    "github.com/gl-inet/CVE-issues (403, not retried or worked around)"
+  ],
+  "notes": "Worker guard refused one 'cat' call (reading an existing event and the schema); used the Read and Grep tools for later reads. It also refused one command with a redirection at the end of the run (not retried). build.mjs --check passed (272 hygiene warnings); the only later change to the event was its validation note, which validate.mjs then passed. GL.iNet's 20 November notice describes an AstroWarp/SD-WAN input-handling flaw, but no page read ties it to CVE-2026-156901, so the new event does not make that link.",
+  "worker_role": "researcher-deep",
+  "worker_model": "sonnet"
+}

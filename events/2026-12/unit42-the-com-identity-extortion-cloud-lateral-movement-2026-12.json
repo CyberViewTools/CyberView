@@ -30,7 +30,7 @@
   "summary": "Palo Alto Networks researchers say they tracked a 2026 surge in identity-centric extortion operations across six clusters linked to The Com, a loosely organized online criminal community. They say the actors use hijacked legitimate identities to move through cloud and SaaS environments and steal data, with some running extortion without ransomware. The report describes two anonymized cases, an infrastructure services organization and a North American healthcare organization.",
   "plain": "Palo Alto Networks researchers say criminals linked to The Com take over real employee accounts and use them to move through cloud services and steal data for extortion, sometimes without deploying ransomware.",
   "exec": "Palo Alto Networks researchers say one compromised enterprise identity can give these extortion groups access to cloud applications and data, so identity monitoring matters.",
-  "action": "Palo Alto Networks advises flagging sign-ins from commercial VPNs and residential proxies, monitoring new MFA registrations, alerting on bulk SharePoint and OneDrive access, and restricting browser extensions.",
+  "action": "Palo Alto Networks advises flagging sign-ins from commercial VPNs and residential proxies, monitoring new MFA registrations, alerting on unusual spikes in SaaS file access, and restricting browser extensions.",
   "report": {
     "publisher": "Unit 42",
     "publisher_type": "vendor",
@@ -70,7 +70,7 @@
   "source_tier": "primary",
   "time_basis": "published",
   "first_seen": "2026-12-18T15:40:41Z",
-  "updated_at": "2026-12-22T13:53:41Z",
+  "updated_at": "2026-12-22T13:58:04Z",
   "validation": {
     "state": "corroborated",
     "checked_at": "2026-12-22T07:36:44Z",
@@ -87,11 +87,15 @@
     "basis": "inferred"
   },
   "review": {
-    "state": "passed",
-    "at": "2026-12-22T07:41:24Z",
+    "state": "corrected",
+    "at": "2026-12-22T13:58:18Z",
     "first_at": "2026-12-18T15:44:41Z",
-    "note": "Compared date, six clusters linked to The Com, both anonymized cases, extortion without ransomware and action advice against the Unit 42 report; SecurityLab.ru relay read and consistent",
-    "flags": []
+    "note": "action advice: said alert on bulk SharePoint and OneDrive access; the Unit 42 advice is to watch for unusual spikes in SaaS file access. Date, six clusters, surge, both cases and extortion without ransomware checked against the report and SecurityLab.ru",
+    "flags": [],
+    "categories": [
+      "action",
+      "figure"
+    ]
   },
-  "qa_checked_at": "2026-12-22T07:41:24Z"
+  "qa_checked_at": "2026-12-22T13:58:18Z"
 }

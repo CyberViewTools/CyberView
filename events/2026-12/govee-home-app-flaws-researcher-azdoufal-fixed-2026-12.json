@@ -4,18 +4,18 @@
   "attack": [],
   "category": "vuln",
   "country": "China",
-  "date": "2026-12-18",
-  "date_note": "The day Spider's Web published its report; the page gives a GitHub update dated 17 December saying the reported flaws are fixed and a fix on 5 November.",
+  "date": "2026-12-17",
+  "date_note": "Date of VulnCheck's advisory on CVE-2026-127225, the earliest public disclosure among the pages read; it gives a server-side fix on 5 November.",
   "exec": "Researcher Sammy Azdoufal reported flaws in Govee's cloud and app that let others control users' devices, according to Spider's Web. Govee says it found no evidence of exploitation.",
   "first_seen": "2026-12-18T12:38:58Z",
-  "geo_basis": "country",
+  "geo_basis": "company headquarters in Shenzhen; the text of the cited pages does not state it",
   "impact": "",
   "lat": 22.54,
   "lng": 114.06,
   "org": "Govee",
   "pin_type": "headquarters",
   "place": "Shenzhen, China",
-  "plain": "A researcher found flaws in Govee's app and servers that let him control other people's smart lights and appliances. Govee says it found no sign of misuse. Spider's Web reports the researcher says Govee lists all flaws as fixed; ComputerBase says Govee aims to close all by the end of Q1 2027.",
+  "plain": "A researcher found flaws in Govee's app and servers that allowed control of other people's smart lights and appliances. Govee says it found no sign of misuse. Spider's Web reports the researcher says Govee lists all flaws as fixed; ComputerBase says Govee aims to close all by the end of Q1 2027.",
   "products": [
     "Govee Home"
   ],
@@ -34,26 +34,34 @@
       "name": "Svět Androida",
       "url": "https://www.svetandroida.cz/govee-bezpecnostni-chyba-15-milionu/",
       "published": "2026-12-20"
+    },
+    {
+      "name": "VulnCheck",
+      "url": "https://www.vulncheck.com/advisories/govee-home-android-app-through-7.6.21-hard-coded-jwt-secret-account-takeover",
+      "published": "2026-12-17"
     }
   ],
   "severity": 2,
   "source_tier": "established",
   "status": "confirmed",
-  "summary": "Spider's Web reports that researcher Sammy Azdoufal found a shared key for all users and missing device-ownership checks in Govee's app and servers. Svět Androida adds that password-reset codes allowed unlimited guesses. Govee found no evidence of exploitation. Spider's Web says Azdoufal reports Govee lists all flaws as fixed; ComputerBase says Govee aims to close all by the end of Q1 2027.",
+  "summary": "Spider's Web reports that researcher Sammy Azdoufal found a shared key for all users and missing device-ownership checks in Govee's app and servers. Svět Androida adds that password-reset codes allowed unlimited guesses. Govee says it found no evidence of exploitation. Spider's Web says Azdoufal reports Govee lists all flaws as fixed; ComputerBase says Govee aims to close all by the end of Q1 2027.",
   "tags": [
     "cloud",
     "identity"
   ],
   "time_basis": "published",
   "title": "Govee Home app flaws let researcher control other users' devices; researcher says Govee lists all as fixed, Spider's Web reports",
-  "updated_at": "2026-12-22T10:35:06Z",
-  "cves": [],
+  "updated_at": "2026-12-22T10:40:46Z",
+  "cves": [
+    "CVE-2026-127225",
+    "CVE-2026-127226"
+  ],
   "cve_meta": [],
   "evidence": [],
   "validation": {
     "state": "single_source",
     "checked_at": "2026-12-22T10:35:06Z",
-    "note": "Spider's Web, ComputerBase and Svět Androida were read; all relay The Verge, so one underlying report. The Verge report it cites refused the reader, the researcher's GitHub page answered 403, and a search found no second report."
+    "note": "Spider's Web, ComputerBase and Svět Androida were read; all relay The Verge, so one underlying report. VulnCheck's advisory of 17 December was also read. The Verge report it cites refused the reader, the researcher's GitHub page answered 403, and a search found no second report."
   },
   "sectors": {
     "values": [
@@ -62,21 +70,20 @@
     "basis": "inferred"
   },
   "surface": {
-    "value": "unknown",
-    "basis": "inferred"
+    "value": "cloud-saas",
+    "basis": "stated"
   },
   "review": {
     "state": "corrected",
-    "at": "2026-12-19T17:41:17Z",
+    "at": "2026-12-22T10:41:06Z",
     "first_at": "2026-12-18T12:41:32Z",
-    "note": "stronger than the source: title and plain said Govee says all fixed; the 17 December GitHub update is the researcher saying Govee lists them fixed, and ComputerBase says Govee aims to finish by end of Q1 2027. Reworded title, summary, plain. Rest compared to both pages.",
+    "note": "date: moved from 18 to 17 December, when the VulnCheck advisory was published. Added CVE-2026-127225 and CVE-2026-127226 named by ComputerBase, VulnCheck source, surface cloud-saas, and said the no-exploitation finding is from Govee.",
     "flags": [
-      "long-summary"
+      "no-cve-meta"
     ],
     "categories": [
-      "overstated",
-      "misstated"
+      "date"
     ]
   },
-  "qa_checked_at": "2026-12-19T17:41:17Z"
+  "qa_checked_at": "2026-12-22T10:41:06Z"
 }

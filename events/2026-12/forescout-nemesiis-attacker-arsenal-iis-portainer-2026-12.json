@@ -1,7 +1,7 @@
 {
   "title": "Forescout analyzes attacker records from NemesIIS exploitation of IIS servers, with Portainer exploit code found",
   "category": "report",
-  "status": "confirmed",
+  "status": "official",
   "severity": 2,
   "date": "2026-12-21",
   "date_note": "The Forescout page gives only its publication day.",
@@ -19,9 +19,33 @@
     "rce"
   ],
   "cves": [
-    "CVE-2026-142748"
+    "CVE-2026-142748",
+    "CVE-2026-145705",
+    "CVE-2026-105519"
   ],
   "org": "Forescout",
+  "report": {
+    "publisher": "Forescout",
+    "publisher_type": "vendor",
+    "doc_id": "",
+    "published": "2026-12-21",
+    "key_findings": [
+      "Attackers exploiting IIS web servers left directories exposed that show traditional intrusion tools used alongside AI-assisted ones, including ARTEX.",
+      "Their deployment records held 5,435 positive exploitation checks across 30,703 service endpoints, with most targets in Russia.",
+      "Two deployment waves recorded 73 positive persistence verifications across 2,164 distinct attempted endpoints.",
+      "The implant is a malicious IIS module that runs commands sent in specially crafted HTTP requests, with no hardcoded outbound beacon found.",
+      "The same directory held exploit code for a Portainer flaw, but Forescout says successful exploitation was not established."
+    ],
+    "recommendations": [
+      "Apply the relevant IIS and ASP.NET Framework updates, reboot fully, and upgrade or isolate unsupported systems.",
+      "Once systems are confirmed clean, replace ASP.NET machine keys, database passwords, API credentials and other configuration secrets, and invalidate sessions.",
+      "Run IIS application pools under dedicated least-privilege identities, block unneeded command interpreters started by w3wp.exe, and limit outbound connections.",
+      "Hunt for unexpected IIS modules, unfamiliar assemblies in bin directories and suspicious child processes of w3wp.exe."
+    ],
+    "iocs_available": true,
+    "read_depth": "summary",
+    "url": "https://www.forescout.com/blog/behind-nemesiis-analysis-of-attacker-arsenal-targeting-iis-and-portainer/"
+  },
   "sources": [
     {
       "name": "Forescout",
@@ -64,7 +88,7 @@
   "lat": 37.3382,
   "lng": -121.8863,
   "first_seen": "2026-12-21T13:52:32Z",
-  "updated_at": "2026-12-21T14:42:29Z",
+  "updated_at": "2026-12-22T13:53:41Z",
   "checked_at": "2026-12-21T13:52:32Z",
   "review": {
     "state": "passed",

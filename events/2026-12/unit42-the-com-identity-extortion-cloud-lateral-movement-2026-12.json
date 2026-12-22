@@ -3,7 +3,7 @@
   "date": "2026-12-18",
   "date_note": "Publication day of the report; the page gives no earlier day.",
   "category": "report",
-  "status": "confirmed",
+  "status": "official",
   "severity": 2,
   "org": "The Com (Palo Alto Networks report)",
   "sector": "Cross-sector",
@@ -31,6 +31,28 @@
   "plain": "Palo Alto Networks researchers say criminals linked to The Com take over real employee accounts and use them to move through cloud services and steal data for extortion, sometimes without deploying ransomware.",
   "exec": "Palo Alto Networks researchers say one compromised enterprise identity can give these extortion groups access to cloud applications and data, so identity monitoring matters.",
   "action": "Palo Alto Networks advises flagging sign-ins from commercial VPNs and residential proxies, monitoring new MFA registrations, alerting on bulk SharePoint and OneDrive access, and restricting browser extensions.",
+  "report": {
+    "publisher": "Unit 42",
+    "publisher_type": "vendor",
+    "doc_id": "",
+    "published": "2026-12-18",
+    "key_findings": [
+      "Unit 42 tracks a 2026 surge in identity-centric extortion by six clusters affiliated with The Com, targeting sectors including financial services, healthcare and manufacturing.",
+      "The actors get in through help-desk voice phishing, adversary-in-the-middle phishing and stolen sessions, then tamper with MFA and move through cloud and SaaS services.",
+      "Some clusters take data in bulk and extort victims without deploying ransomware.",
+      "In one case passkey-themed phishing led to OAuth token theft, a forged Kerberos ticket and later access to a user's OneDrive and SharePoint content through native administrative features.",
+      "In another, at a North American healthcare organization, a malicious browser extension harvested credentials and session tokens that were then used against Microsoft 365."
+    ],
+    "recommendations": [
+      "Flag successful sign-ins from commercial VPNs, residential proxies and hosting providers, and compare each sign-in with the user's usual countries, networks and browsers.",
+      "Monitor new MFA registrations, especially from unfamiliar locations or with uncommon methods.",
+      "Set per-user baselines for SaaS file access and alert on unusual spikes.",
+      "Allow only approved browser extensions and detect reuse of stolen authentication tokens."
+    ],
+    "iocs_available": true,
+    "read_depth": "summary",
+    "url": "https://unit42.paloaltonetworks.com/identity-extortion-cloud-lateral-movement/"
+  },
   "sources": [
     {
       "name": "Unit 42",
@@ -48,7 +70,7 @@
   "source_tier": "primary",
   "time_basis": "published",
   "first_seen": "2026-12-18T15:40:41Z",
-  "updated_at": "2026-12-22T07:36:44Z",
+  "updated_at": "2026-12-22T13:53:41Z",
   "validation": {
     "state": "corroborated",
     "checked_at": "2026-12-22T07:36:44Z",

@@ -1,12 +1,12 @@
 {
   "title": "Seqrite describes Sorry ransomware deployed from memory after NemesIIS exploitation of an IIS server",
   "category": "report",
-  "status": "confirmed",
+  "status": "official",
   "severity": 2,
   "date": "2026-12-21",
   "date_note": "Seqrite's post is dated 21 December 2026; it describes exploitation waves on 12 and 13 December. The page gives no earlier publication day.",
   "first_seen": "2026-12-21T07:57:30Z",
-  "updated_at": "2026-12-21T08:25:01Z",
+  "updated_at": "2026-12-22T13:53:41Z",
   "org": "Seqrite",
   "country": "India",
   "place": "India",
@@ -30,6 +30,25 @@
   "plain": "Security firm Seqrite says attackers used the NemesIIS flaw on an internet-exposed IIS server and ran Sorry ransomware from memory.",
   "exec": "Seqrite says the ransomware was loaded in memory through MSBuild.exe and a scheduled task, so detection has to watch those behaviours.",
   "action": "Seqrite's post advises detecting this activity by correlating behaviours, such as MSBuild.exe running as SYSTEM and DeviceHealth task and folder activity; it lists IPs and hashes as indicators.",
+  "report": {
+    "publisher": "Seqrite",
+    "publisher_type": "vendor",
+    "doc_id": "",
+    "published": "2026-12-21",
+    "key_findings": [
+      "An internet-exposed Windows Server running IIS was attacked through the NemesIIS flaw in four waves on 12 and 13 December.",
+      "A hidden scheduled task running as SYSTEM launched MSBuild.exe, which decrypted the Sorry ransomware payload in memory and then removed its staging files and the task.",
+      "The ransomware stops SQL Server and MySQL services, encrypts files with AES-256-GCM, adds the .sorry extension and overwrites the originals before deleting them.",
+      "An empty DeviceHealth task key remains in the registry after the task is deleted, which Seqrite gives as a surviving forensic trace."
+    ],
+    "recommendations": [
+      "Alert on MSBuild.exe running as SYSTEM against project files in C:\\ProgramData and on it stopping database services.",
+      "Hunt for the leftover DeviceHealth task key in the registry, especially alongside files with the .sorry extension."
+    ],
+    "iocs_available": true,
+    "read_depth": "summary",
+    "url": "https://www.seqrite.com/blog/anatomy-of-a-memory-only-sorry-ransomware-deployment-nemesiis/"
+  },
   "sources": [
     {
       "name": "Seqrite",

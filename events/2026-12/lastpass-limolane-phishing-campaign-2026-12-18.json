@@ -26,24 +26,29 @@
   "lat": 42.36,
   "lng": -71.06,
   "sector": "Technology",
-  "summary": "LastPass's threat intelligence team says a campaign it tracks as LimoLane, which began on or around December 16, 2026, sends fake LastPass security notices such as 'TOTP Authenticator key was regenerated'. LastPass says the links lead through a fake Cloudflare check to a LastPass login clone that relays passwords and one-time codes to the real service. LastPass says it is working with partners to take the domains down.",
+  "summary": "LastPass's threat intelligence team says a campaign it tracks as LimoLane, which began on or around December 16, 2026, sends fake LastPass security notices from what it says are likely abused real mailboxes. LastPass says the links lead through a fake Cloudflare check to a LastPass login clone that relays passwords and one-time codes to the real service. LastPass says it is working with partners to take the domains down.",
   "plain": "LastPass says fake LastPass security emails are sending customers to a copy of its login page that passes on passwords and one-time codes. LastPass says it is working to take the domains down.",
   "exec": "LastPass says the campaign targets its customers with fake security notices, so staff who use LastPass may receive them.",
-  "action": "LastPass advises not clicking the link, going to LastPass directly, and, if a master password or code was entered, changing the master password from another device and signing out all sessions.",
-  "impact": "Phishing emails impersonating LastPass security notices, as described by LastPass; who is behind them is not stated.",
+  "action": "LastPass advises not clicking the link, blocking lastpass[.]co[.]com (not co.com) at proxy and DNS layers, and, if a master password or code was entered, changing the master password from another device, signing out all sessions and reviewing MFA.",
+  "impact": "Phishing emails impersonating LastPass security notices, as described by LastPass, which links the campaign with moderate confidence to the operator of the earlier DontCallMeBaby campaign.",
   "source_tier": "primary",
   "sources": [
     {
       "name": "LastPass",
       "url": "https://blog.lastpass.com/posts/limolane-phishing-campaign",
       "published": "2026-12-18"
+    },
+    {
+      "name": "Softzone",
+      "url": "https://www.softzone.es/noticias/seguridad/lastpass-phishing-limolane-contrasena-maestra/",
+      "published": "2026-12-22"
     }
   ],
   "evidence": [],
   "validation": {
     "state": "primary",
-    "checked_at": "2026-12-21T17:14:06Z",
-    "note": "Based on LastPass's own post. The BleepingComputer article (403 to the reader) was not read; a search found no second publisher that loaded. LastPass says its link of the kit to an earlier campaign is an inference."
+    "checked_at": "2026-12-22T16:02:58Z",
+    "note": "Based on LastPass's own post; Softzone relays it. LastPass says its link of the campaign to the same operator as an earlier one is an inference, held with moderate confidence."
   },
   "sectors": {
     "values": [
@@ -56,7 +61,7 @@
     "basis": "stated"
   },
   "first_seen": "2026-12-21T17:14:06Z",
-  "updated_at": "2026-12-21T17:14:06Z",
+  "updated_at": "2026-12-22T16:02:58Z",
   "review": {
     "state": "passed",
     "at": "2026-12-21T17:18:33Z",

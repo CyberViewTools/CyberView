@@ -1,6 +1,6 @@
 {
   "title": "SOCRadar reports Operation Kleptoparasite: 1,347,043 payment cards taken from a breached underground card checker",
-  "summary": "SOCRadar's threat research unit says an attacker breached an underground card-validation service and built a dataset of 1,347,043 unique payment card numbers, with expiry dates and security codes. It says initial access came through CVE-2025-54068 in Livewire and that hands-on activity ran from 18 November to 6 December 2026. The service is not named and SOCRadar did not attribute the campaign to a named actor.",
+  "summary": "SOCRadar's threat research unit says an attacker breached an unnamed underground card-validation service and built a dataset of 1,347,043 unique payment card numbers, with expiry dates and security codes; 454,650 records also include cardholder identity data. It says initial access came through CVE-2025-54068 in Livewire and hands-on activity ran from 18 November to 6 December 2026. SOCRadar did not attribute the campaign to a named actor.",
   "plain": "Security firm SOCRadar says someone hacked a criminal card-checking service and collected 1,347,043 card numbers. The service is not named.",
   "exec": "SOCRadar reports 1,347,043 card numbers taken from a criminal service; issuers may need to reissue exposed cards.",
   "action": "SOCRadar advises reissuing the cards rather than only monitoring them, and upgrading Livewire to 3.6.4 or later, which it says closes CVE-2025-54068.",
@@ -17,8 +17,8 @@
   },
   "validation": {
     "state": "single_source",
-    "checked_at": "2026-12-10T10:49:16Z",
-    "note": "Only SOCRadar's own research post was read; the underground service is not named and no operator statement was found."
+    "checked_at": "2026-12-22T17:37:33Z",
+    "note": "SOCRadar's own research post and a SunMedia article on yam News that relays it were read; the underground service is not named and no operator statement was found."
   },
   "source_tier": "primary",
   "sources": [
@@ -27,9 +27,19 @@
       "url": "https://socradar.io/blog/operation-kleptoparasite-card-checker-breach/",
       "published": "2026-12-10",
       "read_depth": "full"
+    },
+    {
+      "name": "SunMedia (yam News)",
+      "url": "https://n.yam.com/Article/20261221638674",
+      "published": "2026-12-21",
+      "read_depth": "full"
     }
   ],
   "evidence": [
+    {
+      "url": "https://socradar.io/blog/operation-kleptoparasite-card-checker-breach/",
+      "quote": "454,650 records also include cardholder identity data and qualify as fullz"
+    },
     {
       "url": "https://socradar.io/blog/operation-kleptoparasite-card-checker-breach/",
       "quote": "The campaign yielded 1,347,043 unique payment card numbers (PANs), all with expiry dates and security codes."
@@ -80,7 +90,7 @@
   "date_note": "SOCRadar's post, published 10 December, is the first source; it gives hands-on activity from 18 November to 6 December.",
   "time_basis": "published",
   "first_seen": "2026-12-10T10:49:16Z",
-  "updated_at": "2026-12-15T15:27:03Z",
+  "updated_at": "2026-12-22T17:37:33Z",
   "actor": "",
   "cve_meta": [
     {

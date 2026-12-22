@@ -1,50 +1,56 @@
 {
-  "generated_at": "2026-12-22T00:45:00Z",
+  "generated_at": "2026-12-22T13:47:00Z",
   "date": "2026-12-22",
-  "headline": "The NemesIIS flaw in Microsoft IIS servers is still being exploited, now with ransomware",
-  "plain_summary": "Attackers are still exploiting a serious flaw in Microsoft's ASP.NET web software, and a security firm now describes ransomware loaded after such an intrusion. Fixes from Microsoft exist but need a restart, and earlier access can survive patching. Cisco firewalls and Fortinet FortiWeb have confirmed attacks too, and Apple fixed an iPhone flaw used against targeted people. Anyone running these products should update now.",
+  "headline": "Exploited flaws in Mitel, Cisco and Microsoft software need patching before the holidays",
+  "plain_summary": "Mitel, Cisco and Microsoft have fixes for flaws that attackers are already using, so organizations running the affected products should update now. Apple says an iPhone flaw it fixed may have been used against specific targeted people. A popular developer package carried password-stealing code on 22 December, although researchers say a coding error appears to keep it from sending data. Kansas says an AI-driven attack obtained some personal information from its unemployment system, and affected people should watch their accounts.",
   "items": [
     {
-      "title": "UK NCSC warns of active exploitation of ASP.NET flaw CVE-2026-142748",
-      "why": "The NCSC says the flaw is being exploited, and Huntress counts 3,247 servers in about 2,945 organizations affected.",
-      "action": "As the NCSC urges (per Reuters), install Microsoft's security updates; SentinelOne advises a reboot afterwards, as recycling application pools is not enough, and says patching does not remove earlier access.",
-      "event_id": "dotnet-aspnet-cve-2026-142748-ncsc-warning-2026-12"
-    },
-    {
-      "title": "Seqrite: Sorry ransomware loaded from memory after NemesIIS intrusion",
-      "why": "Seqrite says attackers escalated to SYSTEM on an exposed IIS server and loaded ransomware in memory, leaving no file on disk.",
-      "action": "Seqrite's post advises detecting this activity by correlating behaviours, such as MSBuild.exe running as SYSTEM and DeviceHealth task and folder activity; it lists IPs and hashes as indicators.",
-      "event_id": "seqrite-sorry-ransomware-nemesiis-memory-only-2026-12"
-    },
-    {
-      "title": "Microsoft patches HTTP.sys flaw 'IIS2Bleed' (CVE-2026-145705)",
-      "why": "Boan News reports CISA listed it as exploited, and it can leak machineKey values from server memory.",
-      "action": "Install the Windows security updates, restart servers, and replace machineKey values and passwords in web.config on servers exposed before patching, since stolen keys can stay valid after the update.",
-      "event_id": "windows-http-sys-iis2bleed-cve-2026-145705-2026-12"
+      "title": "Mitel MiCollab and MiVB SVI flaws are being actively exploited",
+      "why": "Mitel confirms active exploitation of eight flaws, and CISA's deadline to fix them was 21 December.",
+      "action": "Mitel's advisory says MiCollab 10.3 HF1 (10.3.0.105) and MiVB SVI R2.1.0.9-06 correct the issues, and the Dutch NCSC advises installing the updates as soon as possible. Mitel also provides hardening measures, which it notes are service impacting.",
+      "event_id": "mitel-micollab-mivb-svi-misa-2026-0015-exploited-2026-12"
     },
     {
       "title": "Cisco ASA and FTD VPN flaw CVE-2026-131524 under active exploitation",
-      "why": "Cisco rates it critical, says an unauthenticated attacker could run code as root, and says no workarounds exist.",
+      "why": "Cisco rates it critical, says an unauthenticated attacker could run code as root with no workarounds, and CISA's deadline was 19 December.",
       "action": "Cisco strongly recommends upgrading to a fixed release; use the Cisco Software Checker for release-specific fixes, as Cisco's advisory directs.",
       "event_id": "cisco-asa-ftd-vpn-rce-cve-2026-131524-exploited-2026-12-16"
     },
     {
-      "title": "Fortinet FortiWeb flaw CVE-2026-142383 exploited; CISA lists it",
-      "why": "Attackers plant administrator accounts that upgrading does not remove, and a public proof-of-concept exists.",
-      "action": "Upgrade FortiWeb to 8.0.6, 7.6.10, 7.4.14 or 7.2.13 or later, depending on your branch; if you find a planted account, assume the configuration was taken and rotate stored credentials.",
-      "event_id": "fortiweb-auth-bypass-cve-2026-142383-2026-12"
+      "title": "Microsoft ASP.NET flaw CVE-2026-142748 is being exploited",
+      "why": "The UK's NCSC says it is being exploited, and Huntress has seen 3,247 servers in about 2,945 organizations impacted.",
+      "action": "As the NCSC urges (per Reuters), install Microsoft's security updates; SentinelOne advises a reboot afterwards, as recycling application pools is not enough, and says patching does not remove earlier access.",
+      "event_id": "dotnet-aspnet-cve-2026-142748-ncsc-warning-2026-12"
     },
     {
       "title": "Apple iOS 27.3.1 fixes MobileBackup flaw CVE-2026-145459",
       "why": "Apple says it may have been exploited in an extremely sophisticated attack against specific targeted individuals.",
-      "action": "Install iOS 27.3.1 or iPadOS 27.3.1, which restricts the folders where SQLite databases are processed during backup.",
+      "action": "Apple's notes list the fix in iOS 27.3.1 and iPadOS 27.3.1, which restricts the folders where SQLite databases are processed during backup; install the update.",
       "event_id": "apple-ios-27-3-1-mobilebackup-cve-2026-145459-exploited-2026-12"
     },
     {
-      "title": "Ivanti suspends cloud ITSM after attackers reach shared credentials",
-      "why": "Ivanti says a handful of customers may be affected and does not believe a zero-day is involved; The Hacker News says no evidence of its AI-tool attribution was published.",
-      "action": "List every integration and credential shared with the service, rotate those secrets, and look for unusual Microsoft Graph activity from 17 December onward, as The Hacker News reports.",
-      "event_id": "ivanti-cloud-itsm-suspended-security-incident-2026-12"
+      "title": "Official pymilvus 3.0.6 release on PyPI carried a credential stealer",
+      "why": "The package runs the stealer on import, though three research firms say a coding flaw keeps, or appears to keep, it from sending data.",
+      "action": "JFrog advises uninstalling pymilvus 3.0.6 or 3.1.0rc122, pinning 3.0.5, purging caches and mirrors, blocking the attacker's server and rotating credentials on hosts and CI jobs that imported the malicious version.",
+      "event_id": "pymilvus-pypi-compromise-credential-stealer-2026-12"
+    },
+    {
+      "title": "Kansas declares disaster after AI-driven attack on unemployment system",
+      "why": "The state says some personal information was obtained, possibly including Social Security numbers or banking details.",
+      "action": "KDOL urges affected people to review bank accounts and credit reports, report suspicious activity to their bank, consider a free credit freeze or fraud alert, and be cautious of unexpected emails, texts or calls asking for personal information.",
+      "event_id": "kansas-kdol-ai-driven-cyberattack-disaster-declaration-2026-12-21"
+    },
+    {
+      "title": "Australia's leaders meet over 'unprecedented wave' of cyber incidents",
+      "why": "The Australian Signals Directorate received 1,089 reports from 1 July to 21 December, against 639 a year earlier.",
+      "action": "As National Cabinet endorsed, per the Prime Minister: set up passkeys instead of passwords and turn on multi-factor authentication. Xinhua adds: back up important files.",
+      "event_id": "albanese-leaders-meeting-cyber-wave-xinhua-2026-12-22"
+    },
+    {
+      "title": "Hong Kong SFC issues cyber circulars, including on incident reporting",
+      "why": "RTHK reports licensed institutions should immediately notify the regulator of actual or suspected incidents, even without financial loss.",
+      "action": "As the SFC's circular urges, as relayed by RTHK, notify the SFC immediately of an actual or suspected cybersecurity incident and inform clients promptly.",
+      "event_id": "hk-sfc-three-circulars-cybersecurity-resilience-2026-12-21"
     }
   ]
 }

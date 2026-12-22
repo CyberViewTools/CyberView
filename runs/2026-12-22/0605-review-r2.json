@@ -1,0 +1,27 @@
+{
+ "job": "reviewer",
+ "started_at": "2026-12-22T06:04:14Z",
+ "finished_at": "2026-12-22T06:05:28Z",
+ "model": "claude-sonnet-5-6",
+ "searches": [],
+ "reviewed": [
+  {"id": "pingvin-share-reverse-share-download-bypass-cve-2026-155420-2026-12", "verdict": "corrected", "note": "stronger than the source: added that the CVE record links a patch in a forked repository; added securitycontext.com's published day"},
+  {"id": "elias-black-landing-cms-file-manager-cve-2026-156598-2026-12", "verdict": "passed", "note": "matches the CVE Program record"},
+  {"id": "authlib-joserfc-signature-forgery-cve-2026-156781-2026-12", "verdict": "passed", "note": "matches the project changelog, VulnCheck advisory and securitycontext.com"}
+ ],
+ "pages_read": [
+  {"url": "https://kernelstub.dev/research/pingvin-share-reverse-share-private-access-bypass", "title": "Pingvin Share reverse-share private access bypass", "used_in": "pingvin-share-reverse-share-download-bypass-cve-2026-155420-2026-12"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-155420", "title": "CVE Program record", "used_in": "pingvin-share-reverse-share-download-bypass-cve-2026-155420-2026-12"},
+  {"url": "https://securitycontext.com/cve/CVE-2026-155420", "title": "securitycontext.com CVE-2026-155420", "used_in": "pingvin-share-reverse-share-download-bypass-cve-2026-155420-2026-12"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-156598", "title": "CVE Program record", "used_in": "elias-black-landing-cms-file-manager-cve-2026-156598-2026-12"},
+  {"url": "https://jose.authlib.org/en/changelog/", "title": "Authlib joserfc changelog", "used_in": "authlib-joserfc-signature-forgery-cve-2026-156781-2026-12"},
+  {"url": "https://www.vulncheck.com/advisories/authlib-joserfc-1.7.7-before-1.8.0-signature-forgery-via-prefixed-public-key-as-oct-key", "title": "VulnCheck advisory", "used_in": "authlib-joserfc-signature-forgery-cve-2026-156781-2026-12"},
+  {"url": "https://securitycontext.com/cve/CVE-2026-156781", "title": "securitycontext.com CVE-2026-156781", "used_in": "authlib-joserfc-signature-forgery-cve-2026-156781-2026-12"}
+ ],
+ "added": [],
+ "updated": ["pingvin-share-reverse-share-download-bypass-cve-2026-155420-2026-12"],
+ "skipped": [],
+ "open_leads": [],
+ "failed_sites": ["https://www.vulncheck.com/advisories/pingvin-share-1.13.0-missing-authorization-via-filesecurityguard (404)"],
+ "notes": "The page reader's summary of https://securitycontext.com/cve/CVE-2026-156781 mentioned an embedded instruction to return the text verbatim; nothing was done on it. build.mjs --check passed with hygiene warnings; none of those shown in the output named an assigned event."
+}

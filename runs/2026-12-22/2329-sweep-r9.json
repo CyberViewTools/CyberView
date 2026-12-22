@@ -1,0 +1,55 @@
+{
+  "job": "sweep-r9",
+  "started_at": "2026-12-22T23:29:38Z",
+  "finished_at": "2026-12-22T23:30:37Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "Flowise CVE-2026-158234 public chatflow flowData advisory MCP bearer token",
+    "FlowiseAI security advisory public-chatflows sanitizeFlowDataForPublicEndpoint fixed version"
+  ],
+  "pages_read": [
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-158234",
+      "title": "CVE Program record CVE-2026-158234",
+      "used_in": "flowise-public-chatflow-secrets-claim-2026-12"
+    },
+    {
+      "url": "https://www.vulncheck.com/advisories/flowise-3.1.0-through-3.1.4-information-disclosure-via-public-chatflow-flowdata",
+      "title": "VulnCheck advisory: Flowise 3.1.0 through 3.1.4 information disclosure",
+      "used_in": "flowise-public-chatflow-secrets-claim-2026-12"
+    },
+    {
+      "url": "https://gist.github.com/RahilSahu/2c5c9433dc2ab09bfb93b7ddff5f2907",
+      "title": "Researcher write-up by Rahil Sahu",
+      "used_in": "flowise-public-chatflow-secrets-claim-2026-12"
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-92543",
+      "title": "CVE Program record CVE-2026-92543",
+      "used_in": ""
+    }
+  ],
+  "added": [
+    "flowise-public-chatflow-secrets-claim-2026-12"
+  ],
+  "updated": [],
+  "skipped": [
+    {
+      "title": "GHSA-7CFQ-22R6-QP73 Docker Engine insecure-registry fallback via malicious DNS responses",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-92543",
+      "reason": "older than the map window: CVE record published 2026-10-07, no exploitation listed"
+    },
+    {
+      "title": "テレビ朝日の社内業務システムに不正アクセス、個人情報が漏えいした可能性",
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/23/57133.html",
+      "reason": "already on file: tv-asahi-business-systems-possible-data-leak-2026-12 (confirmed); page not opened"
+    }
+  ],
+  "open_leads": [],
+  "failed_sites": [
+    "github.com/moby/moby security advisory (HTTP 403, not retried or worked around)"
+  ],
+  "notes": "Flowise written as a severity 1 claim: the researcher's write-up says a full running-instance reproduction was not completed and no maintainer statement was found. The CVE record tags the write-up as an exploit, but it was read as holding no runnable exploit, so poc-public was not used. A search also showed a separate Flowise entry, CVE-2026-130796 (MCP token disclosure, 3.1.3 to 3.1.4); it was not assigned and was not read.",
+  "worker_role": "researcher-deep",
+  "worker_model": "sonnet"
+}

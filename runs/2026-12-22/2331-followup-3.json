@@ -1,0 +1,50 @@
+{
+  "job": "followup",
+  "started_at": "2026-12-22T23:31:20Z",
+  "finished_at": "2026-12-22T23:31:39Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "CVE-2026-151622 Linksys WRT54GL httpd authentication advisory",
+    "BeikeShop CVE-2026-151114 password recovery fix release"
+  ],
+  "pages_read": [
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-151622",
+      "title": "CVE record CVE-2026-151622",
+      "used_in": "linksys-wrt54gl-cve-2026-151622-httpd-missing-authentication-2026-12"
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-151114",
+      "title": "CVE record CVE-2026-151114",
+      "used_in": "beikeshop-cve-2026-151114-password-recovery-poc-2026-12"
+    }
+  ],
+  "added": [],
+  "updated": [],
+  "unchanged_checked": [
+    {
+      "id": "linksys-wrt54gl-cve-2026-151622-httpd-missing-authentication-2026-12",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-151622"
+    },
+    {
+      "id": "beikeshop-cve-2026-151114-password-recovery-poc-2026-12",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-151114"
+    }
+  ],
+  "unfinished": [],
+  "skipped": [],
+  "open_leads": [
+    {
+      "title": "BeikeShop: no fixed release version established for CVE-2026-151114",
+      "url": "https://github.com/beikeshop/beikeshop/releases",
+      "note": "The releases page answered 403, so whether a release after 2.0.0.32 contains the patch commit could not be checked.",
+      "priority": "low"
+    }
+  ],
+  "failed_sites": [
+    "github.com (403 on the BeikeShop releases page and on the Linksys exploit write-up; not retried by another route)"
+  ],
+  "notes": "Both CVE records were read; neither gave a vendor statement or a named fixed version beyond what is on file, so no event was changed. The two searches showed no Linksys advisory and no BeikeShop fixed release (snippets only, used for nothing). The worker guard refused one command because it piped into tr; it also held the q.mjs find calls for Linksys and BeikeShop. It was not retried in another form, so the stories list and history search were not checked in this run.",
+  "worker_role": "followup",
+  "worker_model": "sonnet"
+}

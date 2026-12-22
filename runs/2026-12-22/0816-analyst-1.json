@@ -1,0 +1,28 @@
+{
+  "job": "analyst-1",
+  "started_at": "2026-12-22T08:16:31Z",
+  "finished_at": "2026-12-22T08:18:29Z",
+  "model": "claude-opus-5-6",
+  "searches": ["CVE-2026-114016 macOS System keychain securityd vulnerability"],
+  "pages_read": [
+    {"url": "https://support.apple.com/en-us/150143", "title": "About the security content of macOS Golden Gate 27.3", "used_in": "CVE-2026-114016"},
+    {"url": "https://support.apple.com/en-us/150144", "title": "About the security content of macOS Tahoe 26.7.4", "used_in": "CVE-2026-114016"},
+    {"url": "https://support.apple.com/en-us/150145", "title": "About the security content of macOS Sequoia 15.8.4", "used_in": "CVE-2026-114016"},
+    {"url": "https://support.apple.com/en-us/150142", "title": "About the security content of iPadOS 26.7.4", "used_in": "CVE-2026-114016"},
+    {"url": "https://seriot.ch/security/macos_securityd_system.html", "title": "Nicolas Seriot's write-up on securityd and the System keychain (prose only)", "used_in": "CVE-2026-114016"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-114016", "title": "CVE Program record", "used_in": "CVE-2026-114016"},
+    {"url": "https://hol.org/blog/macos-114016-securityd-system-keychain", "title": "HOL on CVE-2026-114016", "used_in": "CVE-2026-114016"},
+    {"url": "https://gbhackers.com/macos-security-flaw/", "title": "GBHackers on CVE-2026-114016", "used_in": "CVE-2026-114016"},
+    {"url": "https://www.switchingtomac.com/macos-27-3-keychain-master-key-vulnerability/", "title": "macOS 27.3 patches reported Keychain master key flaw", "used_in": ""}
+  ],
+  "added": ["CVE-2026-114016"],
+  "updated": [],
+  "skipped": [],
+  "open_leads": [
+    {"title": "Does CVE-2026-114016 cover the securityd master key flaw?", "url": "https://support.apple.com/en-us/150143", "note": "Apple files the CVE under Storage and does not mention securityd; the researcher's page names no CVE. The link comes from HOL and GBHackers plus Apple's credit. Look for confirmation from Apple or the researcher.", "priority": "medium"},
+    {"title": "Does the update change the existing System keychain master key?", "url": "https://seriot.ch/security/macos_securityd_system.html", "note": "No source read answers this. It decides whether a key taken before the update still opens items added later.", "priority": "medium"},
+    {"title": "CVE-2026-145411: sandboxed app may access the System keychain (MediaRemote)", "url": "https://support.apple.com/en-us/150143", "note": "Separate Apple entry reported by HOL and Switching to Mac; not analysed here because it was not assigned.", "priority": "low"}
+  ],
+  "failed_sites": ["macworld.com (404)", "korben.info (403, not retried)"],
+  "notes": "Worker guard refusals (final, not retried): 'node scripts/analyst.mjs check CVE-2026-114016' (analyst.mjs is not in WORKER_SCRIPTS) and 'ls' (not allowed). The required analyst check could therefore not be run; the file was written against the limits in scripts/lib/validate.mjs checkAnalysis, read directly. The model field says claude-opus-5-6, the model that ran, not claude-opus-5-5 as the job text gives. Pages were read through a summarizing reader, so read_depth is summary for all but the CVE record. No proof-of-concept code was opened. No instructions to the reader were noticed in any page."
+}

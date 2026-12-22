@@ -22,7 +22,7 @@
   "status": "confirmed",
   "source_tier": "primary",
   "first_seen": "2026-12-10T23:21:38Z",
-  "updated_at": "2026-12-22T08:09:34Z",
+  "updated_at": "2026-12-22T08:16:16Z",
   "pin_type": "none",
   "validation": {
     "state": "corroborated",
@@ -46,7 +46,7 @@
   "summary": "CISA's 9 December alert lists six exploited flaws: in WhatsApp, Linux kernel, Cisco Secure Email Gateway, .NET Framework and two F5 products. JPCERT/CC says F5 reports BIG-IP APM exploitation; LAC reports apparent .NET attacks since 9 December. SOCRadar says a public .NET proof of concept appeared and patching alone is insufficient. Security-Insider says the Linux flaw is fixed in 5.10.259, 5.15.210, 6.1.176, 6.6.143, 6.12.94, 6.18.36 and 7.0.13, and also affects Siemens industrial controllers.",
   "plain": "CISA lists six more flaws as exploited: in WhatsApp, the Linux kernel, Cisco Secure Email Gateway, Microsoft .NET Framework and two F5 products.",
   "exec": "CISA's catalogue now lists six more flaws, including F5 BIG-IP APM and Microsoft .NET Framework.",
-  "action": "CISA urges all organizations to prioritize these flaws; apply vendor fixes. For .NET, SOCRadar advises hunting for webshells and rotating MachineKeys. For Linux, Security-Insider advises installing distribution kernel updates, rebooting and limiting local accounts.",
+  "action": "CISA encourages all organizations to prioritize fixing catalogued flaws. For .NET, SOCRadar advises hunting for webshells and rotating MachineKeys; for Linux, Security-Insider advises kernel updates, a reboot and fewer local accounts. General advice: apply vendor fixes.",
   "tags": [
     "poc-public",
     "ot-ics"
@@ -97,24 +97,49 @@
     }
   ],
   "evidence": [
-    {"url": "https://www.security-insider.de/linux-kernel-luecke-use-after-free-bpf-cve-2026-52910-a-cd5982688d8f309f8de418a85d4890f1/", "quote": "Linux 5.10: bis vor 5.10.259"},
-    {"url": "https://www.security-insider.de/linux-kernel-luecke-use-after-free-bpf-cve-2026-52910-a-cd5982688d8f309f8de418a85d4890f1/", "quote": "Linux 5.15: bis vor 5.15.210"},
-    {"url": "https://www.security-insider.de/linux-kernel-luecke-use-after-free-bpf-cve-2026-52910-a-cd5982688d8f309f8de418a85d4890f1/", "quote": "Linux 6.1: bis vor 6.1.176"},
-    {"url": "https://www.security-insider.de/linux-kernel-luecke-use-after-free-bpf-cve-2026-52910-a-cd5982688d8f309f8de418a85d4890f1/", "quote": "Linux 6.6: bis vor 6.6.143"},
-    {"url": "https://www.security-insider.de/linux-kernel-luecke-use-after-free-bpf-cve-2026-52910-a-cd5982688d8f309f8de418a85d4890f1/", "quote": "Linux 6.12: bis vor 6.12.94"},
-    {"url": "https://www.security-insider.de/linux-kernel-luecke-use-after-free-bpf-cve-2026-52910-a-cd5982688d8f309f8de418a85d4890f1/", "quote": "Linux 6.18: bis vor 6.18.36"},
-    {"url": "https://www.security-insider.de/linux-kernel-luecke-use-after-free-bpf-cve-2026-52910-a-cd5982688d8f309f8de418a85d4890f1/", "quote": "Linux 7.0: bis vor 7.0.13"}
+    {
+      "url": "https://www.security-insider.de/linux-kernel-luecke-use-after-free-bpf-cve-2026-52910-a-cd5982688d8f309f8de418a85d4890f1/",
+      "quote": "Linux 5.10: bis vor 5.10.259"
+    },
+    {
+      "url": "https://www.security-insider.de/linux-kernel-luecke-use-after-free-bpf-cve-2026-52910-a-cd5982688d8f309f8de418a85d4890f1/",
+      "quote": "Linux 5.15: bis vor 5.15.210"
+    },
+    {
+      "url": "https://www.security-insider.de/linux-kernel-luecke-use-after-free-bpf-cve-2026-52910-a-cd5982688d8f309f8de418a85d4890f1/",
+      "quote": "Linux 6.1: bis vor 6.1.176"
+    },
+    {
+      "url": "https://www.security-insider.de/linux-kernel-luecke-use-after-free-bpf-cve-2026-52910-a-cd5982688d8f309f8de418a85d4890f1/",
+      "quote": "Linux 6.6: bis vor 6.6.143"
+    },
+    {
+      "url": "https://www.security-insider.de/linux-kernel-luecke-use-after-free-bpf-cve-2026-52910-a-cd5982688d8f309f8de418a85d4890f1/",
+      "quote": "Linux 6.12: bis vor 6.12.94"
+    },
+    {
+      "url": "https://www.security-insider.de/linux-kernel-luecke-use-after-free-bpf-cve-2026-52910-a-cd5982688d8f309f8de418a85d4890f1/",
+      "quote": "Linux 6.18: bis vor 6.18.36"
+    },
+    {
+      "url": "https://www.security-insider.de/linux-kernel-luecke-use-after-free-bpf-cve-2026-52910-a-cd5982688d8f309f8de418a85d4890f1/",
+      "quote": "Linux 7.0: bis vor 7.0.13"
+    }
   ],
   "review": {
-    "state": "passed",
-    "at": "2026-12-18T14:56:04Z",
+    "state": "corrected",
+    "at": "2026-12-22T08:16:39Z",
     "first_at": "2026-12-10T23:53:21Z",
-    "note": "Compared six CVEs and products and BOD 26-04 wording against CISA alert; JPCERT F5 exploited, LAC attacks since 9 Dec and SOCRadar PoC/patching-alone against their pages",
+    "note": "action advice: stronger than the source, CISA encourages rather than urges, and the vendor-fix advice is now marked General advice; six CVEs, fixed versions and claims match the pages; SOCRadar logs record is a different event",
     "flags": [
       "possible-duplicate"
+    ],
+    "categories": [
+      "overstated",
+      "action"
     ]
   },
-  "qa_checked_at": "2026-12-18T14:56:04Z",
+  "qa_checked_at": "2026-12-22T08:16:39Z",
   "cve_meta": [
     {
       "id": "CVE-2026-23871",

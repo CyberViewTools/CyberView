@@ -1,0 +1,33 @@
+{
+  "job": "reviewer",
+  "started_at": "2026-12-22T23:35:00Z",
+  "finished_at": "2026-12-22T23:38:26Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "reviewed": [
+    {"id": "grav-editable-contenttools-stored-xss-cve-2026-158235-2026-12", "verdict": "passed", "note": "Title, dates, versions, archived repository, no fix, advice, status and severity match the researcher gist and VulnCheck."},
+    {"id": "four-faith-f-nr100-cve-2026-157089-hardcoded-credentials-2026-12", "verdict": "corrected", "note": "Stronger than the source: plain wording on vendor confirmation now says the vendor did not respond. Surface set to edge-appliance (inferred)."},
+    {"id": "aws-deep-java-library-cve-2026-158040-model-loading-code-execution-2026-12", "verdict": "corrected", "note": "Action advice: added AWS's .java rejection for versions before 0.37.0, with evidence quote."},
+    {"id": "bandai-spirits-contractor-unauthorized-access-premium-bandai-2026-12", "verdict": "corrected", "note": "Plain added a fact not in the summary; sentence removed."}
+  ],
+  "pages_read": [
+    {"url": "https://gist.github.com/jm7041759-jpg/bec9c3585f5cf0962c69473aa28b703b", "title": "Researcher write-up, Editable with ContentTools", "used_in": "grav-editable-contenttools-stored-xss-cve-2026-158235-2026-12"},
+    {"url": "https://www.vulncheck.com/advisories/editable-with-contenttools-grav-plugin-through-1.6.3-stored-xss-via-save-action", "title": "VulnCheck advisory", "used_in": "grav-editable-contenttools-stored-xss-cve-2026-158235-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-157089", "title": "CVE Program record CVE-2026-157089", "used_in": "four-faith-f-nr100-cve-2026-157089-hardcoded-credentials-2026-12"},
+    {"url": "https://aws.amazon.com/security/security-bulletins/2026-238-aws/", "title": "AWS bulletin 2026-238-AWS", "used_in": "aws-deep-java-library-cve-2026-158040-model-loading-code-execution-2026-12"},
+    {"url": "https://cybersecurity-jp.com/news/121090", "title": "Cybersecurity.com on BANDAI SPIRITS", "used_in": "bandai-spirits-contractor-unauthorized-access-premium-bandai-2026-12"},
+    {"url": "https://scan.netsecurity.ne.jp/article/2026/12/23/57136.html", "title": "ScanNetSecurity on BANDAI SPIRITS", "used_in": "bandai-spirits-contractor-unauthorized-access-premium-bandai-2026-12"}
+  ],
+  "added": [],
+  "updated": [
+    "four-faith-f-nr100-cve-2026-157089-hardcoded-credentials-2026-12",
+    "aws-deep-java-library-cve-2026-158040-model-loading-code-execution-2026-12",
+    "bandai-spirits-contractor-unauthorized-access-premium-bandai-2026-12"
+  ],
+  "skipped": [],
+  "open_leads": [
+    {"title": "build --check fails: figure-no-evidence on an event outside this assignment", "url": "", "note": "events/2026-12/unit42-dnssec-wildcard-cache-poisoning-research-2026-12-22.json: \"42\" in summary is in no evidence quote (it may be the number in the name Unit 42). Not edited by this reviewer.", "priority": "high"}
+  ],
+  "failed_sites": [],
+  "notes": "Page text was read through WebFetch, which returns quoted extracts. One first command using a shell variable in a loop was refused by the worker guard and was not retried in that form. started_at is approximate. build --check did not pass because of the unit42 event noted in open_leads; validate.mjs reports no problems on the four assigned events. A second build --check no longer reported the unit42 error but failed on events/2026-12/draytek-vigor2962-dns-stack-overflow-cve-2026-151937-2026-12.json (figure-no-evidence, \"10.0\"), also outside this assignment and not edited."
+}

@@ -1,0 +1,34 @@
+{
+  "job": "reviewer",
+  "started_at": "2026-12-22T23:33:00Z",
+  "finished_at": "2026-12-22T23:39:21Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "reviewed": [
+    {"id": "yamada-denki-reform-system-breach-2026-11", "verdict": "passed", "note": "Figures, dates, advice and evidence quotes match the sources."},
+    {"id": "mma-sems-offshore-cybersecurity-proposed-rule-2026-12", "verdict": "corrected", "note": "Stronger than the source: 'would have to' changed to 'would be expected to'; correction file added."},
+    {"id": "nvidia-dynamo-cve-2026-67467-deserialization-2026-12", "verdict": "passed", "note": "Matches the three CVE records and the Dev.to post; NVIDIA bulletin on GitHub answered 403."},
+    {"id": "draytek-vigor2962-dns-stack-overflow-cve-2026-151937-2026-12", "verdict": "corrected", "note": "Figure evidence: CVSS quote was a reworded line; score removed from the summary, which now says critical."}
+  ],
+  "pages_read": [
+    {"url": "https://it-trend.jp/news/01-383", "title": "it-trend on Yamada Denki second report", "used_in": "yamada-denki-reform-system-breach-2026-11"},
+    {"url": "https://scan.netsecurity.ne.jp/article/2026/12/23/57132.html", "title": "ScanNetSecurity second report", "used_in": "yamada-denki-reform-system-breach-2026-11"},
+    {"url": "https://scan.netsecurity.ne.jp/article/2026/11/25/56893.html", "title": "ScanNetSecurity first report", "used_in": "yamada-denki-reform-system-breach-2026-11"},
+    {"url": "https://www.security-next.com/192867", "title": "Security NEXT", "used_in": "yamada-denki-reform-system-breach-2026-11"},
+    {"url": "https://news.web.nhk/newsweb/na/nd-20261113de75739", "title": "NHK News", "used_in": "yamada-denki-reform-system-breach-2026-11"},
+    {"url": "https://www.boem.gov/newsroom/press-releases/mma-proposes-updated-offshore-safety-rule-incorporate-latest-industry", "title": "MMA release", "used_in": "mma-sems-offshore-cybersecurity-proposed-rule-2026-12"},
+    {"url": "https://www.govinfo.gov/content/pkg/FR-2026-12-22/html/2026-26076.htm", "title": "Federal Register proposed rule", "used_in": "mma-sems-offshore-cybersecurity-proposed-rule-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-67467", "title": "CVE record", "used_in": "nvidia-dynamo-cve-2026-67467-deserialization-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-67470", "title": "CVE record", "used_in": "nvidia-dynamo-cve-2026-67467-deserialization-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-67463", "title": "CVE record", "used_in": "nvidia-dynamo-cve-2026-67467-deserialization-2026-12"},
+    {"url": "https://dev.to/andreagomez/nvidia-dynamos-untrusted-data-deserialization-is-fixed-in-160-46n4", "title": "Dev.to post on the NVIDIA bulletin", "used_in": "nvidia-dynamo-cve-2026-67467-deserialization-2026-12"},
+    {"url": "https://www.draytek.co.uk/support/security-advisories/kb-advisory-vigor-2962-3910-3912-dns-vulnerability-cve-2026-151937", "title": "DrayTek UK advisory", "used_in": "draytek-vigor2962-dns-stack-overflow-cve-2026-151937-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-151937", "title": "CVE record", "used_in": "draytek-vigor2962-dns-stack-overflow-cve-2026-151937-2026-12"}
+  ],
+  "added": [],
+  "updated": ["mma-sems-offshore-cybersecurity-proposed-rule-2026-12", "draytek-vigor2962-dns-stack-overflow-cve-2026-151937-2026-12"],
+  "skipped": [],
+  "open_leads": [],
+  "failed_sites": ["github.com/NVIDIA/product-security (403, not retried)"],
+  "notes": "One Bash call was refused by the worker guard (expansion inside double quotes in a loop); the commands were then run one by one without a loop. WebFetch returns extracts, so evidence quotes were checked by asking for the exact sentences. An earlier build --check also reported figure-no-evidence on unit42-dnssec-wildcard-cache-poisoning-research-2026-12-22 (outside this assignment, not changed here); the final build --check passed."
+}

@@ -6,7 +6,7 @@
   "date": "2026-12-13",
   "date_note": "Date of the incident entry on Azure's status page; the page gives no earlier day.",
   "first_seen": "2026-12-13T21:38:30Z",
-  "updated_at": "2026-12-19T07:10:11Z",
+  "updated_at": "2026-12-22T07:59:15Z",
   "org": "Microsoft",
   "country": "United States",
   "place": "Redmond, Washington",
@@ -23,7 +23,7 @@
     "cloud"
   ],
   "time_basis": "reported",
-  "summary": "Azure Storage was disrupted across multiple regions. Microsoft's preliminary post-incident review says a latent Host Agent defect, triggered by an internal, authorized security scan, made it stop on some servers; it found no malicious activity or unauthorized access. KY3 reports it disabled software used by Taney County Ambulance District dispatchers, who used paper; the district says no calls were delayed. Cyber Security News reports more than 99.99% of affected virtual machines have recovered.",
+  "summary": "Azure Storage was disrupted across multiple regions. Microsoft's preliminary review says an authorized internal security scan triggered a latent Host Agent defect; it found no malicious activity or unauthorized access, and all customer impact was mitigated by 11:55 UTC on 14 December. Microsoft estimates completing a host management service fix in April 2027. KY3 reports the outage disabled Taney County Ambulance District dispatch software; the district says no calls were delayed.",
   "plain": "Azure Storage had problems in several regions. Microsoft's preliminary review says a software defect in the Host Agent, set off by its own authorized security scan, was the cause, and it found no malicious activity.",
   "exec": "Microsoft's preliminary review says an internal security scan triggered a Host Agent defect that disrupted Azure Storage in multiple regions.",
   "action": "General advice: follow Microsoft's Azure status page and your subscription's Service Health alerts for updates.",
@@ -108,12 +108,16 @@
   ],
   "evidence": [
     {
-      "url": "https://www.oneindia.com/india/microsoft-reveals-what-caused-11-hour-azure-outage-that-disrupted-cloud-services-8288959.html",
-      "quote": "Microsoft Reveals What Caused 11-Hour Azure Outage That Disrupted Cloud Services"
+      "url": "https://azure.status.microsoft/en-us/status/history/?trackingId=YG6T-SK8",
+      "quote": "100% of impacted storage was available, and all customer impact was mitigated."
     },
     {
-      "url": "https://cybersecuritynews.com/microsoft-azure-services-outage/",
-      "quote": "Microsoft reported that more than 99.99% of affected virtual machines have recovered."
+      "url": "https://azure.status.microsoft/en-us/status/history/?trackingId=YG6T-SK8",
+      "quote": "Estimated completion: April 2027."
+    },
+    {
+      "url": "https://www.oneindia.com/india/microsoft-reveals-what-caused-11-hour-azure-outage-that-disrupted-cloud-services-8288959.html",
+      "quote": "Microsoft Reveals What Caused 11-Hour Azure Outage That Disrupted Cloud Services"
     },
     {
       "url": "https://news.webindia123.com/news/Articles/Business/20261214/4532377.html",
@@ -130,7 +134,7 @@
   ],
   "validation": {
     "state": "primary",
-    "note": "Microsoft's own status page, plus Cyber Security News, OneIndia and Free Press Journal, which each report the outage; publishers differ on duration (11 hours vs nearly six).",
+    "note": "Microsoft's own status page, plus Cyber Security News, OneIndia and Free Press Journal, which each report the outage; publishers differ on duration (11 hours vs nearly six). Microsoft's preliminary review puts the impact from 17:20 UTC on 13 December to full mitigation at 11:55 UTC on 14 December.",
     "checked_at": "2026-12-13T21:38:30Z"
   },
   "source_tier": "primary",

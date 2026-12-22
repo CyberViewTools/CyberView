@@ -1,0 +1,43 @@
+{
+ "id": "yii2-grid-export-file-upload-flaws-cert-polska-2026-12",
+ "title": "CERT Polska discloses yii2-grid flaws; one could let unauthenticated attackers run code",
+ "category": "vuln",
+ "status": "confirmed",
+ "severity": 2,
+ "date": "2026-12-22",
+ "date_note": "CERT Polska's disclosure is dated 22 December and gives no earlier day.",
+ "time_basis": "published",
+ "org": "yii2-grid",
+ "actor": "",
+ "attack": [],
+ "products": ["yii2-grid"],
+ "cves": ["CVE-2026-151466", "CVE-2026-150101", "CVE-2026-150102"],
+ "tags": ["rce"],
+ "summary": "CERT Polska disclosed three flaws in the yii2-grid library. The most serious, CVE-2026-151466, is an unrestricted file upload in the export download endpoint that could let an unauthenticated attacker run code by writing a PHP file into the web root. CERT Polska says versions 3.1.8, 3.3.5 and 3.5.3 were tested and confirmed vulnerable and others may be affected. BubbleUp's mitigation guide says there is no fixed release.",
+ "plain": "A web software add-on called yii2-grid has flaws, one of which could let an outsider run their own code on a website. A published guide says there is no fixed version yet.",
+ "exec": "CERT Polska says one yii2-grid flaw can lead to remote code execution without sign-in, and BubbleUp's guide says no fixed release exists.",
+ "action": "BubbleUp's guide advises blocking requests containing export/download, or carrying an X-Rewrite-Url header, with a server or firewall rule as a stopgap; it warns that table exports stop while the block is in place.",
+ "country": "Poland",
+ "place": "Warsaw (CERT Polska)",
+ "lat": 52.23,
+ "lng": 21.01,
+ "pin_type": "agency",
+ "geo_basis": "the disclosing agency, CERT Polska; the maintainer's location is not stated",
+ "sector": "Software",
+ "source_tier": "primary",
+ "sources": [
+  {"name": "CERT Polska", "url": "https://cert.pl/en/posts/2026/12/CVE-2026-150101/", "published": "2026-12-22"},
+  {"name": "CVE Program", "url": "https://www.cve.org/CVERecord?id=CVE-2026-151466", "published": "2026-12-22"},
+  {"name": "BubbleUp", "url": "https://www.bubbleup.net/security/yii2-grid-export-guide"}
+ ],
+ "evidence": [],
+ "validation": {
+  "state": "corroborated",
+  "checked_at": "2026-12-22T12:10:08Z",
+  "note": "CERT Polska, the coordinating CERT and CVE assigner (primary), and BubbleUp's mitigation guide, linked from the CVE record. Two searches found no other independent coverage."
+ },
+ "sectors": {"values": ["cross-sector"], "basis": "inferred"},
+ "surface": {"value": "web-app", "basis": "inferred"},
+ "first_seen": "2026-12-22T12:10:08Z",
+ "updated_at": "2026-12-22T12:10:08Z"
+}

@@ -1,0 +1,58 @@
+{
+  "job": "updater",
+  "started_at": "2026-12-22T12:08:00Z",
+  "finished_at": "2026-12-22T12:11:00Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "Dannners CVE-2026-125632 Samba svcctl proof of concept GitHub"
+  ],
+  "pages_read": [
+    {
+      "url": "https://www.acn.gov.it/portale/w/rilevate-vulnerabilita-in-prodotti-trend-micro",
+      "title": "CSIRT Italia: Trend Micro product vulnerabilities",
+      "used_in": ""
+    },
+    {
+      "url": "https://scan.netsecurity.ne.jp/article/2026/12/22/57125.html",
+      "title": "ScanNetSecurity: Trend Micro partner portal data leak",
+      "used_in": ""
+    },
+    {
+      "url": "https://dailysecurityreview.com/resources/public-poc-released-for-samba-svcctl-leak-cve-2026-125632/",
+      "title": "Public PoC Released for Samba svcctl Leak CVE-2026-125632",
+      "used_in": "samba-15-vulnerabilities-security-release-2026-12"
+    }
+  ],
+  "added": [],
+  "updated": [
+    {
+      "id": "samba-15-vulnerabilities-security-release-2026-12",
+      "what": "Added public proof-of-concept for CVE-2026-125632 (per Daily Security Review), poc-public tag, source and evidence; adjusted title, summary, plain, exec and action."
+    }
+  ],
+  "unchanged": [
+    "trend-micro-partner-portal-password-leak-2026-12 (ScanNetSecurity)"
+  ],
+  "unrelated": [
+    "trend-micro-partner-portal-password-leak-2026-12 (CSIRT Italy advisory on Apex One and Vision One Service Gateway flaws)"
+  ],
+  "skipped": [],
+  "open_leads": [
+    {
+      "title": "Trend Micro Apex One and Vision One Service Gateway: 19 high-severity flaws",
+      "url": "https://www.acn.gov.it/portale/w/rilevate-vulnerabilita-in-prodotti-trend-micro",
+      "note": "Separate from the partner portal leak; CSIRT Italy alert of 22 December. Read the Trend Micro bulletins KA-0025632 and KA-0024778 before writing.",
+      "priority": "medium"
+    },
+    {
+      "title": "Samba CVE-2026-125632: possible report of active exploitation",
+      "url": "https://corgea.com/research/samba-4-25-4-ldap-heap-overflow-svcctl-hash-leak-cve-2026-135113-december-2026",
+      "note": "A web search summary said one unnamed result reports exploitation in the wild while others report none confirmed. No page saying so was opened; check for an authority or vendor statement.",
+      "priority": "medium"
+    }
+  ],
+  "failed_sites": [],
+  "notes": "Worker guard refused one Bash call (a stray heredoc redirect to /tmp with no purpose); it was not retried. The Samba source-published-partial warning remains: the Samba pages show no publication day.",
+  "worker_role": "updater-deep",
+  "worker_model": "sonnet"
+}

@@ -1,14 +1,14 @@
 {
-  "title": "Samba releases 4.25.4, 4.24.11 and 4.23.15 fixing 15 vulnerabilities, two of them rated 9.8",
+  "title": "Samba fixes 15 vulnerabilities, two rated 9.8; proof-of-concept for one is public, per Daily Security Review",
   "date": "2026-12-17",
   "date_note": "The 17 December security release date listed on the Samba security releases page; the advisory page itself shows no publication day.",
   "category": "vuln",
   "status": "confirmed",
   "severity": 3,
-  "summary": "Samba's advisories rate two flaws 9.8 (CVSS 3.1): CVE-2026-125632, an unauthenticated memory disclosure that can expose password hashes, and CVE-2026-135113, a heap overflow in the domain controller's LDAP server that may allow code execution as root. CVE-2026-135115, rated 8.8, can give a local user SYSTEM rights. Samba advises upgrading to 4.25.4, 4.24.11 or 4.23.15 or patching promptly. Cyber Security News counts 15 vulnerabilities; reports it reviewed did not confirm exploitation.",
-  "plain": "Samba fixed 15 flaws. Two are rated 9.8: one can leak password hashes without a login, and one may let an attacker run code on a domain controller. Samba says to upgrade or patch promptly.",
-  "exec": "Samba says two flaws rated 9.8 can expose password hashes without a login or may allow code execution as root on domain controllers.",
-  "action": "Samba advises upgrading to 4.25.4, 4.24.11 or 4.23.15 or patching promptly, and changing exposed passwords if exploitation is suspected. It says CVE-2026-135113 has no workaround; for CVE-2026-135115, disabling unprivileged user namespaces is a partial one.",
+  "summary": "Samba rates two flaws 9.8: CVE-2026-125632, an unauthenticated memory disclosure that can expose password hashes, and CVE-2026-135113, an LDAP heap overflow that may allow root code execution on domain controllers. CVE-2026-135115 (8.8) can give local users SYSTEM rights. Samba advises upgrading to 4.25.4, 4.24.11 or 4.23.15 or patching promptly. Cyber Security News counts 15 flaws. Daily Security Review reports public proof-of-concept code for CVE-2026-125632, published 22 December, and no confirmed attacks.",
+  "plain": "Samba fixed 15 flaws. Two are rated 9.8: one can leak password hashes without a login, one may let an attacker run code on a domain controller. Daily Security Review says exploit code for the leak is public. Samba says to upgrade or patch.",
+  "exec": "Samba says two 9.8 flaws can expose password hashes or may allow root code execution; Daily Security Review says exploit code for the leak is public.",
+  "action": "Samba advises upgrading to 4.25.4, 4.24.11 or 4.23.15 or patching, and changing exposed passwords if exploitation is suspected. It says CVE-2026-135113 has no workaround. Daily Security Review also advises limiting which networks reach TCP 139 and 445.",
   "actor": null,
   "attack": [
     "memory disclosure",
@@ -19,7 +19,9 @@
   "products": [
     "Samba"
   ],
-  "tags": [],
+  "tags": [
+    "poc-public"
+  ],
   "cves": [
     "CVE-2026-125632",
     "CVE-2026-135113",
@@ -38,8 +40,8 @@
   },
   "validation": {
     "state": "corroborated",
-    "checked_at": "2026-12-22T09:02:59Z",
-    "note": "Samba's own advisories (primary) and the Samba security releases page; Cyber Security News independently reports the release."
+    "checked_at": "2026-12-22T12:09:47Z",
+    "note": "Samba's own advisories (primary) and the Samba security releases page; Cyber Security News independently reports the release. The public proof-of-concept is reported by Daily Security Review alone."
   },
   "source_tier": "primary",
   "sources": [
@@ -68,6 +70,12 @@
       "url": "https://cybersecuritynews.com/samba-discloses-vulnerabilities/",
       "published": "2026-12-21",
       "read_depth": "full"
+    },
+    {
+      "name": "Daily Security Review",
+      "url": "https://dailysecurityreview.com/resources/public-poc-released-for-samba-svcctl-leak-cve-2026-125632/",
+      "published": "2026-12-22",
+      "read_depth": "full"
     }
   ],
   "geo_basis": "Open-source project; no location stated.",
@@ -75,8 +83,16 @@
   "lat": null,
   "lng": null,
   "first_seen": "2026-12-21T08:57:23Z",
-  "updated_at": "2026-12-22T09:15:25Z",
+  "updated_at": "2026-12-22T12:09:47Z",
   "evidence": [
+    {
+      "url": "https://dailysecurityreview.com/resources/public-poc-released-for-samba-svcctl-leak-cve-2026-125632/",
+      "quote": "A GitHub user named Dannners published a Python PoC and write-up"
+    },
+    {
+      "url": "https://dailysecurityreview.com/resources/public-poc-released-for-samba-svcctl-leak-cve-2026-125632/",
+      "quote": "administrators can limit which networks reach TCP 139 and 445"
+    },
     {
       "url": "https://cybersecuritynews.com/samba-discloses-vulnerabilities/",
       "quote": "Samba Discloses 15 Vulnerabilities Enabling Domain Takeover, RCE and Credential Theft"

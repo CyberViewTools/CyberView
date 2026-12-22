@@ -1,0 +1,31 @@
+{
+  "job": "review",
+  "batch": 1,
+  "started_at": "2026-12-22T13:40:51Z",
+  "finished_at": "2026-12-22T13:43:11Z",
+  "model": "claude-sonnet-5-6",
+  "reviewed": [
+    {"id": "music-on-cm-com-ticketing-ddos-2026-12", "verdict": "corrected", "note": "Summary no longer calls the festival Amsterdam-based; geo_basis says the pin rests on the article's section."},
+    {"id": "psg-mobile-ticketing-apps-hack-subscribers-2026-12-21", "verdict": "corrected", "note": "Data list attributed to Clubic's quote of the email; ici.fr's different list noted; Canal Supporters removed (HTTP 429 twice)."},
+    {"id": "openai-binary-scanning-service-gpt-6-2-cyber-brockman-2026-12", "verdict": "corrected", "note": "Narrowed to the 8 December plan; the 21 December release has its own event."}
+  ],
+  "pages_read": [
+    {"url": "https://www.nhnieuws.nl/nieuws/366784/kaartverkoop-music-on-uitgesteld-wegens-cyberaanval", "title": "NH Nieuws: Music On ticket sale postponed", "used_in": "music-on-cm-com-ticketing-ddos-2026-12"},
+    {"url": "https://status.cm.com/incidents/6zkyb3p8ptzb", "title": "CM.com status: ticketing service interruption", "used_in": "music-on-cm-com-ticketing-ddos-2026-12"},
+    {"url": "https://www.ici.fr/ile-de-france/paris-75/paris/le-paris-saint-germain-victime-d-une-cyberattaque-des-donnees-d-abonnes-potentiellement-exposees-en-ligne-2117791", "title": "ici.fr: PSG cyberattack", "used_in": "psg-mobile-ticketing-apps-hack-subscribers-2026-12-21"},
+    {"url": "https://www.clubic.com/actualite-645469-le-psg-previent-ses-abonnes-que-leur-adresse-leur-numero-de-telephone-et-leur-date-de-naissance-ont-pu-etre-exposes-par-ses-applications-de-billetterie.html", "title": "Clubic: PSG warns subscribers", "used_in": "psg-mobile-ticketing-apps-hack-subscribers-2026-12-21"},
+    {"url": "https://www.footmercato.net/a4279721749417625021-le-psg-victime-dun-piratage-informatique", "title": "Foot Mercato: PSG hack (loaded on a later try)", "used_in": "psg-mobile-ticketing-apps-hack-subscribers-2026-12-21"},
+    {"url": "https://dataconomy.com/2026/12/09/openai-plans-binary-scanning-service-to-find-device/", "title": "Dataconomy: OpenAI plans binary scanning service", "used_in": "openai-binary-scanning-service-gpt-6-2-cyber-brockman-2026-12"},
+    {"url": "https://dev.ua/news/openai-predstavyla-gpt-62-cyber-1797941800", "title": "dev.ua: OpenAI presents GPT-6.2 Cyber", "used_in": ""},
+    {"url": "https://aitnews.com/2026/12/22/%d8%a5%d8%aa%d8%a7%d8%ad%d8%a9-%d9%86%d9%85%d9%88%d8%b0%d8%ac-%d8%a7%d9%84%d8%a3%d9%85%d9%86-%d8%a7%d9%84%d8%b3%d9%8a%d8%a8%d8%b1%d8%a7%d9%86%d9%8a/", "title": "Aitnews: GPT-6.2 Cyber availability", "used_in": ""},
+    {"url": "https://www.securitylab.ru/news/585806.php", "title": "SecurityLab: GPT-6.2 Cyber", "used_in": ""}
+  ],
+  "added": [],
+  "updated": ["music-on-cm-com-ticketing-ddos-2026-12", "psg-mobile-ticketing-apps-hack-subscribers-2026-12-21", "openai-binary-scanning-service-gpt-6-2-cyber-brockman-2026-12"],
+  "skipped": [],
+  "open_leads": [
+    {"title": "OpenAI private preview of a binary scanning service", "url": "https://dev.ua/news/openai-predstavyla-gpt-62-cyber-1797941800", "note": "Belongs on openai-gpt-6-2-cyber-daybreak-red-release-2026-12-21 (not assigned to this reviewer). Check OpenAI's own post for the preview before adding it.", "priority": "low"}
+  ],
+  "failed_sites": ["canal-supporters.com (HTTP 429 twice)", "computerra.ru (connection reset)"],
+  "notes": "footmercato.net answered 429 twice and then loaded. securitylab.ru reset once and then loaded. The first batched shell call was refused by the worker guard (expansion inside double quotes); the listed commands were then run one by one without expansion. build.mjs --check passed with hygiene warnings on other events."
+}

@@ -20,7 +20,7 @@
   "lat": 22.5431,
   "lng": 114.0579,
   "pin_type": "hq",
-  "geo_basis": "Tencent develops WeChat and Weixin; pin placed at the country level (Shenzhen) as an assumption, no place is stated in the page.",
+  "geo_basis": "Tencent develops WeChat and Weixin; pinned at Shenzhen, taken as the company's headquarters. The pages read state no place.",
   "actor": "",
   "attack": [
     "zero-click"
@@ -33,7 +33,7 @@
   "cves": [
     "CVE-2026-51936"
   ],
-  "summary": "Citizen Lab reports that Candiru appears to have produced a zero-click exploit for WeChat on Android that used its friend-request flow. Server logs showed it was fired at numbers in Israel, Finland, China and Yemen. The WeChat security team told ITHome it completed a full fix. Citizen Lab says the first mainline release with the fixes was 8.0.80, released on October 28, and urges users to install the latest updates.",
+  "summary": "Citizen Lab reports that Candiru appears to have produced a zero-click exploit for WeChat on Android that used its friend-request flow. Logs on a server Citizen Lab assesses was likely used for testing or demonstrations show firings at numbers in Israel, Finland, China and Yemen. WeChat's security team told ITHome it completed a full fix. Citizen Lab says 8.0.80, released October 28, was the first mainline release with the fixes and urges users to update.",
   "plain": "Citizen Lab says a malicious friend request could be used to attack the Android version of WeChat without the user clicking anything. It urges users to install the latest updates.",
   "exec": "Citizen Lab reports a zero-click exploit against WeChat on Android; the WeChat security team says it has been fully fixed.",
   "action": "Citizen Lab urges all users to install the latest updates for WeChat and says 8.0.80 was the first mainline release with the fixes.",
@@ -82,7 +82,7 @@
     "note": "Citizen Lab's own report was read and states the friend-request flow, that Candiru appears to have produced the exploit, and the fixed release; it quotes Tencent saying server-side fixes and client updates were released. Security Affairs and RTHK also report the finding."
   },
   "first_seen": "2026-12-17T13:41:00Z",
-  "updated_at": "2026-12-22T11:39:07Z",
+  "updated_at": "2026-12-22T11:45:16Z",
   "evidence": [
     {
       "url": "https://citizenlab.ca/research/candirus-zero-click-exploit-against-android-wechat-users/",
@@ -94,13 +94,19 @@
     }
   ],
   "review": {
-    "state": "passed",
-    "at": "2026-12-21T02:47:12Z",
+    "state": "corrected",
+    "at": "2026-12-22T11:45:30Z",
     "first_at": "2026-12-17T13:44:54Z",
-    "note": "Compared Candiru, BADFRIEND, CVE-2026-51936, countries, Tencent fix and advice against Security Affairs, The Record, Crypto Briefing; ITHome not reopened",
-    "flags": []
+    "note": "stronger than the source: summary omitted that Citizen Lab assesses the server showing the firings was likely used for testing or demonstrations; added. geo_basis reworded. Quotes, fixed version and advice matched Citizen Lab.",
+    "flags": [
+      "long-summary"
+    ],
+    "categories": [
+      "overstated",
+      "action"
+    ]
   },
-  "qa_checked_at": "2026-12-21T02:47:12Z",
+  "qa_checked_at": "2026-12-22T11:45:30Z",
   "cve_meta": [
     {
       "id": "CVE-2026-51936",

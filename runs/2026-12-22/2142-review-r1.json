@@ -1,0 +1,17 @@
+{
+ "job": "reviewer",
+ "started_at": "2026-12-22T21:40:00Z",
+ "finished_at": "2026-12-22T21:42:00Z",
+ "model": "claude-sonnet-5-6",
+ "reviewed": [
+  {"id": "cgm-lauer-winapo-server-iis-update-2026-12", "verdict": "passed", "note": "Matches the APOTHEKE ADHOC article. Severity left at 2 (reviewers do not raise it) although the report says the flaw is actively exploited, which checklist item 6 would rate 3."},
+  {"id": "bsi-d-you-wallet-expects-cyberattacks-2026-12", "verdict": "corrected", "note": "Removed the unsupported 'No attack is reported' from impact; added a correction file."}
+ ],
+ "pages_read": [
+  {"url": "https://www.apotheke-adhoc.de/nachrichten/detail/apothekenpraxis/winapo-update-wegen-microsoft-sicherheitsluecke/", "title": "Winapo: Update wegen Microsoft-Sicherheitslücke", "used_in": "cgm-lauer-winapo-server-iis-update-2026-12"},
+  {"url": "https://www.finanznachrichten.de/nachrichten-2026-12/70452254-bsi-rechnet-mit-cyberangriffen-auf-digitale-brieftasche-des-bundes-003.htm", "title": "BSI rechnet mit Cyberangriffen auf digitale Brieftasche des Bundes", "used_in": "bsi-d-you-wallet-expects-cyberattacks-2026-12"},
+  {"url": "https://unternehmen-heute.de/news.php?newsid=6721624", "title": "dts report on d-you (unternehmen-heute.de)", "used_in": "bsi-d-you-wallet-expects-cyberattacks-2026-12"}
+ ],
+ "failed_sites": [],
+ "notes": "unternehmen-heute.de answered HTTP 429 three times and loaded on the fourth try. A 'sleep 60' call to space the retries was refused by the worker guard and not repeated. build.mjs --check passed."
+}

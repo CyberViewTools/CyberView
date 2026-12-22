@@ -1,0 +1,36 @@
+{
+ "job": "review-r2",
+ "started_at": "2026-12-22T05:41:39Z",
+ "finished_at": "2026-12-22T05:42:41Z",
+ "model": "claude-sonnet-5-6",
+ "searches": [],
+ "reviewed": [
+  {"id": "kepco-hanjeon-on-srm-personal-data-leak-2026-11", "verdict": "corrected", "note": "BleepingComputer answered 403 and was removed from sources; no fact rested on it alone. All evidence quotes matched their pages."},
+  {"id": "cve-2026-156606-totolink-a950rg-getsysstatuscfg-claim-2026-12", "verdict": "corrected", "note": "Summary now says an exploit has been publicly disclosed, as the CVE record does, not that exploit code is public."},
+  {"id": "elias-black-landing-cms-file-manager-cve-2026-156598-2026-12", "verdict": "corrected", "note": "Date now 21 December (disclosure day); status claimed, validation unconfirmed_claim, claim title; correction file added."}
+ ],
+ "pages_read": [
+  {"url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008865831", "title": "SBS News", "used_in": "kepco-hanjeon-on-srm-personal-data-leak-2026-11"},
+  {"url": "https://www.newsis.com/view/NISX20261125_0003882264", "title": "Newsis, 25 November", "used_in": "kepco-hanjeon-on-srm-personal-data-leak-2026-11"},
+  {"url": "https://www.newsis.com/view/NISX20261122_0003878304", "title": "Newsis, 22 November", "used_in": "kepco-hanjeon-on-srm-personal-data-leak-2026-11"},
+  {"url": "https://www.dailian.co.kr/news/view/1718155/", "title": "Dailian", "used_in": "kepco-hanjeon-on-srm-personal-data-leak-2026-11"},
+  {"url": "https://www.newsis.com/view/NISX20261124_0003881261", "title": "Newsis, 24 November", "used_in": "kepco-hanjeon-on-srm-personal-data-leak-2026-11"},
+  {"url": "https://www.segye.com/newsView/20261122509605", "title": "Segye Ilbo", "used_in": "kepco-hanjeon-on-srm-personal-data-leak-2026-11"},
+  {"url": "https://www.koreaherald.com/article/10945222", "title": "The Korea Herald", "used_in": "kepco-hanjeon-on-srm-personal-data-leak-2026-11"},
+  {"url": "https://www.koreatimes.co.kr/business/companies/20261122/kepco-reports-another-massive-data-breach", "title": "The Korea Times", "used_in": "kepco-hanjeon-on-srm-personal-data-leak-2026-11"},
+  {"url": "https://en.sedaily.com/economy/2026/11/23/kepco-data-breach-exposes-152-million-records-including", "title": "Seoul Economic Daily", "used_in": "kepco-hanjeon-on-srm-personal-data-leak-2026-11"},
+  {"url": "https://www.etnews.com/20261123000481", "title": "Etnews", "used_in": "kepco-hanjeon-on-srm-personal-data-leak-2026-11"},
+  {"url": "https://www.ebn.co.kr/news/articleView.html?idxno=1734986", "title": "EBN Korea", "used_in": "kepco-hanjeon-on-srm-personal-data-leak-2026-11"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-156606", "title": "CVE Program record", "used_in": "cve-2026-156606-totolink-a950rg-getsysstatuscfg-claim-2026-12"},
+  {"url": "https://hackmd.io/Kp7jTRWsQYGXFadZmjCdRQ", "title": "Researcher write-up", "used_in": "cve-2026-156606-totolink-a950rg-getsysstatuscfg-claim-2026-12"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-156598", "title": "CVE Program record", "used_in": "elias-black-landing-cms-file-manager-cve-2026-156598-2026-12"}
+ ],
+ "added": [],
+ "updated": ["kepco-hanjeon-on-srm-personal-data-leak-2026-11", "cve-2026-156606-totolink-a950rg-getsysstatuscfg-claim-2026-12", "elias-black-landing-cms-file-manager-cve-2026-156598-2026-12"],
+ "skipped": [],
+ "open_leads": [
+  {"title": "Build check fails on an event not assigned to this reviewer", "url": "", "note": "truenas-cve-2026-147463-login-timing-username-enumeration-2026-12: figure-no-evidence, 25.10 in summary is in no evidence quote. Not changed here.", "priority": "high"}
+ ],
+ "failed_sites": ["www.bleepingcomputer.com (403)"],
+ "notes": "started_at is the first clock reading taken in this run, not the true start. Worker guard refused two calls: a shell loop with a variable inside double quotes, and scripts/pages.mjs (not a worker script). Neither was retried in another form to get round the rule; the same lookups were run as separate listed commands. node scripts/build.mjs --check did not pass because of the TrueNAS event in open_leads."
+}

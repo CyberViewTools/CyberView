@@ -1,0 +1,29 @@
+{
+  "job": "reviewer",
+  "started_at": "2026-12-22T10:20:41Z",
+  "finished_at": "2026-12-22T10:21:15Z",
+  "model": "claude-sonnet-5-6",
+  "reviewed": [
+    {"id": "praisonai-claude-code-authorization-cve-2026-156831-2026-12", "verdict": "passed", "note": "Title, date, versions, local access, public exploit and claimed status match the CVE Program record."},
+    {"id": "red-hat-insights-client-root-code-execution-cve-2026-85041-2026-12", "verdict": "passed", "note": "Matches the Red Hat CVE page and the CVE Program record. The Red Hat page shows no publication day."},
+    {"id": "intercept-signal-tip-line-takeover-hewa-china-report-2026-12", "verdict": "corrected", "note": "attribution: the no-source-compromised statement is the counsel's per Drop Site News, not the chief legal officer's; correction file added."},
+    {"id": "knot-dns-compression-pointer-dos-cve-2026-156850-2026-12", "verdict": "passed", "note": "Versions, attack, dates and status match CZ.NIC, VulnCheck and the CVE Program record."}
+  ],
+  "pages_read": [
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-156831", "title": "CVE Program record CVE-2026-156831", "used_in": "praisonai-claude-code-authorization-cve-2026-156831-2026-12"},
+    {"url": "https://access.redhat.com/security/cve/CVE-2026-85041", "title": "Red Hat CVE-2026-85041", "used_in": "red-hat-insights-client-root-code-execution-cve-2026-85041-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-85041", "title": "CVE Program record CVE-2026-85041", "used_in": "red-hat-insights-client-root-code-execution-cve-2026-85041-2026-12"},
+    {"url": "https://www.hewa.is/articles/2026/12/21/chinese-cyber-espionage-operation-targeted-us-journalists.html", "title": "Hewa Network report", "used_in": "intercept-signal-tip-line-takeover-hewa-china-report-2026-12"},
+    {"url": "https://asiatimes.com/2026/12/sting-exposes-chinese-cyberespionage-op-targeting-us-journalists/", "title": "Asia Times", "used_in": "intercept-signal-tip-line-takeover-hewa-china-report-2026-12"},
+    {"url": "https://www.epochtimes.com/b5/26/12/21/n14911382.htm", "title": "The Epoch Times", "used_in": "intercept-signal-tip-line-takeover-hewa-china-report-2026-12"},
+    {"url": "https://www.dropsitenews.com/p/intercept-signal-tip-line-breach-hack", "title": "Drop Site News", "used_in": "intercept-signal-tip-line-takeover-hewa-china-report-2026-12"},
+    {"url": "https://www.knot-dns.cz/2026-10-21-version-362.html", "title": "Knot DNS 3.6.2 release notes", "used_in": "knot-dns-compression-pointer-dos-cve-2026-156850-2026-12"},
+    {"url": "https://www.vulncheck.com/advisories/knot-dns-before-3.5.10-and-3.6.2-dos-via-chained-compression-pointers", "title": "VulnCheck advisory", "used_in": "knot-dns-compression-pointer-dos-cve-2026-156850-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-156850", "title": "CVE Program record CVE-2026-156850", "used_in": "knot-dns-compression-pointer-dos-cve-2026-156850-2026-12"}
+  ],
+  "open_leads": [
+    {"title": "Build check fails on an event outside this assignment", "url": "", "note": "node scripts/build.mjs --check: figure-no-evidence for \"16\" in the summary of events/2026-12/voffice-holiday-rental-software-booking-data-access-2026-12.json. Not edited by this reviewer.", "priority": "high"}
+  ],
+  "failed_sites": [],
+  "notes": "The worker guard refused two calls: a first record lookup written as a shell loop (expansion inside double quotes), and a second build check with output redirected to a file (redirection not allowed). The build check was not rerun after that. The one run of it reported 1 error, on the voffice event; the intercept event passed validate.mjs after the correction. started_at is the first clock reading of this run."
+}

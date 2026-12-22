@@ -1,0 +1,35 @@
+{
+  "job": "reviewer",
+  "started_at": "2026-12-22T10:20:57Z",
+  "finished_at": "2026-12-22T10:21:31Z",
+  "model": "claude-sonnet-5-6",
+  "reviewed": [
+    {"id": "nfdump-nfcapd-ipfix-crash-cve-2026-94552-2026-12", "verdict": "passed", "note": "Matches the CVE Program records and Debian tracker."},
+    {"id": "fnac-darty-intrusion-customer-contact-data-2026-12", "verdict": "passed", "note": "Matches Noovo AFP, Selectra, La Revue du Digital and RetailDetail."},
+    {"id": "muziker-customer-data-intrusion-2026-12", "verdict": "corrected", "note": "attribution: items credited to Bitdefender alone are also in HVG."},
+    {"id": "daad-cyberattack-monitoring-learning-platform-2026-12-17", "verdict": "corrected", "note": "weaker than the source and attribution: DAAD's notice states user data flowed out, not 'likely'. Correction file added."}
+  ],
+  "searches": [],
+  "pages_read": [
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-94552", "title": "CVE-2026-94552 record", "used_in": "nfdump-nfcapd-ipfix-crash-cve-2026-94552-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-94557", "title": "CVE-2026-94557 record", "used_in": "nfdump-nfcapd-ipfix-crash-cve-2026-94552-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-94558", "title": "CVE-2026-94558 record", "used_in": "nfdump-nfcapd-ipfix-crash-cve-2026-94552-2026-12"},
+    {"url": "https://security-tracker.debian.org/tracker/CVE-2026-94552", "title": "Debian Security Tracker", "used_in": "nfdump-nfcapd-ipfix-crash-cve-2026-94552-2026-12"},
+    {"url": "https://www.noovo.info/nouvelles/international/article/une-nouvelle-cyberattaque-cible-un-geant-francais-des-produits-culturels-et-de-lelectromenager/", "title": "Noovo Info (AFP)", "used_in": "fnac-darty-intrusion-customer-contact-data-2026-12"},
+    {"url": "https://selectra.info/telecom/actualites/marche/fnac-darty-cyberattaque-2026-donnees-clients", "title": "Selectra", "used_in": "fnac-darty-intrusion-customer-contact-data-2026-12"},
+    {"url": "https://www.larevuedudigital.com/piratages-en-serie-fnac-darty-eurostar-e-leclerc-ikea-et-cdiscount-concernes/", "title": "La Revue du Digital", "used_in": "fnac-darty-intrusion-customer-contact-data-2026-12"},
+    {"url": "https://www.retaildetail.eu/news/electronics/cyberattack-at-fnac-darty-customer-data-stolen/", "title": "RetailDetail EU", "used_in": "fnac-darty-intrusion-customer-contact-data-2026-12"},
+    {"url": "https://hvg.hu/tudomany/20261222_muziker-hackertamadas-kibertamadas-adatlopas-adatszivargas", "title": "HVG", "used_in": "muziker-customer-data-intrusion-2026-12"},
+    {"url": "https://www.bitdefender.com/en-us/blog/hotforsecurity/muziker-data-breach", "title": "Bitdefender Hot for Security", "used_in": "muziker-customer-data-intrusion-2026-12"},
+    {"url": "https://www.daad-interim.de/", "title": "DAAD notice", "used_in": "daad-cyberattack-monitoring-learning-platform-2026-12-17"},
+    {"url": "https://www.bbv-net.de/dpa-infoline-zvr/cyberangriff-auf-deutschen-akademischen-austauschdienst-w1291052-6000685845/", "title": "dpa via bbv-net.de", "used_in": "daad-cyberattack-monitoring-learning-platform-2026-12-17"}
+  ],
+  "added": [],
+  "updated": ["muziker-customer-data-intrusion-2026-12", "daad-cyberattack-monitoring-learning-platform-2026-12-17"],
+  "skipped": [],
+  "open_leads": [
+    {"title": "build --check fails on an unassigned event", "url": "", "note": "First run: events/2026-12/modsecurity-2-9-16-3-0-18-advisories-2026-12.json, figure-no-evidence ('71' in summary). Second run, after that one cleared: events/2026-12/modsecurity-2-9-17-3-0-19-advisories-2026-12.json, figure-no-evidence ('10' in exec). Neither is assigned to reviewer 1, so neither was edited.", "priority": "high"}
+  ],
+  "failed_sites": [],
+  "notes": "The worker guard refused two commands (double-quoted expansion on the first load; a shell redirection to /tmp that was not needed). Neither was retried in that form. build --check did not pass: its one error at the last run was on the unassigned ModSecurity event listed above. All four assigned events have verdicts."
+}

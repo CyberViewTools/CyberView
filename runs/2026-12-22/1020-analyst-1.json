@@ -1,0 +1,49 @@
+{
+  "job": "exploit-analyst-1",
+  "started_at": "2026-12-22T10:20:33Z",
+  "finished_at": "2026-12-22T10:23:32Z",
+  "model": "claude-opus-5-6",
+  "searches": [
+    "CVE-2026-135113 Samba vulnerability analysis exploitation",
+    "CVE-2026-155920 llama.cpp ggml-rpc zero stride tensor fix",
+    "CVE-2026-135115 Samba ncalrpc_as_system local privilege escalation Aviral Srivastava write-up",
+    "Samba December 2026 security update CVE-2026-135113 CVE-2026-135115 CERT advisory Ubuntu USN Red Hat exploit public",
+    "llama.cpp rpc-server README security warning",
+    "llama.cpp release December 2026 ggml-rpc tensor stride validation merged CVE-2026-155920 fixed build"
+  ],
+  "pages_read": [
+    { "url": "https://www.vulncheck.com/advisories/llama-cpp-b12658-through-b13467-out-of-bounds-read-write-via-ggml-rpc-zero-stride-tensor", "title": "VulnCheck advisory", "used_in": "CVE-2026-155920" },
+    { "url": "https://cveawg.mitre.org/api/cve/CVE-2026-155920", "title": "CVE record with CISA assessment", "used_in": "CVE-2026-155920" },
+    { "url": "https://security-tracker.debian.org/tracker/CVE-2026-155920", "title": "Debian tracker", "used_in": "CVE-2026-155920" },
+    { "url": "https://xz.aliyun.com/news/93717", "title": "Xianzhi analysis", "used_in": "CVE-2026-155920" },
+    { "url": "https://blog.ostorlab.co/llama-cpp-ggml-rpc-oob-read-write-cve-2026-155920.html", "title": "Ostorlab analysis", "used_in": "CVE-2026-155920" },
+    { "url": "https://forethreat.com/news/llama-cpp-cve-2026-155920/", "title": "Forethreat report", "used_in": "CVE-2026-155920" },
+    { "url": "https://www.samba.org/samba/security/CVE-2026-135113.html", "title": "Samba advisory", "used_in": "CVE-2026-135113" },
+    { "url": "https://www.samba.org/samba/security/CVE-2026-125632.html", "title": "Samba advisory (credential advice)", "used_in": "CVE-2026-135113" },
+    { "url": "https://security-tracker.debian.org/tracker/CVE-2026-135113", "title": "Debian tracker", "used_in": "CVE-2026-135113" },
+    { "url": "https://ubuntu.com/security/CVE-2026-135113", "title": "Ubuntu CVE page", "used_in": "CVE-2026-135113" },
+    { "url": "https://ubuntu.com/security/notices/USN-9885-1", "title": "Ubuntu notice USN-9885-1", "used_in": "" },
+    { "url": "https://corgea.com/research/samba-4-25-4-ldap-heap-overflow-svcctl-hash-leak-cve-2026-135113-december-2026", "title": "Corgea analysis", "used_in": "CVE-2026-135113, CVE-2026-135115" },
+    { "url": "https://securityonline.info/samba-security-updates-15-flaws-cve-2026-135113/", "title": "SecurityOnline report", "used_in": "CVE-2026-135113, CVE-2026-135115" },
+    { "url": "https://www.samba.org/samba/security/CVE-2026-135115.html", "title": "Samba advisory", "used_in": "CVE-2026-135115" },
+    { "url": "https://cveawg.mitre.org/api/cve/CVE-2026-135115", "title": "CVE record", "used_in": "CVE-2026-135115" },
+    { "url": "https://access.redhat.com/security/cve/CVE-2026-135115", "title": "Red Hat CVE page", "used_in": "CVE-2026-135115" },
+    { "url": "https://security-tracker.debian.org/tracker/CVE-2026-135115", "title": "Debian tracker", "used_in": "CVE-2026-135115" },
+    { "url": "https://ubuntu.com/security/CVE-2026-135115", "title": "Ubuntu CVE page", "used_in": "CVE-2026-135115" }
+  ],
+  "added": ["CVE-2026-155920", "CVE-2026-135113", "CVE-2026-135115"],
+  "updated": [],
+  "skipped": [],
+  "open_leads": [
+    { "title": "llama.cpp fix for CVE-2026-155920", "url": "https://github.com/ggml-org/llama.cpp/pull/35110", "note": "GitHub answered 403, so the merge status after 19 December was not confirmed. When a fixed build ships, add it to fixed_versions.", "priority": "high" },
+    { "title": "Samba fixes for Debian 12, Ubuntu 26.10 and Red Hat Enterprise Linux", "url": "https://security-tracker.debian.org/tracker/CVE-2026-135115", "note": "No fixed package was listed for Debian 12 or Ubuntu 26.10, and no Red Hat update was seen, on 22 December.", "priority": "medium" },
+    { "title": "Samba flaws: reason given for urgency", "url": "https://www.samba.org/samba/security/CVE-2026-135113.html", "note": "The assignment says exploitation or exploit code reported, but the queue sets that from the word exploit in the event text. The sources read report neither for CVE-2026-135113 or CVE-2026-135115.", "priority": "low" }
+  ],
+  "failed_sites": [
+    "github.com (403: pull requests 34105 and 35110, RPC README, SECURITY.md)",
+    "sources.debian.org (503, then 404)",
+    "access.redhat.com page for CVE-2026-135113 (404)",
+    "cveawg.mitre.org record for CVE-2026-135113 (404)"
+  ],
+  "notes": "The llama.cpp project's own pages could not be read, so CVE-2026-155920 rests on the CVE record with CISA's assessment, Debian's tracker as a distribution vendor, and research; confidence is medium. The Xianzhi page contains test code: only its prose description was used. The model field names claude-opus-5-6, the model that wrote the analyses, not the claude-opus-5-5 given in the job text. The worker guard refused node scripts/analyst.mjs check (not a worker script), an ls command and one grep pipeline; none was retried by another route. The build check applies the same analysis validation and was used for it. Its first run flagged the wording of one caveat in CVE-2026-155920, which was corrected."
+}

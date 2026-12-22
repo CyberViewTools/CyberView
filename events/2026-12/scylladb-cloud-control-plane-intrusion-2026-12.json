@@ -1,0 +1,45 @@
+{
+  "title": "ScyllaDB says an intruder reached the Scylla Cloud control plane and read customer data",
+  "date": "2026-12-16",
+  "time_basis": "occurred",
+  "date_note": "ScyllaDB's letter dates the unauthorized access to 16 and 17 December and says it declared the incident on 18 December.",
+  "category": "incident",
+  "severity": 2,
+  "status": "confirmed",
+  "org": "ScyllaDB",
+  "sector": "database cloud service",
+  "sectors": { "values": ["information-technology"], "basis": "inferred" },
+  "surface": { "value": "web-app", "basis": "inferred" },
+  "country": "",
+  "place": "",
+  "lat": null,
+  "lng": null,
+  "geo_basis": "no location stated on the pages read",
+  "pin_type": "none",
+  "actor": "",
+  "summary": "ScyllaDB says an unauthorized actor reached part of the Scylla Cloud control plane on 16 December and 17 December and read credentials used to operate clusters. Its 20 December update says data was read on some clusters and that it notified all 11 of those customers. NebuSec, hired by ScyllaDB to investigate, says a zero-day in an internal build-monitoring service gave the attacker an initial foothold.",
+  "plain": "A company that runs databases in the cloud says an intruder got into its management system and, for some customers, read their data.",
+  "exec": "ScyllaDB says an intruder read data on some customers' cloud database clusters; Scylla Cloud users have checks and password changes to do.",
+  "action": "ScyllaDB advises Scylla Cloud customers to change every database user password they own, remove unrecognized allowed IP addresses and delete database users or roles they did not create.",
+  "products": ["Scylla Cloud"],
+  "attack": ["zero-day exploitation", "credential theft"],
+  "cves": [],
+  "tags": ["data-breach", "cloud", "zero-day", "identity"],
+  "sources": [
+    { "name": "ScyllaDB", "url": "https://www.scylladb.com/2026/12/19/scylla-cloud-security-incident/", "published": "2026-12-19" },
+    { "name": "NebuSec", "url": "https://nebusec.ai/research/scylladb-security-incident/", "published": "2026-12-22" }
+  ],
+  "evidence": [
+    { "url": "https://www.scylladb.com/2026/12/19/scylla-cloud-security-incident/", "quote": "review the activity of the ScyllaCloud role in your audit logs from December 16 00:00 to December 18 10:00 UTC" },
+    { "url": "https://www.scylladb.com/2026/12/19/scylla-cloud-security-incident/", "quote": "Beginning on December 16th, 2026 and continuing on December 17th, an unauthorized actor" },
+    { "url": "https://www.scylladb.com/2026/12/19/scylla-cloud-security-incident/", "quote": "We notified all 11 of those customers about the data breach." }
+  ],
+  "source_tier": "primary",
+  "validation": {
+    "state": "corroborated",
+    "checked_at": "2026-12-22T22:33:18Z",
+    "note": "ScyllaDB's own letter and the report of NebuSec, the firm ScyllaDB engaged to investigate."
+  },
+  "first_seen": "2026-12-22T22:33:18Z",
+  "updated_at": "2026-12-22T22:33:18Z"
+}

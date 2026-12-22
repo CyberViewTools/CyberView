@@ -1,0 +1,57 @@
+{
+  "job": "sweep-r8",
+  "started_at": "2026-12-22T22:32:08Z",
+  "finished_at": "2026-12-22T22:34:11Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "Banco Central vazamento chaves Pix Neon Pagamentos 471.843 comunicado",
+    "Neon vazamento de dados chaves Pix Banco Central 22 dezembro 2026",
+    "France journalists hacked 35,000 press card commission cyberattack December 2026",
+    "CCIJP commission carte de presse cyberattaque données 35 000 journalistes communiqué",
+    "ScyllaDB Cloud security incident statement December 2026"
+  ],
+  "pages_read": [
+    {
+      "url": "https://www.scylladb.com/2026/12/19/scylla-cloud-security-incident/",
+      "title": "Scylla Cloud security incident (ScyllaDB letter)",
+      "used_in": "scylladb-cloud-control-plane-intrusion-2026-12"
+    },
+    {
+      "url": "https://nebusec.ai/research/scylladb-security-incident/",
+      "title": "Investigating the ScyllaDB Cloud Security Incident",
+      "used_in": "scylladb-cloud-control-plane-intrusion-2026-12"
+    },
+    {
+      "url": "https://www.bcb.gov.br/acessoinformacao/comunicacaoincidentes",
+      "title": "Banco Central do Brasil (loaded with a title only)",
+      "used_in": ""
+    }
+  ],
+  "added": [
+    "scylladb-cloud-control-plane-intrusion-2026-12"
+  ],
+  "updated": [],
+  "skipped": [
+    {
+      "title": "Hackerangreb: 35.000 franske journalister ramt",
+      "url": "https://ekstrabladet.dk/nyheder/Udland/hackerangreb-35.000-franske-journalister-ramt/11392820",
+      "reason": "already on file: ccijp-press-card-commission-data-theft-claim-paris-investigation-2026-12-21; page not readable, so its 35,000 figure was not added"
+    }
+  ],
+  "open_leads": [
+    {
+      "title": "Neon Pagamentos teve dados vazados de 471.843 chaves Pix (story a0b0045d)",
+      "url": "https://valor.globo.com/financas/noticia/2026/12/22/neon-pagamentos-teve-dados-vazados-de-471843-chaves-pix.ghtml",
+      "note": "Could not confirm: valor.globo.com refused the fetch and two searches found no second source; the Banco Central incident page loaded empty. Look for the Banco Central's notice or another publisher.",
+      "priority": "high"
+    }
+  ],
+  "failed_sites": [
+    "valor.globo.com",
+    "ekstrabladet.dk",
+    "ccijp.net"
+  ],
+  "notes": "Story 71ed5f93 was first closed as could not confirm, then closed again as already on file once the build check showed the CCIJP event (q.mjs dupes did not match the Danish headline). One worker guard refusal: a combined command used grep on a file; the schema was read with the Read tool instead. build.mjs --check passed.",
+  "worker_role": "researcher",
+  "worker_model": "sonnet"
+}

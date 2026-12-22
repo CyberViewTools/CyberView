@@ -1,0 +1,60 @@
+{
+  "job": "sweep-r12",
+  "started_at": "2026-12-22T10:13:01Z",
+  "finished_at": "2026-12-22T10:14:40Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "CVE-2026-85041 insights-client root Red Hat vulnerability",
+    "\"insights-core\" insights-client local privilege escalation root advisory December 2026"
+  ],
+  "pages_read": [
+    {
+      "url": "https://wid.cert-bund.de/.well-known/csaf/white/2025/wid-sec-w-2025-0681.json",
+      "title": "Red Hat Satellite: Mehrere Schwachstellen",
+      "used_in": ""
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-156656",
+      "title": "CVE-2026-156656 record",
+      "used_in": ""
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-85041",
+      "title": "CVE-2026-85041 record",
+      "used_in": "red-hat-insights-client-root-code-execution-cve-2026-85041-2026-12"
+    },
+    {
+      "url": "https://access.redhat.com/security/cve/CVE-2026-85041",
+      "title": "CVE-2026-85041 Red Hat",
+      "used_in": "red-hat-insights-client-root-code-execution-cve-2026-85041-2026-12"
+    },
+    {
+      "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2527780",
+      "title": "Red Hat Bugzilla 2527780",
+      "used_in": ""
+    }
+  ],
+  "added": [
+    "red-hat-insights-client-root-code-execution-cve-2026-85041-2026-12"
+  ],
+  "updated": [],
+  "skipped": [
+    {
+      "title": "BSI CERT-Bund WID-SEC-2025-0681 update: Red Hat Satellite",
+      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2025-0681",
+      "reason": "Revision 4 only adds Debian updates for CVE-2025-27407 and CVE-2025-27610; no new fact for the map"
+    },
+    {
+      "title": "CVE-2026-156656 libcomps use-after-free",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-156656",
+      "reason": "Red Hat rates it Low; the record's CISA assessment lists exploitation as none"
+    }
+  ],
+  "open_leads": [],
+  "failed_sites": [
+    "wid.cert-bund.de portal page loaded empty (CSAF document loaded instead)"
+  ],
+  "notes": "Bugzilla 2527780 says SELinux on RHEL 9.8+ and 10.2+ mitigates CVE-2026-85041, while Red Hat's CVE page says SELinux enforcement with insights-core-selinux does not prevent it. The event follows the CVE page; worth a recheck. One worker-guard refusal: a call using cat on docs/schema.md; not retried that way.",
+  "worker_role": "researcher",
+  "worker_model": "sonnet"
+}

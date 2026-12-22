@@ -11,12 +11,12 @@
     "surge.sh"
   ],
   "first_seen": "2026-12-21T12:32:51Z",
-  "updated_at": "2026-12-21T12:32:51Z",
+  "updated_at": "2026-12-22T09:27:03Z",
   "date": "2026-12-21",
-  "date_note": "The JFrog post gives only its own publication day, 21 December 2026; it says the attack is ongoing.",
+  "date_note": "The Vercel bulletin and the JFrog post give only their own publication day, 21 December 2026, and no earlier day for the start of the campaign.",
   "time_basis": "published",
   "category": "incident",
-  "title": "JFrog: LeaderboardCoup campaign pushes 4,000+ \"top rated\" malicious skills on skills.sh to deliver a Windows infostealer",
+  "title": "Vercel confirms malicious skills on skills.sh lists; JFrog counts about 9,100 in LeaderboardCoup infostealer campaign",
   "org": "skills.sh",
   "sector": "Technology",
   "country": "United States",
@@ -35,36 +35,54 @@
     "value": "supply-chain",
     "basis": "inferred"
   },
-  "summary": "JFrog Security Research reports a campaign it calls LeaderboardCoup, in which an operator published fake coding-agent skills whose loader, run on install, delivers a Windows infostealer. JFrog's post title cites 4,000+ \"top rated\" malicious skills, and it says the fakes took over the top of the skills.sh Hot and Trending leaderboards. JFrog says it reported the campaign to skills.sh and surge.sh and calls the attack ongoing.",
-  "plain": "Security firm JFrog says fake coding-assistant add-ons on the skills.sh directory, 4,000+ in its post title, install a password-stealing program on Windows PCs. JFrog says the attack is ongoing.",
-  "exec": "JFrog says 4,000+ fake skills reached skills.sh's top leaderboards; developers who installed them on Windows may have had credentials stolen.",
-  "action": "JFrog advises treating a Windows machine that ran these skills as compromised: isolate it, look for dxgibudget.exe and icmhost.exe under %LOCALAPPDATA%, change passwords from a clean device and check skills before installing them.",
+  "summary": "Vercel says malicious third-party skills appeared on the Hot and Trending lists on skills.sh, instructing coding agents to run a script that can steal browser passwords on Windows. JFrog, which calls the campaign LeaderboardCoup, counts about 9,100 malicious skills and says the attack is ongoing. Vercel says it removed surge.sh sources from leaderboards and search, blocked their future indexing and is investigating additional GitHub-hosted skills.",
+  "plain": "Fake coding-assistant add-ons listed on skills.sh can steal passwords from Windows PCs. JFrog counts about 9,100; Vercel says it has removed one group of sources, those on surge.sh.",
+  "exec": "Vercel says malicious skills reached skills.sh's Hot and Trending lists; JFrog counts about 9,100.",
+  "action": "Vercel advises isolating a potentially compromised Windows or WSL system, then changing saved passwords, revoking sessions and rotating API keys and tokens from a clean device, and removing any matching skill.",
   "severity": 2,
-  "status": "developing",
+  "status": "confirmed",
   "tags": [
     "malware"
   ],
-  "source_tier": "established",
+  "source_tier": "primary",
   "validation": {
-    "state": "single_source",
-    "checked_at": "2026-12-21T12:32:51Z",
-    "note": "Rests on JFrog's own research post, read in full. A search for a second publisher (LeaderboardCoup, skills.sh) found only coverage of other skills.sh campaigns, none naming this one; skills.sh and surge.sh had not been reported as responding in JFrog's post."
+    "state": "corroborated",
+    "checked_at": "2026-12-22T09:27:03Z",
+    "note": "Vercel's own bulletin states that malicious skills appeared on skills.sh; JFrog's research post independently reports the campaign and gives the count of about 9,100. AI Times and piyolog relay them."
   },
   "sources": [
+    {
+      "name": "Vercel",
+      "url": "https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh",
+      "published": "2026-12-21",
+      "read_depth": "full"
+    },
     {
       "name": "JFrog Security Research",
       "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
       "published": "2026-12-21",
+      "read_depth": "full"
+    },
+    {
+      "name": "AI Times Korea",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218761",
+      "published": "2026-12-22",
+      "read_depth": "full"
+    },
+    {
+      "name": "piyolog",
+      "url": "https://piyolog.hatenadiary.jp/entry/2026/12/22/152809",
+      "published": "2026-12-22",
       "read_depth": "full"
     }
   ],
   "evidence": [
     {
       "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
-      "quote": "LeaderboardCoup - Massive skills.sh campaign uses 4,000+ “top rated” malicious skills to deliver a Windows infostealer"
+      "quote": "About 9,100 malicious skills in total"
     }
   ],
-  "checked_at": "2026-12-21T12:32:51Z",
+  "checked_at": "2026-12-22T09:27:03Z",
   "review": {
     "state": "passed",
     "at": "2026-12-21T12:36:46Z",

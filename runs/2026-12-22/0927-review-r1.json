@@ -1,0 +1,28 @@
+{
+  "job": "reviewer",
+  "started_at": "2026-12-22T09:26:19Z",
+  "finished_at": "2026-12-22T09:27:23Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "reviewed": [
+    {"id": "llama-cpp-rpc-server-cve-2026-155920-2026-12", "verdict": "passed", "note": "Matches the VulnCheck advisory, CVE record and Xianzhi analysis; quotes found. The CVE record's datePublic of 8 December is stated in date_note. Remaining flag no-cve-meta is for the feeds job; the CVE record loads."},
+    {"id": "aepd-cyberattack-recommendations-8800-breach-notices-2026-12", "verdict": "passed", "note": "Date, figures and eight measures match the AEPD press release; quotes found."},
+    {"id": "built-brands-puff-relay-hardcoded-api-key-claim-2026-12", "verdict": "corrected", "note": "place: pin_type country with no location given, now none."},
+    {"id": "kir-szafir-sales-service-hack-customer-data-2026-12", "verdict": "passed", "note": "Matches Sekurak's article quoting KIR's notice; validation stays single_source."}
+  ],
+  "pages_read": [
+    {"url": "https://www.vulncheck.com/advisories/llama-cpp-b12658-through-b13467-out-of-bounds-read-write-via-ggml-rpc-zero-stride-tensor", "title": "VulnCheck advisory, llama.cpp", "used_in": "llama-cpp-rpc-server-cve-2026-155920-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-155920", "title": "CVE Program record", "used_in": "llama-cpp-rpc-server-cve-2026-155920-2026-12"},
+    {"url": "https://xz.aliyun.com/news/93717", "title": "Xianzhi analysis", "used_in": "llama-cpp-rpc-server-cve-2026-155920-2026-12"},
+    {"url": "https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/la-aepd-publica-recomendaciones-y-recursos-para-proteger-los", "title": "AEPD press release", "used_in": "aepd-cyberattack-recommendations-8800-breach-notices-2026-12"},
+    {"url": "https://nonnobis.io/built", "title": "Non Nobis Cybersecurity write-up", "used_in": "built-brands-puff-relay-hardcoded-api-key-claim-2026-12"},
+    {"url": "https://seclists.org/fulldisclosure/2026/Dec/78", "title": "Full Disclosure post", "used_in": "built-brands-puff-relay-hardcoded-api-key-claim-2026-12"},
+    {"url": "https://sekurak.pl/incydent-bezpieczenstwa-w-krajowej-izbie-rozliczeniowej-kir-wyciek-danych-osobowych-w-tym-numerow-dokumentow-tozsamosci/", "title": "Sekurak article on KIR", "used_in": "kir-szafir-sales-service-hack-customer-data-2026-12"}
+  ],
+  "added": [],
+  "updated": ["built-brands-puff-relay-hardcoded-api-key-claim-2026-12"],
+  "skipped": [],
+  "open_leads": [],
+  "failed_sites": [],
+  "notes": "One shell call using cat was refused by the worker guard and not retried; the file was read with the file reader instead. build.mjs --check passed with 248 hygiene warnings."
+}

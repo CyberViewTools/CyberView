@@ -33,20 +33,28 @@
     "value": "web-app",
     "basis": "inferred"
   },
-  "summary": "Drupal's security advisory SA-CORE-2026-020 rates an information disclosure flaw in core's JSON:API module as critical. The advisory says the module does not sufficiently check access to restricted data and values, and that the issue is being exploited in the wild. Fixes are in Drupal 12.0.1, 11.5.1, 11.4.15 and 10.6.24; sites without JSON:API are not vulnerable.",
-  "plain": "Drupal says a critical flaw lets restricted data be read through its JSON:API module and is being exploited. Updated versions are out, and sites without JSON:API are not affected.",
-  "exec": "Drupal says the critical JSON:API flaw is being exploited in the wild, so sites running affected Drupal versions with that module are exposed to data disclosure.",
-  "action": "Drupal advises updating to 12.0.1, 11.5.1, 11.4.15 or 10.6.24 immediately; if that is not possible, it says JSON:API can be uninstalled until then.",
+  "summary": "Drupal's advisory SA-CORE-2026-020 rates an information disclosure flaw in core's JSON:API module as critical, citing insufficient access checks. Fixes are in Drupal 12.0.1, 11.5.1, 11.4.15 and 10.6.24. On 21 December, Drupal's Security Team reported increased exploitation. It says unpatched sites with JSON:API or GraphQL enabled should assume they may have been targeted and rotate stored secrets; updating alone will not protect data already stolen.",
+  "plain": "Drupal reports more attacks on a critical flaw in its JSON:API module. Sites with JSON:API or GraphQL that had not updated should assume they may have been targeted and change stored secrets and keys.",
+  "exec": "Drupal reports increased exploitation of the critical flaw and says updating alone will not protect data already stolen.",
+  "action": "Drupal advises updating to 12.0.1, 11.5.1, 11.4.15 or 10.6.24 (or uninstalling JSON:API until then), checking logs for exposed secret data, and rotating secrets or API keys stored in site content or configuration.",
   "validation": {
     "state": "primary",
-    "checked_at": "2026-12-17T12:07:42Z",
-    "note": "Drupal's own advisory was read; The Hacker News also reports it and gives the CVE id CVE-2026-154269. The advisory page itself lists CVE-2026-154269; the CVE Program record did not load (404)."
+    "checked_at": "2026-12-22T14:48:04Z",
+    "note": "Drupal's own advisory and its 21 December public service announcement were read; The Hacker News also reports the advisory. The advisory lists CVE-2026-154269."
   },
   "source_tier": "primary",
   "evidence": [
     {
       "url": "https://www.drupal.org/sa-core-2026-020",
       "quote": "This issue is being exploited in the wild."
+    },
+    {
+      "url": "https://classic.drupal.org/psa-2026-12-21",
+      "quote": "The Drupal Security Team has been notified of increased exploits in the wild for SA-CORE-2026-020."
+    },
+    {
+      "url": "https://classic.drupal.org/psa-2026-12-21",
+      "quote": "Simply updating Drupal will not protect data that may already have been compromised or stolen."
     }
   ],
   "sources": [
@@ -56,13 +64,18 @@
       "published": "2026-12-16"
     },
     {
+      "name": "Drupal PSA",
+      "url": "https://classic.drupal.org/psa-2026-12-21",
+      "published": "2026-12-21"
+    },
+    {
       "name": "The Hacker News",
       "url": "https://thehackernews.com/2026/12/drupal-warns-of-actively-exploited.html",
       "published": "2026-12-17"
     }
   ],
   "first_seen": "2026-12-16T19:58:40Z",
-  "updated_at": "2026-12-20T15:18:43Z",
+  "updated_at": "2026-12-22T14:48:04Z",
   "review": {
     "state": "passed",
     "at": "2026-12-20T15:26:54Z",

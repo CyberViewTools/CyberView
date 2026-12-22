@@ -1,29 +1,51 @@
 {
-  "id": "proxmox-ve-spiceterm-vncterm-console-root-2026-12",
   "title": "Proxmox VE console flaws let users with console access run code as root on the host",
   "date": "2026-12-22",
   "date_note": "The day Proxmox published its advisory and the CVE records appeared.",
   "first_seen": "2026-12-22T16:44:53Z",
-  "updated_at": "2026-12-22T16:44:53Z",
+  "updated_at": "2026-12-22T16:51:28Z",
   "category": "vuln",
   "status": "confirmed",
   "severity": 2,
   "summary": "Proxmox says flaws in spiceterm and vncterm let an authenticated attacker with console access run code as root on the host; spiceterm 3.4.3 and vncterm 1.9.3 fix them. Researcher John Jean, who reported them, says an account limited to one container's console is enough. Jean reproduced command execution and says the proof of concept is not published.",
   "plain": "Proxmox, software used to run virtual machines, fixed flaws that let a user with access to a virtual console take control of the host server, according to Proxmox.",
   "exec": "Proxmox says a user with console access could run code as root on the host; fixed packages are available.",
-  "action": "Update to spiceterm 3.4.3 and vncterm 1.9.3 or later; until then, John Jean advises restricting console rights to accounts trusted with the host.",
-  "attack": ["rce"],
-  "products": ["Proxmox VE", "spiceterm", "vncterm", "LibVNCServer"],
-  "tags": ["rce"],
-  "cves": ["CVE-2026-157312", "CVE-2026-157313", "CVE-2026-157866", "CVE-2026-157310", "CVE-2026-157311"],
+  "action": "Apply Proxmox's fixes: spiceterm 3.4.3 and vncterm 1.9.3 or later. Until then, John Jean advises keeping console rights to accounts trusted with the host.",
+  "attack": [
+    "rce"
+  ],
+  "products": [
+    "Proxmox VE",
+    "spiceterm",
+    "vncterm",
+    "LibVNCServer"
+  ],
+  "tags": [
+    "rce"
+  ],
+  "cves": [
+    "CVE-2026-157312",
+    "CVE-2026-157313",
+    "CVE-2026-157866",
+    "CVE-2026-157310",
+    "CVE-2026-157311"
+  ],
   "org": "Proxmox Server Solutions",
   "country": "Unknown",
   "lat": null,
   "lng": null,
   "pin_type": "none",
   "geo_basis": "The pages read give no location for the vendor.",
-  "sectors": { "values": ["cross-sector"], "basis": "inferred" },
-  "surface": { "value": "endpoint", "basis": "inferred" },
+  "sectors": {
+    "values": [
+      "cross-sector"
+    ],
+    "basis": "inferred"
+  },
+  "surface": {
+    "value": "endpoint",
+    "basis": "inferred"
+  },
   "validation": {
     "state": "corroborated",
     "checked_at": "2026-12-22T16:44:53Z",
@@ -31,9 +53,39 @@
   },
   "source_tier": "primary",
   "sources": [
-    { "name": "Proxmox security advisories (PSA-2026-00144-1)", "url": "https://forum.proxmox.com/threads/proxmox-virtual-environment-security-advisories.149331/latest", "kind": "vendor", "published": "2026-12-22", "read_depth": "full" },
-    { "name": "John Jean", "url": "https://johnjean.io/advisories/proxmox-ve-hypervisor-takeover-from-console/", "published": "2026-12-22", "read_depth": "full" },
-    { "name": "VulnCheck", "url": "https://www.vulncheck.com/advisories/proxmox-ve-spiceterm-before-3.4.3-heap-overflow-via-vd-agent-monitors-config-resize", "published": "2026-12-22", "read_depth": "full" }
+    {
+      "name": "Proxmox security advisories (PSA-2026-00144-1)",
+      "url": "https://forum.proxmox.com/threads/proxmox-virtual-environment-security-advisories.149331/latest",
+      "kind": "vendor",
+      "published": "2026-12-22",
+      "read_depth": "full"
+    },
+    {
+      "name": "John Jean",
+      "url": "https://johnjean.io/advisories/proxmox-ve-hypervisor-takeover-from-console/",
+      "published": "2026-12-22",
+      "read_depth": "full"
+    },
+    {
+      "name": "VulnCheck",
+      "url": "https://www.vulncheck.com/advisories/proxmox-ve-spiceterm-before-3.4.3-heap-overflow-via-vd-agent-monitors-config-resize",
+      "published": "2026-12-22",
+      "read_depth": "full"
+    }
   ],
-  "evidence": []
+  "evidence": [],
+  "review": {
+    "state": "corrected",
+    "at": "2026-12-22T16:51:36Z",
+    "first_at": "2026-12-22T16:51:36Z",
+    "note": "action advice: the update instruction did not say whose advice it was; it now names Proxmox for the fixed versions and John Jean for the interim console restriction. Title, summary, date, versions, CVE ids and status compared with Proxmox PSA-2026-00144-1, the John Jean write-up and VulnCheck.",
+    "flags": [
+      "no-cve-meta"
+    ],
+    "categories": [
+      "unsourced",
+      "action"
+    ]
+  },
+  "qa_checked_at": "2026-12-22T16:51:36Z"
 }

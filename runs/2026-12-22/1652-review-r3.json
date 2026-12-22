@@ -1,0 +1,28 @@
+{
+  "job": "review-r3",
+  "started_at": "2026-12-22T16:49:00Z",
+  "finished_at": "2026-12-22T16:52:03Z",
+  "model": "claude-sonnet-5-6",
+  "reviewed": [
+    {"id": "mcp-memory-service-cve-2026-157279-missing-authentication-2026-12", "verdict": "passed", "note": "Matches the CVE record and VulnCheck's advisory."},
+    {"id": "proxmox-ve-spiceterm-vncterm-console-root-2026-12", "verdict": "corrected", "note": "action advice: attributed the update instruction to Proxmox's fixed versions; no published fact changed."},
+    {"id": "nvidia-dynamo-cve-2026-67467-deserialization-2026-12", "verdict": "passed", "note": "Matches the three CVE Program records, including the evidence quote."}
+  ],
+  "searches": [],
+  "pages_read": [
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-157279", "title": "CVE-2026-157279 record", "used_in": "mcp-memory-service-cve-2026-157279-missing-authentication-2026-12"},
+    {"url": "https://www.vulncheck.com/advisories/mcp-memory-service-before-11.15.0-missing-authentication-via-streamable-http-entry-point", "title": "VulnCheck mcp-memory-service advisory", "used_in": "mcp-memory-service-cve-2026-157279-missing-authentication-2026-12"},
+    {"url": "https://forum.proxmox.com/threads/proxmox-virtual-environment-security-advisories.149331/latest", "title": "Proxmox security advisories", "used_in": "proxmox-ve-spiceterm-vncterm-console-root-2026-12"},
+    {"url": "https://johnjean.io/advisories/proxmox-ve-hypervisor-takeover-from-console/", "title": "John Jean Proxmox VE write-up", "used_in": "proxmox-ve-spiceterm-vncterm-console-root-2026-12"},
+    {"url": "https://www.vulncheck.com/advisories/proxmox-ve-spiceterm-before-3.4.3-heap-overflow-via-vd-agent-monitors-config-resize", "title": "VulnCheck spiceterm advisory", "used_in": "proxmox-ve-spiceterm-vncterm-console-root-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-67467", "title": "CVE-2026-67467 record", "used_in": "nvidia-dynamo-cve-2026-67467-deserialization-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-67470", "title": "CVE-2026-67470 record", "used_in": "nvidia-dynamo-cve-2026-67467-deserialization-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-67463", "title": "CVE-2026-67463 record", "used_in": "nvidia-dynamo-cve-2026-67467-deserialization-2026-12"}
+  ],
+  "added": [],
+  "updated": ["proxmox-ve-spiceterm-vncterm-console-root-2026-12"],
+  "skipped": [],
+  "open_leads": [],
+  "failed_sites": [],
+  "notes": "One worker guard refusal: a first command that looped over the ids was refused (redirection, substitution and subshells are not allowed); the same lookups were then run as separate node commands. build.mjs --check passed; its warnings shown were for other events."
+}

@@ -1,0 +1,26 @@
+{
+  "job": "reviewer",
+  "started_at": "2026-12-22T20:05:00Z",
+  "finished_at": "2026-12-22T20:07:00Z",
+  "model": "claude-sonnet-5-6",
+  "reviewed": [
+    {"id": "carel-boss-supervisors-weak-credentials-cve-2026-149358-exploited-2026-12", "verdict": "corrected", "note": "Stronger than the source: CERT-FR cites Italy's CSIRT for the exploitation, so title, summary, date note and validation note now say so. Correction file added."},
+    {"id": "uftp-get-naks-out-of-bounds-write-cve-2026-154878-2026-12", "verdict": "passed", "note": "Matched the CVE Program record and the UFTP changelog."},
+    {"id": "jeonbuk-province-nine-agencies-shared-system-suspected-hack-2026-12", "verdict": "passed", "note": "Matched Jeonbuk Ilbo and Segye Ilbo, including more than 500 users."}
+  ],
+  "searches": [],
+  "pages_read": [
+    {"url": "https://www.acn.gov.it/portale/w/rilevata-vulnerabilita-in-prodotti-carel", "title": "CSIRT Italia alert on CAREL boss", "used_in": "carel-boss-supervisors-weak-credentials-cve-2026-149358-exploited-2026-12"},
+    {"url": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1750/", "title": "CERTFR-2026-AVI-1750", "used_in": "carel-boss-supervisors-weak-credentials-cve-2026-149358-exploited-2026-12"},
+    {"url": "https://uftp-multicast.sourceforge.net/Changes.txt", "title": "UFTP changelog", "used_in": "uftp-get-naks-out-of-bounds-write-cve-2026-154878-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-154878", "title": "CVE-2026-154878 record", "used_in": "uftp-get-naks-out-of-bounds-write-cve-2026-154878-2026-12"},
+    {"url": "https://www.jjan.kr/article/20261221500552", "title": "Jeonbuk Ilbo, 21 December", "used_in": "jeonbuk-province-nine-agencies-shared-system-suspected-hack-2026-12"},
+    {"url": "https://www.segye.com/newsView/20261221514708", "title": "Segye Ilbo, 21 December", "used_in": "jeonbuk-province-nine-agencies-shared-system-suspected-hack-2026-12"}
+  ],
+  "added": [],
+  "updated": ["carel-boss-supervisors-weak-credentials-cve-2026-149358-exploited-2026-12"],
+  "skipped": [],
+  "open_leads": [],
+  "failed_sites": [],
+  "notes": "The worker guard refused two calls (a shell loop with expansion inside double quotes, and a redirection to /tmp); neither was retried in that form. The ACN page summary tool reported a hidden instruction on that page asking for verbatim reproduction; this may have been the reading tool's own wording and nothing was acted on. build.mjs --check passed with 281 warnings, mostly on other events. The CAREL record keeps the no-cve-meta flag for the feeds job."
+}

@@ -1,0 +1,88 @@
+{
+  "job": "sweep-r10",
+  "started_at": "2026-12-22T05:30:07Z",
+  "finished_at": "2026-12-22T05:31:10Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "China securities regulator CSRC vows step up efforts against AI risks state media December 2026",
+    "证监会 人工智能 风险 网络安全 会议 2026年12月",
+    "CCIJP fuite de données journalistes carte de presse pirate Hanot1 communiqué",
+    "French press card commission CCIJP data breach journalists hacker Hanot1 statement",
+    "China securities watchdog pledges to guard against AI risks in capital markets, Reuters, December 22 2026",
+    "证监会党委 中央经济工作会议 完善人工智能在行业安全规范应用的制度规则 2026年12月",
+    "Euronews journalistes carte de presse piratage base de données CCIJP décembre 2026",
+    "FrenchBreaches CCIJP 138 000 cartes de presse fuite"
+  ],
+  "pages_read": [
+    {
+      "url": "https://news.am/ru/news/1082796",
+      "title": "Хакер из Франции утверждает, что похитил данные десятков тысяч профессиональных журналистов",
+      "used_in": "none (claim already on file)"
+    },
+    {
+      "url": "https://ccijp.fr/",
+      "title": "CCIJP home page (no breach notice seen)",
+      "used_in": "none"
+    },
+    {
+      "url": "https://www.csrc.gov.cn/shanxi/c106408/c7678372/content.shtml",
+      "title": "中国证监会党委传达学习贯彻中央经济工作会议精神",
+      "used_in": "none"
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-150222",
+      "title": "CVE Program record CVE-2026-150222",
+      "used_in": "none"
+    },
+    {
+      "url": "https://securitycontext.com/cve/CVE-2026-150222",
+      "title": "CVE-2026-150222",
+      "used_in": "none"
+    },
+    {
+      "url": "https://www.vulncheck.com/advisories/kavita-through-0.9.1.4-missing-authorization-in-reader-bookmark-endpoints",
+      "title": "VulnCheck advisory: Kavita missing authorization in reader bookmark endpoints",
+      "used_in": "none"
+    }
+  ],
+  "added": [],
+  "updated": [],
+  "skipped": [
+    {
+      "title": "Хакер из Франции утверждает, что похитил данные десятков тысяч профессиональных журналистов",
+      "url": "https://news.am/ru/news/1082796",
+      "reason": "already on file: ccijp-press-card-commission-data-theft-claim-paris-investigation-2026-12-21; the page read adds no confirmation"
+    },
+    {
+      "title": "China's securities regulator vows to step up efforts against AI risks, state media says",
+      "url": "https://www.straitstimes.com/asia/east-asia/chinas-securities-regulator-vows-to-step-up-efforts-against-ai-risks-state-media-says",
+      "reason": "could not confirm: page could not be fetched and searches found no report of the 22 December statement; the CSRC notice of 18 December that was read is a general meeting readout with one sentence on AI rules"
+    },
+    {
+      "title": "CVE-2026-150222: public exploits 0 -> 1",
+      "url": "https://securitycontext.com/cve/CVE-2026-150222",
+      "reason": "could not confirm public exploit code: only an aggregator lists a PoC and the GitHub repository answered 403; medium flaw needing a signed-in user, CVE published 2026-12-14, CISA SSVC in the CVE record says exploitation none"
+    }
+  ],
+  "open_leads": [
+    {
+      "title": "China's securities regulator vows to step up efforts against AI risks (story abdf75c6)",
+      "url": "https://www.straitstimes.com/asia/east-asia/chinas-securities-regulator-vows-to-step-up-efforts-against-ai-risks-state-media-says",
+      "note": "Look for the state-media original or a second publisher; check that it is a cyber matter before writing",
+      "priority": "low"
+    },
+    {
+      "title": "CVE-2026-150222 Kavita public PoC (story 2f5bfaba)",
+      "url": "https://www.vulncheck.com/advisories/kavita-through-0.9.1.4-missing-authorization-in-reader-bookmark-endpoints",
+      "note": "PoC not read (repository answered 403); only worth an event if exploitation or an official notice appears",
+      "priority": "low"
+    }
+  ],
+  "failed_sites": [
+    "www.straitstimes.com (WebFetch unable to fetch)",
+    "github.com/begzaad/CVE-2026-150222-poc (403, not retried)"
+  ],
+  "notes": "No events written. Stories abdf75c6 and aa39e6cd each got four searches, over the limit of two per story. The CCIJP claim was found on file only after the searches, by q.mjs find CCIJP: the dupes check on an English rendering of the Russian headline had returned no match. build.mjs --check passed (5556 events valid; warnings are on other records).",
+  "worker_role": "researcher",
+  "worker_model": "sonnet"
+}

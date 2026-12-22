@@ -1,0 +1,53 @@
+{
+  "job": "sweep-r6",
+  "started_at": "2026-12-22T22:08:41Z",
+  "finished_at": "2026-12-22T22:10:27Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "Penagos Fiscalía 300 millones de intentos de hackeo denuncia",
+    "Penagos complaint Attorney General Colombia 300 million hacking attempts December 2026",
+    "Registraduría informe Fiscalía ataques informáticos elecciones 2026 Penagos 300 millones diciembre",
+    "SUSE-SU-2026:26114-1 libsndfile security update important CVE"
+  ],
+  "pages_read": [
+    {
+      "url": "https://www.minuto30.com/penagos-fiscalia-300-millones-intentos-de-hackeo/2465987/",
+      "title": "Penagos lleva a la Fiscalía más de 300 millones de intentos de hackeo",
+      "used_in": "colombia-registraduria-hacking-report-fiscalia-2026-12"
+    },
+    {
+      "url": "https://www.vanguardia.com/colombia/2026/03/08/balance-de-las-elecciones-en-colombia-mas-de-300-millones-de-ciberataques-contra-la-registraduria/",
+      "title": "Balance de las elecciones: ciberataques contra la Registraduría (March 2026)",
+      "used_in": "background only, noted in validation"
+    },
+    {
+      "url": "https://www.tovima.gr/print/finance/pos-i-ai-anoigeiton-dromo-stisilektronikes-apates/",
+      "title": "How AI opens the way to online fraud",
+      "used_in": "not used: feature article"
+    }
+  ],
+  "added": [
+    "colombia-registraduria-hacking-report-fiscalia-2026-12"
+  ],
+  "updated": [],
+  "skipped": [
+    {
+      "title": "SUSE SUSE-SU-2026:26114-1 libsndfile Important Parsing Flaws Fixed",
+      "url": "https://linuxsecurity.com/advisories/suse/suse-2026-26114-1-libsndfile",
+      "reason": "routine distribution update; no exploitation, public exploit code or urgent notice reported; page answered 403"
+    },
+    {
+      "title": "Πώς η ΑΙ ανοίγει τον δρόμο στις ηλεκτρονικές απάτες",
+      "url": "https://www.tovima.gr/print/finance/pos-i-ai-anoigeiton-dromo-stisilektronikes-apates/",
+      "reason": "feature article; no new incident, official report or action"
+    }
+  ],
+  "open_leads": [],
+  "failed_sites": [
+    "linuxsecurity.com (403)",
+    "cambiocolombia.com (403)"
+  ],
+  "notes": "Worker guard refused one 'mkdir' call; not retried. The figure check does not read Spanish 'millones', so the attack count of more than 300 million (Penagos, per Minuto30: 'más de 300 millones de ataques informáticos') was left out of the event rather than reworded in evidence; worth adding Spanish scale words to scripts/lib/validate.mjs and then restoring the figure. The fourth search (SUSE) was for a story closed as not an event. Build check passed with existing hygiene warnings from other records.",
+  "worker_role": "researcher",
+  "worker_model": "sonnet"
+}

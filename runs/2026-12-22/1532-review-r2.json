@@ -1,0 +1,29 @@
+{
+ "job": "review-r2",
+ "started_at": "2026-12-22T15:28:00Z",
+ "finished_at": "2026-12-22T15:32:17Z",
+ "model": "claude-sonnet-5-6",
+ "reviewed": [
+  {"id": "leipzig-university-restricts-internet-access-winter-break-2026-12", "verdict": "passed", "note": "Matches the university announcement and incident page. The incident page shows no publication day."},
+  {"id": "ikea-yotpo-review-data-breach-2026-12", "verdict": "passed", "note": "Matches The Sun Daily, DR and Blick. Blick's figure of about 723,000 Swiss customers is not in the record (see open_leads)."},
+  {"id": "interhome-booking-data-cyberattack-2026-12", "verdict": "passed", "note": "Matches cyberattaque.org, which says it obtained the customer notice, and watson."}
+ ],
+ "pages_read": [
+  {"url": "https://www.uni-leipzig.de/en/newsdetail/artikel/it-security-measure-during-the-universitys-winter-break-2026-12-17", "title": "IT security measure during the university's winter break", "used_in": "leipzig-university-restricts-internet-access-winter-break-2026-12"},
+  {"url": "https://www.uni-leipzig.de/en/it-security-incident", "title": "IT security incident", "used_in": "leipzig-university-restricts-internet-access-winter-break-2026-12"},
+  {"url": "https://thesun.my/news/world-news/hack-exposes-data-of-ikea-customers/", "title": "Hack exposes data of Ikea customers", "used_in": "ikea-yotpo-review-data-breach-2026-12"},
+  {"url": "https://www.dr.dk/nyheder/penge/ikeas-underleverandoer-hacket-danske-kunder-kan-vaere-beroert", "title": "DR on the Ikea supplier hack", "used_in": "ikea-yotpo-review-data-breach-2026-12"},
+  {"url": "https://www.blick.ch/wirtschaft/ikea-schweiz-cyberattacke-trifft-schweizer-kunden/7t401k3", "title": "Blick on the Ikea attack affecting Swiss customers", "used_in": "ikea-yotpo-review-data-breach-2026-12"},
+  {"url": "https://www.cyberattaque.org/cyberattaque-chez-interhome-les-donnees-de-reservation-des-vacanciers-en-fuite/", "title": "Cyberattaque chez Interhome", "used_in": "interhome-booking-data-cyberattack-2026-12"},
+  {"url": "https://www.watson.ch/fr/suisse/cybercrime/793243557-interhome-ex-filiale-de-migros-victime-d-une-cyberattaque", "title": "watson on the Interhome cyberattack", "used_in": "interhome-booking-data-cyberattack-2026-12"}
+ ],
+ "searches": [],
+ "added": [],
+ "updated": [],
+ "skipped": [],
+ "open_leads": [
+  {"title": "Ikea says about 723,000 Swiss customers are affected by the Yotpo breach", "url": "https://www.blick.ch/wirtschaft/ikea-schweiz-cyberattacke-trifft-schweizer-kunden/7t401k3", "note": "Add to ikea-yotpo-review-data-breach-2026-12. Blick's sentence writes the figure as 723'000 and scripts/lib/validate.mjs does not read the apostrophe thousands separator, so a word-for-word evidence quote fails with figure-no-evidence. Fix the validator, or cite a page that writes the figure in a readable form.", "priority": "high"}
+ ],
+ "failed_sites": [],
+ "notes": "A first command using shell expansion inside double quotes was refused by the worker guard and was not retried in that form. started_at is approximate. An edit adding the 723,000 figure to the Ikea record was reverted after validation failed. build.mjs --check passed."
+}

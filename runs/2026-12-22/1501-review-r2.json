@@ -1,0 +1,27 @@
+{
+  "job": "review-r2",
+  "started_at": "2026-12-22T14:55:00Z",
+  "finished_at": "2026-12-22T15:01:25Z",
+  "model": "claude-sonnet-5-6",
+  "reviewed": [
+    {"id": "truenas-cve-2026-147463-login-timing-username-enumeration-2026-12", "verdict": "passed", "note": "Checked against the TrueNAS advisory, CVE Program record and SecurityContext. The source-published-partial flag stands: the TrueNAS advisory gives no date."},
+    {"id": "eladmin-menu-api-cve-2026-156595-privilege-management-2026-12", "verdict": "passed", "note": "Checked against the CVE Program record."},
+    {"id": "mladensu-cli-mcp-server-path-traversal-cve-2026-155816-2026-12", "verdict": "passed", "note": "Checked against VulnCheck, the CVE Program record and securitycontext.com."}
+  ],
+  "searches": [],
+  "pages_read": [
+    {"url": "https://security.truenas.com/scale/impact-statements/cve-2026-147463-login-timing/", "title": "TrueNAS advisory CVE-2026-147463", "used_in": "truenas-cve-2026-147463-login-timing-username-enumeration-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-147463", "title": "CVE Program record CVE-2026-147463", "used_in": "truenas-cve-2026-147463-login-timing-username-enumeration-2026-12"},
+    {"url": "https://securitycontext.com/cve/CVE-2026-147463", "title": "SecurityContext CVE-2026-147463", "used_in": "truenas-cve-2026-147463-login-timing-username-enumeration-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-156595", "title": "CVE Program record CVE-2026-156595", "used_in": "eladmin-menu-api-cve-2026-156595-privilege-management-2026-12"},
+    {"url": "https://www.vulncheck.com/advisories/cli-mcp-server-through-0.2.5-allowed-dir-path-confinement-bypass-via-directory-prefix", "title": "VulnCheck advisory CVE-2026-155816", "used_in": "mladensu-cli-mcp-server-path-traversal-cve-2026-155816-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-155816", "title": "CVE Program record CVE-2026-155816", "used_in": "mladensu-cli-mcp-server-path-traversal-cve-2026-155816-2026-12"},
+    {"url": "https://securitycontext.com/cve/CVE-2026-155816", "title": "SecurityContext CVE-2026-155816", "used_in": "mladensu-cli-mcp-server-path-traversal-cve-2026-155816-2026-12"}
+  ],
+  "added": [],
+  "updated": [],
+  "skipped": [],
+  "open_leads": [],
+  "failed_sites": [],
+  "notes": "The worker guard refused one first call (a shell loop with expansion inside double quotes); the commands were then run without expansion. started_at is approximate. node scripts/build.mjs --check passed (5671 events valid; hygiene warnings in other events)."
+}

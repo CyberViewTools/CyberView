@@ -1,29 +1,38 @@
 {
-  "title": "HKEX says a participant's system had a suspected cybersecurity incident; media link suspected broker hacks to Global Strategic Group (08007) trading",
+  "title": "Hong Kong SFC says trades in Global Strategic Group shares through 13 brokers lacked client permission, Newsis reports",
   "date": "2026-12-17",
-  "date_note": "The page says the trades took place on 17 December; the article was published 20 December.",
+  "date_note": "The pages say the trades took place on 17 December; the SFC and HKEX statements were reported later.",
   "first_seen": "2026-12-20T12:24:02Z",
-  "updated_at": "2026-12-21T12:33:42Z",
-  "checked_at": "2026-12-21T12:35:00Z",
+  "updated_at": "2026-12-22T04:11:02Z",
+  "checked_at": "2026-12-22T04:11:02Z",
   "category": "incident",
-  "status": "developing",
+  "status": "confirmed",
   "severity": 2,
-  "org": "Global Strategic Group (08007.HK)",
+  "org": "Hong Kong brokerage firms",
   "country": "HK",
   "city": "Hong Kong",
   "lat": 22.3193,
   "lng": 114.1694,
   "pin_type": "hq",
-  "geo_basis": "Hong Kong, where the stock is listed and the brokers operate; the article names no broker or city for the victims",
+  "geo_basis": "Hong Kong, where the brokers operate and the stock is listed; the pages name no city for the clients",
   "attack": [],
   "products": [],
-  "tags": [],
+  "tags": [
+    "identity",
+    "fraud"
+  ],
   "cves": [],
-  "summary": "On 21 December HKEX told Yicai it was aware that one exchange participant's system had a suspected cybersecurity incident and suspected unauthorized trading, and that the participant then voluntarily suspended trading. Yicai had earlier, citing a media report, said several brokers' systems were suspected of being hacked on 17 December, with trades bypassing the verification-code step to buy Global Strategic Group (08007.HK). Yicai says HKEX did not link its statement to those trades.",
-  "plain": "The Hong Kong exchange says one trading participant had a suspected cyber incident and suspected unauthorized trading, and that the participant paused trading. Whether it is tied to the share surge is not stated.",
-  "exec": "HKEX says a participant's system had a suspected cybersecurity incident and it is closely monitoring developments; the link to the reported share surge is not stated.",
+  "summary": "Newsis reports that Hong Kong's Securities and Futures Commission said HK$35.8 million of Global Strategic Group shares sold through 13 brokers on 17 December were traded without clients' permission. Two brokers cancelled HK$7.65 million in trades with both sides' consent, and the other 11 agreed to freeze HK$28.15 million in sale proceeds, it says. Newsis calls this suspected account takeover. HKEX told Yicai one participant's system had a suspected cybersecurity incident.",
+  "plain": "Hong Kong's market regulator says shares were traded through 13 brokers without clients' permission, according to Newsis, which calls it suspected account takeover.",
+  "exec": "Newsis reports the SFC said trades through 13 brokers lacked client permission, and 11 of them agreed to freeze HK$28.15 million in sale proceeds.",
   "action": "No action needed; for awareness.",
   "sources": [
+    {
+      "name": "Newsis",
+      "url": "https://www.newsis.com/view/NISX20261222_0003919263",
+      "published": "2026-12-22",
+      "read_depth": "full"
+    },
     {
       "name": "Yicai",
       "url": "https://www.yicai.com/news/103499906.html",
@@ -37,16 +46,16 @@
   ],
   "evidence": [
     {
-      "url": "https://finance.sina.com.cn/roll/2026-12-20/doc-inkeurzs8984796.shtml",
-      "quote": "当日成交额达4919万港元，而前一交易日仅2.13万港元。"
+      "url": "https://www.newsis.com/view/NISX20261222_0003919263",
+      "quote": "전날 증권사 13곳을 통해 지난 17일 매도된 글로벌 스트래티직 그룹(環球戰略集團) 주식 3580만 홍콩달러(약 61억원) 어치가 고객의 허락 없이 이뤄진 거래였다며"
     },
     {
-      "url": "https://finance.sina.com.cn/roll/2026-12-20/doc-inkeurzs8984796.shtml",
-      "quote": "相差一日成交额差距超过2000倍；"
+      "url": "https://www.newsis.com/view/NISX20261222_0003919263",
+      "quote": "이에 SFC는 무단 거래가 이뤄진 증권사 13곳 가운데 2곳이 거래 당사자 양측의 동의를 받아 765만 홍콩달러 규모 거래를 무효 처리했다."
     },
     {
-      "url": "https://finance.sina.com.cn/roll/2026-12-20/doc-inkeurzs8984796.shtml",
-      "quote": "相关交易绕过授权验证码环节，集中买入环球战略集团（08007.HK）股票。"
+      "url": "https://www.newsis.com/view/NISX20261222_0003919263",
+      "quote": "나머지 11곳은 의심 거래에 관한 보고서를 제출하고 매도 대금 2815만 홍콩달러를 동결하는 데 동의했다."
     },
     {
       "url": "https://finance.sina.com.cn/roll/2026-12-20/doc-inkeurzs8984796.shtml",
@@ -55,8 +64,8 @@
   ],
   "validation": {
     "state": "single_source",
-    "checked_at": "2026-12-21T12:35:00Z",
-    "note": "Single publisher (Yicai, two pages, one republished by Sina Finance); the HKEX statement is quoted by Yicai and HKEX's own page was not read. Searches in Chinese and English found no second source."
+    "checked_at": "2026-12-22T04:11:02Z",
+    "note": "The SFC statement and its figures come from Newsis alone; the SFC's own release did not load and a search in English and Chinese found no second source for them. HKEX's statement is quoted by Yicai."
   },
   "source_tier": "established",
   "sectors": {
@@ -68,13 +77,5 @@
   "surface": {
     "value": "identity",
     "basis": "inferred"
-  },
-  "review": {
-    "state": "passed",
-    "at": "2026-12-21T12:36:47Z",
-    "first_at": "2026-12-20T12:33:22Z",
-    "note": "Compared date, HKEX statement, claim wording, and the evidence quotes (turnover, 2000x, verification code, 17 December) against the Yicai and Sina pages.",
-    "flags": []
-  },
-  "qa_checked_at": "2026-12-21T12:36:47Z"
+  }
 }

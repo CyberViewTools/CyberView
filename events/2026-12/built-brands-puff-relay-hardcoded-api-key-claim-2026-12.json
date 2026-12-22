@@ -1,0 +1,41 @@
+{
+  "id": "built-brands-puff-relay-hardcoded-api-key-claim-2026-12",
+  "title": "Researcher says an API key in Built Brands' purchase order system exposed employee and vendor records",
+  "date": "2026-12-17",
+  "date_note": "Day the researcher published the write-up and Full Disclosure post; the researcher says they found the key on 4 December.",
+  "category": "vuln",
+  "status": "claimed",
+  "severity": 1,
+  "summary": "A researcher at Non Nobis Cybersecurity says an API key in the JavaScript of Built Brands' Puff Relay purchase order system returned 709 employee records and 5,567 vendor records without a Microsoft sign-in. The researcher says the key stopped working by 7 December and that Built had not replied as of 17 December.",
+  "plain": "A researcher says a password-like key left in a Built Brands web system let them read 709 employee records and 5,567 vendor records without signing in. They say it has since stopped working.",
+  "exec": "A researcher says a key left in web page code exposed 709 employee records and 5,567 vendor records at protein bar maker Built Brands.",
+  "action": "General advice: keep API keys out of code sent to browsers, require sign-in on the services behind it, and replace any key that was exposed.",
+  "actor": null,
+  "attack": ["hardcoded credential", "data exposure"],
+  "products": ["Puff Relay"],
+  "tags": [],
+  "cves": [],
+  "org": "Built Brands",
+  "sectors": { "values": ["food-agriculture"], "basis": "inferred" },
+  "surface": { "value": "web-app", "basis": "inferred" },
+  "validation": {
+    "state": "unconfirmed_claim",
+    "checked_at": "2026-12-22T09:21:32Z",
+    "note": "The Full Disclosure post and the write-up are by the same researcher. Two searches found no second source and no statement from Built Brands."
+  },
+  "source_tier": "established",
+  "sources": [
+    { "name": "Non Nobis Cybersecurity", "url": "https://nonnobis.io/built", "published": "2026-12-17", "read_depth": "full" },
+    { "name": "Full Disclosure mailing list", "url": "https://seclists.org/fulldisclosure/2026/Dec/78", "published": "2026-12-17", "read_depth": "full" }
+  ],
+  "geo_basis": "The pages read give no location for Built Brands.",
+  "pin_type": "country",
+  "lat": null,
+  "lng": null,
+  "first_seen": "2026-12-22T09:21:32Z",
+  "updated_at": "2026-12-22T09:21:32Z",
+  "evidence": [
+    { "url": "https://nonnobis.io/built", "quote": "With just the key, I got back 709 employee records." },
+    { "url": "https://nonnobis.io/built", "quote": "Built's vendor list had 5,567 records." }
+  ]
+}

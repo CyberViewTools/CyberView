@@ -1,0 +1,35 @@
+{
+  "job": "review-r1",
+  "started_at": "2026-12-22T09:20:05Z",
+  "finished_at": "2026-12-22T09:22:04Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "reviewed": [
+    {"id": "bloom-security-skill-rotsquatting-ai-agents-2026-12", "verdict": "corrected", "note": "source quote: two The Hacker News evidence quotes were not word for word."},
+    {"id": "medcom-solutions-data-breach-503779-2026-12", "verdict": "corrected", "note": "validation: corroborated changed to single source; SecurityWeek answered 403."},
+    {"id": "cameron-regional-medical-center-anubis-ai-stolen-data-2026-12", "verdict": "corrected", "note": "date 17 to 16 December; AI tool use attributed to what group members said."},
+    {"id": "fastcore-untar-dir-path-traversal-cve-2026-65320-2026-12", "verdict": "passed", "note": "Matches SC Media, The Cyber Express, VulnCheck and the CVE record. Date kept at the earliest news report; the CVE record itself is dated 24 November."}
+  ],
+  "pages_read": [
+    {"url": "https://bloom.security/blog/skill-rotsquatting", "title": "Bloom Security: skill rotsquatting", "used_in": "bloom-security-skill-rotsquatting-ai-agents-2026-12"},
+    {"url": "https://thehackernews.com/2026/12/ai-agents-at-fortune-500-firms-download.html", "title": "The Hacker News: AI agents download researcher-planted packages", "used_in": "bloom-security-skill-rotsquatting-ai-agents-2026-12"},
+    {"url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-skill-rotsquatting-agent-supply-chain-2026/", "title": "CSA research note", "used_in": "bloom-security-skill-rotsquatting-ai-agents-2026-12"},
+    {"url": "https://www.hipaajournal.com/?p=58859", "title": "HIPAA Journal: MedCom Solutions", "used_in": "medcom-solutions-data-breach-503779-2026-12"},
+    {"url": "https://www.aol.com/articles/notice-data-incident-010000000.html", "title": "CRMC notice of data incident", "used_in": "cameron-regional-medical-center-anubis-ai-stolen-data-2026-12"},
+    {"url": "https://prensamercosur.org/2026/12/17/estados-unidos-estados-unidos-hackers-usam-ia-para-localizar-fotos-intimas-de-pacientes-apos-invasao-a-hospital-no-missouri/", "title": "Prensa Mercosur: AI use after Missouri hospital intrusion", "used_in": "cameron-regional-medical-center-anubis-ai-stolen-data-2026-12"},
+    {"url": "https://magica.com/news/ai-assisted-hackers-cameron-regional-hospital-patient-records", "title": "Magica: hackers used AI to sift hospital records", "used_in": "cameron-regional-medical-center-anubis-ai-stolen-data-2026-12"},
+    {"url": "https://www.hipaajournal.com/ransomware-healthcare-providers-ca-ma-mo-fl-mi/", "title": "HIPAA Journal: ransomware at healthcare providers", "used_in": "cameron-regional-medical-center-anubis-ai-stolen-data-2026-12"},
+    {"url": "https://thecyberexpress.com/fastcore-python-library-cve-2026-65320/", "title": "The Cyber Express: fastcore", "used_in": "fastcore-untar-dir-path-traversal-cve-2026-65320-2026-12"},
+    {"url": "https://www.scworld.com/brief/unpatched-path-traversal-vulnerability-in-fastcore-library-poses-risks", "title": "SC Media: fastcore brief", "used_in": "fastcore-untar-dir-path-traversal-cve-2026-65320-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-65320", "title": "CVE Program record", "used_in": "fastcore-untar-dir-path-traversal-cve-2026-65320-2026-12"},
+    {"url": "https://www.vulncheck.com/advisories/fastcore-through-2.2.44-path-traversal-via-untar-dir-tar-extraction", "title": "VulnCheck advisory", "used_in": "fastcore-untar-dir-path-traversal-cve-2026-65320-2026-12"}
+  ],
+  "added": [],
+  "updated": ["bloom-security-skill-rotsquatting-ai-agents-2026-12", "medcom-solutions-data-breach-503779-2026-12", "cameron-regional-medical-center-anubis-ai-stolen-data-2026-12"],
+  "skipped": [],
+  "open_leads": [
+    {"title": "fastcore CVE-2026-65320 severity and date", "url": "https://www.scworld.com/brief/unpatched-path-traversal-vulnerability-in-fastcore-library-poses-risks", "note": "Public exploit plus over 19 million monthly downloads (SC Media) may meet the severity 3 rule; not changed because a reviewer never upgrades. The CVE record dates from 24 November, earlier than the event date.", "priority": "low"}
+  ],
+  "failed_sites": ["https://www.securityweek.com/medcom-solutions-data-breach-affects-500000-people/ (403)"],
+  "notes": "Evidence quotes were checked through the page-reading tool, which returns short extracts rather than whole pages. iMasters was not opened (severity 2, no flags). The MedCom correction file for 22 December already existed from the 09:14 follow-up run and was overwritten by this run without being read first; it was rewritten to cover both changes, using that run's log, so its original wording is not preserved in the file. The build check passed with 248 hygiene warnings."
+}

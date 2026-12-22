@@ -7,8 +7,16 @@
   "status": "confirmed",
   "org": "Aquila Logistica (name impersonated)",
   "sector": "",
-  "sectors": { "values": ["cross-sector"], "basis": "inferred" },
-  "surface": { "value": "email-phishing", "basis": "stated" },
+  "sectors": {
+    "values": [
+      "cross-sector"
+    ],
+    "basis": "inferred"
+  },
+  "surface": {
+    "value": "email-phishing",
+    "basis": "stated"
+  },
   "country": "Italy",
   "place": "Rome, Italy",
   "lat": 41.9028,
@@ -18,16 +26,34 @@
   "actor": "",
   "summary": "Italy's CERT-AGID reports emails abusing the name of Aquila Logistica, a real logistics company, to deliver Overlord RAT. The messages link to a fake document page on Google Sites, where Windows users can download a virtual disk file. Running the program inside starts an infection chain ending in the trojan, which CERT-AGID says supports remote control of the system.",
   "plain": "Italy's CERT-AGID says fake shipping emails using a real logistics company's name lead Windows users to a download that installs a program for remote control of the computer.",
-  "exec": "CERT-AGID says emails posing as shipping paperwork from a real logistics firm install a remote access trojan on Windows computers.",
+  "exec": "CERT-AGID says emails posing as shipping paperwork from a real logistics firm lure Windows users into running a download that installs a remote access trojan.",
   "action": "CERT-AGID advises checking shipping notices with known contacts and distrusting downloads that yield disk images or programs; if the file was run, isolate the device, check it and keep the email.",
   "impact": "",
-  "products": ["Windows"],
-  "attack": ["phishing email", "fake document page", "DLL loading", "remote access trojan"],
-  "tags": ["phishing", "malware"],
+  "products": [
+    "Windows"
+  ],
+  "attack": [
+    "phishing email",
+    "fake document page",
+    "DLL loading",
+    "remote access trojan"
+  ],
+  "tags": [
+    "phishing",
+    "malware"
+  ],
   "cves": [],
   "sources": [
-    { "name": "CERT-AGID", "url": "https://cert-agid.gov.it/news/falsi-documenti-di-spedizione-veicolano-overlord-rat/", "published": "2026-12-21" },
-    { "name": "Punto Informatico", "url": "https://www.punto-informatico.it/finta-email-aquila-logistica-diffonde-malware-windows/", "published": "2026-12-22" }
+    {
+      "name": "CERT-AGID",
+      "url": "https://cert-agid.gov.it/news/falsi-documenti-di-spedizione-veicolano-overlord-rat/",
+      "published": "2026-12-21"
+    },
+    {
+      "name": "Punto Informatico",
+      "url": "https://www.punto-informatico.it/finta-email-aquila-logistica-diffonde-malware-windows/",
+      "published": "2026-12-22"
+    }
   ],
   "evidence": [],
   "source_tier": "primary",
@@ -37,5 +63,17 @@
     "note": "CERT-AGID's own warning is the primary source; Punto Informatico relays it."
   },
   "first_seen": "2026-12-22T09:13:44Z",
-  "updated_at": "2026-12-22T09:13:44Z"
+  "updated_at": "2026-12-22T09:20:44Z",
+  "review": {
+    "state": "corrected",
+    "at": "2026-12-22T09:21:09Z",
+    "first_at": "2026-12-22T09:21:09Z",
+    "note": "stronger than the source: exec said the emails install the trojan; it now says they lure Windows users into running a download that installs it. Title, date, status and advice checked against CERT-AGID and Punto Informatico",
+    "flags": [],
+    "categories": [
+      "overstated",
+      "misstated"
+    ]
+  },
+  "qa_checked_at": "2026-12-22T09:21:09Z"
 }

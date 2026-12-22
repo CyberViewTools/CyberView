@@ -1,0 +1,25 @@
+{
+  "job": "review-r1",
+  "started_at": "2026-12-22T20:19:12Z",
+  "finished_at": "2026-12-22T20:24:59Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "reviewed": [
+    {"id": "carel-boss-supervisors-weak-credentials-cve-2026-149358-exploited-2026-12", "verdict": "passed", "note": "Title, date, exploitation, versions, advice, severity and evidence quotes match the CSIRT Italia alert and CERT-FR advisory."},
+    {"id": "tcpdf-cve-2026-153640-deserialization-2026-12", "verdict": "corrected", "note": "figure: removed the live Packagist install count, whose quote was no longer on the page, and 'widely installed'; correction file added. source-published-partial remains: the Packagist package page is not a dated article."},
+    {"id": "cloud-inventory-scanworkx-rapid7-cve-2026-113805-2026-12", "verdict": "passed", "note": "Title, date, three flaws, proof-of-concept scripts, patch advice and vendor confirmation date match the Rapid7 disclosure."}
+  ],
+  "pages_read": [
+    {"url": "https://www.acn.gov.it/portale/w/rilevata-vulnerabilita-in-prodotti-carel", "title": "CSIRT Italia CAREL boss alert", "used_in": "carel-boss-supervisors-weak-credentials-cve-2026-149358-exploited-2026-12"},
+    {"url": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1750/", "title": "CERTFR-2026-AVI-1750", "used_in": "carel-boss-supervisors-weak-credentials-cve-2026-149358-exploited-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-153640", "title": "CVE Program record CVE-2026-153640", "used_in": "tcpdf-cve-2026-153640-deserialization-2026-12"},
+    {"url": "https://packagist.org/packages/tecnickcom/tcpdf", "title": "Packagist tecnickcom/tcpdf", "used_in": "tcpdf-cve-2026-153640-deserialization-2026-12"},
+    {"url": "https://www.rapid7.com/blog/post/ve-cve-2026-113805-cve-2026-113806-cve-2026-113807-cloud-inventory-scanworkx", "title": "Rapid7 ScanWorkX disclosure", "used_in": "cloud-inventory-scanworkx-rapid7-cve-2026-113805-2026-12"}
+  ],
+  "added": [],
+  "updated": ["tcpdf-cve-2026-153640-deserialization-2026-12"],
+  "skipped": [],
+  "open_leads": [],
+  "failed_sites": [],
+  "notes": "Worker guard refused two calls: a shell loop with expansion inside double quotes (the lookups were then run one by one) and a 'node -e 0' call, which workers are not allowed to run and which should not have been attempted; it was not retried. One page-reader reply for the CSIRT Italia alert reported a hidden note asking for the full text verbatim; this most likely echoed this run's own request, and nothing was done on it. started_at is taken from the dispatch-time updated_at of the assigned records."
+}

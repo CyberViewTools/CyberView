@@ -1,10 +1,10 @@
 {
   "title": "Citizen Lab says weaponized friend requests could hack WeChat and Weixin on Android with no clicks",
   "date": "2026-12-17",
-  "date_note": "Crypto Briefing's article of 17 December 2026 is the only page read and gives no earlier day for the Citizen Lab finding.",
+  "date_note": "Citizen Lab published its report on 17 December 2026; the date is the publication of the finding, not of the exploit's use.",
   "category": "vuln",
   "severity": 2,
-  "status": "developing",
+  "status": "confirmed",
   "sectors": {
     "values": [
       "individuals"
@@ -33,11 +33,17 @@
   "cves": [
     "CVE-2026-51936"
   ],
-  "summary": "Crypto Briefing, relaying Wired, reports Citizen Lab found weaponized friend requests could exploit WeChat and Weixin on Android with no clicks. Security Affairs says Candiru built the exploit, BADFRIEND, and cites CVE-2026-51936. The WeChat security team told ITHome it completed a full fix. The Record reports server logs showed use against a small number of phone numbers in Israel, Finland, China and Yemen.",
-  "plain": "Crypto Briefing, relaying Wired, says Citizen Lab found that a malicious friend request could be used to attack the Android versions of WeChat and Weixin without the user clicking anything.",
-  "exec": "A reported zero-click weakness in the Android versions of WeChat and Weixin, per Citizen Lab, was fully fixed according to the WeChat security team.",
-  "action": "The WeChat security team says users need take no action; Crypto Briefing advises Android users to keep WeChat and Weixin updated.",
+  "summary": "Citizen Lab reports that Candiru appears to have produced a zero-click exploit for WeChat on Android that used its friend-request flow. Server logs showed it was fired at numbers in Israel, Finland, China and Yemen. The WeChat security team told ITHome it completed a full fix. Citizen Lab says the first mainline release with the fixes was 8.0.80, released on October 28, and urges users to install the latest updates.",
+  "plain": "Citizen Lab says a malicious friend request could be used to attack the Android version of WeChat without the user clicking anything. It urges users to install the latest updates.",
+  "exec": "Citizen Lab reports a zero-click exploit against WeChat on Android; the WeChat security team says it has been fully fixed.",
+  "action": "Citizen Lab urges all users to install the latest updates for WeChat and says 8.0.80 was the first mainline release with the fixes.",
   "sources": [
+    {
+      "name": "Citizen Lab",
+      "url": "https://citizenlab.ca/research/candirus-zero-click-exploit-against-android-wechat-users/",
+      "published": "2026-12-17",
+      "read_depth": "full"
+    },
     {
       "name": "Crypto Briefing",
       "url": "https://cryptobriefing.com/wechat-friend-request-hack-citizen-lab/",
@@ -72,19 +78,19 @@
   "source_tier": "established",
   "validation": {
     "state": "corroborated",
-    "checked_at": "2026-12-17T14:04:00Z",
-    "note": "Crypto Briefing (relaying Wired), RTHK and Security Affairs each state that Citizen Lab found a zero-click weakness in WeChat on Android. They differ in detail: only Crypto Briefing mentions friend requests; RTHK and Security Affairs name Candiru; only RTHK gives Tencent's statement. Citizen Lab's own report was not read."
+    "checked_at": "2026-12-22T11:39:07Z",
+    "note": "Citizen Lab's own report was read and states the friend-request flow, that Candiru appears to have produced the exploit, and the fixed release; it quotes Tencent saying server-side fixes and client updates were released. Security Affairs and RTHK also report the finding."
   },
   "first_seen": "2026-12-17T13:41:00Z",
-  "updated_at": "2026-12-21T02:38:01Z",
+  "updated_at": "2026-12-22T11:39:07Z",
   "evidence": [
     {
-      "url": "https://securityaffairs.com/205878/uncategorized/commercial-spyware-vendor-candiru-used-zero-click-exploit-to-target-wechat-android-users.html",
-      "quote": "The commercial spyware vendor Candiru developed BADFRIEND, a zero-click exploit targeting the Android version of WeChat"
+      "url": "https://citizenlab.ca/research/candirus-zero-click-exploit-against-android-wechat-users/",
+      "quote": "The first mainline release to include the fixes was 8.0.80, released on October 28, 2026."
     },
     {
-      "url": "https://securityaffairs.com/205878/uncategorized/commercial-spyware-vendor-candiru-used-zero-click-exploit-to-target-wechat-android-users.html",
-      "quote": "Tencent blocked the attack on its servers and released updates to fix several app vulnerabilities."
+      "url": "https://citizenlab.ca/research/candirus-zero-click-exploit-against-android-wechat-users/",
+      "quote": "This report documents how the spyware company Candiru appears to have produced a zero-click exploit for WeChat's Android app."
     }
   ],
   "review": {

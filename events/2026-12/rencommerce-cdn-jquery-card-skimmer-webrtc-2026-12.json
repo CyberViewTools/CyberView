@@ -4,7 +4,7 @@
   "status": "developing",
   "severity": 2,
   "date": "2026-12-18",
-  "date_note": "Report URI says Sansec published on 18 December and Report URI reported the problem to RenCommerce that day; the file was likely modified on 25 November.",
+  "date_note": "Sansec published on 18 December and Report URI says it reported the problem to RenCommerce that day; Sansec says the file was modified on 25 November.",
   "time_basis": "reported",
   "org": "RenCommerce",
   "actor": "",
@@ -19,10 +19,10 @@
   "tags": [
     "malware"
   ],
-  "summary": "Report URI's Scott Helme says a jQuery file on RenCommerce's CDN was modified to carry a card skimmer that connects over WebRTC when a shopper clicks Place order. Report URI identified 304 hostnames loading the file, deduplicated to 285 distinct storefronts; Cybersecurity News, citing Sansec, says 220 stores are affected. Report URI says it found no published RenCommerce security contact and the modified file was still served on 18 December.",
-  "plain": "A shared script file on RenCommerce's content network was altered to steal card details at checkout, according to Report URI. It says 285 distinct storefronts loaded it.",
-  "exec": "Report URI says 285 distinct storefronts loaded a tampered RenCommerce script that can take card details; Cybersecurity News, citing Sansec, says 220.",
-  "action": "Report URI advises affected stores to compare the served file's SHA-256 with the clean copy, suspend card payments if the modified file is still in use, and contact their payment provider.",
+  "summary": "Report URI says a jQuery file on RenCommerce's CDN was modified to carry a card skimmer that uses WebRTC. Sansec says hovering over Place order is enough to send filled-in card details, and it raised its count from 79 to 220 confirmed stores. Report URI counted 285 distinct storefronts loading the file. Sansec's 20 December update says the CDN still served it; Sansec says it has notified RenCommerce.",
+  "plain": "A shared script file on RenCommerce's content network was altered to steal card details at checkout, according to Report URI. It counted 285 distinct storefronts loading it.",
+  "exec": "Sansec says it has confirmed 220 stores still loading the tampered RenCommerce script; Report URI counted 285 distinct storefronts.",
+  "action": "Sansec advises affected stores to pause card payments and contact their payment provider, and shoppers who entered card details at an affected store since 25 November to ask their bank to replace the card.",
   "country": "",
   "place": "",
   "lat": null,
@@ -32,6 +32,12 @@
   "sector": "Retail",
   "source_tier": "established",
   "sources": [
+    {
+      "name": "Sansec",
+      "url": "https://sansec.io/research/rencommerce-webrtc-skimmer",
+      "published": "2026-12-18",
+      "read_depth": "full"
+    },
     {
       "name": "Report URI",
       "url": "https://blog.report-uri.com/one-jquery-file-285-stores-the-rencommerce-card-skimmer/",
@@ -51,14 +57,18 @@
       "quote": "we identified 304 hostnames loading the modified file, which we deduplicated to 285 distinct storefronts."
     },
     {
-      "url": "https://securityonline.info/webrtc-card-skimmer-rencommerce-cdn/",
-      "quote": "impacting 220 online furniture and appliance stores"
+      "url": "https://sansec.io/research/rencommerce-webrtc-skimmer",
+      "quote": "We have since confirmed 220 stores that load it on their own domains."
+    },
+    {
+      "url": "https://sansec.io/research/rencommerce-webrtc-skimmer",
+      "quote": "An earlier version of this article counted 79 stores."
     }
   ],
   "validation": {
     "state": "corroborated",
-    "checked_at": "2026-12-21T03:10:00Z",
-    "note": "Report URI and Cybersecurity News (relaying Sansec) both state the tampered RenCommerce jQuery file and skimmer; they give different store counts. RenCommerce's own statement was not found; Report URI says it found no published security contact."
+    "checked_at": "2026-12-22T11:39:20Z",
+    "note": "Sansec and Report URI both state the tampered RenCommerce jQuery file and skimmer; they give different store counts. No statement from RenCommerce was found in the pages read."
   },
   "sectors": {
     "values": [
@@ -71,7 +81,7 @@
     "basis": "inferred"
   },
   "first_seen": "2026-12-21T03:04:32Z",
-  "updated_at": "2026-12-21T03:04:32Z",
+  "updated_at": "2026-12-22T11:39:20Z",
   "review": {
     "state": "passed",
     "at": "2026-12-21T03:07:53Z",

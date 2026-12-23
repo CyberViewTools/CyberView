@@ -1,10 +1,30 @@
 {
   "date": "2026-12-22",
   "first_seen": "2026-12-22T23:37:48Z",
-  "updated_at": "2026-12-22T23:58:23Z",
+  "updated_at": "2026-12-23T13:28:07Z",
   "category": "report",
   "severity": 2,
-  "status": "confirmed",
+  "status": "official",
+  "report": {
+    "publisher": "Palo Alto Networks Unit 42",
+    "publisher_type": "vendor",
+    "doc_id": "",
+    "published": "2026-12-22",
+    "key_findings": [
+      "The registrant of a signed child zone can make vulnerable validating resolvers return forged answers for nonexistent names in the parent zone, without being on the network path or compromising keys.",
+      "The researchers reproduced forged answers on tested versions of BIND, Knot Resolver and PowerDNS Recursor, and a variant affected Unbound.",
+      "In a 1 May 2026 scan, 3,742 of 62,618 validating open resolvers (6.0%) synthesized answers from cached NSEC records; exploitation was not tested.",
+      "The researchers also found two availability flaws that can make resolvers deny names that exist."
+    ],
+    "recommendations": [
+      "Upgrade resolvers to the fixed releases.",
+      "Keep DNSSEC validation enabled.",
+      "Flush cached denial records for a zone whenever a negative trust anchor for it is removed or expires."
+    ],
+    "iocs_available": false,
+    "read_depth": "summary",
+    "url": "https://unit42.paloaltonetworks.com/dnssec-insights-acm-ccs-2026/"
+  },
   "validation": {
     "state": "corroborated",
     "checked_at": "2026-12-22T23:37:48Z",
@@ -69,6 +89,7 @@
     }
   ],
   "evidence": [],
+  "hunt": [],
   "date_note": "Date of Unit 42's research publication; the BIND and PowerDNS advisories are dated 22 July 2026.",
   "time_basis": "published",
   "review": {

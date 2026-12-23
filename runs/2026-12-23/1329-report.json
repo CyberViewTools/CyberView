@@ -1,0 +1,36 @@
+{
+  "job": "report",
+  "started_at": "2026-12-23T13:25:47Z",
+  "finished_at": "2026-12-23T13:29:52Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "CISA FBI joint cybersecurity advisory December 22, 2026",
+    "threat research December 22 2026 Talos OR \"Unit 42\" OR ESET OR \"Google Threat Intelligence\" new campaign malware report"
+  ],
+  "pages_read": [
+    {"url": "https://www.microsoft.com/en-us/security/blog/2026/12/21/meeting-the-pace-of-ai-powered-attacks-new-agentic-defenses-against-artex/", "title": "Microsoft: new agentic defenses against ARTEX", "used_in": "microsoft-artex-12551-hosts-71-countries-2026-12"},
+    {"url": "https://www.forescout.com/blog/behind-nemesiis-analysis-of-attacker-arsenal-targeting-iis-and-portainer/", "title": "Forescout: Behind NemesIIS", "used_in": "forescout-nemesiis-attacker-arsenal-iis-portainer-2026-12"},
+    {"url": "https://www.seqrite.com/blog/anatomy-of-a-memory-only-sorry-ransomware-deployment-nemesiis/", "title": "Seqrite: memory-only Sorry ransomware", "used_in": "seqrite-sorry-ransomware-nemesiis-memory-only-2026-12"},
+    {"url": "https://www.reversinglabs.com/blog/threat-researchers-notebook-what-24000-compiled-exploitation-dlls-reveal-about-nemesiis-attacks", "title": "ReversingLabs: compiled NemesIIS DLLs", "used_in": "reversinglabs-nemesiis-24657-compiled-dlls-2026-12"},
+    {"url": "https://www.circl.lu/blog/ai-agents-through-the-lens-of-a-network-telescope/", "title": "CIRCL: AI agents through a network telescope", "used_in": "circl-network-telescope-offensive-ai-frameworks-traffic-2026-12"},
+    {"url": "https://blog.virustotal.com/2026/12/CorunaDarkSwordiOSDec26_0733860851.html", "title": "VirusTotal: Coruna and DarkSword pages", "used_in": "virustotal-coruna-darksword-exploit-pages-871-urls-2026-12"},
+    {"url": "https://unit42.paloaltonetworks.com/identity-extortion-cloud-lateral-movement/", "title": "Unit 42: The Com identity extortion", "used_in": "unit42-the-com-identity-extortion-cloud-lateral-movement-2026-12"},
+    {"url": "https://www.hipaajournal.com/october-2026-healthcare-data-breach-report/", "title": "HIPAA Journal: October 2026 report", "used_in": "hipaa-journal-october-2026-healthcare-breach-report-2026-12"},
+    {"url": "https://raw.githubusercontent.com/PaloAltoNetworks/Unit42-timely-threat-intel/main/2026-12-22-CVE-2026-128050-in-the-wild-exploitation.txt", "title": "Unit 42: CVE-2026-128050 exploitation note", "used_in": "unit42-mirth-connect-cve-2026-128050-exploitation-2026-12"},
+    {"url": "https://unit42.paloaltonetworks.com/dnssec-insights-acm-ccs-2026/", "title": "Unit 42: DNSSEC insights", "used_in": "unit42-dnssec-wildcard-cache-poisoning-research-2026-12-22"}
+  ],
+  "added": [],
+  "updated": [
+    "unit42-mirth-connect-cve-2026-128050-exploitation-2026-12",
+    "unit42-dnssec-wildcard-cache-poisoning-research-2026-12-22",
+    "circl-network-telescope-offensive-ai-frameworks-traffic-2026-12",
+    "virustotal-coruna-darksword-exploit-pages-871-urls-2026-12"
+  ],
+  "skipped": [],
+  "open_leads": [
+    {"title": "All 8 planned reports stay at read_depth summary", "url": "data/report-plan.json", "note": "The page-reading tool returns a condensed rendering, not the full text, so none was raised to full. The planner will offer them again while they are inside its 8-day window.", "priority": "low"},
+    {"title": "CERT Polska: DRIMO CMS and yii2-grid advisories have no report review", "url": "https://cert.pl/", "note": "Not read this run; the run reached its 10-document limit.", "priority": "low"}
+  ],
+  "failed_sites": [],
+  "notes": "10 documents read: the 8 planned plus 2 Unit 42 originals already on file without a report object. New report objects: Mirth Connect exploitation note (also set status official, source_tier primary, hunt link) and DNSSEC research (status confirmed to official, per the report job). Hunt links added for CIRCL (c2_artex.yaml) and the VirusTotal indicator collection. No stored fact was contradicted in what was read, so no correction file. No change to the other 6 planned events. started_at is the plan's planned_at time. Guard refusals: one 'cat' of the plan file (read with the file tool instead) and two shell for-loops using redirection/substitution rules (replaced with plain node calls); neither was worked around. Left as is: possible-duplicate warning between the Unit 42 Mirth event and the CISA ICSMA-26-335-01 event (an earlier review settled them as separate); DNSSEC source-published-partial (the NLnet Labs text shows no day). Noticed, not changed: the HIPAA Journal event's report.publisher_type is 'news', outside government/vendor; several sources are marked read_depth full although their report says summary."
+}

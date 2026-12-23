@@ -1,0 +1,36 @@
+{
+  "job": "reviewer",
+  "started_at": "2026-12-23T15:58:00Z",
+  "finished_at": "2026-12-23T16:00:40Z",
+  "model": "claude-sonnet-5-6",
+  "reviewed": [
+    {"id": "czech-towns-web-servers-offline-microsoft-flaw-attacks-2026-12", "verdict": "corrected", "note": "classification: surface unknown changed to endpoint (stated)."},
+    {"id": "fbi-shinyhunters-breach-raskin-100000-people-2026-12", "verdict": "passed", "note": "Title, date, figure, evidence quotes, FBI response and status match the sources."},
+    {"id": "hashicorp-bot-accounts-ci-secret-theft-2026-12", "verdict": "corrected", "note": "source publication date: the HashiCorp advisory was first posted 7 December, not 11 December."},
+    {"id": "nc-dinos-homepage-leaked-access-key-member-data-2026-12", "verdict": "passed", "note": "Title, dates, exposed items, reports, advice and undisclosed count match Herald Business and Boannews."}
+  ],
+  "searches": ["HashiCorp discuss \"Clarification on provider release security and resuming automated upgrades\""],
+  "pages_read": [
+    {"url": "https://www.ceskenoviny.cz/zpravy/kvuli-kyberutokum-odstavilo-v-poslednich-dnech-servery-nekolik-mest-v-cr/2918606", "title": "ČTK report on Czech town web servers", "used_in": "czech-towns-web-servers-offline-microsoft-flaw-attacks-2026-12"},
+    {"url": "https://english.radio.cz/cyberattacks-force-several-czech-towns-temporarily-shut-down-web-servers-8905930", "title": "Radio Prague International", "used_in": "czech-towns-web-servers-offline-microsoft-flaw-attacks-2026-12"},
+    {"url": "https://www.aa.com.tr/en/europe/cyberattacks-disrupt-municipal-services-in-several-czech-towns/4167235", "title": "Anadolu Agency", "used_in": "czech-towns-web-servers-offline-microsoft-flaw-attacks-2026-12"},
+    {"url": "https://www.cbsnews.com/news/rep-raskin-accuses-fbi-kash-patel-cover-up-cyberattack/", "title": "CBS News", "used_in": "fbi-shinyhunters-breach-raskin-100000-people-2026-12"},
+    {"url": "https://kfgo.com/2026/12/10/shinyhunters-fbi-hack-hit-more-than-100000-people-including-judges-white-house-staff-lawmaker-says/", "title": "Reuters via KFGO", "used_in": "fbi-shinyhunters-breach-raskin-100000-people-2026-12"},
+    {"url": "https://localnews8.com/politics/cnn-us-politics/2026/12/10/patel-told-fbi-employees-not-to-document-hack-investigation-democrat-charges/", "title": "CNN via KIDK", "used_in": "fbi-shinyhunters-breach-raskin-100000-people-2026-12"},
+    {"url": "https://thebusinessjournal.com/fbi-recruitment-portal-data-breach/", "title": "The Business Journal", "used_in": "fbi-shinyhunters-breach-raskin-100000-people-2026-12"},
+    {"url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844", "title": "HCSEC-2026-64", "used_in": "hashicorp-bot-accounts-ci-secret-theft-2026-12"},
+    {"url": "https://discuss.hashicorp.com/t/hcsec-2026-64-clarification-on-provider-release-security-and-resuming-automated-upgrades/78944", "title": "HCSEC-2026-64 clarification thread", "used_in": "hashicorp-bot-accounts-ci-secret-theft-2026-12"},
+    {"url": "https://www.aikido.dev/blog/stolen-hashicorp-release-keys-users-at-risk", "title": "Aikido Security", "used_in": "hashicorp-bot-accounts-ci-secret-theft-2026-12"},
+    {"url": "https://safedep.io/blog/hashicorp-ci-bot-secret-theft", "title": "SafeDep", "used_in": "hashicorp-bot-accounts-ci-secret-theft-2026-12"},
+    {"url": "https://biz.heraldcorp.com/article/10957404", "title": "Herald Business", "used_in": "nc-dinos-homepage-leaked-access-key-member-data-2026-12"},
+    {"url": "https://www.boannews.com/news/articleView.html?idxno=147734", "title": "Boannews", "used_in": "nc-dinos-homepage-leaked-access-key-member-data-2026-12"}
+  ],
+  "added": [],
+  "updated": ["czech-towns-web-servers-offline-microsoft-flaw-attacks-2026-12", "hashicorp-bot-accounts-ci-secret-theft-2026-12"],
+  "skipped": [],
+  "open_leads": [
+    {"title": "HashiCorp: is the advice to pause automated upgrades still current?", "url": "https://discuss.hashicorp.com/t/hcsec-2026-64-clarification-on-provider-release-security-and-resuming-automated-upgrades/78944", "note": "The thread appears to ask whether the 7 December advice still applies; no official answer seen in the page read. The event's action was left as the advisory states it.", "priority": "low"}
+  ],
+  "failed_sites": [],
+  "notes": "One Bash call was refused by the worker guard: I had included a stray redirection line creating an unneeded /tmp file. That line was not retried; the permitted review.mjs verdict commands were then run without it. build.mjs --check passed (hygiene warnings shown were on other events)."
+}

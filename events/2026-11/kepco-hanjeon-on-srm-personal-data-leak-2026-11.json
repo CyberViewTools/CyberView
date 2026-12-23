@@ -1,12 +1,14 @@
 {
   "actor": "",
   "impact": "",
-  "tags": [],
+  "tags": [
+    "data-breach"
+  ],
   "cves": [],
   "cve_meta": [],
   "products": [],
   "first_seen": "2026-11-22T10:07:58Z",
-  "updated_at": "2026-12-22T05:41:39Z",
+  "updated_at": "2026-12-23T15:59:45Z",
   "category": "incident",
   "status": "confirmed",
   "attack": [
@@ -14,8 +16,8 @@
     "data-theft"
   ],
   "date": "2026-11-22",
-  "date_note": "KEPCO announced the leak on 22 November and said it confirmed it on 20 November (Newsis, Dailian, Segye Ilbo); no page gives the day of the intrusion.",
-  "title": "KEPCO says personal data of over one and a half million people leaked from its customer and procurement systems",
+  "date_note": "KEPCO announced the leak on 22 November and said it confirmed it on 20 November (Newsis, Dailian, Segye Ilbo); on 23 December Weekly Hankooki reported KEPCO dating the data leak to 19 November.",
+  "title": "KEPCO confirms non-public military files leaked along with personal data of over one and a half million people",
   "org": "Korea Electric Power Corporation (KEPCO)",
   "sector": "Energy / electric utility",
   "country": "South Korea",
@@ -26,9 +28,9 @@
   "geo_basis": "KEPCO headquarters in Naju; the sources give no location for the affected systems",
   "severity": 3,
   "source_tier": "established",
-  "summary": "KEPCO said on 22 November it had confirmed a leak affecting 1,520,248 people (simple sum, Newsis) from two systems, including ID, bank account and card numbers. Dailian says KEPCO presumes an outside attacker. SBS reports a hacker offered KEPCO data on Telegram at 500 won per record. EBN reports LG and Samsung home-energy features using KEPCO data are suspended: LG cites KEPCO security checks from 23 November, Samsung an internal KEPCO problem from 18 December.",
-  "plain": "KEPCO says personal data of over one and a half million people, including ID, bank account and card numbers, leaked; it presumes an outside attacker. EBN reports Samsung and LG home-energy features using KEPCO data are suspended.",
-  "exec": "Personal data from a national utility's customer and supplier systems leaked, including ID, bank and card numbers that can be used for fraud and impersonation.",
+  "summary": "KEPCO said on 22 November it had confirmed a leak affecting 1,520,248 people (simple sum, Newsis) from two systems, including ID, bank account and card numbers. On 23 December it also confirmed 6 non-public military files (power-receiving layouts and a design drawing) leaked and apologized, Weekly Hankooki and Daejeon Ilbo report. Dailian says KEPCO presumes an outside attacker. EBN reports LG and Samsung home-energy features using KEPCO data are suspended.",
+  "plain": "KEPCO says personal data of over one and a half million people, including ID, bank account and card numbers, leaked, and has now confirmed that non-public military files leaked too. Dailian says KEPCO presumes an outside attacker.",
+  "exec": "A national utility's breach exposed ID, bank and card numbers from customer and supplier systems and, the company now says, non-public military files.",
   "action": "KEPCO urges caution with calls, texts and emails that impersonate KEPCO or come from unclear sources; on 25 November it said affected customers get free security services and compensation for financial fraud under its terms (Newsis).",
   "sources": [
     {
@@ -85,6 +87,16 @@
       "name": "EBN Korea (Hong Min-gi)",
       "url": "https://www.ebn.co.kr/news/articleView.html?idxno=1734986",
       "published": "2026-12-22"
+    },
+    {
+      "name": "Weekly Hankooki (Kang Min-hye)",
+      "url": "https://weekly.hankooki.com/news/articleView.html?idxno=7200422",
+      "published": "2026-12-23"
+    },
+    {
+      "name": "Daejeon Ilbo (Choi Da-in)",
+      "url": "https://www.daejonilbo.com/news/articleView.html?idxno=2322947",
+      "published": "2026-12-23"
     }
   ],
   "evidence": [
@@ -97,8 +109,8 @@
       "quote": "지난 18일 한전 측 내부 문제로 지능형 원격검침 인프라(AMI) 연동 서비스 제공이 일시 중단됐다"
     },
     {
-      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008865831",
-      "quote": "그러면서 1건당 500원에 팔겠다며 일부 명단을 샘플로 보내기까지 했습니다."
+      "url": "https://weekly.hankooki.com/news/articleView.html?idxno=7200422",
+      "quote": "한국전력공사(이하 한전)가 지난달 발생한 정보 유출 사고로 비공개 군사자료 6건이 외부로 유출된 사실을 확인했다."
     },
     {
       "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008865831",
@@ -138,13 +150,14 @@
     }
   ],
   "validation": {
-    "checked_at": "2026-12-22T05:30:24Z",
+    "checked_at": "2026-12-23T15:59:45Z",
     "state": "corroborated",
-    "note": "Added 22 December: the suspension of Samsung and LG home-energy features rests on EBN Korea alone (single source; searches found no second source and the companies' own notices were not read). Newsis, Dailian and Segye Ilbo each report KEPCO's 22 November statement with the same per-system figures and CEO Kim Dong-cheol's apology. KEPCO's own apology notice was not read: home.kepco.co.kr timed out and online.kepco.co.kr reset the connection. No attacker named; Dailian says KEPCO presumes an external attacker. The sources give counts in Korean notation (152만248명 total; Hanjeon ON 65만487명, SRM 86만9761명); the record keeps that notation with words because the figure check cannot read it. The Korea Herald (22 November) adds that KEPCO launched an investigation in cooperation with the National Intelligence Service, relevant government agencies and outside experts. The Korea Times (Yonhap, 22 November) gives the same per-system counts (650,487 KEPCO ON users, 869,761 SRM users) and says KEPCO disclosed a separate breach of 35,528 people a month earlier. Seoul Economic Daily (23 November, AI-translated English edition) splits the SRM count into 426,827 procurement participants and 442,934 KEPCO and corporate employees, says KEPCO blocked IP access at 6 a.m. on 20 November and filed with the Personal Information Protection Commission at 6:30 p.m. on 22 November, and reports the climate ministry saying the breach is not currently affecting power operations. Etnews (23 November) reports the Personal Information Protection Commission saying on 23 November it received KEPCO's leak report, formed an initial response team and will carry out on-site inspections to establish the leak route and scale; Etnews also says KEPCO received a hacker's extortion email on the 19th. SBS (page stamped 27 Nov KST) reports a hacker posted on Telegram on the 23rd offering KEPCO customer data; SBS contacted the seller posing as a buyer; the offer is the hacker's claim, KEPCO's statement to SBS is that the data is from this attack."
+    "note": "Added 23 December: Weekly Hankooki and Daejeon Ilbo each report KEPCO confirming that 6 non-public military files leaked (5 power-receiving equipment layouts and 1 electrical design drawing), among 466 files with military-related words in their names, the other 460 being ordinary bid documents by KEPCO's account, and KEPCO apologizing; Weekly Hankooki says KEPCO dates the leak to 19 November and says this is not newly leaked data. The Chosun Biz article on the same news could not be fetched. Added 22 December:the suspension of Samsung and LG home-energy features rests on EBN Korea alone (single source; searches found no second source and the companies' own notices were not read). Newsis, Dailian and Segye Ilbo each report KEPCO's 22 November statement with the same per-system figures and CEO Kim Dong-cheol's apology. KEPCO's own apology notice was not read: home.kepco.co.kr timed out and online.kepco.co.kr reset the connection. No attacker named; Dailian says KEPCO presumes an external attacker. The sources give counts in Korean notation (152만248명 total; Hanjeon ON 65만487명, SRM 86만9761명); the record keeps that notation with words because the figure check cannot read it. The Korea Herald (22 November) adds that KEPCO launched an investigation in cooperation with the National Intelligence Service, relevant government agencies and outside experts. The Korea Times (Yonhap, 22 November) gives the same per-system counts (650,487 KEPCO ON users, 869,761 SRM users) and says KEPCO disclosed a separate breach of 35,528 people a month earlier. Seoul Economic Daily (23 November, AI-translated English edition) splits the SRM count into 426,827 procurement participants and 442,934 KEPCO and corporate employees, says KEPCO blocked IP access at 6 a.m. on 20 November and filed with the Personal Information Protection Commission at 6:30 p.m. on 22 November, and reports the climate ministry saying the breach is not currently affecting power operations. Etnews (23 November) reports the Personal Information Protection Commission saying on 23 November it received KEPCO's leak report, formed an initial response team and will carry out on-site inspections to establish the leak route and scale; Etnews also says KEPCO received a hacker's extortion email on the 19th. SBS (page stamped 27 Nov KST) reports a hacker posted on Telegram on the 23rd offering KEPCO customer data; SBS contacted the seller posing as a buyer; the offer is the hacker's claim, KEPCO's statement to SBS is that the data is from this attack."
   },
   "sectors": {
     "values": [
-      "energy"
+      "energy",
+      "government-facilities"
     ],
     "basis": "stated"
   },

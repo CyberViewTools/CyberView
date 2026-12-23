@@ -6,7 +6,7 @@
   "date": "2026-12-21",
   "date_note": "Seqrite's post is dated 21 December 2026; it describes exploitation waves on 12 and 13 December. The page gives no earlier publication day.",
   "first_seen": "2026-12-21T07:57:30Z",
-  "updated_at": "2026-12-22T13:58:15Z",
+  "updated_at": "2026-12-23T15:38:45Z",
   "org": "Seqrite",
   "country": "India",
   "place": "India",
@@ -16,7 +16,8 @@
   "lng": 78.96,
   "attack": [],
   "products": [
-    "Microsoft Internet Information Services (IIS)"
+    "Microsoft Internet Information Services (IIS)",
+    "Microsoft .NET Framework"
   ],
   "cves": [
     "CVE-2026-142748"
@@ -26,10 +27,10 @@
     "malware"
   ],
   "time_basis": "published",
-  "summary": "Seqrite Labs says attackers exploited the NemesIIS flaw against an internet-exposed Windows Server running IIS, in four waves. Seqrite says they escalated to SYSTEM and used MSBuild.exe and a scheduled task to load the Sorry ransomware payload in memory, which appended .sorry to encrypted files.",
+  "summary": "Seqrite Labs says attackers exploited the NemesIIS flaw against an internet-exposed Windows Server running IIS, in four waves. Seqrite says they escalated to SYSTEM and used MSBuild.exe and a scheduled task to load the Sorry ransomware payload in memory, which appended .sorry to encrypted files. Microsoft's advisory, released on 8 December, says customers should install its .NET Framework security updates for the flaw.",
   "plain": "Security firm Seqrite says attackers used the NemesIIS flaw on an internet-exposed IIS server and ran Sorry ransomware from memory.",
   "exec": "Seqrite says the ransomware was loaded in memory through MSBuild.exe and a scheduled task, so detection has to watch those behaviours.",
-  "action": "Seqrite's post advises detecting this activity by correlating behaviours, such as MSBuild.exe running as SYSTEM and DeviceHealth task and folder activity; it lists IPs and hashes as indicators.",
+  "action": "Microsoft says to install the .NET Framework security updates listed for CVE-2026-142748 and restart affected systems. Seqrite advises detecting this activity by correlating behaviours, such as MSBuild.exe running as SYSTEM and DeviceHealth task activity.",
   "report": {
     "publisher": "Seqrite",
     "publisher_type": "vendor",
@@ -55,13 +56,25 @@
       "url": "https://www.seqrite.com/blog/anatomy-of-a-memory-only-sorry-ransomware-deployment-nemesiis/",
       "published": "2026-12-21",
       "read_depth": "full"
+    },
+    {
+      "name": "Microsoft Security Response Center",
+      "url": "https://api.msrc.microsoft.com/sug/v2.0/en-US/vulnerability/CVE-2026-142748",
+      "published": "2026-12-08",
+      "read_depth": "summary"
+    },
+    {
+      "name": "Blog elhacker.NET",
+      "url": "https://blog.elhacker.net/2026/12/ransomware-sorry-explota-vulnerabilidad.html",
+      "published": "2026-12-22",
+      "read_depth": "summary"
     }
   ],
   "evidence": [],
   "validation": {
     "state": "single_source",
-    "note": "Only Seqrite's own post was read (its text was read through a summarizing fetch); no second search was run.",
-    "checked_at": "2026-12-21T07:57:30Z"
+    "note": "The account of the ransomware deployment rests on Seqrite's own post, which Blog elhacker.NET relays; the patch advice is from Microsoft's advisory.",
+    "checked_at": "2026-12-23T15:38:45Z"
   },
   "source_tier": "primary",
   "sectors": {

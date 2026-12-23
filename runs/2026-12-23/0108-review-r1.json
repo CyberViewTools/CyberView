@@ -1,0 +1,29 @@
+{
+ "job": "review-r1",
+ "started_at": "2026-12-23T01:08:52Z",
+ "finished_at": "2026-12-23T01:08:52Z",
+ "model": "claude-sonnet-5-6",
+ "reviewed": [
+  {"id": "nodejs-26-json-parse-rce-cve-2026-143945-2026-12", "verdict": "passed", "note": "Matches the Node.js advisory, The Hacker News and Google Cloud GCP-2026-101."},
+  {"id": "cve-2026-151113-php-apache-module-use-after-free-2026-12", "verdict": "passed", "note": "Matches the CVE record and both JPCERT/CC pages."},
+  {"id": "paribu-wallet-transfer-claim-2026-12", "verdict": "passed", "note": "Matches all six sources."},
+  {"id": "salesforce-agentforce-degradation-2026-12-22", "verdict": "passed", "note": "Matches Salesforce status record; the possible-duplicate flag is a separate USA384 incident."}
+ ],
+ "pages_read": [
+  {"url": "https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability"},
+  {"url": "https://thehackernews.com/2026/12/critical-nodejs-26-jsonparse-flaw-could.html"},
+  {"url": "https://docs.cloud.google.com/support/bulletins"},
+  {"url": "https://www.jpcert.or.jp/newsflash/2026121801.html"},
+  {"url": "https://www.jpcert.or.jp/wr/2026/wr261223.html"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-151113"},
+  {"url": "https://www.donanimhaber.com/paribu-hacklendi-kullanici-varliklari-guvende-mi--214541"},
+  {"url": "https://status.paribu.com/incidents/z51x7f2h1w52"},
+  {"url": "https://uzmancoin.com/paribu-yasin-oral-aciklama/"},
+  {"url": "https://turkinform.com.tr/paribu-hacklendi-mi-coktu-mu-para-cekme-islemleri-neden-durduruldu"},
+  {"url": "https://cointelegraph.com/news/crypto-exchange-paribu-halts-withdrawals-after-hot-wallet-incident"},
+  {"url": "https://en.bitcoinsistemi.com/was-paribu-hacked-alleged-transfer-of-12-8-million-in-11-5-minutes/"},
+  {"url": "https://api.status.salesforce.com/v1/incidents/20004675"}
+ ],
+ "open_leads": [],
+ "notes": "One worker-guard refusal: a shell loop using variable expansion inside double quotes; replaced with separate node script calls. build --check passed (hygiene warnings only). started_at and finished_at are the clock reading taken just before the verdicts were recorded."
+}

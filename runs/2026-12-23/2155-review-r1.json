@@ -1,0 +1,28 @@
+{
+  "job": "reviewer",
+  "started_at": "2026-12-23T21:53:00Z",
+  "finished_at": "2026-12-23T21:55:30Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "reviewed": [
+    {"id": "sunset-boulevard-fastfood-customer-data-hack-2026-12", "verdict": "passed", "note": "Matches DR; evidence quote confirmed. A trial edit adding 'about 32,000' to the summary was rejected by figure-qualifier (the check did not accept it against the Danish 'omkring'), so it was reverted."},
+    {"id": "coop-norway-obs-yotpo-customer-data-2026-12", "verdict": "corrected", "note": "figure: added 1 million affected customers informed, per Adressa citing NTB."},
+    {"id": "tauron-sprzedaz-possible-customer-data-leak-2026-12", "verdict": "passed", "note": "Matches the sources opened."}
+  ],
+  "pages_read": [
+    {"url": "https://www.dr.dk/nyheder/seneste/hackerangreb-rammer-32-000-kunder-hos-sunset-boulevard", "title": "DR: Sunset Boulevard", "used_in": "sunset-boulevard-fastfood-customer-data-hack-2026-12"},
+    {"url": "https://www.adressa.no/nyhetsstudio/i/lMz027/datainnbrudd-hos-coop-leverandoer-advarer-kunder", "title": "Adressa: Coop", "used_in": "coop-norway-obs-yotpo-customer-data-2026-12"},
+    {"url": "https://www.yotpo.com/blog/notice-of-security-incident.md", "title": "Yotpo notice", "used_in": "coop-norway-obs-yotpo-customer-data-2026-12"},
+    {"url": "https://energetyka24.com/gospodarka/spolki/cyberatak-w-tauronie-mozliwy-wyciek-danych-osobowych-gawkowski-zabiera-glos", "title": "Energetyka24: Tauron", "used_in": "tauron-sprzedaz-possible-customer-data-leak-2026-12"},
+    {"url": "https://www.rp.pl/bezpieczenstwo/art45654711-mozliwy-wyciek-danych-klientow-taurona-wicepremier-zabral-glos", "title": "Rzeczpospolita: Tauron, 17 December", "used_in": "tauron-sprzedaz-possible-customer-data-leak-2026-12"},
+    {"url": "https://www.rp.pl/bezpieczenstwo/art45673551-polska-energetyka-po-fali-cyberatakow-nie-wszystkie-systemy-juz-dzialaja", "title": "Rzeczpospolita: Tauron, 22 December", "used_in": "tauron-sprzedaz-possible-customer-data-leak-2026-12"},
+    {"url": "https://wiadomosci.onet.pl/kraj/tauron-ujawnia-skutki-cyberataku-klientom-daje-konkretne-zalecenia/myqx49g", "title": "Onet: Tauron", "used_in": "tauron-sprzedaz-possible-customer-data-leak-2026-12"},
+    {"url": "https://zpravy.aktualne.cz/zahranici/hackeri-napadli-vyznamne-polske-firmy-chteli-vykupne-mohli-se-dostat-k-osobnim-udajum/r~aaa2939787484aa8b8d3e7ad3edff686/", "title": "Aktualne.cz: Tauron", "used_in": "tauron-sprzedaz-possible-customer-data-leak-2026-12"}
+  ],
+  "added": [],
+  "updated": ["coop-norway-obs-yotpo-customer-data-2026-12"],
+  "skipped": [],
+  "open_leads": [],
+  "failed_sites": [],
+  "notes": "No guard refusals. build.mjs --check passed with hygiene warnings. Remaining flags on the Sunset and Coop records (number-check, roundup-source) were judged not to be errors: each figure has an evidence quote, and the Yotpo page is the vendor's own notice."
+}

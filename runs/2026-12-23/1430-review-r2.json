@@ -1,0 +1,43 @@
+{
+  "job": "reviewer",
+  "started_at": "2026-12-23T14:28:21Z",
+  "finished_at": "2026-12-23T14:30:31Z",
+  "model": "claude-sonnet-5-6",
+  "reviewed": [
+    {
+      "id": "movable-type-mt-wizard-os-command-injection-cve-2026-125615-2026-12",
+      "verdict": "passed",
+      "note": "CVE, observed attacks and both evidence quotes, fixed versions, workaround, log check, 22 December release and Ostorlab proof of concept date match the five sources."
+    },
+    {
+      "id": "utah-vantage-payroll-offline-cgi-2026-12",
+      "verdict": "corrected",
+      "note": "Stronger than the source and date: undated 'Monday morning' is now 14 December, and the no-indication statement keeps its at-this-point limit. Correction file added."
+    }
+  ],
+  "searches": [],
+  "pages_read": [
+    {"url": "https://movabletype.org/news/2026/12/mt-932-released.html", "title": "Movable Type 9.3.2 / 9.0.12 / 8.8.8 Released", "used_in": "movable-type-mt-wizard-os-command-injection-cve-2026-125615-2026-12"},
+    {"url": "https://www.sixapart.jp/movabletype/news/2026/12/01-1100.html", "title": "Six Apart Japanese release post", "used_in": "movable-type-mt-wizard-os-command-injection-cve-2026-125615-2026-12"},
+    {"url": "https://jvn.jp/en/jp/JVN73624238/", "title": "JVN#73624238", "used_in": "movable-type-mt-wizard-os-command-injection-cve-2026-125615-2026-12"},
+    {"url": "https://movabletype.org/news/2026/12/mt-933-released.html", "title": "Movable Type 9.3.3 release post", "used_in": "movable-type-mt-wizard-os-command-injection-cve-2026-125615-2026-12"},
+    {"url": "https://blog.ostorlab.co/movable-type-unauthenticated-rce-cve-2026-125615.html", "title": "Ostorlab: Movable Type CVE-2026-125615", "used_in": "movable-type-mt-wizard-os-command-injection-cve-2026-125615-2026-12"},
+    {"url": "https://finance.utah.gov/vantage-application-outage-update/", "title": "Vantage Application Outage Update", "used_in": "utah-vantage-payroll-offline-cgi-2026-12"},
+    {"url": "https://www.ksl.com/article/multistate-outage-hits-utahs-state-employee-payroll-system-after-cyberattack/51652012", "title": "KSL (Utah News Dispatch)", "used_in": "utah-vantage-payroll-offline-cgi-2026-12"},
+    {"url": "https://www.heraldextra.com/news/local/2026/dec/13/multistate-outage-hits-utahs-state-employee-payroll-system-after-cyberattack/", "title": "Daily Herald (Utah News Dispatch)", "used_in": "utah-vantage-payroll-offline-cgi-2026-12"},
+    {"url": "https://www.standard.net/news/local/2026/dec/13/multistate-outage-hits-utahs-state-employee-payroll-system-after-cyberattack/", "title": "Standard-Examiner (Utah News Dispatch)", "used_in": "utah-vantage-payroll-offline-cgi-2026-12"}
+  ],
+  "added": [],
+  "updated": ["utah-vantage-payroll-offline-cgi-2026-12"],
+  "skipped": [],
+  "open_leads": [
+    {
+      "title": "build --check fails on sectors-value in two events outside this assignment",
+      "url": "",
+      "note": "events/2026-12/geneva-canton-suspends-online-services-holidays-2026-12.json uses 'government'; events/2026-12/norway-nkom-raises-cyber-readiness-telecom-data-centres-2026-12.json uses 'telecom' and 'technology'. Not on the sector list; not changed here.",
+      "priority": "high"
+    }
+  ],
+  "failed_sites": [],
+  "notes": "WebFetch returned summaries and short quotes rather than full page text; evidence quotes were checked with targeted quote requests. Both assigned events pass validate.mjs; build.mjs --check fails only on the two other events listed in open_leads."
+}

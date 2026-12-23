@@ -1,0 +1,43 @@
+{
+  "id": "tenable-apigee-cross-tenant-flaw-chain-report-2026-12",
+  "title": "Tenable details Google Cloud Apigee flaw chain that exposed other customers' data, since fixed",
+  "date": "2026-12-23",
+  "date_note": "Tenable's blog is dated 23 December 2026, when it published the chain; the fixes came earlier, and the CVE record for one flaw was published on 9 July 2026.",
+  "time_basis": "published",
+  "category": "report",
+  "status": "confirmed",
+  "severity": 2,
+  "org": "Google Cloud",
+  "country": "United States",
+  "place": "Mountain View",
+  "lat": 37.3861,
+  "lng": -122.0839,
+  "pin_type": "hq",
+  "geo_basis": "headquarters of Google, the vendor of Apigee",
+  "summary": "Tenable published research on a chain of Google Cloud Apigee flaws that, it says, let an attacker with routine API proxy-deployment permissions read other customers' data. Tenable says Google has remediated all reported vulnerabilities and no customer action is required. The CVE record for one flaw, CVE-2026-12879, says it affected Apigee versions before 12 June 2026 and was patched.",
+  "plain": "Researchers at Tenable showed that flaws in a Google Cloud service for managing APIs could let one customer read other customers' data. Tenable says Google has fixed them.",
+  "exec": "Tenable says flaws in Google Cloud's Apigee API gateway could expose other customers' data; Google has fixed them, according to Tenable.",
+  "action": "Tenable says no customer patching is needed for this chain; it advises enforcing least privilege on API gateways and on who can deploy executable configurations.",
+  "attack": ["Privilege escalation", "Cross-tenant data access"],
+  "products": ["Google Cloud Apigee"],
+  "cves": ["CVE-2026-12879"],
+  "tags": ["cloud"],
+  "sectors": { "values": ["cross-sector"], "basis": "inferred" },
+  "surface": { "value": "cloud-saas", "basis": "stated" },
+  "sources": [
+    { "name": "Tenable", "url": "https://www.tenable.com/blog/oh-snapigee-how-a-vulnerability-chain-left-customer-data-exposed-in-google-clouds-api-gateway", "published": "2026-12-23" },
+    { "name": "CVE Program", "url": "https://www.cve.org/CVERecord?id=CVE-2026-12879", "published": "2026-07-09" },
+    { "name": "Tenable Research advisory TRA-2026-53", "url": "https://www.tenable.com/security/research/tra-2026-53", "published": "2026-08-10" }
+  ],
+  "evidence": [
+    { "url": "https://www.cve.org/CVERecord?id=CVE-2026-12879", "quote": "An Improper Input Validation vulnerability in BigQuery DAO in Google Cloud Apigee versions prior to 2026-06-12" }
+  ],
+  "source_tier": "primary",
+  "validation": {
+    "state": "corroborated",
+    "checked_at": "2026-12-23T14:29:38Z",
+    "note": "Tenable's research and Google's entry in the CVE Program record (CVE-2026-12879) each state the cross-tenant Apigee flaw and its fix; the record covers one flaw of the chain. Two searches found no independent news report on the 23 December write-up."
+  },
+  "first_seen": "2026-12-23T14:29:38Z",
+  "updated_at": "2026-12-23T14:29:38Z"
+}

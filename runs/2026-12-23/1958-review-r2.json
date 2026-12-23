@@ -1,0 +1,23 @@
+{
+  "job": "review",
+  "started_at": "2026-12-23T19:55:00Z",
+  "finished_at": "2026-12-23T19:58:46Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "pages_read": [
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-158536", "title": "CVE Program record for CVE-2026-158536", "used_in": "cve-2026-158536-totolink-n300rt-formsitesurveyprofile-2026-12"},
+    {"url": "https://gist.github.com/wyxstarry/1166af7326a1a3762a9c2c87901432db", "title": "wyxstarry researcher write-up (TOTOLINK N300RT)", "used_in": "cve-2026-158536-totolink-n300rt-formsitesurveyprofile-2026-12"},
+    {"url": "https://www.xonasystems.com/advisories/xsa-2026-002", "title": "Xona advisory XSA-2026-002", "used_in": "xona-sra-manager-cve-2026-19180-missing-authentication-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-19180", "title": "CVE Program record for CVE-2026-19180", "used_in": "xona-sra-manager-cve-2026-19180-missing-authentication-2026-12"}
+  ],
+  "reviewed": [
+    {"id": "cve-2026-158536-totolink-n300rt-formsitesurveyprofile-2026-12", "verdict": "corrected", "note": "Stronger than the source: added that the researcher describes requests from the LAN side; remote exploitation is now attributed to the CVE record."},
+    {"id": "xona-sra-manager-cve-2026-19180-missing-authentication-2026-12", "verdict": "passed", "note": "Versions, dates, advice, evidence quote and no-exploitation statement match the Xona advisory."}
+  ],
+  "added": [],
+  "updated": ["cve-2026-158536-totolink-n300rt-formsitesurveyprofile-2026-12"],
+  "skipped": [],
+  "open_leads": [],
+  "failed_sites": [],
+  "notes": "started_at is approximate. One call (an unneeded Node version check with redirection) was refused by the worker guard and not retried. The CVE record for CVE-2026-19180 names the product XONA CSG and lists only 5.3.0 as affected, while Xona's advisory gives 5.3.0 and later before 5.7.0; the event follows the advisory. The ot-ics tag on the Xona event rests on OT/ICS wording elsewhere on the Xona advisory page, not in the advisory text. build.mjs --check passed."
+}

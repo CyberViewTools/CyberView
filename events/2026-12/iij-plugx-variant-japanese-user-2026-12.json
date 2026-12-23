@@ -12,18 +12,28 @@
   "lng": 138.2529,
   "geo_basis": "IIJ says the infected user was in Japan; no city is given",
   "pin_type": "country",
-  "sectors": { "values": ["unknown"], "basis": "inferred" },
-  "surface": { "value": "endpoint", "basis": "inferred" },
+  "sectors": {
+    "values": [
+      "unknown"
+    ],
+    "basis": "inferred"
+  },
+  "surface": {
+    "value": "endpoint",
+    "basis": "inferred"
+  },
   "actor": "",
-  "summary": "IIJ says it analyzed PlugX-related files uploaded to VirusTotal by a Japanese user who was actually infected. The variant has an unusual custom header value and loads through DLL side-loading. When someone connects to an infected computer over RDP with drive redirection enabled, IIJ says it copies itself to the connecting machine. IIJ estimates the infection dates to about February 2025.",
-  "plain": "Japanese firm IIJ studied a version of the PlugX spying malware found on a user in Japan. It can spread to a computer that remotely connects to an infected one with drive sharing on.",
+  "summary": "IIJ says it analyzed files of PlugX, a remote access trojan, uploaded to VirusTotal by a Japanese user who was actually infected. The variant has an unusual custom header value and loads through DLL side-loading. When someone connects to an infected computer over RDP with drive redirection enabled, IIJ says it copies itself to the connecting machine. IIJ estimates the infection dates to about February 2025.",
+  "plain": "Japanese firm IIJ studied a version of PlugX, a remote access trojan, found on a user in Japan. It can spread to a computer that remotely connects to an infected one with drive sharing on.",
   "exec": "IIJ says a PlugX variant can reach machines that connect to an infected host over RDP with drive redirection, so remote sessions can carry it further.",
   "action": "General advice: check endpoints and network logs for the indicators listed in IIJ's post, and turn off RDP drive redirection where it is not needed.",
   "impact": "",
   "products": [],
   "attack": [],
   "cves": [],
-  "tags": ["malware"],
+  "tags": [
+    "malware"
+  ],
   "sources": [
     {
       "name": "IIJ",
@@ -44,5 +54,17 @@
     "note": "IIJ's own research post is the original; two searches found no second publisher reporting it."
   },
   "first_seen": "2026-12-23T04:28:39Z",
-  "updated_at": "2026-12-23T04:28:39Z"
+  "updated_at": "2026-12-23T04:33:56Z",
+  "review": {
+    "state": "corrected",
+    "at": "2026-12-23T04:34:15Z",
+    "first_at": "2026-12-23T04:34:15Z",
+    "note": "stronger than the source: plain called PlugX spying malware; now remote access trojan, as IIJ says, and the summary states it. Date, header, RDP spread, infection estimate quote and action checked against the IIJ post",
+    "flags": [],
+    "categories": [
+      "overstated",
+      "misstated"
+    ]
+  },
+  "qa_checked_at": "2026-12-23T04:34:15Z"
 }

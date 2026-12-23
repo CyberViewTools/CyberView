@@ -1,0 +1,71 @@
+{
+  "job": "sweep-r3",
+  "started_at": "2026-12-23T16:12:53Z",
+  "finished_at": "2026-12-23T16:14:51Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "iOS 27.3.1 HTTPS man-in-the-middle vulnerability CVE certificate validation exploit public December 2026",
+    "iOS 27.3.1 中间人攻击 HTTPS 漏洞 余弦 苹果 证书 CVE"
+  ],
+  "pages_read": [
+    {
+      "url": "https://www.riotimesonline.com/uruguay-midinero-cyberattack-central-bank-monitoring/",
+      "title": "Uruguay Payments App Hit by Cyberattack",
+      "used_in": ""
+    },
+    {
+      "url": "https://www.parentherald.com/articles/237452/20261223/chicago-school-telehealth-breach-hits-115000-students-what-parents-should-do.htm",
+      "title": "Chicago School Telehealth Breach Hits 115,000 Students",
+      "used_in": ""
+    },
+    {
+      "url": "https://www.panewslab.com/zh/articles/01a2a359-488c-7556-9370-5769eee1b386",
+      "title": "PANews: SlowMist founder urges iOS users to upgrade to 27.3.1",
+      "used_in": ""
+    },
+    {
+      "url": "https://support.apple.com/en-us/150281",
+      "title": "About the security content of iOS 27.3.1 and iPadOS 27.3.1",
+      "used_in": "apple-ios-18-7-13-boringssl-certificate-flaw-cve-2026-114015-2026-12"
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-114015",
+      "title": "CVE Program record CVE-2026-114015",
+      "used_in": "apple-ios-18-7-13-boringssl-certificate-flaw-cve-2026-114015-2026-12"
+    },
+    {
+      "url": "https://macworld.com/article/3319163/apple-patches-serious-network-flaw-with-slew-of-iphone-mac-software-updates.html",
+      "title": "Macworld: Apple patches serious network flaw",
+      "used_in": "apple-ios-18-7-13-boringssl-certificate-flaw-cve-2026-114015-2026-12"
+    }
+  ],
+  "added": [],
+  "updated": [
+    "apple-ios-18-7-13-boringssl-certificate-flaw-cve-2026-114015-2026-12",
+    "mi-dinero-uruguay-hack-services-down-2026-12"
+  ],
+  "skipped": [
+    {
+      "title": "Uruguay Payments App Hit by Cyberattack",
+      "url": "https://www.riotimesonline.com/uruguay-midinero-cyberattack-central-bank-monitoring/",
+      "reason": "already on file: midinero-uruguay-cyberattack-services-2026-12"
+    },
+    {
+      "title": "Chicago School Telehealth Breach Hits 115,000 Students",
+      "url": "https://www.parentherald.com/articles/237452/20261223/chicago-school-telehealth-breach-hits-115000-students-what-parents-should-do.htm",
+      "reason": "already on file: chicago-public-schools-hazel-health-vendor-breach-115000-students-2026-12"
+    }
+  ],
+  "open_leads": [
+    {
+      "title": "Possible public exploit for the Apple certificate flaw (HTTPS man-in-the-middle proxy)",
+      "url": "https://sploitus.com/exploit?id=9A69DCF7-65C0-56AD-BB7D-DF04E8438D06",
+      "note": "Not opened: the site refuses automated readers. No readable page confirmed public exploit code for CVE-2026-114015, so no poc-public tag and severity stays 2. Recheck if a primary repository or vendor report appears.",
+      "priority": "medium"
+    }
+  ],
+  "failed_sites": [],
+  "notes": "Stories 1 and 2 were on file (one article page each was opened before the status check; nothing was taken from them). Story 3: extended the CVE-2026-114015 record to cover iOS 27.3.1 and other updates; its possible-duplicate warning against the MobileBackup record is expected (same Apple page, different flaw). Marked mi-dinero-uruguay-hack-services-down-2026-12 as duplicate_of midinero-uruguay-cyberattack-services-2026-12. Worker guard refused two calls: a shell loop with expansion inside quotes (the records were then read with the plain q.mjs get commands the job lists) and a command with output redirection (not retried; file tools used for the edits).",
+  "worker_role": "researcher-deep",
+  "worker_model": "sonnet"
+}

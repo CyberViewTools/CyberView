@@ -1,0 +1,25 @@
+{
+ "job": "review-r3",
+ "started_at": "2026-12-23T16:13:00Z",
+ "finished_at": "2026-12-23T16:14:48Z",
+ "model": "claude-sonnet-5-6",
+ "searches": ["Punto Informatico truffa falso rimborso INPS operatore tempo reale"],
+ "reviewed": [
+  {"id": "adecco-falcon-hacking-claim-2026-12", "verdict": "passed", "note": "Title, date, claimed status, spokesperson statement and headquarters match the watson article."},
+  {"id": "cert-agid-inps-fake-refund-live-operator-phishing-2026-12", "verdict": "flagged", "note": "Source unreachable: Punto Informatico did not load. Summary fixed against CERT-AGID (new wave of a campaign seen in August 2026, not a new campaign); correction file added."},
+  {"id": "nltk-custom-distance-file-read-cve-2026-12831-2026-12", "verdict": "corrected", "note": "Stronger than the source: removed 'Python language-processing' from plain, not in the CVE record."}
+ ],
+ "pages_read": [
+  {"url": "https://www.watson.ch/fr/suisse/technologie/104370457-adecco-aurait-ete-victime-d-une-cyberattaque", "title": "Adecco aurait été victime d'une cyberattaque", "used_in": "adecco-falcon-hacking-claim-2026-12"},
+  {"url": "https://cert-agid.gov.it/news/falso-rimborso-inps-un-operatore-guida-la-vittima-in-tempo-reale/", "title": "Falso rimborso INPS: un operatore guida la vittima in tempo reale", "used_in": "cert-agid-inps-fake-refund-live-operator-phishing-2026-12"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-12831", "title": "CVE-2026-12831 record", "used_in": "nltk-custom-distance-file-read-cve-2026-12831-2026-12"}
+ ],
+ "added": [],
+ "updated": ["cert-agid-inps-fake-refund-live-operator-phishing-2026-12", "nltk-custom-distance-file-read-cve-2026-12831-2026-12"],
+ "skipped": [],
+ "open_leads": [
+  {"title": "Punto Informatico article on the fake INPS refund phishing", "url": "https://www.punto-informatico.it/truffa-falso-rimborso-inps-operatore-tempo-reale/", "note": "Connection reset on every try, so it was not checked. Re-read it or remove it from the event's sources.", "priority": "low"}
+ ],
+ "failed_sites": ["www.punto-informatico.it (connection reset)"],
+ "notes": "No guard refusals. Retries were not spaced by 60 s and 120 s. node scripts/build.mjs --check passed."
+}

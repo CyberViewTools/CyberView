@@ -1,0 +1,33 @@
+{
+  "job": "analyst-2",
+  "started_at": "2026-12-23T16:14:19Z",
+  "finished_at": "2026-12-23T16:16:11Z",
+  "model": "claude-opus-5-6",
+  "searches": [
+    "Movable Type CVE-2026-154040 CVE-2026-144980 Data API vulnerability exploited",
+    "Movable Type 9.3.3 脆弱性 CVE-2026-154040 SQLインジェクション 攻撃 観測 Data API JPCERT-AT-2026-0042"
+  ],
+  "pages_read": [
+    { "url": "https://www.sixapart.jp/movabletype/news/2026/12/22-1100.html", "title": "Six Apart security notice, 22 December 2026", "used_in": "CVE-2026-154040" },
+    { "url": "https://movabletype.org/news/2026/12/mt-933-released.html", "title": "Movable Type 9.3.3 released", "used_in": "CVE-2026-154040" },
+    { "url": "https://movabletype.org/documentation/appendices/release-notes/9.3.3.html", "title": "Movable Type 9.3.3 release notes", "used_in": "CVE-2026-154040" },
+    { "url": "https://movabletype.org/documentation/appendices/release-notes/8.8.9.html", "title": "Movable Type 8.8.9 release notes", "used_in": "" },
+    { "url": "https://www.movabletype.jp/guide/movable-type-security-guide.html", "title": "Movable Type Security Guide", "used_in": "CVE-2026-154040" },
+    { "url": "https://jvn.jp/en/jp/JVN87281170/", "title": "JVN#87281170", "used_in": "CVE-2026-154040" },
+    { "url": "https://www.jpcert.or.jp/english/at/2026/at260042.html", "title": "JPCERT-AT-2026-0042", "used_in": "CVE-2026-154040" },
+    { "url": "https://www.jpcert.or.jp/at/2026/at260042.html", "title": "JPCERT-AT-2026-0042 (Japanese)", "used_in": "CVE-2026-154040" },
+    { "url": "https://cveawg.mitre.org/api/cve/CVE-2026-154040", "title": "CVE Program record", "used_in": "CVE-2026-154040" },
+    { "url": "https://forethreat.com/news/movable-type-9-3-3-security-updates-dec-2026/", "title": "Forethreat on Movable Type 9.3.3", "used_in": "CVE-2026-154040" },
+    { "url": "https://mallory.ai/vulnerabilities/CVE-2026-154040", "title": "Mallory CVE-2026-154040", "used_in": "" }
+  ],
+  "added": ["CVE-2026-154040"],
+  "updated": [],
+  "skipped": [],
+  "open_leads": [
+    { "title": "Movable Type CVE-2026-154040: technical write-up or first exploitation", "url": "https://jvn.jp/en/jp/JVN87281170/", "note": "No researcher write-up and no exploitation of this CVE found on 23 December; only CVE-2026-144980 is reported as attacked. Recheck for a change.", "priority": "medium" },
+    { "title": "Six Apart compromise investigation method", "url": "https://www.jpcert.or.jp/english/at/2026/at260042.html", "note": "JPCERT/CC says Six Apart published a way to check for compromise; the notice as read only says to check access logs for suspicious requests to mt-data-api.cgi. Look for a more detailed page.", "priority": "medium" },
+    { "title": "CVE record lists Movable Type Premium 2.21 as affected", "url": "https://www.cve.org/CVERecord?id=CVE-2026-154040", "note": "Six Apart and JVN list 2.21 as the fixed version. Probably an error in the record, not confirmed; recheck for a correction.", "priority": "low" }
+  ],
+  "failed_sites": [],
+  "notes": "The flaw assigned is not the one reported as attacked: the event on file concerns CVE-2026-144980. Priority set to immediate because the same update fixes the attacked flaw. The job text gives the model as claude-opus-5-5; the model that wrote this is claude-opus-5-6, so that is recorded. Mallory was read but not cited: it says a separate entry of its own describes CVE-2026-144980 as an SQL injection, which JVN contradicts (CWE-203). Pages were read through a fetch tool that summarizes them. The worker guard refused the command 'node scripts/analyst.mjs check CVE-2026-154040' (not on the worker script list), so that check was NOT run; the file was compared by reading with the rules in checkAnalysis (lengths, counts, allowed values, no-code pattern) and no problem was seen. The build check passed, but it reports analysis problems only as warnings and cut its warning list short. The dispatcher should run the analyst check, and the script should be added to the worker list."
+}

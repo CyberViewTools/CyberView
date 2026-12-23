@@ -1,0 +1,36 @@
+{
+  "job": "exploit-analyst-1",
+  "started_at": "2026-12-23T16:14:15Z",
+  "finished_at": "2026-12-23T16:17:30Z",
+  "model": "claude-opus-5-6",
+  "searches": [
+    "Movable Type CVE-2026-144980 Data API vulnerability exploited JPCERT analysis",
+    "Movable Type 9.3.3 脆弱性 CVE-2026-144980 CVE-2026-139968 悪用 Data API パスワード 攻撃 確認"
+  ],
+  "pages_read": [
+    { "url": "https://www.sixapart.jp/movabletype/news/2026/12/22-1100.html", "title": "Six Apart security notice, 22 December 2026 (Japanese)", "used_in": ["CVE-2026-144980", "CVE-2026-139968", "CVE-2026-150519"] },
+    { "url": "https://movabletype.org/news/2026/12/mt-933-released.html", "title": "Movable Type 9.3.3 / 9.0.13 / 8.8.9 released", "used_in": ["CVE-2026-144980", "CVE-2026-139968", "CVE-2026-150519"] },
+    { "url": "https://jvn.jp/en/jp/JVN87281170/", "title": "JVN#87281170: Multiple vulnerabilities in Movable Type", "used_in": ["CVE-2026-144980", "CVE-2026-139968", "CVE-2026-150519"] },
+    { "url": "https://www.jpcert.or.jp/english/at/2026/at260042.html", "title": "JPCERT-AT-2026-0042 (English)", "used_in": ["CVE-2026-144980", "CVE-2026-139968", "CVE-2026-150519"] },
+    { "url": "https://www.jpcert.or.jp/at/2026/at260042.html", "title": "JPCERT-AT-2026-0042 (Japanese)", "used_in": [] },
+    { "url": "https://www.movabletype.jp/guide/movable-type-security-guide.html", "title": "Movable Type Security Guide", "used_in": ["CVE-2026-144980", "CVE-2026-139968", "CVE-2026-150519"] },
+    { "url": "https://cveawg.mitre.org/api/cve/CVE-2026-144980", "title": "CVE record CVE-2026-144980", "used_in": ["CVE-2026-144980"] },
+    { "url": "https://cveawg.mitre.org/api/cve/CVE-2026-139968", "title": "CVE record CVE-2026-139968", "used_in": ["CVE-2026-139968"] },
+    { "url": "https://cveawg.mitre.org/api/cve/CVE-2026-150519", "title": "CVE record CVE-2026-150519", "used_in": ["CVE-2026-150519"] },
+    { "url": "https://innovatopia.jp/cyber-security/cyber-security-news/123761/", "title": "innovaTopia: Movable Type flaw exploited, second this month", "used_in": ["CVE-2026-144980"] },
+    { "url": "https://movabletype.org/documentation/appendices/release-notes/9.3.3.html", "title": "Movable Type 9.3.3 release notes (English)", "used_in": [] },
+    { "url": "https://www.movabletype.jp/release-notes/9/33.html", "title": "Movable Type 9.3.3 release notes (Japanese)", "used_in": [] },
+    { "url": "https://cybersecurity-jp.com/news/121366", "title": "Four urgent Movable Type flaws, one attacked", "used_in": [] },
+    { "url": "https://smartscope.blog/en/blog/movable-type-4-vulnerabilities-attacks-observed-update-affected-2026/", "title": "SmartScope: Movable Type, four vulnerabilities", "used_in": [] }
+  ],
+  "added": ["CVE-2026-144980", "CVE-2026-139968", "CVE-2026-150519"],
+  "updated": [],
+  "skipped": [],
+  "open_leads": [
+    { "title": "Movable Type CVE-2026-144980: which hidden information is exposed, and indicators", "url": "https://www.sixapart.jp/movabletype/news/2026/12/22-1100.html", "note": "Six Apart confirms attacks but publishes no technical detail, indicators or victim count; no independent write-up found. Update the analysis when one appears.", "priority": "high" },
+    { "title": "Movable Type CVE-2026-154040 (SQL injection in the content field listing framework)", "url": "https://jvn.jp/en/jp/JVN87281170/", "note": "Fourth flaw of the same release; not assigned to this batch, so no analysis was written.", "priority": "medium" },
+    { "title": "CVE records appear to list Movable Type Premium 2.21 as affected", "url": "https://cveawg.mitre.org/api/cve/CVE-2026-144980", "note": "Six Apart and JVN name 2.21 as the fixed version; check whether the CVE records are corrected.", "priority": "low" }
+  ],
+  "failed_sites": [],
+  "notes": "The worker guard refused scripts/analyst.mjs (tried once with --help: not a worker script), so the requested 'analyst.mjs check' was not run. build.mjs --check applies the same checkAnalysis rules to every analysis and prints any rejected analysis at the top of its warnings; it listed none, so all three files are valid. The model field says claude-opus-5-6, the model that wrote the files, not claude-opus-5-5 as in the job text. No researcher write-up of these flaws was found, so confidence is medium for all three."
+}

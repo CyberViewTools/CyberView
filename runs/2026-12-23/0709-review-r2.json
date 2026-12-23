@@ -1,0 +1,32 @@
+{
+ "job": "reviewer",
+ "batch": 2,
+ "started_at": "2026-12-23T07:05:00Z",
+ "finished_at": "2026-12-23T07:09:30Z",
+ "model": "claude-sonnet-5-6",
+ "reviewed": [
+  {"id": "trellix-hx-console-critical-flaws-exploited-nki-alert-2026-12", "verdict": "passed", "note": "Checked against NKI, GovCERT Bulgaria, the CVE-2026-13403 record and Rescana."},
+  {"id": "netcore-power-8l-cgi-null-pointer-cve-2026-158148-158151-2026-12", "verdict": "passed", "note": "Checked against all four CVE Program records. The no-cve-meta flag is left for the feeds job."},
+  {"id": "bg-nsi-website-outage-2026-12", "verdict": "corrected", "note": "validation: country BG changed to Bulgaria. No published claim changed, so no correction file."}
+ ],
+ "pages_read": [
+  {"url": "https://nki.gov.hu/figyelmeztetesek/riasztas/riasztas-a-trellix-hx-vegpontvedelmi-platform-kritikus-serulekenysegerol/", "title": "NKI Trellix HX alert", "used_in": "trellix-hx-console-critical-flaws-exploited-nki-alert-2026-12"},
+  {"url": "https://www.govcert.bg/warnings/trellix-hx-console-vuln/", "title": "CERT Bulgaria Trellix HX warning", "used_in": "trellix-hx-console-critical-flaws-exploited-nki-alert-2026-12"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-13403", "title": "CVE-2026-13403 record", "used_in": "trellix-hx-console-critical-flaws-exploited-nki-alert-2026-12"},
+  {"url": "https://www.rescana.com/post/trellix-hx-console-cve-2026-13403-flaw-lets-attackers-run-commands-without-a-login-confirm-hotfixes-now", "title": "Rescana Trellix HX advisory", "used_in": "trellix-hx-console-critical-flaws-exploited-nki-alert-2026-12"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-158148", "title": "CVE-2026-158148 record", "used_in": "netcore-power-8l-cgi-null-pointer-cve-2026-158148-158151-2026-12"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-158149", "title": "CVE-2026-158149 record", "used_in": "netcore-power-8l-cgi-null-pointer-cve-2026-158148-158151-2026-12"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-158150", "title": "CVE-2026-158150 record", "used_in": "netcore-power-8l-cgi-null-pointer-cve-2026-158148-158151-2026-12"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-158151", "title": "CVE-2026-158151 record", "used_in": "netcore-power-8l-cgi-null-pointer-cve-2026-158148-158151-2026-12"},
+  {"url": "https://www.focus-news.net/novini/Bylgaria/NSI-e-stanal-obekt-na-kiberataka-ustanoven-e-probiv-v-sistemite-3076234", "title": "Focus News on the NSI attack", "used_in": "bg-nsi-website-outage-2026-12"},
+  {"url": "https://www.actualno.com/society/na-shestija-den-ot-nsi-priznaha-sajtyt-ne-raboti-zaradi-hakerska-ataka-zasegnati-sa-publichni-danni-news_2679095.html", "title": "Actualno, NSI statement", "used_in": "bg-nsi-website-outage-2026-12"},
+  {"url": "https://www.actualno.com/society/prichina-za-uvolnenie-na-cjaloto-rykovodstvo-peti-den-sajtyt-na-nsi-ne-raboti-podozirat-hakerska-ataka-news_2678656.html", "title": "Actualno, NSI site outage", "used_in": "bg-nsi-website-outage-2026-12"}
+ ],
+ "searches": [],
+ "added": [],
+ "updated": ["bg-nsi-website-outage-2026-12"],
+ "skipped": [],
+ "open_leads": [],
+ "failed_sites": [],
+ "notes": "One first command using a shell loop was refused by the worker guard (expansion inside double quotes); the commands were then run one at a time without expansion. started_at is approximate. build --check passed with hygiene warnings on other events, none of the printed ones on the assigned events."
+}

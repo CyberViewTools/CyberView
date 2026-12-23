@@ -1,17 +1,17 @@
 {
-  "title": "Attackers target Starface phone systems, install malicious modules and read out SIP credentials",
-  "summary": "Borns IT-Blog quotes a Starface notice to partners: targeted attacks on its phone systems have run since Sunday evening, 20 December; unauthorized parties installed malicious modules and SIP credentials were read out. Starface cannot rule out that personal data, such as from caller lists, left the systems. It says it is working on a security update.",
-  "plain": "Attackers broke into Starface business phone systems and installed harmful add-ons, the company's notice says, as quoted by a German blog. Login data for phone lines was read out.",
-  "exec": "Starface says SIP credentials were read out in targeted attacks, so businesses running its phone systems should check them now.",
-  "action": "Starface advises restricting public access to the web interface (ports 80 and 443) by firewall, installing Fluxpunkt's Shield module (updating first on version 9 or older) and renewing credentials.",
+  "title": "Attackers exploit flaws in Starface phone systems to gain root access, heise Security reports",
+  "summary": "heise Security reports that attackers are exploiting security flaws in Starface phone systems to gain root access, with attacks running since 20 December. Starface, quoted by Borns IT-Blog, says unauthorized parties installed malicious modules and read out SIP credentials, and it cannot rule out that personal data left the systems. Starface told heise Security a patch would be available on the evening of 23 December or on Thursday morning.",
+  "plain": "Attackers are using flaws in Starface business phone systems to take full control, heise Security reports. Starface's notice, quoted by a German blog, says login data for phone lines was read out.",
+  "exec": "heise Security says attackers are gaining root access to Starface phone systems, so businesses running them should act now.",
+  "action": "heise Security advises taking the web interface off the internet at once (VPN only) and checking for modules such as PoC18, PoC19 or SysMetrics; Starface advises installing Fluxpunkt's Shield module (updating first on version 9 or older) and renewing credentials.",
   "category": "incident",
   "status": "confirmed",
-  "severity": 2,
+  "severity": 3,
   "date": "2026-12-20",
   "time_basis": "occurred",
   "date_note": "Starface's notice, quoted by Borns IT-Blog on 23 December, says the targeted attacks began on Sunday evening, 20 December 2026.",
   "first_seen": "2026-12-23T05:23:25Z",
-  "updated_at": "2026-12-23T05:23:25Z",
+  "updated_at": "2026-12-23T11:37:13Z",
   "actor": "",
   "org": "Starface",
   "country": "Germany",
@@ -40,6 +40,18 @@
     {
       "url": "https://borncity.com/blog/2026/12/23/sicherheitsluecke-in-starface-telefonanlagen-anlagen-moeglicherweise-kompromittiert/",
       "quote": "seit dem frühen Sonntagabend (20.12.2026) zu gezielten Hackerangriffen"
+    },
+    {
+      "url": "https://www.heise.de/news/Jetzt-handeln-Angriffe-auf-Starface-Telefonanlagen-11570389.html",
+      "quote": "die Angreifer missbrauchen, um sich Root-Zugang zu verschaffen"
+    },
+    {
+      "url": "https://www.heise.de/news/Jetzt-handeln-Angriffe-auf-Starface-Telefonanlagen-11570389.html",
+      "quote": "die Verfügbarkeit eines Patches für den heutigen Abend oder den Donnerstagmorgen angekündigt"
+    },
+    {
+      "url": "https://www.heise.de/news/Jetzt-handeln-Angriffe-auf-Starface-Telefonanlagen-11570389.html",
+      "quote": "Einträge mit Namen wie „PoC18“, „PoC19“ und „SysMetrics“"
     }
   ],
   "sectors": {
@@ -49,7 +61,7 @@
     "basis": "inferred"
   },
   "surface": {
-    "value": "unknown",
+    "value": "web-app",
     "basis": "inferred"
   },
   "source_tier": "established",
@@ -59,12 +71,18 @@
       "url": "https://borncity.com/blog/2026/12/23/sicherheitsluecke-in-starface-telefonanlagen-anlagen-moeglicherweise-kompromittiert/",
       "published": "2026-12-23",
       "read_depth": "full"
+    },
+    {
+      "name": "heise Security",
+      "url": "https://www.heise.de/news/Jetzt-handeln-Angriffe-auf-Starface-Telefonanlagen-11570389.html",
+      "published": "2026-12-23",
+      "read_depth": "full"
     }
   ],
   "validation": {
-    "state": "single_source",
-    "checked_at": "2026-12-23T05:23:25Z",
-    "note": "Only Borns IT-Blog, which quotes Starface's notice to partners, was found. Two searches found no second source and no public notice from Starface."
+    "state": "corroborated",
+    "checked_at": "2026-12-23T11:37:13Z",
+    "note": "Borns IT-Blog (quoting Starface's notice to partners) and heise Security each report the attacks on Starface phone systems. Fluxpunkt's blog, linked by heise, answered 403 and was not read."
   },
   "review": {
     "state": "passed",

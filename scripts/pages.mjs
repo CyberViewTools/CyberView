@@ -25,8 +25,14 @@ export const APPS = {
   "tool-pq": { app: true, nav: "tools", styles: ["apps.css"], scripts: ["pq/pq_web.js", "pq-lib.js", "tool-pq.js"], wasm: true },
   "tool-verify": { app: true, nav: "tools", styles: ["apps.css"], scripts: ["tool-verify.js"] },
 };
-/** Pure: the sitemap for the given day (YYYY-MM-DD). */
-export const sitemapXml = (day) => `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${SITEMAP.map((p) => `  <url><loc>https://cyberview.tools/${p}</loc><lastmod>${day}</lastmod></url>`).join("\n")}\n</urlset>\n`;
+/** Pages whose records are rebuilt with every data push, so the build day is their real change date. */
+const LIVE = ["", "vulnerabilities.html", "library.html", "trends.html", "actors.html", "archive.html"];
+/** Pure: the sitemap. A page carries a change date only when it is known to be true: the build day for the live pages, the
+ *  legal text's own date for privacy and terms, and none for the rest (search engines stop trusting dates that are always today). */
+export const sitemapXml = (day, legal) => {
+  const mod = (p) => (LIVE.includes(p) ? day : p === "privacy.html" || p === "terms.html" ? legal : "");
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${SITEMAP.map((p) => `  <url><loc>https://cyberview.tools/${p}</loc>${mod(p) ? `<lastmod>${mod(p)}</lastmod>` : ""}</url>`).join("\n")}\n</urlset>\n`;
+};
 // document pages: a search header, a contents rail and the sections as a full-width grid of glass panels (site/doc.js)
 export const DOC_PAGES = { about: "Search this page", privacy: "Search the privacy policy", terms: "Search the terms" };
 const SEARCH_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';
@@ -94,7 +100,7 @@ export const xLink = () => `<a class="xlink" href="${xUrl()}" target="_blank" re
 const xSheet = () => `<a class="sheetx" href="${xUrl()}" target="_blank" rel="noopener noreferrer"><span class="xmark" aria-hidden="true">X</span>Follow ${xHandle()}</a>`;
 
 export function footer() {
-  return `<footer class="foot"><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="about.html#corrections">Corrections</a><a href="about.html#security">Report a security issue</a><a href="account.html">Account</a><a href="${xUrl()}" target="_blank" rel="noopener noreferrer">X</a></footer>`;
+  return `<footer class="foot"><a href="./">CyberView</a><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="about.html#corrections">Corrections</a><a href="about.html#security">Report a security issue</a><a href="account.html">Account</a><a href="${xUrl()}" target="_blank" rel="noopener noreferrer">X</a></footer>`;
 }
 
 export function accountsConfig() {
@@ -107,6 +113,9 @@ export function accountsConfig() {
   if (/^sb_secret_/.test(key) || (key.startsWith("eyJ") && /"role"\s*:\s*"service_role"/.test(Buffer.from(key.split(".")[1] || "", "base64url").toString()))) throw new Error("config/accounts.json: that is a SECRET service key; use the public anon key");
   return { on: !!(url && key), url, key, region: String(a.region || "").slice(0, 40), github: a.github_login === true };
 }
+
+/** Pure: a page title with the site's name after it, unless the title already says CyberView. */
+export const fullTitle = (t) => (/\bCyberView\b/.test(t) ? t : `${t} · CyberView`);
 
 export function render(name, body, cfg, page = {}) {
   const title = (body.match(/<!--\s*title:\s*(.+?)\s*-->/) || [])[1] || name;
@@ -125,7 +134,7 @@ export function render(name, body, cfg, page = {}) {
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<title>${esc(title)} · CyberView</title>
+<title>${esc(fullTitle(title))}</title>
 <link rel="canonical" href="https://cyberview.tools/${name}.html">${NOINDEX.includes(name) ? '\n<meta name="robots" content="noindex, follow">' : ""}
 <meta name="description" content="${esc(desc)}">
 <link rel="icon" href="favicon.ico?v=3" sizes="48x48">
@@ -136,7 +145,7 @@ export function render(name, body, cfg, page = {}) {
 <link rel="manifest" href="site.webmanifest">
 <meta property="og:site_name" content="CyberView">
 <meta property="og:type" content="website">
-<meta property="og:title" content="${esc(title)} · CyberView">
+<meta property="og:title" content="${esc(fullTitle(title))}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="https://cyberview.tools/${name}.html">
 <meta property="og:image" content="https://cyberview.tools/og-image.png?v=2">
@@ -153,7 +162,7 @@ export function render(name, body, cfg, page = {}) {
 </head>
 <body>
 <header class="rail" id="rail">
-  <a class="brand" href="./" aria-label="CyberView home"><img src="logo.svg?v=2" alt="Hoot, the CyberView owl" width="32" height="32"></a>
+  <a class="brand" href="./" aria-label="CyberView home"><img src="logo.svg?v=2" alt="CyberView" width="32" height="32"></a>
   ${navMarkup(page.nav || name, "sitenav").replace("</nav>", MORE + "</nav>")}
   <span class="spacer"></span>
   ${xLink()}
@@ -217,11 +226,11 @@ export async function buildPages() {
       }
     }
     if (name === "access") {
-      const { about, numbers, fill } = await import("./about.mjs"), { load, accessSection, problems } = await import("./access.mjs");
+      const { load, accessSection, problems } = await import("./access.mjs");
       let doc = { sources: [] };
       try { doc = load(); } catch (e) { console.warn("access: config/data-access.json unreadable: " + e.message); }
       const bad = problems(doc); if (bad.length) console.warn(`access: ${bad.length} problem(s), those entries left out: ${bad.slice(0, 5).join("; ")}`);
-      body = body.replace("<p data-access-tagline></p>", `<p>${esc(fill(about().tagline, await numbers()))}</p>`).replace("<section data-access-generated></section>", accessSection(doc));
+      body = body.replace("<section data-access-generated></section>", accessSection(doc));
       page = { scripts: ["access.js"] };
     }
     writeFileSync(join(ROOT, "site", `${name}.html`), render(name, body, cfg, page));
@@ -257,7 +266,7 @@ export async function buildPages() {
   // the page list for search engines (robots.txt points at it); every page in it must exist
   const missing = SITEMAP.filter((p) => p && !existsSync(join(ROOT, "site", p)));
   if (missing.length) throw new Error("sitemap: page(s) listed in SITEMAP do not exist: " + missing.join(", "));
-  writeFileSync(join(ROOT, "site", "sitemap.xml"), sitemapXml(new Date().toISOString().slice(0, 10)));
+  writeFileSync(join(ROOT, "site", "sitemap.xml"), sitemapXml(new Date().toISOString().slice(0, 10), cfg.legal_updated));
   out.push("sitemap.xml");
   return out;
 }

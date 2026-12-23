@@ -1,35 +1,71 @@
 {
- "title": "JFrog reports Hugging Face campaign testing attacks on AI model ingestion systems",
- "date": "2026-12-23",
- "date_note": "JFrog's report is dated 23 December 2026; it says the campaign-related repositories were published on 20 December.",
- "category": "report",
- "status": "developing",
- "severity": 2,
- "summary": "JFrog says it identified more than 40 systematically named Hugging Face repositories testing unsafe deserialization with malicious pickle files, SSRF, injection and malformed SafeTensors parsing. According to JFrog, the campaign appears designed to target LoRA model-ingestion systems, with indicators pointing to fal.ai as the intended target. JFrog says it cannot confirm that target was compromised and has not established who the operator is.",
- "plain": "JFrog says someone used Hugging Face to test ways of attacking systems that download and process AI models. It could not confirm that the suspected target, fal.ai, was compromised.",
- "exec": "JFrog's findings suggest services that ingest public AI models can be probed through the model files themselves.",
- "action": "General advice: load untrusted models in isolated environments without stored credentials, and restrict outbound access from services that process them.",
- "attack": ["malicious model repositories", "unsafe deserialization", "server-side request forgery"],
- "products": ["Hugging Face", "SafeTensors"],
- "tags": ["malware"],
- "cves": [],
- "org": "Hugging Face",
- "sectors": {"values": ["information-technology"], "basis": "inferred"},
- "surface": {"value": "cloud-saas", "basis": "inferred"},
- "country": "",
- "place": "Hugging Face (model hosting platform)",
- "pin_type": "none",
- "lat": null,
- "lng": null,
- "geo_basis": "no victim location stated",
- "sources": [
-  {"name": "JFrog Security Research", "url": "https://research.jfrog.com/post/hf-commit-history-exposed-an-attackers-ai-infrastructure-testing-lab/", "published": "2026-12-23"}
- ],
- "evidence": [
-  {"url": "https://research.jfrog.com/post/hf-commit-history-exposed-an-attackers-ai-infrastructure-testing-lab/", "quote": "The investigation identified more than 40 systematically named repositories"}
- ],
- "source_tier": "established",
- "validation": {"state": "single_source", "checked_at": "2026-12-23T16:21:29Z", "note": "Only JFrog's research page was read; two searches found no second publisher."},
- "first_seen": "2026-12-23T16:21:29Z",
- "updated_at": "2026-12-23T16:21:29Z"
+  "title": "JFrog reports Hugging Face campaign testing attacks on AI model ingestion systems",
+  "date": "2026-12-23",
+  "date_note": "JFrog's report is dated 23 December 2026; it says the campaign-related repositories were published on 20 December.",
+  "category": "report",
+  "status": "developing",
+  "severity": 2,
+  "summary": "JFrog says it identified more than 40 systematically named Hugging Face repositories testing unsafe deserialization with malicious pickle files, SSRF, injection and malformed SafeTensors parsing. According to JFrog, the campaign appears designed to target LoRA model-ingestion systems, with indicators pointing to fal.ai as the intended target. JFrog says it cannot confirm that target was compromised and has not established who the operator is.",
+  "plain": "JFrog says someone used Hugging Face to test ways of attacking systems that download and process AI models. It could not confirm that the suspected target, fal.ai, was compromised.",
+  "exec": "JFrog's findings suggest services that ingest public AI models can be probed through the model files themselves.",
+  "action": "General advice: load untrusted models in isolated environments without stored credentials, and restrict outbound access from services that process them.",
+  "attack": [
+    "malicious model repositories",
+    "unsafe deserialization",
+    "server-side request forgery"
+  ],
+  "products": [
+    "Hugging Face",
+    "SafeTensors"
+  ],
+  "tags": [
+    "malware"
+  ],
+  "cves": [],
+  "org": "Hugging Face",
+  "sectors": {
+    "values": [
+      "information-technology"
+    ],
+    "basis": "inferred"
+  },
+  "surface": {
+    "value": "cloud-saas",
+    "basis": "inferred"
+  },
+  "country": "",
+  "place": "Hugging Face (model hosting platform)",
+  "pin_type": "none",
+  "lat": null,
+  "lng": null,
+  "geo_basis": "no victim location stated",
+  "sources": [
+    {
+      "name": "JFrog Security Research",
+      "url": "https://research.jfrog.com/post/hf-commit-history-exposed-an-attackers-ai-infrastructure-testing-lab/",
+      "published": "2026-12-23"
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://research.jfrog.com/post/hf-commit-history-exposed-an-attackers-ai-infrastructure-testing-lab/",
+      "quote": "The investigation identified more than 40 systematically named repositories"
+    }
+  ],
+  "source_tier": "established",
+  "validation": {
+    "state": "single_source",
+    "checked_at": "2026-12-23T16:21:29Z",
+    "note": "Only JFrog's research page was read; two searches found no second publisher."
+  },
+  "first_seen": "2026-12-23T16:21:29Z",
+  "updated_at": "2026-12-23T16:21:29Z",
+  "review": {
+    "state": "passed",
+    "at": "2026-12-23T16:26:21Z",
+    "first_at": "2026-12-23T16:26:21Z",
+    "note": "Compared title, date, the more than 40 repositories figure and quote, LoRA and fal.ai targeting wording, unconfirmed compromise and unknown operator with the JFrog research post of 23 Dec. The action is marked as general advice. Dupes check found only a different JFrog story.",
+    "flags": []
+  },
+  "qa_checked_at": "2026-12-23T16:26:21Z"
 }

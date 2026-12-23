@@ -1,56 +1,56 @@
 {
-  "generated_at": "2026-12-22T13:47:00Z",
-  "date": "2026-12-22",
-  "headline": "Exploited flaws in Mitel, Cisco and Microsoft software need patching before the holidays",
-  "plain_summary": "Mitel, Cisco and Microsoft have fixes for flaws that attackers are already using, so organizations running the affected products should update now. Apple says an iPhone flaw it fixed may have been used against specific targeted people. A popular developer package carried password-stealing code on 22 December, although researchers say a coding error appears to keep it from sending data. Kansas says an AI-driven attack obtained some personal information from its unemployment system, and affected people should watch their accounts.",
+  "generated_at": "2026-12-23T00:59:00Z",
+  "date": "2026-12-23",
+  "headline": "Exploited ServiceNow and Apple iOS flaws have a 25 December US patch deadline",
+  "plain_summary": "ServiceNow and Apple have fixed flaws that carry a US government patch deadline of 25 December; Apple says its flaw may have been used against specific targeted people. Attacks on a Microsoft web software flaw and on Ivanti's service-desk system are confirmed, so their users should act. A developer package carried password-stealing code, although researchers say an error appears to stop it sending data. United Arrows, a Japanese retailer, says information on about 5.42 million people leaked.",
   "items": [
     {
-      "title": "Mitel MiCollab and MiVB SVI flaws are being actively exploited",
-      "why": "Mitel confirms active exploitation of eight flaws, and CISA's deadline to fix them was 21 December.",
-      "action": "Mitel's advisory says MiCollab 10.3 HF1 (10.3.0.105) and MiVB SVI R2.1.0.9-06 correct the issues, and the Dutch NCSC advises installing the updates as soon as possible. Mitel also provides hardening measures, which it notes are service impacting.",
-      "event_id": "mitel-micollab-mivb-svi-misa-2026-0015-exploited-2026-12"
-    },
-    {
-      "title": "Cisco ASA and FTD VPN flaw CVE-2026-131524 under active exploitation",
-      "why": "Cisco rates it critical, says an unauthenticated attacker could run code as root with no workarounds, and CISA's deadline was 19 December.",
-      "action": "Cisco strongly recommends upgrading to a fixed release; use the Cisco Software Checker for release-specific fixes, as Cisco's advisory directs.",
-      "event_id": "cisco-asa-ftd-vpn-rce-cve-2026-131524-exploited-2026-12-16"
-    },
-    {
-      "title": "Microsoft ASP.NET flaw CVE-2026-142748 is being exploited",
-      "why": "The UK's NCSC says it is being exploited, and Huntress has seen 3,247 servers in about 2,945 organizations impacted.",
-      "action": "As the NCSC urges (per Reuters), install Microsoft's security updates; SentinelOne advises a reboot afterwards, as recycling application pools is not enough, and says patching does not remove earlier access.",
-      "event_id": "dotnet-aspnet-cve-2026-142748-ncsc-warning-2026-12"
+      "title": "ServiceNow AI Platform flaw CVE-2026-138442 has a 25 December deadline",
+      "why": "ServiceNow detected limited exploitation; it has updated hosted instances, and CISA lists the flaw as known exploited.",
+      "action": "ServiceNow recommends customers promptly apply the appropriate updates or upgrade to a patched release.",
+      "event_id": "servicenow-ai-platform-sandbox-escape-cve-2026-138442-exploited-2026-12"
     },
     {
       "title": "Apple iOS 27.3.1 fixes MobileBackup flaw CVE-2026-145459",
-      "why": "Apple says it may have been exploited in an extremely sophisticated attack against specific targeted individuals.",
+      "why": "Apple says it may have been exploited against specific targeted individuals, and CISA's deadline to fix it is 25 December.",
       "action": "Apple's notes list the fix in iOS 27.3.1 and iPadOS 27.3.1, which restricts the folders where SQLite databases are processed during backup; install the update.",
       "event_id": "apple-ios-27-3-1-mobilebackup-cve-2026-145459-exploited-2026-12"
     },
     {
+      "title": "Microsoft ASP.NET flaw CVE-2026-142748 is being exploited",
+      "why": "The UK's NCSC reports active exploitation, and by 15 December Huntress had seen at least 3,722 servers in about 3,354 organizations impacted.",
+      "action": "As the NCSC urges (per Reuters), install Microsoft's security updates; SentinelOne advises a reboot afterwards, as recycling application pools is not enough, and says patching does not remove earlier access. Ghana's CSA advises isolating or retiring Windows Server 2012 and 2012 R2.",
+      "event_id": "dotnet-aspnet-cve-2026-142748-ncsc-warning-2026-12"
+    },
+    {
+      "title": "Ivanti suspends cloud ITSM after shared credentials were accessed",
+      "why": "Ivanti says hundreds of customers reported attempted exploitation and it knows of only a handful whose data may have been impacted.",
+      "action": "Ivanti urges rotating shared credentials, prioritizing Exchange, Microsoft Graph and Entra ID, and suggests geofencing China, Hong Kong and Singapore, heise reports. Microsoft advises reviewing service principal sign-ins for unusual activity, per The Hacker News.",
+      "event_id": "ivanti-cloud-itsm-suspended-security-incident-2026-12"
+    },
+    {
+      "title": "Mirth Connect default-credential flaw CVE-2026-128050 exploited",
+      "why": "Unit 42 says it observed exploitation a day after disclosure, including searches for SSH keys, AWS credentials and AI API keys.",
+      "action": "Unit 42 advises upgrading to Mirth Connect 4.7.0, BridgeLink 26.3.1 or an Open Integration Engine release later than 4.6.0, rotating default administrator credentials and hunting for shells spawned by the engine.",
+      "event_id": "unit42-mirth-connect-cve-2026-128050-exploitation-2026-12"
+    },
+    {
       "title": "Official pymilvus 3.0.6 release on PyPI carried a credential stealer",
-      "why": "The package runs the stealer on import, though three research firms say a coding flaw keeps, or appears to keep, it from sending data.",
+      "why": "The stealer runs on import, though three research firms describe a coding flaw that keeps, or appears to keep, it from sending data.",
       "action": "JFrog advises uninstalling pymilvus 3.0.6 or 3.1.0rc122, pinning 3.0.5, purging caches and mirrors, blocking the attacker's server and rotating credentials on hosts and CI jobs that imported the malicious version.",
       "event_id": "pymilvus-pypi-compromise-credential-stealer-2026-12"
     },
     {
-      "title": "Kansas declares disaster after AI-driven attack on unemployment system",
-      "why": "The state says some personal information was obtained, possibly including Social Security numbers or banking details.",
-      "action": "KDOL urges affected people to review bank accounts and credit reports, report suspicious activity to their bank, consider a free credit freeze or fraud alert, and be cautious of unexpected emails, texts or calls asking for personal information.",
-      "event_id": "kansas-kdol-ai-driven-cyberattack-disaster-declaration-2026-12-21"
+      "title": "Proxmox VE console flaws allow code to run as root on the host",
+      "why": "An authenticated user with console access can exploit them, and the researcher says access to a single container's console is enough.",
+      "action": "Apply Proxmox's fixes: spiceterm 3.4.3 and vncterm 1.9.3 or later. Until then, John Jean advises keeping console rights to accounts trusted with the host.",
+      "event_id": "proxmox-ve-spiceterm-vncterm-console-root-2026-12"
     },
     {
-      "title": "Australia's leaders meet over 'unprecedented wave' of cyber incidents",
-      "why": "The Australian Signals Directorate received 1,089 reports from 1 July to 21 December, against 639 a year earlier.",
-      "action": "As National Cabinet endorsed, per the Prime Minister: set up passkeys instead of passwords and turn on multi-factor authentication. Xinhua adds: back up important files.",
-      "event_id": "albanese-leaders-meeting-cyber-wave-xinhua-2026-12-22"
-    },
-    {
-      "title": "Hong Kong SFC issues cyber circulars, including on incident reporting",
-      "why": "RTHK reports licensed institutions should immediately notify the regulator of actual or suspected incidents, even without financial loss.",
-      "action": "As the SFC's circular urges, as relayed by RTHK, notify the SFC immediately of an actual or suspected cybersecurity incident and inform clients promptly.",
-      "event_id": "hk-sfc-three-circulars-cybersecurity-resilience-2026-12-21"
+      "title": "United Arrows says data on about 5.42 million people leaked",
+      "why": "Unauthorized access to online store management and analysis systems exposed data that included names, addresses, hashed passwords and partial card details.",
+      "action": "United Arrows, as reported by CNET Japan, urges people who receive suspicious messages posing as the company to delete them without opening links or attachments.",
+      "event_id": "united-arrows-online-store-data-leak-2026-12"
     }
   ]
 }

@@ -1,0 +1,26 @@
+{
+  "job": "review-r3",
+  "started_at": "2026-12-23T19:03:09Z",
+  "finished_at": "2026-12-23T19:03:39Z",
+  "model": "claude-sonnet-5-6",
+  "reviewed": [
+    {"id": "quantum-catdv-server-cve-2026-156441-account-creation-2026-12-21", "verdict": "corrected", "note": "stronger than the source (exec certainty) and action advice (now the CVE record's upgrade advice)"},
+    {"id": "tenda-fh1201-cve-2026-158537-getwebuserpwd-auth-2026-12", "verdict": "passed", "note": "matches the CVE record; possible duplicate is a different product and CVE"},
+    {"id": "nltk-quadratic-dos-cve-2026-15364-15363-14594-2026-12", "verdict": "passed", "note": "seven CVE records and the changelog line match"}
+  ],
+  "pages_read": [
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-156441", "title": "CVE-2026-156441 record", "used_in": "quantum"},
+    {"url": "https://www.quantum.com/en/service-support/security-bulletins/", "title": "Quantum security bulletins", "used_in": "quantum"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-158537", "title": "CVE-2026-158537 record", "used_in": "tenda"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-15364", "title": "CVE-2026-15364 record", "used_in": "nltk"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-15363", "title": "CVE-2026-15363 record", "used_in": "nltk"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-14594", "title": "CVE-2026-14594 record", "used_in": "nltk"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-14595", "title": "CVE-2026-14595 record", "used_in": "nltk"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-14577", "title": "CVE-2026-14577 record", "used_in": "nltk"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-14579", "title": "CVE-2026-14579 record", "used_in": "nltk"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-14593", "title": "CVE-2026-14593 record", "used_in": "nltk"},
+    {"url": "https://raw.githubusercontent.com/nltk/nltk/develop/ChangeLog", "title": "NLTK ChangeLog", "used_in": "nltk"}
+  ],
+  "open_leads": [],
+  "notes": "Build check passed with hygiene warnings; of the assigned events only Quantum has one (source-published-partial: the bulletin gives only a month). One ls call was refused by the worker guard and not retried. started_at is the time the first correction was stamped."
+}

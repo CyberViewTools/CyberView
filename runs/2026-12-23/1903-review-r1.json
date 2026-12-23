@@ -1,0 +1,30 @@
+{
+  "job": "reviewer",
+  "started_at": "2026-12-23T19:00:00Z",
+  "finished_at": "2026-12-23T19:03:39Z",
+  "model": "claude-sonnet-5-6",
+  "reviewed": [
+    {"id": "fulli-mobilis-database-cyberattack-iban-2026-12", "verdict": "passed", "note": "Title, date, data types, passwords, no customer count and advice match KingofgeeK and L'Automobiliste."},
+    {"id": "kodbox-kodsso-host-header-auth-bypass-cve-2026-158243-2026-12", "verdict": "passed", "note": "Matches VulnCheck advisory and CVE record. Severity left at 2 (reviewers do not upgrade), although CVSS is 9.3 and CISA marks proof of concept."},
+    {"id": "xorux-lpar2rrd-upgrade-code-download-cve-2026-158552", "verdict": "passed", "note": "Matches CVE record, release notes and download page; vendor pages give no publication day, so the source-published-partial warning stays."},
+    {"id": "unicamp-caism-radiotherapy-cyberattack-2026-12", "verdict": "corrected", "note": "surface: endpoint changed to unknown; no source states the way in."}
+  ],
+  "searches": [],
+  "pages_read": [
+    {"url": "https://www.kingofgeek.com/2026/12/cyberattaque-fulli-prelevement-mobilis-iban/", "title": "KingofgeeK on Fulli", "used_in": "fulli-mobilis-database-cyberattack-iban-2026-12"},
+    {"url": "https://lautomobiliste.fr/23/12/2026/cyberattaque-fulli-telepeage-mobilis-donnees-bancaires-vigilance/", "title": "L'Automobiliste on Fulli", "used_in": "fulli-mobilis-database-cyberattack-iban-2026-12"},
+    {"url": "https://www.vulncheck.com/advisories/kodbox-before-1.71.04-authentication-bypass-via-host-header-in-kodsso", "title": "VulnCheck Kodbox advisory", "used_in": "kodbox-kodsso-host-header-auth-bypass-cve-2026-158243-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-158243", "title": "CVE record CVE-2026-158243", "used_in": "kodbox-kodsso-host-header-auth-bypass-cve-2026-158243-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-158552", "title": "CVE record CVE-2026-158552", "used_in": "xorux-lpar2rrd-upgrade-code-download-cve-2026-158552"},
+    {"url": "https://lpar2rrd.com/note800.php", "title": "LPAR2RRD release notes", "used_in": "xorux-lpar2rrd-upgrade-code-download-cve-2026-158552"},
+    {"url": "https://lpar2rrd.com/download.php", "title": "LPAR2RRD download page", "used_in": "xorux-lpar2rrd-upgrade-code-download-cve-2026-158552"},
+    {"url": "https://www.acidadeon.com/campinas/cotidiano/ataque-hacker-afeta-radioterapia-do-caism-da-unicamp/", "title": "ACidade ON on Caism", "used_in": "unicamp-caism-radiotherapy-cyberattack-2026-12"},
+    {"url": "https://canaltech.com.br/seguranca/ataque-hacker-contra-hospital-afeta-sessoes-de-radioterapia-no-interior-de-sp/", "title": "Canaltech on Caism", "used_in": "unicamp-caism-radiotherapy-cyberattack-2026-12"}
+  ],
+  "added": [],
+  "updated": ["unicamp-caism-radiotherapy-cyberattack-2026-12"],
+  "skipped": [],
+  "open_leads": [],
+  "failed_sites": [],
+  "notes": "One worker guard refusal: the first command used a shell loop with a variable inside double quotes; the steps were then run as separate plain node commands. build.mjs --check passed (6003 events valid). started_at is approximate."
+}

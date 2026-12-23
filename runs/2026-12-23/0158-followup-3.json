@@ -1,0 +1,46 @@
+{
+  "job": "followup",
+  "started_at": "2026-12-23T01:56:58Z",
+  "finished_at": "2026-12-23T01:58:01Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "ExpressLRS Configurator 1.8.4 release CVE-2026-155995 CVE-2026-155996 serial monitor multicast DNS authentication fix"
+  ],
+  "pages_read": [
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-155995",
+      "title": "CVE-2026-155995 record",
+      "used_in": "expresslrs-configurator-cve-2026-155995-2026-12"
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-155996",
+      "title": "CVE-2026-155996 record",
+      "used_in": "expresslrs-configurator-cve-2026-155996-2026-12"
+    },
+    {
+      "url": "https://newreleases.io/project/github/ExpressLRS/ExpressLRS-Configurator/release/v1.8.4",
+      "title": "ExpressLRS-Configurator v1.8.4 release notes (copy)",
+      "used_in": "both events"
+    },
+    {
+      "url": "https://flathub.org/en/apps/org.expresslrs.ExpressLRSConfigurator",
+      "title": "ExpressLRS Configurator on Flathub (latest version 1.8.5)",
+      "used_in": ""
+    }
+  ],
+  "added": [],
+  "updated": [
+    "expresslrs-configurator-cve-2026-155995-2026-12",
+    "expresslrs-configurator-cve-2026-155996-2026-12"
+  ],
+  "unchanged_checked": [],
+  "unfinished": [],
+  "skipped": [],
+  "open_leads": [],
+  "failed_sites": [
+    "https://github.com/ExpressLRS/ExpressLRS-Configurator/releases (HTTP 403; no other github.com page was tried)"
+  ],
+  "notes": "Both events gained the 1.8.4 release-note hardening statement (localhost-only local API, fresh auth token per launch), read on NewReleases; the notes give no date for 1.8.4, so that source has no published day. Status, severity and validation unchanged; no correction file, as no published fact changed. The possible-duplicate warnings are settled: the records are different CVEs in different functions (Multicast DNS device list and Serial Monitor) that share a release-notes page. The worker guard refused one Bash command (a heredoc script that would have edited both events) for redirection/substitution; it was not retried, and the edits were made with the file editor.",
+  "worker_role": "followup",
+  "worker_model": "sonnet"
+}

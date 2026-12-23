@@ -3,13 +3,14 @@
   "attack": [],
   "cves": [],
   "products": [
-    "CyberStrikeAI"
+    "CyberStrikeAI",
+    "ARTEX"
   ],
   "severity": 2,
   "status": "confirmed",
   "source_tier": "primary",
   "first_seen": "2026-12-02T15:35:09Z",
-  "updated_at": "2026-12-02T15:35:09Z",
+  "updated_at": "2026-12-23T01:56:58Z",
   "pin_type": "none",
   "validation": {
     "state": "corroborated",
@@ -18,7 +19,7 @@
   },
   "surface": {
     "value": "web-app",
-    "basis": "inferred"
+    "basis": "stated"
   },
   "category": "incident",
   "country": "",
@@ -30,10 +31,10 @@
   "lng": null,
   "geo_basis": "Microsoft does not name the provider or its location.",
   "title": "Microsoft details AI-assisted intrusion at an internet service provider: PHP shells on three peer servers within 13 minutes",
-  "summary": "Microsoft says it investigated an intrusion at an internet service provider where activity across Linux systems was consistent with AI-assisted orchestration. It says the operation uploaded PHP shells to three peer servers within 13 minutes and queried subscriber records about seven minutes after the first recovered command. Microsoft linked the infrastructure to a threat actor-controlled CyberStrikeAI console and names no threat actor.",
-  "plain": "Microsoft says attackers who appear to have used AI help broke into an internet provider's Linux systems. Within 13 minutes they placed PHP shells on three peer servers, and they queried subscriber records.",
+  "summary": "Microsoft says an operator used a public custom PHP application at an internet service provider to run commands on a Linux server, queried subscriber records about seven minutes after the first recovered command and placed PHP shells on three peer servers within 13 minutes. It says activity was consistent with AI-assisted orchestration, but evidence does not show which actions ran through the linked CyberStrikeAI console, later replaced by a modified version of ARTEX.",
+  "plain": "Microsoft says attackers who appear to have used AI help got in through a public web application at an internet provider. Within 13 minutes they placed PHP shells on three peer servers, and they also queried subscriber records.",
   "exec": "Microsoft reports an AI-assisted intrusion at an internet service provider that reached subscriber records, with PHP shells on three peer servers within 13 minutes.",
-  "action": "Microsoft advises reducing application exposure, limiting privileges and downstream trust, and protecting credentials, keys and sessions; its post lists further guidance.",
+  "action": "Microsoft advises removing unneeded internet-facing assets, prioritizing patches for command execution and authentication bypass flaws, rotating credentials after any compromise and limiting outbound traffic from application servers.",
   "tags": [
     "ai-enabled"
   ],
@@ -49,6 +50,11 @@
       "name": "Microsoft Security Blog",
       "url": "https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/",
       "published": "2026-12-01"
+    },
+    {
+      "name": "Microsoft Security Blog",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/21/beyond-artex-what-cyberstrikeai-teaches-defenders-about-agentic-offensive-frameworks/",
+      "published": "2026-12-21"
     },
     {
       "name": "The Hacker News",

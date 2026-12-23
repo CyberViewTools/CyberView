@@ -1,0 +1,30 @@
+{
+  "job": "reviewer",
+  "started_at": "2026-12-23T13:43:31Z",
+  "finished_at": "2026-12-23T13:44:55Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "reviewed": [
+    {"id": "smart-gateways-smart-meter-gateway-cve-2026-158779-default-credentials-2026-12", "verdict": "passed", "note": "Matches both VulnCheck advisories, both CVE records and the Zero Science Lab files. One source has no 'published' day: the file is dated 30 September but does not say it was published then."},
+    {"id": "gofit-gym-customer-data-cyberattack-2026-12", "verdict": "corrected", "note": "Stronger than the source and summary: countries in exec now stated in summary; data list reads 'data such as'; Lusa's account no longer called a quotation."},
+    {"id": "ireland-dog-licence-site-licences-ie-cyberattack-2026-12", "verdict": "corrected", "note": "Stronger than the source: 'national' removed from exec, which was attributed to the council."}
+  ],
+  "pages_read": [
+    {"url": "https://www.vulncheck.com/advisories/smart-gateways-smart-meter-gateway-through-2026120201-default-administrative-credentials", "title": "VulnCheck default credentials advisory", "used_in": "smart-gateways-smart-meter-gateway-cve-2026-158779-default-credentials-2026-12"},
+    {"url": "https://www.vulncheck.com/advisories/smart-gateways-smart-meter-gateway-through-2026120201-stored-xss-via-custom-mqtt-server-input", "title": "VulnCheck stored XSS advisory", "used_in": "smart-gateways-smart-meter-gateway-cve-2026-158779-default-credentials-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-158779", "title": "CVE-2026-158779 record", "used_in": "smart-gateways-smart-meter-gateway-cve-2026-158779-default-credentials-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-158780", "title": "CVE-2026-158780 record", "used_in": "smart-gateways-smart-meter-gateway-cve-2026-158779-default-credentials-2026-12"},
+    {"url": "https://www.zeroscience.mk/codes/smartgateways_xss.txt", "title": "Zero Science Lab XSS file", "used_in": "smart-gateways-smart-meter-gateway-cve-2026-158779-default-credentials-2026-12"},
+    {"url": "https://www.zeroscience.mk/codes/smartgateways_creds.txt", "title": "Zero Science Lab credentials file", "used_in": "smart-gateways-smart-meter-gateway-cve-2026-158779-default-credentials-2026-12"},
+    {"url": "https://eco.sapo.pt/2026/12/23/ginasio-gofit-sofre-ciberataque-que-permitiu-acesso-a-dados-pessoais/", "title": "ECO: GoFit cyberattack (Lusa)", "used_in": "gofit-gym-customer-data-cyberattack-2026-12"},
+    {"url": "https://executivedigest.sapo.pt/ginasio-gofit-sofre-ciberataque-que-permitiu-acesso-a-dados-pessoais/", "title": "Executive Digest: GoFit cyberattack (Lusa)", "used_in": "gofit-gym-customer-data-cyberattack-2026-12"},
+    {"url": "https://jornaleconomico.sapo.pt/noticias/ginasio-gofit-sofre-ciberataque-que-permitiu-acesso-a-dados-pessoais/", "title": "Jornal Económico: GoFit cyberattack (Lusa)", "used_in": "gofit-gym-customer-data-cyberattack-2026-12"},
+    {"url": "https://www.offalyindependent.ie/2026/12/23/dog-licence-site-hit-by-cyber-attack/", "title": "Offaly Independent: dog licence site", "used_in": "ireland-dog-licence-site-licences-ie-cyberattack-2026-12"}
+  ],
+  "added": [],
+  "updated": ["gofit-gym-customer-data-cyberattack-2026-12", "ireland-dog-licence-site-licences-ie-cyberattack-2026-12"],
+  "skipped": [],
+  "open_leads": [],
+  "failed_sites": [],
+  "notes": "The worker guard refused one first call (a shell loop with variable expansion inside double quotes); it was not retried, and the listed scripts were then run as separate plain commands. No correction files: no published fact changed. build.mjs --check passed."
+}

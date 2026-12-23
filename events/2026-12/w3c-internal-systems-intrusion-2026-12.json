@@ -29,7 +29,7 @@
   "summary": "W3C says an attacker who entered through its Nu HTML Checker on 19 and 20 December used SSH keys and passwords found along the way to reach other systems. The attacker copied account password hashes and searched stolen mail for payment, banking and cryptocurrency terms, W3C says; it reset all passwords and has no evidence so far of misuse. The Hacker News reports flaw GHSA-h42g-x9f9-rgvr, rated 9.8, is fixed in 26.12.22.",
   "plain": "W3C, a web standards body, says an attacker broke into some of its internal systems and copied scrambled account passwords. It has reset all account passwords.",
   "exec": "W3C says the attacker copied account password hashes and searched stolen mail for payment terms; it has no evidence so far of misuse.",
-  "action": "Nu HTML Checker operators: upgrade to 26.12.22, or block untrusted access or unsupported schema/preset input (POST too); treat exposed servers as possibly hacked, say The Hacker News and CSO Online. W3C advises changing your W3C and reused passwords and verifying payments.",
+  "action": "Nu HTML Checker operators: upgrade to 26.12.22, or block untrusted access or bad schema/preset input (POST too), CSO Online says; treat exposed servers as possibly compromised, maintainers told users, per The Hacker News. W3C: change reused passwords; verify payments.",
   "impact": "According to W3C, the attacker copied the directory storing account credentials, with passwords in hashed form, and a number of staff and board mailboxes were copied or read. Internal databases including member and participant records, internal documents, support tickets, source code and configurations could be read. W3C says over the next 32 hours the attacker moved to other internal systems, and that the attack spread because a single compromised public service could reach too much of its internal network and some long-standing credentials gave broad access. W3C says the mail searches suggest a financial motive. It says it verified that the attacker did not change W3C specifications or published documents, and has no evidence that the attacker sent email from W3C systems. W3C says an alert about an access token it had not created led it to discover the intrusion on 20 December. It says it has seen no attacker activity since 20 December at 16:40 UTC. The HTML validator and other validator services are offline or suspended. W3C says it has started taking steps to communicate with authorities as legally required. The Hacker News reports the maintainers rate the flaw critical, with a CVSS score of 9.8. Dark Web Informer, reporting the GitHub advisory, says no authentication is required, versions before 26.12.22 are affected, and command-line use is not affected by itself but is exposed if a service passes it untrusted schema URLs. IT-Administrator, reporting the same advisory, says the web service, the vnu.war file and the Docker image are affected; with the Maven artifact (Saxon-HE), Java calls fail but local files can still be read. CSO Online reports that unauthenticated attackers could run commands through the schema and preset parameters, and that the npm package is also exposed. The Hacker News reports the flaw has no CVE identifier.",
   "products": [
     "Nu HTML Checker"
@@ -134,13 +134,17 @@
     }
   ],
   "first_seen": "2026-12-22T15:20:58Z",
-  "updated_at": "2026-12-23T11:56:34Z",
+  "updated_at": "2026-12-23T12:04:10Z",
   "review": {
-    "state": "passed",
-    "at": "2026-12-23T08:39:46Z",
+    "state": "corrected",
+    "at": "2026-12-23T12:04:44Z",
     "first_at": "2026-12-22T15:25:50Z",
-    "note": "compared title, dates, 32 hours, 16:40 UTC, data exposed, password reset, no-misuse statement, advice, 26.12.22 fix, 9.8 score and evidence quotes with the W3C post and status page, The Hacker News, Dark Web Informer, IT-Administrator, IT Home, Brandefense and Daily Security",
-    "flags": []
+    "note": "action advice: CSO Online was credited with advice to treat exposed servers as compromised; only the maintainers, quoted by The Hacker News, give it. Opened all ten sources; dates, figures and status match",
+    "flags": [],
+    "categories": [
+      "action",
+      "attribution"
+    ]
   },
-  "qa_checked_at": "2026-12-23T08:39:46Z"
+  "qa_checked_at": "2026-12-23T12:04:44Z"
 }

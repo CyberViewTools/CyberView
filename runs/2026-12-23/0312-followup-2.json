@@ -1,0 +1,57 @@
+{
+  "job": "followup",
+  "started_at": "2026-12-23T03:11:24Z",
+  "finished_at": "2026-12-23T03:12:23Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "Linksys MR6350 firmware update security advisory December 2026",
+    "CVE-2026-155989 CVE-2026-155991 Linksys MR6350 sct_server fwcc vendor response"
+  ],
+  "pages_read": [
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-155989",
+      "title": "CVE Program record CVE-2026-155989",
+      "used_in": "linksys-mr6350-cve-2026-155989-sct-server-2026-12"
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-155991",
+      "title": "CVE Program record CVE-2026-155991",
+      "used_in": "linksys-mr6350-cve-2026-155991-fwcc-signature-2026-12"
+    },
+    {
+      "url": "https://support.linksys.com/kb/article/578-en/",
+      "title": "MR6350 Downloads, Documents, and User Guide - Linksys Support",
+      "used_in": "both events"
+    },
+    {
+      "url": "https://www.linksys.com/pages/security",
+      "title": "Linksys vulnerability disclosure policy",
+      "used_in": ""
+    },
+    {
+      "url": "https://securityonline.info/cve-watchtower/cve-2026-155991/",
+      "title": "CVE-2026-155991 watch page",
+      "used_in": ""
+    }
+  ],
+  "added": [],
+  "updated": [
+    "linksys-mr6350-cve-2026-155989-sct-server-2026-12",
+    "linksys-mr6350-cve-2026-155991-fwcc-signature-2026-12"
+  ],
+  "unchanged_checked": [],
+  "unfinished": [],
+  "skipped": [],
+  "open_leads": [
+    {
+      "title": "Linksys MR6350 firmware newer than 1.1.3.216943",
+      "url": "https://support.linksys.com/kb/article/578-en/",
+      "note": "Support page listed 1.1.3.216943 on 23 December; check for a newer build or a Linksys statement. Release notes file was not read.",
+      "priority": 3
+    }
+  ],
+  "failed_sites": [],
+  "notes": "Added the Linksys support page (listed firmware) to both events; status, severity and validation unchanged, no correction needed. The worker guard refused one combined call (fuse.mjs list redirected to /tmp, plus q.mjs find Linksys) for redirection; it was not retried, so the stories list and history search were not checked. Remaining validator warnings: the Linksys page shows no publication day, so no 'published' was set; possible-duplicate is the shared support page, and the two events are distinct flaws with separate CVE ids, so both are kept. The CVE records tag their GitHub exploit reference as a broken link while still stating the exploit is public; summaries keep the records' statement.",
+  "worker_role": "followup",
+  "worker_model": "sonnet"
+}

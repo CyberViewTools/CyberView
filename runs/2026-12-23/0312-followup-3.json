@@ -1,0 +1,57 @@
+{
+  "job": "followup",
+  "started_at": "2026-12-23T03:11:30Z",
+  "finished_at": "2026-12-23T03:12:07Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "CVE-2026-156218 Linksys WRT320N get_merge_ipaddr advisory",
+    "CVE-2026-156196 TOTOLINK A720R UploadCustomModule advisory firmware fix",
+    "Linksys WRT320N end of life support page firmware"
+  ],
+  "pages_read": [
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-156218",
+      "title": "CVE Program record CVE-2026-156218",
+      "used_in": "linksys-wrt320n-get-merge-ipaddr-overflow-cve-2026-156218-2026-12"
+    },
+    {
+      "url": "https://gist.github.com/wyxstarry/749ceb02ebbf33e2281f8f33b37974cc",
+      "title": "Researcher gist referenced by CVE-2026-156218",
+      "used_in": ""
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-156196",
+      "title": "CVE Program record CVE-2026-156196",
+      "used_in": "cve-2026-156196-totolink-a720r-uploadcustommodule-2026-12"
+    }
+  ],
+  "added": [],
+  "updated": [],
+  "unchanged_checked": [
+    {
+      "id": "linksys-wrt320n-get-merge-ipaddr-overflow-cve-2026-156218-2026-12",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-156218"
+    },
+    {
+      "id": "cve-2026-156196-totolink-a720r-uploadcustommodule-2026-12",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-156196"
+    }
+  ],
+  "unfinished": [],
+  "skipped": [],
+  "open_leads": [
+    {
+      "title": "CVE-2026-156218: linked exploit gist is dated 4 December 2026",
+      "url": "https://gist.github.com/wyxstarry/749ceb02ebbf33e2281f8f33b37974cc",
+      "note": "The page fetch reported 'Created December 4, 2026', earlier than the record's 19 December disclosure day. Record not changed: the gist is an exploit page and was not added as a public source.",
+      "priority": "low"
+    }
+  ],
+  "failed_sites": [
+    "https://github.com/vuln-1/vuln/blob/main/TOTOLINK/A720R_V4.1.5cu.532_B20210610/report-1.md (403, not retried)",
+    "https://store.linksys.com/Linksys-products-end-of-life.html (redirects to the Linksys front page, not followed)"
+  ],
+  "notes": "Both CVE records now carry CISA's SSVC assessment listing exploitation as 'poc', consistent with the existing public-exploit wording; no change made. No vendor advisory or fix appeared among either record's references or in the search results. The worker guard refused one call (fuse.mjs list redirected to a /tmp file, combined with date) for redirection; the stories list was not retried, so the stories check was not done.",
+  "worker_role": "followup",
+  "worker_model": "sonnet"
+}

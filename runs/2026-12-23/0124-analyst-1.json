@@ -1,0 +1,33 @@
+{
+  "job": "exploit-analyst-1",
+  "started_at": "2026-12-23T01:24:15Z",
+  "finished_at": "2026-12-23T01:26:49Z",
+  "model": "claude-opus-5-6",
+  "searches": [
+    "CVE-2026-151937 DrayTek Vigor DNS response buffer overflow",
+    "DrayTek Vigor 3910 3912 2962 DNS vulnerability December 2026 firmware 4.4.6.4 advisory unauthenticated exploited researchers",
+    "DrayTek security advisory DNS response stack overflow DrayOS CNAME Vigor CERT warning NCSC",
+    "DrayTek Vigor2962 firmware 4.4.6.4 release notes critical upgrade from older than 4.4.6.1 intermediate firmware"
+  ],
+  "pages_read": [
+    { "url": "https://www.draytek.co.uk/support/security-advisories/kb-advisory-vigor-2962-3910-3912-dns-vulnerability-cve-2026-151937", "title": "DrayTek UK advisory", "used_in": "CVE-2026-151937" },
+    { "url": "https://cveawg.mitre.org/api/cve/CVE-2026-151937", "title": "CVE Program record", "used_in": "CVE-2026-151937" },
+    { "url": "https://eqqie.cn/index.php/archives/2104/", "title": "Researcher's write-up (prose summary only)", "used_in": "CVE-2026-151937" },
+    { "url": "https://zeropath.com/blog/cve-2026-151937-draytek-drayos-dns-cname-stack-overflow", "title": "ZeroPath analysis", "used_in": "CVE-2026-151937" },
+    { "url": "https://blog.ostorlab.co/draytek-vigor-dns-rce-cve-2026-151937.html", "title": "Ostorlab analysis", "used_in": "CVE-2026-151937" }
+  ],
+  "added": ["CVE-2026-151937"],
+  "updated": [],
+  "skipped": [
+    { "title": "TheHackerWire page on CVE-2026-151937", "url": "https://www.thehackerwire.com/cve-2026-151937-draytek-vigor2962-buffer-overflow-critical-severity/", "reason": "Read but not used: thin, and says no proof of concept or fix is known, which DrayTek's advisory contradicts" }
+  ],
+  "open_leads": [
+    { "title": "DrayTek 4.4.6.4 release note", "url": "https://www.draytek.nl/storage/DrayTek_Vigor2962_V4.4.6.4_release-note.pdf", "note": "The PDF downloads but its text could not be read here. Confirm the intermediate upgrade version, the downgrade warning and the release date (DrayTek UK says 3 December, Ostorlab says 24 November)", "priority": "medium" },
+    { "title": "Exploitation of CVE-2026-151937", "url": "https://www.draytek.co.uk/support/security-advisories/kb-advisory-vigor-2962-3910-3912-dns-vulnerability-cve-2026-151937", "note": "Proof of concept is public; recheck for confirmed exploitation or a CISA catalogue listing", "priority": "high" }
+  ],
+  "failed_sites": [
+    "https://www.draytek.com.tw/about/security-advisory/ (403)",
+    "https://fw.draytek.co.uk/Vigor%202962/readme_v2962.pdf (connection reset twice; the second try was made without the full 60 s wait)"
+  ],
+  "notes": "The job text asks for model claude-opus-5-5; the model that ran is claude-opus-5-6, so the files name that one. The required 'analyst.mjs check' was refused because the script is not in the guard's WORKER_SCRIPTS list; the job text and the guard need to be brought into line. The same rule (checkAnalysis) runs inside 'build.mjs --check', which prints analysis problems first and printed none. Other refused calls: a directory listing (worker guard) and reading the saved release-note PDF (permission settings); neither was worked around. The exploit repository referenced by the CVE record was not opened."
+}

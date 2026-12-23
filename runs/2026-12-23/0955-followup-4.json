@@ -1,0 +1,51 @@
+{
+  "job": "followup",
+  "started_at": "2026-12-23T09:55:12Z",
+  "finished_at": "2026-12-23T09:56:21Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "Wyden DMARC .gov letter CISA response December 2026",
+    "PickBucket Act Security presigned URL x-amz-copy-source advisory CVE fix"
+  ],
+  "pages_read": [
+    {
+      "url": "https://www.nextgov.com/cybersecurity/2026/12/over-100-gov-domains-lack-full-anti-spoofing-protections-wyden-says/417902/",
+      "title": "Over 100 .gov domains lack full anti-spoofing protections, Wyden says",
+      "used_in": "wyden-letter-dmarc-federal-agencies-2026-12-18"
+    },
+    {
+      "url": "https://www.webdisclosure.com/press-release/act-securitys-pickbucket-disclosure-spurs-fixes-across-s3-compatible-storage-as-minio-users-turn-to-forks-qiqt5WI8ALS",
+      "title": "Act Security press release on PickBucket fixes and MinIO forks",
+      "used_in": "pickbucket-s3-compatible-storage-presigned-copy-flaw-2026-12"
+    },
+    {
+      "url": "https://securityboulevard.com/2026/12/act-security-finds-unfixed-vulnerability-in-minio-a-storage-server-with-1-8-billion-docker-pulls/",
+      "title": "Act Security finds unfixed vulnerability in MinIO",
+      "used_in": ""
+    },
+    {
+      "url": "https://security.openstack.org/ossa/OSSA-2026-030.html",
+      "title": "OSSA-2026-030: Swift S3API header authorization bypass",
+      "used_in": ""
+    }
+  ],
+  "added": [],
+  "updated": [
+    "wyden-letter-dmarc-federal-agencies-2026-12-18",
+    "pickbucket-s3-compatible-storage-presigned-copy-flaw-2026-12"
+  ],
+  "unchanged_checked": [],
+  "unfinished": [],
+  "skipped": [
+    {
+      "title": "OSSA-2026-030: Swift S3API header authorization bypass",
+      "url": "https://security.openstack.org/ossa/OSSA-2026-030.html",
+      "reason": "Dated 28 July 2026 and credited to an NVIDIA reporter, before Act Security's September report; the page does not tie it to PickBucket, so it was not added as a source."
+    }
+  ],
+  "open_leads": [],
+  "failed_sites": [],
+  "notes": "Wyden: added the Nextgov/FCW count of 28 agencies; no response from CISA or the Defense Department beyond declining to comment was found. PickBucket: added Act Security's 15 December press release (open-source MinIO will not be patched; fixed forks). Worker guard refused two calls, neither retried in the same form: a node -e filter on the story list (the plain list command was run instead) and a command with a redirection (only the date command was run afterwards). The story list showed no lead for either event.",
+  "worker_role": "followup",
+  "worker_model": "sonnet"
+}

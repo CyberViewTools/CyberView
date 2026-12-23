@@ -5,10 +5,10 @@
   "category": "vuln",
   "status": "developing",
   "severity": 2,
-  "summary": "Act Security says PickBucket lets someone holding a presigned upload link add an x-amz-copy-source header and copy files they cannot read, as vulnerable servers do not check unsigned headers. Help Net Security reports more than 30 S3-compatible products are affected, including MinIO and Supabase Storage, and five CVEs were assigned. The CVE Program record for CVE-2026-97731 says MinIO through commit 7aac2a2 is affected. Supabase Storage is fixed in v1.89.10.",
-  "plain": "A flaw in more than 30 cloud storage products lets a holder of an upload link copy private files out of a storage bucket, according to Act Security. Several vendors have fixed it.",
+  "summary": "Act Security says PickBucket lets someone holding a presigned upload link add an x-amz-copy-source header to copy files they cannot read. Help Net Security reports more than 30 S3-compatible products are affected, with five CVEs assigned. Act Security says open-source MinIO (affected through commit 7aac2a2, per the CVE Program) will not be patched, though some forks are fixed. Supabase Storage is fixed in v1.89.10.",
+  "plain": "A flaw in more than 30 cloud storage products lets a holder of an upload link copy private files, according to Act Security. Several have fixed it; it says free open-source MinIO will not be patched.",
   "exec": "Act Security says more than 30 S3-compatible storage products are affected, including MinIO; the reach depends on the permissions of the key that signed the upload link.",
-  "action": "Act Security advises limiting the key behind upload links to the access the upload actually needs; apply vendor fixes where listed, such as Supabase Storage v1.89.10.",
+  "action": "Act Security advises limiting the upload-link key to the access the upload needs and moving from open-source MinIO to a fixed fork; apply available fixes, such as Supabase Storage v1.89.10.",
   "attack": [
     "presigned-URL header injection (CopyObject)"
   ],
@@ -38,6 +38,12 @@
       "name": "The Next Web",
       "url": "https://thenextweb.com/news/act-security-pickbucket-vulnerability-storage",
       "published": "2026-12-15"
+    },
+    {
+      "name": "Act Security press release (WebDisclosure)",
+      "url": "https://www.webdisclosure.com/press-release/act-securitys-pickbucket-disclosure-spurs-fixes-across-s3-compatible-storage-as-minio-users-turn-to-forks-qiqt5WI8ALS",
+      "published": "2026-12-15",
+      "read_depth": "full"
     },
     {
       "name": "CVE Program",
@@ -76,7 +82,7 @@
   "lat": 0,
   "lng": 0,
   "first_seen": "2026-12-15T15:53:06Z",
-  "updated_at": "2026-12-21T22:55:43Z",
+  "updated_at": "2026-12-23T09:56:21Z",
   "checked_at": "2026-12-15T15:53:06Z",
   "review": {
     "state": "passed",

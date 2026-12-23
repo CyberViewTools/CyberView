@@ -5,10 +5,10 @@
   "date_note": "AhnLab's ASEC post is dated 17 December and covers 9 to 16 December; the page gives no earlier publication day.",
   "status": "confirmed",
   "severity": 2,
-  "summary": "AhnLab's ASEC blog says the webshell files it collected totalled 7,366 from 9 to 16 December. It reports that in a seven-day honeypot, 3,451 attack requests came from 77 IPs. ASEC says Microsoft released a security update for NemesIIS (CVE-2026-142748) on 8 December, and that attacks had not declined a week later.",
+  "summary": "AhnLab's ASEC blog says the webshell files it collected totalled 7,366 from 9 to 16 December. It reports that in a seven-day honeypot, 3,451 attack requests came from 77 IPs. ASEC says Microsoft released a security update for NemesIIS (CVE-2026-142748) on 8 December, and that attacks had not declined a week later. ReliaQuest advises also installing Microsoft's 10 December update for CVE-2026-105519, restarting, and rotating all shared ASP.NET machine keys.",
   "plain": "Security firm AhnLab says it collected 7,366 webshells from 9 to 16 December in NemesIIS attacks, and that attacks had not declined a week after Microsoft's security update.",
   "exec": "AhnLab says attacks using NemesIIS (CVE-2026-142748) on IIS servers had not declined a week after Microsoft's 8 December update.",
-  "action": "AhnLab advises applying Microsoft's 8 December 2026 .NET Framework update, blocking or restricting outside access to IIS servers that need not be exposed, and checking for recently created or changed webshell-like files.",
+  "action": "AhnLab advises applying Microsoft's 8 December update, restricting outside access to IIS servers that need not be exposed and checking for changed webshell-like files. ReliaQuest advises also installing the 10 December update, restarting, and rotating all shared ASP.NET machine keys.",
   "evidence": [
     {
       "url": "https://asec.ahnlab.com/ko/97157/",
@@ -25,6 +25,12 @@
       "url": "https://asec.ahnlab.com/ko/97157/",
       "published": "2026-12-17",
       "read_depth": "full"
+    },
+    {
+      "name": "ReliaQuest",
+      "url": "https://reliaquest.com/blog/nemesiis-cve-2026-142748-how-to-detect-and-contain-iis-attacks/",
+      "published": "2026-12-22",
+      "read_depth": "full"
     }
   ],
   "org": "AhnLab",
@@ -39,7 +45,8 @@
     "IIS"
   ],
   "cves": [
-    "CVE-2026-142748"
+    "CVE-2026-142748",
+    "CVE-2026-105519"
   ],
   "attack": [
     "rce",
@@ -62,11 +69,11 @@
   "validation": {
     "state": "single_source",
     "checked_at": "2026-12-17T06:53:00Z",
-    "note": "Only AhnLab's own ASEC post was read; the figures are AhnLab's. Many other NemesIIS reports are on file."
+    "note": "The figures are only AhnLab's, from its ASEC post. ReliaQuest's post is cited for its own update and key rotation advice."
   },
   "source_tier": "primary",
   "first_seen": "2026-12-17T06:53:00Z",
-  "updated_at": "2026-12-19T15:21:13Z",
+  "updated_at": "2026-12-23T01:31:27Z",
   "review": {
     "state": "passed",
     "at": "2026-12-19T15:29:45Z",

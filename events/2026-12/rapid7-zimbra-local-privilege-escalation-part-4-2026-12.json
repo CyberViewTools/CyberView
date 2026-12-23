@@ -14,7 +14,7 @@
   "status": "developing",
   "source_tier": "established",
   "first_seen": "2026-12-17T15:07:03Z",
-  "updated_at": "2026-12-23T15:28:27Z",
+  "updated_at": "2026-12-23T15:34:07Z",
   "pin_type": "none",
   "validation": {
     "state": "single_source",
@@ -35,7 +35,7 @@
   "lng": null,
   "geo_basis": "no location: a software flaw reported by Rapid7; the page states no place",
   "title": "Rapid7 details four Zimbra Collaboration Suite local privilege escalation flaws, with public PoCs; three have no public fix",
-  "summary": "Rapid7 describes four local privilege escalation flaws that let the zimbra account reach root, with proof-of-concept exploits in its public tracker. Its table marks CVE-2026-50057, CVE-2026-50056 and CVE-2026-93645 \"No public fix as of 10.1.23\". Zimbra's advisory page lists CVE-2026-93640 as fixed in 10.1.23, but Rapid7 says that fix is incomplete. Rapid7 says all four remain exploitable on ZCS 10.1.22.",
+  "summary": "Rapid7 describes four local privilege escalation flaws that let the zimbra account reach root, with proof-of-concept exploits in its public tracker. Its table marks CVE-2026-50057, CVE-2026-50056 and CVE-2026-93645 \"No public fix as of 10.1.23\". Zimbra's advisory page lists CVE-2026-93640 as fixed in 10.1.23, but Rapid7 says that fix is incomplete. Rapid7 says ZCS 10.1.22 did not fix these four findings.",
   "plain": "Rapid7 published details and proof-of-concept code for four Zimbra flaws that let a local zimbra account become root. Rapid7 says three have no public fix and one is only partly fixed in 10.1.23.",
   "exec": "Rapid7 says four Zimbra flaws allow root access from the zimbra account, with public PoCs and no complete fix as of 10.1.23.",
   "action": "Rapid7 reports that a restricted sudo rule for the statistics monitor blocked the tested log-path attacks on 10.1.22; it says a complete fix for CVE-2026-93640 must also protect the configuration from replacement.",
@@ -65,23 +65,28 @@
   "evidence": [
     {
       "url": "https://www.rapid7.com/blog/post/ve-zimbra-privilege-escalation-and-email-to-root-part-4",
-      "quote": "All four flaws remain exploitable on ZCS 10.1.22."
+      "quote": "ZCS 10.1.22 also shipped that day, updating NGINX without fixing these four local findings."
     },
     {
       "url": "https://www.rapid7.com/blog/post/ve-zimbra-privilege-escalation-and-email-to-root-part-4",
-      "quote": "No public fix as of 10.1.23."
+      "quote": "No public fix as of 10.1.23"
     }
   ],
   "review": {
-    "state": "passed",
-    "at": "2026-12-17T15:10:56Z",
+    "state": "corrected",
+    "at": "2026-12-23T15:34:19Z",
     "first_at": "2026-12-17T15:10:56Z",
-    "note": "Compared title, summary, CVE statuses, 10.1.22/10.1.23 wording, PoC claim, sudo advice, date and evidence quotes against Rapid7 post; single_source is correct",
+    "note": "stronger than the source: an evidence quote saying all four flaws remain exploitable on ZCS 10.1.22 was not found on the Rapid7 post; summary and evidence now say 10.1.22 did not fix the four findings. Compared CVE statuses, 10.1.23 wording, PoCs, sudo advice and date with Rapid7 and the Zimbra advi",
     "flags": [
-      "no-cve-meta"
+      "source-published-partial"
+    ],
+    "categories": [
+      "overstated",
+      "action",
+      "figure"
     ]
   },
-  "qa_checked_at": "2026-12-17T15:10:56Z",
+  "qa_checked_at": "2026-12-23T15:34:19Z",
   "cve_meta": [
     {
       "id": "CVE-2026-50057",

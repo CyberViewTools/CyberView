@@ -1,0 +1,42 @@
+{
+  "job": "review-r3",
+  "started_at": "2026-12-23T15:02:02Z",
+  "finished_at": "2026-12-23T15:03:26Z",
+  "model": "claude-sonnet-5-6",
+  "reviewed": [
+    {
+      "id": "cert-fr-offensive-agentic-environments-threat-report-2026-12",
+      "verdict": "passed",
+      "note": "Title, date, C4 members, incidents, mass compromises and basic measures match the CERT-FR page; disconnection and continuity advice match Clubic. The CERT-FR PDF was not read."
+    },
+    {
+      "id": "southgobi-resources-ransomware-incident-2026-12",
+      "verdict": "corrected",
+      "note": "Stronger than the source: 'confidential files' changed to 'confidential data' in title and plain. Summary mismatch: exec restated without the 'business may be affected' point the summary lacks. No correction file: wording only, no fact changed."
+    },
+    {
+      "id": "andreyev-treason-sentence-cyberattack-allegation-zabaykalsky-2026-12",
+      "verdict": "corrected",
+      "note": "Sector: communications changed to commercial-facilities (media) for the regional publication."
+    }
+  ],
+  "searches": [],
+  "pages_read": [
+    {"url": "https://www.cert.cyber.gouv.fr/cti/CERTFR-2026-CTI-011/", "title": "CERTFR-2026-CTI-011", "used_in": "cert-fr-offensive-agentic-environments-threat-report-2026-12"},
+    {"url": "https://www.clubic.com/actualite-645652-face-a-la-crainte-des-agents-ia-anssi-et-dgse-demandent-de-se-preparer-a-couper-internet.html", "title": "Clubic on the C4 note", "used_in": "cert-fr-offensive-agentic-environments-threat-report-2026-12"},
+    {"url": "https://www.finanznachrichten.de/nachrichten-2026-12/70459682-southgobi-resources-ltd-southgobi-announces-cybersecurity-incident-200.htm", "title": "SouthGobi Announces Cybersecurity Incident", "used_in": "southgobi-resources-ransomware-incident-2026-12"},
+    {"url": "https://www.pr-inside.com/southgobi-announces-cybersecurity-incident-r5256497.htm", "title": "SouthGobi Announces Cybersecurity Incident (copy)", "used_in": "southgobi-resources-ransomware-incident-2026-12"},
+    {"url": "https://www.mediafax.ro/stirile-zilei/un-jurnalist-din-rusia-a-fost-condamnat-la-13-ani-de-inchisoare-pentru-tradare-in-favoarea-ucrainei-23864963", "title": "Mediafax on the Andreyev sentence", "used_in": "andreyev-treason-sentence-cyberattack-allegation-zabaykalsky-2026-12"},
+    {"url": "https://zona.media/news/2026/12/18/andreev", "title": "Mediazona on the Andreyev sentence", "used_in": "andreyev-treason-sentence-cyberattack-allegation-zabaykalsky-2026-12"},
+    {"url": "https://novayagazeta.eu/articles/2026/12/19/byvshego-vneshtatnogo-korrespondenta-radio-svoboda-prigovorili-k-13-godam-kolonii-po-delu-o-gosizmene-news", "title": "Novaya Gazeta Europe on the Andreyev sentence", "used_in": "andreyev-treason-sentence-cyberattack-allegation-zabaykalsky-2026-12"}
+  ],
+  "added": [],
+  "updated": [
+    "southgobi-resources-ransomware-incident-2026-12",
+    "andreyev-treason-sentence-cyberattack-allegation-zabaykalsky-2026-12"
+  ],
+  "skipped": [],
+  "open_leads": [],
+  "failed_sites": [],
+  "notes": "Pages were read through the fetch tool, which returns short excerpts; evidence quotes were matched against those excerpts. The worker guard refused one combined command (helper script written to /tmp with redirection); it was not retried, and the edits were made with the file editing tool instead. build.mjs --check passed (309 hygiene warnings; the printed ones concern other events)."
+}

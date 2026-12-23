@@ -18,18 +18,18 @@
   },
   "surface": {
     "value": "identity",
-    "basis": "inferred"
+    "basis": "stated"
   },
   "lat": 36.5,
   "lng": 127.8,
   "geo_basis": "Country only: the page names no city for the company",
   "pin_type": "country",
   "actor": "",
-  "summary": "Boannews reports that Korea Credit Card Payment (KOCES) gave notice of outside unauthorized access to its SmartRPA merchant settlement system on 12 December, detected on 16 December. Leaked items confirmed so far include customer numbers, names, card numbers and cash-receipt mobile numbers. Card numbers were encrypted, but Boannews says decryption functions ran alongside the data, raising exposure concerns. The company also texted victims that patient numbers leaked at Ilsan Paik Hospital.",
-  "plain": "A Korean card payment company said outsiders got into a system it uses to settle merchant payments. Names, card numbers and phone numbers were among the data leaked.",
-  "exec": "A card payment firm's merchant settlement system was accessed from outside; names and card numbers leaked, and Boannews reports concern that encrypted numbers could be exposed.",
-  "action": "The company urges caution about voice phishing and text scams posing as this incident, unclear texts or emails and suspicious links, Boannews reports.",
-  "impact": "Customer numbers, names, card numbers and cash-receipt mobile numbers leaked; the company's notice did not give the scale, Boannews reports.",
+  "summary": "Korea Credit Card Payment (KOCES) gave notice of outside access to its SmartRPA merchant settlement system on 12 December, detected 16 December, Boannews and DailySecu report. DailySecu says an administrator account was taken over. Leaked data includes names, card numbers and mobile numbers, plus patient data tied to Seoul Paik (DailySecu) and Ilsan Paik (Boannews) hospitals. A decryption function ran, so original card numbers may be exposed; the scale is undisclosed.",
+  "plain": "A Korean card payment company said outsiders got into a system it uses to settle merchant payments. Names, card numbers, phone numbers and some hospital patient data leaked, news reports say.",
+  "exec": "A payment firm's settlement system was accessed from outside; names, card numbers and hospital patient data leaked, and original card numbers may be exposed, news reports say.",
+  "action": "The company urges caution about phishing calls and texts posing as this incident, Boannews reports; DailySecu advises checking card transactions and reporting unfamiliar charges to the card issuer.",
+  "impact": "Customer numbers, names, card numbers, cash-receipt mobile numbers and hospital patient data leaked; the scale is undisclosed, DailySecu reports.",
   "attack": [
     "Unauthorized external access"
   ],
@@ -38,7 +38,8 @@
   ],
   "tags": [
     "data-breach",
-    "identity"
+    "identity",
+    "third-party"
   ],
   "cves": [],
   "sources": [
@@ -47,6 +48,11 @@
       "url": "https://www.boannews.com/news/articleView.html?idxno=148203",
       "published": "2026-12-23",
       "read_depth": "full"
+    },
+    {
+      "name": "DailySecu",
+      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210469",
+      "published": "2026-12-23"
     }
   ],
   "evidence": [
@@ -57,12 +63,12 @@
   ],
   "source_tier": "established",
   "validation": {
-    "state": "single_source",
-    "checked_at": "2026-12-23T09:08:12Z",
-    "note": "Only Boannews read; it relays the company's notice. koces.com did not load, and two searches (Korean and English) found no second source."
+    "state": "corroborated",
+    "checked_at": "2026-12-23T11:25:56Z",
+    "note": "Boannews and DailySecu each report the SmartRPA intrusion and the leak, citing the company's notice."
   },
   "first_seen": "2026-12-23T09:08:12Z",
-  "updated_at": "2026-12-23T09:08:12Z",
+  "updated_at": "2026-12-23T11:25:56Z",
   "review": {
     "state": "passed",
     "at": "2026-12-23T09:12:52Z",

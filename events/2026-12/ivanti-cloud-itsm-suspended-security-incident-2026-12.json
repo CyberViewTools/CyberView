@@ -1,5 +1,5 @@
 {
-  "action": "Ivanti urges rotating shared credentials, prioritizing Exchange, Microsoft Graph and Entra ID, and suggests geofencing China, Hong Kong and Singapore, heise reports. Microsoft advises reviewing service principal sign-ins for unusual activity, per The Hacker News.",
+  "action": "Microsoft advises disabling sign-in for the affected service principal and rotating exposed credentials, including those found in accessed messages. Ivanti urges rotating shared credentials, prioritizing Exchange, Microsoft Graph and Entra ID, heise reports.",
   "actor": "",
   "attack": [],
   "category": "incident",
@@ -33,7 +33,7 @@
   "org": "Ivanti",
   "pin_type": "hq",
   "place": "South Jordan, Utah",
-  "plain": "Ivanti switched off its cloud help-desk service after attackers reached a store of shared credentials. Ivanti says hundreds of customers reported attempted exploitation, and it knows of only a handful whose data may be affected.",
+  "plain": "Ivanti switched off its cloud help-desk service after attackers reached shared credentials. Microsoft says the intruder searched mailboxes for passwords. Ivanti knows of only a handful of customers whose data may be affected.",
   "products": [
     "Ivanti ITSM (cloud)"
   ],
@@ -41,6 +41,12 @@
   "severity": 2,
   "source_tier": "established",
   "sources": [
+    {
+      "name": "Microsoft Security Blog",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/",
+      "published": "2026-12-22",
+      "read_depth": "full"
+    },
     {
       "name": "Ivanti status page",
       "url": "https://status.ivanticloud.com/incidents/7s1snlgcr914",
@@ -88,14 +94,14 @@
     }
   ],
   "status": "confirmed",
-  "summary": "Ivanti suspended cloud ITSM, saying attackers accessed a shared-credential database. Ivanti attributes the activity to AI tools, including ARTEX, and Microsoft tracks an AI-assisted campaign against Ivanti's Entra ID integrations as Storm-3429, The Hacker News reports. Heise reports unusual activity was first seen on 17 December. Ivanti says hundreds of customers reported attempted exploitation, knows of only a handful whose data may have been impacted and reports no evidence of a zero-day.",
+  "summary": "Ivanti suspended cloud ITSM, saying attackers accessed a shared-credential database, and attributes the activity to AI tools, including ARTEX, The Hacker News reports. Microsoft, which tracks the campaign as Storm-3429, says the actor searched mailboxes for passwords and secrets. Ivanti says hundreds of customers reported attempted exploitation, knows of only a handful whose data may have been impacted and reports no evidence of a zero-day.",
   "tags": [
     "ai-enabled",
     "cloud",
     "identity"
   ],
   "title": "Ivanti suspends cloud ITSM after attackers access shared credentials",
-  "updated_at": "2026-12-23T08:07:22Z",
+  "updated_at": "2026-12-23T11:25:49Z",
   "validation": {
     "state": "corroborated",
     "checked_at": "2026-12-22T03:44:34Z",

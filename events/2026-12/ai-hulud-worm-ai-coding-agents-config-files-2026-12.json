@@ -32,17 +32,25 @@
     "value": "unknown",
     "basis": "inferred"
   },
-  "summary": "Security firm Air Security detailed a new self-replicating virus it calls AI-Hulud, TechCrunch reported. According to TechCrunch, it spreads through the configuration files that AI coding agents read when a session starts. TechCrunch says its reach so far is limited to 385 repositories across 50 accounts. The Elec (Korea), citing Air Security, says files were inserted into 345 repositories of 39 accounts in 44 minutes on 7 December.",
-  "plain": "A researcher-reported worm hides in the settings files AI coding assistants read. According to TechCrunch, it has so far reached 385 repositories across 50 accounts.",
-  "exec": "Air Security says AI agent configuration files in shared repositories can spread a worm; TechCrunch says 385 repositories across 50 accounts are affected so far.",
-  "action": "No action needed; for awareness. Air's CTO Niv Hoffman is quoted saying the same choke points built for classic software need to be built for agent files.",
+  "summary": "Air Security reports a self-replicating virus, AI-Hulud, spreading through configuration files that AI coding agents read when a session starts. Air says 385 repositories across about 50 hijacked accounts are affected so far, including 345 hit within 44 minutes on 7 December. A developer writing on Zenn says that in their test of one Claude Code version, claude -p ran repository hooks without a trust prompt.",
+  "plain": "A researcher-reported worm hides in the settings files AI coding assistants read. Air Security says it has so far affected 385 repositories across about 50 accounts.",
+  "exec": "Air Security says AI agent configuration files in shared repositories can spread a worm, with 385 repositories across about 50 accounts affected so far.",
+  "action": "Air Security advises checking a machine before revoking any token, since revocation may trigger a home-folder wipe, then rotating from a clean device and deleting injected files last. The Zenn developer advises using --setting-sources user with claude -p.",
   "validation": {
     "state": "primary",
-    "checked_at": "2026-12-16T05:25:00Z",
-    "note": "Air Security's own post (the researcher's report) was read and loads; TechCrunch and The Elec relay it. The post's later text gives 'more than 400 repositories in about 50 accounts' by 10 December, against 385 in TechCrunch."
+    "checked_at": "2026-12-23T10:30:17Z",
+    "note": "Air Security's own post (the researcher's report) was read; TechCrunch and The Elec relay it. The post gives 385 repositories across about 50 accounts and, later in its text, more than 400 by 10 December. The claude -p test is one developer's, on Zenn."
   },
   "source_tier": "primary",
   "evidence": [
+    {
+      "url": "https://air.security/blog-posts/ai-hulud",
+      "quote": "385 repositories across about 50 hijacked accounts are affected so far"
+    },
+    {
+      "url": "https://air.security/blog-posts/ai-hulud",
+      "quote": "On the night of 7 December alone the files landed in 345 repositories in 44 minutes"
+    },
     {
       "url": "https://www.thelec.kr/news/articleView.html?idxno=66914",
       "quote": "에어 시큐리티는 12월 7일 오후(현지 시각) 단 44분 동안 39개 계정의 345개 저장소에 관련 파일이 삽입된 사례를 확인했다."
@@ -67,10 +75,15 @@
       "name": "The Elec (Korea)",
       "url": "https://www.thelec.kr/news/articleView.html?idxno=66914",
       "published": "2026-12-16"
+    },
+    {
+      "name": "Zenn (developer kensaurus)",
+      "url": "https://zenn.dev/kensaurus/articles/6e2853b592f708",
+      "published": "2026-12-22"
     }
   ],
   "first_seen": "2026-12-16T00:39:25Z",
-  "updated_at": "2026-12-16T05:25:00Z",
+  "updated_at": "2026-12-23T10:30:17Z",
   "review": {
     "state": "corrected",
     "at": "2026-12-16T05:25:05Z",

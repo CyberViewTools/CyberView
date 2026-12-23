@@ -26,11 +26,11 @@
   "geo_basis": "Country-level pin for the organization's headquarters country; the pages read state no location.",
   "pin_type": "country",
   "actor": "",
-  "summary": "W3C says an attacker accessed part of its internal infrastructure on 19 and 20 December through a vulnerability in its Nu HTML Checker, then over the next 32 hours moved to other systems. The attacker copied account password hashes and searched stolen mail for payment, banking and cryptocurrency terms, W3C says; it reset all passwords and has no evidence so far of misuse. The Hacker News reports the flaw, GHSA-h42g-x9f9-rgvr, is fixed in version 26.12.22.",
+  "summary": "W3C says an attacker accessed part of its internal infrastructure on 19 and 20 December through a vulnerability in its Nu HTML Checker, then over the next 32 hours moved to other systems. The attacker copied account password hashes and searched stolen mail for payment, banking and cryptocurrency terms, W3C says; it reset all passwords and has no evidence so far of misuse. The Hacker News reports flaw GHSA-h42g-x9f9-rgvr, rated 9.8, is fixed in 26.12.22.",
   "plain": "W3C, a web standards body, says an attacker broke into some of its internal systems and copied scrambled account passwords. It has reset all account passwords.",
   "exec": "W3C says the attacker copied account password hashes and searched stolen mail for payment terms; it has no evidence so far of misuse.",
-  "action": "The Hacker News reports the maintainers' advice: Nu HTML Checker operators should upgrade to version 26.12.22 and treat an exposed server as possibly compromised. W3C advises changing your W3C password and any reused copy, and watching for phishing.",
-  "impact": "According to W3C, the attacker copied the directory storing account credentials, with passwords in hashed form, and a number of staff and board mailboxes were copied or read. Internal databases including member and participant records, internal documents, support tickets, source code and configurations could be read. W3C says it has seen no attacker activity since 20 December at 16:40 UTC. The HTML validator and other validator services are offline or suspended.",
+  "action": "The Hacker News reports the maintainers' advice: Nu HTML Checker operators should upgrade to 26.12.22, or meanwhile keep untrusted clients away or filter requests by proxy, and treat an exposed server as possibly compromised. W3C advises changing your W3C password and any reused copy, and watching for phishing.",
+  "impact": "According to W3C, the attacker copied the directory storing account credentials, with passwords in hashed form, and a number of staff and board mailboxes were copied or read. Internal databases including member and participant records, internal documents, support tickets, source code and configurations could be read. W3C says it has seen no attacker activity since 20 December at 16:40 UTC. The HTML validator and other validator services are offline or suspended. W3C says it has started taking steps to communicate with authorities as legally required. The Hacker News reports the maintainers rate the flaw critical, with a CVSS score of 9.8. Dark Web Informer, reporting the GitHub advisory, says no authentication is required and versions before 26.12.22 are affected.",
   "products": [
     "Nu HTML Checker"
   ],
@@ -73,13 +73,19 @@
       "url": "https://brandefense.io/security-news/w3c-html-validator-breach-response/",
       "published": "2026-12-22",
       "read_depth": "summary"
+    },
+    {
+      "name": "Dark Web Informer",
+      "url": "https://darkwebinformer.com/w3c-breached-through-critical-nu-html-checker-rce-flaw/",
+      "published": "2026-12-22",
+      "read_depth": "summary"
     }
   ],
   "source_tier": "primary",
   "validation": {
     "state": "corroborated",
-    "checked_at": "2026-12-22T18:19:05Z",
-    "note": "W3C (primary source: blog post and status page), IT Home (China) and The Hacker News each state the intrusion; the latter two relay W3C's account. The fixed version is from The Hacker News; the GitHub advisory could not be read."
+    "checked_at": "2026-12-23T00:21:09Z",
+    "note": "W3C (primary source: blog post and status page), IT Home (China) and The Hacker News each state the intrusion; the latter two relay W3C's account. The fixed version and score are from The Hacker News, authentication and affected versions from Dark Web Informer; the GitHub advisory could not be read."
   },
   "evidence": [
     {
@@ -97,10 +103,14 @@
     {
       "url": "https://www.w3.org/blog/2026/security-incident-of-19-20-december-2026/",
       "quote": "We have seen no attacker activity since 20 December at 16:40 UTC."
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/hacker-breaches-w3c-via-critical-html.html",
+      "quote": "They rate it critical, with a CVSS score of 9.8."
     }
   ],
   "first_seen": "2026-12-22T15:20:58Z",
-  "updated_at": "2026-12-22T21:21:25Z",
+  "updated_at": "2026-12-23T00:21:09Z",
   "review": {
     "state": "passed",
     "at": "2026-12-22T21:27:23Z",

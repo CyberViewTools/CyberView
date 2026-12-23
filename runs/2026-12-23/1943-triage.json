@@ -1,0 +1,20 @@
+{
+  "job": "triage",
+  "started_at": "2026-12-23T19:43:00Z",
+  "finished_at": "2026-12-23T19:50:00Z",
+  "model": "claude-haiku-5-5",
+  "searches": [],
+  "pages_read": [],
+  "added": [],
+  "updated": [],
+  "skipped": [
+    {"title": "Claim: Redwire lists Protective Life (US) on its leak site", "url": "https://www.ransomware.live/id/UHJvdGVjdGl2ZSBMaWZlQFJlZHdpcmU=", "reason": "left open deliberately: leak-site claim, but victim is a large insurer (Protective Life, part of Dai-ichi Life); keep for research"},
+    {"title": "Claim: BrainCipher lists dcwater.com (US) on its leak site", "url": "https://www.ransomware.live/id/ZGN3YXRlci5jb21AQnJhaW5DaXBoZXI=", "reason": "left open deliberately: DC Water is a public utility (critical infrastructure)"},
+    {"title": "Claim: safepay lists comarcadelaranda.com (ES) on its leak site", "url": "https://www.ransomware.live/id/Y29tYXJjYWRlbGFyYW5kYS5jb21Ac2FmZXBheQ==", "reason": "left open deliberately: comarca is a local government area; public body"},
+    {"title": "Claim: Eclipse lists Spanische Agentur für internationale Entwicklung (ES) on its leak site", "url": "https://www.ransomware.live/id/U3BhbmlzY2hlIEFnZW50dXIgZsO8ciBpbnRlcm5hdGlvbmFsZSBFbnR3aWNrbHVuZ0BFY2xpcHNl", "reason": "left open deliberately: Spanish government agency (AECID)"},
+    {"title": "Claim: rhysida lists Somerset Academy of Las Vegas, Las Vegas, Nevada (US) on its leak site", "url": "https://www.ransomware.live/id/U29tZXJzZXQgQWNhZGVteSBvZiBMYXMgVmVnYXMsIExhcyBWZWdhcywgTmV2YWRhQHJoeXNpZGE=", "reason": "left open deliberately: school (education sector)"}
+  ],
+  "open_leads": [],
+  "failed_sites": [],
+  "notes": "Triage desk, 2026-12-23 (UTC). Queue at start: 25 open stories, all leak-site claims from ransomware.live (single publisher each); no non-claim stories. Closed 4 with fuse.mjs done in one batch (reason: small private organizations, leak-site claim only, no other report): 24405e06 (Wekke/BBM Schoonmaakdiensten, NL), 1a8c8d57 (Barry Roofing, Inc., US), ebf7b1c2 (OMS GROUP, DE), 383c4bc3 (BI Management GmbH, DE). Left open 21 claims deliberately (public or critical-infrastructure bodies, health, education, large or listed companies, or borderline cases kept under the 'when in doubt' rule): ac006c1c Protective Life, d40146ce CommonSpirit Health, 03337177 Coyote Logistics, 2400f928 Aster DM Healthcare, edb741f7 rba.es, f5b630ab comarcadelaranda.com, 2fa5d282 bp-sinopec.com.sg, f9ed30c0 Bay Area Community Health, 8648d4af MediCard | AIA, 060453d2 uq.edu.au, 475d1deb sanatorium-kilchberg.ch, 127eed2f oceaniahealthcare.co.nz, 0a0967a8 niwa.co.nz, 2f9ea7d4 metlifecare.co.nz, ca5fea56 fmg.co.nz, 765dd746 apple.com (safepay claim), dd1f217b AECID, 494c008b Royal Boskalis, 197e5e1e Somerset Academy, 6d9810b3 dcwater.com, 8ca2987f ascendlaboratories.com. Duplicate check (q.mjs dupes) run on 10 of the kept claims: none scored 1 or more, so none is already on file as an event. No real story with three or more publishers or a government source was found, so no priority-1 open_leads. Worker-guard refusals: the first Bash call (date plus a 'cd' into the repo, then list) was refused because 'cd' is not allowed for a worker; I did not retry or work around it; the list was re-run without cd and date was run on its own. Some q.mjs get calls failed because they need full story ids, not 8-character short ids; I did not retry that and dates were taken from fuse.mjs show, which gives no dates, so the oldest open claim's date is not confirmed (all 21 fall in the 72-hour window of the list). Build not run: triage instructions do not ask for it and no event changed. data/status.json was not edited (worker rule); the timestamp for the TIMESTAMP step is given here: last_triage_at 2026-12-23T19:50:00Z; triage_note: 'closed 4 claims (small private organizations, leak-site only), left 21 claims open (public, critical-infrastructure, health, education or large companies); no duplicates on file checked; oldest open claim: date not confirmed, all within the last 72 hours'."
+}

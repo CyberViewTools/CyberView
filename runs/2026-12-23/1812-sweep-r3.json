@@ -1,0 +1,66 @@
+{
+  "job": "sweep-r3",
+  "started_at": "2026-12-23T18:12:22Z",
+  "finished_at": "2026-12-23T18:13:53Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "\"Small businesses battle to survive wave of cyberattacks\" AAP",
+    "Australia small businesses cyberattacks report December 2026 survey statement",
+    "CVE-2026-14593 NLTK segmentation windowdiff pk denial of service advisory",
+    "nltk 3.10.0 release security fix quadratic windowdiff GHSA"
+  ],
+  "pages_read": [
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-14593",
+      "title": "CVE Program record for CVE-2026-14593",
+      "used_in": "nltk-quadratic-dos-cve-2026-15364-15363-14594-2026-12"
+    },
+    {
+      "url": "https://securitycontext.com/cve/CVE-2026-14593",
+      "title": "securitycontext.com CVE-2026-14593",
+      "used_in": ""
+    },
+    {
+      "url": "https://huntr.com/bounties/a7e95886-6c67-4d84-98bb-e0b8822e5358",
+      "title": "huntr (only the home page loaded)",
+      "used_in": ""
+    },
+    {
+      "url": "https://securitybrief.com.au/story/google-outlines-three-kubernetes-patterns-for-ai-agents",
+      "title": "Google outlines three Kubernetes patterns for AI agents",
+      "used_in": ""
+    }
+  ],
+  "added": [],
+  "updated": [
+    "nltk-quadratic-dos-cve-2026-15364-15363-14594-2026-12"
+  ],
+  "skipped": [
+    {
+      "title": "Small businesses battle to survive wave of cyberattacks",
+      "url": "https://www.theleader.com.au/story/9413793/small-businesses-battle-to-survive-wave-of-cyberattacks/",
+      "reason": "could not confirm: theleader.com.au answered 403 and a search found no independent copy or underlying report"
+    },
+    {
+      "title": "Google outlines three Kubernetes patterns for AI agents",
+      "url": "https://securitybrief.com.au/story/google-outlines-three-kubernetes-patterns-for-ai-agents",
+      "reason": "not a cyber event: vendor architecture guidance, no incident, flaw or policy"
+    }
+  ],
+  "open_leads": [
+    {
+      "title": "2681eeea Small businesses battle to survive wave of cyberattacks",
+      "url": "https://www.theleader.com.au/story/9413793/small-businesses-battle-to-survive-wave-of-cyberattacks/",
+      "note": "could not confirm: page answered 403; no independent copy or underlying report found",
+      "priority": "low"
+    }
+  ],
+  "failed_sites": [
+    "theleader.com.au (403)",
+    "github.com nltk commit 1106a38d89fa2dd5d435b6b5bab4a73e3f9ce72b (403)",
+    "huntr.com bounty page (only the home page loaded)"
+  ],
+  "notes": "CVE-2026-14593 was added to the existing NLTK batch event rather than written as a new one. securitycontext.com lists a public proof of concept named CVE-2026-14593-DirtyWrap; that name appears to belong to the Linux kernel flaw CVE-2026-145930 (ID prefix match, an inference), so the page was not cited; the proof-of-concept note rests on the CVE record. The worker guard refused one call (cat docs/schema.md); it was not retried. The run log was written once after all three stories were closed, not after each one. build --check failed on a file this researcher did not write and did not touch: data/events/2026-12/tenda-fh1201-cve-2026-158537-getwebuserpwd-auth-2026-12.json (figure-no-evidence, \"946\" in summary).",
+  "worker_role": "researcher-deep",
+  "worker_model": "sonnet"
+}

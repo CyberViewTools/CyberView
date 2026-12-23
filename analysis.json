@@ -1,76 +1,88 @@
 {
- "generated_at": "2026-12-22T11:35:00Z",
- "summary": "Twelve threads run through the week of Dec 15-22. NemesIIS (ASP.NET CVE-2026-142748) is still the widest, and Hong Kong's securities regulator now says some suspected hacks of brokers' trading systems used an unpatched Microsoft IIS flaw. The newest thread is theft of shared credentials: Ivanti suspended its cloud ITSM service, ClickDimensions took its platform offline, and poisoned developer tools carried password stealers. Kansas declared a disaster and says 30 states saw similar attacks on unemployment systems. iPhone exploit kits were reported on Volvo websites after Lavazza's, and Japanese banks are warning customers. Several European bodies are limiting online services over the holidays. Inferred links are labelled as such, and closeness in time is never treated as a cause.",
+ "generated_at": "2026-12-23T11:05:00Z",
+ "summary": "Twelve threads run through the week of Dec 16-23. NemesIIS (ASP.NET CVE-2026-142748) is still the widest: Lithuania's cyber centre ties its incidents to the flaw, and Czech towns, a Canadian city and a Japanese insurer report attacks through Microsoft software without naming it. Singapore raised its national alert level and put its financial sector on full alert, a day before Malaysia's higher level takes effect. Barbour, Speedo, Caseking and SteelSeries joined the list of brands hit through Yotpo. Australia's ABC counts at least 60 organizations targeted in recent weeks, and Ivanti says hundreds of customers reported attempted exploitation. Inferred links are labelled as such, and closeness in time is never treated as a cause.",
  "patterns": [
   {
    "id": "nemesiis-microsoft-web-stack",
-   "title": "NemesIIS (ASP.NET CVE-2026-142748) stays the week's widest flaw: 26 million blocked attempts, in-memory ransomware, exposed attacker records, and an IIS flaw in Hong Kong broker hacks",
+   "title": "NemesIIS (ASP.NET CVE-2026-142748) stays the week's widest flaw: Lithuania ties its incidents to it, industrial vendors list affected products, and more victims cite Microsoft server flaws",
    "kind": "stated",
    "confidence": 3,
-   "narrative": "Security firms describe the same ASP.NET flaw from different angles. ESET says it blocked more than 26 million attempts from Dec 9 to 15. ReversingLabs collected 24,657 compiled NemesIIS DLLs from Dec 9 to 17, of which 23% steal secrets and configuration files and 150 match a deployer for Sorry ransomware. Seqrite describes one Sorry intrusion in which MSBuild.exe and a scheduled task loaded the ransomware in memory. On Dec 21 Forescout published an analysis of exposed attacker directories: 5,435 positive exploitation checks across 30,703 service endpoints, but only 73 positive persistence verifications across 2,164 attempted endpoints. Also on Dec 21 Hong Kong's Securities and Futures Commission said several licensed firms reported suspected hacking of internet trading systems in December, and that in some cases attackers appear to have used a Microsoft IIS vulnerability for which patches were available but not installed. In Lithuania the Centre of Registers cut nine public bodies off after an incident linked to a Microsoft vulnerability. Why it matters: patching does not remove access gained earlier. For anyone running IIS: patch and reboot, inspect Temporary ASP.NET Files folders for unexpected App_Web assemblies, alert on MSBuild.exe and scheduled tasks started by IIS worker processes, and replace machine keys and stored credentials.",
-   "caveat": "Hong Kong's regulator, as reported by Sina Finance, names only a Microsoft IIS vulnerability and calls its assessment preliminary; Lithuania names only a Microsoft vulnerability. Tying either to NemesIIS is our inference. Blocked attempts, compiled files and positive checks are not counts of victims. Seqrite and ReversingLabs both use the name Sorry, but that they describe one family is our inference.",
+   "narrative": "The same ASP.NET flaw links security vendors, governments and product makers. Huntress had seen at least 3,722 servers in about 3,354 organizations impacted by Dec 15, and ESET blocked more than 26 million attempts from Dec 9 to 15. ReversingLabs and Seqrite both describe Sorry ransomware after exploitation, and ANY.RUN describes a Python backdoor called EtherSnake. Lithuania's cyber security centre linked the country's incidents to the flaw, and the defence minister confirmed that emails of ministry and army staff were taken. Schneider Electric and Siemens say it concerns industrial products. A second group of cases names only a Microsoft flaw: several Czech towns took web servers offline, Sault Ste. Marie in Canada says personal information was taken from a tax service, Japan's PS Hoken says attackers got in before it applied a Microsoft update, and Hong Kong's securities regulator cites an unpatched IIS vulnerability in some broker hacks. Why it matters: patching does not remove access gained earlier. For anyone running IIS: patch and reboot, inspect Temporary ASP.NET Files folders for unexpected App_Web assemblies, replace machine keys and stored credentials, and ask suppliers of industrial, pharmacy and municipal software whether their servers include IIS.",
+   "caveat": "The Czech, Canadian, Japanese and Hong Kong reports do not name this CVE in our record; tying them to NemesIIS is our inference and another Microsoft flaw could be involved. Blocked attempts and collected files are not counts of victims. That Seqrite and ReversingLabs describe one Sorry family is also our inference.",
    "event_ids": [
     "dotnet-aspnet-cve-2026-142748-ncsc-warning-2026-12",
     "eset-26-million-nemesiis-exploit-attempts-blocked-2026-12",
+    "anyrun-etherriat-ethersnake-nemesiis-iis-2026-12",
     "reversinglabs-nemesiis-24657-compiled-dlls-2026-12",
+    "lithuania-15-cyberattacks-state-institutions-2026-12",
+    "schneider-electric-nemesiis-sevd-2026-352-01-2026-12",
+    "siemens-ssa-135195-iis-vulnerabilities-industrial-products-2026-12",
     "seqrite-sorry-ransomware-nemesiis-memory-only-2026-12",
-    "forescout-nemesiis-attacker-arsenal-iis-portainer-2026-12",
     "hk-sfc-circulars-suspected-hacking-trading-systems-2026-12-21",
-    "registru-centras-suspends-access-nine-bodies-2026-12-18"
+    "czech-towns-web-servers-offline-microsoft-flaw-attacks-2026-12",
+    "sault-ste-marie-virtual-city-hall-ransomware-data-extracted-2026-12",
+    "ps-hoken-web-application-server-breach-2026-12"
    ],
    "chain": [
     "dotnet-aspnet-cve-2026-142748-ncsc-warning-2026-12",
     "eset-26-million-nemesiis-exploit-attempts-blocked-2026-12",
-    "reversinglabs-nemesiis-24657-compiled-dlls-2026-12",
-    "seqrite-sorry-ransomware-nemesiis-memory-only-2026-12",
-    "forescout-nemesiis-attacker-arsenal-iis-portainer-2026-12"
+    "lithuania-15-cyberattacks-state-institutions-2026-12",
+    "seqrite-sorry-ransomware-nemesiis-memory-only-2026-12"
    ],
    "edges": [
     {"from": "dotnet-aspnet-cve-2026-142748-ncsc-warning-2026-12", "to": "eset-26-million-nemesiis-exploit-attempts-blocked-2026-12", "rel": "ESET says it blocked more than 26 million attempts to exploit this flaw", "basis": "stated", "url": "https://eset.com/blog/en/research/iis-servers-siege-week-nemesiis-exploitation/"},
+    {"from": "dotnet-aspnet-cve-2026-142748-ncsc-warning-2026-12", "to": "anyrun-etherriat-ethersnake-nemesiis-iis-2026-12", "rel": "ANY.RUN sees attackers use this flaw to install EtherSnake", "basis": "stated", "url": "https://any.run/cybersecurity-blog/nemesiis-ethersnake-backdoor/"},
     {"from": "dotnet-aspnet-cve-2026-142748-ncsc-warning-2026-12", "to": "reversinglabs-nemesiis-24657-compiled-dlls-2026-12", "rel": "ReversingLabs collected 24,657 compiled DLLs from attacks on this flaw", "basis": "stated", "url": "https://www.reversinglabs.com/blog/threat-researchers-notebook-what-24000-compiled-exploitation-dlls-reveal-about-nemesiis-attacks"},
+    {"from": "dotnet-aspnet-cve-2026-142748-ncsc-warning-2026-12", "to": "lithuania-15-cyberattacks-state-institutions-2026-12", "rel": "Lithuania's cyber centre linked incidents there to this flaw, ELTA reports", "basis": "stated", "url": "https://www.anyksta.lt/nksc-lietuvoje-uzfiksuota-15-kibernetiniu-incidentu-paveiktos-9-viesojo-sektoriaus-organizacijos/"},
+    {"from": "dotnet-aspnet-cve-2026-142748-ncsc-warning-2026-12", "to": "schneider-electric-nemesiis-sevd-2026-352-01-2026-12", "rel": "Schneider Electric says this flaw concerns several industrial products", "basis": "stated", "url": "https://download.se.com/files?p_Doc_Ref=SEVD-2026-352-01&p_enDocType=Security+and+Safety+Notice&p_File_Name=sevd-2026-352-01.json"},
+    {"from": "dotnet-aspnet-cve-2026-142748-ncsc-warning-2026-12", "to": "siemens-ssa-135195-iis-vulnerabilities-industrial-products-2026-12", "rel": "Siemens says this flaw affects SIMATIC industrial products", "basis": "stated", "url": "https://cert-portal.siemens.com/productcert/html/ssa-135195.html"},
     {"from": "dotnet-aspnet-cve-2026-142748-ncsc-warning-2026-12", "to": "seqrite-sorry-ransomware-nemesiis-memory-only-2026-12", "rel": "Seqrite says attackers exploited this flaw, then loaded Sorry ransomware in memory", "basis": "stated", "url": "https://www.seqrite.com/blog/anatomy-of-a-memory-only-sorry-ransomware-deployment-nemesiis/"},
-    {"from": "dotnet-aspnet-cve-2026-142748-ncsc-warning-2026-12", "to": "forescout-nemesiis-attacker-arsenal-iis-portainer-2026-12", "rel": "Forescout analyzed attacker records from exploitation of this flaw", "basis": "stated", "url": "https://www.forescout.com/blog/behind-nemesiis-analysis-of-attacker-arsenal-targeting-iis-and-portainer/"},
-    {"from": "reversinglabs-nemesiis-24657-compiled-dlls-2026-12", "to": "seqrite-sorry-ransomware-nemesiis-memory-only-2026-12", "rel": "both name Sorry ransomware; that it is one family is our inference", "basis": "inferred"},
     {"from": "dotnet-aspnet-cve-2026-142748-ncsc-warning-2026-12", "to": "hk-sfc-circulars-suspected-hacking-trading-systems-2026-12-21", "rel": "the regulator cites a Microsoft IIS vulnerability; that it is this flaw is our inference", "basis": "inferred"},
-    {"from": "dotnet-aspnet-cve-2026-142748-ncsc-warning-2026-12", "to": "registru-centras-suspends-access-nine-bodies-2026-12-18", "rel": "reports cite a Microsoft vulnerability; that it is this flaw is our inference", "basis": "inferred"}
+    {"from": "dotnet-aspnet-cve-2026-142748-ncsc-warning-2026-12", "to": "czech-towns-web-servers-offline-microsoft-flaw-attacks-2026-12", "rel": "the report cites a flaw in Microsoft software; that it is this flaw is our inference", "basis": "inferred"},
+    {"from": "dotnet-aspnet-cve-2026-142748-ncsc-warning-2026-12", "to": "sault-ste-marie-virtual-city-hall-ransomware-data-extracted-2026-12", "rel": "the City cites a flaw in a Microsoft web server; that it is this flaw is our inference", "basis": "inferred"},
+    {"from": "dotnet-aspnet-cve-2026-142748-ncsc-warning-2026-12", "to": "ps-hoken-web-application-server-breach-2026-12", "rel": "attackers got in before a Microsoft update was applied; that it is this flaw is our inference", "basis": "inferred"}
    ]
   },
   {
    "id": "shared-credentials-and-developer-tools",
-   "title": "Attackers go after shared secrets: Ivanti's credential database, ClickDimensions app secrets, Julia's CI keys, and password stealers in pymilvus and AI agent skills",
+   "title": "Attackers go after shared secrets: hundreds of Ivanti customers report attempts, Dicker Data's partner tenancies are reached, and build pipelines leak or are abused",
    "kind": "inferred",
    "confidence": 2,
-   "narrative": "Several cases this week share a target: secrets that open many other systems. Ivanti suspended its cloud ITSM service and says attackers accessed a database of shared credentials using AI-driven tools including ARTEX. The Hacker News reports that Microsoft tracks a campaign, Storm-3429, that has targeted Ivanti's service principals and application integrations in Entra ID tenants since Dec 19. ClickDimensions took its marketing platform offline and told customers to delete client secrets; Huntress saw its customers' application secrets abused across 18 Microsoft 365 or Google Workspace tenants. The Julia project said a compromise of CI secrets exposed AWS keys and PyPI tokens. Developer tools were the other route. On Dec 22 the official pymilvus 3.0.6 release on PyPI carried a credential stealer. Vercel confirmed malicious skills on the skills.sh lists that tell coding agents to run a script able to steal browser passwords on Windows, and JFrog counts about 9,100 of them. Fake fixes in comments across 45 GitHub repositories told users to run a PowerShell command. Why it matters: one stolen app secret or build token can bypass passwords and multi-factor prompts. For defenders: rotate credentials shared with Ivanti ITSM and ClickDimensions, review service principal sign-ins and newly added app secrets, remove pymilvus 3.0.6 and rotate secrets on machines that imported it, and do not let coding agents install unreviewed skills.",
-   "caveat": "No source links these cases to one another or to one attacker; grouping them by target is our inference. The Storm-3429 name rests on The Hacker News. Ivanti says a handful of customers may be affected and does not currently believe a zero-day is involved. Researchers say a coding flaw keeps, or appears to keep, the pymilvus stealer from sending data.",
+   "narrative": "Several cases this week share a target: secrets that open many other systems. Ivanti suspended its cloud ITSM service after attackers accessed a shared-credential database. It now says hundreds of customers reported attempted exploitation, while it knows of only a handful whose data may have been affected. ClickDimensions took its platform offline and told customers to delete client secrets; Huntress saw application secrets abused across 18 Microsoft 365 or Google Workspace tenants. Australian distributor Dicker Data says stolen credentials and Temporary Access Passes let an intruder past multi-factor authentication, and that 62 Microsoft tenancies managed by 53 partners were targeted. Software projects are the other route. Julia said a compromise of CI secrets exposed AWS keys and PyPI tokens. On Dec 22 pymilvus 3.0.6 was published through the project's own release workflow with a credential stealer, and SafeDep reported secret-dumping workflows pushed to three Open Interpreter repositories. JFrog counts about 10,000 malicious skills aimed at coding agents. For defenders: rotate credentials shared with Ivanti ITSM and ClickDimensions, review service principal sign-ins, new app secrets and Temporary Access Passes, remove pymilvus 3.0.6, require approval for package publishing, and do not let coding agents install unreviewed skills.",
+   "caveat": "No source links these cases to one another or to one attacker; grouping them by target is our inference. Ivanti reports no evidence of a zero-day. Dicker Data says it has found no evidence that data was stolen. Researchers say a coding flaw keeps, or appears to keep, the pymilvus stealer from sending data, and SafeDep could not see whether the Open Interpreter workflows printed any secrets.",
    "event_ids": [
     "ivanti-cloud-itsm-suspended-security-incident-2026-12",
     "clickdimensions-offline-app-secret-abuse-2026-12-21",
+    "dicker-data-microsoft-csp-tenancy-intrusion-2026-12",
     "julia-ci-secrets-compromise-2026-12",
     "pymilvus-pypi-compromise-credential-stealer-2026-12",
+    "open-interpreter-contributor-account-ci-secrets-workflows-2026-12",
     "jfrog-leaderboardcoup-skills-sh-windows-infostealer-2026-12",
-    "github-fake-fix-comments-claude-code-codex-malware-2026-12"
+    "github-issue-comments-fake-fix-powershell-malware-codex-claude-code-2026-12-19"
    ],
    "chain": [],
    "edges": [
-    {"from": "ivanti-cloud-itsm-suspended-security-incident-2026-12", "to": "clickdimensions-offline-app-secret-abuse-2026-12-21", "rel": "both involve a vendor's app credentials used against customers' cloud tenants; no source links them", "basis": "inferred"},
+    {"from": "clickdimensions-offline-app-secret-abuse-2026-12-21", "to": "ivanti-cloud-itsm-suspended-security-incident-2026-12", "rel": "both involve a vendor's app credentials used against customers' cloud tenants; no source links them", "basis": "inferred"},
+    {"from": "dicker-data-microsoft-csp-tenancy-intrusion-2026-12", "to": "ivanti-cloud-itsm-suspended-security-incident-2026-12", "rel": "both give a path from one provider into many customers' tenants; no source links them", "basis": "inferred"},
     {"from": "julia-ci-secrets-compromise-2026-12", "to": "pymilvus-pypi-compromise-credential-stealer-2026-12", "rel": "both involve a project's build pipeline; no source links them", "basis": "inferred"},
-    {"from": "github-fake-fix-comments-claude-code-codex-malware-2026-12", "to": "jfrog-leaderboardcoup-skills-sh-windows-infostealer-2026-12", "rel": "both aim at users of AI coding tools on Windows, days apart; no source links them", "basis": "timing"}
+    {"from": "pymilvus-pypi-compromise-credential-stealer-2026-12", "to": "open-interpreter-contributor-account-ci-secrets-workflows-2026-12", "rel": "two open-source AI projects hit on the same day; no source on file says it was one actor", "basis": "timing"},
+    {"from": "github-issue-comments-fake-fix-powershell-malware-codex-claude-code-2026-12-19", "to": "jfrog-leaderboardcoup-skills-sh-windows-infostealer-2026-12", "rel": "both aim at users of AI coding tools, days apart; no source links them", "basis": "timing"}
    ]
   },
   {
    "id": "us-states",
-   "title": "US states: Kansas declares a disaster over an AI-driven attack on its unemployment system, Georgia finds claimants' data accessed, and the CGI outage reached at least nine states",
+   "title": "US states: Kansas and Georgia confirm claimants' data was accessed, Wyoming says AI was used to probe its servers, and CGI payment systems return",
    "kind": "stated",
    "confidence": 3,
-   "narrative": "Two separate problems hit state governments this month, and both are still unfolding. The first is a wave of attacks on unemployment systems. AP first counted at least 17 states, and a Dec 19 report relaying a federal official said nearly 40. On Dec 21 Kansas declared a disaster emergency, said an AI agent obtained some personal information, possibly including Social Security numbers or banking details, and said it was one of 30 states affected by similar attacks. People who filed claims from July 1, 2018 to Dec 9, 2026 may be affected. Mississippi took its system offline after what it called a coordinated attack, the Social Security Administration cut its connections to state programs, and Missouri declared a state of emergency. Georgia's system is back online after a review; FOX 5 Atlanta reported unauthorized access to some claimants' data. The second is a shared supplier: CGI's shutdown of hosted systems disrupted payments, accounting or payroll in Illinois, Maine, Iowa, Alaska, Massachusetts, Colorado, Utah, Arizona and Wyoming. Arizona's system is back online, limited to critical vendor payments. Wyoming then took state web servers offline on Dec 20, which its auditor calls separate from the CGI incident. For state and local bodies: verify any change to claimants' or suppliers' bank details through a second channel, rehearse manual payment runs, and warn residents about scams that quote claim details.",
-   "caveat": "State counts differ (17, 30 and nearly 40) and come from different officials. Georgia and Missouri do not say in our record that their cases belong to the same wave; that is our inference. No source links the CGI incident to the unemployment attacks. CGI said there was no evidence of data exfiltration when it shut systems down.",
+   "narrative": "Two separate problems hit state governments this month. The first is a wave of attacks on unemployment systems. AP counted at least 17 states early on, and a later report relaying a federal official said nearly 40. Kansas says it was one of 30 states affected by similar attacks, that an AI agent obtained some personal information, and that people who filed claims from July 1, 2018 to Dec 9, 2026 may be affected. The Social Security Administration cut its connections to state programs and Mississippi took its system offline. Georgia's system is back online, and affected claimants will be told by mail. The second is a shared supplier: CGI's shutdown of hosted systems disrupted payments, accounting or payroll in several states. Service is returning in Illinois, Maine and Arizona, where the state has begun marking late payments to disability providers. Separately, Wyoming took web servers offline on Dec 20 and says preliminary findings indicate attackers used AI to probe state systems. For state and local bodies: verify any change to claimants' or suppliers' bank details through a second channel, rehearse manual payment runs, and warn residents about scams that offer help with benefits.",
+   "caveat": "State counts differ (17, 30 and nearly 40) and come from different officials. Tying Georgia to the wave is our inference. No source links the CGI incident to the unemployment attacks, or Wyoming's web servers to either. CGI said there was no evidence of data exfiltration, and it is still investigating.",
    "event_ids": [
+    "kansas-unemployment-portal-offline-2026-12",
     "us-state-unemployment-portals-offline-cyberattacks-2026-12",
     "ssa-cuts-state-unemployment-connections-cyberattacks-2026-12",
     "mdes-mississippi-unemployment-system-offline-cyberattack-2026-12",
-    "kansas-kdol-ai-driven-cyberattack-disaster-declaration-2026-12-21",
     "georgia-dol-unemployment-portal-offline-precaution-2026-12",
-    "missouri-state-of-emergency-ai-driven-cyber-threats-2026-12",
+    "wyoming-state-web-servers-unauthorized-activity-2026-12",
     "wyoming-cgi-cyberattack-vendor-payments-delayed-2026-12",
     "illinois-state-payments-halted-cgi-advantage-offline-2026-12",
     "arizona-state-payroll-vendor-hack-40000-workers-2026-12",
@@ -79,21 +91,19 @@
     "alaska-iris-payment-system-offline-cgi-2026-12",
     "massachusetts-mosaic-accounting-offline-cgi-suspected-cyberattack-2026-12",
     "colorado-core-financial-system-offline-cgi-2026-12",
-    "utah-vantage-payroll-offline-cgi-2026-12",
-    "wyoming-state-web-servers-unauthorized-activity-2026-12"
+    "utah-vantage-payroll-offline-cgi-2026-12"
    ],
    "chain": [
+    "kansas-unemployment-portal-offline-2026-12",
     "us-state-unemployment-portals-offline-cyberattacks-2026-12",
     "ssa-cuts-state-unemployment-connections-cyberattacks-2026-12",
-    "mdes-mississippi-unemployment-system-offline-cyberattack-2026-12",
-    "kansas-kdol-ai-driven-cyberattack-disaster-declaration-2026-12-21"
+    "mdes-mississippi-unemployment-system-offline-cyberattack-2026-12"
    ],
    "edges": [
+    {"from": "kansas-unemployment-portal-offline-2026-12", "to": "us-state-unemployment-portals-offline-cyberattacks-2026-12", "rel": "Kansas officials say it was one of 30 states affected by similar attacks", "basis": "stated", "url": "https://www2.ljworld.com/news/state-government/2026/dec/21/gov-kelly-declares-state-of-disaster-related-to-cyberattack-on-unemployment-website-personal-data-perhaps-hacked/"},
     {"from": "us-state-unemployment-portals-offline-cyberattacks-2026-12", "to": "ssa-cuts-state-unemployment-connections-cyberattacks-2026-12", "rel": "SSA cut its links to state unemployment programs over these attacks", "basis": "stated", "url": "https://www.nbcnewyork.com/news/national-international/social-security-administration-computer-connections-cyberattacks/6584314/"},
     {"from": "us-state-unemployment-portals-offline-cyberattacks-2026-12", "to": "mdes-mississippi-unemployment-system-offline-cyberattack-2026-12", "rel": "MDES says its attack was part of this nationwide activity", "basis": "stated", "url": "https://www.wdam.com/2026/12/14/mdes-system-offline-after-agency-identifies-cyberattack/"},
-    {"from": "us-state-unemployment-portals-offline-cyberattacks-2026-12", "to": "kansas-kdol-ai-driven-cyberattack-disaster-declaration-2026-12-21", "rel": "Kansas officials say it was one of 30 states affected by similar attacks", "basis": "stated", "url": "https://www2.ljworld.com/news/state-government/2026/dec/21/gov-kelly-declares-state-of-disaster-related-to-cyberattack-on-unemployment-website-personal-data-perhaps-hacked/"},
     {"from": "us-state-unemployment-portals-offline-cyberattacks-2026-12", "to": "georgia-dol-unemployment-portal-offline-precaution-2026-12", "rel": "another state unemployment system with unauthorized access; Georgia does not link it to the wave in our record", "basis": "inferred"},
-    {"from": "us-state-unemployment-portals-offline-cyberattacks-2026-12", "to": "missouri-state-of-emergency-ai-driven-cyber-threats-2026-12", "rel": "Missouri's unemployment system saw suspicious activity; tying the order to the wave is our inference", "basis": "inferred"},
     {"from": "wyoming-cgi-cyberattack-vendor-payments-delayed-2026-12", "to": "illinois-state-payments-halted-cgi-advantage-offline-2026-12", "rel": "Wyoming's payment system also went offline after the attack on CGI", "basis": "stated", "url": "https://wyofile.com/cyberattack-will-delay-payments-to-wyoming-vendors-and-contractors-but-not-state-workers/"},
     {"from": "illinois-state-payments-halted-cgi-advantage-offline-2026-12", "to": "arizona-state-payroll-vendor-hack-40000-workers-2026-12", "rel": "Arizona's payroll was disrupted in the same CGI outage", "basis": "stated", "url": "https://ktar.com/arizona-news/arizona-state-employee-payroll-cgi-outage"},
     {"from": "illinois-state-payments-halted-cgi-advantage-offline-2026-12", "to": "maine-accounting-system-offline-cgi-advantage-incident-2026-12", "rel": "the same CGI shutdown stopped Maine's payments", "basis": "stated", "url": "https://fox23maine.com/news/i-team/maine-accounting-system-taken-offline-after-cybersecurity-incident-impacting-payments"},
@@ -106,111 +116,114 @@
   },
   {
    "id": "ai-run-intrusions",
-   "title": "AI-run attacks: Microsoft counts 12,551 hosts possibly tied to ARTEX, French agencies confirm incidents, and other AI frameworks appear beside it",
+   "title": "AI-run attacks: ARTEX is named in Australia and at Ivanti, a Swiss insurer blames AI agents for data theft, and incident responders run short of capacity",
    "kind": "stated",
    "confidence": 2,
-   "narrative": "Governments and vendors described the same shift this week. On Dec 21 Microsoft said it found 12,551 public hosts potentially associated with ARTEX and its variants in 71 countries since Oct 1, and that Storm-3358 uses it against financial firms. That matches Flare's Dec 17 account of an AI agent that did most of the hands-on work in the group's intrusions. AFP reported that Canada's cyber centre attributes 46% of the AI-powered hacking systems it has detected to ARTEX. CERT-FR said French agencies know of several incidents in which attackers used AI-powered tools, and that such tools make mass compromise easier and faster. ARTEX is not alone: Acronis described a June to October campaign that used CyberStrike AI and Xalgorix against semiconductor groups, Taiwanese policy institutes and law firms. Victims now name the tools themselves: Ivanti says attackers used ARTEX, and Poland's financial regulator says AI tools including ARTEX fuelled a rapid rise in attacks. The entry points remain ordinary, and experts quoted by CyberScoop say these tools mostly exploit known flaws. For defenders: shorten patching of internet-facing systems to a day where possible, close unused accounts and old interfaces, and make sure someone can isolate systems at night and over the holidays.",
-   "caveat": "Microsoft's figure counts hosts potentially associated with ARTEX, not attacks or victims. Canada's 46% is a share of detected systems. Flare says the group's own victim list is unverified. Acronis has only low to moderate confidence in a link to a Chinese-backed group. 'AI-driven' is often the victim's own description, and no source says these cases share one operator.",
+   "narrative": "One tool, ARTEX, connects much of this week's reporting. Microsoft counted 12,551 public hosts potentially associated with it since Oct 1 and says Storm-3358 uses it against financial firms, which matches Flare's account of an AI agent that did most of that group's hands-on work. On Dec 23 the ABC reported at least 60 Australian organizations targeted in recent weeks; the cyber security minister has called ARTEX the principal vector. Ivanti also names ARTEX among the tools used against it. Other victims describe AI without naming a tool: Swiss insurer Vaudoise says attackers used AI agents to steal personal data through a connected application. AWS explains how such agents get in: exposed long-lived access keys figured in nearly half of the events its response team handled since August. The load is showing. Bloomberg reports that CrowdStrike saw AI-assisted intrusions rise from 42 in September to 457 in November, and that TeamT5 is turning away prospective customers. For defenders: replace long-lived cloud access keys with short-lived ones, restrict access to instance metadata, patch internet-facing systems within a day where possible, and confirm now that your incident response provider will take your call over the holidays.",
+   "caveat": "Microsoft's figure counts hosts potentially associated with ARTEX, not attacks or victims. The ABC's count of 60 is of organizations targeted, not breached, and does not say each case involved ARTEX. 'AI agents' is often the victim's own description. No source says these cases share one operator.",
    "event_ids": [
     "microsoft-artex-ai-enabled-attacks-guidance-2026-12",
     "flare-lola-ai-agent-storm-3358-artex-2026-12",
+    "aws-artex-ai-agent-entry-points-access-keys-2026-12",
     "microsoft-artex-12551-hosts-71-countries-2026-12",
-    "ai-hacking-kits-artex-agentic-offensive-frameworks-afp-2026-12",
-    "cert-fr-offensive-agentic-environments-threat-report-2026-12",
-    "acronis-cyberstrike-ai-xalgorix-campaign-cyberscoop-2026-12",
     "ivanti-cloud-itsm-suspended-security-incident-2026-12",
-    "knf-chair-november-attacks-exceeded-two-years-2026-12-21"
+    "cert-fr-offensive-agentic-environments-threat-report-2026-12",
+    "vaudoise-insurer-cyberattack-ai-agents-data-theft-2026-12",
+    "bloomberg-ai-hacks-incident-responders-capacity-2026-12-22",
+    "abc-60-australian-organizations-targeted-artex-2026-12"
    ],
    "chain": [
     "microsoft-artex-ai-enabled-attacks-guidance-2026-12",
     "flare-lola-ai-agent-storm-3358-artex-2026-12",
-    "microsoft-artex-12551-hosts-71-countries-2026-12"
+    "microsoft-artex-12551-hosts-71-countries-2026-12",
+    "abc-60-australian-organizations-targeted-artex-2026-12"
    ],
    "edges": [
     {"from": "microsoft-artex-ai-enabled-attacks-guidance-2026-12", "to": "flare-lola-ai-agent-storm-3358-artex-2026-12", "rel": "Flare says an AI agent ran ARTEX-driven bank intrusions", "basis": "stated", "url": "https://flare.io/learn/resources/blog/lola-ai-agent-storm-3358-artex-driven-bank-intrusions"},
     {"from": "flare-lola-ai-agent-storm-3358-artex-2026-12", "to": "microsoft-artex-12551-hosts-71-countries-2026-12", "rel": "Microsoft says the same group, Storm-3358, uses ARTEX against financial firms", "basis": "stated", "url": "https://www.microsoft.com/en-us/security/blog/2026/12/21/meeting-the-pace-of-ai-powered-attacks-new-agentic-defenses-against-artex/"},
-    {"from": "microsoft-artex-12551-hosts-71-countries-2026-12", "to": "ivanti-cloud-itsm-suspended-security-incident-2026-12", "rel": "Ivanti says its attackers used ARTEX; no source ties them to the hosts Microsoft counted", "basis": "inferred"},
-    {"from": "ai-hacking-kits-artex-agentic-offensive-frameworks-afp-2026-12", "to": "cert-fr-offensive-agentic-environments-threat-report-2026-12", "rel": "two national cyber agencies describe the same class of tool on the same day; neither cites the other in our record", "basis": "timing"}
+    {"from": "microsoft-artex-ai-enabled-attacks-guidance-2026-12", "to": "ivanti-cloud-itsm-suspended-security-incident-2026-12", "rel": "Ivanti says its attackers used AI tools including ARTEX", "basis": "stated", "url": "https://cybersecuritynews.com/ivanti-cloud-itsm-security-incident/"},
+    {"from": "microsoft-artex-ai-enabled-attacks-guidance-2026-12", "to": "abc-60-australian-organizations-targeted-artex-2026-12", "rel": "Australia's cyber security minister says criminal gangs there use ARTEX", "basis": "stated", "url": "https://www.abc.net.au/news/2026-12-23/cyber-attacks-chinese-developed-online-tool-artex/107528438"},
+    {"from": "aws-artex-ai-agent-entry-points-access-keys-2026-12", "to": "vaudoise-insurer-cyberattack-ai-agents-data-theft-2026-12", "rel": "both describe AI agents entering through ordinary weak points; Vaudoise names no tool", "basis": "inferred"}
    ]
   },
   {
    "id": "ios-exploit-kits-on-websites",
-   "title": "iPhone exploit kits on ordinary websites: Volvo sites and a hacked shop follow Lavazza, and Japanese banks warn customers about infected phones",
+   "title": "iPhone exploit kits on ordinary websites: VirusTotal finds 871 web addresses with signs of Coruna and DarkSword, as Japanese banks tighten iOS requirements",
    "kind": "inferred",
    "confidence": 2,
-   "narrative": "Reports of the Coruna and DarkSword iPhone exploit kits on ordinary websites kept growing. After malicious code was reported on about 30 national Lavazza sites, Security.nl reported on Dec 21 that several Volvo websites carried code that tried to infect iPhones, and GBHackers described a compromised WordPress shop hosting both kits, with a fake Cloudflare check that tells Windows visitors to paste a command. SlowMist says attackers now use the kits indiscriminately, and Kaspersky describes a campaign that uses them to steal cryptocurrency and take over Instagram and Telegram accounts. In Japan, Sumitomo Mitsui Banking Corporation will require iOS 18 from Dec 23 after a reported unauthorized transfer from an iOS 16 phone. MUFG Bank confirmed suspected infections on some customers' smartphones, and the Japanese Bankers Association warned that phone malware could lead to misuse of accounts. Separately, Apple's iOS 27.3.1 fixes a flaw that may have been used against specific targeted people. Why it matters: a visit to a trusted site can be enough on an outdated phone. For defenders: set a minimum iOS version for managed devices, review scripts in shared website templates, and tell staff and customers that no real security check asks them to paste a command.",
-   "caveat": "No Japanese bank names an exploit kit; linking their warnings to Coruna or DarkSword is our inference. In the Volvo case, researcher Scott Helme did not say which malware was distributed, and neither Volvo nor Lavazza is quoted in our record. SlowMist's claim is its own. No source ties Apple's targeted flaw to these kits.",
+   "narrative": "The two iPhone exploit kits now appear well beyond a few brand sites. VirusTotal found 871 web addresses with signs of Coruna and DarkSword, 189 of them with no detections; one loader had been injected into 43 hacked websites, mostly of US small businesses, churches, schools and non-profits. Researchers reported an exploit kit on about 30 Lavazza country sites, and claim similar code on Volvo websites. Kaspersky describes a campaign that uses the kits to steal cryptocurrency and take over Instagram and Telegram accounts, and says Apple has already fixed the flaws. In Japan, Sumitomo Mitsui Banking Corporation's app requires iOS 18 or later from Dec 23 after a reported unauthorized transfer from an iOS 16 phone, and MUFG Bank confirmed suspected infections on some customers' phones. Version policy is getting harder: MacRumors reports that Apple appears to have stopped iOS 26 security updates for iPhone. Why it matters: a visit to a trusted site can be enough on an outdated phone. For defenders: move managed iPhones to the current iOS release, review scripts in shared website templates, and restart a phone suspected of infection, because Kaspersky says a reboot removes the in-memory spyware.",
+   "caveat": "No Japanese bank names an exploit kit; linking their warnings to these kits is our inference. The Volvo finding is an unconfirmed claim: Security Affairs could not verify it independently. VirusTotal counts web addresses with signs of the kits, not infected phones. Apple has not said that iOS 26 updates have ended.",
    "event_ids": [
     "lavazza-websites-ios-exploit-script-helme-infobae-2026-12",
     "volvo-websites-ios-exploit-kit-security-nl-2026-12",
+    "virustotal-coruna-darksword-exploit-pages-871-urls-2026-12",
     "gbhackers-hacked-shop-coruna-darksword-fake-cloudflare-2026-12",
-    "slowmist-ios-exploit-kits-indiscriminate-attacks-2026-12",
     "kaspersky-coruna-darksword-iphone-crypto-instagram-telegram-2026-12",
     "smbc-app-unauthorized-transfer-ios16-2026-12",
     "mufg-bank-smartphone-malware-warning-2026-12-21",
     "japanese-bankers-association-smartphone-malware-phishing-warning-2026-12-21",
-    "apple-ios-27-3-1-mobilebackup-cve-2026-145459-exploited-2026-12"
+    "apple-ios-26-iphone-security-updates-appear-ended-2026-12"
    ],
-   "chain": [
-    "lavazza-websites-ios-exploit-script-helme-infobae-2026-12",
-    "volvo-websites-ios-exploit-kit-security-nl-2026-12",
-    "gbhackers-hacked-shop-coruna-darksword-fake-cloudflare-2026-12"
-   ],
+   "chain": [],
    "edges": [
     {"from": "lavazza-websites-ios-exploit-script-helme-infobae-2026-12", "to": "volvo-websites-ios-exploit-kit-security-nl-2026-12", "rel": "the same researcher is cited on both; that one operator is behind them is our inference", "basis": "inferred"},
-    {"from": "volvo-websites-ios-exploit-kit-security-nl-2026-12", "to": "gbhackers-hacked-shop-coruna-darksword-fake-cloudflare-2026-12", "rel": "both reports name Coruna and DarkSword; no source links the sites", "basis": "inferred"},
-    {"from": "slowmist-ios-exploit-kits-indiscriminate-attacks-2026-12", "to": "kaspersky-coruna-darksword-iphone-crypto-instagram-telegram-2026-12", "rel": "both describe wider use of the same two kits; neither cites the other in our record", "basis": "inferred"},
-    {"from": "smbc-app-unauthorized-transfer-ios16-2026-12", "to": "mufg-bank-smartphone-malware-warning-2026-12-21", "rel": "two Japanese banks warn about compromised phones on the same day; no source says it is the same malware", "basis": "timing"},
-    {"from": "kaspersky-coruna-darksword-iphone-crypto-instagram-telegram-2026-12", "to": "smbc-app-unauthorized-transfer-ios16-2026-12", "rel": "the bank suspects an OS flaw on an old iPhone but names no kit", "basis": "inferred"}
+    {"from": "virustotal-coruna-darksword-exploit-pages-871-urls-2026-12", "to": "gbhackers-hacked-shop-coruna-darksword-fake-cloudflare-2026-12", "rel": "both describe hacked ordinary sites carrying the same two kits; no source links the sites", "basis": "inferred"},
+    {"from": "kaspersky-coruna-darksword-iphone-crypto-instagram-telegram-2026-12", "to": "smbc-app-unauthorized-transfer-ios16-2026-12", "rel": "the bank suspects an OS flaw on an old iPhone but names no kit", "basis": "inferred"},
+    {"from": "smbc-app-unauthorized-transfer-ios16-2026-12", "to": "mufg-bank-smartphone-malware-warning-2026-12-21", "rel": "two Japanese banks warn about compromised phones on the same day; no source says it is the same malware", "basis": "timing"}
    ]
   },
   {
    "id": "supplier-cascades",
-   "title": "One supplier, many victims: Ikea and Ann Summers join the Yotpo list, and Brico Depôt, Golf Australia and Mydealz point to outside providers",
+   "title": "One supplier, many victims: Barbour, Speedo, Caseking, SteelSeries and Ecosa join the Yotpo list, and Ikea counts 723,000 Swiss customers",
    "kind": "stated",
    "confidence": 3,
-   "narrative": "Breaches at shared suppliers keep producing new victims. Yotpo, which runs reviews and loyalty programs, says a third party gained unauthorized access to its data and that the access was contained by Dec 14, yet customers are still coming forward. Ikea says names or nicknames and email addresses of people who left reviews in 2024 or earlier were exposed, and Ann Summers says order numbers and purchase history may be involved. They join Kmart, Ledger, Dospara, Patagonia and others. The Record counted at least 22 brands in Britain that warned customers within 10 days, often through shared suppliers. Other providers are involved too. Brico Depôt España blames an outside reviews firm that it does not name. Golf Australia says attackers used software provider MiClub's credentials to reach data on 4,405 golfers. Mydealz says attackers came through a provider's internal software and took password hashes. Saxo and Coinbase both point to identity-check firm AU10TIX. For defenders: list what each marketing, review and identity vendor holds, rotate the API keys they use, and warn customers about messages that quote real orders.",
-   "caveat": "Each named customer points to its supplier, but Yotpo has not given a cause or a customer count in our record. Brico Depôt does not name its reviews provider, so any tie to Yotpo would be a guess. The Record says there is no suggestion that the British cases are one campaign. That Saxo and Coinbase describe the same AU10TIX breach is our inference.",
+   "narrative": "The breach at Yotpo, which runs reviews and loyalty programs, keeps producing new victims two weeks after it was first disclosed. Barbour, Speedo, Caseking and SteelSeries were reported on Dec 22, and Ecosa the day before. Ikea puts the number of affected customers in Switzerland alone at around 723,000. The data differs by brand but usually covers names, email addresses and order details, not passwords or payment data. Two cases show how long such data lives: Barbour had stopped using Yotpo in July 2026, and Ikea's Swiss records came from reviews written up to August 2024. Other suppliers show the same pattern. Saxo and Coinbase point to identity-check firm AU10TIX, Golf Australia says attackers used software provider MiClub's credentials, and Kutxabank says contact forms were reached on an external provider's servers. For defenders: ask former as well as current vendors to delete customer data and confirm it in writing, rotate the API keys they use, and warn customers about messages that quote real orders.",
+   "caveat": "Each brand is reported as pointing to its supplier, but Yotpo has not given a cause or a customer count in our record. The SteelSeries and Caseking cases each rest on one outlet. Kutxabank's provider is not named, so any tie to another case would be a guess. That Saxo and Coinbase describe the same AU10TIX breach is our inference.",
    "event_ids": [
     "yotpo-breach-new-zealand-retailers-2026-12",
-    "ikea-yotpo-review-data-breach-2026-12",
-    "ann-summers-yotpo-customer-data-2026-12",
+    "ikea-france-yotpo-customer-data-2026-12",
     "kmart-yotpo-customer-data-notice-2026-12",
     "ledger-yotpo-third-party-data-leak-2026-12",
-    "dospara-yotpo-unauthorized-access-2026-12",
-    "patagonia-yotpo-customer-data-2026-12",
-    "uk-brands-christmas-breach-wave-record-2026-12",
-    "brico-depot-espana-customer-data-leak-reviews-provider-2026-12",
+    "ann-summers-yotpo-customer-data-2026-12",
+    "ecosa-yotpo-customer-data-2026-12",
+    "barbour-yotpo-customer-data-2026-12",
+    "speedo-yotpo-customer-data-2026-12",
+    "caseking-yotpo-customer-data-2026-12",
+    "steelseries-yotpo-customer-data-2026-12",
     "golf-australia-ga-connect-miclub-breach-2026-12",
-    "mydealz-user-database-breach-2026-12",
+    "kutxabank-external-provider-contact-forms-access-2026-12",
     "saxo-au10tix-identity-documents-data-breach-2026-12",
     "coinbase-au10tix-customer-data-breach-2026-12"
    ],
    "chain": [],
    "edges": [
-    {"from": "yotpo-breach-new-zealand-retailers-2026-12", "to": "ikea-yotpo-review-data-breach-2026-12", "rel": "Ikea says a hack at Yotpo exposed reviewers' names and email addresses", "basis": "stated", "url": "https://thesun.my/news/world-news/hack-exposes-data-of-ikea-customers/"},
-    {"from": "yotpo-breach-new-zealand-retailers-2026-12", "to": "ann-summers-yotpo-customer-data-2026-12", "rel": "Ann Summers says a security incident at Yotpo may have exposed customer data", "basis": "stated", "url": "https://www.thepinknews.com/2026/12/21/ann-summers-data-breach-2026/"},
+    {"from": "yotpo-breach-new-zealand-retailers-2026-12", "to": "ikea-france-yotpo-customer-data-2026-12", "rel": "Ikea says customers were affected by the breach at Yotpo", "basis": "stated", "url": "https://selectra.info/telecom/actualites/marche/ikea-cyberattaque-yotpo-2026-donnees-clients"},
     {"from": "yotpo-breach-new-zealand-retailers-2026-12", "to": "kmart-yotpo-customer-data-notice-2026-12", "rel": "Kmart says customer data was accessed in the breach at Yotpo", "basis": "stated", "url": "https://www.abc.net.au/news/2026-12-19/kmart-yotpo-data-breach/107519640"},
     {"from": "yotpo-breach-new-zealand-retailers-2026-12", "to": "ledger-yotpo-third-party-data-leak-2026-12", "rel": "Ledger says records held for it were obtained at Yotpo", "basis": "stated", "url": "https://decrypt.co/385337/ledger-customer-data-exposed-bitcoin-wallet-yotpo-breach"},
-    {"from": "yotpo-breach-new-zealand-retailers-2026-12", "to": "dospara-yotpo-unauthorized-access-2026-12", "rel": "Dospara's operator says customer data may have been taken at Yotpo", "basis": "stated", "url": "https://www.dospara.co.jp/event/info-261216.html"},
-    {"from": "yotpo-breach-new-zealand-retailers-2026-12", "to": "patagonia-yotpo-customer-data-2026-12", "rel": "Patagonia reportedly warns customers after the breach at Yotpo", "basis": "stated", "url": "https://frenchbreaches.com/blog/patagonia-cyberattaque-yotpo-fuite-donnees-clients"},
+    {"from": "yotpo-breach-new-zealand-retailers-2026-12", "to": "ann-summers-yotpo-customer-data-2026-12", "rel": "Ann Summers says a security incident at Yotpo may have exposed customer data", "basis": "stated", "url": "https://www.thepinknews.com/2026/12/21/ann-summers-data-breach-2026/"},
+    {"from": "yotpo-breach-new-zealand-retailers-2026-12", "to": "ecosa-yotpo-customer-data-2026-12", "rel": "Ecosa says customer data was accessed in the hack of Yotpo", "basis": "stated", "url": "https://www.nzherald.co.nz/nz/cyber-attacks-ecosa-joins-growing-list-of-companies-caught-up-in-hack-of-global-e-commerce-provider-yotpo/NTOPXCJYBVHK3GE7K24JEVX6CY/"},
+    {"from": "yotpo-breach-new-zealand-retailers-2026-12", "to": "barbour-yotpo-customer-data-2026-12", "rel": "Barbour says the incident at Yotpo affected some customers' details", "basis": "stated", "url": "https://www.aol.com/articles/hackers-steal-barbour-customers-personal-061031000.html"},
+    {"from": "yotpo-breach-new-zealand-retailers-2026-12", "to": "speedo-yotpo-customer-data-2026-12", "rel": "Speedo warns of a potential breach linked to the attack on Yotpo", "basis": "stated", "url": "https://www.ibtimes.sg/speedo-warns-customers-data-breach-yotpo-cyberattack-hits-more-90-businesses-97941"},
+    {"from": "yotpo-breach-new-zealand-retailers-2026-12", "to": "caseking-yotpo-customer-data-2026-12", "rel": "Golem reports Caseking customer data was stolen at Yotpo", "basis": "stated", "url": "https://www.golem.de/news/sicherheitsvorfall-beim-bewertungsdienst-caseking-kundendaten-bei-dienstleister-yotpo-entwendet-2612-216662.html"},
+    {"from": "yotpo-breach-new-zealand-retailers-2026-12", "to": "steelseries-yotpo-customer-data-2026-12", "rel": "SteelSeries reportedly emailed customers about the attack on Yotpo", "basis": "stated", "url": "https://frenchbreaches.com/blog/steelseries-cyberattaque-fuite-donnees-clients-yotpo"},
     {"from": "saxo-au10tix-identity-documents-data-breach-2026-12", "to": "coinbase-au10tix-customer-data-breach-2026-12", "rel": "both point to AU10TIX; that it is one breach is our inference", "basis": "inferred"}
    ]
   },
   {
    "id": "booking-data-phishing",
-   "title": "Travel booking data keeps leaking: Dan Hotels confirms exposure through a provider, a TCS Camping software supplier is hit, and guests get messages quoting real stays",
+   "title": "Travel booking data keeps leaking: Interhome and Landal warn guests, more Israeli chains are named, and scammers quote real stays",
    "kind": "inferred",
    "confidence": 2,
-   "narrative": "Booking systems remain a source of convincing scams. Feratel, whose Deskline software serves Swiss tourism organizations, said malware was found on its servers, and guests received fake WhatsApp confirmations with correct booking details. In Israel a platform used by most large hotels was breached; Dan Hotels told the Tel Aviv Stock Exchange of an incident through an external provider's API, and the national cyber directorate warned of WhatsApp messages that quote real bookings. Trivago Deals told customers that outsiders accessed names, phone numbers, booked hotels and stay dates. On Dec 21 Blick reported that TCS Camping was affected by an attack on a supplier of Camping.Care, its booking software provider. Hotels face extortion as well: a Tourism Council of Thailand official says hackers lock hotel servers and demand ransoms. For hotels and travel firms: tell guests now which channels you use for payment, check which vendors can query bookings through an API, and keep an offline copy of arrivals. For travellers: call the hotel on a number you already have before paying anyone who quotes your booking.",
-   "caveat": "No source links these breaches to each other or to one attacker; grouping them is our inference from the target and method. The Israeli platform is not named. Feratel cannot yet determine the extent of the theft. TCS says no sensitive data such as credit card numbers was taken. The Thai account names no hotel and mentions no booking-data theft.",
+   "narrative": "Holiday bookings remain a source of convincing scams. Swiss rental company Interhome says attackers reached contact details, stay dates, invoice copies and, in some cases, travel documents. Landal says hackers copied data of Roompot guests who stayed between October 2022 and January 2025, through an attack on an IT partner. Feratel, whose Deskline software serves Swiss tourism organizations, says booking data was likely stolen, and guests received fake WhatsApp confirmations with correct details. Ski school guests in Austria and Switzerland received similar messages after a hack of a booking software maker. In Israel, a breach of a hotel system is reported to affect guests of Dan, Fattal and Atlas hotels, and the national cyber directorate warned of WhatsApp messages that quote real bookings. Trivago Deals confirmed that outsiders accessed names, booked hotels and stay dates. For hotels and travel firms: tell guests now which channels you use for payment, delete old guest records, and check which vendors can query bookings. For travellers: call the property on a number you already have before paying anyone who quotes your booking.",
+   "caveat": "Apart from the Israeli warning, no source links these cases to each other or to one attacker; grouping them is our inference from target and method. Landal's IT partner and the ski school software maker are not named. Feratel cannot yet determine the extent of the theft. No scam messages are reported in the Interhome or Landal cases on file.",
    "event_ids": [
+    "ski-school-booking-software-provider-breach-whatsapp-scam-2026-12",
     "feratel-deskline-booking-platform-hack-fake-whatsapp-confirmations-2026-12",
     "israel-hotels-booking-platform-breach-guest-data-2026-12",
     "israel-incd-whatsapp-hotel-booking-phishing-2026-12-20",
     "trivago-deals-unauthorized-access-booking-data-2026-12",
-    "tcs-camping-supplier-camping-care-second-breach-2026-12",
-    "thai-hotels-ransom-demands-tourism-council-2026-12"
+    "interhome-booking-data-cyberattack-2026-12",
+    "landal-roompot-customer-data-it-partner-attack-2026-12"
    ],
    "chain": [
     "israel-hotels-booking-platform-breach-guest-data-2026-12",
@@ -218,27 +231,28 @@
    ],
    "edges": [
     {"from": "israel-hotels-booking-platform-breach-guest-data-2026-12", "to": "israel-incd-whatsapp-hotel-booking-phishing-2026-12-20", "rel": "Emess says the directorate's warning follows reports of this breach", "basis": "stated", "url": "https://www.emess.co.il/radio/1986566"},
-    {"from": "feratel-deskline-booking-platform-hack-fake-whatsapp-confirmations-2026-12", "to": "tcs-camping-supplier-camping-care-second-breach-2026-12", "rel": "two booking software chains serving Swiss tourism; no source links them", "basis": "timing"},
-    {"from": "feratel-deskline-booking-platform-hack-fake-whatsapp-confirmations-2026-12", "to": "trivago-deals-unauthorized-access-booking-data-2026-12", "rel": "real booking data was used in scam messages in both; no source links them", "basis": "inferred"}
+    {"from": "ski-school-booking-software-provider-breach-whatsapp-scam-2026-12", "to": "feratel-deskline-booking-platform-hack-fake-whatsapp-confirmations-2026-12", "rel": "both led to fake WhatsApp messages with real booking details; no source links them", "basis": "inferred"},
+    {"from": "interhome-booking-data-cyberattack-2026-12", "to": "landal-roompot-customer-data-it-partner-attack-2026-12", "rel": "two holiday-rental firms warned guests two days apart; no source links them", "basis": "timing"}
    ]
   },
   {
    "id": "banks-under-pressure",
-   "title": "Banks and regulators: at least 34 Bangladeshi banks suspend online services, Portugal's CGD restores access, and UK, Polish and euro-area supervisors report sharp rises",
+   "title": "Banks and regulators: Bangladesh confirms attacks on 12 banks as some services resume, Portugal's CGD returns, and central banks warn of spillover",
    "kind": "inferred",
    "confidence": 2,
-   "narrative": "Banks spent the week limiting services while supervisors published rising counts. In Bangladesh, The Daily Star says at least 34 banks suspended online services and the central bank is investigating 12; the ICT minister said Tk 48 lakh was stolen from three unnamed banks, and a joint defence plan is being prepared. Portugal's Caixa Geral de Depósitos said it was attacked and suspended its website and app, with no sign of compromised customer data, and access is returning. Taiwan's regulator ordered a full review at Cathay United Bank after failed attempts that sent customers unrequested one-time passwords. In India, Pune police say ₹92 crore was siphoned from Bank of Maharashtra between Dec 14 and 17, and six detentions were announced on Dec 21. The counts point the same way: UK firms reported a record 89 incidents to the FCA in November, Poland's KNF says November's attacks exceeded the previous two years combined, and an ECB supervisor says incidents at supervised banks doubled from 45 to 90 in 2026. For financial firms: alert on bursts of unrequested one-time passwords, require a second approval outside the main system for large transfers, and prepare plain customer notices for a planned shutdown, because fraudsters will imitate them.",
-   "caveat": "The incidents share sector and timing; no source names a common attacker. Bangladeshi tallies differ between outlets, and a regulator spokesperson said no major attack or loss had been formally reported. Many suspensions are precautions. The FCA, KNF and ECB figures count different things, and more reports can partly reflect more reporting.",
+   "narrative": "Banks spent the week limiting services while supervisors published rising counts. Bangladesh Bank now says cyberattacks hit 12 banks, one non-bank institution and the payment service Nagad, and initially assesses an AI-powered operation from within the country. At least 34 banks suspended online services; nine have resumed limited service. Portugal's Caixa Geral de Depósitos has its website back, with online account access due to return on Dec 23. Belize Bank is keeping digital banking offline after unauthorized activity, Fio banka is refunding fraudulent payments from about thirty accounts, and Sparda-Bank Baden-Württemberg's provider suspended Blue Debit cards after an attack. Supervisors point the same way. UK firms reported a record 89 incidents to the FCA in November, incidents reported to the ECB doubled from 45 to 90 in 2026, and the Bank of Korea warned on Dec 23 that AI-enabled attacks could spread across the financial sector. The ECB supervisor adds that around 40% of reported operational incidents link to third-party providers. For financial firms: agree with card and hosting providers who may switch a service off and how customers will be told, rehearse a multi-day outage, and require a second approval for large transfers.",
+   "caveat": "The incidents share sector and timing; no source names a common attacker. The view that Bangladesh faced an AI-powered domestic operation is an initial assessment, and a government adviser said the source was not yet identified. Many suspensions are precautions. The FCA, ECB and Bank of Korea figures count different things, and more reports can partly reflect more reporting.",
    "event_ids": [
     "bangladesh-22-banks-suspend-digital-services-cyber-risk-2026-12-20",
     "bangladesh-banks-restrict-digital-services-cyberattack-warnings-2026-12",
     "bangladesh-banks-joint-cybersecurity-plan-announced-2026-12-22",
     "cgd-caixa-geral-de-depositos-cyberattack-services-suspended-2026-12-21",
-    "cathay-united-bank-external-abnormal-attempts-otp-2026-12",
-    "bank-of-maharashtra-cybersecurity-incident-2026-12",
+    "belize-bank-digital-banking-offline-unauthorized-activity-2026-12",
+    "fio-banka-fraudulent-payments-transparent-accounts-2026-12",
+    "sparda-bank-bw-blue-debit-cyberattack-2026-12",
     "uk-fca-record-cyber-incident-reports-november-2026-12",
-    "knf-chair-november-attacks-exceeded-two-years-2026-12-21",
-    "ecb-supervisor-tuominen-cash-cyber-outages-2026-12"
+    "ecb-supervisor-tuominen-cyber-incidents-doubled-cash-advice-2026-12",
+    "bank-of-korea-ai-cyberattack-financial-stability-report-2026-12"
    ],
    "chain": [
     "bangladesh-22-banks-suspend-digital-services-cyber-risk-2026-12-20",
@@ -247,82 +261,90 @@
    ],
    "edges": [
     {"from": "bangladesh-22-banks-suspend-digital-services-cyber-risk-2026-12-20", "to": "bangladesh-banks-restrict-digital-services-cyberattack-warnings-2026-12", "rel": "both describe the same round of restrictions at Bangladeshi banks", "basis": "inferred"},
-    {"from": "bangladesh-banks-restrict-digital-services-cyberattack-warnings-2026-12", "to": "bangladesh-banks-joint-cybersecurity-plan-announced-2026-12-22", "rel": "the plan comes two days into the restrictions; that it responds to them is our inference", "basis": "inferred"},
-    {"from": "cathay-united-bank-external-abnormal-attempts-otp-2026-12", "to": "bank-of-maharashtra-cybersecurity-incident-2026-12", "rel": "two bank incidents reported a day apart; no source links them", "basis": "timing"}
+    {"from": "bangladesh-banks-restrict-digital-services-cyberattack-warnings-2026-12", "to": "bangladesh-banks-joint-cybersecurity-plan-announced-2026-12-22", "rel": "the plan comes during the restrictions; that it responds to them is our inference", "basis": "inferred"},
+    {"from": "cgd-caixa-geral-de-depositos-cyberattack-services-suspended-2026-12-21", "to": "belize-bank-digital-banking-offline-unauthorized-activity-2026-12", "rel": "two banks with online services down at the same time; no source links them", "basis": "timing"}
    ]
   },
   {
    "id": "holiday-lockdowns",
-   "title": "Agencies prepare for the holidays by switching things off: Basel-Stadt blocks foreign access, Slovakia limits websites, and Norway and Italy advise disconnecting weak systems",
-   "kind": "timing",
+   "title": "Governments raise alert levels before the holidays: Singapore and Malaysia step up, Portugal activates its crisis cabinet, and services are switched off in advance",
+   "kind": "stated",
    "confidence": 2,
-   "narrative": "Public bodies are treating the year-end break as a period of higher risk, and some are reducing what attackers can reach. CERT-EU urged organizations on Dec 16 to act before the break. Slovakia's Government Office says it is following recommendations from CERT-EU and its own security authority as it limits or temporarily shuts some websites. The Swiss canton of Basel-Stadt restricts access from abroad to its online services from Dec 22, expected until Jan 4. Norway's NSM advises taking a system offline if its security is not good enough, and Italy's cyber agency recommends disconnecting non-essential systems. In Asia, Malaysia raises its threat level to 'alert' on Dec 24; banks there capped instant transfers at RM10,000, and the central bank warned that added precautions may disrupt some digital services. For organizations: decide now which systems can be off until January, publish the dates so customers do not mistake a planned closure for an attack, name an on-call person with authority to disconnect systems, and expect scams that imitate closure notices.",
-   "caveat": "Apart from the stated links (CERT-EU to Slovakia, and Malaysia's threat level to its banks' measures), these steps share timing only. They are precautions, not evidence of a coordinated attack. The Slovak account rests on one outlet that relays the office's statement.",
+   "narrative": "Public bodies are treating the year-end break as a period of higher risk. Malaysia's threat level rises to 'alert' on Dec 24, and the effects are already visible: banks capped instant transfers at RM10,000, the central bank warned of possible disruption, the Employees Provident Fund limited its website to users in Malaysia, and Sarawak is suspending electronic payments for government services from Dec 24. On Dec 23 Singapore raised its national alert level to a heightened state, citing a surge in incidents, and its central bank told Bloomberg that the financial sector is on full alert. Portugal activated its cyber crisis cabinet in alert mode on Dec 22. In Europe, Slovakia's Government Office is limiting some websites, following advice from CERT-EU and its own security authority, and Basel-Stadt restricts access from abroad until Jan 4. For organizations: publish the dates of planned closures so customers do not mistake them for an attack, plan for payments to Malaysian public services to fail online, name an on-call person with authority to disconnect systems, and expect scams that imitate closure notices.",
+   "caveat": "The links inside Malaysia and from CERT-EU to Slovakia are stated by sources. The other steps share timing and theme only, and no source says one country acted because of another. They are precautions, not evidence of a coordinated attack. The Slovak account rests on one outlet.",
    "event_ids": [
-    "cert-eu-warns-ai-attacks-likelier-over-holidays-2026-12",
-    "slovakia-government-office-limits-websites-holidays-cyberattacks-2026-12",
-    "basel-stadt-restricts-foreign-access-online-services-ai-attacks-2026-12",
-    "nsm-christmas-cyberattack-warning-high-risk-2026-12",
-    "italy-acn-holiday-attack-risk-warning-2026-12",
     "my-mkn-raises-national-cyber-threat-level-waspada-2026-12-18",
     "malaysia-duitnow-rm10000-transaction-cap-2026-12",
-    "bnm-digital-access-may-be-disrupted-raised-cyber-threat-level-2026-12-19"
+    "bnm-digital-access-may-be-disrupted-raised-cyber-threat-level-2026-12-19",
+    "my-epf-restricts-i-akaun-access-cyber-threats-2026-12",
+    "sarawak-suspends-government-e-payments-security-upgrades-2026-12",
+    "csa-singapore-heightened-cyber-threat-alert-level-2026-12",
+    "mas-singapore-financial-sector-full-alert-2026-12-23",
+    "portugal-crisis-cabinet-alert-mode-cyberattacks-2026-12-22",
+    "cert-eu-warns-ai-attacks-likelier-over-holidays-2026-12",
+    "slovakia-government-office-limits-websites-holidays-cyberattacks-2026-12",
+    "basel-stadt-restricts-foreign-access-online-services-ai-attacks-2026-12"
    ],
    "chain": [
     "my-mkn-raises-national-cyber-threat-level-waspada-2026-12-18",
     "malaysia-duitnow-rm10000-transaction-cap-2026-12",
-    "bnm-digital-access-may-be-disrupted-raised-cyber-threat-level-2026-12-19"
+    "my-epf-restricts-i-akaun-access-cyber-threats-2026-12",
+    "sarawak-suspends-government-e-payments-security-upgrades-2026-12"
    ],
    "edges": [
-    {"from": "cert-eu-warns-ai-attacks-likelier-over-holidays-2026-12", "to": "slovakia-government-office-limits-websites-holidays-cyberattacks-2026-12", "rel": "the Slovak office says it follows recommendations from CERT-EU", "basis": "stated", "url": "https://www.bumm.sk/2026/12/22/ovintezkedeseket-vezet-be-a-kormanyhivatal-kibertamadasok-ellen"},
     {"from": "my-mkn-raises-national-cyber-threat-level-waspada-2026-12-18", "to": "malaysia-duitnow-rm10000-transaction-cap-2026-12", "rel": "banks capped transfers after the threat level was raised", "basis": "stated", "url": "https://www.utusan.com.my/nasional/2026/12/keselamatan-siber-transaksi-duitnow-dihadkan-rm10000/"},
     {"from": "my-mkn-raises-national-cyber-threat-level-waspada-2026-12-18", "to": "bnm-digital-access-may-be-disrupted-raised-cyber-threat-level-2026-12-19", "rel": "Kosmo says the central bank's measures follow the raised level", "basis": "stated", "url": "https://www.kosmo.com.my/2026/12/19/akses-digital-bank-mungkin-terganggu-bnm/"},
-    {"from": "nsm-christmas-cyberattack-warning-high-risk-2026-12", "to": "italy-acn-holiday-attack-risk-warning-2026-12", "rel": "two national agencies give similar holiday advice a day apart; neither cites the other in our record", "basis": "timing"}
+    {"from": "my-mkn-raises-national-cyber-threat-level-waspada-2026-12-18", "to": "my-epf-restricts-i-akaun-access-cyber-threats-2026-12", "rel": "the fund's access limits follow the raised level, Utusan Malaysia reports", "basis": "stated", "url": "https://www.utusan.com.my/nasional/2026/12/kwsp-hadkan-sementara-akses-i-akaun-laman-web/"},
+    {"from": "my-mkn-raises-national-cyber-threat-level-waspada-2026-12-18", "to": "sarawak-suspends-government-e-payments-security-upgrades-2026-12", "rel": "Sarawak's payment suspension follows the raised level, Dayak Daily reports", "basis": "stated", "url": "https://dayakdaily.com/sarawak-suspends-online-government-payments-from-dec-24-for-cyber-security-upgrades/"},
+    {"from": "cert-eu-warns-ai-attacks-likelier-over-holidays-2026-12", "to": "slovakia-government-office-limits-websites-holidays-cyberattacks-2026-12", "rel": "the Slovak office says it follows recommendations from CERT-EU", "basis": "stated", "url": "https://www.bumm.sk/2026/12/22/ovintezkedeseket-vezet-be-a-kormanyhivatal-kibertamadasok-ellen"},
+    {"from": "csa-singapore-heightened-cyber-threat-alert-level-2026-12", "to": "mas-singapore-financial-sector-full-alert-2026-12-23", "rel": "two Singapore authorities raise their alert on the same day; neither cites the other in our record", "basis": "timing"}
    ]
   },
   {
    "id": "australia-nz-week",
-   "title": "Australia: leaders meet over an 'unprecedented wave', the signals chief points to offshore criminals, and Woolworths expects recovery to take many months",
+   "title": "Australia: Woolworths' outage lifts Coles, regulators let firms coordinate their response, and power distributors shut portals as a precaution",
    "kind": "stated",
    "confidence": 2,
-   "narrative": "On Dec 22 Prime Minister Anthony Albanese met state and territory leaders and said Australia faces an unprecedented wave of incidents. The Guardian reports 1,089 reports to the Australian Signals Directorate from July 1 to Dec 21, against 639 in the same period of 2025. ASD head Abigail Bradshaw said AI tools mainly drive the surge and that information suggests the attackers are connected with criminal syndicates, not states. Minister Tony Burke warned that data taken now could power a second wave. Woolworths shows the cost: its online shopping and rewards were shut on Dec 8, sales were cut by about A$180 million, its CEO says full recovery will take many months, and New Zealand customers' data may have been accessed. Its supplier Inghams withdrew its earnings guidance and estimates A$10 million to A$20 million of disruption. Aldi, the Department of Home Affairs and insurer nib also reported incidents. For organizations: plan for online ordering to be out for weeks, not days, ask key customers and suppliers how they would trade without it, and prepare staff and customers for scams that use stolen contact details.",
-   "caveat": "No source says the individual Australian incidents share an attacker; the ASD view is a general assessment. More reports can partly reflect more reporting. Burke's second wave is a warning, not an observed event. Aldi says no customer data is affected, and Home Affairs says its incident was contained.",
+   "narrative": "The attack on Woolworths shows how one outage moves a whole market. Woolworths put the hit to sales at about A$180 million by mid-December and says online shopping stays offline until the new year. Rival Coles estimates about A$360 million in extra supermarket sales from Dec 8 to 22, while supplier Inghams withdrew its earnings guidance and expects A$10 million to A$20 million of disruption. The government is adapting too. The competition regulator now lets businesses coordinate their response to cyberattacks until June 14, 2027, within limits, and ministers outlined steps to ease supermarket supply. The wider count keeps rising: the Australian Signals Directorate received 1,089 reports from July 1 to Dec 21, against 639 a year earlier, and the ABC reports at least 60 organizations targeted in recent weeks. ASD head Abigail Bradshaw says information suggests the attackers are connected with criminal syndicates, not states. Queensland's Energex and Ergon shut their portals as a precaution; the electricity network is not affected. For organizations: check whether the new exemption covers joint work with competitors before you need it, and ask key customers and suppliers how they would trade during a long outage.",
+   "caveat": "No source says the individual Australian incidents share an attacker; the ASD view is a general assessment. More reports can partly reflect more reporting. Coles' figure is its own estimate, and it also reports extra costs. The Energex and Ergon closure is a precaution, not an incident.",
    "event_ids": [
-    "albanese-leaders-meeting-cyber-wave-xinhua-2026-12-22",
-    "asd-chief-says-australia-attacks-by-opportunistic-offshore-criminals-2026-12",
-    "australia-minister-warns-second-wave-cyberattacks-2026-12",
     "woolworths-online-shopping-rewards-shut-further-incident-2026-12",
     "inghams-withdraws-fy27-guidance-woolworths-cyber-disruption-2026-12",
     "woolworths-nz-customer-data-may-have-been-accessed-2026-12",
-    "aldi-australia-security-incident-2026-12",
-    "australia-home-affairs-cyberattack-non-core-online-services-2026-12",
-    "nib-internal-document-system-gu-health-breach-2026-12"
+    "coles-extra-sales-after-woolworths-cyber-incident-2026-12",
+    "albanese-leaders-meeting-cyber-wave-xinhua-2026-12-22",
+    "asd-chief-says-australia-attacks-by-opportunistic-offshore-criminals-2026-12",
+    "energy-queensland-portals-offline-cyber-risk-2026-12",
+    "accc-class-exemption-cyber-incident-coordination-2026-12-23",
+    "abc-60-australian-organizations-targeted-artex-2026-12"
    ],
    "chain": [
     "woolworths-online-shopping-rewards-shut-further-incident-2026-12",
     "inghams-withdraws-fy27-guidance-woolworths-cyber-disruption-2026-12",
-    "woolworths-nz-customer-data-may-have-been-accessed-2026-12"
+    "woolworths-nz-customer-data-may-have-been-accessed-2026-12",
+    "coles-extra-sales-after-woolworths-cyber-incident-2026-12"
    ],
    "edges": [
     {"from": "woolworths-online-shopping-rewards-shut-further-incident-2026-12", "to": "inghams-withdraws-fy27-guidance-woolworths-cyber-disruption-2026-12", "rel": "Inghams withdrew guidance citing disruption from the incidents at Woolworths", "basis": "stated", "url": "https://za.investing.com/news/stock-market-news/inghams-withdraws-fy27-guidance-as-woolworths-cyber-incident-disrupts-supply-4628070"},
     {"from": "woolworths-online-shopping-rewards-shut-further-incident-2026-12", "to": "woolworths-nz-customer-data-may-have-been-accessed-2026-12", "rel": "Woolworths says New Zealand customers' data may have been accessed in the attack", "basis": "stated", "url": "https://www.nzherald.co.nz/nz/woolworths-cyber-attack-new-details-on-nz-names-addresses-and-birth-dates-may-have-been-accessed/NTGULSMDOFA7TKF62623NNQYCE/"},
-    {"from": "aldi-australia-security-incident-2026-12", "to": "australia-home-affairs-cyberattack-non-core-online-services-2026-12", "rel": "two incidents reported a day apart; no source links them", "basis": "timing"}
+    {"from": "woolworths-online-shopping-rewards-shut-further-incident-2026-12", "to": "coles-extra-sales-after-woolworths-cyber-incident-2026-12", "rel": "Coles expects higher supermarket earnings after the incident at Woolworths", "basis": "stated", "url": "https://www.iux24.com/news/australia-coles-expects-higher-first-half-supermarkets-earnings-after-woolworths-cyber-incident-20261222/"},
+    {"from": "albanese-leaders-meeting-cyber-wave-xinhua-2026-12-22", "to": "accc-class-exemption-cyber-incident-coordination-2026-12-23", "rel": "the leaders' meeting covered ACCC powers for supermarkets; that this is the same measure is our inference", "basis": "inferred"}
    ]
   },
   {
    "id": "poland-energy-and-state-actors",
-   "title": "Poland tightens rules for state firms after Orlen and Tauron, its grid operator's website is attacked, and attribution stays cautious",
+   "title": "Energy firms: Orlen is not yet back to full capacity, Poland's state companies get 19 recommendations, and South Korea reviews battery storage after a hack",
    "kind": "stated",
    "confidence": 2,
-   "narrative": "The attacks on Polish energy firms now have policy consequences. Orlen was attacked on Dec 17, with disruption at filling stations abroad; a minister confirmed ransomware, and Tauron is investigating a possible breach of customer data. Prime Minister Donald Tusk cited the attacks when he announced recommendations for state bodies, and on Dec 21 the Ministry of State Assets set out 19 recommendations for state-owned companies with an implementation schedule. The same day the corporate website of grid operator PSE was reported offline after a cyberattack; PSE says its other services work correctly. The background is a December 2025 attack on Polish energy sites that investigators say likely started at unpatched, internet-exposed FortiGate devices at wind farms. On who is responsible, the energy minister said Orlen indicated Russia was most likely behind the attack, while a deputy digital minister said he could not say definitively. The UK, separately, blames Russia's FSB for a June attack on its energy infrastructure. For energy operators: patch firewalls at remote sites first, separate office IT from operations, and rehearse fuel and power retail without central IT.",
-   "caveat": "Attribution for Orlen is a minister's relay of the company's view, not a published technical finding, and the Kremlin rejects the UK's allegation. No source links the PSE website attack to Orlen, and bne IntelliNews reports that Poland sees no link between the Tauron breach and the Orlen attack. Connecting the UK case to Poland is our inference.",
+   "narrative": "Attacks on energy companies now have policy consequences in two countries. In Poland, a Dec 17 attack disrupted Orlen's stations abroad, and on Dec 22 its CEO could not yet declare full capacity. Prime Minister Donald Tusk cited the Orlen and Tauron attacks when he announced recommendations, and on Dec 21 the Ministry of State Assets set out 19 of them for state-owned companies. The same day grid operator PSE temporarily shut its website after an attack; it says systems that manage the grid were not reached. On who is responsible, the energy minister said Orlen indicated Russia was most likely behind its attack, while a deputy digital minister said the signs may point to Russian services, but not definitively. In South Korea, the climate and energy ministry met battery makers and grid bodies on Dec 23 to review energy storage security after the Dec 6 hack of LG Energy Solution, which the science ministry is also investigating. For energy operators: keep corporate websites and office IT separate from operations, rehearse fuel and power retail without central IT, and ask battery and inverter suppliers what remote access they keep.",
+   "caveat": "Attribution for Orlen is a minister's relay of the company's view, not a published technical finding. No source links the PSE website attack to Orlen, and none links the Polish and Korean cases; placing them together is our inference from sector and policy response. The Korean requirements are still undecided.",
    "event_ids": [
     "orlen-tauron-cyberattacks-poland-lithuania-czechia-2026-12-17",
     "poland-tusk-cyberattack-increase-recommendations-2026-12-18",
     "poland-map-19-cyber-recommendations-state-companies-2026-12-21",
     "pse-poland-grid-operator-website-cyberattack-2026-12",
-    "poland-energy-fortigate-dynowiper-cert-polska-review-2026-12-17",
-    "uk-accuses-russia-fsb-june-energy-sector-cyber-attack-2026-12"
+    "korea-msit-joint-investigation-lg-affiliates-intrusions-2026-12",
+    "korea-climate-ministry-ess-security-review-2026-12"
    ],
    "chain": [
     "orlen-tauron-cyberattacks-poland-lithuania-czechia-2026-12-17",
@@ -332,30 +354,32 @@
    "edges": [
     {"from": "orlen-tauron-cyberattacks-poland-lithuania-czechia-2026-12-17", "to": "poland-tusk-cyberattack-increase-recommendations-2026-12-18", "rel": "Tusk cites these attacks as he announces recommendations", "basis": "stated", "url": "https://www.rp.pl/bezpieczenstwo/art45657631-premier-tusk-o-radykalnym-wzroscie-cyberatakow-rzad-przygotuje-zalecenia-i-rekomendacje"},
     {"from": "orlen-tauron-cyberattacks-poland-lithuania-czechia-2026-12-17", "to": "poland-map-19-cyber-recommendations-state-companies-2026-12-21", "rel": "Cyberdefence24 links the 19 recommendations to these attacks", "basis": "stated", "url": "https://cyberdefence24.pl/polityka-i-prawo/polska/rzad-reaguje-na-cyberataki-19-rekomendacji-dla-panstwowych-spolek"},
-    {"from": "orlen-tauron-cyberattacks-poland-lithuania-czechia-2026-12-17", "to": "pse-poland-grid-operator-website-cyberattack-2026-12", "rel": "another Polish energy company attacked days later; no source links them", "basis": "timing"}
+    {"from": "orlen-tauron-cyberattacks-poland-lithuania-czechia-2026-12-17", "to": "pse-poland-grid-operator-website-cyberattack-2026-12", "rel": "another Polish energy company attacked days later; no source links them", "basis": "timing"},
+    {"from": "korea-msit-joint-investigation-lg-affiliates-intrusions-2026-12", "to": "korea-climate-ministry-ess-security-review-2026-12", "rel": "both respond to the intrusion at LG Energy Solution; that they are coordinated is not stated", "basis": "inferred"}
    ]
   },
   {
    "id": "japan-korea-leaks",
-   "title": "Japan and South Korea: Sompo Japan reports up to 27.57 million records through a contractor, a trust bank up to 3.77 million, and Korea orders urgent checks",
+   "title": "Japan and South Korea: United Arrows reports 5.42 million people affected, and contractors are the way in at a doctors' board, a bank and a hospital payment system",
    "kind": "inferred",
    "confidence": 2,
-   "narrative": "Large leaks were disclosed almost daily in both countries. On Dec 21 Sompo Japan said up to 27.57 million records may have leaked after a contractor's web-survey system was accessed, and Sumitomo Mitsui Trust Bank said its Life Guide service may have leaked up to 3.77 million customer records, 850 of which may include cash card PINs. Days earlier Nojima reported up to 18.48 million mobile member records. Dental group Tokushinkai says intruders exploited a server at the company that runs its systems, and Japan halted online applications to local governments on Mynaportal after unauthorized access on Dec 19. In South Korea, KISA data show 68 intrusion reports from large companies from Dec 1 to 15, against seven a year earlier. On Dec 22 the privacy regulator asked 27 companies and 13 public bodies to check 20 priority measures urgently, including removal of old APIs and long-unused accounts, and said it plans checks on contractors that handle personal data. For anyone with Japanese or Korean customers or suppliers: ask survey, analytics and hosting contractors what data they hold and for how long, delete what is no longer needed, and expect phishing that uses birth dates and policy details.",
-   "caveat": "The leaks share timing and, in some cases, a contractor as the entry point; no source ties them to one attacker. Record counts are upper bounds given by each organization, and Sompo's is still being verified. The cause at Mynaportal is unknown and data theft is unconfirmed. Japan and Korea are grouped by our inference, not by a source.",
+   "narrative": "Large leaks were disclosed almost daily in both countries, and many began at a contractor. In Japan, Sompo Japan says up to 27.57 million records may have leaked through a contractor's web-survey system. The Japan Medical Specialty Board says an attack on its system contractor leaked doctors' personal information, and Hachijuni Nagano Bank says data on about 45,000 procedures may have been viewed in a contractor's web system. The health ministry says a tool used by its contractor Pasona showed traces of unauthorized access. In South Korea, an outsider used a stolen account to reach a system that payment firm KOCES provides to Seoul Paik Hospital. Other cases are direct: clothing company United Arrows says about 5.42 million people are affected, including former members, and Sumitomo Mitsui Trust Bank reports up to 3.77 million records. South Korea's privacy regulator counted 1,508 breach reports from January to November, more than three times last year's 447, and asked companies to check 20 priority measures urgently. For anyone with Japanese or Korean customers or suppliers: ask contractors what data they hold and for how long, delete records of former members, and expect phishing that uses birth dates and policy details.",
+   "caveat": "The leaks share timing and often a contractor as the entry point; no source ties them to one attacker or one contractor. Several record counts are upper bounds, and Sompo's is still being verified. In the KOCES case the number of patients is not disclosed. Grouping Japan and Korea is our inference, not a source's.",
    "event_ids": [
     "sompo-japan-i-entry-up-to-27-57-million-records-2026-12",
     "sumitomo-mitsui-trust-bank-life-guide-unauthorized-access-2026-12",
-    "nojima-mobile-members-data-leak-18-48-million-2026-12",
-    "tokushinkai-group-unauthorized-access-patient-data-2026-12",
-    "japan-mynaportal-unauthorized-access-e-applications-halted-2026-12",
-    "korea-large-company-intrusion-reports-68-kisa-2026-12",
+    "hachijuni-nagano-bank-web-reception-system-access-2026-12",
+    "united-arrows-online-store-data-leak-2026-12",
+    "japan-medical-specialty-board-contractor-attack-doctor-data-2026-12",
+    "mhlw-pasona-digital-arts-tool-job-card-exposure-2026-12",
+    "koces-seoul-paik-hospital-patient-data-leak-2026-12",
     "korea-pipc-cpo-meeting-20-priority-measures-2026-12-22"
    ],
    "chain": [],
    "edges": [
-    {"from": "sompo-japan-i-entry-up-to-27-57-million-records-2026-12", "to": "tokushinkai-group-unauthorized-access-patient-data-2026-12", "rel": "both were reached through a company that runs systems for them; no source links the two", "basis": "inferred"},
-    {"from": "sompo-japan-i-entry-up-to-27-57-million-records-2026-12", "to": "sumitomo-mitsui-trust-bank-life-guide-unauthorized-access-2026-12", "rel": "two financial firms disclosed large possible leaks on the same day; no source links them", "basis": "timing"},
-    {"from": "korea-large-company-intrusion-reports-68-kisa-2026-12", "to": "korea-pipc-cpo-meeting-20-priority-measures-2026-12-22", "rel": "urgent checks were requested two days after the report counts came out; that one led to the other is not stated", "basis": "timing"}
+    {"from": "sompo-japan-i-entry-up-to-27-57-million-records-2026-12", "to": "hachijuni-nagano-bank-web-reception-system-access-2026-12", "rel": "both were reached through a contractor's web system; no source says it is the same contractor", "basis": "inferred"},
+    {"from": "sompo-japan-i-entry-up-to-27-57-million-records-2026-12", "to": "japan-medical-specialty-board-contractor-attack-doctor-data-2026-12", "rel": "both were reached through a contractor; no source links the two", "basis": "inferred"},
+    {"from": "sompo-japan-i-entry-up-to-27-57-million-records-2026-12", "to": "sumitomo-mitsui-trust-bank-life-guide-unauthorized-access-2026-12", "rel": "two financial firms disclosed large possible leaks on the same day; no source links them", "basis": "timing"}
    ]
   }
  ]

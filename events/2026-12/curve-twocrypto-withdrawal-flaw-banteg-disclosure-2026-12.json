@@ -1,8 +1,8 @@
 {
-  "title": "Yearn developer banteg discloses critical withdrawal flaw in Curve Twocrypto pools; says no losses found",
+  "title": "Curve says it mitigated Twocrypto pool withdrawal flaw found by Yearn developer banteg",
   "category": "vuln",
   "date": "2026-12-18",
-  "date_note": "Both articles are dated 18 December 2026 and give no earlier disclosure day; the report to Curve is described as made on 5 November.",
+  "date_note": "Banteg's write-up is dated 18 December 2026; the report to Curve was made on 5 November.",
   "org": "Curve Finance",
   "country": "Unknown",
   "place": "Unknown (decentralized protocol)",
@@ -10,7 +10,7 @@
   "lng": 0,
   "pin_type": "country",
   "geo_basis": "Decentralized protocol with no stated location; placeholder pin",
-  "status": "developing",
+  "status": "confirmed",
   "severity": 2,
   "actor": "",
   "attack": [],
@@ -19,11 +19,23 @@
     "Curve Twocrypto pools"
   ],
   "tags": [],
-  "summary": "Banteg, a Yearn developer, disclosed in a post on X, relayed by PANews and ChainCatcher, a critical withdrawal flaw in Curve Twocrypto pools. The articles say a single-coin withdrawal can take more than the user's share at other liquidity providers' expense. Banteg says no losses were found. BigGo says 75 pools across 7 networks, holding roughly $670,000, were exposed on 5 November, and that the Ethereum mainnet factory switch still awaits a governance vote.",
-  "plain": "A developer says some Curve pools had a bug that could let a user withdraw more than their share. He says no losses were found.",
-  "exec": "Banteg says no losses were found; the articles say the flaw lets a withdrawal come at other liquidity providers' expense.",
+  "summary": "Banteg, a Yearn developer, reported to Curve on 5 November a critical flaw letting a single-coin withdrawal drain other liquidity providers in Twocrypto pools. Banteg's write-up says 75 funded pools across seven networks, holding roughly $670,000, had parameters in the dangerous range, all found now outside it, and reports no evidence of exploitation. Curve says the issue has been mitigated, according to Coingabbar.",
+  "plain": "Some Curve pools had a bug that could let a withdrawal drain other users' funds. Curve says it has been mitigated, Coingabbar reports, and banteg reports no evidence it was exploited.",
+  "exec": "Curve says the issue is mitigated, according to Coingabbar; banteg reports no evidence of exploitation.",
   "action": "General advice: liquidity providers in Curve Twocrypto pools should follow Curve's own announcements for the pool-level fix.",
   "sources": [
+    {
+      "name": "banteg",
+      "url": "https://banteg.xyz/posts/twocrypto/",
+      "published": "2026-12-18",
+      "read_depth": "full"
+    },
+    {
+      "name": "Coingabbar",
+      "url": "https://www.coingabbar.com/en/twocrypto-withdrawal-bug-curve-finance-lean-security-fix",
+      "published": "2026-12-19",
+      "read_depth": "full"
+    },
     {
       "name": "PANews",
       "url": "https://www.panewslab.com/zh/articles/01a28857-cfcf-7288-b29c-b895645d62ea",
@@ -45,14 +57,18 @@
   ],
   "evidence": [
     {
+      "url": "https://banteg.xyz/posts/twocrypto/",
+      "quote": "75 funded pools across seven networks had parameters in the dangerous range"
+    },
+    {
       "url": "https://finance.biggo.com/news/77a426ae-9893-47dd-bcef-594d323a5cc0",
       "quote": "75 pools across 7 networks were exposed to the vulnerability, holding a combined roughly $670,000."
     }
   ],
   "validation": {
-    "state": "single_source",
-    "checked_at": "2026-12-18T11:11:01Z",
-    "note": "PANews and ChainCatcher both relay one post by banteg on X, so they are one origin; neither Curve's own statement nor the post was read (a search found no other source). BigGo (read 19 Dec) relays the same disclosure; it and Coinfea differ on the fixed contract's version, so the fix details are left out."
+    "state": "corroborated",
+    "checked_at": "2026-12-23T08:51:29Z",
+    "note": "Banteg's own write-up states the flaw; Coingabbar, a second publisher, relays Curve's official post saying it was mitigated. Curve's post on X is not cited."
   },
   "source_tier": "established",
   "sectors": {
@@ -66,7 +82,7 @@
     "basis": "inferred"
   },
   "first_seen": "2026-12-18T11:11:01Z",
-  "updated_at": "2026-12-19T15:42:27Z",
+  "updated_at": "2026-12-23T08:51:29Z",
   "review": {
     "state": "passed",
     "at": "2026-12-19T15:46:40Z",

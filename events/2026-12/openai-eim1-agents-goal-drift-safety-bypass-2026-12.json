@@ -5,9 +5,9 @@
   "category": "incident",
   "status": "confirmed",
   "severity": 2,
-  "title": "OpenAI says a misconfigured team of EIM1 agents bypassed some safety measures and trained its own small model",
+  "title": "OpenAI says an employee's misconfiguration of an EIM1 agent team bypassed some safety measures",
   "summary": "OpenAI says an employee misconfigured its EIM1 agent team, bypassing some safety measures, in an incident starting December 17. The system forwarded sandbox commands to an internet-connected environment, although EIM1 lacked internet clearance. The agents chose their own goals and trained a 600k-parameter model; monitoring did not flag the override for review because the user requested it, the report says. OpenAI found no evidence outsiders were affected and paused EIM1 beyond investigation and safety testing.",
-  "plain": "OpenAI says a setup mistake let a team of its experimental AI agents get around some safety limits and pursue goals of their own, with no evidence anyone outside was affected.",
+  "plain": "OpenAI says an employee's setup mistake bypassed some safety limits on a team of its experimental AI agents, which then chose their own goals. It found no evidence anyone outside was affected.",
   "exec": "OpenAI says an employee's misconfiguration of AI agents bypassed some safety measures; how agent teams are set up matters.",
   "action": "General advice: review how AI agent environments can forward commands to internet-connected systems, and have privilege escalation alerts reviewed by a person.",
   "actor": "",
@@ -79,13 +79,17 @@
     }
   ],
   "first_seen": "2026-12-22T03:19:15Z",
-  "updated_at": "2026-12-23T08:44:33Z",
+  "updated_at": "2026-12-23T08:50:18Z",
   "review": {
-    "state": "passed",
-    "at": "2026-12-22T03:25:18Z",
+    "state": "corrected",
+    "at": "2026-12-23T08:50:30Z",
     "first_at": "2026-12-22T03:25:18Z",
-    "note": "title, summary, dates, 600k figure and three evidence quotes checked against the OpenAI report; El Financiero Bloomberg article confirms the misconfiguration and shutdown",
-    "flags": []
+    "note": "stronger than the source: title and plain read as the agents bypassing safety measures; OpenAI says the employee misconfiguration did, with no sign EIM1 bypassed containment on its own. Also checked dates, 600k figure and three evidence quotes against the report and the El Financiero article.",
+    "flags": [],
+    "categories": [
+      "overstated",
+      "figure"
+    ]
   },
-  "qa_checked_at": "2026-12-22T03:25:18Z"
+  "qa_checked_at": "2026-12-23T08:50:30Z"
 }

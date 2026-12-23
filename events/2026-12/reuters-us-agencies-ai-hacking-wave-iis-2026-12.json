@@ -5,8 +5,8 @@
   "category": "incident",
   "status": "developing",
   "severity": 3,
-  "summary": "Reuters reports NASA, the Department of Energy and the Patent Office were among US agencies hit using AI tools and a recent Microsoft IIS flaw. Infrawatch says a Chinese-speaking actor, almost certainly using ARTEX or a fork, compromised 81 US government servers in under 13 hours, including at seven federal agencies and three federal courts, with full system-level control recorded on 31. Reuters says Hudson Rock and SocRadar put potential victims above 300.",
-  "plain": "Reuters reports that hackers used AI tools and a recent Microsoft IIS flaw to hit US agencies including NASA, the Department of Energy and the Patent Office. The Patent Office told the AP the impact was very limited.",
+  "summary": "Reuters reports NASA, the Energy Department and Patent Office were among US agencies hit using AI tools and a Microsoft IIS flaw. The Patent Office told the AP that attempts failed, with very limited impact. Infrawatch says a Chinese-speaking actor, almost certainly using ARTEX or a fork, compromised 81 US government servers in under 13 hours, 31 with full system control. Reuters says Hudson Rock and SocRadar put potential victims above 300.",
+  "plain": "Reuters reports hackers used AI tools and a Microsoft IIS flaw to hit US agencies including NASA and the Energy Department. The Patent Office, also listed, told the AP the attempts against it failed, with very limited impact.",
   "exec": "Reuters reports AI-assisted intrusions into US government agencies through an IIS flaw; Infrawatch says 81 US government servers were compromised in under 13 hours.",
   "action": "Microsoft urges customers to apply the latest security update for the IIS flaw, as the AP reports. Infrawatch advises rotating ASP.NET machine keys, whether or not a web shell was found.",
   "attack": [
@@ -93,12 +93,6 @@
       "url": "https://www.cve.org/CVERecord?id=CVE-2026-142748",
       "published": "2026-12-08",
       "read_depth": "full"
-    },
-    {
-      "name": "The CyberWire",
-      "url": "https://thecyberwire.com/newsletters/week-that-was/10/48",
-      "published": "2026-12-19",
-      "read_depth": "full"
     }
   ],
   "evidence": [
@@ -142,15 +136,22 @@
   },
   "source_tier": "established",
   "first_seen": "2026-12-14T11:45:45Z",
-  "updated_at": "2026-12-23T21:00:34Z",
+  "updated_at": "2026-12-23T21:08:38Z",
   "review": {
-    "state": "passed",
-    "at": "2026-12-20T12:03:40Z",
+    "state": "corrected",
+    "at": "2026-12-23T21:09:03Z",
     "first_at": "2026-12-14T11:59:35Z",
-    "note": "Compared title, agencies, 80 servers/13 hours, 300 victims attribution, Patent Office, Microsoft advice, CVE and KEV against AP, Reuters, CVE record and CyberWire",
-    "flags": []
+    "note": "stronger than the source and plain added a fact: summary now states the Patent Office told AP the attempts failed with very limited impact; weekly roundup (CyberWire) removed from sources. Checked figures, date, actor wording and advice against Infrawatch, Reuters, AP and the CVE record",
+    "flags": [],
+    "categories": [
+      "overstated",
+      "action",
+      "figure",
+      "source",
+      "summary"
+    ]
   },
-  "qa_checked_at": "2026-12-20T12:03:40Z",
+  "qa_checked_at": "2026-12-23T21:09:03Z",
   "cve_meta": [
     {
       "id": "CVE-2026-142748",

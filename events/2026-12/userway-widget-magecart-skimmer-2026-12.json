@@ -6,7 +6,7 @@
   "date": "2026-12-17",
   "date_note": "The Report URI post is dated 17 December 2026 and gives no earlier day for the change to the file; the post describes the modification as observed on 17 December.",
   "org": "UserWay",
-  "summary": "Report URI says UserWay's widget script, cdn.userway.org/widget.js, was modified to load payment card skimmers targeting ten online businesses, and that a clean copy was later restored; it could not yet say how. On 22 December, UserWay's status page said the widget was coming back, with a few features paused. Source Defense says the attacker's storage bucket was taken down, and that UserWay runs on more than 300,000 websites.",
+  "summary": "Report URI says UserWay's widget script was altered to load payment card skimmers aimed at ten online businesses, with a later build listing sixteen targets. A clean copy was restored, but Report URI did not yet know how the file changed. On 22 December, UserWay said the widget was returning, with some features paused. Source Defense says the attacker's storage bucket was taken down and UserWay runs on more than 300,000 websites.",
   "plain": "Security firm Report URI says a script from UserWay's accessibility widget was changed to load card-stealing code on shopping sites. It has not yet said how the file was changed.",
   "exec": "Report URI says a third-party widget script was altered to load payment card skimmers.",
   "action": "Report URI advises checking whether cdn.userway.org/widget.js still references userway-static, and temporarily disabling the widget or enforcing a CSP that blocks the malicious dependency.",
@@ -77,7 +77,11 @@
     },
     {
       "url": "https://blog.report-uri.com/magecart-supply-chain-attack-userway-accessibility-widget-compromised/",
-      "quote": "bespoke payment card skimmers targeting ten online businesses."
+      "quote": "bespoke payment card skimmers targeting ten online businesses"
+    },
+    {
+      "url": "https://blog.report-uri.com/magecart-supply-chain-attack-userway-accessibility-widget-compromised/",
+      "quote": "Attacker uploads another build to the bucket: sixteen targets"
     }
   ],
   "validation": {
@@ -87,16 +91,18 @@
   },
   "source_tier": "established",
   "first_seen": "2026-12-17T14:55:07Z",
-  "updated_at": "2026-12-23T21:00:04Z",
+  "updated_at": "2026-12-23T21:08:38Z",
   "review": {
     "state": "corrected",
-    "at": "2026-12-22T12:48:30Z",
+    "at": "2026-12-23T21:09:04Z",
     "first_at": "2026-12-17T14:59:08Z",
-    "note": "surface: was unknown, now supply-chain (stated), since Report URI describes a supply chain attack through the widget script. Compared title, date, ten businesses, unknown cause, restored file, 300,000 sites, bucket takedown, status page note and advice with Report URI, Source Defense and Corgea.",
+    "note": "figure: summary gave only ten targeted businesses though Report URI says a later build listed sixteen targets; added with evidence. Compared date, restoration, unknown cause, 300,000 sites, status page and advice with Report URI, Source Defense, Corgea, Reflectiz and UserWay",
     "flags": [],
     "categories": [
-      "other"
+      "action",
+      "figure",
+      "misstated"
     ]
   },
-  "qa_checked_at": "2026-12-22T12:48:30Z"
+  "qa_checked_at": "2026-12-23T21:09:04Z"
 }

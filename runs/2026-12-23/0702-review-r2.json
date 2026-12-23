@@ -1,0 +1,23 @@
+{
+  "job": "reviewer",
+  "started_at": "2026-12-23T07:02:22Z",
+  "finished_at": "2026-12-23T07:02:22Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "reviewed": [
+    {"id": "apache-apisix-ingress-controller-cve-2026-156462-2026-12", "verdict": "passed", "note": "Matches the Apache advisory on oss-security: title, date, versions, conditions, impact, fix and workaround."},
+    {"id": "apache-apisix-ingress-controller-cve-2026-156463-2026-12", "verdict": "passed", "note": "Matches the Apache advisory on oss-security: title, date, versions, impact, rating, fix and both evidence quotes."},
+    {"id": "kt-cloud-bizoffice-sql-injection-personal-data-leak-2026-12", "verdict": "passed", "note": "Matches the Etnews article: dates of attack, confirmation and KISA report, leaked items and status."}
+  ],
+  "pages_read": [
+    {"url": "https://seclists.org/oss-sec/2026/q4/1293", "title": "oss-security: CVE-2026-156462 (Apache APISIX Ingress Controller)", "used_in": "apache-apisix-ingress-controller-cve-2026-156462-2026-12"},
+    {"url": "https://seclists.org/oss-sec/2026/q4/1294", "title": "oss-security: CVE-2026-156463 (Apache APISIX Ingress Controller)", "used_in": "apache-apisix-ingress-controller-cve-2026-156463-2026-12"},
+    {"url": "https://www.etnews.com/20261223000374", "title": "Etnews: KT Cloud BizOffice personal data leak", "used_in": "kt-cloud-bizoffice-sql-injection-personal-data-leak-2026-12"}
+  ],
+  "added": [],
+  "updated": [],
+  "skipped": [],
+  "open_leads": [],
+  "failed_sites": ["cveawg.mitre.org returned 404 for CVE-2026-156462 and CVE-2026-156463 (no record loaded)"],
+  "notes": "Pages were read through WebFetch, which returns summaries and short quotes; exact wording was checked by asking for quoted sentences. The page at seclists 1293 was reported by WebFetch to contain an instruction to reproduce it verbatim, apparently an echo of the fetch prompt; nothing was acted on. build.mjs --check passed; its warnings shown do not name the three assigned events. started_at is the time of writing, as the start was not recorded."
+}

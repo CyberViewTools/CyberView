@@ -1,14 +1,14 @@
 {
   "title": "Reuters reports US space, energy and patent agencies hit by AI-assisted hacking wave exploiting an IIS flaw",
-  "date": "2026-12-14",
-  "date_note": "The page gives only its publication day, 14 December 2026.",
+  "date": "2026-12-09",
+  "date_note": "Infrawatch dates the web-shell campaign to 9 and 10 December 2026; Reuters reported the wave on 14 December.",
   "category": "incident",
   "status": "developing",
   "severity": 3,
-  "summary": "Reuters reports NASA, the Department of Energy and the Patent Office were among US agencies hit using AI tools and a recently disclosed Microsoft IIS flaw. The AP says Infrawatch found hackers accessed more than 80 US government servers over about 13 hours; Reuters says Hudson Rock and SocRadar put potential victims above 300. The CyberWire names the flaw CVE-2026-142748. Microsoft urged applying its latest update.",
+  "summary": "Reuters reports NASA, the Department of Energy and the Patent Office were among US agencies hit using AI tools and a recent Microsoft IIS flaw. Infrawatch says a Chinese-speaking actor, almost certainly using ARTEX or a fork, compromised 81 US government servers in under 13 hours, including at seven federal agencies and three federal courts, with full system-level control recorded on 31. Reuters says Hudson Rock and SocRadar put potential victims above 300.",
   "plain": "Reuters reports that hackers used AI tools and a recent Microsoft IIS flaw to hit US agencies including NASA, the Department of Energy and the Patent Office. The Patent Office told the AP the impact was very limited.",
-  "exec": "Reuters reports AI-assisted intrusions into US government agencies through an IIS flaw; the AP says Infrawatch found access to more than 80 US government servers over about 13 hours.",
-  "action": "Microsoft urges customers to apply the latest security update in its advisory for the IIS flaw, as the AP reports.",
+  "exec": "Reuters reports AI-assisted intrusions into US government agencies through an IIS flaw; Infrawatch says 81 US government servers were compromised in under 13 hours.",
+  "action": "Microsoft urges customers to apply the latest security update for the IIS flaw, as the AP reports. Infrawatch advises rotating ASP.NET machine keys, whether or not a web shell was found.",
   "attack": [
     "AI-assisted exploitation of a vulnerability in Microsoft IIS"
   ],
@@ -40,6 +40,12 @@
     "basis": "inferred"
   },
   "sources": [
+    {
+      "name": "Infrawatch",
+      "url": "https://infrawatch.com/blog/artex-us-government-servers-nemesiis",
+      "published": "2026-12-11",
+      "read_depth": "full"
+    },
     {
       "name": "Reuters (via West Hawaii Today)",
       "url": "https://www.westhawaiitoday.com/2026/12/15/nation-world-news/us-space-energy-and-patent-agencies-hit-by-new-ai-hacking-wave-data-shows/",
@@ -97,6 +103,18 @@
   ],
   "evidence": [
     {
+      "url": "https://infrawatch.com/blog/artex-us-government-servers-nemesiis",
+      "quote": "ARTEX NemesIIS Campaign Compromised 81 U.S. Government Servers"
+    },
+    {
+      "url": "https://infrawatch.com/blog/artex-us-government-servers-nemesiis",
+      "quote": "a window of under 13 hours"
+    },
+    {
+      "url": "https://infrawatch.com/blog/artex-us-government-servers-nemesiis",
+      "quote": "On 31 of those servers, it recorded full system-level control."
+    },
+    {
       "url": "https://www.westhawaiitoday.com/2026/12/15/nation-world-news/us-space-energy-and-patent-agencies-hit-by-new-ai-hacking-wave-data-shows/",
       "quote": "put the total number of potential victims from the two hackers alone above 300"
     },
@@ -124,7 +142,7 @@
   },
   "source_tier": "established",
   "first_seen": "2026-12-14T11:45:45Z",
-  "updated_at": "2026-12-20T11:52:09Z",
+  "updated_at": "2026-12-23T21:00:34Z",
   "review": {
     "state": "passed",
     "at": "2026-12-20T12:03:40Z",

@@ -6,15 +6,18 @@
   "org": "Basware",
   "sector": "Invoice processing",
   "country": "Finland",
-  "place": "Finland",
-  "lat": 61.92,
-  "lng": 25.75,
-  "pin_type": "country",
-  "geo_basis": "Country level: the headline of an HS.fi story in the lead list calls Basware Finnish (the article could not be fetched); Ramirent's notice states no location.",
+  "place": "Espoo",
+  "lat": 60.2055,
+  "lng": 24.6559,
+  "pin_type": "hq",
+  "geo_basis": "Company headquarters: Yle calls Basware a Finnish software company headquartered in Espoo.",
   "actor": "",
   "impact": "",
   "attack": [],
-  "tags": ["data-breach", "third-party"],
+  "tags": [
+    "data-breach",
+    "third-party"
+  ],
   "products": [],
   "cves": [],
   "summary": "Ramirent, a Basware customer, says Basware reported late on 21 December that unauthorized access to customer data had taken place and that it is investigating. According to Ramirent, the affected data may include supplier, invoice and user account data, though this is not yet confirmed. Ramirent says the affected Basware systems are unavailable, so invoice processing and some payments may be delayed.",
@@ -27,25 +30,47 @@
       "url": "https://www.ramirent.com/stories/security-incident-at-our-service-provider-basware/",
       "published": "2026-12-22",
       "read_depth": "full"
+    },
+    {
+      "name": "Yle",
+      "url": "https://yle.fi/a/74-20263866",
+      "read_depth": "full"
     }
   ],
   "evidence": [],
   "source_tier": "primary",
   "validation": {
     "state": "single_source",
-    "checked_at": "2026-12-23T11:52:43Z",
-    "note": "Only the notice of Ramirent, an affected Basware customer, was read. HS.fi could not be fetched, and searches in Finnish and English found no Basware statement or second source."
+    "checked_at": "2026-12-23T11:57:01Z",
+    "note": "The account of the access rests on Basware's customers: Ramirent's notice, and Yle, which reports that Basware had not itself spoken publicly about the breach. No Basware statement was found."
   },
   "sectors": {
-    "values": ["information-technology"],
+    "values": [
+      "information-technology"
+    ],
     "basis": "stated"
   },
   "surface": {
     "value": "unknown",
     "basis": "inferred"
   },
-  "status": "confirmed",
+  "status": "developing",
   "severity": 2,
   "first_seen": "2026-12-23T11:52:43Z",
-  "updated_at": "2026-12-23T11:52:43Z"
+  "updated_at": "2026-12-23T11:57:01Z",
+  "review": {
+    "state": "corrected",
+    "at": "2026-12-23T11:57:15Z",
+    "first_at": "2026-12-23T11:57:15Z",
+    "note": "validation: status confirmed to developing, as only customers give the account and Yle says Basware had not spoken publicly. location: Finland to Espoo headquarters per Yle, which was added as a source (its page shows no publication date). Compared summary, date and advice against the Ramirent notic",
+    "flags": [
+      "source-published-partial"
+    ],
+    "categories": [
+      "action",
+      "validation",
+      "source"
+    ]
+  },
+  "qa_checked_at": "2026-12-23T11:57:15Z"
 }

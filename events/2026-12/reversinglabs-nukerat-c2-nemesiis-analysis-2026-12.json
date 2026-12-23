@@ -1,43 +1,85 @@
 {
- "id": "reversinglabs-nukerat-c2-nemesiis-analysis-2026-12",
- "title": "ReversingLabs analyzes NukeRAT, an open-source C2 framework Huntress saw deployed in NemesIIS attacks",
- "category": "report",
- "status": "confirmed",
- "severity": 2,
- "date": "2026-12-23",
- "date_note": "Publication date of the ReversingLabs analysis. Huntress reported the NukeRAT deployments earlier, in a 9 December update.",
- "org": "ReversingLabs",
- "sector": "Software",
- "country": "United States",
- "place": "United States (ReversingLabs)",
- "pin_type": "hq",
- "geo_basis": "Research published by ReversingLabs; pin placed at the United States as no victim location is stated.",
- "lat": 42.36,
- "lng": -71.06,
- "attack": [],
- "products": ["NukeRAT", "Microsoft IIS"],
- "cves": ["CVE-2026-142748"],
- "tags": ["malware", "ai-enabled"],
- "summary": "ReversingLabs says it analyzed 118 files, including 61 distinct builds of NukeRAT, an open-source command-and-control framework published on GitHub on November 6, and identified three modified versions. Huntress reported that threat actors deployed NukeRAT in multiple incidents involving exploitation of the NemesIIS flaw in IIS servers. ReversingLabs also identified 43 servers in 19 countries and territories.",
- "plain": "Attackers have used NukeRAT, a freely available remote-control toolkit, in intrusions through the NemesIIS server flaw, Huntress reported. ReversingLabs has now analyzed it.",
- "exec": "IIS servers affected by NemesIIS may need more than a patch: ReversingLabs advises also searching them for signs of earlier compromise.",
- "action": "ReversingLabs advises patching IIS servers affected by NemesIIS, searching for signs of earlier compromise, and not relying on file hashes, as the framework compiles a new implant for each configuration.",
- "sources": [
-  {"name": "ReversingLabs", "url": "https://www.reversinglabs.com/blog/threat-researchers-notebook-nukerat", "published": "2026-12-23", "read_depth": "full"},
-  {"name": "Huntress", "url": "https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet", "read_depth": "partial"}
- ],
- "evidence": [
-  {"url": "https://www.reversinglabs.com/blog/threat-researchers-notebook-nukerat", "quote": "We analyzed 118 files, which include 61 distinct NukeRAT builds"},
-  {"url": "https://www.reversinglabs.com/blog/threat-researchers-notebook-nukerat", "quote": "Using the first two markers, we identified 43 servers in 19 countries and territories."}
- ],
- "validation": {
-  "state": "corroborated",
-  "checked_at": "2026-12-23T20:23:33Z",
-  "note": "ReversingLabs and Huntress each state that NukeRAT was deployed by attackers in NemesIIS activity. The file, build and server counts are ReversingLabs' own."
- },
- "source_tier": "primary",
- "sectors": {"values": ["cross-sector"], "basis": "inferred"},
- "surface": {"value": "web-app", "basis": "inferred"},
- "first_seen": "2026-12-23T20:23:33Z",
- "updated_at": "2026-12-23T20:23:33Z"
+  "title": "ReversingLabs analyzes NukeRAT, an open-source C2 framework Huntress saw deployed in NemesIIS attacks",
+  "category": "report",
+  "status": "confirmed",
+  "severity": 2,
+  "date": "2026-12-23",
+  "date_note": "Publication date of the ReversingLabs analysis. Huntress reported the NukeRAT deployments earlier, in a 9 December update.",
+  "org": "ReversingLabs",
+  "sector": "Software",
+  "country": "United States",
+  "place": "United States (ReversingLabs)",
+  "pin_type": "hq",
+  "geo_basis": "Research published by ReversingLabs; pin placed at the United States as no victim location is stated.",
+  "lat": 42.36,
+  "lng": -71.06,
+  "attack": [],
+  "products": [
+    "NukeRAT",
+    "Microsoft IIS"
+  ],
+  "cves": [
+    "CVE-2026-142748"
+  ],
+  "tags": [
+    "malware",
+    "ai-enabled"
+  ],
+  "summary": "ReversingLabs says it analyzed 118 files, including 61 distinct builds of NukeRAT, an open-source command-and-control framework published on GitHub on November 6, and identified three modified versions. Huntress reported that threat actors deployed NukeRAT in multiple incidents involving exploitation of the NemesIIS flaw in IIS servers. ReversingLabs also identified 43 servers in 19 countries and territories.",
+  "plain": "Attackers have used NukeRAT, a freely available remote-control toolkit, in intrusions through the NemesIIS server flaw, Huntress reported. ReversingLabs has now analyzed it.",
+  "exec": "IIS servers affected by NemesIIS may need more than a patch: ReversingLabs advises also searching them for signs of earlier compromise.",
+  "action": "ReversingLabs advises patching IIS servers affected by NemesIIS, searching for signs of earlier compromise, and not relying on file hashes, as the framework compiles a new implant for each configuration.",
+  "sources": [
+    {
+      "name": "ReversingLabs",
+      "url": "https://www.reversinglabs.com/blog/threat-researchers-notebook-nukerat",
+      "published": "2026-12-23",
+      "read_depth": "full"
+    },
+    {
+      "name": "Huntress",
+      "url": "https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet",
+      "read_depth": "partial"
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://www.reversinglabs.com/blog/threat-researchers-notebook-nukerat",
+      "quote": "We analyzed 118 files, which include 61 distinct NukeRAT builds"
+    },
+    {
+      "url": "https://www.reversinglabs.com/blog/threat-researchers-notebook-nukerat",
+      "quote": "Using the first two markers, we identified 43 servers in 19 countries and territories."
+    }
+  ],
+  "validation": {
+    "state": "corroborated",
+    "checked_at": "2026-12-23T20:23:33Z",
+    "note": "ReversingLabs and Huntress each state that NukeRAT was deployed by attackers in NemesIIS activity. The file, build and server counts are ReversingLabs' own."
+  },
+  "source_tier": "primary",
+  "sectors": {
+    "values": [
+      "cross-sector"
+    ],
+    "basis": "inferred"
+  },
+  "surface": {
+    "value": "web-app",
+    "basis": "inferred"
+  },
+  "first_seen": "2026-12-23T20:23:33Z",
+  "updated_at": "2026-12-23T20:23:33Z",
+  "review": {
+    "state": "passed",
+    "at": "2026-12-23T20:30:32Z",
+    "first_at": "2026-12-23T20:30:32Z",
+    "note": "Compared title, date, the 118 files, 61 builds, 43 servers in 19 countries and territories, both evidence quotes and the advice with the ReversingLabs post, and the 9 December NukeRAT update with Huntress. The shared Huntress link with the NCSC warning is a different event. The Huntress page shows o",
+    "flags": [
+      "no-cve-meta",
+      "possible-duplicate",
+      "source-published-partial"
+    ]
+  },
+  "qa_checked_at": "2026-12-23T20:30:32Z"
 }

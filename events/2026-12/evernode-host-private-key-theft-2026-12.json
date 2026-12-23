@@ -1,5 +1,5 @@
 {
-  "title": "Evernode warns of an active attack stealing private keys from host servers, CryptoPotato reports",
+  "title": "Evernode warns of an active attack stealing private keys from host servers",
   "org": "Evernode",
   "category": "incident",
   "severity": 2,
@@ -8,21 +8,23 @@
   "attack": [],
   "products": [
     "Evernode",
+    "Sashimono",
     "Xahau"
   ],
   "tags": [
-    "malware"
+    "malware",
+    "rce"
   ],
   "cves": [],
   "date": "2026-12-23",
   "time_basis": "reported",
-  "date_note": "The day Evernode warned node operators of the active attack, according to CryptoPotato and Crypto Economy.",
+  "date_note": "The day Evernode warned node operators of the active attack, according to Crypto Economy and Bitcoin.com News.",
   "pin_type": "none",
   "geo_basis": "no location; the page gives none",
-  "summary": "Evernode warned node operators on 23 December that an active attack was stealing private keys from host servers, CryptoPotato reports. The attacker used a malicious custom Docker image, according to the report. A later Evernode update put affected accounts at 2,049, with losses estimated at 210,460 EVR and 592,647 XAH, roughly $38,000 at current prices. The initial update had cited 1,729 accounts, Crypto Economy reports.",
-  "plain": "An attacker has been stealing the secret keys of crypto accounts from servers in the Evernode network and draining them, CryptoPotato reports.",
-  "exec": "Evernode put affected accounts at 2,049 in an attack that stole private keys from host servers, CryptoPotato reports.",
-  "action": "Evernode advises hosts to rekey compromised accounts, move EVR and XAH to wallets whose keys were never on affected servers and preserve logs, CryptoPotato reports.",
+  "summary": "Evernode warned node operators on 23 December that attackers were stealing private keys from host servers, Crypto Economy reports. The first alert identified a malicious Docker image, it says. Bitcoin.com News traces the attack to a command injection flaw in Evernode's Sashimono host software and says an update is being prepared. Evernode reported 2,049 compromised accounts and losses of 210,460 EVR and 592,647 XAH, roughly $38,000, according to Bitcoin.com News.",
+  "plain": "Attackers stole the secret keys of crypto accounts from servers in the Evernode network, Bitcoin.com News reports.",
+  "exec": "Evernode reported 2,049 compromised accounts after keys were stolen from host servers, according to Bitcoin.com News.",
+  "action": "Evernode urges operators to move assets and registration tokens to uncompromised addresses and preserve server logs, Bitcoin.com News reports.",
   "sectors": {
     "values": [
       "financial-services"
@@ -36,43 +38,41 @@
   "source_tier": "established",
   "validation": {
     "state": "corroborated",
-    "checked_at": "2026-12-23T13:12:38Z",
-    "note": "CryptoPotato and Crypto Economy each report the warning and the key theft; both rely on Evernode's own posts on X, which are not cited."
+    "checked_at": "2026-12-23T20:29:57Z",
+    "note": "Crypto Economy and Bitcoin.com News each report the warning and the key theft; Evernode's own posts on X are not cited. CryptoPotato showed a verification page on the latest check."
   },
   "sources": [
     {
-      "name": "CryptoPotato",
-      "url": "https://cryptopotato.com/evernode-hack-drains-2k-accounts-in-active-private-key-theft/",
+      "name": "Crypto Economy",
+      "url": "https://crypto-economy.com/evernode-hack-exposes-2000-accounts/",
       "published": "2026-12-23",
       "read_depth": "full"
     },
     {
-      "name": "Crypto Economy",
-      "url": "https://crypto-economy.com/evernode-hack-exposes-2000-accounts/",
+      "name": "Bitcoin.com News",
+      "url": "https://news.bitcoin.com/security/evernode-exploit-drains-over-2000-accounts-evr-token-plunges/",
+      "published": "2026-12-23",
+      "read_depth": "full"
+    },
+    {
+      "name": "CryptoPotato",
+      "url": "https://cryptopotato.com/evernode-hack-drains-2k-accounts-in-active-private-key-theft/",
       "published": "2026-12-23",
       "read_depth": "full"
     }
   ],
   "evidence": [
     {
-      "url": "https://cryptopotato.com/evernode-hack-drains-2k-accounts-in-active-private-key-theft/",
-      "quote": "raised the total number of affected accounts to 2,049"
+      "url": "https://news.bitcoin.com/security/evernode-exploit-drains-over-2000-accounts-evr-token-plunges/",
+      "quote": "Evernode reported 2,049 compromised accounts and approximately $38,000 in losses on Dec. 23."
     },
     {
-      "url": "https://cryptopotato.com/evernode-hack-drains-2k-accounts-in-active-private-key-theft/",
-      "quote": "losses estimated at 210,460 EVR and 592,647 XAH"
-    },
-    {
-      "url": "https://cryptopotato.com/evernode-hack-drains-2k-accounts-in-active-private-key-theft/",
-      "quote": "all valued at roughly $38,000 using current prices"
-    },
-    {
-      "url": "https://crypto-economy.com/evernode-hack-exposes-2000-accounts/",
-      "quote": "from 1,729 accounts, according to the initial Evernode update"
+      "url": "https://news.bitcoin.com/security/evernode-exploit-drains-over-2000-accounts-evr-token-plunges/",
+      "quote": "identified losses totaling 210,460 EVR and 592,647 XAH, collectively valued at approximately $38,000."
     }
   ],
   "first_seen": "2026-12-23T08:50:10Z",
-  "updated_at": "2026-12-23T13:12:38Z",
+  "updated_at": "2026-12-23T20:29:57Z",
   "review": {
     "state": "passed",
     "at": "2026-12-23T13:32:53Z",

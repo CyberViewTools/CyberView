@@ -8,7 +8,7 @@
   "actor": "",
   "org": "QEMU",
   "country": "Global",
-  "summary": "Daily CyberSecurity reports that researchers Zakariae Tafjouti and Mohamed Boutrig released on GitHub a proof of concept, named HostFall, that chains three QEMU flaws to run code on the host. The article says it needs privileged code in an x86_64 Linux guest and the non-default usb-ccid device alongside virtio-gpu and virtio-scsi. It says upstream QEMU fixes all three and that removing usb-ccid breaks the chain.",
+  "summary": "Daily CyberSecurity reports that researchers Zakariae Tafjouti and Mohamed Boutrig released on GitHub a proof of concept, named HostFall, that chains three QEMU flaws to run code on the host. The article says it needs privileged code in an x86_64 Linux guest and the non-default usb-ccid device. It says upstream QEMU fixes all three and that removing usb-ccid breaks the chain. Red Hat rates one, CVE-2026-144214, a use-after-free in QEMU's e1000 network device, Important.",
   "plain": "Daily CyberSecurity says researchers published a proof of concept that chains three QEMU flaws to break out of a virtual machine, but only on setups with a non-default smart card device.",
   "exec": "Daily CyberSecurity says a public proof of concept chains three QEMU flaws to reach the host, but only where the non-default usb-ccid device is configured.",
   "action": "Daily CyberSecurity advises removing the usb-ccid device from VM configurations, which it says breaks the chain, and using upstream QEMU, which it says fixes all three defects.",
@@ -24,12 +24,29 @@
       "url": "https://www.cve.org/CVERecord?id=CVE-2026-18204",
       "published": "2026-12-17",
       "read_depth": "full"
+    },
+    {
+      "name": "CVE Program",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-144214",
+      "published": "2026-12-22",
+      "read_depth": "full"
+    },
+    {
+      "name": "Red Hat",
+      "url": "https://access.redhat.com/security/cve/CVE-2026-144214",
+      "read_depth": "full"
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://access.redhat.com/security/cve/CVE-2026-144214",
+      "quote": "This issue is classified as Important severity."
     }
   ],
   "validation": {
     "state": "single_source",
-    "checked_at": "2026-12-20T03:50:17Z",
-    "note": "The PoC release and the chain rest on Daily CyberSecurity alone; the CVE Program record corroborates only CVE-2026-18204 (usb-ccid out-of-bounds read, host heap leak). Two searches found no second report of HostFall, and the GitHub page answered 403."
+    "checked_at": "2026-12-23T11:07:17Z",
+    "note": "The PoC release and the chain rest on Daily CyberSecurity alone. The CVE Program records and Red Hat cover the individual flaws CVE-2026-18204 (usb-ccid) and CVE-2026-144214 (e1000), not the HostFall chain."
   },
   "source_tier": "established",
   "attack": [
@@ -61,7 +78,7 @@
   "lng": null,
   "pin_type": "none",
   "first_seen": "2026-12-20T03:50:17Z",
-  "updated_at": "2026-12-20T04:03:06Z",
+  "updated_at": "2026-12-23T11:07:17Z",
   "review": {
     "state": "corrected",
     "at": "2026-12-20T03:53:55Z",

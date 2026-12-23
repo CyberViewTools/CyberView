@@ -14,7 +14,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CyberView | Live cyber threat map and tools for defenders and everyday users</title>
 <link rel="canonical" href="https://cyberview.tools/">
-<meta name="description" content="CyberView, from CyberView Tools: a live, verified map of cyber threats worldwide, with tools for defenders and everyday users, exploited flaws ranked for patching and power grid and internet outages for context. Researched by CyberView Tools AI. Hoot the owl is the logo.">
+<meta name="description" content="CyberView is a free live map of verified cyber threats worldwide, with tools for defenders and everyday users. No account, no cookies.">
 <link rel="icon" href="favicon.ico?v=3" sizes="48x48">
 <link rel="icon" href="favicon.svg?v=3" type="image/svg+xml">
 <link rel="icon" href="icon-48.png?v=3" sizes="48x48" type="image/png">
@@ -24,7 +24,7 @@
 <meta property="og:site_name" content="CyberView">
 <meta property="og:type" content="website">
 <meta property="og:title" content="CyberView | Live cyber threat map and tools for defenders and everyday users">
-<meta property="og:description" content="CyberView, from CyberView Tools: a live, verified map of cyber threats worldwide, with tools for defenders and everyday users, exploited flaws ranked for patching and power grid and internet outages for context. Researched by CyberView Tools AI. Hoot the owl is the logo.">
+<meta property="og:description" content="CyberView is a free live map of verified cyber threats worldwide, with tools for defenders and everyday users. No account, no cookies.">
 <meta property="og:url" content="https://cyberview.tools/">
 <meta property="og:image" content="https://cyberview.tools/og-image.png?v=2">
 <meta property="og:image:width" content="1200">
@@ -872,14 +872,17 @@ button,a,select,label,.zoomer,.days,.chips,.seg{touch-action:manipulation}
 #stage{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .m .hit,.cl .hit{fill:transparent;stroke:none}
 .modal,.layers{overscroll-behavior:contain}
-#phoneIntro,#filtersDone{display:none}
+#filtersDone,#toFeed{display:none}
+#phoneIntro{margin:0;color:var(--muted);font-size:13.5px;line-height:1.4;min-width:0}
 @media (hover:none){kbd{display:none!important}}
 @media (max-width:900px),(max-height:520px) and (pointer:coarse){
   input,select,textarea{font-size:16px!important}
   #wallBtn{display:none}
-  #phoneIntro{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0;color:var(--muted);font-size:13.5px;line-height:1.4}
+  /* the heading row holds Hoot, the name and Refresh; the intro takes the row under it */
+  header .top{flex-wrap:wrap!important}
+  #phoneIntro{display:flex;align-items:center;gap:10px;flex-wrap:wrap;order:9;flex:1 0 100%}
   #phoneIntro span{flex:1 1 200px;min-width:0}
-  #toFeed{min-height:36px}
+  #toFeed{display:inline-flex;align-items:center;min-height:36px}
   /* the tabs (or, with an event open, its back/next bar) stay at the top of the screen while reading the list */
   aside .tabs{position:sticky;top:0;z-index:5;background:var(--solid);border-radius:14px 14px 0 0;padding-bottom:2px}
   [data-theme="dark"] aside .tabs,[data-theme="dark"] body.reading .dbar{background:#515b6c}
@@ -1051,7 +1054,7 @@ body[data-view="cams"] aside>*:not(#camp):not(#fault){display:none!important}
   <svg id="svg" role="img" aria-label="World map with event markers">
     <defs><filter id="glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="2.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
   </svg>
-  <div class="zoomer glass">
+  <div class="zoomer glass" data-nosnippet>
     <button type="button" id="zin" aria-label="Zoom in">+</button>
     <button type="button" id="zout" aria-label="Zoom out">&minus;</button>
     <button type="button" id="zreset" aria-label="Reset map view" title="Reset view">&#8962;</button>
@@ -1061,7 +1064,7 @@ body[data-view="cams"] aside>*:not(#camp):not(#fault){display:none!important}
   <div id="tip"></div>
 </div>
 <header class="rail onmap" id="rail">
-  <a class="brand" href="./" aria-label="CyberView home"><img src="logo.svg?v=2" alt="Hoot, the CyberView owl" width="32" height="32"></a>
+  <a class="brand" href="./" aria-label="CyberView home"><img src="logo.svg?v=2" alt="CyberView" width="32" height="32"></a>
   <nav class="sitenav" aria-label="Site"><a href="./" aria-current="page">Map</a><a href="vulnerabilities.html">Vulnerabilities</a><a href="tools.html">Tools</a><a href="library.html">Library</a><a href="trends.html">Trends</a><a href="tabletop.html">Exercise</a><a href="community.html">Community</a><a href="about.html">About</a><button type="button" class="navbtn" id="navBtn" aria-expanded="false" aria-controls="navSheet" aria-label="Open menu">More</button></nav>
   <span class="spacer"></span>
   <a class="xlink" href="https://x.com/CyberViewTools" target="_blank" rel="noopener noreferrer" aria-label="CyberView on X, @CyberViewTools (opens in a new tab)" title="CyberView on X">X</a>
@@ -1069,7 +1072,9 @@ body[data-view="cams"] aside>*:not(#camp):not(#fault){display:none!important}
 <div class="ui">
   <header class="glass">
     <div class="top">
-      <h1><span class="live" id="live" title="Live data connection" hidden></span><img class="logo" src="logo.svg?v=2" alt="CyberView: Hoot the owl" width="32" height="32"></h1>
+      <h1><span class="live" id="live" title="Live data connection" hidden></span><img class="logo" src="logo.svg?v=2" alt="" width="32" height="32"><span class="nm">CyberView</span></h1>
+      <p id="phoneIntro"><span>A free live map of verified cyber threats worldwide, with tools for defenders and everyday users.</span><button type="button" class="btn ghost sm" id="toFeed">Latest events &darr;</button></p>
+      <div class="wire" id="wire" hidden aria-live="off" data-nosnippet></div>
       <div class="spacer"></div>
       <button type="button" class="btn" id="refresh" title="Reload the latest data and return to the main view (R)">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
@@ -1079,8 +1084,7 @@ body[data-view="cams"] aside>*:not(#camp):not(#fault){display:none!important}
       <button type="button" class="iconbtn" id="fs" aria-pressed="false" title="Full screen (F)" aria-label="Full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span id="fsLabel" class="sr">Full screen</span></button>
       <button type="button" class="iconbtn" id="keysBtn" title="Keyboard shortcuts (?)" aria-label="Keyboard shortcuts">?</button>
     </div>
-    <p id="phoneIntro"><span>Cyber events from the last seven days, each checked against its sources.</span><button type="button" class="btn ghost sm" id="toFeed">Latest events &darr;</button></p>
-    <div class="meta">
+    <div class="meta" data-nosnippet>
       <div class="seg" role="group" aria-label="View" id="viewseg">
         <button type="button" data-view="map" aria-pressed="true">Globe</button>
         <button type="button" data-view="time" aria-pressed="false">Timeline</button>
@@ -1091,13 +1095,11 @@ body[data-view="cams"] aside>*:not(#camp):not(#fault){display:none!important}
       <button type="button" class="btn ghost sm" id="filtersBtn" aria-expanded="false" aria-controls="chips">Filters</button>
       <div class="stats" id="stats" aria-live="polite">Loading events</div>
       <span class="hud" id="hud">UTC</span>
-      <div class="spacer"></div>
-      <div class="wire" id="wire" hidden aria-live="off"></div>
     </div>
-    <div class="row2">
+    <div class="row2" data-nosnippet>
       <div class="chips" id="chips" role="group" aria-label="Event types"></div>
     </div>
-    <div class="row2">
+    <div class="row2" data-nosnippet>
       <button type="button" class="btn" id="filtersDone">Show events</button>
       <button type="button" class="chip tog" id="claims" aria-pressed="false" title="Attacker claims that the named organization has not confirmed. Hidden unless this is on.">Show unverified claims <span class="n" id="claimsN"></span></button>
       <button type="button" class="btn ghost sm" id="wlOpen" aria-haspopup="dialog" aria-expanded="false" title="Does this affect me? Describe or drop in what you run: vendors, products, sector, countries.">My environment</button>
@@ -1117,18 +1119,18 @@ body[data-view="cams"] aside>*:not(#camp):not(#fault){display:none!important}
     </div>
   </header>
   <div class="navsheet" id="navSheet" hidden role="dialog" aria-modal="true" aria-label="Menu"><div class="sheethead">CyberView<button type="button" class="sheetclose" id="navClose" aria-label="Close menu">&times;</button></div><nav class="sheetnav" aria-label="Site"><a href="./" aria-current="page">Map</a><a href="vulnerabilities.html">Vulnerabilities</a><a href="tools.html">Tools</a><a href="library.html">Library</a><a href="trends.html">Trends</a><a href="tabletop.html">Exercise</a><a href="community.html">Community</a><a href="about.html">About</a></nav><a class="sheetx" href="https://x.com/CyberViewTools" target="_blank" rel="noopener noreferrer"><span class="xmark" aria-hidden="true">X</span>Follow @CyberViewTools</a></div>
-  <div class="days glass" id="days" role="group" aria-label="Events per day"></div>
-  <div class="key glass" id="key"></div>
+  <div class="days glass" id="days" data-nosnippet role="group" aria-label="Events per day"></div>
+  <div class="key glass" id="key" data-nosnippet></div>
   <section class="viz glass" id="viz" hidden aria-label="Analysis"></section>
   <aside class="glass" aria-label="Events and insights">
-    <div class="tabs" role="tablist">
+    <div class="tabs" role="tablist" data-nosnippet>
       <button type="button" role="tab" id="tab-brief" aria-selected="false">Brief</button>
       <button type="button" role="tab" id="tab-feed" aria-selected="true">Feed</button>
       <button type="button" role="tab" id="tab-kev" aria-selected="false" title="Flaws CISA confirms attackers are using">Exploited <span id="kevBadge"></span></button>
       <button type="button" role="tab" id="tab-pat" aria-selected="false">Patterns</button>
       <button type="button" role="tab" id="tab-ins" aria-selected="false">Insights</button>
     </div>
-    <div id="listTools">
+    <div id="listTools" data-nosnippet>
     <div class="tools t1">
       <input id="q" type="search" placeholder="Search org, country, CVE, actor, tag" aria-label="Search events">
     </div>
@@ -1184,15 +1186,15 @@ body[data-view="cams"] aside>*:not(#camp):not(#fault){display:none!important}
       </div>
     </div>
     <div class="note" id="scope" hidden><span id="scopeText"></span><button type="button" id="scopeClear">Reset</button></div>
-    <div class="note" id="notice" hidden></div>
-    <div class="note" id="fault" role="alert" hidden></div>
+    <div class="note" id="notice" data-nosnippet hidden></div>
+    <div class="note" id="fault" data-nosnippet role="alert" hidden></div>
     <div class="pane" id="brief" hidden></div>
     <ul class="pane" id="feed"></ul>
     <div class="pane" id="detail" hidden></div>
     <div class="pane" id="kev" hidden></div>
     <div class="pane" id="pat" hidden></div>
     <div class="pane" id="ins" hidden></div>
-    <div class="pane gridp camp" id="camp" hidden>
+    <div class="pane gridp camp" id="camp" data-nosnippet hidden>
       <p class="ghd">Public traffic cameras &mdash; context, not cyber events. Cameras that road agencies publish on purpose.</p>
       <p class="gat" id="cAt"></p>
       <section class="gsec" aria-labelledby="cListH">
@@ -1210,7 +1212,7 @@ body[data-view="cams"] aside>*:not(#camp):not(#fault){display:none!important}
         <p class="cav">Images come through CyberView's own server, so the camera's operator never sees you, and nothing you search is sent anywhere. Still images, refreshed while a camera is open; no video. The camera list is read once a day by a script, with no AI model.</p>
       </section>
     </div>
-    <div class="pane gridp" id="gridp" hidden>
+    <div class="pane gridp" id="gridp" data-nosnippet hidden>
       <p class="ghd">Power grid outages &mdash; context, not cyber events. Operators' own reports; customers are accounts, not people.</p>
       <p class="gat" id="gAt"></p>
       <section class="gsec" id="gList" aria-labelledby="gListH">
@@ -1251,7 +1253,7 @@ body[data-view="cams"] aside>*:not(#camp):not(#fault){display:none!important}
   </aside>
 </div>
 <div class="backdrop" id="backdrop" hidden></div>
-<div id="wlDlg" class="glass modal" role="dialog" aria-modal="true" aria-labelledby="wlTitle" hidden>
+<div id="wlDlg" data-nosnippet class="glass modal" role="dialog" aria-modal="true" aria-labelledby="wlTitle" hidden>
   <div class="mhead">
     <h2 id="wlTitle">My environment</h2>
     <button type="button" class="mclose" id="wlX" aria-label="Close">&times;</button>
@@ -1292,7 +1294,7 @@ body[data-view="cams"] aside>*:not(#camp):not(#fault){display:none!important}
     <button type="button" class="btn" id="wlSave">Save</button>
   </div>
 </div>
-<section class="replay glass" id="replay" hidden aria-label="Campaign replay">
+<section class="replay glass" data-nosnippet id="replay" hidden aria-label="Campaign replay">
   <div class="rphead"><div><span class="rplab">Replay</span><b id="rpTitle"></b><small id="rpKind"></small></div><button type="button" class="sheetclose" id="rpClose" aria-label="Close replay (Esc)">&times;</button></div>
   <div class="rpstep" aria-live="polite"><span class="rpcount" id="rpCount"></span><span class="rpstage" id="rpStage"></span><span class="rpwhen" id="rpWhen"></span>
     <button type="button" class="rpev" id="rpEvent" title="Open this event"></button></div>
@@ -1300,7 +1302,7 @@ body[data-view="cams"] aside>*:not(#camp):not(#fault){display:none!important}
     <div class="rpdots" id="rpDots" role="group" aria-label="Steps"></div></div>
   <p class="rpcav" id="rpCav"></p>
 </section>
-<div class="wallui" id="wall" hidden aria-label="Wall mode">
+<div class="wallui" id="wall" data-nosnippet hidden aria-label="Wall mode">
   <div class="wtl"><div class="wbrand"><img src="logo.svg?v=2" alt="" width="26" height="26">CyberView <span class="wlive">live</span></div><div class="wclock" id="wClock">--:--:--</div><div class="wdate" id="wDate"></div></div>
   <div class="wtr" id="wStats"></div>
   <div class="wcap" id="wCap" aria-live="polite"></div>

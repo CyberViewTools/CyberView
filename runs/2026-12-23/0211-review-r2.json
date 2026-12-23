@@ -1,0 +1,13 @@
+{"job": "review", "started_at": "2026-12-23T02:11:00Z", "finished_at": "2026-12-23T02:11:36Z", "model": "claude-sonnet-5-6",
+"reviewed": [
+{"id": "anthropic-claude-opus-5-6-sonnet-5-6-cyber-safeguards-2026-12-21", "verdict": "corrected", "note": "Stronger than the source / wrong description: 'early testers' changed to 'customers' in the Cyber Verification Program; correction file added."},
+{"id": "thailand-ncsa-chief-name-used-in-fake-emails-2026-12-23", "verdict": "corrected", "note": "Surface basis changed from inferred to stated: Post Today calls the emails phishing."},
+{"id": "cubadebate-homepage-defacement-2026-12-22", "verdict": "passed", "note": "Matches the Cubanos por el Mundo article."}
+],
+"pages_read": [
+{"url": "https://www.anthropic.com/news/claude-opus-5-6", "title": "Anthropic announcement of Claude Opus 5.6 and Sonnet 5.6", "used_in": "anthropic-claude-opus-5-6-sonnet-5-6-cyber-safeguards-2026-12-21"},
+{"url": "https://www.helpnetsecurity.com/2026/12/22/anthropic-introduces-claude-opus-5-6-and-sonnet-5-6/", "title": "Help Net Security on Claude Opus 5.6 and Sonnet 5.6", "used_in": "anthropic-claude-opus-5-6-sonnet-5-6-cyber-safeguards-2026-12-21"},
+{"url": "https://www.posttoday.com/ai-today/753694", "title": "Post Today on the NCSA secretary-general", "used_in": "thailand-ncsa-chief-name-used-in-fake-emails-2026-12-23"},
+{"url": "https://cubanosporelmundo.com/hackean-cubadebate-sitio-despingao/", "title": "Cubanos por el Mundo on the Cubadebate defacement", "used_in": "cubadebate-homepage-defacement-2026-12-22"}
+],
+"notes": "No refused commands except one first call that used shell expansion inside double quotes (worker guard); rerun as separate literal commands. Pages were read through WebFetch, which returns short quotes and summaries rather than full text. build.mjs --check passed. started_at is the first clock reading taken in this run, after the pages were read; the actual start was not recorded."}

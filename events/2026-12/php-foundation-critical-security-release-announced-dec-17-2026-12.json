@@ -1,5 +1,5 @@
 {
-  "title": "PHP releases security fixes for all supported branches on 17 December, including critical-rated flaws",
+  "title": "PHP fixes critical-rated flaws; Singapore says CVE-2026-151070 is reportedly being exploited",
   "category": "vuln",
   "status": "confirmed",
   "severity": 3,
@@ -28,13 +28,25 @@
   "lat": null,
   "lng": null,
   "sector": "Technology",
-  "summary": "The PHP maintainers' advisory, reported by The Hacker News, announced a 17 December release for all supported PHP versions, with highest severity critical. GovCERT Bulgaria lists fixed versions for the 8.2 to 8.6 branches. securitycontext.com lists three public proof-of-concept exploits on GitHub for CVE-2026-128988, a shell escaping command injection. CoWorker Inc.'s press release says its engineer reported CVE-2026-151070, a MySQL gb18030 escaping bypass that can lead to SQL injection.",
-  "plain": "PHP released updates for all supported branches. securitycontext.com lists public proof-of-concept exploits for CVE-2026-128988, a shell escaping flaw that can lead to command injection.",
-  "exec": "Organizations running PHP should plan an upgrade: GovCERT Bulgaria lists fixed versions for the 8.2 to 8.6 branches, and public proof-of-concept exploits are listed for CVE-2026-128988.",
-  "action": "GovCERT Bulgaria's notice lists fixed versions for each PHP branch (8.2 to 8.6); upgrade to the fixed version for your branch.",
+  "summary": "PHP announced a 17 December security release for all supported versions, rated critical at highest, The Hacker News reported. Singapore's Cyber Security Agency said on 18 December that CVE-2026-151070 is reportedly being actively exploited. The CVE record describes it as a MySQL gb18030 escaping flaw allowing SQL injection. securitycontext.com lists three public proof-of-concept exploits for another flaw, CVE-2026-128988, a command injection bug.",
+  "plain": "PHP released security updates. Singapore's cyber agency says one flaw, which can allow database attacks, is reportedly being actively exploited.",
+  "exec": "Singapore's Cyber Security Agency says PHP flaw CVE-2026-151070 is reportedly being actively exploited and advises updating immediately.",
+  "action": "Singapore's Cyber Security Agency advises updating immediately; it lists PHP 8.2.37, 8.3.38, 8.4.29, 8.5.14 and 8.6.1 as the fixed releases.",
   "impact": "",
   "source_tier": "primary",
   "sources": [
+    {
+      "name": "Cyber Security Agency of Singapore",
+      "url": "https://www.csa.gov.sg/alerts-and-advisories/alerts/al-2026-185/",
+      "published": "2026-12-18",
+      "read_depth": "full"
+    },
+    {
+      "name": "CVE Program",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-151070",
+      "published": "2026-12-17",
+      "read_depth": "full"
+    },
     {
       "name": "GovCERT Bulgaria",
       "url": "https://www.govcert.bg/warnings/php-security-update-17-12-2026/",
@@ -71,12 +83,16 @@
     {
       "url": "https://securitycontext.com/cve/CVE-2026-128988",
       "quote": "Shell escaping bypass with legacy charsets can lead to command injection."
+    },
+    {
+      "url": "https://www.csa.gov.sg/alerts-and-advisories/alerts/al-2026-185/",
+      "quote": "CVE-2026-151070 is reportedly being actively exploited."
     }
   ],
   "validation": {
     "state": "corroborated",
-    "checked_at": "2026-12-17T16:46:13Z",
-    "note": "GovCERT Bulgaria (a government CERT), The Hacker News and Aikido state the 17 December PHP security release; php.net's own page was not read."
+    "checked_at": "2026-12-23T03:45:30Z",
+    "note": "GovCERT Bulgaria (a government CERT), The Hacker News and Aikido state the 17 December PHP security release. Only Singapore's Cyber Security Agency, among the pages read, reports active exploitation, and it says reportedly."
   },
   "sectors": {
     "values": [
@@ -89,7 +105,7 @@
     "basis": "inferred"
   },
   "first_seen": "2026-12-17T10:07:36Z",
-  "updated_at": "2026-12-22T14:41:18Z",
+  "updated_at": "2026-12-23T03:45:30Z",
   "review": {
     "state": "passed",
     "at": "2026-12-22T14:55:34Z",

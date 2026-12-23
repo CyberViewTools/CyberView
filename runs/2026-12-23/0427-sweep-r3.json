@@ -1,0 +1,65 @@
+{
+  "job": "sweep-r3",
+  "started_at": "2026-12-23T04:27:49Z",
+  "finished_at": "2026-12-23T04:29:14Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "Ludwigsburg Hochschule Cyberangriff IT-Dienste ausgefallen Dezember 2026",
+    "Ludwigsburg university cyberattack statement IT services PH Ludwigsburg HVF December 2026",
+    "Android kernel CVE-2026-43204 OR CVE-2026-43284 exploit KernelSU usermode helper public PoC",
+    "github CVE-2026-43204 q6asm Android root exploit KernelSU proof of concept"
+  ],
+  "pages_read": [
+    {
+      "url": "https://www.lkz.de/lokales/stadt-ludwigsburg_artikel,-cyberangriffe-auf-ludwigsburger-hochschulen-viele-it-dienste-fallen-aus-_arid,895025.html",
+      "title": "Cyberangriffe auf Ludwigsburger Hochschulen: Viele IT-Dienste fallen aus",
+      "used_in": "ludwigsburg-universities-cyberattacks-2026-12"
+    },
+    {
+      "url": "https://www.hs-ludwigsburg.de/",
+      "title": "Hochschule Ludwigsburg front page (checked for a notice; none on a cyberattack seen)",
+      "used_in": ""
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-43204",
+      "title": "CVE Program record CVE-2026-43204",
+      "used_in": ""
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-43466",
+      "title": "CVE Program record CVE-2026-43466",
+      "used_in": ""
+    }
+  ],
+  "added": [
+    "ludwigsburg-universities-cyberattacks-2026-12"
+  ],
+  "updated": [],
+  "skipped": [
+    {
+      "title": "Android kernel CVE-143204 exploit with UMH escalation and KSU integration",
+      "url": "",
+      "reason": "could not confirm: the only leads are Vulners and Sploitus, which refuse automated readers and were not opened; the headline CVE number is incomplete; searches found no independent or vendor page"
+    }
+  ],
+  "open_leads": [
+    {
+      "title": "e17be2d9 Android kernel CVE-143204 and CVE-143466 exploit with KernelSU integration",
+      "url": "",
+      "note": "Could not confirm. CVE Program records for CVE-2026-43204 (ASoC q6asm) and CVE-2026-43466 (mlx5e), guessed from the headlines' numbers, do not mention an Android exploit or known exploitation. Worth another look only if an independent or vendor page reports the exploit.",
+      "priority": "low"
+    },
+    {
+      "title": "Ludwigsburg universities cyberattacks: statement from either university",
+      "url": "https://www.ph-ludwigsburg.de/",
+      "note": "Event is single_source from a partly readable article. Look for a university notice to confirm, date and describe the attacks. PH Ludwigsburg's site answered 403.",
+      "priority": "medium"
+    }
+  ],
+  "failed_sites": [
+    "www.ph-ludwigsburg.de (403, not retried)"
+  ],
+  "notes": "The worker guard refused one Bash call (mkdir and a heredoc that would have written the event and run the checks) for using redirection. The event was then written with the Write tool under data/ and the checks run as separate node calls. build.mjs --check passed (hygiene warnings on other events only).",
+  "worker_role": "researcher-deep",
+  "worker_model": "sonnet"
+}

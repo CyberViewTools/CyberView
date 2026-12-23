@@ -1,0 +1,62 @@
+{
+  "job": "followup",
+  "started_at": "2026-12-23T23:07:21Z",
+  "finished_at": "2026-12-23T23:08:06Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "TUXEDO Control Center CVE-2026-149801 tccd root vulnerability TUXEDO statement update",
+    "Floci Lambda hot-reload CVE-2026-156317 Docker host filesystem 2.7.0 advisory"
+  ],
+  "pages_read": [
+    {
+      "url": "https://www.vulncheck.com/advisories/tuxedo-control-center-2.1.8-before-3.0.10-os-command-injection-via-tccd-displayrefreshrateworker",
+      "title": "TUXEDO Control Center OS command injection advisory",
+      "used_in": "tuxedo-control-center-tccd-root-injection-cve-2026-149801-2026-12"
+    },
+    {
+      "url": "https://securitycontext.com/cve/CVE-2026-149801",
+      "title": "CVE-2026-149801",
+      "used_in": "tuxedo-control-center-tccd-root-injection-cve-2026-149801-2026-12"
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-156317",
+      "title": "CVE Program record CVE-2026-156317",
+      "used_in": "floci-lambda-hot-reload-host-filesystem-cve-2026-156317-2026-12"
+    },
+    {
+      "url": "https://www.vulncheck.com/advisories/floci-1.5.8-before-2.7.0-host-filesystem-access-via-lambda-hot-reload-s3key",
+      "title": "Floci 1.5.8 before 2.7.0 Host Filesystem Access via Lambda Hot-Reload S3Key",
+      "used_in": "floci-lambda-hot-reload-host-filesystem-cve-2026-156317-2026-12"
+    }
+  ],
+  "added": [],
+  "updated": [
+    "floci-lambda-hot-reload-host-filesystem-cve-2026-156317-2026-12"
+  ],
+  "unchanged_checked": [
+    {
+      "id": "tuxedo-control-center-tccd-root-injection-cve-2026-149801-2026-12",
+      "url": "https://www.vulncheck.com/advisories/tuxedo-control-center-2.1.8-before-3.0.10-os-command-injection-via-tccd-displayrefreshrateworker"
+    }
+  ],
+  "unfinished": [],
+  "skipped": [],
+  "open_leads": [
+    {
+      "title": "TUXEDO Control Center: possible additional patched build 2.1.17-lts-jammy.1",
+      "url": "https://securityonline.info/cve-watchtower/cve-2026-149801/",
+      "note": "Seen only in a search summary; page not opened and nothing changed. Check TUXEDO's changelog before changing the affected range or action.",
+      "priority": "low"
+    },
+    {
+      "title": "Floci 2.7.0: related flaws (CodeBuild privileged-mode host takeover, S3 dot-segment authorization bypass)",
+      "url": "https://www.vulncheck.com/advisories/floci-1.5.10-before-2.7.0-docker-host-takeover-via-codebuild-privilegedmode",
+      "note": "Seen in search results only, not opened; outside this follow-up assignment.",
+      "priority": "low"
+    }
+  ],
+  "failed_sites": [],
+  "notes": "Updated Floci: added VulnCheck's advisory and its critical rating; still single_source, severity 2, developing. CVE record's CISA ADP entry lists exploitation 'none' (record not changed for it). TUXEDO unchanged: VulnCheck page names no PoC, securitycontext.com still lists one added 21 December; no TUXEDO statement found in one search. TUXEDO is severity 2 although a public PoC is listed by one aggregator; left as is for review. One Bash call (script to edit the Floci file, with a heredoc) was refused by the worker guard for redirection; not retried, the edit was made with the file edit tool instead.",
+  "worker_role": "followup",
+  "worker_model": "sonnet"
+}

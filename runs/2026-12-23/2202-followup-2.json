@@ -1,0 +1,52 @@
+{
+  "job": "followup",
+  "started_at": "2026-12-23T22:02:04Z",
+  "finished_at": "2026-12-23T22:02:29Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "Lucee CVE-2026-157914 Admin.cfc security advisory Lucee dev forum",
+    "Lucee unauthenticated remote code execution VulnCheck December 2026",
+    "Wiz NemesIIS compiled payloads cloud VMs 6,000 update December 2026"
+  ],
+  "pages_read": [
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-157914",
+      "title": "CVE Program record, CVE-2026-157914",
+      "used_in": "lucee-admin-cfc-unauth-rce-cve-2026-157914-2026-12"
+    },
+    {
+      "url": "https://www.wiz.io/blog/nemesiis-aftermath-agentless-post-exploitation",
+      "title": "NemesIIS Aftermath (Wiz)",
+      "used_in": "wiz-nemesiis-aftermath-6000-vms-2026-12"
+    }
+  ],
+  "added": [],
+  "updated": [],
+  "unchanged_checked": [
+    {
+      "id": "lucee-admin-cfc-unauth-rce-cve-2026-157914-2026-12",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-157914"
+    },
+    {
+      "id": "wiz-nemesiis-aftermath-6000-vms-2026-12",
+      "url": "https://www.wiz.io/blog/nemesiis-aftermath-agentless-post-exploitation"
+    }
+  ],
+  "unfinished": [],
+  "skipped": [],
+  "open_leads": [
+    {
+      "title": "Lucee statement on CVE-2026-157914",
+      "url": "https://dev.lucee.org/",
+      "note": "No Lucee statement found: two searches showed none, the forum search page returned no usable content and the GitHub patch commit answered 403.",
+      "priority": "medium"
+    }
+  ],
+  "failed_sites": [
+    "dev.lucee.org (search page returned no usable content)",
+    "github.com (403 on the Lucee patch commit)"
+  ],
+  "notes": "Lucee: CVE record (updated 2026-12-22) gives the same affected ranges and exploit reference and has no CISA exploitation note; no change. Wiz: post shows no update note and the same figures (about 3,200 VMs, passed 6,000 by 13 December, about 125,000 requests from about 620 sources); no second publisher of the count found; no change. Worker guard refused one command that redirected the stories list to /tmp (redirection not allowed); not retried, so the stories list was not checked.",
+  "worker_role": "followup-deep",
+  "worker_model": "sonnet"
+}

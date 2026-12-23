@@ -1,0 +1,47 @@
+{
+  "job": "followup",
+  "started_at": "2026-12-23T22:02:05Z",
+  "finished_at": "2026-12-23T22:03:30Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "raster-svg raster-decode npm CryBound lofy0001 malicious package removed advisory",
+    "mattn http-server CVE-2026-150620 heap overflow request_complete"
+  ],
+  "pages_read": [
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-150620",
+      "title": "CVE Program record CVE-2026-150620",
+      "used_in": "mattn-http-server-cve-2026-150620-heap-overflow-poc-2026-12"
+    },
+    {
+      "url": "https://safedep.io/blog/raster-svg-npm-svg-dropper",
+      "title": "SafeDep post on raster-svg",
+      "used_in": "npm-svg-cryraster-cryboundrat-packages-2026-12"
+    },
+    {
+      "url": "https://api.osv.dev/v1/vulns/MAL-2026-22073",
+      "title": "OSV MAL-2026-22073",
+      "used_in": "npm-svg-cryraster-cryboundrat-packages-2026-12"
+    },
+    {
+      "url": "https://registry.npmjs.org/raster-svg",
+      "title": "npm registry record for raster-svg",
+      "used_in": "npm-svg-cryraster-cryboundrat-packages-2026-12"
+    }
+  ],
+  "added": [],
+  "updated": [
+    "mattn-http-server-cve-2026-150620-heap-overflow-poc-2026-12",
+    "npm-svg-cryraster-cryboundrat-packages-2026-12"
+  ],
+  "unchanged_checked": [],
+  "unfinished": [],
+  "skipped": [],
+  "open_leads": [],
+  "failed_sites": [
+    "https://github.com/mattn/http-server/security/advisories/GHSA-6jm3-wmrf-frmh (403)"
+  ],
+  "notes": "mattn: added CISA's assessment from the CVE record (exploitation poc, automatable). npm: added the OSV listing and that the npm registry no longer lists raster-svg 1.0.0; raster-decode's registry record was not checked (page limit). The validator warns source-published-partial because the npm registry record has no publication day; none was guessed. Worker guard refused two commands (a node -e pipe and a redirection to /tmp) while trying to list stories; not retried, so the stories list was not checked. Neither change contradicts a stored fact, so no correction file.",
+  "worker_role": "followup",
+  "worker_model": "sonnet"
+}

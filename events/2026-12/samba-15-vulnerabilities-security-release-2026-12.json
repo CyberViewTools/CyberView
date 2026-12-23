@@ -1,13 +1,13 @@
 {
-  "title": "Samba fixes 15 vulnerabilities, two rated 9.8; proof-of-concept for one is public, per Daily Security Review",
+  "title": "Samba fixes 15 vulnerabilities, two rated 9.8; proof-of-concept for one is public, Italy's CSIRT reports",
   "date": "2026-12-17",
   "date_note": "The 17 December security release date listed on the Samba security releases page; the advisory page itself shows no publication day.",
   "category": "vuln",
   "status": "confirmed",
   "severity": 3,
-  "summary": "Samba rates two flaws 9.8: CVE-2026-125632, an unauthenticated memory disclosure that can expose password hashes, and CVE-2026-135113, an LDAP heap overflow that may allow root code execution on domain controllers. CVE-2026-135115 (8.8) can give local users SYSTEM rights. Samba advises upgrading to 4.25.4, 4.24.11 or 4.23.15 or patching promptly. Cyber Security News counts 15 flaws. Daily Security Review reports public proof-of-concept code for CVE-2026-125632, published 22 December, and no confirmed attacks.",
-  "plain": "Samba fixed 15 flaws. Two are rated 9.8: one can leak password hashes without a login, one may let an attacker run code on a domain controller. Daily Security Review says exploit code for the leak is public. Samba says to upgrade or patch.",
-  "exec": "Samba says two 9.8 flaws can expose password hashes or may allow root code execution; Daily Security Review says exploit code for the leak is public.",
+  "summary": "Samba rates two flaws 9.8: CVE-2026-125632, an unauthenticated memory disclosure that can expose password hashes, and CVE-2026-135113, an LDAP heap overflow that may allow root code execution on domain controllers. CVE-2026-135115 (8.8) can give local users SYSTEM rights. Samba advises upgrading to 4.25.4, 4.24.11 or 4.23.15 or patching. Cyber Security News counts 15 flaws. Italy's CSIRT, scoring CVE-2026-125632 at 7.5, reports public proof-of-concept code; Daily Security Review reports no confirmed attacks.",
+  "plain": "Samba fixed 15 flaws. Two are rated 9.8: one can leak password hashes without a login, one may let an attacker run code on a domain controller. Italy's CSIRT says proof-of-concept code for the leak is public. Samba says to upgrade or patch.",
+  "exec": "Samba says two 9.8 flaws can expose password hashes or may allow root code execution; Italy's CSIRT says proof-of-concept code for the leak is public.",
   "action": "Samba advises upgrading to 4.25.4, 4.24.11 or 4.23.15 or patching, and changing exposed passwords if exploitation is suspected. It says CVE-2026-135113 has no workaround. Daily Security Review also advises limiting which networks reach TCP 139 and 445.",
   "actor": null,
   "attack": [
@@ -40,8 +40,8 @@
   },
   "validation": {
     "state": "corroborated",
-    "checked_at": "2026-12-22T12:09:47Z",
-    "note": "Samba's own advisories (primary) and the Samba security releases page; Cyber Security News independently reports the release. The public proof-of-concept is reported by Daily Security Review alone."
+    "checked_at": "2026-12-23T11:20:07Z",
+    "note": "Samba's own advisories (primary) and the Samba security releases page; Cyber Security News independently reports the release. Italy's CSIRT (ACN) and Daily Security Review each report the public proof-of-concept."
   },
   "source_tier": "primary",
   "sources": [
@@ -66,6 +66,12 @@
       "read_depth": "full"
     },
     {
+      "name": "CSIRT Italia (ACN)",
+      "url": "https://www.acn.gov.it/portale/w/samba-disponibile-poc-per-lo-sfruttamento-della-cve-2026-125632",
+      "published": "2026-12-23",
+      "read_depth": "full"
+    },
+    {
       "name": "Cyber Security News",
       "url": "https://cybersecuritynews.com/samba-discloses-vulnerabilities/",
       "published": "2026-12-21",
@@ -83,8 +89,16 @@
   "lat": null,
   "lng": null,
   "first_seen": "2026-12-21T08:57:23Z",
-  "updated_at": "2026-12-22T14:41:18Z",
+  "updated_at": "2026-12-23T11:20:07Z",
   "evidence": [
+    {
+      "url": "https://www.acn.gov.it/portale/w/samba-disponibile-poc-per-lo-sfruttamento-della-cve-2026-125632",
+      "quote": "Disponibile un Proof of Concept (PoC) per lo sfruttamento della CVE-2026-125632 – già sanata dal vendor – presente in Samba."
+    },
+    {
+      "url": "https://www.acn.gov.it/portale/w/samba-disponibile-poc-per-lo-sfruttamento-della-cve-2026-125632",
+      "quote": "con score CVSS v3.1 pari a 7.5"
+    },
     {
       "url": "https://dailysecurityreview.com/resources/public-poc-released-for-samba-svcctl-leak-cve-2026-125632/",
       "quote": "A GitHub user named Dannners published a Python PoC and write-up"

@@ -16,7 +16,7 @@
   },
   "surface": {
     "value": "web-app",
-    "basis": "inferred"
+    "basis": "stated"
   },
   "country": "",
   "place": "",
@@ -25,7 +25,7 @@
   "geo_basis": "no location stated on the pages read",
   "pin_type": "none",
   "actor": "",
-  "summary": "ScyllaDB says an unauthorized actor reached part of the Scylla Cloud control plane on 16 December and 17 December and read credentials used to operate clusters. Its 20 December update says data was read on some clusters and that it notified all 11 of those customers. NebuSec, hired by ScyllaDB to investigate, says a zero-day in an internal build-monitoring service gave the attacker an initial foothold.",
+  "summary": "ScyllaDB says an unauthorized actor reached part of the Scylla Cloud control plane on 16 December and 17 December and read credentials used to operate clusters. Its 20 December update says it notified all 11 customers whose data was read. NebuSec, which ScyllaDB hired to investigate, says the attack ran between 16 December and 19 December and began with a zero-day in an internet-reachable build monitor that exposed a Jenkins administrator token.",
   "plain": "A company that runs databases in the cloud says an intruder got into its management system and, for some customers, read their data.",
   "exec": "ScyllaDB says an intruder read data on some customers' cloud database clusters; Scylla Cloud users have checks and password changes to do.",
   "action": "ScyllaDB advises Scylla Cloud customers to change every database user password they own, remove unrecognized allowed IP addresses and delete database users or roles they did not create.",
@@ -67,6 +67,10 @@
     {
       "url": "https://www.scylladb.com/2026/12/19/scylla-cloud-security-incident/",
       "quote": "We notified all 11 of those customers about the data breach."
+    },
+    {
+      "url": "https://nebusec.ai/research/scylladb-security-incident/",
+      "quote": "Between December 16 and December 19, 2026, a threat actor carried out a multi-stage attack."
     }
   ],
   "source_tier": "primary",
@@ -76,7 +80,7 @@
     "note": "ScyllaDB's own letter and the report of NebuSec, the firm ScyllaDB engaged to investigate."
   },
   "first_seen": "2026-12-22T22:33:18Z",
-  "updated_at": "2026-12-22T22:33:18Z",
+  "updated_at": "2026-12-23T08:56:26Z",
   "review": {
     "state": "passed",
     "at": "2026-12-22T22:38:57Z",

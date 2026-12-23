@@ -21,8 +21,8 @@
     "basis": "stated"
   },
   "surface": {
-    "value": "web-app",
-    "basis": "inferred"
+    "value": "supply-chain",
+    "basis": "stated"
   },
   "actor": "",
   "attack": [
@@ -34,11 +34,12 @@
   "cves": [],
   "tags": [
     "data-breach",
-    "cloud"
+    "cloud",
+    "third-party"
   ],
-  "summary": "Etnews reports that KT Cloud told Korea's KISA on 23 December about a breach of its BizOffice business groupware, caused by an external SQL injection attack on 18 December. KT Cloud confirmed on 21 December that personal data had leaked and notified affected customers. The items confirmed so far include email addresses, and for a small number of people mobile phone numbers.",
-  "plain": "Etnews reports KT Cloud, a South Korean cloud provider, had personal data leak from its BizOffice office software. Items include email addresses and, for a few people, mobile phone numbers.",
-  "exec": "KT Cloud confirmed a personal data leak from its BizOffice business groupware and has notified affected customers, Etnews reports.",
+  "summary": "KT Cloud confirmed on 21 December that personal data leaked from its BizOffice groupware after an 18 December SQL injection attack, Etnews reports. KT Cloud's analysis found unauthorized lookups and transfer attempts involving more than 77,000 email addresses and more than 300 phone numbers and other items; it says security systems blocked the transfer, so no files left. Bloter reports the cause was a flaw in an external partner's solution.",
+  "plain": "KT Cloud, a South Korean cloud provider, says personal data leaked from its BizOffice office software. It found unauthorized lookups of more than 77,000 email addresses and more than 300 phone numbers and other items.",
+  "exec": "KT Cloud has notified affected customers of a BizOffice data leak; Bloter reports the cause was a flaw in an external partner's solution.",
   "action": "No action needed; for awareness.",
   "impact": "",
   "sources": [
@@ -47,17 +48,32 @@
       "url": "https://www.etnews.com/20261223000374",
       "published": "2026-12-23",
       "read_depth": "full"
+    },
+    {
+      "name": "Bloter",
+      "url": "https://www.bloter.net/news/articleView.html?idxno=682273",
+      "published": "2026-12-23",
+      "read_depth": "full"
     }
   ],
-  "evidence": [],
+  "evidence": [
+    {
+      "url": "https://www.bloter.net/news/articleView.html?idxno=682273",
+      "quote": "KT클라우드가 자체 분석한 결과 이메일 주소 7만7000여건과 휴대전화번호 등 300여건에 대한 무단 조회와 외부 전송 시도가 있었다."
+    },
+    {
+      "url": "https://www.etnews.com/20261223000374",
+      "quote": "분석 결과 이메일 7.7만여건과 휴대폰 번호 등 300여 건에 대한 무단 조회 및 외부 전송 시도가 있었으나, 보안 시스템에서 차단하여 파일 반출은 없었다."
+    }
+  ],
   "source_tier": "established",
   "validation": {
-    "state": "single_source",
-    "checked_at": "2026-12-23T06:51:15Z",
-    "note": "Etnews only, reporting KT Cloud's account and quoting a KT Cloud official. Searches in Korean and English found no second source or company notice."
+    "state": "corroborated",
+    "checked_at": "2026-12-23T08:56:23Z",
+    "note": "Etnews and Bloter each report KT Cloud's account of the SQL injection leak; no KT Cloud notice page was read. The partner-solution cause is Bloter's report."
   },
   "first_seen": "2026-12-23T06:51:15Z",
-  "updated_at": "2026-12-23T06:51:15Z",
+  "updated_at": "2026-12-23T08:56:23Z",
   "review": {
     "state": "passed",
     "at": "2026-12-23T07:01:56Z",

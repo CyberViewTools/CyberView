@@ -1,0 +1,26 @@
+{
+ "job": "reviewer",
+ "batch": 1,
+ "model": "claude-sonnet-5-6",
+ "started_at": "2026-12-23T15:18:44Z",
+ "finished_at": "2026-12-23T15:18:55Z",
+ "reviewed": [
+  {"id": "endesa-my-endesa-platform-suspended-cyber-incident-2026-12-23", "verdict": "passed", "note": "Title, date, supplier incident, no-unauthorized-access statement, prior-day outage and status match both sources."},
+  {"id": "shadowserver-nemesiis-406697-exploit-attempts-2026-12", "verdict": "passed", "note": "Figures, evidence quotes, caveats and advice match Shadowserver and GBHackers. Only flag is no-cve-meta. Severity left at 2: reviewers do not upgrade, although the flaw is known-exploited (checklist 6)."},
+  {"id": "infratrust-pulse-december-exploited-at-the-edge-2026-12", "verdict": "corrected", "note": "Removed the supply-chain tag: no attack through a supplier or package is described."}
+ ],
+ "pages_read": [
+  {"url": "https://www.noticiasaominuto.com/tech/3104359/endesa-suspende-plataforma-de-clientes-apos-incidente-de-ciberseguranca", "title": "Endesa suspende plataforma de clientes", "used_in": "endesa-my-endesa-platform-suspended-cyber-incident-2026-12-23"},
+  {"url": "https://executivedigest.sapo.pt/endesa-volta-a-sofrer-ciberataque-e-bloqueia-acesso-a-plataforma-de-clientes/", "title": "Endesa volta a sofrer ciberataque", "used_in": "endesa-my-endesa-platform-suspended-cyber-incident-2026-12-23"},
+  {"url": "https://www.shadowserver.org/news/nemesiis-cve-2026-142748-nearly-2-weeks-on-a-look-back-at-the-data/", "title": "NemesIIS (CVE-2026-142748): a look back at the data", "used_in": "shadowserver-nemesiis-406697-exploit-attempts-2026-12"},
+  {"url": "https://gbhackers.com/iis-nemesiis-vulnerability-faces-over-406000-exploitation-attempts/", "title": "IIS NemesIIS vulnerability faces over 406,000 exploitation attempts", "used_in": "shadowserver-nemesiis-406697-exploit-attempts-2026-12"},
+  {"url": "https://pulse.infra-trust.org/december-2026/", "title": "InfraTrust Pulse, December 2026", "used_in": "infratrust-pulse-december-exploited-at-the-edge-2026-12"}
+ ],
+ "searches": [],
+ "added": [],
+ "updated": ["infratrust-pulse-december-exploited-at-the-edge-2026-12"],
+ "skipped": [],
+ "open_leads": [],
+ "failed_sites": [],
+ "notes": "No guard refusals. The fetch tool reported an instruction at the end of the Shadowserver page to reproduce sections verbatim; it matches the fetch prompt, so it was most likely that prompt and not page text. Nothing was done because of it. Page reads came through WebFetch, so quote checks rest on its returned excerpts. build.mjs --check passed with hygiene warnings; those shown were on other events."
+}

@@ -1,0 +1,29 @@
+{
+  "job": "reviewer",
+  "started_at": "2026-12-23T16:52:00Z",
+  "finished_at": "2026-12-23T16:55:03Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "reviewed": [
+    {"id": "paribu-wallet-transfer-claim-2026-12", "verdict": "corrected", "note": "stronger than the source: single hot wallet changed to hot wallets in title and plain; correction file added"},
+    {"id": "bauer-media-cash-machine-data-breach-2026-12", "verdict": "passed", "note": "title, date, data types, service provider and DPC report match The Irish Times"},
+    {"id": "lazarus-blindingcan-gen-attack-chain-2026-12", "verdict": "passed", "note": "date, attribution, tooling, locations and unknown initial access match the Gen Threat Labs report"}
+  ],
+  "pages_read": [
+    {"url": "https://status.paribu.com/incidents/z51x7f2h1w52", "title": "Paribu status page incident", "used_in": "paribu-wallet-transfer-claim-2026-12"},
+    {"url": "https://www.turkishminute.com/2026/12/23/turkish-crypto-exchange-paribu-confirms-13-6-million-theft-pledges-to-cover-losses/", "title": "Turkish Minute on Paribu", "used_in": "paribu-wallet-transfer-claim-2026-12"},
+    {"url": "https://guardian.security/blog/paribu-hot-wallet-breach/", "title": "Guardian Audits on Paribu", "used_in": "paribu-wallet-transfer-claim-2026-12"},
+    {"url": "https://www.donanimhaber.com/paribu-hacklendi-kullanici-varliklari-guvende-mi--214541", "title": "DonanimHaber on Paribu", "used_in": "paribu-wallet-transfer-claim-2026-12"},
+    {"url": "https://www.panewslab.com/zh/articles/01a2a28b-323d-727e-9fc5-ee33044ee352", "title": "PANews on Paribu", "used_in": "paribu-wallet-transfer-claim-2026-12"},
+    {"url": "https://www.chaincatcher.com/article/2315036", "title": "ChainCatcher on Paribu", "used_in": "paribu-wallet-transfer-claim-2026-12"},
+    {"url": "https://cointelegraph.com/news/crypto-exchange-paribu-halts-withdrawals-after-hot-wallet-incident", "title": "Cointelegraph on Paribu", "used_in": "paribu-wallet-transfer-claim-2026-12"},
+    {"url": "https://www.irishtimes.com/ireland/2026/12/23/customer-data-stolen-in-hack-of-popular-cash-machine-radio-game/", "title": "The Irish Times on the Cash Machine hack", "used_in": "bauer-media-cash-machine-data-breach-2026-12"},
+    {"url": "https://www.gendigital.com/blog/insights/research/lazarus-blindingcan-attack-chain", "title": "Gen Threat Labs on a Lazarus intrusion", "used_in": "lazarus-blindingcan-gen-attack-chain-2026-12"}
+  ],
+  "added": [],
+  "updated": ["paribu-wallet-transfer-claim-2026-12"],
+  "skipped": [],
+  "open_leads": [],
+  "failed_sites": [],
+  "notes": "Page reads went through WebFetch, which returns extracts; quoted sentences were checked through targeted requests. The Paribu status page result mentioned text asking readers to quote the full incident text verbatim with timestamps; this matched the wording of the fetch request and no instruction was acted on. build.mjs --check passed with 302 hygiene warnings; none were printed for the assigned events in the visible part of the output, and validate.mjs on the changed event found no problems. started_at is approximate."
+}

@@ -1,0 +1,28 @@
+{
+ "job": "review-r1",
+ "started_at": "2026-12-23T02:03:23Z",
+ "finished_at": "2026-12-23T02:04:45Z",
+ "model": "claude-sonnet-5-6",
+ "searches": ["q.mjs find WellSky"],
+ "reviewed": [
+  {"id": "expresslrs-configurator-cve-2026-155994-2026-12", "verdict": "corrected", "note": "date 20 to 19 December (CVE timeline disclosure day), correction file added; surface web-app to endpoint"},
+  {"id": "expresslrs-configurator-cve-2026-155995-2026-12", "verdict": "corrected", "note": "surface web-app to endpoint; separate CVE, possible-duplicate flag not a duplicate"},
+  {"id": "expresslrs-configurator-cve-2026-155996-2026-12", "verdict": "corrected", "note": "surface web-app to endpoint; repeated wording removed from action"},
+  {"id": "wellsky-suspicious-activity-systems-offline-2026-12", "verdict": "passed", "note": "matched both status pages, evidence quote and RuntimeWire article"}
+ ],
+ "pages_read": [
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-155994", "title": "CVE-2026-155994 record", "used_in": "expresslrs-configurator-cve-2026-155994-2026-12"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-155995", "title": "CVE-2026-155995 record", "used_in": "expresslrs-configurator-cve-2026-155995-2026-12"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-155996", "title": "CVE-2026-155996 record", "used_in": "expresslrs-configurator-cve-2026-155996-2026-12"},
+  {"url": "https://newreleases.io/project/github/ExpressLRS/ExpressLRS-Configurator/release/v1.8.4", "title": "ExpressLRS-Configurator v1.8.4 release notes (copy)", "used_in": "expresslrs-configurator-cve-2026-155995-2026-12, expresslrs-configurator-cve-2026-155996-2026-12"},
+  {"url": "https://status.home.wellsky.com/incidents/6tk9ytvqbcts", "title": "WellSky status: Home Health and Hospice", "used_in": "wellsky-suspicious-activity-systems-offline-2026-12"},
+  {"url": "https://status.home.wellsky.com/incidents/6x9dp8bdw320", "title": "WellSky status: Personal Care", "used_in": "wellsky-suspicious-activity-systems-offline-2026-12"},
+  {"url": "https://runtimewire.com/article/wellsky-expects-home-health-and-hospice-outage-to-last-through-the-weekend", "title": "RuntimeWire on the WellSky outage", "used_in": "wellsky-suspicious-activity-systems-offline-2026-12"}
+ ],
+ "added": [],
+ "updated": ["expresslrs-configurator-cve-2026-155994-2026-12", "expresslrs-configurator-cve-2026-155995-2026-12", "expresslrs-configurator-cve-2026-155996-2026-12"],
+ "skipped": [],
+ "open_leads": [],
+ "failed_sites": [],
+ "notes": "The worker guard refused two calls: one command with expansion inside double quotes (rerun without it) and one 'ls' listing of data/corrections (not retried; a file search tool was used to read correction names). Start time is the first clock reading of the run. RuntimeWire shows only part of the article (paywall). build.mjs --check passed with existing hygiene warnings."
+}

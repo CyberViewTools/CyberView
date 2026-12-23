@@ -1,0 +1,66 @@
+{
+  "job": "followup",
+  "started_at": "2026-12-23T04:16:26Z",
+  "finished_at": "2026-12-23T04:17:28Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "DevaslanPHP help-desk CVE-2026-155973 missing authorization Livewire fix",
+    "D-Link DAP-2310 CVE-2026-156217 advisory end of life redirect_htm SetPath",
+    "D-Link DAP-2310 end of life support announcement legacy.us.dlink.com"
+  ],
+  "pages_read": [
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-155973",
+      "title": "CVE Program record CVE-2026-155973",
+      "used_in": "devaslanphp-help-desk-livewire-authorization-cve-2026-155973-2026-12"
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-156217",
+      "title": "CVE Program record CVE-2026-156217",
+      "used_in": "dlink-dap-2310-atp-cgi-cve-2026-156217-2026-12"
+    },
+    {
+      "url": "https://www.dlink.com/middle-east/en/products/dap-2310-airpremier-n-high-port-access-point",
+      "title": "D-Link Middle East DAP-2310 product page",
+      "used_in": "dlink-dap-2310-atp-cgi-cve-2026-156217-2026-12"
+    },
+    {
+      "url": "https://cybersecuritynews.com/d-link-declines-to-patch-rce-vulnerabilities/",
+      "title": "D-Link declines to patch (2024, a different DAP-2310 flaw)",
+      "used_in": ""
+    }
+  ],
+  "added": [],
+  "updated": [
+    "dlink-dap-2310-atp-cgi-cve-2026-156217-2026-12"
+  ],
+  "unchanged_checked": [
+    {
+      "id": "devaslanphp-help-desk-livewire-authorization-cve-2026-155973-2026-12",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-155973"
+    }
+  ],
+  "unfinished": [],
+  "skipped": [
+    {
+      "title": "D-Link declines to patch DAP-2310 RCE",
+      "url": "https://cybersecuritynews.com/d-link-declines-to-patch-rce-vulnerabilities/",
+      "reason": "2024 article about a different flaw; older than the map window"
+    }
+  ],
+  "open_leads": [
+    {
+      "title": "DevaslanPHP help-desk advisory ADV-01-livewire-privesc",
+      "url": "https://github.com/opaquevector/advisories/blob/main/2026/help-desk/ADV-01-livewire-privesc.md",
+      "note": "Listed in the CVE record's references; answered 403, so not read and not retried by another route.",
+      "priority": "low"
+    }
+  ],
+  "failed_sites": [
+    "github.com (403)",
+    "service.dlink.co.in (404)"
+  ],
+  "notes": "D-Link: added that D-Link's Middle East product page lists the DAP-2310 as End of Sale, phased out in 2021; status stays developing. No published day on that page, so validate prints the source-published-partial warning; none was guessed. DevaslanPHP: CVE record (updated 2026-12-22) shows no vendor response or fix; CISA ADP marks exploitation 'poc', consistent with the event. One Bash call with a redirection (writing the story list to /tmp) was refused by the worker guard; it was rerun without redirection. The story list showed nothing on either event. No correction file: no published fact changed.",
+  "worker_role": "followup",
+  "worker_model": "sonnet"
+}

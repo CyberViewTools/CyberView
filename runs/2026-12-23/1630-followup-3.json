@@ -1,0 +1,56 @@
+{
+  "job": "followup",
+  "started_at": "2026-12-23T16:30:21Z",
+  "finished_at": "2026-12-23T16:30:21Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "HestiaCP 1.10.6 release security fix add_web_config command injection CVE-2026-154146",
+    "Ruijie ReyeeOS CVE-2026-151156 Easydisc command injection exploited"
+  ],
+  "pages_read": [
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-154146",
+      "title": "CVE Program record CVE-2026-154146",
+      "used_in": "hestiacp-cve-2026-154146-add-web-config-command-injection"
+    },
+    {
+      "url": "https://www.ruijie.com/en-global/support/securitybulletins/cybersecurity-bulletins/10010",
+      "title": "Ruijie security bulletin 10010",
+      "used_in": "ruijie-reyeeos-easydisc-cve-2026-151156-command-injection-2026-12"
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-151156",
+      "title": "CVE Program record CVE-2026-151156",
+      "used_in": "ruijie-reyeeos-easydisc-cve-2026-151156-command-injection-2026-12"
+    }
+  ],
+  "added": [],
+  "updated": [],
+  "unchanged_checked": [
+    {
+      "id": "hestiacp-cve-2026-154146-add-web-config-command-injection",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-154146"
+    },
+    {
+      "id": "ruijie-reyeeos-easydisc-cve-2026-151156-command-injection-2026-12",
+      "url": "https://www.ruijie.com/en-global/support/securitybulletins/cybersecurity-bulletins/10010"
+    }
+  ],
+  "unfinished": [],
+  "skipped": [],
+  "open_leads": [
+    {
+      "title": "HestiaCP 1.10.6 release notes and GHSA-whvg-4fmh-9rxg",
+      "url": "https://github.com/hestiacp/hestiacp/releases/tag/1.10.6",
+      "note": "Release page answered 403, so the vendor has not been read on this CVE. A search summary of secondary release coverage did not mention this bug; that page was not opened.",
+      "priority": "low"
+    }
+  ],
+  "failed_sites": [
+    "https://github.com/hestiacp/hestiacp/releases/tag/1.10.6 (403)",
+    "https://github.com/graphworlok/reyee-firmware-analysis (403)"
+  ],
+  "notes": "Both events unchanged. HestiaCP: the CVE record still lists 1.10.6 as unaffected, with no KEV mention and CISA SSVC exploitation 'poc'. Ruijie: the bulletin shows only the initial release of 2026-12-15 and no statement on exploitation in the wild; the CVE record shows SSVC exploitation 'poc' and no KEV mention. A search summary mentioned a report of exploitation of an Easydisc flaw with no CVE; it was not opened or linked to this CVE and changed nothing. Worker guard refused one command (node -e used to filter the stories list); it was not retried, and the story list was run without a filter as the job's steps direct; it showed no story on either event. started_at is the clock reading taken when the log was written; no reading was taken at the start of the run.",
+  "worker_role": "followup",
+  "worker_model": "sonnet"
+}

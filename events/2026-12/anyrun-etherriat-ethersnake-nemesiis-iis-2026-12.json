@@ -38,7 +38,7 @@
   "cves": [
     "CVE-2026-142748"
   ],
-  "summary": "ANY.RUN reports that attackers exploiting NemesIIS (CVE-2026-142748) run an encoded PowerShell command on internet-facing IIS servers. It downloads a loader that installs EtherSnake, a Python backdoor that reads its command-and-control address from an Ethereum smart contract and runs operator-supplied Python code. ANY.RUN says none of its findings identifies the operator.",
+  "summary": "ANY.RUN reports that attackers exploiting NemesIIS (CVE-2026-142748) run an encoded PowerShell command on internet-facing IIS servers. It downloads a loader that installs EtherSnake, a Python backdoor that reads its command-and-control address from an Ethereum smart contract and runs operator-supplied Python code. Field Effect separately reported on 10 December a Python backdoor that reads its address from a blockchain smart contract. ANY.RUN says none of its findings identifies the operator.",
   "plain": "ANY.RUN says attackers using the NemesIIS flaw install a backdoor on web servers that can change where it takes orders from, using an Ethereum smart contract.",
   "exec": "ANY.RUN says the backdoor's control address can be changed quickly, so blocklists alone are not enough.",
   "action": "ANY.RUN advises reviewing telemetry from 9 December on exposed IIS servers, including patched ones, hunting for w3wp.exe launching cmd.exe or PowerShell, and not relying only on blocklists.",
@@ -48,17 +48,24 @@
       "url": "https://any.run/cybersecurity-blog/nemesiis-ethersnake-backdoor/",
       "published": "2026-12-17",
       "read_depth": "full"
+    },
+    {
+      "name": "Field Effect",
+      "url": "https://fieldeffect.com/blog/nemesiis-how-the-campaign-evolved",
+      "kind": "vendor",
+      "published": "2026-12-10",
+      "read_depth": "full"
     }
   ],
   "evidence": [],
   "source_tier": "established",
   "validation": {
-    "state": "single_source",
-    "checked_at": "2026-12-17T13:41:00Z",
-    "note": "Only ANY.RUN's own post was read; two searches found no second publisher naming EtherSnake. ANY.RUN credits Field Effect and eSentire for related observations; those pages were not read."
+    "state": "corroborated",
+    "checked_at": "2026-12-23T16:31:02Z",
+    "note": "ANY.RUN and Field Effect each report a Python backdoor in NemesIIS attacks that reads its command-and-control address from a smart contract. The name EtherSnake is taken from ANY.RUN; Field Effect's page does not use it."
   },
   "first_seen": "2026-12-17T13:41:00Z",
-  "updated_at": "2026-12-19T15:21:13Z",
+  "updated_at": "2026-12-23T16:31:02Z",
   "review": {
     "state": "passed",
     "at": "2026-12-19T15:29:19Z",

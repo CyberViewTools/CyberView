@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-23T00:59:00Z",
+  "generated_at": "2026-12-23T13:20:00Z",
   "date": "2026-12-23",
-  "headline": "Exploited ServiceNow and Apple iOS flaws have a 25 December US patch deadline",
-  "plain_summary": "ServiceNow and Apple have fixed flaws that carry a US government patch deadline of 25 December; Apple says its flaw may have been used against specific targeted people. Attacks on a Microsoft web software flaw and on Ivanti's service-desk system are confirmed, so their users should act. A developer package carried password-stealing code, although researchers say an error appears to stop it sending data. United Arrows, a Japanese retailer, says information on about 5.42 million people leaked.",
+  "headline": "Exploited ServiceNow and Apple flaws carry a 25 December US patch deadline",
+  "plain_summary": "Flaws in ServiceNow and Apple devices carry a US government patch deadline of 25 December. Attacks on a Microsoft web software flaw and on Ivanti's service-desk system are confirmed, so their users should act. Singapore raised its cyber alert level, and ASIC, an Australian regulator, is taking online services offline over the holidays as a precaution, not because of a reported attack on them.",
   "items": [
     {
       "title": "ServiceNow AI Platform flaw CVE-2026-138442 has a 25 December deadline",
@@ -11,9 +11,9 @@
       "event_id": "servicenow-ai-platform-sandbox-escape-cve-2026-138442-exploited-2026-12"
     },
     {
-      "title": "Apple iOS 27.3.1 fixes MobileBackup flaw CVE-2026-145459",
-      "why": "Apple says it may have been exploited against specific targeted individuals, and CISA's deadline to fix it is 25 December.",
-      "action": "Apple's notes list the fix in iOS 27.3.1 and iPadOS 27.3.1, which restricts the folders where SQLite databases are processed during backup; install the update.",
+      "title": "Apple iOS flaw CVE-2026-145459 has a 25 December deadline",
+      "why": "Apple says it may have been exploited against specific targeted individuals, and CISA lists it as known exploited.",
+      "action": "Apple's notes list the fix in iOS 27.3.1 and iPadOS 27.3.1; CISA says to apply mitigations according to the vendor's instructions.",
       "event_id": "apple-ios-27-3-1-mobilebackup-cve-2026-145459-exploited-2026-12"
     },
     {
@@ -23,34 +23,34 @@
       "event_id": "dotnet-aspnet-cve-2026-142748-ncsc-warning-2026-12"
     },
     {
+      "title": "CAREL boss supervisor flaw CVE-2026-149358 is being exploited",
+      "why": "Italy's CSIRT says predictable service account credentials let an unauthenticated attacker with network access gain administrative control and change settings such as alarms.",
+      "action": "CSIRT Italy advises updating boss, boss one and boss micro to Service Pack 1.15.0 and boss mini to 1.15.0 hotfix 20260501; CERT-FR advises not exposing administration interfaces to the internet.",
+      "event_id": "carel-boss-supervisors-weak-credentials-cve-2026-149358-exploited-2026-12"
+    },
+    {
+      "title": "Codeberg disables Forgejo Actions after an exploit was used",
+      "why": "Codeberg says the exploit was used against the Forgejo organization and that no other organizations or users were affected.",
+      "action": "Codeberg recommends that people hosting public Forgejo instances disable Forgejo Actions; Privacy Affairs gives the setting: ENABLED=false in the [actions] section, then restart Forgejo.",
+      "event_id": "codeberg-forgejo-actions-unpatched-flaw-exploited-2026-12"
+    },
+    {
       "title": "Ivanti suspends cloud ITSM after shared credentials were accessed",
       "why": "Ivanti says hundreds of customers reported attempted exploitation and it knows of only a handful whose data may have been impacted.",
-      "action": "Ivanti urges rotating shared credentials, prioritizing Exchange, Microsoft Graph and Entra ID, and suggests geofencing China, Hong Kong and Singapore, heise reports. Microsoft advises reviewing service principal sign-ins for unusual activity, per The Hacker News.",
+      "action": "Microsoft advises disabling sign-in for the affected service principal and rotating exposed credentials, including those found in accessed messages. Ivanti urges rotating shared credentials, prioritizing Exchange, Microsoft Graph and Entra ID, heise reports.",
       "event_id": "ivanti-cloud-itsm-suspended-security-incident-2026-12"
     },
     {
-      "title": "Mirth Connect default-credential flaw CVE-2026-128050 exploited",
-      "why": "Unit 42 says it observed exploitation a day after disclosure, including searches for SSH keys, AWS credentials and AI API keys.",
-      "action": "Unit 42 advises upgrading to Mirth Connect 4.7.0, BridgeLink 26.3.1 or an Open Integration Engine release later than 4.6.0, rotating default administrator credentials and hunting for shells spawned by the engine.",
-      "event_id": "unit42-mirth-connect-cve-2026-128050-exploitation-2026-12"
+      "title": "Singapore raises its national cyber threat alert level",
+      "why": "Its Cyber Security Agency cites a recent surge in incidents, many involving personal data breaches, and urges every organization to strengthen defences immediately.",
+      "action": "CSA advises four steps: lock down (reduce exposure, secure access, manage third-party risk), find first (check systems for weaknesses), fix fast (address vulnerabilities urgently) and be ready (manage data and prepare for attacks).",
+      "event_id": "csa-singapore-heightened-cyber-threat-alert-level-2026-12"
     },
     {
-      "title": "Official pymilvus 3.0.6 release on PyPI carried a credential stealer",
-      "why": "The stealer runs on import, though three research firms describe a coding flaw that keeps, or appears to keep, it from sending data.",
-      "action": "JFrog advises uninstalling pymilvus 3.0.6 or 3.1.0rc122, pinning 3.0.5, purging caches and mirrors, blocking the attacker's server and rotating credentials on hosts and CI jobs that imported the malicious version.",
-      "event_id": "pymilvus-pypi-compromise-credential-stealer-2026-12"
-    },
-    {
-      "title": "Proxmox VE console flaws allow code to run as root on the host",
-      "why": "An authenticated user with console access can exploit them, and the researcher says access to a single container's console is enough.",
-      "action": "Apply Proxmox's fixes: spiceterm 3.4.3 and vncterm 1.9.3 or later. Until then, John Jean advises keeping console rights to accounts trusted with the host.",
-      "event_id": "proxmox-ve-spiceterm-vncterm-console-root-2026-12"
-    },
-    {
-      "title": "United Arrows says data on about 5.42 million people leaked",
-      "why": "Unauthorized access to online store management and analysis systems exposed data that included names, addresses, hashed passwords and partial card details.",
-      "action": "United Arrows, as reported by CNET Japan, urges people who receive suspicious messages posing as the company to delete them without opening links or attachments.",
-      "event_id": "united-arrows-online-store-data-leak-2026-12"
+      "title": "ASIC takes online services offline until 4 January as a precaution",
+      "why": "The planned closure starts on 23 December as a precaution against cyber threats, and other Australian government services are also closing.",
+      "action": "General advice: if you rely on ASIC register searches or filings, for example to check suppliers or payees, plan for them to be unavailable until 4 January 2027.",
+      "event_id": "asic-suspends-online-registers-cyber-precaution-2026-12"
     }
   ]
 }

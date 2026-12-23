@@ -1,0 +1,31 @@
+{
+  "job": "reviewer",
+  "started_at": "2026-12-23T11:28:00Z",
+  "finished_at": "2026-12-23T11:33:00Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "reviewed": [
+    {"id": "adobe-experience-manager-cve-2026-121278-path-traversal-2026-12", "verdict": "passed", "note": "Matches Adobe bulletin APSB26-199, GBHackers and the CVE Program record. The remaining no-cve-meta flag is for the feeds job; the CVE record exists."},
+    {"id": "ivanti-cloud-itsm-suspended-security-incident-2026-12", "verdict": "corrected", "note": "date: date note said Microsoft's campaign dates from 19 December; Microsoft gives 18 December as its earliest observed sign-in. Correction file added."},
+    {"id": "real-sociedad-malaga-laliga-data-exposure-2026-12", "verdict": "passed", "note": "Matches the Escudo Digital page. Single source; separate from the 23 November LaLiga event."}
+  ],
+  "pages_read": [
+    {"url": "https://www.adobe.com/trust/security/products/experience-manager/apsb26-199.html", "title": "APSB26-199", "used_in": "adobe-experience-manager-cve-2026-121278-path-traversal-2026-12"},
+    {"url": "https://gbhackers.com/critical-adobe-experience-manager-vulnerability/", "title": "GBHackers on Adobe Experience Manager", "used_in": "adobe-experience-manager-cve-2026-121278-path-traversal-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-121278", "title": "CVE Program record", "used_in": "adobe-experience-manager-cve-2026-121278-path-traversal-2026-12"},
+    {"url": "https://www.escudodigital.com/ciberseguridad/ciberataque-laliga-suma-dos-nuevas-victimas-real-sociedad-malaga-cf.html", "title": "Escudo Digital", "used_in": "real-sociedad-malaga-laliga-data-exposure-2026-12"},
+    {"url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/", "title": "Microsoft Security Blog on Storm-3429", "used_in": "ivanti-cloud-itsm-suspended-security-incident-2026-12"},
+    {"url": "https://status.ivanticloud.com/incidents/7s1snlgcr914", "title": "Ivanti status page", "used_in": "ivanti-cloud-itsm-suspended-security-incident-2026-12"},
+    {"url": "https://thehackernews.com/2026/12/microsoft-links-ivanti-credential-abuse.html", "title": "The Hacker News", "used_in": "ivanti-cloud-itsm-suspended-security-incident-2026-12"},
+    {"url": "https://www.heise.de/news/Ivanti-stoppt-IT-Service-Management-Cloud-nach-Cybervorfall-11568976.html", "title": "heise Security", "used_in": "ivanti-cloud-itsm-suspended-security-incident-2026-12"},
+    {"url": "https://cybersecuritynews.com/ivanti-cloud-itsm-security-incident/", "title": "Cyber Security News", "used_in": "ivanti-cloud-itsm-suspended-security-incident-2026-12"}
+  ],
+  "added": [],
+  "updated": ["ivanti-cloud-itsm-suspended-security-incident-2026-12"],
+  "skipped": [],
+  "open_leads": [
+    {"title": "Build check fails on an event outside this assignment", "url": "", "note": "brain-cipher-rba-publishing-group-claim-2026-12: figure-qualifier, the summary says 'more than 500,000' but the page quote says '500,000'. Not changed by reviewer 3.", "priority": "high"}
+  ],
+  "failed_sites": [],
+  "notes": "One worker guard refusal: a first command used shell expansion inside double quotes; it was replaced with separate plain node calls. build.mjs --check failed on the brain-cipher event above, which is not assigned to this reviewer; the three assigned events have no build errors in the printed output."
+}

@@ -1,0 +1,42 @@
+{
+  "job": "sweep-r2",
+  "started_at": "2026-12-23T21:49:11Z",
+  "finished_at": "2026-12-23T21:50:24Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "Hackerangriff österreichischer Energieversorger 240.000 Kunden Daten Dezember 2026",
+    "Austrian energy company cyberattack 240,000 customers data December 2026",
+    "Sunset Boulevard hackerangreb 32.000 kunder meddelelse persondata",
+    "Sunset Boulevard Danish fast food chain data breach 32,000 customers statement"
+  ],
+  "pages_read": [
+    {
+      "url": "https://www.dr.dk/nyheder/seneste/hackerangreb-rammer-32-000-kunder-hos-sunset-boulevard",
+      "title": "Hackerangreb rammer 32.000 kunder hos Sunset Boulevard",
+      "used_in": "sunset-boulevard-fastfood-customer-data-hack-2026-12"
+    },
+    {
+      "url": "https://www.sunset-boulevard.dk/",
+      "title": "Sunset Boulevard front page (no notice)",
+      "used_in": ""
+    }
+  ],
+  "added": [
+    "sunset-boulevard-fastfood-customer-data-hack-2026-12"
+  ],
+  "updated": [],
+  "skipped": [
+    {
+      "title": "Хакерски напад на аустријску енергетску компанију, угрожени подаци 240.000 корисника",
+      "url": "https://www.politika.rs/scc/clanak/814032/hakerski-napad-na-austrijsku-energetsku-kompaniju-ugrozeni-podaci-240-000-korisnika",
+      "reason": "already on file: kelag-website-customer-data-cyberattack-2026-12 (matched on country and figure; politika.rs answered 403, so the page was not read)"
+    }
+  ],
+  "open_leads": [],
+  "failed_sites": [
+    "www.politika.rs (403)"
+  ],
+  "notes": "Sunset Boulevard: figure-qualifier check does not recognize the Danish 'omkring' (about), so 'about 32,000' failed; the count was left out of the text and kept in records_affected with the DR quote (review.mjs flags number-check for that reason). One Bash call with a redirection was refused by the worker guard and not retried in that form. Two older Kelag records are on file, one already marked duplicate.",
+  "worker_role": "researcher",
+  "worker_model": "sonnet"
+}

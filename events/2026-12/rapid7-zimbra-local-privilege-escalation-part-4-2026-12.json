@@ -14,12 +14,12 @@
   "status": "developing",
   "source_tier": "established",
   "first_seen": "2026-12-17T15:07:03Z",
-  "updated_at": "2026-12-17T15:13:02Z",
+  "updated_at": "2026-12-23T15:28:27Z",
   "pin_type": "none",
   "validation": {
     "state": "single_source",
-    "checked_at": "2026-12-17T15:08:00Z",
-    "note": "Only Rapid7's own research post was read; it is the researcher's report, not a Zimbra advisory. Zimbra's own advisory was not checked in this run."
+    "checked_at": "2026-12-23T15:28:30Z",
+    "note": "The four findings rest on Rapid7's research post. Zimbra's advisory page, read 23 December, lists CVE-2026-93640 as fixed in 10.1.23; Rapid7 says that fix is incomplete."
   },
   "surface": {
     "value": "web-app",
@@ -35,7 +35,7 @@
   "lng": null,
   "geo_basis": "no location: a software flaw reported by Rapid7; the page states no place",
   "title": "Rapid7 details four Zimbra Collaboration Suite local privilege escalation flaws, with public PoCs; three have no public fix",
-  "summary": "Rapid7's fourth Zimbra post describes four local privilege escalation flaws that let the zimbra account reach root, and says it published proof-of-concept exploits in its public tracker. Rapid7's status table lists CVE-2026-50057, CVE-2026-50056 and CVE-2026-93645 as \"No public fix as of 10.1.23\" and CVE-2026-93640 as an incomplete fix in 10.1.23. Rapid7 says all four remain exploitable on ZCS 10.1.22.",
+  "summary": "Rapid7 describes four local privilege escalation flaws that let the zimbra account reach root, with proof-of-concept exploits in its public tracker. Its table marks CVE-2026-50057, CVE-2026-50056 and CVE-2026-93645 \"No public fix as of 10.1.23\". Zimbra's advisory page lists CVE-2026-93640 as fixed in 10.1.23, but Rapid7 says that fix is incomplete. Rapid7 says all four remain exploitable on ZCS 10.1.22.",
   "plain": "Rapid7 published details and proof-of-concept code for four Zimbra flaws that let a local zimbra account become root. Rapid7 says three have no public fix and one is only partly fixed in 10.1.23.",
   "exec": "Rapid7 says four Zimbra flaws allow root access from the zimbra account, with public PoCs and no complete fix as of 10.1.23.",
   "action": "Rapid7 reports that a restricted sudo rule for the statistics monitor blocked the tested log-path attacks on 10.1.22; it says a complete fix for CVE-2026-93640 must also protect the configuration from replacement.",
@@ -50,6 +50,11 @@
     "basis": "inferred"
   },
   "sources": [
+    {
+      "name": "Zimbra",
+      "url": "https://wiki.zimbra.com/wiki/Zimbra_Security_Advisories",
+      "read_depth": "full"
+    },
     {
       "name": "Rapid7 (vulnerability disclosures)",
       "url": "https://www.rapid7.com/blog/post/ve-zimbra-privilege-escalation-and-email-to-root-part-4",

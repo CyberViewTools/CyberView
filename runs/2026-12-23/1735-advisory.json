@@ -1,0 +1,31 @@
+{
+  "job": "advisory",
+  "started_at": "2026-12-23T17:30:00Z",
+  "finished_at": "2026-12-23T17:35:21Z",
+  "model": "claude-sonnet-5-6",
+  "searches": ["CAREL security advisory CVE-2026-149358 boss boss-mini weak credentials Service Pack 1.15.0"],
+  "pages_read": [
+    {"url": "https://movabletype.org/news/2026/12/mt-933-released.html", "title": "Movable Type 9.3.3 / 9.0.13 / 8.8.9 released", "used_in": "cross-check of the four Movable Type guides"},
+    {"url": "https://www.sixapart.jp/movabletype/news/2026/12/22-1100.html", "title": "Six Apart security update, 22 December", "used_in": "CVE-2026-144980, CVE-2026-139968, CVE-2026-154040, CVE-2026-150519"},
+    {"url": "https://www.jpcert.or.jp/english/at/2026/at260042.html", "title": "JPCERT/CC alert AT-2026-0042", "used_in": "cross-check of the four Movable Type guides"},
+    {"url": "https://jvn.jp/en/jp/JVN87281170/", "title": "JVN#87281170", "used_in": "cross-check of the four Movable Type guides (exposure)"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-144980", "title": "CVE Program record", "used_in": "CVE-2026-144980"},
+    {"url": "https://cmslr.carel.com/documents/d/global/202673_security_advisory", "title": "CAREL security advisory (PDF, text not extracted)", "used_in": ""},
+    {"url": "https://chromereleases.googleblog.com/2024/04/stable-channel-update-for-desktop_10.html", "title": "Chrome stable channel update, 10 April 2024 (post body empty)", "used_in": ""}
+  ],
+  "added": [],
+  "updated": [],
+  "skipped": [
+    {"title": "CVE-2026-149358 CAREL boss supervisors", "url": "https://cmslr.carel.com/documents/d/global/202673_security_advisory", "reason": "Vendor PDF text could not be extracted by the fetch tool. The saved file was not opened, because reading it was refused in the previous run. No guide written"}
+  ],
+  "open_leads": [
+    {"title": "CVE-2026-149358 CAREL boss: write guide (reported actively exploited)", "url": "https://cmslr.carel.com/documents/d/global/202673_security_advisory", "note": "Vendor PDF unreadable in two runs; a search found no HTML copy. CSIRT Italia and CERT-FR AVI-1750 loaded in the previous run: fixed in Service Pack 1.15.0 (boss mini: 1.15.0 hotfix 20260501)", "priority": 1},
+    {"title": "CVE-2026-156901 GL.iNet AstroWarp: add firmware versions and fix when published", "url": "https://github.com/gl-inet/CVE-issues", "note": "Not retried; GitHub answered 403 earlier", "priority": 3},
+    {"title": "LiteLLM Proxy advisories and Codeberg Forgejo Actions flaw: no CVE id on the events, so no guide", "url": "https://www.sonatype.com/blog/litellm-proxy-vulnerabilities-put-ai-credentials-at-risk", "note": "Needs CVE ids", "priority": 3},
+    {"title": "CVE-2025-54249 Adobe AEM: add fixed versions", "url": "https://helpx.adobe.com/security/products/experience-manager/apsb25-90.html", "note": "Not retried: Adobe has answered 403", "priority": 3},
+    {"title": "CVE-2024-3157 Chrome: replace record-based guide with the vendor post", "url": "https://chromereleases.googleblog.com/2024/04/stable-channel-update-for-desktop_10.html", "note": "Retried this run; post body still empty", "priority": 3},
+    {"title": "CVE-2026-13403, CVE-2026-107105, CVE-2026-107101 Trellix HX: upgrade guides from the vendor advisory", "url": "https://support.trellix.com/s/article/000015975", "note": "Not retried: vendor answered 403 earlier", "priority": 3}
+  ],
+  "failed_sites": ["cmslr.carel.com (PDF text not extracted)", "chromereleases.googleblog.com (post body empty)"],
+  "notes": "started_at is an estimate (the clock was not read at the start). Wrote 4 guides for the Movable Type flaws from Six Apart's Japanese notice: CVE-2026-144980 (vendor says attacks observed), CVE-2026-139968, CVE-2026-154040, CVE-2026-150519. All read_depth summary. compromise_signs is filled only for CVE-2026-144980, the flaw with observed attacks. All known-exploited entries in the last 45 days that the search returned already had guides. The worker guard refused one Bash call that began with 'ls'; it was not retried and file search tools were used. A permission refusal blocked searching a saved tool-output file; the file was not accessed another way, and the event list was printed again in the script's shorter plain format. advisory_note: 4 guides written (Movable Type); CAREL CVE-2026-149358 skipped because the vendor PDF could not be read. build.mjs --check passed (302 hygiene warnings)."
+}

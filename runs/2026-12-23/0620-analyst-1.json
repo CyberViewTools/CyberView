@@ -1,0 +1,40 @@
+{
+  "job": "analyst-1",
+  "started_at": "2026-12-23T06:17:39Z",
+  "finished_at": "2026-12-23T06:20:43Z",
+  "model": "claude-opus-5-6",
+  "searches": [
+    "Mirth Connect CVE-2026-128061 CVE-2026-128062 default credentials exploited BridgeLink Open Integration Engine",
+    "Open Integration Engine 4.6.1 release notes security keystore password requirements default admin",
+    "Mirth Connect Docker keystore storepass keypass default mirth.properties password requirements NextGen documentation 4.7",
+    "Guus Verbeek Mirth Connect vulnerability research default keystore password mirth.properties University of Twente disclosure"
+  ],
+  "pages_read": [
+    { "url": "https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-335-01", "title": "CISA ICSMA-26-335-01 (Update A)", "used_in": "CVE-2026-128061, CVE-2026-128062" },
+    { "url": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsma-26-335-01.json", "title": "CSAF version of ICSMA-26-335-01", "used_in": "CVE-2026-128061, CVE-2026-128062" },
+    { "url": "https://cveawg.mitre.org/api/cve/CVE-2026-128061", "title": "CVE Program record CVE-2026-128061", "used_in": "CVE-2026-128061" },
+    { "url": "https://cveawg.mitre.org/api/cve/CVE-2026-128062", "title": "CVE Program record CVE-2026-128062", "used_in": "CVE-2026-128062" },
+    { "url": "https://raw.githubusercontent.com/PaloAltoNetworks/Unit42-timely-threat-intel/main/2026-12-22-CVE-2026-128050-in-the-wild-exploitation.txt", "title": "Unit 42: in-the-wild exploitation of CVE-2026-128050", "used_in": "CVE-2026-128061, CVE-2026-128062" },
+    { "url": "https://fieldeffect.com/blog/critical-mirth-connect-vulnerability-exploited", "title": "Field Effect: Critical Mirth Connect vulnerability exploited", "used_in": "CVE-2026-128062" },
+    { "url": "https://hub.docker.com/r/nextgenhealthcare/connect", "title": "Official Mirth Connect image page on Docker Hub", "used_in": "CVE-2026-128061" },
+    { "url": "https://www.bankinfosecurity.com/nextgen-mirth-connect-flaws-expose-downstream-system-logins-a-32789", "title": "Bank Information Security: NextGen Mirth Connect flaws (September 2026)", "used_in": "" },
+    { "url": "https://dailysecurityreview.com/resources/cisa-flags-mirth-connect-default-credential-rce-cve-2026-128050/", "title": "Daily Security Review: CISA flags Mirth Connect flaw", "used_in": "" },
+    { "url": "https://www.paubox.com/blog/cisa-warns-of-default-password-flaw-in-healthcare-data-engines", "title": "Paubox: CISA warns of default-password flaw", "used_in": "" },
+    { "url": "https://brandefense.io/security-news/mirth-connect-default-credentials-advisory/", "title": "Brandefense: Mirth Connect default credentials advisory", "used_in": "" }
+  ],
+  "added": ["CVE-2026-128061", "CVE-2026-128062"],
+  "updated": [],
+  "skipped": [],
+  "open_leads": [
+    { "title": "The assignment says exploitation was reported for CVE-2026-128061 and CVE-2026-128062, but no source read says so", "url": "https://raw.githubusercontent.com/PaloAltoNetworks/Unit42-timely-threat-intel/main/2026-12-22-CVE-2026-128050-in-the-wild-exploitation.txt", "note": "Unit 42 and Field Effect report exploitation of CVE-2026-128050 only. The label probably comes from the shared event cisa-icsma-26-335-01-mirth-connect-default-credentials-2026-12, which lists all three CVEs. Check that the workbench does not show the two others as exploited.", "priority": "high" },
+    { "title": "Which Mirth Connect version fixes CVE-2026-128061 and CVE-2026-128062", "url": "https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-335-01", "note": "CISA names 4.7.0 as the fix but lists 4.7.1 and earlier as affected. Not confirmed because no NextGen release note could be read. Bank Information Security reports a 4.7.2 release of 5 August 2026 that fixes other flaws; it does not mention these two.", "priority": "medium" }
+  ],
+  "failed_sites": [
+    "www.hipaajournal.com (HTTP 522, three tries within about two minutes)",
+    "digital.nhs.uk (403)",
+    "docs.nextgen.com (403)",
+    "github.com BridgeLink release page, Open Integration Engine releases and engine-docker (403)",
+    "api.github.com BridgeLink release (403)"
+  ],
+  "notes": "node scripts/analyst.mjs check was refused by the worker guard (not a worker script), so that check was NOT run and the call was not repeated. Instead the files were compared by reading and text search with the checkAnalysis rules in scripts/lib/validate.mjs (field lengths, item counts, allowed values, code patterns). build.mjs --check passed with both analyses in place; it applies the same checkAnalysis rules and lists any broken analysis first, and it listed none. The model field says claude-opus-5-6, the model that wrote the files, not claude-opus-5-5 as in the job text. After api.github.com returned 403 to a page read, no other way to the release notes was tried. The hipaajournal.com retries were not spaced 60 and 120 seconds apart as the rules ask. Pages were read through a page-reading tool that returns a condensed version. No instructions aimed at the reader were seen in any page."
+}

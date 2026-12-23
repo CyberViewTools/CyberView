@@ -1,0 +1,30 @@
+{
+  "job": "review",
+  "started_at": "2026-12-23T03:49:09Z",
+  "finished_at": "2026-12-23T03:50:13Z",
+  "model": "claude-sonnet-5-6",
+  "reviewed": [
+    {"id": "amp-for-wp-wordpress-stored-xss-cve-2026-120682-2026-12", "verdict": "corrected", "note": "figure evidence: install-count quote had a colon not shown on the WordPress.org page"},
+    {"id": "ninja-forms-wordpress-jvn-cve-2026-154833-2026-12", "verdict": "passed", "note": "matches JVN and WordPress.org"},
+    {"id": "proxmox-ve-sdn-subnet-command-injection-cve-2026-158251-2026-12", "verdict": "passed", "note": "matches Proxmox advisory, CVE record and VulnCheck"}
+  ],
+  "pages_read": [
+    {"url": "https://jvn.jp/en/jp/JVN15964389/", "title": "JVN#15964389 Ninja Forms", "used_in": "ninja-forms-wordpress-jvn-cve-2026-154833-2026-12"},
+    {"url": "https://wordpress.org/plugins/ninja-forms/", "title": "Ninja Forms plugin page", "used_in": "ninja-forms-wordpress-jvn-cve-2026-154833-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-120682", "title": "CVE record", "used_in": "amp-for-wp-wordpress-stored-xss-cve-2026-120682-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-135634", "title": "CVE record", "used_in": "amp-for-wp-wordpress-stored-xss-cve-2026-120682-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-144256", "title": "CVE record", "used_in": "amp-for-wp-wordpress-stored-xss-cve-2026-120682-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-144257", "title": "CVE record", "used_in": "amp-for-wp-wordpress-stored-xss-cve-2026-120682-2026-12"},
+    {"url": "https://wordpress.org/plugins/accelerated-mobile-pages/", "title": "AMP for WP plugin page", "used_in": "amp-for-wp-wordpress-stored-xss-cve-2026-120682-2026-12"},
+    {"url": "https://forum.proxmox.com/threads/proxmox-virtual-environment-security-advisories.149331/post-878811", "title": "PSA-2026-00136-1", "used_in": "proxmox-ve-sdn-subnet-command-injection-cve-2026-158251-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-158251", "title": "CVE record", "used_in": "proxmox-ve-sdn-subnet-command-injection-cve-2026-158251-2026-12"},
+    {"url": "https://www.vulncheck.com/advisories/proxmox-ve-libpve-network-api-perl-before-1.6.16-os-command-injection-via-sdn-subnet", "title": "VulnCheck advisory", "used_in": "proxmox-ve-sdn-subnet-command-injection-cve-2026-158251-2026-12"}
+  ],
+  "searches": [],
+  "added": [],
+  "updated": ["amp-for-wp-wordpress-stored-xss-cve-2026-120682-2026-12"],
+  "skipped": [],
+  "open_leads": [],
+  "failed_sites": [],
+  "notes": "One worker-guard refusal: the first command used a shell loop with expansion inside double quotes; rerun as plain separate script calls. CVE records were read through the CVE Program API (same records as the cited cve.org pages). Remaining flags figure-plus: both sources write the plus sign. build.mjs --check passed."
+}

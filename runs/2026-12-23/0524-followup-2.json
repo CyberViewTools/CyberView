@@ -1,0 +1,51 @@
+{
+  "job": "followup",
+  "started_at": "2026-12-23T05:23:30Z",
+  "finished_at": "2026-12-23T05:25:00Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "CVE-2026-142548 jackson-databind Default Typing exploitation advisory Red Hat OR vendor December 2026",
+    "CVE-2026-155920 llama.cpp ggml-rpc-server fix merged exploitation"
+  ],
+  "pages_read": [
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-142548",
+      "title": "CVE-2026-142548 record",
+      "used_in": "jackson-databind-cve-2026-142548-default-typing-2026-12"
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-155920",
+      "title": "CVE-2026-155920 record",
+      "used_in": "llama-cpp-rpc-server-cve-2026-155920-2026-12"
+    },
+    {
+      "url": "https://www.vulncheck.com/advisories/llama-cpp-b12658-through-b13467-out-of-bounds-read-write-via-ggml-rpc-zero-stride-tensor",
+      "title": "VulnCheck advisory for CVE-2026-155920",
+      "used_in": "llama-cpp-rpc-server-cve-2026-155920-2026-12"
+    }
+  ],
+  "added": [],
+  "updated": [
+    "llama-cpp-rpc-server-cve-2026-155920-2026-12"
+  ],
+  "unchanged_checked": [
+    {
+      "id": "jackson-databind-cve-2026-142548-default-typing-2026-12",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-142548"
+    }
+  ],
+  "unfinished": [],
+  "skipped": [],
+  "open_leads": [
+    {
+      "title": "llama.cpp pull requests 34105 and 35110 merge status",
+      "url": "https://github.com/ggml-org/llama.cpp/pull/35110",
+      "note": "Not opened this run: the project pages answered 403 to an earlier run. No page read says a fix has merged.",
+      "priority": "medium"
+    }
+  ],
+  "failed_sites": [],
+  "notes": "llama.cpp: affected range updated from b13467 to b13638 per VulnCheck and the CVE record; correction filed. jackson-databind: CVE record shows no change since 15 December. Worker guard refused two calls at the start (each began with cd); they were not worked around, and the listed scripts were then run directly.",
+  "worker_role": "followup",
+  "worker_model": "sonnet"
+}

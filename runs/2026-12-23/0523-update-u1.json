@@ -1,0 +1,43 @@
+{
+  "job": "update-u1",
+  "started_at": "2026-12-23T05:21:00Z",
+  "finished_at": "2026-12-23T05:23:43Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "pages_read": [
+    {
+      "url": "https://www.nzherald.co.nz/lifestyle/apple-iphone-update-fixes-flaw-possibly-exploited-in-targeted-attack/HFQNOYCDCRG5ZMCGMN4NDA5ELU/",
+      "title": "Apple iPhone update fixes flaw possibly exploited in targeted attack",
+      "used_in": "unchanged"
+    },
+    {
+      "url": "https://www.francemobiles.com/actualites/ios-27-3-1-votre-iphone-est-il-vulnerable-apple-corrige-une-faille-potentiellement-exploite-21453.html",
+      "title": "iOS 27.3.1, votre iPhone est-il vulnérable ?",
+      "used_in": "unchanged"
+    }
+  ],
+  "added": [],
+  "updated": [],
+  "unchanged": [
+    "apple-ios-27-3-1-mobilebackup-cve-2026-145459-exploited-2026-12"
+  ],
+  "unrelated": [],
+  "skipped": [],
+  "open_leads": [
+    {
+      "title": "Apple CVE-2026-145459: known-exploited entry on file is not mentioned in the event text",
+      "url": "https://cert.pa/?p=6651",
+      "note": "q.mjs kev shows CVE-2026-145459 added 2026-12-22, due 2026-12-25. None of the assigned pages that loaded states this, so the event was not changed. CSIRT Panamá advisory did not load; a run that reads the CISA catalogue entry could add it.",
+      "priority": "medium"
+    }
+  ],
+  "failed_sites": [
+    "cert.pa (socket hang up, several tries including the feed)",
+    "www.thehindu.com (fetch tool cannot fetch this site)",
+    "www.cnbctv18.com (fetch tool cannot fetch this site)",
+    "www.business-standard.com (403)"
+  ],
+  "notes": "No event changed. NZ Herald and France Mobiles repeat Apple's notes on the MobileBackup flaw; their other details (other flaws, other platforms) do not change this event. Retries of cert.pa were not spaced by the full 60 s and 120 s waits; updates.mjs will offer it again. No refused commands and no instructions found in page text. build.mjs --check FAILED with 2 errors in events outside this assignment, left untouched: institute-of-science-tokyo-unauthorized-access-160000-2026-12 (figure-no-evidence, 'about 37,000' in impact) and starface-pbx-attacks-malicious-modules-2026-12 (figure-no-evidence, '11' in action). The possible-duplicate warning on the Apple event was already settled by its second review (a different flaw on the same page).",
+  "worker_role": "updater-deep",
+  "worker_model": "sonnet"
+}

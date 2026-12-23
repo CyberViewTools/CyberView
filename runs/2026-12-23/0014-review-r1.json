@@ -1,0 +1,26 @@
+{
+  "job": "review-r1",
+  "started_at": "2026-12-23T00:13:43Z",
+  "finished_at": "2026-12-23T00:14:28Z",
+  "model": "claude-sonnet-5-6",
+  "reviewed": [
+    {"id": "flowise-public-chatflow-secrets-claim-2026-12", "verdict": "passed", "note": "Matches the VulnCheck advisory, CVE Program record and researcher write-up."},
+    {"id": "four-faith-f-nr100-cve-2026-157089-hardcoded-credentials-2026-12", "verdict": "passed", "note": "Matches the CVE Program record."},
+    {"id": "grav-editable-contenttools-stored-xss-cve-2026-158235-2026-12", "verdict": "passed", "note": "Matches the researcher write-up and VulnCheck advisory. The write-up also says Grav 2.x XSS detection may block script execution; the record does not mention it and states nothing about Grav versions."}
+  ],
+  "pages_read": [
+    {"url": "https://www.vulncheck.com/advisories/flowise-3.1.0-through-3.1.4-information-disclosure-via-public-chatflow-flowdata", "title": "VulnCheck advisory, Flowise", "used_in": "flowise-public-chatflow-secrets-claim-2026-12"},
+    {"url": "https://gist.github.com/RahilSahu/2c5c9433dc2ab09bfb93b7ddff5f2907", "title": "Researcher write-up, Flowise", "used_in": "flowise-public-chatflow-secrets-claim-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-158234", "title": "CVE Program record", "used_in": "flowise-public-chatflow-secrets-claim-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-157089", "title": "CVE Program record", "used_in": "four-faith-f-nr100-cve-2026-157089-hardcoded-credentials-2026-12"},
+    {"url": "https://gist.github.com/jm7041759-jpg/bec9c3585f5cf0962c69473aa28b703b", "title": "Researcher write-up, Grav plugin", "used_in": "grav-editable-contenttools-stored-xss-cve-2026-158235-2026-12"},
+    {"url": "https://www.vulncheck.com/advisories/editable-with-contenttools-grav-plugin-through-1.6.3-stored-xss-via-save-action", "title": "VulnCheck advisory, Grav plugin", "used_in": "grav-editable-contenttools-stored-xss-cve-2026-158235-2026-12"}
+  ],
+  "searches": [],
+  "added": [],
+  "updated": [],
+  "skipped": [],
+  "open_leads": [],
+  "failed_sites": [],
+  "notes": "node scripts/build.mjs --check passed. No refused calls and no instructions found in page text."
+}

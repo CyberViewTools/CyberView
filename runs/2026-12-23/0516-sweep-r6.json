@@ -1,0 +1,58 @@
+{
+  "job": "sweep-r6",
+  "started_at": "2026-12-23T05:16:28Z",
+  "finished_at": "2026-12-23T05:18:31Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "ejabberd 26.12 release mod_fail2ban security fix brute-force ProcessOne",
+    "llama.cpp RPC server CVE-2026-158483 tensor stride heap out-of-bounds advisory",
+    "\"ejabberd\" CVE-2026-115623 OR \"mod_fail2ban\" concurrent failed logins advisory December 2026"
+  ],
+  "pages_read": [
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-158483",
+      "title": "CVE record CVE-2026-158483",
+      "used_in": "llama-cpp-rpc-tensor-stride-cve-2026-158483-2026-12"
+    },
+    {
+      "url": "https://www.vulncheck.com/advisories/llama-cpp-through-b13638-heap-out-of-bounds-read-write-via-ggml-rpc-tensor-stride",
+      "title": "VulnCheck advisory, llama.cpp ggml-rpc tensor stride",
+      "used_in": "llama-cpp-rpc-tensor-stride-cve-2026-158483-2026-12"
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-115623",
+      "title": "CVE record CVE-2026-115623",
+      "used_in": "ejabberd-26-12-security-fixes-2026-12"
+    },
+    {
+      "url": "https://cna.erlef.org/cves/CVE-2026-115623.html",
+      "title": "EEF CNA record CVE-2026-115623",
+      "used_in": "ejabberd-26-12-security-fixes-2026-12"
+    },
+    {
+      "url": "https://www.process-one.net/blog/ejabberd-26-12/",
+      "title": "ejabberd 26.12 release post",
+      "used_in": "ejabberd-26-12-security-fixes-2026-12"
+    }
+  ],
+  "added": [
+    "llama-cpp-rpc-tensor-stride-cve-2026-158483-2026-12",
+    "ejabberd-26-12-security-fixes-2026-12"
+  ],
+  "updated": [],
+  "skipped": [
+    {
+      "title": "Cyberattacks hit 14 financial firms, Tk 30cr stolen",
+      "url": "https://www.newagebd.net/post/country/328149/cyberattacks-hit-14-financial-firms-tk-30cr-stolen",
+      "reason": "already on file: bangladesh-22-banks-suspend-digital-services-cyber-risk-2026-12-20 (confirmed); the page answered 403, so its Tk 30 crore total was not read or added"
+    }
+  ],
+  "open_leads": [],
+  "failed_sites": [
+    "newagebd.net (403)",
+    "github.com llama.cpp pull 35110 and ejabberd advisory GHSA-v593-ggpx-x9fq (403)"
+  ],
+  "notes": "All 3 assigned stories closed. A call to cat docs/schema.md was refused by the worker guard; the file was read with the Read tool instead. Sploitus and VulDB pages were not opened. The ProcessOne post lists other security fixes, including further mod_fail2ban and mod_mam items; the event names only those needed.",
+  "worker_role": "researcher-deep",
+  "worker_model": "sonnet"
+}

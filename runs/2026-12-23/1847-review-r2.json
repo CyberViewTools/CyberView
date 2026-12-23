@@ -1,0 +1,22 @@
+{
+ "job": "reviewer",
+ "started_at": "2026-12-23T18:41:00Z",
+ "finished_at": "2026-12-23T18:47:00Z",
+ "model": "claude-sonnet-5-6",
+ "reviewed": [
+  {"id": "first-community-credit-union-rhysida-claim-2026-12", "verdict": "corrected", "note": "date and source: breach tracker removed; date is now American Banker's publication day, 23 December."},
+  {"id": "interdiscount-order-data-unauthorized-access-2026-12", "verdict": "passed", "note": "Matches watson, which quotes the company notice."},
+  {"id": "deichman-oslo-library-planyo-breach-2026-12", "verdict": "passed", "note": "Matches Radio Haugaland (NTB) and Aftenposten."},
+  {"id": "wetaxi-italy-taxi-app-user-data-breach-2026-12", "verdict": "corrected", "note": "action advice: suspicious links or attachments, as the notice says."}
+ ],
+ "pages_read": [
+  {"url": "https://www.americanbanker.com/news/ransomware-gang-claims-54-000-ssns-from-n-d-credit-union", "title": "American Banker: Rhysida claim", "used_in": "first-community-credit-union-rhysida-claim-2026-12"},
+  {"url": "https://www.breachsense.com/breaches/first-community-credit-union-fccu-data-breach/", "title": "BreachSense listing", "used_in": "removed from first-community-credit-union-rhysida-claim-2026-12"},
+  {"url": "https://www.watson.ch/fr/suisse/technologie/776587488-interdiscount-a-ete-vise-par-une-cyberattaque", "title": "watson: Interdiscount", "used_in": "interdiscount-order-data-unauthorized-access-2026-12"},
+  {"url": "https://radioh.no/56-000-bibliotekkunder-rammet-av-datainnbrudd-hos-deichman/", "title": "Radio Haugaland (NTB): Deichman", "used_in": "deichman-oslo-library-planyo-breach-2026-12"},
+  {"url": "https://www.aftenposten.no/kultur/i/Ebw9Jj/nrk-over-500000-bibliotek-brukere-rammet-av-datainnbrudd", "title": "Aftenposten: library breach", "used_in": "deichman-oslo-library-planyo-breach-2026-12"},
+  {"url": "https://wetaxi.it/sicurezza", "title": "Wetaxi security notice", "used_in": "wetaxi-italy-taxi-app-user-data-breach-2026-12"},
+  {"url": "https://www.thevermilion.com/wetaxi-hacked-users-home-addresses-and-geographical-coordinates-also-stolen-the-warning-on-credit-cards/article_24228/", "title": "The Vermilion: Wetaxi", "used_in": "wetaxi-italy-taxi-app-user-data-breach-2026-12"}
+ ],
+ "notes": "validate.mjs and review.mjs flags are clean for the two corrected events. build.mjs --check did not pass, on errors outside this assignment: first belarus-2027-legislative-plan-cybersecurity-decree-2026-12 (social-source, t.me post), then on a second run welcome-savings-bank-compensation-plan-2026-12 (figure-no-evidence). Neither changed. One Bash call with a redirection was refused by the worker guard and not retried. Page quotes were checked through WebFetch excerpts."
+}

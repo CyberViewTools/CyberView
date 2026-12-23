@@ -1,0 +1,49 @@
+{
+  "job": "followup",
+  "started_at": "2026-12-23T18:45:52Z",
+  "finished_at": "2026-12-23T18:47:30Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "NemesIIS lỗ hổng máy chủ Việt Nam Bkav cảnh báo cập nhật tháng 12/2026",
+    "웰컴저축은행 유출 해킹 보상 금융당국 조사 2026년 12월",
+    "NemesIIS Cục An ninh mạng NCA cảnh báo khai thác máy chủ IIS tại Việt Nam ngày 21 22/12/2026",
+    "웰컴저축은행 개인정보보호위원회 유출 조사 보험 보상 12월 22일 2026"
+  ],
+  "pages_read": [
+    {
+      "url": "https://anninhthudo.vn/canh-bao-khan-11627-may-chu-viet-nam-chua-va-sieu-lo-hong-nemesiis-post680739.antd",
+      "title": "Cảnh báo khẩn: 11.627 máy chủ Việt Nam chưa vá siêu lỗ hổng NemesIIS",
+      "used_in": "tuoitre-vietnam-11627-unpatched-nemesiis-servers-2026-12"
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-142748",
+      "title": "CVE Program record CVE-2026-142748",
+      "used_in": "checked the CVE id for tuoitre-vietnam-11627-unpatched-nemesiis-servers-2026-12; not cited"
+    },
+    {
+      "url": "https://news2day.co.kr/article/20261216500185",
+      "title": "해킹 당한 저축은행, 고객 금융사기 피해 1000만원까지 보상",
+      "used_in": "welcome-savings-bank-compensation-plan-2026-12"
+    }
+  ],
+  "added": [],
+  "updated": [
+    "tuoitre-vietnam-11627-unpatched-nemesiis-servers-2026-12",
+    "welcome-savings-bank-compensation-plan-2026-12"
+  ],
+  "unchanged_checked": [],
+  "unfinished": [],
+  "skipped": [],
+  "open_leads": [
+    {
+      "title": "Welcome Savings Bank insurance limit: News2day says up to 10 million won",
+      "url": "https://news2day.co.kr/article/20261216500185",
+      "note": "Left out of the record: validate.mjs does not read the Korean qualifier 최대 as 'up to' and refuses the figure (figure-qualifier). Add it once the check handles Korean qualifiers.",
+      "priority": "low"
+    }
+  ],
+  "failed_sites": [],
+  "notes": "Updated both assigned events. NemesIIS: added An Ninh Thu Do (18 Dec), CVE-2026-142748 and Bkav's 'widespread' and targeting wording; no newer Vietnamese development or government warning was found in two searches. Welcome: added News2day (16 Dec) with the policy's scope and coverage period; no later development was found. No correction files: no published fact changed. The worker guard refused one command (fuse.mjs list redirected to a file, chained with two q.mjs find calls); the list was then run without redirection. The page reader reported an instruction embedded in the News2day page asking for verbatim quotes; nothing from the page was followed as an instruction.",
+  "worker_role": "followup",
+  "worker_model": "sonnet"
+}

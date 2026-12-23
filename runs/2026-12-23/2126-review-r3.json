@@ -1,0 +1,28 @@
+{
+  "job": "review",
+  "started_at": "2026-12-23T21:21:00Z",
+  "finished_at": "2026-12-23T21:25:52Z",
+  "model": "claude-sonnet-5-6",
+  "searches": ["Alphabet n0n ransomware claim December 2026 Google statement"],
+  "reviewed": [
+    {"id": "n0n-claims-alphabet-ransomware-2026-12", "verdict": "passed", "note": "Matches the DeXpose page; the possible-duplicate flag is a different organization."},
+    {"id": "sparkshop-cve-2026-156272-hardcoded-jwt-key-2026-12", "verdict": "corrected", "note": "Stronger than the source: added the default-key condition from the user report."},
+    {"id": "ibm-power-firmware-flaws-2026-12", "verdict": "passed", "note": "Matches the five IBM bulletins."}
+  ],
+  "pages_read": [
+    {"url": "https://www.dexpose.io/n0n-ransomware-attack-on-alphabet-inc/", "title": "n0n ransomware attack on Alphabet Inc.", "used_in": "n0n-claims-alphabet-ransomware-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-156272", "title": "CVE-2026-156272 record", "used_in": "sparkshop-cve-2026-156272-hardcoded-jwt-key-2026-12"},
+    {"url": "https://gitee.com/sparkshop/sparkshop/issues/IL0SB0", "title": "SparkShop issue IL0SB0", "used_in": "sparkshop-cve-2026-156272-hardcoded-jwt-key-2026-12"},
+    {"url": "https://www.ibm.com/support/pages/node/7301558", "title": "IBM security bulletin, CVE-2026-80100", "used_in": "ibm-power-firmware-flaws-2026-12"},
+    {"url": "https://www.ibm.com/support/pages/node/7301559", "title": "IBM security bulletin, CVE-2026-107673", "used_in": "ibm-power-firmware-flaws-2026-12"},
+    {"url": "https://www.ibm.com/support/pages/node/7301557", "title": "IBM security bulletin, CVE-2026-80111", "used_in": "ibm-power-firmware-flaws-2026-12"},
+    {"url": "https://www.ibm.com/support/pages/node/7300771", "title": "IBM security bulletin, CVE-2026-118361", "used_in": "ibm-power-firmware-flaws-2026-12"},
+    {"url": "https://www.ibm.com/support/pages/node/7300777", "title": "IBM security bulletin, CVE-2026-107344", "used_in": "ibm-power-firmware-flaws-2026-12"}
+  ],
+  "added": [],
+  "updated": ["sparkshop-cve-2026-156272-hardcoded-jwt-key-2026-12"],
+  "skipped": [],
+  "open_leads": [],
+  "failed_sites": [],
+  "notes": "The worker guard refused one Bash call that ran grep on docs/schema.md along with two q.mjs commands. The schema file was not read by any other means; the q.mjs commands were then run on their own. Surface keys were therefore checked only by the validator, not against the schema descriptions. build.mjs --check passed (6025 events; hygiene warnings are on other events)."
+}

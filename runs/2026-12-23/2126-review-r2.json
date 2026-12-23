@@ -1,0 +1,25 @@
+{
+ "job": "review-r2",
+ "started_at": "2026-12-23T21:24:00Z",
+ "finished_at": "2026-12-23T21:26:00Z",
+ "model": "claude-sonnet-5-6",
+ "reviewed": [
+  {"id": "xorux-lpar2rrd-hosts-sh-xss-cve-2026-158637", "verdict": "passed", "note": "Matches the CVE Program record and Xorux's release notes and download page. The possible-duplicate flag is a different CVE and flaw."},
+  {"id": "tenda-ac8-setwizard-stack-overflow-cve-2026-158540-2026-12", "verdict": "corrected", "note": "Removed a China location assumed from a web domain, and router wording not in the record."},
+  {"id": "d-link-dir-823x-cve-2026-158539-goahead-missing-authentication-2026-12", "verdict": "corrected", "note": "Now claimed, severity 1, unconfirmed_claim; title says claim; source tier fixed; router wording and Global place removed."}
+ ],
+ "searches": [],
+ "pages_read": [
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-158637", "title": "CVE-2026-158637 record", "used_in": "xorux-lpar2rrd-hosts-sh-xss-cve-2026-158637"},
+  {"url": "https://lpar2rrd.com/note800.php", "title": "Xorux LPAR2RRD release notes", "used_in": "xorux-lpar2rrd-hosts-sh-xss-cve-2026-158637"},
+  {"url": "https://lpar2rrd.com/download.php", "title": "Xorux LPAR2RRD download page", "used_in": "xorux-lpar2rrd-hosts-sh-xss-cve-2026-158637"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-158540", "title": "CVE-2026-158540 record", "used_in": "tenda-ac8-setwizard-stack-overflow-cve-2026-158540-2026-12"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-158539", "title": "CVE-2026-158539 record", "used_in": "d-link-dir-823x-cve-2026-158539-goahead-missing-authentication-2026-12"}
+ ],
+ "added": [],
+ "updated": ["tenda-ac8-setwizard-stack-overflow-cve-2026-158540-2026-12", "d-link-dir-823x-cve-2026-158539-goahead-missing-authentication-2026-12"],
+ "skipped": [],
+ "open_leads": [],
+ "failed_sites": [],
+ "notes": "The CVE records were read through the CVE Program API, the same records as the cve.org source links. The worker guard refused two commands: one for a shell loop with expansion inside double quotes (the checks were then run as separate plain commands), and one that combined a file redirection with the duplicate search (the redirection was dropped and only the listed script was run). build --check passed with hygiene warnings; none of the errors are from these events."
+}

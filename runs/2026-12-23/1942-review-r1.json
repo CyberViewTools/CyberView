@@ -1,0 +1,36 @@
+{
+  "job": "reviewer",
+  "started_at": "2026-12-23T19:41:40Z",
+  "finished_at": "2026-12-23T19:42:08Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "reviewed": [
+    {"id": "fmg-cyber-incident-fmg-connect-offline-2026-12", "verdict": "passed", "note": "Title, date, 13,242 figure and evidence quote, summary and advice match the FMG release, 1News and Newswire."},
+    {"id": "linux-kernel-548-vulnerability-ids-published-2026-12-22", "verdict": "corrected", "note": "surface: unknown changed to endpoint (inferred). Remaining flag no-cve-meta: all three CVE ids exist in the CVE Program records."},
+    {"id": "ccijp-press-card-commission-data-theft-claim-paris-investigation-2026-12-21", "verdict": "corrected", "note": "source: added the heise publication day (2026-12-22)."}
+  ],
+  "pages_read": [
+    {"url": "https://www.fmg.co.nz/about-fmg/news/important-update-fmg-cyber-incident", "title": "FMG media release", "used_in": "fmg-cyber-incident-fmg-connect-offline-2026-12"},
+    {"url": "https://www.1news.co.nz/2026/12/23/rural-insurer-fmg-hit-by-cyberattack-more-than-13000-files-accessed/", "title": "1News on FMG", "used_in": "fmg-cyber-incident-fmg-connect-offline-2026-12"},
+    {"url": "https://newswire.co.nz/2026/12/fmg-cyber-attack-new-zealand-farmers-13242-files/", "title": "Newswire on FMG", "used_in": "fmg-cyber-incident-fmg-connect-offline-2026-12"},
+    {"url": "https://securityboulevard.com/2026/12/linux-kernel-disclosures-expose-548-security-vulnerabilities-including-longstanding-flaws/", "title": "Security Boulevard on Linux kernel disclosures", "used_in": "linux-kernel-548-vulnerability-ids-published-2026-12-22"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-157425", "title": "CVE record", "used_in": "linux-kernel-548-vulnerability-ids-published-2026-12-22"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-146388", "title": "CVE record", "used_in": "linux-kernel-548-vulnerability-ids-published-2026-12-22"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-157519", "title": "CVE record", "used_in": "linux-kernel-548-vulnerability-ids-published-2026-12-22"},
+    {"url": "https://ccijp.fr/la-commission-de-la-carte-de-presse-victime-dune-cyberattaque-ayant-entraine-le-vol-de-donnees-personnelles/", "title": "CCIJP statement", "used_in": "ccijp-press-card-commission-data-theft-claim-paris-investigation-2026-12-21"},
+    {"url": "https://www.heise.de/news/Doxxing-fast-aller-Journalisten-Frankreichs-zurueck-bis-1945-11570119.html", "title": "heise Security", "used_in": "ccijp-press-card-commission-data-theft-claim-paris-investigation-2026-12-21"},
+    {"url": "https://www.ici.fr/infos/faits-divers-justice/un-suspect-interpelle-a-tours-apres-la-cyberattaque-de-la-commission-de-la-carte-de-presse-9257019", "title": "ICI", "used_in": "ccijp-press-card-commission-data-theft-claim-paris-investigation-2026-12-21"},
+    {"url": "https://kulturegeek.fr/news-366715/homme-19-ans-interpelle-apres-piratage-donnees-journalistes-commission-carte-presse", "title": "KultureGeek", "used_in": "ccijp-press-card-commission-data-theft-claim-paris-investigation-2026-12-21"},
+    {"url": "https://www.rd.nl/a/19-jarige-opgepakt-om-cyberaanval-op-franse-journalistendatabase", "title": "Reformatorisch Dagblad", "used_in": "ccijp-press-card-commission-data-theft-claim-paris-investigation-2026-12-21"},
+    {"url": "https://www.franceinfo.fr/internet/securite-sur-internet/cyberattaques/la-section-cybercriminalite-du-parquet-de-paris-ouvre-une-enquete-apres-la-cyberattaque-contre-la-commission-de-la-carte-de-presse_8338799.html", "title": "franceinfo, prosecutor inquiry", "used_in": "ccijp-press-card-commission-data-theft-claim-paris-investigation-2026-12-21"},
+    {"url": "https://www.franceinfo.fr/internet/securite-sur-internet/cyberattaques/la-commission-de-la-carte-de-presse-victime-d-un-vol-de-donnees-touchant-les-informations-personnelles-de-dizaines-de-milliers-de-journalistes_8338631.html", "title": "franceinfo, data theft", "used_in": "ccijp-press-card-commission-data-theft-claim-paris-investigation-2026-12-21"}
+  ],
+  "added": [],
+  "updated": ["linux-kernel-548-vulnerability-ids-published-2026-12-22", "ccijp-press-card-commission-data-theft-claim-paris-investigation-2026-12-21"],
+  "skipped": [],
+  "open_leads": [
+    {"title": "Build check fails on kansas-unemployment-portal-offline-2026-12 (not assigned to this reviewer)", "url": "https://hayspost.com/posts/2e34fd30-7b44-4c64-8fc6-a0bbf50b753b", "note": "evidence-unsourced: an evidence quote cites this Hays Post page, which is not in the event's sources. Add it to sources after reading it, or remove the quote.", "priority": "high"}
+  ],
+  "failed_sites": [],
+  "notes": "node scripts/build.mjs --check did not pass: one error, on kansas-unemployment-portal-offline-2026-12, outside this assignment and left unchanged. The three assigned events passed validate.mjs. started_at is the first clock reading taken in this run, not the true start. No worker-guard refusals."
+}

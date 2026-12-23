@@ -1,0 +1,36 @@
+{
+ "job": "reviewer",
+ "started_at": "2026-12-23T18:48:00Z",
+ "finished_at": "2026-12-23T18:52:59Z",
+ "model": "claude-sonnet-5-6",
+ "searches": [],
+ "reviewed": [
+  {"id": "linux-kernel-ktls-dirty-wrap-cve-2026-145930-2026-12", "verdict": "passed", "note": "Checked against all six sources. The Debian tracker gives no publication day."},
+  {"id": "microsoft-ai-assisted-framework-linux-intrusions-cyberstrikeai-2026-12", "verdict": "passed", "note": "Checked against all five sources; the roundup flag is on Microsoft's own research post."},
+  {"id": "nexths-online-shop-customer-data-breach-2026-12", "verdict": "corrected", "note": "stronger than the source: title now says data may have been taken."},
+  {"id": "swiss-aep-cash-full-tank-advice-bank-cyberattacks-2026-12-23", "verdict": "corrected", "note": "unsourced voice: the no-reason-to-empty-accounts view is now attributed to the competent authorities."}
+ ],
+ "pages_read": [
+  {"url": "https://seclists.org/oss-sec/2026/q4/1214", "title": "oss-security: Dirty Wrap", "used_in": "linux-kernel-ktls-dirty-wrap-cve-2026-145930-2026-12"},
+  {"url": "https://almalinux.org/blog/2026-12-17-dirtywrap-cve-2026-145930/", "title": "AlmaLinux blog", "used_in": "linux-kernel-ktls-dirty-wrap-cve-2026-145930-2026-12"},
+  {"url": "https://access.redhat.com/hydra/rest/securitydata/cve/CVE-2026-145930.json", "title": "Red Hat security data", "used_in": "linux-kernel-ktls-dirty-wrap-cve-2026-145930-2026-12"},
+  {"url": "https://security-tracker.debian.org/tracker/CVE-2026-145930", "title": "Debian security tracker", "used_in": "linux-kernel-ktls-dirty-wrap-cve-2026-145930-2026-12"},
+  {"url": "https://ubuntu.com/security/CVE-2026-145930", "title": "Ubuntu security", "used_in": "linux-kernel-ktls-dirty-wrap-cve-2026-145930-2026-12"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-145930", "title": "CVE Program record", "used_in": "linux-kernel-ktls-dirty-wrap-cve-2026-145930-2026-12"},
+  {"url": "https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/", "title": "Microsoft Security Blog, 1 December", "used_in": "microsoft-ai-assisted-framework-linux-intrusions-cyberstrikeai-2026-12"},
+  {"url": "https://www.microsoft.com/en-us/security/blog/2026/12/21/beyond-artex-what-cyberstrikeai-teaches-defenders-about-agentic-offensive-frameworks/", "title": "Microsoft Security Blog, 21 December", "used_in": "microsoft-ai-assisted-framework-linux-intrusions-cyberstrikeai-2026-12"},
+  {"url": "https://www.techtimes.com/articles/332847/20261222/microsoft-flags-ai-hacking-tool-tied-isp-intrusion-china-firm-still-sells-closed-version.htm", "title": "Tech Times", "used_in": "microsoft-ai-assisted-framework-linux-intrusions-cyberstrikeai-2026-12"},
+  {"url": "https://technews.tw/2026/12/03/it-only-took-13-minutes-for-miscreants-with-ai-agents-to-compromise-an-isps-servers/", "title": "TechNews", "used_in": "microsoft-ai-assisted-framework-linux-intrusions-cyberstrikeai-2026-12"},
+  {"url": "https://www.cybersecuritydive.com/news/cyberattacks-ai-linux-critical-infrastructure-microsoft/876150/", "title": "Cybersecurity Dive", "used_in": "microsoft-ai-assisted-framework-linux-intrusions-cyberstrikeai-2026-12"},
+  {"url": "https://www.hdblog.it/hardware/articoli/n681141/nexths-hackerata-dati-rubati-cosa-successo/", "title": "HDblog", "used_in": "nexths-online-shop-customer-data-breach-2026-12"},
+  {"url": "https://www.laregione.ch/svizzera/svizzera/1970223/banche-benzina-pieno-contanti-attacchi-confederazione-ciberattacchi", "title": "laRegione", "used_in": "swiss-aep-cash-full-tank-advice-bank-cyberattacks-2026-12-23"}
+ ],
+ "added": [],
+ "updated": ["nexths-online-shop-customer-data-breach-2026-12", "swiss-aep-cash-full-tank-advice-bank-cyberattacks-2026-12-23"],
+ "skipped": [],
+ "open_leads": [
+  {"title": "Build check fails on an event outside this assignment", "url": "", "note": "events/2026-12/tuoitre-vietnam-11627-unpatched-nemesiis-servers-2026-12.json: figure-no-evidence for 'at least 11,627' in the summary. Not changed by reviewer 2.", "priority": "high"}
+ ],
+ "failed_sites": [],
+ "notes": "The worker guard refused two commands (a shell loop with variables, then a redirection); both were replaced by plain node and date commands. node scripts/build.mjs --check fails only on the tuoitre event listed in open_leads; validate.mjs on the two corrected events found no problems."
+}

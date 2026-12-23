@@ -32,14 +32,14 @@
     "value": "unknown",
     "basis": "inferred"
   },
-  "summary": "Air Security reports a self-replicating virus, AI-Hulud, spreading through configuration files that AI coding agents read when a session starts. Air says 385 repositories across about 50 hijacked accounts are affected so far, including 345 hit within 44 minutes on 7 December. A developer writing on Zenn says that in their test of one Claude Code version, claude -p ran repository hooks without a trust prompt.",
+  "summary": "Air Security reports a self-replicating virus, AI-Hulud, spreading through configuration files that AI coding agents read when a session starts. Air says 385 repositories across about 50 hijacked accounts are affected so far, including 345 hit within 44 minutes on 7 December. GitGuardian's own research found planting commits on 37 accounts between 3 and 7 December. A developer on Zenn says claude -p in one Claude Code version ran repository hooks without a trust prompt.",
   "plain": "A researcher-reported worm hides in the settings files AI coding assistants read. Air Security says it has so far affected 385 repositories across about 50 accounts.",
   "exec": "Air Security says AI agent configuration files in shared repositories can spread a worm, with 385 repositories across about 50 accounts affected so far.",
   "action": "Air Security advises checking a machine before revoking any token, since revocation may trigger a home-folder wipe, then rotating from a clean device and deleting injected files last. The Zenn developer advises using --setting-sources user with claude -p.",
   "validation": {
-    "state": "primary",
-    "checked_at": "2026-12-23T10:30:17Z",
-    "note": "Air Security's own post (the researcher's report) was read; TechCrunch and The Elec relay it. The post gives 385 repositories across about 50 accounts and, later in its text, more than 400 by 10 December. The claude -p test is one developer's, on Zenn."
+    "state": "corroborated",
+    "checked_at": "2026-12-23T19:36:30Z",
+    "note": "Air Security and GitGuardian each report their own research on the AI Hulud planting campaign; TechCrunch and The Elec relay Air Security. The repository figures are Air Security's; its post also gives more than 400 by 10 December. The claude -p test is one developer's, on Zenn."
   },
   "source_tier": "primary",
   "evidence": [
@@ -58,6 +58,10 @@
     {
       "url": "https://techcrunch.com/2026/12/15/a-new-kind-of-cyberattack-is-targeting-coding-agents/",
       "quote": "So far, the virus’ reach is limited to 385 repositories across 50 accounts."
+    },
+    {
+      "url": "https://blog.gitguardian.com/ai-hulud-reused-github-accounts/",
+      "quote": "37 accounts carry AI Hulud planting commits between Dec. 3 and Dec. 7."
     }
   ],
   "sources": [
@@ -65,6 +69,11 @@
       "name": "Air Security",
       "url": "https://air.security/blog-posts/ai-hulud",
       "published": "2026-12-10"
+    },
+    {
+      "name": "GitGuardian",
+      "url": "https://blog.gitguardian.com/ai-hulud-reused-github-accounts/",
+      "published": "2026-12-14"
     },
     {
       "name": "TechCrunch",
@@ -83,7 +92,7 @@
     }
   ],
   "first_seen": "2026-12-16T00:39:25Z",
-  "updated_at": "2026-12-23T10:36:03Z",
+  "updated_at": "2026-12-23T19:36:30Z",
   "review": {
     "state": "corrected",
     "at": "2026-12-23T10:36:12Z",

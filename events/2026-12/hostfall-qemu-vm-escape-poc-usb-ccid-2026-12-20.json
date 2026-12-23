@@ -8,10 +8,10 @@
   "actor": "",
   "org": "QEMU",
   "country": "Global",
-  "summary": "Daily CyberSecurity reports that researchers Zakariae Tafjouti and Mohamed Boutrig released on GitHub a proof of concept, named HostFall, that chains three QEMU flaws to run code on the host. The article says it needs privileged code in an x86_64 Linux guest and the non-default usb-ccid device. It says upstream QEMU fixes all three and that removing usb-ccid breaks the chain. Red Hat rates one, CVE-2026-144214, a use-after-free in QEMU's e1000 network device, Important.",
+  "summary": "Daily CyberSecurity reports that researchers Zakariae Tafjouti and Mohamed Boutrig released on GitHub a proof of concept, named HostFall, that chains three QEMU flaws to run code on the host. The article says it needs privileged code in an x86_64 Linux guest and the non-default usb-ccid device. It says upstream QEMU 11.x fixes all three and that removing usb-ccid breaks the chain. Red Hat rates one, CVE-2026-144214, a use-after-free in QEMU's e1000 network device, Important.",
   "plain": "Daily CyberSecurity says researchers published a proof of concept that chains three QEMU flaws to break out of a virtual machine, but only on setups with a non-default smart card device.",
   "exec": "Daily CyberSecurity says a public proof of concept chains three QEMU flaws to reach the host, but only where the non-default usb-ccid device is configured.",
-  "action": "Daily CyberSecurity advises removing the usb-ccid device from VM configurations, which it says breaks the chain, and using upstream QEMU, which it says fixes all three defects.",
+  "action": "Daily CyberSecurity advises removing the usb-ccid device from VM configurations, which it says breaks the chain, and upgrading to QEMU 11.x, which it says already fixes all three defects.",
   "sources": [
     {
       "name": "Daily CyberSecurity",
@@ -41,6 +41,10 @@
     {
       "url": "https://access.redhat.com/security/cve/CVE-2026-144214",
       "quote": "This issue is classified as Important severity."
+    },
+    {
+      "url": "https://securityonline.info/cve-2026-144214-qemu-vm-escape-poc/",
+      "quote": "Fortunately, upstream QEMU 11.x already contains fixes for all three defects."
     }
   ],
   "validation": {
@@ -78,20 +82,20 @@
   "lng": null,
   "pin_type": "none",
   "first_seen": "2026-12-20T03:50:17Z",
-  "updated_at": "2026-12-23T15:55:38Z",
+  "updated_at": "2026-12-23T16:06:22Z",
   "review": {
     "state": "corrected",
-    "at": "2026-12-23T11:19:50Z",
+    "at": "2026-12-23T16:07:19Z",
     "first_at": "2026-12-20T03:53:55Z",
-    "note": "classification: surface was unknown, now endpoint (inferred: QEMU hypervisor on servers and computers). Compared PoC authors, requirements, fixes and mitigation with Daily CyberSecurity, and severity rating with Red Hat and the CVE Program record.",
+    "note": "action advice: the upstream fix was given without its version; summary and action now say QEMU 11.x, as the article does, with an evidence quote. Researchers, chain, usb-ccid mitigation and Red Hat rating match.",
     "flags": [
       "source-published-partial"
     ],
     "categories": [
-      "unsourced"
+      "action"
     ]
   },
-  "qa_checked_at": "2026-12-23T11:19:50Z",
+  "qa_checked_at": "2026-12-23T16:07:19Z",
   "cve_meta": [
     {
       "id": "CVE-2026-18204",

@@ -20,7 +20,7 @@
   "tags": [
     "rce"
   ],
-  "summary": "CERT Polska disclosed three yii2-grid flaws; the worst, CVE-2026-151466, is an unrestricted file upload that could let an unauthenticated attacker run code. CERT Polska says versions 3.1.8, 3.3.5 and 3.5.3 were confirmed vulnerable and others may be affected. BubbleUp's guide says there is no fixed release. The CVE records carry a known-exploited tag, but CISA's assessment in them lists exploitation as none.",
+  "summary": "CERT Polska disclosed three yii2-grid flaws. One, CVE-2026-151466, is an unrestricted file upload that could let an unauthenticated attacker run code; CERT Polska says it was confirmed in versions 3.1.8, 3.3.5 and 3.5.3, the other two in 3.5.3, and others may be affected. BubbleUp's guide says there is no fixed release. The CVE records carry a known-exploited tag, but CISA's assessment in them lists exploitation as none.",
   "plain": "A web software add-on called yii2-grid has flaws, one of which could let an outsider run their own code on a website. A published guide says there is no fixed version yet.",
   "exec": "CERT Polska says one yii2-grid flaw can lead to remote code execution without sign-in, and BubbleUp's guide says no fixed release exists.",
   "action": "BubbleUp's guide advises blocking requests containing export/download, or carrying an X-Rewrite-Url header, with a server or firewall rule as a stopgap; it warns that table exports stop while the block is in place.",
@@ -75,17 +75,20 @@
     "basis": "inferred"
   },
   "first_seen": "2026-12-22T12:10:08Z",
-  "updated_at": "2026-12-23T15:55:38Z",
+  "updated_at": "2026-12-23T16:06:07Z",
   "review": {
-    "state": "passed",
-    "at": "2026-12-23T06:08:03Z",
+    "state": "corrected",
+    "at": "2026-12-23T16:06:26Z",
     "first_at": "2026-12-22T12:16:02Z",
-    "note": "compared date, three CVEs, tested versions, code execution wording and known-exploited tag versus CISA exploitation none against CERT Polska and all three CVE records, and no fixed release and stopgap against BubbleUp, which shows no publication day",
+    "note": "stronger than the source: tested versions 3.1.8 and 3.3.5 apply to CVE-2026-151466 only, the other two flaws were confirmed in 3.5.3; removed our own ranking of the worst flaw. Checked CERT Polska, three CVE records and BubbleUp",
     "flags": [
       "source-published-partial"
+    ],
+    "categories": [
+      "overstated"
     ]
   },
-  "qa_checked_at": "2026-12-23T06:08:03Z",
+  "qa_checked_at": "2026-12-23T16:06:26Z",
   "cve_meta": [
     {
       "id": "CVE-2026-151466",

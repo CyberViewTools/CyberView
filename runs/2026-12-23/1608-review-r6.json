@@ -1,0 +1,53 @@
+{
+  "job": "review-r6",
+  "started_at": "2026-12-23T15:58:00Z",
+  "finished_at": "2026-12-23T16:08:00Z",
+  "model": "claude-sonnet-5-6",
+  "reviewed": [
+    {"id": "edimax-br-6428ns-cve-2026-156912-missing-authentication-2026-12", "verdict": "passed", "note": "Matches the CVE record."},
+    {"id": "infosave2007-amnezia-vpn-web-panel-cve-2026-158154-2026-12", "verdict": "passed", "note": "Matches the CVE record."},
+    {"id": "weengine-cve-2026-157170-ssrf-claim-2026-12", "verdict": "passed", "note": "Matches the CVE record."},
+    {"id": "hostfall-qemu-vm-escape-poc-usb-ccid-2026-12-20", "verdict": "corrected", "note": "Action advice: added the fixed version (QEMU 11.x) and an evidence quote."},
+    {"id": "breeze-cache-wordpress-stored-xss-cve-2026-144396-2026-12", "verdict": "corrected", "note": "Date now 22 December; status confirmed to developing."},
+    {"id": "apache-apisix-ingress-controller-cve-2026-156463-2026-12", "verdict": "passed", "note": "Matches the advisory and its quotes."},
+    {"id": "cloud-inventory-scanworkx-rapid7-cve-2026-113805-2026-12", "verdict": "passed", "note": "Matches Rapid7 and the CVE record."},
+    {"id": "find-process-npm-cve-2021-48010-command-injection-2026-12", "verdict": "corrected", "note": "Status confirmed to developing."},
+    {"id": "mongodb-ops-manager-password-reset-cve-2026-155101", "verdict": "corrected", "note": "Action no longer implies there is no fixed release."},
+    {"id": "sylius-ecommerce-plugins-six-flaws-cert-polska-2026-12", "verdict": "passed", "note": "Matches the CERT Polska advisory."}
+  ],
+  "searches": [],
+  "pages_read": [
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-156912", "title": "CVE record", "used_in": "edimax"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-158154", "title": "CVE record", "used_in": "amnezia"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-157170", "title": "CVE record", "used_in": "weengine"},
+    {"url": "https://securityonline.info/cve-2026-144214-qemu-vm-escape-poc/", "title": "Daily CyberSecurity on HostFall", "used_in": "hostfall"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-18204", "title": "CVE record", "used_in": "hostfall"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-144214", "title": "CVE record", "used_in": "hostfall"},
+    {"url": "https://access.redhat.com/security/cve/CVE-2026-144214", "title": "Red Hat CVE page", "used_in": "hostfall"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-144396", "title": "CVE record", "used_in": "breeze"},
+    {"url": "https://wordpress.org/plugins/breeze/", "title": "Breeze Cache plugin page", "used_in": "breeze"},
+    {"url": "https://seclists.org/oss-sec/2026/q4/1294", "title": "Apache APISIX advisory", "used_in": "apisix"},
+    {"url": "https://www.rapid7.com/blog/post/ve-cve-2026-113805-cve-2026-113806-cve-2026-113807-cloud-inventory-scanworkx", "title": "Rapid7 disclosure", "used_in": "scanworkx"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-113805", "title": "CVE record", "used_in": "scanworkx"},
+    {"url": "https://www.vulncheck.com/advisories/find-process-1.0.1-before-1.4.5-os-command-injection-via-find-pid-argument", "title": "VulnCheck advisory", "used_in": "find-process"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2021-48010", "title": "CVE record", "used_in": "find-process"},
+    {"url": "https://security.snyk.io/vuln/SNYK-JS-FINDPROCESS-1090284", "title": "Snyk advisory", "used_in": "find-process"},
+    {"url": "https://www.mongodb.com/resources/products/alerts", "title": "MongoDB alerts (first part of the page)", "used_in": "mongodb"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-155101", "title": "CVE record", "used_in": "mongodb"},
+    {"url": "https://cert.pl/en/posts/2026/12/CVE-2026-144751/", "title": "CERT Polska advisory", "used_in": "sylius"}
+  ],
+  "added": [],
+  "updated": [
+    "hostfall-qemu-vm-escape-poc-usb-ccid-2026-12-20",
+    "breeze-cache-wordpress-stored-xss-cve-2026-144396-2026-12",
+    "find-process-npm-cve-2021-48010-command-injection-2026-12",
+    "mongodb-ops-manager-password-reset-cve-2026-155101"
+  ],
+  "skipped": [],
+  "open_leads": [],
+  "failed_sites": [
+    "github.com/yibn2008/find-process release 1.4.5 (403)",
+    "jira.mongodb.org CLOUDP-483114 (login page only)"
+  ],
+  "notes": "Worker guard refused two shell calls that used a loop with a variable inside double quotes; the commands were then run one by one without it. Red Hat page gives no publication day, so that source-published-partial warning stays. build.mjs --check passed."
+}

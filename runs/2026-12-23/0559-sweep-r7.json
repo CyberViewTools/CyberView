@@ -1,0 +1,52 @@
+{
+  "job": "sweep-r7",
+  "started_at": "2026-12-23T05:59:34Z",
+  "finished_at": "2026-12-23T06:01:46Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "Grafana CVE-2026-142621 SQL Expressions remote code execution security release",
+    "Grafana security release December 2026 critical SQL Expressions advisory patched versions OpenAI",
+    "CVE-2026-157075 Mercury MAX1500G router vulnerability",
+    "水星 MAX1500G 路由器 dms 漏洞 CVE-2026-157075"
+  ],
+  "pages_read": [
+    {
+      "url": "https://grafana.com/security/security-advisories/cve-2026-142621",
+      "title": "RCE in SQL Expressions via Memory Corruption",
+      "used_in": "grafana-sql-expressions-rce-cve-2026-142621"
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-142621",
+      "title": "CVE Program record CVE-2026-142621",
+      "used_in": "grafana-sql-expressions-rce-cve-2026-142621"
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-157075",
+      "title": "CVE Program record CVE-2026-157075",
+      "used_in": ""
+    },
+    {
+      "url": "https://cvefeed.io/vuln/detail/CVE-2026-157075",
+      "title": "CVE-2026-157075",
+      "used_in": ""
+    }
+  ],
+  "added": [
+    "grafana-sql-expressions-rce-cve-2026-142621"
+  ],
+  "updated": [],
+  "skipped": [
+    {
+      "title": "CVE-2026-157075 Mercury MAX1500G dms Service null pointer dereference",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-157075",
+      "reason": "One consumer router model, denial of service; record gives no exploitation and does not say in its description that exploit code is public (only a CVSS proof-of-concept metric); linked GitHub repository answered 403; no urgent notice or wide use found."
+    }
+  ],
+  "open_leads": [],
+  "failed_sites": [
+    "https://github.com/xiaobai718-ab/CVE-2026-157075 (403)"
+  ],
+  "notes": "Worker guard refused one 'cat' command used to view an existing event file; read with the file tool instead. The Grafana advisory came through truncated, so fixed versions were not read and the event states none. The CVE record lists affected versions 12.1.10, 12.2.8, 12.3.6, 12.4.2 and 13.0.0 with no ranges; they are left out of the event to avoid implying a range. A later pass should read the advisory's version table.",
+  "worker_role": "researcher-deep",
+  "worker_model": "sonnet"
+}

@@ -1,0 +1,106 @@
+{
+  "job": "updater",
+  "started_at": "2026-12-23T06:00:26Z",
+  "finished_at": "2026-12-23T06:02:40Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "CVE-2026-141275 Ivanti Virtual Traffic Manager exploited in the wild",
+    "yii2-grid CVE-2026-150101 CVE-2026-150102 CVE-2026-151466 exploited VulnCheck",
+    "Ivanti vTM CVE-2026-141275 \"actively exploited\" December 2026 BleepingComputer OR SecurityWeek",
+    "ess.coalitioninc.com CVE-2026-141275 Ivanti Virtual Traffic Manager exploitation observed honeypot"
+  ],
+  "pages_read": [
+    {
+      "url": "https://securitycontext.com/cve/CVE-2026-150102",
+      "title": "CVE-2026-150102",
+      "used_in": "lead only, not cited"
+    },
+    {
+      "url": "https://securitycontext.com/cve/CVE-2026-150101",
+      "title": "CVE-2026-150101",
+      "used_in": "lead only, not cited"
+    },
+    {
+      "url": "https://securitycontext.com/cve/CVE-2026-141275",
+      "title": "CVE-2026-141275",
+      "used_in": "lead only, not cited"
+    },
+    {
+      "url": "https://www.log.com.tr/kripto-platformu-paribu-siber-saldiriya-ugradi/",
+      "title": "Paribu cyber attack report",
+      "used_in": "paribu-wallet-transfer-claim-2026-12"
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-150101",
+      "title": "CVE record",
+      "used_in": "yii2-grid-export-file-upload-flaws-cert-polska-2026-12"
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-150102",
+      "title": "CVE record",
+      "used_in": "yii2-grid-export-file-upload-flaws-cert-polska-2026-12"
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-151466",
+      "title": "CVE record",
+      "used_in": "yii2-grid-export-file-upload-flaws-cert-polska-2026-12"
+    },
+    {
+      "url": "https://cert.pl/en/posts/2026/12/CVE-2026-150101/",
+      "title": "CERT Polska disclosure",
+      "used_in": "yii2-grid-export-file-upload-flaws-cert-polska-2026-12"
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-141275",
+      "title": "CVE record",
+      "used_in": "checked, no change"
+    },
+    {
+      "url": "https://www.csa.gov.sg/alerts-and-advisories/alerts/al-2026-181/",
+      "title": "CSA alert AL-2026-181",
+      "used_in": "checked, no change"
+    },
+    {
+      "url": "https://ess.coalitioninc.com/cve/?id=CVE-2026-141275&alert=2026-12-22",
+      "title": "Coalition ESS",
+      "used_in": "checked, no change"
+    }
+  ],
+  "added": [],
+  "updated": [
+    {
+      "id": "yii2-grid-export-file-upload-flaws-cert-polska-2026-12",
+      "what": "Added that the three CVE records carry a known-exploited tag while CISA's assessment in them lists exploitation as none; added the CVE records for 150101 and 150102 as sources. VulnCheck listing not cited (aggregator only)."
+    },
+    {
+      "id": "paribu-wallet-transfer-claim-2026-12",
+      "what": "Added LOG: withdrawals to reopen gradually, and the CEO credits Paribu Custody's policy engine with containment."
+    }
+  ],
+  "unchanged": [
+    "ivanti-virtual-traffic-manager-cve-2026-141275-missing-authentication-2026-12"
+  ],
+  "unrelated": [],
+  "skipped": [],
+  "open_leads": [
+    {
+      "title": "CVE-2026-141275 Ivanti vTM: VulnCheck KEV listing and public exploit code",
+      "url": "https://securitycontext.com/cve/CVE-2026-141275",
+      "note": "securitycontext.com says VulnCheck lists it as known exploited (8 December) and that two public exploits were added on 13 December. Not confirmed: the Coalition page it cites showed VulnCheck KEV and GitHub as 'Not seen', the GitHub repository answered 403, CISA's note in the CVE record says exploitation none, and Ivanti's advisory did not load. If a readable source states that exploit code is public or that it is exploited, review severity (3) and tags.",
+      "priority": "high"
+    },
+    {
+      "title": "yii2-grid CVEs: meaning of the known-exploited tag",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-150101",
+      "note": "The CNA section of all three records has x_known-exploited-vulnerability; CERT Polska's post reports no exploitation. Look for a statement from CERT Polska or CISA.",
+      "priority": "medium"
+    }
+  ],
+  "failed_sites": [
+    "https://github.com/ex-cal1bur/CVE-2026-141275 (403, not retried)",
+    "https://hub.ivanti.com (page did not load its content)"
+  ],
+  "notes": "build.mjs --check passed. The yii2-grid record keeps one older warning, source-published-partial: the BubbleUp page shows no publication day. No correction file: no published fact was contradicted.",
+  "worker_role": "updater",
+  "worker_model": "sonnet"
+}

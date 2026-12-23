@@ -20,7 +20,7 @@
   "tags": [
     "rce"
   ],
-  "summary": "CERT Polska disclosed three flaws in the yii2-grid library. The most serious, CVE-2026-151466, is an unrestricted file upload in the export download endpoint that could let an unauthenticated attacker run code by writing a PHP file into the web root. CERT Polska says versions 3.1.8, 3.3.5 and 3.5.3 were tested and confirmed vulnerable and others may be affected. BubbleUp's mitigation guide says there is no fixed release.",
+  "summary": "CERT Polska disclosed three yii2-grid flaws; the worst, CVE-2026-151466, is an unrestricted file upload that could let an unauthenticated attacker run code. CERT Polska says versions 3.1.8, 3.3.5 and 3.5.3 were confirmed vulnerable and others may be affected. BubbleUp's guide says there is no fixed release. The CVE records carry a known-exploited tag, but CISA's assessment in them lists exploitation as none.",
   "plain": "A web software add-on called yii2-grid has flaws, one of which could let an outsider run their own code on a website. A published guide says there is no fixed version yet.",
   "exec": "CERT Polska says one yii2-grid flaw can lead to remote code execution without sign-in, and BubbleUp's guide says no fixed release exists.",
   "action": "BubbleUp's guide advises blocking requests containing export/download, or carrying an X-Rewrite-Url header, with a server or firewall rule as a stopgap; it warns that table exports stop while the block is in place.",
@@ -41,6 +41,16 @@
     {
       "name": "CVE Program",
       "url": "https://www.cve.org/CVERecord?id=CVE-2026-151466",
+      "published": "2026-12-22"
+    },
+    {
+      "name": "CVE Program",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-150101",
+      "published": "2026-12-22"
+    },
+    {
+      "name": "CVE Program",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-150102",
       "published": "2026-12-22"
     },
     {
@@ -65,7 +75,7 @@
     "basis": "inferred"
   },
   "first_seen": "2026-12-22T12:10:08Z",
-  "updated_at": "2026-12-22T12:30:57Z",
+  "updated_at": "2026-12-23T06:02:01Z",
   "review": {
     "state": "passed",
     "at": "2026-12-22T12:37:11Z",

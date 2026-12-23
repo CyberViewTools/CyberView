@@ -4,13 +4,13 @@
   "date": "2026-12-22",
   "date_note": "The City posted its notice on 22 December and says it became aware of the incident on 21 December; the notice gives no day for the attack.",
   "first_seen": "2026-12-23T00:32:40Z",
-  "updated_at": "2026-12-23T00:40:01Z",
+  "updated_at": "2026-12-23T03:38:28Z",
   "status": "confirmed",
   "severity": 2,
   "validation": {
-    "state": "single_source",
-    "note": "Only the City of Sault Ste. Marie's own notice was read; a search found no second source.",
-    "checked_at": "2026-12-23T00:32:40Z"
+    "state": "corroborated",
+    "note": "City of Sault Ste. Marie (its own notice) and BNN Bloomberg (carrying a CTV News report) each state that personal information was taken.",
+    "checked_at": "2026-12-23T03:38:28Z"
   },
   "source_tier": "primary",
   "attack": [
@@ -28,6 +28,12 @@
     {
       "name": "City of Sault Ste. Marie",
       "url": "https://saultstemarie.ca/city-takes-immediate-action-following-cybersecurity-incident/",
+      "published": "2026-12-22",
+      "read_depth": "full"
+    },
+    {
+      "name": "CTV News",
+      "url": "https://www.bnnbloomberg.ca/business/technology/2026/12/23/ransomware-attack-forces-city-of-sault-ste-marie-to-take-online-property-tax-service-offline/",
       "published": "2026-12-22",
       "read_depth": "full"
     }
@@ -49,11 +55,16 @@
     "value": "web-app",
     "basis": "stated"
   },
-  "summary": "The City of Sault Ste. Marie says an unauthorized party exploited a vulnerability in a Microsoft web server hosting its Virtual City Hall property tax service and extracted some users' personal information from historical log files. The City says the threat actors encrypted the personal information in the logs, a ransomware message was left and the actors have threatened to publish it. The server was taken offline; the City says its broader network remains operational.",
+  "summary": "The City of Sault Ste. Marie says an unauthorized party exploited a vulnerability in a Microsoft web server hosting its Virtual City Hall property tax service and extracted some users' personal information from historical log files from 2019, 2021, 2022 and 2024. The City says the threat actors encrypted that information, left a ransomware message and have threatened to publish it. The server was taken offline; the City says its broader network remains operational.",
   "plain": "Sault Ste. Marie says someone broke into the server for its online property tax service, took some users' personal information and threatened to publish it. The server was taken offline.",
-  "exec": "The City says data was extracted and publication threatened, and that the affected server sat outside its core network.",
+  "exec": "The City says data was extracted and publication threatened, and that its broader network remains operational.",
   "action": "The City advises users who reused their Virtual City Hall password on other websites or online services to change those passwords, and to enable multifactor authentication on important accounts.",
-  "evidence": [],
+  "evidence": [
+    {
+      "url": "https://saultstemarie.ca/city-takes-immediate-action-following-cybersecurity-incident/",
+      "quote": "specific historical web server log files from 2019, 2021, 2022, and 2024"
+    }
+  ],
   "review": {
     "state": "corrected",
     "at": "2026-12-23T00:40:15Z",

@@ -1,0 +1,28 @@
+{
+  "job": "review-r1",
+  "started_at": "2026-12-23T03:30:00Z",
+  "finished_at": "2026-12-23T03:40:09Z",
+  "model": "claude-sonnet-5-6",
+  "reviewed": [
+    {"id": "linux-kernel-ktls-dirty-wrap-cve-2026-145930-2026-12", "verdict": "corrected", "note": "stronger than the source: removed the exec statement that shared Linux servers could be exposed"},
+    {"id": "unit42-mirth-connect-cve-2026-128050-exploitation-2026-12", "verdict": "corrected", "note": "figure: less than 13 hours after disclosure, not a day after; plain says login credentials, not passwords; correction file added"},
+    {"id": "codeberg-forgejo-actions-unpatched-flaw-exploited-2026-12", "verdict": "passed", "note": "matches the Codeberg post and Privacy Affairs"},
+    {"id": "lucee-admin-cfc-unauth-rce-cve-2026-157914-2026-12", "verdict": "passed", "note": "matches the VulnCheck advisory and the CVE record"}
+  ],
+  "pages_read": [
+    {"url": "https://seclists.org/oss-sec/2026/q4/1214", "title": "oss-security: Dirty Wrap", "used_in": "linux-kernel-ktls-dirty-wrap-cve-2026-145930-2026-12"},
+    {"url": "https://almalinux.org/blog/2026-12-17-dirtywrap-cve-2026-145930/", "title": "AlmaLinux: Dirty Wrap", "used_in": "linux-kernel-ktls-dirty-wrap-cve-2026-145930-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-145930", "title": "CVE record CVE-2026-145930", "used_in": "linux-kernel-ktls-dirty-wrap-cve-2026-145930-2026-12"},
+    {"url": "https://access.redhat.com/hydra/rest/securitydata/cve/CVE-2026-145930.json", "title": "Red Hat security data", "used_in": "linux-kernel-ktls-dirty-wrap-cve-2026-145930-2026-12"},
+    {"url": "https://security-tracker.debian.org/tracker/CVE-2026-145930", "title": "Debian security tracker", "used_in": "linux-kernel-ktls-dirty-wrap-cve-2026-145930-2026-12"},
+    {"url": "https://raw.githubusercontent.com/PaloAltoNetworks/Unit42-timely-threat-intel/main/2026-12-22-CVE-2026-128050-in-the-wild-exploitation.txt", "title": "Unit 42 timely threat intel", "used_in": "unit42-mirth-connect-cve-2026-128050-exploitation-2026-12"},
+    {"url": "https://fieldeffect.com/blog/critical-mirth-connect-vulnerability-exploited", "title": "Field Effect: Mirth Connect", "used_in": "unit42-mirth-connect-cve-2026-128050-exploitation-2026-12"},
+    {"url": "https://social.anoxinon.de/api/v1/statuses/117831508891479730", "title": "Codeberg post (API form of the cited page)", "used_in": "codeberg-forgejo-actions-unpatched-flaw-exploited-2026-12"},
+    {"url": "https://www.privacyaffairs.com/forgejo-codeberg-unpatched-flaw/", "title": "Privacy Affairs: Forgejo and Codeberg", "used_in": "codeberg-forgejo-actions-unpatched-flaw-exploited-2026-12"},
+    {"url": "https://www.vulncheck.com/advisories/lucee-before-5.4.4.22-and-6.0-before-6.0.1.1-unauthenticated-rce-via-admin-cfc-invoke", "title": "VulnCheck advisory: Lucee", "used_in": "lucee-admin-cfc-unauth-rce-cve-2026-157914-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-157914", "title": "CVE record CVE-2026-157914", "used_in": "lucee-admin-cfc-unauth-rce-cve-2026-157914-2026-12"}
+  ],
+  "open_leads": [],
+  "failed_sites": ["www.cve.org (record page loads empty; CVE record read through cveawg.mitre.org)"],
+  "notes": "Worker guard refused one Bash call that used a shell loop; the same scripts were then run as plain single calls. The HTML page of the Codeberg post loaded only its title, so the post was read through the server's public API. build.mjs --check passed."
+}

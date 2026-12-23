@@ -1,0 +1,27 @@
+{
+ "job": "reviewer",
+ "started_at": "2026-12-23T04:19:00Z",
+ "finished_at": "2026-12-23T04:24:00Z",
+ "model": "claude-sonnet-5-6",
+ "searches": ["Open Interpreter compromised contributor account workflows CI secrets The Hacker News December 2026", "The Hacker News PyMilvus 3.0.6 compromised PyPI Open Interpreter workflows CI secrets", "SafeDep Open Interpreter KillianLucas workflows dump CI secrets production-release"],
+ "reviewed": [
+  {"id": "breeze-cache-wordpress-stored-xss-cve-2026-144396-2026-12", "verdict": "passed", "note": "Matches the CVE Program record and the WordPress.org page. Remaining flags: figure-plus (the source writes 300,000+) and no-cve-meta (the CVE record loads)."},
+  {"id": "quickfetch-card-skimmer-digicert-barnes-noble-sansec-2026-12", "verdict": "corrected", "note": "Title called a Clarip-hosted script Barnes & Noble-run; removed the unsourced United States pin for DigiCert."},
+  {"id": "open-interpreter-contributor-account-ci-secrets-workflows-2026-12", "verdict": "corrected", "note": "Added SafeDep's original report; extraction and account takeover are not established. Status and validation not upgraded."}
+ ],
+ "pages_read": [
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-144396", "title": "CVE-2026-144396 record", "used_in": ["breeze-cache-wordpress-stored-xss-cve-2026-144396-2026-12"]},
+  {"url": "https://wordpress.org/plugins/breeze/", "title": "Breeze Cache plugin page", "used_in": ["breeze-cache-wordpress-stored-xss-cve-2026-144396-2026-12"]},
+  {"url": "https://sansec.io/research/quickfetch-supply-chain-attacks", "title": "Sansec QuickFetch report", "used_in": ["quickfetch-card-skimmer-digicert-barnes-noble-sansec-2026-12"]},
+  {"url": "https://cybersecuritynews.com/quickfetch-payment-card-attacks/", "title": "Cyber Security News on QuickFetch", "used_in": ["quickfetch-card-skimmer-digicert-barnes-noble-sansec-2026-12"]},
+  {"url": "https://www.scworld.com/brief/supply-chain-attacks-target-pymilvus-and-open-interpreter", "title": "SC Media brief", "used_in": ["open-interpreter-contributor-account-ci-secrets-workflows-2026-12"]},
+  {"url": "https://safedep.io/llms.txt", "title": "SafeDep page index", "used_in": []},
+  {"url": "https://safedep.io/blog/open-interpreter-ci-secret-theft.md", "title": "SafeDep report on Open Interpreter", "used_in": ["open-interpreter-contributor-account-ci-secrets-workflows-2026-12"]}
+ ],
+ "added": [],
+ "updated": ["quickfetch-card-skimmer-digicert-barnes-noble-sansec-2026-12", "open-interpreter-contributor-account-ci-secrets-workflows-2026-12"],
+ "skipped": [],
+ "open_leads": [],
+ "failed_sites": [],
+ "notes": "One worker guard refusal: the first command used a shell variable inside double quotes; it was replaced by separate plain commands. build --check passed (5831 events valid). started_at is approximate."
+}

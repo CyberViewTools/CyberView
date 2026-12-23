@@ -1,6 +1,8 @@
 // Builds the site's data from data/. Run: node scripts/build.mjs
 // Writes:
-//   site/data/bundle.json            what the map reads: the last 9 days of events, 45 days of known-exploited entries
+//   site/data/bundle.json            what the map reads: the last 9 days of events (the list fields), 45 days of known-exploited entries
+//   site/data/detail/<YYYY-MM-DD>.json the long fields of one day's events, read when one of them is opened
+//   site/events/, country/, actor/, story/   one page per checked event, country, actor and Library story (scripts/event-pages.mjs)
 //   site/data/archive/index.json     every month on file with counts
 //   site/data/archive/<YYYY-MM>.json full events of one month
 //   site/data/archive/search.json    one compact row per event ever stored, for the archive page's search
@@ -32,6 +34,9 @@ import { checkAttribution, checkLinks, checkTabletop, checkHunt, checkGuide, che
 import { runLogAt, stripCosts } from "./lib/runlog.mjs";
 import { usdEvent, deepUsd } from "./lib/usd.mjs";
 import { eventOutOfScope } from "./lib/scope.mjs";
+import { placeEvent } from "./lib/place.mjs";
+import { highPriority, routineReason, sameIncident, publishers } from "./lib/priority.mjs";
+import { buildEventPages } from "./event-pages.mjs";
 
 
 const OUT = join(ROOT, "site", "data"), ARCH = join(OUT, "archive");
@@ -138,13 +143,28 @@ const usdMap = (m) => new Map([...m].map(([k, v]) => [k, deepUsd(v, BUILD_DAY, f
 // file (events are never deleted) but it is left out of everything the site shows: the map, the feeds, the archive and Hoot.
 const outOfScope = files.filter((f) => f.e && !f.e.duplicate_of && eventOutOfScope(f.e));
 if (outOfScope.length) warnings.push(`scope: ${outOfScope.length} event(s) on file are outside CyberView's scope and left off the site (scripts/lib/scope.mjs): ${outOfScope.slice(0, 5).map((f) => f.id).join(", ")}${outOfScope.length > 5 ? ", ..." : ""}`);
-const allEvents = files.filter((f) => f.e && !(quarantine && badEvents.has(f.path)) && !eventOutOfScope(f.e)).map((f) => usdEvent(f.e, fx));
+const allEvents = files.filter((f) => f.e && !(quarantine && badEvents.has(f.path)) && !eventOutOfScope(f.e)).map((f) => {
+  // one name per country, no invented points, and what each point means (scripts/lib/place.mjs); a fault leaves the event as filed
+  const e = usdEvent(f.e, fx); try { return placeEvent(e); } catch (x) { warnings.push(`place: ${f.id}: ${String((x && x.message) || x).slice(0, 80)}`); return e; }
+});
 const kevAll = listDir("kev").filter((x) => x.r).map((x) => x.r);
 listDir("kev").filter((x) => !x.r).forEach((x) => errors.push(`kev/${x.id}.json: not valid JSON (${x.error})`));
 const outIds = new Set(outOfScope.map((f) => f.id));   // a correction to an event left off the site is left off too
 const corrAll = listDir("corrections").filter((x) => x.r && !outIds.has(x.r.event_id)).map((x) => deepUsd(x.r, String(x.r.at || BUILD_DAY), fx));
 
 const events = allEvents.filter((e) => e.date >= dayAgo(WINDOW_DAYS) && !e.duplicate_of);
+// high priority, routine, and the same incident filed twice (scripts/lib/priority.mjs; owner, 2026-12-22): `hp` the reasons an
+// event is high priority, `routine` why it is kept back unless asked for, `np` how many publishers it rests on. Never fatal.
+try {
+  const added = new Map(kevAll.map((k) => [String(k.cve || "").toUpperCase(), String(k.added || "")]));
+  const live = allEvents.filter((e) => !e.duplicate_of), high = highPriority(events, added), twin = sameIncident(live), titleOf = new Map(live.map((e) => [e.id, e.title]));
+  for (const e of live) {
+    e.np = publishers(e);
+    if (high.has(e.id)) e.hp = high.get(e.id);
+    const t = twin.get(e.id), why = t && !e.hp ? `The same incident as: ${String(titleOf.get(t) || "").slice(0, 140)}` : routineReason(e, !!e.hp);
+    if (why) e.routine = why;
+  }
+} catch (x) { warnings.push(`priority: ${String((x && x.message) || x).slice(0, 120)}; nothing is marked high priority or routine`); }
 const kev = kevAll.filter((k) => (k.added || "") >= dayAgo(KEV_DAYS));
 const corrections = corrAll.sort((a, b) => (a.at < b.at ? 1 : -1)).slice(0, 50);
 const docs = {};
@@ -389,7 +409,30 @@ try {
 // the map's bundle
 mkdirSync(OUT, { recursive: true });
 const built_at = new Date().toISOString();
-writeFileSync(join(OUT, "bundle.json"), JSON.stringify({ built_at, events, kev, corrections, docs, context }));
+// The list needs a fraction of each record. What only an opened event shows (the plain and executive wording, impact, checking
+// notes, techniques) goes in one file per day, and what no page shows (evidence quotes, checking internals) stays out of both:
+// the first visit downloaded 5.7 MB of JSON, a third of it never shown (owner, 2026-12-22).
+const DETAIL = ["exec", "plain", "impact", "date_note", "geo_basis", "attack"], INTERNAL = ["evidence", "qa_checked_at", "checked_at", "time_basis_note", "update_note", "read_depth", "loc_by"];
+{
+  const DD = join(OUT, "detail"), days = {};
+  if (existsSync(DD)) rmSync(DD, { recursive: true });
+  mkdirSync(DD, { recursive: true });
+  const slim = events.map((e) => {
+    const o = { ...e }, d = {};
+    for (const k of DETAIL) { if (o[k] != null && o[k] !== "" && !(Array.isArray(o[k]) && !o[k].length)) d[k] = o[k]; delete o[k]; }
+    for (const k of INTERNAL) delete o[k];
+    if (e.loc_by) d.loc_by = e.loc_by;
+    if (e.date_note) o.dn = 1;
+    if (e.validation) { if (e.validation.note) d.val_note = e.validation.note; o.validation = { state: e.validation.state, checked_at: e.validation.checked_at }; }
+    if (e.review) { if (e.review.note && e.review.state !== "passed") d.rev_note = e.review.note; o.review = { state: e.review.state, at: e.review.at }; }
+    o.sources = (e.sources || []).map((s) => ({ name: s.name, url: s.url }));
+    for (const k of Object.keys(o)) if (o[k] === "" || o[k] == null || (Array.isArray(o[k]) && !o[k].length && !["cves", "tags", "products"].includes(k))) delete o[k];
+    (days[e.date] ||= {})[e.id] = d;
+    return o;
+  });
+  for (const [day, m] of Object.entries(days)) writeFileSync(join(DD, `${day}.json`), JSON.stringify({ built_at, events: m }));
+  writeFileSync(join(OUT, "bundle.json"), JSON.stringify({ built_at, events: slim, kev, corrections, docs, context }));
+}
 // World cams (scripts/cams.mjs, no AI model): kept out of the bundle (thousands of cameras, loaded only when the layer is
 // turned on). cams.json is what the page draws (no image URLs); cams-img.json is the cams Worker's lookup table. Optional:
 // a fault here leaves the layer empty, never the build.
@@ -614,6 +657,13 @@ console.log(`Archive: ${live.length} events in ${index.months.length} month(s), 
 
 // legal pages and security.txt from legal/ and config/site.json
 console.log("Pages: " + (await buildPages()).join(", "));
+// a page of its own for every checked event, country, actor and Library story, and the sitemaps that list them, so search
+// engines and shared links reach the reporting itself (scripts/event-pages.mjs). Optional: a fault here never holds back a deploy.
+try {
+  const stories = readdirSync(join(OUT, "library", "stories")).filter((f) => f.endsWith(".json")).map((f) => readJson(join(OUT, "library", "stories", f), null)).filter(Boolean);
+  const n = buildEventPages({ events: live, actors: readJson(join(OUT, "actors.json"), { profiles: [] }), stories, builtAt: built_at });
+  console.log(`Event pages: ${n.events} events, ${n.months} months, ${n.countries} countries, ${n.actors} actors, ${n.stories} stories; ${n.listed} in the sitemaps.`);
+} catch (e) { console.warn("warning: event pages: " + String((e && e.stack) || e).slice(0, 300)); }
 // the Post-quantum check page's engine (crates/pq-core as WebAssembly, owner 2026-12-10): built by pq-web.yml when the Rust
 // changes and kept on the data branch (data/web/pq/), so a Rust build never runs, or fails, in a deploy. Copied as is;
 // the page checks its interface version (site/pq-lib.js) and says so if it cannot load it.

@@ -30,7 +30,8 @@ def make_site(bundle):
     """Copy site/ to a temp dir and write the given bundle (or none)."""
     d = tempfile.mkdtemp(prefix="cwm-")
     _SITES.append(d)
-    shutil.copytree(os.path.join(ROOT, "site"), d, dirs_exist_ok=True)
+    # the thousands of generated event, country, actor and story pages are checked once, from site/ itself, not copied each time
+    shutil.copytree(os.path.join(ROOT, "site"), d, dirs_exist_ok=True, ignore=lambda dr, names: [n for n in names if n in ("events", "country", "actor", "story")] if os.path.basename(dr) == "site" else [])
     os.makedirs(os.path.join(d, "data"), exist_ok=True)
     p = os.path.join(d, "data", "bundle.json")
     if bundle is None:
@@ -68,7 +69,7 @@ def dense(bundle, factor=5):
     return b
 
 
-async def open_page(browser, url, w=1440, h=860, theme=None, wait=1500):
+async def open_page(browser, url, w=1440, h=860, theme=None, wait=1500, filters=True):
     ctx = await browser.new_context(viewport={"width": w, "height": h})
     pg = await ctx.new_page()
     errs = []
@@ -76,6 +77,11 @@ async def open_page(browser, url, w=1440, h=860, theme=None, wait=1500):
     pg.on("console", lambda m: errs.append(m.text[:160]) if m.type == "error" and "favicon" not in m.text and "404" not in m.text else None)
     await pg.goto(url)
     await pg.wait_for_timeout(wait)
+    # v2.30: the filters are folded behind one button on every screen; the checks below use them, so wide pages open them here
+    # (phones keep them folded: their checks open them as a visitor would)
+    if filters and w > 900 and await pg.locator("#filtersBtn").count() and await pg.locator("#filtersBtn").is_visible():
+        await pg.click("#filtersBtn")
+        await pg.wait_for_timeout(200)
     if theme:
         pass  # the page is dark only; no theme switch to click
         await pg.wait_for_timeout(150)
@@ -184,6 +190,39 @@ async def main():
             await pg.context.close()
 
         await serve(make_site(bundle), core)
+
+        async def matters(url):
+            # v2.30 (owner, 2026-12-22): what matters first, routine items kept back, every card says its sources, details load when opened
+            pg, errs = await open_page(browser, url, filters=False)
+            ok("v2.30: the page heading says what this is", "Live cyber threat map" in await pg.inner_text("header.glass h1"))
+            ok("v2.30: filters are folded behind their button on a wide screen", not await pg.is_visible("#chips") and await pg.is_visible("#filtersBtn"))
+            high = await pg.evaluate("+document.querySelectorAll('#stats b')[1].textContent"); total = await pg.evaluate("+document.querySelectorAll('#stats b')[0].textContent")
+            ok("v2.30: high priority is a short list", high <= max(10, total * .1), [high, total])
+            ok("v2.30: at most five on top, each with its sources", await pg.locator(".top5 li").count() == min(5, high) == await pg.locator(".top5 .srcn").count())
+            ok("v2.30: every card says how many sources it rests on", await pg.evaluate("[...document.querySelectorAll('#feed .card .head')].every(h => /\\d+ (primary )?(source|link)/.test((h.querySelector('.srcn') || {}).textContent || ''))"))
+            await pg.click("#filtersBtn"); await pg.wait_for_timeout(200)
+            await pg.click("#routine"); await pg.wait_for_timeout(300)
+            ok("v2.30: routine items appear when asked for", await pg.evaluate("+document.querySelectorAll('#stats b')[0].textContent") > total and "(1)" in await pg.inner_text("#filtersBtn"))
+            await pg.locator("#feed .card .head").first.click(); await pg.wait_for_timeout(1200)
+            ok("v2.30: an opened event links to its own page", await pg.locator('#dcard a.abtn[href*="/events/"]').count() == 1)
+            await pg.click("#lvl-plain"); await pg.wait_for_timeout(300)
+            eid = await pg.evaluate("document.getElementById('detail').dataset.id"); ev = next(e for e in bundle["events"] if e["id"] == eid)
+            plain = json.load(open(os.path.join(ROOT, "site", "data", "detail", ev["date"] + ".json")))["events"][eid].get("plain", "")
+            ok("v2.30: the plain wording arrives from the day's detail file", bool(plain) and plain[:60] in await pg.inner_text("#dcard"))
+            ok("v2.30: Community is not in the menu", await pg.locator('.sitenav a[href*="community"], .sheetnav a[href*="community"]').count() == 0)
+            ok("v2.30: no script errors", not errs, errs)
+            await pg.context.close()
+        await serve(make_site(bundle), matters)
+
+        async def own_pages(url):
+            names = [n for n in os.listdir(os.path.join(ROOT, "site", "events")) if len(n) > 20][:2]
+            for w, h in [(1440, 900), (390, 800), (2560, 1080)]:
+                for sub in ["events/" + n for n in names] + ["events/", "country/", "country/canada.html"]:
+                    pg, errs = await open_page(browser, url.replace("index.html", sub), w, h, wait=400)
+                    ok(f"v2.30: {sub} at {w}: heading, no sideways scroll, no errors", await pg.locator("h1").count() == 1 and await pg.evaluate("document.documentElement.scrollWidth <= innerWidth + 1") and not errs, errs)
+                    ok(f"v2.30: {sub} at {w}: no text spills out of a pill", await pg.evaluate("[...document.querySelectorAll('.chip,.btn')].every(e => e.scrollWidth <= e.clientWidth + 2)"))
+                    await pg.context.close()
+        await serve(os.path.join(ROOT, "site"), own_pages)
 
         async def empty(url):
             pg, errs = await open_page(browser, url)
@@ -1308,7 +1347,7 @@ async def main():
         async def v112(url):
             pg, errs = await open_page(browser, url, wait=1300)
             links = await pg.eval_on_selector_all("header .sitenav a", "as => as.map(a => [a.textContent, a.getAttribute('href'), a.getAttribute('aria-current')])")
-            ok("nav: site links visible on desktop", [l[0] for l in links] == ["Map", "Vulnerabilities", "Tools", "Library", "Trends", "Exercise", "Community", "About"] and await pg.locator("header .sitenav").is_visible(), links)
+            ok("nav: site links visible on desktop", [l[0] for l in links] == ["Map", "Vulnerabilities", "Tools", "Library", "Trends", "Exercise", "About"] and await pg.locator("header .sitenav").is_visible(), links)
             ok("nav: current page marked", links[0][2] == "page" and all(l[2] is None for l in links[1:]))
             ok("nav: menu button hidden on desktop", await pg.locator("#navBtn").is_hidden())
             ok("nav: full screen and shortcuts buttons", await pg.locator("#fs").is_visible() and await pg.locator("#keysBtn").is_visible())
@@ -1359,7 +1398,7 @@ async def main():
             for sub in ["archive.html", "vulnerabilities.html", "tools.html", "trends.html", "actors.html", "tabletop.html", "community.html", "status.html", "about.html", "privacy.html", "terms.html"]:
                 await pg.goto(url.replace("index.html", sub)); await pg.wait_for_timeout(500)
                 await pg.click("#navBtn"); await pg.wait_for_timeout(100)
-                ok(f"phone: {sub} has the same menu", await pg.eval_on_selector_all("#navSheet .sheetnav a", "as => as.map(a => a.textContent)") == ["Map", "Vulnerabilities", "Tools", "Library", "Trends", "Exercise", "Community", "About"] and await pg.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"))
+                ok(f"phone: {sub} has the same menu", await pg.eval_on_selector_all("#navSheet .sheetnav a", "as => as.map(a => a.textContent)") == ["Map", "Vulnerabilities", "Tools", "Library", "Trends", "Exercise", "About"] and await pg.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"))
             await ctx.close()
 
         await serve(make_site(bundle), v112)

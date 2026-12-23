@@ -35,7 +35,7 @@ export const fill = (text, n) => String(text).replace(/\{(\w+)\}/g, (m, k) => (k
 
 /** The About page's generated section (HTML, every value escaped). */
 export function aboutSection(a, n) {
-  const caps = a.capabilities.map((c) => `    <li><strong><a href="${esc(c.link)}">${esc(c.title)}</a>:</strong> ${esc(fill(c.text, n))}</li>`).join("\n");
+  const caps = a.capabilities.filter((c) => !c.hidden).map((c) => `    <li><strong><a href="${esc(c.link)}">${esc(c.title)}</a>:</strong> ${esc(fill(c.text, n))}</li>`).join("\n");
   return `<section class="panel legal" id="what">
   <h2>What CyberView is</h2>
 ${a.intro.map((p) => `  <p>${esc(fill(p, n))}</p>`).join("\n")}
@@ -124,11 +124,11 @@ ${blocks.map(([k, t, b]) => `    <div class="fblock" data-from="${k}"><h3>${t}</
 
 /** What exists in the code: pages, views, map layers, routines that are on, and AI routines that ship off (not retired). */
 export async function inventory() {
-  const { NAV, LIBNAV, APPS } = await import("./pages.mjs");
+  const { NAV, LIBNAV, APPS, OFFMENU, PAGE_KINDS } = await import("./pages.mjs");
   const index = readFileSync(join(ROOT, "site", "index.html"), "utf8"), app = readFileSync(join(ROOT, "site", "app.js"), "utf8");
   const block = (name) => { const i = app.indexOf(`var ${name}={`); if (i < 0) return []; const j = app.indexOf("\n};", i); return [...app.slice(i, j).matchAll(/^\s{2}([a-z]+):\{label:/gm)].map((m) => m[1]); };
   return {
-    pages: [...new Set(NAV.concat(LIBNAV || []).map((x) => x[2]).concat(Object.keys(APPS || {})))],   // the Tools apps count as pages
+    pages: [...new Set(NAV.concat(LIBNAV || []).map((x) => x[2]).concat(Object.keys(APPS || {}), OFFMENU || [], PAGE_KINDS || []))],   // the Tools apps count as pages
     views: [...new Set([...index.matchAll(/data-view="([a-z]+)"/g)].map((m) => m[1]))],
     layers: [...block("CTX_DEFS"), ...block("ARC_DEFS")],
     // a routine that ships switched off (not retired) is described already, so turning it on is one edit in routines.json

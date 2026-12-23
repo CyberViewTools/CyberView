@@ -165,7 +165,12 @@ export function inputsOf(root, warnings = []) {
   const pages = [];
   for (const p of PAGES) { const f = join(root, "site", p); if (existsSync(f)) pages.push(...pageSections(readFileSync(f, "utf8"), p)); else warnings.push(`${p} not built`); }
   for (const f of arr(readJson(join(root, "config", "hoot", "faq.json"))?.items)) if (f && f.q && f.a) pages.push({ title: f.q, text: f.a, url: f.url || "about.html#meet-hoot" });
-  return { bundle: j("bundle.json"), actors: j("actors.json"), workbench: j("workbench.json"), stories: readJson(join(D, "library", "stories.json")), chat: j("chat.json"), ics: readJson(join(D, "ics.json")), pages };
+  // the plain wording is kept beside the bundle, one file per day (scripts/build.mjs); Hoot reads it, not the longer summary
+  const bundle = j("bundle.json"), days = new Map();
+  for (const e of arr(bundle && bundle.events)) { if (!e || e.plain || !/^\d{4}-\d{2}-\d{2}$/.test(e.date || "")) continue;
+    if (!days.has(e.date)) days.set(e.date, (readJson(join(D, "detail", `${e.date}.json`)) || {}).events || {});
+    const d = days.get(e.date)[e.id]; if (d && d.plain) e.plain = d.plain; }
+  return { bundle, actors: j("actors.json"), workbench: j("workbench.json"), stories: readJson(join(D, "library", "stories.json")), chat: j("chat.json"), ics: readJson(join(D, "ics.json")), pages };
 }
 
 /** Write site/data/hoot.json and hoot-mood.json. Never throws for missing inputs; returns warnings instead. */

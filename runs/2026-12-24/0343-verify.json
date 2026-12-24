@@ -1,0 +1,59 @@
+{
+ "job": "verify",
+ "started_at": "2026-12-24T03:43:50Z",
+ "finished_at": "2026-12-24T03:50:51Z",
+ "model": "claude-sonnet-5-6",
+ "searches": [
+  "Tauron customer notice PESEL payment account numbers (Polish, two wordings)",
+  "Zbtlink CVE-2026-155818", "Lucee CVE-2026-157914", "Mirth Connect CVE-2026-128050 exploitation",
+  "Shinhan Bank Vietnam suspension (Korean)", "Atlantic Bank Belize online banking offline", "University of Melbourne dental clinic breach",
+  "Bangladesh Bank IT audit order (Bangla and English)", "T. Hansen breach (Danish)", "JKA keirin unauthorized access (Japanese and English)", "SMAS Leiria cyberattack (Portuguese)", "Nippon TV unauthorized access (Japanese)"
+ ],
+ "pages_read": [
+  {"url": "https://sosafe-awareness.com/blog/three-human-risk-management-signals-to-take-into-2027/", "title": "SoSafe blog, 10 December", "used_in": "sosafe-cybercrime-trends-2027-survey-fraud-losses-2026-12"},
+  {"url": "https://sosafe-awareness.com/resources/reports/cybercrime-trends", "title": "SoSafe report page", "used_in": "sosafe-cybercrime-trends-2027-survey-fraud-losses-2026-12"},
+  {"url": "https://www.thenationalherald.com/predator-trial-dimitriadis-refuses-to-take-part-in-the-devaluation-of-the-national-intelligence-service/", "title": "The National Herald", "used_in": "predator-trial-dimitriadis-detained-refusal-to-testify-2026-12"},
+  {"url": "https://wiadomosci.onet.pl/kraj/tauron-ujawnia-skutki-cyberataku-klientom-daje-konkretne-zalecenia/myqx49g", "title": "Onet on Tauron", "used_in": "tauron-sprzedaz-possible-customer-data-leak-2026-12"},
+  {"url": "https://antyweb.pl/atak-na-tauron-operator-radzi-zastrzezcie-pesele", "title": "Antyweb on Tauron", "used_in": ""},
+  {"url": "https://ppc.land/tauron-urges-customers-to-lock-their-id-numbers-after-possible-data-theft/", "title": "PPC Land on Tauron", "used_in": ""},
+  {"url": "https://www.instalki.pl/news/bezpieczenstwo/wyciek-danych-klientow-tauron-ukradziono-m-in-numery-pesel/", "title": "Instalki, 2021 incident", "used_in": ""},
+  {"url": "https://www.gramwzielone.pl/?p=106010", "title": "Gramwzielone, 2021 incident", "used_in": ""},
+  {"url": "https://www.benchmark.pl/wyciekly-dane-klientow-taurona-7265014581818433a", "title": "Benchmark, 2021 incident", "used_in": ""},
+  {"url": "https://mumbrella.com.au/isentia-very-close-to-resolving-the-issue-after-cyber-breach-948887", "title": "Mumbrella, 21 December", "used_in": "isentia-cyber-breach-platform-down-2026-12"},
+  {"url": "https://sateconomy.co.kr/news/view/1065608989143850", "title": "Seoul Economy, 30 November, earlier Shinhan suspension only", "used_in": ""}
+ ],
+ "added": [],
+ "updated": [
+  "sosafe-cybercrime-trends-2027-survey-fraud-losses-2026-12",
+  "predator-trial-dimitriadis-detained-refusal-to-testify-2026-12",
+  "cert-agid-inps-fake-refund-live-operator-phishing-2026-12",
+  "tauron-sprzedaz-possible-customer-data-leak-2026-12",
+  "isentia-cyber-breach-platform-down-2026-12",
+  "jka-keirin-unauthorized-access-races-postponed-2026-12",
+  "zbtlink-wg3526-z8103ax-cve-2026-155818-command-injection-2026-12",
+  "unit42-mirth-connect-cve-2026-128050-exploitation-2026-12",
+  "lucee-admin-cfc-unauth-rce-cve-2026-157914-2026-12",
+  "shinhan-bank-vietnam-precautionary-online-banking-suspension-2026-12-23",
+  "atlantic-bank-belize-personal-online-banking-offline-2026-12",
+  "university-of-melbourne-dental-clinic-former-staff-data-2026-12",
+  "bangladesh-bank-orders-bank-it-audits-after-cyberattacks-2026-12-23",
+  "t-hansen-file-server-breach-2026-12",
+  "smas-leiria-commercial-platform-provider-cyberattack-2026-12",
+  "bank-indonesia-nataru-payment-cyber-readiness-2026-12",
+  "bank-indonesia-holiday-payment-cyber-risk-warning-2026-12",
+  "asic-suspends-online-registers-cyber-precaution-2026-12",
+  "australia-federal-websites-offline-holidays-austender-2026-12"
+ ],
+ "skipped": [
+  {"title": "Niezalezna.pl page on Tauron", "url": "https://niezalezna.pl/polska/szokujaca-skala-wycieku-danych-polakow-wiadomo-juz-jakie-dane-przejeto/587111", "reason": "Verification screen again; the source and the PESEL and account number statement were removed."},
+  {"title": "Punto Informatico page on the INPS phishing", "url": "https://www.punto-informatico.it/truffa-falso-rimborso-inps-operatore-tempo-reale/", "reason": "Connection reset three times; removed, CERT-AGID remains."}
+ ],
+ "open_leads": [
+  {"title": "Duplicate loop: two records marked as duplicates of each other", "url": "", "note": "Both JKA keirin records pointed at each other, so both were hidden; fixed. The build and validator did not catch it: a code fix should refuse duplicate_of loops and chains. Other older loops were not searched for.", "priority": "high"},
+  {"title": "Duplicate check (step 6) was partial", "url": "", "note": "Only titles dated 23 and 24 December were read through; q.mjs dupes was not run on each, and records from 21 and 22 December were not rechecked.", "priority": "medium"},
+  {"title": "Hygiene (step 5) was partial", "url": "", "note": "317 build warnings at start and end. figure-plus warnings on WordPress plugin events were left: WordPress.org itself writes the '+'. Summary lengths and missing arrays were not swept. The broken Livedoor link in linkcheck.json was left, as yesterday: it carries the record's evidence and the other source answered 403.", "priority": "low"},
+  {"title": "Single-source events beyond the 10 handled", "url": "", "note": "Many single-source records dated 21 to 24 December remain unchecked by this desk.", "priority": "medium"}
+ ],
+ "failed_sites": ["niezalezna.pl (verification screen)", "www.punto-informatico.it (connection reset, three tries)"],
+ "notes": "No quarantine or reader event-report issues. Disputed: 5 of 5 settled (SoSafe date 23 to 10 December with a correction file, so it leaves the map window; Predator corroborated; CERT-AGID primary; Tauron corroborated after removing an unverifiable statement, with a correction file; Isentia single_source). Single-source: 10 compared, none gained a second publisher; no status or severity changed. Merged: Bank Indonesia and ASIC/AusTender pairs; JKA loop fixed. No issue comments posted: every listed issue older than a day already has comments, and the list shows no comment dates; #577 is under a day old. The earlier Tauron correction file of 02:54Z was overwritten by this run by mistake and then restored word for word from the built bundle; this run's correction is the file ending -2. The worker guard refused scripts/guard.mjs (HEALTH NOT CHECKED; the refused call also held the build and date commands, which were then run on their own). Reading a saved tool output was denied by permissions and not retried. Suggested status line: 'not checked by verify (guard.mjs refused to workers); 13 desk issues open'. status.json was not edited (worker rule). Build passes with 317 hygiene warnings at start and end; it also warns hoot.json is over budget (622 KB gzipped, limit 480 KB), which needs a code or config fix."
+}

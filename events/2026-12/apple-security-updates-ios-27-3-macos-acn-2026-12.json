@@ -1,14 +1,14 @@
 {
-  "title": "Apple releases security updates for iOS, iPadOS, macOS and other platforms; Italy's ACN rates impact high",
+  "title": "Apple releases security updates for iOS, iPadOS, macOS and other platforms; Italian and Indian agencies rate them high",
   "date": "2026-12-14",
   "category": "vuln",
   "severity": 2,
   "status": "confirmed",
   "org": "Apple",
-  "summary": "Apple's security notes show iOS and iPadOS updates released on 14 December 2026. Italy's national cybersecurity agency (ACN) alert of 15 December lists fixed versions for iOS, iPadOS, macOS, tvOS, watchOS, visionOS and Safari, and rates the systemic impact high. ACN's table shows no exploitation information. heise reported on 18 December that public exploits exist for macOS and iOS.",
-  "plain": "Apple released security updates for its devices and software. Italy's cybersecurity agency rates the impact high; heise reports public exploits exist for macOS and iOS.",
-  "exec": "ACN rates the systemic impact of these Apple updates as high; heise reports public exploits for macOS and iOS.",
-  "action": "ACN advises updating the affected Apple products by following the Apple security bulletins it references.",
+  "summary": "Apple's security notes show iOS and iPadOS updates released on 14 December 2026. Italy's cybersecurity agency ACN rates the systemic impact high and shows no exploitation information. India's CERT-In issued a high-severity advisory on 21 December covering Apple products, listing CVE-2026-112579, CVE-2026-132383, CVE-2026-132473 and CVE-2026-132556. heise reported on 18 December that public exploits exist for macOS and iOS.",
+  "plain": "Apple released security updates for its devices and software. Cybersecurity agencies in Italy and India rate the issue high; heise reports public exploits exist for macOS and iOS.",
+  "exec": "Italy's ACN and India's CERT-In rate these Apple issues high; heise reports public exploits for macOS and iOS.",
+  "action": "ACN advises updating the affected Apple products by following the Apple security bulletins it references; CERT-In also points to Apple's updates as the solution.",
   "attack": [],
   "products": [
     "iOS",
@@ -17,12 +17,18 @@
     "tvOS",
     "watchOS",
     "visionOS",
-    "Safari"
+    "Safari",
+    "Xcode"
   ],
   "tags": [
     "poc-public"
   ],
-  "cves": [],
+  "cves": [
+    "CVE-2026-112579",
+    "CVE-2026-132383",
+    "CVE-2026-132473",
+    "CVE-2026-132556"
+  ],
   "sources": [
     {
       "name": "Apple Support",
@@ -41,13 +47,19 @@
       "url": "https://www.heise.de/news/Viele-Luecken-erste-Exploits-Apple-Nutzer-sollten-dringend-patchen-11566672.html",
       "published": "2026-12-18",
       "read_depth": "full"
+    },
+    {
+      "name": "CERT-In",
+      "url": "https://www.cert-in.org.in/s2cMainServlet?pageid=PUBVLNOTES02&VLCODE=CIAD-2026-0067",
+      "published": "2026-12-21",
+      "read_depth": "full"
     }
   ],
   "evidence": [],
   "validation": {
     "state": "corroborated",
-    "checked_at": "2026-12-15T15:44:00Z",
-    "note": "Apple's own security notes (iOS and iPadOS) and the ACN alert were both read; Apple's other platform bulletins were not opened. heise (18 December) alone reports public exploits."
+    "checked_at": "2026-12-24T01:19:10Z",
+    "note": "Apple's own security notes (iOS and iPadOS), the ACN alert and the CERT-In advisory were read; Apple's other platform bulletins were not opened. heise (18 December) alone reports public exploits."
   },
   "source_tier": "primary",
   "sectors": {
@@ -65,7 +77,7 @@
   "pin_type": "headquarters",
   "geo_basis": "Apple headquarters, Cupertino",
   "first_seen": "2026-12-15T15:44:00Z",
-  "updated_at": "2026-12-19T20:13:33Z",
+  "updated_at": "2026-12-24T01:19:10Z",
   "country": "United States",
   "review": {
     "state": "passed",

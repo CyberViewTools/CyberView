@@ -1,0 +1,60 @@
+{
+  "job": "followup",
+  "started_at": "2026-12-24T19:26:01Z",
+  "finished_at": "2026-12-24T19:26:29Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "llama.cpp ggml-rpc-server CVE-2026-155920 fix merged OR exploited",
+    "Tenda AC9 CVE-2022-25438 SetIPTVCfg exploited in the wild botnet December 2026"
+  ],
+  "pages_read": [
+    {
+      "url": "https://www.vulncheck.com/advisories/llama-cpp-b12658-through-b13467-out-of-bounds-read-write-via-ggml-rpc-zero-stride-tensor",
+      "title": "VulnCheck advisory, CVE-2026-155920",
+      "used_in": "llama-cpp-rpc-server-cve-2026-155920-2026-12"
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-155920",
+      "title": "CVE Program record, CVE-2026-155920",
+      "used_in": "llama-cpp-rpc-server-cve-2026-155920-2026-12"
+    },
+    {
+      "url": "https://blog.barrack.ai/llama-cpp-rpc-cve-2026-155920-unpatched",
+      "title": "Barrack AI analysis of CVE-2026-155920",
+      "used_in": "llama-cpp-rpc-server-cve-2026-155920-2026-12"
+    },
+    {
+      "url": "https://securitycontext.com/cve/CVE-2022-25438",
+      "title": "securitycontext.com, CVE-2022-25438",
+      "used_in": "tenda-ac9-setiptvcfg-cve-2022-25438-vulncheck-kev-2026-12"
+    }
+  ],
+  "added": [],
+  "updated": [],
+  "unchanged_checked": [
+    {
+      "id": "llama-cpp-rpc-server-cve-2026-155920-2026-12",
+      "url": "https://www.vulncheck.com/advisories/llama-cpp-b12658-through-b13467-out-of-bounds-read-write-via-ggml-rpc-zero-stride-tensor"
+    },
+    {
+      "id": "tenda-ac9-setiptvcfg-cve-2022-25438-vulncheck-kev-2026-12",
+      "url": "https://securitycontext.com/cve/CVE-2022-25438"
+    }
+  ],
+  "unfinished": [],
+  "skipped": [],
+  "open_leads": [
+    {
+      "title": "llama.cpp pull requests 34105 and 35110: watch for a merged fix for CVE-2026-155920",
+      "url": "https://github.com/ggml-org/llama.cpp/pull/35110",
+      "note": "Not opened this run. Barrack AI reports no fix merged as of build b13544 (20 December).",
+      "priority": "medium"
+    }
+  ],
+  "failed_sites": [
+    "feedly.com (403 on the CVE-2022-25438 page)"
+  ],
+  "notes": "Both events unchanged. llama.cpp: VulnCheck advisory and CVE record still give the same affected builds and title mismatch; no fixed version or exploitation stated (CISA ADP SSVC: none). Barrack AI (20 December) says no merged fix and that Ostorlab found no public exploit; the stored record attributes the public exploit code to the Xianzhi analysis, so it was left as is. Tenda: securitycontext.com still shows the VulnCheck listing of 20 December; search found no second source for exploitation and no Tenda advisory. A content search of the saved fuse.mjs list output was refused by permission and not retried, so the stories list was not checked for these two events.",
+  "worker_role": "followup",
+  "worker_model": "sonnet"
+}

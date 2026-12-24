@@ -1,0 +1,33 @@
+{
+  "job": "exploit-analyst-1",
+  "started_at": "2026-12-24T19:26:14Z",
+  "finished_at": "2026-12-24T19:29:00Z",
+  "model": "claude-opus-5-6",
+  "searches": [
+    "CVE-2026-126983 SMB signing AES-GMAC nonce multichannel ADV260003 Microsoft advisory",
+    "Microsoft SMB signing encryption auditing event ID SmbServer Audit SmbClient Audit Windows 11 24H2 Windows Server 2025 client does not support signing encryption"
+  ],
+  "pages_read": [
+    { "url": "https://api.msrc.microsoft.com/sug/v2.0/en-US/vulnerability/ADV260003", "title": "Microsoft ADV260003 (advisory text from the Security Update Guide data service)", "used_in": "CVE-2026-126983" },
+    { "url": "https://api.msrc.microsoft.com/sug/v2.0/en-US/affectedProduct?$filter=cveNumber eq 'ADV260003'", "title": "Microsoft ADV260003 affected products", "used_in": "CVE-2026-126983" },
+    { "url": "https://www.samba.org/samba/security/CVE-2026-126983.html", "title": "Samba advisory CVE-2026-126983", "used_in": "CVE-2026-126983" },
+    { "url": "https://cveawg.mitre.org/api/cve/CVE-2026-126983", "title": "CVE Program record", "used_in": "CVE-2026-126983" },
+    { "url": "https://thehackernews.com/2026/12/microsoft-warns-of-unpatched-smb-flaw.html", "title": "Microsoft warns of unpatched SMB flaw", "used_in": "CVE-2026-126983" },
+    { "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2596947", "title": "Red Hat Bugzilla 2596947", "used_in": "CVE-2026-126983" },
+    { "url": "https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-security", "title": "SMB Security Enhancements", "used_in": "CVE-2026-126983" },
+    { "url": "https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-signing-overview", "title": "Overview of SMB signing", "used_in": "CVE-2026-126983" },
+    { "url": "https://learn.microsoft.com/en-us/windows-server/storage/file-server/configure-smb-client-require-encryption", "title": "Configure the SMB client to require encryption", "used_in": "CVE-2026-126983" },
+    { "url": "https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-signing", "title": "Control SMB signing behavior", "used_in": "" }
+  ],
+  "added": ["CVE-2026-126983"],
+  "updated": [],
+  "skipped": [],
+  "open_leads": [
+    { "title": "Microsoft security update for CVE-2026-126983", "url": "https://msrc.microsoft.com/update-guide/vulnerability/ADV260003", "note": "No fix or release date as of 24 December 2026. When it ships, update fixed_versions and the steps in the analysis.", "priority": "high" }
+  ],
+  "failed_sites": [
+    "msrc.microsoft.com update guide page returned only its title; the same advisory was read from Microsoft's data service",
+    "msrc.microsoft.com CSAF file for ADV260003: 404"
+  ],
+  "notes": "The worker guard refused the required command analyst.mjs check (not on the worker script list), so that check was NOT run by this worker; the file was written against the rules in scripts/lib/validate.mjs and checked only by build.mjs --check, which reports analysis problems as warnings. The final build --check passed and printed no problem for this analysis; the build applies the same checkAnalysis() rules and lists analysis problems first. An earlier build run failed on 2 errors in another worker's file (events/2026-12/colombia-registraduria-hacking-report-fiscalia-2026-12.json); this worker did not touch it and they were gone on the rerun. A directory listing was also refused. The analysis model field is claude-opus-5-5 as the job text prescribes, but the model that ran is claude-opus-5-6: the job text needs updating. No exploit code or proof-of-concept page was opened."
+}

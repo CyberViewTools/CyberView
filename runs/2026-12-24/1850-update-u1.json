@@ -1,0 +1,51 @@
+{
+  "job": "update",
+  "started_at": "2026-12-24T18:50:03Z",
+  "finished_at": "2026-12-24T18:51:11Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "updated": [
+    {
+      "id": "poland-telecom-postal-parcel-locker-cyber-recommendations-2026-12",
+      "what": "Added Telepolis: telecom advice (phishing-resistant MFA, limited vendor remote access, backups). Reworded the postal sentences and action to what Telepolis and CyberDefence24 state in this run."
+    }
+  ],
+  "added": [],
+  "unchanged": [],
+  "unrelated": [],
+  "pages_read": [
+    {
+      "url": "https://www.telepolis.pl/tech/bezpieczenstwo/ministerstwo-cyfryzacji-rekomendacje-cyberbezpieczenstwo-operatorzy",
+      "title": "Cyberatak może odciąć Polaków od Internetu. Rząd reaguje",
+      "used_in": "poland-telecom-postal-parcel-locker-cyber-recommendations-2026-12"
+    },
+    {
+      "url": "https://cyberdefence24.pl/cyberbezpieczenstwo/cyberatak-moze-zatrzymac-dostawy-paczek-sa-nowe-zalecenia-bezpieczenstwa",
+      "title": "CyberDefence24 on the parcel delivery recommendations",
+      "used_in": "poland-telecom-postal-parcel-locker-cyber-recommendations-2026-12"
+    }
+  ],
+  "skipped": [],
+  "open_leads": [
+    {
+      "title": "Tokyo App points: Mainichi report",
+      "url": "https://mainichi.jp/articles/20261224/ddl/k13/040/002000c",
+      "note": "The fetch tool cannot fetch mainichi.jp; recorded unreachable, not worked around.",
+      "priority": "low"
+    },
+    {
+      "title": "Endesa data exposure: RTVE report",
+      "url": "https://www.rtve.es/noticias/20261224/endesa-robo-datos-personales-clientes-ciberataque/17373981.shtml",
+      "note": "The fetch tool cannot fetch www.rtve.es; recorded unreachable, not worked around.",
+      "priority": "low"
+    }
+  ],
+  "failed_sites": [
+    "mainichi.jp",
+    "www.rtve.es",
+    "www.gov.pl (connection reset, three tries without the 60 s and 120 s waits)"
+  ],
+  "notes": "The ministry page on gov.pl could not be reopened in this run; it stays first in sources from the earlier write and review. One Bash call (a leftover redirect to /tmp ahead of two updates.mjs commands) was refused by the worker guard; the redirect was not retried, and the outcomes were recorded with the listed script alone. A validate and flags call printed no problems. build.mjs --check passed.",
+  "worker_role": "updater",
+  "worker_model": "sonnet"
+}

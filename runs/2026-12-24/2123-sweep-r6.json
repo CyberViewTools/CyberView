@@ -1,0 +1,40 @@
+{
+  "job": "researcher",
+  "started_at": "2026-12-24T21:23:27Z",
+  "finished_at": "2026-12-24T21:25:20Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "RailAway SBB Datenabfluss Kunden Mitteilung Technologiepartner Sicherheitslücke 31'000",
+    "RailAway Swiss Federal Railways statement data breach 31,000 customers"
+  ],
+  "pages_read": [
+    {
+      "url": "https://www.trthaber.com/haber/dunya/avrupa-ve-kanadada-72-saatlik-siber-kriz-alarmi-967811.html",
+      "title": "Avrupa ve Kanada'da 72 saatlik siber kriz alarmı",
+      "used_in": ""
+    },
+    {
+      "url": "https://www.tio.ch/svizzera/cronaca/1970383/ffs-dati-railaway-clienti-hackerata",
+      "title": "Hackerata anche RailAway, coinvolti circa 31'000 clienti FFS",
+      "used_in": "sbb-railaway-shop-customer-data-breach-2026-12"
+    }
+  ],
+  "added": [
+    "sbb-railaway-shop-customer-data-breach-2026-12"
+  ],
+  "updated": [],
+  "skipped": [
+    {
+      "title": "Avrupa ve Kanada'da 72 saatlik siber kriz alarmı",
+      "url": "https://www.trthaber.com/haber/dunya/avrupa-ve-kanadada-72-saatlik-siber-kriz-alarmi-967811.html",
+      "reason": "Not an event: feature rounding up earlier incidents and 72-hour preparedness advice; the Orlen attack and the advice are already on file"
+    }
+  ],
+  "open_leads": [],
+  "failed_sites": [
+    "https://news.sbb.ch/ (403)"
+  ],
+  "notes": "RailAway: tio.ch states about 31,000 customers (written there as \"Circa 31'000\"). The figure was left out of the event and records_affected is unset because scripts/lib/validate.mjs does not read the Swiss apostrophe thousands separator, so a word-for-word evidence quote cannot back \"31,000\" and the build would fail. The quote was not altered. Fix the parser (or find a source writing 31,000) and add the figure. Worker guard refused one Bash call that used cat to view docs/schema.md; it was not retried (the other command in that call, a q.mjs get, was rerun on its own).",
+  "worker_role": "researcher",
+  "worker_model": "sonnet"
+}

@@ -10,12 +10,12 @@
   "status": "confirmed",
   "source_tier": "primary",
   "first_seen": "2026-12-09T22:16:46Z",
-  "updated_at": "2026-12-17T08:14:55Z",
+  "updated_at": "2026-12-24T08:46:00Z",
   "pin_type": "hq",
   "validation": {
     "state": "primary",
     "checked_at": "2026-12-09T22:16:46Z",
-    "note": "HashiCorp's own status page states the unauthorized access and the suspension; Aikido Security's report of the updated security bulletin agrees."
+    "note": "HashiCorp's own security bulletin and status page state the unauthorized access and the suspension."
   },
   "surface": {
     "value": "unknown",
@@ -32,10 +32,10 @@
   "lng": -122.4194,
   "geo_basis": "HashiCorp headquarters; the sources do not state a location",
   "title": "HashiCorp suspends HCP Terraform after identifying unauthorized access",
-  "summary": "HashiCorp's status page says it identified unauthorized access within HCP Terraform and suspended the service. HashiCorp says self-managed products are not impacted; per Decipher, a small subset of customers were impacted and notified. Decipher reports HashiCorp's 15 December update says the platform is back online; The Next Web says HashiCorp reported it found no evidence its signing keys were compromised. Aikido says HashiCorp has not said how the attacker got in.",
-  "plain": "HashiCorp says someone gained unauthorized access to its hosted HCP Terraform service and it suspended the service. Per Decipher, HashiCorp's 15 December update says the platform is back online; HashiCorp says self-managed products are not affected.",
-  "exec": "HCP Terraform was suspended after HashiCorp found unauthorized access; Decipher reports HashiCorp's 15 December bulletin update says the platform is back online, and quotes it saying a small subset of customers were impacted.",
-  "action": "As Silicon.fr and Aikido report HashiCorp's recommendations: pin Terraform dependencies using lock files, obtain providers through official channels, temporarily avoid automated upgrades, and review logs for the indicators in HashiCorp's bulletin.",
+  "summary": "HashiCorp reported unauthorized access within HCP Terraform on 9 December, suspended the service and restored it by 15 December. It also reports potentially malicious activity in its CI systems, identified on 5 December, that exposed internal automation credentials, and potential malicious use of customer API tokens in a small subset of HCP Terraform organizations. It says it found no evidence a compromise accessed HCP Terraform customer data, and that self-managed products were not impacted.",
+  "plain": "HashiCorp reported unauthorized access in its hosted HCP Terraform service, suspended it and restored it by 15 December. It says it found no evidence a compromise accessed customer data there.",
+  "exec": "HashiCorp reports potential malicious use of customer API tokens in a small subset of HCP Terraform organizations; the service was suspended, then restored.",
+  "action": "HashiCorp's bulletin advises exporting audit trails before extended retention expires on 28 December, checking logs for its indicators, pinning dependencies with lock files, using official provider channels and, as of 8 December, temporarily avoiding automated upgrades.",
   "tags": [
     "cloud"
   ],
@@ -53,6 +53,12 @@
     }
   ],
   "sources": [
+    {
+      "name": "HashiCorp security bulletin HCSEC-2026-64",
+      "url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-17-2026/78844",
+      "published": "2026-12-07",
+      "read_depth": "full"
+    },
     {
       "name": "The Next Web",
       "url": "https://thenextweb.com/news/hcp-terraform-restored-hashicorp-breach-github-bots",

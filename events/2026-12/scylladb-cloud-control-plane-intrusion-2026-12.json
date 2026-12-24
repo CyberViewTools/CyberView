@@ -2,7 +2,7 @@
   "title": "ScyllaDB says an intruder reached the Scylla Cloud control plane and read customer data",
   "date": "2026-12-16",
   "time_basis": "occurred",
-  "date_note": "ScyllaDB's letter dates the unauthorized access to 16 and 17 December and says it declared the incident on 18 December.",
+  "date_note": "ScyllaDB's letter dates the unauthorized access to 16 and 17 December, its 20 December update to 16 to 18 December; it says it declared the incident on 18 December.",
   "category": "incident",
   "severity": 2,
   "status": "confirmed",
@@ -25,7 +25,7 @@
   "geo_basis": "no location stated on the pages read",
   "pin_type": "none",
   "actor": "",
-  "summary": "ScyllaDB says an intruder reached part of Scylla Cloud's control plane on 16 December and 17 December and read cluster credentials. It says it notified all 11 customers whose data was read, plus the FBI and Israel's National Cyber Directorate. NebuSec, its investigator, says a build-monitor zero-day gave access, private repositories were cloned and the attacker returned 19 December with credentials removed from Jenkins but still valid. ScyllaDB's status page shows resolution on 21 December.",
+  "summary": "ScyllaDB says an intruder reached part of Scylla Cloud's control plane from 16 December to 17 December (18 December, per a later update) and read cluster credentials. It says it notified all 11 customers whose data was read, the FBI and Israel's National Cyber Directorate. Investigator NebuSec says a build-monitor zero-day gave access and the attacker returned 19 December with credentials removed from Jenkins but still valid. ScyllaDB's status page shows resolution on 21 December.",
   "plain": "A company that runs databases in the cloud says an intruder got into its management system and, for some customers, read their data.",
   "exec": "ScyllaDB says an intruder read data on some customers' cloud database clusters; Scylla Cloud users have checks and password changes to do.",
   "action": "ScyllaDB advises Scylla Cloud customers to change every database user password they own, remove unrecognized allowed IP addresses and delete database users or roles they did not create. NebuSec advises searching logs from 14 December for the attacker IPs it lists.",
@@ -77,12 +77,20 @@
   ],
   "evidence": [
     {
+      "url": "https://status.cloud.scylladb.com/incidents/8fs1nfq141x0",
+      "quote": "On 16 and 17 December 2026 (UTC), an unauthorized party used credentials they should not have had to access"
+    },
+    {
       "url": "https://www.scylladb.com/2026/12/19/scylla-cloud-security-incident/",
       "quote": "review the activity of the ScyllaCloud role in your audit logs from December 16 00:00 to December 18 10:00 UTC"
     },
     {
       "url": "https://www.scylladb.com/2026/12/19/scylla-cloud-security-incident/",
       "quote": "Beginning on December 16th, 2026 and continuing on December 17th, an unauthorized actor"
+    },
+    {
+      "url": "https://www.scylladb.com/2026/12/19/scylla-cloud-security-incident/",
+      "quote": "Between 16 and 18 December 2026, an attacker used stolen ScyllaDB credentials to read secrets held in our cloud accounts"
     },
     {
       "url": "https://www.scylladb.com/2026/12/19/scylla-cloud-security-incident/",
@@ -100,13 +108,16 @@
     "note": "ScyllaDB's own letter and the report of NebuSec, the firm ScyllaDB engaged to investigate."
   },
   "first_seen": "2026-12-22T22:33:18Z",
-  "updated_at": "2026-12-24T12:54:39Z",
+  "updated_at": "2026-12-24T13:18:37Z",
   "review": {
-    "state": "passed",
-    "at": "2026-12-23T13:56:25Z",
+    "state": "corrected",
+    "at": "2026-12-24T13:19:11Z",
     "first_at": "2026-12-22T22:38:57Z",
-    "note": "Compared dates, 11 customers, authorities, zero-day entry, return with removed but valid credentials, advice, status and the evidence quotes against the ScyllaDB letter, NebuSec report, status page, The Hacker News and Brandefense",
-    "flags": []
+    "note": "Figure and date: summary and date note gave access as 16 and 17 December only; the 20 December update in the ScyllaDB letter says 16 to 18. Both now stated, with evidence quotes. Compared with letter, status page, NebuSec, The Hacker News, Brandefense and Techinside.",
+    "flags": [],
+    "categories": [
+      "figure"
+    ]
   },
-  "qa_checked_at": "2026-12-23T13:56:25Z"
+  "qa_checked_at": "2026-12-24T13:19:11Z"
 }

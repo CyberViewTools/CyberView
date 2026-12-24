@@ -1,0 +1,89 @@
+{
+  "job": "update",
+  "started_at": "2026-12-24T13:57:30Z",
+  "finished_at": "2026-12-24T13:58:20Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "Govee flaw Azdoufal \"37 million devices\""
+  ],
+  "pages_read": [
+    {
+      "url": "https://www.ancs.tn/fr/solutions-de-contournements",
+      "title": "Solutions de contournements (ANCS)",
+      "used_in": ""
+    },
+    {
+      "url": "https://dailysecurityreview.com/resources/microsoft-warns-of-unpatched-windows-smb-signing-flaw/",
+      "title": "Microsoft Warns of Unpatched Windows SMB Signing Flaw",
+      "used_in": ""
+    },
+    {
+      "url": "https://www.security.nl/posting/967360/Microsoft+waarschuwt+voor+Windows+SMB-lek%2C+werkt+aan+beveiligingsupdate?channel=rss",
+      "title": "Microsoft waarschuwt voor Windows SMB-lek",
+      "used_in": ""
+    },
+    {
+      "url": "https://naslovi.net/2026-12-23/blic/zbog-greske-u-popularnoj-aplikaciji-ugrozeno-37-miliona-uredjaja-hakeri-su-mogli-da-vam-pale-svetla-ukljucuju-kucne-aparate-i-otkriju-gde-zivite/42779355",
+      "title": "Zbog greske u popularnoj aplikaciji ugrozeno 37 miliona uredjaja (lead paragraphs only)",
+      "used_in": ""
+    },
+    {
+      "url": "https://www.svetandroida.cz/govee-bezpecnostni-chyba-15-milionu/",
+      "title": "Svet Androida on Govee",
+      "used_in": "govee-home-app-flaws-researcher-azdoufal-fixed-2026-12"
+    },
+    {
+      "url": "https://www.computerbase.de/news/smart-home/govee-hacker-konnte-nutzer-orten-und-alle-geraete-steuern.100905/",
+      "title": "ComputerBase on Govee",
+      "used_in": "govee-home-app-flaws-researcher-azdoufal-fixed-2026-12"
+    },
+    {
+      "url": "https://www.malwarebytes.com/blog/bugs/2026/12/a-not-so-secret-key-exposed-every-govee-smart-device-on-the-planet",
+      "title": "A not-so-secret key exposed every Govee smart device on the planet",
+      "used_in": "govee-home-app-flaws-researcher-azdoufal-fixed-2026-12"
+    }
+  ],
+  "added": [],
+  "updated": [
+    {
+      "id": "govee-home-app-flaws-researcher-azdoufal-fixed-2026-12",
+      "what": "Added that Azdoufal says he could have accessed 37 million devices, according to Malwarebytes (added as a source, with an evidence quote). Prompted by the naslovi.net page, which is a partial relay and is not cited."
+    }
+  ],
+  "unchanged": [
+    {
+      "id": "microsoft-advisory-smb-aes-gmac-nonce-reuse-unpatched-2026-12",
+      "note": "ANCS, Security.nl and Daily Security Review repeat what is on file."
+    }
+  ],
+  "unrelated": [],
+  "skipped": [],
+  "open_leads": [
+    {
+      "title": "Two records for the same Govee flaw",
+      "url": "https://www.malwarebytes.com/blog/bugs/2026/12/a-not-so-secret-key-exposed-every-govee-smart-device-on-the-planet",
+      "note": "govee-app-hardcoded-key-account-device-access-2026-12 (first seen 18 December, 21:49 UTC) is the same event as govee-home-app-flaws-researcher-azdoufal-fixed-2026-12 (first seen 18 December, 12:38 UTC). Merge the sources into the earlier record and set duplicate_of on the later one. Not done here: the later record is outside this worker's assignment.",
+      "priority": "high"
+    },
+    {
+      "title": "Ikea Thailand customers affected by Yotpo data breach",
+      "url": "https://www.bangkokpost.com/business/general/3378258/ikea-thailand-customers-affected-by-yotpo-data-breach",
+      "note": "Not read: the page redirects automated readers to a paid gateway (HTTP 402). Check for Ikea's own notice against the existing Ikea and Yotpo records.",
+      "priority": "medium"
+    },
+    {
+      "title": "SMB signing flaw: possible TCP 445 restriction advice",
+      "url": "https://msrc.microsoft.com/update-guide/vulnerability/ADV260003",
+      "note": "Daily Security Review says Microsoft recommends restricting TCP port 445 where other mitigations cannot be applied. That page showed a 'HACKED BY' banner and was not relied on. Check against Microsoft's advisory.",
+      "priority": "low"
+    }
+  ],
+  "failed_sites": [
+    "www.scworld.com (403)",
+    "www.blic.rs (fetch tool could not load it)",
+    "www.bangkokpost.com (redirect to paid gateway, 402)"
+  ],
+  "notes": "The worker guard refused one command (a heredoc used to write a script in /tmp); the event was edited with the file editor instead. started_at is the first clock reading of the run, not its true start. validate.mjs and review.mjs leave one warning on the Govee record (possible-duplicate, see open_leads). dailysecurityreview.com showed a 'HACKED BY' banner in its header.",
+  "worker_role": "updater",
+  "worker_model": "sonnet"
+}

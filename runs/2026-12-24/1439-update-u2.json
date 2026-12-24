@@ -1,0 +1,55 @@
+{
+  "job": "update",
+  "started_at": "2026-12-24T14:38:40Z",
+  "finished_at": "2026-12-24T14:39:44Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "pages_read": [],
+  "added": [],
+  "updated": [],
+  "unchanged": [],
+  "unrelated": [],
+  "skipped": [],
+  "open_leads": [
+    {
+      "title": "Casio confirms data breach via third-party provider Yotpo (SC Media)",
+      "url": "https://www.scworld.com/brief/casio-confirms-data-breach-via-third-party-provider-yotpo",
+      "note": "For casio-yotpo-customer-data-2026-12. HTTP 403; not read.",
+      "priority": "low"
+    },
+    {
+      "title": "Casio's Data Breach Traced to a Tool Most Shoppers Never Heard Of (ProPakistani)",
+      "url": "https://propakistani.pk/2026/12/24/casios-data-breach-traced-to-a-tool-most-shoppers-never-heard-of/",
+      "note": "For casio-yotpo-customer-data-2026-12. HTTP 403; not read.",
+      "priority": "low"
+    },
+    {
+      "title": "Casio customer records report (technoc.ir)",
+      "url": "https://technoc.ir/casio-data-breach-1-35-million-customer-records/",
+      "note": "For casio-yotpo-customer-data-2026-12. Connection reset on each of three tries; not read.",
+      "priority": "low"
+    },
+    {
+      "title": "Cyberattaques: Interdiscount et Adecco victimes d'un piratage (tdg.ch)",
+      "url": "https://www.tdg.ch/cyberattaques-interdiscount-et-adecco-victimes-dun-piratage-119950406817",
+      "note": "For interdiscount-order-data-unauthorized-access-2026-12. Redirect loop on each of three tries; not read. The headline also names Adecco, which was not checked.",
+      "priority": "medium"
+    },
+    {
+      "title": "CSB Bank detects unauthorised transactions in suspected cyber incident (Business Standard)",
+      "url": "https://www.business-standard.com/industry/banking/csb-bank-detects-unauthorised-transactions-in-suspected-cyber-incident-126122401112_1.html",
+      "note": "For csb-bank-suspected-cyber-incident-unauthorized-transactions-2026-12, which is single_source. HTTP 403; not read. Another independent account is still worth finding.",
+      "priority": "medium"
+    }
+  ],
+  "failed_sites": [
+    "www.scworld.com (HTTP 403)",
+    "propakistani.pk (HTTP 403)",
+    "technoc.ir (connection reset)",
+    "www.tdg.ch (too many redirects)",
+    "www.business-standard.com (HTTP 403)"
+  ],
+  "notes": "All 5 assigned pages recorded as unreachable; no event changed. 403 pages were not retried or worked around. technoc.ir and tdg.ch were retried twice, but without the 60 s and 120 s waits because the worker guard offers no wait command. node scripts/build.mjs --check passed (hygiene warnings on other events left as they are). started_at is the first clock reading of the run, not its true start.",
+  "worker_role": "updater",
+  "worker_model": "sonnet"
+}

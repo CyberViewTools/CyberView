@@ -1,0 +1,51 @@
+{
+  "job": "researcher",
+  "started_at": "2026-12-24T17:04:23Z",
+  "finished_at": "2026-12-24T17:05:58Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "CVE-2026-159269 mcp-for-stata command injection dofile_path",
+    "SepineTam mcp-for-stata security advisory 1.23.0 OS command injection stata_do"
+  ],
+  "pages_read": [
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-159269",
+      "title": "CVE Program record CVE-2026-159269",
+      "used_in": "sepinetam-mcp-for-stata-cve-2026-159269-command-injection-2026-12"
+    },
+    {
+      "url": "https://globalnews.ca/news/12205755/ikea-canada-data-breach/",
+      "title": "Ikea Canada says customers impacted by personal data breach",
+      "used_in": ""
+    },
+    {
+      "url": "https://securitybrief.com.au/story/google-study-finds-ai-coding-agents-miss-hidden-bugs",
+      "title": "Google study finds AI coding agents miss hidden bugs",
+      "used_in": ""
+    }
+  ],
+  "added": [
+    "sepinetam-mcp-for-stata-cve-2026-159269-command-injection-2026-12"
+  ],
+  "updated": [],
+  "skipped": [
+    {
+      "title": "Ikea Canada says customers impacted by personal data breach",
+      "url": "https://globalnews.ca/news/12205755/ikea-canada-data-breach/",
+      "reason": "already on file: ikea-france-yotpo-customer-data-2026-12 (confirmed, corroborated, already covers the IKEA Canada alert)"
+    },
+    {
+      "title": "Google study finds AI coding agents miss hidden bugs",
+      "url": "https://securitybrief.com.au/story/google-study-finds-ai-coding-agents-miss-hidden-bugs",
+      "reason": "outside CyberView's scope: study of AI coding agent reliability and software quality, not a cyber event"
+    }
+  ],
+  "open_leads": [],
+  "failed_sites": [
+    "https://github.com/SepineTam/mcp-for-stata/releases/tag/v1.23.0 (403)",
+    "https://github.com/SepineTam/mcp-for-stata/pull/101 (403)"
+  ],
+  "notes": "Worker guard refused one command (cat of docs/schema.md); not retried, the file was searched with the Grep tool instead. node scripts/build.mjs --check fails on one error in a file this run did not write: events/2026-12/onyx-xcn-bridge-attack-attempt-2026-12.json (figure-qualifier, \"more than 6 billion\" in summary against \"6000000000\" on the page). The event written by this run passes validate.mjs; review.mjs flags shows only no-cve-meta, which the feeds job fills.",
+  "worker_role": "researcher-deep",
+  "worker_model": "sonnet"
+}

@@ -1,0 +1,36 @@
+{
+  "job": "report review",
+  "started_at": "2026-12-24T15:32:02Z",
+  "finished_at": "2026-12-24T15:33:57Z",
+  "model": "claude-sonnet-5-6",
+  "searches": ["CISA cybersecurity advisory December 23, 2026 joint advisory threat actors"],
+  "pages_read": [
+    {"url": "https://raw.githubusercontent.com/PaloAltoNetworks/Unit42-timely-threat-intel/main/2026-12-22-CVE-2026-128050-in-the-wild-exploitation.txt", "title": "Unit 42 timely threat intel: CVE-2026-128050", "used_in": "unit42-mirth-connect-cve-2026-128050-exploitation-2026-12 (checked, unchanged)"},
+    {"url": "https://www.microsoft.com/en-us/security/blog/2026/12/21/meeting-the-pace-of-ai-powered-attacks-new-agentic-defenses-against-artex/", "title": "Microsoft Security Blog on ARTEX", "used_in": "microsoft-artex-12551-hosts-71-countries-2026-12 (checked, unchanged)"},
+    {"url": "https://www.forescout.com/blog/behind-nemesiis-analysis-of-attacker-arsenal-targeting-iis-and-portainer/", "title": "Forescout: Behind NemesIIS", "used_in": "forescout-nemesiis-attacker-arsenal-iis-portainer-2026-12"},
+    {"url": "https://www.seqrite.com/blog/anatomy-of-a-memory-only-sorry-ransomware-deployment-nemesiis/", "title": "Seqrite: memory-only Sorry ransomware", "used_in": "seqrite-sorry-ransomware-nemesiis-memory-only-2026-12"},
+    {"url": "https://www.reversinglabs.com/blog/threat-researchers-notebook-what-24000-compiled-exploitation-dlls-reveal-about-nemesiis-attacks", "title": "ReversingLabs: compiled NemesIIS DLLs", "used_in": "reversinglabs-nemesiis-24657-compiled-dlls-2026-12 (checked, unchanged)"},
+    {"url": "https://intel.askharis.com/global/ah-gl-2026-008/", "title": "Ask Haris AH-GL-2026-008", "used_in": "askharis-shared-iphone-exploit-service-active-victims-2026-12"},
+    {"url": "https://intel.askharis.com/global/ah-gl-2026-008/AH-GL-2026-008-victims.csv", "title": "Ask Haris victim and indicator CSV", "used_in": "askharis-shared-iphone-exploit-service-active-victims-2026-12 (link only)"},
+    {"url": "https://www.circl.lu/blog/ai-agents-through-the-lens-of-a-network-telescope/", "title": "CIRCL: AI agents through a network telescope", "used_in": "circl-network-telescope-offensive-ai-frameworks-traffic-2026-12"},
+    {"url": "https://unit42.paloaltonetworks.com/dnssec-insights-acm-ccs-2026/", "title": "Unit 42: DNSSEC research", "used_in": "unit42-dnssec-wildcard-cache-poisoning-research-2026-12-22"},
+    {"url": "https://blog.virustotal.com/2026/12/CorunaDarkSwordiOSDec26_0733860851.html", "title": "VirusTotal: Coruna and DarkSword pages", "used_in": "virustotal-coruna-darksword-exploit-pages-871-urls-2026-12 (checked, unchanged)"},
+    {"url": "https://www.hipaajournal.com/october-2026-healthcare-data-breach-report/", "title": "HIPAA Journal October 2026 breach report", "used_in": "none"}
+  ],
+  "added": [],
+  "updated": [
+    "forescout-nemesiis-attacker-arsenal-iis-portainer-2026-12",
+    "seqrite-sorry-ransomware-nemesiis-memory-only-2026-12",
+    "askharis-shared-iphone-exploit-service-active-victims-2026-12",
+    "unit42-dnssec-wildcard-cache-poisoning-research-2026-12-22",
+    "circl-network-telescope-offensive-ai-frameworks-traffic-2026-12"
+  ],
+  "skipped": [
+    {"title": "HIPAA Journal October 2026 healthcare breach report", "url": "https://www.hipaajournal.com/october-2026-healthcare-data-breach-report/", "reason": "Not a government or security vendor original, so no report review was written; the stored report object has publisher_type news, which the schema does not list."}
+  ],
+  "open_leads": [
+    {"title": "report-plan offers HIPAA Journal as a report to upgrade", "url": "https://www.hipaajournal.com/october-2026-healthcare-data-breach-report/", "note": "Decide in code or a follow-up whether its report object should be removed; it will keep returning to the plan.", "priority": "low"}
+  ],
+  "failed_sites": [],
+  "notes": "Plan of 10 items: 5 records improved, 4 checked and left unchanged, 1 skipped. No read_depth was raised to full: the page reader returns summaries and targeted quotes, not whole documents, so all stay summary. Added hunt links (Forescout, Seqrite, Ask Haris CSV), one Ask Haris recommendation, fixed versions in the DNSSEC recommendations and one CIRCL finding with its quote. No stored fact was contradicted, so no correction file. One search found no new CISA advisory dated 23 December. The DNSSEC record keeps a source-published-partial warning (NLnet page shows no date). Refused by the worker guard: cat on the plan file (read with the Read tool instead) and scripts/library-read.mjs --help (not a worker script; not retried)."
+}

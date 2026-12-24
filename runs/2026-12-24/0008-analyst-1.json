@@ -1,0 +1,49 @@
+{
+  "job": "exploit-analyst-1",
+  "started_at": "2026-12-24T00:08:33Z",
+  "finished_at": "2026-12-24T00:12:30Z",
+  "model": "claude-opus-5-6",
+  "searches": [
+    "CVE-2026-155818 Zbtlink WG3526 Z8103AX command injection exploitation",
+    "Sekoia Zbtlink router webapi exploitation botnet honeypot December 2026",
+    "Sekoia blog Zbtlink WG3526 Z8103AX exploited in the wild Jérémy Scion",
+    "FBI CISA advisory compromised small office home office routers mitigations",
+    "CISA NCSC guidance edge devices routers replace unsupported device",
+    "Zbtlink patched firmware V26.08.08 WG3526 security update August 2026",
+    "CVE-2026-155818 CERT government advisory Zbtlink"
+  ],
+  "pages_read": [
+    { "url": "https://www.vulncheck.com/advisories/zbtlink-wg3526-and-z8103ax-webapi-set-wifi-client-unauthenticated-command-injection", "title": "VulnCheck advisory for CVE-2026-155818", "used_in": "CVE-2026-155818" },
+    { "url": "https://cveawg.mitre.org/api/cve/CVE-2026-155818", "title": "CVE Program record", "used_in": "CVE-2026-155818" },
+    { "url": "https://www.cyber.gc.ca/en/guidance/routers-cyber-security-best-practices-itsap80019", "title": "Routers cyber security best practices (ITSAP.80.019)", "used_in": "CVE-2026-155818" },
+    { "url": "https://www.zbtlink.com/pages/download-list-starts-with-wg", "title": "Zbtlink WG firmware list", "used_in": "CVE-2026-155818" },
+    { "url": "https://open.zbtlink.com/devices/z8103ax/", "title": "Zbtlink Z8103AX firmware list", "used_in": "CVE-2026-155818" },
+    { "url": "https://www.zbtlink.com/products/wg3526-smart-wifi-wireless-router-4g-dual-band-gigabit-long-range-router-with-sim-card", "title": "Zbtlink WG3526 product page", "used_in": "CVE-2026-155818" },
+    { "url": "https://www.zbtlink.com/products/z8103ax-outdoor-2975mbps-wifi-6-waterproof-router", "title": "Zbtlink Z8103AX product page", "used_in": "CVE-2026-155818" },
+    { "url": "https://www.vulncheck.com/advisories/zbt-endlessdoors", "title": "VulnCheck ENDLESSDOORS advisory (CVE-2026-66747)", "used_in": "CVE-2026-155818" },
+    { "url": "https://www.vulncheck.com/blog/zbt-endlessdoors", "title": "VulnCheck ENDLESSDOORS research", "used_in": "CVE-2026-155818" },
+    { "url": "https://www.vulncheck.com/advisories/zbtlink-mqwrt-infosrvd-command-injection", "title": "VulnCheck advisory for CVE-2026-74233", "used_in": "" },
+    { "url": "https://www.vulncheck.com/blog/zbt-darklantern-speakingstone", "title": "VulnCheck DARKLANTERN and SPEAKINGSTONE research", "used_in": "" },
+    { "url": "https://techradar.com/pro/security/another-top-router-maker-accused-of-firmware-having-backdoors-chinese-giant-zbtlink-halts-downloads-to-fix-issue", "title": "TechRadar on Zbtlink halting downloads", "used_in": "" },
+    { "url": "https://cvefeed.io/vuln/detail/CVE-2026-155818", "title": "cvefeed.io entry", "used_in": "" },
+    { "url": "https://www.cisa.gov/news-events/directives/bod-26-02-mitigating-risk-end-support-edge-devices", "title": "CISA BOD 26-02", "used_in": "" }
+  ],
+  "added": ["CVE-2026-155818"],
+  "updated": [],
+  "skipped": [
+    { "title": "cvefeed.io fix advice for CVE-2026-155818", "url": "https://cvefeed.io/vuln/detail/CVE-2026-155818", "reason": "It calls WG3526 26.08.08 and Z8103AX 26.08.06 or later the fix, but the VulnCheck advisory lists those versions as affected. Not used, except as a warning in caveats." }
+  ],
+  "open_leads": [
+    { "title": "Sekoia report on Zbtlink exploitation attempts", "url": "https://www.vulncheck.com/advisories/zbtlink-wg3526-and-z8103ax-webapi-set-wifi-client-unauthenticated-command-injection", "note": "VulnCheck credits Sekoia with seeing attempts since late November, but three searches did not find Sekoia's own report. If published, it may give attacker, follow-on activity and indicators.", "priority": "high" },
+    { "title": "Fixed firmware for WG3526 and Z8103AX", "url": "https://open.zbtlink.com/devices/z8103ax/", "note": "No fixed version found. The vendor lists Z8103AX 7.6.7.2 (2026-09-02) beside the affected 26.08.06; no source says whether 7.6.7.2 is affected. The WG list shows only the affected 26.08.08 for WG3526.", "priority": "high" },
+    { "title": "CVE-2026-74233 and CVE-2026-66747 in Zbtlink routers", "url": "https://www.vulncheck.com/advisories/zbtlink-mqwrt-infosrvd-command-injection", "note": "Related Zbtlink flaws from August 2026; a search of the history for zbtlink returned only the CVE-2026-155818 event. VulnCheck lists CVE-2026-74233 as known exploited.", "priority": "medium" }
+  ],
+  "failed_sites": [
+    "https://www.cyber.gov.au (403 on two pages, no answer on a third)",
+    "https://www.incibe.es/en/incibe-cert/early-warning/vulnerabilities/cve-2026-155818 (404)",
+    "https://www.zbtlink.com/pages/firmware-download (404, guessed address; the right page was found)",
+    "https://forewarn.dev/threat/1b6e60a4-2fcc-41d2-a0a1-aa646999535c (only a title loaded)",
+    "https://www.ic3.gov/CSA/2026/260713.pdf (PDF text not readable; opening the saved copy was refused by permission settings and not tried again)"
+  ],
+  "notes": "The analyst check script was refused by the worker guard (scripts/analyst.mjs is not in WORKER_SCRIPTS) and was not retried, so that check did not run here. build --check applies the same checkAnalysis rules and prints analysis problems ahead of all other warnings; it printed none and passed. The guard list and the job text disagree on this script and should be aligned. No Zbtlink security advisory for this flaw was found and no government advisory about it exists in the results. The government source cited is general router guidance from the Canadian Centre for Cyber Security, used for the remote management advice. Confidence is low and the caveats say so. Steps on detection and compromise response beyond the advisory are general practice, not findings from the sources. The model field is claude-opus-5-6, the model that wrote the analysis, rather than the claude-opus-5-5 named in the job text."
+}

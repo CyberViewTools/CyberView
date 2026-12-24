@@ -1,0 +1,31 @@
+{
+  "job": "review",
+  "started_at": "2026-12-24T09:09:13Z",
+  "finished_at": "2026-12-24T09:12:06Z",
+  "model": "claude-sonnet-5-6",
+  "searches": ["Consiglio dei Ministri 22 dicembre 2026 decreto legislativo Cyber Resilience Act Cyber Solidarity Act approvato ACN"],
+  "reviewed": [
+    {"id": "microsoft-advisory-smb-aes-gmac-nonce-reuse-unpatched-2026-12", "verdict": "passed", "note": "Matches the MSRC advisory (read through its API) and The Hacker News."},
+    {"id": "mas-singapore-financial-sector-full-alert-2026-12-23", "verdict": "passed", "note": "Matches Bloomberg Technoz and Medcom."},
+    {"id": "swiss-aep-cash-full-tank-advice-bank-cyberattacks-2026-12-23", "verdict": "corrected", "note": "Title said keep a full fuel tank; the office advises cash enough to pay for groceries and a tank of fuel. Correction file added."},
+    {"id": "italy-cra-cyber-solidarity-decrees-pre-council-2026-12", "verdict": "flagged", "note": "Cybersecurity Italia unreachable (connection reset). Agenda Digitale (AMP page) supports the summary and quotes."}
+  ],
+  "pages_read": [
+    {"url": "https://api.msrc.microsoft.com/sug/v2.0/en-US/vulnerability/ADV260003", "title": "ADV260003", "used_in": "microsoft-advisory-smb-aes-gmac-nonce-reuse-unpatched-2026-12"},
+    {"url": "https://thehackernews.com/2026/12/microsoft-warns-of-unpatched-smb-flaw.html", "title": "The Hacker News", "used_in": "microsoft-advisory-smb-aes-gmac-nonce-reuse-unpatched-2026-12"},
+    {"url": "https://www.bloombergtechnoz.com/detail-news/131508/waspada-serangan-siber-singapura-siapkan-pagar-pertahanan", "title": "Bloomberg Technoz", "used_in": "mas-singapore-financial-sector-full-alert-2026-12-23"},
+    {"url": "https://www.medcom.id/ekonomi/keuangan/aNr1mDPK-singapura-siaga-95-ribu-nasabah-terancam-dampak-serangan-siber", "title": "Medcom", "used_in": "mas-singapore-financial-sector-full-alert-2026-12-23"},
+    {"url": "https://www.bwl.admin.ch/en/further-informations-ict", "title": "Federal Office for National Economic Supply", "used_in": "swiss-aep-cash-full-tank-advice-bank-cyberattacks-2026-12-23"},
+    {"url": "https://www.swissinfo.ch/eng/various/authorities-advise-keeping-cash-reserves-at-home-due-to-cyberattacks/92591882", "title": "SWI swissinfo.ch", "used_in": "swiss-aep-cash-full-tank-advice-bank-cyberattacks-2026-12-23"},
+    {"url": "https://www.laregione.ch/svizzera/svizzera/1970223/banche-benzina-pieno-contanti-attacchi-confederazione-ciberattacchi", "title": "laRegione", "used_in": "swiss-aep-cash-full-tank-advice-bank-cyberattacks-2026-12-23"},
+    {"url": "https://www.agendadigitale.eu/sicurezza/cybersecurity-come-litalia-affronta-il-2027-la-strategia-e-i-decreti/amp/", "title": "Agenda Digitale", "used_in": "italy-cra-cyber-solidarity-decrees-pre-council-2026-12"}
+  ],
+  "added": [],
+  "updated": ["swiss-aep-cash-full-tank-advice-bank-cyberattacks-2026-12-23"],
+  "skipped": [],
+  "open_leads": [
+    {"title": "Italy CRA decrees: recheck the Cybersecurity Italia page", "url": "https://www.cybersecitalia.it/cyber-resilience-act-e-cyber-solidarity-act-sul-tavolo-del-pre-consiglio-dei-ministri-i-due-decreti-legislativi-per-recepire-le-norme-ue/74073/", "note": "Connection reset on every try. The event is dated 17 December although it now reports the 22 December approvals; date-after-seen blocks moving it.", "priority": 2}
+  ],
+  "failed_sites": ["cybersecitalia.it"],
+  "notes": "The worker guard refused one shell loop (expansion inside double quotes); the listed node commands were then run one by one. Moving the Italy event date to 22 December failed the build check (date-after-seen) and was reverted; its correction file says no published change. The Agenda Digitale canonical page shows only the introduction; the AMP page gave the body text."
+}

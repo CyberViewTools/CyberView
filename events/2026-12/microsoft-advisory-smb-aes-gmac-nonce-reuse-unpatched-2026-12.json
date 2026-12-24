@@ -1,73 +1,82 @@
 {
- "id": "microsoft-advisory-smb-aes-gmac-nonce-reuse-unpatched-2026-12",
- "title": "Microsoft warns of an unpatched SMB signing flaw in Windows that lets an interceptor forge messages",
- "category": "vuln",
- "status": "confirmed",
- "severity": 2,
- "date": "2026-12-23",
- "first_seen": "2026-12-24T09:00:00Z",
- "updated_at": "2026-12-24T09:00:00Z",
- "summary": "Microsoft's advisory of 23 December says CVE-2026-126983, a flaw in SMB signing, lets an attacker who can intercept a session signed with AES-GMAC forge messages and read, change or delete the user's files. Microsoft says the flaw is publicly disclosed but not exploited, and it is developing a security update. The Hacker News reports that Windows 11 23H2 through 26H2 and Windows Server 2022 and 2025 are affected.",
- "plain": "Microsoft says a flaw in Windows file sharing could let someone who intercepts the connection read, change or delete a user's files. An update is still being developed.",
- "exec": "Microsoft says the SMB flaw is public and not yet patched; it offers temporary mitigations until a security update ships.",
- "action": "Microsoft advises enforcing SMB encryption, its only recommended option for SMB over RDMA; other choices are removing AES-GMAC from the signing order (not on RDMA systems) or disabling SMB Multichannel.",
- "attack": [
-  "unknown"
- ],
- "products": [
-  "Windows 11",
-  "Windows Server"
- ],
- "tags": [],
- "cves": [
-  "CVE-2026-126983"
- ],
- "sources": [
-  {
-   "name": "Microsoft Security Response Center (ADV260003)",
-   "url": "https://msrc.microsoft.com/update-guide/vulnerability/ADV260003",
-   "published": "2026-12-23",
-   "read_depth": "full"
-  },
-  {
-   "name": "The Hacker News",
-   "url": "https://thehackernews.com/2026/12/microsoft-warns-of-unpatched-smb-flaw.html",
-   "published": "2026-12-24",
-   "read_depth": "full"
-  }
- ],
- "evidence": [
-  {
-   "url": "https://thehackernews.com/2026/12/microsoft-warns-of-unpatched-smb-flaw.html",
-   "quote": "lists five Windows 11 releases, versions 23H2 through 26H2,"
-  },
-  {
-   "url": "https://thehackernews.com/2026/12/microsoft-warns-of-unpatched-smb-flaw.html",
-   "quote": "Windows Server 2022 and 2025, including Server Core installations, as affected."
-  }
- ],
- "validation": {
-  "state": "corroborated",
-  "checked_at": "2026-12-24T09:00:00Z",
-  "note": "Primary source: Microsoft's advisory ADV260003, read through the Security Response Center's own API; The Hacker News reports it too. The same protocol issue is in Samba's advisory, on file with the Samba releases of 10 December."
- },
- "source_tier": "primary",
- "sectors": {
-  "values": [
-   "cross-sector"
+  "title": "Microsoft warns of an unpatched SMB signing flaw in Windows that lets an interceptor forge messages",
+  "category": "vuln",
+  "status": "confirmed",
+  "severity": 2,
+  "date": "2026-12-23",
+  "first_seen": "2026-12-24T09:00:00Z",
+  "updated_at": "2026-12-24T09:00:00Z",
+  "summary": "Microsoft's advisory of 23 December says CVE-2026-126983, a flaw in SMB signing, lets an attacker who can intercept a session signed with AES-GMAC forge messages and read, change or delete the user's files. Microsoft says the flaw is publicly disclosed but not exploited, and it is developing a security update. The Hacker News reports that Windows 11 23H2 through 26H2 and Windows Server 2022 and 2025 are affected.",
+  "plain": "Microsoft says a flaw in Windows file sharing could let someone who intercepts the connection read, change or delete a user's files. An update is still being developed.",
+  "exec": "Microsoft says the SMB flaw is public and not yet patched; it offers temporary mitigations until a security update ships.",
+  "action": "Microsoft advises enforcing SMB encryption, its only recommended option for SMB over RDMA; other choices are removing AES-GMAC from the signing order (not on RDMA systems) or disabling SMB Multichannel.",
+  "attack": [
+    "unknown"
   ],
-  "basis": "inferred"
- },
- "surface": {
-  "value": "endpoint",
-  "basis": "inferred"
- },
- "org": "Microsoft",
- "country": "United States",
- "lat": 47.674,
- "lng": -122.1215,
- "pin_type": "hq",
- "geo_basis": "Microsoft's headquarters in Redmond; the advisory gives no location.",
- "time_basis": "published",
- "date_note": "Microsoft's advisory gives 23 December 2026 as its release date."
+  "products": [
+    "Windows 11",
+    "Windows Server"
+  ],
+  "tags": [],
+  "cves": [
+    "CVE-2026-126983"
+  ],
+  "sources": [
+    {
+      "name": "Microsoft Security Response Center (ADV260003)",
+      "url": "https://msrc.microsoft.com/update-guide/vulnerability/ADV260003",
+      "published": "2026-12-23",
+      "read_depth": "full"
+    },
+    {
+      "name": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/microsoft-warns-of-unpatched-smb-flaw.html",
+      "published": "2026-12-24",
+      "read_depth": "full"
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://thehackernews.com/2026/12/microsoft-warns-of-unpatched-smb-flaw.html",
+      "quote": "lists five Windows 11 releases, versions 23H2 through 26H2,"
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/microsoft-warns-of-unpatched-smb-flaw.html",
+      "quote": "Windows Server 2022 and 2025, including Server Core installations, as affected."
+    }
+  ],
+  "validation": {
+    "state": "corroborated",
+    "checked_at": "2026-12-24T09:00:00Z",
+    "note": "Primary source: Microsoft's advisory ADV260003, read through the Security Response Center's own API; The Hacker News reports it too. The same protocol issue is in Samba's advisory, on file with the Samba releases of 10 December."
+  },
+  "source_tier": "primary",
+  "sectors": {
+    "values": [
+      "cross-sector"
+    ],
+    "basis": "inferred"
+  },
+  "surface": {
+    "value": "endpoint",
+    "basis": "inferred"
+  },
+  "org": "Microsoft",
+  "country": "United States",
+  "lat": 47.674,
+  "lng": -122.1215,
+  "pin_type": "hq",
+  "geo_basis": "Microsoft's headquarters in Redmond; the advisory gives no location.",
+  "time_basis": "published",
+  "date_note": "Microsoft's advisory gives 23 December 2026 as its release date.",
+  "review": {
+    "state": "passed",
+    "at": "2026-12-24T09:11:41Z",
+    "first_at": "2026-12-24T09:11:41Z",
+    "note": "Compared title, 23 December date, CVE, disclosed and not exploited status, mitigations and action against the MSRC advisory (read through its API), and affected versions and both evidence quotes against The Hacker News",
+    "flags": [
+      "no-cve-meta"
+    ]
+  },
+  "qa_checked_at": "2026-12-24T09:11:41Z"
 }

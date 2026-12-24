@@ -1,0 +1,23 @@
+{"job":"review","started_at":"2026-12-24T22:31:00Z","finished_at":"2026-12-24T22:37:14Z","model":"claude-sonnet-5-6","searches":[],
+"reviewed":[
+{"id":"conduent-falcon-claim-2026-12","verdict":"passed","note":"Claim, victim, date, status and severity match ransomware.live and DeXpose; no Conduent statement on either page."},
+{"id":"argo-cd-symlink-git-rce-cve-2026-159562-2026-12","verdict":"passed","note":"Matches VulnCheck advisory and CVE record, including versions, conditions, rating and dates."},
+{"id":"argo-workflows-receiveevent-dos-cve-2026-159555-2026-12","verdict":"passed","note":"Matches three VulnCheck advisories and four CVE records. The records for CVE-2026-159560 and CVE-2026-159561 give 18 September as their public date; date_note refers only to CVE-2026-159555."}
+],
+"pages_read":[
+{"url":"https://www.ransomware.live/id/Q29uZHVlbnQgSW5jb3Jwb3JhdGVkQEZhbGNvbg==","title":"ransomware.live: Conduent Incorporated, Falcon","used_in":"conduent-falcon-claim-2026-12"},
+{"url":"https://www.dexpose.io/falcon-group-targets-conduent-incorporated-in-ransomware-attack/","title":"DeXpose: Falcon group targets Conduent","used_in":"conduent-falcon-claim-2026-12"},
+{"url":"https://www.vulncheck.com/advisories/argo-cd-1.8.0-before-3.4.19-3.5.0-before-3.5.13-and-3.6.0-before-3.6.7-rce-via-symlinks-into-git","title":"VulnCheck: Argo CD RCE via symlinks into .git","used_in":"argo-cd-symlink-git-rce-cve-2026-159562-2026-12"},
+{"url":"https://cveawg.mitre.org/api/cve/CVE-2026-159562","title":"CVE Program record","used_in":"argo-cd-symlink-git-rce-cve-2026-159562-2026-12"},
+{"url":"https://www.vulncheck.com/advisories/argo-workflows-4.0.0-before-4.0.17-and-4.1.0-before-4.1.8-denial-of-service-via-receiveevent-broadcaster-leak","title":"VulnCheck: ReceiveEvent denial of service","used_in":"argo-workflows-receiveevent-dos-cve-2026-159555-2026-12"},
+{"url":"https://www.vulncheck.com/advisories/argo-workflows-4.0.0-before-4.0.17-and-4.1.0-before-4.1.8-unauthenticated-uid-oracle-via-artifact-by-uid-routes","title":"VulnCheck: UID oracle","used_in":"argo-workflows-receiveevent-dos-cve-2026-159555-2026-12"},
+{"url":"https://www.vulncheck.com/advisories/argo-workflows-3.0.0-through-3.7.18-4.0.0-before-4.0.12-and-4.1.0-before-4.1.4-information-disclosure-via-fake-token-in-client-mode","title":"VulnCheck: fake token information disclosure","used_in":"argo-workflows-receiveevent-dos-cve-2026-159555-2026-12"},
+{"url":"https://cveawg.mitre.org/api/cve/CVE-2026-159555","title":"CVE Program record","used_in":"argo-workflows-receiveevent-dos-cve-2026-159555-2026-12"},
+{"url":"https://cveawg.mitre.org/api/cve/CVE-2026-159557","title":"CVE Program record","used_in":"argo-workflows-receiveevent-dos-cve-2026-159555-2026-12"},
+{"url":"https://cveawg.mitre.org/api/cve/CVE-2026-159560","title":"CVE Program record","used_in":"argo-workflows-receiveevent-dos-cve-2026-159555-2026-12"},
+{"url":"https://cveawg.mitre.org/api/cve/CVE-2026-159561","title":"CVE Program record","used_in":"argo-workflows-receiveevent-dos-cve-2026-159555-2026-12"}
+],
+"added":[],"updated":[],"skipped":[],
+"open_leads":[{"title":"Build check fails: invalid sectors value in credibom-external-platform-customer-data-access-2026-12","url":"data/events/2026-12/credibom-external-platform-customer-data-access-2026-12.json","note":"sectors.values has 'finance', which is not on the list (probably 'financial-services'). Not in reviewer 3's assignment, so not edited.","priority":"high"}],
+"failed_sites":[],
+"notes":"node scripts/build.mjs --check failed on 1 error in an event outside this assignment (credibom-external-platform-customer-data-access-2026-12, sectors-value). Invoked no skills; followed the job's steps. One worker guard refusal: a shell loop with variable expansion, replaced by separate commands."}

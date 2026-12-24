@@ -1,0 +1,22 @@
+{
+  "job": "review",
+  "started_at": "2026-12-24T07:50:00Z",
+  "finished_at": "2026-12-24T07:52:13Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "reviewed": [
+    {"id": "trend-micro-japan-1285-cyberattack-damage-cases-2026-12", "verdict": "corrected", "note": "plain said 'a year earlier'; now 'the previous year'. Other checked facts match the Kyodo page."},
+    {"id": "iij-mail-saas-unauthorized-access-2026-11", "verdict": "passed", "note": "Checked against both IIJ notices; the five evidence quotes are on the 24 December report. The two news sources were not reopened (severity 2, no flags)."}
+  ],
+  "pages_read": [
+    {"url": "https://www.kanaloco.jp/news/social/article-1331701.html", "title": "Kanagawa Shimbun (Kyodo) report on Trend Micro tally", "used_in": "trend-micro-japan-1285-cyberattack-damage-cases-2026-12"},
+    {"url": "https://www.iij.ad.jp/news/pressrelease/2026/1130.html", "title": "IIJ notice, 30 November", "used_in": "iij-mail-saas-unauthorized-access-2026-11"},
+    {"url": "https://www.iij.ad.jp/news/pressrelease/2026/1224.html", "title": "IIJ second report, 24 December", "used_in": "iij-mail-saas-unauthorized-access-2026-11"}
+  ],
+  "added": [],
+  "updated": ["trend-micro-japan-1285-cyberattack-damage-cases-2026-12"],
+  "skipped": [],
+  "open_leads": [],
+  "failed_sites": [],
+  "notes": "The figure check does not read full-width digits: the Kyodo page writes the count and day in full-width, so a word-for-word evidence quote fails figure-no-evidence. The quote was left with ASCII digits (same figures). Worth normalizing with NFKC in scripts/lib/validate.mjs. One first command was refused by the worker guard (expansion inside double quotes in a loop); the reads were then run as separate plain commands."
+}

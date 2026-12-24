@@ -23,7 +23,8 @@ const read = (p) => readFileSync(p, "utf8");
 
 // 1. pages
 const SITE = join(ROOT, "site");
-const pages = readdirSync(SITE).filter((f) => f.endsWith(".html")).map((f) => join(SITE, f));
+// the generated pages one folder down (scripts/event-pages.mjs) follow the same rules as every other page
+const pages = ["", "events", "country", "actor", "story"].flatMap((d) => (existsSync(join(SITE, d)) ? readdirSync(join(SITE, d)).filter((f) => f.endsWith(".html")).map((f) => join(SITE, d, f)) : []));
 for (const p of pages) {
   const html = read(p);
   for (const m of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
@@ -32,7 +33,7 @@ for (const p of pages) {
     if (src && /^(https?:)?\/\//i.test(src)) fails.push(`${rel(p)}: script loaded from another site: ${src}`);
   }
   // a canonical link names this page's own address for search engines and loads nothing; it must point at this site
-  for (const m of html.matchAll(/<link\b[^>]*href\s*=\s*"((?:https?:)?\/\/[^"]+)"/gi)) if (!(/^<link rel="canonical" href="https:\/\/cyberview\.tools\/[\w.-]*"$/.test(m[0]))) fails.push(`${rel(p)}: stylesheet or resource from another site: ${m[1]}`);
+  for (const m of html.matchAll(/<link\b[^>]*href\s*=\s*"((?:https?:)?\/\/[^"]+)"/gi)) if (!(/^<link rel="canonical" href="https:\/\/cyberview\.tools\/(?:(?:events|country|actor|story)\/)?[\w.-]*"$/.test(m[0]))) fails.push(`${rel(p)}: stylesheet or resource from another site: ${m[1]}`);
   for (const m of html.matchAll(/\s(on[a-z]+)\s*=\s*["']/gi)) fails.push(`${rel(p)}: inline event handler ${m[1]}= (the CSP blocks it; use addEventListener)`);
   if (/vendor\/supabase\.min\.js/.test(html) && !["account.html", "unsubscribe.html"].includes(p.split("/").pop())) fails.push(`${rel(p)}: only the account pages may load the Supabase library`);
 }

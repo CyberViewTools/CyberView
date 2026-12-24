@@ -4,9 +4,10 @@
   "use strict";
   // not framed by another site (pen test 2026-11-23): GitHub Pages cannot send frame-ancestors, so a framed copy hides
   // itself and tries to take over the top window; this blocks clickjacking of the list and account controls
+  var HERE = document.currentScript && document.currentScript.src || location.href;   // pages one folder down load ../nav.js
   if (window.top !== window.self) { document.documentElement.style.display = "none"; try { window.top.location = window.self.location.href; } catch (e) {} return; }
   // offline copy (sw.js): if the site cannot be reached, the last good pages and data are shown instead of an error
-  try { if ("serviceWorker" in navigator && /^https:$|^http:$/.test(location.protocol)) navigator.serviceWorker.register("sw.js").catch(function () {}); } catch (e) {}
+  try { if ("serviceWorker" in navigator && /^https:$|^http:$/.test(location.protocol)) navigator.serviceWorker.register(new URL("sw.js", HERE).pathname).catch(function () {}); } catch (e) {}
   // tables with class "stack" turn into cards on phones; each cell needs its column name (CSS reads data-label)
   function label(t) { var hs = Array.prototype.map.call(t.querySelectorAll("thead th"), function (h) { return h.textContent.trim(); }); if (!hs.length) return;
     Array.prototype.forEach.call(t.querySelectorAll("tbody tr"), function (tr) { Array.prototype.forEach.call(tr.children, function (td, i) { if (hs[i] && !td.hasAttribute("data-label")) td.setAttribute("data-label", hs[i]); }); }); }
@@ -15,13 +16,13 @@
   function safeUrl(u) { return /^[a-z]+\.html$/.test(u) ? u : "./"; }   // own pages only
   [["tools.html", "Tools", "vulnerabilities.html"]].forEach(function (x) {
     Array.prototype.forEach.call(document.querySelectorAll("nav.sitenav, nav.sheetnav"), function (nav) {
-      if (nav.querySelector('a[href="' + x[0] + '"]')) return;
-      var after = nav.querySelector('a[href="' + x[2] + '"]'), a = document.createElement("a"); a.href = safeUrl(x[0]); a.textContent = x[1];
+      if (nav.querySelector('a[href$="' + x[0] + '"]')) return;
+      var after = nav.querySelector('a[href$="' + x[2] + '"]'), a = document.createElement("a"); a.href = safeUrl(x[0]); a.textContent = x[1];
       if (after) after.parentNode.insertBefore(a, after.nextSibling); else nav.appendChild(a);
     });
   });
-  // Archive and Actors moved under Library (owner, 2026-11-25): a page copy kept from before drops them from the bar
-  Array.prototype.forEach.call(document.querySelectorAll('nav.sitenav a[href="archive.html"], nav.sitenav a[href="actors.html"], nav.sheetnav a[href="archive.html"], nav.sheetnav a[href="actors.html"]'), function (a) { a.parentNode.removeChild(a); });
+  // Community is out of the menu for now (owner, 2026-12-22); Archive and Actors moved under Library (owner, 2026-11-25): a page copy kept from before drops them from the bar
+  Array.prototype.forEach.call(document.querySelectorAll('nav.sitenav a[href="archive.html"], nav.sitenav a[href="actors.html"], nav.sheetnav a[href="archive.html"], nav.sheetnav a[href="actors.html"], nav.sitenav a[href="community.html"], nav.sheetnav a[href="community.html"]'), function (a) { a.parentNode.removeChild(a); });
   if (/(^|\/)(archive|actors)\.html$/.test(location.pathname)) Array.prototype.forEach.call(document.querySelectorAll('nav.sitenav a[href="library.html"], nav.sheetnav a[href="library.html"]'), function (a) { a.setAttribute("aria-current", "page"); });
   var bar = document.querySelector("header.bar, .bar");
   function barh() { if (bar && getComputedStyle(bar).position === "sticky") document.documentElement.style.setProperty("--barh", bar.offsetHeight + "px"); }

@@ -17,7 +17,7 @@ export const CSP = "default-src 'self'; script-src 'self'; style-src 'self' 'uns
 export const LEGAL_PAGES = ["about", "privacy", "terms"];
 // search engines: the pages listed in site/sitemap.xml (written by buildPages), most important first, and the pages
 // kept out of search results (personal account pages; the two "this page moved" stubs carry their own noindex)
-export const SITEMAP = ["", "vulnerabilities.html", "tools.html", "tool-pq.html", "tool-verify.html", "library.html", "trends.html", "tabletop.html", "community.html", "actors.html", "archive.html", "about.html", "access.html", "privacy.html", "terms.html"];
+export const SITEMAP = ["", "vulnerabilities.html", "tools.html", "tool-pq.html", "tool-verify.html", "library.html", "trends.html", "tabletop.html", "actors.html", "archive.html", "about.html", "access.html", "privacy.html", "terms.html"];
 export const NOINDEX = ["account", "unsubscribe"];
 /** The Tools launcher and its app pages: no doc layout, the app styles, their own scripts; a tool page keeps Tools marked in the rail. */
 export const APPS = {
@@ -25,6 +25,8 @@ export const APPS = {
   "tool-pq": { app: true, nav: "tools", styles: ["apps.css"], scripts: ["pq/pq_web.js", "pq-lib.js", "tool-pq.js"], wasm: true },
   "tool-verify": { app: true, nav: "tools", styles: ["apps.css"], scripts: ["tool-verify.js"] },
 };
+/** Pure: the list of sitemaps, sitemap.xml itself. */
+export const sitemapIndex = (day, names) => `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${names.map((n) => `  <sitemap><loc>https://cyberview.tools/${n}</loc><lastmod>${day}</lastmod></sitemap>`).join("\n")}\n</sitemapindex>\n`;
 /** Pages whose records are rebuilt with every data push, so the build day is their real change date. */
 const LIVE = ["", "vulnerabilities.html", "library.html", "trends.html", "actors.html", "archive.html"];
 /** Pure: the sitemap. A page carries a change date only when it is known to be true: the build day for the live pages, the
@@ -84,7 +86,12 @@ export function siteConfig() {
 }
 
 // the site's top bar (owner, 2026-11-25): Actors and the event Archive live under Library (its section links), not in the bar
-export const NAV = [["./", "Map", "index"], ["vulnerabilities.html", "Vulnerabilities", "vulnerabilities"], ["tools.html", "Tools", "tools"], ["library.html", "Library", "library"], ["trends.html", "Trends", "trends"], ["tabletop.html", "Exercise", "tabletop"], ["community.html", "Community", "community"], ["about.html", "About", "about"]];
+export const NAV = [["./", "Map", "index"], ["vulnerabilities.html", "Vulnerabilities", "vulnerabilities"], ["tools.html", "Tools", "tools"], ["library.html", "Library", "library"], ["trends.html", "Trends", "trends"], ["tabletop.html", "Exercise", "tabletop"], ["about.html", "About", "about"]];
+// Community is out of the menu, the sitemap and search results for now (owner, 2026-12-22): it had no posts. The page, its rules
+// and its reviewer stay, reachable by address, so putting it back is one entry here and one in SITEMAP.
+export const OFFMENU = ["community"];
+// the page kinds scripts/event-pages.mjs writes, one folder each
+export const PAGE_KINDS = ["events", "country", "actor", "story"];
 // pages reached from the Library section strip (site/library.html, actors.html, archive.html), no longer in the top bar
 export const LIBNAV = [["actors.html", "Actors in events", "actors"], ["archive.html", "Event archive", "archive"]];
 export const navMarkup = (cur, cls) => `<nav class="${cls}" aria-label="Site">` + NAV.map(([h, t, k]) => `<a href="${h}"${k === cur ? ' aria-current="page"' : ""}>${t}</a>`).join("") + "</nav>";
@@ -266,7 +273,10 @@ export async function buildPages() {
   // the page list for search engines (robots.txt points at it); every page in it must exist
   const missing = SITEMAP.filter((p) => p && !existsSync(join(ROOT, "site", p)));
   if (missing.length) throw new Error("sitemap: page(s) listed in SITEMAP do not exist: " + missing.join(", "));
-  writeFileSync(join(ROOT, "site", "sitemap.xml"), sitemapXml(new Date().toISOString().slice(0, 10), cfg.legal_updated));
+  // sitemap.xml is the list of lists; scripts/event-pages.mjs adds its own once its pages are written
+  const today = new Date().toISOString().slice(0, 10);
+  writeFileSync(join(ROOT, "site", "sitemap-pages.xml"), sitemapXml(today, cfg.legal_updated));
+  writeFileSync(join(ROOT, "site", "sitemap.xml"), sitemapIndex(today, ["sitemap-pages.xml"]));
   out.push("sitemap.xml");
   return out;
 }

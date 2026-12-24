@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 import { SITEMAP, sitemapXml, fullTitle, render, footer } from "../../scripts/pages.mjs";
 const root = new URL("../../", import.meta.url), read = (p) => readFileSync(new URL(p, root), "utf8");
 const HOME = JSON.parse(read("config/about.json")).pages.index;
-const HAND = ["index", "vulnerabilities", "library", "trends", "tabletop", "community", "actors", "archive"], MADE = ["tools", "tool-pq", "tool-verify", "about", "access", "privacy", "terms"];
+const HAND = ["index", "vulnerabilities", "library", "trends", "tabletop", "actors", "archive"], MADE = ["tools", "tool-pq", "tool-verify", "about", "access", "privacy", "terms"];
 const meta = (h) => (h.match(/<meta name="description" content="([^"]*)"/) || [])[1] || "";
 
 test("home page: the heading and the intro say what CyberView is, in visible text", () => {

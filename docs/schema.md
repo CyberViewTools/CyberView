@@ -23,7 +23,7 @@ Where it lives: every path below that starts with `data/` is a file on the `data
 | surface | from 22 Nov 2026 | `{value, basis}`: the way in (an incident) or the kind of system the flaw is in: `edge-appliance` (internet-facing VPN, firewall, gateway), `web-app`, `email-phishing`, `endpoint` (computers, servers, browsers), `cloud-saas`, `supply-chain` (supplier, MSP, package, update channel), `ot-ics`, `identity` (credentials, MFA, SSO), `mobile`, `physical-insider`, `unknown`; `basis` as for sectors. Without both fields the analysis views, trends and status coverage fall back to keywords and say so; `node scripts/classify.mjs` backfills older events |
 | lat, lng | | numbers, or null when unknown |
 | geo_basis | | what the pin location is based on |
-| pin_type | | `victim`, `hq`, `agency`, `actor`, `researcher`, `country`, `none` |
+| pin_type | | `victim`, `hq`, `agency`, `actor`, `researcher`, `country`, `none`. The build turns it into `loc` (scripts/lib/place.mjs). Leave lat and lng out when no place is known: never 0, 0 |
 | actor | | as named by the sources, else empty |
 | summary | | 2 to 4 sentences, at most 75 words |
 | plain | | non-technical, at most 240 characters |

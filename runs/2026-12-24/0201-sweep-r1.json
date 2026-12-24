@@ -1,0 +1,81 @@
+{
+  "job": "sweep-researcher-1",
+  "started_at": "2026-12-24T02:01:52Z",
+  "finished_at": "2026-12-24T02:03:55Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "Forgejo security release 17.0.5 15.0.15 pull_request_target exploited secrets Codeberg December 2026",
+    "Forgejo Actions vulnerability fixed release exploited in the wild CVE-2026-159194"
+  ],
+  "pages_read": [
+    {
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-159194",
+      "title": "CVE-2026-159194 record (read via cveawg.mitre.org)",
+      "used_in": "codeberg-forgejo-actions-unpatched-flaw-exploited-2026-12"
+    },
+    {
+      "url": "https://brandefense.io/security-news/forgejo-pull-request-workflow-flaw/",
+      "title": "Forgejo Workflow Flaw Exploited via Pull Requests",
+      "used_in": "codeberg-forgejo-actions-unpatched-flaw-exploited-2026-12"
+    },
+    {
+      "url": "https://www.privacyaffairs.com/forgejo-codeberg-unpatched-flaw/",
+      "title": "Privacy Affairs on the Forgejo/Codeberg flaw",
+      "used_in": "codeberg-forgejo-actions-unpatched-flaw-exploited-2026-12"
+    },
+    {
+      "url": "https://social.anoxinon.de/@Codeberg/117831508891479730",
+      "title": "Codeberg post (only the opening loaded)",
+      "used_in": "codeberg-forgejo-actions-unpatched-flaw-exploited-2026-12"
+    },
+    {
+      "url": "https://forgejo.org/releases/",
+      "title": "Forgejo releases",
+      "used_in": ""
+    },
+    {
+      "url": "https://code.forgejo.org/forgejo/forgejo/releases/tag/v17.0.5",
+      "title": "Forgejo v17.0.5 release tag",
+      "used_in": ""
+    },
+    {
+      "url": "https://code.forgejo.org/forgejo/forgejo/releases/tag/v15.0.15",
+      "title": "Forgejo v15.0.15 release tag",
+      "used_in": ""
+    },
+    {
+      "url": "https://seclists.org/oss-sec/2026/q4/1308",
+      "title": "CVE-2026-130487: JSON::YY stack exhaustion",
+      "used_in": ""
+    },
+    {
+      "url": "https://www.digitimes.com/news/a20261223PD226/cht-cybersecurity-automation-equipment-5g.html",
+      "title": "AI attacks drive enterprise cybersecurity upgrades, CHT says (paywalled)",
+      "used_in": ""
+    }
+  ],
+  "added": [],
+  "updated": [
+    "codeberg-forgejo-actions-unpatched-flaw-exploited-2026-12"
+  ],
+  "skipped": [
+    {
+      "title": "CVE-2026-130487: JSON::YY stack exhaustion",
+      "url": "https://seclists.org/oss-sec/2026/q4/1308",
+      "reason": "Denial of service in a Perl module, fixed in 0.07; no exploitation, public exploit code, urgent notice or wide use stated"
+    },
+    {
+      "title": "AI attacks drive enterprise cybersecurity upgrades, CHT says",
+      "url": "https://www.digitimes.com/news/a20261223PD226/cht-cybersecurity-automation-equipment-5g.html",
+      "reason": "Company market commentary; paywalled; no incident, report or investment stated"
+    }
+  ],
+  "open_leads": [],
+  "failed_sites": [
+    "codeberg.org (429 on release notes and security-announcements)",
+    "floss.social (403, not retried)"
+  ],
+  "notes": "Worker guard refused one Bash call (a heredoc redirection used to edit the event); not retried, the file was edited with the Write and Edit tools instead. Forgejo release tag pages are rejected as listing sources by the validator, so the release date was left out. Codeberg 429s were not waited out; the CVE record carries the affected versions.",
+  "worker_role": "researcher-deep",
+  "worker_model": "sonnet"
+}

@@ -1,0 +1,35 @@
+{
+  "job": "analyst-1",
+  "started_at": "2026-12-24T09:01:28Z",
+  "finished_at": "2026-12-24T09:04:30Z",
+  "model": "claude-opus-5-6",
+  "searches": [
+    "facileManager 6.0.11 release security SSH private key admin-servers advisory changelog",
+    "Platypush 1.4.2 release security path traversal resource_dirs advisory changelog"
+  ],
+  "pages_read": [
+    { "url": "https://cwasecurity.com/research/facilemanager-ghsa-5v84-fh5m-7446/", "title": "CWA Security: facileManager SSH key exposure", "used_in": "CVE-2026-159152" },
+    { "url": "https://www.vulncheck.com/advisories/facilemanager-before-6.0.11-missing-authentication-via-admin-servers-php-ssh-parameter", "title": "VulnCheck: facileManager before 6.0.11", "used_in": "CVE-2026-159152" },
+    { "url": "https://cveawg.mitre.org/api/cve/CVE-2026-159152", "title": "CVE record", "used_in": "CVE-2026-159152" },
+    { "url": "https://www.facilemanager.com/version-history/", "title": "facileManager version history", "used_in": "CVE-2026-159152" },
+    { "url": "https://docs.facilemanager.com/getting-started/update/", "title": "facileManager documentation: updating", "used_in": "CVE-2026-159152" },
+    { "url": "https://docs.facilemanager.com/getting-started/basic-install/", "title": "facileManager documentation: installation", "used_in": "CVE-2026-159152" },
+    { "url": "https://docs.facilemanager.com/admin/servers/", "title": "facileManager documentation: server interaction", "used_in": "" },
+    { "url": "https://www.facilemanager.com/download/", "title": "facileManager download", "used_in": "" },
+    { "url": "https://cwasecurity.com/research/platypush-ghsa-8722-g7jc-8v8r/", "title": "CWA Security: Platypush path traversal", "used_in": "CVE-2026-159153" },
+    { "url": "https://www.vulncheck.com/advisories/platypush-before-1.4.2-unauthenticated-path-traversal-via-resources-route", "title": "VulnCheck: Platypush before 1.4.2", "used_in": "CVE-2026-159153" },
+    { "url": "https://cveawg.mitre.org/api/cve/CVE-2026-159153", "title": "CVE record", "used_in": "CVE-2026-159153" },
+    { "url": "https://docs.platypush.tech/platypush/backend/http.html", "title": "Platypush documentation: HTTP backend", "used_in": "CVE-2026-159153" },
+    { "url": "https://pypi.org/project/platypush/", "title": "Platypush on PyPI", "used_in": "CVE-2026-159153" }
+  ],
+  "added": ["CVE-2026-159152", "CVE-2026-159153"],
+  "updated": [],
+  "skipped": [],
+  "open_leads": [
+    { "title": "facileManager GitHub advisory GHSA-5v84-fh5m-7446", "url": "https://github.com/facileManager/facileManager/security/advisories/GHSA-5v84-fh5m-7446", "note": "Not read. A first request to github.com, at a guessed address with the wrong owner name, answered 403, so GitHub was not tried again. It could raise confidence to high.", "priority": "medium" },
+    { "title": "Platypush GitHub advisory GHSA-8722-g7jc-8v8r", "url": "https://github.com/blacklight/platypush/security/advisories/GHSA-8722-g7jc-8v8r", "note": "Not tried, after the 403 from github.com above. It could settle whether 1.4.2 changes how session tokens are stored.", "priority": "medium" },
+    { "title": "Other flaws fixed in facileManager 6.0.11", "url": "https://www.facilemanager.com/version-history/", "note": "The vendor lists six security fixes with CVE numbers still to come, including SQL injection with authentication bypass, PHP file inclusion and command injection, all without login. The map event names only the SSH key flaw.", "priority": "high" }
+  ],
+  "failed_sites": ["github.com (403)", "git.platypush.tech (access denied by its bot protection)"],
+  "notes": "Pages were read through a summarizing fetch tool, so read_depth is summary. The job text names model claude-opus-5-5; the model that ran is claude-opus-5-6 and is recorded as such. The Platypush vendor advisory could not be read, so that analysis rests on the CVE Program record, as the CVE RECORDS rule allows, with confidence medium. The CWA Security pages contain proof-of-concept sections; only their prose was used. Neither CVE is in the known exploited list on file. Priority is immediate for both because exploit code is public and the attacks need no login. The worker guard refused 'node scripts/analyst.mjs check' (not a worker script), so that check was not run; the limits in scripts/lib/validate.mjs were checked by reading and searching instead, along with 'node scripts/build.mjs --check'."
+}

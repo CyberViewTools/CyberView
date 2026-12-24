@@ -1,0 +1,55 @@
+{
+  "job": "updater",
+  "batch": "u2",
+  "started_at": "2026-12-24T09:01:38Z",
+  "finished_at": "2026-12-24T09:01:38Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "pages_read": [
+    {
+      "url": "https://www.xataka.com/seguridad/endesa-empezo-2026-ciberataque-va-a-cerrar-acceso-no-autorizado-nombre-telefono-dni-robados",
+      "title": "Xataka on unauthorized access to Endesa customer data",
+      "used_in": ""
+    },
+    {
+      "url": "https://www.telecinco.es/noticias/economia/20261224/segundo-ciberataque-endesa-tarda-dos-semana-comunicacion-fallo-seguridad-datos-personales-clientes_18_021047525.html",
+      "title": "Telecinco on a second Endesa security incident in 2026",
+      "used_in": ""
+    },
+    {
+      "url": "https://executivedigest.sapo.pt/endesa-volta-a-sofrer-ciberataque-e-bloqueia-acesso-a-plataforma-de-clientes/",
+      "title": "Executive Digest on the Endesa platform suspension (reread to compare incidents)",
+      "used_in": ""
+    }
+  ],
+  "added": [],
+  "updated": [],
+  "unchanged": [],
+  "unrelated": [
+    {
+      "id": "endesa-my-endesa-platform-suspended-cyber-incident-2026-12-23",
+      "urls": [
+        "https://www.xataka.com/seguridad/endesa-empezo-2026-ciberataque-va-a-cerrar-acceso-no-autorizado-nombre-telefono-dni-robados",
+        "https://www.telecinco.es/noticias/economia/20261224/segundo-ciberataque-endesa-tarda-dos-semana-comunicacion-fallo-seguridad-datos-personales-clientes_18_021047525.html"
+      ]
+    }
+  ],
+  "skipped": [],
+  "open_leads": [
+    {
+      "title": "Endesa: unauthorized access to customer names, phone numbers, email addresses and national ID numbers through a digital contract signing provider, learned of on 9 December",
+      "url": "https://www.telecinco.es/noticias/economia/20261224/segundo-ciberataque-endesa-tarda-dos-semana-comunicacion-fallo-seguridad-datos-personales-clientes_18_021047525.html",
+      "note": "Appears to be a separate incident from the My Endesa platform suspension on file, so it needs its own event. Also reported by Xataka (https://www.xataka.com/seguridad/endesa-empezo-2026-ciberataque-va-a-cerrar-acceso-no-autorizado-nombre-telefono-dni-robados), which cites a customer letter reported by BandaAncha. Not written here: updater job handles assigned events only.",
+      "priority": "high"
+    }
+  ],
+  "failed_sites": [
+    "it.chosun.com (fetch tool cannot read it)",
+    "www.hani.co.kr (fetch tool cannot read it)",
+    "biz.chosun.com (fetch tool cannot read it)",
+    "www.ithome.com.tw (HTTP 403)"
+  ],
+  "notes": "Unreachable: 3 pages for the Bank of Korea event and 1 for the KHNP event; none of those events was changed. The worker guard refused one first command (a shell loop with substitution, to read the three records); the records were then read with the plain q.mjs get command named in step 1. build.mjs --check passed; its warnings shown were for events outside this assignment.",
+  "worker_role": "updater",
+  "worker_model": "sonnet"
+}

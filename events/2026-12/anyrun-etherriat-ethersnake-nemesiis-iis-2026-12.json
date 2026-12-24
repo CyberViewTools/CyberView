@@ -38,7 +38,7 @@
   "cves": [
     "CVE-2026-142748"
   ],
-  "summary": "ANY.RUN reports that attackers exploiting NemesIIS (CVE-2026-142748) run an encoded PowerShell command on internet-facing IIS servers. It downloads a loader that installs EtherSnake, a Python backdoor that reads its command-and-control address from an Ethereum smart contract and runs operator-supplied Python code. According to ANY.RUN, one transaction can change that address, so blocklists alone may leave gaps. It says none of its findings identifies the operator.",
+  "summary": "ANY.RUN reports that attackers exploiting NemesIIS (CVE-2026-142748) on internet-facing IIS servers use encoded PowerShell to install EtherSnake, a Python backdoor that reads its command-and-control address from an Ethereum smart contract. Huntress separately reported a Python backdoor doing the same, without using that name. According to ANY.RUN, one transaction can change the address, so blocklists alone may leave gaps. It says none of its findings identifies the operator.",
   "plain": "ANY.RUN says attackers using the NemesIIS flaw install a backdoor on web servers that can change where it takes orders from, using an Ethereum smart contract.",
   "exec": "ANY.RUN says one transaction can change the backdoor's control address, so blocklists alone may leave gaps.",
   "action": "ANY.RUN advises reviewing telemetry from 9 December on exposed IIS servers, including patched ones, hunting for w3wp.exe launching cmd.exe or PowerShell, and not relying only on blocklists.",
@@ -48,17 +48,21 @@
       "url": "https://any.run/cybersecurity-blog/nemesiis-ethersnake-backdoor/",
       "published": "2026-12-17",
       "read_depth": "full"
+    },
+    {
+      "name": "Huntress",
+      "url": "https://huntress.com/blog/nemesiis-exploitation-iis-aspnet"
     }
   ],
   "evidence": [],
   "source_tier": "established",
   "validation": {
-    "state": "single_source",
-    "checked_at": "2026-12-23T16:42:55Z",
-    "note": "Only ANY.RUN's research is cited. Field Effect's 10 December page lists the smart-contract backdoor as reported by others and not observed by Field Effect, so it is not independent confirmation."
+    "state": "corroborated",
+    "checked_at": "2026-12-24T07:57:00Z",
+    "note": "ANY.RUN and Huntress each report from their own research a Python backdoor on NemesIIS-attacked IIS servers that reads its C2 address from an Ethereum smart contract. Only ANY.RUN names it EtherSnake."
   },
   "first_seen": "2026-12-17T13:41:00Z",
-  "updated_at": "2026-12-23T16:42:55Z",
+  "updated_at": "2026-12-24T07:57:00Z",
   "review": {
     "state": "corrected",
     "at": "2026-12-23T16:43:05Z",

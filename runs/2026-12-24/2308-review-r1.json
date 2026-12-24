@@ -1,0 +1,33 @@
+{
+  "job": "reviewer",
+  "started_at": "2026-12-24T23:03:00Z",
+  "finished_at": "2026-12-24T23:08:30Z",
+  "model": "claude-sonnet-5-6",
+  "reviewed": [
+    {"id": "d-link-dir-be3602-cve-2026-159291-uhttpd-ubus-improper-authentication-2026-12", "verdict": "passed", "note": "Matches the CVE record."},
+    {"id": "d-link-dir-be3602-cve-2026-159293-uhttpd-xss-2026-12", "verdict": "passed", "note": "Matches both CVE records."},
+    {"id": "argo-cd-symlink-git-rce-cve-2026-159562-2026-12", "verdict": "corrected", "note": "date: 24 December changed to 15 December, the day the CVE record gives for the flaw being made public. This puts the event outside the seven-day map window."},
+    {"id": "argo-workflows-receiveevent-dos-cve-2026-159555-2026-12", "verdict": "passed", "note": "Matches the three VulnCheck advisories and four CVE records. The records give 18 September as the public date for CVE-2026-159560 and CVE-2026-159561."}
+  ],
+  "searches": [],
+  "pages_read": [
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-159291", "title": "CVE-2026-159291 record", "used_in": "d-link-dir-be3602-cve-2026-159291-uhttpd-ubus-improper-authentication-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-159293", "title": "CVE-2026-159293 record", "used_in": "d-link-dir-be3602-cve-2026-159293-uhttpd-xss-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-159292", "title": "CVE-2026-159292 record", "used_in": "d-link-dir-be3602-cve-2026-159293-uhttpd-xss-2026-12"},
+    {"url": "https://www.vulncheck.com/advisories/argo-cd-1.8.0-before-3.4.19-3.5.0-before-3.5.13-and-3.6.0-before-3.6.7-rce-via-symlinks-into-git", "title": "VulnCheck Argo CD advisory", "used_in": "argo-cd-symlink-git-rce-cve-2026-159562-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-159562", "title": "CVE-2026-159562 record", "used_in": "argo-cd-symlink-git-rce-cve-2026-159562-2026-12"},
+    {"url": "https://www.vulncheck.com/advisories/argo-workflows-4.0.0-before-4.0.17-and-4.1.0-before-4.1.8-denial-of-service-via-receiveevent-broadcaster-leak", "title": "VulnCheck Argo Workflows denial of service advisory", "used_in": "argo-workflows-receiveevent-dos-cve-2026-159555-2026-12"},
+    {"url": "https://www.vulncheck.com/advisories/argo-workflows-4.0.0-before-4.0.17-and-4.1.0-before-4.1.8-unauthenticated-uid-oracle-via-artifact-by-uid-routes", "title": "VulnCheck Argo Workflows UID oracle advisory", "used_in": "argo-workflows-receiveevent-dos-cve-2026-159555-2026-12"},
+    {"url": "https://www.vulncheck.com/advisories/argo-workflows-3.0.0-through-3.7.18-4.0.0-before-4.0.12-and-4.1.0-before-4.1.4-information-disclosure-via-fake-token-in-client-mode", "title": "VulnCheck Argo Workflows fake token advisory", "used_in": "argo-workflows-receiveevent-dos-cve-2026-159555-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-159555", "title": "CVE-2026-159555 record", "used_in": "argo-workflows-receiveevent-dos-cve-2026-159555-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-159557", "title": "CVE-2026-159557 record", "used_in": "argo-workflows-receiveevent-dos-cve-2026-159555-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-159560", "title": "CVE-2026-159560 record", "used_in": "argo-workflows-receiveevent-dos-cve-2026-159555-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-159561", "title": "CVE-2026-159561 record", "used_in": "argo-workflows-receiveevent-dos-cve-2026-159555-2026-12"}
+  ],
+  "added": [],
+  "updated": ["argo-cd-symlink-git-rce-cve-2026-159562-2026-12"],
+  "skipped": [],
+  "open_leads": [],
+  "failed_sites": [],
+  "notes": "One command using shell expansion was refused by the worker guard; the same checks were then run as separate commands. build.mjs --check passed with hygiene warnings on other events."
+}

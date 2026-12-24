@@ -1,5 +1,5 @@
 {
-  "action": "PowerDNS advises upgrading Authoritative Server to 4.9.19, 5.0.9 or 5.1.6 and DNSdist to 2.1.4 or 2.0.12; its advisories also list workarounds, such as only letting trusted clients reach the internal webserver.",
+  "action": "PowerDNS recommends Authoritative Server 4.9.21, 5.0.11 or 5.1.8 over the earlier fixed releases; its DNSdist advisory gives fixes in 2.1.4 and 2.0.12. Its advisories also list workarounds, such as only letting trusted clients reach the internal webserver.",
   "attack": [],
   "category": "vuln",
   "country": "Netherlands",
@@ -16,8 +16,8 @@
     "CVE-2026-124728"
   ],
   "date": "2026-11-26",
-  "date_note": "The oss-security post carrying the advisory is dated 26 November; the page gives no earlier day.",
-  "exec": "PowerDNS published an advisory for multiple issues in Authoritative Server; the vendor says patched versions are available.",
+  "date_note": "PowerDNS announced the advisory and fixed releases on 26 November; the advisory entries carry a 12 November date.",
+  "exec": "PowerDNS published an advisory for multiple issues in Authoritative Server and released versions that fix them.",
   "first_seen": "2026-11-27T14:03:00Z",
   "geo_basis": "approximate vendor country; the advisory page read does not state a location",
   "lat": 52.1326,
@@ -25,7 +25,7 @@
   "org": "PowerDNS",
   "pin_type": "hq",
   "place": "Netherlands",
-  "plain": "PowerDNS has published security fixes for several flaws in its Authoritative Server DNS software. No exploitation is mentioned in the advisory text read.",
+  "plain": "PowerDNS has published security fixes for several flaws in its Authoritative Server DNS software.",
   "products": [
     "PowerDNS Authoritative Server",
     "PowerDNS DNSdist"
@@ -34,6 +34,18 @@
   "severity": 2,
   "source_tier": "primary",
   "sources": [
+    {
+      "name": "PowerDNS Blog: advisory 2026-14",
+      "url": "https://blog.powerdns.com/2026/11/26/powerdns-security-advisory-2026-14-for-powerdns-authoritative-server",
+      "published": "2026-11-26",
+      "read_depth": "full"
+    },
+    {
+      "name": "PowerDNS Blog: 4.9.21, 5.0.11 and 5.1.8 releases",
+      "url": "https://blog.powerdns.com/2026/12/14/powerdns-authoritative-server-4.9.21-5.0.11-and-5.1.8-released",
+      "published": "2026-12-14",
+      "read_depth": "full"
+    },
     {
       "name": "PowerDNS Security Advisory 2026-14 (oss-security)",
       "url": "https://seclists.org/oss-sec/2026/q4/898",
@@ -54,15 +66,21 @@
     }
   ],
   "status": "confirmed",
-  "summary": "PowerDNS Security Advisory 2026-14 covers multiple Authoritative Server issues, each with a CVE, fixed in 4.9.19, 5.0.9 and 5.1.6; the LMDB fix is only in 5.1.6, the Views fix in 5.0.9 and 5.1.6. It lists workarounds for most issues, none for the TSIG one. PowerDNS's DNSdist advisory 2026-15 shows CVE-2026-123756 also affects DNSdist, fixed in 2.0.12 and 2.1.4. Debian's DSA-6672-1 updates trixie's pdns to 4.9.20-0+deb13u1.",
+  "evidence": [
+    {
+      "url": "https://blog.powerdns.com/2026/11/26/powerdns-security-advisory-2026-14-for-powerdns-authoritative-server",
+      "quote": "releases 4.9.19, 5.0.9 and 5.1.6 had to be skipped"
+    }
+  ],
+  "summary": "PowerDNS Security Advisory 2026-14 covers multiple Authoritative Server issues, each with a CVE. PowerDNS released fixes in 4.9.20, 5.0.10 and 5.1.7, saying 4.9.19, 5.0.9 and 5.1.6, which the advisory text names, had to be skipped. PowerDNS's DNSdist advisory 2026-15 shows CVE-2026-123756 also affects DNSdist, fixed in 2.0.12 and 2.1.4. Debian's DSA-6672-1 updates trixie's pdns to 4.9.20-0+deb13u1.",
   "tags": [],
   "time_basis": "published",
-  "title": "PowerDNS publishes advisory 2026-14: multiple issues fixed in Authoritative Server 4.9.19, 5.0.9 and 5.1.6",
-  "updated_at": "2026-12-24T04:06:01Z",
+  "title": "PowerDNS advisory 2026-14: multiple Authoritative Server issues fixed in 4.9.20, 5.0.10 and 5.1.7",
+  "updated_at": "2026-12-24T04:12:15Z",
   "validation": {
     "state": "single_source",
-    "checked_at": "2026-12-24T04:06:01Z",
-    "note": "The Authoritative Server fixes rest on the vendor advisory posted to oss-security; the DNSdist advisory was read for the shared CVE-2026-123756 and Debian's DSA-6672-1 for its pdns update."
+    "checked_at": "2026-12-24T04:12:15Z",
+    "note": "The Authoritative Server fixes rest on PowerDNS's own blog and advisory; the DNSdist advisory was read for the shared CVE-2026-123756 and Debian's DSA-6672-1 for its pdns update."
   },
   "sectors": {
     "values": [
@@ -75,13 +93,18 @@
     "basis": "inferred"
   },
   "review": {
-    "state": "passed",
-    "at": "2026-11-29T15:38:34Z",
+    "state": "corrected",
+    "at": "2026-12-24T04:12:40Z",
     "first_at": "2026-11-27T14:11:16Z",
-    "note": "Compared 10 CVEs, fixed versions, workarounds, no TSIG workaround, date against advisory",
-    "flags": []
+    "note": "figure: the fixed versions were 4.9.19, 5.0.9 and 5.1.6, which PowerDNS says had to be skipped; title, summary and action now give the released 4.9.20, 5.0.10 and 5.1.7 and the later recommended 4.9.21, 5.0.11 and 5.1.8. Also removed an unsourced absence sentence from plain, fixed the date note and ",
+    "flags": [],
+    "categories": [
+      "unsourced",
+      "action",
+      "figure"
+    ]
   },
-  "qa_checked_at": "2026-11-29T15:38:34Z",
+  "qa_checked_at": "2026-12-24T04:12:40Z",
   "cve_meta": [
     {
       "id": "CVE-2026-123756",

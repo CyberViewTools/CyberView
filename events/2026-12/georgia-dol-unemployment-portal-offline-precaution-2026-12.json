@@ -1,7 +1,7 @@
 {
-  "title": "Georgia unemployment system is back online; WSB reports signs that claimants' data was accessed",
+  "title": "Georgia unemployment system back online; Labor Department reported unauthorized access to claimant data",
   "date": "2026-12-15",
-  "date_note": "FOX 5's article, dated Thursday 17 December, refers to the department's Tuesday news alert (15 December) about taking the system offline.",
+  "date_note": "FOX 5's article, dated Thursday 17 December, refers to the department's Tuesday news alert (15 December) about taking the system offline. FOX 5's 21 December article instead gives 18 December, which is after reports of the outage published on 17 December.",
   "time_basis": "reported",
   "category": "incident",
   "status": "confirmed",
@@ -13,12 +13,14 @@
   "lat": 33.749,
   "lng": -84.388,
   "geo_basis": "state agency; pin set at Atlanta, the state capital, not a specific office",
-  "summary": "The Georgia Department of Labor said in a 21 December notice that its unemployment insurance system is back online after a security review, payment processing has resumed and a federal investigation into recent cyberattacks remains active. WSB Radio reported that the review revealed signs someone had accessed some Georgians' personal information, and that officials had not said what data or how many people. Potentially affected claimants will be notified by mail, the notice says.",
-  "plain": "Georgia's labour department says its unemployment system is back online and payment processing has resumed. WSB Radio reported signs that someone had accessed some Georgians' personal information.",
-  "exec": "The department says its system is back online and payment processing has resumed; WSB Radio reported signs that some personal information was accessed.",
+  "summary": "The Georgia Department of Labor said in a 21 December notice that its unemployment insurance system is back online and payment processing has resumed. According to FOX 5 Atlanta and WRDW, the department reported detecting unauthorized access to some claimants' personal information. WSB Radio reported that officials had not said what data or how many people. A federal investigation remains active, and potentially affected claimants will be notified by mail, the notice says.",
+  "plain": "Georgia's labour department says its unemployment system is back online. FOX 5 Atlanta and WRDW report the department found unauthorized access to some claimants' personal information.",
+  "exec": "The system is back online; the department reported unauthorized access to some claimants' personal information, FOX 5 Atlanta and WRDW say.",
   "action": "As the department's notice says, claimants should submit their weekly payment request in the MyUI portal, verify their identity through ID.me, and never share passwords or verification codes.",
   "attack": [],
-  "tags": [],
+  "tags": [
+    "data-breach"
+  ],
   "products": [],
   "cves": [],
   "sectors": {
@@ -33,8 +35,8 @@
   },
   "validation": {
     "state": "corroborated",
-    "note": "The Georgia Department of Labor's own notice states the system is back online; FOX 5 Atlanta, WRDW and Chattooga 1180 reported the outage, and FOX 5 Atlanta and WSB Radio reported the access to personal information.",
-    "checked_at": "2026-12-24T02:29:49Z"
+    "note": "The Georgia Department of Labor's own notice states the system is back online; FOX 5 Atlanta and WRDW report the department's statement on unauthorized access, and WSB Radio reports signs of the access.",
+    "checked_at": "2026-12-24T02:35:06Z"
   },
   "source_tier": "primary",
   "sources": [
@@ -63,12 +65,6 @@
       "read_depth": "full"
     },
     {
-      "name": "Chattooga 1180",
-      "url": "https://chattooga1180.com/georgia-suspends-unemployment-benefit-payments-following-cyberattacks-chattooga-residents-among-those-potentially-affected/",
-      "published": "2026-12-21",
-      "read_depth": "full"
-    },
-    {
       "name": "WSB Radio",
       "url": "https://www.wsbradio.com/news/local/georgias-unemployment-system-back-online-following-apparent-cybersecurity-breach/2EDVUYCPZNFPDDQIML6X3TNNQA/",
       "published": "2026-12-22",
@@ -77,13 +73,19 @@
   ],
   "evidence": [],
   "first_seen": "2026-12-18T00:28:05Z",
-  "updated_at": "2026-12-24T02:29:49Z",
+  "updated_at": "2026-12-24T02:35:06Z",
   "review": {
-    "state": "passed",
-    "at": "2026-12-22T04:44:34Z",
+    "state": "corrected",
+    "at": "2026-12-24T02:35:28Z",
     "first_at": "2026-12-18T00:32:22Z",
-    "note": "Compared title, summary, action, status and sources against the department notice of 21 December, two FOX 5 articles, WRDW and Chattooga 1180; the 15 December date is also supported by WSB-TV and Rough Draft Atlanta, which say the site was down since Tuesday",
-    "flags": []
+    "note": "who said it, validation: department itself reported unauthorized access per FOX 5 and WRDW, title, summary, plain and exec now say so instead of WSB alone; source not read: removed Chattooga 1180, which showed a verification page; added data-breach tag and date_note on the 18 December conflict",
+    "flags": [],
+    "categories": [
+      "date",
+      "validation",
+      "source",
+      "tags"
+    ]
   },
-  "qa_checked_at": "2026-12-22T04:44:34Z"
+  "qa_checked_at": "2026-12-24T02:35:28Z"
 }

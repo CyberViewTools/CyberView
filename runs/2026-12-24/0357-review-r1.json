@@ -1,0 +1,36 @@
+{
+  "job": "review",
+  "started_at": "2026-12-24T03:52:00Z",
+  "finished_at": "2026-12-24T03:58:00Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "reviewed": [
+    {"id": "tauron-sprzedaz-possible-customer-data-leak-2026-12", "verdict": "corrected", "note": "Attribution: the ransom demand was Rzeczpospolita's unofficial report relayed by Aktualne.cz; summary now says so."},
+    {"id": "sosafe-cybercrime-trends-2027-survey-fraud-losses-2026-12", "verdict": "corrected", "note": "Action advice attributed to SoSafe as reported by FONDS professionell; wording matched to the source. The report page still has no publication day (month only)."},
+    {"id": "asic-suspends-online-registers-cyber-precaution-2026-12", "verdict": "corrected", "note": "Validation note only: Greek City Times also gives the AusTender times."}
+  ],
+  "pages_read": [
+    {"url": "https://wiadomosci.onet.pl/kraj/tauron-ujawnia-skutki-cyberataku-klientom-daje-konkretne-zalecenia/myqx49g", "title": "Onet on Tauron", "used_in": "tauron-sprzedaz-possible-customer-data-leak-2026-12"},
+    {"url": "https://energetyka24.com/gospodarka/spolki/cyberatak-w-tauronie-mozliwy-wyciek-danych-osobowych-gawkowski-zabiera-glos", "title": "Energetyka24 on Tauron", "used_in": "tauron-sprzedaz-possible-customer-data-leak-2026-12"},
+    {"url": "https://www.rp.pl/bezpieczenstwo/art45654711-mozliwy-wyciek-danych-klientow-taurona-wicepremier-zabral-glos", "title": "Rzeczpospolita, 17 December", "used_in": "tauron-sprzedaz-possible-customer-data-leak-2026-12"},
+    {"url": "https://www.rp.pl/bezpieczenstwo/art45673551-polska-energetyka-po-fali-cyberatakow-nie-wszystkie-systemy-juz-dzialaja", "title": "Rzeczpospolita, 22 December", "used_in": "tauron-sprzedaz-possible-customer-data-leak-2026-12"},
+    {"url": "https://zpravy.aktualne.cz/zahranici/hackeri-napadli-vyznamne-polske-firmy-chteli-vykupne-mohli-se-dostat-k-osobnim-udajum/r~aaa2939787484aa8b8d3e7ad3edff686/", "title": "Aktualne.cz", "used_in": "tauron-sprzedaz-possible-customer-data-leak-2026-12"},
+    {"url": "https://sosafe-awareness.com/resources/reports/cybercrime-trends", "title": "SoSafe report page", "used_in": "sosafe-cybercrime-trends-2027-survey-fraud-losses-2026-12"},
+    {"url": "https://sosafe-awareness.com/blog/three-human-risk-management-signals-to-take-into-2027/", "title": "SoSafe blog", "used_in": "sosafe-cybercrime-trends-2027-survey-fraud-losses-2026-12"},
+    {"url": "https://www.fondsprofessionell.at/n/fuenf-cybergefahren-die-finanzprofis-2027-kennen-sollten-9035cb9e", "title": "FONDS professionell", "used_in": "sosafe-cybercrime-trends-2027-survey-fraud-losses-2026-12"},
+    {"url": "https://www.capitalbrief.com/briefing/asic-suspends-online-services-to-guard-against-cyber-threats-57a313cb-371b-44cf-bf90-be7335348b80/", "title": "Capital Brief", "used_in": "asic-suspends-online-registers-cyber-precaution-2026-12"},
+    {"url": "https://kfgo.com/2026/12/22/australias-securities-regulator-to-suspend-online-services-until-january-4/", "title": "Reuters via KFGO", "used_in": "asic-suspends-online-registers-cyber-precaution-2026-12"},
+    {"url": "https://www.abc.net.au/news/2026-12-23/asic-government-agencies-offline-cyber-attack-holiday/107531722", "title": "ABC News", "used_in": "asic-suspends-online-registers-cyber-precaution-2026-12"},
+    {"url": "https://www.ddaily.co.kr/page/view/2026122405144907690", "title": "Digital Daily", "used_in": "asic-suspends-online-registers-cyber-precaution-2026-12"},
+    {"url": "https://michaelwest.com.au/small-businesses-battle-to-survive-wave-of-cyberattacks-aap", "title": "AAP via Michael West Media", "used_in": "asic-suspends-online-registers-cyber-precaution-2026-12"},
+    {"url": "https://greekcitytimes.com/2026/12/23/australian-government-shuts-its-websites-over-cyberattack-fears/", "title": "Greek City Times", "used_in": "asic-suspends-online-registers-cyber-precaution-2026-12"}
+  ],
+  "added": [],
+  "updated": ["tauron-sprzedaz-possible-customer-data-leak-2026-12", "sosafe-cybercrime-trends-2027-survey-fraud-losses-2026-12", "asic-suspends-online-registers-cyber-precaution-2026-12"],
+  "skipped": [],
+  "open_leads": [
+    {"title": "Correction file names can collide", "url": "", "note": "Two jobs writing on the same day can pick the same data/corrections file name. Check for an existing file before writing.", "priority": "medium"}
+  ],
+  "failed_sites": [],
+  "notes": "One shell command using a loop variable was refused by the worker guard (expansion inside double quotes); the commands were then run one by one. This run overwrote two existing correction files by mistake (the Tauron file of 02:54:54Z and the SoSafe file of 03:46:57Z) and restored their text from site/data/bundle.json; its own corrections are the Tauron file ending -3 and the SoSafe file ending -2. build.mjs --check passed with 317 hygiene warnings."
+}

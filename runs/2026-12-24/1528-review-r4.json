@@ -1,0 +1,39 @@
+{
+  "job": "reviewer",
+  "started_at": "2026-12-24T15:26:00Z",
+  "finished_at": "2026-12-24T15:28:30Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "reviewed": [
+    {"id": "drupal-core-jsonapi-info-disclosure-sa-core-2026-020-2026-12", "verdict": "passed", "note": "Matches the advisory, 21 December announcement and The Hacker News."},
+    {"id": "zbtlink-wg3526-z8103ax-cve-2026-155818-command-injection-2026-12", "verdict": "corrected", "note": "place: lat and lng 0, 0 replaced with empty."},
+    {"id": "cve-2026-158536-totolink-n300rt-formsitesurveyprofile-2026-12", "verdict": "passed", "note": "Matches CVE record and researcher write-up."},
+    {"id": "apache-beam-elasticsearchio-cve-2026-146782-2026-12", "verdict": "passed", "note": "Matches Apache advisory and CVE record."},
+    {"id": "huggingface-transformers-rce-cve-2026-10614-2026-12", "verdict": "passed", "note": "Matches CVE record."},
+    {"id": "milvus-cve-2026-158813-config-alter-missing-authentication-2026-12", "verdict": "passed", "note": "Matches CVE record, VulnCheck advisory and release notes."},
+    {"id": "webmin-cve-2026-158983-sudo-check-bypass-2026-12", "verdict": "corrected", "note": "misstated impact line; place: pin_type hq with no location set to none."}
+  ],
+  "pages_read": [
+    {"url": "https://classic.drupal.org/sa-core-2026-020", "title": "SA-CORE-2026-020", "used_in": "drupal-core-jsonapi-info-disclosure-sa-core-2026-020-2026-12"},
+    {"url": "https://classic.drupal.org/psa-2026-12-21", "title": "Drupal PSA 21 December", "used_in": "drupal-core-jsonapi-info-disclosure-sa-core-2026-020-2026-12"},
+    {"url": "https://thehackernews.com/2026/12/drupal-warns-of-actively-exploited.html", "title": "The Hacker News on Drupal", "used_in": "drupal-core-jsonapi-info-disclosure-sa-core-2026-020-2026-12"},
+    {"url": "https://www.vulncheck.com/advisories/zbtlink-wg3526-and-z8103ax-webapi-set-wifi-client-unauthenticated-command-injection", "title": "VulnCheck Zbtlink advisory", "used_in": "zbtlink-wg3526-z8103ax-cve-2026-155818-command-injection-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-155818", "title": "CVE-2026-155818 record", "used_in": "zbtlink-wg3526-z8103ax-cve-2026-155818-command-injection-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-158536", "title": "CVE-2026-158536 record", "used_in": "cve-2026-158536-totolink-n300rt-formsitesurveyprofile-2026-12"},
+    {"url": "https://gist.github.com/wyxstarry/1166af7326a1a3762a9c2c87901432db", "title": "Researcher write-up", "used_in": "cve-2026-158536-totolink-n300rt-formsitesurveyprofile-2026-12"},
+    {"url": "https://seclists.org/oss-sec/2026/q4/1300", "title": "Apache Beam advisory", "used_in": "apache-beam-elasticsearchio-cve-2026-146782-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-146782", "title": "CVE-2026-146782 record", "used_in": "apache-beam-elasticsearchio-cve-2026-146782-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-10614", "title": "CVE-2026-10614 record", "used_in": "huggingface-transformers-rce-cve-2026-10614-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-158813", "title": "CVE-2026-158813 record", "used_in": "milvus-cve-2026-158813-config-alter-missing-authentication-2026-12"},
+    {"url": "https://www.vulncheck.com/advisories/milvus-2.6.16-before-2.6.25-and-3.0.0-before-3.0.3-missing-authentication-via-management-config-alter", "title": "VulnCheck Milvus advisory", "used_in": "milvus-cve-2026-158813-config-alter-missing-authentication-2026-12"},
+    {"url": "https://milvus.io/docs/release_notes.md", "title": "Milvus release notes", "used_in": "milvus-cve-2026-158813-config-alter-missing-authentication-2026-12"},
+    {"url": "https://www.vulncheck.com/advisories/webmin-through-2.680-incorrect-authorization-via-missing-sudo-check-in-miniserv", "title": "VulnCheck Webmin advisory", "used_in": "webmin-cve-2026-158983-sudo-check-bypass-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-158983", "title": "CVE-2026-158983 record", "used_in": "webmin-cve-2026-158983-sudo-check-bypass-2026-12"}
+  ],
+  "added": [],
+  "updated": ["zbtlink-wg3526-z8103ax-cve-2026-155818-command-injection-2026-12", "webmin-cve-2026-158983-sudo-check-bypass-2026-12"],
+  "skipped": [],
+  "open_leads": [],
+  "failed_sites": [],
+  "notes": "Two shell commands using variables were refused by the worker guard at the start; the same lookups were then run with ids written out. Page reads return converted or summarized text; evidence quotes were checked by asking for the exact sentence. The Milvus release notes were read only up to the first 100,000 characters, which included the 3.0.3 section."
+}

@@ -24,10 +24,10 @@
   "geo_basis": "IBM headquarters",
   "pin_type": "hq",
   "actor": "",
-  "summary": "IBM's security bulletin lists 27 flaws fixed in IBM Security Verify Access and IBM Verify Identity Access. Dutch cyber agency NCSC says five score 9.0 or higher on CVSS and can be exploited remotely without authentication, and it considers exploitation attempts likely. Fixes are in versions 10.0.9.5 and 11.0.4. The NCSC notes IBM's bulletin mentions no observed abuse.",
-  "plain": "IBM fixed 27 security flaws in software that organizations use to control who can sign in. Some are critical, and the Dutch cyber agency considers attack attempts likely.",
-  "exec": "These products control access to other systems, and the Dutch NCSC considers exploitation attempts likely.",
-  "action": "IBM advises customers to update promptly: move Security Verify Access to 10.0.9.5 and Verify Identity Access to 11.0.4; containers have separate updates.",
+  "summary": "IBM's security bulletin lists 27 flaws fixed in IBM Security Verify Access and IBM Verify Identity Access. Dutch cyber agency NCSC says five score 9.0 or higher on CVSS and can be exploited remotely without authentication, and it considers exploitation attempts on four of the flaws likely. Fixes are in versions 10.0.9.5 and 11.0.4. The NCSC notes IBM's bulletin mentions no observed abuse.",
+  "plain": "IBM fixed 27 security flaws in software that organizations use to control who can sign in. Some are critical, and the Dutch cyber agency considers attack attempts on four of them likely.",
+  "exec": "The Dutch NCSC considers exploitation attempts on four of the flaws likely, given the central role of Security Verify Access in access security.",
+  "action": "IBM encourages prompt updates: move Security Verify Access to 10.0.9.5 and Verify Identity Access to 11.0.4. NCSC says container installations have separate security updates.",
   "products": [
     "IBM Security Verify Access",
     "IBM Verify Identity Access"
@@ -36,6 +36,7 @@
   "tags": [
     "identity"
   ],
+  "impact": "",
   "cves": [
     "CVE-2026-17205",
     "CVE-2026-13261",
@@ -107,15 +108,19 @@
     "note": "IBM's own bulletin and the NCSC Netherlands advisory both state the flaws and fixed versions."
   },
   "first_seen": "2026-12-24T09:35:14Z",
-  "updated_at": "2026-12-24T15:18:14Z",
+  "updated_at": "2026-12-24T15:28:14Z",
   "review": {
-    "state": "passed",
-    "at": "2026-12-24T10:18:28Z",
+    "state": "corrected",
+    "at": "2026-12-24T15:28:54Z",
     "first_at": "2026-12-24T09:46:51Z",
-    "note": "Compared title, date, 27 flaws, five at 9.0 or higher, remote unauthenticated, fixed versions, NCSC expectation of exploitation attempts, evidence quotes, action and status against the IBM bulletin, the NCSC Netherlands advisory and the CVE record for CVE-2026-16820.",
-    "flags": []
+    "note": "stronger than the source: NCSC expects exploitation attempts on four named flaws, not all 27; container update note now attributed to NCSC",
+    "flags": [],
+    "categories": [
+      "overstated",
+      "attribution"
+    ]
   },
-  "qa_checked_at": "2026-12-24T10:18:28Z",
+  "qa_checked_at": "2026-12-24T15:28:54Z",
   "cve_meta": [
     {
       "id": "CVE-2026-17205",

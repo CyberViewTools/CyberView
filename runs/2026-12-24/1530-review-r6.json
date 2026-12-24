@@ -1,0 +1,42 @@
+{
+  "job": "reviewer",
+  "started_at": "2026-12-24T15:26:00Z",
+  "finished_at": "2026-12-24T15:30:00Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "reviewed": [
+    {"id": "lucee-admin-cfc-unauth-rce-cve-2026-157914-2026-12", "verdict": "passed", "note": "Matches the VulnCheck advisory and CVE record."},
+    {"id": "xorux-lpar2rrd-upgrade-code-download-cve-2026-158552", "verdict": "passed", "note": "Matches the CVE record and vendor pages. The hosts.sh XSS record is a different flaw, not a duplicate."},
+    {"id": "tenda-ac8-setwizard-stack-overflow-cve-2026-158540-2026-12", "verdict": "passed", "note": "Matches the CVE record."},
+    {"id": "eloquent-power-joins-sql-injection-cve-2026-159138-2026-12", "verdict": "passed", "note": "Matches VulnCheck, the CVE record and Ostorlab."},
+    {"id": "ibm-verify-access-27-flaws-auth-bypass-2026-12", "verdict": "corrected", "note": "Expected exploitation attempts apply to four named flaws, not all 27; container note attributed to NCSC."},
+    {"id": "nltk-expression-simplify-dos-cve-2026-14599-2026-12", "verdict": "corrected", "note": "Removed an unsourced description of NLTK from plain."},
+    {"id": "yootheme-pro-joomla-graphql-rce-cve-2026-154967-2026-12", "verdict": "corrected", "note": "mySites.guru reported exploitation on 24 December; the record said none was known. Severity not upgraded."}
+  ],
+  "pages_read": [
+    {"url": "https://www.vulncheck.com/advisories/lucee-before-5.4.4.22-and-6.0-before-6.0.1.1-unauthenticated-rce-via-admin-cfc-invoke", "title": "VulnCheck: Lucee Admin.cfc RCE", "used_in": "lucee-admin-cfc-unauth-rce-cve-2026-157914-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-157914", "title": "CVE-2026-157914 record", "used_in": "lucee-admin-cfc-unauth-rce-cve-2026-157914-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-158552", "title": "CVE-2026-158552 record", "used_in": "xorux-lpar2rrd-upgrade-code-download-cve-2026-158552"},
+    {"url": "https://lpar2rrd.com/note800.php", "title": "LPAR2RRD release notes", "used_in": "xorux-lpar2rrd-upgrade-code-download-cve-2026-158552"},
+    {"url": "https://lpar2rrd.com/download.php", "title": "LPAR2RRD download page", "used_in": "xorux-lpar2rrd-upgrade-code-download-cve-2026-158552"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-158540", "title": "CVE-2026-158540 record", "used_in": "tenda-ac8-setwizard-stack-overflow-cve-2026-158540-2026-12"},
+    {"url": "https://www.vulncheck.com/advisories/eloquent-power-joins-before-4.4.0-sql-injection-via-orderbypowerjoins-aggregation", "title": "VulnCheck: eloquent-power-joins SQL injection", "used_in": "eloquent-power-joins-sql-injection-cve-2026-159138-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-159138", "title": "CVE-2026-159138 record", "used_in": "eloquent-power-joins-sql-injection-cve-2026-159138-2026-12"},
+    {"url": "https://blog.ostorlab.co/eloquent-power-joins-sql-injection-cve-2026-159138.html", "title": "Ostorlab: eloquent-power-joins", "used_in": "eloquent-power-joins-sql-injection-cve-2026-159138-2026-12"},
+    {"url": "https://www.ibm.com/support/pages/node/7301977", "title": "IBM security bulletin", "used_in": "ibm-verify-access-27-flaws-auth-bypass-2026-12"},
+    {"url": "https://advisories.ncsc.nl/2026/ncsc-2026-0597.html", "title": "NCSC-2026-0597", "used_in": "ibm-verify-access-27-flaws-auth-bypass-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-16820", "title": "CVE-2026-16820 record", "used_in": "ibm-verify-access-27-flaws-auth-bypass-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-14599", "title": "CVE-2026-14599 record", "used_in": "nltk-expression-simplify-dos-cve-2026-14599-2026-12"},
+    {"url": "https://yootheme.com/support/yootheme-pro/changelog", "title": "YOOtheme Pro changelog", "used_in": "yootheme-pro-joomla-graphql-rce-cve-2026-154967-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-154967", "title": "CVE-2026-154967 record", "used_in": "yootheme-pro-joomla-graphql-rce-cve-2026-154967-2026-12"},
+    {"url": "https://mysites.guru/blog/yootheme-pro-5-0-60-security-release/", "title": "mySites.guru: YOOtheme Pro 5.0.60", "used_in": "yootheme-pro-joomla-graphql-rce-cve-2026-154967-2026-12"}
+  ],
+  "added": [],
+  "updated": ["ibm-verify-access-27-flaws-auth-bypass-2026-12", "nltk-expression-simplify-dos-cve-2026-14599-2026-12", "yootheme-pro-joomla-graphql-rce-cve-2026-154967-2026-12"],
+  "skipped": [],
+  "open_leads": [
+    {"title": "YOOtheme Pro CVE-2026-154967: severity should likely be 3", "url": "https://mysites.guru/blog/yootheme-pro-5-0-60-security-release/", "note": "mySites.guru reports exploitation in the wild since 24 December, which meets the known-exploited rule. Left at 2 because reviewers do not upgrade severity; an updater should decide.", "priority": "high"}
+  ],
+  "failed_sites": [],
+  "notes": "The worker guard refused two shell calls that used a loop with expansion inside double quotes; the listed scripts were then run as plain commands. The IBM correction file data/corrections/2026-12-24-ibm-verify-access-27-flaws-auth-bypass-2026-12.json from the 0947 review run was overwritten by mistake in this run. It was rewritten with both changes, the earlier one reconstructed from the 0947-review-r1 run log; the original wording and time should be in the data branch history. build --check passed; its warnings shown were on other events."
+}

@@ -1,0 +1,37 @@
+{
+  "job": "review",
+  "started_at": "2026-12-24T17:21:00Z",
+  "finished_at": "2026-12-24T17:23:00Z",
+  "model": "claude-sonnet-5-6",
+  "reviewed": [
+    {"id": "quantum-catdv-server-cve-2026-156441-account-creation-2026-12-21", "verdict": "passed", "note": "Matches Quantum pages, CVE records, CISA, Security NEXT and Security Affairs; two Quantum pages are undated."},
+    {"id": "lucee-admin-cfc-unauth-rce-cve-2026-157914-2026-12", "verdict": "passed", "note": "Matches VulnCheck advisory and CVE record."},
+    {"id": "mongodb-ops-manager-password-reset-cve-2026-155101", "verdict": "corrected", "note": "Alerts page now lists versions prior to 9.0.3 and 8.0.29; removed the outdated statement, replaced two evidence quotes, added a correction file."},
+    {"id": "jordan-central-bank-blocks-banking-apps-foreign-networks-2026-12", "verdict": "corrected", "note": "exec and plain tightened to what the summary says."}
+  ],
+  "searches": [],
+  "pages_read": [
+    {"url": "https://www.quantum.com/en/service-support/security-bulletins/december-2026-zero-day-catdv-vulnerability", "used_in": "quantum-catdv"},
+    {"url": "https://www.quantum.com/en/service-support/security-bulletins/", "used_in": "quantum-catdv"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-156441", "used_in": "quantum-catdv"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-156442", "used_in": "quantum-catdv"},
+    {"url": "https://www.cisa.gov/news-events/alerts/2026/12/23/cisa-adds-four-known-exploited-vulnerabilities-catalog", "used_in": "quantum-catdv"},
+    {"url": "https://www.security-next.com/194644", "used_in": "quantum-catdv"},
+    {"url": "https://securityaffairs.com/206312/security/u-s-cisa-adds-quantum-catdv-server-and-six-apart-movable-type-flaws-to-its-known-exploited-vulnerabilities-catalog.html", "used_in": "quantum-catdv"},
+    {"url": "https://www.vulncheck.com/advisories/lucee-before-5.4.4.22-and-6.0-before-6.0.1.1-unauthenticated-rce-via-admin-cfc-invoke", "used_in": "lucee"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-157914", "used_in": "lucee"},
+    {"url": "https://www.mongodb.com/resources/products/alerts", "used_in": "mongodb"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-155101", "used_in": "mongodb"},
+    {"url": "https://www.mongodb.com/docs/ops-manager/current/release-notes/application/", "used_in": "mongodb"},
+    {"url": "https://thehackernews.com/2026/12/critical-mongodb-ops-manager-flaw-lets.html", "used_in": "mongodb"},
+    {"url": "https://alwakeelnews.com/story/804640", "used_in": "jordan"}
+  ],
+  "added": [],
+  "updated": ["mongodb-ops-manager-password-reset-cve-2026-155101", "jordan-central-bank-blocks-banking-apps-foreign-networks-2026-12"],
+  "skipped": [],
+  "open_leads": [
+    {"title": "MongoDB Ops Manager CVE-2026-155101: public proof of concept reported", "url": "https://thehackernews.com/2026/12/critical-mongodb-ops-manager-flaw-lets.html", "note": "The Hacker News says public proof-of-concept code has appeared, unverified by them. Severity and tags left unchanged by the reviewer.", "priority": "medium"}
+  ],
+  "failed_sites": [],
+  "notes": "The worker guard refused one command that began with cat (reading an earlier MongoDB correction file); it was not retried. The two review passes in that command were run separately afterwards. build.mjs --check passed."
+}

@@ -1,0 +1,30 @@
+{
+  "job": "review",
+  "started_at": "2026-12-24T17:18:00Z",
+  "finished_at": "2026-12-24T17:23:30Z",
+  "model": "claude-sonnet-5-6",
+  "reviewed": [
+    {"id": "papercut-ng-mf-targeted-exploitation-internet-servers-2026-12", "verdict": "passed", "note": "Checked against PaperCut's advance notice and Field Effect, including both evidence quotes."},
+    {"id": "platypush-cve-2026-159444-stored-xss-poc-2026-12", "verdict": "passed", "note": "Checked against CWA Security, the CVE record and VulnCheck."},
+    {"id": "macron-pezeshkian-end-hostile-actions-call-2026-12", "verdict": "passed", "note": "Checked against France 24, Asharq Al-Awsat and Jornal Economico."},
+    {"id": "papercut-ng-mf-ai-assisted-zero-day-attacks-2026-12", "verdict": "corrected", "note": "Duplicate of the record citing PaperCut's own notice: set duplicate_of, updated the validation note, added a correction file."}
+  ],
+  "searches": ["PaperCut \"URGENT security message for all NG/MF customers\" December 2026"],
+  "pages_read": [
+    {"url": "https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/", "title": "PaperCut advance notice", "used_in": "papercut-ng-mf-targeted-exploitation-internet-servers-2026-12"},
+    {"url": "https://fieldeffect.com/blog/active-exploitation-of-zero-day-vulnerabilities-in-ngmf-servers", "title": "Field Effect on NG/MF exploitation", "used_in": "papercut-ng-mf-targeted-exploitation-internet-servers-2026-12"},
+    {"url": "https://cwasecurity.com/research/platypush-ghsa-xrj5-87ch-4xjm/", "title": "CWA Security Platypush research", "used_in": "platypush-cve-2026-159444-stored-xss-poc-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-159444", "title": "CVE record", "used_in": "platypush-cve-2026-159444-stored-xss-poc-2026-12"},
+    {"url": "https://www.vulncheck.com/advisories/platypush-before-1.4.2-stored-xss-via-track-metadata-in-music-notifications", "title": "VulnCheck advisory", "used_in": "platypush-cve-2026-159444-stored-xss-poc-2026-12"},
+    {"url": "https://www.france24.com/en/france/20261224-macron-condemns-tehran-hostile-actions-against-france-call-iranian-president-pezeshkian", "title": "France 24", "used_in": "macron-pezeshkian-end-hostile-actions-call-2026-12"},
+    {"url": "https://english.aawsat.com/world/5356573-macron-says-he-asked-iranian-president-stop-%E2%80%98hostile-actions%E2%80%99-against-france", "title": "Asharq Al-Awsat", "used_in": "macron-pezeshkian-end-hostile-actions-call-2026-12"},
+    {"url": "https://jornaleconomico.sapo.pt/noticias/macron-pede-ao-irao-que-ponha-fim-as-acoes-hostis-contra-a-franca/", "title": "Jornal Economico (Lusa)", "used_in": "macron-pezeshkian-end-hostile-actions-call-2026-12"},
+    {"url": "https://blog.elhacker.net/2026/12/ataques-zero-day-asistidos-por-ia-ponen.html?m=1", "title": "elhacker.net on PaperCut", "used_in": "papercut-ng-mf-ai-assisted-zero-day-attacks-2026-12"}
+  ],
+  "added": [],
+  "updated": ["papercut-ng-mf-ai-assisted-zero-day-attacks-2026-12"],
+  "skipped": [],
+  "open_leads": [],
+  "failed_sites": [],
+  "notes": "First Bash call (a shell loop) was refused by the worker guard for substitution; reran as plain node calls. The elhacker.net desktop page did not show the article body to the page reader; the ?m=1 view did. build.mjs --check passed with hygiene warnings, those shown being on events outside this assignment."
+}

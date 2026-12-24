@@ -1,0 +1,30 @@
+{
+  "job": "review",
+  "started_at": "2026-12-24T03:07:30Z",
+  "finished_at": "2026-12-24T03:13:13Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "reviewed": [
+    {"id": "quantum-catdv-server-cve-2026-156441-account-creation-2026-12-21", "verdict": "passed", "note": "Checked against the Quantum bulletin, CVE record, CISA alert and Security NEXT. The one flag is the Quantum page, which gives no publication day."},
+    {"id": "codeberg-forgejo-actions-unpatched-flaw-exploited-2026-12", "verdict": "corrected", "note": "misstated: title implied an order of events the sources do not give; correction file added."},
+    {"id": "kyobo-academic-paper-service-society-member-data-2026-12", "verdict": "passed", "note": "Checked against both Dailysecu articles; single_source is right."}
+  ],
+  "pages_read": [
+    {"url": "https://www.quantum.com/en/service-support/security-bulletins/", "title": "Quantum security bulletins", "used_in": "quantum-catdv-server-cve-2026-156441-account-creation-2026-12-21"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-156441", "title": "CVE-2026-156441 record", "used_in": "quantum-catdv-server-cve-2026-156441-account-creation-2026-12-21"},
+    {"url": "https://www.cisa.gov/news-events/alerts/2026/12/23/cisa-adds-four-known-exploited-vulnerabilities-catalog", "title": "CISA adds four known exploited vulnerabilities", "used_in": "quantum-catdv-server-cve-2026-156441-account-creation-2026-12-21"},
+    {"url": "https://www.security-next.com/194644", "title": "Security NEXT on CatDV Server", "used_in": "quantum-catdv-server-cve-2026-156441-account-creation-2026-12-21"},
+    {"url": "https://social.anoxinon.de/api/v1/statuses/117831508891479730", "title": "Codeberg post (full text of the cited post)", "used_in": "codeberg-forgejo-actions-unpatched-flaw-exploited-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-159194", "title": "CVE-2026-159194 record", "used_in": "codeberg-forgejo-actions-unpatched-flaw-exploited-2026-12"},
+    {"url": "https://www.privacyaffairs.com/forgejo-codeberg-unpatched-flaw/", "title": "Privacy Affairs on Forgejo", "used_in": "codeberg-forgejo-actions-unpatched-flaw-exploited-2026-12"},
+    {"url": "https://brandefense.io/security-news/forgejo-pull-request-workflow-flaw/", "title": "Brandefense on the Forgejo workflow flaw", "used_in": "codeberg-forgejo-actions-unpatched-flaw-exploited-2026-12"},
+    {"url": "https://www.dailysecu.com/news/articleView.html?idxno=210366", "title": "Dailysecu on the Kyobo leak", "used_in": "kyobo-academic-paper-service-society-member-data-2026-12"},
+    {"url": "https://www.dailysecu.com/news/articleView.html?idxno=210453", "title": "Dailysecu follow-up on the Kyobo leak", "used_in": "kyobo-academic-paper-service-society-member-data-2026-12"}
+  ],
+  "added": [],
+  "updated": ["codeberg-forgejo-actions-unpatched-flaw-exploited-2026-12"],
+  "skipped": [],
+  "open_leads": [],
+  "failed_sites": [],
+  "notes": "Security NEXT reset the connection once and loaded on retry. The cve.org page for CVE-2026-159194 loaded without a description, so the record was read through cveawg.mitre.org. The worker guard refused two calls: one shell loop (expansion inside double quotes) and scripts/pages.mjs (not a worker script); neither was retried. started_at is approximate."
+}

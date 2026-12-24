@@ -1,0 +1,62 @@
+{
+  "title": "Google Security reports a backdoor in Debian's anacron package that can run a payload as root",
+  "date": "2026-12-24",
+  "date_note": "Day of the public disclosure on oss-security (sent late on 23 December Pacific time, per ForeThreat).",
+  "time_basis": "reported",
+  "category": "vuln",
+  "status": "developing",
+  "severity": 3,
+  "summary": "Google Security's Charlie Schaezlein reported on oss-security a backdoor in anacron versions 2.3-46 through 2.3-53 that lets an attacker run a specific 4KB payload as root; the post includes a proof-of-concept. Debian's changelog shows its Security Team uploaded 2.3-53.1 to unstable, reverting the script-checking change. ForeThreat says Google reported no exploitation.",
+  "plain": "Google Security says a hidden backdoor in anacron, a Linux job scheduler package, could let an attacker run a specific small program with full administrator (root) rights. Debian has reverted the change that carried it in its unstable branch.",
+  "exec": "Google Security reports a backdoor in some versions of Debian's anacron package; check whether your Linux systems run an affected version.",
+  "action": "ForeThreat advises checking the installed anacron version (2.3-46 to 2.3-53 are affected), looking in /tmp for 4KB files named like /tmp/anacron-XXXXXXX, and removing anacron if not needed until a fixed build is available.",
+  "org": "Debian",
+  "actor": "",
+  "attack": ["Backdoor in a software package"],
+  "products": ["anacron"],
+  "cves": [],
+  "tags": ["supply-chain", "poc-public"],
+  "country": "",
+  "place": "",
+  "pin_type": "none",
+  "geo_basis": "No place stated by the sources",
+  "sources": [
+    {
+      "name": "oss-security (Google Security)",
+      "url": "https://www.openwall.com/lists/oss-security/2026/12/24/12",
+      "published": "2026-12-24"
+    },
+    {
+      "name": "Debian changelog",
+      "url": "https://metadata.ftp-master.debian.org/changelogs/main/a/anacron/anacron_2.3-53.1_changelog",
+      "published": "2026-12-24"
+    },
+    {
+      "name": "ForeThreat",
+      "url": "https://forethreat.com/news/debian-anacron-backdoor-dec-2026/",
+      "published": "2026-12-24"
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://www.openwall.com/lists/oss-security/2026/12/24/12",
+      "quote": "This backdoor allows an attacker to run a 4KB payload matching a specific sha256 hash as root."
+    }
+  ],
+  "source_tier": "primary",
+  "validation": {
+    "state": "corroborated",
+    "note": "Google Security's oss-security post describes the backdoor; Debian's changelog shows the change reverted (it does not call it a backdoor); ForeThreat reports its own check of the packages.",
+    "checked_at": "2026-12-24T21:07:22Z"
+  },
+  "sectors": {
+    "values": ["cross-sector"],
+    "basis": "inferred"
+  },
+  "surface": {
+    "value": "supply-chain",
+    "basis": "stated"
+  },
+  "first_seen": "2026-12-24T21:07:22Z",
+  "updated_at": "2026-12-24T21:07:22Z"
+}

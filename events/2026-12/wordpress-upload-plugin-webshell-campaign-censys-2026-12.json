@@ -17,14 +17,16 @@
   },
   "pin_type": "none",
   "geo_basis": "Censys withholds the victim site names; no single victim location.",
-  "summary": "Censys reports that an operator working from a university firewall exploited WordPress file-upload plugins without a WordPress login, getting a webshell to answer on six sites belonging to five organizations. A test file also ran on a healthcare development site. Censys found 1,103 files in the operator's exposed working directory and did not name a specific actor. Censys says the tooling carries marks of an AI coding agent.",
+  "summary": "Censys reports that an operator working from a university firewall exploited WordPress file-upload plugins without a WordPress login, getting a webshell to answer on six sites belonging to five organizations. A test file also ran on a healthcare development site. Censys found 1,103 files in the operator's exposed working directory. Censys says the tooling carries marks of an AI coding agent.",
   "plain": "Security firm Censys says someone used weaknesses in WordPress add-ons to plant hidden remote-control pages on six websites, without needing a site login.",
   "exec": "Censys shows that WordPress upload add-ons can give outsiders a way into company websites without a login.",
   "action": "Cyber Security News advises updating affected plugins, checking staging and development sites too, and reviewing logs and upload and cache folders for unexpected PHP files.",
   "products": [
     "WordPress file-upload plugins",
     "Ninja Forms File Uploads",
-    "Drag and Drop Multiple File Upload for Contact Form 7"
+    "Drag and Drop Multiple File Upload for Contact Form 7",
+    "Podlove Podcast Publisher",
+    "Locate and Filter"
   ],
   "attack": [
     "file upload exploitation",
@@ -32,7 +34,8 @@
   ],
   "cves": [
     "CVE-2026-0740",
-    "CVE-2026-5718"
+    "CVE-2026-5718",
+    "CVE-2026-13001"
   ],
   "tags": [
     "malware",
@@ -64,15 +67,18 @@
     "note": "The findings are Censys's own research; Cyber Security News relays them and is not counted as independent."
   },
   "first_seen": "2026-12-24T10:19:38Z",
-  "updated_at": "2026-12-24T13:19:01Z",
+  "updated_at": "2026-12-24T13:25:35Z",
   "review": {
-    "state": "passed",
-    "at": "2026-12-24T11:25:36Z",
+    "state": "corrected",
+    "at": "2026-12-24T13:25:58Z",
     "first_at": "2026-12-24T10:25:13Z",
-    "note": "Compared dates, six sites and five organizations, healthcare test file, 1,103 files quote, university firewall, no-login finding, unnamed actor and action advice with the Censys report and Cyber Security News.",
-    "flags": []
+    "note": "missing facts and unsourced absence: added CVE-2026-13001, Podlove and Locate and Filter, which Censys lists for the webshell sites; removed the claim that Censys did not name an actor.",
+    "flags": [],
+    "categories": [
+      "unsourced"
+    ]
   },
-  "qa_checked_at": "2026-12-24T11:25:36Z",
+  "qa_checked_at": "2026-12-24T13:25:58Z",
   "cve_meta": [
     {
       "id": "CVE-2026-0740",

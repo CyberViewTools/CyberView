@@ -1,14 +1,18 @@
 {
   "title": "NoSpamProxy Cloud notice reports intruder access that may have exposed tenant certificates",
-  "summary": "A NoSpamProxy customer notice reproduced by Born's blog says an attacker used a vulnerability in an infrastructure component and had access from 22 to 23 December 2026. The attacker may have accessed Let's Encrypt certificates linking customer tenants to Microsoft's cloud, which were revoked and replaced. The notice says the service was never interrupted.",
-  "plain": "According to a customer notice quoted by a German blog, an intruder got into NoSpamProxy's cloud email security service and may have reached certificates that could help send convincing fake email.",
+  "summary": "A NoSpamProxy notice on Born's blog says an attacker exploited an infrastructure component vulnerability and had access from 22 to 23 December 2026. The attacker may have accessed Let's Encrypt certificates for customers' Microsoft cloud tenants; these were revoked and replaced. Until revocation takes effect everywhere, by 1 January 2027 at the latest, such a certificate could let an attacker send email to those tenants. The service was never interrupted, it says.",
+  "plain": "According to a customer notice quoted by a German blog, an intruder got into NoSpamProxy's cloud email security service and may have reached certificates that could let them send email to customers.",
   "exec": "Per a NoSpamProxy notice quoted by Born's blog, certificates tying customers to Microsoft's cloud may have been accessed by an intruder.",
   "action": "The notice, as quoted by Born's blog, strongly recommends that IT administrators temporarily restrict the inbound NoSpamProxy Cloud connector in Exchange Online to listed IP ranges, as soon as possible.",
-  "impact": "Until the certificate revocation takes effect everywhere, by 1 January 2027 at the latest, the notice warns of possible email that appears to come through NoSpamProxy Cloud.",
+  "impact": "Until the certificate revocation takes effect everywhere, by 1 January 2027 at the latest, the notice warns an attacker with such a certificate could deliver email to customers' Microsoft cloud tenants.",
   "category": "incident",
   "attack": [],
-  "tags": ["cloud"],
-  "products": ["NoSpamProxy Cloud"],
+  "tags": [
+    "cloud"
+  ],
+  "products": [
+    "NoSpamProxy Cloud"
+  ],
   "cves": [],
   "severity": 2,
   "status": "developing",
@@ -19,8 +23,16 @@
   "date": "2026-12-22",
   "date_note": "The notice says the unauthorized access began on 22 December 2026 and ended on 23 December.",
   "time_basis": "occurred",
-  "sectors": {"values": ["information-technology"], "basis": "inferred"},
-  "surface": {"value": "cloud-saas", "basis": "inferred"},
+  "sectors": {
+    "values": [
+      "information-technology"
+    ],
+    "basis": "inferred"
+  },
+  "surface": {
+    "value": "cloud-saas",
+    "basis": "inferred"
+  },
   "validation": {
     "state": "single_source",
     "checked_at": "2026-12-24T13:19:02Z",
@@ -28,12 +40,42 @@
   },
   "source_tier": "established",
   "sources": [
-    {"name": "Borns IT- und Windows-Blog", "url": "https://borncity.com/blog/2026/12/24/sicherheitsvorfaelle-bei-nospamproxy-und-seppmail-zum-23-12-2026/", "published": "2026-12-24", "read_depth": "full"}
+    {
+      "name": "Borns IT- und Windows-Blog",
+      "url": "https://borncity.com/blog/2026/12/24/sicherheitsvorfaelle-bei-nospamproxy-und-seppmail-zum-23-12-2026/",
+      "published": "2026-12-24",
+      "read_depth": "full"
+    }
   ],
   "evidence": [
-    {"url": "https://borncity.com/blog/2026/12/24/sicherheitsvorfaelle-bei-nospamproxy-und-seppmail-zum-23-12-2026/", "quote": "Nach unseren Analysen bestand der Zugriff vom 22. Dezember 2026, 12:11 Uhr, bis zum 23. Dezember 2026, 12:49 Uhr."},
-    {"url": "https://borncity.com/blog/2026/12/24/sicherheitsvorfaelle-bei-nospamproxy-und-seppmail-zum-23-12-2026/", "quote": "Bis der Widerruf spätestens zum 1. Januar 2027 überall wirksam ist"}
+    {
+      "url": "https://borncity.com/blog/2026/12/24/sicherheitsvorfaelle-bei-nospamproxy-und-seppmail-zum-23-12-2026/",
+      "quote": "Nach unseren Analysen bestand der Zugriff vom 22. Dezember 2026, 12:11 Uhr, bis zum 23. Dezember 2026, 12:49 Uhr."
+    },
+    {
+      "url": "https://borncity.com/blog/2026/12/24/sicherheitsvorfaelle-bei-nospamproxy-und-seppmail-zum-23-12-2026/",
+      "quote": "Bis der Widerruf spätestens zum 1. Januar 2027 überall wirksam ist"
+    },
+    {
+      "url": "https://borncity.com/blog/2026/12/24/sicherheitsvorfaelle-bei-nospamproxy-und-seppmail-zum-23-12-2026/",
+      "quote": "könnte ein Angreifer mit einem solchen Zertifikat jedoch E-Mails an Ihren Microsoft-365-Mandanten zustellen"
+    }
   ],
   "first_seen": "2026-12-24T13:19:02Z",
-  "updated_at": "2026-12-24T13:19:02Z"
+  "updated_at": "2026-12-24T13:25:35Z",
+  "review": {
+    "state": "corrected",
+    "at": "2026-12-24T13:25:57Z",
+    "first_at": "2026-12-24T13:25:57Z",
+    "note": "stronger than the source and plain/impact wording: plain added convincing fake email not in the summary; summary now states the 1 January 2027 revocation window and email risk as the notice does, with evidence quote. Possible-duplicate with SEPPmail is a different vendor.",
+    "flags": [
+      "possible-duplicate"
+    ],
+    "categories": [
+      "overstated",
+      "unsourced",
+      "summary"
+    ]
+  },
+  "qa_checked_at": "2026-12-24T13:25:57Z"
 }

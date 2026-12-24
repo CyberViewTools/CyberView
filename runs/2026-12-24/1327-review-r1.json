@@ -1,0 +1,24 @@
+{
+  "job": "reviewer",
+  "started_at": "2026-12-24T13:22:00Z",
+  "finished_at": "2026-12-24T13:27:00Z",
+  "model": "claude-sonnet-5-6",
+  "reviewed": [
+    {"id": "seppmail-cloud-gina-targeted-attacks-2026-12", "verdict": "passed", "note": "Matches SEPPmail status page; possible-duplicate flag is a different vendor."},
+    {"id": "nospamproxy-cloud-unauthorized-access-2026-12", "verdict": "corrected", "note": "Plain went beyond the summary; summary now carries the revocation window and email risk; possible-duplicate flag is a different vendor."},
+    {"id": "wordpress-upload-plugin-webshell-campaign-censys-2026-12", "verdict": "corrected", "note": "Added CVE-2026-13001 and two products; removed unsourced absence statement; correction file written."}
+  ],
+  "searches": [],
+  "pages_read": [
+    {"url": "https://censys.com/blog/operator-mass-exploits-wordpress-file-upload-plugins-university-firewall/", "title": "Censys report", "used_in": "wordpress-upload-plugin-webshell-campaign-censys-2026-12"},
+    {"url": "https://cybersecuritynews.com/wordpress-file-upload-plugins-flaws/", "title": "Cyber Security News", "used_in": "wordpress-upload-plugin-webshell-campaign-censys-2026-12"},
+    {"url": "https://seppmail.statuspal.eu/incidents/260837", "title": "SEPPmail status notice", "used_in": "seppmail-cloud-gina-targeted-attacks-2026-12"},
+    {"url": "https://borncity.com/blog/2026/12/24/sicherheitsvorfaelle-bei-nospamproxy-und-seppmail-zum-23-12-2026/", "title": "Born's IT blog", "used_in": "nospamproxy-cloud-unauthorized-access-2026-12"}
+  ],
+  "added": [],
+  "updated": ["nospamproxy-cloud-unauthorized-access-2026-12", "wordpress-upload-plugin-webshell-campaign-censys-2026-12"],
+  "skipped": [],
+  "open_leads": [],
+  "failed_sites": [],
+  "notes": "The worker guard refused two calls, neither retried as such: a command with variable expansion in double quotes (rerun as separate literal commands) and a curl fetch of the Born blog (not repeated; the page was read with WebFetch)."
+}

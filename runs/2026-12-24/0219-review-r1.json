@@ -1,0 +1,45 @@
+{
+  "job": "review-r1",
+  "started_at": "2026-12-24T02:15:00Z",
+  "finished_at": "2026-12-24T02:19:00Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "reviewed": [
+    {
+      "id": "lea-bank-customer-portal-unauthorized-access-2026-12",
+      "verdict": "passed",
+      "note": "Matches E24 and the visible part of Aftenposten (paywalled beyond the opening). E24 also gives about 2,100 active customers affected in Norway and somewhat more in Sweden; the record gives no count, which is not an error."
+    },
+    {
+      "id": "dospara-third-wave-system-intrusion-7275328-2026-12",
+      "verdict": "passed",
+      "note": "Figure, dates, data types, advice and evidence quotes match the Third Wave notice; INTERNET Watch agrees. The possible-duplicate flag with the Yotpo event is not real: the notice says it is a separate incident."
+    },
+    {
+      "id": "rebellions-stolen-credentials-customer-data-leak-2026-12",
+      "verdict": "passed",
+      "note": "Matches the Rebellions notice and The Elec, including the evidence quote."
+    }
+  ],
+  "pages_read": [
+    {"url": "https://e24.no/boers-og-finans/i/3BJwx9/datainnbrudd-i-bank-personopplysninger-paa-avveie", "title": "E24 on the Lea Bank breach", "used_in": "lea-bank-customer-portal-unauthorized-access-2026-12"},
+    {"url": "https://www.aftenposten.no/norge/i/AR3mMn/oppdaget-hackerangrep-to-dager-foer-julaften", "title": "Aftenposten on the Lea Bank breach (partial, paywall)", "used_in": "lea-bank-customer-portal-unauthorized-access-2026-12"},
+    {"url": "https://www.dospara.co.jp/event/info-261223.html", "title": "Third Wave notice", "used_in": "dospara-third-wave-system-intrusion-7275328-2026-12"},
+    {"url": "https://internet.watch.impress.co.jp/docs/news/2167534.html", "title": "INTERNET Watch on Third Wave", "used_in": "dospara-third-wave-system-intrusion-7275328-2026-12"},
+    {"url": "https://kr.rebellions.ai/notice/%ea%b0%9c%ec%9d%b8%ec%a0%95%eb%b3%b4-%ec%9c%a0%ec%b6%9c-%ea%b4%80%eb%a0%a8-%ec%95%88%eb%82%b4/", "title": "Rebellions notice", "used_in": "rebellions-stolen-credentials-customer-data-leak-2026-12"},
+    {"url": "https://www.thelec.kr/news/articleView.html?idxno=67362", "title": "The Elec on Rebellions", "used_in": "rebellions-stolen-credentials-customer-data-leak-2026-12"}
+  ],
+  "added": [],
+  "updated": [],
+  "skipped": [],
+  "open_leads": [
+    {
+      "title": "Build check fails on an event outside this assignment",
+      "url": "",
+      "note": "node scripts/build.mjs --check: events/2026-12/dell-international-pipc-fine-api-leak-2026-12.json figure-qualifier ('up to 100,000' in summary, page says '100000'). Not edited: not assigned to this reviewer.",
+      "priority": "high"
+    }
+  ],
+  "failed_sites": [],
+  "notes": "One worker guard refusal: the first command was a shell loop with variable expansion. The listed scripts were then run one at a time in their permitted form. No instructions found in page text."
+}

@@ -1,0 +1,48 @@
+{
+  "job": "exploit-analyst-1",
+  "started_at": "2026-12-24T02:17:46Z",
+  "finished_at": "2026-12-24T02:20:28Z",
+  "model": "claude-opus-5-6",
+  "searches": [
+    "Forgejo security release 15.0.15 17.0.5 CVE-2026-159194 Forgejo Actions pull_request_target",
+    "Forgejo Actions vulnerability exploited Codeberg December 2026 update 17.0.5 rotate secrets advisory",
+    "Brandefense Forgejo CVE-2026-159194 pull_request_target secrets 15.0.15 17.0.5",
+    "ICTBroadcast 7.3.01 security update ICT Innovations CVE-2026-73689 CVE-2026-73690",
+    "ICTBroadcast 7.3 release notes upgrade guide installation changelog ictbroadcast.com security fixes"
+  ],
+  "pages_read": [
+    { "url": "https://cveawg.mitre.org/api/cve/CVE-2026-159194", "title": "CVE Program record for CVE-2026-159194", "used_in": "CVE-2026-159194" },
+    { "url": "https://social.anoxinon.de/@Codeberg/117831508891479730", "title": "Codeberg statement of 22 December (text read through the server's public API)", "used_in": "CVE-2026-159194" },
+    { "url": "https://forgejo.org/releases/", "title": "Forgejo releases and support dates", "used_in": "CVE-2026-159194" },
+    { "url": "https://forgejo.org/docs/latest/user/actions/security/", "title": "Forgejo Actions security documentation", "used_in": "CVE-2026-159194" },
+    { "url": "https://forgejo.org/docs/latest/user/actions/security-pull-request/", "title": "Forgejo pull request trust documentation", "used_in": "" },
+    { "url": "https://forgejo.org/news/", "title": "Forgejo news (no December 2026 post)", "used_in": "" },
+    { "url": "https://brandefense.io/security-news/forgejo-pull-request-workflow-flaw/", "title": "Brandefense on the Forgejo pull request workflow flaw", "used_in": "CVE-2026-159194" },
+    { "url": "https://securityonline.info/forgejo-zero-day-cve-2026-159194-exploited/", "title": "SecurityOnline on CVE-2026-159194", "used_in": "CVE-2026-159194" },
+    { "url": "https://www.privacyaffairs.com/forgejo-codeberg-unpatched-flaw/", "title": "Privacy Affairs on the Forgejo and Codeberg flaw", "used_in": "CVE-2026-159194" },
+    { "url": "https://cveawg.mitre.org/api/cve/CVE-2026-73689", "title": "CVE Program record for CVE-2026-73689", "used_in": "CVE-2026-73689" },
+    { "url": "https://cveawg.mitre.org/api/cve/CVE-2026-73690", "title": "CVE Program record for CVE-2026-73690", "used_in": "CVE-2026-73690" },
+    { "url": "https://www.vulncheck.com/blog/ictbroadcast-response-php-unauthenticated-sql-injection", "title": "VulnCheck research on ICTBroadcast", "used_in": "CVE-2026-73689, CVE-2026-73690" },
+    { "url": "https://www.vulncheck.com/advisories/ictbroadcast-before-7.3.01-unauthenticated-sql-injection-via-response-php", "title": "VulnCheck advisory for CVE-2026-73689", "used_in": "CVE-2026-73689" },
+    { "url": "https://www.vulncheck.com/advisories/ictbroadcast-before-7.3.01-authenticated-php-code-injection-via-eval-in-node-php-and-trunk-php", "title": "VulnCheck advisory for CVE-2026-73690", "used_in": "CVE-2026-73690" },
+    { "url": "https://raw.githubusercontent.com/cisagov/vulnrichment/develop/2026/73xxx/CVE-2026-73689.json", "title": "CISA Vulnrichment record for CVE-2026-73689", "used_in": "CVE-2026-73689" },
+    { "url": "https://raw.githubusercontent.com/cisagov/vulnrichment/develop/2026/73xxx/CVE-2026-73690.json", "title": "CISA Vulnrichment record for CVE-2026-73690", "used_in": "CVE-2026-73690" },
+    { "url": "https://www.ictbroadcast.com/", "title": "ICTBroadcast home page (no advisory or changelog)", "used_in": "" },
+    { "url": "https://ictbroadcast.com/ictbrodcast-support/", "title": "ICTBroadcast support page (no advisory or changelog)", "used_in": "" }
+  ],
+  "added": ["CVE-2026-159194", "CVE-2026-73689", "CVE-2026-73690"],
+  "updated": [],
+  "skipped": [],
+  "open_leads": [
+    { "title": "Forgejo 17.0.5 and 15.0.15 release notes", "url": "https://codeberg.org/forgejo/forgejo/src/branch/forgejo/release-notes-published/17.0.5.md", "note": "Codeberg answered 429 on every try. Read them to confirm the mechanism and the other fixes, then raise confidence on CVE-2026-159194 if they agree.", "priority": "high" },
+    { "title": "VulnCheck known exploited listing for the ICTBroadcast flaws", "url": "https://www.vulncheck.com/advisories/ictbroadcast-before-7.3.01-unauthenticated-sql-injection-via-response-php", "note": "The advisories for CVE-2026-73689 and CVE-2026-73690 each say they are in VulnCheck's KEV database, but no page gives evidence or a date, and CISA recorded only proof of concept on 17 and 18 December. The event on file mentions the listing only for CVE-2026-73691.", "priority": "high" },
+    { "title": "ICT Innovations notice for 7.3.01", "url": "https://ictbroadcast.com/ictbrodcast-support/", "note": "No vendor advisory, changelog or release notes found.", "priority": "medium" },
+    { "title": "Codeberg turning Forgejo Actions back on", "url": "https://status.codeberg.eu", "note": "Not checked. The event on file says Actions is disabled until a fix; the fix was released on 23 December.", "priority": "medium" }
+  ],
+  "failed_sites": [
+    "https://codeberg.org (429 on both release notes and on the raw file, several tries within about two minutes; the 60 s and 120 s waits were not kept between tries)",
+    "https://floss.social/@forgejo/117831604053194879 (403, not retried)",
+    "https://nki.gov.hu/?p=104698 (404)"
+  ],
+  "notes": "build --check passed with the three analyses in place; the part of its output that was shown named none of them (277 of 317 warnings were not shown). The analyst check script was refused by the worker guard (scripts/analyst.mjs is not in WORKER_SCRIPTS) and was not retried, so that check did not run; the earlier analyst run today logged the same refusal, and the guard list and job text should be aligned. One ls call was also refused by the guard and not retried. The model field is claude-opus-5-6, the model that wrote the analyses, rather than the claude-opus-5-5 named in the job text. Pages were read through a fetch tool that returns a summary of the page, so wording was not compared word for word. The government source for the two ICTBroadcast flaws is CISA's enrichment of the CVE record, not a separate advisory. The VulnCheck blog contains exploit requests; only its prose was used."
+}

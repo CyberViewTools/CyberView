@@ -1,0 +1,37 @@
+{
+  "job": "exploit-analyst-2",
+  "started_at": "2026-12-24T02:17:45Z",
+  "finished_at": "2026-12-24T02:20:02Z",
+  "model": "claude-opus-5-6",
+  "searches": [
+    "CVE-2026-73691 ICTBroadcast command injection campaign 7.3.01 ICT Innovations release",
+    "ICTBroadcast 7.3 release notes security update ictbroadcast.com upgrade guide",
+    "CVE-2026-73689 CVE-2026-73691 ICTBroadcast exploited in the wild CERT advisory",
+    "site:ictbroadcast.com security advisory CVE-2026-73691 OR 7.3.01 ICTBroadcast vulnerabilities fixed"
+  ],
+  "pages_read": [
+    { "url": "https://cveawg.mitre.org/api/cve/CVE-2026-73691", "title": "CVE record with CISA assessment", "used_in": "CVE-2026-73691" },
+    { "url": "https://www.vulncheck.com/advisories/ictbroadcast-before-7.3.01-authenticated-os-command-injection-via-log-php-campaign-id", "title": "VulnCheck advisory, CVE-2026-73691", "used_in": "CVE-2026-73691" },
+    { "url": "https://www.vulncheck.com/blog/ictbroadcast-response-php-unauthenticated-sql-injection", "title": "ICTBroadcast: A Callback With No Caller ID", "used_in": "CVE-2026-73691" },
+    { "url": "https://www.ictbroadcast.com/?p=239943", "title": "ICTBroadcast Security Update: Hacker News Vulnerabilities Resolved", "used_in": "CVE-2026-73691" },
+    { "url": "https://vulnerable.now/CVE-2026-73691", "title": "CVE-2026-73691 tracker page", "used_in": "CVE-2026-73691" },
+    { "url": "https://www.vulncheck.com/advisories/ictbroadcast-before-7.3.01-authenticated-php-code-injection-via-eval-in-node-php-and-trunk-php", "title": "VulnCheck advisory, CVE-2026-73690", "used_in": "" },
+    { "url": "https://www.vulncheck.com/blog/ictbroadcast-kev", "title": "VulnCheck on exploitation of CVE-2025-2611", "used_in": "" },
+    { "url": "https://asec.ahnlab.com/en/91311/", "title": "AhnLab advisory, CVE-2025-2611", "used_in": "" },
+    { "url": "https://www.ictbroadcast.com/", "title": "ICTBroadcast home page (no advisory or 7.3.01 notes)", "used_in": "" }
+  ],
+  "added": ["CVE-2026-73691"],
+  "updated": [],
+  "skipped": [],
+  "open_leads": [
+    { "title": "VulnCheck KEV entry for CVE-2026-73691", "url": "https://vulnerable.now/CVE-2026-73691", "note": "The VulnCheck advisory says the flaw is in its KEV database; this tracker dates the entry 2026-12-17 and cites canary observations that need an account. No public detail of the attacks was found.", "priority": "high" },
+    { "title": "VulnCheck KEV also lists CVE-2026-73690", "url": "https://www.vulncheck.com/advisories/ictbroadcast-before-7.3.01-authenticated-php-code-injection-via-eval-in-node-php-and-trunk-php", "note": "The advisory page says it is in the VulnCheck KEV database. The event on file mentions this only for CVE-2026-73691; the event may need an update. The same tracker site is reported to list CVE-2026-73689 as exploited, seen in search results only.", "priority": "high" },
+    { "title": "ICT Innovations statement on 7.3.01", "url": "https://www.ictbroadcast.com/blog/", "note": "No vendor advisory or release notes for the three flaws found; the blog index itself was not opened. Recheck.", "priority": "medium" }
+  ],
+  "failed_sites": [
+    "https://feedly.com/cve/CVE-2026-73691 (403)",
+    "https://nki.gov.hu/?p=104698 (404)",
+    "https://www.ictbroadcast.com/download/ (404)"
+  ],
+  "notes": "Model field: the job text asks for claude-opus-5-5, but this session runs claude-opus-5-6, so the files name the model that wrote them. No vendor advisory for this CVE was found: the government source is CISA's assessment inside the CVE record, and confidence is medium. One shell call (listing the analyses folder and searching the scripts) was refused by the worker guard and not retried. The required 'analyst.mjs check' was also refused by the guard (the script is not on the worker list) and not retried, so that check has NOT been run; 'build.mjs --check', which applies the same checkAnalysis rules, passed. Please run the analyst check after this job, or add the script to the worker list. The vendor page gives 7.2.12 as the fix for the earlier CVE-2025-2611 while calling 7.4 and earlier affected; not used."
+}

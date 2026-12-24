@@ -1,7 +1,7 @@
 {
   "date": "2026-12-22",
   "first_seen": "2026-12-22T23:37:48Z",
-  "updated_at": "2026-12-23T13:28:07Z",
+  "updated_at": "2026-12-24T06:29:04Z",
   "category": "report",
   "severity": 2,
   "status": "official",
@@ -32,10 +32,10 @@
   },
   "source_tier": "primary",
   "title": "Palo Alto Networks researchers detail DNSSEC cache-poisoning flaw found in BIND, Unbound, PowerDNS and Knot resolvers",
-  "summary": "Palo Alto Networks researchers published work on a flaw that lets the registrant of a signed child zone make vulnerable DNSSEC-validating resolvers return forged answers for nonexistent names in the parent zone. It says BIND, Unbound, PowerDNS Recursor and Knot Resolver developers confirmed it and released fixes. ISC's 22 July advisory for the BIND flaw said it was not aware of active exploits.",
+  "summary": "Palo Alto Networks researchers describe a flaw that lets the registrant of a signed child zone make vulnerable DNSSEC-validating resolvers return forged answers for nonexistent names in the parent zone. It says BIND, Unbound, PowerDNS Recursor and Knot Resolver developers confirmed it and released fixes. NLnet Labs says Unbound 1.7.0 up to and including 1.25.1 is vulnerable when using aggressive-nsec, fixed in 1.25.2. ISC's 22 July BIND advisory reported no known active exploits.",
   "plain": "Researchers explain a flaw that let some internet address-lookup servers be fed forged answers. According to Palo Alto Networks, the developers of the affected software have released fixes.",
   "exec": "Palo Alto Networks researchers say vulnerable DNS resolvers can be made to return forged answers and advise upgrading to fixed releases.",
-  "action": "Palo Alto Networks researchers advise resolver operators to upgrade to the fixed releases of BIND, Unbound, PowerDNS Recursor or Knot Resolver and to keep DNSSEC validation enabled.",
+  "action": "Palo Alto Networks researchers advise upgrading BIND, Unbound, PowerDNS Recursor or Knot Resolver to fixed releases and keeping DNSSEC validation enabled. For Unbound, NLnet Labs says to upgrade to 1.25.2 or patch 1.25.1.",
   "impact": "",
   "org": "Palo Alto Networks Unit 42",
   "actor": "",
@@ -88,7 +88,12 @@
       "published": "2026-07-22"
     }
   ],
-  "evidence": [],
+  "evidence": [
+    {
+      "url": "https://nlnetlabs.nl/downloads/unbound/CVE-2026-44690.txt",
+      "quote": "Unbound 1.7.0 up to and including version 1.25.1."
+    }
+  ],
   "hunt": [],
   "date_note": "Date of Unit 42's research publication; the BIND and PowerDNS advisories are dated 22 July 2026.",
   "time_basis": "published",

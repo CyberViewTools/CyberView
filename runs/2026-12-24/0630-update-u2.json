@@ -1,0 +1,71 @@
+{
+  "job": "update",
+  "started_at": "2026-12-24T06:26:00Z",
+  "finished_at": "2026-12-24T06:31:00Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "Guardian Matchworks data breach 7,085 files ransomware claim December 2026"
+  ],
+  "pages_read": [
+    {
+      "url": "https://dev.to/andreagomez/threat-modeling-cve-2026-44690-attacker-requirements-and-limits-in-unbound-1i3p",
+      "title": "Threat modeling CVE-2026-44690",
+      "used_in": "unit42-dnssec-wildcard-cache-poisoning-research-2026-12-22 (pointer only, not cited)"
+    },
+    {
+      "url": "https://nlnetlabs.nl/downloads/unbound/CVE-2026-44690.txt",
+      "title": "NLnet Labs advisory",
+      "used_in": "unit42-dnssec-wildcard-cache-poisoning-research-2026-12-22"
+    },
+    {
+      "url": "https://www.dhakatimes24.com/2026/12/22/419379",
+      "title": "Dhaka Times, Krishi Bank theft",
+      "used_in": "krishi-bank-customers-tk-3-crore-cyberattack-2026-12"
+    },
+    {
+      "url": "https://www.dhakatimes24.com/2026/12/23/419453",
+      "title": "Dhaka Times, Krishi Bank statement",
+      "used_in": "krishi-bank-customers-tk-3-crore-cyberattack-2026-12"
+    },
+    {
+      "url": "https://www.dukagjini.com/sq/2026/12/shkelja-dhenave-matchworks-perfshin-dhena-mjekesore-raportuara-klient/",
+      "title": "Dukagjini, MatchWorks breach",
+      "used_in": "matchworks-client-files-downloaded-2026-12"
+    }
+  ],
+  "added": [],
+  "updated": [
+    {
+      "id": "unit42-dnssec-wildcard-cache-poisoning-research-2026-12-22",
+      "what": "Added Unbound affected and fixed versions from the NLnet Labs advisory."
+    },
+    {
+      "id": "krishi-bank-customers-tk-3-crore-cyberattack-2026-12",
+      "what": "Added Dhaka Times: destination of funds and the bank's deposit-safety statement; validation now corroborated."
+    },
+    {
+      "id": "matchworks-client-files-downloaded-2026-12",
+      "what": "Added Dukagjini (relaying the Guardian): data types told to one client, unconfirmed leak-site claim of 7,085 files, no client count."
+    }
+  ],
+  "unchanged": [],
+  "unrelated": [],
+  "skipped": [],
+  "open_leads": [
+    {
+      "title": "MatchWorks: Guardian report on the data exposed",
+      "url": "https://www.theguardian.com/technology/2026/dec/24/cyber-breach-matchworks-job-services-provider-medical-data-hacked",
+      "note": "Original report; the fetch tool cannot read theguardian.com, so only the Dukagjini relay was used.",
+      "priority": "medium"
+    }
+  ],
+  "failed_sites": [
+    "scworld.com (403)",
+    "blog.elhacker.net (article body not found in the fetched text)",
+    "theguardian.com (fetch tool refuses)",
+    "matchworks.com.au (verification page on reread)"
+  ],
+  "notes": "One shell command of mine with a redirection was refused by the worker guard; it was not needed and was not retried. Krishi figures in Bengali digits (100 accounts, 3,500 bKash accounts) were left out of the summary because the figure check did not match them to the evidence quotes.",
+  "worker_role": "updater",
+  "worker_model": "sonnet"
+}

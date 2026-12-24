@@ -73,7 +73,7 @@ var BASIS={stated:"stated by the source",inferred:"inferred by "+AI_BY,keyword:"
 function basisNote(list,k){var b=k==="layer"?"layerBasis":"secgBasis",c={stated:0,inferred:0,keyword:0};list.forEach(function(e){if(own(c,e[b]))c[e[b]]++;});
   return (k==="layer"?"Attack surface":"Sector")+": "+c.stated+" "+BASIS.stated+", "+c.inferred+" "+BASIS.inferred+", "+c.keyword+" keyword-assigned from the wording (can be wrong).";}
 function basisEl(list,k){var p=el("p","cav basis",basisNote(list,k));p.dataset.basis=k;return p;}
-var BUILD={version:"2.30",date:"2026-12-22"};
+var BUILD={version:"2.32",date:"2026-12-23"};
 var viz={lane:"layer",mat:"layer"};
 var kev=[],ripples=null;
 function own(o,k){return typeof k==="string"&&Object.prototype.hasOwnProperty.call(o,k);}
@@ -1848,7 +1848,9 @@ var gratLite=d3.geoGraticule().step([30,30]).precision(12)();
 var liteLevel=1,workMs=0;   /* 1 = every third point; 2 = every sixth, used only when frames are taking too long on this device */
 function prepWorld(){if(!world)return;var k=3;world.forEach(function(f){var c=d3.geoCentroid(f),b=d3.geoBounds(f),r=0;
   [[b[0][0],b[0][1]],[b[1][0],b[1][1]],[b[0][0],b[1][1]],[b[1][0],b[0][1]]].forEach(function(q){var d=d3.geoDistance(c,q);if(d>r)r=d;});f.__c=c;f.__r=Math.min(Math.PI,r+.12);
-  var lg=thinGeom(f.geometry,k),lg2=thinGeom(f.geometry,6);f.__lite=lg&&lg.coordinates&&lg.coordinates.length?{type:"Feature",geometry:lg}:null;
+  /* thinning can turn a tiny outline inside out, and an inside-out outline covers the whole globe (N. Cyprus did, on slow devices, 23 Dec 2026): keep the fuller one then */
+  var sane=function(g){return g&&g.coordinates&&g.coordinates.length&&d3.geoArea(g)>2*Math.PI?f.geometry:g;};
+  var lg=sane(thinGeom(f.geometry,k)),lg2=sane(thinGeom(f.geometry,6));f.__lite=lg&&lg.coordinates&&lg.coordinates.length?{type:"Feature",geometry:lg}:null;
   f.__lite2=lg2&&lg2.coordinates&&lg2.coordinates.length?{type:"Feature",geometry:lg2}:f.__lite;});}
 function repath(fast){
   fast=!!fast;if(fast!==moving){moving=fast;globeProj.precision(fast?0:.4);}

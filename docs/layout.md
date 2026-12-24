@@ -46,7 +46,7 @@ scripts/alerts.mjs       email alerts (alerts.yml; secrets in GitHub only); docs
 site/logo.svg, *.png     logo (Hoot, the CyberView owl) and icons: favicon.ico/.svg, icon-48/192/512, apple-touch-icon,
                          og-image.png (link-preview card), site.webmanifest (install name and icons)
 site/rail.css            the app navigation on every page (owner, 2026-11-29): a glass rail fixed to the left on wide screens, Hoot on top and a dock at the bottom on phones (four sections and More, which opens a sheet with every section), page cross-fades; loaded last, sits under dialogs. Markup: railMarkup in scripts/pages.mjs and the same block in the static pages
-site/seo.js              search-engine data on every page: the site's name, its other names (CyberView Tools, CyberView AI) and the Hoot logo (schema.org), added as a data block
+site/seo.js              search-engine data on every page: the site's name, its other names (CyberView Tools, CyberView AI) and the Hoot logo (schema.org), added as a data block. Descriptions, headings and the home page's data-nosnippet marks are held by tests/unit/seo.test.mjs
 site/sitemap.xml         (built) the list of sitemaps; robots.txt points at it. sitemap-pages.xml (scripts/pages.mjs, its SITEMAP list), sitemap-events.xml and sitemap-more.xml (scripts/event-pages.mjs: events; months, countries, actors, Library stories)
 site/events/, country/, actor/, story/   (built, never committed) one static page per checked event, month, country, named actor and sourced Library story, by scripts/event-pages.mjs
 site/story.css, story.js  styles and script (share data, Copy link) of those pages

@@ -33,3 +33,8 @@ test("a company's name is not evidence of where it is, and an ambiguous city is 
   assert.equal(placeEvent(ev({ pin_type: "country", country: "US", org: "City of Springfield", place: "Springfield, Illinois", lat: 39, lng: -98 }), ix).loc, "victim");
 });
 test("the stored record is not changed", () => { const e = ev({ country: "US", lat: 0, lng: 0 }), was = JSON.stringify(e); placeEvent(e, ix); assert.equal(JSON.stringify(e), was); });
+test("a missing country comes from the place or a public body's name, never a company's", () => {
+  const cc = (x) => placeEvent(ev({ category: "policy", ...x }), ix).country;
+  assert.equal(cc({ place: "Ottawa, Canada" }), "Canada"); assert.equal(cc({ org: "Government of Canada" }), "Canada"); assert.equal(cc({ org: "Canada's Centre for Cyber Security" }), "Canada");
+  for (const org of ["Bank of America", "Air India", "Sleep Country Canada", "China Airlines"]) assert.equal(cc({ org }), "", org);
+});

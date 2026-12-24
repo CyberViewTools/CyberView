@@ -68,7 +68,7 @@ export function shell({ path, title, desc, body, og = "map", index = true, nav =
 </head>
 <body${ld ? ` data-ld="${esc(JSON.stringify(ld))}"` : ""}>
 <header class="rail" id="rail">
-  <a class="brand" href="../" aria-label="CyberView home"><img src="../logo.svg?v=2" alt="Hoot, the CyberView owl" width="32" height="32"></a>
+  <a class="brand" href="../" aria-label="CyberView home"><img src="../logo.svg?v=2" alt="CyberView" width="32" height="32"></a>
   ${menu("sitenav", '<button type="button" class="navbtn" id="navBtn" aria-expanded="false" aria-controls="navSheet" aria-label="Open menu">More</button>')}
   <span class="spacer"></span>
   <a class="xlink" href="${x}" target="_blank" rel="noopener noreferrer" aria-label="CyberView on X, ${handle} (opens in a new tab)" title="CyberView on X">X</a>
@@ -77,7 +77,7 @@ export function shell({ path, title, desc, body, og = "map", index = true, nav =
 <main class="story">
 ${body}
 </main>
-<footer class="foot"><a href="../events/">All events</a><a href="../country/">Countries</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../about.html#corrections">Corrections</a><a href="${x}" target="_blank" rel="noopener noreferrer">X</a></footer>
+<footer class="foot"><a href="../">CyberView</a><a href="../events/">All events</a><a href="../country/">Countries</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../about.html#corrections">Corrections</a><a href="${x}" target="_blank" rel="noopener noreferrer">X</a></footer>
 <script src="../nav.js"></script>
 <script src="../seo.js"></script>
 <script src="../story.js"></script>
@@ -131,7 +131,7 @@ function eventPage(e, related, countryPages) {
   <p class="by">Researched and written by ${BY} from the sources listed. Found a mistake? <a href="../about.html#corrections">How corrections work</a>.</p>
 </article>${related.length ? `
 <section class="rel"><h2>Related</h2>${rows(related)}</section>` : ""}`;
-  const desc = cut(e.plain || e.summary || e.title, 158);
+  const desc = cut(e.plain || e.summary || e.title, 155);
   return shell({ path, title: `${cut(e.title, 88)} · CyberView`, desc, body, og: e.category, index: isListed(e), type: "article", published: e.date, modified: e.updated_at || e.date,
     ld: { "@context": "https://schema.org", "@graph": [{ "@type": "Article", headline: cut(e.title, 108), description: desc, datePublished: e.first_seen || e.date, dateModified: e.updated_at || e.first_seen || e.date, mainEntityOfPage: url, image: `${SITE}/og/${e.category}.jpg`,
       author: { "@type": "Organization", name: BY, url: `${SITE}/about.html` }, publisher: { "@id": `${SITE}/#org` }, citation: srcs.slice(0, 8).map((s) => s.url) }, crumbLd([[`${SITE}/`, "CyberView"], [`${SITE}/events/`, "Events"], [url, cut(e.title, 80)]])] } });
@@ -174,7 +174,7 @@ export function buildEventPages({ events, actors, stories, builtAt, outDir = joi
   for (const [c, list] of countries) {
     const recent = list.filter((e) => e.date >= since), inc = recent.filter((e) => e.category === "incident").length, big = list.filter((e) => e.hp || e.severity === 3).slice(0, 5);
     const the = /^(United|Netherlands|Philippines|Bahamas|Maldives|Dominican|Czech Rep|DR |Republic|Central African)/.test(c) ? `the ${c}` : c, path = `country/${slug(c)}.html`;
-    put(path, shell({ path, title: `Cyber attacks in ${the}: latest incidents · CyberView`, desc: cut(`${recent.length ? `${plural(recent.length, "checked cyber event")} in ${the} in the last 30 days${inc ? `, ${plural(inc, "incident")} among them` : ""}. ` : ""}Breaches, exploited flaws, enforcement and policy, each with its sources.`, 158), og: "country", nav: "library",
+    put(path, shell({ path, title: `Cyber attacks in ${the}: latest incidents · CyberView`, desc: cut(`${recent.length ? `${plural(recent.length, "checked cyber event")} in ${the} in the last 30 days${inc ? `, ${plural(inc, "incident")} among them` : ""}. ` : ""}Breaches, exploited flaws, enforcement and policy, each with its sources.`, 155), og: "country", nav: "library",
       body: `${crumbs([["../", "Map"], ["../country/", "Countries"], ["", c]])}<header class="shead"><h1>Cyber attacks and incidents in ${esc(the)}</h1><p class="lead">${plural(list.length, "checked event")} on file, ${recent.length.toLocaleString("en-CA")} in the last 30 days. Counts show what was reported and checked, not everything that happened.</p><p class="chips">${countBy(recent.length ? recent : list, (e) => CAT[e.category][1]).map(([k, n]) => chip(`${k} ${n}`)).join("")}</p></header>${big.length ? `<section class="rel"><h2>Most serious</h2>${rows(big, false)}</section>` : ""}<section class="rel"><h2>Latest</h2>${rows(list.slice(0, 80), false)}</section>` }));
   }
   put("country/index.html", shell({ path: "country/", title: "Cyber attacks by country · CyberView", desc: `Checked cyber events in ${countries.length} countries, each with its sources.`, og: "country", nav: "library",
@@ -186,7 +186,7 @@ export function buildEventPages({ events, actors, stories, builtAt, outDir = joi
     const evs = [...(p.attributed || []), ...(p.named || [])].map((x) => byId.get(x.event_id)).filter(Boolean).filter(isListed); if (!isId(p.id) || !evs.length) continue;
     const att = (p.attributed || []).filter((x) => byId.has(x.event_id)), al = (p.aliases || []).map((a) => (typeof a === "string" ? a : a && a.name)).filter(Boolean).slice(0, 12), path = `actor/${p.id}.html`;
     acts.push([path, evs]);
-    put(path, shell({ path, title: `${p.name}: threat actor profile and activity · CyberView`, desc: cut(`${p.name} is named in ${plural(evs.length, "checked cyber event")} on CyberView${att.length ? `, ${att.length} with an attribution by a government or investigator` : ""}. Each event lists its sources.`, 158), og: "actor", nav: "library",
+    put(path, shell({ path, title: `${p.name}: threat actor profile and activity · CyberView`, desc: cut(`${p.name} is named in ${plural(evs.length, "checked cyber event")} on CyberView${att.length ? `, ${att.length} with an attribution by a government or investigator` : ""}. Each event lists its sources.`, 155), og: "actor", nav: "library",
       body: `${crumbs([["../", "Map"], ["../actors.html", "Threat actors"], ["", p.name]])}<header class="shead"><p class="chips">${chip("Threat actor")}${att.length ? chip("Attributed", "ok") : chip("Named in reports")}</p><h1>${esc(p.name)}</h1><p class="lead">Named in ${plural(evs.length, "checked event")}. ${att.length ? "A government or the investigating firm made the attribution where shown." : "Being named in a report is not an attribution: no government or investigator has attributed these events to the group in the sources read."}</p>${al.length ? `<p class="also"><strong>Also called:</strong> ${al.map(esc).join(", ")}</p>` : ""}</header>${att.length ? `<section class="card"><h2>Who says so</h2><ul>${att.slice(0, 12).map((x) => `<li>${https(x.url) ? `<a href="${esc(https(x.url))}" target="_blank" rel="noopener">${esc(x.by)}</a>` : esc(x.by)}: <a href="../events/${x.event_id}.html">${esc(byId.get(x.event_id).title)}</a></li>`).join("")}</ul></section>` : ""}<section class="rel"><h2>Events</h2>${rows([...new Set(evs)].slice(0, 80))}</section>` }));
   }
 
@@ -197,8 +197,8 @@ export function buildEventPages({ events, actors, stories, builtAt, outDir = joi
     let k = slug(s.name); if (!k) continue; while (used.has(k)) k += "-2"; used.add(k);
     const path = `story/${k}.html`, num = new Map(), src = (s.src || []).map((x, i) => { num.set(x.sha1, i + 1); return `<li id="s${i + 1}">${/^[0-9a-f]{40}$/.test(x.sha1 || "") ? `<a href="https://archive.orkl.eu/${x.sha1}.pdf" target="_blank" rel="noopener">${esc(x.title)}</a>` : esc(x.title)}<span>${esc([(x.authors || []).join(", "), x.year].filter(Boolean).join(" · "))}</span></li>`; });
     told.push([path, s]);
-    put(path, shell({ path, title: `${cut(s.headline, 88)} · CyberView`, desc: cut(s.in_short, 158), og: "actor", nav: "library", type: "article", published: s.reviewed_at, modified: s.reviewed_at,
-      ld: { "@context": "https://schema.org", "@type": "Article", headline: cut(s.headline, 108), description: cut(s.in_short, 158), datePublished: s.reviewed_at, dateModified: s.reviewed_at, mainEntityOfPage: `${SITE}/${path}`, author: { "@type": "Organization", name: BY, url: `${SITE}/about.html` }, publisher: { "@id": `${SITE}/#org` } },
+    put(path, shell({ path, title: `${cut(s.headline, 88)} · CyberView`, desc: cut(s.in_short, 155), og: "actor", nav: "library", type: "article", published: s.reviewed_at, modified: s.reviewed_at,
+      ld: { "@context": "https://schema.org", "@type": "Article", headline: cut(s.headline, 108), description: cut(s.in_short, 155), datePublished: s.reviewed_at, dateModified: s.reviewed_at, mainEntityOfPage: `${SITE}/${path}`, author: { "@type": "Organization", name: BY, url: `${SITE}/about.html` }, publisher: { "@id": `${SITE}/#org` } },
       body: `${crumbs([["../", "Map"], ["../library.html", "Library"], ["", s.name]])}<article><header class="shead"><p class="chips">${chip("Library story")}${chip(srcLabel(s.n), s.n > 1 ? "ok" : "one")}</p><h1>${esc(s.headline)}</h1><p class="lead">${esc(s.in_short)}</p></header>${s.sections.filter((x) => SECHEAD[x.h]).map((x) => `<section class="card"><h2>${SECHEAD[x.h]}</h2><p>${(x.sentences || []).map((q) => esc(q.t) + (q.cites || []).filter((c) => num.has(c)).map((c) => `<sup><a href="#s${num.get(c)}">${num.get(c)}</a></sup>`).join("")).join(" ")}</p></section>`).join("")}<section class="card"><h2>Reports read</h2><ol class="srcs">${src.join("")}</ol></section><p class="acts"><button type="button" class="btn" data-copy="${SITE}/${path}">Copy link</button></p><p class="by">Written by ${esc(s.by || BY)} from the reports listed, and reviewed ${esc(day(s.reviewed_at))}.</p></article>` }));
   }
 

@@ -194,7 +194,7 @@ async def main():
         async def matters(url):
             # v2.30 (owner, 2026-12-22): what matters first, routine items kept back, every card says its sources, details load when opened
             pg, errs = await open_page(browser, url, filters=False)
-            ok("v2.30: the page heading says what this is", "Live cyber threat map" in await pg.inner_text("header.glass h1"))
+            ok("v2.30: the page heading says what this is", "CyberView" in await pg.inner_text("header.glass h1") and "live map" in await pg.inner_text("#phoneIntro"))
             ok("v2.30: filters are folded behind their button on a wide screen", not await pg.is_visible("#chips") and await pg.is_visible("#filtersBtn"))
             high = await pg.evaluate("+document.querySelectorAll('#stats b')[1].textContent"); total = await pg.evaluate("+document.querySelectorAll('#stats b')[0].textContent")
             ok("v2.30: high priority is a short list", high <= max(10, total * .1), [high, total])

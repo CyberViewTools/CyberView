@@ -103,11 +103,18 @@ export function findCity(e, cc, idx) {
 const NO_CITY = /country[- ]?(level|cent(re|er)|wide)|country (as stated|only)|national (point|centre|center)|cent(re|er|roid) of (the )?(country|\p{Lu})|no (city|street|town|municipality)|city (is )?not (stated|named|given)|names? no (city|town|location|place)|no (single )?(victim )?(city|location|place) (is )?(stated|named|given)/iu;
 const HAPPENED = new Set(["incident", "outage"]);
 
+/** Pure: the country a public body's name states, or "". */
+export function bodyCountry(org) {
+  const s = String(org || ""), m = s.match(/\b(?:Government|Parliament|Republic|Ministry of [\p{L} ]+|Police|Embassy) of (?:the )?(\p{Lu}[\p{L}' -]+)$/u) || s.match(/^(\p{Lu}[\p{L} ]+?)['’]s? (?:\p{L}+ )*(?:Centre|Center|Ministry|Government|Parliament|Police|Agency|Authority|Commission|Commissioner|Department|CSIRT|CERT)\b/u);
+  return m ? countryCode(m[1]) : "";
+}
+
 /** Pure: the event with one country name, no invented point, and what its point means. Returns a copy. */
 export function placeEvent(e, idx = cityIndex()) {
   const o = { ...e }, happened = HAPPENED.has(e.category);
-  // a record with no country of its own takes the one its place names ("Kuala Lumpur, Malaysia"), only for things that happened
-  const cc = countryCode(e.country) || (happened ? String(e.place || "").split(/[,;()]/).map((x) => (/^[A-Z]{2}$/.test(x.trim()) ? "" : countryCode(x))).filter(Boolean).pop() || "" : "");
+  // a record with no country of its own takes the one its place names ("Ottawa, Canada"), or the one a public body's name
+  // states ("Government of Canada", "Canada's Centre for Cyber Security"); a company's name states nothing ("Bank of America")
+  const cc = countryCode(e.country) || String(e.place || "").split(/[,;()]/).map((x) => (/^[A-Z]{2}$/.test(x.trim()) ? "" : countryCode(x))).filter(Boolean).pop() || bodyCountry(e.org);
   o.country = CODES[cc] || ""; o.cc = cc;
   // "Unknown", "Not stated", "Global": words that name no place are not shown as one
   if (/^(unknown|not (stated|known|given|specified)|global|worldwide|international|online|n\/a|none)\b/i.test(String(e.place || "").trim())) o.place = "";

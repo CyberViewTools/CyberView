@@ -1,0 +1,41 @@
+{
+  "job": "analyst-1",
+  "started_at": "2026-12-24T06:33:58Z",
+  "finished_at": "2026-12-24T06:38:00Z",
+  "model": "claude-opus-5-6",
+  "searches": [
+    "CVE-2026-114015 boringssl Apple certificate validation TLS analysis",
+    "Substrate BoringSSL Apple CVE-2026-114015 researcher write-up BoringSSL upstream not affected TLS leaf certificate",
+    "CVE-2026-114015 advisory national CERT Apple December 2026 proof-of-concept exploitation in the wild",
+    "Apple TLS certificate flaw CVE-2026-114015 which apps affected Safari URLSession Chrome pinning mutual TLS detect vulnerable devices enterprise"
+  ],
+  "pages_read": [
+    { "url": "https://support.apple.com/en-us/150281", "title": "About the security content of iOS 27.3.1 and iPadOS 27.3.1", "used_in": "CVE-2026-114015" },
+    { "url": "https://support.apple.com/en-us/150283", "title": "About the security content of iOS 18.7.13 and iPadOS 18.7.13", "used_in": "CVE-2026-114015" },
+    { "url": "https://support.apple.com/en-us/150285", "title": "About the security content of macOS Golden Gate 27.3.1", "used_in": "CVE-2026-114015" },
+    { "url": "https://support.apple.com/en-us/150293", "title": "About the security content of Safari 27.3.1", "used_in": "CVE-2026-114015" },
+    { "url": "https://support.apple.com/en-us/100100", "title": "Apple security releases", "used_in": "CVE-2026-114015" },
+    { "url": "https://cveawg.mitre.org/api/cve/CVE-2026-114015", "title": "CVE record", "used_in": "CVE-2026-114015" },
+    { "url": "https://www.supernetworks.org/pages/blog/never-a-boring-ssl", "title": "Apple TLS is bugged, yet again", "used_in": "CVE-2026-114015" },
+    { "url": "https://panews.io/articles/01a2a68f-43f3-729a-b3d3-36865e53f524", "title": "GoPlus: Apple device certificate validation flaw CVE-2026-114015 patched", "used_in": "CVE-2026-114015" },
+    { "url": "https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html", "title": "Apple Patches iPhone Zero-Day Vulnerability Suspected of Exploitation in Targeted Attacks", "used_in": "CVE-2026-114015" },
+    { "url": "https://macworld.com/article/3319163/apple-patches-serious-network-flaw-with-slew-of-iphone-mac-software-updates.html", "title": "Apple patches serious network flaw", "used_in": "CVE-2026-114015" },
+    { "url": "https://www.macworld.com/article/3320525/apples-latest-updates-fix-a-tls-hole-thats-been-around-for-8-years.html", "title": "Apple's latest updates fix a TLS hole that's been around for 8 years", "used_in": "" },
+    { "url": "https://cyberscoop.com/apple-patches-ios-27-3-1-zero-day-cve-2026-145459-mobilebackup/", "title": "Apple patches iPhone flaws, including one suspected in targeted attacks", "used_in": "" },
+    { "url": "https://thecybersecguru.com/news/ios-27-3-1-security-update-zero-day/", "title": "iOS 27.3.1: Update Now", "used_in": "" },
+    { "url": "https://www.mactrast.com/2026/12/apples-27-3-1-updates-plug-an-8-year-old-tls-security-hole/", "title": "Apple's 27.3.1 Updates Plug an 8-Year-Old TLS Security Hole", "used_in": "" },
+    { "url": "https://mactoreality.com/apple-fixes-tls-certificate-validation-flaw-in-boringssl-with-os-27-3-patches", "title": "Apple fixes TLS certificate validation flaw in BoringSSL", "used_in": "" },
+    { "url": "https://deltabridge.ai/intel/briefs/apple-patches-cve-2026-114015-boringssl-certificate-5312b1", "title": "CVE-2026-114015 BoringSSL Certificate Validation Flaw Patched Across Apple Platforms", "used_in": "" },
+    { "url": "https://gazewire.com/technology-innovation/apple-ships-ios-27-3-1-to-close-three-flaws-one-possibly-exploited", "title": "Apple patches exploited iOS zero-day in 27.3.1", "used_in": "" }
+  ],
+  "added": ["CVE-2026-114015"],
+  "updated": [],
+  "skipped": [],
+  "open_leads": [
+    { "title": "Belgian CCB warning naming a public PoC for CVE-2026-114015", "url": "https://ccb.belgium.be/advisories/warning-actively-exploited-vulnerability-apple-ios-and-ipados-and-certificate-validation", "note": "Refused automated reading (403), so not cited. A search result says it reports a public PoC for this CVE and ties active exploitation to CVE-2026-145459 only.", "priority": "medium" },
+    { "title": "BoringSSL project statement that its library is not affected", "url": "https://panews.io/articles/01a2a68f-43f3-729a-b3d3-36865e53f524", "note": "Known only through PANews; the original statement was not found.", "priority": "low" },
+    { "title": "Substrate's own write-up of CVE-2026-114015", "url": "https://support.apple.com/en-us/150281", "note": "Apple credits Substrate; no write-up found yet. It could settle which apps and TLS versions are affected.", "priority": "medium" }
+  ],
+  "failed_sites": ["ccb.belgium.be (403)"],
+  "notes": "Pages were read through a summarizing fetch tool, so read_depth is summary. The job text names model claude-opus-5-5; the model that ran is claude-opus-5-6 and is recorded as such. Priority is immediate because exploit code is reported public and the attack is network-based, although no attacks are reported. One search result attached a Trustwave quote to this CVE; no page read supports it, so it was not used. No exploit code was opened. The worker guard refused 'node scripts/analyst.mjs check' (not a worker script), so that check was not run; the analysis warnings printed by 'node scripts/build.mjs --check' were used instead."
+}

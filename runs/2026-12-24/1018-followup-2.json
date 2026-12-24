@@ -1,0 +1,56 @@
+{
+  "job": "followup",
+  "started_at": "2026-12-24T10:17:00Z",
+  "finished_at": "2026-12-24T10:18:28Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "Lucee CVE-2026-157914 Admin.cfc unauthenticated RCE security advisory",
+    "Lucee security advisory December 2026 dev.lucee.org Admin.cfc fixed release",
+    "Sophos NemesIIS attackers patching compromised servers MDR CVE-2026-142748"
+  ],
+  "pages_read": [
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-157914",
+      "title": "CVE Program record, CVE-2026-157914",
+      "used_in": "lucee-admin-cfc-unauth-rce-cve-2026-157914-2026-12"
+    },
+    {
+      "url": "https://www.sophos.com/en-us/blog/nemesiis-leads-to-multiple-strains-of-ransomware",
+      "title": "Sophos, NemesIIS leads to multiple strains of ransomware",
+      "used_in": "sophos-nemesiis-attackers-patching-compromised-servers-2026-12"
+    },
+    {
+      "url": "https://www.sophos.com/nemesiis",
+      "title": "Sophos NemesIIS page",
+      "used_in": "sophos-nemesiis-attackers-patching-compromised-servers-2026-12"
+    }
+  ],
+  "added": [],
+  "updated": [],
+  "unchanged_checked": [
+    {
+      "id": "lucee-admin-cfc-unauth-rce-cve-2026-157914-2026-12",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-157914"
+    },
+    {
+      "id": "sophos-nemesiis-attackers-patching-compromised-servers-2026-12",
+      "url": "https://www.sophos.com/nemesiis"
+    }
+  ],
+  "unfinished": [],
+  "skipped": [],
+  "open_leads": [
+    {
+      "title": "Lucee statement on CVE-2026-157914",
+      "url": "https://github.com/lucee/Lucee/commit/57dac7c08f9db024f5dd4be28be388b9db517a90",
+      "note": "The fix commit referenced by the CVE record answered 403, so it was not read. No Lucee advisory for this CVE turned up in the searches.",
+      "priority": "low"
+    }
+  ],
+  "failed_sites": [
+    "github.com (403 on the Lucee fix commit)"
+  ],
+  "notes": "Lucee: the CVE record still carries its 2026-12-22 update date, with the same affected ranges and exploit reference; q.mjs kev returned 0 entries. No change. Sophos: neither Sophos page read states that attackers patched compromised servers or gives the 1,525 servers and 1,319 environments figures; both only warn that attackers may return with stolen keys and backdoors after patching. The record already says single_source and relayed by DonanimHaber, so it is left as is. Worker guard refused one call that piped 'fuse.mjs list' output to 'head -c' (head is not allowed for a worker), which also stopped the other commands in that call; they were run separately as plain listed scripts.",
+  "worker_role": "followup-deep",
+  "worker_model": "sonnet"
+}

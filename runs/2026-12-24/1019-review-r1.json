@@ -1,0 +1,23 @@
+{
+  "job": "review",
+  "started_at": "2026-12-24T10:17:00Z",
+  "finished_at": "2026-12-24T10:19:00Z",
+  "model": "claude-sonnet-5-6",
+  "reviewed": [
+    {"id": "ibm-verify-access-27-flaws-auth-bypass-2026-12", "verdict": "passed", "note": "Matches the IBM bulletin, the NCSC Netherlands advisory and the CVE record for CVE-2026-16820."},
+    {"id": "cvat-gcs-ssrf-cve-2026-152706-2026-12", "verdict": "passed", "note": "Matches the CVE Program record."}
+  ],
+  "searches": [],
+  "pages_read": [
+    {"url": "https://www.ibm.com/support/pages/node/7301977", "title": "IBM security bulletin: Verify Identity Access and Security Verify Access", "used_in": "ibm-verify-access-27-flaws-auth-bypass-2026-12"},
+    {"url": "https://advisories.ncsc.nl/2026/ncsc-2026-0597.html", "title": "NCSC-2026-0597", "used_in": "ibm-verify-access-27-flaws-auth-bypass-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-16820", "title": "CVE-2026-16820 record", "used_in": "ibm-verify-access-27-flaws-auth-bypass-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-152706", "title": "CVE-2026-152706 record", "used_in": "cvat-gcs-ssrf-cve-2026-152706-2026-12"}
+  ],
+  "added": [],
+  "updated": [],
+  "skipped": [],
+  "open_leads": [],
+  "failed_sites": [],
+  "notes": "Both assigned events passed. node scripts/build.mjs --check passed (hygiene warnings shown are on other events). The worker guard refused one directory listing command (ls); it was not retried."
+}

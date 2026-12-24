@@ -10,7 +10,7 @@
   "status": "confirmed",
   "source_tier": "primary",
   "first_seen": "2026-12-09T22:16:46Z",
-  "updated_at": "2026-12-24T08:46:00Z",
+  "updated_at": "2026-12-24T08:51:46Z",
   "pin_type": "hq",
   "validation": {
     "state": "primary",
@@ -35,7 +35,7 @@
   "summary": "HashiCorp reported unauthorized access within HCP Terraform on 9 December, suspended the service and restored it by 15 December. It also reports potentially malicious activity in its CI systems, identified on 5 December, that exposed internal automation credentials, and potential malicious use of customer API tokens in a small subset of HCP Terraform organizations. It says it found no evidence a compromise accessed HCP Terraform customer data, and that self-managed products were not impacted.",
   "plain": "HashiCorp reported unauthorized access in its hosted HCP Terraform service, suspended it and restored it by 15 December. It says it found no evidence a compromise accessed customer data there.",
   "exec": "HashiCorp reports potential malicious use of customer API tokens in a small subset of HCP Terraform organizations; the service was suspended, then restored.",
-  "action": "HashiCorp's bulletin advises exporting audit trails before extended retention expires on 28 December, checking logs for its indicators, pinning dependencies with lock files, using official provider channels and, as of 8 December, temporarily avoiding automated upgrades.",
+  "action": "HashiCorp's bulletin advises checking logs for its indicators, pinning dependencies with lock files, using official provider channels and, as of 8 December, temporarily avoiding automated upgrades. It says extended audit log retention expires on 28 December.",
   "tags": [
     "cloud"
   ],
@@ -50,6 +50,10 @@
     {
       "url": "https://decipher.sc/2026/12/11/hashicorp-breach-leaves-many-in-limbo/",
       "quote": "A small subset of customers have been impacted, and we have notified those customers directly."
+    },
+    {
+      "url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-17-2026/78844",
+      "quote": "Extended retention will expire on December 28th, 2026 and we will resume the normal 14 day retention period at that time."
     }
   ],
   "sources": [
@@ -103,11 +107,14 @@
     }
   ],
   "review": {
-    "state": "passed",
-    "at": "2026-12-17T08:18:05Z",
+    "state": "corrected",
+    "at": "2026-12-24T08:52:01Z",
     "first_at": "2026-12-09T22:56:49Z",
-    "note": "Compared title, date, status, small-subset, restoration, signing-key and action advice against status page, Decipher, Next Web, Aikido and Silicon.fr; all match",
-    "flags": []
+    "note": "action advice: the bulletin does not advise exporting audit trails; action now only states that extended retention expires on 28 December, with an evidence quote. Rest matches the bulletin, The Next Web and Decipher.",
+    "flags": [],
+    "categories": [
+      "action"
+    ]
   },
-  "qa_checked_at": "2026-12-17T08:18:05Z"
+  "qa_checked_at": "2026-12-24T08:52:01Z"
 }

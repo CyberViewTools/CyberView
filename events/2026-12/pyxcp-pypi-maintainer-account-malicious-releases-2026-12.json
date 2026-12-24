@@ -5,8 +5,8 @@
   "category": "incident",
   "status": "developing",
   "severity": 2,
-  "summary": "GMO Flatt Security and Socket say pyxcp 0.31.1 and 0.31.2 on PyPI were malicious; Flatt says a malicious commit from the maintainer's GitHub account was published automatically. Endor Labs says 0.31.1 started a downloader when imported and that 0.31.0 is the last clean release. Socket says an examination of 52 repositories associated with the observed activity returned 49 matches for one executable. Socket says the initial compromise vector is unknown.",
-  "plain": "Security firms say the Python library pyxcp was published with malicious code after the maintainer's GitHub account was misused. Socket reports a suspicious program in other GitHub repositories too.",
+  "summary": "GMO Flatt Security and Socket say pyxcp 0.31.1 and 0.31.2 on PyPI were malicious; Flatt says a malicious commit from the maintainer's GitHub account was published automatically. Endor Labs says 0.31.1 started a downloader when imported and that 0.31.0 is the last clean release. Socket says malicious workflows were committed to 24 repositories to harvest CI/CD secrets, later releases there carried a Windows malware loader, and it has not tied all waves to one actor.",
+  "plain": "Security firms say the Python library pyxcp was published with malicious code after the maintainer's GitHub account was misused. Socket also reports malicious activity in other GitHub repositories.",
   "exec": "Flatt Security, Endor Labs and Socket report malicious pyxcp releases on PyPI; Socket says Linux systems that imported them should be treated as potentially compromised.",
   "action": "Socket advises removing pyxcp 0.31.1 and 0.31.2, moving to an unaffected version, treating Linux systems that imported them as potentially compromised and rotating credentials those processes could reach.",
   "attack": [
@@ -76,11 +76,11 @@
   "evidence": [
     {
       "url": "https://socket.dev/blog/pyxcp-compromise",
-      "quote": "Targeted examination of 52 repositories associated with the observed activity returned 49 matches."
+      "quote": "GitHub releases were published across 24 repositories belonging to the same maintainer, all within 107 seconds."
     }
   ],
   "first_seen": "2026-12-12T04:33:57Z",
-  "updated_at": "2026-12-24T01:04:09Z",
+  "updated_at": "2026-12-24T08:52:35Z",
   "review": {
     "state": "passed",
     "at": "2026-12-24T01:09:50Z",

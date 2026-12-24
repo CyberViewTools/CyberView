@@ -1,5 +1,5 @@
 {
-  "action": "PowerDNS advises upgrading to a patched version (4.9.19, 5.0.9 or 5.1.6); the advisory also lists per-issue workarounds such as not using catalogue zones or restricting access to the internal webserver.",
+  "action": "PowerDNS advises upgrading Authoritative Server to 4.9.19, 5.0.9 or 5.1.6 and DNSdist to 2.1.4 or 2.0.12; its advisories also list workarounds, such as only letting trusted clients reach the internal webserver.",
   "attack": [],
   "category": "vuln",
   "country": "Netherlands",
@@ -27,7 +27,8 @@
   "place": "Netherlands",
   "plain": "PowerDNS has published security fixes for several flaws in its Authoritative Server DNS software. No exploitation is mentioned in the advisory text read.",
   "products": [
-    "PowerDNS Authoritative Server"
+    "PowerDNS Authoritative Server",
+    "PowerDNS DNSdist"
   ],
   "sector": "Technology",
   "severity": 2,
@@ -38,18 +39,30 @@
       "url": "https://seclists.org/oss-sec/2026/q4/898",
       "published": "2026-11-26",
       "read_depth": "full"
+    },
+    {
+      "name": "PowerDNS Security Advisory 2026-15 for DNSdist",
+      "url": "https://www.dnsdist.org/security-advisories/powerdns-advisory-for-dnsdist-2026-15.html",
+      "published": "2026-11-12",
+      "read_depth": "full"
+    },
+    {
+      "name": "Debian Security Advisory DSA-6672-1",
+      "url": "https://lists.debian.org/debian-security-announce/2026/msg00594.html",
+      "published": "2026-11-30",
+      "read_depth": "full"
     }
   ],
   "status": "confirmed",
-  "summary": "PowerDNS published Security Advisory 2026-14 covering multiple issues in PowerDNS Authoritative Server, each with its own CVE. The advisory says they are fixed in versions 4.9.19, 5.0.9 and 5.1.6, with the LMDB backend issue fixed only in 5.1.6 and the Views issue in 5.0.9 and 5.1.6. For most issues it lists workarounds such as not using catalogue zones or restricting webserver access; for the TSIG issue it lists none.",
+  "summary": "PowerDNS Security Advisory 2026-14 covers multiple Authoritative Server issues, each with a CVE, fixed in 4.9.19, 5.0.9 and 5.1.6; the LMDB fix is only in 5.1.6, the Views fix in 5.0.9 and 5.1.6. It lists workarounds for most issues, none for the TSIG one. PowerDNS's DNSdist advisory 2026-15 shows CVE-2026-123756 also affects DNSdist, fixed in 2.0.12 and 2.1.4. Debian's DSA-6672-1 updates trixie's pdns to 4.9.20-0+deb13u1.",
   "tags": [],
   "time_basis": "published",
   "title": "PowerDNS publishes advisory 2026-14: multiple issues fixed in Authoritative Server 4.9.19, 5.0.9 and 5.1.6",
-  "updated_at": "2026-11-29T15:28:35Z",
+  "updated_at": "2026-12-24T04:06:01Z",
   "validation": {
     "state": "single_source",
-    "checked_at": "2026-11-27T14:03:00Z",
-    "note": "Only the vendor advisory as posted to oss-security was read; the BSI CERT-Bund notice (WID-SEC-2026-4826) returned no content."
+    "checked_at": "2026-12-24T04:06:01Z",
+    "note": "The Authoritative Server fixes rest on the vendor advisory posted to oss-security; the DNSdist advisory was read for the shared CVE-2026-123756 and Debian's DSA-6672-1 for its pdns update."
   },
   "sectors": {
     "values": [

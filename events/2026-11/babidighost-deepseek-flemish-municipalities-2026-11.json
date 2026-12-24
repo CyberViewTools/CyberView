@@ -1,22 +1,22 @@
 {
-  "title": "Researchers say hacker used DeepSeek-driven AI agent to steal residents’ data from a service provider for Flemish municipalities",
+  "title": "Flanders says attackers reached Total Waste Solutions storage server; researchers report residents’ data stolen with AI agent",
   "date": "2026-11-25",
   "date_note": "Researchers’ findings were published 25 November 2026; the campaign ran from 6 to 15 November per the pages.",
   "category": "incident",
   "severity": 2,
-  "status": "developing",
-  "org": "Service provider for Flemish municipalities (not named)",
+  "status": "confirmed",
+  "org": "Total Waste Solutions (TWS)",
   "sector": "Local government",
   "country": "Belgium",
   "place": "Flanders",
   "lat": 50.85,
   "lng": 4.35,
-  "geo_basis": "Flemish municipalities; the provider and municipalities are not named, Brussels used for Belgium",
+  "geo_basis": "Flemish municipalities; the Flemish government names the supplier (TWS) but gives no city for it, Brussels used for Belgium",
   "pin_type": "country",
   "actor": "Ghost Hunters (APT90), as named by Secutec and SOCRadar",
-  "summary": "Secutec and SOCRadar say a hacker linked to Ghost Hunters (APT90) used DeepSeek to run an AI agent against a service provider’s server, exposing data of approximately 1.2 million residents and employees across 82 municipalities. Secutec’s CEO told VRT on 28 November the total will certainly exceed 120 municipalities. A list of affected municipalities was published on 30 November, compiled from CCB, Flemish and external information; Persinfo says it may change.",
-  "plain": "Researchers say a hacker used an AI agent steered by DeepSeek to steal ID and personal data tied to approximately 1.2 million residents and employees across 82 Flemish municipalities.",
-  "exec": "Researchers report municipal residents' identity data stolen through a service provider, with an AI agent doing much of the work; authorities have not confirmed the figures.",
+  "summary": "Attackers hacked a server through an unpatched critical flaw and used its credentials to access a storage server of Total Waste Solutions (TWS), which manages recycling-park data for several municipalities, the Flemish government says. Secutec and SOCRadar attribute it to a Ghost Hunters (APT90) hacker using a DeepSeek-run AI agent, exposing data of approximately 1.2 million residents and employees across 82 municipalities. Secutec’s CEO told VRT the total will certainly exceed 120 municipalities.",
+  "plain": "Flanders says attackers got into a storage server of a firm handling recycling-park data. Researchers say an AI agent was used and data of approximately 1.2 million residents and employees was exposed.",
+  "exec": "The Flemish government says an unpatched flaw opened the way to a supplier's store of municipal data; researchers report residents' identity data stolen.",
   "action": "Secutec and SOCRadar say multi-factor authentication and IP restrictions held off the attacks; SOCRadar published detection rules and indicators for IT teams to search their logs.",
   "impact": "Stolen data includes names, addresses, birth dates, national register and ID card numbers and IBANs, according to ITdaily and Computable.",
   "tags": [
@@ -33,6 +33,12 @@
     "AI agent"
   ],
   "sources": [
+    {
+      "name": "Digitaal Vlaanderen (Flemish government)",
+      "url": "https://www.vlaanderen.be/digitaal-vlaanderen/nieuws-0/datalek-bij-leverancier-van-containerparken",
+      "published": "2026-11-30",
+      "read_depth": "full"
+    },
     {
       "name": "Persinfo, list of affected municipalities (30 Nov)",
       "url": "https://www.persinfo.org/nl/nieuws/artikel/centrum-voor-cybersecurity-belgie-en-digitaal-vlaanderen-publiceren-lijst-van-getroffen-gemeentes-na-datalek-bij-recyclageparken/67436",
@@ -152,14 +158,14 @@
       "quote": "iets meer dan 150 gemeenten"
     }
   ],
-  "source_tier": "established",
+  "source_tier": "primary",
   "validation": {
-    "state": "corroborated",
-    "checked_at": "2026-11-28T15:22:00Z",
-    "note": "VRT, Anadolu (relaying VRT), ITdaily and Computable report the Secutec/SOCRadar findings; VRT also quotes the CCB (cannot confirm the figures) and the prosecutor's investigation. The researchers' own reports and a statement from the provider were not read. Duplicates merged 2026-11-28: further relays (hir.ma, bumm.sk, Eurointegration, npa-ar, others) of the same Belgian reporting added as sources; they are not independent of VRT/Anadolu."
+    "state": "primary",
+    "checked_at": "2026-12-24T14:10:11Z",
+    "note": "The Flemish government's notice (Digitaal Vlaanderen) confirms the server hack and access to TWS's storage server; it gives no count of people or municipalities and names no actor or AI agent. Those rest on the Secutec/SOCRadar findings as reported by VRT, Anadolu (relaying VRT), ITdaily and Computable. The researchers' own reports and a statement from TWS were not read. Further relays of the Belgian reporting are not independent of VRT/Anadolu."
   },
   "first_seen": "2026-11-25T13:00:32Z",
-  "updated_at": "2026-12-01T01:16:48Z",
+  "updated_at": "2026-12-24T14:10:11Z",
   "sectors": {
     "values": [
       "government-facilities",
@@ -169,7 +175,7 @@
   },
   "surface": {
     "value": "supply-chain",
-    "basis": "inferred"
+    "basis": "stated"
   },
   "review": {
     "state": "passed",

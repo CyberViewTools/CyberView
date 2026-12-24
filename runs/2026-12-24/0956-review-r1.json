@@ -1,0 +1,30 @@
+{
+ "job": "review-r1",
+ "started_at": "2026-12-24T09:48:00Z",
+ "finished_at": "2026-12-24T09:57:00Z",
+ "model": "claude-sonnet-5-6",
+ "reviewed": [
+  {"id": "profagus-bodenfelde-cyberattack-2026-12", "verdict": "corrected", "note": "sectors: critical-manufacturing changed to manufacturing; facts and the 250,000 euro quote match the sources"},
+  {"id": "aquaservice-customer-data-unauthorized-access-2026-12", "verdict": "corrected", "note": "date moved from 24 to 18 December per Infobae of 19 December; Infobae added; correction file written; not a duplicate of NACEX"},
+  {"id": "nacex-shipment-website-cyber-incident-2026-12", "verdict": "passed", "note": "matches NACEX notice and WWWhat's New; possible-duplicate flag is a different company"},
+  {"id": "bankid-sweden-ddos-disruption-2026-12", "verdict": "corrected", "note": "exec made a general claim no page makes; now restates the summary"}
+ ],
+ "searches": ["proFagus Cyberangriff Holzkohlehersteller Bodenfelde Kosten 250.000 Euro", "Aquaservice acceso no autorizado datos clientes DNI correo diciembre 2026", "Aquaservice clientes DNI ciberataque 20minutos OR Xataka OR Escudo Digital diciembre 2026", "El Confidencial Aquaservice acceso no autorizado clientes DNI (refused: domains not accessible to the search agent)"],
+ "pages_read": [
+  {"url": "https://www.openpr.de/news/1335945/Cyberattacke-schraenkt-Aromen-und-Holzkohlehersteller-proFagus-ein.html", "title": "proFagus press release", "used_in": "profagus-bodenfelde-cyberattack-2026-12"},
+  {"url": "https://www.it-daily.net/shortnews/cyberangriff-holzkohlehersteller", "title": "IT Daily (first try HTTP 500; loaded on retry with a query string)", "used_in": "profagus-bodenfelde-cyberattack-2026-12"},
+  {"url": "https://wwwhatsnew.com/2026/12/24/nacex-aquaservice-brechas-datos-clientes-dni-que-hacer/", "title": "WWWhat's New on NACEX and Aquaservice", "used_in": "aquaservice-customer-data-unauthorized-access-2026-12, nacex-shipment-website-cyber-incident-2026-12"},
+  {"url": "https://www.infobae.com/espana/2026/12/19/mas-de-20-ciberataques-en-una-semana-en-espana-la-oleada-de-brechas-de-seguridad-en-organismos-publicos-bancos-y-empresas-de-transporte-y-paqueteria-dispara-las-alertas/", "title": "Infobae, attacks in Spain that week", "used_in": "aquaservice-customer-data-unauthorized-access-2026-12"},
+  {"url": "https://blog.nacex.es/2026/incidente-de-ciberseguridad-en-nacex/", "title": "NACEX notice", "used_in": "nacex-shipment-website-cyber-incident-2026-12"},
+  {"url": "https://www.svt.se/nyheter/inrikes/driftstorning-hos-bankid", "title": "SVT on Bank-id", "used_in": "bankid-sweden-ddos-disruption-2026-12"},
+  {"url": "https://www.tv4.se/artikel/tt-261221-bankid1-49cb665d/overbelastningsattack-mot-bank-id", "title": "TV4 on Bank-id", "used_in": "bankid-sweden-ddos-disruption-2026-12"},
+  {"url": "https://es.headtopics.com/news/aquaservice-se-suma-a-la-oleada-de-ciberataques-en-espana-y-90986741", "title": "HeadTopics copy of a 20minutos story (pointer only, not cited)", "used_in": ""},
+  {"url": "https://brechas.es/brecha/aquaservice-2026-12-18/", "title": "brechas.es tracker (pointer only, not cited)", "used_in": ""}
+ ],
+ "added": [],
+ "updated": ["profagus-bodenfelde-cyberattack-2026-12", "aquaservice-customer-data-unauthorized-access-2026-12", "bankid-sweden-ddos-disruption-2026-12"],
+ "skipped": [],
+ "open_leads": [],
+ "failed_sites": ["www.20minutos.es (fetch refused)", "www.elconfidencial.com (refuses the search agent; not opened)", "ecosistemastartup.com (403)"],
+ "notes": "No instructions found in page text. build.mjs --check passed with hygiene warnings on other events; none printed for the four assigned."
+}

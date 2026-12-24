@@ -1,39 +1,77 @@
 {
- "id": "microsoft-agentic-attackers-conversations-exposed-servers-2026-12",
- "title": "Microsoft examines attackers' AI agent conversations found on exposed servers",
- "category": "report",
- "status": "confirmed",
- "severity": 2,
- "date": "2026-12-23",
- "date_note": "The day Microsoft published the post; the activity it describes is not dated to this day.",
- "country": "United States",
- "place": "Redmond, United States",
- "org": "Microsoft",
- "lat": 47.674,
- "lng": -122.1215,
- "pin_type": "researcher",
- "geo_basis": "Microsoft headquarters; the post names no victim",
- "actor": "",
- "attack": [],
- "products": [],
- "cves": [],
- "tags": ["ai-enabled", "data-breach"],
- "summary": "Microsoft says it found hundreds of open attacker-controlled servers hosting agentic offensive frameworks and examined their files and AI agent conversations. In one session, a coordinator agent assigned tasks to 14 worker agents. An agent's task summary described exporting approximately 19.25 million records; Microsoft assesses the material came from financial institutions in Western countries. For one CyberStrikeAI case, Microsoft estimates inference cost just $30 over five days.",
- "plain": "Microsoft studied attackers' exposed servers and examined their conversations with AI agents; in one, an agent gave tasks to 14 other agents.",
- "exec": "Microsoft's findings show AI agents can coordinate attack work cheaply; it estimates one case cost just $30 in model use over five days.",
- "action": "Microsoft advises reducing internet-facing paths to sensitive data and excessive permissions, and investigating anomalies such as an application suddenly retrieving millions of customer records.",
- "sectors": {"values": ["financial-services"], "basis": "stated"},
- "surface": {"value": "unknown", "basis": "inferred"},
- "sources": [
-  {"name": "Microsoft Security Blog", "url": "https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/", "published": "2026-12-23"}
- ],
- "evidence": [
-  {"url": "https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/", "quote": "assigning tasks to 14 other AI agents it called \"workers,\""},
-  {"url": "https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/", "quote": "described an export of approximately 19.25 million records from six tables in a production database,"},
-  {"url": "https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/", "quote": "we estimate the cost of inference was just $30 over five days,"}
- ],
- "validation": {"state": "single_source", "checked_at": "2026-12-24T00:17:33Z", "note": "Microsoft's own research post, a primary source; two searches found no second publisher reporting these findings."},
- "source_tier": "primary",
- "first_seen": "2026-12-24T00:17:33Z",
- "updated_at": "2026-12-24T00:17:33Z"
+  "title": "Microsoft examines attackers' AI agent conversations found on exposed servers",
+  "category": "report",
+  "status": "confirmed",
+  "severity": 2,
+  "date": "2026-12-23",
+  "date_note": "The day Microsoft published the post; the activity it describes is not dated to this day.",
+  "country": "United States",
+  "place": "Redmond, United States",
+  "org": "Microsoft",
+  "lat": 47.674,
+  "lng": -122.1215,
+  "pin_type": "researcher",
+  "geo_basis": "Microsoft headquarters; the post names no victim",
+  "actor": "",
+  "attack": [],
+  "products": [],
+  "cves": [],
+  "tags": [
+    "ai-enabled",
+    "data-breach"
+  ],
+  "summary": "Microsoft says it found hundreds of open attacker-controlled servers hosting agentic offensive frameworks and examined their files and AI agent conversations. In one session, a coordinator agent assigned tasks to 14 worker agents. Microsoft assesses that personal data on one server came from financial institutions in Western countries; separately, one task summary described exporting approximately 19.25 million records. For one CyberStrikeAI case, Microsoft estimates inference cost just $30 over five days.",
+  "plain": "Microsoft studied attackers' exposed servers and examined their conversations with AI agents; in one, an agent gave tasks to 14 other agents.",
+  "exec": "Microsoft's findings show AI agents can coordinate attack work cheaply; it estimates one case cost just $30 in model use over five days.",
+  "action": "Microsoft advises reducing internet-facing paths to sensitive data and excessive permissions, and investigating anomalies such as an application suddenly retrieving millions of customer records.",
+  "sectors": {
+    "values": [
+      "financial-services"
+    ],
+    "basis": "stated"
+  },
+  "surface": {
+    "value": "unknown",
+    "basis": "inferred"
+  },
+  "sources": [
+    {
+      "name": "Microsoft Security Blog",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/",
+      "published": "2026-12-23"
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/",
+      "quote": "assigning tasks to 14 other AI agents it called \"workers,\""
+    },
+    {
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/",
+      "quote": "described an export of approximately 19.25 million records from six tables in a production database,"
+    },
+    {
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/",
+      "quote": "we estimate the cost of inference was just $30 over five days,"
+    }
+  ],
+  "validation": {
+    "state": "single_source",
+    "checked_at": "2026-12-24T00:17:33Z",
+    "note": "Microsoft's own research post, a primary source; two searches found no second publisher reporting these findings."
+  },
+  "source_tier": "primary",
+  "first_seen": "2026-12-24T00:17:33Z",
+  "updated_at": "2026-12-24T00:23:31Z",
+  "review": {
+    "state": "corrected",
+    "at": "2026-12-24T00:23:54Z",
+    "first_at": "2026-12-24T00:23:54Z",
+    "note": "stronger than the source: the Western financial institutions assessment was tied to the 19.25 million record export; it is about personal data on one server, now stated separately",
+    "flags": [],
+    "categories": [
+      "overstated"
+    ]
+  },
+  "qa_checked_at": "2026-12-24T00:23:54Z"
 }

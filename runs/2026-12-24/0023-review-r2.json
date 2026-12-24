@@ -1,0 +1,35 @@
+{
+  "job": "reviewer",
+  "started_at": "2026-12-24T00:18:34Z",
+  "finished_at": "2026-12-24T00:23:26Z",
+  "model": "claude-sonnet-5-6",
+  "reviewed": [
+    {"id": "zbtlink-wg3526-z8103ax-cve-2026-155818-command-injection-2026-12", "verdict": "passed", "note": "Title, models, firmware versions, root without credentials, Sekoia attempts and date match the VulnCheck advisory and the CVE Program record."},
+    {"id": "caseking-yotpo-customer-data-2026-12", "verdict": "passed", "note": "Matches the Golem feed item and the Yotpo notice. The Golem article page showed a consent wall. The roundup-source flag is not a problem: it is Yotpo's own notice."},
+    {"id": "taproot-678-wallet-keys-recovered-study-2026-12", "verdict": "corrected", "note": "action advice: added that funds should go to a new recovery phrase, with another account or a bc1q address as the minimum. Correction file written."},
+    {"id": "kfc-japan-app-member-data-cloud-analytics-unauthorized-access-2026-12", "verdict": "passed", "note": "Dates, 17.45 million figure and its qualifier, data types, advice and evidence quote match the KFC Japan notice, ITmedia and Impress Watch."}
+  ],
+  "searches": ["Caseking GmbH Impressum Berlin Gaußstraße"],
+  "pages_read": [
+    {"url": "https://www.vulncheck.com/advisories/zbtlink-wg3526-and-z8103ax-webapi-set-wifi-client-unauthenticated-command-injection", "title": "VulnCheck advisory", "used_in": "zbtlink-wg3526-z8103ax-cve-2026-155818-command-injection-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-155818", "title": "CVE Program record", "used_in": "zbtlink-wg3526-z8103ax-cve-2026-155818-command-injection-2026-12"},
+    {"url": "https://www.golem.de/news/sicherheitsvorfall-beim-bewertungsdienst-caseking-kundendaten-bei-dienstleister-yotpo-entwendet-2612-216662.html", "title": "Golem article (consent wall only)", "used_in": "caseking-yotpo-customer-data-2026-12"},
+    {"url": "https://rss.golem.de/rss.php?feed=RSS2.0&ms=security", "title": "Golem security feed", "used_in": "caseking-yotpo-customer-data-2026-12"},
+    {"url": "https://www.yotpo.com/blog/notice-of-security-incident.md", "title": "Yotpo notice of security incident", "used_in": "caseking-yotpo-customer-data-2026-12"},
+    {"url": "https://arxiv.org/abs/2612.18307", "title": "arXiv abstract", "used_in": "taproot-678-wallet-keys-recovered-study-2026-12"},
+    {"url": "https://www.ledger.com/blog-os-randomness-signatures-technical-report", "title": "Ledger technical report", "used_in": "taproot-678-wallet-keys-recovered-study-2026-12"},
+    {"url": "https://thehackernews.com/2026/12/flawed-signatures-let-researchers.html", "title": "The Hacker News", "used_in": "taproot-678-wallet-keys-recovered-study-2026-12"},
+    {"url": "https://adevarul.ro/stil-de-viata/tehnologie/o-bresa-de-securitate-cibernetica-a-expus-2579428.html", "title": "Adevarul", "used_in": "taproot-678-wallet-keys-recovered-study-2026-12"},
+    {"url": "https://www.kfc.co.jp/notices/5fVyQ8CSOOJSgO4T7r2qVP", "title": "KFC Japan notice", "used_in": "kfc-japan-app-member-data-cloud-analytics-unauthorized-access-2026-12"},
+    {"url": "https://www.itmedia.co.jp/news/article/2612/24/2000004360/", "title": "ITmedia NEWS", "used_in": "kfc-japan-app-member-data-cloud-analytics-unauthorized-access-2026-12"},
+    {"url": "https://www.watch.impress.co.jp/docs/news/2167497.html", "title": "Impress Watch", "used_in": "kfc-japan-app-member-data-cloud-analytics-unauthorized-access-2026-12"}
+  ],
+  "added": [],
+  "updated": ["taproot-678-wallet-keys-recovered-study-2026-12"],
+  "skipped": [],
+  "open_leads": [
+    {"title": "Build check fails on an unassigned event", "url": "", "note": "node scripts/build.mjs --check fails: events/2026-12/bandai-namco-million-live-dev-environment-leak-2026-12.json figure-qualifier ('about 500,000' in title, page says 'up to 500000'). Not changed: outside this reviewer's assignment.", "priority": "high"}
+  ],
+  "failed_sites": ["golem.de article page (consent wall)"],
+  "notes": "One command was refused by the worker guard (redirection): a heredoc meant to write a helper script, so none of that command ran. The data edits were then made with the file tools and the listed scripts only. The start time is approximate (taken from the latest record timestamp at the start of the run). build --check did not pass because of the unassigned Bandai Namco event."
+}

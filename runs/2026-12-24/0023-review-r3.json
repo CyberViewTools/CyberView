@@ -1,0 +1,31 @@
+{
+  "job": "review-r3",
+  "started_at": "2026-12-24T00:19:00Z",
+  "finished_at": "2026-12-24T00:23:45Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "reviewed": [
+    {"id": "llama-cpp-rpc-server-cve-2026-155920-2026-12", "verdict": "passed", "note": "Matches VulnCheck, the CVE record and Xianzhi."},
+    {"id": "grifols-cyber-incident-limited-data-exposure-2026-12", "verdict": "corrected", "note": "Stronger than the source: plain text now says 'initial assessment' and names El Español; pin_type set to hq."},
+    {"id": "south-korea-mofa-consular-call-center-hack-2026-12", "verdict": "passed", "note": "Matches SBS, Newsis, Money Today and Digital Today."},
+    {"id": "bandai-namco-million-live-dev-environment-leak-2026-12", "verdict": "corrected", "note": "Figure: summary and plain text now say the maximum of 500,000 accounts is approximate."}
+  ],
+  "pages_read": [
+    {"url": "https://www.vulncheck.com/advisories/llama-cpp-b12658-through-b13467-out-of-bounds-read-write-via-ggml-rpc-zero-stride-tensor", "title": "VulnCheck advisory", "used_in": "llama-cpp-rpc-server-cve-2026-155920-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-155920", "title": "CVE record", "used_in": "llama-cpp-rpc-server-cve-2026-155920-2026-12"},
+    {"url": "https://xz.aliyun.com/news/93717", "title": "Xianzhi analysis", "used_in": "llama-cpp-rpc-server-cve-2026-155920-2026-12"},
+    {"url": "https://www.elespanol.com/invertia/observatorios/sanidad/20261217/grifols-sufre-ciberataque-provoca-exposicion-limitada-datos-no-afecta-operaciones/1003744499306_0.html", "title": "El Español on Grifols", "used_in": "grifols-cyber-incident-limited-data-exposure-2026-12"},
+    {"url": "https://en.ara.cat/economy/wave-of-cyberattacks-affects-companies-and-institutions_1_5948647.html", "title": "Ara on the wave of cyberattacks", "used_in": "grifols-cyber-incident-limited-data-exposure-2026-12"},
+    {"url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008907114", "title": "SBS News", "used_in": "south-korea-mofa-consular-call-center-hack-2026-12"},
+    {"url": "https://www.newsis.com/view/NISX20261223_0003921678", "title": "Newsis", "used_in": "south-korea-mofa-consular-call-center-hack-2026-12"},
+    {"url": "https://www.mt.co.kr/politics/2026/12/23/2026122317052275777", "title": "Money Today", "used_in": "south-korea-mofa-consular-call-center-hack-2026-12"},
+    {"url": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=725152", "title": "Digital Today", "used_in": "south-korea-mofa-consular-call-center-hack-2026-12"},
+    {"url": "https://www.itmedia.co.jp/news/article/2612/24/2000004359/", "title": "ITmedia NEWS", "used_in": "bandai-namco-million-live-dev-environment-leak-2026-12"}
+  ],
+  "added": [],
+  "updated": ["grifols-cyber-incident-limited-data-exposure-2026-12", "bandai-namco-million-live-dev-environment-leak-2026-12"],
+  "skipped": [],
+  "open_leads": [],
+  "failed_sites": [],
+  "notes": "One first command was refused by the worker guard (expansion inside double quotes) and was not retried in that form. The source for Bandai Namco says '最大約50万件' (at most about 500,000); the validator reads this as 'up to' and rejects 'up to about', so the figure stays 'up to 500,000' and the summary and plain text say it is approximate. The validator's handling of 最大約 may deserve a look. build --check passed; its hygiene warnings shown were for events outside this assignment. started_at is approximate."
+}

@@ -1,0 +1,28 @@
+{
+  "job": "review",
+  "started_at": "2026-12-24T15:35:00Z",
+  "finished_at": "2026-12-24T15:38:45Z",
+  "model": "claude-sonnet-5-6",
+  "reviewed": [
+    {"id": "forescout-nemesiis-attacker-arsenal-iis-portainer-2026-12", "verdict": "passed", "note": "Date, figures, evidence quotes, Portainer caveat, advice and CVE mentions match the Forescout post."},
+    {"id": "seqrite-sorry-ransomware-nemesiis-memory-only-2026-12", "verdict": "passed", "note": "Attack chain, dates and advice match the Seqrite post, the Microsoft advisory record and Blog elhacker.NET."},
+    {"id": "unit42-dnssec-wildcard-cache-poisoning-research-2026-12-22", "verdict": "passed", "note": "Matches Unit 42 and the ISC, NLnet Labs and PowerDNS advisories. NLnet page shows no publication day, so source-published-partial remains."}
+  ],
+  "searches": [],
+  "pages_read": [
+    {"url": "https://www.forescout.com/blog/behind-nemesiis-analysis-of-attacker-arsenal-targeting-iis-and-portainer/", "title": "Forescout: Behind NemesIIS", "used_in": "forescout-nemesiis-attacker-arsenal-iis-portainer-2026-12"},
+    {"url": "https://www.seqrite.com/blog/anatomy-of-a-memory-only-sorry-ransomware-deployment-nemesiis/", "title": "Seqrite: memory-only Sorry ransomware deployment", "used_in": "seqrite-sorry-ransomware-nemesiis-memory-only-2026-12"},
+    {"url": "https://api.msrc.microsoft.com/sug/v2.0/en-US/vulnerability/CVE-2026-142748", "title": "MSRC CVE-2026-142748", "used_in": "seqrite-sorry-ransomware-nemesiis-memory-only-2026-12"},
+    {"url": "https://blog.elhacker.net/2026/12/ransomware-sorry-explota-vulnerabilidad.html?m=1", "title": "Blog elhacker.NET: Ransomware Sorry", "used_in": "seqrite-sorry-ransomware-nemesiis-memory-only-2026-12"},
+    {"url": "https://unit42.paloaltonetworks.com/dnssec-insights-acm-ccs-2026/", "title": "Unit 42: DNSSEC insights", "used_in": "unit42-dnssec-wildcard-cache-poisoning-research-2026-12-22"},
+    {"url": "https://kb.isc.org/docs/cve-2026-11721", "title": "ISC CVE-2026-11721", "used_in": "unit42-dnssec-wildcard-cache-poisoning-research-2026-12-22"},
+    {"url": "https://nlnetlabs.nl/downloads/unbound/CVE-2026-44690.txt", "title": "NLnet Labs CVE-2026-44690", "used_in": "unit42-dnssec-wildcard-cache-poisoning-research-2026-12-22"},
+    {"url": "https://doc.powerdns.com/recursor/security-advisories/powerdns-advisory-2026-10.html", "title": "PowerDNS advisory 2026-10", "used_in": "unit42-dnssec-wildcard-cache-poisoning-research-2026-12-22"}
+  ],
+  "added": [],
+  "updated": [],
+  "skipped": [],
+  "open_leads": [],
+  "failed_sites": [],
+  "notes": "One worker guard refusal: the first command used a shell variable inside double quotes; the commands were then run one at a time without it. build.mjs --check passed (335 hygiene warnings across the data set). No page carried instructions to the reviewer."
+}

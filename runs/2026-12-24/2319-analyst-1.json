@@ -1,0 +1,35 @@
+{
+  "job": "exploit-analyst-1",
+  "started_at": "2026-12-24T23:17:15Z",
+  "finished_at": "2026-12-24T23:21:00Z",
+  "model": "claude-opus-5-6",
+  "searches": ["anacron Debian backdoor CVE-2026-159651 analysis"],
+  "pages_read": [
+    { "url": "https://www.openwall.com/lists/oss-security/2026/12/24/12", "title": "backdoor in upstream anacron since Dec 2025 (Google Security)", "used_in": "CVE-2026-159651" },
+    { "url": "https://www.openwall.com/lists/oss-security/2026/12/24/20", "title": "Re: backdoor in upstream anacron (Salvatore Bonaccorso, Debian)", "used_in": "CVE-2026-159651" },
+    { "url": "https://www.openwall.com/lists/oss-security/2026/12/24/21", "title": "Re: backdoor in upstream anacron (Christoph Anton Mitterer)", "used_in": "CVE-2026-159651" },
+    { "url": "https://www.openwall.com/lists/oss-security/2026/12/24/22", "title": "Re: backdoor in upstream anacron (Michal Zalewski)", "used_in": "CVE-2026-159651 (caveats)" },
+    { "url": "https://www.openwall.com/lists/oss-security/2026/12/24/23", "title": "Re: backdoor in upstream anacron (Steffen Nurpmeso)", "used_in": "" },
+    { "url": "https://www.openwall.com/lists/oss-security/2026/12/24/24", "title": "Re: backdoor in upstream anacron (Shmulik Cohen)", "used_in": "CVE-2026-159651" },
+    { "url": "https://www.openwall.com/lists/oss-security/2026/12/24/25", "title": "Re: backdoor in upstream anacron (Collin Funk)", "used_in": "" },
+    { "url": "https://www.openwall.com/lists/oss-security/2026/12/24/26", "title": "Re: backdoor in upstream anacron (Sebastian Pipping)", "used_in": "" },
+    { "url": "https://www.openwall.com/lists/oss-security/2026/12/24/", "title": "oss-security messages of 24 December 2026", "used_in": "" },
+    { "url": "https://metadata.ftp-master.debian.org/changelogs/main/a/anacron/anacron_2.3-53.1_changelog", "title": "Debian anacron changelog", "used_in": "CVE-2026-159651" },
+    { "url": "https://tracker.debian.org/pkg/anacron", "title": "Debian Package Tracker: anacron", "used_in": "CVE-2026-159651" },
+    { "url": "https://launchpad.net/ubuntu/+source/anacron", "title": "Launchpad: anacron package in Ubuntu", "used_in": "CVE-2026-159651" },
+    { "url": "https://cveawg.mitre.org/api/cve/CVE-2026-159651", "title": "CVE Program record", "used_in": "CVE-2026-159651" },
+    { "url": "https://forethreat.com/news/debian-anacron-backdoor-dec-2026/", "title": "ForeThreat: Debian anacron backdoor", "used_in": "CVE-2026-159651" },
+    { "url": "https://hol.org/blog/debian-anacron-backdoor", "title": "HOL: Debian anacron backdoor", "used_in": "CVE-2026-159651" },
+    { "url": "https://tldrdailynews.com/news/security/security/debian-anacron-backdoor-patched-after-discovery-in-ubuntu-2610-0aljcdagd", "title": "Debian Anacron Backdoor Patched After Discovery in Ubuntu 26.10", "used_in": "" }
+  ],
+  "added": ["CVE-2026-159651"],
+  "updated": [],
+  "skipped": [],
+  "open_leads": [
+    { "title": "Ubuntu fix for the anacron backdoor in 26.10 and 27.04", "url": "https://launchpad.net/ubuntu/+source/anacron", "note": "No fixed package on 2026-12-24; Ubuntu's CVE page returned 404. Recheck and add the fixed version to the event and the analysis.", "priority": 1 },
+    { "title": "Debian testing migration of anacron 2.3-53.1 and a Debian CVE tracker page", "url": "https://tracker.debian.org/pkg/anacron", "note": "Testing still had 2.3-53 on 2026-12-24. Kali rolling also needs a recheck.", "priority": 1 },
+    { "title": "Who planted the anacron code, and what the matching 4KB file does", "url": "https://www.openwall.com/lists/oss-security/2026/12/24/22", "note": "Only speculation on the list so far; wait for a statement from Debian or Google.", "priority": 2 }
+  ],
+  "failed_sites": ["https://security-tracker.debian.org/tracker/CVE-2026-159651 (404)", "https://ubuntu.com/security/CVE-2026-159651 (404)"],
+  "notes": "The assignment says exploitation or exploit code reported; the sources read report neither (Google used a modified test build), so priority is urgent, not immediate. The model field names the model that actually ran (claude-opus-5-6), not the claude-opus-5-5 in the job text. Two calls were refused by the worker guard and not retried: a directory listing, and the required 'analyst.mjs check CVE-2026-159651' (not on the worker script list), so that check was NOT run by this worker and the script should run it; build.mjs --check passed. The indicator hash and marker are referred to by source, not copied. finished_at is approximate."
+}

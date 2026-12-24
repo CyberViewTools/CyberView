@@ -1,17 +1,29 @@
 {
- "generated_at": "2026-12-23T11:05:00Z",
+ "generated_at": "2026-12-24T13:05:00Z",
  "items": [
   {
    "event_id": "dotnet-aspnet-cve-2026-142748-ncsc-warning-2026-12",
    "basis": "stated",
    "direct": ["Attackers are exploiting ASP.NET flaw CVE-2026-142748 (NemesIIS); by Dec 15 Huntress had seen at least 3,722 servers in about 3,354 organizations impacted (stated)."],
    "downstream": [
-    "Lithuania's cyber centre linked incidents there to the flaw, and ministry and army staff emails were taken (stated).",
-    "Schneider Electric and Siemens say it concerns industrial products (stated).",
-    "Czech towns, Sault Ste. Marie and Japan's PS Hoken cite Microsoft flaws or updates (stated); that it is this flaw is inferred."
+    "ČTK reports that attacks on several Czech towns exploited the flaw and disrupted parking systems (stated).",
+    "Lithuania's cyber centre linked incidents there to the flaw (stated).",
+    "Sault Ste. Marie, Japan's PS Hoken and Feratel cite Microsoft flaws or updates (stated); that it is this flaw is inferred."
    ],
-   "watch_for": ["Unexpected App_Web assemblies in Temporary ASP.NET Files folders", "Suppliers of municipal, pharmacy or industrial software issuing IIS updates", "Ransomware on IIS servers over the holidays"],
+   "watch_for": ["Web shells or NukeRAT and EtherSnake activity on servers that are already patched", "Suppliers of municipal, booking or industrial software issuing IIS updates", "Ransomware on IIS servers over the holidays"],
    "who_should_care": ["Anyone running ASP.NET on IIS, including Windows Server 2012, which has no fix", "Municipal IT teams", "Industrial operators"]
+  },
+  {
+   "event_id": "csg-forte-security-incident-payment-services-degraded-2026-12-17",
+   "basis": "stated",
+   "direct": ["Billing and payment vendor CSG was hit by a cyberattack; it says services have been returning in stages since Dec 20 (stated)."],
+   "downstream": [
+    "DC Water, Omaha's M.U.D., Greensboro, Orange County Utilities and Buckeye Broadband report billing or payment disruption (stated).",
+    "County tax offices and Long Island towns lost electronic payments (stated).",
+    "Utilities and towns may face late revenue and a backlog of payments in January (inferred)."
+   ],
+   "watch_for": ["CSG saying whether customer data was compromised", "Fake late-payment notices", "More utilities or telecom companies naming CSG"],
+   "who_should_care": ["Utilities, local governments and telecom companies that use CSG or Forte", "Their customers"]
   },
   {
    "event_id": "ivanti-cloud-itsm-suspended-security-incident-2026-12",
@@ -19,35 +31,71 @@
    "direct": ["Ivanti suspended its cloud ITSM service after attackers accessed a shared-credential database (stated)."],
    "downstream": [
     "Hundreds of customers reported attempted exploitation; Ivanti knows of a handful whose data may have been affected (stated).",
-    "Microsoft tracks a campaign, Storm-3429, against Ivanti's Entra ID integrations, The Hacker News reports (stated).",
+    "Microsoft, which tracks the campaign as Storm-3429, says the actor searched mailboxes for passwords and secrets (stated).",
     "Any system whose credentials were stored in the service could be reached with them (inferred)."
    ],
    "watch_for": ["Unusual service principal sign-ins and credentials newly added to applications", "Ivanti naming more affected customers or a restoration date"],
    "who_should_care": ["Ivanti cloud ITSM customers", "Microsoft Entra ID administrators", "Managed service providers"]
   },
   {
-   "event_id": "us-state-unemployment-portals-offline-cyberattacks-2026-12",
-   "basis": "stated",
-   "direct": ["Attacks on state unemployment systems forced at least seven states to take portals offline; later counts range from 30 to nearly 40 states affected (stated)."],
-   "downstream": [
-    "Kansas says an AI agent obtained personal information, and people who filed claims since July 2018 may be affected (stated).",
-    "Georgia will notify affected claimants by mail (stated).",
-    "Claimants face late payments and a higher risk of identity fraud (inferred)."
-   ],
-   "watch_for": ["More states sending breach notices", "Fake messages that offer help with benefits", "Fraudulent claims filed with stolen identities"],
-   "who_should_care": ["State labour departments", "People who filed unemployment claims", "Employers and banks that verify identities"]
-  },
-  {
    "event_id": "yotpo-breach-new-zealand-retailers-2026-12",
    "basis": "stated",
    "direct": ["Reviews and loyalty provider Yotpo says a third party gained unauthorized access to its data, since contained (stated)."],
    "downstream": [
-    "Barbour, Speedo, Caseking, SteelSeries and Ecosa are the latest brands reported affected (stated).",
+    "Coop Norway informed 1 million customers, and Casio says 1,350,867 records may have been exposed (stated).",
     "Ikea puts affected customers in Switzerland at around 723,000 (stated).",
     "Phishing that quotes real orders or reviews is likely to follow (inferred)."
    ],
    "watch_for": ["Former Yotpo customers finding that old data was still held", "Yotpo publishing a cause and a customer count"],
    "who_should_care": ["Online retailers that use or used Yotpo, who should rotate their API keys", "Their customers"]
+  },
+  {
+   "event_id": "sompo-japan-i-entry-up-to-27-57-million-records-2026-12",
+   "basis": "stated",
+   "direct": ["Sompo Japan says up to 27.57 million records may have leaked after unauthorized access to a contractor's web-survey system (stated)."],
+   "downstream": [
+    "Jaccs, Curves Holdings and Toho University report data exposed at Scala Communications or its i-entry service (stated); that it is one intrusion with Sompo Japan's is inferred.",
+    "Other clients of the contractor may still need to check their own data (inferred).",
+    "Policyholders may receive convincing insurance-themed phishing (inferred)."
+   ],
+   "watch_for": ["Other companies naming Scala or i-entry", "Final counts that replace the current upper limits"],
+   "who_should_care": ["Insurers, lenders and universities that outsource forms and surveys", "Sompo Japan customers"]
+  },
+  {
+   "event_id": "asic-suspends-online-registers-cyber-precaution-2026-12",
+   "basis": "stated",
+   "direct": ["ASIC suspended its online registers, portals and transactional services until Jan 4 as a precaution (stated)."],
+   "downstream": [
+    "AAP says more than 100 Commonwealth services across 10 departments and agencies are shut down (stated).",
+    "ASIC says it will not pursue late fees that result (stated).",
+    "Company checks, filings and tenders that need these systems may be delayed into January (inferred)."
+   ],
+   "watch_for": ["Restoration dates being moved", "Scams that offer to file documents while the portals are closed"],
+   "who_should_care": ["Company secretaries, accountants and lawyers in Australia", "Government suppliers", "Banks that verify companies"]
+  },
+  {
+   "event_id": "my-mkn-raises-national-cyber-threat-level-waspada-2026-12-18",
+   "basis": "stated",
+   "direct": ["Malaysia's national cyber threat level rose from 'moderate' to 'alert' on Dec 24 (stated)."],
+   "downstream": [
+    "Banks capped instant transfers at RM10,000 per transaction (stated).",
+    "The Employees Provident Fund limits online access to users in Malaysia, and Sarawak suspended electronic payments for government services (stated).",
+    "Malaysians abroad and firms that make large transfers may need other channels (inferred)."
+   ],
+   "watch_for": ["Maybank restoring its Maybank2u website, due on Dec 26", "Scams that imitate closure or verification notices"],
+   "who_should_care": ["Businesses that pay or are paid in Malaysia", "Malaysians abroad", "Critical infrastructure operators, who were ordered to take 12 measures"]
+  },
+  {
+   "event_id": "bangladesh-22-banks-suspend-digital-services-cyber-risk-2026-12-20",
+   "basis": "stated",
+   "direct": ["Bangladesh Bank says cyberattacks hit 12 banks, one non-bank institution and Nagad; at least 34 banks suspended online services (stated)."],
+   "downstream": [
+    "Nine banks partly resumed online services (stated).",
+    "The central bank ordered commercial banks to complete urgent audits and report losses within two days (stated).",
+    "Remittances and online payments to and from Bangladesh may be delayed (inferred)."
+   ],
+   "watch_for": ["Audit results that change the reported losses", "Scams that offer to restore suspended accounts"],
+   "who_should_care": ["Banks and remittance firms that deal with Bangladesh", "Businesses that pay suppliers or staff there"]
   },
   {
    "event_id": "woolworths-online-shopping-rewards-shut-further-incident-2026-12",
@@ -62,64 +110,16 @@
    "who_should_care": ["Food and grocery suppliers", "Woolworths customers in Australia and New Zealand"]
   },
   {
-   "event_id": "my-mkn-raises-national-cyber-threat-level-waspada-2026-12-18",
+   "event_id": "iverify-news-sites-darksword-coruna-iphone-exploit-kits-2026-12",
    "basis": "stated",
-   "direct": ["Malaysia's national cyber threat level rises from 'moderate' to 'alert' on Dec 24, as a precaution (stated)."],
+   "direct": ["iVerify says nine news sites in six countries served the Coruna and DarkSword iPhone exploit kits; every chain it saw targets iOS 18.7.2 or earlier (stated)."],
    "downstream": [
-    "Instant transfers are capped at RM10,000 per transaction (stated).",
-    "The Employees Provident Fund limits online access to users in Malaysia, and Sarawak suspends electronic payments for government services from Dec 24 (stated).",
-    "Malaysians abroad and firms that make large transfers may need other channels (inferred)."
-   ],
-   "watch_for": ["Further planned shutdowns by banks and agencies", "Scams that imitate closure or verification notices"],
-   "who_should_care": ["Businesses that pay or are paid in Malaysia", "Malaysians abroad", "Critical infrastructure operators, who were ordered to take 12 measures"]
-  },
-  {
-   "event_id": "bangladesh-22-banks-suspend-digital-services-cyber-risk-2026-12-20",
-   "basis": "stated",
-   "direct": ["Bangladesh Bank says cyberattacks hit 12 banks, one non-bank institution and Nagad; at least 34 banks suspended online services (stated)."],
-   "downstream": [
-    "Nine banks have resumed limited online services (stated).",
-    "Banks and regulators are to prepare a joint defence plan (stated).",
-    "Remittances and online payments to and from Bangladesh may be delayed (inferred)."
-   ],
-   "watch_for": ["The central bank's findings from 12 more planned inspections", "Scams that offer to restore suspended accounts"],
-   "who_should_care": ["Banks and remittance firms that deal with Bangladesh", "Businesses that pay suppliers or staff there"]
-  },
-  {
-   "event_id": "sompo-japan-i-entry-up-to-27-57-million-records-2026-12",
-   "basis": "stated",
-   "direct": ["Sompo Japan says up to 27.57 million records may have leaked after unauthorized access to a contractor's web-survey system; the count is still being verified (stated)."],
-   "downstream": [
-    "The contractor's FAQ system was breached in October (stated).",
-    "Other clients of the contractor may need to check their own data (inferred).",
-    "Policyholders may receive convincing insurance-themed phishing (inferred)."
-   ],
-   "watch_for": ["Other companies naming the same contractor", "A corrected record count"],
-   "who_should_care": ["Insurers and other firms that outsource surveys", "Sompo Japan customers"]
-  },
-  {
-   "event_id": "virustotal-coruna-darksword-exploit-pages-871-urls-2026-12",
-   "basis": "stated",
-   "direct": ["VirusTotal found 871 web addresses with signs of the Coruna and DarkSword iPhone exploit kits, 189 of them with no detections (stated)."],
-   "downstream": [
-    "One loader was injected into 43 hacked websites, mostly of US small businesses, churches, schools and non-profits (stated).",
+    "VirusTotal found 871 web addresses with signs of the kits (stated).",
     "Kaspersky says a campaign uses the kits to steal cryptocurrency and take over accounts (stated).",
     "Japanese banks warn of compromised phones (stated); a link to these kits is inferred."
    ],
-   "watch_for": ["Injected scripts in shared website templates", "More banks setting a minimum iOS version", "Apple saying whether iOS 26 will get more security updates"],
-   "who_should_care": ["Owners of small and multi-country websites", "Mobile device managers", "People with outdated iPhones who bank or hold crypto on them"]
-  },
-  {
-   "event_id": "orlen-tauron-cyberattacks-poland-lithuania-czechia-2026-12-17",
-   "basis": "stated",
-   "direct": ["An attack on Orlen, confirmed as ransomware by a minister, disrupted filling stations abroad; Tauron reported a possible breach of customer data (stated)."],
-   "downstream": [
-    "Orlen's CEO could not yet declare full capacity on Dec 22 (stated).",
-    "Poland issued 19 cybersecurity recommendations for state-owned companies (stated).",
-    "Fuel retail in neighbouring countries can be disrupted by an attack on one regional supplier (inferred)."
-   ],
-   "watch_for": ["Orlen stating the entry point or full recovery", "Tauron confirming whether customer data was taken", "A formal attribution"],
-   "who_should_care": ["Energy and fuel companies in Poland and nearby countries", "Suppliers to Polish state-owned companies", "Tauron customers"]
+   "watch_for": ["Unexpected third-party scripts on news and brand websites", "More banks setting a minimum iOS version", "Apple saying whether iOS 26 will get more security updates"],
+   "who_should_care": ["Publishers and owners of multi-country websites", "Mobile device managers", "People with outdated iPhones who bank or hold crypto on them"]
   }
  ]
 }

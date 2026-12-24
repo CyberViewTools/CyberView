@@ -1,0 +1,75 @@
+{
+  "job": "researcher",
+  "started_at": "2026-12-24T10:23:54Z",
+  "finished_at": "2026-12-24T10:24:36Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "CVE-2026-97935 Linux kernel histogram trigger use-after-free proof-of-concept exploit",
+    "CVE-2026-97935 advisory Linux kernel tracing named_triggers",
+    "CVE-2026-143210 Linux skbuff zerocopy use-after-free exploit",
+    "CVE-2026-143210 advisory Linux kernel privilege escalation public PoC",
+    "CVE-2025-27209 Node.js HashDoS rapidhash public exploit December 2026",
+    "CVE-2025-27209 Node.js security release advisory HashDoS v24.4.1"
+  ],
+  "pages_read": [
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-97935",
+      "title": "CVE Program record CVE-2026-97935",
+      "used_in": null
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-143210",
+      "title": "CVE Program record CVE-2026-143210",
+      "used_in": null
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2025-27209",
+      "title": "CVE Program record CVE-2025-27209",
+      "used_in": null
+    },
+    {
+      "url": "https://securitycontext.com/cve/CVE-2026-97935",
+      "title": "securitycontext.com CVE-2026-97935",
+      "used_in": null
+    },
+    {
+      "url": "https://securitycontext.com/cve/CVE-2026-143210",
+      "title": "securitycontext.com CVE-2026-143210",
+      "used_in": null
+    },
+    {
+      "url": "https://securitycontext.com/cve/CVE-2025-27209",
+      "title": "securitycontext.com CVE-2025-27209",
+      "used_in": null
+    }
+  ],
+  "added": [],
+  "updated": [],
+  "skipped": [],
+  "open_leads": [
+    {
+      "title": "CVE-2026-97935: public exploits 0 -> 2 (story 2b59e2df)",
+      "url": "https://securitycontext.com/cve/CVE-2026-97935",
+      "note": "Could not confirm. Tracker lists two GitHub repositories added 2026-12-22; both answered 403, so their content was not read. A search found no other report of a public exploit. Linux kernel use-after-free in tracing; CVE published 2026-09-25 with stable fixes.",
+      "priority": "low"
+    },
+    {
+      "title": "CVE-2026-143210: public exploits 0 -> 1 (story 66cdb6c7)",
+      "url": "https://securitycontext.com/cve/CVE-2026-143210",
+      "note": "Could not confirm. Tracker lists one GitHub repository added 2026-12-23; it answered 403. A search found no other report of a public exploit. Linux kernel local flaw, CVSS 7.8 in the CVE record, published 2026-12-03.",
+      "priority": "low"
+    },
+    {
+      "title": "CVE-2025-27209: public exploits 0 -> 1 (story 2dbde883)",
+      "url": "https://securitycontext.com/cve/CVE-2025-27209",
+      "note": "Could not confirm. Tracker lists one GitHub repository added 2026-12-23; it answered 403. CISA note in the CVE record says exploitation none; the CVE record dates from July 2025 and lists versions before 24.4.1 as affected.",
+      "priority": "low"
+    }
+  ],
+  "failed_sites": [
+    "github.com (403 on four exploit repositories: fvhfn-ai/CVE-2026-97935, AwesomeHyper/CVE-2026-97935, FuckYourAndroid/CVE-2026-143210, SpiralBL0CK/CVE-2025-27209)"
+  ],
+  "notes": "All three leads are exploit-count changes from one automated tracker. No event written because no exploit code could be read and no second source was found. The worker guard refused one Bash call (heredoc redirection for this log, with the build check in the same call); the log was written with the file tool instead, and the build check was then run as the plain listed command. The build check failed on one record this run did not write and left unchanged: events/2026-12/newsystock-unauthorized-member-data-access-2026-12.json (sectors.values has 'finance', not on the list).",
+  "worker_role": "researcher",
+  "worker_model": "sonnet"
+}

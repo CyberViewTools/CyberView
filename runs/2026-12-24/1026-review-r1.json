@@ -1,0 +1,39 @@
+{
+  "job": "reviewer",
+  "started_at": "2026-12-24T10:24:07Z",
+  "finished_at": "2026-12-24T10:26:11Z",
+  "model": "claude-sonnet-5-6",
+  "reviewed": [
+    {"id": "wordpress-upload-plugin-webshell-campaign-censys-2026-12", "verdict": "passed", "note": "Title, dates, counts, evidence and action match Censys and Cyber Security News."},
+    {"id": "janus-webrtc-audiobridge-cve-2026-158941-heap-overflow-2026-12", "verdict": "corrected", "note": "Plain reworded to the source's wording; SecurityContext publication day added."},
+    {"id": "red-hat-undertow-cve-2026-149713-response-splitting-2026-12", "verdict": "corrected", "note": "Date 18 December changed to 10 December (Red Hat security data public date); source and correction file added. The date is now older than the seven-day map window."},
+    {"id": "twenty-crm-cve-2026-158336-invitation-takeover-2026-12", "verdict": "corrected", "note": "Removed CRM and business, which no source page states; SecurityContext publication day added; evidence quote matched."}
+  ],
+  "searches": [],
+  "pages_read": [
+    {"url": "https://censys.com/blog/operator-mass-exploits-wordpress-file-upload-plugins-university-firewall/", "used_in": "wordpress-upload-plugin-webshell-campaign-censys-2026-12"},
+    {"url": "https://cybersecuritynews.com/wordpress-file-upload-plugins-flaws/", "used_in": "wordpress-upload-plugin-webshell-campaign-censys-2026-12"},
+    {"url": "https://www.vulncheck.com/advisories/janus-webrtc-server-before-0.16.6-and-1.4.6-heap-buffer-overflow-via-audiobridge-rnnoise-denoising", "used_in": "janus-webrtc-audiobridge-cve-2026-158941-heap-overflow-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-158941", "used_in": "janus-webrtc-audiobridge-cve-2026-158941-heap-overflow-2026-12"},
+    {"url": "https://securitycontext.com/cve/CVE-2026-158941", "used_in": "janus-webrtc-audiobridge-cve-2026-158941-heap-overflow-2026-12"},
+    {"url": "https://access.redhat.com/security/cve/CVE-2026-149713", "used_in": "red-hat-undertow-cve-2026-149713-response-splitting-2026-12"},
+    {"url": "https://access.redhat.com/hydra/rest/securitydata/cve/CVE-2026-149713.json", "used_in": "red-hat-undertow-cve-2026-149713-response-splitting-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-149713", "used_in": "red-hat-undertow-cve-2026-149713-response-splitting-2026-12"},
+    {"url": "https://wid.cert-bund.de/.well-known/csaf/white/2026/wid-sec-w-2026-5461.json", "used_in": "red-hat-undertow-cve-2026-149713-response-splitting-2026-12"},
+    {"url": "https://www.vulncheck.com/advisories/twenty-before-2.74.0-invitation-takeover-via-unverified-email-registration", "used_in": "twenty-crm-cve-2026-158336-invitation-takeover-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-158336", "used_in": "twenty-crm-cve-2026-158336-invitation-takeover-2026-12"},
+    {"url": "https://securitycontext.com/cve/CVE-2026-158336", "used_in": "twenty-crm-cve-2026-158336-invitation-takeover-2026-12"}
+  ],
+  "added": [],
+  "updated": [
+    "janus-webrtc-audiobridge-cve-2026-158941-heap-overflow-2026-12",
+    "red-hat-undertow-cve-2026-149713-response-splitting-2026-12",
+    "twenty-crm-cve-2026-158336-invitation-takeover-2026-12"
+  ],
+  "skipped": [],
+  "open_leads": [
+    {"title": "Build check fails on cyble-annual-threat-report-2026-indonesia-top-five-2026-12", "url": "", "note": "Outside this reviewer's assignment, not edited. sectors.values has 'government', which is not on the list, and 'unknown' or 'cross-sector' must stand alone.", "priority": "high"}
+  ],
+  "failed_sites": [],
+  "notes": "node scripts/build.mjs --check failed with 2 errors, both on the event in open_leads; none on the assigned events. The worker guard refused two first calls that used a shell loop with variables (redirection, substitution and subshells not allowed); the listed script commands were then run one at a time. The Red Hat HTML source still has no published day because the page showed none."
+}

@@ -5,27 +5,73 @@
   "category": "report",
   "severity": 2,
   "status": "developing",
-  "sectors": {"values": ["cross-sector"], "basis": "inferred"},
-  "surface": {"value": "web-app", "basis": "stated"},
+  "sectors": {
+    "values": [
+      "cross-sector"
+    ],
+    "basis": "inferred"
+  },
+  "surface": {
+    "value": "web-app",
+    "basis": "stated"
+  },
   "pin_type": "none",
   "geo_basis": "Censys withholds the victim site names; no single victim location.",
   "summary": "Censys reports that an operator working from a university firewall exploited WordPress file-upload plugins without a WordPress login, getting a webshell to answer on six sites belonging to five organizations. A test file also ran on a healthcare development site. Censys found 1,103 files in the operator's exposed working directory and did not name a specific actor.",
   "plain": "Security firm Censys says someone used weaknesses in WordPress add-ons to plant hidden remote-control pages on six websites, without needing a site login.",
   "exec": "Censys shows that WordPress upload add-ons can give outsiders a way into company websites without a login.",
   "action": "Cyber Security News advises updating affected plugins, checking staging and development sites too, and reviewing logs and upload and cache folders for unexpected PHP files.",
-  "products": ["WordPress file-upload plugins", "Ninja Forms File Uploads", "Drag and Drop Multiple File Upload for Contact Form 7"],
-  "attack": ["file upload exploitation", "webshell"],
-  "cves": ["CVE-2026-0740", "CVE-2026-5718"],
-  "tags": ["malware", "rce"],
+  "products": [
+    "WordPress file-upload plugins",
+    "Ninja Forms File Uploads",
+    "Drag and Drop Multiple File Upload for Contact Form 7"
+  ],
+  "attack": [
+    "file upload exploitation",
+    "webshell"
+  ],
+  "cves": [
+    "CVE-2026-0740",
+    "CVE-2026-5718"
+  ],
+  "tags": [
+    "malware",
+    "rce"
+  ],
   "sources": [
-    {"name": "Censys", "url": "https://censys.com/blog/operator-mass-exploits-wordpress-file-upload-plugins-university-firewall/", "published": "2026-12-23"},
-    {"name": "Cyber Security News", "url": "https://cybersecuritynews.com/wordpress-file-upload-plugins-flaws/", "published": "2026-12-24"}
+    {
+      "name": "Censys",
+      "url": "https://censys.com/blog/operator-mass-exploits-wordpress-file-upload-plugins-university-firewall/",
+      "published": "2026-12-23"
+    },
+    {
+      "name": "Cyber Security News",
+      "url": "https://cybersecuritynews.com/wordpress-file-upload-plugins-flaws/",
+      "published": "2026-12-24"
+    }
   ],
   "evidence": [
-    {"url": "https://censys.com/blog/operator-mass-exploits-wordpress-file-upload-plugins-university-firewall/", "quote": "It holds 1,103 files:"}
+    {
+      "url": "https://censys.com/blog/operator-mass-exploits-wordpress-file-upload-plugins-university-firewall/",
+      "quote": "It holds 1,103 files:"
+    }
   ],
   "source_tier": "established",
-  "validation": {"state": "single_source", "checked_at": "2026-12-24T10:19:38Z", "note": "The findings are Censys's own research; Cyber Security News relays them and is not counted as independent."},
+  "validation": {
+    "state": "single_source",
+    "checked_at": "2026-12-24T10:19:38Z",
+    "note": "The findings are Censys's own research; Cyber Security News relays them and is not counted as independent."
+  },
   "first_seen": "2026-12-24T10:19:38Z",
-  "updated_at": "2026-12-24T10:19:38Z"
+  "updated_at": "2026-12-24T10:19:38Z",
+  "review": {
+    "state": "passed",
+    "at": "2026-12-24T10:25:13Z",
+    "first_at": "2026-12-24T10:25:13Z",
+    "note": "Compared title, dates, six sites and five organizations, healthcare test file, 1,103 files quote, no-login finding, unnamed actor and action advice against the Censys report and Cyber Security News.",
+    "flags": [
+      "no-cve-meta"
+    ]
+  },
+  "qa_checked_at": "2026-12-24T10:25:13Z"
 }

@@ -1,16 +1,16 @@
 {
-  "title": "Keychron support says some Launcher download links may have distributed counterfeit Assist and QMK Toolbox packages",
+  "title": "Kopek Japan says unauthorized access to Keychron Launcher server led to replaced Assist and QMK Toolbox downloads",
   "category": "incident",
   "severity": 2,
   "status": "confirmed",
   "date": "2026-12-16",
-  "date_note": "PC Gamer's report, published 16 December, already gives the affected period of 5 to 9 December; no page read gives the day of Keychron's reply.",
+  "date_note": "PC Gamer's report, published 16 December, already gives the affected period of 5 to 9 December; Kopek Japan's notice followed on 24 December.",
   "time_basis": "published",
   "org": "Keychron",
-  "summary": "Keychron's technical support told a Reddit user that some launcher download links may have distributed counterfeit Keychron Assist and QMK Toolbox packages between 5 and 9 December 2026, Tecnoandroid reports. Jagat Play says Keychron is still investigating the cause. According to Tugatech, the tampered installers can install an unknown executable, twake.exe. BornCity, citing blogspan.net, says Bitdefender blocked a download. Tecnoandroid says nothing shows that merely visiting the web interface caused infections.",
-  "plain": "Keychron's support said some links to download its launcher tools may have handed out fake files between 5 and 9 December 2026. Merely visiting the web interface is not shown to cause infection.",
-  "exec": "Keychron support says Assist and QMK Toolbox downloads from its launcher links may have been counterfeit between 5 and 9 December 2026; Jagat Play reports the company is still investigating the cause.",
-  "action": "As Tecnoandroid relays, remove the suspicious programs and installers, run a full security scan, and download fresh copies from official channels, comparing the file's SHA256 hash with the values Keychron published.",
+  "summary": "Kopek Japan's notice says unauthorized access to the Keychron Launcher server led to the official Keychron Assist and QMK Toolbox download packages being replaced. It asks people who downloaded them between 5 and 9 December 2026 to act. Mynavi News reports that Keychron's analysis found no malware in the replaced Assist file, QMK Toolbox is still being analyzed, and browser-only users are not affected.",
+  "plain": "Kopek Japan says someone got into the Keychron Launcher server and two download files were replaced. If you downloaded Keychron Assist or QMK Toolbox between 5 and 9 December 2026, act now.",
+  "exec": "Kopek Japan says unauthorized server access led to replaced Keychron Assist and QMK Toolbox downloads; Mynavi News reports the QMK Toolbox file is still being analyzed.",
+  "action": "As Kopek Japan's notice asks, uninstall both programs, delete related files, update security software and run a full scan; to keep using them, download the latest versions again from Keychron Launcher or Keychron's official site.",
   "place": "Global",
   "lat": null,
   "lng": null,
@@ -31,19 +31,31 @@
     "QMK Toolbox"
   ],
   "tags": [
-    "malware"
+    "supply-chain"
   ],
   "attack": [
-    "Counterfeit packages possibly served through official download links"
+    "Unauthorized server access and replacement of official download files"
   ],
   "cves": [],
-  "source_tier": "established",
+  "source_tier": "primary",
   "validation": {
-    "state": "single_source",
-    "checked_at": "2026-12-22T15:14:44Z",
-    "note": "Tecnoandroid, Notebookcheck, BornCity and Jagat Play relay Keychron's statement on Reddit, so they are one underlying statement; the Reddit post was not read, and BornCity says there was no notice on Keychron's website."
+    "state": "corroborated",
+    "checked_at": "2026-12-24T12:40:32Z",
+    "note": "Kopek Japan's own notice (read through the site's feed; the notice page did not load) and Tecnoandroid's earlier report of Keychron support's Reddit reply each state that downloads of the two tools may not have been genuine or were replaced; the server access is stated by Kopek Japan."
   },
   "sources": [
+    {
+      "name": "Kopek Japan",
+      "url": "https://kopek.jp/keychron-launcher-security-incident/",
+      "published": "2026-12-24",
+      "read_depth": "partial"
+    },
+    {
+      "name": "Mynavi News",
+      "url": "https://news.mynavi.jp/article/20261224-5596672/",
+      "published": "2026-12-24",
+      "read_depth": "full"
+    },
     {
       "name": "Tecnoandroid",
       "url": "https://www.tecnoandroid.it/news/keychron-malware-nei-download-ufficiali-di-assist-e-qmk-toolbox-2034782/",
@@ -81,9 +93,14 @@
       "read_depth": "full"
     }
   ],
-  "evidence": [],
+  "evidence": [
+    {
+      "url": "https://kopek.jp/keychron-launcher-security-incident/",
+      "quote": "2026年12月5日から9日までの間に、Keychron Launcherからこれらのソフトウェアをダウンロードされたお客様は、下記「お客様へのお願い」の対応を速やかに実施してください。"
+    }
+  ],
   "first_seen": "2026-12-18T22:22:43Z",
-  "updated_at": "2026-12-22T22:43:03Z",
+  "updated_at": "2026-12-24T12:40:32Z",
   "review": {
     "state": "passed",
     "at": "2026-12-22T22:53:54Z",

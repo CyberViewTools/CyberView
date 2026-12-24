@@ -1,0 +1,42 @@
+{
+  "job": "followup",
+  "started_at": "2026-12-24T14:45:32Z",
+  "finished_at": "2026-12-24T14:45:58Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "ExpressLRS Configurator 1.8.4 security fix CVE-2026-155998 CVE-2026-155993 advisory"
+  ],
+  "pages_read": [
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-155998",
+      "title": "CVE Program record for CVE-2026-155998",
+      "used_in": "expresslrs-configurator-cve-2026-155998-2026-12"
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-155993",
+      "title": "CVE Program record for CVE-2026-155993",
+      "used_in": "expresslrs-configurator-cve-2026-155993-2026-12"
+    }
+  ],
+  "added": [],
+  "updated": [],
+  "unchanged_checked": [
+    {
+      "id": "expresslrs-configurator-cve-2026-155998-2026-12",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-155998"
+    },
+    {
+      "id": "expresslrs-configurator-cve-2026-155993-2026-12",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-155993"
+    }
+  ],
+  "unfinished": [],
+  "skipped": [],
+  "open_leads": [],
+  "failed_sites": [
+    "https://github.com/ExpressLRS/ExpressLRS-Configurator/releases (403; not retried by another route)"
+  ],
+  "notes": "Both CVE records still give versions up to 1.8.3 as affected, 1.8.4 as unaffected and a public exploit; each carries a CISA ADP SSVC entry with exploitation 'poc', which adds nothing to the published wording. No vendor advisory was read and the search turned up none, so both stay developing and single_source. The worker guard refused one command (a pipe through head -c in the story list and history search call); it was not retried in that form, and the story list was then run without the pipe. The story list output was saved to a file and only its preview was seen.",
+  "worker_role": "followup",
+  "worker_model": "sonnet"
+}

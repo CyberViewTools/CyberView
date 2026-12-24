@@ -6,7 +6,7 @@
   "category": "vuln",
   "status": "confirmed",
   "severity": 3,
-  "summary": "Google Security's Charlie Schaezlein reported on oss-security a backdoor in anacron versions 2.3-46 through 2.3-53 that lets an attacker run a specific 4KB payload as root. Debian's Salvatore Bonaccorso replied that the payload is still unknown but the introduced code has been reverted; Debian's changelog shows 2.3-53.1 in unstable. ForeThreat says Debian stable is outside the affected range and Google reported no exploitation.",
+  "summary": "Google Security's Charlie Schaezlein reported on oss-security a backdoor in anacron versions 2.3-46 through 2.3-53 that lets an attacker run a specific 4KB payload as root. Debian's Salvatore Bonaccorso replied that the payload is still unknown but the introduced code has been reverted; Debian's changelog shows 2.3-53.1 in unstable. ForeThreat says Debian stable is outside the affected range and Google reported no exploitation. The CVE Program lists it as CVE-2026-159651.",
   "plain": "Google Security says a hidden backdoor in anacron, a Linux job scheduler package, could let an attacker run a specific small program with full administrator (root) rights. A Debian maintainer says the change that introduced it has been reverted.",
   "exec": "Google Security reports a backdoor in some versions of Debian's anacron package; check whether your Linux systems run an affected version.",
   "action": "General advice: update anacron to a fixed version (2.3-53.1 in Debian unstable). ForeThreat advises checking the installed version (2.3-46 to 2.3-53 are affected) and looking in /tmp for 4KB files named like /tmp/anacron-XXXXXXX.",
@@ -18,7 +18,7 @@
   "products": [
     "anacron"
   ],
-  "cves": [],
+  "cves": ["CVE-2026-159651"],
   "tags": [
     "supply-chain"
   ],
@@ -46,6 +46,11 @@
       "name": "ForeThreat",
       "url": "https://forethreat.com/news/debian-anacron-backdoor-dec-2026/",
       "published": "2026-12-24"
+    },
+    {
+      "name": "CVE Program",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-159651",
+      "published": "2026-12-24"
     }
   ],
   "evidence": [
@@ -71,7 +76,7 @@
     "basis": "stated"
   },
   "first_seen": "2026-12-24T21:07:22Z",
-  "updated_at": "2026-12-24T22:30:28Z",
+  "updated_at": "2026-12-24T23:12:27Z",
   "review": {
     "state": "passed",
     "at": "2026-12-24T22:37:05Z",

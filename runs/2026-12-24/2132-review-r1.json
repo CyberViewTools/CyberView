@@ -1,0 +1,34 @@
+{
+ "job": "review",
+ "started_at": "2026-12-24T21:30:01Z",
+ "finished_at": "2026-12-24T21:32:36Z",
+ "model": "claude-sonnet-5-6",
+ "reviewed": [
+  {"id": "mcdrogerie-benu-online-shops-data-copied-2026-12", "verdict": "flagged", "note": "Source unreachable: La Tele failed to load on three tries (connection reset). Nau.ch supports the record."},
+  {"id": "sbb-railaway-shop-customer-data-breach-2026-12", "verdict": "corrected", "note": "Unsourced description removed from plain. Customer count on tio.ch left out: the figure check cannot read it."},
+  {"id": "amendes-gouv-fr-antai-fine-records-claim-2026-12", "verdict": "passed", "note": "Title, date, status, ministry statements and evidence quotes match the sources."},
+  {"id": "gbhackers-hacked-shop-coruna-darksword-fake-cloudflare-2026-12", "verdict": "corrected", "note": "Stronger than the source: the site serving both lures was described as the WordPress shop Ohey recorded separately. Correction file added."}
+ ],
+ "searches": [
+  "RailAway Kunden Datenleck Hacker SBB Tochter 31 000 Kundinnen und Kunden",
+  "RailAway CFF fuite de données 31 000 clients pirates boutique en ligne"
+ ],
+ "pages_read": [
+  {"url": "https://www.nau.ch/news/schweiz/online-shops-mcdrogerie-und-benuch-melden-datenabfluss-67219239", "title": "Nau.ch: McDrogerie and Benu.ch data copied", "used_in": "mcdrogerie-benu-online-shops-data-copied-2026-12"},
+  {"url": "https://www.tio.ch/svizzera/cronaca/1970383/ffs-dati-railaway-clienti-hackerata", "title": "tio.ch: RailAway data leak", "used_in": "sbb-railaway-shop-customer-data-breach-2026-12"},
+  {"url": "https://www.franceinfo.fr/internet/securite-sur-internet/cyberattaques/suspicion-de-cyberattaque-du-systeme-de-traitement-des-contraventions-le-paiement-en-ligne-des-contraventions-suspendu-a-titre-conservatoire_8343449.html", "title": "franceinfo: online fine payment suspended", "used_in": "amendes-gouv-fr-antai-fine-records-claim-2026-12"},
+  {"url": "https://actu17.fr/faits-divers/un-pirate-revendique-le-vol-des-donnees-de-2-7-millions-de-contraventions-sur-le-site-de-paiement-des-amendes.html", "title": "Actu17: claim of traffic fine data theft", "used_in": "amendes-gouv-fr-antai-fine-records-claim-2026-12"},
+  {"url": "https://kulturegeek.fr/news-366783/amendes-gouv-fr-antai-pirate-hacker-vole-27-millions-contraventions", "title": "KultureGeek: Amendes.gouv.fr claim", "used_in": "amendes-gouv-fr-antai-fine-records-claim-2026-12"},
+  {"url": "https://gbhackers.com/iphone-exploit-code/", "title": "GBHackers: iPhone exploit code on compromised website", "used_in": "gbhackers-hacked-shop-coruna-darksword-fake-cloudflare-2026-12"},
+  {"url": "https://cybersecuritynews.com/fake-cloudflare-check/", "title": "Cyber Security News: fake Cloudflare check", "used_in": "gbhackers-hacked-shop-coruna-darksword-fake-cloudflare-2026-12"}
+ ],
+ "added": [],
+ "updated": ["sbb-railaway-shop-customer-data-breach-2026-12", "gbhackers-hacked-shop-coruna-darksword-fake-cloudflare-2026-12"],
+ "skipped": [],
+ "open_leads": [
+  {"title": "RailAway data leak: customer count not on the site", "url": "https://www.tio.ch/svizzera/cronaca/1970383/ffs-dati-railaway-clienti-hackerata", "note": "tio.ch gives about 31,000 customers, written 31'000. The figure check does not read the apostrophe, so no word-for-word evidence quote passes. Fix the parser in scripts/lib/validate.mjs or find a source with another number format, then add the figure.", "priority": "medium"},
+  {"title": "McDrogerie and Benu.ch: recheck the La Tele source", "url": "https://latele.ch/articles/mcdrogerie-et-benu-ch-victimes-d-une-fuite-de-donnees", "note": "Connection reset on three tries; flagged until it loads.", "priority": "low"}
+ ],
+ "failed_sites": ["latele.ch"],
+ "notes": "The worker guard refused two shell commands at the start (a loop using variables and cd); the permitted commands were then run one at a time."
+}

@@ -1,0 +1,29 @@
+{
+  "job": "analyst-1",
+  "started_at": "2026-12-25T20:32:02Z",
+  "finished_at": "2026-12-25T20:34:00Z",
+  "model": "claude-opus-5-6",
+  "searches": [
+    "CVE-2026-112220 Elementor stored XSS comment link 4.4.1",
+    "Elementor 4.4.1 lightbox comment link vulnerability Wordfence OR Patchstack exploited unauthenticated stored XSS December 2026"
+  ],
+  "pages_read": [
+    { "url": "https://cveawg.mitre.org/api/cve/CVE-2026-112220", "title": "CVE Program record", "used_in": "CVE-2026-112220" },
+    { "url": "https://wpscan.com/vulnerability/efcbf80e-30cc-4736-9746-46cd9706d7b2/", "title": "WPScan: Elementor < 4.4.1 stored XSS", "used_in": "CVE-2026-112220" },
+    { "url": "https://wordpress.org/plugins/elementor/", "title": "Elementor plugin page and changelog", "used_in": "CVE-2026-112220" },
+    { "url": "https://elementor.com/pro/changelog/", "title": "Elementor changelog (first part only)", "used_in": "" },
+    { "url": "https://www.drweb.de/elementor-sicherheitsluecke-kommentarlinks/", "title": "Dr. Web: Elementor comment-link flaw", "used_in": "CVE-2026-112220" },
+    { "url": "https://patchstack.com/database/wordpress/plugin/elementor/vulnerability/wordpress-elementor-agent-ready-website-builder-plugin-4-4-1-unauthenticated-stored-xss-vulnerability", "title": "Patchstack: Elementor < 4.4.1 XSS", "used_in": "CVE-2026-112220" },
+    { "url": "https://wordpress.org/documentation/article/settings-discussion-screen/", "title": "WordPress discussion settings", "used_in": "CVE-2026-112220" },
+    { "url": "https://wordpress.org/documentation/article/faq-my-site-was-hacked/", "title": "WordPress: my site was hacked", "used_in": "CVE-2026-112220" }
+  ],
+  "added": ["CVE-2026-112220"],
+  "updated": [],
+  "skipped": [],
+  "open_leads": [
+    { "title": "Elementor 4.4.4 security entry", "url": "https://wordpress.org/plugins/elementor/", "note": "The 4.4.4 changelog (21 December 2026) lists another unexplained security improvement across permissions and data handling; check whether a CVE follows.", "priority": "low" },
+    { "title": "Exploitation of CVE-2026-112220", "url": "https://wpscan.com/vulnerability/efcbf80e-30cc-4736-9746-46cd9706d7b2/", "note": "The proof of concept is now public; recheck for reports of attacks.", "priority": "medium" }
+  ],
+  "failed_sites": [],
+  "notes": "NOT RUN: the final analyst.mjs check for CVE-2026-112220 was refused by the worker guard (analyst.mjs is not in its list of worker scripts), so it was not retried. The build check passed (6422 events valid), but it prints only the first 40 warnings, so it does not prove the analysis has none. Field lengths and item counts were compared by reading against the limits in scripts/lib/validate.mjs. The script that commits should run the check. The worker guard also refused one directory listing command (not an allowed worker command); the file search tool was used to list data/analyses instead. The job text names model claude-opus-5-5; the record names the model that actually wrote it, claude-opus-5-6. The proof of concept on WPScan's page was not used or reproduced. Elementor has no separate advisory for this flaw that was found; its changelog is the vendor source."
+}

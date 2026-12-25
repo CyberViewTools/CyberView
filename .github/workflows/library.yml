@@ -76,6 +76,12 @@ jobs:
         if: env.HAS_KEY == 'true' && steps.gap.outputs.go == 'true'
         run: npm install -g @anthropic-ai/claude-code@2.1.331 && claude --version
 
+      - name: Restore the robots.txt answers (scripts/lib/robots.mjs; kept 24 hours, never committed)
+        uses: actions/cache/restore@v4
+        with:
+          path: cache/robots.json
+          key: robots-v1-${{ github.run_id }}
+          restore-keys: robots-v1-
       - name: Run the Library desk
         if: env.HAS_KEY == 'true' && steps.gap.outputs.go == 'true'
         env:
@@ -96,6 +102,13 @@ jobs:
           d=.; [ -e data/.git ] && d=data
           git -C "$d" log --oneline -5 >> "$GITHUB_STEP_SUMMARY"
 
+      - name: Save the robots.txt answers for the next run
+        if: always() && hashFiles('cache/robots.json') != ''
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: cache/robots.json
+          key: robots-v1-${{ hashFiles('cache/robots.json') }}
       - name: Alert on failure
         if: failure() && env.HAS_KEY == 'true'
         env:

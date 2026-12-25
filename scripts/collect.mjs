@@ -10,7 +10,7 @@ import { readdirSync, existsSync, readFileSync, appendFileSync, mkdirSync } from
 import { join } from "node:path";
 import { DATA, ROOT, readJson, writeJson, listEventFiles, dayAgo, nowIso, readStatus } from "./lib/store.mjs";
 import { nextHealth, due } from "./lib/backoff.mjs";
-import { botFetch } from "./lib/bot-auth.mjs";
+import { politeFetch, retryAfterMs, defaultGate } from "./lib/robots.mjs";
 
 // tier: gov (government or CERT), vendor (security research), news. filter: keep only cyber items (broad feeds).
 export const FEEDS = [
@@ -411,17 +411,28 @@ export async function fetchFeed(f, cond = {}) {
       // user-agent. Not the 5 s retry below, and a 415 that persists still fails as a 415. A conditional GET (ETag,
       // Last-Modified) lets an unchanged feed answer 304 with no body: with ~2,500 feeds, most asks are unchanged.
       const condH = { ...(cond.etag ? { "if-none-match": cond.etag } : {}), ...(cond.lastmod ? { "if-modified-since": cond.lastmod } : {}) };
-      const ask = (accept) => botFetch(f.url, { headers: { "user-agent": "cyberview-collector/1.0 (+https://cyberview.tools)", ...condH, ...(accept ? { accept } : {}) }, signal: AbortSignal.timeout(20000) });
+      const ask = (accept) => politeFetch(f.url, { headers: { "user-agent": "cyberview-collector/1.0 (+https://cyberview.tools)", ...condH, ...(accept ? { accept } : {}) } }, { timeoutMs: 20000 });
       let r = await ask("application/rss+xml, application/atom+xml, application/xml;q=0.9, text/xml;q=0.9, */*;q=0.8");
       if (r.status === 415) r = await ask("");
       if (r.status === 304) return { items: [], notModified: true };
       if (r.status === 403 || r.status === 401) return { error: `HTTP ${r.status} (refuses automated readers; not retried)` };
+      // busy: wait what the site asked before the one retry; more than a minute, or a second busy answer, ends this run's ask
+      if (r.status === 429 || r.status === 503) {
+        const ra = retryAfterMs(r.headers && r.headers.get && r.headers.get("retry-after"));
+        if (ra > 60e3 || (ra && i === 1)) return { error: `HTTP ${r.status}`, retryAfterMs: ra };
+        await new Promise((res) => setTimeout(res, Math.max(5000, ra)));
+        if (i === 1) return { error: `HTTP ${r.status}` };
+        continue;
+      }
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       const hd = (k) => (r.headers && typeof r.headers.get === "function" ? r.headers.get(k) || "" : "");
       if (Number(hd("content-length")) > MAX_BYTES) return { error: "feed larger than 5 MB" };
       const body = await r.text();
       return { items: parseFeed(body.length > MAX_BYTES ? body.slice(0, MAX_BYTES) : body), etag: hd("etag").slice(0, 200), lastmod: hd("last-modified").slice(0, 60) };
-    } catch (e) { if (i === 1) return { error: (e.cause && e.cause.code) || e.message }; await new Promise((res) => setTimeout(res, 5000)); }
+    } catch (e) {
+      if (e.code === "robots") return { error: e.message };
+      if (e.code === "robots_wait") return { error: e.message, deferred: true };
+      if (i === 1) return { error: (e.cause && e.cause.code) || e.message }; await new Promise((res) => setTimeout(res, 5000)); }
   }
 }
 
@@ -446,15 +457,17 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   // (COLLECT_BUDGET_S, default 180 s, so the research loop's cycle and the workflow step keep their pace): what is not
   // reached is first in line next run. A failing feed waits for its backoff (scripts/lib/backoff.mjs).
   const budgetS = Number(process.env.COLLECT_BUDGET_S) || 180;
+  defaultGate().setBudget(budgetS * 1000);   // a Crawl-delay that would run past it waits for the next run
   const asked = DRY ? ALL : pickDue(ALL, fh);
   const failing = ALL.filter((f) => !due(fh[f.name]));
   for (const f of failing) report.push(`${f.name}: failing, not asked until ${fh[f.name].next_try_at} (${fh[f.name].fails} runs: ${fh[f.name].error})`);
   const results = await runPolite(asked, (f) => fetchFeed(f, DRY ? {} : { etag: (fh[f.name] || {}).etag, lastmod: (fh[f.name] || {}).lastmod }),
     { width: Number(process.env.COLLECT_WIDTH) || 32, deadline: DRY ? Infinity : Date.now() + budgetS * 1000 });
-  for (const { f, items, error, notModified, etag, lastmod } of results) {
+  for (const { f, items, error, notModified, etag, lastmod, deferred, retryAfterMs: wait } of results) {
     const prev = fh[f.name] || {};
+    if (deferred) { report.push(`${f.name}: ${error}`); continue; }   // not a failure: still due, so first in line next run
     // per-feed health: consecutive failures are counted (and backed off) so the source scout can repair or retire a dead feed
-    if (error) { fh[f.name] = nextHealth(prev, { ok: false, error, extra: keep(prev) }); report.push(`${f.name}: ${error}`); continue; }
+    if (error) { fh[f.name] = nextHealth(prev, { ok: false, error, retryAfterMs: wait, extra: keep(prev) }); report.push(`${f.name}: ${error}`); continue; }
     let n = 0, recent = 0;
     const firstH = Number.isFinite(f.first_run_hours) ? f.first_run_hours : FIRST_RUN_H;
     const since = prev.last_ok ? cutoff : Math.max(cutoff, Date.now() - firstH * 36e5);

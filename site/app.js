@@ -73,7 +73,7 @@ var BASIS={stated:"stated by the source",inferred:"inferred by "+AI_BY,keyword:"
 function basisNote(list,k){var b=k==="layer"?"layerBasis":"secgBasis",c={stated:0,inferred:0,keyword:0};list.forEach(function(e){if(own(c,e[b]))c[e[b]]++;});
   return (k==="layer"?"Attack surface":"Sector")+": "+c.stated+" "+BASIS.stated+", "+c.inferred+" "+BASIS.inferred+", "+c.keyword+" keyword-assigned from the wording (can be wrong).";}
 function basisEl(list,k){var p=el("p","cav basis",basisNote(list,k));p.dataset.basis=k;return p;}
-var BUILD={version:"2.35",date:"2026-12-25"};
+var BUILD={version:"2.36",date:"2026-12-25"};
 /* a page cached from before home-lib.js existed would start without it: load the current page once (no storage used) */
 if(typeof CVHome==="undefined"){try{var navT=performance.getEntriesByType("navigation")[0];if(!navT||navT.type!=="reload")location.reload();}catch(e){}}
 var viz={lane:"layer",mat:"layer"};

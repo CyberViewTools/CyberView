@@ -27,7 +27,8 @@ import { existsSync, readdirSync, appendFileSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { DATA, ROOT, readJson, writeJson, nowIso, readStatus } from "./lib/store.mjs";
-import { get, FetchError } from "./lib/net.mjs";
+import { get } from "./lib/net.mjs";
+import { defaultGate, parseRobots, selectGroup, robotsAllows as allows } from "./lib/robots.mjs";
 
 export const OUT = join(DATA, "ics", "advisories.json");
 const UA_NAME = "cyberview-feeds";
@@ -66,49 +67,12 @@ const RANK = { kev: 4, active: 3, poc: 2, none: 1, "": 0 };
 const stronger = (a, b) => (RANK[b] > RANK[a] ? b : a);
 
 /* ---------- robots.txt ---------- */
-/** Pure: may a reader named `ua` fetch `path`, by this robots.txt? The group naming the reader wins over "*"; the
- *  longest matching rule decides, Allow on a tie; "*" and a final "$" work as in Google's and RFC 9309's reading. */
+/** Pure: may a reader named `ua` fetch `path`, by this robots.txt? (the shared matcher, lib/robots.mjs) */
 export function robotsAllows(txtBody, path, ua = UA_NAME) {
-  const groups = []; let cur = null, lastWasAgent = false;
-  for (const raw of String(txtBody || "").split(/\r?\n/)) {
-    const line = raw.replace(/#.*/, "").trim(); const m = line.match(/^([A-Za-z-]+)\s*:\s*(.*)$/); if (!m) continue;
-    const k = m[1].toLowerCase(), v = m[2].trim();
-    if (k === "user-agent") { if (!lastWasAgent || !cur) { cur = { agents: [], rules: [] }; groups.push(cur); } cur.agents.push(v.toLowerCase()); lastWasAgent = true; continue; }
-    lastWasAgent = false;
-    if (cur && (k === "allow" || k === "disallow")) cur.rules.push({ allow: k === "allow", pat: v });
-  }
-  const mine = groups.filter((g) => g.agents.some((a) => a !== "*" && ua.toLowerCase().includes(a)));
-  const use = mine.length ? mine : groups.filter((g) => g.agents.includes("*"));
-  let best = null;
-  for (const r of use.flatMap((g) => g.rules)) {
-    if (!r.pat) continue;                                            // "Disallow:" with nothing allows everything
-    const anchored = r.pat.endsWith("$"), body = anchored ? r.pat.slice(0, -1) : r.pat;
-    const re = new RegExp("^" + body.split("*").map((x) => x.replace(/[.+?^${}()|[\]\\]/g, "\\$&")).join(".*") + (anchored ? "$" : ""));
-    if (!re.test(path)) continue;
-    if (!best || r.pat.length > best.pat.length || (r.pat.length === best.pat.length && r.allow)) best = r;
-  }
-  return !best || best.allow;
+  return allows(selectGroup(parseRobots(txtBody), (a) => ua.toLowerCase().includes(a)).rules, path);
 }
-const robotsCache = new Map();
-/** "" when the URL may be read, else why not. A missing robots.txt (404) allows everything; 401/403 means the site refuses
- *  automated readers, so nothing on it is read. */
-async function robotsWhy(url) {
-  const u = new URL(url);
-  if (!robotsCache.has(u.host)) {
-    let v;
-    try { v = { body: await get(`${u.protocol}//${u.host}/robots.txt`, { as: "text", retries: 1, timeoutMs: 15000, key: "robots-" + u.host }) }; }
-    catch (e) { v = /^http_(401|403)$/.test(e.code) ? { refused: true } : /^http_4\d\d$/.test(e.code) ? { body: "" } : { error: e.code || "network" }; }
-    robotsCache.set(u.host, v);
-  }
-  const r = robotsCache.get(u.host);
-  if (r.refused) return `${u.host} refuses automated readers (robots.txt answers 401/403)`;
-  if (r.error) return `${u.host}/robots.txt could not be read (${r.error})`;
-  return robotsAllows(r.body, u.pathname + u.search) ? "" : `robots.txt disallows ${u.pathname}`;
-}
-async function fetchOk(url, as = "json") {
-  const why = await robotsWhy(url); if (why) throw new FetchError("robots", why);
-  return get(url, { as, timeoutMs: 60000, retries: 2 });
-}
+// the request itself passes the shared gate (lib/net.mjs -> politeFetch): a refusal throws code "robots"
+const fetchOk = (url, as = "json") => get(url, { as, timeoutMs: 60000, retries: 2 });
 
 /* ---------- indexes ---------- */
 /** CSAF changes.csv: "2026/icsa-26-323-03.json","2026-11-19T06:00:00.000000Z" -> [{ path, at }] newest first. */
@@ -396,7 +360,7 @@ export async function collect({ leads = true, dry = false } = {}) {
           Object.assign(h, { ok: true, count: r.length, error: `CSAF not read (${e.code || e.message}); used the RSS feeds` });
         }
       }
-    } catch (e) { failed.add(key); h.error = String((e && (e.code === "robots" ? e.message : e.code)) || (e && e.message) || "failed").slice(0, 160); h.count = prev.filter((a) => a.source === key).length; h.stale = true; }
+    } catch (e) { failed.add(key); h.error = String((e && (/^robots/.test(e.code) ? e.message : e.code)) || (e && e.message) || "failed").slice(0, 160); h.count = prev.filter((a) => a.source === key).length; h.stale = true; }
     health[key] = h;
     console.log(`${key}: ${h.ok ? "ok" : "FAILED"} ${h.count} advisories${h.fetched != null ? `, ${h.fetched} read${h.waiting ? `, ${h.waiting} left for later runs` : ""}` : ""}${h.error ? " (" + h.error + ")" : ""}`);
   }
@@ -433,6 +397,7 @@ async function main() {
   const cmd = process.argv[2] && !process.argv[2].startsWith("--") ? process.argv[2] : "collect";
   if (cmd === "status") return status();
   if (cmd !== "collect") { console.error("usage: ics.mjs [collect] [--no-leads] [--dry] | status"); process.exit(1); }
+  defaultGate().enforceRefused();   // this collector has always skipped a host whose robots.txt answers 401 or 403
   const r = await collect({ leads: !process.argv.includes("--no-leads"), dry: process.argv.includes("--dry") });
   if (r && Object.values(r.sources).every((h) => !h.ok)) process.exit(1);
 }

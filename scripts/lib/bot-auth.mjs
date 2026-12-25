@@ -92,17 +92,21 @@ const REDIRECTS = new Set([301, 302, 303, 307, 308]);
 const MAX_REDIRECTS = 20;                                   // fetch's own limit
 
 /** fetch() for the no-AI collectors. Without a key it IS fetch(url, init). With one, each request is signed, and redirects
- *  are followed here, because a signature names one host: every hop gets its own. */
+ *  are followed here, because a signature names one host: every hop gets its own. o.beforeHop(url) (the robots gate,
+ *  scripts/lib/robots.mjs) is awaited before every hop, redirects followed here too; o.timeoutMs starts after it. */
 export async function botFetch(url, init = {}, o = {}) {
   const doFetch = o.fetchImpl || globalThis.fetch;
-  if (!signer(o)) return doFetch(url, init);
+  const signing = !!signer(o);
+  if (!signing && !o.beforeHop) return doFetch(url, init);
   const follow = !init.redirect || init.redirect === "follow";
   let at = String(url), method = String(init.method || "GET").toUpperCase(), body = init.body;
   const headers = new Headers(init.headers || {});
   for (let hop = 0; ; hop++) {
-    const h = new Headers(headers);
-    for (const [k, v] of Object.entries(botHeaders(at, o))) h.set(k, v);
-    const r = await doFetch(at, { ...init, method, body, headers: h, ...(follow ? { redirect: "manual" } : {}) });
+    let h = hop === 0 ? init.headers || {} : headers;           // unsigned, the first request carries the caller's own headers
+    if (signing) { h = new Headers(headers); for (const [k, v] of Object.entries(botHeaders(at, o))) h.set(k, v); }
+    if (o.beforeHop) await o.beforeHop(at);
+    const signal = o.timeoutMs ? AbortSignal.timeout(o.timeoutMs) : init.signal;
+    const r = await doFetch(at, { ...init, method, body, headers: h, ...(signal ? { signal } : {}), ...(follow ? { redirect: "manual" } : {}) });
     const to = follow && REDIRECTS.has(r.status) ? r.headers.get("location") : null;
     if (!to) return r;
     const next = new URL(to, at);

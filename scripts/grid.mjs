@@ -24,6 +24,7 @@ import { existsSync, readdirSync, readFileSync, appendFileSync, mkdirSync, unlin
 import { inflateRawSync } from "node:zlib";
 import { DATA, ROOT, readJson, writeJson, nowIso, writeRunLog, readStatus } from "./lib/store.mjs";
 import { get } from "./lib/net.mjs";
+import { defaultGate } from "./lib/robots.mjs";
 
 export const AI_BY = "CyberView Tools AI";
 // checks stored before the label changed (owner, 2026-11-28) carry the old byline and stay valid
@@ -1347,7 +1348,7 @@ function status(asJson) {
 
 async function main() {
   const [cmd, ...rest] = process.argv.slice(2);
-  if (cmd === "collect") process.exit(await collect());
+  if (cmd === "collect") { defaultGate().setBudget(3 * 6e4); process.exit(await collect()); }
   if (cmd === "verify") {
     const bad = verifyAll(ROOT, !rest.includes("--lenient"));
     for (const b of bad) for (const e of b.errors.slice(0, 20)) console.error(`${b.file}: ${e}`);

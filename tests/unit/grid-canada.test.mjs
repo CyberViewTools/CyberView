@@ -10,6 +10,10 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import plugin, { parseLondonHydro, parseIeso, parseAeso, iesoClass, localToIso, ownLink, xmlText } from "../../scripts/grid-sources/canada.mjs";
 import { checkItem, summarize, track, DEFAULT_CFG, SOURCES, REGIONS, ADAPTERS, PLUGIN_ERRORS } from "../../scripts/grid.mjs";
+import { createGate, useGate } from "../../scripts/lib/robots.mjs";
+
+// robots.txt is its own subject (robots.test.mjs): here no host has one, so the stubbed fetch sees only the requests under test
+useGate(createGate({ fetchImpl: async () => new Response("", { status: 404 }) }));
 
 const FX = join(dirname(fileURLToPath(import.meta.url)), "..", "fixtures", "grid", "canada");
 const txt = (f) => readFileSync(join(FX, f), "utf8");

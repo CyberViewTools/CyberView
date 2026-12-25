@@ -13,7 +13,7 @@ import { join } from "node:path";
 import { DATA, readJson, writeJson, listEventFiles, saveEvent, writeRunLog, readStatus } from "./lib/store.mjs";
 import { parseAffected, parseCvss } from "./lib/affected.mjs";
 import { kevToImport, newerCatalog } from "./lib/kev.mjs";
-import { botFetch } from "./lib/bot-auth.mjs";
+import { getSlow } from "./lib/net.mjs";
 
 // CISA's own feed first; its GitHub mirror (cisagov/kev-data) lagged it by two entries and three days on 2026-11-30, so it is
 // only the fallback, and whichever copy is newer is used (scripts/lib/kev.mjs newerCatalog)
@@ -28,24 +28,7 @@ const log = { job: "feeds", started_at: nowIso, kev_added: [], kev_updated: [], 
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const sortKeys = (o) => Object.fromEntries(Object.keys(o).sort().map((k) => [k, o[k]]));
 
-async function getJson(url, label, tries = 3) {
-  for (let i = 0; i < tries; i++) {
-    try {
-      const r = await botFetch(url, { headers: { "user-agent": "cyberview-feeds/1.0 (+https://cyberview.tools)" } });
-      if (r.ok) return await r.json();
-      if (r.status === 404) return null;
-      if (r.status !== 429 && r.status < 500) throw new Error("HTTP " + r.status);
-    } catch (e) {
-      // a connection error (DNS, refused) will not fix itself in two minutes: one quick retry, then give up
-      const code = (e.cause && e.cause.code) || e.message;
-      if (i >= 1 || /ENOTFOUND|ECONNREFUSED|EAI_AGAIN/.test(code) && i >= 0 && tries === 1) { log.failed.push(`${label}: ${code}`); return null; }
-      await sleep(5000); continue;
-    }
-    await sleep([0, 60000, 120000][i + 1] || 5000);   // 429 or 5xx: the site is busy, space the retries
-  }
-  log.failed.push(`${label}: no answer after ${tries} tries`);
-  return null;
-}
+const getJson = (url, label, tries = 3) => getSlow(url, { label, tries, sleep, fail: (m) => log.failed.push(m) });
 
 // 1. KEV
 const kevDir = join(DATA, "kev");

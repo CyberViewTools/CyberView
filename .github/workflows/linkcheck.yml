@@ -34,6 +34,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
+      - name: Restore the robots.txt answers (scripts/lib/robots.mjs; kept 24 hours, never committed)
+        uses: actions/cache/restore@v4
+        with:
+          path: cache/robots.json
+          key: robots-v1-${{ github.run_id }}
+          restore-keys: robots-v1-
       - name: Check links
         run: node scripts/linkcheck.mjs
       - name: Validate
@@ -43,3 +49,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           node scripts/data-commit.mjs "data: link check"
+      - name: Save the robots.txt answers for the next run
+        if: always() && hashFiles('cache/robots.json') != ''
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: cache/robots.json
+          key: robots-v1-${{ hashFiles('cache/robots.json') }}

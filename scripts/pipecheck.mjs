@@ -131,6 +131,15 @@ export function carry(problems, prev, now = Date.now()) {
   return problems.map((p) => { const since = (was.get(p.id) && was.get(p.id).since) || at; return { ...p, since, over: p.level !== "info" && (now - Date.parse(since)) / 6e4 >= (p.threshold_min || 0) }; });
 }
 
+/** Pure: what the collectors' robots gate (scripts/lib/robots.mjs) keeps out, and the hosts whose robots.txt answers 401
+ *  or 403 without that being enforced, from data/status.json's `robots` block. Information, not a fault. */
+export function robotsProblems(r) {
+  const out = Object.keys((r && r.excluded) || {}), soft = Object.keys((r && r.refused_not_enforced) || {});
+  if (!out.length && !soft.length) return [];
+  const names = (h) => (h.length ? ` (${h.slice(0, 8).join(", ")}${h.length > 8 ? ", ..." : ""})` : "");
+  return [{ id: "robots-excluded", level: "info", threshold_min: 0, text: `robots.txt, of ${r.hosts_on_file || "?"} host(s) on file: ${r.excluded_hosts || 0} excluded${names(out)}; ${r.refused_not_enforced_hosts || 0} robots.txt refused, not enforced${names(soft)} (data/status.json "robots"; dial config/pipeline.json robots.on_refused)` }];
+}
+
 /** Pure: what to do on GitHub. problems: carried problems; issues: open issues with the label ([{number, body, updated_at}]).
  *  -> {open: [{id, title, body}], comment: [{number, body}], close: [{number, body}]} */
 export function planAlerts(problems, issues, now = Date.now()) {
@@ -271,6 +280,7 @@ export async function check(now = Date.now()) {
   if (prop.watch.length || prop.retire.length) problems.push({ id: "feeds-propose", level: "warn", threshold_min: THRESHOLD["feeds-propose"],
     text: `${prop.watch.length + prop.retire.length} feed(s) failing for ${PROPOSE_DAYS}+ days, proposed for config/feeds.json ${prop.retire.length ? "retired" : "watch"}: ${prop.watch.concat(prop.retire).map((x) => x.name).slice(0, 5).join(", ")} (the source scout runs pipecheck.mjs propose-feeds)` });
   try { problems.push(...targetProblems((await (await import("./efficiency.mjs")).build(7)).targets)); } catch (e) { console.warn("pipecheck: the efficiency report could not be built: " + String((e && e.message) || e).slice(0, 160)); }
+  problems.push(...robotsProblems(st.robots));
   const lc = readJson(join(DATA, "linkcheck.json"), null);
   if (lc && Array.isArray(lc.broken) && lc.broken.length) problems.push({ id: "broken-links", level: "info", threshold_min: 0, text: `${lc.broken.length} source link(s) are gone (404 or 410) in the link check of ${String(lc.checked_at).slice(0, 10)}: the verify desk replaces them` });
   const out = { checked_at: new Date(now).toISOString().replace(/\.\d+Z$/, "Z"), problems: carry(problems, prev, now), stages, status_keys: sk.known,

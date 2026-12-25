@@ -40,6 +40,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
+      - name: Restore the robots.txt answers (scripts/lib/robots.mjs; kept 24 hours, never committed)
+        uses: actions/cache/restore@v4
+        with:
+          path: cache/robots.json
+          key: robots-v1-${{ github.run_id }}
+          restore-keys: robots-v1-
       - name: Collect
         run: node scripts/collect.mjs
       - name: Other open sources (news indexes, breach and vulnerability databases, status pages, official breach registers)
@@ -94,6 +100,13 @@ jobs:
         run: |
           n=$(node -e 'console.log(JSON.parse(require("fs").readFileSync("data/status.json")).last_collect_new||0)')
           node scripts/data-commit.mjs "data: collect, $n new lead(s)" data/leads data/status.json data/osint.json $( [ -f data/breaches.json ] && echo data/breaches.json ) $( [ -f data/crypto-hacks.json ] && echo data/crypto-hacks.json ) $( [ -f data/gdelt-gkg.json ] && echo data/gdelt-gkg.json ) $( [ -f data/x-leads.json ] && echo data/x-leads.json ) data/runs data/grid data/context/grid.json $([ -d data/services ] && echo data/services)
+      - name: Save the robots.txt answers for the next run
+        if: always() && hashFiles('cache/robots.json') != ''
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: cache/robots.json
+          key: robots-v1-${{ hashFiles('cache/robots.json') }}
       - name: Alert on failure
         if: failure()
         env:

@@ -12,6 +12,7 @@ import { readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { DATA, ROOT, readJson, writeJson, nowIso, writeRunLog, readStatus } from "./lib/store.mjs";
 import { get } from "./lib/net.mjs";
+import { defaultGate } from "./lib/robots.mjs";
 
 export const SOURCES = JSON.parse(readFileSync(join(ROOT, "config", "cams-sources.json"), "utf8")).sources;
 export const ID_RE = /^[A-Za-z0-9._-]{1,60}$/;
@@ -358,6 +359,7 @@ async function main() {
   const p = join(DATA, "cams", "cameras.json"), old = readJson(p, { items: [], sources: {} });
   if (process.argv.includes("--if-due") && !camsDue(old)) { console.log("cams: not due (list fetched " + old.fetched_at + ")"); return; }
   const log = { started_at: nowIso(), sources: {}, failed: [], cut: {} }, bySrc = {}, sources = {};
+  defaultGate().setBudget(BUDGET_MS);
   const fetch = withDeadline((u, o) => get(u, o), Date.now() + BUDGET_MS);
   for (const [k, def] of Object.entries(SOURCES)) {
     if (!def.enabled) continue;

@@ -19,7 +19,8 @@ import { join } from "node:path";
 import { ROOT, readJson, nowIso } from "./lib/store.mjs";
 import { parseFeed, isCyber, activeFeeds, loadFeedConfig, feedKey, runPolite } from "./collect.mjs";
 import { COUNTRIES, coverage } from "./lib/feed-country.mjs";
-import { botFetch } from "./lib/bot-auth.mjs";
+import { politeFetch, robotsRules, robotsAllows } from "./lib/robots.mjs";
+export { robotsRules, robotsAllows };
 
 export const MIN_ITEMS = 3, MAX_AGE_DAYS = 30, MAX_AGE_DAYS_SLOW = 120, PER_HOST = 4, CYBER_SHARE = 0.5;
 export const REGIONS = ["africa", "latin-america", "middle-east", "south-asia", "southeast-asia", "east-asia", "europe", "oceania", "north-america"];
@@ -35,33 +36,6 @@ export function siteOf(u) {
   if (p.length <= 2) return h;
   const sld = p[p.length - 2];
   return (/^(co|com|gov|go|or|org|net|ac|edu|ne|gob|gouv|govt|mil|nic)$/.test(sld) && p[p.length - 1].length === 2) ? p.slice(-3).join(".") : p.slice(-2).join(".");
-}
-
-/** Pure: robots.txt rules for one user-agent: the group naming it, else the * group. [{allow, path}] */
-export function robotsRules(txt, agent) {
-  const groups = []; let cur = null, lastWasUa = false;
-  for (const raw of String(txt || "").split(/\r?\n/)) {
-    const line = raw.replace(/#.*$/, "").trim(), m = line.match(/^([A-Za-z-]+)\s*:\s*(.*)$/);
-    if (!m) continue;
-    const k = m[1].toLowerCase(), v = m[2].trim();
-    if (k === "user-agent") { if (!lastWasUa) { cur = { agents: [], rules: [] }; groups.push(cur); } cur.agents.push(v.toLowerCase()); lastWasUa = true; continue; }
-    lastWasUa = false;
-    if (cur && (k === "allow" || k === "disallow")) cur.rules.push({ allow: k === "allow", path: v });
-  }
-  const a = agent.toLowerCase();
-  const named = groups.filter((g) => g.agents.some((x) => x !== "*" && (a.includes(x) || x.includes(a))));
-  const use = named.length ? named : groups.filter((g) => g.agents.includes("*"));
-  return use.flatMap((g) => g.rules);
-}
-/** Pure: is `path` allowed by these rules? Longest match wins; Allow wins a tie; an empty Disallow allows everything. */
-export function robotsAllows(rules, path) {
-  let best = null;
-  for (const r of rules) {
-    if (!r.path) continue;
-    const re = new RegExp("^" + r.path.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, ".*").replace(/\\\$$/, "$"));
-    if (re.test(path) && (!best || r.path.length > best.path.length || (r.path.length === best.path.length && r.allow))) best = r;
-  }
-  return !best || best.allow;
 }
 
 /** Pure: judge parsed items. Returns {ok, reason?, items, newest, cyber, site} */
@@ -82,7 +56,7 @@ export function judgeItems(items, { tier, now = Date.now() } = {}) {
 }
 
 async function get(url, ms = 15000) {
-  const r = await botFetch(url, { headers: { "user-agent": UA, accept: "application/rss+xml, application/atom+xml, application/xml;q=0.9, text/xml;q=0.9, text/html;q=0.8, */*;q=0.5" }, redirect: "follow", signal: AbortSignal.timeout(ms) });
+  const r = await politeFetch(url, { headers: { "user-agent": UA, accept: "application/rss+xml, application/atom+xml, application/xml;q=0.9, text/xml;q=0.9, text/html;q=0.8, */*;q=0.5" }, redirect: "follow" }, { timeoutMs: ms });
   const body = r.ok ? (await r.text()).slice(0, 5e6) : "";
   return { status: r.status, url: r.url || url, body, type: (r.headers.get("content-type") || "").toLowerCase() };
 }

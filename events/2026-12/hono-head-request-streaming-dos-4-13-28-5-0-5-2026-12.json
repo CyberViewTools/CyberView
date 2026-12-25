@@ -1,0 +1,56 @@
+{
+  "title": "Hono web framework fixes HEAD request flaw that can cause denial of service in streaming routes",
+  "date": "2026-12-22",
+  "date_note": "A DEV Community write-up says the maintainers published the advisory on 22 December.",
+  "category": "vuln",
+  "severity": 2,
+  "status": "confirmed",
+  "org": "Hono",
+  "country": "",
+  "place": "Unknown",
+  "lat": 0,
+  "lng": 0,
+  "geo_basis": "no page read gives a location for the open-source project",
+  "pin_type": "hq",
+  "sectors": { "values": ["cross-sector"], "basis": "inferred" },
+  "surface": { "value": "unknown", "basis": "inferred" },
+  "summary": "Hono's release notes say it did not cancel the response body for HEAD requests, so streaming GET routes kept running. A DEV Community write-up citing the advisory says enough requests can exhaust memory or make servers unresponsive; it rates 7.5 out of 10. Versions 4.13.28 and 5.0.5 fix it. The write-up found no report of exploitation and says Hono had about 129 million npm downloads in one recent week.",
+  "plain": "A widely downloaded web software kit, Hono, has a fixed flaw that could let repeated requests make some servers stop responding.",
+  "exec": "A DEV Community write-up says apps with streaming routes on unpatched Hono can be made unresponsive; fixed versions are available.",
+  "action": "The DEV Community write-up advises upgrading to 4.13.28 or 5.0.5; as a stopgap, block HEAD on streaming paths at a proxy, CDN or earlier middleware.",
+  "products": ["Hono"],
+  "tags": [],
+  "actor": "",
+  "cves": [],
+  "attack": [],
+  "sources": [
+    {
+      "name": "Hono release notes, via NewReleases.io",
+      "url": "https://newreleases.io/project/github/honojs/hono/release/v4.13.28",
+      "published": "2026-12-22"
+    },
+    {
+      "name": "DEV Community (Somnath Khadanga)",
+      "url": "https://dev.to/somnath_khadanga_2e5c2364/honos-head-request-dos-patch-streaming-routes-to-41328-or-505-today-2ac4",
+      "published": "2026-12-25"
+    }
+  ],
+  "source_tier": "established",
+  "validation": {
+    "state": "single_source",
+    "checked_at": "2026-12-25T17:43:34Z",
+    "note": "The flaw and fix are in the maintainers' release notes as relayed by NewReleases.io; severity, impact and download figure come from one DEV Community write-up. The GitHub advisory page refused access."
+  },
+  "evidence": [
+    {
+      "url": "https://dev.to/somnath_khadanga_2e5c2364/honos-head-request-dos-patch-streaming-routes-to-41328-or-505-today-2ac4",
+      "quote": "The advisory scores it 7.5 out of 10."
+    },
+    {
+      "url": "https://dev.to/somnath_khadanga_2e5c2364/honos-head-request-dos-patch-streaming-routes-to-41328-or-505-today-2ac4",
+      "quote": "Hono had about 129 million npm downloads"
+    }
+  ],
+  "first_seen": "2026-12-25T17:43:34Z",
+  "updated_at": "2026-12-25T17:43:34Z"
+}

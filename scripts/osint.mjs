@@ -158,7 +158,9 @@ export function parseGcp(list, hours = 48, now = Date.now()) {
 }
 
 /* ---------- collectors ---------- */
-const queries = () => (readJson(join(ROOT, "config", "queries.json"), {}).queries || []).filter((q) => q && typeof q.q === "string" && q.q.length <= 120).slice(0, 60);
+// how many standing searches one run asks (60 until 2026-12-25, when Canada's English and French ones were added)
+export const MAX_QUERIES = 80;
+const queries = () => (readJson(join(ROOT, "config", "queries.json"), {}).queries || []).filter((q) => q && typeof q.q === "string" && q.q.length <= 120).slice(0, MAX_QUERIES);
 let aggregatorCopies = 0;   // bing-news results dropped as aggregator copies in this run (shown in data/osint.json)
 const two = (d) => new Date(Date.now() - d * 864e5).toISOString().slice(0, 19) + ".000";
 const COLLECTORS = {

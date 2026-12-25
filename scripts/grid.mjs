@@ -37,6 +37,7 @@ const AEMO_MAX_AGE_HOURS = 24;    // an actual LOR or load shedding with no canc
 export const DEFAULT_CFG = {
   open_customers: 5000, close_customers: 2000, close_after: 2, close_after_minutes: 30, reopen_minutes: 120, research_customers: 50000,
   research_suspicious_customers: 10000, levels: { eskom: 4, ercot: 1, aemo: 3 }, retry_hours: 6, max_tries: 3, show_customers: 100,
+  globe_min_customers: 1000, globe_min_share: 0.01,
 };
 export function loadConfig(p = join(ROOT, "config", "grid.json")) {
   const c = readJson(p, {}) || {};
@@ -826,7 +827,8 @@ export function contextItems(incidents, research = {}, live = [], cfg = DEFAULT_
       planned: false, checked, url: ownUrl(i.source, i.url),
       ...(i.stale || staleSet.has(i.source) ? { stale: true, stale_since: ISO.test(i.updated_at || "") ? i.updated_at : since(i.source) } : {}) };
   });
-  // single outages (owner, 2026-11-19: show anything over 100): every operator outage with a location and at least
+  // single outages (owner, 2026-11-19: show anything over 100; which of these the globe draws is decided at the build,
+  // scripts/lib/grid-floor.mjs): every operator outage with a location and at least
   // show_customers customers, biggest first; planned work is kept and labelled as planned
   const min = Math.max(1, Number(cfg && cfg.show_customers) || 100);
   const outs = (Array.isArray(live) ? live : []).filter((x) => x && x.kind === "outage" && OPERATORS.includes(x.source)
@@ -957,6 +959,8 @@ export function checkConfig(c) {
   for (const k of ["open_customers", "close_customers", "close_after", "research_customers", "research_suspicious_customers", "retry_hours", "max_tries"])
     if (!(typeof c[k] === "number" && c[k] >= 0)) e.push(`${k}: not a number >= 0`);
   if (c.close_customers > c.open_customers) e.push("close_customers: greater than open_customers");
+  if (c.globe_min_customers !== undefined && !(typeof c.globe_min_customers === "number" && c.globe_min_customers >= 0)) e.push("globe_min_customers: not a number >= 0");
+  if (c.globe_min_share !== undefined && !(typeof c.globe_min_share === "number" && c.globe_min_share >= 0 && c.globe_min_share <= 1)) e.push("globe_min_share: not 0..1");
   if (!c.levels || ["eskom", "ercot", "aemo"].some((k) => !Number.isInteger(c.levels[k]))) e.push("levels: needs eskom, ercot, aemo integers");
   return e;
 }

@@ -33,7 +33,7 @@ export const COUNTRIES = {
   MY: "Malaysia", SG: "Singapore", IN: "India", PK: "Pakistan", BD: "Bangladesh", ID: "Indonesia", VN: "Vietnam", TH: "Thailand",
   ZA: "South Africa", KE: "Kenya", NG: "Nigeria", ZM: "Zambia", ZW: "Zimbabwe", CL: "Chile", MX: "Mexico", PR: "Puerto Rico", GU: "Guam",
   CO: "Colombia", PE: "Peru", BR: "Brazil", LK: "Sri Lanka", RU: "Russia", IL: "Israel", LB: "Lebanon", IQ: "Iraq", AE: "United Arab Emirates", SA: "Saudi Arabia", KW: "Kuwait",
-  BE: "Belgium", NO: "Norway", BH: "Bahrain", QA: "Qatar", JO: "Jordan", PS: "Palestine", IR: "Iran", MA: "Morocco", DZ: "Algeria",
+  BE: "Belgium", LU: "Luxembourg", NO: "Norway", BH: "Bahrain", QA: "Qatar", JO: "Jordan", PS: "Palestine", IR: "Iran", MA: "Morocco", DZ: "Algeria",
   TN: "Tunisia", SN: "Senegal", CI: "Côte d'Ivoire", GH: "Ghana", CM: "Cameroon", ET: "Ethiopia", UG: "Uganda", TZ: "Tanzania", MW: "Malawi",
   AR: "Argentina", UY: "Uruguay", PY: "Paraguay", BO: "Bolivia", EC: "Ecuador", GY: "Guyana", CR: "Costa Rica", PA: "Panama", NI: "Nicaragua",
   HN: "Honduras", SV: "El Salvador", GT: "Guatemala", BZ: "Belize", DO: "Dominican Republic", JM: "Jamaica", BS: "Bahamas", BB: "Barbados",
@@ -41,7 +41,7 @@ export const COUNTRIES = {
   MZ: "Mozambique", NA: "Namibia", BW: "Botswana", LS: "Lesotho", SZ: "Eswatini", SC: "Seychelles",
 };
 export const SITE = SITE_URL + "/";
-export const KINDS = { grid: "Power grid and outage data", cyber: "Cyber security sources" };
+export const KINDS = { grid: "Power grid and outage data", cyber: "Cyber security sources", cameras: "Traffic and public cameras" };
 // Every request ends with this line and names no person and no personal address.
 export const SIGN = `\u2014 CyberView (${SITE_URL})`;
 
@@ -59,9 +59,23 @@ May we have permission for this automated reading and display with attribution? 
 Thank you,
 ${SIGN}`;
 
-/** The request for one source: its own text, or the shape above filled in when it has none. */
+// The shape of a camera request: still images only, through CyberView's own relay, credited, at the operator's pace.
+export const REQUEST_CAMERAS = `Subject: Permission to show [feed] on CyberView
+
+Hello [operator] team,
+
+CyberView (${SITE_URL}) is a free, public, read-only, non-commercial map for security defenders.
+
+We would like to show still images from [feed] on its map, as context. Our own relay fetches each image, so visitors never contact your host. Each image is credited to [operator] with a link, and refreshed no more often than you state. No video, no reselling.
+
+May we have permission for this? We will follow any conditions you set, and stop if you ask.
+
+Thank you,
+${SIGN}`;
+
+/** The request for one source: its own text, or the shape for its kind filled in when it has none. */
 export const requestText = (s) => (typeof s.request === "string" && s.request.trim()) ? s.request
-  : REQUEST.split("[operator]").join(String(s.operator)).split("[feed]").join(String(s.feed));
+  : (s.kind === "cameras" ? REQUEST_CAMERAS : REQUEST).split("[operator]").join(String(s.operator)).split("[feed]").join(String(s.feed));
 
 const KEY = /^[a-z0-9][a-z0-9-]{1,60}$/, DAY = /^\d{4}-\d{2}-\d{2}$/;
 const EMAIL = /^[^\s@<>"()]+@[a-z0-9.-]+\.[a-z]{2,}$/i, HTTPS = /^https:\/\/[a-z0-9.-]+\.[a-z]{2,}(\/[^\s<>"]*)?$/i;
@@ -91,6 +105,10 @@ export function entryProblems(s) {
     else if (/[<>]/.test(s.contact_note)) out.push(`${k}: contact_note must be plain text (no < or >)`);
   }
   if (!KINDS[s.kind]) out.push(`${k}: kind must be one of ${Object.keys(KINDS).join(", ")}`);
+  if (s.kind === "cameras") {
+    if (s.customers_served !== null) out.push(`${k}: a camera source has no customers_served (null)`);
+    if (typeof s.request === "string" && s.request.trim() && !/still images?/i.test(s.request)) out.push(`${k}: a camera request must say still images`);
+  }
   if (!(Number.isInteger(s.priority) && s.priority >= 1 && s.priority <= 9999)) out.push(`${k}: priority must be a whole number from 1 (ask first)`);
   const r = s.request;
   if (typeof r !== "string" || !r.trim()) out.push(`${k}: request is required (the text the owner sends)`);
@@ -153,7 +171,11 @@ export function mailtoLink(s) {
 function sendLink(s) {
   const to = ` aria-label="${esc((EMAIL.test(s.contact) ? "Email this request to " : "Open contact page of ") + s.operator)}"`;
   if (EMAIL.test(s.contact)) return `<a class="btn sendreq" href="${esc(mailtoLink(s))}"${to}>Email this request</a>`;
-  return HTTPS.test(s.contact) ? `<a class="btn sendreq" href="${esc(s.contact)}" target="_blank" rel="noopener noreferrer"${to}>Open contact page</a>` : "";
+  if (!HTTPS.test(s.contact)) return "";
+  // a free key or account is signed up for, not asked for: the entry's note says when its page is that sign-up
+  const signUp = s.why_not === "key_or_account" && /^Sign-up page\b/.test(s.contact_note || "");
+  const label = signUp ? ` aria-label="${esc("Open sign-up page of " + s.operator)}"` : to;
+  return `<a class="btn sendreq" href="${esc(s.contact)}" target="_blank" rel="noopener noreferrer"${label}>${signUp ? "Open sign-up page" : "Open contact page"}</a>`;
 }
 
 const n = (x) => Number(x).toLocaleString("en-US");
@@ -171,13 +193,13 @@ export function accessSection(doc) {
   const contactOf = (s) => s.contact
     ? `<a href="${esc(contactLink(s.contact))}" rel="noopener">${esc(s.contact)}</a>`
     : `<span class="muted">no contact published${s.contact_note ? " (" + esc(s.contact_note) + ")" : ""}</span>`;
+  // only grid operators have a customer count, so only their tables carry the column
   const rows = (g) => g.sources.map((s) => {
     const [st, cls] = STATUS[s.status];
     return `      <tr data-why="${esc(s.why_not)}" data-country="${esc(s.country)}" data-kind="${esc(s.kind)}" data-operator="${esc(s.operator)}" data-feed="${esc(s.feed)}" data-request="${esc(requestText(s))}" id="src-${esc(s.key)}">
         <td><strong>${esc(s.operator)}</strong><span class="sub">${esc(s.feed)}${s.region ? " · " + esc(s.region) : ""}</span></td>
         <td>${esc(s.what)}</td>
-        <td class="num">${s.customers_served ? n(s.customers_served) : '<span class="muted">not stated</span>'}</td>
-        <td>${esc(WHY[s.why_not])}<span class="sub">${esc(s.detail)}</span></td>
+${s.kind === "cameras" ? "" : `        <td class="num">${s.customers_served ? n(s.customers_served) : '<span class="muted">not stated</span>'}</td>\n`}        <td>${esc(WHY[s.why_not])}<span class="sub">${esc(s.detail)}</span></td>
         <td><span class="badge ${cls}">${esc(st)}</span><span class="sub">Ask order ${esc(s.priority)} · ${esc(s.updated)}</span></td>
         <td><div class="sendacts">${sendLink(s)}<button type="button" class="btn copyreq" hidden>Copy request</button></div><span class="sub">Send to: ${contactOf(s)}</span>${s.contact && s.contact_note ? `<span class="sub">${esc(s.contact_note)}</span>` : ""}</td>
       </tr>`;
@@ -185,7 +207,7 @@ export function accessSection(doc) {
   const first = askFirst(ok);
   return `<section class="panel" id="request">
   <h2>Ask these first</h2>
-  <p class="note">Every source has its own short request, written for that operator and naming the exact feed. <strong>Email this request</strong> opens your own mail app with the address, subject and message filled in; nothing goes until you press send there. Where an operator takes requests only through a web page, choose <strong>Copy request</strong>, then <strong>Open contact page</strong>, and paste. The CyberView maintainer sends each request himself; this page never sends anything and keeps nothing you do here. The order puts public bodies and open-data teams, the largest gaps in coverage and the sources that were most productive first.</p>
+  <p class="note">Every source has its own short request, written for that operator and naming the exact feed. <strong>Email this request</strong> opens your own mail app with the address, subject and message filled in; nothing goes until you press send there. Where an operator takes requests only through a web page, choose <strong>Copy request</strong>, then <strong>Open contact page</strong>, and paste. The CyberView maintainer sends each request himself; this page never sends anything and keeps nothing you do here. The order puts the free sign-ups (Canada first), then public bodies and open-data teams, the largest gaps in coverage and the sources that were most productive. Camera requests ask to show still images only, through CyberView's own relay.</p>
   <ol class="askfirst" id="askFirst">
 ${first.map((s) => `    <li><a href="#src-${esc(s.key)}"><strong>${esc(s.operator)}</strong></a> <span class="muted">${esc(s.feed)}</span><span class="sub">Send to: ${contactOf(s)}</span><div class="sendacts">${sendLink(s)}<button type="button" class="btn copyreq" data-for="src-${esc(s.key)}" aria-label="${esc("Copy request to " + s.operator)}" hidden>Copy request</button></div></li>`).join("\n")}
   </ol>
@@ -209,7 +231,7 @@ ${ks.map((k) => `  <div class="ackind" data-kind="${esc(k.kind)}">
 ${k.groups.map((g) => `  <div class="acgroup" data-country="${esc(g.country)}">
     <h4>${esc(g.name)} <span class="muted">(${g.sources.length})</span></h4>
     <div class="tablewrap"><table class="stack">
-      <thead><tr><th scope="col">Operator and feed</th><th scope="col">What</th><th scope="col">Customers</th><th scope="col">Why not yet</th><th scope="col">Status</th><th scope="col">Request</th></tr></thead>
+      <thead><tr><th scope="col">Operator and feed</th><th scope="col">What</th>${k.kind === "cameras" ? "" : '<th scope="col">Customers</th>'}<th scope="col">Why not yet</th><th scope="col">Status</th><th scope="col">Request</th></tr></thead>
       <tbody>
 ${rows(g)}
       </tbody>

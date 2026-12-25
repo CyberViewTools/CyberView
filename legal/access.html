@@ -19,16 +19,24 @@ ol.askfirst .sub{display:block;color:var(--muted);font-size:12.5px;margin-top:2p
 .acfilters label.field{flex:1 1 220px;min-width:0}
 #sources tr[hidden],.acgroup[hidden],.ackind[hidden],.acfilters[hidden]{display:none!important}
 @media (max-width:760px){.acgroup td.num{white-space:normal}}
+/* phones: where the next step is a key or an account, the sign-up link and request come right under the name */
+@media (max-width:600px){
+  .acgroup tr[data-why="key_or_account"]{display:flex!important;flex-direction:column}
+  .acgroup tr[data-why="key_or_account"][hidden]{display:none!important}
+  .acgroup tr[data-why="key_or_account"] td:not(:first-child){order:2}
+  .acgroup tr[data-why="key_or_account"] td:last-child{order:1}
+}
 </style>
 <section class="intro">
   <h1>Data CyberView would like to use</h1>
-  <p>These are the power grid and cyber security sources CyberView would like to show but does not have permission or access to use, the contact each operator publishes, and the request written for each one, in the order to ask.</p>
+  <p>These are the power grid, cyber security and camera sources CyberView would like to show but does not have permission or access to use, the contact each operator publishes, and the request written for each one, in the order to ask.</p>
 </section>
 
 <section class="panel legal" id="why">
   <h2>Why CyberView asks</h2>
   <p>CyberView only uses a source when the operator's terms of use and its robots.txt allow it, and it never works around a block: no disguised browsers, no solving challenges or captchas, no borrowed keys. Many power companies publish live outage maps whose data is public to look at but whose terms forbid reuse or automated reading. CyberView respects that and asks instead.</p>
   <p>Some cyber security sources are listed too: national CERTs and news sites whose feeds CyberView read until their sites began turning automated readers away or their robots.txt asked readers to stay away.</p>
+  <p>Traffic and public cameras are listed too, for the World cams layer: those that need a free key or account, and those whose terms, robots.txt or image host do not yet allow it.</p>
   <p>A source is listed here when its terms forbid or restrict reuse or automated access (or could not be found), its robots.txt disallows the data, its site blocks automated readers, it needs a key or an account, or it could not be reached.</p>
 </section>
 
@@ -36,6 +44,7 @@ ol.askfirst .sub{display:block;color:var(--muted);font-size:12.5px;margin-top:2p
   <h2>What CyberView would do with the data</h2>
   <ul>
     <li>Show current outages and grid alerts as context for defenders, next to cyber events, always labelled as context and never as a claim about their cause. An outage is never called an attack unless an official source says so.</li>
+    <li>For cameras, show still images only, fetched through CyberView's own relay so visitors never contact the camera host, refreshed no more often than the operator states.</li>
     <li>Credit the operator by name and link to the operator's own outage map or page.</li>
     <li>Check for updates every few minutes, no more often, from one identified collector.</li>
     <li>Collect no personal data: counts, areas and times only.</li>
@@ -48,5 +57,5 @@ ol.askfirst .sub{display:block;color:var(--muted);font-size:12.5px;margin-top:2p
 
 <section class="panel legal" id="how">
   <h2>How this list is made</h2>
-  <p>CyberView Tools AI compiled this list on 19 November 2026 from each operator's published terms of use, its robots.txt and one test request per source; the quotations are the operators' own words. On 20 November 2026 it added the contact each operator publishes (read on the operator's own site, respecting its robots.txt; an address is never guessed, and where none could be read the entry says why), wrote each request and set the order to ask in. On 25 December 2026 it checked the Canadian contacts again, added the Canadian news publishers that turn its reader away and put Canada first. The list is kept in the <a href="https://github.com/{{owner_github}}/CyberView/blob/main/config/data-access.json">public repository</a>. If anything here is wrong about your organization, or you would like to grant or decline a request, please <a href="about.html#corrections">tell us</a> and we will update it.</p>
+  <p>CyberView Tools AI compiled this list on 19 November 2026 from each operator's published terms of use, its robots.txt and one test request per source; the quotations are the operators' own words. On 20 November 2026 it added the contact each operator publishes (read on the operator's own site, respecting its robots.txt; an address is never guessed, and where none could be read the entry says why), wrote each request and set the order to ask in. On 25 December 2026 it checked the Canadian contacts again, added the Canadian news publishers that turn its reader away and put Canada first. The same day it added the free key and account sign-ups, camera sources and more grid operators; where a sign-up or contact page could not be read, the entry says so. The list is kept in the <a href="https://github.com/{{owner_github}}/CyberView/blob/main/config/data-access.json">public repository</a>. If anything here is wrong about your organization, or you would like to grant or decline a request, please <a href="about.html#corrections">tell us</a> and we will update it.</p>
 </section>

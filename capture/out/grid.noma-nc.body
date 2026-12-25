@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+	<html lang="en">
+		<head>
+			<meta charset="utf-8" />
+			<title>Outage Map | NC Electric Cooperatives</title>
+			<meta name="language" content="en-us" />
+			<meta name="viewport" content="width=device-width, initial-scale=1" />
+			<meta name="format-detection" content="telephone=no" />
+			<meta http-equiv="refresh" content="900" />
+			<meta name="copyright" content="Copyright 2026 North Carolina's Electric Cooperatives. All rights reserved." />
+			<meta name="robots" content="index,follow" />
+			<meta name="googlebot" content="index,follow" />
+			<meta name="msnbot" content="index,follow" />
+			<link rel="preconnect" href="https://fonts.googleapis.com" />
+			<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+			<link rel="dns-prefetch" href="https://fonts.googleapis.com" />
+			<link rel="apple-touch-icon" href="/assets/images/webclip-f11ade267fbddf21767a876e9a04a004.png" />
+			<link rel="manifest" href="/assets/manifest-27db1b5321a297b2d75f917ec7de49f7.json" />
+			<link rel="icon" href="/assets/images/favicon-2c5ba9e9865bbdffd62f8c762f6edf17.png" />
+			<link rel="shortcut icon" href="/assets/images/favicon-2c5ba9e9865bbdffd62f8c762f6edf17.png" type="image/png" />
+			<link rel="stylesheet" href="/core/public/shared/assets/css/screen-148dbf44c2d22c68249f649d7370c8e4.css" />
+			<link rel="stylesheet" href="/core/public/shared/assets/css/responsive-a15726f3606f7e692c4e8492ab726818.css" />
+			<link rel="stylesheet" href="/core/libraries/jquery.mmenu/assets/5.6.5/css/jquery.mmenu.all-ee0043f3a4d63d0c00b6af1347ff833f.css" />
+			<link rel="preload" href="https://fonts.googleapis.com/css?family=Roboto+Slab:300,400,500,600,700,800,900%7CRaleway:300,400,500,600,700,800,900&display=swap" as="style" />
+			<link rel="stylesheet" href="/core/libraries/select2/assets/select2-102e94be8f9408a00492a796afb1d21a.css" />
+			<link rel="stylesheet" href="/core/libraries/leaflet/assets/1.9.4/leaflet-049a8e8f1dbe4187144fa2343a2754c5.css" />
+			<link rel="stylesheet" href="/core/libraries/leaflet/assets/1.9.4/plugins/switchbasemap/leaflet.switchBasemap-8c5ed1045f4c32b6a5dd47ec556c623b.min.css" />
+			<link rel="stylesheet" href="/core/public/shared/assets/css/libraries/leaflet/plugins/switchbasemap/custom-337c5f0535b22eb36a709d0bbd9ccc55.css" />
+			<link rel="stylesheet" href="/core/modules/electriccooperatives/assets/stylesheets/screen-554d4093a44f9feaa65ff293d92474ff.css" />
+			<link rel="stylesheet" href="/local/modules/electriccooperatives/assets/stylesheets/screen.css" />
+			<link rel="stylesheet" href="/assets/stylesheets/normalize-6b411ee09205cc5780ba0a846e2e5401.css" />
+			<link rel="stylesheet" href="/assets/stylesheets/webflow-4c08041f0c100036668f3fcc1dcc687c.css" />
+			<link rel="stylesheet" href="/assets/stylesheets/ncelectriccooperatives-9dd3aee137b8b7dc334e70339539875a.css" />
+			<link rel="stylesheet" href="/assets/stylesheets/all-83eb8089f56c77791c7304984f711912.css" />
+			<link rel="stylesheet" href="/assets/stylesheets/shims-2103566170154c870fc8b46b98bb549d.css" />
+			<link rel="stylesheet" href="/assets/stylesheets/print-276e27c3d79df57a357499d6f744ba3b.css" media="print" />
+			<link rel="preload" href="/editor/assets/stylesheets/editor-827ccb0eea8a706c4c34a16891f84e7b.css" media="screen" as="style" onload="this.onload=null;this.rel='stylesheet'" />
+			<script src="/core/libraries/jquery/assets/2.2.0/jquery.min.js"></script>
+			<script src="/core/libraries/jquery.mmenu/assets/5.6.5/js/jquery.mmenu.all-a5e1221da37c924b739c798adfc4a2e6.min.js"></script>
+			<script src="/core/public/shared/assets/js/accessibleMenu-621fdbf5eb495a3119308615d2b908d7.js"></script>
+			<script src="/assets/javascripts/modernizr-a89f4997162bf61e019b926e08682bdf.js"></script>
+			<script src="/assets/javascripts/webflow-714a24534127233e313106ea3335c3fa.js"></script>
+			<script src="/assets/javascripts/all-1cc6214e195a0205be02271cecaaff92.js"></script>
+			<script src="/core/public/shared/assets/js/fitvids/1.1/jquery.fitvids-8c50edda64d10a663f355545371803dd.js"></script>
+			<script src="/core/modules/electriccooperatives/assets/js/tz-3fceb1ba031cf6671197404c1387d343.js"></script>
+			<script src="/core/libraries/select2/assets/select2-37d8ecef7e78e9be94a01a755d12d183.min.js"></script>
+			<script src="/core/libraries/leaflet/assets/1.9.4/leaflet-35b48eb991f383702f153452506e07b2.js"></script>
+			<script src="/core/libraries/leaflet/assets/1.9.4/plugins/switchbasemap/leaflet.switchBasemap-a21a99f6acb18be6eafdab3f1959da5d.min.js"></script>
+			<script src="/core/libraries/js-cookie/assets/3.0.5/js.cookie-ae11f74bdaae51ba13385aa097723268.min.js"></script>
+			<script src="/outages/map-c7ccc9d953b251bb3ccde65e0ab00b45.js"></script>
+			<script nonce="">
+				document.querySelectorAll( "link[rel='preload']" ).forEach( link => {
+					link.rel = "stylesheet"
+					link.removeAttribute("as")
+				} )
+			</script> 
+			<script nonce="">
+			//<![CDATA[
+			
+				var _gaq = _gaq || [];
+				_gaq.push(['_setAccount', 'UA-125851571-3']);
+				_gaq.push(['_trackPageview']); 
+				(function(){
+					var ga = document.createElement('script');
+					ga.type = 'text/javascript';
+					ga.async = true;
+					ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+					var s = document.getElementsByTagName('script')[0];
+					s.parentNode.insertBefore(ga, s);
+				})();
+			
+			//]]>
+			</script>
+					
+		</head>
+		<body class="module-electriccooperatives controller-pages-outages action-index" id="Top">
+			<div class="page-wrapper">
+				<div id="printHeader"><img src="/assets/images/404-e44c3d97fd0a425b96b58601b6744431.jpg" width="640" height="140" style="border:0px;" alt="NC Electric Cooperatives" /></div>
+				<a class="sronly" href="#main-content">Skip to Content</a>
+				<div class="Fixed my-fixed">
+					<div data-collapse="medium" data-animation="over-right" data-duration="400" data-contain="1" data-doc-height="1" class="w-nav nav-section nav-section-header">
+						<div class="w-container header-container">
+							<a href="https://www.ncelectriccooperatives.com/" class="w-nav-brand nav-logo-block">
+								<img width="280" height="71" src="/assets/images/logo-529054e204851a95e9074410f7adfab8.svg" class="logo" alt="NC Electric Cooperatives">
+							</a>
+							<div class="header-close">
+								<a href="https://www.ncelectriccooperatives.com/">Close</a>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="w-section section content-box-section-1">
+					<div class="page-title-section">
+						<div class="page-title-wrapper">
+							<h1 class="page-title">Outage Map</h1>
+						</div>
+					</div>
+					<div class="wide-background wide-background-inside-page" id="main-content">
+						<div class="w-container container container-inside-page">
+							<div class="outages-nav-wrapper"></div>
+							<div class="w-row inside-page-row no-columns">
+								<div class="w-col w-col-12 w-col-stack inside-page-content-column">
+									<ul class="w-list-unstyled breadcrumbs-list">
+										
+									</ul>
+									<div class="w-row inside-page-nested-row">
+										<div class="w-col w-col-12 w-col-stack inside-page-nested-content-column">
+											<div>
+												
+
+
+<div id="session-message-wrapper">
+	
+</div> 
+<div class="outages_wrapper">
+	<span class="mobile-view"></span>
+	<span class="tablet-view"></span>
+	<div class="big-cb">
+		<div class="big-cb-body-wrapper">
+			<div class="big-cb-body">
+				<div class="outagesCbBody">
+					<div class="js-tabs-wrapper"></div>
+					<div class="outages_header_info js-header-message"><div class="outages-map-loading"></div></div>
+					<div class="outages_update_information js-header-note"></div>
+					<div class="outages_big_cb_wrapper">
+						<table width="100%" cellspacing="0" cellpadding="0" border="0" style="position: relative;" role="presentation">
+						<tr>
+							<td valign="top" id="mapwindow">
+								
+								<div id="map" class="map" aria-hidden="true"></div>
+							</td>
+							
+							<td valign="top" id="mapinfo">
+								
+								<button class="form_button primary map-layers-button js-map-layers-button">Map Layers</button>
+
+								<div class="map_layers js-map-layers">
+									<div class="js-service-area-layers"></div>
+
+									<div class="js-legislative-layers"></div>
+
+									<h2 class="weather-layer"><label for="Weather" style="display: inline;">Weather Layer:</label> <input type="checkbox" id="Weather" name="Weather" class="weather" value="1" /></h2>
+									<div class="js-weather-radar-info"></div>
+								</div>
+
+								
+								<div class="js-legend-wrapper"></div>
+							</td>
+						</tr>
+						</table>
+						
+						<div class="js-major-alert"></div>
+					</div>
+				</div><!-- close outages_big_cb_wrapper -->
+			</div><!-- close big-cb-body -->
+		</div><!-- close big-cb-body-wrapper -->
+	</div><!-- close big-cb -->
+
+	<div class="clearBoth"></div>
+
+	<div class="medium-cb-wrapper">
+		<div class="medium-cb left">
+			<div class="medium-cb-body-wrapper">
+				<div class="medium-cb-body">
+					<div class="outagesCbTitle"><h2>Details by County</h2></div>
+					<div class="outagesCbBody">
+						<div class="outage_tabs">
+							<div class="outage_tabs_bg"><a href="javascript:void(0);" class="jsDetailsByCountyAlpha">Members affected by county</a><a class="jsDetailsByCountyHighest no-right-padding" href="javascript:void(0);">Highest impact by county</a></div>
+						</div>
+						<div class="jsLoadingDetailsByCounty loading">Loading...</div>
+						<div class="jsCountyDetailsWrapperByAlpha"></div>
+						<div class="jsCountyDetailsWrapperByCounty"></div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<div class="medium-cb right">
+			<div class="medium-cb-body-wrapper">
+				<div class="medium-cb-body">
+					<div class="outagesCbTitle"><h2>Details by Cooperative</h2></div>
+					<div class="outagesCbBody">
+						<div class="outage_tabs">
+							<div class="outage_tabs_bg"><a href="javascript:void(0);" class="jsDetailsByCoopAlpha">Members affected by co-op</a><a class="jsDetailsByCoopHighest no-right-padding" href="javascript:void(0);">Highest impact by co-op</a></div>
+						</div>
+						<div class="jsLoadingDetailsByCoop loading">Loading...</div>
+						<div class="jsCoopDetailsWrapperByAlpha"></div>
+						<div class="jsCoopDetailsWrapperByCoop"></div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+											</div>
+										</div>
+										
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="w-section section footer-section">
+					<div class="footer-signoff-bar">
+						<div class="w-container container">
+							<div class="w-row footer-signoff-row">
+								<div class="footer-logo">
+									<a href="/">
+										<img width="400" src="/assets/images/footer-logo-669cb6df7d943fc7e094f7c75a424bb7.svg" class="logo" alt="NC Electric Cooperatives" />
+									</a>
+								</div>
+								<div class="footnote">
+									<span class="copyright">&copy; 2026 North Carolina's Electric Cooperatives. <span>All rights reserved.</span></span>
+									<span class="credit">
+										Website development by <a href="https://www.globalreach.com/" target="_blank">Global Reach</a>
+									</span>
+									<span class="login">
+										
+											<a href="/accounts/log-in">Login</a>
+										
+									</span>
+									<a href="/sitemap" class="sronly">Sitemap</a>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div id="printFooter">&copy; 2026 North Carolina's Electric Cooperatives. All rights reserved.</div>
+			</div>
+		</body>
+	</html>

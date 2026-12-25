@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8" />
+			<title>Outages Maps | South Dakota Rural Electric Association</title>
+			<meta name="language" content="en-us" />
+			<meta name="viewport" content="width=device-width, initial-scale=1" />
+			<meta http-equiv="refresh" content="900" />
+			<meta name="copyright" content="Copyright 2026 South Dakota Rural Electric Association. All rights reserved." />
+			<meta name="robots" content="index,follow" />
+			<meta name="googlebot" content="index,follow" />
+			<meta name="msnbot" content="index,follow" />
+			<link rel="shortcut icon" href="/favicon.ico" type="image/x-icon" />
+			<link rel="stylesheet" href="/core/public/shared/assets/css/responsive-a15726f3606f7e692c4e8492ab726818.css" />
+			<link rel="stylesheet" href="/core/libraries/jquery.mmenu/assets/4.7.5/jquery.mmenu.all-ab0864ba2e4f2904b29c6b97d256aeb9.min.css" />
+			<link rel="stylesheet" href="/core/libraries/select2/assets/select2-102e94be8f9408a00492a796afb1d21a.css" />
+			<link rel="stylesheet" href="/core/libraries/leaflet/assets/1.9.4/leaflet-049a8e8f1dbe4187144fa2343a2754c5.css" />
+			<link rel="stylesheet" href="/core/libraries/leaflet/assets/1.9.4/plugins/switchbasemap/leaflet.switchBasemap-8c5ed1045f4c32b6a5dd47ec556c623b.min.css" />
+			<link rel="stylesheet" href="/core/public/shared/assets/css/libraries/leaflet/plugins/switchbasemap/custom-337c5f0535b22eb36a709d0bbd9ccc55.css" />
+			<link rel="stylesheet" href="/core/modules/electriccooperatives/assets/stylesheets/screen-554d4093a44f9feaa65ff293d92474ff.css" />
+			<link rel="stylesheet" href="/assets/stylesheets/all-b200ec01e4fc08c6bfb170c48a2ae129.css" />
+			<link rel="stylesheet" href="/assets/stylesheets/screen-82020d626ea599989d9586662c1089dc.css" />
+			<link rel="stylesheet" href="/assets/stylesheets/print-ded9cc9db3c5ca11483b899e79485154.css" media="print" />
+			<link rel="preload" href="/editor/assets/stylesheets/editor-3ee566cfa65090f5606b2001b13b5c13.css" media="screen" as="style" onload="this.onload=null;this.rel='stylesheet'" />
+			<script src="/core/libraries/jquery/assets/1.11.1/jquery.min.js"></script>
+			<script src="/core/libraries/jquery.mmenu/assets/4.7.5/jquery.mmenu-47178858dc9da5e213865db17a9633c6.min.all.js"></script>
+			<script src="/assets/javascripts/all-4e0166bb37b1b4ed1da0c244e9a8ce58.js"></script>
+			<script src="/core/modules/electriccooperatives/assets/js/tz-3fceb1ba031cf6671197404c1387d343.js"></script>
+			<script src="/core/libraries/select2/assets/select2-37d8ecef7e78e9be94a01a755d12d183.min.js"></script>
+			<script src="/core/libraries/leaflet/assets/1.9.4/leaflet-35b48eb991f383702f153452506e07b2.js"></script>
+			<script src="/core/libraries/leaflet/assets/1.9.4/plugins/switchbasemap/leaflet.switchBasemap-a21a99f6acb18be6eafdab3f1959da5d.min.js"></script>
+			<script src="/core/libraries/js-cookie/assets/3.0.5/js.cookie-ae11f74bdaae51ba13385aa097723268.min.js"></script>
+			<script src="/outages/map-695b1d7ac4fcb6c8da706b680055341b.js"></script> 
+			<script nonce="">
+			//<![CDATA[
+			
+				(function(i,s,o,g,r,a,m){
+					i['GoogleAnalyticsObject']=r;
+					i[r]=i[r] || function(){
+						(i[r].q=i[r].q||[]).push(arguments)
+					},i[r].l=1*new Date();
+					a=s.createElement(o), m=s.getElementsByTagName(o)[0];
+					a.async=1;
+					a.src=g;
+					m.parentNode.insertBefore(a,m)
+				})(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+
+				ga('create', 'UA-80265076-3',
+					'auto',
+					{
+						"cookieFlags": 'secure;', 
+					}
+				);
+				ga('set', 'forceSSL', true);
+
+				ga('send', 'pageview'); 
+			//]]>
+			</script>
+					
+	</head>
+	<body class="module-electriccooperatives controller-pages-outages action-index">
+		<div id="print-header">
+			<img src="/assets/images/404-b28972876c9ce19ac0a083a2296abb99.jpg" width="640" height="116" style="border:0" alt="South Dakota Rural Electric Association"/>
+		</div>
+		<div id="frame">
+			<div id="wrapper">
+				<div id="header">
+					<div class="logo">
+						<a href="//sdrea.coop" target="_blank" title="Home"><img src="/assets/images/logo-e01e3b0e3604ba3ffee7fa68679dc518.png" alt="South Dakota Rural Electric Association" /></a>
+					</div>
+					<div class="top-links-wrapper">
+						
+							<a href="/accounts/log-in">Log In</a>
+						
+					</div>
+				</div>
+				<div class="nav desktop-navigation-menu">
+
+	<ul>
+		
+				<li><a class="selected" href="/outages/maps" >Outage Map</a></li>
+			
+	</ul>
+</div>
+				<div class="nav mobile-navigation">
+					<div class="mobile-navigation-button">MENU</div>
+					<div class="my-account"><a href="/accounts/dashboard">My Account</a></div>
+				</div>
+				<div id="content-wrapper">
+					
+<div class="outages_wrapper">
+	<span class="mobile-view"></span>
+	<span class="tablet-view"></span>
+	<div class="big-cb">
+		<div class="big-cb-body-wrapper">
+			<div class="big-cb-body">
+				<div class="outagesCbBody">
+					<div class="js-tabs-wrapper"></div>
+					<div class="outages_header_info js-header-message"><div class="outages-map-loading"></div></div>
+					<div class="outages_update_information js-header-note"></div>
+					<div class="outages_big_cb_wrapper">
+						<table width="100%" cellspacing="0" cellpadding="0" border="0" style="position: relative;" role="presentation">
+						<tr>
+							<td valign="top" id="mapwindow">
+								
+								<div id="map" class="map" aria-hidden="true"></div>
+							</td>
+							
+							<td valign="top" id="mapinfo">
+								
+								<button class="form_button primary map-layers-button js-map-layers-button">Map Layers</button>
+
+								<div class="map_layers js-map-layers">
+									<div class="js-service-area-layers"></div>
+
+									<div class="js-legislative-layers"></div>
+
+									<h2 class="weather-layer"><label for="Weather" style="display: inline;">Weather Layer:</label> <input type="checkbox" id="Weather" name="Weather" class="weather" value="1" /></h2>
+									<div class="js-weather-radar-info"></div>
+								</div>
+
+								
+								<div class="js-legend-wrapper"></div>
+							</td>
+						</tr>
+						</table>
+						
+						<div class="js-major-alert"></div>
+					</div>
+				</div><!-- close outages_big_cb_wrapper -->
+			</div><!-- close big-cb-body -->
+		</div><!-- close big-cb-body-wrapper -->
+	</div><!-- close big-cb -->
+
+	<div class="clearBoth"></div>
+
+	<div class="medium-cb-wrapper">
+		<div class="medium-cb left">
+			<div class="medium-cb-body-wrapper">
+				<div class="medium-cb-body">
+					<div class="outagesCbTitle"><h2>Outages by County</h2></div>
+					<div class="outagesCbBody">
+						<div class="outage_tabs">
+							<div class="outage_tabs_bg"><a href="javascript:void(0);" class="jsDetailsByCountyAlpha">Alphabetical</a><a class="jsDetailsByCountyHighest no-right-padding" href="javascript:void(0);">Highest</a></div>
+						</div>
+						<div class="jsLoadingDetailsByCounty loading">Loading...</div>
+						<div class="jsCountyDetailsWrapperByAlpha"></div>
+						<div class="jsCountyDetailsWrapperByCounty"></div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<div class="medium-cb right">
+			<div class="medium-cb-body-wrapper">
+				<div class="medium-cb-body">
+					<div class="outagesCbTitle"><h2>Outages by Cooperative</h2></div>
+					<div class="outagesCbBody">
+						<div class="outage_tabs">
+							<div class="outage_tabs_bg"><a href="javascript:void(0);" class="jsDetailsByCoopAlpha">Alphabetical</a><a class="jsDetailsByCoopHighest no-right-padding" href="javascript:void(0);">Highest</a></div>
+						</div>
+						<div class="jsLoadingDetailsByCoop loading">Loading...</div>
+						<div class="jsCoopDetailsWrapperByAlpha"></div>
+						<div class="jsCoopDetailsWrapperByCoop"></div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+				</div>
+				<div id="footer">
+					&copy; 2026 South Dakota Rural Electric Association. All rights reserved.
+					<div class="premier-link">
+				<div id="GRIPFooterLogo" style="padding-top: 10px;width:133px;">
+					<span id="GRIPFooterLogoText" style="color:#666666;font-size:8px;font-family:Arial;text-transform:uppercase;padding-left: 31px;display:block;text-align:left;white-space:nowrap;font-weight: 700;letter-spacing: 0.01rem;">
+						WEB DEVELOPMENT BY
+					</span>
+					<a href="//www.globalreach.com/products/siteviz-premier" target="_blank" rel="noopener noreferrer">
+						<div id="GRIPFooterLogoImg" style=" filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src='//static.globalreach.com/images/logos-new/globalreach_dark.png',sizingMethod='scale');-ms-filter: &quot;progid:DXImageTransform.Microsoft.AlphaImageLoader(src='//static.globalreach.com/images/logos-new/globalreach_dark.png',sizingMethod='scale')&quot;;background: url('//static.globalreach.com/images/logos-new/globalreach_dark.svg'),linear-gradient(transparent, transparent);background-size: 130px 29px;background-repeat: no-repeat;width: 130px;height: 29px;display: inline-block;margin-top: -10px;border: 0px;vertical-align: middle;font-size: 0em;line-height: 0em;"><span style="text-indent: 10px;display: block;overflow: hidden;position: absolute;z-index: -1;background-color: #000;color: #fff;">GLOBAL REACH</span></div>
+					</a>
+				</div>
+				</div>
+				</div>
+			</div>
+		</div>
+		<div id="print-footer">&copy; 2026 South Dakota Rural Electric Association. All rights reserved.</div>
+		
+		<div class="mobile-navigation-menu">
+
+	<ul class="mm-nolistview">
+		
+				<li class="mm-selected"><a class="w--current" href="/outages/maps" >Outage Map</a>
+
+					
+				</li>
+			
+	</ul>
+</div>
+	</body>
+</html>

@@ -1,0 +1,74 @@
+# status 200 text/plain
+# * * * * * =======================
+# * * * * * =======================
+# * * * * * =======================
+# * * * * * =======================
+# =================================
+# =================================
+# =================================
+# 
+# Copyright information reproduced from:
+# https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits
+#
+# USGS-authored or produced data and information are considered to be in the U.S. Public Domain. https://www.doi.gov/disclaimer
+# While the content of most USGS websites is in the U.S. Public Domain, not all information, illustrations, or photographs on our site are. 
+# Some non-USGS photographs, images, and/or graphics that appear on USGS websites are used by the USGS with permission from the copyright holder 
+# (as required by USGS policy on the use of copyrighted material). https://www.usgs.gov/survey-manual/11006-use-copyrighted-material-usgs-information-products 
+# These materials are generally marked as being copyrighted. 
+# To use these copyrighted materials, you must obtain permission from the copyright holder under copyright law. https://www.copyright.gov/
+#
+# For any content or multimedia containing USGS personnel or staff, and regardless of the license applied, their likeness, or voice, 
+# the person may have publicity rights. For commercial use of that multimedia, permission may be required. 
+#
+# When using information from USGS information products, publications, or websites, we ask that proper credit be given. 
+# Credit can be provided by including a citation such as the following:
+#
+# Credit: U.S. Geological Survey 
+# Department of the Interior/USGS
+# U.S. Geological Survey/photo by Jane Doe (if the photographer/artist is known)
+#
+# Additional information on Acknowledging or Crediting USGS as Information Source is available: https://www.usgs.gov/information-policies-and-instructions/acknowledging-or-crediting-usgs
+
+# USGS Visual Identity System
+# 
+# To reinforce visually who we are and what we do, the USGS uses a visual identity system that provides planning and design solutions for USGS information products. 
+# A key component of the visual identity system is the USGS identifier. 
+# This identifier is trademarked and must be used in accordance with the rules outlined in the Visual Identity System. 
+# Information on who may use the USGS identifier and how to obtain a copy of it is available at Use of the Trademarked USGS Identifier by Non-USGS Organizations.
+# https://www.usgs.gov/information-policies-and-instructions/use-trademarked-usgs-identifier-non-usgs-organizations
+# 
+# For relevant USGS policy on the Visual Identity System, refer to the Survey Manual chapter entitled, “USGS Visual Identity System.”
+# https://www.usgs.gov/about/organization/science-support/survey-manual/usgs-visual-identity-system
+#
+# Questions?
+# 
+# If you have questions about the USGS Visual Identity System, contact the USGS Visual Identity System Help Desk. visual_id@usgs.gov
+
+# Our data and documentation are public and you are welcome to retrieve them.
+#
+# If you are an automated consumer, start with these entry points rather than crawling the site:
+#
+#   https://api.waterdata.usgs.gov/llms.txt      an index of this site's documentation pages, each
+#                                                with a plain Markdown copy alongside the HTML
+#   https://api.waterdata.usgs.gov/apis.json     a machine-readable catalog of the water data APIs
+#                                                published here, with a documentation link per API
+#   https://api.waterdata.usgs.gov/docs/agents/  the agent integration guide, which explains the
+#                                                two files above, the sitemap, the per-page
+#                                                structured data, and API-key acquisition
+#
+# Bulk data retrieval belongs on the documented API endpoints with an API key, not on these
+# documentation pages. Sign up for an API key at https://api.waterdata.usgs.gov/signup, then provide
+# it as the `api_key` parameter in your queries.
+# See https://api.waterdata.usgs.gov/docs/ for more documentation about how to build queries.
+#
+# These rules are set to prevent bots from unintentionally making huge numbers of inefficient requests.
+User-agent: *
+Disallow: /ogcapi/*/collections/*/items*
+Disallow: /samples-data/*
+Allow: /samples-data/docs*
+Disallow: /squid/*
+Allow: /squid/docs*
+Disallow: /statistics/*
+Allow: /statistics/docs*
+
+Sitemap: https://api.waterdata.usgs.gov/sitemap.xml

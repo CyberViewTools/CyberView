@@ -1,0 +1,36 @@
+{
+  "job": "review-r3",
+  "started_at": "2026-12-25T00:38:00Z",
+  "finished_at": "2026-12-25T00:42:06Z",
+  "model": "claude-sonnet-5-6",
+  "searches": ["Security NEXT CatDV Server 10.8.1 脆弱性 194644"],
+  "reviewed": [
+    {"id": "quantum-catdv-server-cve-2026-156441-account-creation-2026-12-21", "verdict": "passed", "note": "All six sources read; facts and both evidence quotes match. The Quantum page shows no publication day."},
+    {"id": "drupal-core-jsonapi-info-disclosure-sa-core-2026-020-2026-12", "verdict": "passed", "note": "Advisory, announcement and The Hacker News match, including the evidence quotes."},
+    {"id": "dlink-dir-1260-safedns-block-page-xss-cve-2026-159294-2026-12", "verdict": "corrected", "note": "Removed unsourced word 'router'; surface set to web-app (inferred). Correction file added."},
+    {"id": "sqlite-fts5-cve-2026-159504-out-of-bounds-read-2026-12", "verdict": "passed", "note": "Forum post, check-in, VulnCheck and CVE record match; changes page lists 3.55.0 dated 7 December."}
+  ],
+  "pages_read": [
+    {"url": "https://www.quantum.com/en/service-support/security-bulletins/december-2026-zero-day-catdv-vulnerability", "title": "Quantum CatDV bulletin", "used_in": "quantum-catdv-server-cve-2026-156441-account-creation-2026-12-21"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-156441", "title": "CVE Program record", "used_in": "quantum-catdv-server-cve-2026-156441-account-creation-2026-12-21"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-156442", "title": "CVE Program record", "used_in": "quantum-catdv-server-cve-2026-156441-account-creation-2026-12-21"},
+    {"url": "https://www.cisa.gov/news-events/alerts/2026/12/23/cisa-adds-four-known-exploited-vulnerabilities-catalog", "title": "CISA alert", "used_in": "quantum-catdv-server-cve-2026-156441-account-creation-2026-12-21"},
+    {"url": "https://www.security-next.com/194644", "title": "Security NEXT", "used_in": "quantum-catdv-server-cve-2026-156441-account-creation-2026-12-21"},
+    {"url": "https://securityaffairs.com/206312/security/u-s-cisa-adds-quantum-catdv-server-and-six-apart-movable-type-flaws-to-its-known-exploited-vulnerabilities-catalog.html", "title": "Security Affairs", "used_in": "quantum-catdv-server-cve-2026-156441-account-creation-2026-12-21"},
+    {"url": "https://classic.drupal.org/sa-core-2026-020", "title": "Drupal advisory (redirect from www.drupal.org)", "used_in": "drupal-core-jsonapi-info-disclosure-sa-core-2026-020-2026-12"},
+    {"url": "https://classic.drupal.org/psa-2026-12-21", "title": "Drupal PSA", "used_in": "drupal-core-jsonapi-info-disclosure-sa-core-2026-020-2026-12"},
+    {"url": "https://thehackernews.com/2026/12/drupal-warns-of-actively-exploited.html", "title": "The Hacker News", "used_in": "drupal-core-jsonapi-info-disclosure-sa-core-2026-020-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-159294", "title": "CVE Program record", "used_in": "dlink-dir-1260-safedns-block-page-xss-cve-2026-159294-2026-12"},
+    {"url": "https://sqlite.org/bugs/forumpost/af308aeff6", "title": "SQLite forum", "used_in": "sqlite-fts5-cve-2026-159504-out-of-bounds-read-2026-12"},
+    {"url": "https://sqlite.org/src/info/89be7c6f64daacf6b", "title": "SQLite check-in", "used_in": "sqlite-fts5-cve-2026-159504-out-of-bounds-read-2026-12"},
+    {"url": "https://www.vulncheck.com/advisories/sqlite-before-3.55.0-out-of-bounds-read-via-fts5-fts5poslistblob", "title": "VulnCheck advisory", "used_in": "sqlite-fts5-cve-2026-159504-out-of-bounds-read-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-159504", "title": "CVE Program record", "used_in": "sqlite-fts5-cve-2026-159504-out-of-bounds-read-2026-12"},
+    {"url": "https://sqlite.org/changes.html", "title": "SQLite release history", "used_in": "sqlite-fts5-cve-2026-159504-out-of-bounds-read-2026-12"}
+  ],
+  "added": [],
+  "updated": ["dlink-dir-1260-safedns-block-page-xss-cve-2026-159294-2026-12"],
+  "skipped": [],
+  "open_leads": [],
+  "failed_sites": [],
+  "notes": "security-next.com/194644 reset the connection twice and loaded on the third try. No worker-guard refusals affected the reviews except one first command with a shell loop, refused for expansion inside double quotes and replaced by single calls."
+}

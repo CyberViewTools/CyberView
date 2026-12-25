@@ -1274,7 +1274,7 @@ async def main():
             ok("phone: Esc closes the sheet and returns focus", await pg.locator("#navSheet").is_hidden() and await pg.evaluate("document.activeElement.id") == "navBtn")
             vs = await pg.locator("#viewseg").bounding_box()
             fb = await pg.locator("#filtersBtn").bounding_box()
-            ok("phone: Filters and the view switcher share one row", vs["width"] > 230 and abs(fb["y"] - vs["y"]) < 14 and fb["x"] + fb["width"] <= vs["x"] + 2 or vs["x"] + vs["width"] <= fb["x"] + 2, [vs, fb])
+            ok("phone: the view switcher has its own row with all five views on it, Filters under it", vs["width"] > 300 and fb["y"] >= vs["y"] + vs["height"] and await pg.evaluate("(() => { const s = document.getElementById('viewseg'), r = s.getBoundingClientRect(); return s.scrollWidth <= s.clientWidth + 1 && [...s.querySelectorAll('button')].every(b => b.getBoundingClientRect().right <= r.right && b.getBoundingClientRect().left >= r.left); })()"), [vs, fb])
             for sub in ["archive.html", "vulnerabilities.html", "tools.html", "trends.html", "actors.html", "tabletop.html", "community.html", "status.html", "about.html", "privacy.html", "terms.html"]:
                 await pg.goto(url.replace("index.html", sub)); await pg.wait_for_timeout(500)
                 await pg.click("#navBtn"); await pg.wait_for_timeout(100)

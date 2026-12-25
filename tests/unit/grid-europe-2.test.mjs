@@ -11,6 +11,10 @@ import { ADAPTERS, PLUGIN_ERRORS, SOURCES, REGIONS, checkItem, zonedToIso, str }
 import eu2, {
   parseLoe, parseHoe, parseRoe, parseElenia, ranges, mergeRanges, LOE_REGION, HOE_REGION, ROE_REGION, ELENIA_REGION,
 } from "../../scripts/grid-sources/europe-2.mjs";
+import { createGate, useGate } from "../../scripts/lib/robots.mjs";
+
+// robots.txt is its own subject (robots.test.mjs): here no host has one, so the stubbed fetch sees only the requests under test
+useGate(createGate({ fetchImpl: async () => new Response("", { status: 404 }) }));
 
 const FX = join(dirname(fileURLToPath(import.meta.url)), "..", "fixtures", "grid", "europe-2");
 const txt = (f) => readFileSync(join(FX, f), "utf8");

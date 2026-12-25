@@ -7,6 +7,10 @@ import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { loadFeedConfig, feedKey, extraFeeds, intervalMin, pickDue, runPolite, fetchFeed, EVERY_MIN } from "../../scripts/collect.mjs";
 import { siteOf, robotsRules, robotsAllows, judgeItems, discover, shapeProblem } from "../../scripts/feed-check.mjs";
+import { createGate, useGate } from "../../scripts/lib/robots.mjs";
+
+// robots.txt is its own subject (robots.test.mjs): here no host has one, so the stubbed fetch sees only the requests under test
+useGate(createGate({ fetchImpl: async () => new Response("", { status: 404 }) }));
 
 const realFetch = globalThis.fetch;
 afterEach(() => { globalThis.fetch = realFetch; });

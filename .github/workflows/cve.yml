@@ -93,6 +93,13 @@ jobs:
           if [ "${{ github.event_name }}" != "workflow_run" ]; then echo "go=1" >> "$GITHUB_OUTPUT"; exit 0; fi
           { [ -e data/.git ] && git -C data pull -q --ff-only origin data; } || git pull -q --ff-only origin main || true
           node -e 'const s=JSON.parse(require("fs").readFileSync("data/status.json","utf8")),t=Date.parse(s["last_cve_at"]||0),age=(Date.now()-t)/6e4;console.log("last CVE run "+Math.round(age)+" min ago");process.exit(age>=55?0:1)' && echo "go=1" >> "$GITHUB_OUTPUT" || echo "go=0" >> "$GITHUB_OUTPUT"
+      - name: Restore the robots.txt answers (scripts/lib/robots.mjs; kept 24 hours, never committed)
+        if: steps.gate.outputs.go == '1'
+        uses: actions/cache/restore@v4
+        with:
+          path: cache/robots.json
+          key: robots-v1-${{ github.run_id }}
+          restore-keys: robots-v1-
       - name: Restore the corpus (the newest copy saved by an earlier run)
         if: steps.gate.outputs.go == '1'
         uses: actions/cache/restore@v4
@@ -211,6 +218,13 @@ jobs:
           rng=""; [ -d data/ranges ] && rng=data/ranges
           mb=""; [ -f data/match/meta.json ] && mb=data/match/meta.json
           node scripts/data-commit.mjs "data: CVE corpus updated" data/leads data/status.json $prod $rng $mb
+      - name: Save the robots.txt answers for the next run
+        if: always() && hashFiles('cache/robots.json') != ''
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: cache/robots.json
+          key: robots-v1-${{ hashFiles('cache/robots.json') }}
       - name: Alert on failure
         if: failure()
         run: |

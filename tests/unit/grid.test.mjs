@@ -303,6 +303,10 @@ import { keyMissing, notConnected, parseCfRadar, parseEntsoe, parseEntsoeXml, un
   COUNTRIES, seriesPoints, appendSeries, readLines, rollupDay, rollupSeries, checkSeriesLine, checkMonthly, verifySeries,
   slotIso, REASONS, checkIncident } from "../../scripts/grid.mjs";
 import { existsSync, readdirSync } from "node:fs";
+import { createGate, useGate } from "../../scripts/lib/robots.mjs";
+
+// robots.txt is its own subject (robots.test.mjs): here no host has one, so the stubbed fetch sees only the requests under test
+useGate(createGate({ fetchImpl: async () => new Response("", { status: 404 }) }));
 
 test("keyMissing: the real no-key replies of all three hosts read as not connected; other errors do not", () => {
   assert.equal(keyMissing(403, txt("eia-nokey.json")), true);        // {"error":{"code":"API_KEY_MISSING",...}}

@@ -1,0 +1,28 @@
+{
+  "job": "analyst-1",
+  "started_at": "2026-12-25T15:43:22Z",
+  "finished_at": "2026-12-25T15:48:00Z",
+  "model": "claude-opus-5-6",
+  "searches": [
+    "YOOtheme Pro CVE-2026-154967 Joomla vulnerability exploited advisory",
+    "YOOtheme Pro 5.0.60 Joomla GraphQL directive web shell sys_ mx_ files hacked December 2026"
+  ],
+  "pages_read": [
+    {"url": "https://yootheme.com/support/yootheme-pro/changelog", "title": "YOOtheme Pro changelog", "used_in": "CVE-2026-154967"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-154967", "title": "CVE record CVE-2026-154967", "used_in": "CVE-2026-154967"},
+    {"url": "https://mysites.guru/blog/yootheme-pro-5-0-60-security-release/", "title": "YOOtheme Pro sites hacked: check yours now", "used_in": "CVE-2026-154967"},
+    {"url": "https://securityonline.info/cve-watchtower/cve-2026-154967/", "title": "CVE Watchtower: CVE-2026-154967", "used_in": ""},
+    {"url": "https://www.csa.gov.sg/alerts-and-advisories/alerts/al-2026-085/", "title": "Active Exploitation of Critical Vulnerabilities in Joomla Extensions", "used_in": ""}
+  ],
+  "added": ["CVE-2026-154967"],
+  "updated": [],
+  "skipped": [
+    {"title": "CSA Singapore AL-2026-085", "url": "https://www.csa.gov.sg/alerts-and-advisories/alerts/al-2026-085/", "reason": "July 2026 alert on other Joomla extensions; does not mention YOOtheme Pro"}
+  ],
+  "open_leads": [
+    {"title": "Second source for exploitation of CVE-2026-154967", "url": "https://mysites.guru/blog/yootheme-pro-5-0-60-security-release/", "note": "Only mySites.guru reports exploitation. securityonline.info still listed no confirmed exploitation on 25 December. Recheck for a CISA KEV entry, a national CERT alert or a YOOtheme statement.", "priority": "high"},
+    {"title": "Login requirement on YOOtheme Pro 4.5.x", "url": "https://yootheme.com/support/yootheme-pro/changelog", "note": "The CVE record says no login is needed; a short mySites.guru test of 4.5.35 found no guest route. Not confirmed by the vendor.", "priority": "medium"}
+  ],
+  "failed_sites": [],
+  "notes": "The job text gives claude-opus-5-5 as the model value; the analysis records claude-opus-5-6, the model that wrote it. The changelog was read to character 200000 of 226845; the 5.0.60 entry was read, and no 4.5 release after 4.5.33 was found in that part. Page reads came back as extracts from the fetch tool. No workaround is listed because no vendor or government source gives one. The worker guard refused one directory listing (ls); it was not retried. The guard also refused the required call to scripts/analyst.mjs check (not a listed worker script), so that check was NOT run; scripts/build.mjs --check passed. The script that commits should run the analyst check on CVE-2026-154967."
+}

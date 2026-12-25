@@ -5,7 +5,7 @@
 //   - renders the generated part of the page (scripts/pages.mjs calls accessSection() for legal/access.html; entries that
 //     fail the check are left out and reported, so one bad entry can never hold back a build)
 //   - checks each entry's own request text (`request`: at most 900 characters, signed by CyberView, never by a person),
-//     which the owner sends himself (the page only copies it; it never sends anything), and its ask order (`priority`)
+//     which the owner sends himself (the page copies it, or opens it in his own mail app; it never sends anything), and its ask order (`priority`)
 // Run: node scripts/access.mjs check | show [key]
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -138,6 +138,24 @@ export const kindGroups = (sources) => Object.keys(KINDS).map((kind) => ({ kind,
 /** Pure: the sources to ask first. */
 export const askFirst = (sources, n = 15) => [...sources].filter((s) => s.status !== "in_use").sort((a, b) => a.priority - b.priority).slice(0, n);
 
+/** Pure: a request split into the subject on its "Subject: ..." first line and the message under it. */
+export function mailParts(text) {
+  const t = String(text).replace(/\r\n?/g, "\n"), m = t.match(/^Subject:[ \t]*(.*)(?:\n|$)/);
+  return m ? { subject: m[1].trim(), body: t.slice(m[0].length).replace(/^\n+/, "") } : { subject: "Permission request from CyberView", body: t };
+}
+/** Pure: the mailto: link that opens the sender's own mail app with the request filled in ("" without an email contact). */
+export function mailtoLink(s) {
+  if (!EMAIL.test(s.contact || "")) return "";
+  const { subject, body } = mailParts(requestText(s));
+  return `mailto:${encodeURIComponent(s.contact).replace(/%40/g, "@")}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body.replace(/\n/g, "\r\n"))}`;
+}
+/** The one-tap link for a source: its email filled in, or the contact page the operator publishes. */
+function sendLink(s) {
+  const to = ` aria-label="${esc((EMAIL.test(s.contact) ? "Email this request to " : "Open contact page of ") + s.operator)}"`;
+  if (EMAIL.test(s.contact)) return `<a class="btn sendreq" href="${esc(mailtoLink(s))}"${to}>Email this request</a>`;
+  return HTTPS.test(s.contact) ? `<a class="btn sendreq" href="${esc(s.contact)}" target="_blank" rel="noopener noreferrer"${to}>Open contact page</a>` : "";
+}
+
 const n = (x) => Number(x).toLocaleString("en-US");
 const contactLink = (c) => (EMAIL.test(c) ? `mailto:${c}` : c);
 
@@ -161,15 +179,15 @@ export function accessSection(doc) {
         <td class="num">${s.customers_served ? n(s.customers_served) : '<span class="muted">not stated</span>'}</td>
         <td>${esc(WHY[s.why_not])}<span class="sub">${esc(s.detail)}</span></td>
         <td><span class="badge ${cls}">${esc(st)}</span><span class="sub">Ask order ${esc(s.priority)} · ${esc(s.updated)}</span></td>
-        <td><button type="button" class="btn copyreq" hidden>Copy request</button><span class="sub">Send to: ${contactOf(s)}</span>${s.contact && s.contact_note ? `<span class="sub">${esc(s.contact_note)}</span>` : ""}</td>
+        <td><div class="sendacts">${sendLink(s)}<button type="button" class="btn copyreq" hidden>Copy request</button></div><span class="sub">Send to: ${contactOf(s)}</span>${s.contact && s.contact_note ? `<span class="sub">${esc(s.contact_note)}</span>` : ""}</td>
       </tr>`;
   }).join("\n");
   const first = askFirst(ok);
   return `<section class="panel" id="request">
   <h2>Ask these first</h2>
-  <p class="note">Every source has its own short request, written for that operator and naming the exact feed. <strong>Copy request</strong> on a source's row shows it here and copies it, ready to paste into an email or the operator's contact form. The CyberView maintainer sends each request himself; this page never sends anything and keeps nothing you do here. The order puts public bodies and open-data teams, the largest gaps in coverage and the sources that were most productive first.</p>
+  <p class="note">Every source has its own short request, written for that operator and naming the exact feed. <strong>Email this request</strong> opens your own mail app with the address, subject and message filled in; nothing goes until you press send there. Where an operator takes requests only through a web page, choose <strong>Copy request</strong>, then <strong>Open contact page</strong>, and paste. The CyberView maintainer sends each request himself; this page never sends anything and keeps nothing you do here. The order puts public bodies and open-data teams, the largest gaps in coverage and the sources that were most productive first.</p>
   <ol class="askfirst" id="askFirst">
-${first.map((s) => `    <li><a href="#src-${esc(s.key)}"><strong>${esc(s.operator)}</strong></a> <span class="muted">${esc(s.feed)}</span><span class="sub">Send to: ${contactOf(s)}</span></li>`).join("\n")}
+${first.map((s) => `    <li><a href="#src-${esc(s.key)}"><strong>${esc(s.operator)}</strong></a> <span class="muted">${esc(s.feed)}</span><span class="sub">Send to: ${contactOf(s)}</span><div class="sendacts">${sendLink(s)}<button type="button" class="btn copyreq" data-for="src-${esc(s.key)}" aria-label="${esc("Copy request to " + s.operator)}" hidden>Copy request</button></div></li>`).join("\n")}
   </ol>
   <pre class="req" id="reqText" tabindex="0">${esc(REQUEST)}</pre>
   <p class="note" id="reqMsg" aria-live="polite">Above: the shape every request follows. Choose Copy request on a source to see and copy its own text.</p>

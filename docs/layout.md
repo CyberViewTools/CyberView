@@ -215,6 +215,7 @@ tests/fixtures/hoot/kb.json   a pinned, trimmed copy of Hoot's real knowledge fi
 tests/hoot_browser.py    browser checks for the Ask Hoot bubble and panel (run by tests/test_all.py, or alone)
 config/about.json        the one description of CyberView (tagline, intro, one entry per capability); scripts/about.mjs
 config/data-access.json  sources CyberView cannot read and why (terms, robots, blocked, key), with the access requests; scripts/access.mjs
+                         Recording replies: edit the entry's status (asked when sent; granted or declined when answered; in_use once read by another open route), set updated to that day, put the answer or its conditions in detail, then run `node scripts/access.mjs check`
 config/scanner-page.json the Scanner page's "Recently added" list (hand-written; scripts/scanner-stats.mjs validates it and copies it into site/data/scanner.json)
 scripts/fuse.mjs         groups leads into stories ranked by corroboration, publication age and type (list, show, done); `developing()` feeds the app's "being checked" list; data/stories.json is untracked working state
 scripts/analyst.mjs      the exploit analyst's queue: which workbench flaws need an exploitation and remediation analysis, most urgent first

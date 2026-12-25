@@ -1,0 +1,42 @@
+{
+  "id": "rsyslog-openssl-wildcard-permittedpeer-ghsa-cgw2-vc9c-p4g9-2026-12",
+  "category": "vuln",
+  "date": "2026-12-23",
+  "first_seen": "2026-12-25T05:57:21Z",
+  "updated_at": "2026-12-25T05:57:21Z",
+  "date_note": "The advisory's revision history gives 23 December 2026 as its initial publication.",
+  "title": "rsyslog OpenSSL wildcard flaw can let unlisted TLS peers connect (GHSA-cgw2-vc9c-p4g9)",
+  "summary": "The rsyslog advisory says that with the OpenSSL driver, a peer holding a certificate from a trusted CA could pass a wildcard permitted-peer check without being on the list, which on receivers could allow forged log entries. Versions up to and including 8.2612.21 are affected; 8.2612.22 (daily stable) fixes it. The project rates it Medium (CVSS 3.1 5.9) and does not know of exploitation.",
+  "plain": "A flaw in the rsyslog logging software could, in some non-default setups, let an unapproved machine connect and send fake log entries. The project says a fix is out and it does not know of any attacks.",
+  "exec": "The rsyslog project says some non-default encrypted log setups could accept unlisted peers, which on receivers could allow forged log entries.",
+  "action": "The rsyslog advisory says it is fixed in 8.2612.22 (daily stable); it also advises listing exact peer names instead of wildcards, or switching to the GnuTLS driver on 8.2612.0 or later.",
+  "org": "rsyslog",
+  "country": "",
+  "lat": null,
+  "lng": null,
+  "pin_type": "none",
+  "geo_basis": "open-source project advisory, no place stated",
+  "severity": 2,
+  "status": "confirmed",
+  "validation": {
+    "state": "corroborated",
+    "checked_at": "2026-12-25T05:57:21Z",
+    "note": "The rsyslog project's advisory on oss-security is the primary source; GBHackers reports the same flaw. The GitHub advisory page answered 403 and was not read."
+  },
+  "source_tier": "primary",
+  "sectors": {"values": ["cross-sector"], "basis": "inferred"},
+  "surface": {"value": "endpoint", "basis": "inferred"},
+  "attack": ["certificate-validation"],
+  "products": ["rsyslog"],
+  "tags": [],
+  "cves": [],
+  "sources": [
+    {"name": "oss-security (rsyslog advisory)", "url": "https://www.openwall.com/lists/oss-security/2026/12/24/1", "published": "2026-12-23", "read_depth": "full"},
+    {"name": "GBHackers", "url": "https://gbhackers.com/rsyslog-openssl-flaw/", "published": "2026-12-25"}
+  ],
+  "evidence": [
+    {"url": "https://www.openwall.com/lists/oss-security/2026/12/24/1", "quote": "Versions up to and including 8.2612.21 are affected;"},
+    {"url": "https://www.openwall.com/lists/oss-security/2026/12/24/1", "quote": "Fixed in 8.2612.22 (daily stable)."},
+    {"url": "https://www.openwall.com/lists/oss-security/2026/12/24/1", "quote": "Severity: Medium, CVSS 3.1 5.9 (CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:H/A:N)"}
+  ]
+}

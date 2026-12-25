@@ -16,7 +16,7 @@
  ],
  "evidence": [],
  "first_seen": "2026-12-17T04:45:32Z",
- "updated_at": "2026-12-17T04:47:46Z",
+ "updated_at": "2026-12-25T21:30:04Z",
  "impact": "",
  "actor": "",
  "tags": [],
@@ -37,21 +37,31 @@
  "lng": null,
  "severity": 2,
  "source_tier": "primary",
- "summary": "Debian LTS advisory DLA-4992-1 updates strongSwan to 5.9.8-5+deb12u7 for Debian bookworm. The advisory says the fixes cover an EAP authentication bypass that could let a rogue server or man-in-the-middle obtain a client's password or hash, a crash from a crafted IKEv1 notify, and memory exhaustion in the responder. It also lists behaviour changes.",
+ "summary": "Debian LTS advisory DLA-4992-1 updates strongSwan to 5.9.8-5+deb12u7 for bookworm. It says the fixes cover an EAP authentication bypass that could expose a client's password or hash to a rogue or man-in-the-middle server, and memory exhaustion. strongSwan's own advisories say a crafted certificate from a trusted authority could also bypass authentication, and IKEv1 messages could crash a responder or redirect a client; upstream fixes are in 6.2.0.",
  "plain": "Debian says its strongSwan VPN package had several flaws, including one that could expose a client's password or hash to a rogue server. A fixed version is available.",
- "exec": "Debian's advisory says flaws in strongSwan could expose a client's password or hash and crash or exhaust memory on the responder; a fixed package is available.",
- "action": "Debian advises upgrading strongswan to 5.9.8-5+deb12u7 and notes that HA cluster nodes must be upgraded together because the sync protocol changes.",
+ "exec": "Debian's advisory says a strongSwan flaw could expose a client's password or hash; strongSwan says others can bypass authentication or crash a responder. Fixes are available.",
+ "action": "Debian advises upgrading strongswan to 5.9.8-5+deb12u7 and upgrading HA cluster nodes together because the sync protocol changes; strongSwan advises upgrading to 6.2.0 or, for older releases, applying its patches.",
  "sources": [
   {
    "name": "Debian LTS Announce",
    "url": "https://lists.debian.org/debian-lts-announce/2026/12/msg00035.html",
    "published": "2026-12-16"
+  },
+  {
+   "name": "strongSwan",
+   "url": "https://strongswan.org/security/CVE-2026-132820.html",
+   "published": "2026-12-07"
+  },
+  {
+   "name": "strongSwan",
+   "url": "https://strongswan.org/security/CVE-2026-132821.html",
+   "published": "2026-12-07"
   }
  ],
  "validation": {
   "state": "primary",
   "checked_at": "2026-12-17T04:45:32Z",
-  "note": "Primary source: the Debian LTS advisory itself. LinuxSecurity relays it but was not read."
+  "note": "Primary sources: the Debian LTS advisory and strongSwan's own advisories for CVE-2026-132820 and CVE-2026-132821."
  },
  "sectors": {
   "values": [

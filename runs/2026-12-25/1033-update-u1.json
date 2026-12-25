@@ -1,0 +1,72 @@
+{
+  "job": "updater",
+  "started_at": "2026-12-25T10:32:00Z",
+  "finished_at": "2026-12-25T10:33:25Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "Europabank Basware \"about 20,000 customers\" data incident"
+  ],
+  "pages_read": [
+    {
+      "url": "https://www.linformatique.org/cyberattaque-basware-facturation-europabank-engie-europe/",
+      "title": "La cyberattaque chez Basware paralyse des factures en Europe",
+      "used_in": "basware-unauthorized-access-customer-data-2026-12"
+    },
+    {
+      "url": "https://www.europabank.be/nl/pers",
+      "title": "Europabank press page",
+      "used_in": "basware-unauthorized-access-customer-data-2026-12"
+    },
+    {
+      "url": "https://www.engie.be/fr/professionals/support/faq/facture/basware-securite/",
+      "title": "ENGIE Belgium, Basware security incident",
+      "used_in": "basware-unauthorized-access-customer-data-2026-12"
+    },
+    {
+      "url": "https://www.ramirent.com/stories/security-incident-at-our-service-provider-basware/",
+      "title": "Ramirent, security incident at Basware",
+      "used_in": "basware-unauthorized-access-customer-data-2026-12"
+    },
+    {
+      "url": "https://www.lavenir.net/actu/monde/2026/12/24/cyberattaques-un-incident-de-securite-chez-le-partenaire-de-facturation-deuropabank-20000-clients-concernes-RRWXJ3L5ZZAYXCWPCYYPDORFWA/",
+      "title": "L'Avenir (Belga), Europabank",
+      "used_in": "basware-unauthorized-access-customer-data-2026-12"
+    },
+    {
+      "url": "https://brf.be/national/2136221/",
+      "title": "BRF (Belga), Europabank",
+      "used_in": "basware-unauthorized-access-customer-data-2026-12"
+    }
+  ],
+  "added": [],
+  "updated": [
+    {
+      "id": "basware-unauthorized-access-customer-data-2026-12",
+      "what": "Summary now says ENGIE states its Peppol invoices resume from 24 December (read on ENGIE's own page). linformatique.org was not added to sources: it relays trackers and the cited notices."
+    }
+  ],
+  "unchanged": [],
+  "unrelated": [],
+  "unreachable": [
+    {
+      "id": "foodstuffs-new-world-paknsave-websites-attempted-attack-2026-12",
+      "url": "https://times.co.id/serangan-siber-paksa-foodstuffs-tutup-situs-supermarket-di-selandia-baru",
+      "reason": "HTTP 403"
+    }
+  ],
+  "skipped": [],
+  "open_leads": [
+    {
+      "title": "Basware event: Europabank's figure of about 20,000 customers is not yet in the record",
+      "url": "https://www.europabank.be/nl/pers",
+      "note": "Europabank says the incident may involve data of about 20,000 customers ('ongeveer 20.000 klanten'); L'Avenir says 'quelque 20.000' and BRF 'rund 20.000'. The validator does not read Dutch, French or German qualifiers, so 'about 20,000' fails figure-qualifier (build error). Left out rather than drop the qualifier. Add once the check reads these qualifiers or an English page states it.",
+      "priority": "medium"
+    }
+  ],
+  "failed_sites": [
+    "times.co.id (403)"
+  ],
+  "notes": "scripts/lib/validate.mjs quoteCountables reads CJK qualifiers only besides English; 'ongeveer', 'quelque' and 'rund' are read as exact figures.",
+  "worker_role": "updater",
+  "worker_model": "sonnet"
+}

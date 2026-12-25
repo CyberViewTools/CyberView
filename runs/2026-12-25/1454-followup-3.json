@@ -1,0 +1,68 @@
+{
+  "job": "followup",
+  "started_at": "2026-12-25T14:53:37Z",
+  "finished_at": "2026-12-25T14:54:07Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "HestiaCP 1.10.6 release security fix v-custom-doc-folder CVE-2026-154146",
+    "D-Link DIR-615 end of life security announcement SOAPAction buffer overflow CVE-2026-154160",
+    "D-Link support announcement DIR-615 all hardware revisions end of life end of service"
+  ],
+  "pages_read": [
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-154146",
+      "title": "CVE Program record CVE-2026-154146",
+      "used_in": "hestiacp-cve-2026-154146-add-web-config-command-injection"
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-154160",
+      "title": "CVE Program record CVE-2026-154160",
+      "used_in": "d-link-dir-615-cve-2026-154160-soapaction-buffer-overflow-2026-12"
+    },
+    {
+      "url": "https://supportannouncement.us.dlink.com/",
+      "title": "D-Link US support announcements (20 of 522 entries shown)",
+      "used_in": ""
+    },
+    {
+      "url": "https://www.dlink.com/uk/en/products/dir-615-wireless-n-300-router",
+      "title": "D-Link UK DIR-615 product page",
+      "used_in": ""
+    }
+  ],
+  "added": [],
+  "updated": [],
+  "unchanged_checked": [
+    {
+      "id": "hestiacp-cve-2026-154146-add-web-config-command-injection",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-154146"
+    },
+    {
+      "id": "d-link-dir-615-cve-2026-154160-soapaction-buffer-overflow-2026-12",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-154160"
+    }
+  ],
+  "unfinished": [],
+  "skipped": [],
+  "open_leads": [
+    {
+      "title": "HestiaCP releases after 1.10.6",
+      "url": "https://www.linuxcompatible.org/story/hestiacp-1107-security-release-closes-rootescalation-flaws/",
+      "note": "Search results only, pages not opened: later releases (1.10.7 and after) are reported to fix further security flaws. Check the vendor's own release notes before writing anything.",
+      "priority": "medium"
+    },
+    {
+      "title": "D-Link DIR-615 support status",
+      "url": "https://www.dlink.com/uk/en/products/dir-615-wireless-n-300-router",
+      "note": "The UK page says End of Life with last date of support 03/06/2022 and lists revisions B, D and H. It does not mention firmware 5.11RU, so it was not added to the event.",
+      "priority": "low"
+    }
+  ],
+  "failed_sites": [
+    "https://github.com/hestiacp/hestiacp/releases/tag/1.10.6 (403)",
+    "https://github.com/hestiacp/hestiacp/security/advisories/GHSA-whvg-4fmh-9rxg (403)"
+  ],
+  "notes": "Both events unchanged. Neither CVE record shows a new vendor statement. CVE-2026-154146: the record lists CISA-ADP exploitation as poc, and the vendor pages on GitHub returned 403. CVE-2026-154160: the record lists no D-Link statement or fix. The first command of the run used a node flag and was refused by the worker guard; it was not retried in that form.",
+  "worker_role": "followup",
+  "worker_model": "sonnet"
+}

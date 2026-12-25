@@ -27,7 +27,7 @@
   "summary": "JVN published an advisory on an authentication bypass in EC-CUBE 3.0.2 through 3.0.18-p7 (CVE-2026-154041). It says a remote attacker without authentication may operate administrative pages and view or alter data. EC-CUBE's 30 November notice, rating the danger high, says anyone who can guess or obtain the installation path could forge valid signatures. The developer has released a patch.",
   "plain": "Some versions of EC-CUBE 3, software for running online shops, have a flaw that JVN says may let a remote attacker without a login use admin pages and view or change data. The maker has released a patch.",
   "exec": "JVN says the flaw may let an unauthenticated remote attacker view or alter data through EC-CUBE 3 administrative pages; a patch is available.",
-  "action": "Apply the developer's patch, as JVN advises. EC-CUBE asks users to act as soon as possible, testing first, and to set uri_signer_secret in config.yml where auth_magic may be known.",
+  "action": "Apply the developer's patch, as JVN advises. EC-CUBE asks users to act as soon as possible, testing first, and also to set uri_signer_secret in config.yml for sites built with eccube_install.sh or where auth_magic may have leaked.",
   "impact": "JVN says a remote unauthenticated attacker may perform operations on administrative pages, including viewing or altering data.",
   "products": [
     "EC-CUBE 3"
@@ -64,15 +64,18 @@
     "note": "EC-CUBE's own notice and the JVN advisory, both read. Neither page mentions exploitation."
   },
   "first_seen": "2026-12-23T03:44:57Z",
-  "updated_at": "2026-12-25T14:35:57Z",
+  "updated_at": "2026-12-25T14:54:53Z",
   "review": {
-    "state": "passed",
-    "at": "2026-12-23T16:06:28Z",
+    "state": "corrected",
+    "at": "2026-12-25T14:55:28Z",
     "first_at": "2026-12-23T03:50:01Z",
-    "note": "Compared versions, evidence quote, high danger rating, installation path condition, patch and uri_signer_secret advice and dates with the EC-CUBE notice and the JVN advisory",
-    "flags": []
+    "note": "action advice: uri_signer_secret advice now covers sites built with eccube_install.sh as the EC-CUBE notice states. Versions, rating, path condition and JVN impact match.",
+    "flags": [],
+    "categories": [
+      "action"
+    ]
   },
-  "qa_checked_at": "2026-12-23T16:06:28Z",
+  "qa_checked_at": "2026-12-25T14:55:28Z",
   "cve_meta": [
     {
       "id": "CVE-2026-154041",

@@ -63,7 +63,7 @@
   "evidence": [
     {
       "url": "https://cveawg.mitre.org/api/cve/CVE-2026-151084",
-      "quote": "Image::ExifTool versions 13.20 through 13.68 (exclusive) evaluate Perl code from a JSON object in image metadata when copying tags."
+      "quote": "Image::ExifTool versions from 13.20 before 13.68 for Perl evaluate Perl code from a JSON object in image metadata when copying tags."
     }
   ],
   "source_tier": "established",
@@ -73,17 +73,21 @@
     "note": "LinuxNews.de and Caschys Blog each state the fix and the code-execution flaw; the CVE Program record was read. Immich's own release page and pull request returned 403 and were not read. The CVE record's CISA entry lists exploitation as none."
   },
   "first_seen": "2026-12-17T16:11:13Z",
-  "updated_at": "2026-12-25T14:35:57Z",
+  "updated_at": "2026-12-25T14:54:53Z",
   "review": {
-    "state": "passed",
-    "at": "2026-12-17T17:01:25Z",
+    "state": "corrected",
+    "at": "2026-12-25T14:55:18Z",
     "first_at": "2026-12-17T16:15:12Z",
-    "note": "Compared date, unscheduled 3.4.3 fix, ExifTool flaw, share-link upload, .env advice, CVE record against LinuxNews.de, Caschys Blog and CVE record; GitLab overlap is a different event",
+    "note": "validation: the evidence quote from the CVE record was not word for word; replaced with the record wording (13.20 before 13.68). Title, date, fix, upload flaw and .env advice match LinuxNews.de and Caschys Blog.",
     "flags": [
       "possible-duplicate"
+    ],
+    "categories": [
+      "action",
+      "validation"
     ]
   },
-  "qa_checked_at": "2026-12-17T17:01:25Z",
+  "qa_checked_at": "2026-12-25T14:55:18Z",
   "cve_meta": [
     {
       "id": "CVE-2026-151084",

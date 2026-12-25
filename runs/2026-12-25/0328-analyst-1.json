@@ -1,0 +1,37 @@
+{
+  "job": "analyst-1",
+  "started_at": "2026-12-25T03:27:20Z",
+  "finished_at": "2026-12-25T03:30:00Z",
+  "model": "claude-opus-5-6",
+  "searches": [
+    "HostFall QEMU guest-to-host escape CVE-2026-144214 usb-ccid advisory",
+    "CVE-2026-144214 QEMU e1000 use-after-free loopback hot-unplug fix version",
+    "qemu-devel patch hw/net/e1000 receive DMA MMIO reentrancy use-after-free loopback December 2026 CVE-2026-144214"
+  ],
+  "pages_read": [
+    {"url": "https://securityonline.info/cve-2026-144214-qemu-vm-escape-poc/", "title": "Daily CyberSecurity: HostFall", "used_in": "CVE-2026-144214"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-144214", "title": "CVE record CVE-2026-144214", "used_in": "CVE-2026-144214"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-18204", "title": "CVE record CVE-2026-18204", "used_in": "CVE-2026-144214"},
+    {"url": "https://access.redhat.com/security/cve/CVE-2026-144214", "title": "Red Hat CVE page", "used_in": "CVE-2026-144214"},
+    {"url": "https://bugzilla.redhat.com/show_bug.cgi?id=2604777", "title": "Red Hat Bugzilla 2604777", "used_in": "CVE-2026-144214"},
+    {"url": "https://gitlab.com/qemu-project/qemu/-/issues/4895", "title": "QEMU issue 4895", "used_in": "CVE-2026-144214"},
+    {"url": "https://patchew.org/QEMU/20261215190627.3850482-1-peter.maydell@linaro.org/", "title": "QEMU patch series: forbid self-eject and self-reset", "used_in": "CVE-2026-144214"},
+    {"url": "https://security-tracker.debian.org/tracker/CVE-2026-144214", "title": "Debian security tracker", "used_in": "CVE-2026-144214"},
+    {"url": "https://ubuntu.com/security/CVE-2026-144214", "title": "Ubuntu CVE page", "used_in": "CVE-2026-144214"},
+    {"url": "https://www.qemu.org/docs/master/system/security.html", "title": "QEMU security documentation", "used_in": "CVE-2026-144214"}
+  ],
+  "added": ["CVE-2026-144214"],
+  "updated": [],
+  "skipped": [],
+  "open_leads": [
+    {"title": "Correct the HostFall event: QEMU 11.x does not fix CVE-2026-144214", "url": "https://security-tracker.debian.org/tracker/CVE-2026-144214", "note": "Event hostfall-qemu-vm-escape-poc-usb-ccid-2026-12-20 repeats the Daily CyberSecurity claim that QEMU 11.x fixes all three flaws. Debian lists 11.1.4 as vulnerable, Red Hat Bugzilla says the upstream fix is not merged, and QEMU issue 4895 reproduced the flaw on an 11.2.0 development build. The summary and action need correcting; this job may not edit events.", "priority": "high"},
+    {"title": "Recheck for a fixed QEMU version for CVE-2026-144214", "url": "https://patchew.org/QEMU/20261215190627.3850482-1-peter.maydell@linaro.org/", "note": "On the review page the maintainer planned to return to the main patches in the new year. Update fixed_versions when a fix is released.", "priority": "medium"},
+    {"title": "CVE-2026-132203: QEMU xhci use-after-free in the same defect class", "url": "https://patchew.org/QEMU/20261215190627.3850482-1-peter.maydell@linaro.org/", "note": "Covered by the same proposed fix; not assigned to this job. Its bus reset trigger resembles the one Daily CyberSecurity describes for HostFall, which may explain the mismatch.", "priority": "medium"}
+  ],
+  "failed_sites": [
+    "lore.kernel.org (403; patchew.org copy used instead)",
+    "suse.com CVE-2026-144214 page (404)",
+    "explore.alas.aws.amazon.com CVE-2026-144214 page (404)"
+  ],
+  "notes": "build.mjs --check passes. An earlier run failed on three event files this job did not write; they no longer failed on the next run, without any edit by this job. The required final check (analyst.mjs check CVE-2026-144214) was NOT run: the worker guard refused it because scripts/analyst.mjs is not in WORKER_SCRIPTS. It was not retried; the script that starts the workers should run it. Exploit repository named by the news article was not opened. finished_at is approximate. The analysis records the model that wrote it, claude-opus-5-6, instead of the claude-opus-5-5 named in the job text."
+}

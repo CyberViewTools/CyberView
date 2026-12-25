@@ -1,0 +1,29 @@
+{
+  "job": "review",
+  "started_at": "2026-12-25T03:25:00Z",
+  "finished_at": "2026-12-25T03:29:30Z",
+  "model": "claude-sonnet-5-6",
+  "reviewed": [
+    { "id": "taipei-star-bank-suspected-hack-services-suspended-2026-12", "verdict": "passed", "note": "Title, date, figures, status, regulator quote and action match ETtoday, the bank notice and Bao News." },
+    { "id": "momo-psb-dss-arraigns-yunusa-cyberattack-2026-12", "verdict": "corrected", "note": "Currency of N340 million now named as naira. Publication date and both evidence points checked against Leadership." }
+  ],
+  "searches": ["DSS arraigns Anas Yunusa N340 million cyberattack MoMo Payment Service Bank Lagos court"],
+  "pages_read": [
+    { "url": "https://finance.ettoday.net/news/3294362", "title": "ETtoday on Taipei Star Bank", "used_in": "taipei-star-bank-suspected-hack-services-suspended-2026-12" },
+    { "url": "https://www.taipeistarbank.com.tw/SystemAnnouncement/80959af9-f079-494d-a044-487c65bf1579", "title": "Taipei Star Bank service notice", "used_in": "taipei-star-bank-suspected-hack-services-suspended-2026-12" },
+    { "url": "https://n.yam.com/Article/20261225281639", "title": "Bao News on yam News", "used_in": "taipei-star-bank-suspected-hack-services-suspended-2026-12" },
+    { "url": "https://leadership.ng/dss-arraigns-man-over-alleged-n340m-cyberattack-on-mtns-momo-bank/", "title": "DSS Arraigns Man Over Alleged N340m Cyberattack on MTN's Momo Bank", "used_in": "momo-psb-dss-arraigns-yunusa-cyberattack-2026-12" },
+    { "url": "https://leadership.ng/wp-json/wp/v2/posts?slug=dss-arraigns-man-over-alleged-n340m-cyberattack-on-mtns-momo-bank&_fields=date,date_gmt,modified,title", "title": "Leadership post date record", "used_in": "momo-psb-dss-arraigns-yunusa-cyberattack-2026-12" },
+    { "url": "https://leadership.ng/wp-json/wp/v2/posts?slug=dss-arraigns-man-for-allegedly-hacking-mtns-momo-bank-stealing-n340m&_fields=date,title,content", "title": "Leadership, 12 October: arraignment of another defendant", "used_in": "" }
+  ],
+  "added": [],
+  "updated": ["momo-psb-dss-arraigns-yunusa-cyberattack-2026-12"],
+  "skipped": [
+    { "title": "DSS arraigns man for allegedly hacking MTN's MoMo bank, stealing N340m", "url": "https://leadership.ng/dss-arraigns-man-for-allegedly-hacking-mtns-momo-bank-stealing-n340m/", "reason": "older than the map window (12 October); names a different defendant, Philip Ogunwobi, over the same amount" }
+  ],
+  "open_leads": [
+    { "title": "Build does not convert naira written as N340 million", "url": "https://leadership.ng/dss-arraigns-man-over-alleged-n340m-cyberattack-on-mtns-momo-bank/", "note": "scripts/lib/usd.mjs knows the naira sign, NGN and naira but not a bare N prefix, and the figure check does not read N340 as a figure, so this event shows no US dollar amount. Needs a code change.", "priority": "low" }
+  ],
+  "failed_sites": ["leadership.ng: one page read (the 12 October article) got no data for 30 s; the same post loaded through the site's post record"],
+  "notes": "No correction file: the fix names the currency and changes no fact. No worker guard issue other than one refused shell loop at the start, which was not retried in that form."
+}

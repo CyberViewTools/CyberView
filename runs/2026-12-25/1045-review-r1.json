@@ -1,0 +1,25 @@
+{
+  "job": "review-r1",
+  "started_at": "2026-12-25T10:45:18Z",
+  "finished_at": "2026-12-25T10:45:52Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "reviewed": [
+    {"id": "saitama-care-worker-program-applicants-peraichi-access-2026-12", "verdict": "passed", "note": "Matches the prefecture's notice. The possible-duplicate flag is a different incident (Omiya Chuo High School SchoolDB)."},
+    {"id": "japan-pm-priority-government-systems-pqc-2031-2026-12", "verdict": "corrected", "note": "Jiji evidence quote had double corner brackets where the page has single ones; fixed. No published fact changed, so no correction file."},
+    {"id": "japan-pm-active-cyber-defence-law-amendment-pqc-2026-12", "verdict": "passed", "note": "Matches Nikkei's visible text. Kept separate from the PQC order record (same meeting): the core fact here is the law amendment."}
+  ],
+  "pages_read": [
+    {"url": "https://www.pref.saitama.lg.jp/a0603/news/news2026122501.html", "title": "Saitama Prefecture notice", "used_in": "saitama-care-worker-program-applicants-peraichi-access-2026-12"},
+    {"url": "https://portal.ijamp.jiji.com/portal/news/detail/2026122500601", "title": "Jiji iJAMP", "used_in": "japan-pm-priority-government-systems-pqc-2031-2026-12"},
+    {"url": "https://news.yahoo.co.jp/articles/0f073a5355e21caff2a9294443bce1d0d65685de", "title": "TV Asahi via Yahoo! News Japan", "used_in": "japan-pm-priority-government-systems-pqc-2031-2026-12"},
+    {"url": "https://www.nikkei.com/article/DGXZQOUA2414C0U6A221C2000000/", "title": "Nikkei, 24 December (partial)", "used_in": "japan-pm-priority-government-systems-pqc-2031-2026-12"},
+    {"url": "https://www.nikkei.com/article/DGXZQOUA2521D0V21C26A2000000/", "title": "Nikkei, 25 December", "used_in": "japan-pm-active-cyber-defence-law-amendment-pqc-2026-12"}
+  ],
+  "added": [],
+  "updated": ["japan-pm-priority-government-systems-pqc-2031-2026-12"],
+  "skipped": [],
+  "open_leads": [],
+  "failed_sites": [],
+  "notes": "Worker guard refused one Bash call (a heredoc redirection meant to edit the PQC record, chained with the review.mjs verdicts and the build check). It was not retried in that form: the record was edited with the file Edit tool under data/, and the listed scripts were run one by one. Pages were read through WebFetch, whose small model returns quoted lines rather than raw page text; quotes were checked that way. build.mjs --check passed (hygiene warnings remain on other events)."
+}

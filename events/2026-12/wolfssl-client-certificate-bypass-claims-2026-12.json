@@ -25,10 +25,10 @@
   "pin_type": "none",
   "geo_basis": "The post gives no place.",
   "actor": "",
-  "summary": "Researcher Abhinav Agarwal reports client certificate authentication bypasses and out-of-bounds writes in wolfSSL that were fixed without CVEs, all fixed by v5.9.6. Agarwal rates three bypasses 9.1 on CVSS. Two further reports, details withheld, affect v5.9.6, according to the post. The post quotes wolfSSL saying it does not retroactively issue CVEs once fixes are public.",
+  "summary": "Researcher Abhinav Agarwal reports three client certificate authentication bypasses and out-of-bounds writes in wolfSSL, fixed without CVEs. According to Agarwal's report, two bypasses were fixed in 5.9.4 and the third in 5.9.6. Agarwal rates each bypass 9.1 on CVSS. Two further reports, details withheld, affect v5.9.6, the post says. The Hacker News says no independent confirmation had surfaced.",
   "plain": "A researcher says the wolfSSL security library had flaws that could let someone pass a login check based on digital certificates, and that they were fixed without the usual public tracking numbers.",
   "exec": "A researcher says wolfSSL fixed client certificate login bypasses without CVEs, and that two further reports affect v5.9.6.",
-  "action": "General advice: check which wolfSSL version your products use. Agarwal's post says the flaws in its sections 1.1 and 1.2 are fixed in v5.9.6, and that two other reports still affect v5.9.6.",
+  "action": "The Hacker News advises moving services that use wolfSSL to check client certificates to 5.9.6 or a build containing all three fixes; a stock 5.9.4 build still carries one flaw, it says.",
   "impact": "",
   "products": [
     "wolfSSL",
@@ -42,6 +42,11 @@
       "name": "oss-security (Abhinav Agarwal)",
       "url": "https://seclists.org/oss-sec/2026/q4/1329",
       "published": "2026-12-24"
+    },
+    {
+      "name": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/researcher-finds-3-wolfssl-client.html",
+      "published": "2026-12-25"
     }
   ],
   "evidence": [
@@ -62,10 +67,10 @@
   "validation": {
     "state": "unconfirmed_claim",
     "checked_at": "2026-12-25T06:46:02Z",
-    "note": "One researcher's post to oss-security. Two searches found no second source for these reports. wolfSSL's vulnerability page, as far as read, did not show them; its v5.9.6 release page on GitHub refused the request (403)."
+    "note": "The researcher's oss-security post, relayed by The Hacker News, which says no independent confirmation had surfaced. wolfSSL's vulnerability page, as far as read earlier, did not show these reports."
   },
   "first_seen": "2026-12-25T06:46:02Z",
-  "updated_at": "2026-12-25T06:50:48Z",
+  "updated_at": "2026-12-25T10:59:18Z",
   "review": {
     "state": "corrected",
     "at": "2026-12-25T06:51:06Z",

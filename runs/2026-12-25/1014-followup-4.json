@@ -1,0 +1,62 @@
+{
+  "job": "followup",
+  "started_at": "2026-12-25T10:14:36Z",
+  "finished_at": "2026-12-25T10:16:00Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "TUXEDO Control Center CVE-2026-149801 tccd root vulnerability update 3.0.10",
+    "Redis Commander CVE-2026-157031 SSO authentication bypass 1.0.2"
+  ],
+  "pages_read": [
+    {
+      "url": "https://securitycontext.com/cve/CVE-2026-149801",
+      "title": "CVE-2026-149801",
+      "used_in": "tuxedo-control-center-tccd-root-injection-cve-2026-149801-2026-12"
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-149801",
+      "title": "CVE record CVE-2026-149801",
+      "used_in": "tuxedo-control-center-tccd-root-injection-cve-2026-149801-2026-12"
+    },
+    {
+      "url": "https://www.thehackerwire.com/vulnerability/CVE-2026-149801/",
+      "title": "CVE-2026-149801",
+      "used_in": ""
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-157031",
+      "title": "CVE record CVE-2026-157031",
+      "used_in": "redis-commander-cve-2026-157031-sso-missing-authentication-2026-12"
+    },
+    {
+      "url": "https://www.rescana.com/post/redis-commander-cve-2026-157031-sso-jwt-missing-authentication-upgrade-now",
+      "title": "Redis Commander CVE-2026-157031",
+      "used_in": ""
+    }
+  ],
+  "added": [],
+  "updated": [
+    "tuxedo-control-center-tccd-root-injection-cve-2026-149801-2026-12"
+  ],
+  "unchanged_checked": [
+    {
+      "id": "redis-commander-cve-2026-157031-sso-missing-authentication-2026-12",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-157031"
+    }
+  ],
+  "unfinished": [],
+  "skipped": [
+    {
+      "title": "Rescana post on CVE-2026-157031",
+      "url": "https://www.rescana.com/post/redis-commander-cve-2026-157031-sso-jwt-missing-authentication-upgrade-now",
+      "reason": "relays the maintainer advisory, CVE record and VulnCheck, with no testing of its own stated; not added as independent corroboration"
+    }
+  ],
+  "open_leads": [],
+  "failed_sites": [
+    "github.com/joeferner/redis-commander release v1.0.2 (403)"
+  ],
+  "notes": "TUXEDO: added that the CVE record lists 2.1.17-lts-jammy.1 as unaffected (read through the CVE Program API; a detail not on file before, not a changed fact, so no correction file). securitycontext.com still lists the proof of concept; thehackerwire, dated 10 December, predates that listing and reports none, so status and validation are unchanged. Validator warning source-published-partial remains: securitycontext.com gives no clear publication day for its own page. Redis Commander: record unchanged, CISA note says exploitation none. Refused call: a Grep of the saved fuse.mjs list output was denied and not retried, so the stories list was not searched for these two events.",
+  "worker_role": "followup",
+  "worker_model": "sonnet"
+}

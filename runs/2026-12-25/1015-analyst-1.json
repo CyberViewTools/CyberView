@@ -1,0 +1,40 @@
+{
+ "job": "analyst-1",
+ "started_at": "2026-12-25T10:12:00Z",
+ "finished_at": "2026-12-25T10:17:30Z",
+ "model": "claude-opus-5-6",
+ "searches": [
+  "CVE-2026-89791 Linux kernel perf privilege escalation analysis advisory",
+  "CVE-2026-64854 versitygw LDAP injection secret keys advisory 1.7.0",
+  "Linux kernel perf mmap use-after-free root exploit CVE-2026-89791 researchers exploit released December 2026 detection mitigation"
+ ],
+ "pages_read": [
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-89791", "title": "CVE record CVE-2026-89791", "used_in": "CVE-2026-89791"},
+  {"url": "https://access.redhat.com/security/cve/CVE-2026-89791", "title": "Red Hat CVE-2026-89791", "used_in": "CVE-2026-89791"},
+  {"url": "https://bugzilla.redhat.com/show_bug.cgi?id=2535070", "title": "Red Hat Bugzilla 2535070", "used_in": "CVE-2026-89791"},
+  {"url": "https://access.redhat.com/errata/RHSA-2026:88477", "title": "RHSA-2026:88477 (first part)", "used_in": "CVE-2026-89791"},
+  {"url": "https://access.redhat.com/errata/RHSA-2026:98608", "title": "RHSA-2026:98608", "used_in": "CVE-2026-89791"},
+  {"url": "https://security-tracker.debian.org/tracker/CVE-2026-89791", "title": "Debian tracker CVE-2026-89791", "used_in": "CVE-2026-89791"},
+  {"url": "https://ubuntu.com/security/CVE-2026-89791", "title": "Ubuntu CVE-2026-89791 (table truncated)", "used_in": "CVE-2026-89791"},
+  {"url": "https://www.suse.com/security/cve/CVE-2026-89791.html", "title": "SUSE CVE-2026-89791", "used_in": "CVE-2026-89791"},
+  {"url": "https://explore.alas.aws.amazon.com/CVE-2026-89791.html", "title": "Amazon Linux CVE-2026-89791", "used_in": "CVE-2026-89791"},
+  {"url": "https://alas.aws.amazon.com/AL2023/ALAS2023-2026-3192.html", "title": "ALAS2023-2026-3192 (first part)", "used_in": "CVE-2026-89791"},
+  {"url": "https://securitycontext.com/cve/CVE-2026-89791", "title": "SecurityContext CVE-2026-89791", "used_in": "CVE-2026-89791"},
+  {"url": "https://www.sentinelone.com/vulnerability-database/cve-2026-89791/", "title": "SentinelOne CVE-2026-89791 (labelled AI-generated)", "used_in": "CVE-2026-89791"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-64854", "title": "CVE record CVE-2026-64854", "used_in": "CVE-2026-64854"},
+  {"url": "https://api.osv.dev/v1/vulns/GHSA-h9jm-vfr6-ppcp", "title": "OSV copy of GHSA-h9jm-vfr6-ppcp", "used_in": "CVE-2026-64854"},
+  {"url": "https://safe.security/resources/blog/cve-2026-64854-unauthenticated-ldap-filter-injection-in-versity-gateways-iam-lookup/", "title": "Safe Security on CVE-2026-64854", "used_in": "CVE-2026-64854"},
+  {"url": "https://www.thehackerwire.com/cve-2026-64854-versity-gateway-ldap-iam-injection-enables-blind-secret/", "title": "TheHackerWire on CVE-2026-64854", "used_in": "CVE-2026-64854"},
+  {"url": "https://security-tracker.debian.org/tracker/CVE-2026-64854", "title": "Debian tracker CVE-2026-64854 (not a Debian package)", "used_in": ""}
+ ],
+ "added": ["CVE-2026-89791", "CVE-2026-64854"],
+ "updated": [],
+ "skipped": [],
+ "open_leads": [
+  {"title": "Map event for CVE-2026-89791 could name affected distribution kernels", "url": "https://access.redhat.com/errata/RHSA-2026:88477", "note": "The event linux-kernel-perf-mmap-cve-2026-89791-poc-2026-12 lists only upstream fixes 6.18.52, 7.2.5 and 7.3. Red Hat and SUSE fixed 6.12-based kernels too (RHSA-2026:88477, RHSA-2026:98608, SLES 16), so readers on RHEL 10 or SLES 16 could wrongly think they are safe. Events are outside this job.", "priority": "high"},
+  {"title": "Fixed kernel6.18 package version for Amazon Linux 2023", "url": "https://alas.aws.amazon.com/AL2023/ALAS2023-2026-3192.html", "note": "The part of the advisory read did not show the package version, so the analysis names only the advisory.", "priority": "low"},
+  {"title": "Researcher write-up of the CVE-2026-89791 exploit", "url": "https://securitycontext.com/cve/CVE-2026-89791", "note": "Only SecurityContext reports the public exploit (24 December). No write-up on reliability or affected distributions was found.", "priority": "medium"}
+ ],
+ "failed_sites": ["github.com (403 for the Versity advisory and the 1.7.0 release page)", "git.kernel.org (403)", "errata.rockylinux.org (loaded without content)"],
+ "notes": "The required command node scripts/analyst.mjs check was refused by the worker guard (analyst.mjs is not in WORKER_SCRIPTS), so that check was NOT run; the script that commits should run it. One ls command was also refused. The job text asks for model claude-opus-5-5, but claude-opus-5-6 ran, so the files say claude-opus-5-6. No exploit repository or scanner template was opened; the Versity advisory itself contains demonstration material, of which only the prose was used. started_at is approximate."
+}

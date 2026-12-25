@@ -1,0 +1,61 @@
+{
+  "job": "followup",
+  "started_at": "2026-12-25T10:14:16Z",
+  "finished_at": "2026-12-25T10:15:16Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "NocoBase CVE-2026-155832 block-template privilege escalation advisory",
+    "iOS 26 security updates iPhone Apple iOS 26.7.5 December 2026"
+  ],
+  "pages_read": [
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-155832",
+      "title": "CVE Program record for CVE-2026-155832",
+      "used_in": "nocobase-block-template-cve-2026-155832-privilege-escalation-2026-12"
+    },
+    {
+      "url": "https://support.apple.com/en-us/100100",
+      "title": "Apple security releases",
+      "used_in": "apple-ios-26-iphone-security-updates-appear-ended-2026-12"
+    },
+    {
+      "url": "https://www.macrumors.com/2026/12/22/apple-appears-to-have-ended-ios-26-updates/",
+      "title": "Apple appears to have ended iOS 26 updates",
+      "used_in": "apple-ios-26-iphone-security-updates-appear-ended-2026-12"
+    },
+    {
+      "url": "https://www.apfeltalk.de/magazin/news/apple-veroeffentlicht-ios-26-7-5-mit-sicherheitskorrekturen/",
+      "title": "Apfeltalk: iOS 26.7.5 released",
+      "used_in": ""
+    }
+  ],
+  "added": [],
+  "updated": [],
+  "unchanged_checked": [
+    {
+      "id": "nocobase-block-template-cve-2026-155832-privilege-escalation-2026-12",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-155832"
+    },
+    {
+      "id": "apple-ios-26-iphone-security-updates-appear-ended-2026-12",
+      "url": "https://support.apple.com/en-us/100100"
+    }
+  ],
+  "unfinished": [],
+  "skipped": [],
+  "open_leads": [
+    {
+      "title": "Apfeltalk says iOS 26.7.5 was released for iPhone",
+      "url": "https://www.apfeltalk.de/magazin/news/apple-veroeffentlicht-ios-26-7-5-mit-sicherheitskorrekturen/",
+      "note": "Conflicts with Apple's security releases list read on 25 December, which shows 26.7.5 for iPadOS and macOS Tahoe but no iOS 26.7.5 for iPhone. The page gives no exact publication date. Not added to the event. Next follow-up: check Apple's iOS 26 release notes (support.apple.com/en-us/123075) and the release list again.",
+      "priority": "medium"
+    }
+  ],
+  "failed_sites": [
+    "https://github.com/nocobase/nocobase/releases/tag/v2.2.59 (403)",
+    "https://github.com/nocobase/nocobase/pull/11993 (403)"
+  ],
+  "notes": "NocoBase: the CVE record (dateUpdated 23 December) has the same affected versions and fix as the event and no CISA exploitation note; the search turned up no vendor advisory. GitHub answered 403, so the vendor release and patch pages were not read and not worked around. Apple: the release list and MacRumors still match the event. One refusal: reading the saved fuse list output with Grep was denied and was not retried; the listed command fuse.mjs list (short form, without --json) was run for the stories check and showed nothing on either event.",
+  "worker_role": "followup",
+  "worker_model": "sonnet"
+}

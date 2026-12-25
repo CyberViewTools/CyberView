@@ -2,7 +2,8 @@
 // matching feed-check.mjs and ics.mjs use, and the gate every collector request passes (politeFetch).
 //   2xx                obeyed, for CyberView's token (a group naming "cyberview...") AND for "*"; Crawl-delay spaces the host
 //   404, 410, other 4xx  no restrictions
-//   401, 403           refusal of automated readers: nothing on the host is asked (the repository's rule for new sources)
+//   401, 403           config/pipeline.json robots.on_refused. "report" (default): requests go on, as RFC 9309 allows, and
+//                      the host is reported "refused, not enforced". "enforce": nothing on the host is asked
 //   429, 5xx, no reply the last good copy, else the host is skipped for this run
 // An answer is kept 24 hours in cache/robots.json (not committed: the workflows carry it in the GitHub Actions cache).
 // A 429 or 503 with Retry-After holds that host for the wait it asked. A fault in this module never stops a collection:
@@ -100,10 +101,16 @@ const isRun = () => !!process.argv[1] && dirname(resolve(process.argv[1])) === j
 const relevant = (groups) => groups.filter((g) => g.agents.some((a) => a === "*" || ours(a)))
   .map((g) => ({ agents: g.agents.filter((a) => a === "*" || ours(a)), rules: g.rules.slice(0, 2000).map((r) => ({ allow: r.allow, path: r.path.slice(0, 500) })), delay: g.delay }));
 
+/** The dial config/pipeline.json robots.on_refused: "enforce" or (anything else, or no file) "report". */
+export function onRefusedDial(path = join(ROOT, "config", "pipeline.json")) {
+  try { return JSON.parse(readFileSync(path, "utf8")).robots.on_refused === "enforce" ? "enforce" : "report"; } catch { return "report"; }
+}
+
 /** A gate with its own cache and pacing. file: where answers are kept between runs ("" = this process only). */
-export function createGate({ fetchImpl, file = "", now = Date.now, sleep = (ms) => new Promise((r) => setTimeout(r, ms)), log = console.warn, budgetMs = BUDGET_MS } = {}) {
+export function createGate({ fetchImpl, file = "", now = Date.now, sleep = (ms) => new Promise((r) => setTimeout(r, ms)), log = console.warn, budgetMs = BUDGET_MS, onRefused = "report" } = {}) {
+  let refusedMode = onRefused;
   const cache = new Map(), asked = new Map(), next = new Map();
-  const stats = { hosts: new Set(), excluded: new Map(), waiting: new Map() };
+  const stats = { hosts: new Set(), excluded: new Map(), unenforced: new Map(), waiting: new Map() };
   let loaded = false, dirty = 0, savedAt = 0, deadline = 0, warned = false;
 
   const failOpen = (e) => {
@@ -166,7 +173,10 @@ export function createGate({ fetchImpl, file = "", now = Date.now, sleep = (ms) 
         if (!deadline) deadline = now() + budgetMs;
         const e = await entry(u.origin, ua || DEFAULT_UA);
         stats.hosts.add(host);
-        if (e.s === "refused") exclude(host, `${host} refuses automated readers (robots.txt answers ${e.code})`);
+        if (e.s === "refused") {
+          if (refusedMode === "enforce") exclude(host, `${host} refuses automated readers (robots.txt answers ${e.code})`);
+          stats.unenforced.set(host, `robots.txt refused, not enforced: ${host} answers ${e.code}`);
+        }
         if (e.s === "unreachable") exclude(host, `${host}/robots.txt could not be read (${e.why})`);
         let delay = 0;
         if (e.s === "ok") {
@@ -191,23 +201,30 @@ export function createGate({ fetchImpl, file = "", now = Date.now, sleep = (ms) 
     hold(url, ms) { try { const h = new URL(url).host; if (ms > 0) next.set(h, Math.max(next.get(h) || 0, now() + ms)); } catch (e) { failOpen(e); } },
     /** The run's time budget: a wait that would end after it is left to the next run. */
     setBudget(ms) { if (ms > 0) deadline = now() + ms; },
+    /** A collector that has always skipped refused hosts keeps doing so, whatever the dial says (ics.mjs). */
+    enforceRefused() { refusedMode = "enforce"; },
     save,
     stats,
     onFile: () => cache.size,
   };
 }
 
-/** Pure: data/status.json's `robots` block after a run of `job`; null when nothing about exclusions changed. */
+/** Pure: data/status.json's `robots` block after a run of `job`; null when nothing about it changed. Two lists:
+ *  `excluded` (not asked) and `refused_not_enforced` (robots.txt answered 401 or 403; asked all the same). */
 export function statusBlock(prev, job, stats, onFile, today) {
-  const was = (prev && prev.excluded) || {}, excluded = {};
-  for (const [host, v] of Object.entries(was)) {
-    if (v.job === job && stats.hosts.has(host) && !stats.excluded.has(host)) continue;           // read again: back in
-    if (Date.parse(today) - Date.parse(v.seen) <= 8 * 864e5) excluded[host] = v;
-  }
-  for (const [host, why] of stats.excluded) excluded[host] = { why: why.slice(0, 100), job, since: (was[host] && was[host].since) || today, seen: today };
-  const hosts = Object.keys(excluded).sort();
+  const merge = (old, now) => {
+    const was = old || {}, kept = {};
+    for (const [host, v] of Object.entries(was)) {
+      if (v.job === job && stats.hosts.has(host) && !now.has(host)) continue;                    // no longer so
+      if (Date.parse(today) - Date.parse(v.seen) <= 8 * 864e5) kept[host] = v;
+    }
+    for (const [host, why] of now) kept[host] = { why: why.slice(0, 100), job, since: (was[host] && was[host].since) || today, seen: today };
+    const hosts = Object.keys(kept).sort();
+    return { n: hosts.length, list: Object.fromEntries(hosts.slice(0, 1000).map((h) => [h, kept[h]])) };
+  };
+  const out = merge(prev && prev.excluded, stats.excluded), soft = merge(prev && prev.refused_not_enforced, stats.unenforced || new Map());
   const waiting = [...new Set([...((prev && prev.waiting) || []).filter((w) => !w.startsWith(`${job}: `)), ...[...stats.waiting].map(([h, w]) => `${job}: ${h} (${w.n})`)])].sort().slice(0, 40);
-  const block = { excluded_hosts: hosts.length, hosts_on_file: Math.max(onFile, (prev && prev.hosts_on_file) || 0), excluded: Object.fromEntries(hosts.slice(0, 1000).map((h) => [h, excluded[h]])), waiting };
+  const block = { excluded_hosts: out.n, refused_not_enforced_hosts: soft.n, hosts_on_file: Math.max(onFile, (prev && prev.hosts_on_file) || 0), excluded: out.list, refused_not_enforced: soft.list, waiting };
   return JSON.stringify(block) === JSON.stringify(prev || null) ? null : block;
 }
 
@@ -217,6 +234,7 @@ function report(gate) {
   if (!stats.hosts.size) return;
   const job = basename(process.argv[1], ".mjs");
   if (stats.excluded.size) console.error(`robots: ${stats.excluded.size} of ${stats.hosts.size} host(s) kept out this run: ${[...stats.excluded.values()].slice(0, 25).join("; ")}${stats.excluded.size > 25 ? "; ..." : ""}`);
+  if (stats.unenforced.size) console.error(`robots: ${stats.unenforced.size} host(s) robots.txt refused, not enforced: ${[...stats.unenforced.keys()].slice(0, 25).join(", ")}${stats.unenforced.size > 25 ? ", ..." : ""}`);
   if (stats.waiting.size) console.error(`robots: requests left for the next run (Crawl-delay or Retry-After): ${[...stats.waiting].map(([h, w]) => `${h} ${w.n}`).join(", ")}`);
   if (!existsSync(join(DATA, "status.json"))) return;
   const st = readStatus(), block = statusBlock(st.robots, job, stats, gate.onFile(), new Date().toISOString().slice(0, 10));
@@ -228,7 +246,7 @@ let shared = null;
 export function defaultGate() {
   if (shared) return shared;
   const run = isRun();
-  shared = createGate({ file: process.env.ROBOTS_CACHE || (run ? join(ROOT, "cache", "robots.json") : "") });
+  shared = createGate({ onRefused: onRefusedDial(), file: process.env.ROBOTS_CACHE || (run ? join(ROOT, "cache", "robots.json") : "") });
   if (run) process.on("exit", () => { try { report(shared); } catch (e) { console.warn(`robots: the run's report could not be written: ${String((e && e.message) || e).slice(0, 160)}`); } });
   return shared;
 }

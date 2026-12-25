@@ -131,13 +131,13 @@ export function carry(problems, prev, now = Date.now()) {
   return problems.map((p) => { const since = (was.get(p.id) && was.get(p.id).since) || at; return { ...p, since, over: p.level !== "info" && (now - Date.parse(since)) / 6e4 >= (p.threshold_min || 0) }; });
 }
 
-/** Pure: what the collectors' robots gate (scripts/lib/robots.mjs) keeps out, from data/status.json's `robots` block.
- *  Information, not a fault: it is the site's wish, so no issue is opened. */
+/** Pure: what the collectors' robots gate (scripts/lib/robots.mjs) keeps out, and the hosts whose robots.txt answers 401
+ *  or 403 without that being enforced, from data/status.json's `robots` block. Information, not a fault. */
 export function robotsProblems(r) {
-  const hosts = Object.keys((r && r.excluded) || {});
-  if (!hosts.length) return [];
-  const refused = hosts.filter((h) => /refuses|disallows/.test(r.excluded[h].why)).length;
-  return [{ id: "robots-excluded", level: "info", threshold_min: 0, text: `robots.txt keeps the collectors out of ${r.excluded_hosts} of ${r.hosts_on_file || "?"} host(s) on file (${refused} by a rule or refusal, ${hosts.length - refused} unreadable): ${hosts.slice(0, 8).join(", ")}${hosts.length > 8 ? ", ..." : ""} (data/status.json "robots")` }];
+  const out = Object.keys((r && r.excluded) || {}), soft = Object.keys((r && r.refused_not_enforced) || {});
+  if (!out.length && !soft.length) return [];
+  const names = (h) => (h.length ? ` (${h.slice(0, 8).join(", ")}${h.length > 8 ? ", ..." : ""})` : "");
+  return [{ id: "robots-excluded", level: "info", threshold_min: 0, text: `robots.txt, of ${r.hosts_on_file || "?"} host(s) on file: ${r.excluded_hosts || 0} excluded${names(out)}; ${r.refused_not_enforced_hosts || 0} robots.txt refused, not enforced${names(soft)} (data/status.json "robots"; dial config/pipeline.json robots.on_refused)` }];
 }
 
 /** Pure: what to do on GitHub. problems: carried problems; issues: open issues with the label ([{number, body, updated_at}]).

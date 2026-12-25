@@ -26,7 +26,7 @@ refusal handling. Nothing is signed until the steps below are done.
 | Answer to `/robots.txt` | What happens |
 | --- | --- |
 | 2xx | Obeyed: the path must be allowed for CyberView (a group naming `cyberview...`) and for `*`; longest match, Allow on a tie, `*` and `$`. `Crawl-delay` spaces that host's requests |
-| 401, 403 | Refusal of automated readers: nothing on the host is asked |
+| 401, 403 | The dial `robots.on_refused` in `config/pipeline.json`. `report` (default): requests go on, as RFC 9309 allows for a 4xx, and the host is listed as "robots.txt refused, not enforced". `enforce`: nothing on the host is asked and it backs off. The industrial advisories (`ics.mjs`) always enforce, as before; so does admitting a new feed |
 | 404, 410, any other 4xx except 429 | No restrictions |
 | 429, 5xx, no reply | The last good copy; with none, the host is skipped this run and tried again the next |
 
@@ -34,7 +34,7 @@ refusal handling. Nothing is signed until the steps below are done.
   content, so nothing is committed). Runs outside GitHub Actions (the research loop's cloud sessions) have their own copy
   for as long as the session lives.
 - A request a Crawl-delay or Retry-After would push past the run's time budget waits for the next run and is reported.
-- A 401 or 403 to a request is never retried in the run and never followed by another method or user-agent. 429 and 503
+- A 401 or 403 to a data request is never retried in the run and never followed by another method or user-agent. 429 and 503
   wait for Retry-After when it is given.
 - A kept-out source is recorded as that source's error (so it backs off and shows like any failing source), printed by the
   run, and listed in `data/status.json` `robots`.
@@ -85,7 +85,8 @@ Cloudflare's [verified bot policy](https://developers.cloudflare.com/bots/concep
   applies.
 - **The bot must obey `robots.txt` and crawl-delay.** Enforced on every run; see "What the collectors obey" below. After
   the first run on GitHub, read `robots` in `data/status.json` (also listed on the status page as `robots-excluded`): it
-  says which hosts are now kept out. That share cannot be known before that run.
+  says which hosts are now kept out, and which answered robots.txt with 401 or 403 without that being enforced. Neither can be
+  known before that run; then decide whether to set `robots.on_refused` to `enforce`.
 - The public page about the bot must agree with the privacy policy and terms. Read them together once.
 
 ## References

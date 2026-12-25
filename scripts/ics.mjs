@@ -28,7 +28,7 @@ import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { DATA, ROOT, readJson, writeJson, nowIso, readStatus } from "./lib/store.mjs";
 import { get } from "./lib/net.mjs";
-import { parseRobots, selectGroup, robotsAllows as allows } from "./lib/robots.mjs";
+import { defaultGate, parseRobots, selectGroup, robotsAllows as allows } from "./lib/robots.mjs";
 
 export const OUT = join(DATA, "ics", "advisories.json");
 const UA_NAME = "cyberview-feeds";
@@ -397,6 +397,7 @@ async function main() {
   const cmd = process.argv[2] && !process.argv[2].startsWith("--") ? process.argv[2] : "collect";
   if (cmd === "status") return status();
   if (cmd !== "collect") { console.error("usage: ics.mjs [collect] [--no-leads] [--dry] | status"); process.exit(1); }
+  defaultGate().enforceRefused();   // this collector has always skipped a host whose robots.txt answers 401 or 403
   const r = await collect({ leads: !process.argv.includes("--no-leads"), dry: process.argv.includes("--dry") });
   if (r && Object.values(r.sources).every((h) => !h.ok)) process.exit(1);
 }

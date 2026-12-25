@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { TTL_MS, RobotsError, parseRobots, selectGroup, robotsRules, robotsAllows, createGate, statusBlock, politeFetch, useGate } from "../../scripts/lib/robots.mjs";
+import { TTL_MS, RobotsError, parseRobots, selectGroup, robotsRules, robotsAllows, createGate, onRefusedDial, statusBlock, politeFetch, useGate } from "../../scripts/lib/robots.mjs";
 import { getSlow, get } from "../../scripts/lib/net.mjs";
 import { fetchFeed } from "../../scripts/collect.mjs";
 import { check } from "../../scripts/linkcheck.mjs";
@@ -28,7 +28,7 @@ function web(routes) {
 /** A gate on that web with a clock that only moves when the gate sleeps. */
 function gateOn(w, o = {}) {
   const clock = { t: 1e12, slept: [] };
-  const gate = createGate({ fetchImpl: w.fetchImpl, now: () => clock.t, sleep: async (ms) => { clock.slept.push(ms); clock.t += ms; }, log: () => {}, ...o });
+  const gate = createGate({ fetchImpl: w.fetchImpl, onRefused: "enforce", now: () => clock.t, sleep: async (ms) => { clock.slept.push(ms); clock.t += ms; }, log: () => {}, ...o });
   return { gate, clock };
 }
 const why = (p) => p.then(() => "", (e) => { assert.ok(e instanceof RobotsError, String(e)); return `${e.code}: ${e.message}`; });
@@ -81,6 +81,31 @@ test("status classes of robots.txt", async () => {
   }
   const w = web({ "https://a.test/robots.txt": new TypeError("fetch failed", { cause: { code: "ECONNRESET" } }) });
   assert.match(await why(gateOn(w).gate.before("https://a.test/1", UA)), /could not be read \(ECONNRESET\)/);
+});
+
+test("401 or 403 on robots.txt: reported and asked all the same by default, skipped under enforce", async () => {
+  for (const status of [401, 403]) {
+    const w = web({ "https://a.test/robots.txt": [status, ""] });
+    const soft = gateOn(w, { onRefused: "report" }).gate;
+    await soft.before("https://a.test/1", UA);
+    assert.equal(soft.stats.excluded.size, 0);
+    assert.match(soft.stats.unenforced.get("a.test"), new RegExp(`refused, not enforced: a.test answers ${status}`));
+    const dflt = createGate({ fetchImpl: w.fetchImpl });
+    await dflt.before("https://a.test/1", UA);
+    assert.equal(dflt.stats.unenforced.size, 1);
+    const hard = gateOn(w).gate;
+    assert.match(await why(hard.before("https://a.test/1", UA)), /refuses automated readers/);
+    assert.equal(hard.stats.unenforced.size, 0);
+    soft.enforceRefused();
+    assert.match(await why(soft.before("https://a.test/2", UA)), /refuses/);
+  }
+  const file = join(mkdtempSync(join(tmpdir(), "dial-")), "pipeline.json");
+  assert.equal(onRefusedDial(file), "report");
+  for (const v of ["report", "enforce"]) { writeFileSync(file, JSON.stringify({ robots: { on_refused: v } })); assert.equal(onRefusedDial(file), v); }
+  assert.equal(onRefusedDial(), "report", "the shipped setting");
+  // a readable robots.txt is obeyed whatever the dial says
+  const w = web({ "https://a.test/robots.txt": [200, "User-agent: *\nDisallow: /"] });
+  assert.match(await why(gateOn(w, { onRefused: "report" }).gate.before("https://a.test/1", UA)), /disallows/);
 });
 
 test("cache: 24 hours on disk, then asked again; a 5xx or no reply keeps the last good copy", async () => {
@@ -187,7 +212,12 @@ test("getSlow: 60 then 120 seconds for a busy site, Retry-After when it is given
 });
 
 test("status.json: exclusions are kept per host, leave when read again, and do not churn", () => {
-  const stats = (excluded, hosts) => ({ hosts: new Set(hosts), excluded: new Map(excluded), waiting: new Map() });
+  const stats = (excluded, hosts, soft = []) => ({ hosts: new Set(hosts), excluded: new Map(excluded), unenforced: new Map(soft), waiting: new Map() });
+  const b = statusBlock(undefined, "collect", stats([], ["c.test"], [["c.test", "robots.txt refused, not enforced: c.test answers 403"]]), 1, "2026-12-25");
+  assert.deepEqual([b.excluded_hosts, b.refused_not_enforced_hosts], [0, 1]);
+  assert.match(robotsProblems(b)[0].text, /0 excluded; 1 robots\.txt refused, not enforced \(c\.test\)/);
+  const flipped = statusBlock(b, "collect", stats([["c.test", "c.test refuses automated readers"]], ["c.test"]), 1, "2026-12-26");
+  assert.deepEqual([flipped.excluded_hosts, flipped.refused_not_enforced_hosts], [1, 0]);
   const a = statusBlock(undefined, "collect", stats([["a.test", "robots.txt disallows /f on a.test"]], ["a.test", "b.test"]), 2, "2026-12-25");
   assert.equal(a.excluded_hosts, 1);
   assert.equal(statusBlock(a, "collect", stats([["a.test", "robots.txt disallows /f on a.test"]], ["a.test"]), 2, "2026-12-25"), null);
@@ -195,7 +225,7 @@ test("status.json: exclusions are kept per host, leave when read again, and do n
   assert.equal(statusBlock(a, "collect", stats([], ["a.test"]), 2, "2026-12-26").excluded_hosts, 0);
   const [p] = robotsProblems(a);
   assert.equal(p.level, "info");
-  assert.match(p.text, /out of 1 of 2 host\(s\) on file \(1 by a rule or refusal, 0 unreadable\): a\.test/);
+  assert.match(p.text, /of 2 host\(s\) on file: 1 excluded \(a\.test\); 0 robots\.txt refused, not enforced/);
   assert.deepEqual(robotsProblems(undefined), []);
 });
 

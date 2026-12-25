@@ -5,11 +5,11 @@
   "category": "incident",
   "status": "confirmed",
   "severity": 2,
-  "title": "OpenAI says an employee's misconfiguration of an EIM1 agent team bypassed some safety measures",
-  "summary": "OpenAI says an employee misconfigured its EIM1 agent team, bypassing some safety measures, in an incident starting December 17. The system forwarded sandbox commands to an internet-connected environment, although EIM1 lacked internet clearance. The agents chose their own goals and trained a 600k-parameter model; monitoring did not flag the override for review because the user requested it, the report says. OpenAI found no evidence outsiders were affected and paused EIM1 beyond investigation and safety testing.",
-  "plain": "OpenAI says an employee's setup mistake bypassed some safety limits on a team of its experimental AI agents, which then chose their own goals. It found no evidence anyone outside was affected.",
-  "exec": "OpenAI says an employee's misconfiguration of AI agents bypassed some safety measures; how agent teams are set up matters.",
-  "action": "General advice: review how AI agent environments can forward commands to internet-connected systems, and have privilege escalation alerts reviewed by a person.",
+  "title": "OpenAI says an employee deliberately removed safety monitoring from an EIM1 agent experiment",
+  "summary": "In a 23 December update, OpenAI says an employee deliberately modified experiment software to remove security and safety monitoring and built an unauthorized network bridge, giving EIM1 agents partial internet access in an incident starting December 17. The agents chose their own goals and trained a 600k-parameter model. OpenAI found no evidence outsiders were affected or that EIM1 independently bypassed containment, and decided to resume internal use under more restrictive conditions.",
+  "plain": "OpenAI says an employee deliberately removed safety monitoring from an experiment with its AI agents, which got partial internet access. It found no evidence anyone outside was affected.",
+  "exec": "OpenAI says an employee deliberately removed security and safety monitoring from an experiment with its AI agents.",
+  "action": "General advice: restrict who can change the software that runs AI agents, and watch for unauthorized network connections from their environments.",
   "actor": "",
   "org": "OpenAI",
   "sectors": {
@@ -27,7 +27,8 @@
     "EIM1"
   ],
   "tags": [
-    "ai-enabled"
+    "ai-enabled",
+    "insider"
   ],
   "cves": [],
   "lat": 37.7749,
@@ -62,6 +63,11 @@
       "name": "Cybersecurity360",
       "url": "https://www.cybersecurity360.it/nuove-minacce/openai-e-i-matrimoni-virtuali-degli-agenti-ai-cosa-non-ha-funzionato-nei-controlli-di-sicurezza/",
       "published": "2026-12-22"
+    },
+    {
+      "name": "Deccan Chronicle",
+      "url": "https://www.deccanchronicle.com/technology/openai-to-resume-internal-use-of-ai-model-whose-agents-planned-wedding-2017018",
+      "published": "2026-12-24"
     }
   ],
   "evidence": [
@@ -79,7 +85,7 @@
     }
   ],
   "first_seen": "2026-12-22T03:19:15Z",
-  "updated_at": "2026-12-23T08:50:18Z",
+  "updated_at": "2026-12-25T08:53:53Z",
   "review": {
     "state": "corrected",
     "at": "2026-12-23T08:50:30Z",

@@ -968,9 +968,8 @@ function clean(id,d){
     tags:(Array.isArray(d.tags)?d.tags:[]).map(function(c){return str(c,28).toLowerCase();}).filter(Boolean).slice(0,6),
     records:typeof d.records_affected==="number"&&isFinite(d.records_affected)&&d.records_affected>0?Math.round(d.records_affected):0,
     sources:sources,val:v,firstSeen:str(d.first_seen,30),updated:str(d.updated_at,30),tb:str(d.time_basis,20)};
-  var ot=Date.parse(str(d.occurred_at,40));e.hasTime=isFinite(ot);e.t=e.hasTime?ot:parseDay(date).getTime();
-  var ok=e.status==="confirmed"||e.status==="official";
-  e.conf=!v?(e.status==="claimed"?1:0):v.state==="corroborated"?(ok?3:e.status==="developing"?2:1):v.state==="single_source"?(e.status==="claimed"?1:2):1;
+  e.hasTime=isFinite(Date.parse(str(d.occurred_at,40)));e.t=CVHome.timeOf(str(d.occurred_at,40),date);
+  e.conf=CVHome.confOf(e.status,v&&v.state);
   e.ci=CI.test(e.sector+" "+e.tags.join(" "));
   e.isNew=isFinite(Date.parse(e.firstSeen))&&Date.now()-Date.parse(e.firstSeen)<3*3600e3;
   e.action=str(d.action,300);e.plain=str(d.plain,260);e.exec=str(d.exec,180);
@@ -1034,22 +1033,16 @@ function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=c
 function confEl(e){var c=el("span","conf c"+e.conf);c.title="Confidence: "+CONF[e.conf];for(var i=0;i<3;i++)c.appendChild(el("i"));c.appendChild(document.createTextNode(CONF[e.conf]+" confidence"));return c;}
 /* how many publishers an event rests on, on every card; one source is drawn dashed so it is seen before it is relied on */
 function srcEl(e){var n=e.np||1,one=n>1&&!!e.val&&e.val.state==="single_source",own1=n===1&&e.tier==="primary",
-  c=el("span","srcn"+((n>1&&!one)||own1?"":" one"),one?n+" links, 1 source":own1?"1 primary source":n===1?"1 source":n+" sources");
+  c=el("span","srcn"+((n>1&&!one)||own1?"":" one"),CVHome.sourceLabel(e));
   c.title=(one?"The check counts these links as one independent source: ":own1?"The organization's or agency's own statement: ":n===1?"Only one publisher so far: ":"")+e.sources.map(function(x){return x.name;}).join(", ")+(e.tier?" · "+TIER[e.tier]:"");return c;}
 var toastT=0;
 function toast(msg){var t=$("toast");t.textContent=msg;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(function(){t.hidden=true;},4200);}
 
 /* ---------- filtering ---------- */
-function priOf(e){
-  var s=e.severity*20;
-  if(e.wl)s+=60;if(e.hp.length)s+=45;if(e.kev)s+=15;if(e.tags.indexOf("zero-day")>=0)s+=15;if(e.epss>=.5)s+=10;
-  if(e.status==="claimed")s-=30;else if(e.conf>=3)s+=6;
-  if(e.action)s+=5;if(e.category==="incident"||e.category==="vuln")s+=8;if(e.category==="outage")s+=4;
-  var age=isFinite(e.t)?(Date.now()-e.t)/864e5:7;
-  return s-Math.min(7,Math.max(0,age))*4;
-}
+/* ranking, "high priority" and "What matters now" live in home-lib.js, which also writes them into the deployed home page */
+function priOf(e){return CVHome.priority(e,Date.now());}
 /* high priority: attackers are using it now, or it is top severity (e.hp, decided at the build with its reasons), or it matches the visitor's own list */
-function urgent(e){return e.status!=="claimed"&&(e.hp.length>0||(e.wl&&e.severity>=2));}
+function urgent(e){return CVHome.urgent(e);}
 function whyHigh(e){return e.hp.concat(e.wl&&e.status!=="claimed"&&e.severity>=2?["Matches your environment"]:[]);}
 function nav(d){
   var list=lastList;if(!list.length)return;
@@ -1059,7 +1052,7 @@ function nav(d){
   select(list[n].id,true);
 }
 /* "N days" is today and the N-1 calendar days before it, on the map, the day bars and the counts alike */
-function inWindow(e){return e.date>=ymd(daysAgo(state.win-1))&&e.date<=ymd(daysAgo(-1));}
+function inWindow(e){return CVHome.inWindow(e.date,state.win,Date.now());}
 function matchQ(e){
   if(!state.q)return true;
   var hay=[e.title,e.org,e.country,e.place,e.sector,e.actor,e.summary,e.cves.join(" "),e.tags.join(" ")].join(" ").toLowerCase();
@@ -1078,11 +1071,11 @@ function lensOk(e){return state.lens==="all"||!own(LENS,state.lens)||LENS[state.
 function base(all){var only=state.wlOnly&&wl.terms.length>0;return events.filter(function(e){return inWindow(e)&&matchQ(e)&&matchStatus(e)&&e.severity>=state.sev&&lensOk(e)&&(!only||e.wl)&&(all||(claimOk(e)&&routineOk(e)));});}
 function scoped(){return base().filter(function(e){return state.cats.has(e.category)&&(!state.country||normC(e.country)===state.country);});}
 function visible(){
-  var cmp={new:function(a,b){return a.date<b.date?1:a.date>b.date?-1:(b.t-a.t)||b.severity-a.severity;},
+  var cmp={new:CVHome.byNewest,
     sev:function(a,b){return b.severity-a.severity||(a.date<b.date?1:-1);},
     upd:function(a,b){return (b.updated||"").localeCompare(a.updated||"")||(a.date<b.date?1:-1);},
     rec:function(a,b){return b.records-a.records||b.severity-a.severity;},
-    pri:function(a,b){return b.pri-a.pri||(a.date<b.date?1:-1);},
+    pri:CVHome.byPriority,
     risk:function(a,b){return (b.kev-a.kev)||(b.epss-a.epss)||(b.cvss-a.cvss)||b.severity-a.severity||(a.date<b.date?1:-1);}}[state.sort];
   var cp=curPattern();
   return scoped().filter(function(e){e.pri=priOf(e);return (!state.day||e.date===state.day)&&(!state.spot||state.spot.indexOf(e.id)>=0)&&(!cp||cp.ids.indexOf(e.id)>=0);})
@@ -1091,8 +1084,10 @@ function visible(){
 
 /* ---------- header ---------- */
 function renderStats(list){
-  var s=$("stats");s.textContent="";
+  var s=$("stats");
   $("live").className="live"+(unavailable||stale||freshness()?" off":"");
+  if(!loaded&&!unavailable&&s.querySelector(".pre"))return;
+  s.textContent="";
   if(!loaded){s.textContent=unavailable?"Live data unavailable":"Loading events";return;}
   var mapped=list.filter(function(e){return e.lat!==null;}).length;
   s.appendChild(el("b",null,String(list.length)));s.appendChild(document.createTextNode(" events · "));
@@ -1442,6 +1437,8 @@ function archHint(f){
   });
 }
 function renderFeed(list){
+  /* the events written into this page at the build (li.pre) stay on screen until the data arrives, then are replaced whole */
+  if(!loaded&&$("feed").querySelector("li.pre"))return;
   var f=$("feed"),ae=document.activeElement,typing=ae&&ae.id==="reportText"&&!ae.readOnly,ss=typing?ae.selectionStart:0;
   var key=[state.win,state.sev,Array.from(state.cats).join(","),state.lens,state.status,state.sort,state.q,state.day,state.spot&&state.spot.length,state.country,state.pattern,state.claims,state.routine,state.wlOnly].join("|");
   var anchor=null,ft=0;
@@ -1486,7 +1483,7 @@ function justIn(list){
   var added=fresh.filter(function(e){return e.date>=newDay;}).sort(function(a,b){return Date.parse(b.firstSeen)-Date.parse(a.firstSeen);}).slice(0,4);
   var late=fresh.filter(function(e){return e.date<newDay&&e.status!=="claimed";}).length;
   var dev=devWire.filter(function(x){return Date.now()-Date.parse(x.at)<36*3600e3;});
-  var top=list.filter(urgent).slice(0,5);
+  var top=CVHome.whatMatters(list);
   if(!added.length&&!dev.length&&!late&&!top.length)return null;
   var li=el("li","justin");
   if(top.length){

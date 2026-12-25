@@ -1,0 +1,188 @@
+[
+ {
+  "key": "taipower-disaster-outages",
+  "name": "Taipower disaster outage information",
+  "operator": "Taiwan Power Company",
+  "country": "TW",
+  "kind": "outages",
+  "urls": [
+   "https://service.taipower.com.tw/data/opendata/apply/file/d006012/001.xml",
+   "https://service.taipower.com.tw/data/opendata/apply/file/d006012/001.kml"
+  ],
+  "page": "https://data.gov.tw/en/datasets/44799",
+  "format": "XML, KML",
+  "fields": "Field names not listed on the dataset page; keywords mention disaster name and number of outages",
+  "evidence": "https://data.gov.tw/en/datasets/44799",
+  "terms_url": "https://data.gov.tw/en/datasets/44799",
+  "terms": "allowed",
+  "needs_key": false,
+  "confidence": "documented by the operator",
+  "covers": "about 15 million customers (estimate, not verified)",
+  "notes": "Open Government Data License v1.0. Refreshes hourly during disasters only, so empty or old in normal times. Taiwan is already covered only by a supply signal (taipower-supply)."
+ },
+ {
+  "key": "taipower-planned",
+  "name": "Taipower planned work outages",
+  "operator": "Taiwan Power Company",
+  "country": "TW",
+  "kind": "outages",
+  "urls": [
+   "https://service.taipower.com.tw/data/opendata/apply/file/d077004/001.zip"
+  ],
+  "page": "https://data.gov.tw/dataset/26144",
+  "format": "ZIP (inner table format may change)",
+  "fields": "Chinese column names: 營業區處 (branch), 請求號數 (request no.), 工作概述 (work), 第一次停電時間 / 第二次停電時間 (outage times), 停電範圍 (area), 查詢電話",
+  "evidence": "https://data.gov.tw/dataset/26144",
+  "terms_url": "https://data.gov.tw/dataset/26144",
+  "terms": "allowed",
+  "needs_key": false,
+  "confidence": "documented by the operator",
+  "covers": "about 15 million customers (estimate, not verified)",
+  "notes": "Open Government Data License v1.0, updated daily. Planned work only, no customer counts. Needs unzip."
+ },
+ {
+  "key": "pse-peak-hours",
+  "name": "PSE peak hours / Energy Compass (Godziny Szczytu)",
+  "operator": "Polskie Sieci Elektroenergetyczne",
+  "country": "PL",
+  "kind": "alerts",
+  "urls": [
+   "https://api.raporty.pse.pl/api"
+  ],
+  "page": "https://raporty.pse.pl",
+  "format": "JSON",
+  "fields": "Report id pdgsz; usage_fcst 0-3 (from recommended use to required limiting)",
+  "evidence": "https://api.raporty.pse.pl/EndpointsMap.pdf ; base URL: https://github.com/kwwaleszczynski-del/pse-opendata",
+  "terms_url": "",
+  "terms": "unknown",
+  "needs_key": false,
+  "confidence": "documented by the operator",
+  "covers": "national, about 18 million customers (estimate)",
+  "notes": "The full pdgsz URL was not seen written out: the listed URL is the API base, pdgsz is the report id from PSE's endpoint map. No key. A third-party README says PSE's reuse conditions allow free reuse with source and date named; PSE's own conditions page was not read."
+ },
+ {
+  "key": "stromgedacht",
+  "name": "StromGedacht grid status (Baden-Wuerttemberg)",
+  "operator": "TransnetBW",
+  "country": "DE",
+  "kind": "alerts",
+  "urls": [
+   "https://api.stromgedacht.de/v1/now",
+   "https://api.stromgedacht.de/v1/statesRelative",
+   "https://api.stromgedacht.de/v1/states"
+  ],
+  "page": "https://www.stromgedacht.de",
+  "format": "JSON (assumed from API docs)",
+  "fields": "Takes a postal code (PLZ) and returns the status; response field and parameter names not shown in the page text",
+  "evidence": "https://www.stromgedacht.de/api-docs",
+  "terms_url": "https://www.stromgedacht.de/api-docs",
+  "terms": "unknown",
+  "needs_key": false,
+  "confidence": "documented by the operator",
+  "covers": "about 11 million people (estimate)",
+  "notes": "No authentication mentioned. A Nutzungsbedingungen page is referenced but its text was not readable: check before connecting.",
+  "region": "Baden-Wuerttemberg"
+ },
+ {
+  "key": "semo-market-messages",
+  "name": "SEM-O system alert notices (Ireland and Northern Ireland)",
+  "operator": "SEMO (EirGrid and SONI)",
+  "country": "IE",
+  "kind": "alerts",
+  "urls": [
+   "https://www.sem-o.com/market-messages"
+  ],
+  "page": "https://www.sem-o.com/market-messages",
+  "format": "HTML (paginated ?page=N)",
+  "fields": "Title (e.g. System Alert (Amber) Notification), created date; detail page gives jurisdiction, effective and lifted times",
+  "evidence": "https://www.sem-o.com/market-messages",
+  "terms_url": "https://www.sem-o.com/disclaimer",
+  "terms": "silent",
+  "needs_key": false,
+  "confidence": "read the reply",
+  "covers": "about 3 million customers (estimate)",
+  "notes": "The list is mostly market notices: filter titles on Alert. Covers NI too. Disclaimer has no reuse terms, BUT eirgrid.ie's own disclaimer forbids republishing, and EirGrid co-runs SEM-O: owner or lead judgement before connecting. No RSS seen."
+ },
+ {
+  "key": "elektrodistribucija-mk",
+  "name": "Elektrodistribucija outage table (North Macedonia)",
+  "operator": "Elektrodistribucija (EVN)",
+  "country": "MK",
+  "kind": "outages",
+  "urls": [
+   "https://elektrodistribucija.mk/Grid/OutagesMap.aspx?lang=en-us"
+  ],
+  "page": "https://elektrodistribucija.mk/Grid/OutagesMap.aspx?lang=en-us",
+  "format": "HTML (ASP.NET; rows may load dynamically)",
+  "fields": "Outage Type, Settlement, Location, Start, End",
+  "evidence": "https://elektrodistribucija.mk/Grid/OutagesMap.aspx?lang=en-us",
+  "terms_url": "",
+  "terms": "unknown",
+  "needs_key": false,
+  "confidence": "seen in page source",
+  "covers": "about 900,000 customers (estimate)",
+  "notes": "Table was empty in the fetched copy. No terms-of-use link seen."
+ },
+ {
+  "key": "eac-cyprus",
+  "name": "EAC faults and scheduled interruptions",
+  "operator": "Electricity Authority of Cyprus",
+  "country": "CY",
+  "kind": "outages",
+  "urls": [
+   "https://eac.com.cy/EN/RegulatedActivities/Distribution/PowerInterruptions/Pages/Faultsandscheduledinterruptions.aspx?District=0"
+  ],
+  "page": "https://eac.com.cy/EN/RegulatedActivities/Distribution/PowerInterruptions/Pages/Faultsandscheduledinterruptions.aspx?District=0",
+  "format": "HTML",
+  "fields": "Town/Village, Area, Part of area, Interruption time, Estimated restoration",
+  "evidence": "same as urls[0]",
+  "terms_url": "",
+  "terms": "unknown",
+  "needs_key": false,
+  "confidence": "read the reply",
+  "covers": "about 600,000 customers (estimate)",
+  "notes": "The copy the fetch service returned showed December 2024 entries (age of copy unknown): confirm the page is current. No terms link seen. No customer counts."
+ },
+ {
+  "key": "enemalta",
+  "name": "Enemalta outage map and planned outages",
+  "operator": "Enemalta plc",
+  "country": "MT",
+  "kind": "outages",
+  "urls": [
+   "https://enemalta.com.mt/Planned-Outages6.php",
+   "https://enemalta.com.mt/map/"
+  ],
+  "page": "https://enemalta.com.mt/map/",
+  "format": "HTML",
+  "fields": "Planned list: City, From, To, streets affected. Map: last-updated time, planned and high-voltage outage areas (loaded by script, data URL not found)",
+  "evidence": "https://enemalta.com.mt/map/",
+  "terms_url": "https://enemalta.com.mt/terms-of-use/",
+  "terms": "allowed",
+  "needs_key": false,
+  "confidence": "read the reply",
+  "covers": "about 300,000 customers (estimate)",
+  "notes": "Reuse allowed for personal and non-commercial public use, true copy, Enemalta named as source. Map showed last update 25 Dec 2026."
+ },
+ {
+  "key": "efl-fiji",
+  "name": "Energy Fiji planned and unplanned outages",
+  "operator": "Energy Fiji Limited",
+  "country": "FJ",
+  "kind": "outages",
+  "urls": [
+   "https://efl.com.fj/about-us/outages-disruptions/unplanned-outages/",
+   "https://efl.com.fj/about-us/outages-disruptions/planned-outages/"
+  ],
+  "page": "https://efl.com.fj/outages-disruptions/",
+  "format": "HTML tables",
+  "fields": "Unplanned: Region, Area, Start, Estimated Restoration, Reason. Planned: Region, Area, Start Time, End Time",
+  "evidence": "same as urls",
+  "terms_url": "https://efl.com.fj/disclaimer",
+  "terms": "silent",
+  "needs_key": false,
+  "confidence": "read the reply",
+  "covers": "about 200,000 customers (estimate)",
+  "notes": "Planned page is current (30-31 Dec 2026). Latest unplanned rows seen in the second part of the page were early Nov 2026; check ordering and freshness. No customer counts."
+ }
+]

@@ -1,0 +1,383 @@
+[
+ {
+  "key": "es-dgt",
+  "name": "DGT traffic cameras",
+  "operator": "Dirección General de Tráfico",
+  "country": "Spain",
+  "kind": "cameras",
+  "urls": [
+   "https://nap.dgt.es/datex2/v3/dgt/DevicePublication/camaras_datex2_v37.xml"
+  ],
+  "page": "https://nap.dgt.es/en/dataset/camaras-dgt-datex2-v3-7/resource/31f5727a-bbfe-4aa8-b1dc-d2fce1302e69",
+  "format": "XML (DATEX II v3)",
+  "fields": "Field names not read; DATEX II device publication with camera id, coordinates, image URL",
+  "evidence": "https://nap.dgt.es/en/dataset/camaras-dgt-datex2-v3-7/resource/31f5727a-bbfe-4aa8-b1dc-d2fce1302e69",
+  "terms_url": "https://nap.dgt.es/en/dataset/camaras-dgt-datex2-v3-7/resource/31f5727a-bbfe-4aa8-b1dc-d2fce1302e69",
+  "terms": "allowed",
+  "needs_key": false,
+  "confidence": "documented by the operator",
+  "covers": 1975,
+  "img_hosts": [
+   "etraffic.dgt.es"
+  ],
+  "img_example": "https://etraffic.dgt.es/camarasEtraffic/<id>.jpg",
+  "notes": "CC Attribution per NAP. Image host, pattern and count from https://github.com/bilawalsidhu/gods-eye-view/pull/1623. Excludes Catalonia and Basque Country roads (not verified)."
+ },
+ {
+  "key": "no-svv",
+  "name": "Statens vegvesen road cameras (OGC features)",
+  "operator": "Norwegian Public Roads Administration",
+  "country": "Norway",
+  "kind": "cameras",
+  "urls": [
+   "https://ogckart-sn1.atlas.vegvesen.no/ogc/features/v1/collections/datex_3_1:CctvSimple/items"
+  ],
+  "page": "https://www.vegvesen.no/en/about-us/about-us/open-data/datex/publications/cctv/",
+  "format": "GeoJSON (OGC API Features)",
+  "fields": "Field names not read",
+  "evidence": "https://github.com/bilawalsidhu/gods-eye-view/blob/main/DATA_SOURCES.md",
+  "terms_url": "https://data.norge.no/nlod/en/2.0",
+  "terms": "allowed",
+  "needs_key": false,
+  "confidence": "seen in page source",
+  "covers": "several hundred (unverified)",
+  "img_hosts": [
+   "kamera.atlas.vegvesen.no"
+  ],
+  "img_example": "https://kamera.atlas.vegvesen.no/api/images/<cameraId>",
+  "notes": "Currently OFF in CyberView because DATEX needs an account. This is a different, keyless endpoint reported by a third-party project; confirm it is meant for public reuse (it may be the map backend) before enabling. Items may be paged."
+ },
+ {
+  "key": "is-vegagerdin",
+  "name": "Vegagerðin road cameras",
+  "operator": "Icelandic Road and Coastal Administration",
+  "country": "Iceland",
+  "kind": "cameras",
+  "urls": [
+   "https://gagnaveita.vegagerdin.is/api/vefmyndavelar2014_1"
+  ],
+  "page": "https://umferdin.is/en/definitions",
+  "format": "JSON",
+  "fields": "Maelist_nr, Myndavel (name), Vegheiti, NrVegur, Skyring (view), Slod (image URL), Breidd (lat), Lengd (lon)",
+  "evidence": "https://gagnaveita.vegagerdin.is/api/vefmyndavelar2014_1",
+  "terms_url": "https://www.vegagerdin.is/vegagerdin/gagnasafn/vefthjonustur/terms-and-conditions",
+  "terms": "allowed",
+  "needs_key": false,
+  "confidence": "read the reply",
+  "covers": 499,
+  "img_hosts": [
+   "www.vegagerdin.is"
+  ],
+  "img_example": "https://www.vegagerdin.is/vgdata/vefmyndavelar/hellisheidi_1.jpg",
+  "notes": "CC BY 4.0; attribution must name IRCA, dataset, date obtained and licence. 499 views at 166 stations per https://github.com/bilawalsidhu/gods-eye-view/pull/1617. Maelist_nr repeats per station, so id from image file stem."
+ },
+ {
+  "key": "lt-eismoinfo",
+  "name": "Via Lietuva road cameras",
+  "operator": "Via Lietuva",
+  "country": "Lithuania",
+  "kind": "cameras",
+  "urls": [],
+  "page": "https://eismoinfo.lt/",
+  "format": "JSON",
+  "fields": "Camera table (eismoinfo-backend/camera-info-table) joined by id to layer-static-features/VKR; image at image-provider/camera/last?id=…",
+  "evidence": "https://github.com/bilawalsidhu/gods-eye-view/blob/main/DATA_SOURCES.md",
+  "terms_url": "https://eismoinfo.lt/eismoinfo-backend/content?id=44",
+  "terms": "allowed",
+  "needs_key": false,
+  "confidence": "seen in page source",
+  "covers": 300,
+  "img_hosts": [
+   "eismoinfo.lt"
+  ],
+  "img_example": "eismoinfo.lt image-provider/camera/last?id=<id>",
+  "notes": "Full URLs were not printed on any page read; paths above are as written in DATA_SOURCES.md (lead should confirm prefix https://eismoinfo.lt/). Terms quoted in https://github.com/simplifaisoul/osiris/pull/265 allow reuse with credit. Image URL uses a query string: CyberView imgAllowed() rejects u.search, so code change needed."
+ },
+ {
+  "key": "sg-lta",
+  "name": "LTA traffic images",
+  "operator": "Land Transport Authority via data.gov.sg",
+  "country": "Singapore",
+  "kind": "cameras",
+  "urls": [
+   "https://api.data.gov.sg/v1/transport/traffic-images"
+  ],
+  "page": "https://data.gov.sg/datasets/d_6cdb6b405b25aaaacbaf7689bcc6fae0/view",
+  "format": "JSON",
+  "fields": "items[].timestamp, items[].cameras[]: camera_id, timestamp, image, image_metadata{height,width,md5}; location per camera not shown on page read",
+  "evidence": "https://ddum-sutd.github.io/Image-based%20vehicle%20traffic%20monitoring/api.html",
+  "terms_url": "https://data.gov.sg/open-data-licence",
+  "terms": "allowed",
+  "needs_key": false,
+  "confidence": "search result only",
+  "covers": "about 90 (unverified)",
+  "img_hosts": [],
+  "img_example": "cameras[].image (host not read)",
+  "notes": "No key needed (key only raises rate limit). Licence requires attribution with link. Image URLs change every capture, so the relay lookup table would go stale: needs live lookup at relay time. Coordinates expected in a location field; verify."
+ },
+ {
+  "key": "tw-freeway",
+  "name": "Freeway Bureau CCTV",
+  "operator": "Freeway Bureau, MOTC",
+  "country": "Taiwan",
+  "kind": "cameras",
+  "urls": [
+   "https://tisvcloud.freeway.gov.tw/history/motc20/CCTV.xml"
+  ],
+  "page": "https://tisvcloud.freeway.gov.tw/",
+  "format": "XML (MOTC 2.0)",
+  "fields": "Field names not read; lists MJPEG stream URL per camera",
+  "evidence": "https://github.com/bilawalsidhu/gods-eye-view/blob/main/DATA_SOURCES.md",
+  "terms_url": "https://data.gov.tw/license",
+  "terms": "allowed",
+  "needs_key": false,
+  "confidence": "seen in page source",
+  "covers": "over 1000 (unverified)",
+  "img_hosts": [
+   "cctvn.freeway.gov.tw",
+   "cctvn5.freeway.gov.tw",
+   "cctvc.freeway.gov.tw",
+   "cctvs.freeway.gov.tw"
+  ],
+  "img_example": "/abs2mjpg/jpg?camera=N (cctvn, cctvn5, cctvc); /live-view/jpg/image.cgi?camera=N (cctvs)",
+  "notes": "Caveat: the list publishes video streams only; the still path is DERIVED by a third party (https://github.com/bilawalsidhu/gods-eye-view/pull/1237), not published by the operator. Owner should decide. Query string rejected by current imgAllowed()."
+ },
+ {
+  "key": "ee-tarktee",
+  "name": "Tark Tee road cameras",
+  "operator": "Estonian Transport Administration",
+  "country": "Estonia",
+  "kind": "cameras",
+  "urls": [
+   "https://tarktee.transpordiamet.ee/api/v1/datex/roadCameraLocations",
+   "https://tarktee.transpordiamet.ee/api/v1/datex/roadCameraImages"
+  ],
+  "page": "https://tarktee.transpordiamet.ee/",
+  "format": "DATEX (format not confirmed)",
+  "fields": "Two publications: locations and images, joined by id",
+  "evidence": "https://github.com/bilawalsidhu/gods-eye-view/blob/main/DATA_SOURCES.md",
+  "terms_url": "",
+  "terms": "unknown",
+  "needs_key": false,
+  "confidence": "seen in page source",
+  "covers": "over 100 (unverified)",
+  "img_hosts": [
+   "tarktee.transpordiamet.ee"
+  ],
+  "img_example": "https://tarktee.transpordiamet.ee/images/…",
+  "notes": "Terms not read. Image URLs may change per capture."
+ },
+ {
+  "key": "es-catalonia",
+  "name": "Catalonia traffic cameras",
+  "operator": "Servei Català de Trànsit",
+  "country": "Spain",
+  "kind": "cameras",
+  "urls": [
+   "https://www.gencat.cat/transit/opendata/cameres.xml"
+  ],
+  "page": "https://web.gencat.cat/ca/generalitat/dades-indicadors/dades-obertes/llicencies",
+  "format": "XML (WFS/GML)",
+  "fields": "Field names not read",
+  "evidence": "https://github.com/bilawalsidhu/gods-eye-view/blob/main/DATA_SOURCES.md",
+  "terms_url": "https://web.gencat.cat/ca/generalitat/dades-indicadors/dades-obertes/llicencies",
+  "terms": "unknown",
+  "needs_key": false,
+  "confidence": "seen in page source",
+  "covers": 135,
+  "img_hosts": [
+   "mct.gencat.cat",
+   "www.bcn.cat",
+   "emap.terrassa.cat"
+  ],
+  "img_example": "",
+  "notes": "135 per https://github.com/bilawalsidhu/gods-eye-view/pull/595, which also reports TLS failure with mct.gencat.cat under Node fetch and a redirect to http; check. Licence page not read.",
+  "region": "Catalonia"
+ },
+ {
+  "key": "es-euskadi",
+  "name": "Euskadi traffic cameras",
+  "operator": "Basque Government (Open Data Euskadi)",
+  "country": "Spain",
+  "kind": "cameras",
+  "urls": [
+   "https://opendata.euskadi.eus/contenidos/ds_localizaciones/camaras_trafico/opendata/camaras-trafico.geojson",
+   "https://opendata.euskadi.eus/api-traffic/?api=traffic"
+  ],
+  "page": "https://opendata.euskadi.eus/catalogo/-/camaras-de-trafico-de-euskadi/",
+  "format": "GeoJSON",
+  "fields": "Field names not read",
+  "evidence": "https://opendata.euskadi.eus/catalogo/-/camaras-de-trafico-de-euskadi/",
+  "terms_url": "https://creativecommons.org/licenses/by/4.0/",
+  "terms": "allowed",
+  "needs_key": false,
+  "confidence": "documented by the operator",
+  "covers": "unknown (likely 100+)",
+  "img_hosts": [],
+  "img_example": "",
+  "notes": "CC BY 4.0. Image hosts not read. The GeoJSON may be a static export; the api-traffic API may be fresher. A related dataset 'camaras-de-trafico-de-las-administraciones-publicas-de-euskadi' exists.",
+  "region": "Basque Country"
+ },
+ {
+  "key": "es-madrid",
+  "name": "Madrid city traffic cameras",
+  "operator": "Ayuntamiento de Madrid",
+  "country": "Spain",
+  "kind": "cameras",
+  "urls": [
+   "https://informo.madrid.es/informo/tmadrid/CCTV.kml"
+  ],
+  "page": "https://datos.gob.es/en/catalogo/l01280796-trafico-camaras1",
+  "format": "KML",
+  "fields": "Field names not read; placemarks with coordinates, image URL expected in description",
+  "evidence": "https://datos.gob.es/en/catalogo/l01280796-trafico-camaras1",
+  "terms_url": "https://creativecommons.org/licenses/by/4.0/legalcode.es",
+  "terms": "allowed",
+  "needs_key": false,
+  "confidence": "documented by the operator",
+  "covers": "about 200 (unverified)",
+  "img_hosts": [],
+  "img_example": "",
+  "notes": "CC BY 4.0. Image host not read.",
+  "region": "Madrid"
+ },
+ {
+  "key": "lu-cita",
+  "name": "CITA motorway cameras",
+  "operator": "Administration des ponts et chaussées / CITA",
+  "country": "Luxembourg",
+  "kind": "cameras",
+  "urls": [
+   "https://www.cita.lu/kml/cameras.kml"
+  ],
+  "page": "https://data.public.lu/en/datasets/cita-cameras-autoroute/",
+  "format": "KML",
+  "fields": "Placemarks with camera id and coordinates; image URL built from id",
+  "evidence": "https://github.com/bilawalsidhu/gods-eye-view/pull/2359",
+  "terms_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "terms": "allowed",
+  "needs_key": false,
+  "confidence": "seen in page source",
+  "covers": 94,
+  "img_hosts": [
+   "www.cita.lu"
+  ],
+  "img_example": "https://www.cita.lu/info_trafic/cameras/images/<file>",
+  "notes": "List is CC0; images carry no separate licence text. Some return a 'camera unavailable' image."
+ },
+ {
+  "key": "it-a22",
+  "name": "Autostrada del Brennero A22 webcams",
+  "operator": "Autostrada del Brennero (list via Open Data Hub South Tyrol)",
+  "country": "Italy",
+  "kind": "cameras",
+  "urls": [
+   "https://tourism.api.opendatahub.com/v1/WebcamInfo?source=a22"
+  ],
+  "page": "https://opendatahub.com/",
+  "format": "JSON",
+  "fields": "Field names not read",
+  "evidence": "https://github.com/bilawalsidhu/gods-eye-view/blob/main/DATA_SOURCES.md",
+  "terms_url": "",
+  "terms": "silent",
+  "needs_key": false,
+  "confidence": "seen in page source",
+  "covers": "tens (unverified)",
+  "img_hosts": [
+   "www.autobrennero.it"
+  ],
+  "img_example": "https://www.autobrennero.it/WebCamImg/km<N>.jpg",
+  "notes": "Records tagged CC0 by the public Open Data Hub, but the motorway operator publishes no image terms."
+ },
+ {
+  "key": "es-vitoria",
+  "name": "Vitoria-Gasteiz traffic cameras",
+  "operator": "Ayuntamiento de Vitoria-Gasteiz",
+  "country": "Spain",
+  "kind": "cameras",
+  "urls": [
+   "https://www.vitoria-gasteiz.org/c11-01w/cameras?action=list&format=GEOJSON"
+  ],
+  "page": "https://opendata.euskadi.eus/catalogo/-/camaras-trafico-tiempo-real/",
+  "format": "GeoJSON",
+  "fields": "Field names not read; image via ?action=get&id=<code>",
+  "evidence": "https://opendata.euskadi.eus/catalogo/-/camaras-trafico-tiempo-real/",
+  "terms_url": "https://creativecommons.org/licenses/by/4.0/",
+  "terms": "allowed",
+  "needs_key": false,
+  "confidence": "documented by the operator",
+  "covers": "tens (unverified)",
+  "img_hosts": [
+   "www.vitoria-gasteiz.org"
+  ],
+  "img_example": "https://www.vitoria-gasteiz.org/c11-01w/cameras?action=get&id=<code>",
+  "notes": "CC BY 4.0. Query-string images: needs change to imgAllowed().",
+  "region": "Basque Country"
+ },
+ {
+  "key": "pl-gdynia",
+  "name": "Gdynia traffic cameras",
+  "operator": "ZDiZ Gdynia",
+  "country": "Poland",
+  "kind": "cameras",
+  "urls": [
+   "https://api.zdiz.gdynia.pl/ri/rest/cameras",
+   "https://api.zdiz.gdynia.pl/ri/rest/camera_image_data?cameraId=11006"
+  ],
+  "page": "https://otwartedane.gdynia.pl/pl/dataset/lista-dostepnych-kamer",
+  "format": "JSON",
+  "fields": "Field names not read; second endpoint lists images per camera",
+  "evidence": "https://otwartedane.gdynia.pl/pl/dataset/lista-dostepnych-kamer/resource/098b4b6a-943e-45a4-b49d-0b3e3cf5a3e8",
+  "terms_url": "http://www.opendefinition.org/licenses/cc-by",
+  "terms": "allowed",
+  "needs_key": false,
+  "confidence": "documented by the operator",
+  "covers": "tens to hundreds (unverified)",
+  "img_hosts": [],
+  "img_example": "",
+  "notes": "CC BY. Second URL's example id is from the operator page. Check images are public stills and recent."
+ },
+ {
+  "key": "es-vigo",
+  "name": "Vigo traffic cameras",
+  "operator": "Concello de Vigo",
+  "country": "Spain",
+  "kind": "cameras",
+  "urls": [],
+  "page": "https://datos-ckan.vigo.org/dataset/t-camaras",
+  "format": "ArcGIS/CKAN",
+  "fields": "Layer 'camaras-trafico' on datos.vigo.org (full URL not read)",
+  "evidence": "https://github.com/bilawalsidhu/gods-eye-view/pull/783",
+  "terms_url": "https://datos-ckan.vigo.org/dataset/t-camaras",
+  "terms": "unknown",
+  "needs_key": false,
+  "confidence": "seen in page source",
+  "covers": 60,
+  "img_hosts": [
+   "camaras.vigo.org"
+  ],
+  "img_example": "http://camaras.vigo.org/camv2.php?id=1",
+  "notes": "Low priority: images over plain http (CyberView requires https) and licence for images disputed.",
+  "region": "Galicia"
+ },
+ {
+  "key": "fr-lyon",
+  "name": "Criter web cameras, Lyon",
+  "operator": "Métropole de Lyon",
+  "country": "France",
+  "kind": "cameras",
+  "urls": [],
+  "page": "https://www.data.gouv.fr/datasets/cameras-web-criter-de-la-metropole-de-lyon",
+  "format": "unknown",
+  "fields": "Not read",
+  "evidence": "https://www.data.gouv.fr/datasets/cameras-web-criter-de-la-metropole-de-lyon",
+  "terms_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence",
+  "terms": "allowed",
+  "needs_key": false,
+  "confidence": "documented by the operator",
+  "covers": "tens to hundreds (unverified)",
+  "img_hosts": [],
+  "img_example": "",
+  "notes": "Licence Ouverte 2.0. No download URL on the page read; lead should open it (likely data.grandlyon.com, unverified)."
+ }
+]

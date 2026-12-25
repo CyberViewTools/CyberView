@@ -1,0 +1,38 @@
+[
+ {
+  "key": "apg-peak-hours",
+  "name": "APG peak hours (public REST API)",
+  "operator": "Austrian Power Grid",
+  "country": "AT",
+  "kind": "alerts",
+  "urls": [],
+  "page": "https://www.apg.at/en/powermonitor/",
+  "format": "REST (spec sent by email)",
+  "fields": "Peak times (residual load over 3,000 MW), multi-day forecast updated daily at 10:00",
+  "evidence": "https://www.apg.at/en/powermonitor/",
+  "terms_url": "https://www.apg.at/en/terms-of-use/",
+  "terms": "unknown",
+  "needs_key": true,
+  "confidence": "documented by the operator",
+  "covers": "national, about 5 million customers (estimate)",
+  "notes": "To get: enter an email address on the Powermonitor page; an automatic reply links to the specification. Whether calls then need a key is not stated, so it may turn out keyless. Terms page not read."
+ },
+ {
+  "key": "netztransparenz-traffic-light",
+  "name": "GCC balance traffic light",
+  "operator": "German TSOs (netztransparenz.de)",
+  "country": "DE",
+  "kind": "alerts",
+  "urls": [],
+  "page": "https://netztransparenz.de/en/Web-API",
+  "format": "REST with OAuth 2.0 client credentials",
+  "fields": "GCC balance traffic light",
+  "evidence": "https://www.netztransparenz.de/en/FAQ/FAQ-WebAPI",
+  "terms_url": "",
+  "terms": "unknown",
+  "needs_key": true,
+  "confidence": "documented by the operator",
+  "covers": "national (Germany)",
+  "notes": "To get: register in the WebAPI-Portal and create a client. It is a balancing-state signal, not a consumer supply warning: low value for the layer."
+ }
+]

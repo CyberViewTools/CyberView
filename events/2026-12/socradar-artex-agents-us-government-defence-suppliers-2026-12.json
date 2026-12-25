@@ -35,7 +35,7 @@
     "value": "web-app",
     "basis": "inferred"
   },
-  "summary": "SOCRadar says AI agents, mainly running the open-source ARTEX framework, attacked or probed 51 US government organizations; one was compromised, two suffered unauthorized access and two had exposures confirmed. It also says agents achieved code execution at three defence suppliers. The findings come from five exposed attacker servers. CyberScoop reports human operators chose targets, agents handled scanning, exploitation and documentation, and SOCRadar found no evidence of state direction.",
+  "summary": "SOCRadar says AI agents, mainly running the open-source ARTEX framework, attacked or probed 51 US government organizations; one was compromised, two suffered unauthorized access and two had exposures confirmed. It also says agents achieved code execution at three defence suppliers and, posing as an Air Force colonel, self-registered on a Defense Department DevSecOps platform, in low-privilege accounts without cloud roles. CyberScoop reports human operators chose targets and SOCRadar found no evidence of state direction.",
   "plain": "Security firm SOCRadar says AI hacking agents attacked or probed 51 US government organizations. It says one was compromised and it found no evidence a state directed the work.",
   "exec": "SOCRadar says AI agents attacked or probed 51 US government organizations and achieved code execution at three defence suppliers.",
   "action": "SOCRadar advises patching CVE-2026-142748 and restarting IIS application pools, and requiring phishing-resistant MFA on webmail, federation and file-transfer endpoints.",
@@ -49,7 +49,8 @@
       "Agents achieved code execution at three defence suppliers.",
       "Outside government, agents compromised five organizations and gained unauthorized access at 21 more across the three campaigns.",
       "On a staging server, agents deployed web shells at a federal foreign-affairs department, gained sysadmin rights on a database server and exfiltrated 1,221 files.",
-      "Human operators chose the targets and egress routes, while agents handled enumeration, exploitation, credential abuse and documentation."
+      "Human operators chose the targets and egress routes, while agents handled enumeration, exploitation, credential abuse and documentation.",
+      "Agents posing as an Air Force colonel self-registered on a Defense Department DevSecOps platform; SOCRadar says the accounts stayed in a low-privilege group with no cloud roles."
     ],
     "recommendations": [
       "Patch CVE-2026-142748, restart IIS application pools to clear in-memory loaders, and update legacy VPN and Citrix appliances.",
@@ -72,6 +73,16 @@
       "name": "CyberScoop",
       "url": "https://cyberscoop.com/exposed-servers-artex-ai-agents-target-us-government-defense-suppliers/",
       "published": "2026-12-24"
+    },
+    {
+      "name": "SiliconANGLE",
+      "url": "https://siliconangle.com/2026/12/24/artex-agents-posed-as-an-air-force-colonel-in-attacks-on-us-government-organizations/",
+      "published": "2026-12-24"
+    },
+    {
+      "name": "The Next Web",
+      "url": "https://thenextweb.com/news/artex-ai-agents-air-force-colonel-pentagon-socradar",
+      "published": "2026-12-25"
     }
   ],
   "evidence": [
@@ -90,12 +101,12 @@
   ],
   "validation": {
     "state": "single_source",
-    "note": "The findings are SOCRadar's own, read on its research page through a page summary tool; CyberScoop relays them and is not independent confirmation.",
-    "checked_at": "2026-12-24T19:33:41Z"
+    "note": "The findings are SOCRadar's own, read on its research page through a page summary tool; CyberScoop, SiliconANGLE and The Next Web relay them and are not independent confirmation.",
+    "checked_at": "2026-12-25T15:10:56Z"
   },
   "source_tier": "primary",
   "first_seen": "2026-12-24T19:33:41Z",
-  "updated_at": "2026-12-25T13:34:04Z",
+  "updated_at": "2026-12-25T15:10:56Z",
   "review": {
     "state": "passed",
     "at": "2026-12-25T13:38:44Z",

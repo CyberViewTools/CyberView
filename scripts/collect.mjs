@@ -10,6 +10,7 @@ import { readdirSync, existsSync, readFileSync, appendFileSync, mkdirSync } from
 import { join } from "node:path";
 import { DATA, ROOT, readJson, writeJson, listEventFiles, dayAgo, nowIso, readStatus } from "./lib/store.mjs";
 import { nextHealth, due } from "./lib/backoff.mjs";
+import { botFetch } from "./lib/bot-auth.mjs";
 
 // tier: gov (government or CERT), vendor (security research), news. filter: keep only cyber items (broad feeds).
 export const FEEDS = [
@@ -410,7 +411,7 @@ export async function fetchFeed(f, cond = {}) {
       // user-agent. Not the 5 s retry below, and a 415 that persists still fails as a 415. A conditional GET (ETag,
       // Last-Modified) lets an unchanged feed answer 304 with no body: with ~2,500 feeds, most asks are unchanged.
       const condH = { ...(cond.etag ? { "if-none-match": cond.etag } : {}), ...(cond.lastmod ? { "if-modified-since": cond.lastmod } : {}) };
-      const ask = (accept) => fetch(f.url, { headers: { "user-agent": "cyberview-collector/1.0 (+https://cyberview.tools)", ...condH, ...(accept ? { accept } : {}) }, signal: AbortSignal.timeout(20000) });
+      const ask = (accept) => botFetch(f.url, { headers: { "user-agent": "cyberview-collector/1.0 (+https://cyberview.tools)", ...condH, ...(accept ? { accept } : {}) }, signal: AbortSignal.timeout(20000) });
       let r = await ask("application/rss+xml, application/atom+xml, application/xml;q=0.9, text/xml;q=0.9, */*;q=0.8");
       if (r.status === 415) r = await ask("");
       if (r.status === 304) return { items: [], notModified: true };

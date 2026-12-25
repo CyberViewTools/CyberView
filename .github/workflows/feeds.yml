@@ -29,6 +29,9 @@ jobs:
   feeds:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    env:
+      # Web Bot Auth: the collectors sign their requests when this secret exists; empty (unsigned) until it does
+      CYBERVIEW_BOT_KEY: ${{ secrets.CYBERVIEW_BOT_KEY }}
     steps:
       - uses: actions/checkout@v4
         with:

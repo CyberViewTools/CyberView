@@ -14,6 +14,7 @@ import { gunzipSync } from "node:zlib";
 import { pathToFileURL } from "node:url";
 import { DATA, readJson, writeJson, nowIso, listEventFiles } from "./lib/store.mjs";
 import { CODES, EVENT_TEXT, eventDay, daysNeeded } from "./lib/usd.mjs";
+import { botFetch } from "./lib/bot-auth.mjs";
 
 export const FILE = () => join(DATA, "fx", "usd.json");
 const PKG = "https://registry.npmjs.org/@fawazahmed0/currency-api";
@@ -63,7 +64,7 @@ export function neededDays() {
 }
 
 async function fetchJson(url) {
-  const r = await fetch(url, { headers: { "user-agent": "cyberview-fx/1.0 (+https://cyberview.tools)" }, signal: AbortSignal.timeout(30000) });
+  const r = await botFetch(url, { headers: { "user-agent": "cyberview-fx/1.0 (+https://cyberview.tools)" }, signal: AbortSignal.timeout(30000) });
   if (!r.ok) throw new Error(`${url}: HTTP ${r.status}`);
   return r.json();
 }
@@ -83,7 +84,7 @@ export async function run() {
     try {
       const tgz = meta.versions[v] && meta.versions[v].dist && meta.versions[v].dist.tarball;
       if (!tgz || !tgz.startsWith("https://registry.npmjs.org/")) throw new Error("no tarball");
-      const r = await fetch(tgz, { signal: AbortSignal.timeout(60000) });
+      const r = await botFetch(tgz, { signal: AbortSignal.timeout(60000) });
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       const raw = tarFile(gunzipSync(Buffer.from(await r.arrayBuffer())), "package/v1/currencies/usd.json");
       if (!raw) throw new Error("usd.json not in the package");

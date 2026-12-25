@@ -24,6 +24,7 @@ import { nextHealth, due } from "./lib/backoff.mjs";
 import * as R from "./lib/ranges.mjs";
 import * as P from "./lib/products.mjs";
 import { rangeRecords } from "./lib/cve.mjs";
+import { botFetch } from "./lib/bot-auth.mjs";
 
 export const CORPUS = process.env.CVE_CORPUS || join(ROOT, "cache", "cve");
 export const RDIR = join(CORPUS, "ranges");
@@ -139,7 +140,7 @@ export async function modifiedSince(url, since, chunk = 512 * 1024, maxBytes = 6
   const all = [];
   let off = 0, text = "";
   for (;;) {
-    const r = await fetch(url, { headers: { ...UA, ...(since ? { range: `bytes=${off}-${off + chunk - 1}` } : {}) }, signal: AbortSignal.timeout(5 * 6e4) });
+    const r = await botFetch(url, { headers: { ...UA, ...(since ? { range: `bytes=${off}-${off + chunk - 1}` } : {}) }, signal: AbortSignal.timeout(5 * 6e4) });
     if (r.status === 416) break;
     if (!r.ok) throw err(`http_${r.status}`);
     const body = await r.text(), whole = r.status !== 206;
@@ -171,7 +172,7 @@ async function fetchRecords(base, eco, ids, { concurrency = 8, deadline }) {
 async function bootstrapZip(base, eco, maxBytes) {
   const tmp = join(RDIR, `.osv-${process.pid}`);
   try {
-    const r = await fetch(`${base}/${encodeURIComponent(eco)}/all.zip`, { headers: UA, signal: AbortSignal.timeout(15 * 6e4) });
+    const r = await botFetch(`${base}/${encodeURIComponent(eco)}/all.zip`, { headers: UA, signal: AbortSignal.timeout(15 * 6e4) });
     if (!r.ok) throw err(`http_${r.status}`);
     const len = Number(r.headers.get("content-length")) || 0; if (len > maxBytes) throw err(`too_large_${Math.round(len / 1e6)}MB`);
     const buf = Buffer.from(await r.arrayBuffer());

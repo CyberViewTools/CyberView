@@ -31,6 +31,7 @@ import { nextHealth, due } from "./lib/backoff.mjs";
 import { retryAfterMs } from "./lib/net.mjs";
 import { parseFeed, CYBER as FEED_CYBER, cyberTest } from "./collect.mjs";
 import { collect as collectStatusPages } from "./status-pages.mjs";
+import { botFetch } from "./lib/bot-auth.mjs";
 
 const UA = "cyberview-collector/1.0 (+https://cyberview.tools)";
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -43,7 +44,7 @@ export const CYBER = new RegExp("cyber|hack|ransom|breach|malware|botnet|phish|d
 export const readsCyber = (text) => cyberTest(CYBER, text);
 
 async function get(url, as = "json") {
-  const r = await fetch(url, { headers: { "user-agent": UA, accept: as === "json" ? "application/json" : "application/rss+xml, application/xml, text/xml, */*" }, signal: AbortSignal.timeout(25000) });
+  const r = await botFetch(url, { headers: { "user-agent": UA, accept: as === "json" ? "application/json" : "application/rss+xml, application/xml, text/xml, */*" }, signal: AbortSignal.timeout(25000) });
   if (r.status === 401 || r.status === 403) throw Object.assign(new Error(`HTTP ${r.status} (refuses automated readers; not retried)`), { final: true });
   if (r.status === 429) throw Object.assign(new Error("HTTP 429 (busy; backing off)"), { final: true, retryAfterMs: retryAfterMs(r.headers.get("retry-after")) });
   if (!r.ok) throw new Error(`HTTP ${r.status}`);

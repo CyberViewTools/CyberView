@@ -206,7 +206,7 @@ export const WORKER_COMPACT_VARS = ["CLAUDE_CODE_AUTO_COMPACT_WINDOW", "CLAUDE_A
 /** Set empty in every worker (a deleted one can be put back by the cloud session). */
 export const WORKER_ENV_BLANK = ["AWS_ACCESS_KEY_ID", "AWS_SECRET_ACCESS_KEY", "AWS_SESSION_TOKEN", "CLOUDSDK_AUTH_ACCESS_TOKEN", "GOOGLE_APPLICATION_CREDENTIALS"];
 /** Environment variables removed from every worker: the fallback key under its own name and cloud credentials. */
-export const WORKER_ENV_DENY = /^(CYBERVIEW_FALLBACK_ANTHROPIC_API_KEY|AWS_ACCESS_KEY_ID|AWS_SECRET_ACCESS_KEY|AWS_SESSION_TOKEN|CLOUDSDK_AUTH_ACCESS_TOKEN|GOOGLE_APPLICATION_CREDENTIALS)$/;
+export const WORKER_ENV_DENY = /^(CYBERVIEW_FALLBACK_ANTHROPIC_API_KEY|CYBERVIEW_BOT_KEY|AWS_ACCESS_KEY_ID|AWS_SECRET_ACCESS_KEY|AWS_SESSION_TOKEN|CLOUDSDK_AUTH_ACCESS_TOKEN|GOOGLE_APPLICATION_CREDENTIALS)$/;
 // the fallback decision reads the plan's live limit (budgetState) and the month's fallback spend (the ledger), cached briefly
 let fbCache = { at: 0, served: null, spend: { usd: 0, workers: 0, last_at: null }, limited_until: null };
 function fallbackState(now = Date.now()) {

@@ -1,0 +1,32 @@
+{
+ "job": "analyst-1",
+ "started_at": "2026-12-25T07:58:59Z",
+ "finished_at": "2026-12-25T08:02:05Z",
+ "model": "claude-opus-5-6",
+ "searches": [
+  "CVE-2026-82104 Teltonika RutOS TswOS vulnerability advisory",
+  "Teltonika RutOS unauthenticated API permission bypass Lua functions researcher write-up exploited routers November December 2026",
+  "Teltonika wiki RutOS WebUI remote access disable HTTPS security guidelines firmware update events log"
+ ],
+ "pages_read": [
+  {"url": "https://teltonika-networks.com/support/security-center", "title": "Teltonika Networks Security Centre", "used_in": "CVE-2026-82104"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-82104", "title": "CVE record CVE-2026-82104", "used_in": "CVE-2026-82104"},
+  {"url": "https://securitycontext.com/cve/CVE-2026-82104", "title": "securitycontext.com CVE-2026-82104", "used_in": "CVE-2026-82104"},
+  {"url": "https://5gstore.com/blog/2026/11/22/rutos-security-vulnerability-cve/", "title": "RutOS Security Vulnerability: Update Now", "used_in": "CVE-2026-82104"},
+  {"url": "https://brandefense.io/knowledge-hub/vulnerabilities/cve-2026-82104/", "title": "CVE-2026-82104: Teltonika API Bypass, Fix Status", "used_in": "CVE-2026-82104"},
+  {"url": "https://wiki.teltonika-networks.com/view/RUTX50_Firmware_Downloads", "title": "RUTX50 Firmware Downloads (first part)", "used_in": "CVE-2026-82104"},
+  {"url": "https://wiki.teltonika-networks.com/view/TSW202_Firmware_Downloads", "title": "TSW202 Firmware Downloads", "used_in": "CVE-2026-82104"},
+  {"url": "https://wiki.teltonika-networks.com/view/RUTX50_Administration", "title": "RUTX50 Administration", "used_in": "CVE-2026-82104"},
+  {"url": "https://wiki.teltonika-networks.com/view/RUT361_Device_security", "title": "RUT361 Device security", "used_in": "CVE-2026-82104"},
+  {"url": "https://wiki.teltonika-networks.com/view/Security_features", "title": "Security Features", "used_in": ""},
+  {"url": "https://zerohour.day/cves/CVE-2026-82104", "title": "zerohour.day CVE-2026-82104", "used_in": ""}
+ ],
+ "added": ["CVE-2026-82104"],
+ "updated": [],
+ "skipped": [],
+ "open_leads": [
+  {"title": "Teltonika RutOS 7.24.7 fix for API access restrictions bypassed with non-canonical endpoint paths", "url": "https://iotportal.co.uk/security/teltonika-cve-2026-82104/", "note": "Seen only in a search summary (said to be released 27 October); the page showed a verification screen and the part of the RUTX50 changelog read did not list 7.24.7. Check whether it is a separate flaw with its own CVE.", "priority": "medium"}
+ ],
+ "failed_sites": ["iotportal.co.uk (verification screen, not worked around)", "wiki.teltonika-networks.com/view/RUTX50_Events_Log (404)", "www.teltonika-networks.com/support/security-centre?report=CVE-2026-82104 (loaded without the notice; the main Security Centre page did load)"],
+ "notes": "The required command node scripts/analyst.mjs check CVE-2026-82104 was refused by the worker guard (analyst.mjs is not in WORKER_SCRIPTS), so that check was NOT run; the script that commits should run it. node scripts/build.mjs --check passes and no longer warns about this analysis. The job text asks for model claude-opus-5-5, but the validator says the field must name the model that wrote the file, and claude-opus-5-6 ran, so the file says claude-opus-5-6; the job text looks out of date. No proof-of-concept repository was opened. Action1 is reported in a search summary to describe this CVE as an authenticated backup-function injection with other fixed versions; that conflicts with Teltonika's own record and was not used."
+}

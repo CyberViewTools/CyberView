@@ -185,7 +185,7 @@
   }
   function span(ms) {
     var h = Math.round(ms / 36e5);
-    if (h < 1) return Math.max(1, Math.round(ms / 6e4)) + " minutes";
+    if (h < 1) { var m = Math.max(1, Math.round(ms / 6e4)); return m + (m === 1 ? " minute" : " minutes"); }
     if (h < 48) return h + (h === 1 ? " hour" : " hours");
     return Math.round(h / 24) + " days";
   }

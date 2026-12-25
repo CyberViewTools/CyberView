@@ -123,7 +123,7 @@ Still open: CLOUDSDK_AUTH_ACCESS_TOKEN is re-injected into worker shells by the 
 
 1. Done 2026-11-26: `CYBERVIEW_FALLBACK_ANTHROPIC_API_KEY` is a repository secret (GitHub Actions) and `ANTHROPIC_WORKSPACE_ID` a repository variable. For the cloud launcher's fallback, the same env var in the cyberview environment. Names only — never a value here.
 2. Optionally disconnect unused MCP connectors: Alpha Vantage, Inkbox, Netlify (CyberView uses none of these). Keep the Cloudflare Radar, EIA and ENTSO-E API keys — the grid-analysis pipeline uses them.
-3. Open 2026-12-05: in Settings → Rules → Rulesets → "main: pull requests and CI", remove `sql-security-tests` from the required status checks (keep `validate` and `browser-tests`). The check tested the Supabase account schema, which PR #396 removes along with its CI job, so the required check never reports and #396 cannot merge until it is removed. Claude Code sessions cannot change rulesets (the GitHub proxy refuses settings writes). #396 merges by itself once this is saved.
+3. Optional since 2026-12-25: in Settings → Rules → Rulesets → "main: pull requests and CI", remove `sql-security-tests` from the required status checks, then delete that job from `build.yml`. Accounts were removed; the job stays under the same name (it only fails if a database schema appears) so that pull requests can still merge.
 
 ## Model map (from #132)
 

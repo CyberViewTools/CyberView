@@ -263,7 +263,7 @@
     if (bl) row(bl.waiting <= 60 && !(bl.oldest_incident_hours > 2), "Research queue: " + plural(bl.waiting, "report") + " waiting for a decision" + (bl.incidents ? ", " + bl.incidents + " that read like incidents" : "") + (bl.waiting ? "; oldest " + bl.oldest_hours + " h" : "") + (bl.waiting > 60 ? " (expected under 60)" : ""));
     var q = h.quarantined_count;
     row(q === 0, q === 0 ? "Every record passed validation" : plural(q, "record") + " failed validation and " + (q === 1 ? "is" : "are") + " left out until fixed");
-    if (m && obj(m.counts)) row(true, "Published: " + int0(m.counts.events_total) + " events on file, " + int0(m.counts.events_bundle) + " in the seven-day map, " + int0(m.counts.kev_total) + " known-exploited flaws" + (typeof m.commit === "string" && /^[0-9a-f]{7,40}$/.test(m.commit) ? " (build " + m.commit.slice(0, 7) + ")" : ""));
+    if (m && obj(m.counts)) row(true, "Published: " + plural(int0(m.counts.events_total), "event") + " on file, " + int0(m.counts.events_bundle) + " in the seven-day map, " + int0(m.counts.kev_total) + " known-exploited flaws" + (typeof m.commit === "string" && /^[0-9a-f]{7,40}$/.test(m.commit) ? " (build " + m.commit.slice(0, 7) + ")" : ""));
   }
   // which data commit (data branch) and code commit (main) the live site was built from (manifest.json, written by the
   // deploy); a deploy from before the data branch has no data_commit and shows code only
@@ -390,7 +390,7 @@
     Array.prototype.forEach.call(pl.querySelectorAll(".hrow"), function (r) { r.title = names[r.dataset.key] + " (" + r.dataset.key + ")"; });
     block("publishers", "Top publishers cited", "dCoverage", pl);
     var dd = e.days_of_data;
-    $("fromNote").textContent = fmt(S.events) + " events first seen in the last 7 days" + (dd !== null && dd < 7 ? " (the event files hold " + dd + " days so far)" : "") + ".";
+    $("fromNote").textContent = fmt(S.events) + (S.events === 1 ? " event" : " events") + " first seen in the last 7 days" + (dd !== null && dd < 7 ? " (the event files hold " + dd + " days so far)" : "") + ".";
   }
 
   /* ---------------- D. routines: schedule and state merged with usage and output ---------------- */
@@ -456,7 +456,7 @@
     if (P) P.collectors.forEach(function (c) { col[c.name] = c; });
     safe(function () {
       if (P && P.leads_7d !== null) $("pipe").textContent = (P.feeds ? P.feeds + " RSS feeds and " : "") + srcs.length + " other collectors. " + (P.days !== null && P.days < 7 ? "Last 7 days (the lead files hold only " + P.days + " days so far): " : "Last 7 days: ") + P.leads_7d + " leads" +
-        (P.used_7d !== null ? " (" + P.used_7d + " in stories that became or updated an event)" : "") + ", " + P.events_7d + " events" + (P.median_hours !== null ? ", median " + P.median_hours + " h from first lead to the map" : "") + ". " +
+        (P.used_7d !== null ? " (" + P.used_7d + " in stories that became or updated an event)" : "") + ", " + plural(P.events_7d, "event") + (P.median_hours !== null ? ", median " + P.median_hours + " h from first lead to the map" : "") + ". " +
         (P.open !== null ? P.open + " stories waiting, " + (P.corroborated || 0) + " of them reported by two or more publishers." : "");
     });
     safe(function () {
@@ -558,12 +558,12 @@
       if (!keys.length) ul.appendChild(el("li", "muted", "No events yet."));
       if (keys.length > 12) ul.appendChild(el("li", "muted", (keys.length - 12) + " more with fewer events"));
       div.appendChild(ul);
-      if (d[0] === "sector") { var sb = e.d7.sector_basis || {}, bn = el("p", "note", "Sector of the " + e.d7.events + " events in 7 days: " + (sb.stated || 0) + " stated by the source, " + (sb.inferred || 0) + " inferred by CyberView Tools AI, " + (sb.keyword || 0) + " keyword-assigned from the wording (can be wrong)."); bn.dataset.basis = "sector"; div.appendChild(bn); }
+      if (d[0] === "sector") { var sb = e.d7.sector_basis || {}, bn = el("p", "note", "Sector of the " + plural(e.d7.events, "event") + " in 7 days: " + (sb.stated || 0) + " stated by the source, " + (sb.inferred || 0) + " inferred by CyberView Tools AI, " + (sb.keyword || 0) + " keyword-assigned from the wording (can be wrong)."); bn.dataset.basis = "sector"; div.appendChild(bn); }
       box.appendChild(div);
     });
-    $("covNote").textContent = same ? e.d7.events + " events first seen in the last " + (dd !== null && dd < 7 ? dd + " days (all the event files hold so far, so the 7- and 30-day counts are the same)" : "7 days") + "."
-      : e.d7.events + " events first seen in the last 7 days; " + e.d30.events + " in the last 30" + (dd !== null && dd < 30 ? " (the event files hold " + dd + " days)" : "") + ". Bars show 7 days.";
-    $("covSum").textContent = e.d7.events + " events" + (dd !== null ? " · " + dd + " days of data" : "");
+    $("covNote").textContent = same ? plural(e.d7.events, "event") + " first seen in the last " + (dd !== null && dd < 7 ? dd + " days (all the event files hold so far, so the 7- and 30-day counts are the same)" : "7 days") + "."
+      : plural(e.d7.events, "event") + " first seen in the last 7 days; " + e.d30.events + " in the last 30" + (dd !== null && dd < 30 ? " (the event files hold " + dd + " days)" : "") + ". Bars show 7 days.";
+    $("covSum").textContent = plural(e.d7.events, "event") + (dd !== null ? " · " + dd + " days of data" : "");
   }
 
   /* ---------------- D. accuracy ---------------- */
@@ -589,7 +589,7 @@
   function renderImprove(I) {
     if (!I) return;
     // the improver's own cost figures; its review rate and speed are left out (the current review rate is under Accuracy)
-    if (I.at) $("impSum").textContent = "Improver report from " + ago(I.at) + " (last " + (I.days || 7) + " days): " + (I.events_added !== null ? I.events_added : 0) + " events added" +
+    if (I.at) $("impSum").textContent = "Improver report from " + ago(I.at) + " (last " + (I.days || 7) + " days): " + (I.events_added !== null ? I.events_added : 0) + (I.events_added === 1 ? " event added" : " events added") +
       (I.cost_usd !== null ? "; worker cost $" + I.cost_usd.toFixed(2) : "") + (I.cost_per_event !== null ? " ($" + I.cost_per_event.toFixed(2) + " per event)" : "") + "." +
       (I.guard ? " Quality guard " + (I.guard.blocked ? "on: nothing is made cheaper until the second review corrects 15% or less." : "off.") : "");
     var tb = $("impRoles").querySelector("tbody"); tb.textContent = "";

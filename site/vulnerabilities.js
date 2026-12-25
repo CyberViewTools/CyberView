@@ -217,7 +217,7 @@
     $("wbNoInv").hidden = inv.length > 0;
     var mine = rows.filter(function (r) { return r.m && r.m.state === "affected"; }).length, chk = rows.filter(function (r) { return r.m && r.m.state === "check"; }).length;
     var over = rows.filter(function (r) { var n = dueLeft(r.f); return n !== null && n < 0; }).length;
-    $("wbSummary").textContent = rows.length + " exploited or high-risk flaws ranked" + (inv.length ? " · " + mine + " affect versions you run" + (chk ? " · " + chk + " to check" : "") : "") + " · " + over + " past the federal deadline" + (builtAt ? " · data built " + builtAt.slice(0, 16).replace("T", " ") + " UTC" : "");
+    $("wbSummary").textContent = rows.length + " exploited or high-risk " + (rows.length === 1 ? "flaw" : "flaws") + " ranked" + (inv.length ? " · " + mine + (mine === 1 ? " affects" : " affect") + " versions you run" + (chk ? " · " + chk + " to check" : "") : "") + " · " + over + " past the federal deadline" + (builtAt ? " · data built " + builtAt.slice(0, 16).replace("T", " ") + " UTC" : "");
     $("wbnQueue").textContent = String(rows.length);
     // every row can be reached (owner, 2026-12-13: all of CISA's known-exploited catalogue): QPAGE rows at a time, with a
     // button for the next ones, so a list of 1,800 does not stop at the first page
@@ -263,7 +263,7 @@
     var order = { affected: 0, check: 1, clear: 2, none: 3 }, list = inv.map(function (it) { var h = hit[it.name + "|" + it.version] || []; var worst = h.reduce(function (w, x) { return order[x.state] < order[w] ? x.state : w; }, "none"); return { it: it, h: h, worst: worst }; })
       .sort(function (a, b) { return order[a.worst] - order[b.worst] || a.it.name.localeCompare(b.it.name); });
     var nAff = list.filter(function (x) { return x.worst === "affected"; }).length, noVer = inv.filter(function (x) { return !x.version; }).length;
-    $("wbInvHead").textContent = inv.length + " products on your list · " + nAff + " with an affected version" + (noVer ? " · " + noVer + " without a version (matched by name only)" : "");
+    $("wbInvHead").textContent = inv.length + (inv.length === 1 ? " product" : " products") + " on your list · " + nAff + " with an affected version" + (noVer ? " · " + noVer + " without a version (matched by name only)" : "");
     var hr = el("tr"); ["Product", "Version", "Devices", "Exploited flaws"].forEach(function (h) { hr.appendChild(el("th", null, h)); }); var th = el("thead"); th.appendChild(hr); t.appendChild(th);
     var tb = el("tbody");
     list.slice(0, 400).forEach(function (x) {
@@ -282,7 +282,7 @@
     var seen = {}; inv.forEach(function (x) { seen[W.norm(x.vendor + " " + x.name) + "|" + x.version] = x; });
     r.items.forEach(function (x) { var k = W.norm(x.vendor + " " + x.name) + "|" + x.version; if (seen[k]) seen[k].count = Math.max(seen[k].count, x.count); else if (inv.length < W.MAX_ITEMS) { inv.push(x); seen[k] = x; } });
     var saved = saveInv();
-    $("wbInvMsg").textContent = "Read as " + r.kind + ": " + r.items.length + " products, " + (inv.length - before) + " new." + (saved ? "" : " This browser would not save the list, so it lasts until you close the page.") + (inv.length >= W.MAX_ITEMS ? " The list is full at " + W.MAX_ITEMS + "." : "");
+    $("wbInvMsg").textContent = "Read as " + r.kind + ": " + r.items.length + (r.items.length === 1 ? " product, " : " products, ") + (inv.length - before) + " new." + (saved ? "" : " This browser would not save the list, so it lasts until you close the page.") + (inv.length >= W.MAX_ITEMS ? " The list is full at " + W.MAX_ITEMS + "." : "");
     $("wbText").value = ""; compute(); renderInv(); renderQueue(); calLabel();
   }
   function readFile(f) {
@@ -367,7 +367,7 @@
     return L.map(function (row) { return row.map(csvCell).join(","); }).join("\r\n") + "\r\n";
   }
   function toChange() {
-    var top = visibleRows().filter(function (r) { return !r.m || r.m.state !== "clear"; }).slice(0, 10), L = ["PATCH PRIORITIES  " + TODAY, "From CyberView's workbench" + (inv.length ? ", matched against our software list (" + inv.length + " products)" : " (general ranking; no software list loaded)"), ""];
+    var top = visibleRows().filter(function (r) { return !r.m || r.m.state !== "clear"; }).slice(0, 10), L = ["PATCH PRIORITIES  " + TODAY, "From CyberView's workbench" + (inv.length ? ", matched against our software list (" + inv.length + (inv.length === 1 ? " product)" : " products)") : " (general ranking; no software list loaded)"), ""];
     top.forEach(function (r, i) { var f = r.f, g = f.guide;
       L.push((i + 1) + ". " + f.cve + "  " + [f.vendor, f.product].filter(Boolean).join(" ") + "  [queue points " + r.score + "/100]");
       if (r.m && r.m.state !== "none") L.push("   We run: " + mineText(r.m) + " -> " + STATE[r.m.state][0]);
@@ -495,7 +495,7 @@
   function initCvUi() {
     var ix = CV.idx, sel = $("cvYear"); sel.textContent = "";
     var o0 = el("option", null, "Published or changed in the last two weeks"); o0.value = "recent"; sel.appendChild(o0);
-    ix.years.forEach(function (y) { var o = el("option", null, y.year + " · " + fmtN(y.count) + " CVEs"); o.value = String(y.year); sel.appendChild(o); });
+    ix.years.forEach(function (y) { var o = el("option", null, y.year + " · " + fmtN(y.count) + (y.count === 1 ? " CVE" : " CVEs")); o.value = String(y.year); sel.appendChild(o); });
     if (ix.total !== null) $("wbnAll").textContent = fmtN(ix.total);
     var age = ix.cvelist ? Math.round((Date.now() - Date.parse(ix.cvelist)) / 6e4) : null;
     $("cvSummary").textContent = (ix.total !== null ? fmtN(ix.total) + " CVEs on file, every one published since 1999" + (ix.rejected !== null ? " (" + fmtN(ix.rejected) + " of them rejected)" : "") + ". " : "") +
@@ -678,13 +678,13 @@
   }
   function drawAllRows() {
     var names = Object.keys(CV.sets).filter(function (k) { return CV.sets[k].state === "done"; }).sort().reverse();
-    $("cvLoaded").textContent = names.length ? "Loaded: " + names.map(function (k) { return k === "recent" ? "last two weeks" : k.indexOf("find:") === 0 ? "search \u201c" + k.slice(5) + "\u201d" : k; }).join(", ") + " (" + fmtN(CV.pool.length) + " CVEs). Filters and search apply to these only." : "Nothing loaded yet. Choose a year (or the last two weeks) and load it to browse and filter, or look up one CVE above.";
+    $("cvLoaded").textContent = names.length ? "Loaded: " + names.map(function (k) { return k === "recent" ? "last two weeks" : k.indexOf("find:") === 0 ? "search \u201c" + k.slice(5) + "\u201d" : k; }).join(", ") + " (" + fmtN(CV.pool.length) + (CV.pool.length === 1 ? " CVE" : " CVEs") + "). Filters and search apply to these only." : "Nothing loaded yet. Choose a year (or the last two weeks) and load it to browse and filter, or look up one CVE above.";
     var box = $("cvList"); box.textContent = "";
     $("cvYears").hidden = !!CV.pool.length;
     if (!CV.pool.length) { $("cvCount").textContent = "Nothing loaded yet: choose what to load."; $("cvPager").hidden = true; drawYears(); return; }
     CV.list = D.filter(CV.pool, cvFilters(), CV.kev, $("cvSort").value);
     var pg = D.page(CV.list, CV.page, PAGE); CV.page = pg.page;
-    $("cvCount").textContent = CV.list.length === CV.pool.length ? fmtN(CV.list.length) + " CVEs in what is loaded." : fmtN(CV.list.length) + " of " + fmtN(CV.pool.length) + " CVEs match.";
+    $("cvCount").textContent = CV.list.length === CV.pool.length ? fmtN(CV.list.length) + (CV.list.length === 1 ? " CVE" : " CVEs") + " in what is loaded." : fmtN(CV.list.length) + " of " + fmtN(CV.pool.length) + (CV.pool.length === 1 ? " CVE matches." : " CVEs match.");
     if (!CV.list.length) box.appendChild(el("li", "empty", "Nothing matches. Clear the search or a filter, or load another year."));
     pg.items.forEach(function (r, i) { var open = CV.open === r.id; box.appendChild(cvCard(r, open, pg.page * PAGE + i + 1)); if (open) paneFill("cvDet", r.id + (r.vendor || r.product ? " · " + [r.vendor, r.product].filter(Boolean).join(" ") : ""), cvDetail(r)); });
     $("cvPager").hidden = pg.pages <= 1; $("cvPage").textContent = "Page " + (pg.page + 1) + " of " + pg.pages + " (" + PAGE + " per page)";
@@ -702,7 +702,7 @@
     rb.addEventListener("click", function () { pick("recent"); }); box.appendChild(rb);
     var max = years.reduce(function (m, y) { return Math.max(m, y.count || 0); }, 0) || 1;
     years.forEach(function (y) {
-      var b = el("button", "cvyr"); b.type = "button"; b.setAttribute("aria-label", "Load " + y.year + ", " + fmtN(y.count) + " CVEs");
+      var b = el("button", "cvyr"); b.type = "button"; b.setAttribute("aria-label", "Load " + y.year + ", " + fmtN(y.count) + (y.count === 1 ? " CVE" : " CVEs"));
       b.appendChild(el("span", null, String(y.year)));
       var t = el("span", "t"), i = el("i"); i.style.width = Math.max(1, Math.round((y.count || 0) / max * 100)) + "%"; t.appendChild(i); b.appendChild(t);
       b.appendChild(el("span", "n", fmtN(y.count)));
@@ -765,7 +765,7 @@
       return Promise.all(keys.map(function (k) { var f = "v/" + k + ".json"; return getFile(f).then(function () { set.files.push(f); }, function () { return null; }); })).then(function () {
         if (!set.files.length) { delete CV.sets["find:" + qn]; msg.textContent = "The search files could not be loaded. Try again in a moment."; return; }
         set.state = "done"; rebuildPool(); CV.page = 0; renderAll();
-        msg.textContent = fmtN(CV.list.length) + " CVEs match \u201c" + words.slice(0, 40) + "\u201d (" + set.label.join(", ") + (hits.length > 3 ? " and " + fmtN(hits.length - 3) + " more names" : "") + "), every year. Use the filters below to narrow them.";
+        msg.textContent = fmtN(CV.list.length) + (CV.list.length === 1 ? " CVE matches" : " CVEs match") + " \u201c" + words.slice(0, 40) + "\u201d (" + set.label.join(", ") + (hits.length > 3 ? " and " + fmtN(hits.length - 3) + " more names" : "") + "), every year. Use the filters below to narrow them.";
         if (narrow()) { try { $("cvCount").scrollIntoView({ block: "nearest" }); } catch (e) {} }
       });
     }, function () { msg.textContent = "The search index is not available right now. Try again in a moment, or look up a CVE by its id."; });
@@ -836,7 +836,7 @@
     try { drawOtRows(list, box); } finally { paneSync("otPane"); }
   }
   function drawOtRows(list, box) {
-    $("otCount").textContent = list.length === OT.data.list.length ? list.length + " advisories, highest rank first." : list.length + " of " + OT.data.list.length + " advisories match.";
+    $("otCount").textContent = list.length === OT.data.list.length ? list.length + (list.length === 1 ? " advisory." : " advisories, highest rank first.") : list.length + " of " + OT.data.list.length + (OT.data.list.length === 1 ? " advisory matches." : " advisories match.");
     if (!list.length) box.appendChild(el("li", "empty", "Nothing matches. Clear the search or a filter."));
     list.slice(0, OT.shown).forEach(function (x, i) {
       var a = x.a, key = a.source + ":" + a.id, open = OT.open === key, li = el("li", "wbrow" + (a.notAffected ? " clear" : "") + (open ? " on" : ""));

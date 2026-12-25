@@ -127,6 +127,7 @@ scripts/grid-sources/europe-2.mjs   Europe: Ukrainian oblenergo hourly outage sc
 scripts/grid-sources/keyless.mjs keyless national signals: Fingrid, RTE Ecowatt, KPX
 scripts/grid-sources/japan.mjs   Japan: OCCTO reserve margins (signal)
 scripts/grid-sources/apac.mjs    New Zealand distributors (MainPower, Top Energy, The Lines Company, EA Networks) and AEMO WEM (Western Australia)
+scripts/grid-sources/apac-2.mjs  Taiwan: Taipower disaster outage information (households without power by village; rows older than 24 hours dropped)
 scripts/grid-sources/world.mjs   Endeavour Energy, TasNetworks, Taipower supply, ECG Ghana, ENRE (Edenor, Edesur), ONS load interruptions (Brazil)
 scripts/grid-sources/africa-mideast.mjs   Rwanda REG outage centre, Mauritius CEB planned outages, Nelson Mandela Bay alerts (South Africa)
 scripts/grid-sources/latam.mjs   Latin America planned work, kept only while under way: CNFL (Costa Rica), Edesur (Dominican Republic), EEGSA (Guatemala)

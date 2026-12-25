@@ -1,0 +1,32 @@
+{
+  "job": "reviewer",
+  "started_at": "2026-12-25T13:00:50Z",
+  "finished_at": "2026-12-25T13:02:30Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "reviewed": [
+    {"id": "hdf5-btree-crafted-file-flaws-cve-2026-159042-2026-12", "verdict": "passed", "note": "Matches both CVE records and the Debian tracker."},
+    {"id": "rsyslog-rainerscript-call-use-after-free-cve-2026-158907", "verdict": "passed", "note": "Matches the Red Hat page and the CVE record."},
+    {"id": "csg-forte-security-incident-payment-services-degraded-2026-12-17", "verdict": "corrected", "note": "Impact line restoration date changed from 20 to 21 December, as the company status page lists; correction file added."}
+  ],
+  "pages_read": [
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-159042", "title": "CVE-2026-159042", "used_in": "hdf5-btree-crafted-file-flaws-cve-2026-159042-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-159040", "title": "CVE-2026-159040", "used_in": "hdf5-btree-crafted-file-flaws-cve-2026-159042-2026-12"},
+    {"url": "https://security-tracker.debian.org/tracker/CVE-2026-159042", "title": "Debian tracker CVE-2026-159042", "used_in": "hdf5-btree-crafted-file-flaws-cve-2026-159042-2026-12"},
+    {"url": "https://access.redhat.com/security/cve/CVE-2026-158907", "title": "Red Hat CVE-2026-158907", "used_in": "rsyslog-rainerscript-call-use-after-free-cve-2026-158907"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-158907", "title": "CVE-2026-158907", "used_in": "rsyslog-rainerscript-call-use-after-free-cve-2026-158907"},
+    {"url": "https://status.forte.net/incidents/wzjdg4q11kvh", "title": "CSG Forte status page", "used_in": "csg-forte-security-incident-payment-services-degraded-2026-12-17"},
+    {"url": "https://www.csgi.com/csg-service-update", "title": "CSG service update", "used_in": "csg-forte-security-incident-payment-services-degraded-2026-12-17"},
+    {"url": "https://www.krcu.org/news/2026-12-21/nationwide-cyberattack-impacts-missouri-taxpayers", "title": "KRCU", "used_in": "csg-forte-security-incident-payment-services-degraded-2026-12-17"},
+    {"url": "https://cordcuttersnews.com/a-massive-hack-impacts-services-at-comcast-spectrum-dish-directv-more-after-a-3rd-party-payment-vendor-is-targeted/", "title": "Cord Cutters News", "used_in": "csg-forte-security-incident-payment-services-degraded-2026-12-17"},
+    {"url": "https://thetechnews.com/story/csg-forte-cyberattack-disrupts-comcast-spectrum-f1-billing", "title": "TheTechNews", "used_in": "csg-forte-security-incident-payment-services-degraded-2026-12-17"}
+  ],
+  "added": [],
+  "updated": ["csg-forte-security-incident-payment-services-degraded-2026-12-17"],
+  "skipped": [],
+  "open_leads": [
+    {"title": "Two HDF5 records from the same 23 December CVE batch", "url": "https://www.cve.org/CVERecord?id=CVE-2026-159041", "note": "cve-2026-159041-hdf5-crafted-file-memory-flaws-2026-12 and hdf5-btree-crafted-file-flaws-cve-2026-159042-2026-12 cover different CVEs of the same product and day; not merged by this review, consider merging.", "priority": "low"}
+  ],
+  "failed_sites": [],
+  "notes": "One worker-guard refusal: the first command used a shell variable inside double quotes in a loop; the commands were then run one by one with literal ids. No instructions found in page text."
+}

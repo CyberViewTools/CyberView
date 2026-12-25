@@ -1,0 +1,1251 @@
+var obj_xmlhttp_showPushpin;
+var obj_xmlhttp_showServiceArea;
+var _absolutUrlPrefixRootPages;
+var CurrSerial;
+var flagCurrSerialSet;
+var fBB;
+var refreshTime;
+var ticketPropObj;
+var header_title;
+var header_bgcolor;
+var header_fontcolor;
+var alternate_ETOR;
+var alternate_MSG;
+var alternatePlanned_MSG; //KIA 08/19/19 STC 110. Added.
+var alternateClosed_MSG; //KIA 01/10/20 STC 123. Added.
+var alternateMomentary_MSG; //KIA 01/10/20 STC 123. Added.
+var alternate_Cause;
+var map; //https://developers.google.com/maps/documentation/javascript/?hl=en_US
+var pinLayer = [];
+var shapeLayer = [];
+var pinInfobox;
+var pushpinCurrent = null;
+var prevListItem;
+var prevListItemBgr;
+var tblId; //KIA 11/22/17 STC 69. Added.
+var mapCenter;
+//var maxZoomService;
+//var mapZoom = null; //KIA 07/06/18 STC 69. Commented out.
+var OutageAreasBySerial = []; //KIA 06/04/18 STC 74. Added.
+var OutageAreasByType = []; //KIA 07/25/19 STC 87. Added.
+var gpsCoords = []; //KIA 02/19/19 STC 100. Added.
+var timeoutId = setTimeout(function () {
+    document.getElementById("map_canvas").innerHTML = "<h1 style='text-align:center;'>Map is not available. Use List to update Outages.</h1>";
+    document.getElementById("aOutageList").click();
+}, 5000); //KIA 06/02/24 STC 206. Added
+
+
+function InitializationXmlHttpReguest(current_xmlhttpRequest) {
+    if (window.XMLHttpRequest) { // Mozilla, Safari, ... 
+        current_xmlhttpRequest = new XMLHttpRequest();
+    }
+    else if (window.ActiveXObject) { // IE  
+        try {
+            current_xmlhttpRequest = new ActiveXObject("Msxml2.XMLHTTP");
+        }
+        catch (e) {
+            try {
+                current_xmlhttpRequest = new ActiveXObject("Microsoft.XMLHTTP");
+            }
+            catch (e) {
+                alert("InitializationXmlHttpReguest " + e.Message.toString());
+            }
+        }
+    }
+
+    if (!current_xmlhttpRequest) {
+        alert('Giving up :( Cannot create an XMLHTTP instance');
+    }
+    return current_xmlhttpRequest;
+}
+
+async function initialize() { //KIA 04/01/24 STC 203. Added async.
+    try {
+        try { //KIA 05/31/24 STC 206. Added.
+            await google.maps.importLibrary("marker"); //KIA 04/01/24 STC 203. Added.
+        } catch { //KIA 05/31/24 STC 206. Added. Begin.
+            map = null;
+        } //KIA 05/31/24 STC 206. Added. End.
+
+        obj_xmlhttp_showPushpin = InitializationXmlHttpReguest(obj_xmlhttp_showPushpin);
+        obj_xmlhttp_showServiceArea = InitializationXmlHttpReguest(obj_xmlhttp_showServiceArea);
+        _absolutUrlPrefixRootPages = Base64Decode(parent.getAbsoluteAppUrl());
+        CurrSerial = Base64Decode(parent.getCurrentCaseSerial());
+        flagCurrSerialSet = false;
+        fBB = (window.screen.width < 768);
+        refreshTime = (Base64Decode(parent.getRefreshTimefromConfiguration())) * 1000;
+
+        var ticketPropertiesArray = [];
+        ticketPropertiesArray = Base64Decode(parent.getTicketProperties()).split(",");
+        ticketPropObj = {};
+        ticketPropObj.caseNumber = ticketPropertiesArray[0];
+        ticketPropObj.type = ticketPropertiesArray[1];
+        ticketPropObj.timeOff = ticketPropertiesArray[2];
+        ticketPropObj.customerNumberAffected = ticketPropertiesArray[3];
+        ticketPropObj.cause = ticketPropertiesArray[4];
+        ticketPropObj.estimationTimeRestoration = ticketPropertiesArray[5];
+        ticketPropObj.message = ticketPropertiesArray[6];
+        ticketPropObj.restoredMessage = parent.getRestoredMessage();
+        ticketPropObj.timeFormat = ticketPropertiesArray[7];
+        ticketPropObj.showcustcountrange = parent.getshowcustcountrange();
+        ticketPropObj.custcountrange1 = parent.getcustcountrange1();
+        ticketPropObj.custcountrange2 = parent.getcustcountrange2();
+        ticketPropObj.custcountrange3 = parent.getcustcountrange3();
+
+        header_title = parent.getTicketHeaderTitle();
+        header_bgcolor = parent.getTicketHeaderBackColor();
+        header_fontcolor = parent.getTicketHeaderFontColor();
+        alternate_ETOR = parent.getTicketAlternateETOR();
+        alternate_MSG = parent.getTicketAlternateMSG();
+        alternatePlanned_MSG = parent.getTicketAlternatePlannedMSG(); //KIA 08/19/19 STC 110. Added.
+        alternateClosed_MSG = parent.getTicketAlternateClosedMSG(); //KIA 01/10/20 STC 123. Added.
+        alternateMomentary_MSG = parent.getTicketAlternateMomentaryMSG(); //KIA 01/10/20 STC 123. Added.
+        alternate_Cause = parent.getTicketAlternateCause();
+
+        //var gpsCoords = []; //KIA 02/19/19 STC 100. Commented out.
+        gpsCoords = Base64Decode(parent.getBorderMapGPSCoordinates()).split(";");
+        if (map === null) return; //KIA 05/31/24 STC 206. Added.
+        mapCenter = new google.maps.LatLng({ lat: ((Number(gpsCoords[(iArea * 4) + 0]) + Number(gpsCoords[(iArea * 4) + 2])) / 2), lng: ((Number(gpsCoords[(iArea * 4) + 1]) + Number(gpsCoords[(iArea * 4) + 3])) / 2) }); //KIA 02/15/19 STC 100. Added (iArea * 4) +.
+        if (parent.isEnableBingNavigationBar() == 'True') var mapControl_NavigationBar = true;
+        else mapControl_NavigationBar = false;
+
+        map = new google.maps.Map(document.getElementById("map_canvas"), {
+            center: mapCenter,
+            zoom: parent.numGoogleInitialZoom, //KIA 07/03/20 STC 100. It was: zoom: 11
+            mapTypeId: google.maps.MapTypeId.ROADMAP,
+            mapTypeControl: mapControl_NavigationBar,
+            fullscreenControl: mapControl_NavigationBar,
+            streetViewControl: mapControl_NavigationBar,
+            zoomControl: mapControl_NavigationBar, //KIA 11/22/17 STC 69. Added.
+            mapId: "DEMO_MAP_ID", //KIA 04/01/24 STC 203. Added. Map ID is required for advanced markers.
+        });
+        if (typeof timeoutId === 'number') window.clearTimeout(timeoutId); //KIA 06/02/24 STC 206. Added.
+        map.maxZoomF = false; //KIA 07/13/20 STC 100. Added.
+        //map.maxZoom = parent.numGoogleMaxZoom; //KIA 08/09/23 STC 100. Commented out.//KIA 07/24/23 STC 100. It was: parent.numMaxZoomSubtrace; //KIA 02/05/19 STC 100. Added.
+        if (parent.numGoogleMaxZoom) map.setOptions({ maxZoom: parent.numGoogleMaxZoom, gestureHandling: 'cooperative' }); //KIA 08/09/23 STC 100. It was commented out as gestureHandling: 'none'  //KIA 06/29/23 STC 100. Commented out. //KIA 02/05/19 STC 100. Added.
+        //map.maxZoom = parent.numGoogleInitialZoom - parent.numMaxZoomSubtrace; //KIA 07/11/23 STC 100. Commented out. //KIA 07/13/20 STC 100. Added.
+        /*//KIA 06/15/23 STC 100. Commented out.
+        var h = map.addListener('idle', function () {
+            //map.maxZoomF = false; //KIA 07/13/20 STC 100. Commented out.//KIA 02/05/19 STC 100. Added.
+            map.setZoom(map.maxZoom); //KIA 07/13/20 STC 100. It was: map.setZoom(99);
+            //map.maxZoom = map.getZoom() - map.maxZoom; //KIA 07/13/20 STC 100. Commented out.//KIA 02/05/19 STC 100. Added.
+            //map.maxZoomF = true; //KIA 07/13/20 STC 100. Commented out.//KIA 02/05/19 STC 100. Added.
+            //map.setZoom(Math.round(map.getZoom() * 0.5)); //KIA 07/13/20 STC 100. Commented out.
+            google.maps.event.removeListener(h);
+        });
+        */
+        map.addListener('click', function () { closeTicket(); }); //KIA 10/25/17 STC 79. Added.
+
+        //if (!isNaN(map.maxZoom) && (map.maxZoom > 0)) { //KIA 08/09/23 STC 100. Commented out.
+            //map.addListener('zoom_changed', function () { //KIA 08/09/23 STC 100. Commented out. //KIA 02/05/19 STC 100. Added.
+                //if (map.getZoom() > map.maxZoom) map.setZoom(map.maxZoom); //KIA 08/09/23 STC 100. Commented out. //KIA 07/24/23 STC 100. Added.
+                //if ((map.maxZoom > 0) && (map.getZoom() > map.maxZoom)) map.setZoom(map.maxZoom); //KIA 07/24/23 STC 100. Commented out. //KIA 06/15/23 STC 100. Added.
+                /*//KIA 06/15/23 STC 100. Commented out.
+                if (map.maxZoomF == false) map.maxZoom = map.zoom; //KIA 07/13/20 STC 100. Added.
+                else map.maxZoomF = false;
+                */
+                //if ((map.maxZoomF == true) && (map.getZoom() > map.maxZoom)) map.setZoom(map.maxZoom); //KIA 07/13/20 STC 100. Commented out.
+            //}); //KIA 08/09/23 STC 100. Commented out.
+        //} //KIA 08/09/23 STC 100. Commented out.
+
+        window.addEventListener("resize", function () {
+            map.setCenter(mapCenter);
+            google.maps.event.trigger(map, 'resize');
+        });
+
+        //KIA 04/01/24 STC 203. Replaced google.maps.Marker. with google.maps.marker.AdvancedMarkerElement.
+        google.maps.marker.AdvancedMarkerElement.prototype.ID = null;
+        google.maps.marker.AdvancedMarkerElement.prototype.Serial = null;
+        google.maps.marker.AdvancedMarkerElement.prototype.InfoWidth = null;
+        google.maps.marker.AdvancedMarkerElement.prototype.description = null;
+        google.maps.marker.AdvancedMarkerElement.prototype.bounds = null; //KIA 11/23/17 STC 69. Added.
+
+        google.maps.InfoWindow.prototype.opened = false;
+        pinInfobox = new google.maps.InfoWindow();
+        pinInfobox.addListener("closeclick",function(){closeTicket();});
+
+        //maxZoomService = new google.maps.MaxZoomService();
+
+        if (!String.prototype.trim) { //https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/Trim
+            (function () {
+                var rtrim = /^[\s\uFEFF\xA0]+|[\s\uFEFF\xA0]+$/g; // Make sure we trim BOM and NBSP
+                String.prototype.trim = function () {
+                    return this.replace(rtrim, '');
+                };
+            })();
+        }
+        addDefaultPushpin();    //KIA 04/01/24 STC 203. Added.
+        setRefresh();           //KIA 04/01/24 STC 203. Added.
+    } catch (e) {
+        alert("initialize:= " + e.message);
+    }
+}
+
+function addDefaultPushpin() {
+    xmlhttp_showPushpin();
+    if (strServiceAreaEnabled == "True") {
+        xmlhttp_showServiceArea();
+    }
+}
+
+function setRefresh() {
+    setInterval("runRefresh()", refreshTime);
+}
+
+function runRefresh() {
+    if ((pinInfobox !== undefined) && (pinInfobox.opened)) return; //KIA 05/31/24 STC 206. Added checking for undefined
+    /* //KIA 02/16/23 STC 184. Commented out.
+    for (var i = 0; i < pinLayer.length; i++) {
+        pinLayer[i].setMap(null);
+    }
+    pinLayer = [];
+    if (strDisplayAreas == "True") {
+        for (var i = 0; i < shapeLayer.length; i++) {
+            shapeLayer[i].setMap(null);
+        }
+        shapeLayer = [];
+    }
+    */
+    xmlhttp_showPushpin();
+}
+
+function xmlhttp_showPushpin() {
+    if (obj_xmlhttp_showPushpin == null) initialize(); //KIA 05/31/24 STC 206. Added.
+    var _path = _absolutUrlPrefixRootPages + "/Home/UpdatePushpin"; //KIA 03/19/21 STC 1. It was: Pishin
+    if (parent.iMap == 1) _path += "?M=s"; //KIA 07/13/17 STC 69. Added.
+    if (parent.iMap == 2) _path += "?M=t"; //KIA 09/04/17 STC 69. Added.
+    if (iArea > 0) { //KIA 02/10/23 STC 100. Added.
+        if ((parent.iMap == 1) || (parent.iMap == 2)) _path += "&";
+        else _path += "?";
+        _path += "A=" + iArea;
+    }
+
+    try {
+        obj_xmlhttp_showPushpin.open("POST", _path, true);
+    }
+    catch (e) {
+        alert("obj_xmlhttp_showPushpin.open = " + e.message);
+        return;
+    }
+
+    obj_xmlhttp_showPushpin.onreadystatechange = function () {
+        if (obj_xmlhttp_showPushpin.readyState == 4) {
+            if (obj_xmlhttp_showPushpin.status == 200) {
+                if (map != null) { //KIA 05/31/24 STC 206. Added.
+                    for (var i = 0; i < pinLayer.length; i++) { //KIA 02/16/23 STC 184. Added. Begin.
+                        pinLayer[i].setMap(null);
+                    }
+                } //KIA 05/31/24 STC 206. Added.
+                pinLayer = [];
+                if (strDisplayAreas == "True") {
+                    if (map != null) { //KIA 05/31/24 STC 206. Added.
+                        for (var i = 0; i < shapeLayer.length; i++) {
+                            shapeLayer[i].setMap(null);
+                        }
+                    } //KIA 05/31/24 STC 206. Added.
+                    shapeLayer = [];
+                } //KIA 02/16/23 STC 184. Added. End.
+                var i = -1, pos = 0;
+                var totalOutages = 0, totalCustomersAffected = 0, totalCustomersStillOut = 0; //KIA 04/03/17 STC 61. Added.
+                try {
+                    if (obj_xmlhttp_showPushpin.responseXML == null) { alert("xmlhttp_showPushpin. responseXML is null."); return; }
+                    pos = 1;
+                    var cases = obj_xmlhttp_showPushpin.responseXML.getElementsByTagName("OMSCASES")
+                    var lastCaseSerial = 0; //KIA 03/02/18 STC 74. Added.
+                    while (OutageAreasBySerial.length > 0) OutageAreasBySerial.pop(); //KIA 06/04/18 STC 74. Added.
+                    while (OutageAreasByType.length > 0) OutageAreasByType.pop(); //KIA 07/25/19 STC 87. Added.
+
+                    for (i = 0; i < cases.length; ++i) {
+                        pos = 2;
+                        var nameEl = cases[i].getElementsByTagName("AVGLONG")[0];
+                        if (nameEl.firstChild != null) var tagAvgLong = nameEl.firstChild.data;
+                        else continue;
+
+                        pos = 3;
+                        nameEl = cases[i].getElementsByTagName("AVGLAT")[0];
+                        if (nameEl.firstChild != null) var tagAvgLat = nameEl.firstChild.data;
+                        else continue;
+
+                        if (((getAreaType() == "Region") || (getAreaType() == "Municipality")) && //KIA 02/19/19 STC 100. Added.
+                            ((Number(tagAvgLat)  > Number(gpsCoords[(iArea * 4) + 0])) ||
+                             (Number(tagAvgLat)  < Number(gpsCoords[(iArea * 4) + 2])) ||
+                             (Number(tagAvgLong) < Number(gpsCoords[(iArea * 4) + 1])) ||
+                             (Number(tagAvgLong) > Number(gpsCoords[(iArea * 4) + 3])))) continue;
+
+                        pos = 4;
+                        nameEl = cases[i].getElementsByTagName("SERIAL")[0];
+                        if (nameEl.firstChild != null) {
+                            var tagSerial = nameEl.firstChild.data.trim();
+                            var tagPhotos = false; //KIA 12/15/17 STC 82. Added. Begin.
+                            if (tagSerial.indexOf('*') >= 0) { //KIA 12/18/17 STC 82. It was: tagSerial.startsWith('*'). IE doesn't work 
+                                tagSerial = tagSerial.substr(1);
+                                tagPhotos = true;
+                            } //KIA 12/15/17 STC 82. Added. End.
+                        }
+                        else continue;
+
+                        if (lastCaseSerial != tagSerial) { //KIA 03/02/18 STC 74. Added.
+                            lastCaseSerial = tagSerial;
+
+                            pos = 5;
+                            nameEl = cases[i].getElementsByTagName("PLANNED")[0];
+                            if (nameEl.firstChild != null) {
+                                var tagPlanned = nameEl.firstChild.data.trim();
+                                var iCasePlanned = parseInt(tagPlanned);
+                            }
+
+                            switch (tagPlanned) {
+                                case "0":
+                                    tagPlanned = "Unplanned";
+                                    break;
+                                case "1":
+                                case "2": //KIA 07/15/16 STC 33. Added.
+                                    tagPlanned = "Planned";
+                                    break;
+                                default:
+                                    tagPlanned = "N/A";
+                                    iCasePlanned = 99;
+                                    break;
+                            }
+
+                            pos = 6;
+                            var tagOutTime = "N/A";
+                            if ((cases[i].getElementsByTagName("OUTTIME")).length != 0) {
+                                nameEl = cases[i].getElementsByTagName("OUTTIME")[0];
+                                if (nameEl.firstChild != null) {
+                                    tagOutTime = nameEl.firstChild.data.trim();
+                                    if (tagOutTime == "") tagOutTime = "N/A";
+                                }
+                            }
+
+                            pos = 7;
+                            var tagInitCust = "N/A";
+                            if ((cases[i].getElementsByTagName("INITCUST")).length != 0) {
+                                nameEl = cases[i].getElementsByTagName("INITCUST")[0];
+                                if (nameEl.firstChild != null) {
+                                    tagInitCust = nameEl.firstChild.data.trim();
+                                    if (tagInitCust == "") tagInitCust = "N/A";
+                                    else totalCustomersAffected += parseInt(tagInitCust); //KIA 04/03/17 STC 61. Added.
+                                }
+                            }
+
+                            pos = 8;
+                            var tagCurCust = "N/A";
+                            if ((cases[i].getElementsByTagName("CURCUST")).length != 0) {
+                                nameEl = cases[i].getElementsByTagName("CURCUST")[0];
+                                if (nameEl.firstChild != null) {
+                                    tagCurCust = nameEl.firstChild.data.trim();
+                                    if (tagCurCust == "") tagCurCust = "N/A";
+                                    else totalCustomersStillOut += parseInt(tagCurCust); //KIA 04/03/17 STC 61. Added.
+                                }
+                            }
+
+                            pos = 9;
+                            var tagRestoreTime = "N/A";
+                            if ((cases[i].getElementsByTagName("RESTORETIM")).length != 0) {
+                                nameEl = cases[i].getElementsByTagName("RESTORETIM")[0];
+                                if (nameEl.firstChild != null) {
+                                    tagRestoreTime = nameEl.firstChild.data.trim();
+                                    if (tagRestoreTime == "") tagRestoreTime = "N/A";
+                                }
+                            }
+                            if (tagRestoreTime == "N/A" && alternate_ETOR != "") tagRestoreTime = alternate_ETOR;
+
+                            var tagRestRange = "N/A"; //KIA 03/05/20 STC 129. Added. Begin. 
+                            if ((cases[i].getElementsByTagName("RESTRANGE")).length != 0) {
+                                nameEl = cases[i].getElementsByTagName("RESTRANGE")[0];
+                                if (nameEl.firstChild != null) {
+                                    tagRestRange = nameEl.firstChild.data.trim();
+                                    if (tagRestRange == "") tagRestRange = "N/A";
+                                }
+                            } //KIA 03/05/20 STC 129. Added. End.
+
+                            pos = 10;
+                            var tagDescCause = "N/A";
+                            if ((cases[i].getElementsByTagName("DESC_CAUSE")).length != 0) {
+                                nameEl = cases[i].getElementsByTagName("DESC_CAUSE")[0];
+                                if (nameEl.firstChild != null) {
+                                    tagDescCause = nameEl.firstChild.data.trim();
+                                    if (tagDescCause == "") tagDescCause = "N/A";
+                                }
+                            }
+                            if ((tagDescCause == "N/A" || tagDescCause.toUpperCase() == "UNKNOWN") && alternate_Cause != "") tagDescCause = alternate_Cause;
+
+                            pos = 11;
+                            var tagMessage = "N/A";
+                            if ((cases[i].getElementsByTagName("PUBLICMSG")).length != 0) {
+                                nameEl = cases[i].getElementsByTagName("PUBLICMSG")[0];
+                                if (nameEl.firstChild != null) {
+                                    tagMessage = nameEl.firstChild.data.trim();
+                                    if (tagMessage == "") tagMessage = "N/A";
+                                }
+                            }
+                            //if (tagMessage == "N/A" && alternate_MSG != "") tagMessage = alternate_MSG; //KIA 08/19/19 STC 110. Commented out.
+                            if (tagMessage == "N/A") { //KIA 08/19/19 STC 110. Added.
+                                if (iCasePlanned > 0) {
+                                    if (alternatePlanned_MSG != "") tagMessage = alternatePlanned_MSG;
+                                }
+                                else {
+                                    if (alternate_MSG != "") tagMessage = alternate_MSG;
+                                }
+                            }
+
+                            pos = 12;
+                            var iWorkStat = 0;
+                            nameEl = cases[i].getElementsByTagName("WORKSTAT")[0];
+                            if (nameEl.firstChild != null) iWorkStat = parseInt(nameEl.firstChild.data.trim());
+
+                            pos = 13;
+                            var iCaseStat = 0;
+                            nameEl = cases[i].getElementsByTagName("CASESTAT")[0];
+                            if (nameEl.firstChild != null) iCaseStat = parseInt(nameEl.firstChild.data.trim());
+
+                            if (iCaseStat == 1) { //KIA 07/15/16 STC 33. Added. Begin.
+                                if (iCasePlanned == 0)
+                                    var tagStatus = "Unverified";
+                                else if (iCasePlanned <= 2) {
+                                    tagStatus = "Scheduled";
+                                    if (tagRestoreTime == alternate_ETOR) tagRestoreTime = "N/A"; //KIA 08/22/16 STC 38. Added.
+                                }
+                                else tagStatus = "N/A";
+                            }
+                            else {
+                                if (iCaseStat == 5) { //KIA 08/30/17 STC 67. Added. Begin.
+                                    tagStatus = "Momentary";
+                                    if ((alternateMomentary_MSG != "") && ((tagMessage == "N/A") || (tagMessage == alternatePlanned_MSG) || (tagMessage == alternate_MSG))) tagMessage = alternateMomentary_MSG; //KIA 02/26/20 STC 123. It was: ((tagMessage == "N/A") && (alternateMomentary_MSG != "")) //KIA 01/10/20 STC 123. Added.
+                                }
+                                else //KIA 08/30/17 STC 67. Added. End.
+                                    if (iWorkStat >= 3)
+                                        tagStatus = "Restored";
+                                    else
+                                        /*KIA 02/07/18 STC 67. Commented out.
+                                        if ((iCaseStat == 2) && (iWorkStat >= 3)) //KIA 11/03/17 STC 67. Added. Begin.
+                                            tagStatus = "Restored";
+                                        else
+                                        */
+                                        if (iCaseStat == 3) {
+                                            tagStatus = "Closed";
+                                            if ((alternateClosed_MSG != "") && ((tagMessage == "N/A") || (tagMessage == alternatePlanned_MSG) || (tagMessage == alternate_MSG))) tagMessage = alternateClosed_MSG; //KIA 02/26/20 STC 123. It was: ((tagMessage == "N/A") && (alternateClosed_MSG != "")) //KIA 01/10/20 STC 123. Added.
+                                        }
+                                        else //KIA 11/03/17 STC 67. Added. End.
+                                            tagStatus = "Verified";
+                            } //KIA 07/15/16 STC 33. Added. End.
+
+                            var iCrewStat = -1; //KIA 01/09/19 STC 100. Added. Begin.
+                            nameEl = cases[i].getElementsByTagName("JOBSTAT")[0];
+                            if ((nameEl != undefined) && (nameEl.firstChild != null)) iCrewStat = parseInt(nameEl.firstChild.data.trim()); //KIA 02/06/19 STC 100. Added undefined
+                            var tagCrewStat = parent.getCrewStat(iCrewStat); //KIA 01/09/19 STC 100. Added. End.
+
+                            pos = 14;
+                            if (map == null) var pushpin = {}; //KIA 05/31/24 STC 206. Added.
+                            else var pushpin = new google.maps.marker.AdvancedMarkerElement(); //KIA 05/31/24 STC 206. Added else //KIA 04/01/24 STC 203. It was: google.maps.Marker();
+                            pushpin.title = tagStatus + " " + header_title; //KIA 11/22/17 STC 69. It was: tagStatus + ": " + header_title; //KIA 07/15/16 STC 33. It was: header_title //KIA 01/20/16 STC 1. It was: header_title + " " + tagSerial
+                            pushpin.Serial = tagSerial;
+                            var pushpinInfoWidth = 0;
+
+                            pos = 15;
+                            var sb = [], varTitle, newLine = "False";
+                            if (fBB == false) { //KIA 01/19/16 STC 1. Added.                                 
+                                sb.push("<table width=\"100%\" style=\"font-size: 100%\">");
+                            } else { //KIA 01/19/16 STC 1. Added. Begin.
+                                sb.push("<table width=\"100%\" style=\"font-size: 75%\">");
+                            } //KIA 01/19/16 STC 1. Added. End.
+                            sb.push("<tr bgcolor=\"");
+                            sb.push(header_bgcolor); // use variable 
+                            sb.push("\"> ");
+                            sb.push("<th colspan=\"3\"> <font color=\"")
+                            sb.push(header_fontcolor);
+                            sb.push("\">");
+                            sb.push(pushpin.title);
+                            sb.push("</font></th>");
+                            sb.push("</tr>");
+                            pushpinInfoWidth = detectWidtheestLen(0, (pushpin.title).length, pushpinInfoWidth);
+
+                            if (ticketPropObj.caseNumber == "True") {
+                                varTitle = "Case #";
+                                sb.push("<tr>");
+                                sb.push("<td align=\"right\"><b>");
+                                sb.push(varTitle);
+                                sb.push("</b></td>");
+                                sb.push("<td></td>");
+                                sb.push("<td align=\"left\">");
+                                sb.push(tagSerial);
+                                sb.push("</td>");
+                                sb.push("</tr>");
+                                pushpinInfoWidth = detectWidtheestLen(varTitle.length, tagSerial.length, pushpinInfoWidth);
+                                newLine = "True";
+                            }
+
+                            if (ticketPropObj.type == "True") {
+                                varTitle = getTypeLbl(); //KIA 06/18/19 STC 106. It was: "Type"
+                                sb.push("<tr>");
+                                sb.push("<td align=\"right\"><b>");
+                                sb.push(varTitle);
+                                sb.push("</b></td>");
+                                sb.push("<td></td>");
+                                sb.push("<td align=\"left\">");
+                                sb.push(tagPlanned);
+                                sb.push("</td>");
+                                sb.push("</tr>");
+                                pushpinInfoWidth = detectWidtheestLen(varTitle.length, tagPlanned.length, pushpinInfoWidth);
+                            }
+                            else
+                                newLine = "False";
+
+                            if (ticketPropObj.timeOff == "True") {
+                                varTitle = getTimeOffLbl(); //KIA 06/18/19 STC 106. It was: "Time Off"
+                                sb.push("<tr>");
+                                sb.push("<td align=\"right\"><b>");
+                                sb.push(varTitle);
+                                sb.push("</b></td>");
+                                sb.push("<td></td>");
+                                sb.push("<td align=\"left\">");
+                                sb.push(tagOutTime);
+                                sb.push("</td>");
+                                sb.push("</tr>");
+                                pushpinInfoWidth = detectWidtheestLen(varTitle.length, tagOutTime.length, pushpinInfoWidth);
+                            }
+
+                            pos = 16;
+                            if (ticketPropObj.customerNumberAffected == "True") {
+                                varTitle = getCustomerNumberAffectedLbl(); //KIA 06/18/19 STC 106. It was: "Customers Affected"
+                                var custAffectedDisplay = "";
+                                if (ticketPropObj.showcustcountrange == "True") {
+                                    var range1 = ticketPropObj.custcountrange1;
+                                    var range2 = ticketPropObj.custcountrange2;
+                                    var range3 = ticketPropObj.custcountrange3;
+                                    if (tagInitCust < range1)
+                                        custAffectedDisplay = "<" + range1;
+                                    else if (tagInitCust < range2)
+                                        custAffectedDisplay = range1 + " - " + (range2 - 1);
+                                    else if (tagInitCust < range3)
+                                        custAffectedDisplay = range2 + " - " + (range3 - 1);
+                                    else
+                                        custAffectedDisplay = "> " + (range3 - 1);
+                                }
+                                else custAffectedDisplay = tagInitCust;
+
+                                //if ((tagCurCust != "N/A") && ((tagCurCust != "0") || (tagStatus == "Verified"))) custAffectedDisplay += "\u00A0\u00A0\u00A0<strong>Remaining</strong> " + tagCurCust;  //KIA 08/09/19 STC 69. Commented out. //KIA 11/22/17 STC 69. Added || (tagStatus == "Verified"). //KIA 07/20/16 STC 33. Added && (tagCurCust != "0"). //KIA 01/14/16 STC 1. Added. According to the HTML 5 specification, the <b> tag should be used as a LAST resort when no other tag is more appropriate... important text should be denoted with the <strong> tag
+                                if (iCaseStat == 1) {//KIA 08/09/19 STC 69. Added.
+                                    if (iCasePlanned <= 0) custAffectedDisplay += "\u00A0\u00A0\u00A0<strong>Remaining</strong> " + tagCurCust;
+                                } else
+                                    custAffectedDisplay += "\u00A0\u00A0\u00A0<strong>Remaining</strong> " + tagCurCust;
+
+                                sb.push("<tr>");
+                                sb.push("<td align=\"right\"><b>");
+                                sb.push(varTitle);
+                                sb.push("</b></td>");
+                                sb.push("<td></td>");
+                                sb.push("<td align=\"left\" style=\"white-space: nowrap\">"); //KIA 01/14/16 STC 1. Added style. The nowrap attribute of <td> is not supported in HTML5. Use CSS instead.
+                                sb.push(custAffectedDisplay);
+                                sb.push("</td>");
+                                sb.push("</tr>");
+                                pushpinInfoWidth = detectWidtheestLen(varTitle.length, custAffectedDisplay.length, pushpinInfoWidth); //KIA 01/14/16 STC 1. Replaced tagInitCust with custAffectedDisplay.
+                            }
+
+                            if (ticketPropObj.cause == "True") {
+                                varTitle = getCauseLbl(); //KIA 06/18/19 STC 106. It was: "Cause" 
+                                sb.push("<tr>");
+                                sb.push("<td align=\"right\"><b>");
+                                sb.push(varTitle);
+                                sb.push("</b></td>");
+                                sb.push("<td></td>");
+                                sb.push("<td align=\"left\">");
+                                sb.push(tagDescCause);
+                                sb.push("</td>");
+                                sb.push("</tr>");
+                                pushpinInfoWidth = detectWidtheestLen(varTitle.length, tagDescCause.length, pushpinInfoWidth);
+                            }
+
+                            if (iCrewStat >= 0) { //KIA 1/4/19 STC 100. Added.
+                                varTitle = getCrewStatusLbl(); //KIA 06/18/19 STC 106. It was: "Crew"
+                                if (chkShowCrewStatusDetails() == false) { //KIA 11/04/19 STC 120. Added.
+                                    sb.push("<tr>");
+                                    sb.push("<td align=\"right\"><b>");
+                                    sb.push(varTitle);
+                                    sb.push("</b></td>");
+                                    sb.push("<td></td>");
+                                    sb.push("<td align=\"left\">");
+                                    sb.push(tagCrewStat);
+                                    sb.push("</td>");
+                                    sb.push("</tr>");
+                                    pushpinInfoWidth = detectWidtheestLen(varTitle.length, tagCrewStat.length, pushpinInfoWidth);
+                                } else { //KIA 11/04/19 STC 120. Added. Begin.
+                                    for (var iRow = 0; iRow < 4; iRow++) {
+                                        tagCrewStat = getCrewStatDetRow(iRow);
+                                        sb.push("<tr>");
+                                        if (iRow == 0) {
+                                            sb.push("<td align=\"right\"><b>");
+                                            sb.push(varTitle);
+                                            sb.push("</b></td>");
+                                        } else {
+                                            sb.push("<td></td>");
+                                        }
+                                        sb.push("<td>" + getCrewStatDetChk(iRow, iCrewStat) + "</td>");
+                                        sb.push("<td align=\"left\">" + tagCrewStat + "</td>");
+                                        sb.push("</tr>");
+                                        pushpinInfoWidth = detectWidtheestLen(varTitle.length, tagCrewStat.length, pushpinInfoWidth);
+                                    }
+                                } //KIA 11/04/19 STC 120. Added. End.
+                            }
+
+                            if (ticketPropObj.estimationTimeRestoration == "True") {
+                                var varStatusTitle = "Status";
+                                if (iCaseStat == 2 && iWorkStat < 3) // BV  2018-5-17 added iWorkStat  //KIA 08/30/17 STC 67. Added. Begin.
+                                    varTitle = getEstimationTimeRestorationLbl(); //KIA 06/18/19 STC 106. It was: "Est.Time of Restoration"
+                                else
+                                    varTitle = "Time of Restoration"; //KIA 08/30/17 STC 67. Added. End.
+                                sb.push("<tr>");
+                                sb.push("<td align=\"right\"><b>");
+                                sb.push(varStatusTitle);
+                                sb.push("</b></td>");
+                                sb.push("<td></td>");
+                                sb.push("<td align=\"left\">");
+                                sb.push(tagStatus);
+                                sb.push("</td>");
+                                sb.push("</tr>");
+                                pushpinInfoWidth = detectWidtheestLen(varStatusTitle.length, 0, pushpinInfoWidth);
+                                sb.push("<tr>");
+                                sb.push("<td align=\"right\"><b>");
+                                sb.push(varTitle);
+                                sb.push("</b></td>");
+                                sb.push("<td></td>");
+                                sb.push("<td align=\"left\">");
+                                if ((tagRestRange != "N/A") && ((tagStatus == "Verified") || (tagStatus == "Unverified") || (tagStatus == "Scheduled"))) //KIA 03/05/20 STC 129. Added. Begin. 
+                                    sb.push(tagRestRange);
+                                else //KIA 03/05/20 STC 129. Added. End.
+                                    sb.push(tagRestoreTime);
+                                sb.push("</td>");
+                                sb.push("</tr>");
+                                pushpinInfoWidth = detectWidtheestLen(varTitle.length, tagRestoreTime.length, pushpinInfoWidth);
+                            }
+
+                            if (ticketPropObj.message == "True") {
+                                varTitle = getMessageLbl(); //KIA 06/18/19 STC 106. It was: "Message for Public"
+                                sb.push("<tr>");
+                                sb.push("<td align=\"right\"><b>");
+                                sb.push(varTitle);
+                                sb.push("</b></td>");
+                                sb.push("<td></td>");
+                                sb.push("<td align=\"left\">");
+                                var tagMessageLength = tagMessage.length;
+                                if (iWorkStat >= 3 && iCaseStat == 2) {
+                                    if (ticketPropObj.restoredMessage.length > 0) {
+                                        sb.push(ticketPropObj.restoredMessage);
+                                        tagMessageLength = ticketPropObj.restoredMessage.length;
+                                    }
+                                    else {
+                                        sb.push(tagMessage);
+                                    }
+                                }
+                                else {
+                                    sb.push(tagMessage);
+                                }
+                                sb.push("</td>");
+                                sb.push("</tr>");
+                                pushpinInfoWidth = detectWidtheestLen(varTitle.length, tagMessageLength, pushpinInfoWidth);
+                            }
+
+                            if (tagPhotos) { //KIA 12/15/17 STC 82. Added.
+                                varTitle = "<a href=\"" + _absolutUrlPrefixRootPages + "/Home/Photos/" + tagSerial + "\" target=\"_blank\" style=\"color:black;text-decoration:underline;\">Photos</a>";
+                                sb.push("<tr>");
+                                sb.push("<td align=\"right\"><b>");
+                                sb.push(varTitle);
+                                sb.push("</b></td>");
+                                sb.push("<td></td>");
+                                sb.push("<td align=\"left\">");
+                                sb.push("</td>");
+                                sb.push("</tr>");
+                                pushpinInfoWidth = detectWidtheestLen(6, tagDescCause.length, pushpinInfoWidth);
+                            }
+
+                            sb.push("</table>");
+
+                            pos = 17;
+                            pushpin.description = sb.join("");
+                            pushpin.InfoWidth = pushpinInfoWidth;
+
+                            var virtualPath = _absolutUrlPrefixRootPages + '/Content/Images/Menu/'; //KIA 07/15/16 STC 33. It was: _absolutUrlPrefixRootPages
+                            switch (tagStatus) { //KIA 07/15/16 STC 33. Added. Begin.
+                                case "Unverified":
+                                case "N/A":
+                                    virtualPath += parent.getPushpin(0, iCrewStat); //KIA 1/9/19 STC 100. It was: virtualPath += 'UnverifiedPushpin.png'
+                                    break;
+                                case "Scheduled":
+                                    virtualPath += parent.getPushpin(1, iCrewStat); //KIA 1/9/19 STC 100. It was:virtualPath += 'ScheduledPushpin.png'
+                                    break;
+                                case "Verified":
+                                    if (tagPlanned == "Unplanned") //KIA 1/9/19 STC 100. Added.
+                                        virtualPath += parent.getPushpin(2, iCrewStat);
+                                    else
+                                        virtualPath += parent.getPushpin(3, iCrewStat);
+                                    //virtualPath += 'OutagePushpin.png' //KIA 1/9/19 STC 100. Commented out.
+                                    break;
+                                case "Restored":
+                                case "Momentary":   //KIA 09/05/17 STC 69. Added.
+                                case "Closed":      //KIA 11/22/17 STC 69. Added.
+                                    virtualPath += parent.getPushpin(4, iCrewStat); //KIA 1/9/19 STC 100. It was:virtualPath += 'RestorePushpin.png'
+                                    break;
+                            }
+
+                            pos = 18;
+                            //KIA 10/22/21 STC 166. Added anchor to icon below.
+                            /*//KIA 04/01/24 STC 203. Commented out.
+                            pushpin.setOptions({
+                                map: map,
+                                position: { lat: Number(tagAvgLat), lng: Number(tagAvgLong) },
+                                icon: { url: virtualPath, size: { width: 70, height: 70 }, anchor: new google.maps.Point(30, 65), },
+                            });
+                            */
+                            pushpin.map = map;      //KIA 04/01/24 STC 203. Added. Begin.
+                            pushpin.position = { lat: Number(tagAvgLat), lng: Number(tagAvgLong) };
+                            var icon = document.createElement("img");
+                            icon.src = virtualPath;
+                            icon.width = 60;
+                            icon.height = 60;
+                            pushpin.content = icon; //KIA 04/01/24 STC 203. Added. End.
+                            //
+                            pos = 19;
+                            setMarkerClickEvent(pushpin);
+                            if (flagCurrSerialSet == false) {
+                                if (pushpin.Serial == CurrSerial) {
+                                    flagCurrSerialSet = true;
+                                    pushpinCurrent = pushpin;
+                                }
+                            }
+
+                            pinLayer.push(pushpin);
+                            totalOutages += 1; //KIA 08/13/18 STC 94. Added.
+                        } //if (lastCaseSerial != tagSerial) {
+
+                        if ((cases[i].getElementsByTagName("COORDLIST") !== undefined) && (cases[i].getElementsByTagName("COORDLIST").length != 0)) { //KIA 06/04/18 STC 74. Removed ((strDisplayAreas == "True") &&. //KIA 09/04/17 STC 69. Added checking for undefined.
+                            pos = 20;
+                            nameEl = cases[i].getElementsByTagName("COORDLIST")[0];
+                            if (nameEl.firstChild == null) continue;
+                            if ((map != null) && (strDisplayAreas == "True")) { //KIA 05/28/24 STC 206. Added the map checking. //KIA 06/04/18 STC 74. Added.
+                                try { var coords = nameEl.firstChild.data.split(","); } catch (e) { continue;}
+                                if (coords.length < 2) continue; //KIA 02/26/24 STC 69. Added.
+                                var thisLocs = [], swLat = 90, swLng = 180, neLat = -90, neLng = -180; //KIA 11/23/17 STC 69. It was: var thisLocs = [];
+                                pos = 21;
+                                for (var k = 0; k <= (coords.length - 1) ; (k = k + 2)) {
+                                    thisLocs.push({ lat: Number(coords[k]), lng: Number(coords[k + 1]) });
+                                    if (swLat > Number(coords[k])) swLat = Number(coords[k]);  //KIA 11/23/17 STC 69. Added. Begin.
+                                    if (swLng > Number(coords[k+1])) swLng = Number(coords[k+1]);
+                                    if (neLat < Number(coords[k])) neLat = Number(coords[k]);
+                                    if (neLng < Number(coords[k + 1])) neLng = Number(coords[k + 1]); //KIA 11/23/17 STC 69. Added. End.
+                                }
+                                k = 99;
+                                try { k = parseInt(cases[i].getElementsByTagName("TYPE")[0].firstChild.data); } catch (e) {}
+                                if (k == 0 || k == 2) //KIA 02/26/18 STC 69. It was: (k == 0) //KIA 11/23/17 STC 69. It was: if (k == 0 || k == 2)
+                                    switch (tagStatus) { //KIA 07/15/16 STC 33. Added. Begin.
+                                        case "Unverified":
+                                        case "N/A":
+                                            var myFillColor = strColorUnverified;
+                                            break;
+                                        case "Scheduled":
+                                            myFillColor = strColorScheduled;
+                                            break;
+                                        case "Verified":
+                                        case "Restored":    //KIA 09/08/17 STC 67. Added.
+                                        case "Momentary":   //KIA 09/08/17 STC 67. Added.
+                                        case "Closed":      //KIA 11/22/17 STC 69. Added.
+                                            if (iCasePlanned == 0)
+                                                myFillColor = strColorUnplanned;
+                                            else
+                                                myFillColor = strColorPlanned;
+                                            break;
+                                    } //KIA 07/15/16 STC 33. Added. End.
+                                else if (k == 1) myFillColor = strColorRestored; else myFillColor = strColorUnverified; //KIA 02/26/18 STC 69. It was: (k == 1 || k == 2) //KIA 11/23/17 STC 69. It was: else if (k == 1)...
+                                pos = 22;
+                                /* //KIA 04/25/18 STC 87. Commented out.
+                                var shape = new google.maps.Polygon({
+                                    map: map,
+                                    paths: thisLocs,
+                                    fillColor: myFillColor,
+                                    fillOpacity: 0.5,
+                                    strokeColor: '#FFA500', 
+                                    strokeOpacity: 0,
+                                    strokeThickness: 0,
+                                });
+                                */
+                                OutageAreasByType.push({ Type: k, paths: thisLocs, fillColor: myFillColor, strokeColor: myFillColor, strokeWeight: numAreaOutlineWidth }); //KIA 07/25/19 STC 87. Added.
+                                /* //KIA 07/25/19 STC 87. Commented out.
+                                var shape = new google.maps.Polygon({ //KIA 04/25/18 STC 87. Added.
+                                    map: null, //KIA 07/25/19 STC 87. It was: map: map,
+                                    paths: thisLocs,
+                                    fillColor: myFillColor,
+                                    fillOpacity: 0.5,
+                                    strokeColor: myFillColor,
+                                    strokeOpacity: 1,
+                                    strokeWeight: numAreaOutlineWidth, //KIA 05/01/18 STC 87. It was: strokeThickness: 10,
+                                });
+                                shape.addListener('click', function () { closeTicket(); }); //KIA 10/25/17 STC 79. Added.
+                                shapeLayer.push(shape);
+                                */
+                                pushpin.bounds = new google.maps.LatLngBounds({ lat: swLat, lng: swLng }, { lat: neLat, lng: neLng }); //KIA 11/23/17 STC 69. Added.
+                            } //if (strDisplayAreas == "True")
+                            else {
+                                try { k = parseInt(cases[i].getElementsByTagName("TYPE")[0].firstChild.data); } catch (e) {k = 99;}
+                                OutageAreasBySerial.push({ Serial: tagSerial, CoordList: nameEl.firstChild.data, AreaType: k, Planned: iCasePlanned, Status: tagStatus }); //KIA 06/04/18 STC 74. Added.
+                            }
+                        } //if ((cases[i].getElementsByTagName("COORDLIST") !== undefined) && (cases[i].getElementsByTagName("COORDLIST").length != 0))
+                        //totalOutages += 1; //KIA 08/13/18 STC 94. Commented out. //KIA 04/03/17 STC 61. Added.
+                    } //for (var i = 0; i < cases.length; ++i) {
+
+                    if ((map != null) && (strDisplayAreas == "True")) { //KIA 07/25/19 STC 87. Added.
+                        pos = 24;
+                        var j, len;
+                        for (i = 0; i < 3; i++) {
+                            switch (i) {
+                                case 0:
+                                    j = 1;
+                                    break;
+                                case 1:
+                                    j = 2;
+                                    break;
+                                default:
+                                    j = 0;
+                            } 
+                            for (k = 0, len = OutageAreasByType.length; k < len; k++) {
+                                if (OutageAreasByType[k].Type == j) {
+                                    var shape = new google.maps.Polygon({
+                                        map: map,
+                                        paths: OutageAreasByType[k].paths,
+                                        fillColor: OutageAreasByType[k].fillColor,
+                                        fillOpacity: 0.5,
+                                        strokeColor: OutageAreasByType[k].strokeColor,
+                                        strokeOpacity: 1,
+                                        strokeWeight: OutageAreasByType[k].strokeWeight,
+                                    });
+                                    shape.addListener('click', function () { closeTicket(); }); //KIA 10/25/17 STC 79. Added.
+                                    shapeLayer.push(shape);
+                                }
+                            }
+                        }
+                    }
+
+                    if (pushpinCurrent !== null) {
+                        displayCurrentCase(pushpinCurrent);
+                        pushpinCurrent = null;
+                    }
+                    pos = 23;
+                    $("#totalOutages").text(totalOutages.toString() + " ");                     //KIA 04/03/17 STC 61. Added. Begin.
+                    $("#totalCustomersAffected").text(totalCustomersAffected.toString() + " ");
+                    $("#totalCustomersStillOut").text(totalCustomersStillOut.toString() + " "); //KIA 04/03/17 STC 61. Added. End.
+                    parent.listReady(); //KIA 07/13/17 STC 69. Added.
+                }
+                catch (e) {
+                    alert("xmlhttp_showPushpin. Error processing XmlResponse. Number: " + (((i + 1) * 100) + pos).toString() + " Error: " + e.Message);
+                }
+            } // if (obj_xmlhttp_showPushpin.status == 200) {
+            else {
+                if (obj_xmlhttp_showPushpin.status != 0) alert("xmlhttp_showPushpin. Status Code is " + obj_xmlhttp_showPushpin.status); //KIA 11/30/22 STC 182. Added if.
+            }
+        } //if (obj_xmlhttp_showPushpin.readyState == 4) {
+    } //obj_xmlhttp_showPushpin.onreadystatechange = function () {
+
+    obj_xmlhttp_showPushpin.send(null);
+}
+
+function setMarkerClickEvent(pushpin) {
+    if (map == null) return; //KIA 05/31/24 STC 206. Added.
+    pushpin.addListener('click', function () {
+       displayInfobox({ targetType: "pushpin", target: pushpin });
+    });
+}
+
+function xmlhttp_showServiceArea() {
+    try {
+        obj_xmlhttp_showServiceArea.open("GET", _absolutUrlPrefixRootPages + "/Content/Configuration/service_area.txt", true);
+    }
+    catch (e) {
+        alert("xmlhttp_showServiceArea.open = " + e.message);
+        return;
+    }
+
+    obj_xmlhttp_showServiceArea.onreadystatechange = function () {
+        if (obj_xmlhttp_showServiceArea.readyState == 4) {
+            if (obj_xmlhttp_showServiceArea.status == 200) {
+                try {
+                    if (obj_xmlhttp_showServiceArea.responseText == null) { alert("xmlhttp_showServiceArea. responseText is null"); return; }
+                    var array_data = obj_xmlhttp_showServiceArea.responseText.split("\n");
+                    var array_coords = [], coords, line;
+                    var color, fillColor, thickness, opacity, fillOpacity;
+                    var ictr = 0;
+                    for (var i = 0; i < array_data.length; i++) {
+                        coords = array_data[i].split(",");
+                        if ((i == (array_data.length - 1)) || ((coords[0].toUpperCase() == 'POLYGON') && (i > 0))) {
+                            if (array_coords.length > 0) {
+                                array_coords.push(array_coords[0]);
+                                if (fillColor != null) {
+                                    line = new google.maps.Polygon({
+                                        paths: array_coords,
+                                        fillColor: fillColor,
+                                        fillOpacity: fillOpacity / 255,
+                                        strokeColor: color,
+                                        strokeOpacity: opacity / 255,
+                                        strokeThickness: parseInt(thickness)
+                                    });
+                                }
+                                else {
+                                    line = new google.maps.Polyline({
+                                        path: array_coords,
+                                        strokeColor: color,
+                                        strokeOpacity: opacity / 255,
+                                        strokeWeight: parseInt(thickness)
+                                    });
+                                }
+                                line.setMap(map);
+                                line.addListener('click', function () { closeTicket(); }); //KIA 10/25/17 STC 79. Added.
+                            } //if (array_coords.length > 0) {
+                            array_coords = [];
+                        }
+
+                        if (coords[0].toUpperCase() == 'POLYGON') {
+                            ictr += 1;
+                            color = coords[1].split("=")[1];
+                            thickness = parseInt(coords[2].split("=")[1]);
+                            opacity = 100;
+                            fillColor = null;
+                            fillOpacity = 255;
+                            if (coords.length > 3) {
+                                opacity = parseInt(coords[3].split("=")[1]);
+                                if (opacity < 0) opacity = 0;
+                                else if (opacity > 255) opacity = 255;
+                            }
+                            if (coords.length > 4) { //KIA 03/31/17 STC 61. Added.
+                                fillColor = coords[4].split("=")[1];
+                            }
+                            if (coords.length > 5) { //KIA 03/31/17 STC 61. Added.
+                                fillOpacity = parseInt(coords[5].split("=")[1]);
+                                if (fillOpacity < 0) new_fillOpacity = 0;
+                                else if (fillOpacity > 255) fillOpacity = 255;
+                            }
+                            if (ictr == 1) {
+                                $("#legendServiceArea").css('display', 'block');
+                                $("#colorBoxServiceArea").css('background-color', color);
+                                $("#colorBoxServiceArea").css('opacity', opacity);
+                                $("#colorBoxServiceArea").css('height', thickness); //KIA 01/05/16 STC 1. Added.
+                            }
+                        } //if (coords[0].toUpperCase() == 'POLYGON') {
+                        else {
+                            array_coords.push({ lat: Number(coords[1]), lng: Number(coords[0]) });
+                        }
+                    } //for (var i = 0; i < array_data.length; i++) {
+                }
+                catch (e) {
+                    alert("Show Service Area Content:= " + e.Message);
+                }
+            } //if (obj_xmlhttp_showServiceArea.status == 200) {
+            else {
+                if (obj_xmlhttp_showPushpin.status != 0) alert("xmlhttp_showServiceArea. Status Code is " + obj_xmlhttp_showPushpin.status); //KIA 11/30/22 STC 182. Added if.
+            }
+        }
+    } //obj_xmlhttp_showServiceArea.onreadystatechange = function () {
+    obj_xmlhttp_showServiceArea.send(null);
+}
+
+function detectWidtheestLen(titleWidth, currWidth, pushpinInfoWidth) {
+    var varTotal = 5 * (titleWidth + currWidth) + 25;
+    if (pushpinInfoWidth < varTotal) pushpinInfoWidth = varTotal;
+    if (pushpinInfoWidth < 250) pushpinInfoWidth = 250;
+    return pushpinInfoWidth;
+}
+
+function displayCurrentCase(pushpinObject) {
+    renderPushpinObject(pushpinObject);
+}
+function displayInfobox(e) {
+    if (e.targetType == "pushpin") renderPushpinObject(e.target);
+}
+
+function renderPushpinObject(pushpinObject, f) { //KIA 07/06/18 STC 69. Added f.
+    if (pushpinObject.description.length > 0) {
+        if (f !== 1) { //KIA 07/06/18 STC 69. Added.
+            var pushpinFrameHTML = '<div class="infobox" style="width:{width_ind}px;"><div class="infobox_content" onClick="javascript:closeTicket()">{content}</div></div>';
+            if (fBB == false)
+                var html = "<span class='infobox_title'>" + pushpinObject.title + "</span><br/>" + pushpinObject.description;
+            else
+                html = "<span class='infobox_title' style='font-size: 75%'>" + pushpinObject.title + "</span><br/>" + pushpinObject.description; //KIA 01/19/16 STC 1. Added.
+            pinInfobox.setContent((pushpinFrameHTML.replace('{content}', html)).replace('{width_ind}', pushpinObject.InfoWidth));
+            //pinInfobox.open(pushpinObject.get('map'), pushpinObject); //KIA 04/01/24 STC 203. Commented out.
+            pinInfobox.open(pushpinObject.map, pushpinObject);          //KIA 04/01/24 STC 203. Added.
+            pinInfobox.opened = true;
+            map.maxZoomF = true; //KIA 07/13/20 STC 100. Added.
+            if (pushpinObject.bounds != null) { //KIA 11/23/17 STC 69. Added. Begin.
+                map.fitBounds(pushpinObject.bounds);
+            }
+            else { //KIA 11/23/17 STC 69. Added. End.
+                map.setOptions({ center: pushpinObject.getPosition(), zoom: 99 });
+                map.maxZoomF = true; //KIA 02/05/19 STC 100. Added.
+                map.setOptions({ center: pushpinObject.getPosition(), zoom: Math.round(map.getZoom() * 0.8) });
+            } //KIA 11/23/17 STC 69. Added.
+
+            /* getMaxZoomAtLatLng works inconsistently. It decides randomly to return error state. 
+               In this case it takes a lot of time to call the function(response)
+            maxZoomService.getMaxZoomAtLatLng(pushpinObject.getPosition(), function(response) {
+                var zoom;
+                if (response.status !== 'OK') {
+                    zoom = 18;
+                } else {
+                    zoom = response.zoom - 2;
+                }
+                map.setOptions({
+                    center: pushpinObject.getPosition(),
+                    zoom: zoom,
+                });
+            });
+            */
+        } //KIA 07/06/18 STC 69. Added.
+
+        if (strDisplayAreas == "False") { //KIA 06/04/18 STC 74. Added.
+            for (var i = 0; i < shapeLayer.length; i++) {
+                shapeLayer[i].setMap(null);
+            }
+            shapeLayer = [];
+            for (var i = 0, len = OutageAreasBySerial.length; i < len; i++) {
+                if (OutageAreasBySerial[i].Serial == pushpinObject.Serial) {
+                    try { var coords = OutageAreasBySerial[i].CoordList.split(","); } catch (e) { continue; }
+                    var thisLocs = [], swLat = 90, swLng = 180, neLat = -90, neLng = -180; //KIA 11/23/17 STC 69. It was: var thisLocs = [];
+                    for (var k = 0; k <= (coords.length - 1) ; (k = k + 2)) {
+                        thisLocs.push({ lat: Number(coords[k]), lng: Number(coords[k + 1]) });
+                        if (swLat > Number(coords[k])) swLat = Number(coords[k]);  //KIA 11/23/17 STC 69. Added. Begin.
+                        if (swLng > Number(coords[k + 1])) swLng = Number(coords[k + 1]);
+                        if (neLat < Number(coords[k])) neLat = Number(coords[k]);
+                        if (neLng < Number(coords[k + 1])) neLng = Number(coords[k + 1]); //KIA 11/23/17 STC 69. Added. End.
+                    }
+                    k = OutageAreasBySerial[i].AreaType;
+                    if (k == 0 || k == 2) //KIA 02/26/18 STC 69. It was: (k == 0) //KIA 11/23/17 STC 69. It was: if (k == 0 || k == 2)
+                        switch (OutageAreasBySerial[i].Status) { //KIA 07/15/16 STC 33. Added. Begin.
+                            case "Unverified":
+                            case "N/A":
+                                var myFillColor = strColorUnverified;
+                                break;
+                            case "Scheduled":
+                                myFillColor = strColorScheduled;
+                                break;
+                            case "Verified":
+                            case "Restored":    //KIA 09/08/17 STC 67. Added.
+                            case "Momentary":   //KIA 09/08/17 STC 67. Added.
+                            case "Closed":      //KIA 11/22/17 STC 69. Added.
+                                if (OutageAreasBySerial[i].Planned == 0)
+                                    myFillColor = strColorUnplanned;
+                                else
+                                    myFillColor = strColorPlanned;
+                                break;
+                        } //KIA 07/15/16 STC 33. Added. End.
+                    else if (k == 1) myFillColor = strColorRestored; else myFillColor = strColorUnverified; //KIA 02/26/18 STC 69. It was: (k == 1 || k == 2) //KIA 11/23/17 STC 69. It was: else if (k == 1)...
+                    var shape = new google.maps.Polygon({ //KIA 04/25/18 STC 87. Added.
+                        map: map,
+                        paths: thisLocs,
+                        fillColor: myFillColor,
+                        fillOpacity: 0.5,
+                        strokeColor: myFillColor,
+                        strokeOpacity: 1,
+                        strokeWeight: numAreaOutlineWidth, //KIA 05/01/18 STC 87. It was: strokeThickness: 10,
+                    });
+                    shape.addListener('click', function () { closeTicket(); }); //KIA 10/25/17 STC 79. Added.
+                    shapeLayer.push(shape);
+                } //if (OutageAreasBySerial[i].Serial == pushpinObject.Serial) {
+            } //for (var i = 0, len = OutageAreasBySerial.length; i < len; i++) {
+        } //if (strDisplayAreas == "False") {
+    }
+}
+
+function closeTicket() {
+    if (pinInfobox.opened) {
+        pinInfobox.close();
+        pinInfobox.opened = false;
+    }
+    if (strDisplayAreas == "False") { //KIA 06/04/18 STC 74. Added.
+        for (var i = 0; i < shapeLayer.length; i++) {
+            shapeLayer[i].setMap(null);
+        }
+        shapeLayer = [];
+    }
+}
+
+function ClickGeocode() {
+    var a = [];
+    a[0] = document.getElementById('txtSearchAddress').value; //KIA 08/09/18 STC 94. It was: a[0] = document.getElementById('txtSearchAddress').value + " , " + getSelectedCity();
+    a[1] = document.getElementById('txtSearchAddress').value;
+    var geocoder = new google.maps.Geocoder();
+    RunGeocode(geocoder, a, 0);
+}
+
+/* //KIA 08/09/18 STC 94. Commented out.
+function getSelectedCity() {
+    var mySelect = document.getElementById("txtSelectCity");
+    for (var i = 0; i < mySelect.options.length; i++) {
+        if (mySelect.options[i].selected == true) {
+            return mySelect.options[i].text;
+        }
+    }
+}
+*/
+
+function RunGeocode(geocoder, a, i) {
+    if (map == null) return; //KIA 05/31/24 STC 206. Added
+    geocoder.geocode({ 'address': a[i] }, function (results, status) {
+        if (status === 'OK') {
+            if (results[0]) {
+                map.maxZoomF = true; //KIA 07/13/20 STC 100. Added.
+                map.setZoom(18);
+                map.setCenter(results[0].geometry.location);
+                pinInfobox.setPosition(results[0].geometry.location);
+                pinInfobox.setContent(results[0].formatted_address);
+                pinInfobox.open(map);
+            } else {
+                i += 1;
+                if (i < a.length)
+                    RunGeocode(geocoder, a, i);
+                else
+                    window.alert('Google Map Geocoder - No results found');
+            }
+        } else {
+            i += 1;
+            if (i < a.length)
+                RunGeocode(geocoder, a, i);
+            else
+                window.alert('Google Map Geocoder - No results found');
+        }
+    });
+}
+
+function Base64Decode(encoded) {
+    var keyStr = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=";
+    var output = "";
+    var chr1, chr2, chr3; var enc1, enc2, enc3, enc4;
+    var i = 0;
+    do {
+        enc1 = keyStr.indexOf(encoded.charAt(i++));
+        enc2 = keyStr.indexOf(encoded.charAt(i++));
+        enc3 = keyStr.indexOf(encoded.charAt(i++));
+        enc4 = keyStr.indexOf(encoded.charAt(i++));
+        chr1 = (enc1 << 2) | (enc2 >> 4);
+        chr2 = ((enc2 & 15) << 4) | (enc3 >> 2);
+        chr3 = ((enc3 & 3) << 6) | enc4;
+        output = output + String.fromCharCode(chr1);
+        if (enc3 != 64) {
+            output = output + String.fromCharCode(chr2);
+        }
+        if (enc4 != 64) {
+            output = output + String.fromCharCode(chr3);
+        }
+    }
+    while (i < encoded.length);
+    return output;
+}
+
+function mapList(tbl, tblBdy) { //KIA 07/12/17 STC 69. Added.
+    var i, n, pushpin, tr, td, template, x; //KIA 07/31/17 STC 69. Added x.
+    if (map != null) mapCenter = map.getCenter(); //KIA 05/31/24 STC 206. Added the map checking.
+    //mapZoom = map.getZoom(); //KIA 07/06/18 STC 69. Commented out.
+    tblId = tbl.id; //KIA 11/22/17 STC 69. Added.
+    /*
+    var tblRows = tbl.getElementsByTagName('tr');
+    var i, n = tblRows.length;;
+    for (i = n; i > 0; i--) tbl.removeChild(tblRows[i]);
+    */
+    //while (tbl.rows.length > 0) tbl.deleteRow(0); //KIA 11/21/17 STC 0. Commented out.
+    while (tbl.rows.length > 0) { //KIA 11/21/17 STC 0. Added.
+        tbl.rows[0].removeEventListener("click", mapListClick);
+        tbl.deleteRow(0);
+    }
+    n = pinLayer.length;
+    for (i = 0; i < n; i++) {
+        pushpin = pinLayer[i];
+        if (pushpin.description == null) continue;
+        tr = document.createElement('tr');
+        td = document.createElement('td');
+        template = document.createElement('template');
+        x = pushpin.description.indexOf("<tr"); //KIA 07/31/17 STC 69. Added. Begin.
+        if (x > 0)
+            template.innerHTML = pushpin.description.substring(0, x) + "<col width=\"49%\"><col width=\"1%\"><col width=\"50%\">" + pushpin.description.substring(x);
+        else //KIA 07/31/17 STC 69. Added. End.
+            template.innerHTML = pushpin.description;
+        if (template.content)
+            td.appendChild(template.content.firstChild);
+        else
+            td.appendChild(template.children[0]);
+        tr.appendChild(td);
+        tr.addEventListener("click", mapListClick);
+        tblBdy.appendChild(tr);
+        if (prevListItem != null && prevListItem.innerHTML == tr.innerHTML) tr.style.background = 'lightgray'; //KIA 11/01/17 STC 69. Added.
+    }
+}
+
+function mapListClick(event) { //KIA 07/12/17 STC 69. Added.
+    var i, j, o, s; //KIA 11/21/17 STC 69. Added.
+    if (prevListItem != null) { //KIA 11/21/17 STC 69. Added.
+        var tbl = document.getElementById(tblId);
+        for (i = 0; i < tbl.rows.length; i++) {
+            if (prevListItem.innerHTML == tbl.rows[i].innerHTML) { tbl.rows[i].style.background = prevListItemBgr; break; }
+        }
+    }
+    //if (prevListItem != null) prevListItem.style.background = prevListItemBgr; //KIA 11/21/17 STC 69. Commented out. //KIA 07/26/17 STC 69. Added. Begin.
+    prevListItem = event.currentTarget;
+    prevListItemBgr = prevListItem.style.background;
+    prevListItem.style.background = 'lightgray'; //KIA 07/26/17 STC 69. Added. End.
+    o = event.currentTarget.innerText.replace(/\r?\n/g, "");
+    if (map == null) return; //KIA 05/31/24 STC 206. Added.
+    i = o.indexOf("Case #");
+    j = o.indexOf(getTypeLbl()); //KIA 07/16/19 STC 106. It was: j = o.indexOf("Type");
+    s = parseInt(o.substring(i + 6, j).trim());
+    j = pinLayer.length;
+    for (i = 0; i < j; i++) {
+        o = pinLayer[i];
+        if ((o.Serial == null) || (parseInt(String(o.Serial)) != s)) continue;
+        map.maxZoomF = true; //KIA 07/13/20 STC 100. Added.
+        if (o.bounds != null) { //KIA 11/23/17 STC 69. Added. Begin.
+            map.fitBounds(o.bounds);
+        }
+        else { //KIA 11/23/17 STC 69. Added. End.
+            //map.maxZoomF = false; //KIA 07/13/20 STC 100. Commented out.//KIA 02/05/19 STC 100. Added.
+            map.setOptions({ center: o.getPosition(), zoom: 99 });
+            map.maxZoomF = true; //KIA 02/05/19 STC 100. Added.
+            map.setOptions({ center: o.getPosition(), zoom: Math.round(map.getZoom() * 0.8) });
+        } //KIA 11/23/17 STC 69. Added.
+        renderPushpinObject(o, 1); //KIA 07/06/18 STC 69. Added.
+        /* getMaxZoomAtLatLng works inconsistently. It decides randomly to return error state. 
+           In this case it takes a lot of time to call the function(response)
+        maxZoomService.getMaxZoomAtLatLng(o.getPosition(), function (response) {
+            var zoom;
+            if (response.status !== 'OK') {
+                zoom = 18;
+            } else {
+                zoom = response.zoom - 2;
+            }
+            map.setOptions({
+                center: o.getPosition(),
+                zoom: zoom,
+            });
+        });
+        */
+        break;
+    }
+}
+
+function resetMap() { //KIA 07/26/17 STC 69. Added.
+    if (map == null) return; //KIA 05/31/24 STC 206. Added.
+    closeTicket();
+    //if (mapZoom != null) { map.setZoom(mapZoom); mapZoom = null; } //KIA 07/06/18 STC 69. Commented out.
+    var h = map.addListener('idle', function () { //KIA 07/06/18 STC 69. Added.
+        //map.maxZoomF = false; //KIA 07/13/20 STC 100. Commented out.//KIA 02/05/19 STC 100. Added.
+        if (!isNaN(map.maxZoom) && (map.maxZoom > 0)) map.setZoom(map.maxZoom); //KIA 07/24/23 STC 100. It was: map.setZoom(map.maxZoom); //KIA 07/13/20 STC 100. It was: map.setZoom(99);
+        //map.maxZoom = map.getZoom() - map.maxZoom; //KIA 07/13/20 STC 100. Commented out.//KIA 02/05/19 STC 100. Added.
+        //map.maxZoomF = true; //KIA 07/13/20 STC 100. Commented out.//KIA 02/05/19 STC 100. Added.
+        //map.setZoom(Math.round(map.getZoom() * 0.5)); //KIA 07/13/20 STC 100. Commented out.
+        google.maps.event.removeListener(h);
+    });
+    map.setCenter(mapCenter);
+    google.maps.event.trigger(map, 'resize');
+    map.setCenter(mapCenter);
+}
+
+function triggerMapResize() {
+    if (map == null) return; //KIA 05/31/24 STC 206. Added.
+    map.setCenter(mapCenter);
+    google.maps.event.trigger(map, 'resize');
+    map.setCenter(mapCenter);
+}

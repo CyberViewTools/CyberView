@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8" />
+			<title>Outages Maps | Association of Missouri Electric Cooperatives</title>
+			<meta name="language" content="en-us" />
+			<meta http-equiv="refresh" content="900" />
+			<meta name="copyright" content="Copyright 2026 Association of Missouri Electric Cooperatives. All rights reserved." />
+			<meta name="robots" content="index,follow" />
+			<meta name="googlebot" content="index,follow" />
+			<meta name="msnbot" content="index,follow" />
+			<link rel="shortcut icon" href="/favicon.ico" type="image/x-icon" />
+			<link rel="stylesheet" href="/core/libraries/select2/assets/select2-102e94be8f9408a00492a796afb1d21a.css" />
+			<link rel="stylesheet" href="/core/libraries/leaflet/assets/1.9.4/leaflet-049a8e8f1dbe4187144fa2343a2754c5.css" />
+			<link rel="stylesheet" href="/core/libraries/leaflet/assets/1.9.4/plugins/switchbasemap/leaflet.switchBasemap-8c5ed1045f4c32b6a5dd47ec556c623b.min.css" />
+			<link rel="stylesheet" href="/core/public/shared/assets/css/libraries/leaflet/plugins/switchbasemap/custom-337c5f0535b22eb36a709d0bbd9ccc55.css" />
+			<link rel="stylesheet" href="/core/modules/electriccooperatives/assets/stylesheets/screen-554d4093a44f9feaa65ff293d92474ff.css" />
+			<link rel="stylesheet" href="/assets/stylesheets/all-eb6fa2e8c89877031d518487406ddb9c.css" />
+			<link rel="stylesheet" href="/assets/stylesheets/screen-a5c8b61875c732d5b13f11e1c5631517.css" />
+			<link rel="stylesheet" href="/assets/stylesheets/print-a7fb87544de4ca494e6c9304b7cc19cb.css" media="print" />
+			<link rel="preload" href="/editor/assets/stylesheets/editor-827ccb0eea8a706c4c34a16891f84e7b.css" media="screen" as="style" onload="this.onload=null;this.rel='stylesheet'" />
+			<script src="/core/libraries/jquery/assets/1.11.1/jquery.min.js"></script>
+			<script src="/core/modules/electriccooperatives/assets/js/tz-3fceb1ba031cf6671197404c1387d343.js"></script>
+			<script src="/core/libraries/select2/assets/select2-37d8ecef7e78e9be94a01a755d12d183.min.js"></script>
+			<script src="/core/libraries/leaflet/assets/1.9.4/leaflet-35b48eb991f383702f153452506e07b2.js"></script>
+			<script src="/core/libraries/leaflet/assets/1.9.4/plugins/switchbasemap/leaflet.switchBasemap-a21a99f6acb18be6eafdab3f1959da5d.min.js"></script>
+			<script src="/core/libraries/js-cookie/assets/3.0.5/js.cookie-ae11f74bdaae51ba13385aa097723268.min.js"></script>
+			<script src="/outages/map-7ffc693f5102972627a24fb3bef0b85c.js"></script>
+</head>
+<body class="module-electriccooperatives controller-pages-outages action-index">
+	<div class="page-wrap">
+		
+<div class="outages_wrapper">
+	<span class="mobile-view"></span>
+	<span class="tablet-view"></span>
+	<div class="big-cb">
+		<div class="big-cb-body-wrapper">
+			<div class="big-cb-body">
+				<div class="outagesCbBody">
+					<div class="js-tabs-wrapper"></div>
+					<div class="outages_header_info js-header-message"><div class="outages-map-loading"></div></div>
+					<div class="outages_update_information js-header-note"></div>
+					<div class="outages_big_cb_wrapper">
+						<table width="100%" cellspacing="0" cellpadding="0" border="0" style="position: relative;" role="presentation">
+						<tr>
+							<td valign="top" id="mapwindow">
+								
+								<div id="map" class="map" aria-hidden="true"></div>
+							</td>
+							
+							<td valign="top" id="mapinfo">
+								
+								<button class="form_button primary map-layers-button js-map-layers-button">Map Layers</button>
+
+								<div class="map_layers js-map-layers">
+									<div class="js-service-area-layers"></div>
+
+									<div class="js-legislative-layers"></div>
+
+									<h2 class="weather-layer"><label for="Weather" style="display: inline;">Weather Layer:</label> <input type="checkbox" id="Weather" name="Weather" class="weather" value="1" /></h2>
+									<div class="js-weather-radar-info"></div>
+								</div>
+
+								
+								<div class="js-legend-wrapper"></div>
+							</td>
+						</tr>
+						</table>
+						
+						<div class="js-major-alert"></div>
+					</div>
+				</div><!-- close outages_big_cb_wrapper -->
+			</div><!-- close big-cb-body -->
+		</div><!-- close big-cb-body-wrapper -->
+	</div><!-- close big-cb -->
+
+	<div class="clearBoth"></div>
+
+	<div class="medium-cb-wrapper">
+		<div class="medium-cb left">
+			<div class="medium-cb-body-wrapper">
+				<div class="medium-cb-body">
+					<div class="outagesCbTitle"><h2>Details by County</h2></div>
+					<div class="outagesCbBody">
+						<div class="outage_tabs">
+							<div class="outage_tabs_bg"><a href="javascript:void(0);" class="jsDetailsByCountyAlpha">Outages by County</a><a class="jsDetailsByCountyHighest no-right-padding" href="javascript:void(0);">Highest Outages by County</a></div>
+						</div>
+						<div class="jsLoadingDetailsByCounty loading">Loading...</div>
+						<div class="jsCountyDetailsWrapperByAlpha"></div>
+						<div class="jsCountyDetailsWrapperByCounty"></div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<div class="medium-cb right">
+			<div class="medium-cb-body-wrapper">
+				<div class="medium-cb-body">
+					<div class="outagesCbTitle"><h2>Details by Cooperative</h2></div>
+					<div class="outagesCbBody">
+						<div class="outage_tabs">
+							<div class="outage_tabs_bg"><a href="javascript:void(0);" class="jsDetailsByCoopAlpha">Outages by Co-op</a><a class="jsDetailsByCoopHighest no-right-padding" href="javascript:void(0);">Highest Outages by Co-op</a></div>
+						</div>
+						<div class="jsLoadingDetailsByCoop loading">Loading...</div>
+						<div class="jsCoopDetailsWrapperByAlpha"></div>
+						<div class="jsCoopDetailsWrapperByCoop"></div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+	</div>
+</body>
+</html>

@@ -1,0 +1,985 @@
+
+			function map(options){
+				this.countiesFilter = $('select[name="Counties"]');
+				this.cooperativesFilter = $('select[name="Cooperatives"]');
+				this.averageLatLong = "35.5376,-96.9247".split(",");
+
+				
+					this.weatherRadarID = 0;
+				
+
+				this.outagesData = {"colors":{"level4":"#bb0000","level1":"#008457","level2":"#ffee00","level3":"#ff8800"},"levels":{"counties":{"level4":["40089"],"level1":["40041","05033","40117","40029","48487","40139","40105","40125"],"level2":[],"level3":[]},"cooperatives":{"level4":[6],"level1":[22,12,2,4,26,27,17,28],"level2":[],"level3":[]}}};
+
+				
+
+				// Keep track of selected counties
+				if (Cookies.get("SelectedCounties") != undefined){
+					this.highlightedCounties = Cookies.get("SelectedCounties").split(",");
+				}
+				else{
+					this.highlightedCounties = [];
+				}
+
+				
+					// Keep track of selected cooperatives
+					if (Cookies.get("SelectedCooperatives") != undefined){
+						this.highlightedCooperatives = Cookies.get("SelectedCooperatives").split(",");
+					}
+					else{
+						this.highlightedCooperatives = [];
+					}
+				
+
+				if (options){
+					$.extend(this, options);
+				}
+
+				// Define and initialize the map
+				var defaultCenterLatitude = parseFloat(this.averageLatLong[0]) + parseFloat(-0.11);
+				var defaultCenterLongitude = parseFloat(this.averageLatLong[1]) + parseFloat(-1.45);
+
+				var mapOptions = {
+					center: [parseFloat(defaultCenterLatitude), parseFloat(defaultCenterLongitude)],
+					zoom: getMapZoomLevel(7),
+					minZoom: 1,
+					maxZoom: 15,
+					zoomSnap: 0.25,
+					zoomDelta: 0.25,
+					zoomControl: false,
+					scrollWheelZoom: false,
+					doubleClickZoom: false
+				};
+
+				this.map = L.map(document.getElementById("map"), mapOptions);
+
+				this.map.attributionControl.setPosition("bottomright");
+
+				// Add the base layer switcher control
+				var baseLayersControl = getBaseLayers(this);
+
+				baseLayersControl.addTo(this.map);
+
+				// Define overlays
+				this.outagesMapOverlays = {
+					"counties": null,
+					
+						"cooperatives": null,
+					
+					"weather": []
+				};
+
+				
+
+				// Add the zoom control
+				L.control.zoom({
+					position: "bottomright"
+				}).addTo(this.map);
+			}
+
+			map.prototype.render = function(){
+				// Save the reference to the map object
+				var self = this;
+
+				// Preload all layers
+				self.preLoadLayers(self);
+
+				// Default the selected tab to Outages
+				var defaultMap = "outagesmap";
+
+				
+
+				self.viewMap(self, defaultMap);
+
+				// Default the selected Service Area layer
+				if (
+					Cookies.get("ServiceAreaLayer") == undefined ||
+					Cookies.get("ServiceAreaLayer") == "Counties"
+				){
+					$(".jsCountiesFilter").show();
+				}
+				else{
+					$(".jsCountiesFilter").hide();
+				}
+
+				// Set up the counties filter
+				self.countiesFilter.css({
+					"opacity" : 1,
+					"width" : 120
+				}).select2({
+					"maximumSelectionSize": 7
+				});
+
+				$(".jsFilter").on("click", function(){
+					self.countiesFilterClick(self);
+				});
+
+				$(".jsReset").on("click", function(){
+					self.countiesResetClick(self);
+
+					return false;
+				});
+
+				
+					// Set up the coops filter
+					self.cooperativesFilter.css({
+						"opacity" : 1,
+						"width" : 120
+					}).select2({
+						"maximumSelectionSize": 3
+					});
+
+					$(".jsCoopFilter").on("click", function(){
+						self.coopsFilterClick(self);
+					});
+
+					$(".jsCoopReset").on("click", function(){
+						self.coopsResetClick(self);
+
+						return false;
+					});
+
+					if (Cookies.get("ServiceAreaLayer") == "Cooperatives"){
+						$(".jsCooperativesFilter").show();
+					}
+					else{
+						$(".jsCooperativesFilter").hide();
+					}
+				
+
+				// Set the drop down events
+				$(".ServiceAreaGroupLayer").on("change", function(){
+					self.serviceAreaGroupLayerChange(self, $(this).val());
+				});
+
+				
+
+				$('input[name="Weather"]').on("change", function(){
+					self.weatherLayerChange(self);
+				});
+
+				// Set the Outages tab action
+				$("a#outagestab").on("click", function(){
+					self.tabClick(self, "outagesmap");
+
+					return false;
+				});
+
+				
+
+				$(".leaflet-control-basemapsSwitcher .basemapImg").on("click", function(obj){
+					// Update the selected base layer
+					var objSource = $(this);
+					var strActiveBaseLayer = "";
+
+					if (objSource.find(".activeMap").length > 0){
+						strActiveBaseLayer = objSource.find(".name").text();
+					}
+
+					if (
+						strActiveBaseLayer != "" &&
+						Cookies.get("BaseLayer") != strActiveBaseLayer
+					){
+						CookiesAPI.set("BaseLayer", strActiveBaseLayer);
+					}
+
+					// Refresh the styles of the current layer
+					var strLayerName = "";
+
+					switch (Cookies.get("SelectedTab").toLowerCase()){
+						case "outages":
+							strLayerName = Cookies.get("ServiceAreaLayer").toLowerCase();
+							break;
+
+						case "resources":
+							strLayerName = "resources";
+							break;
+					}
+
+					refreshFeatureStyles(self, strLayerName);
+				});
+
+				loadOutagesDetails();
+
+				$(".jsDetailsByCountyAlpha").on("click", function(){
+					viewCountyDetails("by_alpha");
+
+					return false;
+				});
+
+				$(".jsDetailsByCountyHighest").on("click", function(){
+					viewCountyDetails("by_county");
+
+					return false;
+				});
+
+				$(".jsDetailsByCoopAlpha").on("click", function(){
+					viewCoopDetails("by_alpha");
+
+					return false;
+				});
+
+				$(".jsDetailsByCoopHighest").on("click", function(){
+					viewCoopDetails("by_coop");
+
+					return false;
+				});
+
+				$(".js-map-layers-button").on("click", function(){
+					$(".js-map-layers").toggle();
+				});
+			}
+
+			map.prototype.viewMap = function(obj, mapID){
+				if (Cookies.get("SelectedTab") != undefined){
+					CookiesAPI.remove("SelectedTab");
+				}
+
+				if (mapID == "outagesmap"){
+					// Set the map attribution
+					obj.map.attributionControl.setPrefix('<a href="https://leafletjs.com" target="_blank" title="A JavaScript library for interactive maps">Leaflet</a>');
+
+					// Show/Hide the layers button
+					if ($("span.mobile-view").css("color") == "rgb(0, 0, 0)"){
+						$(".js-map-layers-button").show();
+						$(".js-map-layers").hide();
+					}
+					else{
+						$(".js-map-layers-button").hide();
+						$(".js-map-layers").show();
+					}
+
+					// Default the selected tab to Outages
+					CookiesAPI.set("SelectedTab", "Outages");
+
+					
+					if (Cookies.get("ServiceAreaLayer") == undefined){
+						CookiesAPI.set("ServiceAreaLayer", "Counties");
+					}
+
+					
+						if (
+							Cookies.get("ServiceAreaLayer") != undefined &&
+							Cookies.get("ServiceAreaLayer") != "Counties"
+							
+								&& Cookies.get("ServiceAreaLayer") != "Cooperatives"
+							
+						){
+							CookiesAPI.set("ServiceAreaLayer", "Counties");
+						}
+					
+
+					// Preselect the Service Area drop down
+					$(".ServiceAreaGroupLayer").val(Cookies.get("ServiceAreaLayer"));
+
+					
+					if (navigator.cookieEnabled === false){
+						$(".ServiceAreaGroupLayer").val("Counties");
+					}
+
+					$.when(
+						obj.outagesMapOverlays["counties"]
+						
+							,obj.outagesMapOverlays["cooperatives"]
+						
+					).done(function(){
+						
+							if (
+								Cookies.get("ServiceAreaLayer") != undefined ||
+								navigator.cookieEnabled === false
+							){
+								// Load the Service Area layer, if it was selected or cookies are not enabled
+								obj.loadLayer(obj, "ServiceAreaGroupLayer");
+							}
+						
+
+						// Enable the weather layer
+						if (Cookies.get("WeatherLayer") == 1){
+							$('input[name="Weather"]').prop("checked", true);
+
+							obj.weatherLayerChange(obj);
+						}
+
+						
+							$("#CountiesMapLegend").show();
+						
+					});
+				}
+
+				
+
+				return;
+			}
+
+			map.prototype.getSelectedLayer = function(obj, groupClass){
+				var layer = null;
+
+				if (groupClass == "ServiceAreaGroupLayer"){
+					switch ($("." + groupClass).val()){
+						case "Counties":
+							layer = obj.outagesMapOverlays["counties"];
+
+							break;
+
+						case "Cooperatives":
+							layer = obj.outagesMapOverlays["cooperatives"];
+
+							break;
+
+						
+					}
+				}
+				
+
+				return layer;
+			}
+
+			map.prototype.preLoadLayers = function(obj){
+				var loadSpinner = $(".outages-map-loading");
+
+				// Preload the Counties overlay
+				obj.outagesMapOverlays["counties"] = $.ajax({
+					url: "/20260714110725/outages/maps/counties.geojson",
+					dataType: "json",
+					success: function(data){
+						obj.outagesMapOverlays["counties"] = L.geoJSON(data, {
+							style: function(feature){
+								return getFeatureStyles(feature, obj, "counties");
+							},
+							onEachFeature: function(feature, layer){
+								return onEachFeature(feature, layer, obj, "counties");
+							}
+						});
+
+						loadSpinner.hide();
+					}
+				});
+
+				
+					// Preload the Cooperatives overlay
+					obj.outagesMapOverlays["cooperatives"] = $.ajax({
+						url: "/local/modules/electriccooperatives/assets/maps/cooperatives.geojson",
+						dataType: "json",
+						success: function(data){
+							obj.outagesMapOverlays["cooperatives"] = L.geoJSON(data, {
+								style: function(feature){
+									return getFeatureStyles(feature, obj, "cooperatives");
+								},
+								onEachFeature: function(feature, layer){
+									return onEachFeature(feature, layer, obj, "cooperatives");
+								}
+							});
+
+							loadSpinner.hide();
+						}
+					});
+				
+
+				obj.preLoadWeatherData(obj);
+
+				
+			}
+
+			map.prototype.preLoadWeatherData = function(obj){
+				var tileSettings = {
+					"servicePath": "https://mesonet.agron.iastate.edu/cgi-bin/wms/nexrad/n0q.cgi",
+					"serviceNamePrefix": "nexrad-n0q-900913",
+					"serviceName": "",
+					"opacity": 0,
+					"forecastMinutes": 0
+				};
+
+				
+					tileSettings["forecastMinutes"] = 30;
+				
+
+				addWeatherData = function(obj, tileServiceName, tileOpacity){
+					var radarLayer = L.tileLayer.wms(tileSettings["servicePath"], {
+						layers: tileServiceName,
+						format: "image/png",
+						transparent: true,
+						opacity: tileOpacity,
+					});
+
+					obj.outagesMapOverlays["weather"].push(radarLayer);
+				};
+
+				for (var i = 0; i <= tileSettings["forecastMinutes"]; i += 5){
+					if (i > 5){
+						tileSettings["serviceName"] = tileSettings["serviceNamePrefix"] + "-m" + i + "m";
+					}
+					else if (i == 5){
+						tileSettings["serviceName"] = tileSettings["serviceNamePrefix"] + "-m05m";
+					}
+					else if (i == 0){
+						tileSettings["serviceName"] = tileSettings["serviceNamePrefix"];
+
+						
+					}
+
+					addWeatherData(obj, tileSettings["serviceName"], tileSettings["opacity"]);
+				}
+			}
+
+			map.prototype.loadLayer = function(obj, groupClass){
+				switch (groupClass){
+					case "WeatherLayer":
+						obj.outagesMapOverlays["weather"].map(function(radarLayer){
+							obj.map.removeLayer(radarLayer);
+						});
+
+						var previousWeatherData = obj.outagesMapOverlays["weather"].length;
+
+						for (var i = 0; i < previousWeatherData; i++){
+							obj.outagesMapOverlays["weather"][i].addTo(obj.map);
+						}
+
+						// Radar animation
+						
+							var totalRadarSnapshots = obj.outagesMapOverlays["weather"].length - 1;
+
+							obj.weatherRadarID = setInterval(
+								function(){
+									obj.outagesMapOverlays["weather"][totalRadarSnapshots].setOpacity(0);
+
+									totalRadarSnapshots--;
+
+									if (totalRadarSnapshots < 0){
+										totalRadarSnapshots = obj.outagesMapOverlays["weather"].length - 1;
+									}
+
+									obj.outagesMapOverlays["weather"][totalRadarSnapshots].setOpacity(0.70);
+								},
+								400
+							);
+
+							$(".weather-radar-info").show();
+						
+
+						break;
+
+					case "ServiceAreaGroupLayer":
+					
+						var objSelectedLayer = obj.getSelectedLayer(obj, groupClass);
+
+						if (objSelectedLayer != null){
+							if (groupClass == "ServiceAreaGroupLayer"){
+								refreshFeatureStyles(obj, $(".ServiceAreaGroupLayer").val().toLowerCase());
+							}
+
+							objSelectedLayer.addTo(obj.map);
+
+							
+						}
+
+						break;
+
+					
+				}
+
+				// Update the map based on the current zoom
+				obj.map.invalidateSize();
+			}
+
+			map.prototype.disableGroupLayer = function(obj, groupClass){
+				if (groupClass == "WeatherLayer"){
+					obj.outagesMapOverlays["weather"].map(function(radarLayer){
+						obj.map.removeLayer(radarLayer);
+					});
+
+					
+						clearInterval(obj.weatherRadarID);
+
+						$(".weather-radar-info").hide();
+					
+				}
+				else{
+					switch (groupClass){
+						case "ServiceAreaGroupLayer":
+							if (obj.outagesMapOverlays["counties"] != null){
+								obj.map.removeLayer(obj.outagesMapOverlays["counties"]);
+							}
+
+							
+								if (obj.outagesMapOverlays["cooperatives"] != null){
+									obj.map.removeLayer(obj.outagesMapOverlays["cooperatives"]);
+								}
+							
+
+							break;
+
+						
+					}
+				}
+
+				return;
+			}
+
+			map.prototype.weatherLayerChange = function(obj){
+				if (Cookies.get("WeatherLayer") != undefined){
+					CookiesAPI.remove("WeatherLayer");
+				}
+
+				if ($('input[name="Weather"]').prop("checked")){
+					obj.loadLayer(obj, "WeatherLayer");
+
+					CookiesAPI.set("WeatherLayer", 1);
+				}
+				else{
+					obj.disableGroupLayer(obj, "WeatherLayer");
+
+					CookiesAPI.set("WeatherLayer", 0);
+				}
+			}
+
+			map.prototype.tabClick = function(obj, mapID){
+				obj.viewMap(obj, mapID);
+			}
+
+			map.prototype.countiesFilterClick = function(obj){
+				var arySelectedCounties = obj.countiesFilter.val();
+
+				if (
+					(Cookies.get("SelectedCounties") == undefined && arySelectedCounties != null) ||
+					(Cookies.get("SelectedCounties") != undefined && Cookies.get("SelectedCounties") != arySelectedCounties)
+				){
+					obj.disableGroupLayer(obj, "ServiceAreaGroupLayer");
+
+					if (arySelectedCounties == null){
+						obj.highlightedCounties = [];
+					}
+					else{
+						if (arySelectedCounties.length){
+							obj.highlightedCounties = arySelectedCounties.slice(0);
+						}
+						else{
+							obj.highlightedCounties = [];
+						}
+					}
+
+					CookiesAPI.set("SelectedCounties", arySelectedCounties);
+
+					obj.loadLayer(obj, "ServiceAreaGroupLayer");
+				}
+			}
+
+			map.prototype.countiesResetClick = function(obj){
+				obj.disableGroupLayer(obj, "ServiceAreaGroupLayer");
+
+				obj.countiesFilter.select2("val", "");
+
+				obj.highlightedCounties = [];
+
+				CookiesAPI.remove("SelectedCounties");
+
+				obj.loadLayer(obj, "ServiceAreaGroupLayer");
+			}
+
+			
+				map.prototype.coopsFilterClick = function(obj){
+					var arySelectedCooperatives = obj.cooperativesFilter.val();
+
+					if (
+						(Cookies.get("SelectedCooperatives") == undefined && arySelectedCooperatives != null) ||
+						(Cookies.get("SelectedCooperatives") != undefined && Cookies.get("SelectedCooperatives") != arySelectedCooperatives)
+					){
+						obj.disableGroupLayer(obj, "ServiceAreaGroupLayer");
+
+						if (arySelectedCooperatives == null){
+							obj.highlightedCooperatives = [];
+						}
+						else{
+							if (arySelectedCooperatives.length){
+								obj.highlightedCooperatives = arySelectedCooperatives.slice(0);
+							}
+							else{
+								obj.highlightedCooperatives = [];
+							}
+						}
+
+						CookiesAPI.set("SelectedCooperatives", arySelectedCooperatives);
+
+						obj.loadLayer(obj, "ServiceAreaGroupLayer");
+					}
+				}
+
+				map.prototype.coopsResetClick = function(obj){
+					obj.disableGroupLayer(obj, "ServiceAreaGroupLayer");
+
+					obj.cooperativesFilter.select2("val", "");
+
+					obj.highlightedCooperatives = [];
+
+					CookiesAPI.remove("SelectedCooperatives");
+
+					obj.loadLayer(obj, "ServiceAreaGroupLayer");
+				}
+			
+
+			map.prototype.serviceAreaGroupLayerChange = function(obj, value){
+				// Close any popup window that might be opened
+				obj.map.closePopup();
+
+				if (Cookies.get("ServiceAreaLayer") != undefined){
+					CookiesAPI.remove("ServiceAreaLayer");
+				}
+
+				obj.disableGroupLayer(obj, "ServiceAreaGroupLayer");
+
+				obj.loadLayer(obj, "ServiceAreaGroupLayer");
+
+				if (value == "Counties"){
+					CookiesAPI.set("ServiceAreaLayer", "Counties");
+				}
+				
+					else if (value == "Cooperatives"){
+						CookiesAPI.set("ServiceAreaLayer", "Cooperatives");
+					}
+				
+
+				if (value == "Counties"){
+					$(".jsCountiesFilter").show();
+					
+						$(".jsCooperativesFilter").hide();
+					
+				}
+				
+					else if (value == "Cooperatives"){
+						$(".jsCooperativesFilter").show();
+						$(".jsCountiesFilter").hide();
+						
+					}
+				
+			}
+
+			
+
+			function viewCountyDetails(id){
+				if (id == "by_alpha"){
+					jQuery(".jsCountyDetailsWrapperByAlpha").show();
+					jQuery(".jsCountyDetailsWrapperByCounty").hide();
+					jQuery(".outage_tabs_bg").find("a.jsDetailsByCountyAlpha").addClass("selected");
+					jQuery(".outage_tabs_bg").find("a.jsDetailsByCountyHighest").removeClass("selected");
+				}
+				else if (id == "by_county"){
+					jQuery(".jsCountyDetailsWrapperByAlpha").hide();
+					jQuery(".jsCountyDetailsWrapperByCounty").show();
+					jQuery(".outage_tabs_bg").find("a.jsDetailsByCountyAlpha").removeClass("selected");
+					jQuery(".outage_tabs_bg").find("a.jsDetailsByCountyHighest").addClass("selected");
+				}
+
+				return false;
+			}
+
+			function viewCoopDetails(id){
+				if (id == "by_alpha"){
+					jQuery(".jsCoopDetailsWrapperByAlpha").show();
+					jQuery(".jsCoopDetailsWrapperByCoop").hide();
+					jQuery(".outage_tabs_bg").find("a.jsDetailsByCoopAlpha").addClass("selected");
+					jQuery(".outage_tabs_bg").find("a.jsDetailsByCoopHighest").removeClass("selected");
+				}
+				else if (id == "by_coop"){
+					jQuery(".jsCoopDetailsWrapperByAlpha").hide();
+					jQuery(".jsCoopDetailsWrapperByCoop").show();
+					jQuery(".outage_tabs_bg").find("a.jsDetailsByCoopAlpha").removeClass("selected");
+					jQuery(".outage_tabs_bg").find("a.jsDetailsByCoopHighest").addClass("selected");
+				}
+
+				return false;
+			}
+
+			function loadOutagesDetails(){
+				$.ajax({
+					type: "post",
+					dataType: "json",
+					url: "/outages/details",
+					beforeSend: function(xhr){
+						$(".jsLoadingDetailsByCounty").show();
+						$(".jsLoadingDetailsByCoop").show();
+					},
+					success: function(data){
+						if (data){
+							$(".jsLoadingDetailsByCounty").hide();
+
+							$(".jsCountyDetailsWrapperByAlpha").html(data["DetailsByCountyAlpha"]);
+							$(".jsCountyDetailsWrapperByCounty").html(data["DetailsByCountyHighest"]);
+
+							// Set Details By County
+							viewCountyDetails("by_alpha");
+
+							$(".jsLoadingDetailsByCoop").hide();
+
+							$(".jsCoopDetailsWrapperByAlpha").html(data["DetailsByCoopAlpha"]);
+							$(".jsCoopDetailsWrapperByCoop").html(data["DetailsByCoopHighest"]);
+
+							// Set Details By Coop
+							viewCoopDetails("by_alpha");
+						}
+					}
+				});
+			}
+
+			function getMapZoomLevel(defaultZoomLevel){
+				if ($("span.mobile-view").css("color") == "rgb(0, 0, 0)"){
+					defaultZoomLevel--;
+				}
+
+				return defaultZoomLevel;
+			}
+
+			function getFeatureStyles(feature, obj, layerName){
+				var fillColor = "#f4f4f4";
+				var fillOpacity = 0.25;
+				var strokeWeight = 0.75;
+				var strokeOpacity = 0.50;
+				var strokeColor = "#000000";
+				var highlightColor = "#005c9e";
+				var zIndex = 1;
+
+				if (Cookies.get("BaseLayer") == "Map"){
+					fillColor = "#bdbbbb";
+					fillOpacity = 0.50;
+				}
+				else if (Cookies.get("BaseLayer") == "Terrain"){
+					fillColor = "#bdbbbb";
+					fillOpacity = 0.75;
+				}
+
+				switch (layerName.toLowerCase()){
+					case "counties":
+						var featureID = feature.id;
+						zIndex = 2;
+
+						if ($.inArray(featureID, obj.outagesData.levels.counties.level1) != -1){
+							fillOpacity = 0.75;
+							fillColor = obj.outagesData.colors.level1;
+						}
+						else if ($.inArray(featureID, obj.outagesData.levels.counties.level2) != -1){
+							fillOpacity = 0.75;
+							fillColor = obj.outagesData.colors.level2;
+						}
+						else if ($.inArray(featureID, obj.outagesData.levels.counties.level3) != -1){
+							fillOpacity = 0.75;
+							fillColor = obj.outagesData.colors.level3;
+						}
+						else if ($.inArray(featureID, obj.outagesData.levels.counties.level4) != -1){
+							fillOpacity = 0.75;
+							fillColor = obj.outagesData.colors.level4;
+						}
+
+						if ($.inArray(featureID, obj.highlightedCounties) != -1){
+							strokeWeight = 2;
+							strokeColor = highlightColor;
+							strokeOpacity = 1;
+						}
+
+						break;
+
+					
+						case "cooperatives":
+							var featureID = parseInt(feature.id);
+							zIndex = 2;
+
+							if ($.inArray(featureID, obj.outagesData.levels.cooperatives.level1) != -1){
+								fillOpacity = 0.75;
+								fillColor = obj.outagesData.colors.level1;
+							}
+							else if ($.inArray(featureID, obj.outagesData.levels.cooperatives.level2) != -1){
+								fillOpacity = 0.75;
+								fillColor = obj.outagesData.colors.level2;
+							}
+							else if ($.inArray(featureID, obj.outagesData.levels.cooperatives.level3) != -1){
+								fillOpacity = 0.75;
+								fillColor = obj.outagesData.colors.level3;
+							}
+							else if ($.inArray(featureID, obj.outagesData.levels.cooperatives.level4) != -1){
+								fillOpacity = 0.75;
+								fillColor = obj.outagesData.colors.level4;
+							}
+
+							if ($.inArray(feature.id, obj.highlightedCooperatives) != -1){
+								strokeWeight = 2;
+								strokeColor = highlightColor;
+								strokeOpacity = 1;
+							}
+
+							break;
+					
+				}
+
+				var styles = {
+					fillColor: fillColor,
+					fillOpacity: fillOpacity,
+					color: strokeColor,
+					opacity: strokeOpacity,
+					weight: strokeWeight,
+					zIndex: zIndex
+				};
+
+				return styles;
+			}
+
+			function refreshFeatureStyles(obj, layerName){
+				switch (layerName.toLowerCase()){
+					case "counties":
+						for (var item in obj.outagesMapOverlays["counties"]._layers){
+							var featureLayer = obj.outagesMapOverlays["counties"]._layers[item];
+
+							featureLayer.setStyle(getFeatureStyles(featureLayer.feature, obj, "counties"));
+						}
+
+						break;
+
+					
+						case "cooperatives":
+							for (var item in obj.outagesMapOverlays["cooperatives"]._layers){
+								var featureLayer = obj.outagesMapOverlays["cooperatives"]._layers[item];
+
+								featureLayer.setStyle(getFeatureStyles(featureLayer.feature, obj, "cooperatives"));
+							}
+
+							break;
+					
+				}
+			}
+
+			function onEachFeature(feature, layer, obj, layerName){
+				var strFIPSCode = feature.id;
+				var strPath = "";
+
+				switch (layerName){
+					case "counties":
+						strPath = "/outages/county/info";
+						break;
+
+					
+						case "cooperatives":
+							strPath = "/outages/cooperative/info";
+							break;
+					
+				}
+
+				switch (layerName){
+					case "counties":
+					
+						case "cooperatives":
+					
+						// Ignore unknown items
+						if (
+							strPath.length > 0 &&
+							strFIPSCode.toString().substring(0,3).toLowerCase() != "999"
+						){
+							layer.on("click", function(e){
+								// Get data and make a new popup
+								openOutagesMapPopup(layer, e.latlng, strPath, strFIPSCode);
+							});
+						}
+
+						break;
+
+					
+				}
+			}
+
+			function openOutagesMapPopup(layer, popupPosition, path, featureID){
+				$.ajax({
+					type: "post",
+					dataType: "html",
+					url: path,
+					data: {
+						"id": featureID
+					},
+					success: function(data){
+						if (data){
+							var filteredContent = $(data);
+
+							
+								filteredContent.find('div[title="SenateDistricts"]').remove();
+								filteredContent.find('div[title="HouseDistricts"]').remove();
+							
+
+							var finalContent = '<div id="popupWindow" class="popupWindow">' + filteredContent.html() + '</div>';
+
+							layer.bindPopup(finalContent, {
+								minWidth: 350,
+								maxWidth: 350
+							});
+
+							layer.openPopup(popupPosition);
+						}
+					}
+				});
+			}
+
+			
+
+			function getBaseLayers(obj){
+				if (Cookies.get("BaseLayer") == undefined){
+					CookiesAPI.set("BaseLayer", "Terrain");
+				}
+
+				var defaultBaseLayer = Cookies.get("BaseLayer");
+
+				var baseLayers = {
+					"Map": {
+						layer: L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+							attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a>'
+						}),
+						icon: "/core/public/shared/assets/images/libraries/leaflet/plugins/switchbasemap/map.webp"
+					},
+					"Terrain": {
+						layer: L.tileLayer("https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer/tile/{z}/{y}/{x}", {
+							maxZoom: 20,
+							attribution: 'Tiles courtesy of the <a href="https://usgs.gov/" target="_blank">U.S. Geological Survey</a>'
+						}),
+						icon: "/core/public/shared/assets/images/libraries/leaflet/plugins/switchbasemap/terrain.webp"
+					},
+					"Satellite": {
+						layer: L.tileLayer("https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}", {
+							maxZoom: 20,
+							attribution: 'Tiles courtesy of the <a href="https://usgs.gov/" target="_blank">U.S. Geological Survey</a>'
+						}),
+						icon: "/core/public/shared/assets/images/libraries/leaflet/plugins/switchbasemap/satellite.webp"
+					}
+				};
+
+				baseLayers[defaultBaseLayer].layer.addTo(obj.map);
+
+				// Setup base layer switcher
+				var baseLayerSwitcherOptions = [];
+
+				for (var layerName in baseLayers){
+					baseLayerSwitcherOptions.push(
+						{
+							layer: baseLayers[layerName].layer,
+							icon: baseLayers[layerName].icon,
+							name: layerName
+						}
+					);
+				}
+
+				return new L.basemapsSwitcher(baseLayerSwitcherOptions, {position: "topleft"});
+			}
+
+			const CookiesAPI = Cookies.withAttributes({
+				path: "/",
+				sameSite: "None",
+				secure: true
+			});
+
+			(function($){
+				$.post("/outages/personalization", function(data){
+					$(".js-header-message").html(data.headerMessage);
+					$(".js-header-note").html(data.headerNote);
+					$(".js-major-alert").html(data.majorAlert);
+					$(".js-tabs-wrapper").html(data.tabs);
+					$(".js-service-area-layers").html(data.serviceAreaLayers);
+					$(".js-legislative-layers").html(data.legislativeLayers);
+					$(".js-weather-radar-info").html(data.weatherRadarInfo);
+					$(".js-legend-wrapper").html(data.legend);
+
+					var objMap = new map();
+
+					objMap.render();
+				});
+			})(jQuery);
+		

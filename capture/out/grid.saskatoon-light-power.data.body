@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="x-ua-compatible" content="IE=Edge"/> 
+    <meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0,maximum-scale=1.0"></meta> 
+    <title>Outage Map</title>
+    <link href="/Outages/Content/Site.css" rel="stylesheet" type="text/css" />
+    <script src="/Outages/Scripts/jquery-3.6.1.min.js" type="text/javascript"></script>
+    <!-- Google Analytics -->
+    <script src="/Outages/Scripts/Custom/custom_google_analytics.js" type="text/javascript"></script>
+    <!-- End Google Analytics -->
+    
+	<link rel="shortcut icon" href="/Outages/Content/Images/Logo/websurv.ico" type="image/x-icon" />
+	<link rel="StyleSheet" href="/Outages/Content/infoboxStyles.css" type="text/css"/>
+	<link rel="StyleSheet" href="/Outages/Content/OutageMap.css" type="text/css"/>
+
+    <style type="text/css"> 
+        
+
+    </style>
+</head>
+<body>
+    
+
+<div style="width:100%;height:100%;">
+    <div style="display:table;width:100%;height:5%;">
+        <div style="display:table-cell;width:20%;vertical-align:middle;"><img alt="" src="/Outages/Content/Images/Logo/logo.png" style="max-width:100%;max-height:100%;" /></div>
+<div style="display:table-cell;width:40%;text-align:center;vertical-align:middle;color:#0067b2;"><div id="bannerLine">Outage Map</div></div>        <div style="display:table-cell;width:40%;text-align:center;vertical-align:middle;color:#4f868e;"><div id="updateLine"></div></div>
+    </div>
+    <div style="display:inline-block;width:100%;background:#0067b2;">
+        <div id="divCurrent" class="menuBox33">
+            <span class="menuText">CURRENT</span>
+            <ul class="menuAction">
+                <li><a href="#" id="aOutageMap"><span><img src="/Outages/Content/Images/icons/map.png" class="menuIcon"/>&nbsp;Map&nbsp;&nbsp;&nbsp;</span></a></li>
+                <li id="btnOutageList"><a href="#" id="aOutageList"><span><img src="/Outages/Content/Images/icons/list.png" class="menuIcon"/>&nbsp;List</span></a></li>
+            </ul>
+        </div>
+        <div id="divPlanned" class="menuBox33">
+            <span class="menuText">SCHEDULED</span>
+            <ul class="menuAction">
+                <li id="btnSchedOutages"><a href="#" id="aSchedOutages"><span><img src="/Outages/Content/Images/icons/map.png" class="menuIcon"/>&nbsp;Map&nbsp;&nbsp;&nbsp;</span></a></li>
+                <li id="btnPlannedOutage"><a href="#" id="aPlannedOutage"><span><img src="/Outages/Content/Images/icons/list.png" class="menuIcon"/>&nbsp;List</span></a></li>
+            </ul>
+        </div>
+        <div id="divToday" class="menuBox30">
+            <span class="menuText">LAST 24hr</span>
+            <ul class="menuAction">
+                <li id="btnTodayOutage"><a href="#" id="aTodayOutage"><span><img src="/Outages/Content/Images/icons/list.png" class="menuIcon"/>&nbsp;Events</span></a></li>
+            </ul>
+        </div>
+    </div>
+    <div style="display:block;width:100%;height:85%;background:#fffbef;">
+        <div id="map_list" style="display:none;position:relative;float:left;width:50%;height:100%">
+            <div style="height:4%;">
+                <table style="width:100%;padding:0 17px 0 0;">
+                    <tbody><tr><td><table style="width:100%;font-size:100%"><tr bgcolor="#0067b2"><th id="map_list_header" colspan="3" style="color:#ffffff"></th></tr></table></td></tr></tbody>
+                </table>
+            </div>
+            <div style="height:96%;overflow-y:scroll;">
+                <table id="map_list_table" style="width:100%">
+                    <tbody id="map_list_tbody"></tbody>
+                </table>
+            </div>
+        </div>
+        <div id="map_canvas" style="position:relative;float:left;width:100%;height:100%;"></div>
+        <div id="frmReport" style="display:none;position:relative;float:left;width:100%;height:100%">
+            <iframe src="/Outages/ReportOutage/SubmitReports?B=n" style="width:100%;height:99.5%"></iframe>
+        </div>
+        <div id="frmFAQ" style="display:none;position:relative;float:left;width:100%;height:100%">
+            <iframe src="/Outages/faq/helpfaq?B=n" style="width:100%;height:99.5%"></iframe>
+        </div>
+    </div>
+    <div style="display:inline-block;width:100%;background:#0067b2;">
+        <div id="btnReport" class="menuBox33" style="border-right:1px #0067b2;">
+            <a id="aReport" href="#">REPORT AN OUTAGE</a>
+            <span id="sReport" class="menuText" style="float:right;display:none;">REPORT AN OUTAGE</span>
+        </div>
+        <div id="sPhone" class="menuBox33">
+            <span class="menuText" style="float:left;">CALL 306-975-2414 (24 hours/day)</span>
+        </div>
+        <div id="btnFAQ" class="menuBox30">
+            <a id="aFAQ" href="#">FAQ</a>
+        </div>
+    </div>
+    <div style="display:inline-block;width:100%;height:5%;">
+        <div style="position:relative;float:left;width:25%;text-align:center;vertical-align:middle;color:#4f868e;">
+            <input type="text" name="search_text" id="txtSearchAddress" placeholder="Search" style="width:48%;color:#4f868e;"/>
+            <select id="selArea" name="Region">
+                    <option></option>
+            </select>
+        </div>
+        <div style="position:relative;float:left;width:40%;text-align:center;vertical-align:middle;">
+                    <div class="legendBox">
+                        <div class="legendIcon area" id="colorBoxServiceArea"></div>
+                        <div class="legendText">Service Area</div>
+                    </div>
+            <div id="legendAll">
+                <div class="legendBox">
+                    <div class="legendIcon planned"><img src="/Outages/Content/Images/Menu/PlannedPushpin.png" width="15px" height="15px" alt=""></div>
+                    <div class="legendText">Planned</div>
+                </div>
+                <div class="legendBox">
+                    <div class="legendIcon unplanned"><img src="/Outages/Content/Images/Menu/UnplannedPushpin.png" width="15px" height="15px" alt=""></div>
+                    <div class="legendText">Unplanned</div>
+                </div>
+                <div class="legendBox">
+                    <div class="legendIcon restored"><img src="/Outages/Content/Images/Menu/RestoredPushpin.png" width="15px" height="15px" alt=""></div>
+                    <div class="legendText">Restored</div>
+                </div>
+                <div class="legendBox">
+                    <div class="legendIcon restored"><img src="/Outages/Content/Images/Menu/UnverifiedPushpin.png" width="15px" height="15px" alt=""></div>
+                    <div class="legendText">Unverified</div>
+                </div>
+            </div>
+            <div id="legendPlanned" style="display:none;">
+                <div class="legendBox">
+                    <div class="legendIcon planned"><img src="/Outages/Content/Images/Menu/ScheduledPushpin.png" width="15px" height="15px" alt=""></div>
+                    <div class="legendText">Scheduled</div>
+                </div>
+            </div>
+        </div>
+        <div style="position:relative;float:left;width:25%;text-align:center;vertical-align:middle;color:#4f868e;">
+                    <span id="totalOutages"></span>
+                    <span id="labelOutages">Outages&nbsp;&nbsp;&nbsp;</span>
+                    <span id="totalCustomersAffected"></span>
+                    <span id="labelCustomersAffected">Customers Affected&nbsp;&nbsp;&nbsp;</span>
+                    <span id="totalCustomersStillOut"></span>
+                    <span id="labelCustomersStillOut">Still Out</span>
+        </div>
+        <div style="position:relative;float:right;width:10%;text-align:center;vertical-align:middle;color:#4f868e;">
+            <img alt="" src="/Outages/Content/Images/Logo/logo-stc.png" style="max-width:100%;max-height:100%;" />
+        </div>
+    </div>
+</div>
+<script type="text/javascript">
+    var varFlag;
+
+    function getClientCredentialsfromConfiguration() {
+        return '';
+    }
+    function getAbsoluteAppUrl() {
+        return 'aHR0cHM6Ly9vdXRhZ2VzLnNhc2thdG9vbi5jYS9PdXRhZ2Vz';
+    }
+    function getCurrentCaseSerial() {
+        return 'LTEwMA==';
+    }
+    function getOSM_UrlTiles() {
+        return '';
+    }
+    function isEnableBingNavigationBar() {
+        return 'True';
+    }
+    function getMapProviderIndex() {
+        return '2';
+    }
+    function getRefreshTimefromConfiguration() {
+        return 'NQ==';
+    }
+    function getBorderMapGPSCoordinates() {
+        return 'NTIuMjI1NDQzOy0xMDYuNzk4MTEwOzUyLjA2NDk0MjstMTA2LjQ5OTM0OQ==';
+    }
+    function getAreaType() { //KIA 02/15/19 STC 100. Added.
+        return 'None';
+    }
+    function getTicketProperties() {
+        return 'VHJ1ZSxUcnVlLFRydWUsVHJ1ZSxUcnVlLFRydWUsVHJ1ZSx5eXl5LU1NLWRkIGhoOm1tIHR0LA==';
+    }
+    function getRestoredMessage() {
+        return '';
+    }
+    function getshowcustcountrange() {
+        return 'False';
+    }
+    function getcustcountrange1() {
+        return 20;
+    }
+    function getcustcountrange2() {
+        return 100;
+    }
+    function getcustcountrange3() {
+        return 1000;
+    }
+    function getTicketHeaderTitle() {
+        return 'Outage';
+    }
+    function getTicketHeaderBackColor() {
+        return '#007367';
+    }
+    function getTicketHeaderFontColor() {
+        return '#FFFFFF';
+    }
+    function getTicketAlternateETOR() {
+        return 'Unknown ';
+    }
+    function getTicketAlternateMSG() {
+        return 'For more info. please call 306-975-2414';
+    }
+    function getTicketAlternatePlannedMSG() { //KIA 08/19/19 STC 110. Added.
+        return '';
+    }
+    function getTicketAlternateClosedMSG() { //KIA 01/10/20 STC 123. Added.
+        return '';
+    }
+    function getTicketAlternateMomentaryMSG() { //KIA 01/10/20 STC 123. Added.
+        return '';
+    }
+    function getTicketAlternateCause() {
+        return 'Under Investigation ';
+    }
+    function getTypeLbl() { //KIA 06/18/19 STC 106. Added.
+        return 'Type';
+    }
+    function getTimeOffLbl() {
+        return 'Time Off';
+    }
+    function getCustomerNumberAffectedLbl() {
+        return 'Customers Affected';
+    }
+    function getCauseLbl() {
+        return 'Cause';
+    }
+    function getCrewStatusLbl() {
+        return 'Crew';
+    }
+    function getEstimationTimeRestorationLbl() {
+        return 'Est.Time of Restoration';
+    }
+    function getMessageLbl() {
+        return 'Message';
+    } //KIA 06/18/19 STC 106. Added. End.
+    function getCrewStat(iCrewStat) { //KIA 1/9/19 STC 100. Added. Begin.
+        var sCrewStat;
+        switch (iCrewStat) { //KIA 07/22/19 STC 100. Added.
+            case 0:
+            case 1:
+            case 2:
+                sCrewStat = 'Investigating';
+                break;
+            case 3:
+            case 7:
+                sCrewStat = 'Dispatched';
+                break;
+            case 4:
+                sCrewStat = 'Working';
+                break;
+            case 5:
+            case 6:
+                sCrewStat = 'Finished Work';
+                break;
+            case 8:
+                sCrewStat = 'en Route';
+                break;
+            default:
+                sCrewStat = 'N/A';
+                break;
+        }
+        
+        return sCrewStat;
+    }
+    function chkShowCrewStatusDetails() { //KIA 11/04/19 STC 120. Added.
+        var bShowCrewStatDet = false;
+        if ('False' == 'True') bShowCrewStatDet = true;
+        return bShowCrewStatDet;
+    }
+    function getCrewStatDetRow(iRow) { //KIA 11/04/19 STC 120. Added.
+        var sCrewStatDetRow;
+        switch (iRow) {
+            case 0:
+                sCrewStatDetRow = 'Dispatched';
+                break;
+            case 1:
+                sCrewStatDetRow = 'en Route';
+                break;
+            case 2:
+                sCrewStatDetRow = 'Working';
+                break;
+            case 3:
+                sCrewStatDetRow = 'Finished Work';
+                break;
+            default:
+                sCrewStatDetRow = 'N/A';
+                break;
+        }
+        return sCrewStatDetRow;
+    }
+    function getCrewStatDetChk(iRow, iCrewStat) { //KIA 11/04/19 STC 120. Added.
+        var sCrewStatDetChk = '&#9744;'; //KIA 11/18/19 STC 120. It was: sCrewStatDetChk = '';
+        switch (iCrewStat) {
+            case 0:
+            case 1:
+            case 2:
+                break;
+            case 3:
+            case 7:
+                if (iRow == 0) sCrewStatDetChk = '&#9745;'; //KIA 11/18/19 STC 120. It was: '&#10004;';
+                break;
+            case 4:
+                if (iRow < 3) sCrewStatDetChk = '&#9745;'; //KIA 11/18/19 STC 120. It was: '&#10004;';
+                break;
+            case 5:
+            case 6:
+                sCrewStatDetChk = '&#9745;'; //KIA 11/18/19 STC 120. It was: '&#10004;';
+                break;
+            case 8:
+                if (iRow < 2) sCrewStatDetChk = '&#9745;'; //KIA 11/18/19 STC 120. It was: '&#10004;';
+                break;
+            default:
+                break;
+        }
+        return sCrewStatDetChk;
+    }
+    function chkCrewShowSymbol(iCrewStat) {
+        var bCrewStat = false;
+        switch (iCrewStat) { //KIA 07/22/19 STC 100. Added.
+            case 3:
+            case 7:
+                if ('False' == 'True') bCrewStat = true;
+                break;
+            case 4:
+                if ('False' == 'True') bCrewStat = true;
+                break;
+            case 5:
+            case 6:
+                if ('False' == 'True') bCrewStat = true;
+                break;
+            case 8:
+                if ('False' == 'True') bCrewStat = true;
+                break;
+        }
+        
+        return bCrewStat;
+    }
+    function getPushpin(iStatus, iCrewStat) {
+        var sPushpin;
+        switch (iStatus) {
+            case 0:
+                if (chkCrewShowSymbol(iCrewStat) == true)
+                    sPushpin = 'UnverifiedPushpin.png';
+                else
+                    sPushpin = 'UnverifiedPushpin.png';
+                break;
+            case 1:
+                if (chkCrewShowSymbol(iCrewStat) == true)
+                    sPushpin = 'ScheduledPushpin.png';
+                else
+                    sPushpin = 'ScheduledPushpin.png';
+                break;
+            case 2:
+                if (chkCrewShowSymbol(iCrewStat) == true)
+                    sPushpin = 'UnplannedPushpin.png';
+                else
+                    sPushpin = 'UnplannedPushpin.png';
+                break;
+            case 3:
+                if (chkCrewShowSymbol(iCrewStat) == true)
+                    sPushpin = 'PlannedPushpin.png';
+                else
+                    sPushpin = 'PlannedPushpin.png';
+                break;
+            case 4:
+                if (chkCrewShowSymbol(iCrewStat) == true)
+                    sPushpin = 'RestorePushpin.png';
+                else
+                    sPushpin = 'RestorePushpin.png';
+                break;
+            default:
+                sPushpin = '';
+                break;
+        }
+        return sPushpin;
+    }//KIA 1/9/19 STC 100. Added. End.
+
+    var strColorUnplanned = '#D65D29';
+    var strColorPlanned = '#73F1E6';
+    var strColorRestored = '#00817c';
+    var strColorUnverified = '#40A0FF'; //KIA 07/13/16 STC 33. Added.
+    var strColorScheduled = '#FFFF00'; //KIA 07/14/17 STC 69. Added.
+    var strDisplayAreas = 'True';
+    var strServiceAreaEnabled = 'True';
+    var reportFlag = 'False';
+    var outageListFlag = 'True';
+    var outageTodayListFlag = 'True'; //KIA 06/09/17 STC 67. Added.
+    var outagePlannedFlag = 'True';
+    var strLegendColor = '#3c78b5'; //KIA 03/24/16 STC 17. Added. Begin.
+    var strLegendBckgr = '';
+    var strBannerColor = '#3C5D99';
+    var strBannerBckgr = '';
+    var strBannerFntSz = '32px';
+    var strBannerMSG = 'Outage Map'; //KIA 03/24/16 STC 17. Added. End.
+    var strShowPlanned = 'N'; //KIA 09/02/20 STC 143. Added.
+    var numAreaOutlineWidth = parseInt('2'); //KIA 05/01/18 STC 87. Added.
+    //var numMaxZoomSubtrace = parseInt(''); //KIA 07/24/23 STC 100. Commented out. //KIA 02/05/19 STC 100. Added.
+    var numBingInitialZoom = parseInt('16'); //KIA 07/03/20 STC 100. Added.
+    var numGoogleInitialZoom = parseInt('12'); //KIA 07/03/20 STC 100. Added.
+    var numOmsInitialZoom = parseInt('12'); //KIA 03/20/20 STC 131. Added.
+    var numBingMaxZoom = parseInt(''); //KIA 07/24/23 STC 100. Added.
+    var numGoogleMaxZoom = parseInt(''); //KIA 07/24/23 STC 100. Added.
+    var numOmsMaxZoom = parseInt(''); //KIA 07/24/23 STC 100. Added.
+    var CustomerReportUrl = ''; //KIA 06/24/16 STC 30. Added.
+    var FAQUrl = 'https://www.saskatoon.ca/service-alerts';
+    var outageFAQFlag = 'False';
+    var iMap = 0; //KIA 07/13/17 STC 69. Added.
+    var iList = 0; //KIA 07/28/17 STC 69. Added.
+    var action = 0; //KIA 07/13/17 STC 69. Added.
+    var iArea = 0; //KIA 02/15/19 STC 100. Added.
+
+    function setMapList() { //KIA 07/28/17 STC 69. Added.
+        document.getElementById('frmReport').style.display = 'none';
+        document.getElementById('frmFAQ').style.display = 'none';
+        if (iList == 0) {
+            document.getElementById('map_canvas').style.width = '50%';
+            document.getElementById('map_canvas').style.height = '100%';
+            document.getElementById('map_canvas').style.display = 'inline-block';
+            document.getElementById('map_list').style.width = '50%';
+            document.getElementById('map_list').style.height = '100%';
+            document.getElementById('map_list').style.display = 'inline-block';
+        } else {
+            document.getElementById('map_canvas').style.width = '100%';
+            document.getElementById('map_canvas').style.height = '50%';
+            document.getElementById('map_canvas').style.display = 'block';
+            document.getElementById('map_list').style.width = '100%';
+            document.getElementById('map_list').style.height = '50%';
+            document.getElementById('map_list').style.display = 'block';
+        }
+        if (varFlag != "0") triggerMapResize(); //KIA 05/04/18 STC 69. It was: if (varFlag == "2") triggerMapResize();
+    }
+    function resizeMapList() { //KIA 07/28/17 STC 69. Added. Begin.
+        var oList = iList;
+        if (window.innerWidth >= window.innerHeight)
+            iList = 0;
+        else
+            iList = 1;
+        if ((iList != oList) && ((action == 1) || (action == 3)) || (action == 4)) setMapList();
+    }
+    window.onresize = resizeMapList; //KIA 07/28/17 STC 69. Added. End.
+
+    function listReady() { //KIA 07/13/17-11/01/17 STC 69. Added.
+        if (((action == 1) || (action == 3)) || (action == 4)) {
+            mapList(document.getElementById('map_list_table'), document.getElementById('map_list_tbody'));
+            var v = document.getElementById('map_list_header'), s; //KIA 03/05/18 STC 69. Added. Begin.
+            while (v.firstChild) {
+                v.removeChild(v.firstChild);
+            }
+            switch (action) {
+                case 1:
+                    s = "Current Outages";
+                    break;
+                case 3:
+                    s = "Scheduled Outages";
+                    break;
+                default:
+                    s = "Last 24hr Events";
+            }
+            if (document.getElementById('map_list_table').rows.length == 0) s = "No " + s;
+            v.appendChild(document.createTextNode(s)); //KIA 03/05/18 STC 69. Added. End.
+            setMapList();
+        }
+    }
+
+    function doRefresh() { //KIA 07/13/17 STC 69. Added.
+        if (varFlag != '1') { //KIA 09/15/17 STC 74. It was: (varFlag == 'MA==')
+            runRefresh();
+        }
+        else {
+            runOSMRefresh();
+        }
+        resetMap(); //KIA 07/26/17 STC 69. Added.
+        if (iMap != 1) {
+            $("#legendPlanned").hide();
+            $("#legendAll").show();
+        }
+        else {
+            $("#legendAll").hide();
+            $("#legendPlanned").show();
+        }
+        if ((action == 0) || (action == 2)) { //KIA 11/22/17 STC 69. Added.
+            $("#txtSearchAddress").css('visibility', 'visible');
+        }
+        else {
+            $("#txtSearchAddress").css('visibility', 'hidden');
+        }
+    }
+
+    $(function () {
+        varFlag = getMapProviderIndex();
+
+        $("#colorBoxPlanned").css('background-color', '#73F1E6');
+        $("#colorBoxUnPlanned").css('background-color', '#D65D29');
+        $("#colorBoxRestored").css('background-color', '#00817c');
+        $("#colorBoxUnverified").css('background-color', '#40A0FF'); //KIA 07/13/16 STC 33. Added.
+        $("#colorBoxScheduled").css('background-color', '#FFFF00'); //KIA 07/14/17 STC 69. Added.
+
+        if (strLegendColor != "") { //KIA 03/24/16 STC 17. Added. Begin.
+            $("#totalOutages").css('color', strLegendColor); //KIA 04/03/17 STC 61. Added. Begin.
+            $("#labelOutages").css('color', strLegendColor);
+            $("#totalCustomersAffected").css('color', strLegendColor);
+            $("#labelCustomersAffected").css('color', strLegendColor);
+            $("#totalCustomersStillOut").css('color', strLegendColor);
+            $("#labelCustomersStillOut").css('color', strLegendColor); //KIA 04/03/17 STC 61. Added. End.
+        }
+
+        if (strLegendBckgr != "") {
+            $("#totalOutages").css('background-color', strLegendBckgr); //KIA 04/03/17 STC 61. Added. Begin.
+            $("#labelOutages").css('background-color', strLegendBckgr);
+            $("#totalCustomersAffected").css('background-color', strLegendBckgr);
+            $("#labelCustomersAffected").css('background-color', strLegendBckgr);
+            $("#totalCustomersStillOut").css('background-color', strLegendBckgr);
+            $("#labelCustomersStillOut").css('background-color', strLegendBckgr); //KIA 04/03/17 STC 61. Added. End.
+        }
+
+        if (strLegendColor != "") $("#updateLine").css('color', strLegendColor);
+        if (strLegendBckgr != "") $("#updateLine").css('background-color', strLegendBckgr);
+
+        if (strBannerMSG != "") {
+            if (strBannerColor != "") $("#bannerLine").css('color', strBannerColor);
+            if (strBannerBckgr != "") $("#bannerLine").css('background-color', strBannerBckgr);
+            if (strBannerFntSz != "") $("#bannerLine").css('font-size', strBannerFntSz);
+        } //KIA 03/24/16 STC 17. Added. End.
+
+        if (reportFlag == 'False') {
+            $("#aReport").hide(); //KIA 03/05/18 STC 69. It was: $("#btnReport").hide();
+            $("#sReport").show(); //KIA 03/05/18 STC 69. Added.
+        }
+
+        if (outageListFlag == 'False') {
+            $("#btnOutageList").hide();
+            $("#btnPlannedOutage").hide(); //KIA 07/16/17 STC 69. Added.
+        }
+
+        if (outageTodayListFlag == 'False') { //KIA 06/09/17 STC 67. Added.
+            $("#btnTodayOutage").hide();
+        }
+
+        if (outagePlannedFlag == 'False') {
+            $("#btnSchedOutages").hide(); //KIA 08/22/16 STC 38. Added.
+            $("#btnPlannedOutage").hide();
+        }
+
+        if (CustomerReportUrl != "") { //KIA 07/19/17 STC 69. Added.
+            $("#aReport").attr("href", CustomerReportUrl);
+        }
+
+        if (outageFAQFlag == 'False') { //KIA 07/18/17 STC 69. Added.
+            $("#btnFAQ").hide();
+        }
+        else {
+            if (FAQUrl != "") {
+                $("#aFAQ").attr("href", FAQUrl);
+            }
+        }
+
+        if ((outagePlannedFlag == 'False') || (outageTodayListFlag == 'False')) { //KIA 07/16/17 STC 69. Added.
+            if ((outagePlannedFlag == 'False') && (outageTodayListFlag == 'False')) {
+                document.getElementById('divCurrent').style.width = '100%';
+                document.getElementById('divCurrent').style.borderRight = '0px';
+                document.getElementById('divPlanned').style.display = 'none';
+                document.getElementById('divToday').style.display = 'none';
+            }
+            else {
+                document.getElementById('divCurrent').style.width = '50%';
+                if (outagePlannedFlag == 'False') {
+                    document.getElementById('divPlanned').style.display = 'none';
+                    document.getElementById('divToday').style.width = '49%';
+                }
+                else {
+                    document.getElementById('divPlanned').style.width = '49%';
+                    document.getElementById('divPlanned').style.borderRight = '0px';
+                    document.getElementById('divToday').style.display = 'none';
+                }
+            }
+        }
+        /*//KIA 03/05/18 STC 69. Commented out.
+        if ((reportFlag == 'False') || (outageFAQFlag == 'False')) { //KIA 07/16/17 STC 69. Added.
+            if ((reportFlag == 'False') && (outageFAQFlag == 'False')) {
+                document.getElementById('sPhone').style.width = '100%';
+                document.getElementById('sPhone').style.borderRight = '0px';
+            }
+            else {
+                document.getElementById('sPhone').style.width = '50%';
+                if (reportFlag == 'False') {
+                    document.getElementById('btnFAQ').style.width = '49%';
+                    document.getElementById('btnFAQ').style.borderRight = '0px';
+                }
+                else {
+                    document.getElementById('btnReport').style.width = '49%';
+                    document.getElementById('sPhone').style.borderRight = '0px';
+                }
+            }
+        }
+        */
+        if (varFlag == '1') { //KIA 09/15/17 STC 74. It was: (varFlag != 'MA==')
+            $('#txtSearchAddress').hide(); //KIA 03/03/20 STC 128. Added.
+            start();
+            addDefaultOSMPushpin();
+        }
+
+        $("#txtSearchAddress").on('keyup', function (e) { //KIA 12/08/16 STC 51. Added.
+            if (e.keyCode == 13) { //KIA 03/03/20 STC 128. It was: ((varFlag != '1') && (e.keyCode == 13)) //KIA 09/15/17 STC 74. It was: ((varFlag == 'MA==') && (e.keyCode == 13))
+                ClickGeocode();
+            }
+        });
+
+        $('#aOutageMap').click(function () { //KIA 07/13/17 STC 69. Added.
+            iMap = 0;
+            action = 0;
+            document.getElementById('frmReport').style.display = 'none';
+            document.getElementById('frmFAQ').style.display = 'none';
+            document.getElementById('map_list').style.display = 'none';
+            document.getElementById('map_canvas').style.width = '100%';
+            document.getElementById('map_canvas').style.height = '100%'; //KIA 07/28/17 STC 69. Added.
+            document.getElementById('map_canvas').style.display = 'inline-block';
+            doRefresh();
+            return false;
+        });
+
+        $('#aOutageList').click(function () { //KIA 07/12/17 STC 69. Added.
+            iMap = 0;
+            action = 1;
+            doRefresh();
+            return false;
+        });
+
+        $('#aSchedOutages').click(function () { //KIA 07/13/17 STC 69. Added.
+            iMap = 1;
+            action = 2;
+            document.getElementById('frmReport').style.display = 'none';
+            document.getElementById('frmFAQ').style.display = 'none';
+            document.getElementById('map_list').style.display = 'none';
+            document.getElementById('map_canvas').style.width = '100%';
+            document.getElementById('map_canvas').style.height = '100%'; //KIA 07/28/17 STC 69. Added.
+            document.getElementById('map_canvas').style.display = 'inline-block';
+            doRefresh();
+            return false;
+        });
+
+        $('#aPlannedOutage').click(function () { //KIA 07/12/17 STC 69. Added.
+            iMap = 1;
+            action = 3;
+            doRefresh();
+            return false;
+        });
+
+        $('#aTodayOutage').click(function () { //KIA 07/13/17 STC 69. Added.
+            iMap = 2; //KIA 09/04/17 STC 69. It was: iMap = 0;
+            action = 4;
+            doRefresh();
+            return false;
+        });
+
+        $('#aReport').click(function () { //KIA 09/29/17 STC 69. Added.
+            if (CustomerReportUrl != "") return true; //KIA 05/02/23 STC 30. Added.
+            action = 5;
+            document.getElementById('map_list').style.display = 'none';
+            document.getElementById('map_canvas').style.display = 'none';
+            document.getElementById('frmReport').style.display = 'inline-block';
+            document.getElementById('frmFAQ').style.display = 'none';
+            document.getElementById('txtSearchAddress').style.visibility = 'hidden'; //KIA 11/30/17 STC 69. Added.
+            return false;
+        });
+
+        $('#aFAQ').click(function () { //KIA 09/30/17 STC 69. Added.
+            if (FAQUrl != "") return true; //KIA 09/11/18 STC 69. Added.
+            action = 6;
+            document.getElementById('map_list').style.display = 'none';
+            document.getElementById('map_canvas').style.display = 'none';
+            document.getElementById('frmReport').style.display = 'none';
+            document.getElementById('frmFAQ').style.display = 'inline-block';
+            document.getElementById('txtSearchAddress').style.visibility = 'hidden'; //KIA 11/30/17 STC 69. Added.
+            return false;
+        });
+
+        if ((getAreaType() == "Region") || (getAreaType() == "Municipality")) { //KIA 02/19/19 STC 100. Added.
+            $('#selArea').change(function () { //KIA 02/15/19 STC 100. Added.
+                iArea = this.selectedIndex;
+                if (varFlag != '1') {
+                    initialize();
+                    addDefaultPushpin();
+                    setRefresh();
+                } else {
+                    start();
+                    addDefaultOSMPushpin();
+                    setOSMRefresh();
+                }
+            });
+        }
+        else {
+            $('#selArea').hide();
+        }
+
+        if (varFlag == '1') { //KIA 09/15/17 STC 74. It was: (varFlag != 'MA==')
+            setOSMRefresh();
+        }
+
+        var refreshTimer;
+
+        $(document).ready(function () {
+            RefreshUpdateStatus(); //KIA 05/06/16 STC 1. Added.
+            setUpdateRefresh();
+            if (strShowPlanned == "Y") document.getElementById('aSchedOutages').click(); //KIA 09/02/20 STC 143. Added.
+        });
+
+        function setUpdateRefresh() {
+            refreshTimer = setInterval(RefreshUpdateStatus, 60000); //KIA 12/04/15 STC 1. It was: 5000
+        }
+
+        function RefreshUpdateStatus() {
+            $.ajax({
+                url: "/Outages/Home/GetUpdateStatus",
+                cache: false,
+                dataType: "xml",
+                success: ProcessUpdateStatus
+            });
+        }
+
+        function ProcessUpdateStatus(data, textStatus, jqXHR) {
+            var messageElement = $(data).find("Message");
+
+            if (messageElement != null && messageElement.attr("value") != null)
+                $('#updateLine').html(messageElement.attr("value"));  //KIA 07/16/17 STC 69. It was: "Current Outages.  " + messageElement.attr("value") //KIA 07/13/16 STC 33. Added. "Current Outages.  "
+        }
+    });
+</script>
+<script async src="https://maps.googleapis.com/maps/api/js?loading=async&callback=initMap&key=AIzaSyBR9vSWl-wGh7Ql--TqLo5kCgYAdbeh3zw"></script>    <script type="text/javascript">
+    function initMap()
+    {
+        $(document).ready(function () { //KIA 06/04/18 STC 74. Wrapped up in $(document).ready... 
+            initialize();
+            //addDefaultPushpin(); //KIA 04/01/24 STC 203. Commented out.
+            //setRefresh(); //KIA 04/01/24 STC 203. Commented out.
+        });
+    }
+    </script>
+    <script src="/Outages/Scripts/Custom/jOutageMap_Google_Map.js" type="text/javascript"></script>
+
+
+</body>
+</html>

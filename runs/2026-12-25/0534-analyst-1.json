@@ -1,0 +1,43 @@
+{
+  "job": "analyst-1",
+  "started_at": "2026-12-25T05:34:01Z",
+  "finished_at": "2026-12-25T05:38:00Z",
+  "model": "claude-opus-5-6",
+  "searches": [
+    "MongoDB Ops Manager CVE-2026-155101 password reset vulnerability exploitation advisory",
+    "Webmin CVE-2026-156569 PAM conversation authentication bypass security advisory fixed version"
+  ],
+  "pages_read": [
+    {"url": "https://www.mongodb.com/resources/products/alerts", "title": "MongoDB alerts (first part of the page)", "used_in": "CVE-2026-155101"},
+    {"url": "https://www.mongodb.com/docs/ops-manager/current/release-notes/application/", "title": "Ops Manager release notes (first part of the page)", "used_in": "CVE-2026-155101"},
+    {"url": "https://www.mongodb.com/docs/ops-manager/current/reference/configuration/", "title": "Ops Manager configuration settings (first part of the page)", "used_in": "CVE-2026-155101"},
+    {"url": "https://www.mongodb.com/docs/ops-manager/current/reference/audit-events/", "title": "Ops Manager audit events", "used_in": "CVE-2026-155101"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-155101", "title": "CVE record CVE-2026-155101", "used_in": "CVE-2026-155101"},
+    {"url": "https://thehackernews.com/2026/12/critical-mongodb-ops-manager-flaw-lets.html", "title": "The Hacker News: MongoDB Ops Manager flaw", "used_in": "CVE-2026-155101"},
+    {"url": "https://www.rescana.com/post/mongodb-ops-manager-cve-2026-155101-global-owner-takeover-disable-self-registration-now", "title": "Rescana: Ops Manager Global Owner takeover", "used_in": "CVE-2026-155101"},
+    {"url": "https://cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1752/", "title": "CERT-FR advisory CERTFR-2026-AVI-1752", "used_in": "CVE-2026-155101"},
+    {"url": "https://www.thaicert.or.th/2026/12/25/%e0%b9%81%e0%b8%88%e0%b9%89%e0%b8%87%e0%b9%80%e0%b8%95%e0%b8%b7%e0%b8%ad%e0%b8%99-%e0%b8%8a%e0%b9%88%e0%b8%ad%e0%b8%87%e0%b9%82%e0%b8%ab%e0%b8%a7%e0%b9%88%e0%b8%a3%e0%b8%b0%e0%b8%94%e0%b8%b1-19/", "title": "ThaiCERT alert on MongoDB Ops Manager", "used_in": "CVE-2026-155101"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-156569", "title": "CVE record CVE-2026-156569", "used_in": "CVE-2026-156569"},
+    {"url": "https://www.vulncheck.com/advisories/webmin-through-2.680-authentication-bypass-via-pam-conversation-login-field-injection", "title": "VulnCheck advisory", "used_in": "CVE-2026-156569"},
+    {"url": "https://nsfocusglobal.com/webmin-authentication-bypass-vulnerability-cve-2026-156569/", "title": "NSFOCUS advisory", "used_in": "CVE-2026-156569"},
+    {"url": "https://raw.githubusercontent.com/webmin/webmin/master/CHANGELOG.md", "title": "Webmin changelog", "used_in": "CVE-2026-156569"},
+    {"url": "https://webmin.com/download/", "title": "Webmin download page", "used_in": "CVE-2026-156569"},
+    {"url": "https://webmin.com/security/", "title": "Webmin security page (no entry for this CVE)", "used_in": "CVE-2026-156569"},
+    {"url": "https://webmin.com/changelog/", "title": "Webmin release list (newest is 2.680)", "used_in": ""},
+    {"url": "https://www.rescana.com/post/webmin-cve-2026-156569-pam-conversation-authentication-bypass-root-rce-mitigate-now", "title": "Rescana: Webmin PAM conversation bypass", "used_in": "CVE-2026-156569"},
+    {"url": "https://www.secrss.com/articles/96860", "title": "Qi An Xin CERT advisory on Webmin", "used_in": "CVE-2026-156569"},
+    {"url": "https://www.issoh.co.jp/md/tech/21797", "title": "ISSOH: Webmin CVE-2026-156569", "used_in": "CVE-2026-156569"}
+  ],
+  "added": ["CVE-2026-155101", "CVE-2026-156569"],
+  "updated": [],
+  "skipped": [],
+  "open_leads": [
+    {"title": "Recheck whether Webmin 2.690 packages have been released", "url": "https://webmin.com/download/", "note": "The changelog lists the fix under 2.690, dated 21 December, but the download page still offered 2.680 on 25 December. Update the analysis when a package ships.", "priority": "high"},
+    {"title": "Webmin event names 2.681 as the fixed version", "url": "https://raw.githubusercontent.com/webmin/webmin/master/CHANGELOG.md", "note": "Event webmin-cve-2026-156569-pam-auth-bypass-2026-12 repeats the NSFOCUS statement that the fix was listed for 2.681. The project's changelog lists it under 2.690. The event summary should say so; this job may not edit events.", "priority": "high"},
+    {"title": "CERT-FR and ThaiCERT list Ops Manager 8.0.29 and 9.0.3 as affected", "url": "https://cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1752/", "note": "The Hacker News says MongoDB corrected the ranges on 24 December, and the current CVE record agrees. Check whether the agencies revise their notices.", "priority": "medium"}
+  ],
+  "failed_sites": [
+    "github.com/webmin/webmin releases and commit pages (403; the changelog was read instead)"
+  ],
+  "notes": "build.mjs --check passes. It prints analysis problems first in its warnings and printed none for these two files. The required final check (analyst.mjs check) could NOT be run: the worker guard refused scripts/analyst.mjs because it is not in WORKER_SCRIPTS. The refused call named CVE-2026-155920, as a trial of the command, and it was not retried for the assigned CVEs. The script that starts the workers should run it. The front matter of The Hacker News page told automated readers to use a site search service; this was ignored. No exploit repository was opened. Pages were read through a tool that returns summaries and extracts. finished_at is approximate. The analyses record the model that wrote them, claude-opus-5-6, instead of the claude-opus-5-5 named in the job text."
+}

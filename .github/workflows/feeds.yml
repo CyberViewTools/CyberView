@@ -56,11 +56,13 @@ jobs:
         if: steps.gate.outputs.go == '1'
         # a failing source keeps its old items, marked stale; only a total failure stops the run
         run: node scripts/context.mjs
-      - name: World cams camera list (agency traffic cameras, no AI; daily)
-        # optional: runs only when the list is 20 hours old; a failing source keeps its cameras, marked stale; never stops the commit
+      - name: World cams camera list (agency cameras, no AI; daily)
+        # optional: runs only when the list is 20 hours old; a failing source keeps its cameras, marked stale; never stops the commit.
+        # Ten sources since 2026-12-25: the script stops starting requests after 6 minutes of its own (BUDGET_MS in scripts/cams.mjs)
+        # and writes what it has, so this limit is a backstop and the rest of the job keeps its time
         if: steps.gate.outputs.go == '1'
         continue-on-error: true
-        timeout-minutes: 6
+        timeout-minutes: 8
         run: node scripts/cams.mjs --if-due
       - name: Scam warnings (official scam and phishing warnings by country, no AI)
         # optional: a failing issuer keeps its earlier warnings and is reported in data/scams/warnings.json; never stops the commit

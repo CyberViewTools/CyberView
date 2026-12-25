@@ -290,6 +290,19 @@ export function capShares(counts, max = MAX_CAMS) {
 const PARSERS = { tfl: parseTfl, caltrans: parseCaltrans, digitraffic: parseDigitraffic, hktd: parseHkTd };
 const PARSE_AS = { hktd: "text" };
 
+// The whole run's time: feeds.yml gives this step 8 minutes and must never wait on it. Past the budget no further request
+// starts (the source fails with "out_of_time" and keeps its earlier cameras) and the last ones get only the time that is left,
+// so the list is always written before the step's limit.
+export const BUDGET_MS = 6 * 60e3;
+/** fetch(url, as) for readSource that stops at `deadline`: `get(url, { as, timeoutMs, retries })` is the real reader. */
+export function withDeadline(get, deadline, clock = Date.now) {
+  return (u, as) => {
+    const left = deadline - clock();
+    if (left < 2000) throw Object.assign(new Error("out of time"), { code: "out_of_time" });
+    return get(u, { as, timeoutMs: Math.min(60000, left), retries: left > 150e3 ? 2 : 0 });
+  };
+}
+
 /** A source's result (cams or an Error) against its previous cameras: an error keeps the old ones, marked not ok. */
 export function mergeSource(oldItems, res) {
   if (res instanceof Error) return { ok: false, error: str(res.code || res.message, 60), items: Array.isArray(oldItems) ? oldItems : [] };
@@ -345,7 +358,7 @@ async function main() {
   const p = join(DATA, "cams", "cameras.json"), old = readJson(p, { items: [], sources: {} });
   if (process.argv.includes("--if-due") && !camsDue(old)) { console.log("cams: not due (list fetched " + old.fetched_at + ")"); return; }
   const log = { started_at: nowIso(), sources: {}, failed: [], cut: {} }, bySrc = {}, sources = {};
-  const fetch = (u, as) => get(u, { timeoutMs: 60000, as });
+  const fetch = withDeadline((u, o) => get(u, o), Date.now() + BUDGET_MS);
   for (const [k, def] of Object.entries(SOURCES)) {
     if (!def.enabled) continue;
     let res;

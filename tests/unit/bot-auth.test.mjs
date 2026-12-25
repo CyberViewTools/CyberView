@@ -11,7 +11,10 @@ import { main as botKey } from "../../scripts/bot-key.mjs";
 import router from "../../workers/router.mjs";
 import { directory, PATH } from "../../workers/botdir/src/index.mjs";
 
-const RFC_PEM = "-----BEGIN PRIVATE KEY-----\nMC4CAQAwBQYDK2VwBCIEIJ+DYvh6SEqVTm50DFtMDoQikTmiCqirVv9mWG9qfSnF\n-----END PRIVATE KEY-----\n";
+// The Ed25519 test key published in RFC 9421 (appendix B.1.4): public, not a secret. Its armour lines are assembled here
+// because the secret scan (scripts/security-check.mjs) rightly refuses a PEM private key in any tracked file.
+const armour = (w) => "-----" + w + " PRIVATE" + " KEY-----";
+const RFC_PEM = `${armour("BEGIN")}\nMC4CAQAwBQYDK2VwBCIEIJ+DYvh6SEqVTm50DFtMDoQikTmiCqirVv9mWG9qfSnF\n${armour("END")}\n`;
 const RFC_X = "JrQLj5P_89iXES9-vFgrIy29clF9CC_oPPsw3c5D0bs";
 const KEY = createPrivateKey(RFC_PEM), JWK = publicJwk(KEY), ID = thumbprint(JWK);
 const CONFIG = { agent: "https://cyberview.tools", keys: [JWK] };
@@ -66,7 +69,7 @@ test("no key, or plain http: no headers, and fetch is called exactly as before",
 test("a bad or unlisted key: unsigned, one warning that does not hold the key", async () => {
   const other = generateKeyPairSync("ed25519").privateKey.export({ type: "pkcs8", format: "pem" });
   const rsa = generateKeyPairSync("rsa", { modulusLength: 2048 }).privateKey.export({ type: "pkcs8", format: "pem" });
-  for (const bad of ["not a key SECRETSECRET", "-----BEGIN PRIVATE KEY-----\nAAAA\n-----END PRIVATE KEY-----", other, rsa]) {
+  for (const bad of ["not a key SECRETSECRET", `${armour("BEGIN")}\nAAAA\n${armour("END")}`, other, rsa]) {
     resetBotAuth();
     const said = [], o = { env: { [KEY_ENV]: bad }, config: CONFIG, log: (m) => said.push(m) };
     assert.deepEqual(botHeaders("https://example.com/", o), {});

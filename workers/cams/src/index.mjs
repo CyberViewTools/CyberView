@@ -3,6 +3,8 @@
 // (https://cyberview.tools/data/cams-img.json, built from config/cams-sources.json by scripts/build.mjs), fetches that exact
 // image itself and serves it from cyberview.tools. Camera operators never see the visitor: no cookie, referrer or IP is sent
 // on, and a URL is never taken from the request. Only images on each source's allow-listed host and path, 2 MB at most.
+// The allowlist is config/cams-sources.json itself, bundled at deploy (cams-worker.yml redeploys when that file changes), so a
+// source added there is served like every other once it is enabled; a source that is not enabled is refused here too.
 import cfg from "../../../config/cams-sources.json" with { type: "json" };
 
 const PATH = /^\/api\/cams\/img\/([a-z0-9]{1,20})\/([A-Za-z0-9_-][A-Za-z0-9._-]{0,59})$/;
@@ -18,12 +20,17 @@ export function parsePath(pathname) {
   return { src: m[1], id: m[2] };
 }
 
+const anchored = (re) => typeof re === "string" && /^\^.+[^\\]\$$/.test(re);
+// the same test as imgAllowed in scripts/cams.mjs (tests/unit/cams-worker.test.mjs holds the two to one answer): https, the
+// source's own host and path, and no query string unless the source pins its exact shape (img_query, anchored like img_path)
 function allowed(url, def) {
   let u; try { u = new URL(String(url)); } catch { return false; }
-  if (u.protocol !== "https:" || u.username || u.password || u.port || u.search || u.hash) return false;
+  if (u.protocol !== "https:" || u.username || u.password || u.port || u.hash) return false;
   if (!def || !def.enabled || !Array.isArray(def.img_hosts) || !def.img_hosts.includes(u.hostname.toLowerCase())) return false;
+  if (def.img_query === undefined ? u.search !== "" : !(anchored(def.img_query) && anchored(def.img_path) && new RegExp(def.img_query).test(u.search.slice(1)))) return false;
   return def.img_path ? new RegExp(def.img_path).test(u.pathname) : true;
 }
+export const imgAllowedByWorker = (url, def) => allowed(url, def);
 
 /** The listed image URL for src/id, checked against the source's allowlist again; null when not on the list. */
 export function lookup(t, src, id) {

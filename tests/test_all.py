@@ -691,9 +691,13 @@ async def main():
         dcam = make_site(bundle)
         json.dump({"built_at": iso(1), "fetched_at": iso(2), "attributions": {"tfl": "Powered by TfL Open Data."},
                    "sources": {"tfl": {"name": "TfL JamCams", "operator": "Transport for London", "country": "United Kingdom", "page": "https://tfl.gov.uk/traffic/status/", "ok": True, "fetched_at": iso(2), "count": 3},
+                               "dgt": {"name": "DGT traffic cameras", "operator": "Dirección General de Tráfico", "country": "Spain", "page": "https://nap.dgt.es/", "ok": True, "fetched_at": iso(2), "count": 1, "refresh_s": 300},
+                               "euskadi": {"name": "Euskadi traffic cameras", "operator": "Basque Government", "country": "Spain", "region": "Basque Country", "page": "https://opendata.euskadi.eus/", "ok": True, "fetched_at": iso(2), "count": 1, "cut": 7, "refresh_s": 600},
                                "bad": {"name": "Bad", "page": "javascript:alert(1)", "ok": True}},
                    "items": [{"id": "00001.07450", "src": "tfl", "name": "Piccadilly Circus<img src=x id=pwn20>", "lat": 51.5096, "lng": -0.13484, "refresh_s": 300},
                              {"id": "00001.06511", "src": "tfl", "name": "Victoria St/Wilton Rd", "lat": 51.4963, "lng": -0.14243, "refresh_s": 300},
+                             {"id": "176130", "src": "dgt", "name": "A-62 · km 25.3 · BURGOS", "lat": 42.2624, "lng": -3.9403},
+                             {"id": "819", "src": "euskadi", "name": "Iurreta · A-8", "lat": 43.18725, "lng": -2.67375},
                              {"id": "x/../y", "src": "tfl", "name": "bad id", "lat": 1, "lng": 1},
                              {"id": "z", "src": "nosuch", "name": "unknown source", "lat": 1, "lng": 1}]},
                   open(os.path.join(dcam, "data", "cams.json"), "w"))
@@ -713,9 +717,22 @@ async def main():
             ok("cams view: markup in names stays text", await pg.locator("#pwn20").count() == 0)
             ok("cams view: panel shown, events panel hidden, hash #cams", await pg.is_visible("#camp") and not await pg.is_visible("#gridp") and pg.url.endswith("#cams"), pg.url)
             rows = await pg.locator("#cRows li").count()
-            ok("cams view: cameras listed (bad ids and unknown sources dropped)", rows == 2, rows)
+            ok("cams view: cameras listed (bad ids and unknown sources dropped)", rows == 4, rows)
             ok("cams view: globe draws cameras without the layer toggle", await pg.locator("g.camm").count() >= 1)
             ok("cams view: no event markers drawn", await pg.locator("#svg g.mk, #svg g.ev").count() == 0)
+            # v2.34: many sources: the selector is by country (a country with several sources is a group with an "All of" row), credits per source
+            opts = await pg.evaluate("[...document.querySelectorAll('#cSrc > *')].map(e => e.tagName === 'OPTGROUP' ? e.label + ': ' + [...e.children].map(o => o.value).join(',') : e.value + '=' + e.textContent)")
+            ok("cams view: selector lists countries in order, a country with two sources as a group", opts == ["=All countries", "bad=Bad (0)", "Spain: @Spain,dgt,euskadi", "tfl=United Kingdom (3)"], opts)
+            await pg.select_option("#cSrc", "@Spain"); await pg.wait_for_timeout(200)
+            ok("cams view: a country shows every source there", await pg.locator("#cRows li").count() == 2 and "Basque Country, Spain" in await pg.inner_text("#cRows"), await pg.inner_text("#cCount"))
+            await pg.select_option("#cSrc", "euskadi"); await pg.wait_for_timeout(200)
+            ok("cams view: one source shows only its cameras", await pg.locator("#cRows li").count() == 1 and "Iurreta" in await pg.inner_text("#cRows"))
+            await pg.locator("#cRows li").first.click(); await pg.wait_for_timeout(700)
+            tq = (await pg.get_attribute("#camcard img", "src") or "").split("?t=")[-1]; t10 = await pg.evaluate("Math.floor(Date.now()/600000)")
+            ok("cams view: a camera without its own interval uses its source's (10 minutes)", tq in (str(t10), str(t10 - 1)), (tq, t10))
+            await pg.click("#camcard .camx"); await pg.select_option("#cSrc", ""); await pg.wait_for_timeout(200)
+            credits = await pg.inner_text("#cSrcList")
+            ok("cams view: credits say when each list was read and when the cap left cameras out", "List read " in credits and "7 more not shown" in credits, credits[:300])
             await pg.fill("#cQ", "victoria"); await pg.wait_for_timeout(200)
             ok("cams view: search filters by name", await pg.locator("#cRows li").count() == 1 and "Victoria" in await pg.inner_text("#cRows"))
             await pg.locator("#cRows li").first.click(); await pg.wait_for_timeout(900)

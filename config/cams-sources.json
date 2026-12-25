@@ -1,5 +1,5 @@
 {
-  "_note": "World cams layer sources (scripts/cams.mjs, no AI model; design docs/superpowers/specs/2026-12-01-world-cams-design.md). Only cameras an agency publishes on purpose. Visitors never reach these hosts: images are fetched by the cams Worker (workers/cams) and served from cyberview.tools. img_hosts is the allowlist the collector, the build and the Worker each check. Add a source only after reading its real feed and its terms.",
+  "_note": "World cams layer sources (scripts/cams.mjs, no AI model; design docs/superpowers/specs/spec.md). Only cameras an agency publishes on purpose, free with no key or sign-up, still images only. Visitors never reach these hosts: images are fetched by the cams Worker (workers/cams) and served from cyberview.tools. img_hosts and img_path are the allowlist the collector, the build and the Worker each check; a query string in an image address is refused unless the source pins its exact shape in img_query (img_path and img_query both anchored with ^ and $; the query, empty included, must match it). parser is one of the first four (tfl, caltrans, digitraffic, hktd) or a format reader (arcgis, geojson, json, csv, kml, datex) with this source's field map in map: id, name (parts), lat, lng, img, keep (field: allowed values), fresh, refresh_min, list, next; a value is a field name, a {field} template or { f, re }. Keys are lowercase letters and digits (they are part of the relay's address). Add a source only after reading its real feed, its terms and its robots.txt, and enable it only after one of its images has been fetched: until then it stays enabled false with why_not (awaiting names the image check that decides it). max caps one source (default 5,000); the whole list is capped at 20,000.",
   "sources": {
     "tfl": {
       "enabled": true,
@@ -80,6 +80,429 @@
       "attribution": "Traffic snapshot images: Transport Department, HKSAR Government (DATA.GOV.HK).",
       "refresh_s": 120
     },
+    "iceland": {
+      "enabled": true,
+      "name": "Vegagerðin road cameras",
+      "operator": "Icelandic Road and Coastal Administration (Vegagerðin)",
+      "country": "Iceland",
+      "parser": "json",
+      "urls": [
+        "https://gagnaveita.vegagerdin.is/api/vefmyndavelar2014_1"
+      ],
+      "map": {
+        "id": {
+          "f": "Slod",
+          "re": "/([a-z0-9_-]+)\\.jpg$"
+        },
+        "name": [
+          "Myndavel",
+          "Skyring"
+        ],
+        "lat": "Breidd",
+        "lng": "Lengd",
+        "img": "Slod"
+      },
+      "img_hosts": [
+        "www.vegagerdin.is"
+      ],
+      "img_path": "^/vgdata/vefmyndavelar/[a-z0-9_-]{1,60}\\.jpg$",
+      "page": "https://www.vegagerdin.is/vegagerdin/gagnasafn/vefthjonustur/terms-and-conditions",
+      "terms": "https://www.vegagerdin.is/vegagerdin/gagnasafn/vefthjonustur/terms-and-conditions",
+      "attribution": "Road camera images: Icelandic Road and Coastal Administration (IRCA), road web cameras web service, licence CC BY 4.0. Shown unchanged, as read on the date above.",
+      "refresh_s": 600
+    },
+    "drivebc": {
+      "enabled": false,
+      "why_not": "Image host not yet checked (robots.txt and one image, 2026-12-25): the list was read and parses, and the allowlist is pinned from its real URLs. Enable when the image check passes.",
+      "awaiting": "cams.drivebc.img",
+      "name": "BC HighwayCams",
+      "operator": "Government of British Columbia (DriveBC)",
+      "country": "Canada",
+      "region": "British Columbia",
+      "parser": "csv",
+      "urls": [
+        "https://catalogue.data.gov.bc.ca/dataset/6b39a910-6c77-476f-ac96-7b4f18849b1c/resource/a9d52d85-8402-4ce7-b2ac-a2779837c48a/download/webcams.csv"
+      ],
+      "map": {
+        "id": "id",
+        "name": [
+          "camName",
+          "Highway {highway_number}"
+        ],
+        "lat": "latitude",
+        "lng": "longitude",
+        "img": "links_imageURL"
+      },
+      "img_hosts": [
+        "www.drivebc.ca"
+      ],
+      "img_path": "^/images/[0-9]{1,6}\\.jpg$",
+      "page": "https://catalogue.data.gov.bc.ca/dataset/bc-highwaycams",
+      "terms": "https://images.drivebc.ca/bchighwaycam/pub/html/www/terms.html",
+      "attribution": "Contains information licensed under the Open Government Licence – British Columbia. Camera images: DriveBC.",
+      "refresh_s": 900
+    },
+    "toronto": {
+      "enabled": false,
+      "why_not": "Two checks open (2026-12-25): the image host is not yet checked (robots.txt and one image), and gis.toronto.ca gave no answer to the robots.txt request although the layer itself answered. Enable when both are settled.",
+      "name": "Toronto traffic cameras",
+      "operator": "City of Toronto",
+      "country": "Canada",
+      "region": "Ontario",
+      "parser": "arcgis",
+      "urls": [
+        "https://gis.toronto.ca/arcgis/rest/services/cot_geospatial2/FeatureServer/3"
+      ],
+      "map": {
+        "id": {
+          "f": "IMAGEURL",
+          "re": "/(loc[0-9]+)\\.jpg$"
+        },
+        "name": [
+          "MAINROAD",
+          "CROSSROAD"
+        ],
+        "img": "IMAGEURL"
+      },
+      "img_hosts": [
+        "opendata.toronto.ca"
+      ],
+      "img_path": "^/transportation/tmc/rescucameraimages/CameraImages/loc[0-9]{1,6}\\.jpg$",
+      "page": "https://www.toronto.ca/services-payments/streets-parking-transportation/traffic-management/pavement-markings/traffic-monitoring-cameras/",
+      "terms": "https://www.toronto.ca/city-government/data-research-maps/open-data/open-data-licence/",
+      "attribution": "Contains information licensed under the Open Government Licence – Toronto.",
+      "refresh_s": 180
+    },
+    "saskatchewan": {
+      "enabled": false,
+      "why_not": "Not established (2026-12-25): the list is an ArcGIS layer whose owner is not confirmed as the Highway Hotline, no terms were found, and it is not known whether its camera addresses return a still image (not yet checked). For the owner to decide once the image check is in.",
+      "name": "Saskatchewan Highway Hotline cameras",
+      "operator": "Saskatchewan Highway Hotline",
+      "country": "Canada",
+      "region": "Saskatchewan",
+      "parser": "arcgis",
+      "urls": [
+        "https://services.arcgis.com/wjcPoefzjpzCgffS/ArcGIS/rest/services/Saskatchewan_Highway_Hotline/FeatureServer/0"
+      ],
+      "map": {
+        "id": "Id",
+        "name": [
+          "Name"
+        ],
+        "img": "Url",
+        "keep": {
+          "Status": [
+            "Enabled"
+          ]
+        }
+      },
+      "img_hosts": [
+        "hotline.gov.sk.ca"
+      ],
+      "img_path": "^/map/Cctv/[0-9]{1,6}$",
+      "page": "https://hotline.gov.sk.ca/",
+      "attribution": "Camera images: Saskatchewan Highway Hotline.",
+      "refresh_s": 900
+    },
+    "wsdot": {
+      "enabled": false,
+      "why_not": "Image host not yet checked (robots.txt and one image, 2026-12-25): the list was read and parses, and the allowlist is pinned from its real URLs. Enable when the image check passes.",
+      "awaiting": "cams.wsdot.img",
+      "name": "WSDOT highway cameras",
+      "operator": "Washington State Department of Transportation",
+      "country": "United States",
+      "region": "Washington",
+      "parser": "arcgis",
+      "urls": [
+        "https://data.wsdot.wa.gov/arcgis/rest/services/TravelInformation/TravelInfoCamerasWeather/FeatureServer/0"
+      ],
+      "map": {
+        "id": {
+          "f": "ImageURL",
+          "re": "^https://images\\.wsdot\\.wa\\.gov/(.+)\\.jpg$"
+        },
+        "name": [
+          "CameraTitle"
+        ],
+        "img": "ImageURL"
+      },
+      "img_hosts": [
+        "images.wsdot.wa.gov"
+      ],
+      "img_path": "^/[A-Za-z0-9]{1,12}/[A-Za-z0-9_.-]{1,60}\\.jpg$",
+      "page": "https://wsdot.com/travel/real-time/map/",
+      "attribution": "Camera images: Washington State Department of Transportation.",
+      "refresh_s": 300
+    },
+    "austin": {
+      "enabled": false,
+      "why_not": "Image host not yet checked (robots.txt and one image, 2026-12-25): the list was read and parses, and the allowlist is pinned from its real URLs. Enable when the image check passes.",
+      "awaiting": "cams.austin.img",
+      "name": "Austin traffic cameras",
+      "operator": "City of Austin Transportation and Public Works",
+      "country": "United States",
+      "region": "Texas",
+      "parser": "arcgis",
+      "urls": [
+        "https://services.arcgis.com/0L95CJ0VTaxqcmED/ArcGIS/rest/services/TRANSPORTATION_traffic_cameras/FeatureServer/0"
+      ],
+      "map": {
+        "id": "CAMERA_ID",
+        "name": [
+          "LOCATION_NAME"
+        ],
+        "img": "SCREENSHOT_ADDRESS",
+        "keep": {
+          "CAMERA_STATUS": [
+            "TURNED_ON"
+          ]
+        }
+      },
+      "img_hosts": [
+        "cctv.austinmobility.io"
+      ],
+      "img_path": "^/image/[0-9]{1,6}\\.jpg$",
+      "page": "https://data.austintexas.gov/d/b4k4-adkb",
+      "terms": "https://data.austintexas.gov/d/b4k4-adkb",
+      "attribution": "Camera images: City of Austin, Texas (data.austintexas.gov), public domain.",
+      "refresh_s": 300
+    },
+    "usgs": {
+      "enabled": false,
+      "why_not": "Image host not yet checked (robots.txt and one image, 2026-12-25): the list was read and parses, and the allowlist is pinned from its real URLs. Enable when the image check passes.",
+      "awaiting": "cams.usgs-hivis.img",
+      "name": "USGS river cameras (HIVIS)",
+      "operator": "U.S. Geological Survey",
+      "country": "United States",
+      "parser": "json",
+      "urls": [
+        "https://api.waterdata.usgs.gov/nims/v0/cameras"
+      ],
+      "map": {
+        "id": "camId",
+        "name": [
+          "camName",
+          "stateAbrv"
+        ],
+        "lat": "lat",
+        "lng": "lng",
+        "img": "{smallDir}{camId}_newest.jpg",
+        "keep": {
+          "hideCam": [
+            false
+          ]
+        },
+        "fresh": {
+          "f": "newestImageDT",
+          "days": 30
+        },
+        "refresh_min": "ingest.intr"
+      },
+      "img_hosts": [
+        "usgs-nims-images.s3.amazonaws.com"
+      ],
+      "img_path": "^/720/[A-Za-z0-9_.-]{1,60}/[A-Za-z0-9_.-]{1,60}_newest\\.jpg$",
+      "page": "https://apps.usgs.gov/hivis",
+      "terms": "https://api.waterdata.usgs.gov/docs/nims",
+      "attribution": "Camera images: U.S. Geological Survey (HIVIS).",
+      "refresh_s": 3600
+    },
+    "dgt": {
+      "enabled": false,
+      "why_not": "Two checks open (2026-12-25): nap.dgt.es answered the robots.txt request with 503 (read it again before the list is collected), and the image host check used a placeholder address, so no real image has been checked. Enable when both pass.",
+      "name": "DGT traffic cameras",
+      "operator": "Dirección General de Tráfico",
+      "country": "Spain",
+      "parser": "datex",
+      "urls": [
+        "https://nap.dgt.es/datex2/v3/dgt/DevicePublication/camaras_datex2_v37.xml"
+      ],
+      "map": {
+        "id": "@id",
+        "name": [
+          "roadName",
+          "km {kilometerPoint}",
+          "province"
+        ],
+        "img": "deviceUrl",
+        "keep": {
+          "typeOfDevice": [
+            "camera"
+          ]
+        }
+      },
+      "img_hosts": [
+        "etraffic.dgt.es"
+      ],
+      "img_path": "^/camarasEtraffic/[0-9]{1,8}\\.jpg$",
+      "page": "https://nap.dgt.es/en/dataset/camaras-dgt-datex2-v3-7/resource/31f5727a-bbfe-4aa8-b1dc-d2fce1302e69",
+      "attribution": "Source: Dirección General de Tráfico (DGT), Spain's National Access Point for traffic data, licence CC BY.",
+      "refresh_s": 300
+    },
+    "euskadi": {
+      "enabled": false,
+      "why_not": "Image host not yet checked (robots.txt and one image, 2026-12-25): the list was read and parses, and the allowlist is pinned from its real URLs. Enable when the image check passes.",
+      "awaiting": "cams.es-euskadi.img",
+      "name": "Euskadi traffic cameras",
+      "operator": "Basque Government (Open Data Euskadi)",
+      "country": "Spain",
+      "region": "Basque Country",
+      "parser": "geojson",
+      "jsonp": true,
+      "urls": [
+        "https://opendata.euskadi.eus/contenidos/ds_localizaciones/camaras_trafico/opendata/camaras-trafico.geojson"
+      ],
+      "map": {
+        "id": {
+          "f": "url cam",
+          "re": "/([0-9]+)\\.jpg$"
+        },
+        "name": [
+          "title",
+          "road"
+        ],
+        "img": "url cam"
+      },
+      "img_hosts": [
+        "www.trafikoa.eus"
+      ],
+      "img_path": "^/static/files/tr/camaras/[0-9]{1,6}\\.jpg$",
+      "page": "https://opendata.euskadi.eus/catalogo/-/camaras-de-trafico-de-euskadi/",
+      "terms": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Source: Open Data Euskadi, Basque Government (traffic cameras), licence CC BY 4.0.",
+      "refresh_s": 300
+    },
+    "vitoria": {
+      "enabled": false,
+      "why_not": "Image host not yet checked with a real camera address (2026-12-25; the first check used a placeholder and was sent on to a 'no signal' picture). Its images have a query string, so this source pins the exact shape (img_query); the relay refuses redirects. Enable when the image check returns an image at the address itself.",
+      "awaiting": "cams.es-vitoria.img",
+      "name": "Vitoria-Gasteiz traffic cameras",
+      "operator": "Ayuntamiento de Vitoria-Gasteiz",
+      "country": "Spain",
+      "region": "Basque Country",
+      "parser": "geojson",
+      "urls": [
+        "https://www.vitoria-gasteiz.org/c11-01w/cameras?action=list&format=GEOJSON"
+      ],
+      "map": {
+        "id": "@id",
+        "name": [
+          {
+            "f": "nombre",
+            "re": "^([^#]+)"
+          }
+        ],
+        "img": "imagen"
+      },
+      "img_hosts": [
+        "www.vitoria-gasteiz.org"
+      ],
+      "img_path": "^/c11-01w/cameras$",
+      "img_query": "^action=get&id=[A-Za-z0-9_]{1,24}$",
+      "page": "https://opendata.euskadi.eus/catalogo/-/camaras-trafico-tiempo-real/",
+      "terms": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Source: Ayuntamiento de Vitoria-Gasteiz (Open Data Euskadi), licence CC BY 4.0.",
+      "refresh_s": 300
+    },
+    "madrid": {
+      "enabled": false,
+      "why_not": "informo.madrid.es answered the robots.txt request with 403 on 2026-12-25 (the list itself answered); CyberView reads a 403 there as a refusal of automated readers, and the image host, the same one, is not yet checked. Its images carry a version number in a query string, pinned here (img_query). For the owner to decide.",
+      "name": "Madrid traffic cameras",
+      "operator": "Ayuntamiento de Madrid",
+      "country": "Spain",
+      "region": "Madrid",
+      "parser": "kml",
+      "urls": [
+        "https://informo.madrid.es/informo/tmadrid/CCTV.kml"
+      ],
+      "map": {
+        "id": "data.Numero",
+        "name": [
+          "data.Nombre"
+        ],
+        "img": {
+          "f": "description",
+          "re": "<img src=[\"']?(https://[^\\s\"'<>]+)"
+        }
+      },
+      "img_hosts": [
+        "informo.madrid.es"
+      ],
+      "img_path": "^/cameras/Camara[0-9]{5}\\.jpg$",
+      "img_query": "^(v=[0-9]{1,9})?$",
+      "page": "https://datos.gob.es/en/catalogo/l01280796-trafico-camaras1",
+      "terms": "https://creativecommons.org/licenses/by/4.0/legalcode.es",
+      "attribution": "Source: Ayuntamiento de Madrid, licence CC BY 4.0.",
+      "refresh_s": 300
+    },
+    "a22": {
+      "enabled": false,
+      "why_not": "Image host not yet checked (robots.txt and one image, 2026-12-25): the list was read and parses, and the allowlist is pinned from its real URLs. Enable when the image check passes.",
+      "awaiting": "cams.it-a22.img",
+      "name": "A22 Brenner motorway webcams",
+      "operator": "Autostrada del Brennero",
+      "country": "Italy",
+      "parser": "json",
+      "urls": [
+        "https://tourism.api.opendatahub.com/v1/WebcamInfo?source=a22"
+      ],
+      "map": {
+        "list": "Items",
+        "next": "NextPage",
+        "id": "Id",
+        "name": [
+          "Shortname",
+          "Detail.it.BaseText"
+        ],
+        "lat": "GpsInfo.0.Latitude",
+        "lng": "GpsInfo.0.Longitude",
+        "img": "Webcamurl",
+        "keep": {
+          "Active": [
+            true
+          ]
+        }
+      },
+      "img_hosts": [
+        "www.autobrennero.it"
+      ],
+      "img_path": "^/WebCamImg/km[0-9]{1,4}\\.jpg$",
+      "page": "https://opendatahub.com/",
+      "attribution": "Webcam list: Open Data Hub South Tyrol (CC0). Images: Autostrada del Brennero.",
+      "refresh_s": 300
+    },
+    "norway": {
+      "enabled": false,
+      "why_not": "For the owner to decide (2026-12-25): Statens vegvesen's own page says its webcam publication (DATEX) needs registration, and the owner's rule is free sources without a sign-up (2026-12-02). A keyless map service of theirs lists 928 cameras with still images and is read by the parser here, but the operator does not document it for reuse. Stays off unless the owner says otherwise.",
+      "name": "Statens vegvesen webcams",
+      "operator": "Norwegian Public Roads Administration",
+      "country": "Norway",
+      "parser": "geojson",
+      "urls": [
+        "https://ogckart-sn1.atlas.vegvesen.no/ogc/features/v1/collections/datex_3_1:CctvSimple/items"
+      ],
+      "map": {
+        "id": "cameraId",
+        "name": [
+          "description",
+          "orientationDescription",
+          "roadNumber"
+        ],
+        "img": "stillImageUrl",
+        "keep": {
+          "status.stillImageAvailability": [
+            "videoOrImagesAvailable"
+          ]
+        }
+      },
+      "img_hosts": [
+        "kamera.atlas.vegvesen.no"
+      ],
+      "img_path": "^/api/images/[0-9]{1,10}_[0-9]{1,2}$",
+      "page": "https://www.vegvesen.no/en/about-us/about-us/open-data/datex/publications/cctv/",
+      "attribution": "Source: Norwegian Public Roads Administration (Statens vegvesen).",
+      "refresh_s": 600
+    },
     "ontario511": {
       "enabled": false,
       "why_not": "511on.ca's API answered 'Invalid Key' on 2026-12-02: it now needs a developer key. Enable once a key is stored.",
@@ -87,19 +510,135 @@
       "operator": "Ontario Ministry of Transportation",
       "country": "Canada"
     },
-    "drivebc": {
+    "quebec": {
       "enabled": false,
-      "why_not": "images.drivebc.ca could not be reached from the build environment on 2026-12-02; check from the feeds workflow before enabling.",
-      "name": "DriveBC",
-      "operator": "BC Ministry of Transportation and Infrastructure",
-      "country": "Canada"
+      "why_not": "Read on 2026-12-25: the open list (695 cameras) links each camera to a video player page, not a still image. CyberView shows still images only.",
+      "name": "Québec 511 cameras",
+      "operator": "Ministère des Transports et de la Mobilité durable",
+      "country": "Canada",
+      "region": "Quebec"
     },
-    "norway": {
+    "novascotia": {
       "enabled": false,
-      "why_not": "Statens vegvesen's DATEX webcam publication needs a registered account (owner, 2026-12-02: free sources without a sign-up only).",
-      "name": "Statens vegvesen webcams",
-      "operator": "Norwegian Public Roads Administration",
-      "country": "Norway"
+      "why_not": "Read on 2026-12-25: a web page of about 55 cameras with no coordinates and no list feed; the images answered. Needs a coordinate table made by hand and the site's terms read.",
+      "name": "Nova Scotia highway cameras",
+      "operator": "Nova Scotia Department of Public Works",
+      "country": "Canada",
+      "region": "Nova Scotia"
+    },
+    "newfoundland": {
+      "enabled": false,
+      "why_not": "Read on 2026-12-25: web pages for about 47 cameras with no coordinates and no list feed; the images answered. Its disclaimer bars reproducing third-party multimedia, so the owner should judge before a coordinate table is made.",
+      "name": "Newfoundland and Labrador highway cameras",
+      "operator": "NL Department of Transportation and Infrastructure",
+      "country": "Canada",
+      "region": "Newfoundland and Labrador"
+    },
+    "illinois": {
+      "enabled": false,
+      "why_not": "Terms not established (2026-12-25): the layer carries no licence and TravelMidwest's terms could not be read. The list answers (ArcGIS layer, snapshot addresses on cctv.travelmidwest.com).",
+      "name": "Illinois traffic cameras (TravelMidwest)",
+      "operator": "Illinois Department of Transportation",
+      "country": "United States",
+      "region": "Illinois"
+    },
+    "nebraska": {
+      "enabled": false,
+      "why_not": "Terms restrict reuse (read 2026-12-25): NDOT's terms say camera images 'are for transportation purposes only, unless otherwise approved'. Ask NDOT first.",
+      "name": "NDOT highway cameras",
+      "operator": "Nebraska Department of Transportation",
+      "country": "United States",
+      "region": "Nebraska"
+    },
+    "kentucky": {
+      "enabled": false,
+      "why_not": "Read on 2026-12-25: every snapshot address in the list is plain http (trimarc.org, trafficwise.org); CyberView's relay fetches https images only.",
+      "name": "Kentucky traffic cameras",
+      "operator": "Kentucky Transportation Cabinet",
+      "country": "United States",
+      "region": "Kentucky"
+    },
+    "ndbc": {
+      "enabled": false,
+      "why_not": "Read on 2026-12-25: the list names an image file that changes with every capture, so a list read once a day would show old pictures; the buoy's steady address is not in the list and uses a query string. Terms not read. Left off until both are settled.",
+      "name": "NOAA NDBC BuoyCAMs",
+      "operator": "NOAA National Data Buoy Center",
+      "country": "United States"
+    },
+    "montana": {
+      "enabled": false,
+      "why_not": "Read on 2026-12-25: a web page with no coordinates; image names change with every capture, and app.mdt.mt.gov answers the robots.txt request with 403.",
+      "name": "Montana road-weather cameras",
+      "operator": "Montana Department of Transportation",
+      "country": "United States",
+      "region": "Montana"
+    },
+    "nyc": {
+      "enabled": false,
+      "why_not": "Read on 2026-12-25: the address answers with a web application page, not a camera list; no open list feed was found.",
+      "name": "NYC DOT traffic cameras",
+      "operator": "New York City Department of Transportation",
+      "country": "United States",
+      "region": "New York"
+    },
+    "iowa": {
+      "enabled": false,
+      "why_not": "Could not be read on 2026-12-25: the open-data download answered 404.",
+      "name": "Iowa DOT traffic cameras",
+      "operator": "Iowa Department of Transportation",
+      "country": "United States",
+      "region": "Iowa"
+    },
+    "seattle": {
+      "enabled": false,
+      "why_not": "Could not be read on 2026-12-25: the open-data download answered 403.",
+      "name": "Seattle traffic cameras",
+      "operator": "City of Seattle",
+      "country": "United States",
+      "region": "Washington"
+    },
+    "catalonia": {
+      "enabled": false,
+      "why_not": "Read on 2026-12-25: 36 of its 38 image addresses are plain http with a query string (mct.gencat.cat); CyberView's relay fetches https images only. Licence page not read.",
+      "name": "Catalonia traffic cameras",
+      "operator": "Servei Català de Trànsit",
+      "country": "Spain",
+      "region": "Catalonia"
+    },
+    "luxembourg": {
+      "enabled": false,
+      "why_not": "Read on 2026-12-25: the list (96 cameras, CC0) links each camera to a web page, not to an image; the image address is not published in it.",
+      "name": "CITA motorway cameras",
+      "operator": "Administration des ponts et chaussées (CITA)",
+      "country": "Luxembourg"
+    },
+    "singapore": {
+      "enabled": false,
+      "why_not": "Read on 2026-12-25: each image address changes with every capture, so the relay's daily table would point at old pictures (it would need a live lookup), and api.data.gov.sg answers the robots.txt request with 403.",
+      "name": "LTA traffic images",
+      "operator": "Land Transport Authority (data.gov.sg)",
+      "country": "Singapore"
+    },
+    "gdynia": {
+      "enabled": false,
+      "why_not": "Read on 2026-12-25: the list has no image addresses, the image endpoint answered with an empty list, and api.zdiz.gdynia.pl answers the robots.txt request with 401.",
+      "name": "Gdynia traffic cameras",
+      "operator": "ZDiZ Gdynia",
+      "country": "Poland"
+    },
+    "taiwan": {
+      "enabled": false,
+      "why_not": "Could not be read on 2026-12-25 (no answer in time). Its list publishes video streams; a still address is not published by the operator.",
+      "name": "Freeway Bureau CCTV",
+      "operator": "Freeway Bureau, MOTC",
+      "country": "Taiwan"
+    },
+    "estonia": {
+      "enabled": false,
+      "why_not": "Could not be read on 2026-12-25 (no answer within 40 seconds, twice). Terms not read.",
+      "name": "Tark Tee road cameras",
+      "operator": "Estonian Transport Administration",
+      "country": "Estonia"
     }
   }
 }

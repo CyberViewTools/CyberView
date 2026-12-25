@@ -88,6 +88,19 @@ on osirisai.live) and has approved loosening the CSP so camera images can load.
 - Unit tests for the parsers and the cleaner, using real feed samples saved as fixtures from the live sources (owner rule: test data from the sources).
   Add a browser test for toggle on/off, card open and the CSP check.
 
+### More sources (2026-12-25)
+
+- Sources are added from replies captured from each source, after its terms and robots.txt are read. A source is enabled only
+  once one of its images has been fetched; until then it is in `config/cams-sources.json` with `enabled: false` and `why_not`.
+- Format readers (ArcGIS layer query, GeoJSON/WFS, JSON arrays, CSV, KML, DATEX II) with a field map per source in config
+  replace one parser per source. ArcGIS paging follows the layer's own maxRecordCount at run time.
+- A query string in an image address stays refused, except in the exact shape a source pins (`img_query`), checked by the
+  collector, the build and the Worker alike. Sources whose image address changes with every capture (Singapore, NOAA buoys)
+  stay off: the relay's table is daily, and a live lookup would be a different relay.
+- The list is capped at 20,000 cameras and 5,000 a source; past the total, every source is cut to the same ceiling and the
+  page says how many are not shown. The page tests each camera against the far side of the globe without trigonometry,
+  projects only the near side and makes marks only for cells on screen. The selector is by country, then source.
+
 ## Decided by the owner
 
 - World-cams layer with a toggle, approach C, and a looser CSP for camera image hosts.

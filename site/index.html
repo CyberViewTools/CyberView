@@ -966,7 +966,10 @@ body[data-view="cams"] header .row2,body[data-view="cams"] #filtersBtn,body[data
 body[data-view="cams"] #phoneIntro,body[data-view="cams"] #days,body[data-view="cams"] #key,body[data-view="cams"] #zlayers,body[data-view="cams"] #layers,
 body[data-view="cams"] #replay,body[data-view="cams"] #viz{display:none!important}
 body[data-view="cams"] aside>*:not(#camp):not(#fault){display:none!important}
-.camp input[type=search]{width:100%;min-width:12em}
+/* the place selector and the search each take a full row: with many sources the selector's label is long, and side by
+   side the search ran past a phone's edge */
+.camp .gfil .gtools{flex:1 1 100%}
+.camp input[type=search]{width:100%;min-width:0}
 .gridp{gap:14px}
 .gridp .ghd{margin:0;font-size:13px;font-weight:600;line-height:1.4}
 .gridp .gat{margin:-8px 0 0;font-size:12px;color:var(--muted)}
@@ -1152,7 +1155,7 @@ aside .pane{overflow:visible}
         <button type="button" data-view="time" aria-pressed="false">Timeline</button>
         <button type="button" data-view="graph" aria-pressed="false">Correlation</button>
         <button type="button" data-view="grid" aria-pressed="false" title="Power grid outages only (context, not cyber events)"><svg class="gico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2.5 5 13.5h6l-1 8 8-11h-6z"/></svg>Grid</button>
-        <button type="button" data-view="cams" aria-pressed="false" title="Public traffic cameras only (context, not cyber events)"><svg class="gico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6.5" width="13" height="11" rx="2"/><path d="M15.5 10.5 21.5 7v10l-6-3.5"/></svg>Cams</button>
+        <button type="button" data-view="cams" aria-pressed="false" title="Public cameras only (context, not cyber events)"><svg class="gico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6.5" width="13" height="11" rx="2"/><path d="M15.5 10.5 21.5 7v10l-6-3.5"/></svg>Cams</button>
       </div>
       <button type="button" class="btn ghost sm" id="filtersBtn" aria-expanded="false" aria-controls="chips">Filters</button>
       <button type="button" class="btn ghost sm" id="wlOpen" aria-haspopup="dialog" aria-expanded="false" title="Does this affect me? Describe or drop in what you run: vendors, products, sector, countries.">My environment</button>
@@ -1258,12 +1261,12 @@ aside .pane{overflow:visible}
     <div class="pane" id="pat" hidden></div>
     <div class="pane" id="ins" hidden></div>
     <div class="pane gridp camp" id="camp" data-nosnippet hidden>
-      <p class="ghd">Public traffic cameras &mdash; context, not cyber events. Cameras that road agencies publish on purpose.</p>
+      <p class="ghd">Public cameras &mdash; context, not cyber events. Still images that road, city and other public agencies publish on purpose.</p>
       <p class="gat" id="cAt"></p>
       <section class="gsec" aria-labelledby="cListH">
         <h3 id="cListH">Cameras</h3>
         <div class="gfil">
-          <div class="tools gtools"><select id="cSrc" aria-label="Place"><option value="">All places</option></select></div>
+          <div class="tools gtools"><select id="cSrc" aria-label="Country or source"><option value="">All countries</option></select></div>
           <div class="tools gtools"><input type="search" id="cQ" placeholder="Search a road or place" aria-label="Search cameras" autocomplete="off" maxlength="60"></div>
         </div>
         <p class="gcount" id="cCount" aria-live="polite"></p>

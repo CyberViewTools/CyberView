@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-25T01:49:00Z",
+  "generated_at": "2026-12-25T12:28:00Z",
   "date": "2026-12-25",
-  "headline": "US patch deadlines for ServiceNow and Apple fall today; PaperCut warns its servers are targeted",
-  "plain_summary": "A US agency lists ServiceNow and Apple flaws as exploited, with deadlines today; Movable Type and Quantum CatDV follow tomorrow. PaperCut says internet-facing NG and MF servers are being targeted and advises considering taking them offline or blocking inbound connections until fixes due 29 December. In Singapore, data of about 1.1 million people at NHG Health may have been accessed, with no evidence so far that it was taken out. Users of these products should act now.",
+  "headline": "ServiceNow and Apple patch deadlines fall today; China warns of a worm hitting Windows servers",
+  "plain_summary": "A US agency's deadlines to fix exploited ServiceNow and Apple flaws fall today, with Movable Type and Quantum CatDV tomorrow. China's virus response centre says it caught a worm that attacks unpatched Windows servers. PaperCut and SEPPmail report targeted attacks on their products. ZeroTier was broken into and asks customers to set up new networks, though it has no evidence that hosted keys were accessed. Users of these products should act now.",
   "items": [
     {
       "title": "ServiceNow AI Platform flaw CVE-2026-138442 is due today, 25 December",
@@ -17,15 +17,15 @@
       "event_id": "apple-ios-27-3-1-mobilebackup-cve-2026-145459-exploited-2026-12"
     },
     {
-      "title": "Movable Type: two exploited flaws are due tomorrow, 26 December",
-      "why": "Six Apart says it has seen attacks on CVE-2026-144980, and CISA lists it and CVE-2026-125615 as known exploited.",
+      "title": "Movable Type: two listed flaws are due tomorrow, 26 December",
+      "why": "CISA lists CVE-2026-144980 and CVE-2026-125615 as known exploited, and Six Apart says it has also seen attacks on CVE-2026-139968.",
       "action": "Upgrade Movable Type to 9.3.3, 9.0.13 or 8.8.9 (Premium 2.x: 2.21), as Six Apart advises; until then disable the Data API, restrict mt.cgi and mt-data-api.cgi, and check logs.",
       "event_id": "movable-type-cve-2026-144980-data-api-exploited-2026-12"
     },
     {
       "title": "Quantum CatDV Server: two exploited flaws are due tomorrow, 26 December",
       "why": "Quantum's investigation indicates attackers created unauthorized administrator accounts at a customer, and CISA lists the flaws as exploited.",
-      "action": "Quantum advises upgrading to CatDV Server 10.8.1 promptly, taking the server offline until it can be installed, auditing user accounts and admin privileges, and checking server logs and for unexpected executable files.",
+      "action": "Quantum advises upgrading to CatDV Server 10.8.1 promptly, taking the server offline until then, restricting direct internet access, running the service as a non-system user, auditing accounts and admin rights, and checking logs and for unexpected executable files.",
       "event_id": "quantum-catdv-server-cve-2026-156441-account-creation-2026-12-21"
     },
     {
@@ -35,22 +35,22 @@
       "event_id": "papercut-ng-mf-targeted-exploitation-internet-servers-2026-12"
     },
     {
+      "title": "NemesIIS: China reports a worm that attacks vulnerable Windows servers",
+      "why": "China's virus response centre says the worm exploits CVE-2026-142748, takes control of servers and installs botnet, information-stealing or ransomware programs.",
+      "action": "China's virus response centre advises checking servers for the warning's indicators, isolating and cleaning any infected system, and assessing and patching the .NET Framework flaw.",
+      "event_id": "cverc-china-nemesiis-worm-warning-2026-12"
+    },
+    {
+      "title": "ZeroTier asks customers to recreate networks after an intrusion",
+      "why": "ZeroTier says intruders could have accessed the controller keys it hosts, though it cannot confirm this and has no evidence of it.",
+      "action": "ZeroTier advises creating new networks and moving devices to them, resetting multi-factor authentication, and checking for unfamiliar devices, administrators or settings.",
+      "event_id": "zerotier-intrusion-controller-keys-2026-12"
+    },
+    {
       "title": "SEPPmail: targeted attacks use its GINA web mail feature as the way in",
       "why": "SEPPmail disabled GINA in SEPPMAIL.cloud on 23 December and asks appliance users to disable it too.",
       "action": "SEPPmail advises appliance users to disable GINA regardless of version (System menu, GINA GUI, uncheck HTTPS Port 443, Save) and to update appliances older than 15.1.2 as soon as possible.",
       "event_id": "seppmail-cloud-gina-targeted-attacks-2026-12"
-    },
-    {
-      "title": "Singapore: NHG Health data of about 1.1 million people may have been accessed",
-      "why": "Preliminary findings reported by AsiaOne involve a vendor-survey-linked weakness and session key misuse; the health minister reported no evidence of exfiltration so far.",
-      "action": "NHG Health and Synapxe advise the public to watch for identity fraud and phishing, and not to click suspicious links or share passwords or one-time passwords, The Straits Times reports.",
-      "event_id": "nhg-health-singapore-crm-data-breach-2026-12"
-    },
-    {
-      "title": "Australia: businesses may now coordinate their response to cyber attacks",
-      "why": "The ACCC's class exemption covers conduct meeting its conditions until 14 June 2027 and generally requires at least 24 hours' notice of meetings.",
-      "action": "General advice: businesses planning joint incident response in Australia should read the exemption's conditions, including notice to the ACCC, before meeting.",
-      "event_id": "accc-class-exemption-cyber-incident-coordination-2026-12-23"
     }
   ]
 }

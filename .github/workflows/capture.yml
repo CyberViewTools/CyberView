@@ -1,0 +1,39 @@
+name: Source capture (branch only)
+
+# Runs only on capture/** branches, never on main. Fetches the public source URLs listed in capture/urls.json
+# once from GitHub's network (the build sessions cannot reach them), asking robots.txt first, and commits the replies
+# to the same branch so parsers can be written against real replies. Reads only; deploys nothing.
+on:
+  push:
+    branches: ["capture/**"]
+    paths: ["capture/urls.json"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: capture-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            capture
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Capture
+        run: node capture/capture.mjs
+      - name: Commit the replies to this branch
+        run: |
+          git config user.name "cyberview-bot"
+          git config user.email "cyberview-bot@users.noreply.github.com"
+          git add capture/out
+          git commit -q -m "capture: source replies" || echo "nothing to commit"
+          git push

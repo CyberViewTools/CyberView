@@ -27,7 +27,7 @@
   "summary": "Adminer released version 6.3.4 to close a critical flaw that let a visitor without an account run code on the server, The Hacker News reports. The maintainer rates it 9.8 out of 10; releases through 6.3.3 are affected. The published attack needs four conditions, including the pdo_pgsql driver. Its advisory includes a working proof of concept, and the official Docker image's latest tag still pointed at affected 6.3.2 on 25 December, the report says.",
   "plain": "A critical flaw in Adminer let someone without an account run code on its server under certain conditions. Version 6.3.4 fixes it. The advisory includes a working example of the attack.",
   "exec": "Critical Adminer flaw with a published proof of concept; the official Docker image's latest tag still pointed at an affected release on 25 December, The Hacker News says.",
-  "action": "The Hacker News advises replacing the deployed PHP file with 6.3.4 or later and removing old copies; on Docker, check the version inside the running container; until patched, restrict access to the login page.",
+  "action": "The Hacker News advises replacing the deployed PHP file with 6.3.4 or later and removing old copies; on Docker, check the version inside the running container; until patched, restrict access to the login page. The advisory it quotes says the login-ip plugin does not stop the attack.",
   "impact": "",
   "products": [
     "Adminer"
@@ -74,7 +74,7 @@
     "note": "Packagist lists the maintainer's critical advisory (GHSA-ppcf-545x-q33p, versions up to 6.3.3); The Hacker News reports it independently; adminer.org shows 6.3.4 dated 25 December. The GitHub advisory page refused the reader."
   },
   "first_seen": "2026-12-25T17:43:41Z",
-  "updated_at": "2026-12-25T17:43:41Z",
+  "updated_at": "2026-12-25T20:27:15Z",
   "review": {
     "state": "passed",
     "at": "2026-12-25T17:49:47Z",

@@ -26,12 +26,15 @@
 <meta property="og:title" content="CyberView | Live cyber threat map and tools for defenders and everyday users">
 <meta property="og:description" content="CyberView is a free live map of verified cyber threats worldwide, with tools for defenders and everyday users. No account, no cookies.">
 <meta property="og:url" content="https://cyberview.tools/">
+<meta property="og:locale" content="en_CA">
 <meta property="og:image" content="https://cyberview.tools/og-image.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="CyberView: Hoot the owl beside the live cyber threat map, with tools for defenders and everyday users">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@CyberViewTools">
+<meta name="twitter:title" content="CyberView | Live cyber threat map and tools for defenders and everyday users">
+<meta name="twitter:description" content="CyberView is a free live map of verified cyber threats worldwide, with tools for defenders and everyday users. No account, no cookies.">
 <meta name="twitter:image" content="https://cyberview.tools/og-image.png?v=2">
 <meta name="twitter:image:alt" content="CyberView: Hoot the owl beside the live cyber threat map, with tools for defenders and everyday users">
 <meta name="twitter:creator" content="@CyberViewTools">
@@ -1072,8 +1075,29 @@ header.glass .row2{display:none}body.filters-open header.glass .row2{display:fle
 @media (max-width:900px),(max-height:520px) and (pointer:coarse){
   #wlOpen{display:none}body.filters-open #wlOpen{display:inline-flex;order:4;flex:1 1 100%;justify-content:center;min-height:40px}
 }
+/* ---- the events written into the page at the build (scripts/home-page.mjs), shown until the data arrives ---- */
+li.pre{list-style:none;display:flex;flex-direction:column;gap:8px;min-width:0;overflow-wrap:anywhere}
+.pre h2{margin:6px 0 0;font:600 13px var(--font-display);letter-spacing:.02em;text-transform:uppercase;color:var(--muted)}
+.pre p{margin:0}
+.pre ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.pre ol li{display:flex;flex-direction:column;gap:3px;min-width:0;padding:10px 12px;border-radius:14px;background:var(--fill);border:1px solid var(--line)}
+.pre ol a{color:var(--ink);font-weight:600;font-size:14px;line-height:1.3;text-decoration:none}
+.pre ol a:hover{color:var(--accent);text-decoration:underline}
+.pre ol p{font-size:13px}
+.pre-count,.pre-meta,.pre-by{color:var(--muted);font-size:12px}
+.pre time{white-space:nowrap}
+.pre nav{display:flex;flex-wrap:wrap;gap:6px}
+.pre nav a{display:inline-flex;align-items:center;min-height:34px;padding:0 13px;border-radius:999px;border:1px solid var(--line);background:var(--fill);color:var(--ink);font-size:12.5px;font-weight:600;text-decoration:none}
+.pre nav a:hover{border-color:var(--accent)}
 </style>
 <link rel="stylesheet" href="rail.css?v=2.32">
+<noscript><style>
+.rail .sitenav{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+#stage,.zoomer,header .meta,header .row2,#refresh,#wallBtn,#fs,#keysBtn,#toFeed,#days,#key,.tabs,#listTools,.navbtn{display:none!important}
+html,body{height:auto}body{overflow:auto}
+.ui{position:static;display:flex;flex-direction:column;max-width:860px;margin:0 auto;padding:12px}
+aside .pane{overflow:visible}
+</style></noscript>
 </head>
 <body>
 <div id="stage">
@@ -1120,7 +1144,7 @@ header.glass .row2{display:none}body.filters-open header.glass .row2{display:fle
       </div>
       <button type="button" class="btn ghost sm" id="filtersBtn" aria-expanded="false" aria-controls="chips">Filters</button>
       <button type="button" class="btn ghost sm" id="wlOpen" aria-haspopup="dialog" aria-expanded="false" title="Does this affect me? Describe or drop in what you run: vendors, products, sector, countries.">My environment</button>
-      <div class="stats" id="stats" aria-live="polite">Loading events</div>
+      <div class="stats" id="stats" aria-live="polite"><!--home:stats-->Loading events<!--/home:stats--></div>
       <span class="hud" id="hud">UTC</span>
     </div>
     <div class="row2" data-nosnippet>
@@ -1216,7 +1240,7 @@ header.glass .row2{display:none}body.filters-open header.glass .row2{display:fle
     <div class="note" id="notice" data-nosnippet hidden></div>
     <div class="note" id="fault" data-nosnippet role="alert" hidden></div>
     <div class="pane" id="brief" hidden></div>
-    <ul class="pane" id="feed"></ul>
+    <ul class="pane" id="feed"><!--home:feed--><!--/home:feed--></ul>
     <div class="pane" id="detail" hidden></div>
     <div class="pane" id="kev" hidden></div>
     <div class="pane" id="pat" hidden></div>
@@ -1341,6 +1365,7 @@ header.glass .row2{display:none}body.filters-open header.glass .row2{display:fle
 
 <script src="vendor/d3.min.js"></script>
 <script src="vendor/topojson.min.js"></script>
+<script src="home-lib.js"></script>
 <script src="app.js"></script>
 <script src="nav.js"></script>
 <script src="hoot.js"></script>

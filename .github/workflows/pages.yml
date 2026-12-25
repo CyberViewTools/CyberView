@@ -83,6 +83,13 @@ jobs:
           SITE_URL: ${{ vars.SITE_URL || 'https://cyberview.tools' }}
       - name: Security check
         run: node scripts/security-check.mjs
+      # The current events written into the home page's HTML (scripts/home-page.mjs), for search engines, link previews and
+      # visitors without scripts. In the runner's copy only, never committed. Optional: on any failure the page ships as the
+      # plain shell. After the checks, so nothing in an event's text can fail them.
+      - name: Write the current events into the home page (optional)
+        continue-on-error: true
+        timeout-minutes: 2
+        run: node scripts/home-page.mjs
       # Post-quantum signature on the data (owner, 2026-12-05; scripts/pq-sign.mjs): site/data/manifest.json lists the SHA-256 of
       # every data file, and its ML-DSA-65 signature (Node 24+) goes beside it as manifest.json.sig. Optional: without the
       # secret, or on any failure, the site is published unsigned and never held back.

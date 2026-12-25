@@ -1,0 +1,29 @@
+{
+  "job": "review",
+  "started_at": "2026-12-25T04:04:00Z",
+  "finished_at": "2026-12-25T04:10:09Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "reviewed": [
+    {"id": "mcdrogerie-benu-online-shops-data-copied-2026-12", "verdict": "corrected", "note": "Relative date replaced by 22 December; La Tele loaded on a later try, validation now single_source (one news agency)."},
+    {"id": "poland-telecom-postal-parcel-locker-cyber-recommendations-2026-12", "verdict": "flagged", "note": "gov.pl primary page unreachable (connection reset)."},
+    {"id": "korea-extradites-clop-laundering-suspect-georgia-2026-12", "verdict": "passed", "note": "Matches Financial News; Asia Economy and Money Today agree on the police announcement."}
+  ],
+  "pages_read": [
+    {"url": "https://www.nau.ch/news/schweiz/online-shops-mcdrogerie-und-benuch-melden-datenabfluss-67219239", "title": "Nau.ch (Keystone-SDA) McDrogerie and Benu.ch", "used_in": "mcdrogerie-benu-online-shops-data-copied-2026-12"},
+    {"url": "https://latele.ch/articles/mcdrogerie-et-benu-ch-victimes-d-une-fuite-de-donnees", "title": "La Tele (Keystone-ATS) McDrogerie and Benu.ch", "used_in": "mcdrogerie-benu-online-shops-data-copied-2026-12"},
+    {"url": "https://cyberdefence24.pl/cyberbezpieczenstwo/cyberatak-moze-zatrzymac-dostawy-paczek-sa-nowe-zalecenia-bezpieczenstwa", "title": "CyberDefence24 postal and telecom recommendations", "used_in": "poland-telecom-postal-parcel-locker-cyber-recommendations-2026-12"},
+    {"url": "https://www.telepolis.pl/tech/bezpieczenstwo/ministerstwo-cyfryzacji-rekomendacje-cyberbezpieczenstwo-operatorzy", "title": "Telepolis recommendations", "used_in": "poland-telecom-postal-parcel-locker-cyber-recommendations-2026-12"},
+    {"url": "https://en.fnnews.com/news/202612250249353822", "title": "Financial News CLOP suspect extradition", "used_in": "korea-extradites-clop-laundering-suspect-georgia-2026-12"},
+    {"url": "https://view.asiae.co.kr/article/2026122420002828302", "title": "Asia Economy CLOP suspect extradition", "used_in": "korea-extradites-clop-laundering-suspect-georgia-2026-12"},
+    {"url": "https://www.mt.co.kr/society/2026/12/25/2026122416553961853", "title": "Money Today CLOP suspect extradition", "used_in": "korea-extradites-clop-laundering-suspect-georgia-2026-12"}
+  ],
+  "added": [],
+  "updated": ["mcdrogerie-benu-online-shops-data-copied-2026-12"],
+  "skipped": [],
+  "open_leads": [
+    {"title": "build.mjs --check fails on an event outside this assignment", "url": "data/events/2026-12/freedom-mortgage-redwire-claim-2026-12.json", "note": "figure-no-evidence: 54,312 in summary is in no evidence quote; not edited by this reviewer.", "priority": "high"}
+  ],
+  "failed_sites": ["gov.pl (connection reset on every try)", "latele.ch (connection reset on the first tries, loaded later)"],
+  "notes": "node scripts/build.mjs --check did not pass: one error in freedom-mortgage-redwire-claim-2026-12, not assigned to this reviewer. The three assigned events raised no error. Retries of failed pages were made in later turns, without the 60 s and 120 s waits."
+}

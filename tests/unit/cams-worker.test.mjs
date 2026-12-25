@@ -65,3 +65,38 @@ test("refuses HTML, oversized bodies and redirects from upstream with 502", asyn
 test("only GET and HEAD", async () => {
   assert.equal((await run("/api/cams/img/tfl/00001.07450", jpeg(), { method: "POST" })).r.status, 405);
 });
+
+/* ---------- the sources added on 2026-12-25: the Worker reads the same config, and gives the collector's answer ---------- */
+import cfg from "../../config/cams-sources.json" with { type: "json" };
+import { imgAllowed } from "../../scripts/cams.mjs";
+import { imgAllowedByWorker } from "../../workers/cams/src/index.mjs";
+
+test("the Worker's allowlist is the collector's: one answer for every source and every kind of address", () => {
+  const urls = ["https://www.vegagerdin.is/vgdata/vefmyndavelar/hellisheidi_1.jpg", "https://www.vegagerdin.is/vgdata/other/hellisheidi_1.jpg", "https://www.vegagerdin.is/vgdata/vefmyndavelar/hellisheidi_1.jpg?x=1",
+    "https://www.drivebc.ca/images/999.jpg", "https://images.wsdot.wa.gov/sw/005vc00320.jpg", "https://www.tripcheck.com/RoadCams/cams/i5brnbn_pid552.jpg", "https://cctv.austinmobility.io/image/229.jpg",
+    "https://opendata.toronto.ca/transportation/tmc/rescucameraimages/CameraImages/loc8001.jpg", "http://opendata.toronto.ca/transportation/tmc/rescucameraimages/ComparisonImages/loc8001n.jpg",
+    "https://usgs-nims-images.s3.amazonaws.com/720/IL_Lick_Creek_near_Woodside/IL_Lick_Creek_near_Woodside_newest.jpg", "https://usgs-nims-images.s3.amazonaws.com/timelapse/IL_Lick_Creek_near_Woodside/x.mp4",
+    "https://other-bucket.s3.amazonaws.com/720/a/a_newest.jpg", "https://etraffic.dgt.es/camarasEtraffic/176130.jpg", "https://www.trafikoa.eus/static/files/tr/camaras/819.jpg",
+    "https://www.vitoria-gasteiz.org/c11-01w/cameras?action=get&id=CM06_ROI_4", "https://www.vitoria-gasteiz.org/c11-01w/cameras?action=get&id=CM06_ROI_4&next=https://evil.example/", "https://www.vitoria-gasteiz.org/c11-01w/cameras",
+    "https://informo.madrid.es/cameras/Camara06303.jpg?v=73562", "https://informo.madrid.es/cameras/Camara06303.jpg", "https://informo.madrid.es/cameras/Camara06303.jpg?v=1&u=2",
+    "https://www.autobrennero.it/WebCamImg/km68.jpg", "https://kamera.atlas.vegvesen.no/api/images/3000063_1", "https://hotline.gov.sk.ca/map/Cctv/14", "https://hotline.gov.sk.ca/map/Cctv/14/../../admin",
+    "https://www.quebec511.info/Carte/Fenetres/FenetreVideo.html?id=3887", "https://user:pw@www.drivebc.ca/images/999.jpg", "https://www.drivebc.ca:8443/images/999.jpg", "https://www.drivebc.ca/images/999.jpg#x", "not a url"];
+  let yes = 0;
+  for (const [k, def] of Object.entries(cfg.sources)) for (const u of urls) {
+    const on = { ...def, enabled: true }, a = imgAllowed(u, on), b = imgAllowedByWorker(u, on);
+    assert.equal(b, a, `${k}: ${u}`); if (a) yes++;
+    assert.equal(imgAllowedByWorker(u, { ...def, enabled: false }), false, `${k}: a source that is off is never served`);
+  }
+  assert.equal(yes, 14, "each listed image belongs to exactly one source (Madrid's with and without its version number)");
+});
+
+test("a new source is served exactly like the first ones once enabled, and refused while it is off", async () => {
+  const ice = "https://www.vegagerdin.is/vgdata/vefmyndavelar/hellisheidi_1.jpg", bc = "https://www.drivebc.ca/images/999.jpg";
+  const t = { img: { iceland: { hellisheidi_1: ice, other: "https://www.vegagerdin.is/vgdata/vefmyndavelar/x.jpg?next=1" }, drivebc: { 999: bc } } };
+  assert.equal(cfg.sources.iceland.enabled, true);
+  assert.equal(lookup(t, "iceland", "hellisheidi_1"), ice);
+  assert.equal(lookup(t, "iceland", "other"), null, "a query string on a source that pins none");
+  assert.equal(lookup(t, "drivebc", "999"), cfg.sources.drivebc.enabled ? bc : null, "the table alone never turns a source on");
+  assert.deepEqual(parsePath("/api/cams/img/iceland/hellisheidi_1"), { src: "iceland", id: "hellisheidi_1" });
+  for (const k of Object.keys(cfg.sources)) assert.ok(parsePath(`/api/cams/img/${k}/a1`), `${k}: the source key fits the relay's address`);
+});

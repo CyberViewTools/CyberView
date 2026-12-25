@@ -1,0 +1,65 @@
+{
+  "job": "followup",
+  "started_at": "2026-12-25T21:37:25Z",
+  "finished_at": "2026-12-25T21:38:13Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "Zbtlink CVE-2026-155818 router exploitation firmware update",
+    "Webmin 2.681 release CVE-2026-156569 PAM authentication bypass fix",
+    "Sekoia Zbtlink set_wifi_client command injection exploitation attempts December 2026"
+  ],
+  "pages_read": [
+    {
+      "url": "https://webmin.com/security/",
+      "title": "Webmin security alerts",
+      "used_in": "webmin-cve-2026-156569-pam-auth-bypass-2026-12"
+    },
+    {
+      "url": "https://webmin.com/changelog/",
+      "title": "Webmin changelog",
+      "used_in": "webmin-cve-2026-156569-pam-auth-bypass-2026-12"
+    },
+    {
+      "url": "https://www.vulncheck.com/advisories/zbtlink-wg3526-and-z8103ax-webapi-set-wifi-client-unauthenticated-command-injection",
+      "title": "VulnCheck advisory: Zbtlink WG3526 and Z8103AX command injection",
+      "used_in": "zbtlink-wg3526-z8103ax-cve-2026-155818-command-injection-2026-12"
+    }
+  ],
+  "updated": [],
+  "unchanged_checked": [
+    {
+      "id": "webmin-cve-2026-156569-pam-auth-bypass-2026-12",
+      "url": "https://webmin.com/changelog/"
+    },
+    {
+      "id": "zbtlink-wg3526-z8103ax-cve-2026-155818-command-injection-2026-12",
+      "url": "https://www.vulncheck.com/advisories/zbtlink-wg3526-and-z8103ax-webapi-set-wifi-client-unauthenticated-command-injection"
+    }
+  ],
+  "unfinished": [],
+  "added": [],
+  "skipped": [],
+  "open_leads": [
+    {
+      "title": "Webmin CVE-2026-156569: which release carries the fix",
+      "url": "https://webmin.com/changelog/",
+      "note": "The changelog page listed nothing newer than 2.680 (21 November). A search summary of secondary pages, not opened, said the fix is staged for 2.690; the event attributes 2.681 to NSFOCUS. Check the official release when it appears.",
+      "priority": "high"
+    },
+    {
+      "title": "Zbtlink CVE-2026-155818: fixed firmware and exploitation status",
+      "url": "https://www.vulncheck.com/advisories/zbtlink-wg3526-and-z8103ax-webapi-set-wifi-client-unauthenticated-command-injection",
+      "note": "The advisory read lists no fix and still gives versions up to and including 26.08.08 and 26.08.06 as affected. A search summary of a secondary page, not opened, gave 26.08.08 or later as the fix, which conflicts with the advisory. No Sekoia write-up was found. The page tool reported a VulnCheck KEV listing without quoting it, so it was not added.",
+      "priority": "normal"
+    }
+  ],
+  "failed_sites": [
+    {
+      "url": "https://github.com/webmin/webmin/releases",
+      "reason": "HTTP 403; not retried"
+    }
+  ],
+  "notes": "Neither event changed. The worker guard refused one Bash call that used output redirection; it was not retried in that form. Permission to search the saved output of the story list was denied, so the stories were not checked for these two events. The known-exploited lookup was part of the refused call and was not run again; both records on file show kev false.",
+  "worker_role": "followup-deep",
+  "worker_model": "sonnet"
+}

@@ -1,158 +1,159 @@
 {
- "cves": [
-  "CVE-2026-132811",
-  "CVE-2026-132812",
-  "CVE-2026-132813",
-  "CVE-2026-132815",
-  "CVE-2026-132816",
-  "CVE-2026-132817",
-  "CVE-2026-132818",
-  "CVE-2026-132819",
-  "CVE-2026-132820",
-  "CVE-2026-132821"
- ],
- "products": [
-  "strongSwan"
- ],
- "evidence": [],
- "first_seen": "2026-12-17T04:45:32Z",
- "updated_at": "2026-12-25T21:30:04Z",
- "impact": "",
- "actor": "",
- "tags": [],
- "time_basis": "published",
- "category": "vuln",
- "status": "confirmed",
- "attack": [],
- "geo_basis": "vendor (Debian project)",
- "pin_type": "none",
- "date": "2026-12-16",
- "date_note": "The advisory email gives only its publication day (16 December 2026).",
- "title": "Debian LTS DLA-4992-1 fixes several strongSwan IKE and IPsec flaws",
- "org": "Debian",
- "sector": "Information technology",
- "country": "",
- "place": "",
- "lat": null,
- "lng": null,
- "severity": 2,
- "source_tier": "primary",
- "summary": "Debian LTS advisory DLA-4992-1 updates strongSwan to 5.9.8-5+deb12u7 for bookworm. It says the fixes cover an EAP authentication bypass that could expose a client's password or hash to a rogue or man-in-the-middle server, and memory exhaustion. strongSwan's own advisories say a crafted certificate from a trusted authority could also bypass authentication, and IKEv1 messages could crash a responder or redirect a client; upstream fixes are in 6.2.0.",
- "plain": "Debian says its strongSwan VPN package had several flaws, including one that could expose a client's password or hash to a rogue server. A fixed version is available.",
- "exec": "Debian's advisory says a strongSwan flaw could expose a client's password or hash; strongSwan says others can bypass authentication or crash a responder. Fixes are available.",
- "action": "Debian advises upgrading strongswan to 5.9.8-5+deb12u7 and upgrading HA cluster nodes together because the sync protocol changes; strongSwan advises upgrading to 6.2.0 or, for older releases, applying its patches.",
- "sources": [
-  {
-   "name": "Debian LTS Announce",
-   "url": "https://lists.debian.org/debian-lts-announce/2026/12/msg00035.html",
-   "published": "2026-12-16"
-  },
-  {
-   "name": "strongSwan",
-   "url": "https://strongswan.org/security/CVE-2026-132820.html",
-   "published": "2026-12-07"
-  },
-  {
-   "name": "strongSwan",
-   "url": "https://strongswan.org/security/CVE-2026-132821.html",
-   "published": "2026-12-07"
-  }
- ],
- "validation": {
-  "state": "primary",
-  "checked_at": "2026-12-17T04:45:32Z",
-  "note": "Primary sources: the Debian LTS advisory and strongSwan's own advisories for CVE-2026-132820 and CVE-2026-132821."
- },
- "sectors": {
-  "values": [
-   "cross-sector"
+  "cves": [
+    "CVE-2026-132811",
+    "CVE-2026-132812",
+    "CVE-2026-132813",
+    "CVE-2026-132815",
+    "CVE-2026-132816",
+    "CVE-2026-132817",
+    "CVE-2026-132818",
+    "CVE-2026-132819",
+    "CVE-2026-132820",
+    "CVE-2026-132821"
   ],
-  "basis": "inferred"
- },
- "surface": {
-  "value": "edge-appliance",
-  "basis": "inferred"
- },
- "review": {
-  "state": "passed",
-  "at": "2026-12-17T04:49:18Z",
-  "first_at": "2026-12-17T04:49:18Z",
-  "note": "Compared title, date, fixed version 5.9.8-5+deb12u7, CVE list, EAP/IKEv1/memory claims and HA note against the Debian advisory; CVE ids are as the advisory lists them (CVE Program record not found yet)",
-  "flags": [
-   "no-cve-meta"
+  "products": [
+    "strongSwan"
+  ],
+  "evidence": [],
+  "first_seen": "2026-12-17T04:45:32Z",
+  "updated_at": "2026-12-25T21:38:25Z",
+  "impact": "",
+  "actor": "",
+  "tags": [],
+  "time_basis": "published",
+  "category": "vuln",
+  "status": "confirmed",
+  "attack": [],
+  "geo_basis": "vendor (Debian project)",
+  "pin_type": "none",
+  "date": "2026-12-16",
+  "date_note": "The advisory email gives only its publication day (16 December 2026).",
+  "title": "Debian LTS DLA-4992-1 fixes several strongSwan IKE and IPsec flaws",
+  "org": "Debian",
+  "sector": "Information technology",
+  "country": "",
+  "place": "",
+  "lat": null,
+  "lng": null,
+  "severity": 2,
+  "source_tier": "primary",
+  "summary": "Debian LTS advisory DLA-4992-1 updates strongSwan to 5.9.8-5+deb12u7 for bookworm. It says the fixes cover an EAP authentication bypass that could expose a client's password or hash to a rogue or man-in-the-middle server, and memory exhaustion. strongSwan's own advisories say a crafted certificate from a trusted authority could potentially bypass authentication, and IKEv1 messages could crash a responder or redirect a client; upstream fixes are in 6.2.0.",
+  "plain": "Debian says its strongSwan VPN package had several flaws, including one that could expose a client's password or hash to a rogue server. A fixed version is available.",
+  "exec": "Debian says a strongSwan flaw could expose a client's password or hash; strongSwan says others could potentially bypass authentication or crash a responder.",
+  "action": "Debian advises upgrading strongswan to 5.9.8-5+deb12u7 and upgrading HA cluster nodes together because the sync protocol changes; strongSwan advises upgrading to 6.2.0 or, for older releases, applying its patches.",
+  "sources": [
+    {
+      "name": "Debian LTS Announce",
+      "url": "https://lists.debian.org/debian-lts-announce/2026/12/msg00035.html",
+      "published": "2026-12-16"
+    },
+    {
+      "name": "strongSwan",
+      "url": "https://strongswan.org/security/CVE-2026-132820.html",
+      "published": "2026-12-07"
+    },
+    {
+      "name": "strongSwan",
+      "url": "https://strongswan.org/security/CVE-2026-132821.html",
+      "published": "2026-12-07"
+    }
+  ],
+  "validation": {
+    "state": "primary",
+    "checked_at": "2026-12-17T04:45:32Z",
+    "note": "Primary sources: the Debian LTS advisory and strongSwan's own advisories for CVE-2026-132820 and CVE-2026-132821."
+  },
+  "sectors": {
+    "values": [
+      "cross-sector"
+    ],
+    "basis": "inferred"
+  },
+  "surface": {
+    "value": "edge-appliance",
+    "basis": "inferred"
+  },
+  "review": {
+    "state": "corrected",
+    "at": "2026-12-25T21:38:33Z",
+    "first_at": "2026-12-17T04:49:18Z",
+    "note": "stronger than the source: the certificate flaw is a potential authentication bypass in the strongSwan advisory; summary and exec reworded. Compared date, fixed version, CVE list, EAP password or hash wording, IKEv1 and 6.2.0 against the Debian advisory and both strongSwan pages",
+    "flags": [],
+    "categories": [
+      "overstated"
+    ]
+  },
+  "qa_checked_at": "2026-12-25T21:38:33Z",
+  "cve_meta": [
+    {
+      "id": "CVE-2026-132811",
+      "cvss": null,
+      "epss": null,
+      "kev": false,
+      "kev_due": ""
+    },
+    {
+      "id": "CVE-2026-132812",
+      "cvss": null,
+      "epss": null,
+      "kev": false,
+      "kev_due": ""
+    },
+    {
+      "id": "CVE-2026-132813",
+      "cvss": null,
+      "epss": null,
+      "kev": false,
+      "kev_due": ""
+    },
+    {
+      "id": "CVE-2026-132815",
+      "cvss": null,
+      "epss": null,
+      "kev": false,
+      "kev_due": ""
+    },
+    {
+      "id": "CVE-2026-132816",
+      "cvss": null,
+      "epss": null,
+      "kev": false,
+      "kev_due": ""
+    },
+    {
+      "id": "CVE-2026-132817",
+      "cvss": null,
+      "epss": null,
+      "kev": false,
+      "kev_due": ""
+    },
+    {
+      "id": "CVE-2026-132818",
+      "cvss": null,
+      "epss": null,
+      "kev": false,
+      "kev_due": ""
+    },
+    {
+      "id": "CVE-2026-132819",
+      "cvss": null,
+      "epss": null,
+      "kev": false,
+      "kev_due": ""
+    },
+    {
+      "id": "CVE-2026-132820",
+      "cvss": null,
+      "epss": null,
+      "kev": false,
+      "kev_due": ""
+    },
+    {
+      "id": "CVE-2026-132821",
+      "cvss": null,
+      "epss": null,
+      "kev": false,
+      "kev_due": ""
+    }
   ]
- },
- "qa_checked_at": "2026-12-17T04:49:18Z",
- "cve_meta": [
-  {
-   "id": "CVE-2026-132811",
-   "cvss": null,
-   "epss": null,
-   "kev": false,
-   "kev_due": ""
-  },
-  {
-   "id": "CVE-2026-132812",
-   "cvss": null,
-   "epss": null,
-   "kev": false,
-   "kev_due": ""
-  },
-  {
-   "id": "CVE-2026-132813",
-   "cvss": null,
-   "epss": null,
-   "kev": false,
-   "kev_due": ""
-  },
-  {
-   "id": "CVE-2026-132815",
-   "cvss": null,
-   "epss": null,
-   "kev": false,
-   "kev_due": ""
-  },
-  {
-   "id": "CVE-2026-132816",
-   "cvss": null,
-   "epss": null,
-   "kev": false,
-   "kev_due": ""
-  },
-  {
-   "id": "CVE-2026-132817",
-   "cvss": null,
-   "epss": null,
-   "kev": false,
-   "kev_due": ""
-  },
-  {
-   "id": "CVE-2026-132818",
-   "cvss": null,
-   "epss": null,
-   "kev": false,
-   "kev_due": ""
-  },
-  {
-   "id": "CVE-2026-132819",
-   "cvss": null,
-   "epss": null,
-   "kev": false,
-   "kev_due": ""
-  },
-  {
-   "id": "CVE-2026-132820",
-   "cvss": null,
-   "epss": null,
-   "kev": false,
-   "kev_due": ""
-  },
-  {
-   "id": "CVE-2026-132821",
-   "cvss": null,
-   "epss": null,
-   "kev": false,
-   "kev_due": ""
-  }
- ]
 }

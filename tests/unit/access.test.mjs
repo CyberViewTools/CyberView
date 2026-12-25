@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { problems, entryProblems, groups, kindGroups, askFirst, requestText, accessSection, load, mailParts, mailtoLink, REQUEST, WHY, SIGN, KINDS, REQUEST_MAX } from "../../scripts/access.mjs";
+import { problems, entryProblems, groups, kindGroups, askFirst, requestText, accessSection, load, mailParts, mailtoLink, REQUEST, REQUEST_CAMERAS, WHY, SIGN, KINDS, REQUEST_MAX } from "../../scripts/access.mjs";
 
 const good = { key: "example-power", operator: "Example Power", feed: "Example Power outage map", country: "US", region: "Ohio", what: "outage map feed",
   customers_served: 1000, why_not: "terms", detail: 'Terms: "personal use only".', contact: "", contact_note: "No contact page published.", status: "not_asked", updated: "2026-11-20",
@@ -48,6 +48,26 @@ test("access: kind, priority and the request text are checked", () => {
   assert.ok(p({ request: good.request.replace("non-commercial", "") }).some((x) => /non-commercial/.test(x)));
   assert.ok(p({ request: good.request.replace("Hello", "<b>Hello</b>") }).some((x) => /plain text/.test(x)));
   assert.ok(p({ request: good.request.replace("Example Power team", "[operator] team") }).some((x) => /placeholder/.test(x)));
+});
+
+test("access: a camera source asks for still images through the relay and has no customers", () => {
+  const cam = { ...good, key: "example-cameras", kind: "cameras", customers_served: null, request: good.request.replace("Thank you", "We would show still images.\n\nThank you") };
+  assert.deepEqual(entryProblems(cam), []);
+  assert.ok(entryProblems({ ...cam, customers_served: 5 }).some((x) => /customers_served/.test(x)));
+  assert.ok(entryProblems({ ...cam, request: good.request }).some((x) => /still images/.test(x)));
+  const t = requestText({ ...cam, request: undefined });
+  for (const w of ["still images", "relay", "never contact your host", "credited to Example Power", "no more often than you state", "non-commercial"]) assert.ok(t.includes(w), w);
+  assert.ok(REQUEST_CAMERAS.length <= REQUEST_MAX && REQUEST_CAMERAS.endsWith(SIGN));
+  assert.deepEqual(kindGroups([good, cam]).map((x) => x.kind), ["grid", "cameras"]);
+  const html = accessSection({ sources: [cam] });
+  assert.ok(html.includes("Traffic and public cameras") && !html.includes(">Customers<") && !html.includes('class="num"'), "no customer column for cameras");
+});
+
+test("access: a key or account entry whose page is the sign-up says so on its button", () => {
+  const e = { ...good, why_not: "key_or_account", contact: "https://example.com/register", contact_note: "Sign-up page: register, then ask for the key" };
+  assert.ok(/>Open sign-up page<\/a>/.test(accessSection({ sources: [e] })));
+  assert.ok(/>Open contact page<\/a>/.test(accessSection({ sources: [{ ...e, contact_note: "Developer page" }] })));
+  assert.ok(/>Open contact page<\/a>/.test(accessSection({ sources: [{ ...e, why_not: "terms" }] })));
 });
 
 test("access: duplicate keys, ranks and a missing list are refused", () => {
@@ -110,5 +130,6 @@ test("access: the real config/data-access.json checks out and covers every reaso
   for (const k of Object.keys(KINDS)) assert.ok(doc.sources.some((s) => s.kind === k), k);
   const ranks = doc.sources.map((s) => s.priority).sort((a, b) => a - b);
   assert.deepEqual(ranks, ranks.map((_, i) => i + 1), "ask order runs 1..n without gaps");
+  assert.ok(doc.sources.filter((s) => s.kind === "cameras").every((s) => /still images?/i.test(s.request)));
   assert.ok(doc.sources.every((s) => s.request.startsWith(`Subject: Permission to show ${s.feed} on CyberView`)), "every request names its feed");
 });

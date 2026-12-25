@@ -187,7 +187,7 @@ scripts/crypto-hacks.mjs crypto hacks and exploits from SlowMist Hacked (hacked.
 scripts/gdelt-gkg.mjs    GDELT 2.0 knowledge graph 15-minute files from data.gdeltproject.org (plain downloads, no rate limit; English and 65 machine-translated languages), no AI model: each file read once (catch-up after a gap, capped), rows kept by cyber theme plus a cyber headline (config/gdelt.json), filed as leads (via gdelt-gkg) with the publisher's own https page, title, language and first country; state data/gdelt-gkg.json; every research cycle, collect.yml as backup. Replaces the GDELT DOC API (osint `gdelt`, grid-news gdelt_queries) after a clean week (2026-11-28)
 scripts/about.mjs        the one description of CyberView (config/about.json) with live numbers for the About page; `check` fails when a page, view, layer or routine is undescribed
 scripts/docs-check.mjs   documentation kept current with the code (npm run docs, build.yml): every script, config file and workflow in this file, every active routine in docs/jobs.md, stated feed and grid counts within 20% of live
-scripts/access.mjs       sources CyberView cannot read (config/data-access.json: terms, robots, blocks, keys) and the access requests sent; `check`
+scripts/access.mjs       sources CyberView does not use yet (config/data-access.json: power grid, cyber security and camera sources; terms, robots, blocks, free key or account sign-ups) and each one's request; `check`
 scripts/efficiency.mjs   efficiency report against the owner's four targets (data/efficiency.json)
 scripts/quality.mjs      what the second review corrects, week by week
 scripts/issues.mjs       the verify desk's fenced view of GitHub issues (untrusted text kept apart)
@@ -219,7 +219,7 @@ scripts/lib/hoot-load.mjs   loads site/hoot-engine.js (in a vm sandbox) and conf
 tests/fixtures/hoot/kb.json   a pinned, trimmed copy of Hoot's real knowledge file (pinned_at, data_commit), so Hoot's tests never move with the live data
 tests/hoot_browser.py    browser checks for the Ask Hoot bubble and panel (run by tests/test_all.py, or alone)
 config/about.json        the one description of CyberView (tagline, intro, one entry per capability); scripts/about.mjs
-config/data-access.json  sources CyberView cannot read and why (terms, robots, blocked, key), with the access requests; scripts/access.mjs
+config/data-access.json  sources CyberView does not use yet and why (terms, robots, blocked, key), grid, cyber and camera (424 entries), with the contact or sign-up page, request text and ask order of each; scripts/access.mjs
                          Recording replies: edit the entry's status (asked when sent; granted or declined when answered; in_use once read by another open route), set updated to that day, put the answer or its conditions in detail, then run `node scripts/access.mjs check`
 config/scanner-page.json the Scanner page's "Recently added" list (hand-written; scripts/scanner-stats.mjs validates it and copies it into site/data/scanner.json)
 scripts/fuse.mjs         groups leads into stories ranked by corroboration, publication age and type (list, show, done); `developing()` feeds the app's "being checked" list; data/stories.json is untracked working state

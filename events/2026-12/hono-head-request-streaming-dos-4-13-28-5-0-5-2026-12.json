@@ -7,18 +7,28 @@
   "status": "confirmed",
   "org": "Hono",
   "country": "",
-  "place": "Unknown",
-  "lat": 0,
-  "lng": 0,
+  "place": "",
+  "lat": null,
+  "lng": null,
   "geo_basis": "no page read gives a location for the open-source project",
-  "pin_type": "hq",
-  "sectors": { "values": ["cross-sector"], "basis": "inferred" },
-  "surface": { "value": "unknown", "basis": "inferred" },
+  "pin_type": "none",
+  "sectors": {
+    "values": [
+      "cross-sector"
+    ],
+    "basis": "inferred"
+  },
+  "surface": {
+    "value": "web-app",
+    "basis": "inferred"
+  },
   "summary": "Hono's release notes say it did not cancel the response body for HEAD requests, so streaming GET routes kept running. A DEV Community write-up citing the advisory says enough requests can exhaust memory or make servers unresponsive; it rates 7.5 out of 10. Versions 4.13.28 and 5.0.5 fix it. The write-up found no report of exploitation and says Hono had about 129 million npm downloads in one recent week.",
   "plain": "A widely downloaded web software kit, Hono, has a fixed flaw that could let repeated requests make some servers stop responding.",
   "exec": "A DEV Community write-up says apps with streaming routes on unpatched Hono can be made unresponsive; fixed versions are available.",
   "action": "The DEV Community write-up advises upgrading to 4.13.28 or 5.0.5; as a stopgap, block HEAD on streaming paths at a proxy, CDN or earlier middleware.",
-  "products": ["Hono"],
+  "products": [
+    "Hono"
+  ],
   "tags": [],
   "actor": "",
   "cves": [],
@@ -52,5 +62,17 @@
     }
   ],
   "first_seen": "2026-12-25T17:43:34Z",
-  "updated_at": "2026-12-25T17:43:34Z"
+  "updated_at": "2026-12-25T17:49:42Z",
+  "review": {
+    "state": "corrected",
+    "at": "2026-12-25T17:49:50Z",
+    "first_at": "2026-12-25T17:49:50Z",
+    "note": "Classification and place: surface was unknown and is now web-app, inferred, since the flaw is in a web framework; the unknown location had zero coordinates and a headquarters pin and now has no pin. Facts, figures and quotes matched the release notes and DEV Community.",
+    "flags": [],
+    "categories": [
+      "unsourced",
+      "place"
+    ]
+  },
+  "qa_checked_at": "2026-12-25T17:49:50Z"
 }

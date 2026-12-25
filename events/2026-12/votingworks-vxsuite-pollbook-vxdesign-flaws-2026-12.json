@@ -1,60 +1,70 @@
 {
- "id": "votingworks-vxsuite-pollbook-vxdesign-flaws-2026-12",
- "date": "2026-12-24",
- "first_seen": "2026-12-25T06:46:04Z",
- "updated_at": "2026-12-25T06:46:04Z",
- "category": "vuln",
- "severity": 2,
- "status": "developing",
- "title": "Researcher reports four unfixed flaws in VotingWorks VxSuite election software",
- "summary": "Researcher Abhinav Agarwal reported on oss-security three flaws in VotingWorks' VxPollbook check-in software and a script injection flaw in VxDesign, with no fix available. Agarwal says the pollbook flaws need a certificate chaining to the VotingWorks root, and none is in scanning or tabulation code. According to the post, VotingWorks rates the first two low, closed the third as designed and plans to fix the fourth.",
- "plain": "A researcher says voter check-in and ballot design software made by VotingWorks has four security flaws with no fix yet. The researcher says none is in the code that scans or counts ballots.",
- "exec": "Election offices using VotingWorks VxSuite should know a researcher reports four flaws with no fix available, outside the scanning and tabulation code.",
- "action": "General advice: restrict physical and network access to VxSuite pollbook machines, limit who can edit elections in VxDesign, and watch VotingWorks for fixes.",
- "actor": "",
- "attack": [],
- "products": [
-  "VotingWorks VxSuite",
-  "VxPollbook",
-  "VxDesign"
- ],
- "tags": [],
- "cves": [],
- "sources": [
-  {
-   "name": "oss-security",
-   "url": "https://seclists.org/oss-sec/2026/q4/1328",
-   "published": "2026-12-24",
-   "read_depth": "full"
-  }
- ],
- "validation": {
-  "checked_at": "2026-12-25T06:46:04Z",
-  "note": "Only the researcher's own oss-security post was read. A search found no second source, and the GitHub advisory page answered 403. VotingWorks' position is as the post reports it.",
-  "state": "single_source"
- },
- "source_tier": "established",
- "sectors": {
-  "values": [
-   "government-facilities"
+  "date": "2026-12-24",
+  "first_seen": "2026-12-25T06:46:04Z",
+  "updated_at": "2026-12-25T06:50:48Z",
+  "category": "vuln",
+  "severity": 1,
+  "status": "claimed",
+  "title": "Researcher claims four unfixed flaws in VotingWorks VxSuite election software",
+  "summary": "Researcher Abhinav Agarwal reported on oss-security three flaws in VotingWorks' VxPollbook check-in software and a script injection flaw in VxDesign, with no fix available. Agarwal says the pollbook flaws need a certificate chaining to the VotingWorks root, and none is in scanning or tabulation code. According to the post, VotingWorks rates the first two low, closed the third as designed and plans to fix the fourth.",
+  "plain": "A researcher says voter check-in and ballot design software made by VotingWorks has four security flaws with no fix yet. The researcher says none is in the code that scans or counts ballots.",
+  "exec": "Election offices using VotingWorks VxSuite should know a researcher claims four unfixed flaws, none of them, the researcher says, in scanning or tabulation code.",
+  "action": "General advice: restrict physical and network access to VxSuite pollbook machines, limit who can edit elections in VxDesign, and watch VotingWorks for fixes.",
+  "actor": "",
+  "attack": [],
+  "products": [
+    "VotingWorks VxSuite",
+    "VxPollbook",
+    "VxDesign"
   ],
-  "basis": "inferred"
- },
- "surface": {
-  "value": "unknown",
-  "basis": "inferred"
- },
- "org": "VotingWorks",
- "country": "United States",
- "lat": 39.8,
- "lng": -98.6,
- "pin_type": "agency",
- "geo_basis": "country-level pin; the post does not state VotingWorks' location",
- "evidence": [
-  {
-   "url": "https://seclists.org/oss-sec/2026/q4/1328",
-   "quote": "Issues 1-3: v4.0.2 through v4.1.1, and the separate pollbook"
-  }
- ],
- "date_note": "The oss-security message is dated 24 December at 21:40 (UTC-8), which is 25 December UTC."
+  "tags": [],
+  "cves": [],
+  "sources": [
+    {
+      "name": "oss-security",
+      "url": "https://seclists.org/oss-sec/2026/q4/1328",
+      "published": "2026-12-24",
+      "read_depth": "full"
+    }
+  ],
+  "validation": {
+    "checked_at": "2026-12-25T06:46:04Z",
+    "note": "Only the researcher's own oss-security post was read. A search found no second source, and the GitHub advisory page answered 403. VotingWorks' position is as the post reports it.",
+    "state": "unconfirmed_claim"
+  },
+  "source_tier": "established",
+  "sectors": {
+    "values": [
+      "government-facilities"
+    ],
+    "basis": "inferred"
+  },
+  "surface": {
+    "value": "unknown",
+    "basis": "inferred"
+  },
+  "org": "VotingWorks",
+  "country": "United States",
+  "lat": 39.8,
+  "lng": -98.6,
+  "pin_type": "agency",
+  "geo_basis": "country-level pin; the post does not state VotingWorks' location",
+  "evidence": [
+    {
+      "url": "https://seclists.org/oss-sec/2026/q4/1328",
+      "quote": "Issues 1-3: v4.0.2 through v4.1.1, and the separate pollbook"
+    }
+  ],
+  "date_note": "The oss-security message is dated 24 December at 21:40 (UTC-8), which is 25 December UTC.",
+  "review": {
+    "state": "corrected",
+    "at": "2026-12-25T06:51:07Z",
+    "first_at": "2026-12-25T06:51:07Z",
+    "note": "validation: a researcher claim with no VotingWorks statement read is claimed, severity 1, unconfirmed_claim; title and exec say claims. Affected versions, vendor ratings as reported and scanning-code statement match the post.",
+    "flags": [],
+    "categories": [
+      "validation"
+    ]
+  },
+  "qa_checked_at": "2026-12-25T06:51:07Z"
 }

@@ -1805,11 +1805,16 @@ svg.on("click.dbl",function(ev){
 });
 svg.on("dblclick.spot",function(ev){ev.preventDefault();});  /* no text selection on a double-click */
 function layout(){
-  var r=$("stage").getBoundingClientRect();W=Math.max(200,r.width);H=Math.max(160,r.height);
   wide=!(window.matchMedia&&matchMedia("(max-width:900px),(max-height:520px) and (pointer:coarse)").matches);
   var hh=document.querySelector("header.glass").getBoundingClientRect().height,dh=$("days").getBoundingClientRect().height;
+  /* before the stage is measured: on phones its height depends on the header's */
   document.documentElement.style.setProperty("--hdr",hh+"px");
-  var x0=wide?60:8,y0=wide?hh+34:8,x1=wide?W-430-34:W-8,y1=wide?H-dh-34:H-8;
+  var r=$("stage").getBoundingClientRect();W=Math.max(200,r.width);H=Math.max(160,r.height);
+  /* on phones the markers on the globe's rim must stay inside the panel: inset it by the largest marker (cluster 18px, its ring 3.5px, a margin) */
+  var pad=26,x0=wide?60:pad,y0=wide?hh+34:pad,x1=wide?W-430-34:W-pad,y1=wide?H-dh-34:H-pad;
+  if(!wide&&!wall.on){  /* and it stays clear of the zoom buttons in the bottom left corner, when it would reach them */
+    var zm=document.querySelector("#stage .zoomer"),zr=zm.offsetLeft+zm.offsetWidth,zt=zm.offsetTop,rad=Math.min(x1-x0,y1-y0)/2;
+    if(Math.hypot(W/2-zr,zt-(y0+y1)/2)<rad)y1=Math.min(y1,zt-4);}
   if(wall.on){x0=W>900?W*.2:16;x1=W>900?W*.8:W-16;y0=W>900?96:200;y1=H-(W>900?150:250);}
   if(x1-x0<160){x0=8;x1=W-8;} if(y1-y0<120){y0=8;y1=H-8;}
   FX=(x0+x1)/2;FY=(y0+y1)/2;FW=x1-x0;FH=y1-y0;

@@ -1,5 +1,5 @@
 {
-  "_note": "World cams layer sources (scripts/cams.mjs, no AI model; design docs/superpowers/specs/spec.md). Only cameras an agency publishes on purpose, free with no key or sign-up, still images only. Visitors never reach these hosts: images are fetched by the cams Worker (workers/cams) and served from cyberview.tools. img_hosts and img_path are the allowlist the collector, the build and the Worker each check; a query string in an image address is refused unless the source pins its exact shape in img_query (img_path and img_query both anchored with ^ and $; the query, empty included, must match it). parser is one of the first four (tfl, caltrans, digitraffic, hktd) or a format reader (arcgis, geojson, json, csv, kml, datex) with this source's field map in map: id, name (parts), lat, lng, img, keep (field: allowed values), fresh, refresh_min, list, next; a value is a field name, a {field} template or { f, re }. Keys are lowercase letters and digits (they are part of the relay's address). Add a source only after reading its real feed, its terms and its robots.txt, and enable it only after one of its images has been fetched: until then it stays enabled false with why_not (awaiting names the image check that decides it). max caps one source (default 5,000); the whole list is capped at 20,000.",
+  "_note": "World cams layer sources (scripts/cams.mjs, no AI model; design docs/superpowers/specs/spec.md). Only cameras an agency publishes on purpose, free with no key or sign-up, still images only. Visitors never reach these hosts: images are fetched by the cams Worker (workers/cams) and served from cyberview.tools. img_hosts and img_path are the allowlist the collector, the build and the Worker each check; a query string in an image address is refused unless the source pins its exact shape in img_query (img_path and img_query both anchored with ^ and $; the query, empty included, must match it). parser is one of the first four (tfl, caltrans, digitraffic, hktd) or a format reader (arcgis, geojson, json, csv, kml, datex) with this source's field map in map: id, name (parts), lat, lng, img, keep (field: allowed values), fresh, refresh_min, list, next; a value is a field name, a {field} template or { f, re }. Keys are lowercase letters and digits (they are part of the relay's address). Add a source only after reading its real feed, its terms and its robots.txt, and enable it only after one of its images has been fetched: until then it stays enabled false with why_not (awaiting, where present, names the image check that decides it). When an image host's robots.txt disallows a folder, img_path refuses that folder too (robots says which). max caps one source (default 5,000); the whole list is capped at 20,000.",
   "sources": {
     "tfl": {
       "enabled": true,
@@ -112,9 +112,7 @@
       "refresh_s": 600
     },
     "drivebc": {
-      "enabled": false,
-      "why_not": "Image host not yet checked (robots.txt and one image, 2026-12-25): the list was read and parses, and the allowlist is pinned from its real URLs. Enable when the image check passes.",
-      "awaiting": "cams.drivebc.img",
+      "enabled": true,
       "name": "BC HighwayCams",
       "operator": "Government of British Columbia (DriveBC)",
       "country": "Canada",
@@ -144,7 +142,7 @@
     },
     "toronto": {
       "enabled": false,
-      "why_not": "Two checks open (2026-12-25): the image host is not yet checked (robots.txt and one image), and gis.toronto.ca gave no answer to the robots.txt request although the layer itself answered. Enable when both are settled.",
+      "why_not": "One check open (2026-12-25): gis.toronto.ca, the list's host, gave no answer to the robots.txt request on two tries, although the layer itself answered. The image host is fine (no robots rules; the image answered, PNG data labelled as JPEG, which the relay relabels). Enable once that robots.txt has been read.",
       "name": "Toronto traffic cameras",
       "operator": "City of Toronto",
       "country": "Canada",
@@ -175,7 +173,7 @@
     },
     "saskatchewan": {
       "enabled": false,
-      "why_not": "Not established (2026-12-25): the list is an ArcGIS layer whose owner is not confirmed as the Highway Hotline, no terms were found, and it is not known whether its camera addresses return a still image (not yet checked). For the owner to decide once the image check is in.",
+      "why_not": "Refused on 2026-12-25: hotline.gov.sk.ca answered both the robots.txt request and the camera address with 403. The list is also an ArcGIS layer whose owner is not confirmed as the Highway Hotline, and no terms were found. Stays off.",
       "name": "Saskatchewan Highway Hotline cameras",
       "operator": "Saskatchewan Highway Hotline",
       "country": "Canada",
@@ -205,9 +203,7 @@
       "refresh_s": 900
     },
     "wsdot": {
-      "enabled": false,
-      "why_not": "Image host not yet checked (robots.txt and one image, 2026-12-25): the list was read and parses, and the allowlist is pinned from its real URLs. Enable when the image check passes.",
-      "awaiting": "cams.wsdot.img",
+      "enabled": true,
       "name": "WSDOT highway cameras",
       "operator": "Washington State Department of Transportation",
       "country": "United States",
@@ -229,15 +225,15 @@
       "img_hosts": [
         "images.wsdot.wa.gov"
       ],
-      "img_path": "^/[A-Za-z0-9]{1,12}/[A-Za-z0-9_.-]{1,60}\\.jpg$",
+      "img_path": "^/(?![Ff]erries/)[A-Za-z0-9]{1,12}/[A-Za-z0-9_.-]{1,60}\\.jpg$",
       "page": "https://wsdot.com/travel/real-time/map/",
       "attribution": "Camera images: Washington State Department of Transportation.",
-      "refresh_s": 300
+      "refresh_s": 300,
+      "robots": "images.wsdot.wa.gov disallows /Ferries/ (read 2026-12-25); img_path refuses that folder."
     },
     "austin": {
       "enabled": false,
-      "why_not": "Image host not yet checked (robots.txt and one image, 2026-12-25): the list was read and parses, and the allowlist is pinned from its real URLs. Enable when the image check passes.",
-      "awaiting": "cams.austin.img",
+      "why_not": "Checked 2026-12-25: the image answered (JPEG), but cctv.austinmobility.io answers the robots.txt request with 403, which CyberView reads as a refusal of automated readers. Stays off unless the City of Austin says otherwise or the owner decides.",
       "name": "Austin traffic cameras",
       "operator": "City of Austin Transportation and Public Works",
       "country": "United States",
@@ -268,9 +264,7 @@
       "refresh_s": 300
     },
     "usgs": {
-      "enabled": false,
-      "why_not": "Image host not yet checked (robots.txt and one image, 2026-12-25): the list was read and parses, and the allowlist is pinned from its real URLs. Enable when the image check passes.",
-      "awaiting": "cams.usgs-hivis.img",
+      "enabled": true,
       "name": "USGS river cameras (HIVIS)",
       "operator": "U.S. Geological Survey",
       "country": "United States",
@@ -309,7 +303,7 @@
     },
     "dgt": {
       "enabled": false,
-      "why_not": "Two checks open (2026-12-25): nap.dgt.es answered the robots.txt request with 503 (read it again before the list is collected), and the image host check used a placeholder address, so no real image has been checked. Enable when both pass.",
+      "why_not": "One check open (2026-12-25): nap.dgt.es, the list's host, answered the robots.txt request with 503 on two tries, although the list itself answered. The image host is fine (robots.txt allows everything; the image answered). Enable once that robots.txt has been read.",
       "name": "DGT traffic cameras",
       "operator": "Dirección General de Tráfico",
       "country": "Spain",
@@ -341,7 +335,7 @@
     },
     "euskadi": {
       "enabled": false,
-      "why_not": "Image host not yet checked (robots.txt and one image, 2026-12-25): the list was read and parses, and the allowlist is pinned from its real URLs. Enable when the image check passes.",
+      "why_not": "Image host not yet checked: www.trafikoa.eus did not answer the image request in time on 2026-12-25 (the list was read and parses, and the allowlist is pinned from its real URLs). Enable when an image check passes.",
       "awaiting": "cams.es-euskadi.img",
       "name": "Euskadi traffic cameras",
       "operator": "Basque Government (Open Data Euskadi)",
@@ -373,9 +367,7 @@
       "refresh_s": 300
     },
     "vitoria": {
-      "enabled": false,
-      "why_not": "Image host not yet checked with a real camera address (2026-12-25; the first check used a placeholder and was sent on to a 'no signal' picture). Its images have a query string, so this source pins the exact shape (img_query); the relay refuses redirects. Enable when the image check returns an image at the address itself.",
-      "awaiting": "cams.es-vitoria.img",
+      "enabled": true,
       "name": "Vitoria-Gasteiz traffic cameras",
       "operator": "Ayuntamiento de Vitoria-Gasteiz",
       "country": "Spain",
@@ -406,7 +398,7 @@
     },
     "madrid": {
       "enabled": false,
-      "why_not": "informo.madrid.es answered the robots.txt request with 403 on 2026-12-25 (the list itself answered); CyberView reads a 403 there as a refusal of automated readers, and the image host, the same one, is not yet checked. Its images carry a version number in a query string, pinned here (img_query). For the owner to decide.",
+      "why_not": "Refused on 2026-12-25: informo.madrid.es answered both the robots.txt request and the image request with 403 (the list itself answered). Stays off; ask the Ayuntamiento de Madrid. Its images carry a version number in a query string, pinned here (img_query).",
       "name": "Madrid traffic cameras",
       "operator": "Ayuntamiento de Madrid",
       "country": "Spain",
@@ -436,9 +428,7 @@
       "refresh_s": 300
     },
     "a22": {
-      "enabled": false,
-      "why_not": "Image host not yet checked (robots.txt and one image, 2026-12-25): the list was read and parses, and the allowlist is pinned from its real URLs. Enable when the image check passes.",
-      "awaiting": "cams.it-a22.img",
+      "enabled": true,
       "name": "A22 Brenner motorway webcams",
       "operator": "Autostrada del Brennero",
       "country": "Italy",
@@ -473,7 +463,7 @@
     },
     "norway": {
       "enabled": false,
-      "why_not": "For the owner to decide (2026-12-25): Statens vegvesen's own page says its webcam publication (DATEX) needs registration, and the owner's rule is free sources without a sign-up (2026-12-02). A keyless map service of theirs lists 928 cameras with still images and is read by the parser here, but the operator does not document it for reuse. Stays off unless the owner says otherwise.",
+      "why_not": "For the owner to decide (2026-12-25): Statens vegvesen's own page says its webcam publication (DATEX) needs registration, and the owner's rule is free sources without a sign-up (2026-12-02). A keyless map service of theirs lists 928 cameras with still images and is read by the parser here; one of its images answered (JPEG, no robots.txt on the image host), but the operator does not document the service for reuse. Stays off unless the owner says otherwise.",
       "name": "Statens vegvesen webcams",
       "operator": "Norwegian Public Roads Administration",
       "country": "Norway",

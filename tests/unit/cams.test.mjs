@@ -302,6 +302,33 @@ test("site output: small records (five decimals, refresh only where it differs),
   assert.deepEqual(out.items[0], { id: "IL_Lick_Creek_near_Woodside", src: "usgs", name: "Lick Creek near Woodside · IL", lat: 39.71554, lng: -89.70244, refresh_s: 900 });
   assert.deepEqual(Object.keys(out.items[3]), ["id", "src", "name", "lat", "lng"], "a camera on the source's own interval carries none");
   assert.equal(out.sources.usgs.refresh_s, 3600); assert.equal(out.sources.usgs.country, "United States"); assert.equal(out.sources.usgs.count, 4); assert.equal(out.sources.usgs.cut, 0);
-  assert.equal(cleanCamsForSite({ items: u }, SOURCES).items.length, 0, "a source that is not enabled never reaches the page or the relay's table");
+  const off = viaFormat("norway", "geojson", "norway.geojson");
+  assert.equal(off.length, 4); assert.equal(cleanCamsForSite({ items: off }, SOURCES).items.length, 0, "a source that is not enabled never reaches the page or the relay's table");
   assert.equal(cleanCamsForSite({ items: [] }, SOURCES).sources.iceland.country, "Iceland");
+});
+
+test("enabled sources (2026-12-25, after each one's image and robots.txt were checked) and the ones held back", () => {
+  const on = Object.keys(SOURCES).filter((k) => SOURCES[k].enabled);
+  assert.deepEqual(on, ["tfl", "caltrans", "digitraffic", "hktd", "iceland", "drivebc", "wsdot", "usgs", "vitoria", "a22"]);
+  for (const k of ["austin", "toronto", "dgt", "euskadi", "madrid", "saskatchewan", "norway"]) assert.equal(SOURCES[k].enabled, false, `${k} has an open check or a refusal and stays off`);
+  for (const k of on) assert.equal(SOURCES[k].why_not, undefined, `${k}: an enabled source carries no reason for being off`);
+  // images.wsdot.wa.gov disallows /Ferries/ in robots.txt: the allowlist refuses that folder, whatever the list says
+  assert.equal(M.imgAllowed("https://images.wsdot.wa.gov/sw/005vc00320.jpg", SOURCES.wsdot), true);
+  assert.equal(M.imgAllowed("https://images.wsdot.wa.gov/Ferries/seattle.jpg", SOURCES.wsdot), false);
+  assert.equal(M.imgAllowed("https://images.wsdot.wa.gov/ferries/seattle.jpg", SOURCES.wsdot), false);
+});
+
+test("time budget: past the deadline no request starts, and the last ones get only the time left", async () => {
+  const calls = [], get = async (u, o) => { calls.push(o); return []; };
+  let now = 0; const f = M.withDeadline(get, 360000, () => now);
+  await f("https://a.example/1", "json"); assert.deepEqual(calls[0], { as: "json", timeoutMs: 60000, retries: 2 });
+  now = 330000; await f("https://a.example/2", "text"); assert.deepEqual(calls[1], { as: "text", timeoutMs: 30000, retries: 0 }, "near the end: one try, within what is left");
+  now = 358500; assert.throws(() => f("https://a.example/3", "json"), (e) => e.code === "out_of_time");
+  assert.equal(calls.length, 2);
+  const e = await M.readSource("iceland", SOURCES.iceland, f).catch((x) => x);
+  const m = mergeSource([{ id: "old", src: "iceland" }], e);
+  assert.equal(m.ok, false); assert.equal(m.error, "out_of_time"); assert.equal(m.items.length, 1, "a source cut off by the clock keeps its earlier cameras");
+  assert.ok(M.BUDGET_MS <= 6 * 60e3, "inside the 8 minutes feeds.yml gives the step");
+  const yml = readFileSync(new URL("../../.github/workflows/feeds.yml", import.meta.url), "utf8"), step = yml.slice(yml.indexOf("World cams camera list"), yml.indexOf("node scripts/cams.mjs --if-due"));
+  assert.match(step, /continue-on-error: true/); assert.equal(Number((/timeout-minutes: (\d+)/.exec(step) || [])[1]) * 60e3 >= M.BUDGET_MS + 90e3, true, "the step's limit leaves room after the script's own budget");
 });

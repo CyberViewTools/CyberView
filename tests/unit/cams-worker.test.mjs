@@ -69,11 +69,11 @@ test("only GET and HEAD", async () => {
 /* ---------- the sources added on 2026-12-25: the Worker reads the same config, and gives the collector's answer ---------- */
 import cfg from "../../config/cams-sources.json" with { type: "json" };
 import { imgAllowed } from "../../scripts/cams.mjs";
-import { imgAllowedByWorker } from "../../workers/cams/src/index.mjs";
+import { imgAllowedByWorker, imageType } from "../../workers/cams/src/index.mjs";
 
 test("the Worker's allowlist is the collector's: one answer for every source and every kind of address", () => {
   const urls = ["https://www.vegagerdin.is/vgdata/vefmyndavelar/hellisheidi_1.jpg", "https://www.vegagerdin.is/vgdata/other/hellisheidi_1.jpg", "https://www.vegagerdin.is/vgdata/vefmyndavelar/hellisheidi_1.jpg?x=1",
-    "https://www.drivebc.ca/images/999.jpg", "https://images.wsdot.wa.gov/sw/005vc00320.jpg", "https://www.tripcheck.com/RoadCams/cams/i5brnbn_pid552.jpg", "https://cctv.austinmobility.io/image/229.jpg",
+    "https://www.drivebc.ca/images/999.jpg", "https://images.wsdot.wa.gov/sw/005vc00320.jpg", "https://images.wsdot.wa.gov/Ferries/seattle.jpg", "https://www.tripcheck.com/RoadCams/cams/i5brnbn_pid552.jpg", "https://cctv.austinmobility.io/image/229.jpg",
     "https://opendata.toronto.ca/transportation/tmc/rescucameraimages/CameraImages/loc8001.jpg", "http://opendata.toronto.ca/transportation/tmc/rescucameraimages/ComparisonImages/loc8001n.jpg",
     "https://usgs-nims-images.s3.amazonaws.com/720/IL_Lick_Creek_near_Woodside/IL_Lick_Creek_near_Woodside_newest.jpg", "https://usgs-nims-images.s3.amazonaws.com/timelapse/IL_Lick_Creek_near_Woodside/x.mp4",
     "https://other-bucket.s3.amazonaws.com/720/a/a_newest.jpg", "https://etraffic.dgt.es/camarasEtraffic/176130.jpg", "https://www.trafikoa.eus/static/files/tr/camaras/819.jpg",
@@ -99,4 +99,17 @@ test("a new source is served exactly like the first ones once enabled, and refus
   assert.equal(lookup(t, "drivebc", "999"), cfg.sources.drivebc.enabled ? bc : null, "the table alone never turns a source on");
   assert.deepEqual(parsePath("/api/cams/img/iceland/hellisheidi_1"), { src: "iceland", id: "hellisheidi_1" });
   for (const k of Object.keys(cfg.sources)) assert.ok(parsePath(`/api/cams/img/${k}/a1`), `${k}: the source key fits the relay's address`);
+});
+
+test("the label follows the image data: PNG data sent as image/jpeg (Toronto) is served as image/png", async () => {
+  const png = Uint8Array.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 13]), jpg = Uint8Array.from([0xff, 0xd8, 0xff, 0xe0, 0, 16, 0x4a, 0x46]);
+  assert.equal(imageType(png.buffer), "image/png"); assert.equal(imageType(jpg.buffer), "image/jpeg");
+  assert.equal(imageType(Uint8Array.from([0x47, 0x49, 0x46, 0x38, 0x39, 0x61]).buffer), "image/gif");
+  assert.equal(imageType(Uint8Array.from([0x52, 0x49, 0x46, 0x46, 1, 2, 3, 4, 0x57, 0x45, 0x42, 0x50]).buffer), "image/webp");
+  assert.equal(imageType(new Uint8Array(4).buffer), ""); assert.equal(imageType(new Uint8Array(0).buffer), "");
+  const a = await run("/api/cams/img/tfl/00001.07450", () => new Response(png, { headers: { "content-type": "image/jpeg" } }));
+  assert.equal(a.r.status, 200); assert.equal(a.r.headers.get("content-type"), "image/png");
+  const b = await run("/api/cams/img/tfl/00001.07450", () => new Response(jpg, { headers: { "content-type": "image/jpeg" } }));
+  assert.equal(b.r.headers.get("content-type"), "image/jpeg");
+  assert.equal((await run("/api/cams/img/tfl/00001.07450", () => new Response(png, { headers: { "content-type": "text/html" } }))).r.status, 502, "a reply that does not call itself an image is still refused");
 });

@@ -39,6 +39,16 @@ export function lookup(t, src, id) {
   return url && Object.prototype.hasOwnProperty.call(SOURCES, src) && allowed(url, SOURCES[src]) ? url : null;
 }
 
+/** The image format the first bytes show (JPEG, PNG, GIF, WebP), "" when they show none of them. */
+export function imageType(buf) {
+  const b = new Uint8Array(buf, 0, Math.min(12, buf.byteLength)), at = (i, ...v) => v.every((x, n) => b[i + n] === x);
+  if (at(0, 0xff, 0xd8, 0xff)) return "image/jpeg";
+  if (at(0, 0x89, 0x50, 0x4e, 0x47)) return "image/png";
+  if (at(0, 0x47, 0x49, 0x46, 0x38)) return "image/gif";
+  if (at(0, 0x52, 0x49, 0x46, 0x46) && at(8, 0x57, 0x45, 0x42, 0x50)) return "image/webp";
+  return "";
+}
+
 async function getTable(site) {
   if (table && Date.now() - tableAt < TABLE_TTL_MS) return table;
   const r = await fetch(new Request(site + "/data/cams-img.json", { headers: { accept: "application/json" } }), { cf: { cacheTtl: 600 } });
@@ -70,8 +80,9 @@ export default {
     if (up.status !== 200 || !/^image\/(jpeg|png|webp|gif)$/.test(type) || len > MAX_BYTES) return plain(502, "camera unavailable");
     const body = await up.arrayBuffer();
     if (body.byteLength > MAX_BYTES || body.byteLength === 0) return plain(502, "camera unavailable");
+    // some operators label one image format as another (Toronto sends PNG data as image/jpeg): the label we send follows the data
     const res = new Response(req.method === "HEAD" ? null : body, { status: 200, headers: {
-      "content-type": type, "cache-control": "public, max-age=60", "x-content-type-options": "nosniff",
+      "content-type": imageType(body) || type, "cache-control": "public, max-age=60", "x-content-type-options": "nosniff",
       "cross-origin-resource-policy": "same-origin", "referrer-policy": "no-referrer" } });
     if (cache && req.method === "GET" && ctx && ctx.waitUntil) ctx.waitUntil(cache.put(key, res.clone()));
     return res;

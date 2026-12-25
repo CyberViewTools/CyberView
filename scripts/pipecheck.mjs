@@ -131,6 +131,15 @@ export function carry(problems, prev, now = Date.now()) {
   return problems.map((p) => { const since = (was.get(p.id) && was.get(p.id).since) || at; return { ...p, since, over: p.level !== "info" && (now - Date.parse(since)) / 6e4 >= (p.threshold_min || 0) }; });
 }
 
+/** Pure: what the collectors' robots gate (scripts/lib/robots.mjs) keeps out, from data/status.json's `robots` block.
+ *  Information, not a fault: it is the site's wish, so no issue is opened. */
+export function robotsProblems(r) {
+  const hosts = Object.keys((r && r.excluded) || {});
+  if (!hosts.length) return [];
+  const refused = hosts.filter((h) => /refuses|disallows/.test(r.excluded[h].why)).length;
+  return [{ id: "robots-excluded", level: "info", threshold_min: 0, text: `robots.txt keeps the collectors out of ${r.excluded_hosts} of ${r.hosts_on_file || "?"} host(s) on file (${refused} by a rule or refusal, ${hosts.length - refused} unreadable): ${hosts.slice(0, 8).join(", ")}${hosts.length > 8 ? ", ..." : ""} (data/status.json "robots")` }];
+}
+
 /** Pure: what to do on GitHub. problems: carried problems; issues: open issues with the label ([{number, body, updated_at}]).
  *  -> {open: [{id, title, body}], comment: [{number, body}], close: [{number, body}]} */
 export function planAlerts(problems, issues, now = Date.now()) {
@@ -271,6 +280,7 @@ export async function check(now = Date.now()) {
   if (prop.watch.length || prop.retire.length) problems.push({ id: "feeds-propose", level: "warn", threshold_min: THRESHOLD["feeds-propose"],
     text: `${prop.watch.length + prop.retire.length} feed(s) failing for ${PROPOSE_DAYS}+ days, proposed for config/feeds.json ${prop.retire.length ? "retired" : "watch"}: ${prop.watch.concat(prop.retire).map((x) => x.name).slice(0, 5).join(", ")} (the source scout runs pipecheck.mjs propose-feeds)` });
   try { problems.push(...targetProblems((await (await import("./efficiency.mjs")).build(7)).targets)); } catch (e) { console.warn("pipecheck: the efficiency report could not be built: " + String((e && e.message) || e).slice(0, 160)); }
+  problems.push(...robotsProblems(st.robots));
   const lc = readJson(join(DATA, "linkcheck.json"), null);
   if (lc && Array.isArray(lc.broken) && lc.broken.length) problems.push({ id: "broken-links", level: "info", threshold_min: 0, text: `${lc.broken.length} source link(s) are gone (404 or 410) in the link check of ${String(lc.checked_at).slice(0, 10)}: the verify desk replaces them` });
   const out = { checked_at: new Date(now).toISOString().replace(/\.\d+Z$/, "Z"), problems: carry(problems, prev, now), stages, status_keys: sk.known,

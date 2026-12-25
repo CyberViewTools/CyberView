@@ -22,6 +22,7 @@ import { pathToFileURL } from "node:url";
 import { DATA, readJson, writeJson, nowIso, readStatus } from "./lib/store.mjs";
 import { get } from "./lib/net.mjs";
 import * as P from "./lib/psirt.mjs";
+import { defaultGate } from "./lib/robots.mjs";
 
 const DIR = join(DATA, "psirt"), FILE = join(DIR, "advisories.json"), STATE = join(DIR, "state.json");
 const T0 = Date.now(), BUDGET = (Number(process.env.PSIRT_BUDGET_S) || 420) * 1000;
@@ -218,6 +219,7 @@ function stats() {
 async function main() {
   const args = process.argv.slice(2), cmd = args[0] && !args[0].startsWith("--") ? args[0] : "collect";
   const oi = args.indexOf("--only"), only = oi >= 0 ? String(args[oi + 1] || "").split(",").filter(Boolean) : [];
+  defaultGate().setBudget(BUDGET);   // a Crawl-delay that would run past the budget waits for the next run
   if (cmd === "collect") return collect(only);
   if (cmd === "stats") return stats();
   if (cmd === "get") {

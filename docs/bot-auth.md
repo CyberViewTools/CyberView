@@ -19,6 +19,30 @@ refusal handling. Nothing is signed until the steps below are done.
 - Not signed: the AI workers (WebFetch), the matching and Library desks, the site's own checks, and collector runs outside
   GitHub Actions (the research loop's cloud sessions have no key; do not put it in an environment AI sessions can use).
 
+## What the collectors obey
+
+`scripts/lib/robots.mjs` checks every request of the no-AI collectors, redirects included, with or without a key.
+
+| Answer to `/robots.txt` | What happens |
+| --- | --- |
+| 2xx | Obeyed: the path must be allowed for CyberView (a group naming `cyberview...`) and for `*`; longest match, Allow on a tie, `*` and `$`. `Crawl-delay` spaces that host's requests |
+| 401, 403 | Refusal of automated readers: nothing on the host is asked |
+| 404, 410, any other 4xx except 429 | No restrictions |
+| 429, 5xx, no reply | The last good copy; with none, the host is skipped this run and tried again the next |
+
+- Answers are kept 24 hours in `cache/robots.json`, carried between workflow runs in the GitHub Actions cache (keyed by
+  content, so nothing is committed). Runs outside GitHub Actions (the research loop's cloud sessions) have their own copy
+  for as long as the session lives.
+- A request a Crawl-delay or Retry-After would push past the run's time budget waits for the next run and is reported.
+- A 401 or 403 to a request is never retried in the run and never followed by another method or user-agent. 429 and 503
+  wait for Retry-After when it is given.
+- A kept-out source is recorded as that source's error (so it backs off and shows like any failing source), printed by the
+  run, and listed in `data/status.json` `robots`.
+- **Fail open:** a fault inside the check itself (not an answer from a site) is logged once and the request goes out as
+  before, because a bug in CyberView must never stop fresh data.
+- Not covered: the AI workers (WebFetch), the matching desk, and the few `curl`, `git` and `gh` downloads from GitHub in
+  the workflows.
+
 ## Exception to the post-quantum rule
 
 The standard, as Cloudflare verifies it, fixes the algorithm as **Ed25519, which is not post-quantum**. This is an exception
@@ -59,9 +83,9 @@ Cloudflare's [verified bot policy](https://developers.cloudflare.com/bots/concep
 
 - **The operator must be an organization or business**, not an individual running a bot for personal use. Decide who
   applies.
-- **The bot must obey `robots.txt` and crawl-delay.** Today `robots.txt` is checked when a feed is admitted
-  (`scripts/feed-check.mjs`, and at run time only for the industrial advisories), not by every collector on every run, and
-  crawl-delay is not read. Close that gap before applying, or say so in the application.
+- **The bot must obey `robots.txt` and crawl-delay.** Enforced on every run; see "What the collectors obey" below. After
+  the first run on GitHub, read `robots` in `data/status.json` (also listed on the status page as `robots-excluded`): it
+  says which hosts are now kept out. That share cannot be known before that run.
 - The public page about the bot must agree with the privacy policy and terms. Read them together once.
 
 ## References

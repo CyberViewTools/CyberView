@@ -10,6 +10,10 @@ import { fileURLToPath } from "node:url";
 import { SOURCES, REGIONS, ADAPTERS, PLUGIN_ERRORS, OPERATORS, checkItem, track, DEFAULT_CFG } from "../../scripts/grid.mjs";
 import us, { caisoLevel, nyisoDay, ODIN_DIRECT, ODIN_STATE_AGENCIES, EVERSOURCE_REPORTS } from "../../scripts/grid-sources/us.mjs";
 import { stateOfFips, titleCase } from "../../scripts/grid-sources/lib-us-states.mjs";
+import { createGate, useGate } from "../../scripts/lib/robots.mjs";
+
+// robots.txt is its own subject (robots.test.mjs): here no host has one, so the stubbed fetch sees only the requests under test
+useGate(createGate({ fetchImpl: async () => new Response("", { status: 404 }) }));
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const FX = join(HERE, "..", "fixtures", "grid", "us");

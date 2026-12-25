@@ -3,10 +3,12 @@ import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
 import { get, circuitOpen } from "../../scripts/lib/net.mjs";
+import { useGate } from "../../scripts/lib/robots.mjs";
 
 let srv, base, hits = {};
 before(async () => {
   srv = createServer((req, res) => {
+    if (req.url === "/robots.txt") return (res.statusCode = 404, res.end());
     hits[req.url] = (hits[req.url] || 0) + 1;
     if (req.url === "/ok") return res.end('{"a":1}');
     if (req.url === "/bom") return res.end('﻿{"b":2}');
@@ -63,6 +65,8 @@ test("429 asking for an hour: not retried in this run, and the source stays skip
   assert.ok(circuitOpen("t7"));
   await assert.rejects(get(base + "/busylong", { key: "t7" }), (e) => e.code === "circuit_open");
 });
+// that Retry-After holds the whole host (robots.mjs); the tests below ask it again, so they start from a fresh gate
+test("a fresh gate after the long Retry-After", () => useGate(null));
 
 test("415 on our accept header: asked once more without it, same user-agent", async () => {
   assert.deepEqual(await get(base + "/neg", { key: "t8", accept: "application/json", retries: 0 }), { e: 5 });

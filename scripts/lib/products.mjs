@@ -298,7 +298,8 @@ export async function fetchNvdProducts({ store, fetchJson, sleep, now = Date.now
     for (let start = full ? store.next || 0 : 0, total = Infinity; start < total; start += pageSize) {
       const url = `${NVD_API}?resultsPerPage=${pageSize}&startIndex=${start}${w}`;
       let j = null;
-      for (let t = 0; t < 4 && !j; t++) { try { j = await fetchJson(url, headers); } catch { j = null; } if (!j && t < 3) await sleep(30000); }
+      // a refusal or a robots.txt rule (e.final) is asked once; anything else up to four times
+      for (let t = 0; t < 4 && !j; t++) { let final = false; try { j = await fetchJson(url, headers); } catch (e) { j = null; final = !!(e && e.final); } if (final) break; if (!j && t < 3) await sleep(30000); }
       if (!j) { if (full) store.next = start; log(`NVD products: page at ${start} failed four times; the next run resumes there`); return { complete: false, pages, rows, full }; }
       total = Number(j.totalResults) || 0; pages++;
       const got = nvdRows(j); rows += got.length; mergeNvd(store, got);

@@ -24,7 +24,7 @@ import { ROOT, DATA, readJson, writeJson, nowIso, readStatus } from "./lib/store
 import * as P from "./lib/products.mjs";
 import { approvedAliases, applyAiAliases } from "./lib/match-desk.mjs";
 import { storedIdentities } from "./ranges.mjs";
-import { botFetch } from "./lib/bot-auth.mjs";
+import { politeFetch, defaultGate } from "./lib/robots.mjs";
 
 const CORPUS = process.env.CVE_CORPUS || join(ROOT, "cache", "cve");
 const NVD_FILE = join(CORPUS, "nvd-products.json"), KEV_FILE = join(CORPUS, "kev-catalog.json");
@@ -36,7 +36,11 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function fetchCmd() {
   const store = readJson(NVD_FILE, null) || P.emptyNvdStore(), key = process.env.NVD_API_KEY || "";
-  const fetchJson = async (url, headers) => { const r = await botFetch(url, { headers: { ...UA, ...headers }, signal: AbortSignal.timeout(120000) }); return r.ok ? r.json() : null; };
+  const fetchJson = async (url, headers) => {
+    const r = await politeFetch(url, { headers: { ...UA, ...headers } }, { timeoutMs: 120000 });
+    if (r.status === 401 || r.status === 403) throw Object.assign(new Error(`HTTP ${r.status} (refused; not retried)`), { final: true });
+    return r.ok ? r.json() : null;
+  };
   const r = await P.fetchNvdProducts({ store, fetchJson, sleep, key, maxMinutes: Number(arg("minutes", 20)) || 20, log: (s) => console.log(s) });
   writeJson(NVD_FILE, store);
   console.log(`NVD PRODUCTS: ${r.rows} CPE name(s) read in ${r.pages} page(s)${r.full ? " (full read)" : ""}; ${Object.keys(store.products).length} vendor:product pairs on file; ${r.complete ? "up to date" : `resumes at ${store.next ?? "the next window"}`}.`);
@@ -115,7 +119,7 @@ function resolveCmd(vendor, name) {
 
 async function main() {
   const [cmd, a, b] = process.argv.slice(2);
-  if (cmd === "fetch") return fetchCmd();
+  if (cmd === "fetch") { defaultGate().setBudget((Number(arg("minutes", 20)) || 20) * 6e4); return fetchCmd(); }
   if (cmd === "build") return build();
   if (cmd === "stats" || cmd === "unresolved") return show(cmd);
   if (cmd === "resolve") return resolveCmd(a, b);

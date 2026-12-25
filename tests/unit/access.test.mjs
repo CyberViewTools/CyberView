@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { problems, entryProblems, groups, kindGroups, askFirst, requestText, accessSection, load, REQUEST, WHY, SIGN, KINDS, REQUEST_MAX } from "../../scripts/access.mjs";
+import { problems, entryProblems, groups, kindGroups, askFirst, requestText, accessSection, load, mailParts, mailtoLink, REQUEST, WHY, SIGN, KINDS, REQUEST_MAX } from "../../scripts/access.mjs";
 
 const good = { key: "example-power", operator: "Example Power", feed: "Example Power outage map", country: "US", region: "Ohio", what: "outage map feed",
   customers_served: 1000, why_not: "terms", detail: 'Terms: "personal use only".', contact: "", contact_note: "No contact page published.", status: "not_asked", updated: "2026-11-20",
@@ -84,6 +84,21 @@ test("access: the rendered section escapes every value and leaves broken entries
   assert.ok(/Copy request/.test(html) && /never sends anything/.test(html));
   assert.ok(html.includes('data-request="Subject: Permission to show Example Power outage map on CyberView'));
   assert.ok(/id="askFirst"/.test(html) && /No contact page published/.test(html));
+});
+
+test("access: the one-tap email carries the request's own subject and message", () => {
+  assert.deepEqual(mailParts("Subject: A & B\n\nHello,\nbye"), { subject: "A & B", body: "Hello,\nbye" });
+  const url = new URL(mailtoLink({ ...good, contact: "media@example.com" }));
+  assert.equal(url.protocol + url.pathname, "mailto:media@example.com");
+  const q = Object.fromEntries(url.search.slice(1).split("&").map((p) => p.split("=").map(decodeURIComponent)));
+  assert.equal(q.subject, "Permission to show Example Power outage map on CyberView");
+  assert.equal(q.body.replace(/\r\n/g, "\n"), mailParts(good.request).body);
+  assert.ok(q.body.startsWith("Hello Example Power team,") && q.body.endsWith(SIGN));
+  assert.equal(mailtoLink(good), "", "no email contact, no mail link");
+  assert.equal(new URL(mailtoLink({ ...good, contact: "a&b?c@example.com" })).search.split("&").length, 2, "an address cannot add fields");
+  const page = accessSection({ sources: [{ ...good, contact: "https://example.com/contact" }] });
+  assert.ok(page.includes('href="https://example.com/contact" target="_blank" rel="noopener noreferrer"') && /Open contact page/.test(page) && !page.includes("mailto:"));
+  assert.ok(/Email this request<\/a>/.test(accessSection({ sources: [{ ...good, contact: "media@example.com" }] })));
 });
 
 test("access: the real config/data-access.json checks out and covers every reason", () => {

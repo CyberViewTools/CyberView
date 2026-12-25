@@ -1,0 +1,29 @@
+{
+  "job": "review",
+  "started_at": "2026-12-25T11:59:46Z",
+  "finished_at": "2026-12-25T12:00:51Z",
+  "model": "claude-sonnet-5-6",
+  "reviewed": [
+    {"id": "yootheme-pro-joomla-graphql-rce-cve-2026-154967-2026-12", "verdict": "passed", "note": "Matches the YOOtheme changelog, CVE Program record and mySites.guru. Severity is 2 although mySites.guru reports exploitation (checklist 6 would give 3); a reviewer does not upgrade it."},
+    {"id": "http-proxy-trailer-header-dos-cve-2023-54429", "verdict": "passed", "note": "Matches VulnCheck, CVE Program record and npm latest 1.18.1."},
+    {"id": "node-fetch-redirect-dos-cve-2022-51037", "verdict": "passed", "note": "Matches VulnCheck, CVE Program record and npm latest 3.3.2."}
+  ],
+  "searches": [],
+  "pages_read": [
+    {"url": "https://yootheme.com/support/yootheme-pro/changelog", "title": "YOOtheme Pro changelog (first 100,000 characters, with the 5.0.60 entry)", "used_in": "yootheme-pro-joomla-graphql-rce-cve-2026-154967-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-154967", "title": "CVE-2026-154967 record", "used_in": "yootheme-pro-joomla-graphql-rce-cve-2026-154967-2026-12"},
+    {"url": "https://mysites.guru/blog/yootheme-pro-5-0-60-security-release/", "title": "mySites.guru on YOOtheme Pro 5.0.60", "used_in": "yootheme-pro-joomla-graphql-rce-cve-2026-154967-2026-12"},
+    {"url": "https://www.vulncheck.com/advisories/http-proxy-0.5.10-through-1.18.1-denial-of-service-via-trailer-request-header", "title": "VulnCheck http-proxy advisory", "used_in": "http-proxy-trailer-header-dos-cve-2023-54429"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2023-54429", "title": "CVE-2023-54429 record", "used_in": "http-proxy-trailer-header-dos-cve-2023-54429"},
+    {"url": "https://registry.npmjs.org/http-proxy/latest", "title": "npm http-proxy latest", "used_in": "http-proxy-trailer-header-dos-cve-2023-54429"},
+    {"url": "https://www.vulncheck.com/advisories/node-fetch-3.0.0-through-3.3.2-denial-of-service-via-redirect-handling", "title": "VulnCheck node-fetch advisory", "used_in": "node-fetch-redirect-dos-cve-2022-51037"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2022-51037", "title": "CVE-2022-51037 record", "used_in": "node-fetch-redirect-dos-cve-2022-51037"},
+    {"url": "https://registry.npmjs.org/node-fetch/latest", "title": "npm node-fetch latest", "used_in": "node-fetch-redirect-dos-cve-2022-51037"}
+  ],
+  "added": [],
+  "updated": [],
+  "skipped": [],
+  "open_leads": [],
+  "failed_sites": [],
+  "notes": "The worker guard refused one command (a shell loop with expansion inside double quotes); it was not retried. The review then used only plain listed node scripts and date. build --check passed with hygiene warnings, none printed for the three assigned events in the part of the output shown. The no-cve-meta and source-published-partial flags on the two VulnCheck events are expected: the feeds job fills cve_meta, and the npm registry source has no publication day."
+}

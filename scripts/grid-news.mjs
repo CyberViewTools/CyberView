@@ -20,6 +20,7 @@ import { DATA, ROOT, readJson, writeJson, readStatus } from "./lib/store.mjs";
 import { parseBingNews, parseGdelt } from "./osint.mjs";
 import { publisherKey } from "./fuse.mjs";
 import { COUNTRIES, str, slug } from "./grid.mjs";
+import { botFetch } from "./lib/bot-auth.mjs";
 
 const H = 3600e3;
 const UA = "cyberview-collector/1.0 (+https://cyberview.tools)";
@@ -582,7 +583,7 @@ export function checkNews(d) {
 /* ---------- collectors (polite: one request at a time per index, a pause between, a refusal ends that index's run) ---------- */
 export function loadConfig(p = CFG_PATH) { return readJson(p, {}) || {}; }
 async function fetchText(url, as = "text") {
-  const r = await fetch(url, { headers: { "user-agent": UA, accept: as === "json" ? "application/json" : "application/rss+xml, application/xml, text/xml, */*" }, signal: AbortSignal.timeout(25000) });
+  const r = await botFetch(url, { headers: { "user-agent": UA, accept: as === "json" ? "application/json" : "application/rss+xml, application/xml, text/xml, */*" }, signal: AbortSignal.timeout(25000) });
   if (r.status === 401 || r.status === 403) throw Object.assign(new Error(`HTTP ${r.status} (refuses automated readers; not retried)`), { final: true });
   if (r.status === 429) throw Object.assign(new Error("HTTP 429 (busy; will try next run)"), { final: true });
   if (!r.ok) throw new Error(`HTTP ${r.status}`);

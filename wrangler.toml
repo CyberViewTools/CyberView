@@ -1,5 +1,7 @@
 # The CyberView Worker ("cyberview"). Deployed from GitHub by .github/workflows/cams-worker.yml (`npx wrangler deploy`, secret
-# CLOUDFLARE_API_TOKEN). One script (workers/router.mjs), two routes on cyberview.tools:
+# CLOUDFLARE_API_TOKEN). One script (workers/router.mjs), three routes on cyberview.tools:
+#   /.well-known/http-message-signatures-directory  the Web Bot Auth public keys of the no-AI collectors (workers/botdir/,
+#                             config/bot-auth.json); signs its answer with the Worker secret CYBERVIEW_BOT_KEY (copied by the workflow)
 #   /api/cams/img/<src>/<id>  World cams image relay, so visitors never contact a camera host (workers/cams/, tests/unit/cams-worker.test.mjs)
 #   /api/pq/check?host=<h>    the Tools page's post-quantum check, through Cloudflare Radar (workers/pq/, tests/unit/pq-worker.test.mjs);
 #                             needs the Worker secret RADAR_API_TOKEN, which the workflow copies from the repository secret of that name;
@@ -12,7 +14,8 @@ compatibility_date = "2026-11-01"
 workers_dev = false
 routes = [
   { pattern = "cyberview.tools/api/cams/*", zone_name = "cyberview.tools" },
-  { pattern = "cyberview.tools/api/pq/*", zone_name = "cyberview.tools" }
+  { pattern = "cyberview.tools/api/pq/*", zone_name = "cyberview.tools" },
+  { pattern = "cyberview.tools/.well-known/http-message-signatures-directory", zone_name = "cyberview.tools" }
 ]
 
 [triggers]

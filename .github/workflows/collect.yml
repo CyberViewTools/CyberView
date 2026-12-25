@@ -25,6 +25,9 @@ jobs:
   collect:
     runs-on: ubuntu-latest
     timeout-minutes: 15   # the optional grid steps (5 + 4 min caps) can never run the job out of time before the commit
+    env:
+      # Web Bot Auth: the collectors sign their requests when this secret exists; empty (unsigned) until it does
+      CYBERVIEW_BOT_KEY: ${{ secrets.CYBERVIEW_BOT_KEY }}
     steps:
       - uses: actions/checkout@v4
         with:

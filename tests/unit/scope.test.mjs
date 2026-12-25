@@ -2,7 +2,9 @@
 // channel are not cyber events. Run: node --test tests/unit/
 import test from "node:test";
 import assert from "node:assert/strict";
-import { scopeReason, eventOutOfScope } from "../../scripts/lib/scope.mjs";
+import { execFileSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
+import { scopeReason, headlineReason, eventOutOfScope } from "../../scripts/lib/scope.mjs";
 import { story, developing } from "../../scripts/fuse.mjs";
 import { autoReason } from "../../scripts/backlog.mjs";
 
@@ -80,4 +82,59 @@ test("scope: phishing, malicious apps, stolen data, BEC and crypto hacks stay in
 test("scope: a flaw is always in scope", () => {
   assert.equal(eventOutOfScope({ category: "vuln", title: "Erlang TLS flaw lets a man-in-the-middle impersonate servers in fraud schemes" }), "");
   assert.equal(eventOutOfScope({ category: "report", cves: ["CVE-2026-1"], title: "Scam ring used CVE-2026-1" }), "");
+});
+
+// Three headline rules (25 December 2026): stories whose subject is money, procedure or a private look-up, not an attack.
+// They read the headline alone and are switched by config/scope.json.
+const OUT_HEADLINES = [
+  "Delaware judge rules Zagg's email fraud loss falls under Berkley's $5 million crime cover",
+  "Email fraud loss falls under Berkley unit's $5M crime cover: judge",
+  "Jefferson Parish, Louisiana, lost $998,102 to a phishing scam in 2025, audit says",
+  "Jefferson Parish pays nearly $1M in phishing scam: audit | Jefferson Parish",
+  "Kalmar County police employee convicted of data intrusion over private searches, vt.se reports",
+];
+const IN_HEADLINES = [
+  "Court rules insurer must cover Merck's NotPetya cyberattack losses despite war exclusion",
+  "Judge rules insurer must cover ransomware loss after email fraud",
+  "Audit says county lost $1.2 million after hackers took over a vendor's email in phishing scam",
+  "Audit finds phishing scam exposed data of residents, county lost nothing",
+  "Police officer convicted after private searches, then sold the records",
+  "Hospital employee fired over private look-ups of 1,400 patients",
+  "Comet users say their private searches went to Perplexity anyway",
+  "Kenya detectives arrest two over money taken from a firm's M-Pesa accounts",
+  "Athens court orders Greek PM's ex-aide detained for refusing to testify in Predator trial",
+  "Court jails man over phishing tools and bitcoin laundering",
+  "Bangladesh Bank orders urgent audits at commercial banks after cyberattacks",
+  "Information and Privacy Commissioner confirms health authority updates following snooping incidents",
+];
+
+test("scope headlines: insurance disputes, audits of money lost to a scam and private look-ups are out", () => {
+  for (const t of OUT_HEADLINES) assert.match(headlineReason(t), /outside CyberView's scope/, t);
+});
+
+test("scope headlines: real incidents and cyber rulings are never closed", () => {
+  for (const t of IN_HEADLINES) assert.equal(headlineReason(t), "", t);
+});
+
+test("scope headlines: each rule can be switched off on its own", () => {
+  assert.equal(headlineReason(OUT_HEADLINES[0], { insurance_dispute: false }), "");
+  assert.equal(headlineReason(OUT_HEADLINES[2], { audit_scam_loss: false }), "");
+  assert.equal(headlineReason(OUT_HEADLINES[4], { private_lookup: false }), "");
+  assert.match(headlineReason(OUT_HEADLINES[4], { insurance_dispute: false }), /scope/);
+});
+
+test("scope headlines: apply to events (title only) and to stories, where one hacking headline keeps the story in", () => {
+  assert.match(eventOutOfScope({ category: "enforcement", title: OUT_HEADLINES[0], summary: "In August 2024, hackers took over two employees' email accounts." }), /insurance/);
+  assert.equal(eventOutOfScope({ category: "incident", title: "Parish reports a breach", summary: "An audit says it lost money to a phishing scam." }), "");
+  const closed = story([lead({ title: OUT_HEADLINES[2] })], [], NOW);
+  assert.match(autoReason(closed, NOW), /audit/);
+  assert.equal(headlineReason(`${OUT_HEADLINES[2]} \n Hackers breached the parish's mail server, officials say`), "");
+});
+
+test("scope: the written test reaches every job that writes, sorts or reviews, and the reviewer is told to check it", () => {
+  for (const job of ["researcher", "gap", "updater", "reviewer", "backlog-triager", "triage"]) {
+    const prompt = execFileSync(process.execPath, [fileURLToPath(new URL("../../scripts/job-prompt.mjs", import.meta.url)), job, "--worker"], { encoding: "utf8", env: { ...process.env, NO_HOUSEKEEPING: "1" }, maxBuffer: 1 << 24 });
+    assert.match(prompt, /SCOPE TEST \(owner/, job);
+    if (job === "reviewer") assert.match(prompt, /0\. SCOPE TEST, first/);
+  }
 });

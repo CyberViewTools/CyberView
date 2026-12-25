@@ -1,23 +1,27 @@
 {
-  "action": "Iris Plaza advises, as Netshop Impress reports, that customers change passwords they reuse on other services and be wary of suspicious emails, texts, calls or fake sites; it says it will notify affected people individually by email.",
+  "action": "Iris Plaza says it never asks for passwords through email or SMS links, Cybersecurity.com reports; in November, per Netshop Impress, it advised changing reused passwords and being wary of suspicious emails, texts, calls or fake sites.",
   "actor": "",
   "attack": [],
   "category": "incident",
   "country": "Japan",
   "cves": [],
   "date": "2026-11-05",
-  "date_note": "Day Iris Plaza announced the possible leak and its figures (second report), per Netshop Impress and ScanNetSecurity. A suspicious file was found on 28 October and unauthorized access was announced on 29 October. Earlier this record used 12 November, the end of a weekly roundup.",
+  "date_note": "Day Iris Plaza first announced the possible leak and its figures (second report), per Netshop Impress and ScanNetSecurity. A suspicious file was found on 28 October. Cybersecurity.com (25 December) reports a third report on 24 December raising the figure.",
   "evidence": [
+    {
+      "url": "https://cybersecurity-jp.com/news/121625",
+      "quote": "漏えいの可能性がある人数が最大約875万人になったと発表した。"
+    },
+    {
+      "url": "https://cybersecurity-jp.com/news/121625",
+      "quote": "アイリスプラザの会員データが5,844,429人、非会員データが2,903,544人、ユニディの問い合わせ者が4,579人である。"
+    },
     {
       "url": "https://netshop.impress.co.jp/n/2026/11/09/17001",
       "quote": "対象データは、会員約580万人分と非会員約190万人分の計約770万人分。"
-    },
-    {
-      "url": "https://scan.netsecurity.ne.jp/article/2026/11/16/56789.html",
-      "quote": "アイリスオーヤマ公式通販サイト「アイリスプラザ」に不正アクセス、約770万人の個人情報が漏えいした可能性"
     }
   ],
-  "exec": "An online retailer says data of about 7.7 million people, including encrypted passwords, may have leaked from an external cloud service.",
+  "exec": "An online retailer now says data of up to 8.75 million people may have leaked; member data includes passwords, according to Cybersecurity.com.",
   "first_seen": "2026-11-17T22:08:00Z",
   "geo_basis": "victim HQ",
   "lat": 38.268,
@@ -25,13 +29,18 @@
   "org": "Iris Ohyama (Iris Plaza)",
   "pin_type": "victim",
   "place": "Sendai",
-  "plain": "Iris Plaza, which runs Iris Ohyama's official online shop in Japan, says personal data of about 7.7 million people may have leaked from an outside cloud service. Card details were not stored there.",
+  "plain": "Iris Plaza, Iris Ohyama's online shop in Japan, says personal data of up to 8.75 million people may have leaked. Card details were not affected.",
   "products": [],
-  "records_affected": 7700000,
+  "records_affected": 8750000,
   "sector": "Consumer goods",
   "severity": 2,
   "source_tier": "established",
   "sources": [
+    {
+      "name": "Cybersecurity.com (Japan), 25 December 2026",
+      "url": "https://cybersecurity-jp.com/news/121625",
+      "published": "2026-12-25"
+    },
     {
       "name": "Netshop Impress, 9 November 2026",
       "url": "https://netshop.impress.co.jp/n/2026/11/09/17001",
@@ -44,18 +53,18 @@
     }
   ],
   "status": "confirmed",
-  "summary": "Iris Plaza, which runs Iris Ohyama's official online shop, said on 5 November that data of about 5.8 million members and about 1.9 million non-members, about 7.7 million in total, may have leaked after unauthorized access to an external cloud service. Member data may include names, addresses, emails, gender, passwords (stored encrypted) and birth dates; card data was not affected, Netshop Impress reports. The actual number is still under investigation.",
+  "summary": "Iris Plaza, Iris Ohyama's online shop, now says data of up to 8.75 million people may have leaked, up from about 7.7 million, Cybersecurity.com reported on 25 December. The total covers 5,844,429 members, 2,903,544 non-members and 4,579 people who made Unidy home centre inquiries. A flaw in a review-posting feature was reportedly exploited to upload a suspicious file; card data was unaffected. Actual leaked items and numbers are undetermined.",
   "tags": [
     "third-party",
     "cloud",
     "data-breach"
   ],
-  "title": "Iris Ohyama's Iris Plaza shop: data of about 7.7 million people may have leaked from cloud service",
-  "updated_at": "2026-11-23T22:29:03Z",
+  "title": "Iris Plaza raises possible data leak to up to 8.75 million people, Cybersecurity.com reports",
+  "updated_at": "2026-12-25T07:52:28Z",
   "validation": {
-    "state": "corroborated",
-    "checked_at": "2026-11-22T20:12:18Z",
-    "note": "Follow-up: Netshop Impress (9 Nov) and ScanNetSecurity (16 Nov) each report Iris Plaza's 5 November second report with about 7.7 million people; Netshop Impress gives the member/non-member split, data items, encrypted passwords, unaffected card data and the 29 October reports to police and the PPC. Iris Ohyama's own release (irisohyama.co.jp/news/2026/1105.pdf) answered 403 and was not read. The Privacy Guides roundup was dropped as a source."
+    "state": "single_source",
+    "checked_at": "2026-12-25T07:52:28Z",
+    "note": "The 24 December figure of up to 8.75 million, the Unidy inquirers and the review-feature flaw come from Cybersecurity.com (Japan) alone; two searches found no second source, and Iris Ohyama's notice (irisohyama.co.jp) answered 403. The earlier figure of about 7.7 million was reported by both Netshop Impress and ScanNetSecurity."
   },
   "review": {
     "state": "corrected",
@@ -79,7 +88,7 @@
     "basis": "inferred"
   },
   "surface": {
-    "value": "cloud-saas",
+    "value": "web-app",
     "basis": "stated"
   }
 }

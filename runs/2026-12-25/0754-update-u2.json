@@ -1,0 +1,98 @@
+{
+  "job": "update-u2",
+  "started_at": "2026-12-25T07:50:00Z",
+  "finished_at": "2026-12-25T07:54:16Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "added": [],
+  "updated": [
+    {
+      "id": "gmo-onamae-desktop-cloud-service-ended-unauthorized-access-2026-12",
+      "what": "Added from ITmedia NEWS: 26,739 servers may have been affected; claims to GMO covered 2,943 accounts, about 2.998 billion yen, as of 12 November; fraud tag; ITmedia source and evidence."
+    },
+    {
+      "id": "circleci-mcp-server-cve-2026-95858-remote-auth-bypass-2026-12",
+      "what": "Added ProjectDiscovery's public detection template (read directly; found through the securitycontext.com page). No poc-public tag: the template only lists tools and the tracker's proof-of-concept claim was not cited."
+    }
+  ],
+  "unchanged": [
+    "gmo-onamae-desktop-cloud-service-ended-unauthorized-access-2026-12: weekly.ascii.jp and ascii.jp",
+    "emacs-ses-etags-code-execution-cve-2026-155801-2026-12: securitycontext.com"
+  ],
+  "unrelated": [],
+  "pages_read": [
+    {
+      "url": "https://www.itmedia.co.jp/news/article/2612/25/2000004396/",
+      "title": "ITmedia NEWS on the end of Onamae.com Desktop Cloud",
+      "used_in": "gmo-onamae-desktop-cloud-service-ended-unauthorized-access-2026-12"
+    },
+    {
+      "url": "https://weekly.ascii.jp/elem/000/004/464/4464216/",
+      "title": "Weekly ASCII on the service ending",
+      "used_in": ""
+    },
+    {
+      "url": "https://ascii.jp/elem/000/004/464/4464216/?rss",
+      "title": "ASCII.jp on the service ending",
+      "used_in": ""
+    },
+    {
+      "url": "https://group.gmo/info/alert/20261224/",
+      "title": "GMO notice",
+      "used_in": "gmo-onamae-desktop-cloud-service-ended-unauthorized-access-2026-12"
+    },
+    {
+      "url": "https://securitycontext.com/cve/CVE-2026-95858",
+      "title": "securitycontext CVE-2026-95858",
+      "used_in": ""
+    },
+    {
+      "url": "https://raw.githubusercontent.com/projectdiscovery/nuclei-templates/main/http/cves/2026/CVE-2026-95858.yaml",
+      "title": "nuclei template CVE-2026-95858",
+      "used_in": "circleci-mcp-server-cve-2026-95858-remote-auth-bypass-2026-12"
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-95858",
+      "title": "CVE record CVE-2026-95858",
+      "used_in": "circleci-mcp-server-cve-2026-95858-remote-auth-bypass-2026-12"
+    },
+    {
+      "url": "https://securitycontext.com/cve/CVE-2026-155801",
+      "title": "securitycontext CVE-2026-155801",
+      "used_in": ""
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-155801",
+      "title": "CVE record CVE-2026-155801",
+      "used_in": ""
+    },
+    {
+      "url": "https://access.redhat.com/security/cve/CVE-2026-155801",
+      "title": "Red Hat CVE-2026-155801",
+      "used_in": ""
+    }
+  ],
+  "skipped": [],
+  "open_leads": [
+    {
+      "title": "Public proof of concept reported for Emacs CVE-2026-155801",
+      "url": "https://securitycontext.com/cve/CVE-2026-155801",
+      "note": "A tracker lists github.com/banshpalharsh/emacs-ses-etags-rce-poc; the repository answered 403, so poc-public was not added. The CVE record's CISA exploitation value read 'none'.",
+      "priority": "medium"
+    },
+    {
+      "title": "Red Hat rates Emacs CVE-2026-155801 Important",
+      "url": "https://access.redhat.com/security/cve/CVE-2026-155801",
+      "note": "The CVE record now exists and lists Red Hat Enterprise Linux 7 to 10 as affected; the event's validation note still says the record was not available. Outside the assigned pages' claims.",
+      "priority": "medium"
+    }
+  ],
+  "failed_sites": [
+    "japantimes.co.jp (402)",
+    "github.com/banshpalharsh/emacs-ses-etags-rce-poc (403)",
+    "github.com/googlesky/CVE-2026-95858 (403)"
+  ],
+  "notes": "The worker guard refused one Bash command (a script written to /tmp with a heredoc: redirection is not allowed); it was not retried and the edits were made with the file tools. started_at is approximate. The possible-duplicate warning on the GMO event was already settled by the earlier review (different service and intrusion). source-published-partial on CircleCI remains because the template page states no publication day.",
+  "worker_role": "updater",
+  "worker_model": "sonnet"
+}

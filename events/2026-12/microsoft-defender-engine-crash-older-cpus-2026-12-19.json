@@ -13,7 +13,7 @@
   "lng": -122.1215,
   "geo_basis": "vendor headquarters; the affected PCs are not tied to a place",
   "pin_type": "hq",
-  "summary": "Hardware Upgrade reports that Microsoft Defender's antimalware engine crashed repeatedly on Windows PCs with older processors after engine 1.1.26110.6, leaving real-time protection off. The article says the build made SSE4.2 and POPCNT instructions mandatory. It says engine 1.1.26110.10 fixed this from 14 December, and that Microsoft did not mention the problem in its public documents.",
+  "summary": "Hardware Upgrade reports that Microsoft Defender's antimalware engine crashed repeatedly on Windows PCs with older processors after engine 1.1.26110.6, leaving real-time protection off. The article says the build made SSE4.2 and POPCNT instructions mandatory. It says engine 1.1.26110.10 fixed this from 14 December. Microsoft's release notes date that engine to 14 December; their listed changes do not mention the crash.",
   "plain": "Hardware Upgrade reports that Defender stopped working on older PCs after an engine update, and that a newer engine fixed it from 14 December.",
   "exec": "Hardware Upgrade reports that older PCs lost Defender real-time protection after an engine update; a fixed engine is out.",
   "action": "Hardware Upgrade advises forcing an update through Windows Security or the Update-MpSignature PowerShell command, and checking the engine version with Get-MpComputerStatus.",
@@ -41,17 +41,21 @@
       "name": "Hipertextual",
       "url": "https://hipertextual.com/software/microsoft-defender-fallo-antivirus-windows-10-pc-antiguos/",
       "published": "2026-12-18"
+    },
+    {
+      "name": "Microsoft",
+      "url": "https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-endpoint-releases"
     }
   ],
   "evidence": [],
   "source_tier": "established",
   "validation": {
     "state": "corroborated",
-    "checked_at": "2026-12-20T12:38:24Z",
-    "note": "Hardware Upgrade, Hdblog and Hipertextual each report the Defender failure on older Intel CPUs and the fixed engine 1.1.26110.10. They differ on the fix day: Hardware Upgrade says 14 December, Hdblog 17 December, Hipertextual gives none. Microsoft's own documents were not read."
+    "checked_at": "2026-12-25T16:03:25Z",
+    "note": "Hardware Upgrade, Hdblog and Hipertextual each report the Defender failure on older Intel CPUs and the fixed engine 1.1.26110.10. They differ on the fix day: Hardware Upgrade says 14 December, Hdblog 17 December, Hipertextual gives none. Microsoft's release notes list engine 1.1.26110.10 dated 14 December; the listed changes do not mention the crash."
   },
   "first_seen": "2026-12-19T08:21:08Z",
-  "updated_at": "2026-12-20T12:38:24Z",
+  "updated_at": "2026-12-25T16:03:25Z",
   "sectors": {
     "values": [
       "cross-sector"

@@ -188,7 +188,7 @@ function cleanCorr(d){
 var CTX_DEFS={
   ioda:{label:"Internet disruptions",what:"Countries where IODA's automated measurements (routing, active probing, Google traffic) saw a drop in the last 24 hours. A signal, not a confirmed outage, and never by itself evidence of an attack.",host:/^https:\/\/ioda\.inetintel\.cc\.gatech\.edu\//},
   gdacs:{label:"Disaster alerts",what:"Significant GDACS alerts, orange and red, of every type (earthquakes, cyclones, floods, volcanoes, wildfires, droughts) active in the last 30 days, each dated and banded by the last 2 / 3 / 7 days. Disasters cause outages and draw scams; they are context, not cyber events.",host:/^https:\/\/www\.gdacs\.org\//},
-  grid:{label:"Power grid outages",what:"Outages and grid emergencies that grid operators report themselves (Hydro-Qu\u00e9bec, BC Hydro, UK Power Networks, Eskom, ERCOT, AEMO): customers without power, load shedding, energy emergencies. Context, not cyber events. The cause is shown as the operator reports it; the larger rings are incidents (5,000 or more customers out in one operator's area, drawn at that area); the small rings are single outages of 100 or more customers, at the place the operator gives. Customers are accounts, not people.",
+  grid:{label:"Power grid outages",what:"Outages and grid emergencies that grid operators report themselves (Hydro-Qu\u00e9bec, BC Hydro, UK Power Networks, Eskom, ERCOT, AEMO): customers without power, load shedding, energy emergencies. Context, not cyber events. The cause is shown as the operator reports it; the larger rings are incidents (5,000 or more customers out in one operator's area, drawn at that area); the small rings are single outages, at the place the operator gives. The Grid view lists every single outage of 100 or more customers; the smallest of them are not drawn. Customers are accounts, not people.",
     host:/^https:\/\/(?:[a-z0-9-]+\.)*(?:hydroquebec\.com|bchydro\.com|ukpowernetworks\.co\.uk|eskom\.co\.za|ercot\.com|aemo\.com\.au|nemweb\.com\.au)(?:\/|$)|^https:\/\/ukpowernetworks\.opendatasoft\.com(?:\/|$)/}
 };
 /* grid cause decisions (scripts/grid-desk.mjs); "attack" wording only where an official source says so */
@@ -293,7 +293,8 @@ function cleanCtx(name,d){
     return {id:str(x.id,40),type:str(x.type,30),level:x.level==="red"?"red":"orange",name:str(x.name,120),country:str(x.country,80),from:str(x.from,19),to:str(x.to,19),days:numIn(x.days,0,366),lat:lat,lng:lng,url:link(x.url)};
   }).filter(Boolean);
   var at=str(d.fetched_at,30);
-  return {source:str(d.source,100),url:link(d.source_url),at:at,ok:d.ok===true,error:str(d.error,60),items:items};
+  var f=name==="grid"&&d.floor&&typeof d.floor==="object"?d.floor:null,fc=f?numIn(f.customers,1,1e8):null;
+  return {source:str(d.source,100),url:link(d.source_url),at:at,ok:d.ok===true,error:str(d.error,60),items:items,floor:fc===null?null:{customers:Math.round(fc),share:numIn(f.share,0,1)||0}};
 }
 /* each grid source's own hosts and required attribution (docs["grid/sources"], from scripts/grid.mjs at build) */
 var gridSrcDoc={},ctxRaw={};
@@ -313,7 +314,7 @@ function cleanGrid(x,link){
   var lat=numIn(x.lat,-90,90),lng=numIn(x.lng,-180,180),geo=lat!==null&&lng!==null,cu=numIn(x.customers,0,1e8),lv=numIn(x.level,0,10);
   var ck=x.checked&&typeof x.checked==="object"?x.checked:null,dec=ck?str(ck.decision,30):"";
   var src=str(x.source,40).toLowerCase(),cc=str(x.country,2).toUpperCase();
-  return {id:str(x.id,120),scope:x.scope==="outage"?"outage":"incident",planned:x.planned===true,source:/^[a-z0-9_-]+$/.test(src)?src:"",kind:own(GRID_KIND,str(x.kind,20))?x.kind:"outage",name:nm,country:/^[A-Z]{2}$/.test(cc)?cc:"",region:str(x.region,80).trim(),
+  return {id:str(x.id,120),scope:x.scope==="outage"?"outage":"incident",planned:x.planned===true,quiet:x.quiet===true,source:/^[a-z0-9_-]+$/.test(src)?src:"",kind:own(GRID_KIND,str(x.kind,20))?x.kind:"outage",name:nm,country:/^[A-Z]{2}$/.test(cc)?cc:"",region:str(x.region,80).trim(),
     customers:cu===null?null:Math.round(cu),level:lv===null?null:Math.round(lv),lat:geo?lat:null,lng:geo?lng:null,approx:x.approx===true,since:str(x.since,30),cause:str(x.cause,120).trim(),
     checked:ck&&own(GRID_DEC,dec)?{decision:dec,summary:str(ck.summary,300).trim(),by:AI_BY}:null,url:own(gridSrcDoc,src)?gridOwnLink(src,x.url):link(x.url),  /* a known source: its own hosts only; otherwise the built-in allowlist */
     /* the operator's feed is not answering (or sends old data): the last figures, labelled with their time */
@@ -322,6 +323,13 @@ function cleanGrid(x,link){
     band:/^[a-z0-9 ,]{1,30}$/i.test(str(x.customers_band,30))?str(x.customers_band,30):""};
 }
 /* plain-text description of one grid incident, shared by the tooltip and the layers list */
+/* which single outages the globe draws is decided at the build (scripts/lib/grid-floor.mjs): these only say it */
+function gridQuiet(list){return list.filter(function(x){return x.quiet&&x.lat!==null;}).length;}
+function gridDrawnText(f){
+  if(!f)return "The globe draws every one with a location.";
+  return "The globe draws every incident, and single outages of "+fmtNum(f.customers)+" or more customers"+(f.share?", of "+Math.round(f.share*1000)/10+"% or more of the operator's customers where that total is known,":"")+" or unusual for this hour of the week.";
+}
+function gridQuietText(n){return fmtNum(n)+" smaller outage"+(n===1?" is":"s are")+" not drawn";}
 function gridCustomers(x){return x.band?x.band+" customers":fmtNum(x.customers)+" customer"+(x.customers===1?"":"s");}
 function gridStale(x){if(!x.stale)return "";var s=x.staleSince&&isFinite(Date.parse(x.staleSince))?fmtTime(x.staleSince)+" ("+ago(x.staleSince)+")":"";return "Figures from "+(s||"the last good collection")+": the operator's feed is not answering or sends old data.";}
 function gridLine(x){
@@ -576,7 +584,7 @@ function gridList(){
   var list=all.filter(gridShown).sort(gridOrder);
   if(gridUi.sel&&!list.some(function(x){return x.id===gridUi.sel;})&&!(gridNews&&gridNews.items.some(function(x){return x.id===gridUi.sel&&gnShown(x);}))){gridUi.sel=null;hideTip();}
   var ni=list.filter(function(x){return x.scope!=="outage";}).length,no=list.length-ni,np=list.filter(function(x){return x.scope==="outage"&&x.planned;}).length;
-  cnt.textContent=list.length?(ni+" incident"+(ni===1?"":"s")+" open (5,000 or more customers in one operator's area, or a grid emergency) · "+no+" single outage"+(no===1?"":"s")+" of 100 or more customers"+(np?" ("+np+" planned work)":"")+". Tap one to find it on the globe."):
+  cnt.textContent=list.length?(ni+" incident"+(ni===1?"":"s")+" open (5,000 or more customers in one operator's area, or a grid emergency) · "+no+" single outage"+(no===1?"":"s")+" of 100 or more customers"+(np?" ("+np+" planned work)":"")+". "+(gridQuiet(list)?gridDrawnText(ctx.grid.floor)+" "+gridQuietText(gridQuiet(list))+"; "+(gridQuiet(list)===1?"it is":"they are")+" still listed here. ":"")+"Tap one to find it on the globe."):
     all.length?"Nothing matches this filter.":"No operator reports an outage of 100 or more customers right now.";
   var cap=gridUi.all?list.length:60;
   list.slice(0,cap).forEach(function(x){ul.appendChild(gridRow(x));});
@@ -870,7 +878,7 @@ function renderLayers(){
     b.appendChild(el("span","n",c?String(c.items.length):"0"));
     b.addEventListener("click",function(){ctxOn[k]=!ctxOn[k];render();renderLayers();});
     r.appendChild(b);r.appendChild(el("span","lh h-"+h.k,h.t));box.appendChild(r);
-    box.appendChild(el("p","lnote",def.what));
+    box.appendChild(el("p","lnote",def.what+(k==="grid"&&c&&c.floor?" "+gridDrawnText(c.floor):"")));
     if(c&&c.items.length&&ctxOn[k]&&k==="grid"){
       var gl=el("ul","llist grid"),incs=c.items.filter(function(x){return x.scope!=="outage";}),outs=c.items.filter(function(x){return x.scope==="outage";});
       if(!incs.length)gl.appendChild(el("li","muted","No operator region has 5,000 or more customers out (no incident open)."));
@@ -885,9 +893,10 @@ function renderLayers(){
       if(incs.length>5)gl.appendChild(el("li","muted","and "+(incs.length-5)+" more incidents on the globe"));
       if(outs.length){
         var np=outs.filter(function(x){return x.planned;}).length;
-        gl.appendChild(el("li","ghead",fmtNum(outs.length)+" single outage"+(outs.length===1?"":"s")+" of 100 or more customers"+(np?" ("+np+" planned work)":"")+", the smaller rings:"));
+        gl.appendChild(el("li","ghead",fmtNum(outs.length)+" single outage"+(outs.length===1?"":"s")+" of 100 or more customers"+(np?" ("+np+" planned work)":"")+", largest first:"));
         outs.slice(0,5).forEach(gridLi);
-        if(outs.length>5)gl.appendChild(el("li","muted","and "+(outs.length-5)+" more on the globe"));
+        if(outs.length>5)gl.appendChild(el("li","muted","and "+(outs.length-5)+" more in the Grid view"));
+        if(gridQuiet(outs))gl.appendChild(el("li","muted",gridQuietText(gridQuiet(outs))+"."));
       }
       box.appendChild(gl);
     }else if(c&&c.items.length&&ctxOn[k]){
@@ -2562,7 +2571,7 @@ function drawGrid(){
   if(gv)selShow=drawGridNews();
   if((!ctxOn.grid&&!gv)||!ctx.grid){if(selShow)selShow();return;}
   ctx.grid.items.slice().reverse().forEach(function(x){
-    if(x.lat===null||(gv&&!gridShown(x)))return;var p=proj(x.lng,x.lat);if(!p)return;var px=T.applyX(p[0]),py=T.applyY(p[1]),r=gridR(x);
+    if(x.lat===null||(gv&&!gridShown(x))||(x.quiet&&!(gv&&gridUi.sel===x.id)))return;var p=proj(x.lng,x.lat);if(!p)return;var px=T.applyX(p[0]),py=T.applyY(p[1]),r=gridR(x);
     var gn=gridNotes(x),head=x.name,body=gridLine(x)+(x.approx?" \u00b7 drawn at the operator's area":"")+(gn.length?" \u00b7 "+gn.join(" \u00b7 "):"")+(x.checked?" \u00b7 "+gridChecked(x):"")+" \u00b7 context, not a cyber event";
     var g=gMarks.append("g").attr("class","gridm"+(x.scope==="outage"?" out":"")+(x.approx?" approx":"")).attr("transform","translate("+px+","+py+")").attr("tabindex",0)
       .attr("aria-label",x.name+", power grid "+GRID_KIND[x.kind]+" (context, not a cyber event)"+(x.url?" (opens the operator's page)":""));
@@ -2959,7 +2968,7 @@ function renderKey(){
   var b=el("span");b.appendChild(glyph("incident",true));b.appendChild(document.createTextNode("Unverified claim"));k.appendChild(b);
   if(!state.claims)b.lastChild.textContent="Unverified claim (hidden)";
   ringKey("act","Attributed origin, not a victim location");ringKey("ctry","Country-level location");ringKey("srck","Faint: where a report, law or patch came from, not an attack");legendWl();
-  if(ctxOn.grid&&ctx.grid&&ctx.grid.items.some(function(x){return x.lat!==null;}))ringKey("gridk","Power grid outage (context, not a cyber event)");
+  if(ctxOn.grid&&ctx.grid&&ctx.grid.items.some(function(x){return x.lat!==null;})){var gq=gridQuiet(ctx.grid.items);ringKey("gridk","Power grid outage (context, not a cyber event)"+(gq?": incidents and larger or unusual outages; "+gridQuietText(gq):""));}
   k.appendChild(el("span",null,"Bigger = more severe"));k.appendChild(el("span",null,"Shaded country = events there"));
 }
 

@@ -64,7 +64,7 @@
     moodTag.textContent = { calm: "On watch", alert: "On alert: a busy day", sleepy: "Night watch", proud: "Proud: a fix landed" }[m] || "On watch";
   }
   function n(x) { return Number(x || 0).toLocaleString("en-CA"); }
-  function week(st) { watch.textContent = "This week: " + n(st.week) + " events, " + n(st.high) + " high severity, " + n(st.exploited) + " exploited flaws"; }
+  function week(st) { watch.textContent = "This week: " + n(st.week) + (Number(st.week) === 1 ? " event, " : " events, ") + n(st.high) + " high severity, " + n(st.exploited) + (Number(st.exploited) === 1 ? " exploited flaw" : " exploited flaws"); }
   function ago(day) {
     var t = Date.parse(day + "T12:00:00Z"); if (!isFinite(t)) return "";
     var d = Math.round((Date.now() - t) / 864e5);

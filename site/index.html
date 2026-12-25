@@ -26,12 +26,15 @@
 <meta property="og:title" content="CyberView | Live cyber threat map and tools for defenders and everyday users">
 <meta property="og:description" content="CyberView is a free live map of verified cyber threats worldwide, with tools for defenders and everyday users. No account, no cookies.">
 <meta property="og:url" content="https://cyberview.tools/">
+<meta property="og:locale" content="en_CA">
 <meta property="og:image" content="https://cyberview.tools/og-image.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="CyberView: Hoot the owl beside the live cyber threat map, with tools for defenders and everyday users">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@CyberViewTools">
+<meta name="twitter:title" content="CyberView | Live cyber threat map and tools for defenders and everyday users">
+<meta name="twitter:description" content="CyberView is a free live map of verified cyber threats worldwide, with tools for defenders and everyday users. No account, no cookies.">
 <meta name="twitter:image" content="https://cyberview.tools/og-image.png?v=2">
 <meta name="twitter:image:alt" content="CyberView: Hoot the owl beside the live cyber threat map, with tools for defenders and everyday users">
 <meta name="twitter:creator" content="@CyberViewTools">
@@ -136,7 +139,7 @@ h1{font-family:var(--font-display);font-weight:700;font-size:21px;letter-spacing
 .day.dim .bar{opacity:.25}
 .key{grid-column:1;grid-row:2;justify-self:end;align-self:end;padding:8px 12px;font-size:11.5px;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap;border-radius:12px;max-width:46%}
 .key span{display:inline-flex;align-items:center;gap:5px}
-.key svg{width:13px;height:13px}
+.key svg{width:13px;height:13px;flex:none}
 
 aside{grid-column:2;grid-row:2/4;display:flex;flex-direction:column;min-height:0;overflow:hidden}
 .tabs{display:flex;gap:4px;padding:10px 12px 0}
@@ -727,7 +730,10 @@ body.globe #svg{cursor:grab}
 @media (max-width:1100px){.sitenav a{padding:7px 8px}}
 @media (max-width:900px),(max-height:520px) and (pointer:coarse){
   .sitenav{display:none}.navbtn{display:inline-flex}
-  #stage{height:min(62vh,520px)!important}
+  /* the globe's box: about as tall as it is wide, and short enough that the day strip under it clears the dock on the first
+     screen. 148px = the margins and gaps around the header and the strip (56px) plus the strip itself (92px); --hdr is the header's height */
+  #stage{height:clamp(360px,calc(100vh - var(--hdr,200px) - var(--dockh,66px) - 148px - env(safe-area-inset-bottom,0px)),min(520px,100vw - 8px))!important}
+  @supports (height:1svh){#stage{height:clamp(360px,calc(100svh - var(--hdr,200px) - var(--dockh,66px) - 148px - env(safe-area-inset-bottom,0px)),min(520px,100vw - 8px))!important}}
   .zoomer{flex-direction:row;top:auto!important;bottom:10px;left:10px;border-radius:12px}
   .zoomer button{border-top:0;border-left:1px solid var(--line);width:38px;height:36px}.zoomer button:first-child{border-left:0}
   .layers{top:auto!important;bottom:56px;left:10px!important;max-height:60%}
@@ -840,19 +846,16 @@ body.wall #svg{cursor:default}
 @media (max-width:900px),(max-height:520px) and (pointer:coarse){
   /* phone layout: globe on the first screen, page scrolls with an up or down swipe even when the finger starts on the globe */
   #svg{touch-action:pan-y}
-  #stage{height:min(62vh,430px);min-height:300px}
   header .row2{display:none}
   body.filters-open header .row2{display:flex}
   #filtersBtn{display:inline-flex;margin-left:auto}
   header .meta{row-gap:8px}
-  header .meta .stats{flex-basis:100%;order:3}
   .arc.link{stroke-width:2.4;stroke-opacity:.8}.arc.origin{stroke-width:2;stroke-opacity:.75}.arc.hot{stroke-width:3.4}
   .arc{pointer-events:stroke}
   .country{transition:none}
 }
 @media (max-width:600px){#fs{display:none}header .top{flex-wrap:nowrap}header h1{min-width:0}}
 #toMap{position:fixed;right:14px;bottom:14px;z-index:8;box-shadow:var(--shadow)}
-@media (max-width:900px){#gridp,#camp{padding-bottom:76px}}  /* room for the floating Map button on phones */
 #feed li.more{list-style:none;text-align:center;padding:6px 0 2px}#feed li.more .btn{width:100%;justify-content:center;min-height:44px}
 @media (min-width:901px) and (min-height:521px),(min-width:901px) and (pointer:fine){#toMap{display:none!important}}
 @media (max-width:900px),(max-height:520px) and (pointer:coarse){
@@ -898,6 +901,7 @@ button,a,select,label,.zoomer,.days,.chips,.seg{touch-action:manipulation}
   .rpdots button{min-width:22px;min-height:22px}
 }
 @media (max-width:380px){
+  #phoneIntro span{flex-basis:160px}  /* "Latest events" stays beside the intro instead of taking a row of its own */
   header h1{font-size:19px;gap:6px}header h1 .logo{width:28px;height:28px}
   header .meta .seg button{padding-left:6px;padding-right:6px;font-size:12px}
   .tabs button{font-size:12.5px;padding-left:2px;padding-right:2px}
@@ -1044,8 +1048,19 @@ body[data-view="cams"] aside>*:not(#camp):not(#fault){display:none!important}
 :root:not([data-theme="dark"]) #viewseg{background:rgba(255,255,255,.35)}
 :root:not([data-theme="dark"]) #viewseg button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.16),0 0 0 .5px rgba(0,0,0,.04)}
 :root:not([data-theme="dark"]) #viewseg button:hover:not([aria-pressed="true"]){background:rgba(255,255,255,.5)}
-@media (max-width:900px),(max-height:520px) and (pointer:coarse){header .meta #viewseg{order:1;flex:1 1 0;width:auto;min-width:0;-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media (max-width:900px),(max-height:520px) and (pointer:coarse){
+  /* phones: the view switch has a row of its own, so all five views fit; the counts and Filters share the row under it */
+  header .meta #viewseg{order:0;flex:0 0 100%;min-width:0;-webkit-backdrop-filter:none;backdrop-filter:none}
+  header .meta #viewseg button{flex:1 1 auto}
+  header .meta .stats{order:1;flex:1 1 0;min-width:0}
+  header .meta #filtersBtn{order:2}
+  header .meta .hud{order:3}
+}
+/* a phone on its side is short and wide: the switch keeps its own width and shares the row, leaving the height to the globe */
+@media (max-height:520px) and (pointer:coarse) and (min-width:700px){header .meta #viewseg{flex:0 0 auto}}
 @media (max-width:760px){#viewseg button{padding:8px 13px;font-size:14px}#viewseg .gico{width:14px;height:14px}}
+@media (max-width:600px){header .meta #viewseg button{padding:8px 2px;font-size:clamp(12px,3.3vw,14px)}}
+@media (max-width:430px){#viewseg .gico{display:none}}
 /* ---- v2.30 (owner, 2026-12-22): what matters first. Filters are one button on every screen; My environment sits beside it ---- */
 #filtersBtn{display:inline-flex}#filtersBtn.on{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
 #filtersBtn,#wlOpen{border-radius:999px;white-space:nowrap}
@@ -1072,8 +1087,29 @@ header.glass .row2{display:none}body.filters-open header.glass .row2{display:fle
 @media (max-width:900px),(max-height:520px) and (pointer:coarse){
   #wlOpen{display:none}body.filters-open #wlOpen{display:inline-flex;order:4;flex:1 1 100%;justify-content:center;min-height:40px}
 }
+/* ---- the events written into the page at the build (scripts/home-page.mjs), shown until the data arrives ---- */
+li.pre{list-style:none;display:flex;flex-direction:column;gap:8px;min-width:0;overflow-wrap:anywhere}
+.pre h2{margin:6px 0 0;font:600 13px var(--font-display);letter-spacing:.02em;text-transform:uppercase;color:var(--muted)}
+.pre p{margin:0}
+.pre ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.pre ol li{display:flex;flex-direction:column;gap:3px;min-width:0;padding:10px 12px;border-radius:14px;background:var(--fill);border:1px solid var(--line)}
+.pre ol a{color:var(--ink);font-weight:600;font-size:14px;line-height:1.3;text-decoration:none}
+.pre ol a:hover{color:var(--accent);text-decoration:underline}
+.pre ol p{font-size:13px}
+.pre-count,.pre-meta,.pre-by{color:var(--muted);font-size:12px}
+.pre time{white-space:nowrap}
+.pre nav{display:flex;flex-wrap:wrap;gap:6px}
+.pre nav a{display:inline-flex;align-items:center;min-height:34px;padding:0 13px;border-radius:999px;border:1px solid var(--line);background:var(--fill);color:var(--ink);font-size:12.5px;font-weight:600;text-decoration:none}
+.pre nav a:hover{border-color:var(--accent)}
 </style>
-<link rel="stylesheet" href="rail.css?v=2.32">
+<link rel="stylesheet" href="rail.css?v=2.33">
+<noscript><style>
+.rail .sitenav{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+#stage,.zoomer,header .meta,header .row2,#refresh,#wallBtn,#fs,#keysBtn,#toFeed,#days,#key,.tabs,#listTools,.navbtn{display:none!important}
+html,body{height:auto}body{overflow:auto}
+.ui{position:static;display:flex;flex-direction:column;max-width:860px;margin:0 auto;padding:12px}
+aside .pane{overflow:visible}
+</style></noscript>
 </head>
 <body>
 <div id="stage">
@@ -1120,7 +1156,7 @@ header.glass .row2{display:none}body.filters-open header.glass .row2{display:fle
       </div>
       <button type="button" class="btn ghost sm" id="filtersBtn" aria-expanded="false" aria-controls="chips">Filters</button>
       <button type="button" class="btn ghost sm" id="wlOpen" aria-haspopup="dialog" aria-expanded="false" title="Does this affect me? Describe or drop in what you run: vendors, products, sector, countries.">My environment</button>
-      <div class="stats" id="stats" aria-live="polite">Loading events</div>
+      <div class="stats" id="stats" aria-live="polite"><!--home:stats-->Loading events<!--/home:stats--></div>
       <span class="hud" id="hud">UTC</span>
     </div>
     <div class="row2" data-nosnippet>
@@ -1216,7 +1252,7 @@ header.glass .row2{display:none}body.filters-open header.glass .row2{display:fle
     <div class="note" id="notice" data-nosnippet hidden></div>
     <div class="note" id="fault" data-nosnippet role="alert" hidden></div>
     <div class="pane" id="brief" hidden></div>
-    <ul class="pane" id="feed"></ul>
+    <ul class="pane" id="feed"><!--home:feed--><!--/home:feed--></ul>
     <div class="pane" id="detail" hidden></div>
     <div class="pane" id="kev" hidden></div>
     <div class="pane" id="pat" hidden></div>
@@ -1341,6 +1377,7 @@ header.glass .row2{display:none}body.filters-open header.glass .row2{display:fle
 
 <script src="vendor/d3.min.js"></script>
 <script src="vendor/topojson.min.js"></script>
+<script src="home-lib.js"></script>
 <script src="app.js"></script>
 <script src="nav.js"></script>
 <script src="hoot.js"></script>

@@ -50,7 +50,7 @@
   var cards = [];
   function render(t) {
     var complete = !!(t.prev && t.prev.complete);
-    $("summary").textContent = int0(t.cur.total) + " events from " + fmt(t.cur.from) + " to " + fmt(t.cur.to) + "; " + int0(t.prev.total) + " in the week before.";
+    $("summary").textContent = int0(t.cur.total) + (int0(t.cur.total) === 1 ? " event from " : " events from ") + fmt(t.cur.from) + " to " + fmt(t.cur.to) + "; " + int0(t.prev.total) + " in the week before.";
     if (!complete) {
       var c = $("caveat"); c.hidden = false;
       var ready = new Date(Date.parse(t.collection_started + "T12:00:00Z") + 14 * 864e5).toISOString().slice(0, 10);

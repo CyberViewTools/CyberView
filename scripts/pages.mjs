@@ -16,9 +16,9 @@ export function wasmCsp(csp, wasm) { return wasm ? csp.replace("script-src 'self
 export const CSP = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'none'; object-src 'none'";
 export const LEGAL_PAGES = ["about", "privacy", "terms"];
 // search engines: the pages listed in site/sitemap.xml (written by buildPages), most important first, and the pages
-// kept out of search results (personal account pages; the two "this page moved" stubs carry their own noindex)
+// kept out of search results (none at present; the two "this page moved" stubs carry their own noindex)
 export const SITEMAP = ["", "vulnerabilities.html", "tools.html", "tool-pq.html", "tool-verify.html", "library.html", "trends.html", "tabletop.html", "actors.html", "archive.html", "about.html", "access.html", "privacy.html", "terms.html"];
-export const NOINDEX = ["account", "unsubscribe"];
+export const NOINDEX = [];
 /** The Tools launcher and its app pages: no doc layout, the app styles, their own scripts; a tool page keeps Tools marked in the rail. */
 export const APPS = {
   tools: { app: true, styles: ["apps.css"], scripts: ["tools-hub.js"] },
@@ -107,18 +107,7 @@ export const xLink = () => `<a class="xlink" href="${xUrl()}" target="_blank" re
 const xSheet = () => `<a class="sheetx" href="${xUrl()}" target="_blank" rel="noopener noreferrer"><span class="xmark" aria-hidden="true">X</span>Follow ${xHandle()}</a>`;
 
 export function footer() {
-  return `<footer class="foot"><a href="./">CyberView</a><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="about.html#corrections">Corrections</a><a href="about.html#security">Report a security issue</a><a href="account.html">Account</a><a href="${xUrl()}" target="_blank" rel="noopener noreferrer">X</a></footer>`;
-}
-
-export function accountsConfig() {
-  let a = {};
-  try { a = JSON.parse(readFileSync(join(ROOT, "config", "accounts.json"), "utf8")); } catch { a = {}; }
-  const url = String(a.supabase_url || "").trim(), key = String(a.supabase_anon_key || "").trim();
-  if (url && !/^https:\/\/[a-z0-9]{20}\.supabase\.co$/.test(url)) throw new Error("config/accounts.json: supabase_url must be https://<20-character ref>.supabase.co");
-  if (url && !/^(eyJ[\w-]+\.[\w-]+\.[\w-]+|sb_publishable_[\w-]{20,})$/.test(key)) throw new Error("config/accounts.json: supabase_anon_key must be the public anon (or publishable) key");
-  // refuse a secret key outright: it would bypass row-level security for everyone
-  if (/^sb_secret_/.test(key) || (key.startsWith("eyJ") && /"role"\s*:\s*"service_role"/.test(Buffer.from(key.split(".")[1] || "", "base64url").toString()))) throw new Error("config/accounts.json: that is a SECRET service key; use the public anon key");
-  return { on: !!(url && key), url, key, region: String(a.region || "").slice(0, 40), github: a.github_login === true };
+  return `<footer class="foot"><a href="./">CyberView</a><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="about.html#corrections">Corrections</a><a href="about.html#security">Report a security issue</a><a href="${xUrl()}" target="_blank" rel="noopener noreferrer">X</a></footer>`;
 }
 
 /** Pure: a page title with the site's name after it, unless the title already says CyberView. */
@@ -137,7 +126,7 @@ export function render(name, body, cfg, page = {}) {
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="${wasmCsp(withAnalytics(page.connect ? CSP.replace("connect-src 'self'", `connect-src 'self' ${page.connect}`) : CSP, name + ".html"), page.wasm)}">${(page.meta || []).map(([n, v]) => `\n<meta name="${n}" content="${esc(v)}">`).join("")}
+<meta http-equiv="Content-Security-Policy" content="${wasmCsp(withAnalytics(CSP, name + ".html"), page.wasm)}">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
@@ -241,16 +230,6 @@ export async function buildPages() {
       page = { scripts: ["access.js"] };
     }
     writeFileSync(join(ROOT, "site", `${name}.html`), render(name, body, cfg, page));
-    out.push(`${name}.html`);
-  }
-  // account pages: the only pages allowed to reach Supabase, and only when it is configured
-  const acct = accountsConfig();
-  for (const name of ["account", "unsubscribe"]) {
-    const page = acct.on
-      ? { connect: acct.url, meta: [["cv-supabase-url", acct.url], ["cv-supabase-key", acct.key], ["cv-region", acct.region], ["cv-github", acct.github ? "1" : "0"]],
-          scripts: ["vendor/supabase.min.js", `${name}.js`] }
-      : { meta: [["cv-supabase-url", ""]], scripts: [`${name}.js`] };
-    writeFileSync(join(ROOT, "site", `${name}.html`), render(name, readFileSync(join(ROOT, "pages", `${name}.html`), "utf8"), cfg, page));
     out.push(`${name}.html`);
   }
   // RFC 9116: how to report security problems; expires within a year, refreshed on every build

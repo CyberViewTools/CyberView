@@ -73,7 +73,9 @@ var BASIS={stated:"stated by the source",inferred:"inferred by "+AI_BY,keyword:"
 function basisNote(list,k){var b=k==="layer"?"layerBasis":"secgBasis",c={stated:0,inferred:0,keyword:0};list.forEach(function(e){if(own(c,e[b]))c[e[b]]++;});
   return (k==="layer"?"Attack surface":"Sector")+": "+c.stated+" "+BASIS.stated+", "+c.inferred+" "+BASIS.inferred+", "+c.keyword+" keyword-assigned from the wording (can be wrong).";}
 function basisEl(list,k){var p=el("p","cav basis",basisNote(list,k));p.dataset.basis=k;return p;}
-var BUILD={version:"2.32",date:"2026-12-23"};
+var BUILD={version:"2.33",date:"2026-12-25"};
+/* a page cached from before home-lib.js existed would start without it: load the current page once (no storage used) */
+if(typeof CVHome==="undefined"){try{var navT=performance.getEntriesByType("navigation")[0];if(!navT||navT.type!=="reload")location.reload();}catch(e){}}
 var viz={lane:"layer",mat:"layer"};
 var kev=[],ripples=null;
 function own(o,k){return typeof k==="string"&&Object.prototype.hasOwnProperty.call(o,k);}
@@ -100,6 +102,8 @@ var DTF={day:new Intl.DateTimeFormat(undefined,{month:"short",day:"numeric"}),ti
 function fmtDay(s){return dayMemo[s]||(dayMemo[s]=DTF.day.format(parseDay(s)));}
 function fmtTime(iso){var t=Date.parse(iso);return isFinite(t)?DTF.time.format(new Date(t)):"";}
 function fmtNum(n){return n>=1e9?(n/1e9).toFixed(1).replace(/\.0$/,"")+"B":n>=1e6?(n/1e6).toFixed(1).replace(/\.0$/,"")+"M":n>=1e4?Math.round(n/1e3)+"K":n.toLocaleString();}
+/** "1 event", "2 events": a count with its noun. */
+function nOf(n,one,many){return n+" "+(n===1?one:many||one+"s");}
 function ago(iso){
   var t=Date.parse(iso);if(!isFinite(t))return "";
   var m=Math.max(0,Math.round((Date.now()-t)/60000));
@@ -186,7 +190,7 @@ function cleanCorr(d){
 var CTX_DEFS={
   ioda:{label:"Internet disruptions",what:"Countries where IODA's automated measurements (routing, active probing, Google traffic) saw a drop in the last 24 hours. A signal, not a confirmed outage, and never by itself evidence of an attack.",host:/^https:\/\/ioda\.inetintel\.cc\.gatech\.edu\//},
   gdacs:{label:"Disaster alerts",what:"Significant GDACS alerts, orange and red, of every type (earthquakes, cyclones, floods, volcanoes, wildfires, droughts) active in the last 30 days, each dated and banded by the last 2 / 3 / 7 days. Disasters cause outages and draw scams; they are context, not cyber events.",host:/^https:\/\/www\.gdacs\.org\//},
-  grid:{label:"Power grid outages",what:"Outages and grid emergencies that grid operators report themselves (Hydro-Qu\u00e9bec, BC Hydro, UK Power Networks, Eskom, ERCOT, AEMO): customers without power, load shedding, energy emergencies. Context, not cyber events. The cause is shown as the operator reports it; the larger rings are incidents (5,000 or more customers out in one operator's area, drawn at that area); the small rings are single outages of 100 or more customers, at the place the operator gives. Customers are accounts, not people.",
+  grid:{label:"Power grid outages",what:"Outages and grid emergencies that grid operators report themselves (Hydro-Qu\u00e9bec, BC Hydro, UK Power Networks, Eskom, ERCOT, AEMO): customers without power, load shedding, energy emergencies. Context, not cyber events. The cause is shown as the operator reports it; the larger rings are incidents (5,000 or more customers out in one operator's area, drawn at that area); the small rings are single outages, at the place the operator gives. The Grid view lists every single outage of 100 or more customers; the smallest of them are not drawn. Customers are accounts, not people.",
     host:/^https:\/\/(?:[a-z0-9-]+\.)*(?:hydroquebec\.com|bchydro\.com|ukpowernetworks\.co\.uk|eskom\.co\.za|ercot\.com|aemo\.com\.au|nemweb\.com\.au)(?:\/|$)|^https:\/\/ukpowernetworks\.opendatasoft\.com(?:\/|$)/}
 };
 /* grid cause decisions (scripts/grid-desk.mjs); "attack" wording only where an official source says so */
@@ -291,7 +295,8 @@ function cleanCtx(name,d){
     return {id:str(x.id,40),type:str(x.type,30),level:x.level==="red"?"red":"orange",name:str(x.name,120),country:str(x.country,80),from:str(x.from,19),to:str(x.to,19),days:numIn(x.days,0,366),lat:lat,lng:lng,url:link(x.url)};
   }).filter(Boolean);
   var at=str(d.fetched_at,30);
-  return {source:str(d.source,100),url:link(d.source_url),at:at,ok:d.ok===true,error:str(d.error,60),items:items};
+  var f=name==="grid"&&d.floor&&typeof d.floor==="object"?d.floor:null,fc=f?numIn(f.customers,1,1e8):null;
+  return {source:str(d.source,100),url:link(d.source_url),at:at,ok:d.ok===true,error:str(d.error,60),items:items,floor:fc===null?null:{customers:Math.round(fc),share:numIn(f.share,0,1)||0}};
 }
 /* each grid source's own hosts and required attribution (docs["grid/sources"], from scripts/grid.mjs at build) */
 var gridSrcDoc={},ctxRaw={};
@@ -311,7 +316,7 @@ function cleanGrid(x,link){
   var lat=numIn(x.lat,-90,90),lng=numIn(x.lng,-180,180),geo=lat!==null&&lng!==null,cu=numIn(x.customers,0,1e8),lv=numIn(x.level,0,10);
   var ck=x.checked&&typeof x.checked==="object"?x.checked:null,dec=ck?str(ck.decision,30):"";
   var src=str(x.source,40).toLowerCase(),cc=str(x.country,2).toUpperCase();
-  return {id:str(x.id,120),scope:x.scope==="outage"?"outage":"incident",planned:x.planned===true,source:/^[a-z0-9_-]+$/.test(src)?src:"",kind:own(GRID_KIND,str(x.kind,20))?x.kind:"outage",name:nm,country:/^[A-Z]{2}$/.test(cc)?cc:"",region:str(x.region,80).trim(),
+  return {id:str(x.id,120),scope:x.scope==="outage"?"outage":"incident",planned:x.planned===true,quiet:x.quiet===true,source:/^[a-z0-9_-]+$/.test(src)?src:"",kind:own(GRID_KIND,str(x.kind,20))?x.kind:"outage",name:nm,country:/^[A-Z]{2}$/.test(cc)?cc:"",region:str(x.region,80).trim(),
     customers:cu===null?null:Math.round(cu),level:lv===null?null:Math.round(lv),lat:geo?lat:null,lng:geo?lng:null,approx:x.approx===true,since:str(x.since,30),cause:str(x.cause,120).trim(),
     checked:ck&&own(GRID_DEC,dec)?{decision:dec,summary:str(ck.summary,300).trim(),by:AI_BY}:null,url:own(gridSrcDoc,src)?gridOwnLink(src,x.url):link(x.url),  /* a known source: its own hosts only; otherwise the built-in allowlist */
     /* the operator's feed is not answering (or sends old data): the last figures, labelled with their time */
@@ -320,6 +325,13 @@ function cleanGrid(x,link){
     band:/^[a-z0-9 ,]{1,30}$/i.test(str(x.customers_band,30))?str(x.customers_band,30):""};
 }
 /* plain-text description of one grid incident, shared by the tooltip and the layers list */
+/* which single outages the globe draws is decided at the build (scripts/lib/grid-floor.mjs): these only say it */
+function gridQuiet(list){return list.filter(function(x){return x.quiet&&x.lat!==null;}).length;}
+function gridDrawnText(f){
+  if(!f)return "The globe draws every one with a location.";
+  return "The globe draws every incident, and single outages of "+fmtNum(f.customers)+" or more customers"+(f.share?", of "+Math.round(f.share*1000)/10+"% or more of the operator's customers where that total is known,":"")+" or unusual for this hour of the week.";
+}
+function gridQuietText(n){return fmtNum(n)+" smaller outage"+(n===1?" is":"s are")+" not drawn";}
 function gridCustomers(x){return x.band?x.band+" customers":fmtNum(x.customers)+" customer"+(x.customers===1?"":"s");}
 function gridStale(x){if(!x.stale)return "";var s=x.staleSince&&isFinite(Date.parse(x.staleSince))?fmtTime(x.staleSince)+" ("+ago(x.staleSince)+")":"";return "Figures from "+(s||"the last good collection")+": the operator's feed is not answering or sends old data.";}
 function gridLine(x){
@@ -574,7 +586,7 @@ function gridList(){
   var list=all.filter(gridShown).sort(gridOrder);
   if(gridUi.sel&&!list.some(function(x){return x.id===gridUi.sel;})&&!(gridNews&&gridNews.items.some(function(x){return x.id===gridUi.sel&&gnShown(x);}))){gridUi.sel=null;hideTip();}
   var ni=list.filter(function(x){return x.scope!=="outage";}).length,no=list.length-ni,np=list.filter(function(x){return x.scope==="outage"&&x.planned;}).length;
-  cnt.textContent=list.length?(ni+" incident"+(ni===1?"":"s")+" open (5,000 or more customers in one operator's area, or a grid emergency) · "+no+" single outage"+(no===1?"":"s")+" of 100 or more customers"+(np?" ("+np+" planned work)":"")+". Tap one to find it on the globe."):
+  cnt.textContent=list.length?(ni+" incident"+(ni===1?"":"s")+" open (5,000 or more customers in one operator's area, or a grid emergency) · "+no+" single outage"+(no===1?"":"s")+" of 100 or more customers"+(np?" ("+np+" planned work)":"")+". "+(gridQuiet(list)?gridDrawnText(ctx.grid.floor)+" "+gridQuietText(gridQuiet(list))+"; "+(gridQuiet(list)===1?"it is":"they are")+" still listed here. ":"")+"Tap one to find it on the globe."):
     all.length?"Nothing matches this filter.":"No operator reports an outage of 100 or more customers right now.";
   var cap=gridUi.all?list.length:60;
   list.slice(0,cap).forEach(function(x){ul.appendChild(gridRow(x));});
@@ -763,7 +775,7 @@ function camCard(list){
   var head=el("div","camhead"),ttl=el("h3");head.appendChild(ttl);
   var x=el("button","camx","×");x.type="button";x.setAttribute("aria-label","Close camera");x.addEventListener("click",camClose);head.appendChild(x);k.appendChild(head);
   if(list.length>1){
-    ttl.textContent=fmtNum(list.length)+" cameras here";
+    ttl.textContent=fmtNum(list.length)+" camera"+(list.length===1?"":"s")+" here";
     var ul=el("ul","camlist");
     list.slice(0,12).forEach(function(c){var li=el("li"),b=el("button","camlink",c.name);b.type="button";b.addEventListener("click",function(){camCard([c]);});li.appendChild(b);
       li.appendChild(el("span","muted"," · "+(cams.data.sources[c.src]||{}).name));ul.appendChild(li);});
@@ -825,7 +837,7 @@ function camPanel(){
   var d=cams.data,at=$("cAt"),cnt=$("cCount"),ul=$("cRows"),sel=$("cSrc"),srcUl=$("cSrcList");if(!ul)return;
   ul.textContent="";
   if(!d){at.textContent="";cnt.textContent=cams.failed?"The camera list is not available right now.":"Loading the camera list";return;}
-  at.textContent=d.at?"Camera list from "+ago(d.at)+" · "+fmtNum(d.items.length)+" cameras":fmtNum(d.items.length)+" cameras";
+  at.textContent=d.at?"Camera list from "+ago(d.at)+" · "+fmtNum(d.items.length)+" camera"+(d.items.length===1?"":"s"):fmtNum(d.items.length)+" camera"+(d.items.length===1?"":"s");
   var keys=Object.keys(d.sources),skey=keys.join(",");
   if(sel.dataset.k!==skey){sel.dataset.k=skey;while(sel.options.length>1)sel.remove(1);
     keys.forEach(function(k){var s=d.sources[k],o=el("option",null,(s.country||s.name)+" · "+s.name+" ("+fmtNum(s.count)+")");o.value=k;sel.appendChild(o);});sel.value=camUi.src;}
@@ -843,7 +855,7 @@ function camPanel(){
     keys.forEach(function(k){var s=d.sources[k],li=el("li"),h=s.ok?"live":"stale";
       var top=el("div","gr1");if(s.page){var a=el("a","gop",s.name);a.href=safeUrl(s.page);a.target="_blank";a.rel="noopener noreferrer";top.appendChild(a);}else top.appendChild(el("span","gop",s.name));
       top.appendChild(el("span","lh h-"+h,s.ok?"Live":"Last fetch failed"));li.appendChild(top);
-      li.appendChild(el("div","gplace",(s.operator?s.operator+" · ":"")+(s.country||"")+" · "+fmtNum(s.count)+" cameras"));
+      li.appendChild(el("div","gplace",(s.operator?s.operator+" · ":"")+(s.country||"")+" · "+fmtNum(s.count)+" camera"+(s.count===1?"":"s")));
       if(s.attribution)li.appendChild(el("small","camattr",s.attribution));
       srcUl.appendChild(li);});}
 }
@@ -868,7 +880,7 @@ function renderLayers(){
     b.appendChild(el("span","n",c?String(c.items.length):"0"));
     b.addEventListener("click",function(){ctxOn[k]=!ctxOn[k];render();renderLayers();});
     r.appendChild(b);r.appendChild(el("span","lh h-"+h.k,h.t));box.appendChild(r);
-    box.appendChild(el("p","lnote",def.what));
+    box.appendChild(el("p","lnote",def.what+(k==="grid"&&c&&c.floor?" "+gridDrawnText(c.floor):"")));
     if(c&&c.items.length&&ctxOn[k]&&k==="grid"){
       var gl=el("ul","llist grid"),incs=c.items.filter(function(x){return x.scope!=="outage";}),outs=c.items.filter(function(x){return x.scope==="outage";});
       if(!incs.length)gl.appendChild(el("li","muted","No operator region has 5,000 or more customers out (no incident open)."));
@@ -883,9 +895,10 @@ function renderLayers(){
       if(incs.length>5)gl.appendChild(el("li","muted","and "+(incs.length-5)+" more incidents on the globe"));
       if(outs.length){
         var np=outs.filter(function(x){return x.planned;}).length;
-        gl.appendChild(el("li","ghead",fmtNum(outs.length)+" single outage"+(outs.length===1?"":"s")+" of 100 or more customers"+(np?" ("+np+" planned work)":"")+", the smaller rings:"));
+        gl.appendChild(el("li","ghead",fmtNum(outs.length)+" single outage"+(outs.length===1?"":"s")+" of 100 or more customers"+(np?" ("+np+" planned work)":"")+", largest first:"));
         outs.slice(0,5).forEach(gridLi);
-        if(outs.length>5)gl.appendChild(el("li","muted","and "+(outs.length-5)+" more on the globe"));
+        if(outs.length>5)gl.appendChild(el("li","muted","and "+(outs.length-5)+" more in the Grid view"));
+        if(gridQuiet(outs))gl.appendChild(el("li","muted",gridQuietText(gridQuiet(outs))+"."));
       }
       box.appendChild(gl);
     }else if(c&&c.items.length&&ctxOn[k]){
@@ -957,9 +970,8 @@ function clean(id,d){
     tags:(Array.isArray(d.tags)?d.tags:[]).map(function(c){return str(c,28).toLowerCase();}).filter(Boolean).slice(0,6),
     records:typeof d.records_affected==="number"&&isFinite(d.records_affected)&&d.records_affected>0?Math.round(d.records_affected):0,
     sources:sources,val:v,firstSeen:str(d.first_seen,30),updated:str(d.updated_at,30),tb:str(d.time_basis,20)};
-  var ot=Date.parse(str(d.occurred_at,40));e.hasTime=isFinite(ot);e.t=e.hasTime?ot:parseDay(date).getTime();
-  var ok=e.status==="confirmed"||e.status==="official";
-  e.conf=!v?(e.status==="claimed"?1:0):v.state==="corroborated"?(ok?3:e.status==="developing"?2:1):v.state==="single_source"?(e.status==="claimed"?1:2):1;
+  e.hasTime=isFinite(Date.parse(str(d.occurred_at,40)));e.t=CVHome.timeOf(str(d.occurred_at,40),date);
+  e.conf=CVHome.confOf(e.status,v&&v.state);
   e.ci=CI.test(e.sector+" "+e.tags.join(" "));
   e.isNew=isFinite(Date.parse(e.firstSeen))&&Date.now()-Date.parse(e.firstSeen)<3*3600e3;
   e.action=str(d.action,300);e.plain=str(d.plain,260);e.exec=str(d.exec,180);
@@ -1023,22 +1035,16 @@ function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=c
 function confEl(e){var c=el("span","conf c"+e.conf);c.title="Confidence: "+CONF[e.conf];for(var i=0;i<3;i++)c.appendChild(el("i"));c.appendChild(document.createTextNode(CONF[e.conf]+" confidence"));return c;}
 /* how many publishers an event rests on, on every card; one source is drawn dashed so it is seen before it is relied on */
 function srcEl(e){var n=e.np||1,one=n>1&&!!e.val&&e.val.state==="single_source",own1=n===1&&e.tier==="primary",
-  c=el("span","srcn"+((n>1&&!one)||own1?"":" one"),one?n+" links, 1 source":own1?"1 primary source":n===1?"1 source":n+" sources");
+  c=el("span","srcn"+((n>1&&!one)||own1?"":" one"),CVHome.sourceLabel(e));
   c.title=(one?"The check counts these links as one independent source: ":own1?"The organization's or agency's own statement: ":n===1?"Only one publisher so far: ":"")+e.sources.map(function(x){return x.name;}).join(", ")+(e.tier?" · "+TIER[e.tier]:"");return c;}
 var toastT=0;
 function toast(msg){var t=$("toast");t.textContent=msg;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(function(){t.hidden=true;},4200);}
 
 /* ---------- filtering ---------- */
-function priOf(e){
-  var s=e.severity*20;
-  if(e.wl)s+=60;if(e.hp.length)s+=45;if(e.kev)s+=15;if(e.tags.indexOf("zero-day")>=0)s+=15;if(e.epss>=.5)s+=10;
-  if(e.status==="claimed")s-=30;else if(e.conf>=3)s+=6;
-  if(e.action)s+=5;if(e.category==="incident"||e.category==="vuln")s+=8;if(e.category==="outage")s+=4;
-  var age=isFinite(e.t)?(Date.now()-e.t)/864e5:7;
-  return s-Math.min(7,Math.max(0,age))*4;
-}
+/* ranking, "high priority" and "What matters now" live in home-lib.js, which also writes them into the deployed home page */
+function priOf(e){return CVHome.priority(e,Date.now());}
 /* high priority: attackers are using it now, or it is top severity (e.hp, decided at the build with its reasons), or it matches the visitor's own list */
-function urgent(e){return e.status!=="claimed"&&(e.hp.length>0||(e.wl&&e.severity>=2));}
+function urgent(e){return CVHome.urgent(e);}
 function whyHigh(e){return e.hp.concat(e.wl&&e.status!=="claimed"&&e.severity>=2?["Matches your environment"]:[]);}
 function nav(d){
   var list=lastList;if(!list.length)return;
@@ -1048,7 +1054,7 @@ function nav(d){
   select(list[n].id,true);
 }
 /* "N days" is today and the N-1 calendar days before it, on the map, the day bars and the counts alike */
-function inWindow(e){return e.date>=ymd(daysAgo(state.win-1))&&e.date<=ymd(daysAgo(-1));}
+function inWindow(e){return CVHome.inWindow(e.date,state.win,Date.now());}
 function matchQ(e){
   if(!state.q)return true;
   var hay=[e.title,e.org,e.country,e.place,e.sector,e.actor,e.summary,e.cves.join(" "),e.tags.join(" ")].join(" ").toLowerCase();
@@ -1067,11 +1073,11 @@ function lensOk(e){return state.lens==="all"||!own(LENS,state.lens)||LENS[state.
 function base(all){var only=state.wlOnly&&wl.terms.length>0;return events.filter(function(e){return inWindow(e)&&matchQ(e)&&matchStatus(e)&&e.severity>=state.sev&&lensOk(e)&&(!only||e.wl)&&(all||(claimOk(e)&&routineOk(e)));});}
 function scoped(){return base().filter(function(e){return state.cats.has(e.category)&&(!state.country||normC(e.country)===state.country);});}
 function visible(){
-  var cmp={new:function(a,b){return a.date<b.date?1:a.date>b.date?-1:(b.t-a.t)||b.severity-a.severity;},
+  var cmp={new:CVHome.byNewest,
     sev:function(a,b){return b.severity-a.severity||(a.date<b.date?1:-1);},
     upd:function(a,b){return (b.updated||"").localeCompare(a.updated||"")||(a.date<b.date?1:-1);},
     rec:function(a,b){return b.records-a.records||b.severity-a.severity;},
-    pri:function(a,b){return b.pri-a.pri||(a.date<b.date?1:-1);},
+    pri:CVHome.byPriority,
     risk:function(a,b){return (b.kev-a.kev)||(b.epss-a.epss)||(b.cvss-a.cvss)||b.severity-a.severity||(a.date<b.date?1:-1);}}[state.sort];
   var cp=curPattern();
   return scoped().filter(function(e){e.pri=priOf(e);return (!state.day||e.date===state.day)&&(!state.spot||state.spot.indexOf(e.id)>=0)&&(!cp||cp.ids.indexOf(e.id)>=0);})
@@ -1080,8 +1086,10 @@ function visible(){
 
 /* ---------- header ---------- */
 function renderStats(list){
-  var s=$("stats");s.textContent="";
+  var s=$("stats");
   $("live").className="live"+(unavailable||stale||freshness()?" off":"");
+  if(!loaded&&!unavailable&&s.querySelector(".pre"))return;
+  s.textContent="";
   if(!loaded){s.textContent=unavailable?"Live data unavailable":"Loading events";return;}
   var mapped=list.filter(function(e){return e.lat!==null;}).length;
   s.appendChild(el("b",null,String(list.length)));s.appendChild(document.createTextNode(" events · "));
@@ -1162,7 +1170,7 @@ function renderDays(){
   days.forEach(function(d,i){
     var btn=el("button","day"+(state.day&&state.day!==d?" dim":""));btn.type="button";
     btn.setAttribute("aria-pressed",state.day===d?"true":"false");
-    btn.setAttribute("aria-label",counts[i]+" events on "+fmtDay(d));
+    btn.setAttribute("aria-label",nOf(counts[i],"event")+" on "+fmtDay(d));
     btn.appendChild(el("span","cnt",String(counts[i])));
     var bar=el("span","bar");bar.style.height=Math.round(counts[i]/max*34)+"px";btn.appendChild(bar);
     btn.appendChild(el("span","lab",i===days.length-1?"Today":parseDay(d).toLocaleDateString(undefined,{weekday:"short",day:"numeric"})));
@@ -1200,7 +1208,7 @@ function card(e,open){
   if(where)sub.appendChild(el("span",null,where));
   if(e.hp.length)sub.appendChild(el("span","pill hp","High priority"));
   if(e.wl)sub.appendChild(el("span","pill wl","Matches your environment"));
-  if(e.records)sub.appendChild(el("span","pill mute",fmtNum(e.records)+" records"));
+  if(e.records)sub.appendChild(el("span","pill mute",fmtNum(e.records)+" record"+(e.records===1?"":"s")));
   if(e.isNew)sub.appendChild(el("span","pill new","New"));
   if(e.status==="claimed"||e.status==="developing")sub.appendChild(el("span","pill warn",STATUS[e.status]));
   if(e.kev)sub.appendChild(el("span","pill kev","Known exploited"));
@@ -1400,7 +1408,7 @@ function renderBrief(){
 }
 function renderScope(){
   var parts=[];
-  if(state.spot)parts.push(state.spot.label||(state.spot.length+" events at one spot"));
+  if(state.spot)parts.push(state.spot.label||(nOf(state.spot.length,"event")+" at one spot"));
   if(state.country){var m=events.find(function(e){return normC(e.country)===state.country;});parts.push("Country: "+(m?m.country:state.country));}
   if(state.day)parts.push(fmtDay(state.day));
   var cp=curPattern();if(cp)parts.push("Pattern: "+cp.title);
@@ -1431,6 +1439,8 @@ function archHint(f){
   });
 }
 function renderFeed(list){
+  /* the events written into this page at the build (li.pre) stay on screen until the data arrives, then are replaced whole */
+  if(!loaded&&$("feed").querySelector("li.pre"))return;
   var f=$("feed"),ae=document.activeElement,typing=ae&&ae.id==="reportText"&&!ae.readOnly,ss=typing?ae.selectionStart:0;
   var key=[state.win,state.sev,Array.from(state.cats).join(","),state.lens,state.status,state.sort,state.q,state.day,state.spot&&state.spot.length,state.country,state.pattern,state.claims,state.routine,state.wlOnly].join("|");
   var anchor=null,ft=0;
@@ -1475,7 +1485,7 @@ function justIn(list){
   var added=fresh.filter(function(e){return e.date>=newDay;}).sort(function(a,b){return Date.parse(b.firstSeen)-Date.parse(a.firstSeen);}).slice(0,4);
   var late=fresh.filter(function(e){return e.date<newDay&&e.status!=="claimed";}).length;
   var dev=devWire.filter(function(x){return Date.now()-Date.parse(x.at)<36*3600e3;});
-  var top=list.filter(urgent).slice(0,5);
+  var top=CVHome.whatMatters(list);
   if(!added.length&&!dev.length&&!late&&!top.length)return null;
   var li=el("li","justin");
   if(top.length){
@@ -1696,13 +1706,13 @@ function histBlock(){
     var hgt=Math.max(1.5,x.n/max*Ht),r=document.createElementNS(NS,"rect");
     r.setAttribute("x",(i*step+1).toFixed(1));r.setAttribute("y",(Ht-hgt).toFixed(1));r.setAttribute("width",bw.toFixed(1));r.setAttribute("height",hgt.toFixed(1));r.setAttribute("rx",Math.min(3,bw/2));
     r.setAttribute("class","hb"+(i>=n-7?" wk":""));
-    var t=document.createElementNS(NS,"title");t.textContent=fmtDay(x.d)+": "+x.n+" events";r.appendChild(t);s.appendChild(r);
+    var t=document.createElementNS(NS,"title");t.textContent=fmtDay(x.d)+": "+nOf(x.n,"event");r.appendChild(t);s.appendChild(r);
   });
   var l=document.createElementNS(NS,"line");l.setAttribute("class","hbl");l.setAttribute("x1",0);l.setAttribute("x2",Wd);l.setAttribute("y1",Ht+.5);l.setAttribute("y2",Ht+.5);s.appendChild(l);
   var top=el("div","hax");top.appendChild(el("span",null,"events per day, peak "+max));top.appendChild(el("span",null,"dark = last 7 days"));b.appendChild(top);
   b.appendChild(s);
   var ax=el("div","hax");ax.appendChild(el("span",null,fmtDay(hist[0].d)));ax.appendChild(el("span",null,fmtDay(hist[n-1].d)));b.appendChild(ax);
-  b.appendChild(el("p",null,"This week: "+wsum+" events. Prior "+(prior.length>=15?"3-week":prior.length+"-day")+" average: "+pavg+" per week."));
+  b.appendChild(el("p",null,"This week: "+nOf(wsum,"event")+". Prior "+(prior.length>=15?"3-week":prior.length+"-day")+" average: "+pavg+" per week."));
   return b;
 }
 function setTab(t){
@@ -1723,7 +1733,7 @@ function renderPatterns(){
   analysis.patterns.forEach(function(p){
     var have=p.ids.filter(function(i){return byId[i];});
     var c=el("div","pcard"+(state.pattern===p.id?" on":""));
-    var hd=el("div","meta");hd.appendChild(el("span","pk "+p.kind,KIND[p.kind]));hd.appendChild(el("span",null,"confidence "+CONF[p.conf].toLowerCase()));hd.appendChild(el("span",null,have.length+" events"));
+    var hd=el("div","meta");hd.appendChild(el("span","pk "+p.kind,KIND[p.kind]));hd.appendChild(el("span",null,"confidence "+CONF[p.conf].toLowerCase()));hd.appendChild(el("span",null,nOf(have.length,"event")));
     c.appendChild(hd);c.appendChild(el("h3",null,p.title));c.appendChild(el("p",null,p.narrative));
     if(p.caveat)c.appendChild(el("p","cav",p.caveat));
     var seq=(p.chain.length?p.chain:have.slice().sort(function(a,b){return byId[a].t-byId[b].t;})).filter(function(i){return byId[i];});
@@ -1805,11 +1815,16 @@ svg.on("click.dbl",function(ev){
 });
 svg.on("dblclick.spot",function(ev){ev.preventDefault();});  /* no text selection on a double-click */
 function layout(){
-  var r=$("stage").getBoundingClientRect();W=Math.max(200,r.width);H=Math.max(160,r.height);
   wide=!(window.matchMedia&&matchMedia("(max-width:900px),(max-height:520px) and (pointer:coarse)").matches);
   var hh=document.querySelector("header.glass").getBoundingClientRect().height,dh=$("days").getBoundingClientRect().height;
+  /* before the stage is measured: on phones its height depends on the header's */
   document.documentElement.style.setProperty("--hdr",hh+"px");
-  var x0=wide?60:8,y0=wide?hh+34:8,x1=wide?W-430-34:W-8,y1=wide?H-dh-34:H-8;
+  var r=$("stage").getBoundingClientRect();W=Math.max(200,r.width);H=Math.max(160,r.height);
+  /* on phones the markers on the globe's rim must stay inside the panel: inset it by the largest marker (cluster 18px, its ring 3.5px, a margin) */
+  var pad=26,x0=wide?60:pad,y0=wide?hh+34:pad,x1=wide?W-430-34:W-pad,y1=wide?H-dh-34:H-pad;
+  if(!wide&&!wall.on){  /* and it stays clear of the zoom buttons in the bottom left corner, when it would reach them */
+    var zm=document.querySelector("#stage .zoomer"),zr=zm.offsetLeft+zm.offsetWidth,zt=zm.offsetTop,rad=Math.min(x1-x0,y1-y0)/2;
+    if(Math.hypot(W/2-zr,zt-(y0+y1)/2)<rad)y1=Math.min(y1,zt-4);}
   if(wall.on){x0=W>900?W*.2:16;x1=W>900?W*.8:W-16;y0=W>900?96:200;y1=H-(W>900?150:250);}
   if(x1-x0<160){x0=8;x1=W-8;} if(y1-y0<120){y0=8;y1=H-8;}
   FX=(x0+x1)/2;FY=(y0+y1)/2;FW=x1-x0;FH=y1-y0;
@@ -2094,7 +2109,7 @@ function shade(){
     d3.select(this).classed("has",c>0).classed("on",state.country===n)
       .style("fill",c?"color-mix(in srgb,var(--accent) "+Math.min(46,10+c*6)+"%,var(--land))":null);
     var dx=dis.get(f.properties.name.toLowerCase());d3.select(this).classed("dis",!!dx);
-    d3.select(this).select("title").text(f.properties.name+(c?": "+c+" events":"")+(dx?" · internet disruption signal in the last 24 h (IODA: "+dx.signals.join(", ")+"; not an attack report)":""));
+    d3.select(this).select("title").text(f.properties.name+(c?": "+nOf(c,"event"):"")+(dx?" · internet disruption signal in the last 24 h (IODA: "+dx.signals.join(", ")+"; not an attack report)":""));
   });
 }
 function clusters(list){
@@ -2230,7 +2245,7 @@ function vizShape(v,list){
   var anchor=head?head.nextSibling:v.firstChild;
   if(takes.length){var box=el("section","vtake");box.appendChild(el("h3",null,"In short"));var ul=el("ul");
     takes.forEach(function(t){var li=el("li");li.appendChild(el("span",null,t[1]));if(t[0]>=0&&bodies[t[0]]){var jb=el("button","linkbtn","See "+(names[t[0]]||"section").toLowerCase());jb.type="button";jb.addEventListener("click",function(){go(t[0]);});li.appendChild(jb);}ul.appendChild(li);});
-    box.appendChild(ul);box.appendChild(el("p","cav","Computed from the "+list.length+" events in this view; change the filters and it changes with them."));v.insertBefore(box,anchor);}
+    box.appendChild(ul);box.appendChild(el("p","cav","Computed from the "+nOf(list.length,"event")+" in this view; change the filters and it changes with them."));v.insertBefore(box,anchor);}
   v.insertBefore(nav,anchor);
 }
 function renderViz(list){
@@ -2261,7 +2276,7 @@ function vizTime(v,list){
   if(base){sv.append("line").attr("class","gl ref").attr("x1",LW).attr("x2",W0).attr("y1",y(base.m)).attr("y2",y(base.m));
     sv.append("text").attr("class","ax").attr("x",LW-8).attr("y",y(base.m)+3.5).attr("text-anchor","end").text("typical day "+base.m.toFixed(1));}
   per.forEach(function(p){var cx=X(p.d)+CW/2,x=cx-BW/2,top=y(p.t),hgt=TH-top,r=Math.min(4,hgt),hot=base&&p.t>base.m+2*base.sd;
-    var g=sv.append("g").attr("class","col"+(state.day&&state.day!==p.d?" off":"")).attr("tabindex",0).attr("role","button").attr("aria-label",p.t+" events on "+fmtDay(p.d)+(hot?", unusually high":""));
+    var g=sv.append("g").attr("class","col"+(state.day&&state.day!==p.d?" off":"")).attr("tabindex",0).attr("role","button").attr("aria-label",nOf(p.t,"event")+" on "+fmtDay(p.d)+(hot?", unusually high":""));
     g.append("rect").attr("class","hit").attr("x",X(p.d)+2).attr("y",8).attr("width",CW-4).attr("height",TH+12).attr("rx",6);
     if(p.t)g.append("path").attr("class","bar").attr("d","M"+x+","+TH+"V"+(top+r)+"q0,"+(-r)+" "+r+","+(-r)+"h"+(BW-2*r)+"q"+r+",0 "+r+","+r+"V"+TH+"Z");
     g.append("text").attr("x",cx).attr("y",top-6).attr("text-anchor","middle").attr("font-size",11.5).attr("font-weight",600).text(p.t+(hot?" ▲":""));
@@ -2297,12 +2312,12 @@ function vizTime(v,list){
       var rowsN=Math.ceil(slots/cols),used=Math.min(cols,slots),x0=X(d)+(CW-used*PITCH)/2+PITCH/2,y0=g.y+(g.h-rowsN*PITCH)/2+PITCH/2;
       show.forEach(function(e,i){evGlyph(sw,e,x0+(i%cols)*PITCH,y0+Math.floor(i/cols)*PITCH,true);});
       if(over){var i2=show.length,mx=x0+(i2%cols)*PITCH,my=y0+Math.floor(i2/cols)*PITCH,lab=g.l[1].split(":")[0]+" · "+fmtDay(d);
-        var mg=sw.append("g").attr("class","ev").attr("tabindex",0).attr("role","button").attr("aria-label",over+" more events, "+lab).attr("transform","translate("+mx+","+my+")");
+        var mg=sw.append("g").attr("class","ev").attr("tabindex",0).attr("role","button").attr("aria-label",nOf(over,"more event","more events")+", "+lab).attr("transform","translate("+mx+","+my+")");
         mg.append("rect").attr("x",-9).attr("y",-8).attr("width",PITCH+1).attr("height",16).attr("rx",8).attr("fill","var(--solid)").style("stroke","var(--muted)").style("stroke-width",1);
         mg.append("text").attr("x",.5).attr("y",3.5).attr("text-anchor","middle").attr("font-size",9.5).attr("font-weight",700).text("+"+over);
         var go=function(){pickSet(c.map(function(e){return e.id;}),lab);};
         mg.on("click",go).on("keydown",function(ev){if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();go();}})
-          .on("pointerenter",function(ev){tipAt(ev,c.length+" events",lab+" · select to list them all");}).on("pointerleave",hideTip);}
+          .on("pointerenter",function(ev){tipAt(ev,nOf(c.length,"event"),lab+" · select to list them all");}).on("pointerleave",hideTip);}
     });
   });
   if(viz.lane!=="type")s2.appendChild(basisEl(geo.reduce(function(a,g){return a.concat(g.evs);},[]),viz.lane==="layer"?"layer":"secg"));
@@ -2355,13 +2370,13 @@ function vizCorr(v,list){
         var x0=cx[pr[0]]+NW,x1=cx[pr[1]],mx2=(x0+x1)/2;
         var dd="M"+x0+","+y0+"C"+mx2+","+y0+" "+mx2+","+y1+" "+x1+","+y1+"L"+x1+","+(y1+th2)+"C"+mx2+","+(y1+th2)+" "+mx2+","+(y0+th)+" "+x0+","+(y0+th)+"Z";
         var lab=l.s.label+" → "+l.d.label,go=function(){pickSet(l.evs.map(function(x){return x.e.id;}),lab);};
-        sf2.append("path").attr("class","rib").attr("d",dd).attr("tabindex",0).attr("role","button").attr("aria-label",lab+": "+l.evs.length+" events")
+        sf2.append("path").attr("class","rib").attr("d",dd).attr("tabindex",0).attr("role","button").attr("aria-label",lab+": "+nOf(l.evs.length,"event"))
           .on("click",go).on("keydown",function(ev){if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();go();}})
           .on("pointerenter",function(ev){tipAt(ev,lab,l.evs.length+(l.evs.length===1?" event":" events"));}).on("pointerleave",hideTip);});
       src.forEach(function(s){s.so=0;});dst.forEach(function(d){d.to=0;});});
     colsN.forEach(function(col,ci){col.forEach(function(n){sf2.append("rect").attr("class","nd").attr("x",cx[ci]).attr("y",n.y).attr("width",NW).attr("height",n.h).attr("rx",3);
       if(n.h>=9||col.length<7)sf2.append("text").attr("class","ndl").attr("x",ci===0?cx[ci]-7:cx[ci]+NW+7).attr("y",n.y+n.h/2+4).attr("text-anchor",ci===0?"end":"start").text((ci===1?"":"")+n.label+" · "+n.n);});});
-    sf.appendChild(el("p","cav","Based on "+fe.length+" technical events that carry one of the six most common threat tags; each event is counted once, under its most common tag. Policy, enforcement and business news is left out. Thin bands are anecdotes."));
+    sf.appendChild(el("p","cav","Based on "+nOf(fe.length,"technical event")+" that "+(fe.length===1?"carries":"carry")+" one of the six most common threat tags; each event is counted once, under its most common tag. Policy, enforcement and business news is left out. Thin bands are anecdotes."));
     sf.appendChild(basisEl(fe.map(function(x){return x.e;}),"layer"));sf.appendChild(basisEl(fe.map(function(x){return x.e;}),"secg"));}
   v.appendChild(sf);
   /* 1. chains */
@@ -2396,10 +2411,10 @@ function vizCorr(v,list){
     days.forEach(function(d){if(d===today)sg.append("rect").attr("class","today").attr("x",X(d)).attr("y",14).attr("width",CW).attr("height",sh-14).attr("rx",6);
       sg.append("text").attr("class","ax").attr("x",X(d)+CW/2).attr("y",10).attr("text-anchor","middle").text(d===today?"Today":parseDay(d).toLocaleDateString(undefined,{weekday:"short",day:"numeric"}));});
     gs.forEach(function(g,i){var yy=16+i*RH,lab=g.type+": "+g.name;
-      var hit=sg.append("g").attr("class","ev").attr("tabindex",0).attr("role","button").attr("aria-label",lab+", "+g.evs.length+" events");
+      var hit=sg.append("g").attr("class","ev").attr("tabindex",0).attr("role","button").attr("aria-label",lab+", "+nOf(g.evs.length,"event"));
       hit.append("rect").attr("class","lane").attr("x",0).attr("y",yy).attr("width",W0).attr("height",RH-4).attr("rx",8);
       hit.append("text").attr("class","lbl").attr("x",10).attr("y",yy+12).attr("font-size",11.5).text(lab.length>36?lab.slice(0,35)+"…":lab);
-      hit.append("text").attr("class","sublbl").attr("x",10).attr("y",yy+23).text(g.evs.length+" events · "+g.orgs+(g.orgs===1?" organization":" organizations"));
+      hit.append("text").attr("class","sublbl").attr("x",10).attr("y",yy+23).text(nOf(g.evs.length,"event")+" · "+g.orgs+(g.orgs===1?" organization":" organizations"));
       var go=function(){pickSet(g.evs.map(function(e){return e.id;}),lab);};
       hit.on("click",go).on("keydown",function(ev){if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();go();}});
       days.forEach(function(d){var c=g.evs.filter(function(e){return e.date===d;});var x0=X(d)+CW/2-(c.length-1)*7.5;
@@ -2426,12 +2441,12 @@ function vizCorr(v,list){
       var rc=g.append("rect").attr("class","cell"+(c.hot?" hot":"")).attr("x",x).attr("y",yy).attr("width",cw2-4).attr("height",chh-4).attr("rx",6)
         .attr("fill",c.n?"color-mix(in srgb,var(--accent) "+Math.round(12+58*c.n/mxc)+"%,transparent)":"transparent");
       if(c.n){g.append("text").attr("class","cellt").attr("x",x+(cw2-4)/2).attr("y",yy+(chh-4)/2).text(c.n+(c.hot?" ▲":""));
-        rc.attr("tabindex",0).attr("role","button").attr("aria-label",c.r.n+" and "+c.t+": "+c.n+" events");
+        rc.attr("tabindex",0).attr("role","button").attr("aria-label",c.r.n+" and "+c.t+": "+nOf(c.n,"event"));
         var go=function(){pickSet(c.ids.map(function(e){return e.id;}),c.r.n+" × "+c.t);};
         rc.on("click",go).on("keydown",function(ev){if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();go();}})
-          .on("pointerenter",function(ev){tipAt(ev,c.r.n+" × "+c.t,c.n+" of "+c.r.evs.length+" events in this row"+(c.n>=3?" · "+c.lift.toFixed(1)+"× the rate expected by chance":" · too few to compare"));}).on("pointerleave",hideTip);}
+          .on("pointerenter",function(ev){tipAt(ev,c.r.n+" × "+c.t,c.n+" of "+nOf(c.r.evs.length,"event")+" in this row"+(c.n>=3?" · "+c.lift.toFixed(1)+"× the rate expected by chance":" · too few to compare"));}).on("pointerleave",hideTip);}
       else rc.style("cursor","default");});
-    s2.appendChild(el("p","cav","▲ and a dark outline mark a combination seen at least 1.5 times more often than its row and column totals alone would predict, counted only where there are 3 or more events. With "+N+" tagged events this is a pointer for where to look, not a statistical finding. Rows: "+basisNote(rws.reduce(function(a,r){return a.concat(r.evs);},[]),viz.mat==="layer"?"layer":"secg")+(hot?"":" No combination clears that bar in this view.")));}
+    s2.appendChild(el("p","cav","▲ and a dark outline mark a combination seen at least 1.5 times more often than its row and column totals alone would predict, counted only where there are 3 or more events. With "+N+" tagged event"+(N===1?"":"s")+" this is a pointer for where to look, not a statistical finding. Rows: "+basisNote(rws.reduce(function(a,r){return a.concat(r.evs);},[]),viz.mat==="layer"?"layer":"secg")+(hot?"":" No combination clears that bar in this view.")));}
   v.appendChild(s2);
 }
 
@@ -2555,7 +2570,7 @@ function drawGrid(){
   if(gv)selShow=drawGridNews();
   if((!ctxOn.grid&&!gv)||!ctx.grid){if(selShow)selShow();return;}
   ctx.grid.items.slice().reverse().forEach(function(x){
-    if(x.lat===null||(gv&&!gridShown(x)))return;var p=proj(x.lng,x.lat);if(!p)return;var px=T.applyX(p[0]),py=T.applyY(p[1]),r=gridR(x);
+    if(x.lat===null||(gv&&!gridShown(x))||(x.quiet&&!(gv&&gridUi.sel===x.id)))return;var p=proj(x.lng,x.lat);if(!p)return;var px=T.applyX(p[0]),py=T.applyY(p[1]),r=gridR(x);
     var gn=gridNotes(x),head=x.name,body=gridLine(x)+(x.approx?" \u00b7 drawn at the operator's area":"")+(gn.length?" \u00b7 "+gn.join(" \u00b7 "):"")+(x.checked?" \u00b7 "+gridChecked(x):"")+" \u00b7 context, not a cyber event";
     var g=gMarks.append("g").attr("class","gridm"+(x.scope==="outage"?" out":"")+(x.approx?" approx":"")).attr("transform","translate("+px+","+py+")").attr("tabindex",0)
       .attr("aria-label",x.name+", power grid "+GRID_KIND[x.kind]+" (context, not a cyber event)"+(x.url?" (opens the operator's page)":""));
@@ -2608,7 +2623,7 @@ function drawMarks(){
     }else{
       var ids=c.items.map(function(p){return p.e.id;});
       var has=(state.sel&&ids.indexOf(state.sel)>=0)||(wall.on&&wall.focus&&ids.indexOf(wall.focus)>=0);
-      g.attr("class","cl"+(has?" sel":"")+(c.src?" src":"")).attr("aria-label",c.src?ids.length+" reports, laws or patches from here":ids.length+" events here");
+      g.attr("class","cl"+(has?" sel":"")+(c.src?" src":"")).attr("aria-label",c.src?nOf(ids.length,"report, law or patch","reports, laws or patches")+" from here":nOf(ids.length,"event")+" here");
       var cr=c.src?7+Math.min(4,Math.sqrt(ids.length)):9+Math.min(9,Math.sqrt(ids.length)*2.4),nw=c.items.filter(function(p){return p.e.wl;}).length;
       if(coarse)g.append("circle").attr("class","hit").attr("r",Math.max(22,cr+6));
       if(nw)g.append("circle").attr("class","wlr").attr("r",cr+3.5);
@@ -2616,7 +2631,7 @@ function drawMarks(){
       g.append("text").text(ids.length);
       var act=function(){openCluster(c);};
       g.on("click",act).on("keydown",function(ev){if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();act();}});
-      g.on("pointerenter",function(){tip(c.x,c.y,c.src?ids.length+" reports, laws or patches published here":ids.length+" events",c.items.slice(0,3).map(function(p){return p.e.org||p.e.title;}).join(", ")+(ids.length>3?" …":"")+(nw?" · "+nw+" match your environment":""));}).on("pointerleave",hideTip);
+      g.on("pointerenter",function(){tip(c.x,c.y,c.src?nOf(ids.length,"report, law or patch","reports, laws or patches")+" published here":nOf(ids.length,"event"),c.items.slice(0,3).map(function(p){return p.e.org||p.e.title;}).join(", ")+(ids.length>3?" …":"")+(nw?" · "+nw+" match your environment":""));}).on("pointerleave",hideTip);
     }
   });
 }
@@ -2952,7 +2967,7 @@ function renderKey(){
   var b=el("span");b.appendChild(glyph("incident",true));b.appendChild(document.createTextNode("Unverified claim"));k.appendChild(b);
   if(!state.claims)b.lastChild.textContent="Unverified claim (hidden)";
   ringKey("act","Attributed origin, not a victim location");ringKey("ctry","Country-level location");ringKey("srck","Faint: where a report, law or patch came from, not an attack");legendWl();
-  if(ctxOn.grid&&ctx.grid&&ctx.grid.items.some(function(x){return x.lat!==null;}))ringKey("gridk","Power grid outage (context, not a cyber event)");
+  if(ctxOn.grid&&ctx.grid&&ctx.grid.items.some(function(x){return x.lat!==null;})){var gq=gridQuiet(ctx.grid.items);ringKey("gridk","Power grid outage (context, not a cyber event)"+(gq?": incidents and larger or unusual outages; "+gridQuietText(gq):""));}
   k.appendChild(el("span",null,"Bigger = more severe"));k.appendChild(el("span",null,"Shaded country = events there"));
 }
 
@@ -2999,8 +3014,8 @@ function refresh(){
   Promise.all([query.get(),db.doc("meta/status").get()]).then(function(r){
     var n=apply(r[0]);sweep=r[1].exists?r[1].data():sweep;stale=false;unavailable=false;
     render();
-    if(gv){loadGridHealth(true);toast("Refreshed the Grid view. "+(ctx.grid?ctx.grid.items.length+" grid outages and incidents loaded. ":"")+"Data built "+(builtAt?ago(builtAt):"recently")+".");return;}
-    toast("Refreshed and reset to the main view. "+(n?n+" new event"+(n>1?"s":"")+" loaded. ":"")+events.length+" events stored. Last sweep "+(sweep&&ago(sweep.last_sweep_at)||"unknown")+", next "+nextSweep()+".");
+    if(gv){loadGridHealth(true);toast("Refreshed the Grid view. "+(ctx.grid?nOf(ctx.grid.items.length,"grid outage or incident","grid outages and incidents")+" loaded. ":"")+"Data built "+(builtAt?ago(builtAt):"recently")+".");return;}
+    toast("Refreshed and reset to the main view. "+(n?n+" new event"+(n>1?"s":"")+" loaded. ":"")+nOf(events.length,"event")+" stored. Last sweep "+(sweep&&ago(sweep.last_sweep_at)||"unknown")+", next "+nextSweep()+".");
   }).catch(function(){toast("Reset to the main view, but the latest data could not be loaded. Check your connection and try again.");})
   .then(function(){setTimeout(function(){btn.classList.remove("spin");},Math.max(0,500-(Date.now()-t0)));});
 }
@@ -3115,7 +3130,7 @@ function envFile(f){
     var p=envParse(f.name,r.result);
     if(!p.terms.length){toast("Nothing usable found in "+String(f.name).slice(0,60)+". Try a CSV with vendor and product columns, an SBOM, or one name per line.");return;}
     var m=envMerge(p.terms);
-    $("envMsg").textContent="Read "+String(f.name).slice(0,60)+" as "+p.kind+": "+p.terms.length+" names found, "+m.added+" added"+(m.skipped?", "+m.skipped+" left out (the list holds "+WL_MAX+")":"")+". Review the list, then Save. The file was read on this device and not uploaded.";
+    $("envMsg").textContent="Read "+String(f.name).slice(0,60)+" as "+p.kind+": "+nOf(p.terms.length,"name")+" found, "+m.added+" added"+(m.skipped?", "+m.skipped+" left out (the list holds "+WL_MAX+")":"")+". Review the list, then Save. The file was read on this device and not uploaded.";
   };
   r.onerror=function(){toast("That file could not be read.");};
   r.readAsText(f);

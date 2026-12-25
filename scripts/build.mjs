@@ -321,6 +321,16 @@ try {
   }
   docs["grid/sources"] = gs;
 } catch (e) { warnings.push(`grid sources for the page: ${String(e.message).slice(0, 80)}`); }
+// which single outages the globe draws (scripts/lib/grid-floor.mjs): the small ones are marked quiet, never removed; a
+// fault here leaves every outage drawn, never the build
+if (context.grid) try {
+  const { SOURCES, loadConfig } = await import("./grid.mjs");
+  const { globeFloor, floorOf } = await import("./lib/grid-floor.mjs");
+  const cfg = loadConfig();
+  const drawn = globeFloor(context.grid.items, { anomalies: gridAnalysis ? gridAnalysis.anomalies : [], served: (k) => SOURCES[k] && SOURCES[k].customers_served, cfg });
+  const f = floorOf(cfg);
+  context.grid = { ...context.grid, items: drawn.items, floor: { customers: f.globe_min_customers, share: f.globe_min_share } };
+} catch (e) { warnings.push(`grid globe floor: ${String(e.message).slice(0, 80)}`); }
 // each grid source's last fetch (data/grid/live.json, then analysis.json for the keyed ones), for the status page
 const gridSources = (() => {
   const live = existsSync(join(DATA, "grid", "live.json")) ? readJson(join(DATA, "grid", "live.json")) : null;

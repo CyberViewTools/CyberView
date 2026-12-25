@@ -18,7 +18,7 @@ import { pathToFileURL } from "node:url";
 import { DATA, readJson, writeJson, listEventFiles, dayAgo, nowIso, forEachSkipped, readStatus, runDays } from "./lib/store.mjs";
 import { tokens, matchEvent, NOT_EVENT } from "./triage.mjs";
 import { cyberNameOnly } from "./collect.mjs";
-import { scopeReason, eventOutOfScope } from "./lib/scope.mjs";
+import { scopeReason, headlineReason, eventOutOfScope } from "./lib/scope.mjs";
 // a lead that is "cyber" only by a product, place or shopping name (a Tesla Cybertruck crash) is not a cyber story
 /** Pure: a lead that is cyber only by a product, place or shopping name. Government and vendor leads are never dropped. */
 export const leadNameOnly = (l) => !["gov", "vendor"].includes(l && l.tier) && cyberNameOnly(`${l.title || ""} ${l.summary || ""}`);
@@ -80,7 +80,7 @@ export function cluster(leads) {
   return [...groups.values()];
 }
 
-const INCIDENT = /\b(breach(ed|es)?|ransomware|hack(ed|ers?|ing)?|cyber[- ]?attacks?|attack(ed|s)?|stolen|leak(ed|s)?|data theft|extortion|outages?|disrupt(ed|ion|s)|interruptions?|shut ?down|compromised?|intrusion|espionage|malware|phishing campaign|backdoor|botnet|wiper|ddos)\b|ciberataque|ciberseguridad: ataque|ataque (hacker|cibern)|cyberangriff|hackerangriff|datenleck|cyberattaque|piratage|attacco (hacker|informatico)|siber sald|hacklendi|サイバー攻撃|不正アクセス|情報漏えい|流出|해킹|사이버 공격|유출|网络攻击|黑客|هجوم سيبراني|اختراق|кибератак|взлом/i;
+const INCIDENT = /\b(breach(ed|es)?|ransomware|hack(ed|ers?|ing)?|cyber[- ]?attacks?|attack(ed|s)?|stolen|leak(ed|s)?|data theft|extortion|(cyber[- ]?)?security incidents?|cyber[- ]?incidents?|outages?|disrupt(ed|ion|s)|interruptions?|shut ?down|compromised?|intrusion|espionage|malware|phishing campaign|backdoor|botnet|wiper|ddos)\b|ciberataque|ciberseguridad: ataque|ataque (hacker|cibern)|cyberangriff|hackerangriff|datenleck|cyberattaque|piratage|attacco (hacker|informatico)|siber sald|hacklendi|サイバー攻撃|不正アクセス|情報漏えい|流出|해킹|사이버 공격|유출|网络攻击|黑客|هجوم سيبراني|اختراق|кибератак|взлом/i;
 export const ROUTINE = /weekly report|multiple vulnerabilit|mehrere schwachstellen|schwachstelle ermöglicht|security (update|advisory|bulletin|release)s?\b|patch tuesday|複数|脆弱性|vulnerabilità|vulnérabilités? dans|\[(neu|update)\]|vulnerabilidad(es)? en\b|vulnerabilidades? (no|na|em)\b|zaifliklar|zaiflik|уязвимост|ranjivost|ranljivost|sérülékenység|podatnoś|zranitelnost|güvenlik açığ|kwetsbaarhe|sårbarhe[dt]|haavoittuvuu|kerentanan|lỗ hổng|ثغرات|ثغرة|취약점|漏洞/i;
 // a routine bulletin about a critical flaw still goes to an agent, in any of these languages
 export const CRITICAL = /exploit|zero-day|0-day|actively|critical|kritisch|critique|kritik|kriti[čc]n|kritikus|cr[ií]tic|критич|krytycz|kritisk|kriittinen|nghiêm trọng|حرج|긴급|심각|緊急|严重/i;
@@ -147,7 +147,7 @@ export function story(group, evs = [], now = Date.now()) {
   return {
     id: createHash("sha1").update(group.map((l) => l.url).sort()[0]).digest("hex").slice(0, 8), title: String(best.title).slice(0, 200), score, why: pts.map((p) => p[1]),
     publishers: publishers.size, vias: [...vias], tiers: [...tiers], kinds: [...kinds], cves, regions, langs, first_seen: new Date(first).toISOString().replace(/\.\d+Z$/, "Z"), waiting_since: new Date(waitingSince).toISOString().replace(/\.\d+Z$/, "Z"), last_seen: new Date(last).toISOString().replace(/\.\d+Z$/, "Z"),
-    claim_only: claimOnly, event: ev ? ev.id : "", open, published: new Date(newest).toISOString().replace(/\.\d+Z$/, "Z"), dated, incident: incident && !explainer, eventlike: (incident || EVENTLIKE.test(titles)) && !explainer, routine, explainer, off_topic: group.every(nameOnly), out_of_scope: scopeReason(titles),
+    claim_only: claimOnly, event: ev ? ev.id : "", open, published: new Date(newest).toISOString().replace(/\.\d+Z$/, "Z"), dated, incident: incident && !explainer, eventlike: (incident || EVENTLIKE.test(titles)) && !explainer, routine, explainer, off_topic: group.every(nameOnly), out_of_scope: headlineReason(titles) || scopeReason(titles),
     leads: group.slice().sort((a, b) => (TIER_RANK[b.tier] || 0) - (TIER_RANK[a.tier] || 0)).slice(0, 14).map((l) => ({ source: l.source, tier: l.tier, via: l.via || "rss", ...(l.kind ? { kind: l.kind } : {}), ...(l.lang ? { lang: l.lang } : {}), title: String(l.title).slice(0, 160), url: l.url, open: !!l._open })),
     more: Math.max(0, group.length - 14), urls: group.map((l) => l.url), open_urls: group.filter((l) => l._open).map((l) => l.url),
   };

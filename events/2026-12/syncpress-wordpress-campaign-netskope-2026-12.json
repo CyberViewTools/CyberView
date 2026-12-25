@@ -3,14 +3,14 @@
   "date": "2026-12-22",
   "date_note": "Netskope published its report on 22 December 2026; it says the campaign began in September 2026.",
   "first_seen": "2026-12-23T19:27:40Z",
-  "updated_at": "2026-12-23T19:32:40Z",
+  "updated_at": "2026-12-25T17:00:15Z",
   "category": "report",
   "severity": 2,
   "status": "developing",
   "validation": {
     "state": "single_source",
     "checked_at": "2026-12-23T19:27:40Z",
-    "note": "Only Netskope's own research page was read. Searches found a Dark Reading article, which answered 403 and was not read."
+    "note": "Netskope's own research page and ThaiCERT's notice were read; ThaiCERT relays Netskope's research, so it is not independent confirmation."
   },
   "source_tier": "established",
   "sources": [
@@ -18,6 +18,11 @@
       "name": "Netskope Threat Labs",
       "url": "https://threatlabs.netskope.com/blog/2026/12/syncpress-multi-crime-ops",
       "published": "2026-12-22"
+    },
+    {
+      "name": "ThaiCERT",
+      "url": "https://www.thaicert.or.th/2026/12/24/%e0%b8%9e%e0%b8%9a%e0%b9%81%e0%b8%84%e0%b8%a1%e0%b9%80%e0%b8%9b%e0%b8%8d-syncpress-%e0%b9%82%e0%b8%88%e0%b8%a1%e0%b8%95%e0%b8%b5%e0%b9%80%e0%b8%a7%e0%b9%87%e0%b8%9a%e0%b9%84%e0%b8%8b%e0%b8%95%e0%b9%8c/",
+      "published": "2026-12-24"
     }
   ],
   "evidence": [
@@ -57,7 +62,7 @@
   "lng": null,
   "geo_basis": "no victim location stated",
   "pin_type": "none",
-  "summary": "Netskope says it has observed about 1,000 WordPress sites running SyncPress plugins since September 2026, which show selected visitors fake CAPTCHA pages (ClickFix) that install malware. It says the operators also email site administrators fake security advisories, and that the operation seems connected to card skimmers on separate e-commerce sites. According to Netskope, the evidence points to automated use of valid administrator credentials to install the plugins.",
+  "summary": "Netskope says it has observed about 1,000 WordPress sites running SyncPress plugins since September 2026 that show selected visitors fake CAPTCHA pages (ClickFix) installing malware. It says fake WordPress Team advisories emailed to site administrators deliver MetaStealer-class malware, and the operation seems connected to card skimmers on separate e-commerce sites. According to Netskope, evidence points to automated use of valid administrator credentials to install the plugins.",
   "plain": "Netskope says harmful add-ons on about 1,000 WordPress websites show some visitors fake human-check pages that lead to malware. It says the operation seems linked to card-stealing code on other online shops.",
   "exec": "Netskope reports that SyncPress targets WordPress site administrators and visitors, and seems connected to card skimmers on separate e-commerce sites.",
   "action": "Netskope advises checking wp-content/plugins on disk for wordpress-api-sync and wp-sync-api, which hide from the admin plugin list, and rotating administrator credentials.",

@@ -1,0 +1,45 @@
+{
+  "job": "followup",
+  "started_at": "2026-12-25T17:07:35Z",
+  "finished_at": "2026-12-25T17:08:05Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "ExpressLRS Configurator 1.8.4 security fix CVE-2026-155996 CVE-2026-155994 advisory"
+  ],
+  "pages_read": [
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-155996",
+      "title": "CVE-2026-155996 record",
+      "used_in": "expresslrs-configurator-cve-2026-155996-2026-12"
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-155994",
+      "title": "CVE-2026-155994 record",
+      "used_in": "expresslrs-configurator-cve-2026-155994-2026-12"
+    },
+    {
+      "url": "https://newreleases.io/project/github/ExpressLRS/ExpressLRS-Configurator/release/v1.8.4",
+      "title": "ExpressLRS-Configurator v1.8.4 release notes (third-party copy)",
+      "used_in": "expresslrs-configurator-cve-2026-155996-2026-12"
+    }
+  ],
+  "added": [],
+  "updated": [],
+  "unchanged_checked": [
+    {
+      "id": "expresslrs-configurator-cve-2026-155996-2026-12",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-155996"
+    },
+    {
+      "id": "expresslrs-configurator-cve-2026-155994-2026-12",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-155994"
+    }
+  ],
+  "unfinished": [],
+  "skipped": [],
+  "open_leads": [],
+  "failed_sites": [],
+  "notes": "Both CVE records still list 1.8.4 as unaffected and state that a public exploit exists; CISA's SSVC note on both gives exploitation as poc. No vendor advisory, exploitation report or CISA KEV listing was found in what was read, so neither event changed. The ExpressLRS release page on GitHub refused an earlier run (403) and was not retried. The NewReleases copy of the 1.8.4 notes also says build targets are sanitized and PlatformIO no longer runs through a shell; it names no CVE. It also appeared to list a v1.8.5 as latest (not opened). The worker guard refused one combined command that used redirection (saving the stories list to /tmp, with a history search and date); the listed commands were then run separately without redirection.",
+  "worker_role": "followup",
+  "worker_model": "sonnet"
+}

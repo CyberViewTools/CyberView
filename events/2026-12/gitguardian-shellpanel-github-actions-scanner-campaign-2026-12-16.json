@@ -1,6 +1,6 @@
 {
   "title": "GitGuardian reports Shellpanel campaign using hijacked GitHub accounts to run an internet scanner in GitHub Actions",
-  "summary": "GitGuardian reports that the Shellpanel campaign uses hijacked GitHub accounts to run an internet scanner inside GitHub Actions. It says this wave has infected 144 additional repositories, and it observed 937 such repositories across 772 victim accounts. In 627 logged scanner runs sampled from 116 live victim repositories, the scanner exploited CVE-2026-41940 1,167 times and collected 195,501 credentials. GitGuardian does not name the actor.",
+  "summary": "GitGuardian reports that the Shellpanel campaign uses hijacked GitHub accounts to run an internet scanner inside GitHub Actions. It says this wave has infected 144 additional repositories, and it observed 937 dedicated campaign repositories across 772 victim accounts. In 627 logged scanner runs sampled from 116 live victim repositories, the scanner exploited CVE-2026-41940 1,167 times and collected 195,501 credentials. GitGuardian does not name the actor.",
   "plain": "GitGuardian says attackers took over GitHub accounts and used their automated build runs to scan the internet for weak servers and collect credentials. The researchers do not name who is behind it.",
   "exec": "GitGuardian reports the campaign runs inside victims' GitHub Actions and collected 195,501 credentials in the sampled scanner runs.",
   "action": "GitGuardian advises knowing where your secrets live and revoking exposed ones quickly, checking for public repositories named ghprobe- or shellpanel-public-smoke-, and reviewing workflow and build files for ci-init or ci-run steps.",
@@ -80,15 +80,18 @@
   },
   "source_tier": "established",
   "first_seen": "2026-12-16T16:21:23Z",
-  "updated_at": "2026-12-25T14:35:57Z",
+  "updated_at": "2026-12-25T14:43:11Z",
   "review": {
-    "state": "passed",
-    "at": "2026-12-20T15:26:49Z",
+    "state": "corrected",
+    "at": "2026-12-25T14:43:45Z",
     "first_at": "2026-12-16T16:25:33Z",
-    "note": "Compared title, date, five figures and evidence quotes, no named actor and advice against the GitGuardian post",
-    "flags": []
+    "note": "figure: 937 counts dedicated campaign repositories, not the newly infected ones; summary now says so. Other figures and advice match the GitGuardian post.",
+    "flags": [],
+    "categories": [
+      "figure"
+    ]
   },
-  "qa_checked_at": "2026-12-20T15:26:49Z",
+  "qa_checked_at": "2026-12-25T14:43:45Z",
   "cve_meta": [
     {
       "id": "CVE-2026-41940",

@@ -1,38 +1,44 @@
 {
-  "generated_at": "2026-12-25T12:28:00Z",
+  "generated_at": "2026-12-25T23:52:00Z",
   "date": "2026-12-25",
-  "headline": "ServiceNow and Apple patch deadlines fall today; China warns of a worm hitting Windows servers",
-  "plain_summary": "A US agency's deadlines to fix exploited ServiceNow and Apple flaws fall today, with Movable Type and Quantum CatDV tomorrow. China's virus response centre says it caught a worm that attacks unpatched Windows servers. PaperCut and SEPPmail report targeted attacks on their products. ZeroTier was broken into and asks customers to set up new networks, though it has no evidence that hosted keys were accessed. Users of these products should act now.",
+  "headline": "Movable Type and Quantum CatDV patch deadlines fall on 26 December; Adminer fixes a critical flaw",
+  "plain_summary": "A US agency set 26 December to fix exploited Movable Type and Quantum CatDV flaws; ServiceNow and Apple deadlines were 25 December. PaperCut reports targeted attacks on its servers, and Adminer, a database tool, fixed a critical flaw with a published example of the attack. ZeroTier was broken into but has no evidence that hosted keys were accessed. Users of these products should act now.",
   "items": [
     {
-      "title": "ServiceNow AI Platform flaw CVE-2026-138442 is due today, 25 December",
-      "why": "ServiceNow detected limited exploitation; it has updated hosted instances, and CISA lists the flaw as known exploited.",
-      "action": "ServiceNow recommends customers promptly apply the appropriate updates or upgrade to a patched release.",
-      "event_id": "servicenow-ai-platform-sandbox-escape-cve-2026-138442-exploited-2026-12"
-    },
-    {
-      "title": "Apple iOS flaw CVE-2026-145459 is due today, 25 December",
-      "why": "Apple says it may have been exploited against specific targeted individuals, and CISA lists it as known exploited.",
-      "action": "Apple's notes list the fix in iOS 27.3.1 and iPadOS 27.3.1; CISA says to apply mitigations according to the vendor's instructions.",
-      "event_id": "apple-ios-27-3-1-mobilebackup-cve-2026-145459-exploited-2026-12"
-    },
-    {
-      "title": "Movable Type: two listed flaws are due tomorrow, 26 December",
+      "title": "Movable Type: two listed flaws are due 26 December",
       "why": "CISA lists CVE-2026-144980 and CVE-2026-125615 as known exploited, and Six Apart says it has also seen attacks on CVE-2026-139968.",
       "action": "Upgrade Movable Type to 9.3.3, 9.0.13 or 8.8.9 (Premium 2.x: 2.21), as Six Apart advises; until then disable the Data API, restrict mt.cgi and mt-data-api.cgi, and check logs.",
       "event_id": "movable-type-cve-2026-144980-data-api-exploited-2026-12"
     },
     {
-      "title": "Quantum CatDV Server: two exploited flaws are due tomorrow, 26 December",
+      "title": "Quantum CatDV Server: two exploited flaws are due 26 December",
       "why": "Quantum's investigation indicates attackers created unauthorized administrator accounts at a customer, and CISA lists the flaws as exploited.",
       "action": "Quantum advises upgrading to CatDV Server 10.8.1 promptly, taking the server offline until then, restricting direct internet access, running the service as a non-system user, auditing accounts and admin rights, and checking logs and for unexpected executable files.",
       "event_id": "quantum-catdv-server-cve-2026-156441-account-creation-2026-12-21"
+    },
+    {
+      "title": "ServiceNow AI Platform flaw CVE-2026-138442 was due 25 December",
+      "why": "ServiceNow detected limited exploitation; it has updated hosted instances, and CISA lists the flaw as known exploited.",
+      "action": "ServiceNow recommends customers promptly apply the appropriate updates or upgrade to a patched release.",
+      "event_id": "servicenow-ai-platform-sandbox-escape-cve-2026-138442-exploited-2026-12"
+    },
+    {
+      "title": "Apple iOS flaw CVE-2026-145459 was due 25 December",
+      "why": "Apple says it may have been exploited against specific targeted individuals, and CISA lists it as known exploited.",
+      "action": "Apple's notes list the fix in iOS 27.3.1 and iPadOS 27.3.1; CISA says to apply mitigations according to the vendor's instructions.",
+      "event_id": "apple-ios-27-3-1-mobilebackup-cve-2026-145459-exploited-2026-12"
     },
     {
       "title": "PaperCut NG and MF servers are being targeted; fixes are due 29 December",
       "why": "PaperCut says it is aware of targeted exploitation of internet-reachable servers, and its update is scheduled for 29 December (AEDT).",
       "action": "PaperCut advises considering taking internet-facing servers offline now or blocking inbound internet connections at the firewall, checking for signs of compromise and upgrading on 29 December.",
       "event_id": "papercut-ng-mf-targeted-exploitation-internet-servers-2026-12"
+    },
+    {
+      "title": "Adminer fixes a critical flaw allowing code to run without an account",
+      "why": "The attack needs four conditions, including the pdo_pgsql driver, and the advisory includes a working proof of concept.",
+      "action": "The Hacker News advises replacing the deployed PHP file with 6.3.4 or later and removing old copies; on Docker, check the version inside the running container; until patched, restrict access to the login page.",
+      "event_id": "adminer-preauth-rce-ghsa-ppcf-545x-q33p-2026-12"
     },
     {
       "title": "NemesIIS: China reports a worm that attacks vulnerable Windows servers",
@@ -45,12 +51,6 @@
       "why": "ZeroTier says intruders could have accessed the controller keys it hosts, though it cannot confirm this and has no evidence of it.",
       "action": "ZeroTier advises creating new networks and moving devices to them, resetting multi-factor authentication, and checking for unfamiliar devices, administrators or settings.",
       "event_id": "zerotier-intrusion-controller-keys-2026-12"
-    },
-    {
-      "title": "SEPPmail: targeted attacks use its GINA web mail feature as the way in",
-      "why": "SEPPmail disabled GINA in SEPPMAIL.cloud on 23 December and asks appliance users to disable it too.",
-      "action": "SEPPmail advises appliance users to disable GINA regardless of version (System menu, GINA GUI, uncheck HTTPS Port 443, Save) and to update appliances older than 15.1.2 as soon as possible.",
-      "event_id": "seppmail-cloud-gina-targeted-attacks-2026-12"
     }
   ]
 }

@@ -33,6 +33,7 @@ import { DATA, ROOT, readJson, writeJson, listEventFiles, dayAgo, nowIso, readSt
 import { get as netGet } from "./lib/net.mjs";
 import { matchEvent } from "./triage.mjs";
 import { SITE_URL } from "./lib/site-url.mjs";
+import { botFetch } from "./lib/bot-auth.mjs";
 
 export const KIND = "breach-notice";
 const EVERY_MIN = 60;          // each register is asked at most once an hour (they change a few times a day at most)
@@ -131,7 +132,7 @@ export function parseSec(d) {
 const UA = `CyberView breach-register collector (+${SITE_URL})`;
 async function fetchText(url, o = {}) { return netGet(url, { as: "text", retries: 1, timeoutMs: 30000, ...o }); }
 async function postJson(url, body) {
-  const r = await fetch(url, { method: "POST", headers: { "content-type": "application/json", accept: "application/json", "user-agent": UA }, body: JSON.stringify(body), signal: AbortSignal.timeout(30000) });
+  const r = await botFetch(url, { method: "POST", headers: { "content-type": "application/json", accept: "application/json", "user-agent": UA }, body: JSON.stringify(body), signal: AbortSignal.timeout(30000) });
   if (!r.ok) throw new Error(`http_${r.status}`);
   return r.json();
 }
@@ -146,7 +147,7 @@ export const REGISTERS = {
     const contact = secContact(readJson(join(ROOT, "config", "site.json"), {}));
     if (!contact) throw Object.assign(new Error("not connected: the SEC requires a contact address in the User-Agent; set contact_email in config/site.json"), { idle: true });
     const url = `https://efts.sec.gov/LATEST/search-index?q=${encodeURIComponent('"Item 1.05"')}&forms=8-K,8-K/A&dateRange=custom&startdt=${dayAgo(WINDOW_DAYS + 2)}&enddt=${dayAgo(0)}`;
-    const r = await fetch(url, { headers: { "user-agent": `CyberView ${contact}`, accept: "application/json" }, signal: AbortSignal.timeout(30000) });
+    const r = await botFetch(url, { headers: { "user-agent": `CyberView ${contact}`, accept: "application/json" }, signal: AbortSignal.timeout(30000) });
     if (!r.ok) throw new Error(`http_${r.status}`);
     return parseSec(await r.json());
   },

@@ -116,7 +116,7 @@ test("apply: a cyber cause becomes ONE lead, with the right label and tier", () 
 test("CLI: plan, apply and apply again changes nothing; one lead", () => {
   const here = dirname(fileURLToPath(import.meta.url)), repo = join(here, "..", ".."), t = mkdtempSync(join(tmpdir(), "grid-desk-"));
   mkdirSync(join(t, "scripts", "lib"), { recursive: true }); mkdirSync(join(t, "data", "grid"), { recursive: true }); mkdirSync(join(t, "config"), { recursive: true });
-  for (const f of ["scripts/grid-desk.mjs", "scripts/grid.mjs", "scripts/lib/store.mjs", "scripts/lib/lease.mjs", "scripts/lib/net.mjs"]) copyFileSync(join(repo, f), join(t, f));
+  for (const f of ["scripts/grid-desk.mjs", "scripts/grid.mjs", "scripts/lib/store.mjs", "scripts/lib/lease.mjs", "scripts/lib/net.mjs", "scripts/lib/bot-auth.mjs"]) copyFileSync(join(repo, f), join(t, f));
   writeFileSync(join(t, "data", "grid", "incidents.json"), JSON.stringify({ updated_at: iso(Date.now()), open: [B], closed: [A] }));
   writeFileSync(join(t, "data", "status.json"), "{}\n"); writeFileSync(join(t, "config", "grid.json"), JSON.stringify({ retry_hours: 6, max_tries: 3 }));
   const run = (...a) => spawnSync("node", ["scripts/grid-desk.mjs", ...a], { cwd: t, encoding: "utf8", env: { ...process.env, CYBERVIEW_RUN: "run-test" } });

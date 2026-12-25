@@ -13,6 +13,7 @@ import { join } from "node:path";
 import { DATA, readJson, writeJson, listEventFiles, saveEvent, writeRunLog, readStatus } from "./lib/store.mjs";
 import { parseAffected, parseCvss } from "./lib/affected.mjs";
 import { kevToImport, newerCatalog } from "./lib/kev.mjs";
+import { botFetch } from "./lib/bot-auth.mjs";
 
 // CISA's own feed first; its GitHub mirror (cisagov/kev-data) lagged it by two entries and three days on 2026-11-30, so it is
 // only the fallback, and whichever copy is newer is used (scripts/lib/kev.mjs newerCatalog)
@@ -30,7 +31,7 @@ const sortKeys = (o) => Object.fromEntries(Object.keys(o).sort().map((k) => [k, 
 async function getJson(url, label, tries = 3) {
   for (let i = 0; i < tries; i++) {
     try {
-      const r = await fetch(url, { headers: { "user-agent": "cyberview-feeds/1.0" } });
+      const r = await botFetch(url, { headers: { "user-agent": "cyberview-feeds/1.0 (+https://cyberview.tools)" } });
       if (r.ok) return await r.json();
       if (r.status === 404) return null;
       if (r.status !== 429 && r.status < 500) throw new Error("HTTP " + r.status);

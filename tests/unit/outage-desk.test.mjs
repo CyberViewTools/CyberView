@@ -201,7 +201,7 @@ test("site and status: what the page shows, the newest IODA check, the queue num
 test("CLI: plan --dry-run writes nothing; plan, apply and apply again; a bad file is refused", () => {
   const here = dirname(fileURLToPath(import.meta.url)), repo = join(here, "..", ".."), t = mkdtempSync(join(tmpdir(), "outage-desk-"));
   for (const d of ["scripts/lib", "data/grid", "data/context", "data/leads", "data/events/2026-11", "config"]) mkdirSync(join(t, d), { recursive: true });
-  for (const f of ["scripts/outage-desk.mjs", "scripts/grid-desk.mjs", "scripts/grid.mjs", "scripts/lib/store.mjs", "scripts/lib/lease.mjs", "scripts/lib/net.mjs", "scripts/lib/gates.mjs"]) copyFileSync(join(repo, f), join(t, f));
+  for (const f of ["scripts/outage-desk.mjs", "scripts/grid-desk.mjs", "scripts/grid.mjs", "scripts/lib/store.mjs", "scripts/lib/lease.mjs", "scripts/lib/net.mjs", "scripts/lib/bot-auth.mjs", "scripts/lib/gates.mjs"]) copyFileSync(join(repo, f), join(t, f));
   const now = Date.now(), day = iso(now).slice(0, 10);
   writeFileSync(join(t, "data", "context", "ioda.json"), JSON.stringify({ ...ioda, fetched_at: iso(now) }));
   writeFileSync(join(t, "data", "leads", `${day}.jsonl`), JSON.stringify({ ...leads[0], published: iso(now - 36e5) }) + "\n");

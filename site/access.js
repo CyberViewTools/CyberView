@@ -1,5 +1,6 @@
 // CyberView data access page (access.html, rendered by scripts/pages.mjs from config/data-access.json).
 // Filters the list by kind, reason and country, and shows and copies a source's own request (data-request on its row).
+// The "Email this request" and "Open contact page" links are plain links written at the build; they need no script.
 // Nothing is sent and nothing is stored: the maintainer sends each request himself.
 (function () {
   "use strict";
@@ -48,6 +49,12 @@
       var b = tr.querySelector("button.copyreq"); if (!b) return;
       b.hidden = false;
       b.setAttribute("aria-label", "Copy request to " + (tr.getAttribute("data-operator") || "this operator"));
+      b.addEventListener("click", function () { copy(tr); });
+    });
+    // the same button on an "Ask these first" item copies the request on the row it names
+    Array.prototype.forEach.call(document.querySelectorAll("#askFirst button.copyreq[data-for]"), function (b) {
+      var tr = $(b.getAttribute("data-for")); if (!tr) return;
+      b.hidden = false;
       b.addEventListener("click", function () { copy(tr); });
     });
   });

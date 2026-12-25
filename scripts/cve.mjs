@@ -25,6 +25,7 @@ import vm from "node:vm";
 const RATE = (() => { const sb = { window: {} }; vm.runInNewContext(readFileSync(join(ROOT, "site", "cvedb-lib.js"), "utf8"), sb); return sb.window.CVDB; })();
 import { compact, parseEpss, bucket, deltaSince, notable, toLead, FIELDS, toArr, ID, parseKevCatalog, nvdScore, affectedFromNvd, nvdEntries } from "./lib/cve.mjs";
 import { advisory as psirtAdvisory, byCve as psirtByCve } from "./lib/psirt.mjs";
+import { botFetch } from "./lib/bot-auth.mjs";
 
 export const CORPUS_VERSION = 4;   // 3: rows keep the full affected data of the CVE record (rng) and of NVD (nrng); 4: rng keeps cpeApplicability (appl)
 /** Critical the way NVD counts it: a CVSS v3 or v4 rating of Critical (CVSS v2 has no Critical). The assigner's or CISA's
@@ -107,7 +108,7 @@ async function delta() {
 }
 
 async function epss() {
-  const r = await fetch(EPSS, { signal: AbortSignal.timeout(120000), headers: { "user-agent": "cyberview-feeds/1.0 (+https://cyberview.tools)" } });
+  const r = await botFetch(EPSS, { signal: AbortSignal.timeout(120000), headers: { "user-agent": "cyberview-feeds/1.0 (+https://cyberview.tools)" } });
   if (!r.ok) { console.error(`EPSS: HTTP ${r.status}`); process.exit(1); }
   const csv = gunzipSync(Buffer.from(await r.arrayBuffer())).toString("utf8"), m = parseEpss(csv);
   const date = (csv.match(/score_date:(\d{4}-\d{2}-\d{2})/) || [])[1] || dayAgo(0);
@@ -157,7 +158,7 @@ async function nvd() {
   for (const w of windows) {
     for (let start = 0, total = Infinity; start < total; start += 2000) {
       let j = null;
-      for (let t = 0; t < 4 && !j; t++) { try { j = await fetch(`${NVD}?resultsPerPage=2000&startIndex=${start}${w}`, { headers: { "user-agent": "cyberview-feeds/1.0 (+https://cyberview.tools)", ...(key ? { apiKey: key } : {}) }, signal: AbortSignal.timeout(120000) }).then((r) => (r.ok ? r.json() : null)); } catch {} if (!j) await sleep(30000); }
+      for (let t = 0; t < 4 && !j; t++) { try { j = await botFetch(`${NVD}?resultsPerPage=2000&startIndex=${start}${w}`, { headers: { "user-agent": "cyberview-feeds/1.0 (+https://cyberview.tools)", ...(key ? { apiKey: key } : {}) }, signal: AbortSignal.timeout(120000) }).then((r) => (r.ok ? r.json() : null)); } catch {} if (!j) await sleep(30000); }
       if (!j) { console.log(`NVD: page at ${start} failed four times; stopping, the next run resumes`); saveAll(byYear); return; }
       total = j.totalResults || 0; pages++;
       for (const it of j.vulnerabilities || []) {

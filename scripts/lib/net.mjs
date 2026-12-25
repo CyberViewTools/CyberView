@@ -3,6 +3,7 @@
 // run and keeps the circuit open until then); e.retryAfterMs carries it to the caller.
 // Errors carry a short code: timeout, http_<status>, network (DNS, refused), circuit_open, bad_json; an HTTP error also
 // carries the first 4,000 characters of the reply as e.body (so a caller can tell "no key saved" from another refusal).
+import { botFetch } from "./bot-auth.mjs";   // signed when CYBERVIEW_BOT_KEY is set, plain fetch otherwise
 const circuits = new Map();
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -39,7 +40,7 @@ export async function get(url, o = {}) {
       const headers = { "user-agent": "cyberview-feeds/1.0 (+https://cyberview.tools)" };
       if (/^bytes=-?\d+(-\d*)?$/.test(range)) headers.range = range;                   // part of a large file (e.g. the tail of a CSV)
       if (!noAccept && /^[\w.+\/-]+$/.test(o.accept || "")) headers.accept = o.accept;               // a format the server picks by Accept (the MSRC API answers XML otherwise)
-      const r = await fetch(url, { headers, signal: AbortSignal.timeout(timeoutMs) });
+      const r = await botFetch(url, { headers, signal: AbortSignal.timeout(timeoutMs) });
       if (!r.ok) { const e = new FetchError(`http_${r.status}`); e.retryAfterMs = r.status === 429 || r.status === 503 ? retryAfterMs(r.headers.get("retry-after")) : 0; try { e.body = (await r.text()).slice(0, 4000); } catch { e.body = null; } throw e; }
       if (as === "buffer") { const b = Buffer.from(await r.arrayBuffer()); circuits.delete(key); return b; }
       const body = await r.text();

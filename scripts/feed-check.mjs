@@ -19,6 +19,7 @@ import { join } from "node:path";
 import { ROOT, readJson, nowIso } from "./lib/store.mjs";
 import { parseFeed, isCyber, activeFeeds, loadFeedConfig, feedKey, runPolite } from "./collect.mjs";
 import { COUNTRIES, coverage } from "./lib/feed-country.mjs";
+import { botFetch } from "./lib/bot-auth.mjs";
 
 export const MIN_ITEMS = 3, MAX_AGE_DAYS = 30, MAX_AGE_DAYS_SLOW = 120, PER_HOST = 4, CYBER_SHARE = 0.5;
 export const REGIONS = ["africa", "latin-america", "middle-east", "south-asia", "southeast-asia", "east-asia", "europe", "oceania", "north-america"];
@@ -81,7 +82,7 @@ export function judgeItems(items, { tier, now = Date.now() } = {}) {
 }
 
 async function get(url, ms = 15000) {
-  const r = await fetch(url, { headers: { "user-agent": UA, accept: "application/rss+xml, application/atom+xml, application/xml;q=0.9, text/xml;q=0.9, text/html;q=0.8, */*;q=0.5" }, redirect: "follow", signal: AbortSignal.timeout(ms) });
+  const r = await botFetch(url, { headers: { "user-agent": UA, accept: "application/rss+xml, application/atom+xml, application/xml;q=0.9, text/xml;q=0.9, text/html;q=0.8, */*;q=0.5" }, redirect: "follow", signal: AbortSignal.timeout(ms) });
   const body = r.ok ? (await r.text()).slice(0, 5e6) : "";
   return { status: r.status, url: r.url || url, body, type: (r.headers.get("content-type") || "").toLowerCase() };
 }

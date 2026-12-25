@@ -8,13 +8,15 @@ name: Deploy the World cams Worker
 # The clock (workers/clock, a cron trigger every 15 minutes that starts collect.yml) needs the repository secret
 # GH_DISPATCH_TOKEN (fine-grained GitHub token, this repository only, Actions: Read and write); the deploy copies it into the
 # Worker secret of the same name. Without it the clock does nothing.
+# The collectors' key directory (workers/botdir) signs its answer with the repository secret CYBERVIEW_BOT_KEY
+# (docs/bot-auth.md); the deploy copies it into the Worker secret of the same name. Without it nothing is signed.
 # Runs on a push to main that changes the Worker or its camera sources, and on "Run workflow".
 # Needs the repository secret CLOUDFLARE_API_TOKEN (a Cloudflare API token with "Edit Cloudflare Workers" on the account
 # and the cyberview.tools zone). Without it the job says so and ends green: the site is never held back by the Worker.
 on:
   push:
     branches: [main]
-    paths: ["wrangler.toml", "workers/**", "config/cams-sources.json", ".github/workflows/cams-worker.yml"]
+    paths: ["wrangler.toml", "workers/**", "config/cams-sources.json", "config/bot-auth.json", ".github/workflows/cams-worker.yml"]
   workflow_dispatch:
 
 permissions:
@@ -34,13 +36,14 @@ jobs:
       RADAR_API_TOKEN: ${{ secrets.RADAR_API_TOKEN }}
       GH_DISPATCH_TOKEN: ${{ secrets.GH_DISPATCH_TOKEN }}
       URLSCAN_API_TOKEN: ${{ secrets.URLSCAN_API_TOKEN }}
+      CYBERVIEW_BOT_KEY: ${{ secrets.CYBERVIEW_BOT_KEY }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - name: Worker unit tests
-        run: node --test tests/unit/cams-worker.test.mjs tests/unit/pq-worker.test.mjs tests/unit/pq-discover.test.mjs tests/unit/pq-browser.test.mjs tests/unit/clock-worker.test.mjs
+        run: node --test tests/unit/cams-worker.test.mjs tests/unit/pq-worker.test.mjs tests/unit/pq-discover.test.mjs tests/unit/pq-browser.test.mjs tests/unit/clock-worker.test.mjs tests/unit/bot-auth.test.mjs
       - name: Deploy
         run: |
           if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
@@ -62,4 +65,7 @@ jobs:
             printf '%s' "$GH_DISPATCH_TOKEN" | npx --yes wrangler@4 secret put GH_DISPATCH_TOKEN
           else
             echo "::notice::GH_DISPATCH_TOKEN is not set; the 15-minute clock does nothing until it is (collect.yml then relies on GitHub's schedule)."
+          fi
+          if [ -n "$CYBERVIEW_BOT_KEY" ]; then
+            printf '%s' "$CYBERVIEW_BOT_KEY" | npx --yes wrangler@4 secret put CYBERVIEW_BOT_KEY
           fi

@@ -1,0 +1,36 @@
+{
+  "job": "review",
+  "started_at": "2026-12-25T15:00:07Z",
+  "finished_at": "2026-12-25T15:02:09Z",
+  "model": "claude-sonnet-5-6",
+  "searches": ["sudo CVE-2026-155918 SSSD cn=defaults cgroup freezer advisory sudo.ws"],
+  "reviewed": [
+    {"id": "nltk-custom-distance-file-read-cve-2026-12831-2026-12", "verdict": "passed", "note": "Matches the CVE Program record."},
+    {"id": "open-webui-terminal-preview-proxy-cve-2026-154786", "verdict": "passed", "note": "Matches the CVE record and the Dev.to post."},
+    {"id": "psqlodbc-cve-2026-159033-dropped-tls-settings-2026-12", "verdict": "passed", "note": "Matches the CVE Program record."},
+    {"id": "sepinetam-mcp-for-stata-cve-2026-159269-command-injection-2026-12", "verdict": "passed", "note": "Matches the CVE Program record."},
+    {"id": "sudo-sssd-sudo-sss-getdefs-cve-2026-155918-2026-12-18", "verdict": "corrected", "note": "Action advice updated: Debian lists fixed packages; tracker added as a source."},
+    {"id": "vestel-smart-life-api-cve-2026-143802-home-takeover-2026-12", "verdict": "corrected", "note": "Stronger than the source: 'let' changed to 'could let' in title, plain and exec."},
+    {"id": "zone-wallet-app-account-takeover-flaws-2026-12", "verdict": "passed", "note": "Matches TWCERT/CC and the CVE-2026-157037 record."}
+  ],
+  "pages_read": [
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-12831", "title": "CVE-2026-12831 record", "used_in": "nltk-custom-distance-file-read-cve-2026-12831-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-154786", "title": "CVE-2026-154786 record", "used_in": "open-webui-terminal-preview-proxy-cve-2026-154786"},
+    {"url": "https://dev.to/bianliang/open-webui-0130-0134-how-previewed-pages-reach-the-terminal-server-api-55f6", "title": "Open WebUI preview pages post", "used_in": "open-webui-terminal-preview-proxy-cve-2026-154786"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-159033", "title": "CVE-2026-159033 record", "used_in": "psqlodbc-cve-2026-159033-dropped-tls-settings-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-159269", "title": "CVE-2026-159269 record", "used_in": "sepinetam-mcp-for-stata-cve-2026-159269-command-injection-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-155918", "title": "CVE-2026-155918 record", "used_in": "sudo-sssd-sudo-sss-getdefs-cve-2026-155918-2026-12-18"},
+    {"url": "https://www.vulncheck.com/advisories/sudo-1.8.6-through-1.9-17p2-privilege-escalation-via-sssd-defaults-query-failure", "title": "VulnCheck sudo advisory", "used_in": ""},
+    {"url": "https://security-tracker.debian.org/tracker/CVE-2026-155918", "title": "Debian tracker CVE-2026-155918", "used_in": "sudo-sssd-sudo-sss-getdefs-cve-2026-155918-2026-12-18"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-143802", "title": "CVE-2026-143802 record", "used_in": "vestel-smart-life-api-cve-2026-143802-home-takeover-2026-12"},
+    {"url": "https://tajapps.com/advisories/TAJ-2026-005/", "title": "TAJ-2026-005 advisory", "used_in": "vestel-smart-life-api-cve-2026-143802-home-takeover-2026-12"},
+    {"url": "https://www.twcert.org.tw/tw/cp-132-11609-8cdb1-1.html", "title": "TWCERT/CC Zone Wallet advisory", "used_in": "zone-wallet-app-account-takeover-flaws-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-157037", "title": "CVE-2026-157037 record", "used_in": "zone-wallet-app-account-takeover-flaws-2026-12"}
+  ],
+  "added": [],
+  "updated": ["sudo-sssd-sudo-sss-getdefs-cve-2026-155918-2026-12-18", "vestel-smart-life-api-cve-2026-143802-home-takeover-2026-12"],
+  "skipped": [],
+  "open_leads": [],
+  "failed_sites": ["github.com sudo-project commit pages (403)"],
+  "notes": "Two shell loops and one mkdir were refused by the worker guard; the commands were not needed in that form. The Debian tracker page gives no publication day, so the sudo record keeps a source-published-partial warning."
+}

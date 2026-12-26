@@ -1,0 +1,12 @@
+{"job": "review", "started_at": "2026-12-26T22:55:00Z", "finished_at": "2026-12-26T22:58:00Z", "model": "claude-sonnet-5-6", "searches": [], "reviewed": [
+ {"id": "expr-lang-memory-budget-bypass-cve-2026-160397-2026-12", "verdict": "passed", "note": "Matches the VulnCheck advisory and the CVE record."},
+ {"id": "asdf-tool-versions-path-traversal-cve-2026-160391-2026-12", "verdict": "corrected", "note": "action advice: VulnCheck's page gives no upgrade advice; now marked General advice."}
+],
+"pages_read": [
+ {"url": "https://www.vulncheck.com/advisories/expr-before-1.18.2-memory-budget-bypass-via-tojson-string-and-flatten", "title": "Expr < 1.18.2 memory budget bypass", "used_in": "expr-lang-memory-budget-bypass-cve-2026-160397-2026-12"},
+ {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160397", "title": "CVE-2026-160397 record", "used_in": "expr-lang-memory-budget-bypass-cve-2026-160397-2026-12"},
+ {"url": "https://www.vulncheck.com/advisories/asdf-before-0.20.3-path-traversal-via-tool-versions-version-string", "title": "asdf path traversal via .tool-versions", "used_in": "asdf-tool-versions-path-traversal-cve-2026-160391-2026-12"},
+ {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160391", "title": "CVE-2026-160391 record", "used_in": "asdf-tool-versions-path-traversal-cve-2026-160391-2026-12"}
+],
+"added": [], "updated": ["asdf-tool-versions-path-traversal-cve-2026-160391-2026-12"], "skipped": [], "open_leads": [], "failed_sites": [],
+"notes": "One command combining several calls with shell substitution was refused by the worker guard; the calls were then run one at a time. Both events carry the no-cve-meta flag, which the feeds job fills."}

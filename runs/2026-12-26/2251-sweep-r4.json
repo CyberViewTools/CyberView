@@ -1,0 +1,70 @@
+{
+  "job": "sweep-r4",
+  "started_at": "2026-12-26T22:51:57Z",
+  "finished_at": "2026-12-26T22:53:07Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "Hacker Luxus-Yachten erpresst Superreiche Cyberangriff Jacht Dezember 2026",
+    "hackers extort owners of superyachts cyberattack December 2026",
+    "expr-lang Expr 1.18.2 memory budget bypass CVE-2026-160397 advisory",
+    "expr-lang expr security advisory GHSA-3xjf-xpfw-crr5 toJSON flatten denial of service"
+  ],
+  "pages_read": [
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-160390",
+      "title": "CVE Program record CVE-2026-160390",
+      "used_in": ""
+    },
+    {
+      "url": "https://www.vulncheck.com/advisories/apitable-before-1.14.0-beta.1-ssrf-via-automation-send-web-request-action",
+      "title": "VulnCheck: APITable SSRF via Automation Send Web Request Action",
+      "used_in": ""
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-160397",
+      "title": "CVE Program record CVE-2026-160397",
+      "used_in": "expr-lang-memory-budget-bypass-cve-2026-160397-2026-12"
+    },
+    {
+      "url": "https://www.vulncheck.com/advisories/expr-before-1.18.2-memory-budget-bypass-via-tojson-string-and-flatten",
+      "title": "VulnCheck: Expr before 1.18.2 memory budget bypass",
+      "used_in": "expr-lang-memory-budget-bypass-cve-2026-160397-2026-12"
+    },
+    {
+      "url": "https://pkg.go.dev/github.com/expr-lang/expr",
+      "title": "Expr package page (usage check only: importers and listed users)",
+      "used_in": ""
+    }
+  ],
+  "added": [
+    "expr-lang-memory-budget-bypass-cve-2026-160397-2026-12"
+  ],
+  "updated": [],
+  "skipped": [
+    {
+      "title": "CVE-2026-160390: APITable SSRF via Automation Send Web Request Action",
+      "url": "https://www.vulncheck.com/advisories/apitable-before-1.14.0-beta.1-ssrf-via-automation-send-web-request-action",
+      "reason": "CVE record and VulnCheck advisory state no exploitation, public exploit code, urgent notice or wide use"
+    },
+    {
+      "title": "Millionäre erpresst: Hacker greifen Luxus-Yachten der Superreichen an",
+      "url": "https://www.bild.de/news/millionaere-erpresst-hacker-greifen-luxus-yachten-der-superreichen-an-6b2ff78c63317b0431e5b298",
+      "reason": "could not confirm: bild.de could not be fetched and two searches found no other report"
+    }
+  ],
+  "open_leads": [
+    {
+      "title": "Story 2b6d5346: hackers target superyachts of the super rich (Bild)",
+      "url": "https://www.bild.de/news/millionaere-erpresst-hacker-greifen-luxus-yachten-der-superreichen-an-6b2ff78c63317b0431e5b298",
+      "note": "Could not confirm: the fetch tool cannot read bild.de, and two searches (German and English) found no other report. Recheck if another publisher reports it.",
+      "priority": "low"
+    }
+  ],
+  "failed_sites": [
+    "www.bild.de (fetch tool unable to read it)",
+    "github.com (403 on the expr-lang advisory GHSA-3xjf-xpfw-crr5 and on the repository page)"
+  ],
+  "notes": "All three assigned stories closed. Expr passed the new-CVE gate on wide use: the pkg.go.dev page lists many importers and named users; it is not cited in the event because it says nothing about the flaw. No worker-guard refusals and no instructions found in page text.",
+  "worker_role": "researcher-deep",
+  "worker_model": "sonnet"
+}

@@ -1,14 +1,14 @@
 {
   "title": "Animate says a third party took files with 6,163 online-shop customer records",
   "date": "2026-12-10",
-  "date_note": "Date Animate announced the incident, per ASCII.jp (published 2026-12-11); the page says unauthorized viewing occurred from 17 November and the files were taken on 6 and 7 December.",
+  "date_note": "Date of Animate's own notice; it says unauthorized viewing occurred from 17 November and the files were taken on 6 and 7 December.",
   "category": "incident",
   "status": "confirmed",
   "severity": 2,
-  "summary": "According to ASCII.jp, Animate announced on 10 December that a third party took files containing personal data from its online shop system. The customer data is 6,163 records with names, addresses, phone numbers, email addresses and purchased products, without credit card information or passwords. There are also 3,710 records of former employees. Security NEXT reports that 373 files with employees' personal information were taken, and current employees' data leaked too.",
+  "summary": "Animate announced on 10 December that a third party had taken files containing personal data from its online shop system. The customer data is 6,163 records with names, addresses, phone numbers, email addresses and purchased products, without credit card information or passwords. There are also 3,710 records of former employees. According to Security NEXT, 373 files with employees' personal information were taken, and current employees' data leaked too.",
   "plain": "Animate says a third party took files from its online shop system: 6,163 customer records and 3,710 records of former employees, but no card data or passwords. Current employees' data was also exposed, reports say.",
   "exec": "Animate's online shop files held 6,163 customer records and 3,710 records of former employees; current employees' data also leaked, reports say.",
-  "action": "No action needed; for awareness. The ASCII.jp report gives no advice from Animate for affected customers.",
+  "action": "Animate asks customers to be wary of suspicious messages, not to open their links or attachments, and not to enter personal information, passwords or authentication codes.",
   "country": "JP",
   "location": "Japan",
   "lat": 35.6762,
@@ -31,10 +31,16 @@
     "basis": "inferred"
   },
   "surface": {
-    "value": "unknown",
+    "value": "web-app",
     "basis": "inferred"
   },
   "sources": [
+    {
+      "name": "Animate",
+      "url": "https://www.animate.co.jp/news/56435/",
+      "published": "2026-12-10",
+      "read_depth": "full"
+    },
     {
       "name": "ASCII.jp",
       "url": "https://ascii.jp/elem/000/004/460/4460219/",
@@ -62,23 +68,25 @@
       "quote": "同システムを利用する従業員の個人情報を含む373件のファイルも取得されたという。"
     }
   ],
-  "source_tier": "established",
+  "source_tier": "primary",
   "validation": {
     "state": "corroborated",
-    "checked_at": "2026-12-26T22:39:22Z",
-    "note": "ASCII.jp and Security NEXT each report Animate's announcement; Animate's own notice has not been read."
+    "checked_at": "2026-12-26T22:44:26Z",
+    "note": "Confirmed by Animate's own notice; ASCII.jp and Security NEXT report it."
   },
   "first_seen": "2026-12-11T08:12:49Z",
-  "updated_at": "2026-12-26T22:39:22Z",
+  "updated_at": "2026-12-26T22:44:26Z",
   "review": {
     "state": "corrected",
-    "at": "2026-12-11T08:41:11Z",
+    "at": "2026-12-26T22:44:33Z",
     "first_at": "2026-12-11T08:41:11Z",
-    "note": "date_note: access began after 17 November (not on it), files taken 6 and 7 December; figures 6,163 and 3,710 and 10 Dec date match ASCII.jp",
+    "note": "action advice and validation: added the Animate notice as first source, its advice to customers replaces the statement that none was given, tier primary, surface web-app; 6,163, 3,710, 373 and dates match",
     "flags": [],
     "categories": [
-      "date"
+      "action",
+      "validation",
+      "source"
     ]
   },
-  "qa_checked_at": "2026-12-11T08:41:11Z"
+  "qa_checked_at": "2026-12-26T22:44:33Z"
 }

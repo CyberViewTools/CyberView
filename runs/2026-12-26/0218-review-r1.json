@@ -1,0 +1,27 @@
+{
+ "job": "review-r1",
+ "started_at": "2026-12-26T02:17:12Z",
+ "finished_at": "2026-12-26T02:18:04Z",
+ "model": "claude-sonnet-5-6",
+ "reviewed": [
+  {"id": "claim-thegentlemen-ostdeutsche-psychotherapeutenkammer-2026-12", "verdict": "passed", "note": "Matches the BreachSense and ransomware.live pages; stays claimed, severity 1."},
+  {"id": "buysell-hr-cloud-unauthorized-access-former-employees-2026-12", "verdict": "passed", "note": "Matches BuySell's own notice, including the 144 figure and both evidence quotes."},
+  {"id": "japan-post-bank-international-remittance-unauthorized-access-2026-12", "verdict": "passed", "note": "Matches the bank's notice and press release page. The linked PDF was not readable; the record takes nothing from it."}
+ ],
+ "searches": [],
+ "pages_read": [
+  {"url": "https://www.breachsense.com/breaches/ostdeutsche-psychotherapeutenkammer-data-breach/", "title": "BreachSense listing: Ostdeutsche Psychotherapeutenkammer", "used_in": "claim-thegentlemen-ostdeutsche-psychotherapeutenkammer-2026-12"},
+  {"url": "https://www.ransomware.live/id/T3N0ZGV1dHNjaGUgUHN5Y2hvdGhlcmFwZXV0ZW5rYW1tZXJAdGhlZ2VudGxlbWVu", "title": "ransomware.live listing: Ostdeutsche Psychotherapeutenkammer", "used_in": "claim-thegentlemen-ostdeutsche-psychotherapeutenkammer-2026-12"},
+  {"url": "https://buysell-technologies.com/announcement/202612255610/", "title": "BuySell Technologies notice", "used_in": "buysell-hr-cloud-unauthorized-access-former-employees-2026-12"},
+  {"url": "https://www.jp-bank.japanpost.jp/news/2026/news_id002656.html", "title": "Japan Post Bank notice", "used_in": "japan-post-bank-international-remittance-unauthorized-access-2026-12"},
+  {"url": "https://www.jp-bank.japanpost.jp/aboutus/press/2026/abt_prs_id002150.html", "title": "Japan Post Bank press release page", "used_in": "japan-post-bank-international-remittance-unauthorized-access-2026-12"}
+ ],
+ "added": [],
+ "updated": [],
+ "skipped": [],
+ "open_leads": [
+  {"title": "Japan Post Bank PDF release on the international remittance access", "url": "https://www.jp-bank.japanpost.jp/aboutus/press/2026/pdf/pr26122501.pdf", "note": "May give the number of customers, data types or access dates; the text could not be read in this run.", "priority": 2}
+ ],
+ "failed_sites": [],
+ "notes": "Japan Post Bank PDF: the page fetch returned binary only, and reading the saved copy was refused by the permission settings; not retried another way. One earlier Bash call using a shell loop was refused by the worker guard; the commands were then run one by one."
+}

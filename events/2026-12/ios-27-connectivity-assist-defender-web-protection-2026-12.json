@@ -1,12 +1,12 @@
 {
-  "title": "iOS 27 Connectivity Assist flaw disables Microsoft Defender for Endpoint web protection, Tugatech reports",
+  "title": "Microsoft notice: iOS 27 Connectivity Assist can let sites blocked by Defender for Endpoint still open",
   "category": "vuln",
   "status": "developing",
   "severity": 2,
   "date": "2026-12-23",
-  "date_note": "Tugatech's publication date; the page gives no date for Microsoft's notice.",
+  "date_note": "The copy of Microsoft's notice MC1603750 and Tugatech's article are both dated 23 December.",
   "first_seen": "2026-12-23T11:32:09Z",
-  "updated_at": "2026-12-23T11:32:09Z",
+  "updated_at": "2026-12-26T01:56:45Z",
   "org": "Apple",
   "country": "United States",
   "place": "Cupertino, United States",
@@ -24,11 +24,17 @@
     "phishing"
   ],
   "time_basis": "published",
-  "summary": "Tugatech reports that a bug in iOS 27's Connectivity Assist, which switches to mobile data when Wi-Fi is weak, disables Microsoft Defender for Endpoint web protection on company devices. It says Microsoft's notice MC1603750 warns of exposure to phishing and scam pages, and that Apple has acknowledged the flaw and is preparing a fix, with no date given.",
-  "plain": "A reported iOS 27 bug can switch off Microsoft Defender's web protection on company iPhones, so pages that should be blocked may open.",
-  "exec": "Company devices on iOS 27 may lose Defender web protection against phishing pages until Apple ships a fix, Tugatech reports.",
-  "action": "Microsoft recommends turning off Connectivity Assist, both globally and for each saved Wi-Fi network, until Apple's update ships, Tugatech reports.",
+  "summary": "Microsoft's notice MC1603750 says Apple's Connectivity Assist in iOS 27 can let websites blocked by Defender for Endpoint still open when Wi-Fi and mobile data are both on, because requests can switch to mobile data. Phishing or malicious pages may stay reachable. Apple has confirmed it is working on a fix, with no timeline, according to the notice, read as a copy on the unofficial mc.merill.net archive.",
+  "plain": "A Microsoft notice says that on iOS 27, sites that Defender should block may still open if a request switches from Wi-Fi to mobile data.",
+  "exec": "Company devices on iOS 27 may reach phishing or malicious pages that Defender blocks until Apple ships a fix, Microsoft's notice says.",
+  "action": "Microsoft's notice advises keeping Web Protection on and turning off Connectivity Assist in iOS Settings, both for the device and for each Wi-Fi network.",
   "sources": [
+    {
+      "name": "mc.merill.net",
+      "url": "https://mc.merill.net/message/MC1603750",
+      "published": "2026-12-23",
+      "read_depth": "full"
+    },
     {
       "name": "Tugatech",
       "url": "https://tugatech.com.pt/t96291-falha-no-ios-27-anula-protecao-web-do-microsoft-defender-e-expoe-empresas-a-phishing",
@@ -39,8 +45,8 @@
   "evidence": [],
   "validation": {
     "state": "single_source",
-    "note": "Only Tugatech was found reporting the Defender problem; searches in English and Portuguese found no second source, and Microsoft's notice MC1603750 was not read.",
-    "checked_at": "2026-12-23T11:32:09Z"
+    "note": "Both pages rest on one Microsoft notice, MC1603750. It was read as a copy on mc.merill.net, an unofficial archive, not on a Microsoft page.",
+    "checked_at": "2026-12-26T01:56:45Z"
   },
   "source_tier": "established",
   "sectors": {

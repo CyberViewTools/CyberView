@@ -1,0 +1,43 @@
+{
+  "job": "analyst-1",
+  "started_at": "2026-12-26T01:55:48Z",
+  "finished_at": "2026-12-26T01:59:00Z",
+  "model": "claude-opus-5-6",
+  "searches": [
+    "CVE-2026-103052 RSA Authentication Manager CT-KIP Apache Axis remote code execution",
+    "JPMC XOR X-Day Offensive Research RSA Authentication Manager CT-KIP research",
+    "RSA-2026-21 Authentication Manager 8.9 Patch 4 CT-KIP Dynamic Seed Provisioning",
+    "CVE-2026-90436 Apache Axis exploited in the wild Confluence",
+    "RSA Authentication Manager web tier logs CT-KIP version check",
+    "Rapid7 CVE-2026-90436 Confluence N-central",
+    "RSA Authentication Manager 8.9 Patches and Hotfixes Readme Patch 4",
+    "CVE-2026-103052 exploited or public exploit December 2026"
+  ],
+  "pages_read": [
+    {"url": "https://community.rsa.com/s/article/RSA-2026-21-Critical-Security-Update-for-RSA-Authentication-Manager", "title": "RSA-2026-21: Critical Security Update for RSA Authentication Manager", "used_in": "CVE-2026-103052"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-103052", "title": "CVE record CVE-2026-103052", "used_in": "CVE-2026-103052"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-90436", "title": "CVE record CVE-2026-90436", "used_in": "CVE-2026-103052"},
+    {"url": "https://www.rapid7.com/blog/post/etr-rapid7-detected-exploitation-of-cve-2026-90436-against-atlassian-confluence-data-center-n-able-n-central-also-exploited/", "title": "Rapid7 Detected Exploitation of CVE-2026-90436", "used_in": "CVE-2026-103052"},
+    {"url": "https://community.rsa.com/s/article/Upgrading-RSA-Authentication-Manager-f93df0a8", "title": "Upgrading RSA Authentication Manager", "used_in": "CVE-2026-103052"},
+    {"url": "https://community.rsa.com/s/article/How-to-troubleshoot-CTKip-failures-in-Authentication-Manager-8-x", "title": "How to troubleshoot CT-KIP failures in Authentication Manager 8.x", "used_in": "CVE-2026-103052"},
+    {"url": "https://community.rsa.com/s/article/Manually-Collect-logs-in-Authentication-Manager-8-X", "title": "Manually Collect logs in Authentication Manager 8.X", "used_in": "CVE-2026-103052"},
+    {"url": "https://www.rapid7.com/db/vulnerabilities/cve-2026-90436/", "title": "Rapid7 database entry CVE-2026-90436", "used_in": ""},
+    {"url": "http://www.openwall.com/lists/oss-security/2026/11/06/12", "title": "Apache Axis 1.x advisory on oss-security", "used_in": ""},
+    {"url": "https://community.rsa.com/s/article/RSA-Authentication-Manager-Patch-Updates", "title": "RSA Authentication Manager Patch Updates", "used_in": ""},
+    {"url": "https://community.rsa.com/s/article/RSA-Announces-RSA-Authentication-Manager-8-9-Patch-3-and-Updated-Web-Tier-Server", "title": "RSA Authentication Manager 8.9 Patch 3", "used_in": ""},
+    {"url": "https://community.rsa.com/s/article/RSA-Announces-Critical-Security-Updates-for-RSA-ID-Plus-Components-RSA-Authentication-Manager-and-RSA-Identity-Router", "title": "RSA advisory on CVE-2024-3596 (not relevant)", "used_in": ""},
+    {"url": "https://www.strix.ai/cve/CVE-2026-103052", "title": "Strix entry CVE-2026-103052", "used_in": ""}
+  ],
+  "added": ["CVE-2026-103052"],
+  "updated": [],
+  "skipped": [],
+  "open_leads": [
+    {"title": "Technical write-up of the RSA CT-KIP chain by the JPMC XOR team", "url": "https://community.rsa.com/s/article/RSA-2026-21-Critical-Security-Update-for-RSA-Authentication-Manager", "note": "RSA credits the team but no write-up was found; recheck for one, and for any exploitation report or KEV entry, then raise the confidence", "priority": "high"},
+    {"title": "RSA Authentication Manager 8.9 Patches and Hotfixes Readme (Patch 4)", "url": "https://community.rsa.com/s/article/RSA-Authentication-Manager-Patch-Updates", "note": "Not located; would confirm install and verification steps", "priority": "low"}
+  ],
+  "failed_sites": [
+    "cybersixt.com (403, not retried)",
+    "community.rsa.com 8.9 Patch 4 announcement (404; the address was guessed from the Patch 3 one)"
+  ],
+  "notes": "The worker guard refused one ls command used to look at the runs folder; it was not retried. It also refused the required analyst.mjs check command (not a worker script), so the analysis was validated only with build.mjs --check, which reports analysis-file problems as warnings. The analysis file carries model claude-opus-5-5 because the job text fixes that value; the model that ran was claude-opus-5-6. community.rsa.com/docs/DOC-100620 answered 401. No exploit code or repository was opened."
+}

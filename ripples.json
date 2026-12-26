@@ -1,15 +1,11 @@
 {
- "generated_at": "2026-12-25T12:20:00Z",
+ "generated_at": "2026-12-26T20:45:00Z",
  "items": [
   {
    "event_id": "dotnet-aspnet-cve-2026-142748-ncsc-warning-2026-12",
    "basis": "stated",
    "direct": ["Attackers are exploiting ASP.NET flaw CVE-2026-142748 (NemesIIS); by Dec 15 Huntress had seen at least 3,722 servers in about 3,354 organizations impacted (stated)."],
-   "downstream": [
-    "China's virus response centre warns of a worm that exploits the flaw and installs botnet, information-stealing or ransomware programs (stated).",
-    "ČTK reports that attacks on several Czech towns exploited the flaw (stated).",
-    "Unpatched servers left running over the holidays could be infected without anyone choosing them as a target (inferred)."
-   ],
+   "downstream": ["China's virus response centre warns of a worm that exploits the flaw and installs botnet, information-stealing or ransomware programs (stated).", "ČTK reports that attacks on several Czech towns exploited the flaw (stated).", "Unpatched servers left running over the holidays could be infected without anyone choosing them as a target (inferred)."],
    "watch_for": ["Windows servers that suddenly scan other addresses", "Web shells on servers that are already patched", "Suppliers of municipal, booking or industrial software issuing IIS updates"],
    "who_should_care": ["Anyone running ASP.NET on IIS, including Windows Server 2012, which has no fix", "Municipal IT teams", "Industrial operators"]
   },
@@ -17,35 +13,31 @@
    "event_id": "papercut-ng-mf-targeted-exploitation-internet-servers-2026-12",
    "basis": "stated",
    "direct": ["PaperCut says internet-facing NG and MF print servers are being exploited in targeted attacks; its fix is scheduled for Dec 29, Australian Eastern time (stated)."],
-   "downstream": [
-    "Fixes cannot be backported to version 24 or earlier, so those customers must upgrade (stated).",
-    "Organizations that take servers offline may lose some print services until the update (inferred).",
-    "Attackers may rush to use the flaws before Dec 29 (inferred)."
-   ],
+   "downstream": ["Fixes cannot be backported to version 24 or earlier, so those customers must upgrade (stated).", "Organizations that take servers offline may lose some print services until the update (inferred).", "Attackers may rush to use the flaws before Dec 29 (inferred)."],
    "watch_for": ["Versions 26.0.8 and 25.0.15 being released", "Signs of compromise on servers that were reachable from the internet"],
    "who_should_care": ["Organizations that run PaperCut NG or MF, above all on servers reachable from the internet", "IT providers that manage print servers"]
+  },
+  {
+   "event_id": "nospamproxy-cloud-unauthorized-access-2026-12",
+   "basis": "stated",
+   "direct": ["NoSpamProxy says an attacker had read access to its cloud email service from Dec 22 to 23, and certificates that authenticate it to Microsoft 365 may have been accessed (stated)."],
+   "downstream": ["The certificates were replaced, but until revocation takes full effect, by Jan 1 at the latest, they could be used to send email that appears to come from the service (stated).", "Mail filters that trust the service could let such messages through (inferred)."],
+   "watch_for": ["Unexpected messages that arrive through the NoSpamProxy connector", "NoSpamProxy changing its finding that no email content was accessed"],
+   "who_should_care": ["NoSpamProxy Cloud customers", "Microsoft 365 administrators who accept mail from the service"]
   },
   {
    "event_id": "zerotier-intrusion-controller-keys-2026-12",
    "basis": "stated",
    "direct": ["ZeroTier reports unauthorized access to its systems from Dec 18 to 22 and says hosted controller keys could have been accessed, though it has no evidence of this (stated)."],
-   "downstream": [
-    "ZeroTier asks customers to create new networks and reset multi-factor authentication (stated).",
-    "The Terminal says keys of this kind would let an attacker add unauthorized devices to a network (stated).",
-    "Remote access that depends on ZeroTier may be interrupted while devices are moved (inferred)."
-   ],
+   "downstream": ["ZeroTier asks customers to create new networks and reset multi-factor authentication (stated).", "The Terminal says keys of this kind would let an attacker add unauthorized devices to a network (stated).", "Remote access that depends on ZeroTier may be interrupted while devices are moved (inferred)."],
    "watch_for": ["Unfamiliar devices, administrators or settings on ZeroTier networks", "ZeroTier confirming whether keys or code were taken"],
    "who_should_care": ["Customers whose networks use controllers hosted by ZeroTier", "Teams that use it for remote access"]
   },
   {
    "event_id": "csg-forte-security-incident-payment-services-degraded-2026-12-17",
    "basis": "stated",
-   "direct": ["Billing and payment vendor CSG was hit by a cyberattack; on Dec 24 its Forte platform said several applications were restored and work continues on the rest (stated)."],
-   "downstream": [
-    "DC Water, Omaha's M.U.D., Greensboro, Orange County Utilities and Buckeye Broadband reported billing or payment disruption (stated).",
-    "County tax offices and Long Island towns lost electronic payments (stated).",
-    "Utilities and towns may face late revenue and a backlog of payments in January (inferred)."
-   ],
+   "direct": ["Billing and payment vendor CSG was hit by a cyberattack; on Dec 25 it said recovery is making good progress, after several Forte applications were restored (stated)."],
+   "downstream": ["DC Water, Omaha's M.U.D., Greensboro, Orange County Utilities and Buckeye Broadband reported billing or payment disruption (stated).", "County tax offices, Long Island towns and Yankton Parks and Rec lost electronic or card payments (stated).", "Utilities and towns may face late revenue and a backlog of payments in January (inferred)."],
    "watch_for": ["CSG saying whether customer data was compromised", "Fake late-payment notices", "More utilities or telecom companies naming CSG"],
    "who_should_care": ["Utilities, local governments and telecom companies that use CSG or Forte", "Their customers"]
   },
@@ -53,35 +45,15 @@
    "event_id": "ivanti-cloud-itsm-suspended-security-incident-2026-12",
    "basis": "stated",
    "direct": ["Ivanti suspended its cloud ITSM service after attackers accessed a shared-credential database (stated)."],
-   "downstream": [
-    "Hundreds of customers reported attempted exploitation; Ivanti knows of a handful whose data may have been affected (stated).",
-    "Microsoft, which tracks the campaign as Storm-3429, says the actor searched mailboxes for passwords and secrets (stated).",
-    "Any system whose credentials were stored in the service could be reached with them (inferred)."
-   ],
+   "downstream": ["Hundreds of customers reported attempted exploitation; Ivanti knows of a handful whose data may have been affected (stated).", "Microsoft, which tracks the campaign as Storm-3429, says the actor searched mailboxes for passwords and secrets (stated).", "Any system whose credentials were stored in the service could be reached with them (inferred)."],
    "watch_for": ["Unusual service principal sign-ins and credentials newly added to applications", "Ivanti naming more affected customers or a restoration date"],
    "who_should_care": ["Ivanti cloud ITSM customers", "Microsoft Entra ID administrators", "Managed service providers"]
-  },
-  {
-   "event_id": "guardio-partyline-card-skimmer-300-payment-pages-2026-12",
-   "basis": "stated",
-   "direct": ["Guardio ties card skimmers on more than 300 payment pages in eight countries to one crew it calls PartyLine (stated)."],
-   "downstream": [
-    "Affected pages include Alabama county property tax portals; Guardio says the files were armed again on Dec 23 in 14 counties (stated).",
-    "The services portal of Guatemala's social-security institute was also affected (stated).",
-    "People who paid on these pages may see fraudulent card charges in the coming weeks (inferred)."
-   ],
-   "watch_for": ["Skimmer code returning after a clean-up", "Counties notifying people who paid online", "New or changed scripts on payment pages"],
-   "who_should_care": ["Local governments that take card payments online", "Online shops that load third-party scripts", "Card issuers"]
   },
   {
    "event_id": "yotpo-breach-new-zealand-retailers-2026-12",
    "basis": "stated",
    "direct": ["Reviews and loyalty provider Yotpo says a third party gained unauthorized access to its data, since contained (stated)."],
-   "downstream": [
-    "Coop Norway informed 1 million customers, and Casio says 1,350,867 records may have been exposed (stated).",
-    "Shops that had ended their work with Yotpo, such as Caseking, are also affected (stated).",
-    "Phishing that quotes real orders or reviews is likely to follow (inferred)."
-   ],
+   "downstream": ["Coop Norway informed 1 million customers, Casio says 1,350,867 records may have been exposed, and IKEA Switzerland counts around 723,000 customers (stated).", "Shops that had ended their work with Yotpo, such as Caseking, are also affected (stated).", "Phishing that quotes real orders or reviews is likely to follow (inferred)."],
    "watch_for": ["Former Yotpo customers finding that old data was still held", "Yotpo publishing a cause and a customer count"],
    "who_should_care": ["Online retailers that use or used Yotpo", "Their customers"]
   },
@@ -89,35 +61,23 @@
    "event_id": "bangladesh-22-banks-suspend-digital-services-cyber-risk-2026-12-20",
    "basis": "stated",
    "direct": ["Around Tk54 crore was stolen from four Bangladesh banks and Nagad, and Tk20 crore has been recovered, The Business Standard reports (stated)."],
-   "downstream": [
-    "At least 34 banks suspended online services, and nine have partly resumed them (stated).",
-    "The central bank ordered urgent audits, and the securities regulator told the depository and stock exchanges to take precautions (stated).",
-    "Remittances and online payments to and from Bangladesh may be delayed (inferred)."
-   ],
+   "downstream": ["At least 34 banks suspended online services, and nine have partly resumed them (stated).", "The securities regulator asked the depository and stock exchanges to guard against cyberattacks (stated).", "Remittances and online payments to and from Bangladesh may be delayed (inferred)."],
    "watch_for": ["Audit results that change the reported losses", "Scams that offer to restore suspended accounts"],
    "who_should_care": ["Banks and remittance firms that deal with Bangladesh", "Businesses that pay suppliers or staff there"]
   },
   {
-   "event_id": "my-mkn-raises-national-cyber-threat-level-waspada-2026-12-18",
+   "event_id": "iverify-news-sites-darksword-coruna-iphone-exploit-kits-2026-12",
    "basis": "stated",
-   "direct": ["Malaysia's national cyber threat level rose from 'moderate' to 'alert' on Dec 24 (stated)."],
-   "downstream": [
-    "Banks capped instant transfers at RM10,000 per transaction (stated).",
-    "The Employees Provident Fund limits online access, and Sarawak suspended electronic payments for government services (stated).",
-    "Malaysians abroad and firms that make large transfers may need other channels (inferred)."
-   ],
-   "watch_for": ["Maybank restoring its Maybank2u website, due on Dec 26", "Scams that imitate closure or verification notices"],
-   "who_should_care": ["Businesses that pay or are paid in Malaysia", "Malaysians abroad", "Critical infrastructure operators, who were ordered to take 12 measures"]
+   "direct": ["iVerify says nine news sites in six countries served the Coruna and DarkSword iPhone exploit kits; every chain it observed targets iOS 18.7.2 or earlier (stated)."],
+   "downstream": ["Lavazza confirmed an attack after researchers found an iPhone exploit kit on its country websites (stated).", "Kaspersky reports the kits used against cryptocurrency, Instagram and Telegram users (stated).", "Outdated phones that hold work accounts could expose company data after a visit to a trusted site (inferred)."],
+   "watch_for": ["Unknown third-party scripts on your own websites", "Managed iPhones that still run iOS 18.7.2 or earlier"],
+   "who_should_care": ["People with iPhones that are not up to date", "Mobile device administrators", "Publishers and brands that load third-party scripts"]
   },
   {
    "event_id": "asic-suspends-online-registers-cyber-precaution-2026-12",
    "basis": "stated",
    "direct": ["ASIC suspended its online registers, portals and transactional services until Jan 4 as a precaution (stated)."],
-   "downstream": [
-    "AAP says more than 100 Commonwealth services across 10 departments and agencies are shut down (stated).",
-    "ASIC says it will not pursue late fees that result (stated).",
-    "Company checks, filings and tenders that need these systems may be delayed into January (inferred)."
-   ],
+   "downstream": ["AAP says more than 100 Commonwealth services across 10 departments and agencies are shut down (stated).", "ASIC says it will not pursue late fees that result (stated).", "Company checks, filings and tenders that need these systems may be delayed into January (inferred)."],
    "watch_for": ["Restoration dates being moved", "Scams that offer to file documents while the portals are closed"],
    "who_should_care": ["Company secretaries, accountants and lawyers in Australia", "Government suppliers", "Banks that verify companies"]
   }

@@ -9,6 +9,15 @@ Durable working memory for the CyberView lead/build lane. Read this plus `docs/o
 - **One bad record fails CI for every pull request.** A worker left `attribution` half-written in one event (by and url only); the strict build in build.yml failed for all PRs until it was repaired on the data branch. `finish.mjs` committed it all the same: worth finding out how.
 - **Every deploy run is red, though the site is published.** `deploy-pages` succeeds; the step "Fail when the live site refuses GitHub's runners (Cloudflare HTTP 403)" fails (0 green of the last 28 runs). Owner: let GitHub Actions past Cloudflare's bot protection for cyberview.tools.
 
+## As of 2026-12-11
+
+- **Research no longer runs from Actions.** The `Job:` workflows (research sweep, sorting desk, triage desk, improver, daily brief, analysis) are disabled. Research runs from the Claude Code session "CyberView launcher (scheduled jobs) v3" and a 48-hour watch routine, as chained spans (#501, #504). The older launcher, ops and standby sessions are archived.
+- **Post-quantum check rebuilt in Rust.** Shared crate `crates/pq-core` (#503); the handshake test `workers/pq-rs` runs as its own Cloudflare Worker `cyberview-pq-probe` on `/api/pq/probe*` (#505); the JavaScript test is retired (#506); the page's rules are WebAssembly from `crates/pq-web` (#507); the outside handshake test `services/pq-probe` runs on Google Cloud Run through `pq-probe.yml` (#502). Accuracy, layout and scoring: #497, #500.
+- **#508** keeps sextortion, child exploitation, romance and investment scams off the map.
+- **Hosting.** GitHub Pages behind Cloudflare. Cloudflare Workers: `cyberview` (router, cams, pq routes, the collect clock) and `cyberview-pq-probe`. Netlify is no longer used.
+- **Owner to-dos.** Let GitHub's runners through Cloudflare bot protection (the post-deploy live check fails, so Pages deploys go red); add the `GH_DISPATCH_TOKEN` secret to the `cyberview` Worker so its clock can start collect every 15 minutes; remove the `sql-security-tests` required check so #396 (removes the account pages, Supabase and the email alerts workflow) can merge.
+- **Cleanup on 2026-12-11.** Closed the stale or duplicate PRs #149, #153, #157, #163, #167, #176, #479 and #487 (#493 carries the same change). Removed `legacy/` (the v1.0 artifact page and a 2026-11-17 CISA snapshot). Still here on purpose: `scanner/` (the old Node scanner; its tests, `scanner-release.yml` and `security-check.mjs` depend on it) and `cve-db.yml` (runs only by hand).
+
 ## Earlier (as of 2026-11-26, evening)
 
 Merged today (#207, #214, #215, #217, #219, #220, #221):

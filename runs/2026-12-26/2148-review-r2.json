@@ -1,0 +1,12 @@
+{"job":"review-r2","started_at":"2026-12-26T21:47:13Z","finished_at":"2026-12-26T21:48:38Z","model":"claude-sonnet-5-6","searches":[],
+"pages_read":[
+{"url":"https://seclists.org/oss-sec/2026/q4/1347","title":"CVE-2026-145781: Apache MINA SSHD: Server accepts multiple service requests for the same service","used_in":["apache-mina-sshd-service-request-cve-2026-145781"]},
+{"url":"https://seclists.org/oss-sec/2026/q4/1348","title":"Apache MINA SSHD client-side advisory, CVE-2026-147699","used_in":["apache-mina-sshd-client-auth-cve-2026-147699-2026-12"]},
+{"url":"https://seclists.org/oss-sec/2026/q4/1345","title":"CVE-2026-124322: Apache MINA SSHD: Possible memory exhaustion in server-side SCP with WinSCP clients","used_in":["apache-mina-sshd-scp-winscp-memory-exhaustion-cve-2026-124322-2026-12"]}],
+"reviewed":[
+{"id":"apache-mina-sshd-service-request-cve-2026-145781","verdict":"corrected","note":"stronger than the source: removed 'Java' from plain; surface unknown changed to supply-chain (package library)"},
+{"id":"apache-mina-sshd-client-auth-cve-2026-147699-2026-12","verdict":"corrected","note":"stronger than the source: 'lets' changed to 'could let' / 'can enable'"},
+{"id":"apache-mina-sshd-scp-winscp-memory-exhaustion-cve-2026-124322-2026-12","verdict":"corrected","note":"stronger than the source: summary wording on which side reads without a limit; added evidence for posting time"}],
+"added":[],"updated":["apache-mina-sshd-service-request-cve-2026-145781","apache-mina-sshd-client-auth-cve-2026-147699-2026-12","apache-mina-sshd-scp-winscp-memory-exhaustion-cve-2026-124322-2026-12"],
+"skipped":[],"open_leads":[],"failed_sites":[],
+"notes":"One worker-guard refusal: the first command used a shell loop with expansion inside double quotes; it was rewritten as separate plain commands. Pages were read through WebFetch, which returns short quotes rather than full text; the client-auth evidence quote was matched up to 'before the initial' and its ending rests on the returned summary. Remaining flag on all three is no-cve-meta, filled by the feeds job. build.mjs --check passed."}

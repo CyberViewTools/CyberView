@@ -48,7 +48,7 @@
       "Across three campaigns, agents attacked or probed 51 US government organizations: one was compromised, two suffered unauthorized access and two had exposures confirmed.",
       "Agents achieved code execution at three defence suppliers.",
       "Outside government, agents compromised five organizations and gained unauthorized access at 21 more across the three campaigns.",
-      "On a staging server, agents deployed web shells at a federal foreign-affairs department, gained sysadmin rights on a database server and exfiltrated 1,221 files.",
+      "On a staging server, agents deployed web shells at a federal foreign-affairs department, gained sysadmin rights on a database server and exfiltrated 1,221 files; SOCRadar says 120 of the recovered items were marked Sensitive But Unclassified.",
       "Human operators chose the targets and egress routes, while agents handled enumeration, exploitation, credential abuse and documentation.",
       "Agents posing as an Air Force colonel self-registered on a Defense Department DevSecOps platform; SOCRadar says the accounts stayed in a low-privilege group with no cloud roles."
     ],
@@ -59,10 +59,18 @@
       "Alert on new administrators, roles and outbound webhooks on content platforms.",
       "Apply production-grade authentication to development and staging services."
     ],
-    "iocs_available": false,
+    "iocs_available": true,
     "read_depth": "summary",
     "url": "https://socradar.io/research/artex-agents-us-government-networks/"
   },
+  "hunt": [
+    {
+      "name": "SOCRadar indicators to hunt for ARTEX agent activity",
+      "format": "text",
+      "url": "https://socradar.io/research/artex-agents-us-government-networks/",
+      "publisher": "SOCRadar"
+    }
+  ],
   "sources": [
     {
       "name": "SOCRadar",
@@ -97,6 +105,10 @@
     {
       "url": "https://socradar.io/research/artex-agents-us-government-networks/",
       "quote": "gained sysadmin rights on a database server, and exfiltrated 1,221 files."
+    },
+    {
+      "url": "https://socradar.io/research/artex-agents-us-government-networks/",
+      "quote": "Of the recovered items, 120 were marked “Sensitive But Unclassified.”"
     }
   ],
   "validation": {
@@ -106,7 +118,7 @@
   },
   "source_tier": "primary",
   "first_seen": "2026-12-24T19:33:41Z",
-  "updated_at": "2026-12-25T15:10:56Z",
+  "updated_at": "2026-12-26T20:33:09Z",
   "review": {
     "state": "passed",
     "at": "2026-12-25T15:18:11Z",

@@ -30,7 +30,7 @@
   ],
   "summary": "FortiGuard Labs says it identified an operation that exploits CVE-2025-9387 on DCN DCME-720 gateways and CVE-2023-30135 on Tenda AC18 routers, then installs VShell, a Go-based remote access trojan. According to the post, a shell-script downloader picks the build matching the device's CPU architecture and adds a line to /etc/rc.local. FortiGuard names no threat actor and says targets are in Vietnam, Brazil, India, South Africa and Indonesia.",
   "plain": "Fortinet's researchers found attackers using two known flaws in a gateway and a router to install a remote-access trojan, VShell. They name no attacker. Targets are in Vietnam, Brazil, India, South Africa and Indonesia.",
-  "exec": "Fortinet reports edge devices with command-injection flaws being used to install the VShell trojan; targets span several countries and sectors.",
+  "exec": "Fortinet reports edge devices with command-injection flaws being used to install the VShell trojan; targets are in several countries.",
   "action": "Fortinet advises defenders to update or retire affected devices, keep administrative web panels off the internet, check /etc/rc.local for unexpected entries and block the listed indicators.",
   "sources": [
     {
@@ -57,15 +57,19 @@
     "basis": "inferred"
   },
   "first_seen": "2026-12-17T15:43:45Z",
-  "updated_at": "2026-12-26T15:48:28Z",
+  "updated_at": "2026-12-26T20:59:01Z",
   "review": {
-    "state": "passed",
-    "at": "2026-12-19T15:34:33Z",
+    "state": "corrected",
+    "at": "2026-12-26T20:59:38Z",
     "first_at": "2026-12-17T15:46:43Z",
-    "note": "Compared date, CVEs, products, Go-based VShell, architecture-matched downloader, rc.local, no actor, target countries and advice against the Fortinet post",
-    "flags": []
+    "note": "unsourced: exec mentioned targeted sectors the summary does not give; now says targets are in several countries. Compared date, CVEs, products, VShell, rc.local, no actor, countries and advice with the Fortinet post",
+    "flags": [],
+    "categories": [
+      "unsourced",
+      "action"
+    ]
   },
-  "qa_checked_at": "2026-12-19T15:34:33Z",
+  "qa_checked_at": "2026-12-26T20:59:38Z",
   "cve_meta": [
     {
       "id": "CVE-2025-9387",

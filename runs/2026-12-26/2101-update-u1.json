@@ -1,0 +1,108 @@
+{
+  "job": "update-u1",
+  "started_at": "2026-12-26T20:59:28Z",
+  "finished_at": "2026-12-26T21:01:22Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "CVE-2026-126983 SMB actively exploited"
+  ],
+  "pages_read": [
+    {
+      "url": "https://www.acn.gov.it/portale/w/rilevato-sfruttamento-attivo-in-rete-della-cve-2026-126983-presente-nel-protocollo-smb",
+      "title": "CSIRT Italy alert AL01/261226",
+      "used_in": "microsoft-advisory-smb-aes-gmac-nonce-reuse-unpatched-2026-12"
+    },
+    {
+      "url": "https://api.msrc.microsoft.com/sug/v2.0/en-US/vulnerability/ADV260003",
+      "title": "Microsoft ADV260003",
+      "used_in": "microsoft-advisory-smb-aes-gmac-nonce-reuse-unpatched-2026-12"
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-126983",
+      "title": "CVE record",
+      "used_in": "microsoft-advisory-smb-aes-gmac-nonce-reuse-unpatched-2026-12"
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/microsoft-warns-of-unpatched-smb-flaw.html",
+      "title": "The Hacker News on the SMB flaw",
+      "used_in": "microsoft-advisory-smb-aes-gmac-nonce-reuse-unpatched-2026-12"
+    },
+    {
+      "url": "https://thenextweb.com/news/bangladesh-banks-cyberattacks-online-services-bank-of-india",
+      "title": "TNW on Bangladesh banks",
+      "used_in": "bangladesh-22-banks-suspend-digital-services-cyber-risk-2026-12-20"
+    },
+    {
+      "url": "https://www.tbsnews.net/economy/banking/cyberattacks-steal-tk54cr-four-banks-nagad-tk20cr-recovered-1642561",
+      "title": "TBS on the Tk54 crore theft",
+      "used_in": "bangladesh-22-banks-suspend-digital-services-cyber-risk-2026-12-20"
+    },
+    {
+      "url": "https://www.thedailystar.net/news/crime-justice/news/ai-driven-cyberattacks-pound-digital-banking-4367506",
+      "title": "Daily Star, AI-driven attacks",
+      "used_in": "bangladesh-22-banks-suspend-digital-services-cyber-risk-2026-12-20"
+    },
+    {
+      "url": "https://www.thedailystar.net/business/news/bb-probes-12-banks-after-cyberattack-reports-4366911",
+      "title": "Daily Star, Bangladesh Bank probe",
+      "used_in": "bangladesh-22-banks-suspend-digital-services-cyber-risk-2026-12-20"
+    },
+    {
+      "url": "https://en.prothomalo.com/business/local/nb00r0d5vq",
+      "title": "Prothom Alo English, banks resuming",
+      "used_in": "bangladesh-22-banks-suspend-digital-services-cyber-risk-2026-12-20"
+    },
+    {
+      "url": "https://chandpurtimes.com/%E0%A6%AC%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%82%E0%A6%95%E0%A7%87%E0%A6%B0-%E0%A6%A1%E0%A6%BF%E0%A6%9C%E0%A6%BF%E0%A6%9F%E0%A6%BE%E0%A6%B2/",
+      "title": "Chandpur Times, UCB notice",
+      "used_in": "bangladesh-22-banks-suspend-digital-services-cyber-risk-2026-12-20"
+    }
+  ],
+  "added": [],
+  "updated": [
+    {
+      "id": "microsoft-advisory-smb-aes-gmac-nonce-reuse-unpatched-2026-12",
+      "what": "Added CSIRT Italy's 26 December report of active exploitation, attributed beside Microsoft's 23 December 'not exploited'; new title; correction filed."
+    },
+    {
+      "id": "bangladesh-22-banks-suspend-digital-services-cyber-risk-2026-12-20",
+      "what": "Added Nagad's statement that no customer lost money (TNW) and that the central bank's initial assessment puts the attack's origin inside the country (Daily Star)."
+    }
+  ],
+  "unchanged": [],
+  "unrelated": [],
+  "unreachable": [
+    {
+      "id": "ios-hotd0g-app-sandbox-file-access-flaw-2026-12",
+      "url": "https://sploitus.com/exploit?id=6B050649-1DEB-56E0-B72C-1D1AFAD9DC45&utm_source=rss&utm_medium=rss",
+      "reason": "sploitus.com refuses automated readers; not opened"
+    },
+    {
+      "id": "bangladesh-22-banks-suspend-digital-services-cyber-risk-2026-12-20",
+      "url": "https://www.scworld.com/brief/papercut-warns-of-ai-driven-attacks-on-print-management-servers",
+      "reason": "HTTP 403"
+    }
+  ],
+  "skipped": [],
+  "open_leads": [
+    {
+      "title": "PaperCut warns of AI-driven attacks on print management servers",
+      "url": "https://www.scworld.com/brief/papercut-warns-of-ai-driven-attacks-on-print-management-servers",
+      "note": "SC Media answered 403; the headline suggests a separate story from the Bangladesh bank attacks. Look for PaperCut's own notice.",
+      "priority": 2
+    },
+    {
+      "title": "CVE-2026-126983 exploitation",
+      "url": "https://www.acn.gov.it/portale/w/rilevato-sfruttamento-attivo-in-rete-della-cve-2026-126983-presente-nel-protocollo-smb",
+      "note": "Watch for a Microsoft revision of ADV260003 or a CISA KEV entry; one search found no other report of exploitation.",
+      "priority": 1
+    }
+  ],
+  "failed_sites": [
+    "scworld.com (403)",
+    "sploitus.com (refuses automated readers, not opened)"
+  ],
+  "notes": "The first fetch of the ACN page returned a remark that the page held a hidden instruction to reproduce its text; the wording matched the fetch prompt's own request, and nothing was acted on beyond reading. No worker guard refusals.",
+  "worker_role": "updater-deep",
+  "worker_model": "sonnet"
+}

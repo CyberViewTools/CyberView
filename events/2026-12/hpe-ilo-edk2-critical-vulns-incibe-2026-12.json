@@ -26,7 +26,7 @@
   "lat": null,
   "lng": null,
   "sector": "Technology",
-  "summary": "According to SecurityOnline, HPE disclosed CVE-2026-155706, a critical flaw where IPMI over LAN on iLO 5, 6 and 7 may expose authentication information without authentication, and CVE-2026-155716, memory corruption in the iLO 7 Firmware Update Manager. CERT-PY lists iLO 7 versions before 1.27 as affected by CVE-2026-155716 and two other flaws. SecurityOnline quotes HPE as not aware of any exploitation at publication.",
+  "summary": "According to SecurityOnline, HPE disclosed CVE-2026-155706, a critical flaw where IPMI over LAN on iLO 5, 6 and 7 may, under certain conditions, expose authentication information without authentication, and CVE-2026-155716, memory corruption in the iLO 7 Firmware Update Manager. CERT-PY lists iLO 7 versions before 1.27 as affected by CVE-2026-155716 and two other flaws. SecurityOnline quotes HPE as not aware of any exploitation at publication.",
   "plain": "HPE has released fixes for serious flaws in the management controllers built into its servers. SecurityOnline quotes HPE as not aware of any attacks using them at publication.",
   "exec": "Server management controllers have a flaw rated critical; SecurityOnline quotes HPE as not aware of exploitation at publication.",
   "action": "SecurityOnline advises upgrading to iLO 7 1.27, iLO 6 1.80 or iLO 5 3.23 or later, and leaving IPMI over LAN disabled unless needed.",
@@ -54,9 +54,9 @@
   ],
   "evidence": [],
   "validation": {
-    "state": "single_source",
-    "checked_at": "2026-12-22T16:15:14Z",
-    "note": "INCIBE-CERT page still returns an error page, so it was removed with the EDK II item (CVE-2026-97631) that only it supported. Compared SecurityOnline, CERT-PY (three iLO 7 flaws before 1.27) and the CVE record for CVE-2026-155706. HPE bulletin page loads empty."
+    "state": "disputed",
+    "checked_at": "2026-12-26T20:59:42Z",
+    "note": "Second review: source unreachable: CERT-PY page failed with connection reset on four tries, so its statement on three iLO 7 flaws before 1.27 could not be rechecked. Also fixed stronger than the source: added under certain conditions from t"
   },
   "sectors": {
     "values": [
@@ -69,15 +69,19 @@
     "basis": "inferred"
   },
   "first_seen": "2026-12-21T17:14:28Z",
-  "updated_at": "2026-12-26T15:48:28Z",
+  "updated_at": "2026-12-26T20:59:01Z",
   "review": {
-    "state": "passed",
-    "at": "2026-12-22T16:44:59Z",
+    "state": "flagged",
+    "at": "2026-12-26T20:59:42Z",
     "first_at": "2026-12-21T17:18:51Z",
-    "note": "Compared title, date, CVEs, fixed versions, not-exploited statement and IPMI advice with SecurityOnline, the three iLO 7 flaws with CERT-PY, and CVE-2026-155706 with the CVE record. The earlier unreachable INCIBE source and the facts only it supported have been removed.",
-    "flags": []
+    "note": "source unreachable: CERT-PY page failed with connection reset on four tries, so its statement on three iLO 7 flaws before 1.27 could not be rechecked. Also fixed stronger than the source: added under certain conditions from the HPE CVE record; other facts match SecurityOnline",
+    "flags": [],
+    "categories": [
+      "overstated",
+      "source"
+    ]
   },
-  "qa_checked_at": "2026-12-22T16:44:59Z",
+  "qa_checked_at": "2026-12-26T20:59:42Z",
   "cve_meta": [
     {
       "id": "CVE-2026-155706",

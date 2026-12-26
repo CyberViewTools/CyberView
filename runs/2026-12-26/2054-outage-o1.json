@@ -1,0 +1,27 @@
+{
+  "job": "outage",
+  "started_at": "2026-12-26T20:54:00Z",
+  "finished_at": "2026-12-26T21:01:13Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "North Korea internet outage December 26 2026",
+    "北京 停电 2026年12月25日",
+    "NK News North Korean websites offline December 2026",
+    "Twilio T-Mobile SMS delays December 26 2026",
+    "북한 인터넷 접속 장애 2026년 12월 22일 26일 웹사이트 먹통"
+  ],
+  "pages_read": [
+    {"url": "https://status.twilio.com/incidents/zsn23gqw4f5n", "title": "Twilio status: SMS and MMS delivery to T-Mobile United States", "used_in": "svc-e5618f6fac37, twilio-sms-mms-delays-t-mobile-us-2026-12-26"},
+    {"url": "https://status.twilio.com/incidents/2t9lbcs0s4mt", "title": "Twilio status: SMS delivery delays from a subset of Long Codes to Mexico", "used_in": "svc-08dc576ba2bb, twilio-sms-delays-long-codes-mexico-2026-12-26"},
+    {"url": "https://api.ioda.inetintel.cc.gatech.edu/v2/outages/events?entityType=country&entityCode=KP&from=1798156800&until=1798320000", "title": "IODA outage events, KP", "used_in": "net-kp-20261226"}
+  ],
+  "added": ["twilio-sms-mms-delays-t-mobile-us-2026-12-26", "twilio-sms-delays-long-codes-mexico-2026-12-26"],
+  "updated": [],
+  "skipped": [
+    {"title": "IODA country page, North Korea", "url": "https://ioda.inetintel.cc.gatech.edu/country/KP", "reason": "loaded without any outage data"},
+    {"title": "US winter storm outage report (headline cited for Beijing)", "url": "https://www.msn.cn/zh-cn/news/other/%E7%BE%8E%E5%9B%BD%E5%86%AC%E5%AD%A3%E9%A3%8E%E6%9A%B4%E5%B8%AD%E5%8D%B7%E5%A4%9A%E5%9C%B0-%E8%BF%9124%E4%B8%87%E4%BA%BA%E5%9C%A3%E8%AF%9E%E8%8A%82%E6%96%AD%E7%94%B5-%E6%95%B0%E7%99%BE%E6%9E%B6%E6%AC%A1%E8%88%AA%E7%8F%AD%E5%8F%97%E5%BD%B1%E5%93%8D/ar-AA2kkhMO", "reason": "article text did not load (redirect to msn.com returned no content); headline is about the United States, not Beijing"}
+  ],
+  "open_leads": [],
+  "failed_sites": ["msn.com (no article text)", "ioda.inetintel.cc.gatech.edu country page (no data; its API loaded)"],
+  "notes": "The two Twilio events trigger possible-duplicate warnings with each other and with the Cellcom event of 25 December: settled as separate incidents (different carriers and countries, separate status pages). validate.mjs shows no errors for either. build.mjs --check failed on 1 error in another event, events/2026-12/jio-payments-bank-unauthorized-transfers-2026-12-19.json (figure-no-evidence: '420' in summary); not edited, as it is outside this worker's assignment: it needs an evidence quote or the figure removed."
+}

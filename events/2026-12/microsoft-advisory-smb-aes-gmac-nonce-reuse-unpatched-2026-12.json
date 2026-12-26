@@ -1,14 +1,14 @@
 {
-  "title": "Microsoft warns of an unpatched SMB signing flaw in Windows that lets an interceptor forge messages",
+  "title": "Italy's CSIRT reports exploitation of a Windows SMB signing flaw that Microsoft has yet to patch",
   "category": "vuln",
   "status": "confirmed",
   "severity": 3,
   "date": "2026-12-23",
   "first_seen": "2026-12-24T09:00:00Z",
-  "updated_at": "2026-12-25T14:35:57Z",
-  "summary": "Microsoft's 23 December advisory says SMB signing flaw CVE-2026-126983 lets an interceptor of an AES-GMAC-signed session forge messages and read, change or delete the user's files. It calls the flaw public, not exploited and less likely to be; an update is in development. Windows 11 23H2 through 26H2 and Windows Server 2022 and 2025 are affected, The Hacker News reports. The CVE record shows CISA's \"poc\" rating and an \"exploit\" reference.",
-  "plain": "Microsoft says a flaw in Windows file sharing could let someone who intercepts the connection read, change or delete a user's files. An update is still being developed. CISA's note says proof-of-concept code exists.",
-  "exec": "Microsoft says the SMB flaw is public and not yet patched, and offers temporary mitigations; CISA's note in the CVE record marks a proof of concept.",
+  "updated_at": "2026-12-26T21:00:16Z",
+  "summary": "Italy's CSIRT reported on 26 December that SMB signing flaw CVE-2026-126983 is being actively exploited. Microsoft's 23 December advisory calls it public and not exploited, with an update in development. It lets an interceptor of an AES-GMAC-signed session forge messages and read, change or delete the user's files. Windows 11 23H2 through 26H2 and Windows Server 2022 and 2025 are affected, The Hacker News reports.",
+  "plain": "Italy's CSIRT says a Windows file-sharing flaw is being exploited. It could let someone who intercepts the connection read, change or delete a user's files. Microsoft's 23 December advisory said a fix was still being developed.",
+  "exec": "Italy's CSIRT reports active exploitation and a public proof of concept; Microsoft's advisory offers temporary mitigations while an update is in development.",
   "action": "Microsoft advises enforcing SMB encryption, its only recommended option for SMB over RDMA; other choices are removing AES-GMAC from the signing order (not on RDMA systems) or disabling SMB Multichannel.",
   "attack": [
     "unknown"
@@ -47,6 +47,12 @@
       "url": "https://winfuture.de/news,163530.html",
       "published": "2026-12-24",
       "read_depth": "full"
+    },
+    {
+      "name": "CSIRT Italy (ACN)",
+      "url": "https://www.acn.gov.it/portale/w/rilevato-sfruttamento-attivo-in-rete-della-cve-2026-126983-presente-nel-protocollo-smb",
+      "published": "2026-12-26",
+      "read_depth": "full"
     }
   ],
   "evidence": [
@@ -61,8 +67,8 @@
   ],
   "validation": {
     "state": "corroborated",
-    "checked_at": "2026-12-24T09:00:00Z",
-    "note": "Primary source: Microsoft's advisory ADV260003, read through the Security Response Center's own API; The Hacker News reports it too. The same protocol issue is in Samba's advisory, on file with the Samba releases of 10 December. The CVE record (Samba and Red Hat description) carries CISA's exploitation rating poc and tags the Samba bug report as an exploit reference; Microsoft reports no exploitation."
+    "checked_at": "2026-12-26T21:00:16Z",
+    "note": "Primary source: Microsoft's advisory ADV260003, read through the Security Response Center's own API; The Hacker News reports it too. The same protocol issue is in Samba's advisory, on file with the Samba releases of 10 December. The CVE record (Samba and Red Hat description) carries CISA's exploitation rating poc and tags the Samba bug report as an exploit reference. Italy's CSIRT alert of 26 December reports active exploitation and names no detector; Microsoft's advisory, last revised 23 December when read on 26 December, says the flaw is not exploited."
   },
   "source_tier": "primary",
   "sectors": {

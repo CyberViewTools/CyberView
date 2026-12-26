@@ -1,0 +1,75 @@
+{
+  "job": "sweep-r3",
+  "started_at": "2026-12-26T21:15:29Z",
+  "finished_at": "2026-12-26T21:16:54Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "Bunnings more customers warned cyber attack 26 December 2026",
+    "Bunnings statement customers cyber incident update unauthorised access notification December 2026",
+    "CVE-2026-159430 phpRedisAdmin proof-of-concept exploit public",
+    "phpRedisAdmin export.php command injection advisory fix December 2026"
+  ],
+  "pages_read": [
+    {
+      "url": "https://www.forbes.com.au/news/innovation/australian-retail-cyber-attack-supre-electrolux-card-skimming/",
+      "title": "Tens of thousands of shoppers hit in Christmas cyber attacks on Aussie retailers",
+      "used_in": ""
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-159430",
+      "title": "CVE Program record CVE-2026-159430",
+      "used_in": ""
+    },
+    {
+      "url": "https://securitycontext.com/cve/CVE-2026-159430",
+      "title": "CVE-2026-159430 (SecurityContext)",
+      "used_in": ""
+    },
+    {
+      "url": "https://www.vulncheck.com/advisories/phpredisadmin-through-1.29.0-redis-command-injection-via-export-php",
+      "title": "VulnCheck advisory: phpRedisAdmin through 1.29.0 Redis command injection",
+      "used_in": ""
+    }
+  ],
+  "added": [],
+  "updated": [],
+  "skipped": [
+    {
+      "title": "Tens of thousands of shoppers hit in Christmas cyber attacks on Aussie retailers",
+      "url": "https://www.forbes.com.au/news/innovation/australian-retail-cyber-attack-supre-electrolux-card-skimming/",
+      "reason": "already on file: supre-online-store-card-skimming-2026-12, electrolux-australia-sites-card-skimmer-2026-12 and the Bunnings record; a roundup of known incidents"
+    },
+    {
+      "title": "More Bunnings customers warned they may have been caught up in cyberattack",
+      "url": "https://www.nine.com.au/travel/australia/bunnings-cyberattack-number-of-customers-impacted-by-hack-20261226-p61oux.html",
+      "reason": "already on file: bunnings-database-unauthorised-access-70000-records-2026-12 (confirmed, corroborated); the page could not be fetched, so no new fact was taken from it"
+    },
+    {
+      "title": "CVE-2026-159430 phpRedisAdmin export.php command injection",
+      "url": "https://www.vulncheck.com/advisories/phpredisadmin-through-1.29.0-redis-command-injection-via-export-php",
+      "reason": "could not confirm public exploit code: only a CVE tracker (SecurityContext) reports a proof of concept, and the GitHub repository it points to answered 403; VulnCheck and the CVE record report no exploitation; no official urgent notice read"
+    }
+  ],
+  "open_leads": [
+    {
+      "title": "27edaad3: CVE-2026-159430 phpRedisAdmin command injection",
+      "url": "https://securitycontext.com/cve/CVE-2026-159430",
+      "note": "Could not confirm the reported public proof of concept (GitHub 403). Write it up if exploit code or exploitation can be read from a citable source.",
+      "priority": "low"
+    },
+    {
+      "title": "1bd14a43: More Bunnings customers warned",
+      "url": "https://www.nine.com.au/travel/australia/bunnings-cyberattack-number-of-customers-impacted-by-hack-20261226-p61oux.html",
+      "note": "The 26 December headline may carry a new number of affected customers for the second incident. nine.com.au could not be fetched, bunnings.com.au/data-breach answered 403 and the searches showed nothing from 26 December. Update the Bunnings record when another publisher or a notice states the figure.",
+      "priority": "medium"
+    }
+  ],
+  "failed_sites": [
+    "www.nine.com.au (WebFetch unable to fetch)",
+    "www.bunnings.com.au/data-breach (403)",
+    "github.com (403: yora1928 proof-of-concept repository and erikdubbelboer/phpRedisAdmin pull 239)"
+  ],
+  "notes": "Worker guard refused two commands that began with cd; the guard allows only node <listed script> and date, and the later commands were run without it. The run log was written once at the end, not after each story. build.mjs --check passed (6479 events valid, 326 hygiene warnings, none from files of this run since no event was written).",
+  "worker_role": "researcher-deep",
+  "worker_model": "sonnet"
+}

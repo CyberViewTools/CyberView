@@ -28,11 +28,14 @@ refusal handling. Nothing is signed until the steps below are done.
 | 2xx | Obeyed: the path must be allowed for CyberView (a group naming `cyberview...`) and for `*`; longest match, Allow on a tie, `*` and `$`. `Crawl-delay` spaces that host's requests |
 | 401, 403 | The dial `robots.on_refused` in `config/pipeline.json`. `report` (default): requests go on, as RFC 9309 allows for a 4xx, and the host is listed as "robots.txt refused, not enforced". `enforce`: nothing on the host is asked and it backs off. The industrial advisories (`ics.mjs`) always enforce, as before; so does admitting a new feed |
 | 404, 410, any other 4xx except 429 | No restrictions |
-| 429, 5xx, no reply | The last good copy; with none, the host is skipped this run and tried again the next |
+| 5xx, no reply | The last good copy; with none, one second try after 5 seconds (or the Retry-After, up to a minute), then the host is skipped this run and tried again the next |
+| 429 | The last good copy; with none, the host is skipped this run, with no second try |
 
 - Answers are kept 24 hours in `cache/robots.json`, carried between workflow runs in the GitHub Actions cache (keyed by
   content, so nothing is committed). Runs outside GitHub Actions (the research loop's cloud sessions) have their own copy
   for as long as the session lives.
+- `robots.txt` gets the time a feed gets, 20 seconds a try. Until 26 December 2026 it had 10 seconds and one try, so slow
+  sites were kept out although their feeds worked.
 - A request a Crawl-delay or Retry-After would push past the run's time budget waits for the next run and is reported.
 - A 401 or 403 to a data request is never retried in the run and never followed by another method or user-agent. 429 and 503
   wait for Retry-After when it is given.

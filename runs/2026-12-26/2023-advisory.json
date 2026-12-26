@@ -1,0 +1,49 @@
+{
+  "job": "advisory",
+  "started_at": "2026-12-26T20:23:09Z",
+  "finished_at": "2026-12-26T20:25:00Z",
+  "model": "claude-sonnet-5-6",
+  "searches": ["CAREL boss supervisor CVE-2026-149358 security advisory CERT-FR CSIRT"],
+  "pages_read": [
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-103052", "title": "CVE Program record", "used_in": ""},
+    {"url": "https://community.rsa.com/s/article/RSA-2026-21-Critical-Security-Update-for-RSA-Authentication-Manager", "title": "RSA-2026-21", "used_in": "CVE-2026-103052"},
+    {"url": "https://cmslr.carel.com/documents/d/global/202673_security_advisory", "title": "CAREL advisory PDF (text not extracted)", "used_in": ""},
+    {"url": "https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/", "title": "PaperCut advance notice, both parts (no CVE ID)", "used_in": ""},
+    {"url": "https://www.papercut.com/kb/Main/PO-1216-and-PO-1219/", "title": "PaperCut 2023 bulletin (unrelated; first part only)", "used_in": ""},
+    {"url": "https://packagist.org/packages/vrana/adminer/advisories", "title": "Packagist Adminer advisories (no CVE ID seen for the new flaw)", "used_in": ""},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-159194", "title": "CVE Program record, Forgejo", "used_in": ""},
+    {"url": "https://webmin.com/security/", "title": "Webmin security page (no entry for CVE-2026-156569)", "used_in": ""},
+    {"url": "https://siberguvenlik.gov.tr/guvenlik-bildirimleri/detay/tr-26-1800", "title": "TR-CERT notice (page loaded with no notice text)", "used_in": ""},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-137819", "title": "CVE Program record, Yordam", "used_in": ""},
+    {"url": "https://yootheme.com/support/yootheme-pro/changelog", "title": "YOOtheme Pro changelog (first 100,000 characters)", "used_in": ""},
+    {"url": "https://chromereleases.googleblog.com/2024/04/stable-channel-update-for-desktop_10.html", "title": "Chrome release post (body empty)", "used_in": ""}
+  ],
+  "added": [],
+  "updated": [],
+  "skipped": [
+    {"title": "CVE-2026-159194 Forgejo (exploited)", "url": "https://codeberg.org/forgejo/forgejo/src/branch/forgejo/release-notes-published/17.0.5.md", "reason": "Codeberg answered 429 on the announcement and both release notes"},
+    {"title": "CVE-2026-149358 CAREL boss supervisors (exploited)", "url": "https://cmslr.carel.com/documents/d/global/202673_security_advisory", "reason": "Vendor PDF text not extracted; reading the saved copy was refused by permission settings, not retried; no CVE Program record (404)"},
+    {"title": "PaperCut NG/MF targeted exploitation", "url": "https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/", "reason": "No CVE ID published yet, so no guide can be filed"},
+    {"title": "Adminer pre-authentication RCE (GHSA-ppcf-545x-q33p)", "url": "https://packagist.org/packages/vrana/adminer/advisories", "reason": "No CVE ID found, so no guide can be filed"},
+    {"title": "CVE-2026-137819 Yordam", "url": "https://siberguvenlik.gov.tr/guvenlik-bildirimleri/detay/tr-26-1800", "reason": "No vendor advisory found and the national-CERT notice loaded without text"},
+    {"title": "CVE-2026-155832 NocoBase", "url": "https://github.com/nocobase/nocobase/releases/tag/v2.2.59", "reason": "GitHub answered 403 in an earlier run; not retried"},
+    {"title": "CVE-2026-159152 facileManager", "url": "https://github.com/facileManager/facileManager/security/advisories/GHSA-5v84-fh5m-7446", "reason": "GitHub answered 403 in an earlier run; not retried"}
+  ],
+  "open_leads": [
+    {"title": "CVE-2026-159194 Forgejo: write guide (exploited in December 2026)", "url": "https://codeberg.org/forgejo/forgejo/src/branch/forgejo/release-notes-published/17.0.5.md", "note": "Codeberg answered 429 again. CVE record gives 15.0.15 and 17.0.5 as fixed", "priority": 1},
+    {"title": "PaperCut NG/MF targeted exploitation: write guide once a CVE ID is published (fix due 29 December AEDT)", "url": "https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/", "note": "Read with offset 100000: fixed releases 26.0.8 and 25.0.15, internet-blocking mitigations and signs of compromise, ready for a guide", "priority": 1},
+    {"title": "CVE-2026-149358 CAREL boss: write guide (reported actively exploited)", "url": "https://cmslr.carel.com/documents/d/global/202673_security_advisory", "note": "Vendor PDF unreadable in several runs. Search results (CERT-FR AVI-1750 not opened) give Service Pack 1.15.0 (boss mini: 1.15.0 hotfix 20260501) as fixed", "priority": 1},
+    {"title": "CVE-2026-154967 YOOtheme: confirm the 4.5 branch fix and add compromise signs if the vendor publishes any", "url": "https://yootheme.com/support/yootheme-pro/changelog", "note": "First 100,000 characters of the changelog show no 4.5.x security fix; CVE record says 4.5.37, mySites.guru says 4.5.38", "priority": 2},
+    {"title": "CVE-2026-155832 NocoBase: write guide", "url": "https://github.com/nocobase/nocobase/releases/tag/v2.2.59", "note": "GitHub answered 403. VulnCheck gives 2.2.59 as fixed", "priority": 2},
+    {"title": "CVE-2026-159152 facileManager: write guide", "url": "https://github.com/facileManager/facileManager/security/advisories/GHSA-5v84-fh5m-7446", "note": "GitHub answered 403. CVE record gives 6.0.11 as fixed", "priority": 2},
+    {"title": "CVE-2026-156569 Webmin: add fixed version once the vendor names one", "url": "https://webmin.com/security/", "note": "Still not listed on 26 December", "priority": 2},
+    {"title": "CVE-2026-126983 SMB: add fixed builds when Microsoft releases the update", "url": "https://msrc.microsoft.com/update-guide/vulnerability/ADV260003", "note": "Not retried this run", "priority": 2},
+    {"title": "CVE-2026-137819 Yordam: write guide", "url": "https://siberguvenlik.gov.tr/guvenlik-bildirimleri/detay/tr-26-1800", "note": "Notice page loaded empty. CVE record gives 22.1 up to but not including 22.5 as affected", "priority": 3},
+    {"title": "CVE-2026-155818 Zbtlink: add fixed firmware and mitigations if the vendor publishes any", "url": "https://www.vulncheck.com/advisories/zbtlink-wg3526-and-z8103ax-webapi-set-wifi-client-unauthenticated-command-injection", "note": "Not retried this run", "priority": 3},
+    {"title": "CVE-2025-54249 Adobe AEM: add fixed versions", "url": "https://helpx.adobe.com/security/products/experience-manager/apsb25-90.html", "note": "Not retried: Adobe has answered 403", "priority": 3},
+    {"title": "CVE-2024-3157 Chrome: replace record-based guide with the vendor post", "url": "https://chromereleases.googleblog.com/2024/04/stable-channel-update-for-desktop_10.html", "note": "Post body still empty on 26 December", "priority": 3},
+    {"title": "CVE-2026-13403, CVE-2026-107105, CVE-2026-107101 Trellix HX: upgrade guides from the vendor advisory", "url": "https://support.trellix.com/s/article/000015975", "note": "Not retried: vendor answered 403 earlier", "priority": 3}
+  ],
+  "failed_sites": ["codeberg.org (429)", "cmslr.carel.com (PDF text not extracted)", "siberguvenlik.gov.tr (notice text empty)", "chromereleases.googleblog.com (post body empty)", "cveawg.mitre.org/api/cve/CVE-2026-149358 (404)"],
+  "notes": "advisory_note: 1 guide written (CVE-2026-103052 RSA Authentication Manager); Forgejo (429), CAREL (PDF unreadable), PaperCut and Adminer (no CVE ID), Yordam, NocoBase and facileManager (no usable advisory) skipped. The known-exploited entries dated in the last 45 days that were compared all had guides. One Read call on the downloaded CAREL PDF was refused by permission settings and was not retried. The RSA advisory was read through a summarizing fetch, so read_depth is summary. build.mjs --check passed (318 hygiene warnings). A second run of that check was typed with a redirection and a pipe to tail, against the worker rules; it was not refused and wrote nothing."
+}

@@ -1,0 +1,30 @@
+{
+  "job": "review-r4",
+  "started_at": "2026-12-26T22:11:00Z",
+  "finished_at": "2026-12-26T22:14:42Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "reviewed": [
+    {"id": "apache-mina-sshd-gssapi-mic-bypass-cve-2026-113878-2026-12", "verdict": "passed", "note": "Matches the oss-security announcement, both evidence quotes included."},
+    {"id": "winrust-fake-website-installer-malware-2026-12", "verdict": "corrected", "note": "Stronger than the source: Gridinsoft does not name the site the installer came from. Summary, exec and impact fixed; correction file added."},
+    {"id": "umbra-solana-v1-pool-suspicious-activity-2026-12", "verdict": "corrected", "note": "Stronger than the source: exec general claim; unsupported absence note removed from impact."},
+    {"id": "lion-travel-abnormal-access-internal-systems-2026-12", "verdict": "corrected", "note": "Stronger than the source: plain said someone gained access."}
+  ],
+  "pages_read": [
+    {"url": "https://seclists.org/oss-sec/2026/q4/1343", "title": "Apache MINA SSHD announcement, CVE-2026-113878", "used_in": "apache-mina-sshd-gssapi-mic-bypass-cve-2026-113878-2026-12"},
+    {"url": "https://newtalk.tw/news/view/2026-12-26/1078858", "title": "Newtalk on Lion Travel", "used_in": "lion-travel-abnormal-access-internal-systems-2026-12"},
+    {"url": "https://www.chaincatcher.com/article/2315601", "title": "ChainCatcher on Umbra", "used_in": "umbra-solana-v1-pool-suspicious-activity-2026-12"},
+    {"url": "https://blog.gridinsoft.com/is-winrust-safe/", "title": "Gridinsoft on WinRust", "used_in": "winrust-fake-website-installer-malware-2026-12"},
+    {"url": "https://borncity.com/news/winrust-installer-gefaelschte-website-verteilt-schadsoftware-fuer-windows/", "title": "Borncity on the WinRust installer", "used_in": "winrust-fake-website-installer-malware-2026-12"}
+  ],
+  "added": [],
+  "updated": [
+    "winrust-fake-website-installer-malware-2026-12",
+    "umbra-solana-v1-pool-suspicious-activity-2026-12",
+    "lion-travel-abnormal-access-internal-systems-2026-12"
+  ],
+  "skipped": [],
+  "open_leads": [],
+  "failed_sites": ["https://cveawg.mitre.org/api/cve/CVE-2026-113878 (404)"],
+  "notes": "The worker guard refused the first command (a shell loop) for expansion inside double quotes; the steps were then run as separate calls. Page reads returned summaries and short quotes, not full page text. build.mjs --check passed with hygiene warnings, including possible-duplicate warnings on events outside this assignment."
+}

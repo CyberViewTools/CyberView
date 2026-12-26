@@ -1,0 +1,28 @@
+{
+  "job": "review",
+  "started_at": "2026-12-26T22:12:00Z",
+  "finished_at": "2026-12-26T22:14:23Z",
+  "model": "claude-sonnet-5-6",
+  "searches": ["PointClickCare headquartered in Mississauga, Ontario press release"],
+  "reviewed": [
+    {"id": "apache-mina-sshd-client-auth-cve-2026-147699-2026-12", "verdict": "passed", "note": "Matched the oss-security advisory."},
+    {"id": "apache-mina-sshd-service-request-cve-2026-145781", "verdict": "passed", "note": "Matched the oss-security advisory."},
+    {"id": "pointclickcare-senior-care-security-incident-2026-12", "verdict": "corrected", "note": "geo_basis now rests on a company press release stating the headquarters."},
+    {"id": "enisa-liveri-connected-devices-home-advice-franceinfo-2026-12", "verdict": "corrected", "note": "Removed wording in plain that the summary does not say."}
+  ],
+  "pages_read": [
+    {"url": "https://seclists.org/oss-sec/2026/q4/1348", "title": "CVE-2026-147699 advisory", "used_in": "apache-mina-sshd-client-auth-cve-2026-147699-2026-12"},
+    {"url": "https://seclists.org/oss-sec/2026/q4/1347", "title": "CVE-2026-145781 advisory", "used_in": "apache-mina-sshd-service-request-cve-2026-145781"},
+    {"url": "https://status.pointclickcare.com/pages/incident/5294ba94eb31165352000040/6b2e45621c9a31195ed83157", "title": "PointClickCare status page", "used_in": "pointclickcare-senior-care-security-incident-2026-12"},
+    {"url": "https://hacked.com/news/pointclickcare-christmas-outage-senior-care-records/", "title": "Hacked.com on the PointClickCare outage", "used_in": "pointclickcare-senior-care-security-incident-2026-12"},
+    {"url": "https://pointclickcare.com/contact-us/", "title": "PointClickCare contact page", "used_in": ""},
+    {"url": "https://pointclickcare.com/press-releases/company-news/pointclickcare-expands-east-opening-its-fourth-canadian-office-in-charlottetown-prince-edward-island/", "title": "PointClickCare 2020 press release", "used_in": "pointclickcare-senior-care-security-incident-2026-12 (geo_basis only)"},
+    {"url": "https://www.franceinfo.fr/internet/securite-sur-internet/cyberattaques/interview-tout-appareil-connecte-a-internet-peut-servir-de-porte-d-entree-a-une-attaque-alerte-l-agence-europeenne-de-cybersecurite-avant-noel_8333991.html", "title": "franceinfo interview with ENISA", "used_in": "enisa-liveri-connected-devices-home-advice-franceinfo-2026-12"}
+  ],
+  "added": [],
+  "updated": ["pointclickcare-senior-care-security-incident-2026-12", "enisa-liveri-connected-devices-home-advice-franceinfo-2026-12"],
+  "skipped": [],
+  "open_leads": [],
+  "failed_sites": ["www.businesswire.com (403; the same release was read on pointclickcare.com)"],
+  "notes": "No guard refusals affected a verdict; one first command using a shell loop was refused (expansion inside double quotes) and the reads were run one by one. build --check passed with 328 hygiene warnings, none from the assigned events seen in the printed lines."
+}

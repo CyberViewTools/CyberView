@@ -6,7 +6,7 @@
   "severity": 1,
   "status": "confirmed",
   "title": "Chaos Computer Club says its ticket system was misused to send fake warnings about 40C3",
-  "summary": "Germany's Chaos Computer Club (CCC) says someone used its Request Tracker ticket system without authorization on 25 December, emailing 5,144 addresses a fake warning to stay away from its 40C3 congress in Hamburg. The CCC attributes this to an unprotected API endpoint and says it prevented another 82,849 emails from being sent. It says it has found no sign of data leaving and is still investigating.",
+  "summary": "Germany's Chaos Computer Club (CCC) says its Request Tracker ticket system was misused on 25 December to email 5,144 addresses a fake warning against attending its 40C3 congress in Hamburg. It blames an unprotected API endpoint, says access was cut off after eighteen minutes and 82,849 further emails were stopped, and that old tickets missed by cleanup scripts could be reused. It has found no sign of data leaving and is still investigating.",
   "plain": "Someone misused the Chaos Computer Club's ticket system to email fake warnings telling people to stay away from its hacker congress in Hamburg. The club says the messages were not from it and their claims are false.",
   "exec": "The CCC says an unprotected API endpoint in its ticket system let an unauthorized party send emails in the names of its event teams.",
   "action": "The CCC advises operators of web applications such as Request Tracker to check how their APIs are authenticated.",
@@ -39,8 +39,8 @@
   },
   "validation": {
     "state": "corroborated",
-    "checked_at": "2026-12-26T01:46:30Z",
-    "note": "Primary source: the Chaos Computer Club's own incident notice; heise Security reports the same incident from it."
+    "checked_at": "2026-12-26T23:30:33Z",
+    "note": "Primary source: the Chaos Computer Club's own incident notice; heise Security and Computable report the same incident."
   },
   "source_tier": "primary",
   "sources": [
@@ -52,6 +52,11 @@
     {
       "name": "heise Security",
       "url": "https://www.heise.de/news/Fehlwarnung-vor-40C3-Hamburg-verlassen-stammt-von-einem-Troll-11571861.html",
+      "published": "2026-12-26"
+    },
+    {
+      "name": "Computable",
+      "url": "https://www.computable.nl/2026/12/26/chaos-computer-club-nu-zelf-dupe-van-beveiligingsincident/",
       "published": "2026-12-26"
     }
   ],
@@ -67,10 +72,14 @@
     {
       "url": "https://www.ccc.de/disclosure/2026-12-25-request-tracker-incident",
       "quote": "Den Versand von weiteren 82.849 E-Mails konnten wir verhindern."
+    },
+    {
+      "url": "https://www.ccc.de/disclosure/2026-12-25-request-tracker-incident",
+      "quote": "nach achtzehn Minuten und sieben Sekunden um 16:14:16 Uhr unterbunden."
     }
   ],
   "first_seen": "2026-12-26T01:46:30Z",
-  "updated_at": "2026-12-26T01:46:30Z",
+  "updated_at": "2026-12-26T23:30:33Z",
   "review": {
     "state": "passed",
     "at": "2026-12-26T01:51:33Z",

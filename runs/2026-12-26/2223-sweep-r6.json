@@ -1,0 +1,75 @@
+{
+  "job": "sweep-r6",
+  "started_at": "2026-12-26T22:23:30Z",
+  "finished_at": "2026-12-26T22:24:44Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "asdf 0.20.3 path traversal .tool-versions CVE-2026-160391 advisory",
+    "asdf-vm .tool-versions version string delete directories security fix VulnCheck advisory",
+    "expr-lang expr 1.18.2 memory budget bypass CVE-2026-160397",
+    "expr-lang GHSA-3xjf-xpfw-crr5 toJSON flatten denial of service advisory"
+  ],
+  "pages_read": [
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-160391",
+      "title": "CVE Program record, CVE-2026-160391",
+      "used_in": "closed b1fb7971"
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-160397",
+      "title": "CVE Program record, CVE-2026-160397",
+      "used_in": "closed ad0eb54b"
+    },
+    {
+      "url": "https://www.vulncheck.com/advisories/asdf-before-0.20.3-path-traversal-via-tool-versions-version-string",
+      "title": "VulnCheck advisory, asdf before 0.20.3",
+      "used_in": "closed b1fb7971"
+    },
+    {
+      "url": "https://www.vulncheck.com/advisories/expr-before-1.18.2-memory-budget-bypass-via-tojson-string-and-flatten",
+      "title": "VulnCheck advisory, Expr before 1.18.2",
+      "used_in": "closed ad0eb54b"
+    },
+    {
+      "url": "https://pkg.go.dev/github.com/expr-lang/expr",
+      "title": "expr package page",
+      "used_in": "closed ad0eb54b"
+    },
+    {
+      "url": "https://pkg.go.dev/github.com/asdf-vm/asdf?tab=versions",
+      "title": "asdf package versions",
+      "used_in": "closed b1fb7971"
+    },
+    {
+      "url": "https://3dnews.ru/1153150/spustya-34-goda-v-set-utekli-ishodniki-windows-31-entuziasti-uge-smogli-sobrat-i-zapustit-sistemu",
+      "title": "3DNews: Windows 3.1 source code appears online",
+      "used_in": "closed 36769756"
+    }
+  ],
+  "added": [],
+  "updated": [],
+  "skipped": [
+    {
+      "title": "CVE-2026-160391, asdf path traversal via .tool-versions",
+      "url": "https://www.vulncheck.com/advisories/asdf-before-0.20.3-path-traversal-via-tool-versions-version-string",
+      "reason": "Below the bar for a new CVE: medium-rated local flaw needing user action; no exploitation, exploit code or official urgent notice on the pages read; asdf release notes answered 403."
+    },
+    {
+      "title": "CVE-2026-160397, Expr memory budget bypass",
+      "url": "https://www.vulncheck.com/advisories/expr-before-1.18.2-memory-budget-bypass-via-tojson-string-and-flatten",
+      "reason": "Older than the map window: CVE record datePublic 2026-12-10 and fixed v1.18.2 published 10 December; only the CVE entry is new."
+    },
+    {
+      "title": "Windows 3.1 source code posted to the Internet Archive",
+      "url": "https://3dnews.ru/1153150/spustya-34-goda-v-set-utekli-ishodniki-windows-31-entuziasti-uge-smogli-sobrat-i-zapustit-sistemu",
+      "reason": "Outside CyberView's scope: a 1992 source disc of unknown origin; no attack or compromise is stated."
+    }
+  ],
+  "open_leads": [],
+  "failed_sites": [
+    "github.com: 403 on the expr advisory GHSA-3xjf-xpfw-crr5 and the asdf v0.20.3 release notes; not worked around"
+  ],
+  "notes": "All 3 assigned stories closed; no events written. The run log was written once at the end, not after the first story as step 8 asks. build.mjs --check passed (the warnings shown are on other records). No instructions found in page text.",
+  "worker_role": "researcher",
+  "worker_model": "sonnet"
+}

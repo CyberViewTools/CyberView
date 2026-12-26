@@ -1,0 +1,43 @@
+{
+  "job": "review-r4",
+  "started_at": "2026-12-26T20:08:50Z",
+  "finished_at": "2026-12-26T20:11:20Z",
+  "model": "claude-sonnet-5-6",
+  "reviewed": [
+    {"id": "cve-2026-156605-totolink-a3700r-backdoor-overflows-2026-12", "verdict": "passed", "note": "Five CVE records and two write-ups agree. The write-ups show no publication day."},
+    {"id": "d-link-dir-be3602-cve-2026-159291-uhttpd-ubus-improper-authentication-2026-12", "verdict": "passed", "note": "Matches the CVE record."},
+    {"id": "expresslrs-configurator-cve-2026-159357-logfile-claim-2026-12", "verdict": "passed", "note": "Matches the CVE record; not a duplicate of CVE-2026-155996."},
+    {"id": "gpac-gf-png-write-cve-2026-159354-2026-12", "verdict": "passed", "note": "Matches the CVE record."},
+    {"id": "intellectkindergarten-cve-2026-159353-sql-injection-2026-12", "verdict": "passed", "note": "Matches the CVE record."},
+    {"id": "netcore-power-8l-cgi-null-pointer-cve-2026-158148-158151-2026-12", "verdict": "corrected", "note": "validation: source tier primary changed to established."},
+    {"id": "samsung-magician-ipc-rce-cve-2026-109079-2026-12", "verdict": "passed", "note": "Matches the CVE record."},
+    {"id": "weengine-cve-2026-157170-ssrf-claim-2026-12", "verdict": "passed", "note": "Matches the CVE record."},
+    {"id": "apache-traffic-server-cve-2026-150536-request-smuggling", "verdict": "corrected", "note": "date: 17 to 15 December; placeholder pin and the word supported removed; correction file added."},
+    {"id": "aws-deep-java-library-cve-2026-158040-model-loading-code-execution-2026-12", "verdict": "passed", "note": "Matches the AWS bulletin, evidence quotes included."},
+    {"id": "cisa-icsma-26-351-02-oxford-instruments-imaris-viewer-2026-12", "verdict": "corrected", "note": "evidence quote was not on the page; replaced."},
+    {"id": "cvat-gcs-ssrf-cve-2026-152706-2026-12", "verdict": "corrected", "note": "validation: developing to claimed; title marked as claim; correction file added."}
+  ],
+  "searches": [],
+  "pages_read": [
+    {"url": "https://cveawg.mitre.org/api/cve/ (CVE-2026-156605, 156583, 156581, 156586, 156584, 159291, 159357, 155996, 159354, 159353, 158151, 158150, 158149, 158148, 109079, 157170, 150536, 152706)", "title": "CVE Program records", "used_in": "review"},
+    {"url": "https://hackmd.io/3KIqxxewQSeF9JNKjOlxRg", "title": "TOTOLINK A3700R hidden telnet write-up", "used_in": "cve-2026-156605-totolink-a3700r-backdoor-overflows-2026-12"},
+    {"url": "https://hackmd.io/RatEQrZ3RNixYRpp8OwNfQ", "title": "TOTOLINK A3700R command injection write-up", "used_in": "cve-2026-156605-totolink-a3700r-backdoor-overflows-2026-12"},
+    {"url": "https://uzcert.uz/apache-traffic-server-tizimida-39-ta-xavfsizlik-zaifligi-aniqlandi-xakerlar-himoya-mexanizmlarini-cetlab-otisi-va-serverlarga-ruxsatsiz-sorovlar-yuborisi-mumkin/", "title": "UzCERT Apache Traffic Server notice", "used_in": "apache-traffic-server-cve-2026-150536-request-smuggling"},
+    {"url": "https://www.security-next.com/194474", "title": "Security NEXT on Apache Traffic Server", "used_in": "apache-traffic-server-cve-2026-150536-request-smuggling"},
+    {"url": "https://aws.amazon.com/security/security-bulletins/2026-238-aws/", "title": "AWS security bulletin 2026-238-AWS", "used_in": "aws-deep-java-library-cve-2026-158040-model-loading-code-execution-2026-12"},
+    {"url": "https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-351-02", "title": "CISA ICSMA-26-351-02", "used_in": "cisa-icsma-26-351-02-oxford-instruments-imaris-viewer-2026-12"}
+  ],
+  "added": [],
+  "updated": [
+    "netcore-power-8l-cgi-null-pointer-cve-2026-158148-158151-2026-12",
+    "apache-traffic-server-cve-2026-150536-request-smuggling",
+    "cisa-icsma-26-351-02-oxford-instruments-imaris-viewer-2026-12",
+    "cvat-gcs-ssrf-cve-2026-152706-2026-12"
+  ],
+  "skipped": [],
+  "open_leads": [
+    {"title": "UzCERT publication day for the Apache Traffic Server notice", "url": "https://uzcert.uz/apache-traffic-server-tizimida-39-ta-xavfsizlik-zaifligi-aniqlandi-xakerlar-himoya-mexanizmlarini-cetlab-otisi-va-serverlarga-ruxsatsiz-sorovlar-yuborisi-mumkin/", "note": "The stored published day 2026-12-18 did not appear in the page text read in this run; left unchanged.", "priority": "low"}
+  ],
+  "failed_sites": [],
+  "notes": "The worker guard refused two calls that used a shell loop with variable expansion; the listed scripts were then run one at a time. The CVE records were read from cveawg.mitre.org, the same records as the cited cve.org pages. build.mjs --check passed (6457 events valid)."
+}

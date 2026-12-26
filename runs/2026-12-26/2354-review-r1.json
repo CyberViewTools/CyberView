@@ -1,0 +1,29 @@
+{
+  "job": "reviewer",
+  "started_at": "2026-12-26T23:49:00Z",
+  "finished_at": "2026-12-26T23:54:02Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "reviewed": [
+    {"id": "expr-lang-memory-budget-bypass-cve-2026-160397-2026-12", "verdict": "passed", "note": "Matches the VulnCheck advisory and the CVE record."},
+    {"id": "opper-subscription-provider-french-press-cyberattack-2026-12", "verdict": "corrected", "note": "attribution: removed the sentence crediting Ciel & Espace with possible card access; Alkhabar states it in its own narration. Summary now within 75 words. Correction file added."},
+    {"id": "asdf-tool-versions-path-traversal-cve-2026-160391-2026-12", "verdict": "passed", "note": "Matches the CVE record and the VulnCheck advisory."}
+  ],
+  "pages_read": [
+    {"url": "https://www.vulncheck.com/advisories/expr-before-1.18.2-memory-budget-bypass-via-tojson-string-and-flatten", "title": "VulnCheck: Expr before 1.18.2", "used_in": "expr-lang-memory-budget-bypass-cve-2026-160397-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160397", "title": "CVE record CVE-2026-160397", "used_in": "expr-lang-memory-budget-bypass-cve-2026-160397-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160391", "title": "CVE record CVE-2026-160391", "used_in": "asdf-tool-versions-path-traversal-cve-2026-160391-2026-12"},
+    {"url": "https://www.vulncheck.com/advisories/asdf-before-0.20.3-path-traversal-via-tool-versions-version-string", "title": "VulnCheck: asdf before 0.20.3", "used_in": "asdf-tool-versions-path-traversal-cve-2026-160391-2026-12"},
+    {"url": "https://selectra.info/telecom/actualites/marche/opper-cyberattaque-2026-donnees-abonnes-presse", "title": "Selectra: OPPER", "used_in": "opper-subscription-provider-french-press-cyberattack-2026-12"},
+    {"url": "https://www.watson.ch/digital/international/903581328-hacker-stehlen-abodaten-von-charlie-hebdo", "title": "Watson: Charlie Hebdo", "used_in": "opper-subscription-provider-french-press-cyberattack-2026-12"},
+    {"url": "https://selectra.info/telecom/actualites/marche/charlie-hebdo-cyberattaque-2026-donnees-abonnes", "title": "Selectra: Charlie Hebdo", "used_in": "opper-subscription-provider-french-press-cyberattack-2026-12"},
+    {"url": "https://www.journalismpakistan.com/cyberattack-on-opper-hits-about-40-french-clients", "title": "JournalismPakistan: OPPER", "used_in": "opper-subscription-provider-french-press-cyberattack-2026-12"},
+    {"url": "https://www.alkhabar.ma/news/i/99169031/french-press-subscribers-phishing-opper-breach-cloudflare", "title": "Alkhabar: OPPER", "used_in": "opper-subscription-provider-french-press-cyberattack-2026-12"}
+  ],
+  "added": [],
+  "updated": ["opper-subscription-provider-french-press-cyberattack-2026-12"],
+  "skipped": [],
+  "open_leads": [],
+  "failed_sites": [],
+  "notes": "Worker guard refused one curl call (fetching the Alkhabar page for its exact wording); not retried. The page was read with the page reader, which returns short quotes and summaries. The first command, a shell loop with variable expansion, was also refused and was replaced with separate commands. build.mjs --check passed with hygiene warnings on other events."
+}

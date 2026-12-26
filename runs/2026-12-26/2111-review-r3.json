@@ -1,0 +1,41 @@
+{
+  "job": "review-r3",
+  "started_at": "2026-12-26T21:08:00Z",
+  "finished_at": "2026-12-26T21:11:00Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "reviewed": [
+    {"id": "microsoft-advisory-smb-aes-gmac-nonce-reuse-unpatched-2026-12", "verdict": "passed", "note": "MSRC API, CSIRT Italy, The Hacker News, WinFuture and CVE record match."},
+    {"id": "trendnet-tew-921dap-cve-2026-155980-ezmesh-command-injection-2026-12-20", "verdict": "corrected", "note": "Status confirmed to developing; advice reworded. Not a duplicate of CVE-2026-155981."},
+    {"id": "webmin-cve-2026-158983-sudo-check-bypass-2026-12", "verdict": "corrected", "note": "Webmin's security page names affected versions prior to 2.690 (Usermin 2.590); the entry had said no fixed release was named."},
+    {"id": "wsj-north-korea-hackers-us-ai-tools-crypto-theft-2026-12", "verdict": "passed", "note": "To Vima, PANews and the Justice Department release match."},
+    {"id": "electrolux-australia-sites-card-skimmer-2026-12", "verdict": "passed", "note": "AAP and ABC News match."}
+  ],
+  "pages_read": [
+    {"url": "https://api.msrc.microsoft.com/sug/v2.0/en-US/vulnerability/ADV260003", "title": "MSRC ADV260003", "used_in": "microsoft-advisory-smb-aes-gmac-nonce-reuse-unpatched-2026-12"},
+    {"url": "https://www.acn.gov.it/portale/w/rilevato-sfruttamento-attivo-in-rete-della-cve-2026-126983-presente-nel-protocollo-smb", "title": "CSIRT Italy alert", "used_in": "microsoft-advisory-smb-aes-gmac-nonce-reuse-unpatched-2026-12"},
+    {"url": "https://thehackernews.com/2026/12/microsoft-warns-of-unpatched-smb-flaw.html", "title": "The Hacker News", "used_in": "microsoft-advisory-smb-aes-gmac-nonce-reuse-unpatched-2026-12"},
+    {"url": "https://winfuture.de/news,163530.html", "title": "WinFuture", "used_in": "microsoft-advisory-smb-aes-gmac-nonce-reuse-unpatched-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-126983", "title": "CVE record", "used_in": "microsoft-advisory-smb-aes-gmac-nonce-reuse-unpatched-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-155980", "title": "CVE record", "used_in": "trendnet-tew-921dap-cve-2026-155980-ezmesh-command-injection-2026-12-20"},
+    {"url": "https://www.vulncheck.com/advisories/webmin-through-2.680-incorrect-authorization-via-missing-sudo-check-in-miniserv", "title": "VulnCheck advisory", "used_in": "webmin-cve-2026-158983-sudo-check-bypass-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-158983", "title": "CVE record", "used_in": "webmin-cve-2026-158983-sudo-check-bypass-2026-12"},
+    {"url": "https://webmin.com/security/", "title": "Webmin security advisories", "used_in": "webmin-cve-2026-158983-sudo-check-bypass-2026-12"},
+    {"url": "https://www.tovima.com/wsj/north-koreas-hackers-used-american-ai-to-steal-faces-files-and-crypto/", "title": "WSJ via To Vima", "used_in": "wsj-north-korea-hackers-us-ai-tools-crypto-theft-2026-12"},
+    {"url": "https://www.panewslab.com/zh/articles/01a2b029-267a-71c5-9468-5858766c7e2b", "title": "PANews", "used_in": "wsj-north-korea-hackers-us-ai-tools-crypto-theft-2026-12"},
+    {"url": "https://www.justice.gov/opa/pr/justice-department-announces-actions-disrupt-north-koreas-massive-theft-cryptocurrency", "title": "US Justice Department release", "used_in": "wsj-north-korea-hackers-us-ai-tools-crypto-theft-2026-12"},
+    {"url": "https://www.abc.net.au/news/2026-12-25/card-skimming-attack-confirmed-on-electrolux-australia-websites/107537006", "title": "ABC News", "used_in": "electrolux-australia-sites-card-skimmer-2026-12"},
+    {"url": "https://michaelwest.com.au/no-evidence-homeware-brand-compromised-in-card-skim-aap", "title": "AAP via Michael West Media", "used_in": "electrolux-australia-sites-card-skimmer-2026-12"}
+  ],
+  "added": [],
+  "updated": [
+    "trendnet-tew-921dap-cve-2026-155980-ezmesh-command-injection-2026-12-20",
+    "webmin-cve-2026-158983-sudo-check-bypass-2026-12"
+  ],
+  "skipped": [],
+  "open_leads": [
+    {"title": "TRENDnet CVE-2026-155981 record may carry status confirmed without a vendor statement", "url": "https://www.cve.org/CVERecord?id=CVE-2026-155981", "note": "Not assigned to this batch; its status was not opened. Check it against the same rule as CVE-2026-155980.", "priority": "low"}
+  ],
+  "failed_sites": [],
+  "notes": "The MSRC web page loads empty for the fetch tool; the MSRC API was read instead. Webmin's security page gives no publication day, so that source has no published field (source-published-partial warning left). node scripts/build.mjs --check passed."
+}

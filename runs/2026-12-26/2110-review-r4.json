@@ -1,0 +1,31 @@
+{
+  "job": "review-r4",
+  "started_at": "2026-12-26T21:09:46Z",
+  "finished_at": "2026-12-26T21:10:32Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "reviewed": [
+    {"id": "totolink-a7100ru-cve-2026-156212-setdiagnosiscfg-overflow-2026-12", "verdict": "passed", "note": "Matches the CVE record and the Gist."},
+    {"id": "trendnet-tew-921dap-cve-2026-155981-command-injection-2026-12-20", "verdict": "corrected", "note": "Status to developing, source tier to established, action advice and one evidence quote fixed; correction file added. Possible duplicate is a different CVE and function."},
+    {"id": "wordpress-upload-plugin-webshell-campaign-censys-2026-12", "verdict": "passed", "note": "Matches Censys, Cyber Security News and the CVE record."},
+    {"id": "bescom-lockbit-solar-rooftop-server-2026-12", "verdict": "corrected", "note": "Title now attributes the LockBit 3.0 attack to BESCOM's report."},
+    {"id": "curve-fpi-frax-legacy-pool-loss-2026-12", "verdict": "passed", "note": "Matches PANews. Possible duplicate is a separate pool and attack."}
+  ],
+  "pages_read": [
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-156212", "title": "CVE-2026-156212 record", "used_in": "totolink-a7100ru-cve-2026-156212-setdiagnosiscfg-overflow-2026-12"},
+    {"url": "https://gist.github.com/minifish120/2c23666923e8e3aa1452ff60bdfdcc27", "title": "minifish120 Gist", "used_in": "totolink-a7100ru-cve-2026-156212-setdiagnosiscfg-overflow-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-155981", "title": "CVE-2026-155981 record", "used_in": "trendnet-tew-921dap-cve-2026-155981-command-injection-2026-12-20"},
+    {"url": "https://censys.com/blog/operator-mass-exploits-wordpress-file-upload-plugins-university-firewall/", "title": "Censys report", "used_in": "wordpress-upload-plugin-webshell-campaign-censys-2026-12"},
+    {"url": "https://cybersecuritynews.com/wordpress-file-upload-plugins-flaws/", "title": "Cyber Security News", "used_in": "wordpress-upload-plugin-webshell-campaign-censys-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-13001", "title": "CVE-2026-13001 record", "used_in": "wordpress-upload-plugin-webshell-campaign-censys-2026-12"},
+    {"url": "https://www.rediff.com/news/report/fir-registered-over-lockbit-ransomware-attack-on-bescom-server/20261226.htm", "title": "Rediff (PTI)", "used_in": "bescom-lockbit-solar-rooftop-server-2026-12"},
+    {"url": "https://www.prokerala.com/news/articles/a1853955.html", "title": "Prokerala (IANS)", "used_in": "bescom-lockbit-solar-rooftop-server-2026-12"},
+    {"url": "https://www.panewslab.com/zh/articles/01a2b317-7a91-7098-8aa8-e6bdf9aa9b10", "title": "PANews", "used_in": "curve-fpi-frax-legacy-pool-loss-2026-12"}
+  ],
+  "added": [],
+  "updated": ["trendnet-tew-921dap-cve-2026-155981-command-injection-2026-12-20", "bescom-lockbit-solar-rooftop-server-2026-12"],
+  "skipped": [],
+  "open_leads": [],
+  "failed_sites": ["https://www.cve.org/CVERecord?id=CVE-2026-13001 loaded empty; the same record was read at cveawg.mitre.org"],
+  "notes": "Two refused calls by the worker guard: a shell loop with expansion inside double quotes, and a directory listing of data/corrections. Neither was needed after using listed scripts and direct file writes. started_at is the first clock reading taken in this run, not the true start. build --check passed."
+}

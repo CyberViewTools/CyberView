@@ -1,0 +1,34 @@
+{
+ "job": "review",
+ "started_at": "2026-12-26T21:08:00Z",
+ "finished_at": "2026-12-26T21:11:30Z",
+ "model": "claude-sonnet-5-6",
+ "searches": [],
+ "reviewed": [
+  {"id": "claim-la-ciotat-city-website-defaced-data-theft-2026-12", "verdict": "passed", "note": "Title, date, claim status, summary and action match both sources. The record changed during this run (second source added); the latest version was checked."},
+  {"id": "ubuntu-expat-cve-2026-154165-fix-2026-12", "verdict": "passed", "note": "Matches USN-9925-1 and the CVE record."},
+  {"id": "uae-cyber-security-council-raise-alert-levels-2026-12-25", "verdict": "passed", "note": "Matches the three sources. Gulf News shows only a last-updated day, so published stays empty."},
+  {"id": "jio-payments-bank-unauthorized-transfers-2026-12-19", "verdict": "corrected", "note": "exec was stronger than the source; added allegedly."},
+  {"id": "twilio-sms-mms-delays-t-mobile-us-2026-12-26", "verdict": "corrected", "note": "summary and plain now keep 'may be experiencing'. Not a duplicate of the Mexico delay event."}
+ ],
+ "pages_read": [
+  {"url": "https://www.frequencenautique.com/article/2943-cyberattaque-a-la-ciotat-onze-gigaoctets-de-donnees-potentiellement-volees-des-documents-d-identite-dans-le-lot.html", "title": "Fréquence Nautique on La Ciotat", "used_in": "claim-la-ciotat-city-website-defaced-data-theft-2026-12"},
+  {"url": "https://www.universfreebox.com/article/603426/la-ciotat-victime-dun-piratage-massif-de-donnees", "title": "Univers Freebox on La Ciotat", "used_in": "claim-la-ciotat-city-website-defaced-data-theft-2026-12"},
+  {"url": "https://ubuntu.com/security/notices/USN-9925-1", "title": "USN-9925-1", "used_in": "ubuntu-expat-cve-2026-154165-fix-2026-12"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-154165", "title": "CVE Program record", "used_in": "ubuntu-expat-cve-2026-154165-fix-2026-12"},
+  {"url": "https://www.arnnewscentre.ae/en/news/uae/cyber-security-council-urges-heightened-alert-over-potential-cyberattacks/", "title": "ARN News Centre", "used_in": "uae-cyber-security-council-raise-alert-levels-2026-12-25"},
+  {"url": "https://www.thenationalnews.com/news/uae/2026/12/26/uae-calls-on-government-and-private-sectors-to-immediately-report-cyber-attacks/", "title": "The National", "used_in": "uae-cyber-security-council-raise-alert-levels-2026-12-25"},
+  {"url": "https://gulfnews.com/uae/government/uae-urges-government-and-private-entities-to-be-on-high-alert-against-cyberattacks-1.500796438", "title": "Gulf News", "used_in": "uae-cyber-security-council-raise-alert-levels-2026-12-25"},
+  {"url": "https://www.freepressjournal.in/mumbai/navi-mumbai-cyber-fraud-hackers-allegedly-siphon-off-363-crore-from-jio-payments-bank-through-111-transactions-in-17-minutes", "title": "Free Press Journal", "used_in": "jio-payments-bank-unauthorized-transfers-2026-12-19"},
+  {"url": "https://www.digit.in/news/general/jio-payments-bank-cyberattack-over-100-transactions-led-to-theft-of-rs-3-63-crore-full-story-in-5-points.html", "title": "Digit", "used_in": "jio-payments-bank-unauthorized-transfers-2026-12-19"},
+  {"url": "https://status.twilio.com/incidents/zsn23gqw4f5n", "title": "Twilio Status", "used_in": "twilio-sms-mms-delays-t-mobile-us-2026-12-26"}
+ ],
+ "added": [],
+ "updated": ["jio-payments-bank-unauthorized-transfers-2026-12-19", "twilio-sms-mms-delays-t-mobile-us-2026-12-26"],
+ "skipped": [],
+ "open_leads": [
+  {"title": "build --check fails on an event outside this assignment", "url": "", "note": "social-source error on springer-nature-cybersecurity-incident-nature-offline-2026-12 (LinkedIn post listed as a source). Not edited: not assigned to reviewer 6.", "priority": "high"}
+ ],
+ "failed_sites": [],
+ "notes": "Worker guard refused one command (a shell loop with a variable inside double quotes); the listed scripts were then run one call each, with no expansion. build.mjs --check did not pass, only because of the springer-nature event above; validate.mjs shows no errors on the five assigned events."
+}

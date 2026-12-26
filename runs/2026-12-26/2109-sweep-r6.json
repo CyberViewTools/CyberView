@@ -1,0 +1,72 @@
+{
+  "job": "sweep-r6",
+  "started_at": "2026-12-26T21:09:05Z",
+  "finished_at": "2026-12-26T21:11:16Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "Snappi bank cyberattack statement customers December 2026",
+    "Snappi τράπεζα κυβερνοεπίθεση ανακοίνωση πελατών προσωπικά δεδομένα"
+  ],
+  "pages_read": [
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-159580",
+      "title": "CVE Program record CVE-2026-159580",
+      "used_in": "argo-cd-applicationset-secret-leak-cve-2026-159580-2026-12"
+    },
+    {
+      "url": "https://www.vulncheck.com/advisories/argo-cd-2.8.0-before-2.10.0-secret-exfiltration-via-applicationset-pull-request-generator",
+      "title": "VulnCheck: Argo CD secret exfiltration via ApplicationSet",
+      "used_in": "argo-cd-applicationset-secret-leak-cve-2026-159580-2026-12"
+    },
+    {
+      "url": "https://securitycontext.com/cve/CVE-2026-159580",
+      "title": "securitycontext.com CVE-2026-159580",
+      "used_in": "argo-cd-applicationset-secret-leak-cve-2026-159580-2026-12"
+    },
+    {
+      "url": "https://cvefeed.io/vuln/detail/CVE-2026-159580",
+      "title": "CVE Feed CVE-2026-159580",
+      "used_in": ""
+    },
+    {
+      "url": "https://gordonua.com/section-worldnews/news-hretskyy-bank-zaznav-kiberataky-pid-zahrozoyu-mohly-opynytysya-dani-desyatkiv-tysyach-kliyentiv-26-12-2026.html",
+      "title": "Gordon: Greek bank cyberattack",
+      "used_in": ""
+    },
+    {
+      "url": "https://www.aa.com.tr/en/europe/cyberattack-on-greek-digital-bank-snappi-may-affect-over-20-700-customers/4171722",
+      "title": "Anadolu: Cyberattack on Greek digital bank Snappi",
+      "used_in": ""
+    },
+    {
+      "url": "https://www.oslobodjenje.ba/vijesti/svijet/sjevernokorejski-hakeri-uz-pomoc-americkog-ai-ja-ukrali-vise-od-400-miliona/",
+      "title": "Oslobodjenje: North Korean hackers and US AI tools",
+      "used_in": ""
+    }
+  ],
+  "added": [
+    "argo-cd-applicationset-secret-leak-cve-2026-159580-2026-12"
+  ],
+  "updated": [],
+  "skipped": [
+    {
+      "title": "Greek digital bank Snappi cyberattack",
+      "url": "https://www.aa.com.tr/en/europe/cyberattack-on-greek-digital-bank-snappi-may-affect-over-20-700-customers/4171722",
+      "reason": "already on file: snappi-cyberattack-customer-data-20737-2026-12 (confirmed; the page adds nothing new)"
+    },
+    {
+      "title": "North Korean hackers used US AI tools (Bosnian relays)",
+      "url": "https://www.oslobodjenje.ba/vijesti/svijet/sjevernokorejski-hakeri-uz-pomoc-americkog-ai-ja-ukrali-vise-od-400-miliona/",
+      "reason": "already on file: wsj-north-korea-hackers-us-ai-tools-crypto-theft-2026-12; relays the same WSJ report"
+    }
+  ],
+  "open_leads": [],
+  "failed_sites": [
+    "github.com/argoproj/argo-cd/security/advisories/GHSA-8f76-vwjj-hxgq (403)",
+    "github.com/googlesky/CVE-2026-159580 (403)",
+    "www.snappibank.com (403)"
+  ],
+  "notes": "Argo CD event is severity 2, not 3: the public exploit is listed by securitycontext.com only and the repository could not be read. securitycontext.com's source entry has no 'published' day because the page's dates are the CVE record's (source-published-partial warning left). The first Snappi headline dupes search missed the event on file; 'q.mjs find Snappi' found it. One compound command was refused by the worker guard (grep on a file); it was not retried in that form, and the schema was read with the Read tool. build --check passed.",
+  "worker_role": "researcher-deep",
+  "worker_model": "sonnet"
+}

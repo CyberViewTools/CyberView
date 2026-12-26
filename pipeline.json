@@ -1,10 +1,10 @@
-{"generated_at":"2026-12-19T10:00:00Z","week":"2026-12-13/2026-12-19","findings":[
-{"problem":"Second review corrects or flags too many events","evidence":"28% of 1722 reviewed events in 7 days; top mistakes detail-not-in-source 271 (29.3% of corrections), action-not-from-source 172, who-said-it-missing 106; mechanical checks caught 0%, 0%, 0.9%","action":"review capacity raised 6 -> 8 (reviewers and review_workers); long-summary check promoted by request"},
-{"problem":"The review-capacity dials do not stay changed","evidence":"improve.mjs history shows reviewers 6 -> 8 applied on 8 days between 8 and 18 Dec, yet config reads 6 today","action":"request filed in swarm/REQUESTS.md to find why applied changes do not reach main"},
-{"problem":"Many events rest on a single source","evidence":"metrics: 893 of 1364 traced events rest on a single source; VulDB 498 and Vulners 288 events lead the source list","action":"no dial change; the follow-up desk handles corroboration"},
-{"problem":"Thin regions","evidence":"events by region: africa 16, southeast-asia 30, south-asia 36, latin-america 47 against europe 369; 325 unplaced; many African and Pacific feeds fail with 403 or timeouts","action":"left to the regional desk and Sunday scout"},
-{"problem":"Opus analysis role always times out","evidence":"role analysis: 7 runs, ok 0%, 7 timeouts at 7.8 min","action":"request filed for smaller batches or longer clock"},
-{"problem":"A shared source-list check is half wrong","evidence":"source-published-partial: precision 53.3%, 143 on file, 28 review flags","action":"keep as warning; not promoted"}],
-"changes":["pipeline.review.reviewers 6 -> 8","pipeline.sweep.review_workers 6 -> 8"],
-"proposals":["promote long-summary to a validate.mjs error (precision 95.2%)","find why improver changes do not persist","analysis role batch size or clock"],
-"numbers":{"leads":52947,"events":1729,"median_hours":0.2,"single_source_share":0.65,"regions":11,"reviewed":1722,"corrected":481,"flagged":0}}
+{"generated_at":"2026-12-26T20:52:00Z","week":"2026-12-20/2026-12-26","findings":[
+{"problem":"The second review corrects or flags too many events","evidence":"31% of 1343 reviewed events in 7 days, against a target under 15%; in review.mjs errors, overstated 172 of 370 corrected (46.5%), misstated 100, unsourced 67","action":"one self-check sentence added to the researcher instructions: plain and exec must not go beyond the summary"},
+{"problem":"The research loop and several desks stopped","evidence":"pipeline alerts #591, #592, #596 and #600: research loop, follow-up, outage and sorting desks last ran 17 hours before the alerts; 68 reports waiting on 25 December, 741 today; an incident has waited 17 h","action":"no dial change: the alerts say only the ops session can restart them"},
+{"problem":"Improver dial changes do not stay changed","evidence":"reviewers 6 -> 8 applied on 10 days from 10 to 21 December; config/pipeline.json still reads 6","action":"issue #601"},
+{"problem":"Many events rest on a single source","evidence":"570 of 1096 events traced to a lead rest on a single source (52%)","action":"no change; the follow-up desk handles corroboration and is one of the stopped desks"},
+{"problem":"Thin regions","evidence":"events by region: africa 21, latin-america 27, south-asia 33, southeast-asia 36 against europe 279; 304 unplaced","action":"left to the regional desk and Sunday scout"},
+{"problem":"The analysis role never finishes","evidence":"7 runs, 0 ok, 7 timeouts at 7.8 min","action":"issue #603"}],
+"changes":["docs/jobs.md researcher step 5b: added item g (plain and exec add nothing to the summary and keep its hedge), aimed at overstated and detail-not-in-source corrections"],
+"proposals":["#601 find why improver dial changes do not reach main","#602 make long-summary and claim-severity errors","#603 analysis job times out on every run"],
+"numbers":{"leads":45242,"events":1350,"median_hours":0.3,"single_source_share":0.52,"regions":11,"reviewed":1255,"corrected":370,"flagged":6}}

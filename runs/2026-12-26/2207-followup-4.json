@@ -1,0 +1,49 @@
+{
+  "job": "followup",
+  "started_at": "2026-12-26T22:07:48Z",
+  "finished_at": "2026-12-26T22:09:09Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "NocoBase plugin-block-template privilege escalation CVE-2026-155832 advisory 2.2.59",
+    "Lucee security advisory Admin.cfc unauthenticated remote code execution CVE-2026-157914"
+  ],
+  "pages_read": [
+    {
+      "url": "https://app.opencve.io/cve/CVE-2026-155832",
+      "title": "CVE-2026-155832 (OpenCVE)",
+      "used_in": ""
+    },
+    {
+      "url": "https://corgea.com/research/lucee-admin-cfc-cve-2026-157914-unauthenticated-rce-december-2026/",
+      "title": "Corgea research: Lucee Admin.cfc CVE-2026-157914",
+      "used_in": "lucee-admin-cfc-unauth-rce-cve-2026-157914-2026-12"
+    }
+  ],
+  "added": [],
+  "updated": [
+    "lucee-admin-cfc-unauth-rce-cve-2026-157914-2026-12"
+  ],
+  "unchanged_checked": [
+    {
+      "id": "nocobase-block-template-cve-2026-155832-privilege-escalation-2026-12",
+      "url": "https://app.opencve.io/cve/CVE-2026-155832"
+    }
+  ],
+  "unfinished": [],
+  "skipped": [],
+  "open_leads": [
+    {
+      "title": "NocoBase 2.2.59 release notes and fix PR #11993",
+      "url": "https://github.com/nocobase/nocobase/releases/tag/v2.2.59",
+      "note": "GitHub answered 403, so the vendor's own wording on the fix was not read. OpenCVE lists the link and says no vendor advisory is available.",
+      "priority": "low"
+    }
+  ],
+  "failed_sites": [
+    "github.com (403 on the NocoBase v2.2.59 release page; not retried)",
+    "nocode.nocobase.com/en/changelog (404 after redirect from nocobase.com)"
+  ],
+  "notes": "Lucee: added Corgea, corrected the upgrade advice (correction file written), still single_source. NocoBase: no new fact. The stories list output was too large to show and reading the saved copy was denied, so stories were not checked line by line; q.mjs found only the event on file for each product. One command using redirection was refused by the worker guard and was not retried in that form.",
+  "worker_role": "followup-deep",
+  "worker_model": "sonnet"
+}

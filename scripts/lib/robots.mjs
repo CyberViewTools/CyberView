@@ -4,7 +4,9 @@
 //   404, 410, other 4xx  no restrictions
 //   401, 403           config/pipeline.json robots.on_refused. "report" (default): requests go on, as RFC 9309 allows, and
 //                      the host is reported "refused, not enforced". "enforce": nothing on the host is asked
-//   429, 5xx, no reply the last good copy, else the host is skipped for this run
+//   429, 5xx, no reply the last good copy, else (not after a 429) one second try, else the host is skipped for this run
+// robots.txt gets the patience a feed gets (fetchFeed, scripts/collect.mjs): 20 seconds, and a second try 5 seconds later.
+// With 10 seconds and one try, slow sites failed here and never reached their feed (106 feeds, 25-26 December 2026).
 // An answer is kept 24 hours in cache/robots.json (not committed: the workflows carry it in the GitHub Actions cache).
 // A 429 or 503 with Retry-After holds that host for the wait it asked. A fault in this module never stops a collection:
 // it is logged once and the request goes out as before (fail open).
@@ -13,7 +15,7 @@ import { basename, dirname, join, resolve } from "node:path";
 import { botFetch } from "./bot-auth.mjs";
 import { DATA, ROOT, readStatus, writeJson } from "./store.mjs";
 
-export const TTL_MS = 24 * 36e5, BUDGET_MS = 5 * 60e3, ROBOTS_TIMEOUT_MS = 10e3;
+export const TTL_MS = 24 * 36e5, BUDGET_MS = 5 * 60e3, ROBOTS_TIMEOUT_MS = 20e3, ROBOTS_RETRY_MS = 5e3;
 const MAX_BYTES = 500 * 1024, KEEP_MS = 14 * 864e5, DEFAULT_UA = "cyberview-collector/1.0 (+https://cyberview.tools)";
 const ours = (agent) => agent.startsWith("cyberview");
 
@@ -132,18 +134,26 @@ export function createGate({ fetchImpl, file = "", now = Date.now, sleep = (ms) 
     } catch (e) { failOpen(e); }
   }
 
-  async function read(origin, ua) {
-    const good = cache.get(origin);
+  // one request for robots.txt: { v } the answer to keep, or { why, wait } when it could not be read (wait: ms before a
+  // second try may go out; -1, never: the host asked for time)
+  async function ask(origin, ua) {
     let r, text = "";
     try {
       r = await botFetch(`${origin}/robots.txt`, { headers: { "user-agent": ua, accept: "text/plain, */*;q=0.5" }, signal: AbortSignal.timeout(ROBOTS_TIMEOUT_MS) }, { fetchImpl });
       if (r.ok) text = (await r.text()).slice(0, MAX_BYTES);
-    } catch (e) { return good || { s: "unreachable", why: String((e && e.cause && e.cause.code) || (e && e.name) || "no reply").slice(0, 40) }; }
-    let v;
-    if (r.ok) v = { s: "ok", g: relevant(parseRobots(text)) };
-    else if (r.status === 401 || r.status === 403) v = { s: "refused", code: r.status };
-    else if (r.status >= 400 && r.status < 500 && r.status !== 429) v = { s: "none" };
-    else return good || { s: "unreachable", why: `HTTP ${r.status}` };
+    } catch (e) { return { why: String((e && e.cause && e.cause.code) || (e && e.name) || "no reply").slice(0, 40), wait: ROBOTS_RETRY_MS }; }
+    if (r.ok) return { v: { s: "ok", g: relevant(parseRobots(text)) } };
+    if (r.status === 401 || r.status === 403) return { v: { s: "refused", code: r.status } };
+    if (r.status >= 400 && r.status < 500 && r.status !== 429) return { v: { s: "none" } };
+    const ra = retryAfterMs(r.headers && r.headers.get && r.headers.get("retry-after"));
+    return { why: `HTTP ${r.status}`, wait: r.status === 429 || ra > 60e3 ? -1 : Math.max(ROBOTS_RETRY_MS, ra) };
+  }
+  async function read(origin, ua) {
+    const good = cache.get(origin);
+    let a = await ask(origin, ua);
+    if (!a.v && !good && a.wait >= 0) { await sleep(a.wait); a = await ask(origin, ua); }
+    if (!a.v) return good || { s: "unreachable", why: a.why };
+    const v = a.v;
     v.t = now(); cache.set(origin, v);
     // robots.txt was itself a request: where a Crawl-delay is stated, the next one waits it out too
     const delay = v.s === "ok" ? Math.max(selectGroup(v.g, ours).delay, selectGroup(v.g, () => false).delay) * 1000 : 0;
@@ -155,7 +165,7 @@ export function createGate({ fetchImpl, file = "", now = Date.now, sleep = (ms) 
     load();
     const have = cache.get(origin);
     if (have && now() - have.t < TTL_MS) return have;
-    if (!asked.has(origin)) asked.set(origin, read(origin, ua));      // once per run, whatever it answers
+    if (!asked.has(origin)) asked.set(origin, read(origin, ua));      // read once per run, whatever it answers
     return asked.get(origin);
   }
   function exclude(host, why) {

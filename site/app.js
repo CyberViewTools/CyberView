@@ -73,7 +73,7 @@ var BASIS={stated:"stated by the source",inferred:"inferred by "+AI_BY,keyword:"
 function basisNote(list,k){var b=k==="layer"?"layerBasis":"secgBasis",c={stated:0,inferred:0,keyword:0};list.forEach(function(e){if(own(c,e[b]))c[e[b]]++;});
   return (k==="layer"?"Attack surface":"Sector")+": "+c.stated+" "+BASIS.stated+", "+c.inferred+" "+BASIS.inferred+", "+c.keyword+" keyword-assigned from the wording (can be wrong).";}
 function basisEl(list,k){var p=el("p","cav basis",basisNote(list,k));p.dataset.basis=k;return p;}
-var BUILD={version:"2.36",date:"2026-12-25"};
+var BUILD={version:"2.37",date:"2026-12-26"};
 /* a page cached from before home-lib.js existed would start without it: load the current page once (no storage used) */
 if(typeof CVHome==="undefined"){try{var navT=performance.getEntriesByType("navigation")[0];if(!navT||navT.type!=="reload")location.reload();}catch(e){}}
 var viz={lane:"layer",mat:"layer"};
@@ -1777,7 +1777,7 @@ function renderPatterns(){
 }
 
 /* ---------- map ---------- */
-var svg=d3.select("#svg"),gMap=svg.append("g"),gArcs=svg.append("g").attr("class","arcs"),gMarks=svg.append("g").attr("filter","url(#glow)");
+var svg=d3.select("#svg"),gMap=svg.append("g"),gArcs=svg.append("g").attr("class","arcs"),gMarks=svg.append("g").attr("filter","url(#glow)"),gSteps=svg.append("g").attr("class","steps");  /* gSteps: a replay's step numbers, above the markers */
 /* the globe; proj() hides points on the far side */
 var globeProj=d3.geoOrthographic().clipAngle(90).precision(.4),globe=true,ROT0=[30,-28],rot=ROT0.slice(),spin=null,raf2=0;
 var projection=globeProj.rotate(rot),path=d3.geoPath(projection),T=d3.zoomIdentity,W=800,H=450,FX=400,FY=225,FW=600,FH=300,world=null,raf=0;
@@ -1848,6 +1848,7 @@ function layout(){
   var hh=document.querySelector("header.glass").getBoundingClientRect().height,dh=$("days").getBoundingClientRect().height;
   /* before the stage is measured: on phones its height depends on the header's */
   document.documentElement.style.setProperty("--hdr",hh+"px");
+  if(wide&&rp.on)dh=rp.h;   /* a replay's panel stands where the day strip was: the globe is fitted above it */
   var r=$("stage").getBoundingClientRect();W=Math.max(200,r.width);H=Math.max(160,r.height);
   /* on phones the markers on the globe's rim must stay inside the panel: inset it by the largest marker (cluster 18px, its ring 3.5px, a margin) */
   var pad=26,x0=wide?60:pad,y0=wide?hh+34:pad,x1=wide?W-430-34:W-pad,y1=wide?H-dh-34:H-pad;
@@ -1855,7 +1856,7 @@ function layout(){
     var zm=document.querySelector("#stage .zoomer"),zr=zm.offsetLeft+zm.offsetWidth,zt=zm.offsetTop,rad=Math.min(x1-x0,y1-y0)/2;
     if(Math.hypot(W/2-zr,zt-(y0+y1)/2)<rad)y1=Math.min(y1,zt-4);}
   if(wall.on){x0=W>900?W*.2:16;x1=W>900?W*.8:W-16;y0=W>900?96:200;y1=H-(W>900?150:250);}
-  if(x1-x0<160){x0=8;x1=W-8;} if(y1-y0<120){y0=8;y1=H-8;}
+  if(x1-x0<160){x0=8;x1=W-8;} if(y1-y0<(rp.on?80:120)){y0=8;y1=H-8;}
   FX=(x0+x1)/2;FY=(y0+y1)/2;FW=x1-x0;FH=y1-y0;
   svg.attr("viewBox","0 0 "+W+" "+H);
   gMarks.attr("filter",coarse||!wide?null:"url(#glow)");   /* the soft glow is costly to repaint on phones */
@@ -2761,7 +2762,7 @@ function arcLabel(x){
   return [(x.a.org||x.a.title)+" ↔ "+(x.b.org||x.b.title),x.rel+" · link stated by "+(x.src==="source"?"the event's source":"sources (analysis)")];
 }
 function drawArcs(){
-  gArcs.selectAll("*").remove();
+  gArcs.selectAll("*").remove();gSteps.selectAll("*").remove();
   if(state.view!=="map")return;
   if(rp.on){drawReplay();return;}
   var arcs=arcsFor(lastList),sel=state.sel||wall.focus;
@@ -2797,7 +2798,7 @@ function flyGlobe(lng,lat,ms,done){
 function zoomHome(){svg.call(zoom.transform,d3.zoomIdentity);}
 
 /* ---------- campaign replay: a pattern unfolds on the globe, one step at a time ---------- */
-var rp={on:false,p:null,steps:[],i:0,timer:0};
+var rp={on:false,p:null,steps:[],i:0,timer:0,h:0,w:0};
 var CISA_PT={lng:-77.09,lat:38.88};
 function stageOf(e){
   var hay=(e.title+" "+e.summary).toLowerCase();
@@ -2827,11 +2828,20 @@ function replayStart(id){
   if(wall.on)wallStop();
   if(!$("layers").hidden)layersToggle(false);
   state.pattern=id;state.spot=null;state.day=null;state.sel=null;
-  rp={on:true,p:p,steps:steps,i:0,timer:0};document.body.classList.add("replaying");
-  if(state.view!=="map")setView("map");zoomHome();render();
-  $("replay").hidden=false;if(!wide)window.scrollTo(0,0);replayGo(0);replayPlay(true);
+  rp={on:true,p:p,steps:steps,i:0,timer:0,h:0,w:0};document.body.classList.add("replaying");
+  if(state.view!=="map")setView("map");zoomHome();
+  $("replay").hidden=false;if(!wide)window.scrollTo(0,0);replayUi();replayFit();render();replayGo(0);replayPlay(true);
   var f=$("rpPlay");if(f)f.focus();
 }
+/* the globe is fitted beside the panel, never under it. The panel's height follows the words of each step, so the room kept
+   for it only grows during a replay (the globe would change size at every step), and starts again when the width changes */
+function replayFit(){
+  if(!rp.on)return;
+  var r=$("replay").getBoundingClientRect(),w=Math.round(r.width),h=Math.ceil(r.height);
+  if(w===rp.w&&h<=rp.h)return;
+  rp.h=h;rp.w=w;document.documentElement.style.setProperty("--rph",rp.h+"px");layout();drawMarks();
+}
+if(window.ResizeObserver){var rpt=0;new ResizeObserver(function(){clearTimeout(rpt);rpt=setTimeout(replayFit,0);}).observe($("replay"));}
 function replayGo(i){
   if(!rp.on)return;rp.i=Math.max(0,Math.min(rp.steps.length-1,i));
   var s=rp.steps[rp.i];replayUi();
@@ -2843,17 +2853,17 @@ function replayPlay(on){
   var b=$("rpPlay");if(b){b.textContent=on?"Pause":"Play";b.setAttribute("aria-pressed",on?"true":"false");}
 }
 function replayStop(){
-  if(!rp.on)return;clearInterval(rp.timer);rp={on:false,p:null,steps:[],i:0,timer:0};
-  document.body.classList.remove("replaying");$("replay").hidden=true;state.pattern=null;render();startSpin();
+  if(!rp.on)return;clearInterval(rp.timer);rp={on:false,p:null,steps:[],i:0,timer:0,h:0,w:0};
+  document.body.classList.remove("replaying");$("replay").hidden=true;state.pattern=null;layout();render();startSpin();
 }
 function replayUi(){
   var s=rp.steps[rp.i],n=rp.steps.length;
-  $("rpTitle").textContent=rp.p.title;
+  $("rpTitle").textContent=$("rpTitle").title=rp.p.title;
   $("rpKind").textContent=KIND[rp.p.kind]+" · confidence "+CONF[rp.p.conf].toLowerCase();
   $("rpCount").textContent="Step "+(rp.i+1)+" of "+n;
   $("rpStage").textContent=s.stage;
   $("rpWhen").textContent=fmtDay(s.date)+(s.where?" · "+s.where:"")+(s.lat===null?" · no map location":"");
-  var t=$("rpEvent");t.textContent=s.title;t.disabled=!s.e;
+  var t=$("rpEvent");t.textContent=t.title=s.title;t.disabled=!s.e;
   var dots=$("rpDots");dots.textContent="";
   rp.steps.forEach(function(x,i){var b=el("button",i<rp.i?"done":i===rp.i?"cur":null);b.type="button";b.setAttribute("aria-label","Step "+(i+1)+": "+x.stage);b.title=(i+1)+". "+x.stage+" · "+fmtDay(x.date);
     b.addEventListener("click",function(){replayPlay(false);replayGo(i);});dots.appendChild(b);});
@@ -2864,12 +2874,12 @@ function drawReplay(){
   var pts=rp.steps.map(function(s){return s.lat===null?null:s;});
   var prev=null;
   for(var i=0;i<=rp.i;i++){var s=pts[i];if(!s)continue;
-    if(prev){var d=arcD(prev,s);if(d)gArcs.append("path").attr("class","arc replay"+(i===rp.i?" hot":"")+(rp.p.kind==="stated"?"":" soft")).attr("d",d);}prev=s;}
+    if(prev){var d=arcD(prev,s);if(d)gArcs.append("path").attr("class","arc rparc"+(i===rp.i?" hot":"")+(rp.p.kind==="stated"?"":" soft")).attr("d",d);}prev=s;}
   for(var j=0;j<=rp.i;j++){var st=pts[j];if(!st)continue;var p=proj(st.lng,st.lat);if(!p)continue;
     var x=T.applyX(p[0]),y=T.applyY(p[1]);
     if(j===rp.i){var g=gArcs.append("g").attr("class","rpcur").attr("transform","translate("+x+","+y+")");g.append("circle").attr("r",16);g.append("circle").attr("class","b2").attr("r",26);}
     if(!st.e){var a=gArcs.append("g").attr("class","agency").attr("transform","translate("+x+","+y+")");a.append("rect").attr("x",-6).attr("y",-6).attr("width",12).attr("height",12).attr("rx",2);}
-    var b=gArcs.append("g").attr("class","stepn").attr("transform","translate("+(x+13)+","+(y-13)+")");b.append("circle").attr("r",8);b.append("text").text(j+1);}
+    var b=gSteps.append("g").attr("class","stepn").attr("transform","translate("+(x+13)+","+(y-13)+")");b.append("circle").attr("r",8);b.append("text").text(j+1);}
 }
 $("rpPrev").addEventListener("click",function(){replayPlay(false);replayGo(rp.i-1);});
 $("rpNext").addEventListener("click",function(){replayPlay(false);replayGo(rp.i+1);});
@@ -3339,7 +3349,9 @@ if(window.ResizeObserver){var rt=0;var rsz="";new ResizeObserver(function(){var 
 var lastW=window.innerWidth;
 setInterval(function(){renderStats(lastList);if(state.tab==="ins")renderInsights(lastList);},60000);
 
-window.addEventListener("error",function(ev){if(!faults.page){faults.page=String(ev&&ev.message||"error").slice(0,160);fault();}});
+/* "ResizeObserver loop ..." is the browser putting a size change off to the next frame (a phone turning, a replay opening), not a
+   fault: nothing failed to draw, so the reader is not told that something did */
+window.addEventListener("error",function(ev){if(/^ResizeObserver loop/.test(String(ev&&ev.message)))return;if(!faults.page){faults.page=String(ev&&ev.message||"error").slice(0,160);fault();}});
 loadPrefs();syncControls();layout();setView(location.hash==="#grid"?"grid":location.hash==="#cams"?"cams":state.view);
 fetch("world-110m.json").then(function(r){return r.json();}).then(function(topo){
   world=topojson.feature(topo,topo.objects.countries).features.filter(function(f){return f.id!=="010";});prepWorld();

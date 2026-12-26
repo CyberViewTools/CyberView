@@ -1,0 +1,31 @@
+{
+ "job": "review-r1",
+ "started_at": "2026-12-26T00:50:00Z",
+ "finished_at": "2026-12-26T00:55:00Z",
+ "model": "claude-sonnet-5-6",
+ "reviewed": [
+  {"id": "ventec-life-systems-rhysida-claim-2026-12", "verdict": "corrected", "note": "Source: removed the ransomware.live tracker page; the record now rests on DeXpose."},
+  {"id": "claim-n0n-lists-publicis-groupe-2026-12", "verdict": "corrected", "note": "Stronger than the source: exec wording about Starcom. The possible-duplicate flag against the Unilever claim is a different organization."},
+  {"id": "bukkyo-university-account-unauthorized-access-2026-12", "verdict": "passed", "note": "Checked against both university notices."},
+  {"id": "gno-land-wugnot-contract-exploit-gnot-withdrawn-2026-12", "verdict": "passed", "note": "Checked against PANews and Crypto.news."}
+ ],
+ "searches": [],
+ "pages_read": [
+  {"url": "https://www.ransomware.live/id/VmVudGVjIExpZmUgU3lzdGVtc0ByaHlzaWRh", "title": "Ventec Life Systems (Rhysida listing)", "used_in": []},
+  {"url": "https://www.dexpose.io/rhysida-ransomware-attack-targets-ventec-life-systems/", "title": "Rhysida Ransomware Attack Targets Ventec Life Systems", "used_in": ["ventec-life-systems-rhysida-claim-2026-12"]},
+  {"url": "https://www.dexpose.io/n0n-ransomware-targets-publicis-groupe/", "title": "n0n Ransomware Targets Publicis Groupe", "used_in": ["claim-n0n-lists-publicis-groupe-2026-12"]},
+  {"url": "https://www.dexpose.io/n0n-ransomware-targets-french-media-agency-starcom/", "title": "n0n claim against Starcom", "used_in": ["claim-n0n-lists-publicis-groupe-2026-12"]},
+  {"url": "https://www.bukkyo-u.ac.jp/important/20261223/29197.html", "title": "Bukkyo University second report", "used_in": ["bukkyo-university-account-unauthorized-access-2026-12"]},
+  {"url": "https://www.bukkyo-u.ac.jp/news/info/20261209-29174.html", "title": "Bukkyo University first report", "used_in": ["bukkyo-university-account-unauthorized-access-2026-12"]},
+  {"url": "https://www.panewslab.com/zh/articles/01a2adcb-b796-714c-b910-f27994eb246a", "title": "PANews on the Gno.land exploit", "used_in": ["gno-land-wugnot-contract-exploit-gnot-withdrawn-2026-12"]},
+  {"url": "https://crypto.news/gno-land-exploit-1-million-gnot-theft/", "title": "Gno.land exploit halts transfers after 1 million GNOT theft", "used_in": ["gno-land-wugnot-contract-exploit-gnot-withdrawn-2026-12"]}
+ ],
+ "added": [],
+ "updated": ["ventec-life-systems-rhysida-claim-2026-12", "claim-n0n-lists-publicis-groupe-2026-12"],
+ "skipped": [],
+ "open_leads": [
+  {"title": "Build check fails on an event outside this assignment", "url": "https://www.t-hoan.or.jp/topics/detail.php?id=280", "note": "node scripts/build.mjs --check reports listing-source on tohoku-electrical-safety-association-server-access-2026-12; not changed by this reviewer.", "priority": "high"}
+ ],
+ "failed_sites": [],
+ "notes": "The PANews page fetch reported an embedded instruction to use a site search API; it was ignored. One earlier command using a shell variable was refused by the worker guard; the commands were then run separately. Assigned events pass validate.mjs; build --check fails only on the event named in open_leads."
+}

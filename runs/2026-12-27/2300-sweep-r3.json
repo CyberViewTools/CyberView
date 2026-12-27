@@ -1,0 +1,75 @@
+{
+  "job": "sweep-r3",
+  "started_at": "2026-12-27T23:00:04Z",
+  "finished_at": "2026-12-27T23:02:00Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "Tektronix security advisory TEK-PSA-004-122026 Series DPO command injection 2.30.14",
+    "Tektronix 4 5 6 Series MSO DPO oscilloscope vulnerability CVE-2026-160317 firmware update",
+    "\"Tektronix\" \"7 Series DPO\" security advisory OS command injection December 2026",
+    "Easypanel 2.32.2 missing authorization vulnerability advisory CVE-2026-160324",
+    "Easypanel security notice project access checks authorization flaw Ev3rR3d"
+  ],
+  "pages_read": [
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-160317",
+      "title": "CVE Program record CVE-2026-160317",
+      "used_in": ""
+    },
+    {
+      "url": "https://vulnerability.circl.lu/vuln/cve-2026-160317",
+      "title": "CIRCL record CVE-2026-160317",
+      "used_in": ""
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-160324",
+      "title": "CVE Program record CVE-2026-160324",
+      "used_in": "easypanel-api-missing-authorization-cve-2026-160324-2026-12"
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-160323",
+      "title": "CVE Program record CVE-2026-160323",
+      "used_in": "easypanel-api-missing-authorization-cve-2026-160324-2026-12"
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-160321",
+      "title": "CVE Program record CVE-2026-160321",
+      "used_in": "easypanel-api-missing-authorization-cve-2026-160324-2026-12"
+    },
+    {
+      "url": "https://easypanel.io/changelog/2-32-2",
+      "title": "Easypanel 2.32.2 changelog",
+      "used_in": "easypanel-api-missing-authorization-cve-2026-160324-2026-12"
+    },
+    {
+      "url": "https://easypanel.io/changelog",
+      "title": "Easypanel changelog index",
+      "used_in": ""
+    }
+  ],
+  "added": [
+    "easypanel-api-missing-authorization-cve-2026-160324-2026-12"
+  ],
+  "updated": [],
+  "skipped": [
+    {
+      "title": "CVE-2026-160317 Tektronix Series DPO SetSFPAdapterInfo OS command injection",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-160317",
+      "reason": "New CVE record (CVSS 10.0, fix 2.30.14 per the record); what was read shows no exploitation, public exploit code, urgent official notice or wide use. The text of Tektronix advisory TEK-PSA-004-122026 could not be read."
+    }
+  ],
+  "open_leads": [
+    {
+      "title": "Tektronix advisory TEK-PSA-004-122026 (7 Series DPO, CVE-2026-160317)",
+      "url": "https://download.tek.com/document/TEK-PSA-004-122026.pdf",
+      "note": "PDF loaded but its text was compressed; reading the saved copy was refused by permission settings. Revisit if the advisory calls for urgent action or reports exploitation.",
+      "priority": "low"
+    }
+  ],
+  "failed_sites": [
+    "www.tek.com (403 on the advisories page)"
+  ],
+  "notes": "Read of the saved Tektronix PDF was denied by permission settings; no other way tried. Tektronix had three searches, one over the two-per-story limit. Easypanel event is separate from the 160309 and 160310 records (different flaws); the possible-duplicate warning is from the shared changelog page. Run log was written after both stories closed, not after the first. build.mjs --check passed.",
+  "worker_role": "researcher-deep",
+  "worker_model": "sonnet"
+}

@@ -1,0 +1,28 @@
+{
+  "job": "review-r1",
+  "started_at": "2026-12-27T16:52:00Z",
+  "finished_at": "2026-12-27T16:54:30Z",
+  "model": "claude-sonnet-5-6",
+  "searches": ["Kaspersky \"Forecasting a shifting horizon\" key AI cybersecurity trends for 2027 press release"],
+  "reviewed": [
+    {"id": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12", "verdict": "passed", "note": "Matches the authentik advisory, VulnCheck and the CVE Program record; the authentik page shows no publication day."},
+    {"id": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12", "verdict": "flagged", "note": "Source unreachable: the primary Kaspersky.com release did not load (too many redirects), so the 30 November date could not be checked. Forecast points are supported by the pages that loaded; the kaspersky.co.za copy is dated 4 December."}
+  ],
+  "pages_read": [
+    {"url": "https://docs.goauthentik.io/security/advisories/GHSA-55mc-jpww-xm3p/", "title": "authentik advisory GHSA-55mc-jpww-xm3p", "used_in": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12"},
+    {"url": "https://www.vulncheck.com/advisories/authentik-before-2026.5.9-and-2026.8.7-authentication-bypass-via-nginx-forward-auth-path-normalization", "title": "VulnCheck advisory", "used_in": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160086", "title": "CVE Program record", "used_in": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12"},
+    {"url": "https://itwelt.at/news/cybersicherheitstrends-2027-ki-erleichtert-cyberangriffe-und-erschwert-das-schwachstellenmanagement/", "title": "ITWelt on Kaspersky's 2027 forecast", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"},
+    {"url": "https://www.laestrella.com.pa/economia/ciberataques-por-encargo-en-2027-los-hackers-podrian-delegar-el-golpe-a-la-ia-AC28193157", "title": "La Estrella de Panamá on Kaspersky's 2027 forecast", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"},
+    {"url": "https://securitymea.com/2026/12/01/kaspersky-outlines-key-ai-cybersecurity-trends-for-2027/", "title": "Security MEA on Kaspersky's 2027 forecast", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"},
+    {"url": "https://www.kaspersky.co.za/about/press-releases/forecasting-a-shifting-horizon-kaspersky-outlines-key-ai-cybersecurity-trends-for-2027", "title": "Kaspersky South Africa copy of the release", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"}
+  ],
+  "added": [],
+  "updated": [],
+  "skipped": [],
+  "open_leads": [
+    {"title": "Recheck date of Kaspersky 2027 AI forecast release", "url": "https://www.kaspersky.com/about/press-releases/forecasting-a-shifting-horizon-kaspersky-outlines-key-ai-cybersecurity-trends-for-2027", "note": "Page failed with too many redirects; confirm the 30 November dateline.", "priority": "low"}
+  ],
+  "failed_sites": ["www.kaspersky.com (too many redirects)"],
+  "notes": "One worker guard refusal: a shell loop over the two ids was refused, and the commands were then run one at a time. No 60 s or 120 s waits were possible under the guard; the Kaspersky page was retried across separate turns. started_at is approximate."
+}

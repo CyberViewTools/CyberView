@@ -1,14 +1,20 @@
 {
-  "generated_at": "2026-12-27T01:17:00Z",
+  "generated_at": "2026-12-27T13:29:00Z",
   "date": "2026-12-27",
   "headline": "PaperCut servers are under targeted attack, and the vendor's fix is due on 29 December",
-  "plain_summary": "PaperCut says attackers are targeting its print management servers that are reachable from the internet, with a fix due on 29 December. A US agency's 26 December deadline to fix exploited Movable Type and Quantum CatDV flaws has passed. PointClickCare, a care records provider, and Blackboard, a learning platform, took services offline over security incidents; our records do not show whether data was taken. If you run PaperCut, Movable Type, CatDV or Adminer, act now.",
+  "plain_summary": "PaperCut says attackers are targeting its print management servers that are reachable from the internet; a fix is due on 29 December. A Chinese news outlet reports that hackers broke into accounts at payment firms. PointClickCare, a care records provider, has confirmed a security incident but had not said whether residents' data was accessed. If you run PaperCut, Movable Type, Adminer or Acronis's backup plugin for cPanel, act now.",
   "items": [
     {
       "title": "PaperCut NG and MF servers are being targeted; fix is due 29 December",
       "why": "PaperCut says it is aware of targeted exploitation of internet-reachable servers, and its update is scheduled for 29 December (AEDT).",
-      "action": "PaperCut advises considering taking internet-facing servers offline now or blocking inbound internet connections at the firewall, checking for signs of compromise and upgrading on 29 December.",
+      "action": "PaperCut advises considering taking internet-facing servers offline now or blocking inbound internet connections, checking for signs of compromise, rebuilding from a clean backup if compromise is suspected, and upgrading on 29 December.",
       "event_id": "papercut-ng-mf-targeted-exploitation-internet-servers-2026-12"
+    },
+    {
+      "title": "Acronis cPanel backup plugin: deadline for exploited flaws is 1 January",
+      "why": "Acronis says the two flaws were exploited in limited, targeted attacks, and CISA lists them as known exploited with a 1 January deadline for US federal agencies.",
+      "action": "Acronis advises, per Help Net Security (16 December): update 1.9.3 with hotfix HF5; move 1.9.4, also affected, down to 1.9.3 until its fix ships. General advice: confirm the build is 1.9.3.1039 or later, as the CVE records mark earlier ones affected.",
+      "event_id": "acronis-backup-cpanel-sec-12765-sec-12778-exploited-2026-12"
     },
     {
       "title": "Movable Type: deadline for exploited flaws passed on 26 December",
@@ -17,22 +23,22 @@
       "event_id": "movable-type-cve-2026-144980-data-api-exploited-2026-12"
     },
     {
-      "title": "Quantum CatDV Server: deadline for exploited flaws has also passed",
-      "why": "Quantum's investigation indicates attackers created unauthorized administrator accounts at a customer, and CISA lists the flaws as exploited.",
-      "action": "Quantum advises upgrading to CatDV Server 10.8.1 promptly, taking the server offline until then, restricting direct internet access, running the service as a non-system user, auditing accounts and admin rights, and checking logs and for unexpected executable files.",
-      "event_id": "quantum-catdv-server-cve-2026-156441-account-creation-2026-12-21"
-    },
-    {
-      "title": "NemesIIS: China reports a worm that attacks vulnerable Windows servers",
-      "why": "China's virus response centre says the worm exploits CVE-2026-142748, takes control of servers and installs botnet, information-stealing or ransomware programs.",
-      "action": "China's virus response centre advises checking servers for the warning's indicators, isolating and cleaning any infected system, and assessing and patching the .NET Framework flaw.",
-      "event_id": "cverc-china-nemesiis-worm-warning-2026-12"
-    },
-    {
       "title": "Adminer: critical flaw lets visitors without an account run code",
       "why": "Version 6.3.4 fixes it, the advisory includes a working proof of concept, and the published attack needs four conditions, including the pdo_pgsql driver.",
       "action": "The Hacker News advises replacing the deployed PHP file with 6.3.4 or later and removing old copies; on Docker, check the version inside the running container; until patched, restrict access to the login page.",
       "event_id": "adminer-preauth-rce-ghsa-ppcf-545x-q33p-2026-12"
+    },
+    {
+      "title": "Hackers breached accounts at Chinese payment firms, Caixin reports",
+      "why": "Caixin reports that more than 50 firms were affected and that attackers entered companies' finance and office systems to instruct banks.",
+      "action": "A leaked Kingdee notice, per Sina Tech, advises switching off direct-link payment settlement and using payee whitelists and limits. An unnamed major ERP vendor also advised secondary confirmation at the bank, 21st Century Business Herald reports.",
+      "event_id": "china-payment-firms-ai-assisted-direct-bank-link-breach-2026-12"
+    },
+    {
+      "title": "Singapore says AI attack tools were used in recent data breaches",
+      "why": "Police and the Cyber Security Agency name frameworks such as ARTEX and believe suspects based overseas deployed them, The Straits Times reports.",
+      "action": "Police and CSA advise patching critical vulnerabilities promptly, using multi-factor authentication, taking systems that do not need it off the internet and replacing exposed passwords, API keys and access tokens.",
+      "event_id": "singapore-police-csa-ai-offensive-frameworks-data-breaches-2026-12"
     },
     {
       "title": "PointClickCare took its Senior Care records platform offline",
@@ -41,16 +47,10 @@
       "event_id": "pointclickcare-senior-care-security-incident-2026-12"
     },
     {
-      "title": "Blackboard took its learning platform offline over a security incident",
-      "why": "Blackboard says it believes impacted customers are an isolated subset and will contact them directly.",
-      "action": "General advice: if you rely on Blackboard LMS, use your continuity plan for courses and deadlines, and follow status.blackboard.com for updates.",
-      "event_id": "blackboard-lms-offline-security-incident-2026-12"
-    },
-    {
-      "title": "ZeroTier asks customers to recreate networks after an intrusion",
-      "why": "ZeroTier says hosted controller keys could have been accessed, but it cannot confirm this and has no evidence of it.",
-      "action": "ZeroTier advises creating new networks and moving devices to them, resetting multi-factor authentication, and checking for unfamiliar devices, administrators or settings.",
-      "event_id": "zerotier-intrusion-controller-keys-2026-12"
+      "title": "Credit Saison: tokens and customer data may have leaked",
+      "why": "The company presumes the initial access used a built-in ID that had not been fully disabled, a point worth checking on your own monitoring systems.",
+      "action": "Credit Saison advises customers to be wary of suspicious emails, SMS messages or calls posing as the company, and not to enter login details or authentication codes through links in messages.",
+      "event_id": "credit-saison-monitoring-system-unauthorized-access-2026-12"
     }
   ]
 }

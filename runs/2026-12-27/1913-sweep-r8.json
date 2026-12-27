@@ -1,0 +1,71 @@
+{
+  "job": "sweep-r8",
+  "started_at": "2026-12-27T19:13:02Z",
+  "finished_at": "2026-12-27T19:15:52Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "FiberHome HG6246R admin password recovery vulnerability proof of concept",
+    "TranslatePress CVE-2026-158768 stored XSS 3.4.5 Patchstack advisory",
+    "TranslatePress multilingual plugin 3.4.5 changelog security fix XSS",
+    "PocketSphinx CVE-2026-160243 read_sendump out-of-bounds write",
+    "FiberHome HG6246R router security advisory password exploit 2026"
+  ],
+  "pages_read": [
+    {
+      "url": "https://vulnerability.circl.lu/vuln/ghsa-wg7j-c8j8-2v8m",
+      "title": "GHSA-wg7j-c8j8-2v8m",
+      "used_in": "pointer only"
+    },
+    {
+      "url": "https://vulnerability.circl.lu/vuln/ghsa-qh7h-2wp7-q3r7",
+      "title": "GHSA-qh7h-2wp7-q3r7",
+      "used_in": "pointer only"
+    },
+    {
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-160243",
+      "title": "CVE-2026-160243 (read through cveawg.mitre.org)",
+      "used_in": "pocketsphinx-cve-2026-160243-public-exploit-2026-12"
+    },
+    {
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-158768",
+      "title": "CVE-2026-158768 (read through cveawg.mitre.org)",
+      "used_in": "translatepress-stored-xss-cve-2026-158768-2026-12"
+    },
+    {
+      "url": "https://patchstack.com/database/wordpress/plugin/translatepress-multilingual/vulnerability/wordpress-translatepress-plugin-3-4-5-cross-site-scripting-xss-vulnerability",
+      "title": "WordPress TranslatePress Plugin < 3.4.5 is vulnerable to Cross Site Scripting (XSS)",
+      "used_in": "translatepress-stored-xss-cve-2026-158768-2026-12"
+    },
+    {
+      "url": "https://wordpress.org/plugins/translatepress-multilingual/",
+      "title": "TranslatePress plugin page and changelog",
+      "used_in": "translatepress-stored-xss-cve-2026-158768-2026-12"
+    }
+  ],
+  "added": [
+    "pocketsphinx-cve-2026-160243-public-exploit-2026-12",
+    "translatepress-stored-xss-cve-2026-158768-2026-12"
+  ],
+  "updated": [],
+  "skipped": [
+    {
+      "title": "FiberHome HG6246R admin password recovery PoC exploit",
+      "url": "https://sploitus.com/exploit?id=AC683F6E-C70E-5966-9E62-CF1A96CC513D",
+      "reason": "could not confirm: the only source is Sploitus, which refuses automated readers and was not opened; two searches found nothing on the HG6246R"
+    }
+  ],
+  "open_leads": [
+    {
+      "title": "4d1efe4b FiberHome HG6246R admin password recovery PoC exploit",
+      "url": "https://sploitus.com/exploit?id=AC683F6E-C70E-5966-9E62-CF1A96CC513D",
+      "note": "could not confirm: no readable source; check for a CVE record, vendor advisory or researcher write-up naming the HG6246R",
+      "priority": "low"
+    }
+  ],
+  "failed_sites": [
+    "https://github.com/cmusphinx/pocketsphinx/issues/512 (403)"
+  ],
+  "notes": "The worker guard refused one Bash call that used cat to read docs/schema.md (the whole call did not run); the file was read with the Read tool and the record lookup was run again with listed scripts only. validate.mjs warns figure-plus on TranslatePress's '400,000+', kept because WordPress.org writes it that way, and source-published-partial because the WordPress.org page gives no publication date.",
+  "worker_role": "researcher",
+  "worker_model": "sonnet"
+}

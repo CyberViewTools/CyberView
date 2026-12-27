@@ -1,0 +1,28 @@
+{
+  "job": "review",
+  "started_at": "2026-12-27T06:35:00Z",
+  "finished_at": "2026-12-27T06:41:30Z",
+  "model": "claude-sonnet-5-6",
+  "reviewed": [
+    {"id": "fastapi-boilerplate-hard-coded-secret-key-cve-2026-160150", "verdict": "passed", "note": "Title, date, versions, public exploit, no response, claimed status and severity 1 match the CVE Program record (read through cveawg.mitre.org)."},
+    {"id": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12", "verdict": "flagged", "note": "Source unreachable: the kaspersky.com release gave a redirect loop on three tries, so the 30 November date was not confirmed from it. Content is supported by ITWelt, La Estrella and the kaspersky.co.za copy (dated 4 December). Validation 'disputed' and its note are left over from a duplicate file that is gone."},
+    {"id": "nbs-bank-malawi-suspicious-activity-digital-banking-2026-12", "verdict": "corrected", "note": "Stronger than the summary: exec added intermittent services and left out that the finding is preliminary."}
+  ],
+  "pages_read": [
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160150", "title": "CVE-2026-160150 record", "used_in": "fastapi-boilerplate-hard-coded-secret-key-cve-2026-160150"},
+    {"url": "https://itwelt.at/news/cybersicherheitstrends-2027-ki-erleichtert-cyberangriffe-und-erschwert-das-schwachstellenmanagement/", "title": "Cybersicherheitstrends 2027", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"},
+    {"url": "https://www.laestrella.com.pa/economia/ciberataques-por-encargo-en-2027-los-hackers-podrian-delegar-el-golpe-a-la-ia-AC28193157", "title": "La Estrella de Panamá on Kaspersky's 2027 forecast", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"},
+    {"url": "https://www.kaspersky.co.za/about/press-releases/forecasting-a-shifting-horizon-kaspersky-outlines-key-ai-cybersecurity-trends-for-2027", "title": "Kaspersky regional copy of the release", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"},
+    {"url": "https://securitymea.com/2026/12/01/kaspersky-outlines-key-ai-cybersecurity-trends-for-2027/", "title": "Kaspersky Outlines Key AI Cybersecurity Trends for 2027", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"},
+    {"url": "https://malawi24.com/2026/12/27/nbs-bank-hit-by-cyberattack/", "title": "NBS Bank hit by cyberattack", "used_in": "nbs-bank-malawi-suspicious-activity-digital-banking-2026-12"}
+  ],
+  "searches": ["Forecasting a shifting horizon: Kaspersky outlines key AI cybersecurity trends for 2027"],
+  "added": [],
+  "updated": ["nbs-bank-malawi-suspicious-activity-digital-banking-2026-12"],
+  "skipped": [],
+  "open_leads": [
+    {"title": "Build fails: authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12 is stored twice", "url": "https://github.com/CyberViewTools/CyberView", "note": "The same id is in events/2026-11 and events/2026-12. It is not in this assignment and reviewers may not delete or move files. A job that may do so needs to keep one file.", "priority": "high"}
+  ],
+  "failed_sites": ["www.kaspersky.com (too many redirects)"],
+  "notes": "The worker guard refused the first command (shell expansion inside double quotes); it was not retried in that form. node scripts/build.mjs --check fails only on the authentik duplicate id above; validate.mjs reports no problems for the three assigned events."
+}

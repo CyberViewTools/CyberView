@@ -1,0 +1,35 @@
+{
+  "job": "review-r1",
+  "started_at": "2026-12-27T06:34:00Z",
+  "finished_at": "2026-12-27T06:41:00Z",
+  "model": "claude-sonnet-5-6",
+  "reviewed": [
+    {"id": "toss-affiliate-partner-employee-data-leak-security-vendor-2026-12", "verdict": "passed", "note": "Checked against the Toss notice, Boannews and Dailysecu; evidence quotes found. Newsis and Shinailbo not opened (severity 2, no flags)."},
+    {"id": "nz-police-external-system-attack-2026-12", "verdict": "passed", "note": "Checked against Xinhua and NZ Herald (RNZ)."},
+    {"id": "sarawak-security-portfolio-scams-bank-cyberattacks-2026-12", "verdict": "corrected", "note": "Stronger than the source: exec added a consequence for banks."},
+    {"id": "naver-cloud-security-intrusion-kisa-investigating-2026-12", "verdict": "corrected", "note": "Summary over the sentence and word limit; date note now includes SBS News for 22 December. Hankyung, Dailysecu and Digital Daily not reopened (severity 2, no flags)."}
+  ],
+  "searches": [],
+  "pages_read": [
+    {"url": "https://toss.im/notices/26426", "title": "Toss personal data breach notice", "used_in": "toss-affiliate-partner-employee-data-leak-security-vendor-2026-12"},
+    {"url": "https://www.boannews.com/news/articleView.html?idxno=148253", "title": "Boannews on Toss leak", "used_in": "toss-affiliate-partner-employee-data-leak-security-vendor-2026-12"},
+    {"url": "https://www.dailysecu.com/news/articleView.html?idxno=210519", "title": "Dailysecu on Toss leak", "used_in": "toss-affiliate-partner-employee-data-leak-security-vendor-2026-12"},
+    {"url": "https://www.sarawaktribune.com/new-portfolio-to-address-financial-scams-cyberattacks/", "title": "New portfolio to address financial scams, cyberattacks", "used_in": "sarawak-security-portfolio-scams-bank-cyberattacks-2026-12"},
+    {"url": "https://dayakdaily.com/new-ministerial-portfolio-to-tackle-scams-bank-cyberattacks-in-sarawak/", "title": "New ministerial portfolio to tackle scams, bank cyberattacks in Sarawak", "used_in": "sarawak-security-portfolio-scams-bank-cyberattacks-2026-12"},
+    {"url": "https://english.news.cn/20261227/80ff22e2f33a4eab8b0cd283c24722ed/c.html", "title": "Xinhua on NZ police system attack", "used_in": "nz-police-external-system-attack-2026-12"},
+    {"url": "https://www.nzherald.co.nz/nz/hackers-retrieve-information-in-attack-on-police-system/6V5TFIXEHVE63N6VXED6GZXBVM/", "title": "Hackers retrieve information in attack on police system", "used_in": "nz-police-external-system-attack-2026-12"},
+    {"url": "https://biz.heraldcorp.com/article/10980431", "title": "Herald Business on Naver Cloud", "used_in": "naver-cloud-security-intrusion-kisa-investigating-2026-12"},
+    {"url": "https://www.newsis.com/view/NISX20261225_0003924130", "title": "Newsis on Naver Cloud", "used_in": "naver-cloud-security-intrusion-kisa-investigating-2026-12"},
+    {"url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008911241", "title": "SBS News on Naver Cloud", "used_in": "naver-cloud-security-intrusion-kisa-investigating-2026-12"},
+    {"url": "https://www.thelec.kr/news/articleView.html?idxno=67409", "title": "The Elec on Naver Cloud", "used_in": "naver-cloud-security-intrusion-kisa-investigating-2026-12"},
+    {"url": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=725483", "title": "Digital Today on Naver Cloud", "used_in": "naver-cloud-security-intrusion-kisa-investigating-2026-12"}
+  ],
+  "added": [],
+  "updated": ["sarawak-security-portfolio-scams-bank-cyberattacks-2026-12", "naver-cloud-security-intrusion-kisa-investigating-2026-12"],
+  "skipped": [],
+  "open_leads": [
+    {"title": "Build error: authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12 is stored twice", "url": "", "note": "The id has a file in both events/2026-11 and events/2026-12, so node scripts/build.mjs --check fails. Not in this reviewer's assignment, left unchanged; possibly another worker's month move in progress.", "priority": "high"}
+  ],
+  "failed_sites": [],
+  "notes": "Two shell loops were refused by the worker guard (expansion inside double quotes); the commands were then run one by one. Build check also reported a second duplicate id (kaspersky-2027 forecast) at first; it no longer appeared on the rerun. No build error names any assigned event."
+}

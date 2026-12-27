@@ -1,0 +1,31 @@
+{
+  "job": "review-r1",
+  "started_at": "2026-12-27T12:24:09Z",
+  "finished_at": "2026-12-27T12:26:23Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "reviewed": [
+    {"id": "loonflow-hard-coded-key-cve-2026-160166", "verdict": "passed", "note": "Matches the CVE Program record. The possible-duplicate flag is a different product."},
+    {"id": "go-eagle-hard-coded-key-cve-2026-160164", "verdict": "corrected", "note": "Stronger than the source: plain called eagle a software framework, which the record does not say. The possible-duplicate flag is a different product."},
+    {"id": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12", "verdict": "passed", "note": "The Kaspersky release now loads and gives 30 November. validation.state is still disputed from the earlier source-unreachable flag; left for the verify job."},
+    {"id": "twig-sandbox-bypass-cve-2026-156287", "verdict": "passed", "note": "Matches the Symfony advisory and the CVE Program record."}
+  ],
+  "pages_read": [
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160166", "title": "CVE Program record CVE-2026-160166", "used_in": "loonflow-hard-coded-key-cve-2026-160166"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160164", "title": "CVE Program record CVE-2026-160164", "used_in": "go-eagle-hard-coded-key-cve-2026-160164"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-156287", "title": "CVE Program record CVE-2026-156287", "used_in": "twig-sandbox-bypass-cve-2026-156287"},
+    {"url": "https://symfony.com/cve-2026-156287", "title": "Symfony advisory CVE-2026-156287", "used_in": "twig-sandbox-bypass-cve-2026-156287"},
+    {"url": "https://www.kaspersky.com/about/press-releases/forecasting-a-shifting-horizon-kaspersky-outlines-key-ai-cybersecurity-trends-for-2027", "title": "Kaspersky press release on 2027 AI trends", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"},
+    {"url": "https://itwelt.at/news/cybersicherheitstrends-2027-ki-erleichtert-cyberangriffe-und-erschwert-das-schwachstellenmanagement/", "title": "ITWelt: Cybersicherheitstrends 2027", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"},
+    {"url": "https://www.laestrella.com.pa/economia/ciberataques-por-encargo-en-2027-los-hackers-podrian-delegar-el-golpe-a-la-ia-AC28193157", "title": "La Estrella de Panama on Kaspersky's 2027 forecast", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"}
+  ],
+  "added": [],
+  "updated": ["go-eagle-hard-coded-key-cve-2026-160164"],
+  "skipped": [],
+  "open_leads": [
+    {"title": "Build check fails: authentik CVE-2026-160086 event stored twice", "url": "", "note": "id authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12 exists in both events/2026-11 and events/2026-12. Not in this assignment, so left unchanged.", "priority": "high"},
+    {"title": "Kaspersky 2027 forecast still marked disputed", "url": "https://www.kaspersky.com/about/press-releases/forecasting-a-shifting-horizon-kaspersky-outlines-key-ai-cybersecurity-trends-for-2027", "note": "The release loaded in this run and supports the 30 November date; the verify job can settle validation.state.", "priority": "normal"}
+  ],
+  "failed_sites": [],
+  "notes": "node scripts/build.mjs --check failed with 1 error, the duplicate authentik id above; none of its errors name an assigned event (warning list was truncated). The worker guard refused one command that combined the build check with a pipe and redirection; it was not retried in that form. The plain required build check was then run again and gave the same error."
+}

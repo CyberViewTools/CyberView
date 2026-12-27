@@ -1,0 +1,35 @@
+{
+  "job": "review",
+  "started_at": "2026-12-27T20:28:00Z",
+  "finished_at": "2026-12-27T20:33:30Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "reviewed": [
+    {"id": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12", "verdict": "passed", "note": "Matches the Kaspersky press release and ITWelt. La Estrella was not opened."},
+    {"id": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12", "verdict": "passed", "note": "Matches the authentik advisory, VulnCheck and the CVE record. The authentik page gives no publication day."},
+    {"id": "dian-certificates-of-origin-portal-alert-2026-12", "verdict": "passed", "note": "Matches all four sources."},
+    {"id": "macnica-japan-personal-data-leaks-630-million-2026-12", "verdict": "corrected", "note": "The count covers only unauthorized access to web systems; title and text now say so. Correction file added."}
+  ],
+  "pages_read": [
+    {"url": "https://www.kaspersky.com/about/press-releases/forecasting-a-shifting-horizon-kaspersky-outlines-key-ai-cybersecurity-trends-for-2027", "title": "Kaspersky AI forecast for 2027", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"},
+    {"url": "https://itwelt.at/news/cybersicherheitstrends-2027-ki-erleichtert-cyberangriffe-und-erschwert-das-schwachstellenmanagement/", "title": "ITWelt on the Kaspersky forecast", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"},
+    {"url": "https://docs.goauthentik.io/security/advisories/GHSA-55mc-jpww-xm3p/", "title": "authentik advisory", "used_in": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12"},
+    {"url": "https://www.vulncheck.com/advisories/authentik-before-2026.5.9-and-2026.8.7-authentication-bypass-via-nginx-forward-auth-path-normalization", "title": "VulnCheck advisory", "used_in": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160086", "title": "CVE Program record", "used_in": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12"},
+    {"url": "https://www.lafm.com.co/actualidad/dian-alerta-ciberseguridad-portal-certificados-origen-421408", "title": "LA FM on the DIAN alert", "used_in": "dian-certificates-of-origin-portal-alert-2026-12"},
+    {"url": "https://www.elheraldo.co/colombia/2026/12/27/nuevo-ataque-cibernetico-sufre-la-dian-servicios-operan-con-normalidad/", "title": "El Heraldo on the DIAN alert", "used_in": "dian-certificates-of-origin-portal-alert-2026-12"},
+    {"url": "https://www.eldiario.com.co/temas/tecnologia/dian-activa-protocolos-de-seguridad-tras-reportarse-un-posible-ciberataque/", "title": "El Diario on the DIAN alert", "used_in": "dian-certificates-of-origin-portal-alert-2026-12"},
+    {"url": "https://www.noticiascaracol.com/colombia/reportan-ciberataque-a-sistemas-de-la-dian-hubo-extraccion-de-informacion-rg10", "title": "Noticias Caracol on the DIAN alert", "used_in": "dian-certificates-of-origin-portal-alert-2026-12"},
+    {"url": "https://ryukyushimpo.jp/kyodo/entry-5654361.html", "title": "Kyodo News copy on the Macnica survey", "used_in": "macnica-japan-personal-data-leaks-630-million-2026-12"},
+    {"url": "https://www.niigata-nippo.co.jp/articles/-/969444", "title": "Niigata Nippo on the Macnica survey", "used_in": "macnica-japan-personal-data-leaks-630-million-2026-12"}
+  ],
+  "added": [],
+  "updated": ["macnica-japan-personal-data-leaks-630-million-2026-12"],
+  "skipped": [],
+  "open_leads": [
+    {"title": "Kaspersky forecast: validation state is out of date", "url": "https://www.kaspersky.com/about/press-releases/forecasting-a-shifting-horizon-kaspersky-outlines-key-ai-cybersecurity-trends-for-2027", "note": "validation says disputed because the press release would not load; it loaded in this run and matches. Validation left unchanged because a reviewer does not raise confidence.", "priority": 2},
+    {"title": "authentik CVE-2026-160086: two files with one id", "url": "https://www.cve.org/CVERecord?id=CVE-2026-160086", "note": "Copies exist in data/events/2026-11 and data/events/2026-12. The reviewed record is the 2026-11 one; neither was moved or removed. build --check passed.", "priority": 2}
+  ],
+  "failed_sites": [],
+  "notes": "The first combined command was refused by the worker guard (expansion inside double quotes); it was rerun as separate plain commands. Page text was read through WebFetch summaries and short quotes. The authentik event is dated 25 November, older than the map window, so the map may not show it."
+}

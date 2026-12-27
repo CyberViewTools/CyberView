@@ -3,10 +3,10 @@
   "time_basis": "occurred",
   "date_note": "Caixin, publishing on 26 December, says the most recent wave of attacks came on the night of 24 December; it gives no date for when the intrusions began.",
   "title": "AI-assisted hackers breached accounts at more than 50 Chinese payment firms, Caixin reports",
-  "summary": "Hackers using AI tools broke into settlement accounts on the bank-enterprise direct-link ports of more than 50 third-party payment institutions, and some corporate accounts lost several million yuan, Caixin reports, citing payment industry sources. The latest wave came on the night of 24 December. According to Caixin, attackers used system flaws to enter companies' ERP and office automation (OA) systems, changed code and sent transfer instructions to banks.",
+  "summary": "Hackers using AI tools broke into settlement accounts on the bank-enterprise direct-link ports of more than 50 third-party payment institutions, Caixin reports; some corporate accounts lost several million yuan, the latest wave on 24 December. Caixin says attackers entered companies' ERP and office automation systems and sent transfer instructions to banks. 21st Century Business Herald says banks' core systems were not what was breached, and traces multiple incidents to .NET flaw CVE-2026-142748.",
   "plain": "Caixin reports that hackers using AI tools got into payment links between companies and banks, and some company accounts lost several million yuan.",
   "exec": "Business systems linked directly to banks were used to move company money, with some accounts losing several million yuan, Caixin reports.",
-  "action": "Kingdee has advised customers to add safeguards such as secondary approval for online banking, beneficiary whitelists and transaction limits, Security Affairs reports.",
+  "action": "ERP vendors advise direct bank-link users to add secondary confirmation at the bank, set payee whitelists and per-transaction and daily limits, and switch off direct-link payments at night and on holidays, 21st Century Business Herald reports.",
   "category": "incident",
   "attack": [
     "AI-assisted intrusion",
@@ -27,7 +27,9 @@
     "fraud"
   ],
   "products": [],
-  "cves": [],
+  "cves": [
+    "CVE-2026-142748"
+  ],
   "sectors": {
     "values": [
       "financial-services"
@@ -39,9 +41,9 @@
     "basis": "inferred"
   },
   "validation": {
-    "state": "single_source",
-    "checked_at": "2026-12-26T21:09:36Z",
-    "note": "One original report: Caixin, citing unnamed payment industry sources. Crypto Briefing and Security Affairs relay it and are not independent. Searches in English and Chinese found no second independent report or official statement."
+    "state": "corroborated",
+    "checked_at": "2026-12-27T07:46:25Z",
+    "note": "Caixin and 21st Century Business Herald (via Eastmoney) each report intrusions into payment institutions' bank-enterprise direct-link ports with corporate losses in the millions. The count of more than 50 is Caixin's; the link to CVE-2026-142748 is 21st Century Business Herald's."
   },
   "source_tier": "established",
   "sources": [
@@ -49,6 +51,12 @@
       "name": "Caixin",
       "url": "https://finance.caixin.com/2026-12-26/102519369.html",
       "published": "2026-12-26",
+      "read_depth": "full"
+    },
+    {
+      "name": "21st Century Business Herald (via Eastmoney)",
+      "url": "https://finance.eastmoney.com/a/202612273965197264.html",
+      "published": "2026-12-27",
       "read_depth": "full"
     },
     {
@@ -66,16 +74,32 @@
   ],
   "evidence": [
     {
-      "url": "https://finance.caixin.com/2026-12-26/102519369.html",
-      "quote": "50多家第三方支付机构的银企直连业务端口的结算账户遭到黑客借助AI工具发起的入侵，个别企业账户资金被盗划数百万元，最近的一波攻击发生在12月24日夜间。"
-    },
-    {
       "url": "https://cryptobriefing.com/ai-cyberattack-chinese-payment-firms-millions-yuan/",
       "quote": "Hackers using AI tools have stolen millions of yuan after compromising more than 50 Chinese third-party payment institutions"
+    },
+    {
+      "url": "https://finance.caixin.com/2026-12-26/102519369.html",
+      "quote": "50多家第三方支付机构的银企直连业务端口的结算账户遭到黑客借助AI工具发起的入侵"
+    },
+    {
+      "url": "https://finance.caixin.com/2026-12-26/102519369.html",
+      "quote": "个别企业账户资金被盗划数百万元"
+    },
+    {
+      "url": "https://finance.caixin.com/2026-12-26/102519369.html",
+      "quote": "最近的一波攻击发生在12月24日夜间"
+    },
+    {
+      "url": "https://finance.eastmoney.com/a/202612273965197264.html",
+      "quote": "此次被攻破的主要是银企直连中的ERP或OA端口，涉及提供此类接口的支付机构、ERP厂商等，并非银行侧核心系统。"
+    },
+    {
+      "url": "https://finance.eastmoney.com/a/202612273965197264.html",
+      "quote": "头部ERP厂商被卷入更深，多起事件均可追溯至微软12月8日修复的.NET Framework远程代码执行漏洞。"
     }
   ],
   "first_seen": "2026-12-26T21:09:36Z",
-  "updated_at": "2026-12-27T01:11:29Z",
+  "updated_at": "2026-12-27T07:46:25Z",
   "review": {
     "state": "passed",
     "at": "2026-12-27T01:26:36Z",

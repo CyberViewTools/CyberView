@@ -1,0 +1,25 @@
+{
+ "job": "review",
+ "started_at": "2026-12-27T07:03:00Z",
+ "finished_at": "2026-12-27T07:08:33Z",
+ "model": "claude-sonnet-5-6",
+ "reviewed": [
+  {"id": "fastapi-boilerplate-hard-coded-secret-key-cve-2026-160150", "verdict": "passed", "note": "Matches the CVE Program record read through cveawg.mitre.org, including the submission reference's 'no fix release' wording."},
+  {"id": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12", "verdict": "passed", "note": "Matches the Kaspersky press release, ITWelt and La Estrella. The stored 'disputed' validation says the press release did not load; it loaded in this run and shows 30 November. Left unchanged because a review does not raise confidence."}
+ ],
+ "searches": [],
+ "pages_read": [
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160150", "title": "CVE-2026-160150 record", "used_in": "fastapi-boilerplate-hard-coded-secret-key-cve-2026-160150"},
+  {"url": "https://www.kaspersky.com/about/press-releases/forecasting-a-shifting-horizon-kaspersky-outlines-key-ai-cybersecurity-trends-for-2027", "title": "Kaspersky press release on 2027 AI cybersecurity trends", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"},
+  {"url": "https://itwelt.at/news/cybersicherheitstrends-2027-ki-erleichtert-cyberangriffe-und-erschwert-das-schwachstellenmanagement/", "title": "ITWelt article on Kaspersky's 2027 forecast", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"},
+  {"url": "https://www.laestrella.com.pa/economia/ciberataques-por-encargo-en-2027-los-hackers-podrian-delegar-el-golpe-a-la-ia-AC28193157", "title": "La Estrella de Panama article on Kaspersky's 2027 forecast", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"}
+ ],
+ "added": [],
+ "updated": [],
+ "skipped": [],
+ "open_leads": [
+  {"title": "Build check fails: one event id is stored twice", "url": "", "note": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12 exists in both data/events/2026-11/ and data/events/2026-12/. Not in this reviewer's assignment, so not changed.", "priority": "high"}
+ ],
+ "failed_sites": [],
+ "notes": "node scripts/build.mjs --check did NOT pass: 'Build failed: 1 problem(s)', the duplicate authentik id listed in open_leads. Validate on both assigned events reported no quality problems. The worker guard refused one first command (expansion inside double quotes); the commands were then run separately without expansion. started_at is approximate."
+}

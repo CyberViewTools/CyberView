@@ -1,0 +1,50 @@
+{
+  "job": "sweep-r5",
+  "started_at": "2026-12-27T18:55:43Z",
+  "finished_at": "2026-12-27T18:57:24Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "matrix-rust-sdk Widget API authorization vulnerability CVE-2026-160195 advisory",
+    "matrix-org matrix-rust-sdk 0.20.0 security fix widget driver send authorization issue 7285"
+  ],
+  "pages_read": [
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-160195",
+      "title": "CVE Program record for CVE-2026-160195",
+      "used_in": "matrix-rust-sdk-cve-2026-160195-widget-api-authorization-2026-12"
+    },
+    {
+      "url": "https://www.gazette-news.co.uk/news/26848968.vodafone-hit-cyber-attack-affecting-25-000-customers/",
+      "title": "Vodafone hit by cyber attack affecting 25,000 customers",
+      "used_in": "none (already on file)"
+    },
+    {
+      "url": "https://kitploit.com/en/posts/zero-breach-toolkit-3956f41be33dcd0b",
+      "title": "Zero-Breach-Toolkit v3.0.6",
+      "used_in": "none (not an event)"
+    }
+  ],
+  "added": [
+    "matrix-rust-sdk-cve-2026-160195-widget-api-authorization-2026-12"
+  ],
+  "updated": [],
+  "skipped": [
+    {
+      "title": "Vodafone hit by cyber attack affecting 25,000 customers",
+      "url": "https://www.gazette-news.co.uk/news/26848968.vodafone-hit-cyber-attack-affecting-25-000-customers/",
+      "reason": "already on file: vodafone-uk-customer-data-unauthorised-access-2026-12"
+    },
+    {
+      "title": "Zero-Breach-Toolkit v3.0.6",
+      "url": "https://kitploit.com/en/posts/zero-breach-toolkit-3956f41be33dcd0b",
+      "reason": "tool release announcement, no incident or vulnerability; outside CyberView's scope"
+    }
+  ],
+  "open_leads": [],
+  "failed_sites": [
+    "github.com (403 on matrix-rust-sdk issue 7285 and release matrix-sdk-0.20.0)"
+  ],
+  "notes": "The worker guard refused one Bash call because it ran grep on a file (docs/schema.md lookup); the validation commands were then run alone, without the lookup. The record's GitHub references could not be read, so the new event is single_source on the CVE Program record. review.mjs flags only no-cve-meta, which the feeds job fills.",
+  "worker_role": "researcher-deep",
+  "worker_model": "sonnet"
+}

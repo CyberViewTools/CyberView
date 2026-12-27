@@ -1,0 +1,55 @@
+{
+  "job": "followup",
+  "started_at": "2026-12-27T07:36:00Z",
+  "finished_at": "2026-12-27T07:38:30Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "Microsoft Defender engine 1.1.26110 crash older CPUs SSE4.2 Microsoft statement",
+    "CAIA Cosmetics Yotpo dataintrång kunder CAIA uttalande",
+    "Caia Cosmetics mejl kunder Yotpo Expressen Caia dataläcka (second CAIA search)"
+  ],
+  "pages_read": [
+    {
+      "url": "https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-endpoint-releases",
+      "title": "Microsoft Defender for Endpoint releases",
+      "used_in": "microsoft-defender-engine-crash-older-cpus-2026-12-19"
+    },
+    {
+      "url": "https://www.tv4.se/artikel/tt-261218-caiaintrang1-d7755897/dataintrang-hos-bianca-ingrossos-sminkbolag",
+      "title": "TV4 (TT): data breach at CAIA",
+      "used_in": "caia-cosmetics-yotpo-customer-data-2026-12"
+    },
+    {
+      "url": "https://www.nettavisen.no/kjendis/bianca-ingrosso-rammet-av-datainnbrudd-advarer-kundene/s/80-95-352990",
+      "title": "Nettavisen: CAIA warns customers",
+      "used_in": "caia-cosmetics-yotpo-customer-data-2026-12"
+    }
+  ],
+  "added": [],
+  "updated": [
+    "caia-cosmetics-yotpo-customer-data-2026-12"
+  ],
+  "unchanged_checked": [
+    {
+      "id": "microsoft-defender-engine-crash-older-cpus-2026-12-19",
+      "url": "https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-endpoint-releases"
+    }
+  ],
+  "unfinished": [],
+  "skipped": [],
+  "open_leads": [
+    {
+      "title": "Build fails: event id authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12 is stored twice",
+      "url": "",
+      "note": "Files in data/events/2026-11 and data/events/2026-12 share the id. Outside this follow-up assignment, so not touched; the build writes nothing until one copy is moved or merged.",
+      "priority": "high"
+    }
+  ],
+  "failed_sites": [
+    "https://www.pcworld.com/article/3318982/windows-10-is-now-more-secure-again-the-reason.html (404)",
+    "https://helpdeskgeek.com/microsoft-defender-bug-older-windows-pcs-real-time-protection/ (403, not retried)"
+  ],
+  "notes": "Defender: Microsoft's release notes (first 100,000 characters read) still list engine 1.1.26110.10 dated 14 December without mentioning the crash; no Microsoft statement found. CAIA: developing to confirmed on CAIA's email as quoted by Nettavisen; correction file added. The roundup-source warning on CAIA is for Yotpo's own notice, shared by the other Yotpo customer events; kept. Worker guard refused one combined command at the start because it redirected output to /tmp; the listed commands were then run without redirection.",
+  "worker_role": "followup",
+  "worker_model": "sonnet"
+}

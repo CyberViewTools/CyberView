@@ -1,0 +1,44 @@
+{
+  "job": "analyst-1",
+  "started_at": "2026-12-27T07:36:27Z",
+  "finished_at": "2026-12-27T07:40:00Z",
+  "model": "claude-opus-5-6",
+  "searches": [
+    "CVE-2026-15459 WPMU DEV Dashboard plugin authentication bypass 5.0.1 security advisory",
+    "WPMU DEV Dashboard plugin 5.0.1 changelog security fix vulnerability Wordfence exploited",
+    "Austin Ginder WPMU DEV Dashboard vulnerability disclosure unconnected sites empty API key",
+    "WPMU DEV Dashboard plugin CVE-2026-15459 exploited in the wild attacks hacked sites December 2026",
+    "wpmudev-hub attack background-image-cropper WordPress compromised August 2026",
+    "Austin Ginder Anchor Hosting WPMU DEV Dashboard backdoor hub investigation wpmudev-updates"
+  ],
+  "pages_read": [
+    { "url": "https://cveawg.mitre.org/api/cve/CVE-2026-15459", "title": "CVE record CVE-2026-15459", "used_in": "CVE-2026-15459" },
+    { "url": "https://cveawg.mitre.org/api/cve/CVE-2026-76581", "title": "CVE record CVE-2026-76581", "used_in": "CVE-2026-15459" },
+    { "url": "https://patchstack.com/database/wordpress/plugin/wpmudev-updates/vulnerability/wordpress-wpmu-dev-dashboard-plugin-5-0-0-authentication-bypass-to-arbitrary-plugin-installation-remote-code-execution-vulnerability", "title": "Patchstack entry", "used_in": "CVE-2026-15459" },
+    { "url": "https://www.yorku.ca/uit/2026/08/wpmu-dev-dashboard-auth-bypass-cve-2026-15459/", "title": "York University notice", "used_in": "CVE-2026-15459" },
+    { "url": "https://www.yorku.ca/uit/infosec/2026/08/14/wpmu-dev-dashboard-auth-bypass-cve-2026-15459/", "title": "York University notice (second copy)", "used_in": "" },
+    { "url": "https://wpmudev.com/project/wpmu-dev-dashboard/", "title": "WPMU DEV Dashboard changelog", "used_in": "CVE-2026-15459" },
+    { "url": "https://wpmudev.com/docs/wpmu-dev-plugins/wpmu-dev-dashboard-plugin-instructions/", "title": "WPMU DEV Dashboard instructions", "used_in": "" },
+    { "url": "https://www.incibe.es/en/incibe-cert/early-warning/vulnerabilities/cve-2026-15459", "title": "INCIBE-CERT entry", "used_in": "CVE-2026-15459" },
+    { "url": "https://www.sentinelone.com/vulnerability-database/cve-2026-15459/", "title": "SentinelOne entry", "used_in": "CVE-2026-15459" },
+    { "url": "https://securitycontext.com/cve/CVE-2026-15459", "title": "SecurityContext entry", "used_in": "CVE-2026-15459" },
+    { "url": "https://wordpress.org/support/topic/wpmudev-hub-website-compromise/", "title": "Forum report of a compromised site", "used_in": "CVE-2026-15459" },
+    { "url": "https://www.web-developpeur.com/en/blog/wordpress-pirate-forensique-remediation", "title": "A hacked WordPress, two attackers, and the hole no antivirus saw", "used_in": "CVE-2026-15459" },
+    { "url": "https://shieldgaps.com/en/news/wpmu-dev-dashboard-500-auth-bypass-enables-rce-actively-exploited-217", "title": "Shieldgaps article", "used_in": "" },
+    { "url": "https://cvedato.com/cve/CVE-2026-15459", "title": "CVE Brief entry", "used_in": "CVE-2026-15459 (CISA catalogue status only)" },
+    { "url": "https://wpzone.blog/wpmu-dev-dashboard-vulnerability/", "title": "WP Zone article", "used_in": "" },
+    { "url": "https://www.thaicert.or.th/?p=16301", "title": "ThaiCERT notice on CVE-2026-76581", "used_in": "" }
+  ],
+  "added": ["CVE-2026-15459"],
+  "updated": [],
+  "skipped": [
+    { "title": "Atomic Edge proof of concept page", "url": "https://atomicedge.io/cve-proof/cve-2026-15459-wpmudev-updates-version-5-0-0-high-vulnerability-proof-of-concept/", "reason": "proof-of-concept material, not opened" }
+  ],
+  "open_leads": [
+    { "title": "Build blocked by a duplicate event id: authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12", "url": "", "note": "Same id stored under events/2026-11 and events/2026-12. The build writes nothing until one copy is removed. Outside this job's files.", "priority": "high" },
+    { "title": "Event wpmu-dev-dashboard-auth-bypass-cve-2026-15459-public-exploit-2026-12 advises 5.0.1 or later", "url": "https://www.cve.org/CVERecord?id=CVE-2026-76581", "note": "Its required action should say 5.0.2 or later: 5.0.1 is affected by CVE-2026-76581 (critical, login bypass on connected sites with Hub single sign-on). It could also cite the web-developpeur.com incident report as evidence of real attacks. Not changed here, outside this job's files.", "priority": "high" },
+    { "title": "Wordfence attack count for CVE-2026-15459", "url": "https://www.wordfence.com/threat-intel/vulnerabilities/id/75c2b82e-cf1c-4db2-811c-82d05c6a1212", "note": "Shieldgaps.com says Wordfence blocked 3,419 attacks in 24 hours. The Wordfence page loaded empty, so not confirmed.", "priority": "low" }
+  ],
+  "failed_sites": ["wordfence.com (loaded empty)", "freshysites.com (404)"],
+  "notes": "The analyst.mjs check command was refused by the worker guard (not a listed worker script), so the analysis was validated through the warnings of build.mjs --check instead. The build fails on an error outside this job: event id authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12 is stored in both events/2026-11 and events/2026-12; one copy must be removed by a job that may edit events. Pages were read through a summarizing reader, so sources are marked summary. The model field records the model that actually ran (claude-opus-5-6), not the claude-opus-5-5 named in the job text."
+}

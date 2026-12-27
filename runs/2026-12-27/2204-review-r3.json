@@ -1,0 +1,23 @@
+{
+ "job": "reviewer",
+ "started_at": "2026-12-27T22:00:00Z",
+ "finished_at": "2026-12-27T22:04:00Z",
+ "model": "claude-sonnet-5-6",
+ "reviewed": [
+  {"id": "easypanel-servicelogs-command-injection-cve-2026-160309-2026-12", "verdict": "corrected", "note": "Removed an unsourced description of Easypanel from plain (stronger than the source). Possible-duplicate flag is not real: CVE-2026-160310 is a different flaw."},
+  {"id": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12", "verdict": "passed", "note": "Matches the authentik advisory, VulnCheck and the CVE record. The authentik page shows no publication day."},
+  {"id": "wantedly-unauthorized-access-all-services-suspended-2026-12", "verdict": "passed", "note": "Matches Wantedly's sixth notice and ITmedia."}
+ ],
+ "pages_read": [
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160309", "title": "CVE-2026-160309 record", "used_in": "easypanel-servicelogs-command-injection-cve-2026-160309-2026-12"},
+  {"url": "https://easypanel.io/changelog/2-32-2", "title": "Easypanel 2.32.2 changelog", "used_in": "easypanel-servicelogs-command-injection-cve-2026-160309-2026-12"},
+  {"url": "https://docs.goauthentik.io/security/advisories/GHSA-55mc-jpww-xm3p/", "title": "authentik advisory GHSA-55mc-jpww-xm3p", "used_in": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12"},
+  {"url": "https://www.vulncheck.com/advisories/authentik-before-2026.5.9-and-2026.8.7-authentication-bypass-via-nginx-forward-auth-path-normalization", "title": "VulnCheck advisory", "used_in": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160086", "title": "CVE-2026-160086 record", "used_in": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12"},
+  {"url": "https://wantedlyinc.com/notice/6.html", "title": "Wantedly sixth notice", "used_in": "wantedly-unauthorized-access-all-services-suspended-2026-12"},
+  {"url": "https://www.itmedia.co.jp/news/article/2612/14/2000003985/", "title": "ITmedia NEWS report", "used_in": "wantedly-unauthorized-access-all-services-suspended-2026-12"}
+ ],
+ "open_leads": [],
+ "failed_sites": [],
+ "notes": "One Bash call was refused by the worker guard (expansion inside double quotes); it was replaced by separate plain node calls. The first node scripts/build.mjs --check failed on 1 error outside this assignment (kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12 stored under both 2026-11 and 2026-12); a rerun passed with hygiene warnings only, so nothing is left open. started_at and finished_at in this log are approximate."
+}

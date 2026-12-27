@@ -1,0 +1,25 @@
+{
+  "job": "review-r1",
+  "started_at": "2026-12-27T03:48:51Z",
+  "finished_at": "2026-12-27T03:49:24Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "reviewed": [
+    {"id": "lightdash-query-builder-redos-cve-2026-160138-2026-12", "verdict": "corrected", "note": "date: 27 December (record publication) changed to 26 December (advisory disclosure in the record timeline); correction filed."},
+    {"id": "simalexan-lambda-stripe-charge-missing-auth-cve-2026-160137", "verdict": "passed", "note": "Matches the CVE record."},
+    {"id": "huggingface-transformers-rce-cve-2026-10614-2026-12", "verdict": "passed", "note": "Matches the CVE record; both evidence quotes found. The record tags the huntr page as an exploit reference and CISA lists proof of concept; severity left at 2 because a reviewer never upgrades."}
+  ],
+  "pages_read": [
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160138", "title": "CVE Program record CVE-2026-160138", "used_in": "lightdash-query-builder-redos-cve-2026-160138-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160137", "title": "CVE Program record CVE-2026-160137", "used_in": "simalexan-lambda-stripe-charge-missing-auth-cve-2026-160137"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-10614", "title": "CVE Program record CVE-2026-10614", "used_in": "huggingface-transformers-rce-cve-2026-10614-2026-12"}
+  ],
+  "added": [],
+  "updated": ["lightdash-query-builder-redos-cve-2026-160138-2026-12"],
+  "skipped": [],
+  "open_leads": [
+    {"title": "Severity of CVE-2026-10614 (Hugging Face Transformers)", "url": "https://www.cve.org/CVERecord?id=CVE-2026-10614", "note": "Check whether the huntr page holds public exploit code; if so the severity rule would give 3. Not opened in this review.", "priority": "medium"}
+  ],
+  "failed_sites": [],
+  "notes": "The cited www.cve.org record pages were read as the same records through the CVE Program API (cveawg.mitre.org). One first command was refused by the worker guard (variable expansion inside double quotes); the commands were then run without it. started_at is the first clock reading of the run, not the exact start. node scripts/build.mjs --check passed with 301 hygiene warnings."
+}

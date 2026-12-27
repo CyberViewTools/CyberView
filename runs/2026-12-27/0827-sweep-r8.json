@@ -1,0 +1,42 @@
+{
+  "job": "sweep-r8",
+  "started_at": "2026-12-27T08:27:52Z",
+  "finished_at": "2026-12-27T08:28:18Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "authentik outpost authentication bypass CVE 2026 advisory goauthentik proxy outpost proof of concept",
+    "new US cyber strategy December 2026 China deterrence allies burden-sharing released",
+    "미국 국방부 새 사이버 전략 중국 억제 동맹국 분담 2026년 12월",
+    "authentik outpost auth bypass proof of concept GitHub CVE-2026-160086 nginx forward auth exploit"
+  ],
+  "pages_read": [],
+  "added": [],
+  "updated": [],
+  "skipped": [
+    {
+      "title": "미, '중 군사 팽창 억제' 새 사이버 전략 공개…동맹국엔 분담 요구",
+      "url": "https://www.hani.co.kr/arti/international/america/1293815.html",
+      "reason": "already on file: pentagon-cyber-strategy-private-firms-2026-12 (corroborated)"
+    },
+    {
+      "title": "Goauthentik Outpost Auth Bypass PoC exploit",
+      "url": "https://sploitus.com/exploit?id=40297210-B724-5D80-AE1F-BC2B7DD91BA5",
+      "reason": "could not confirm: Sploitus refuses automated readers; no readable PoC page found, flaw not identified"
+    }
+  ],
+  "open_leads": [
+    {
+      "title": "b8a93da4 Goauthentik Outpost Auth Bypass PoC exploit",
+      "url": "https://sploitus.com/exploit?id=40297210-B724-5D80-AE1F-BC2B7DD91BA5",
+      "note": "Could not confirm which flaw the PoC targets. Possibly CVE-2026-160086 (authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12, severity 2) or the older GHSA-5wcc-hf24-rf5h; this is not established. A readable public PoC for CVE-2026-160086 would justify poc-public and severity 3 on that record.",
+      "priority": "medium"
+    }
+  ],
+  "failed_sites": [
+    "www.hani.co.kr (fetch tool could not fetch it)",
+    "sploitus.com (not opened: refuses automated readers)"
+  ],
+  "notes": "No events written or changed. The Hani story was matched to the Pentagon strategy on file from its headline, the on-file record and search snippets; the article itself was not read. The Korean search ran before that match was settled. build.mjs --check failed on two ids stored twice, each in events/2026-11 and events/2026-12: authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12 and kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12. This run wrote neither, so they were left untouched; the build fails until one copy of each is removed (likely a month move that left the old file or is still in progress). On a rerun the Kaspersky file in 2026-12 disappeared mid-check, so another worker appears to be changing it; the authentik id was still stored twice.",
+  "worker_role": "researcher",
+  "worker_model": "sonnet"
+}

@@ -1,0 +1,30 @@
+{
+  "job": "review-r1",
+  "started_at": "2026-12-27T17:21:50Z",
+  "finished_at": "2026-12-27T17:23:35Z",
+  "model": "claude-sonnet-5-6",
+  "searches": ["\"Forecasting a shifting horizon\" Kaspersky outlines key AI cybersecurity trends for 2027"],
+  "reviewed": [
+    {"id": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12", "verdict": "passed", "note": "Matches the Kaspersky release, ITWelt and La Estrella de Panama."},
+    {"id": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12", "verdict": "passed", "note": "Matches the authentik advisory, VulnCheck and the CVE record; the authentik page gives no publication day."},
+    {"id": "dian-certificates-of-origin-portal-alert-2026-12", "verdict": "passed", "note": "Matches LA FM and El Heraldo; the sibling record is already marked duplicate of this one."}
+  ],
+  "pages_read": [
+    {"url": "https://www.kaspersky.com/about/press-releases/forecasting-a-shifting-horizon-kaspersky-outlines-key-ai-cybersecurity-trends-for-2027", "title": "Kaspersky release on 2027 AI trends", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"},
+    {"url": "https://itwelt.at/news/cybersicherheitstrends-2027-ki-erleichtert-cyberangriffe-und-erschwert-das-schwachstellenmanagement/", "title": "ITWelt on Kaspersky's 2027 forecast", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"},
+    {"url": "https://www.laestrella.com.pa/economia/ciberataques-por-encargo-en-2027-los-hackers-podrian-delegar-el-golpe-a-la-ia-AC28193157", "title": "La Estrella de Panama on Kaspersky's forecast", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"},
+    {"url": "https://docs.goauthentik.io/security/advisories/GHSA-55mc-jpww-xm3p/", "title": "authentik advisory GHSA-55mc-jpww-xm3p", "used_in": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12"},
+    {"url": "https://www.vulncheck.com/advisories/authentik-before-2026.5.9-and-2026.8.7-authentication-bypass-via-nginx-forward-auth-path-normalization", "title": "VulnCheck advisory", "used_in": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160086", "title": "CVE Program record CVE-2026-160086", "used_in": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12"},
+    {"url": "https://www.lafm.com.co/actualidad/dian-alerta-ciberseguridad-portal-certificados-origen-421408", "title": "LA FM on the DIAN alert", "used_in": "dian-certificates-of-origin-portal-alert-2026-12"},
+    {"url": "https://www.elheraldo.co/colombia/2026/12/27/nuevo-ataque-cibernetico-sufre-la-dian-servicios-operan-con-normalidad/", "title": "El Heraldo on the DIAN attack", "used_in": "dian-certificates-of-origin-portal-alert-2026-12"}
+  ],
+  "added": [],
+  "updated": [],
+  "skipped": [],
+  "open_leads": [
+    {"title": "Event ids stored in both events/2026-11 and events/2026-12", "url": "", "note": "During this run the Kaspersky forecast and authentik Nginx records each had a stale second file under events/2026-12 (older date and text), and build --check failed on it. The copies were gone by the last check, which passed. Earlier run logs today report the same error coming and going, so the dispatcher's handling of files moved between months should be checked.", "priority": "high"}
+  ],
+  "failed_sites": [],
+  "notes": "The Kaspersky release gave a redirect-loop error on the first try and loaded on the second. Pages were read through WebFetch extracts, with targeted quote requests for the wording that mattered. No page instructions to ignore. The worker guard refused one final command that used redirection; it was not retried. build.mjs --check had already passed after the verdicts (6647 events valid). The skill named in the session-start text could not be invoked because no Skill tool is available."
+}

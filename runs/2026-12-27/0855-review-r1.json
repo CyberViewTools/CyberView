@@ -1,0 +1,34 @@
+{
+  "job": "review-r1",
+  "started_at": "2026-12-27T08:50:00Z",
+  "finished_at": "2026-12-27T08:54:42Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "reviewed": [
+    {"id": "hellofresh-customer-information-accessed-2026-12", "verdict": "corrected", "note": "Summary length: five sentences, merged to four; no fact changed, so no correction file."},
+    {"id": "yankton-parks-rec-forte-card-system-ai-cyberattack-2026-12", "verdict": "passed", "note": "Compared with KYNT and the CSG update."},
+    {"id": "fitch-cyberattacks-could-threaten-insurers-ratings-2026-12-18", "verdict": "passed", "note": "Compared with Business Insurance and Beinsure."},
+    {"id": "thai-hotels-ransom-demands-tourism-council-2026-12", "verdict": "passed", "note": "Compared with The Nation, Thairath Money and The Standard."}
+  ],
+  "pages_read": [
+    {"url": "https://www.nzherald.co.nz/nz/another-grocery-provider-hit-hellofresh-hacked-as-woolworths-new-world-and-paknsave-remain-offline/TELPTK5KOVFEHH5GLLOBMEJ7UE/", "title": "NZ Herald: HelloFresh hacked", "used_in": "hellofresh-customer-information-accessed-2026-12"},
+    {"url": "https://globalnews.ca/news/12205710/hellofresh-ai-security-incident-customer-info/", "title": "HelloFresh says some customer information accessed in AI cyberattack", "used_in": "hellofresh-customer-information-accessed-2026-12"},
+    {"url": "https://www.miragenews.com/hellofresh-confirms-hack-days-after-leak-claims-1800321/", "title": "HelloFresh Confirms Hack, Days After Leak Claims", "used_in": "hellofresh-customer-information-accessed-2026-12"},
+    {"url": "https://www.notebookcheck.net/HelloFresh-data-breach-What-was-exposed-and-what-to-do-now.1489216.0.html", "title": "Notebookcheck: HelloFresh data breach", "used_in": "hellofresh-customer-information-accessed-2026-12"},
+    {"url": "https://www.kynt1450.com/2026/12/21/yankton-parks-and-rec-third-party-credit-card-system-falls-victim-to-ai-cyberattack/", "title": "KYNT: Yankton Parks and Rec card system", "used_in": "yankton-parks-rec-forte-card-system-ai-cyberattack-2026-12"},
+    {"url": "https://www.csgi.com/csg-service-update", "title": "CSG service update", "used_in": "yankton-parks-rec-forte-card-system-ai-cyberattack-2026-12"},
+    {"url": "https://www.businessinsurance.com/cyberattacks-could-threaten-insurers-ratings-fitch/", "title": "Cyberattacks could threaten insurers' ratings: Fitch", "used_in": "fitch-cyberattacks-could-threaten-insurers-ratings-2026-12-18"},
+    {"url": "https://beinsure.com/news/cyberattacks-threaten-us-insurers-credit-ratings-as-four-major-carriers-report-incidents/", "title": "Beinsure: cyberattacks threaten US insurers' credit ratings", "used_in": "fitch-cyberattacks-could-threaten-insurers-ratings-2026-12-18"},
+    {"url": "https://www.nationthailand.com/business/tech/40074908", "title": "The Nation: Thai hotels ransomware", "used_in": "thai-hotels-ransom-demands-tourism-council-2026-12"},
+    {"url": "https://thestandard.co/cyber-attacks-hit-thai-hotels-finance/", "title": "The Standard: cyberattacks hit Thai hotels and finance", "used_in": "thai-hotels-ransom-demands-tourism-council-2026-12"},
+    {"url": "https://www.thairath.co.th/money/economics/thai_economics/2979605", "title": "Thairath Money: Thai hotels ransomware", "used_in": "thai-hotels-ransom-demands-tourism-council-2026-12"}
+  ],
+  "added": [],
+  "updated": ["hellofresh-customer-information-accessed-2026-12"],
+  "skipped": [],
+  "open_leads": [
+    {"title": "Build fails: authentik event id stored twice", "url": "https://github.com/CyberViewTools/CyberView", "note": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12 exists under both events/2026-11 and events/2026-12. Not one of this reviewer's events, so left untouched. The build writes nothing until one copy is removed or moved.", "priority": "high"}
+  ],
+  "failed_sites": [],
+  "notes": "node scripts/build.mjs --check did not pass: its one error is the duplicate authentik id above, outside this assignment. validate.mjs on the changed event found no problems. One earlier command was refused by the worker guard (expansion inside double quotes); it was replaced by separate plain calls."
+}

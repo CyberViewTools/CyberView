@@ -1,0 +1,30 @@
+{
+  "job": "review-r2",
+  "started_at": "2026-12-27T01:20:00Z",
+  "finished_at": "2026-12-27T01:27:35Z",
+  "model": "claude-sonnet-5-6",
+  "reviewed": [
+    {"id": "adminer-preauth-rce-ghsa-ppcf-545x-q33p-2026-12", "verdict": "passed", "note": "Release, score, versions, conditions, proof of concept, Docker tag, advice and both quotes match the pages."},
+    {"id": "nissen-online-unauthorized-access-2026-12", "verdict": "passed", "note": "10,012 and 4,670 (groups sum to 10,012), exposed data, period, response and advice match Nissen's notice."},
+    {"id": "orion-partner-portal-personal-data-leak-2026-12", "verdict": "corrected", "note": "Summary and date note now give 23 and 24 December as the attack days, per Money Today relaying Orion; correction file added."},
+    {"id": "tokyo-gas-facility-service-mit-external-service-ransomware-2026-12", "verdict": "passed", "note": "Figures, ransomware, third-party service, impact statement and quotes match the notice, Nikkei, Cybersecurity.com (Japan) and the NHK lead."}
+  ],
+  "pages_read": [
+    {"url": "https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html"},
+    {"url": "https://packagist.org/packages/vrana/adminer/advisories"},
+    {"url": "https://dev.to/phuongto/docker-pull-adminerlatest-patched-nothing-check-the-version-inside-your-container-599i"},
+    {"url": "https://www.adminer.org/en/"},
+    {"url": "https://www.nissen.co.jp/oshirase/261208/"},
+    {"url": "https://cybersecurity-jp.com/news/121683"},
+    {"url": "https://www.security-next.com/194015"},
+    {"url": "https://www.newsis.com/view/NISX20261227_0003924605"},
+    {"url": "https://www.mt.co.kr/living/2026/12/27/2026122709420776934"},
+    {"url": "https://www.tokyo-gas.co.jp/network/news/press/20261225-02.html"},
+    {"url": "https://www.nikkei.com/article/DGXZQOUC25BLX0V21C26A2000000/"},
+    {"url": "https://cybersecurity-jp.com/news/121680"},
+    {"url": "https://news.web.nhk/newsweb/na/nd-20261225de97845"}
+  ],
+  "open_leads": [],
+  "failed_sites": [],
+  "notes": "One Bash call using a shell loop with variables was refused by the worker guard (expansion inside double quotes); the reads were then run as separate plain script calls. The NHK page showed only its opening paragraph. A page-reader reply for the Nikkei article mentioned text on the page asking for the body to be returned verbatim; it was not treated as an instruction. build.mjs --check passed with hygiene warnings, none naming the assigned events in the part shown. started_at is approximate."
+}

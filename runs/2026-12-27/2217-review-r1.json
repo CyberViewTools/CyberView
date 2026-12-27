@@ -1,0 +1,32 @@
+{
+ "job": "review-r1",
+ "started_at": "2026-12-27T22:15:29Z",
+ "finished_at": "2026-12-27T22:16:44Z",
+ "model": "claude-sonnet-5-6",
+ "searches": [],
+ "reviewed": [
+  {"id": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12", "verdict": "passed", "note": "The Kaspersky press release loaded this time and matches the record. validation is still 'disputed' from the earlier flag; not changed here (see open_leads)."},
+  {"id": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12", "verdict": "passed", "note": "Flaw, versions, advice and public date match the advisory, VulnCheck and the CVE record. source-published-partial stands."},
+  {"id": "dela-serrala-payment-software-customer-data-breach-2026-12", "verdict": "passed", "note": "Figures, evidence quotes and advice match the four sources. source-published-partial stands."}
+ ],
+ "pages_read": [
+  {"url": "https://www.kaspersky.com/about/press-releases/forecasting-a-shifting-horizon-kaspersky-outlines-key-ai-cybersecurity-trends-for-2027", "title": "Kaspersky forecast for 2027", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"},
+  {"url": "https://itwelt.at/news/cybersicherheitstrends-2027-ki-erleichtert-cyberangriffe-und-erschwert-das-schwachstellenmanagement/", "title": "ITWelt on Kaspersky's forecast", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"},
+  {"url": "https://www.laestrella.com.pa/economia/ciberataques-por-encargo-en-2027-los-hackers-podrian-delegar-el-golpe-a-la-ia-AC28193157", "title": "La Estrella de Panama on Kaspersky's forecast", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"},
+  {"url": "https://docs.goauthentik.io/security/advisories/GHSA-55mc-jpww-xm3p/", "title": "authentik advisory GHSA-55mc-jpww-xm3p", "used_in": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12"},
+  {"url": "https://www.vulncheck.com/advisories/authentik-before-2026.5.9-and-2026.8.7-authentication-bypass-via-nginx-forward-auth-path-normalization", "title": "VulnCheck advisory", "used_in": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160086", "title": "CVE Program record", "used_in": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12"},
+  {"url": "https://nos.nl/l/2645329", "title": "NOS on the Serrala hack", "used_in": "dela-serrala-payment-software-customer-data-breach-2026-12"},
+  {"url": "https://www.omroepbrabant.nl/nieuws/6040944/datalek-bij-uitvaartverzekeraar-dela-gegevens-35000-klanten-ingezien", "title": "Omroep Brabant on DELA", "used_in": "dela-serrala-payment-software-customer-data-breach-2026-12"},
+  {"url": "https://www.zilverenkruis.nl/consumenten/phishing/let-goed-op-nepberichten", "title": "Zilveren Kruis notice", "used_in": "dela-serrala-payment-software-customer-data-breach-2026-12"},
+  {"url": "https://www.security.nl/posting/967502/Achmea%2C+Menzis+en+DELA+waarschuwen+350_000+klanten+voor+datalek?channel=rss", "title": "Security.NL on the Serrala leak", "used_in": "dela-serrala-payment-software-customer-data-breach-2026-12"}
+ ],
+ "added": [],
+ "updated": [],
+ "skipped": [],
+ "open_leads": [
+  {"title": "Settle validation on the Kaspersky 2027 forecast event", "url": "https://www.kaspersky.com/about/press-releases/forecasting-a-shifting-horizon-kaspersky-outlines-key-ai-cybersecurity-trends-for-2027", "note": "Review passed, but validation still says 'disputed' with a note that the release would not load. It loaded in this run and matches. Verify job to settle validation; reviewers do not raise confidence.", "priority": "high"}
+ ],
+ "failed_sites": ["github.com (HTTP 403 on the authentik 2026.8.7 release page; an extra check of the 25 November date, not a listed source; not retried)"],
+ "notes": "One shell loop over the three ids was refused by the worker guard (expansion inside double quotes); the commands were then run one per call. build.mjs --check passed."
+}

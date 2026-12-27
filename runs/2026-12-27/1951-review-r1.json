@@ -1,0 +1,29 @@
+{
+ "job": "reviewer",
+ "started_at": null,
+ "finished_at": "2026-12-27T19:51:19Z",
+ "model": "claude-sonnet-5-6",
+ "searches": [],
+ "reviewed": [
+  {"id": "bank-of-cyprus-suspends-services-suspicious-activity-2026-12", "verdict": "passed", "note": "Title, date, services, containment, no sign of leaks, SMS link advice and single-source validation match the pages."},
+  {"id": "sc-malaysia-capital-market-cyber-vigilance-advisory-2026-12", "verdict": "passed", "note": "Title, date, threat level, advice and primary validation match the SC release and The Star."},
+  {"id": "infoscale-license-management-service-cve-2026-112890-command-injection-2026-12", "verdict": "passed", "note": "Date, versions, CVSS 9.3, command execution and upgrade advice match the vendor bulletin and CVE record."}
+ ],
+ "pages_read": [
+  {"url": "https://cyprus-mail.com/2026/12/27/bank-of-cyprus-suspends-services-after-suspected-cyberattack", "title": "Bank of Cyprus suspends services after suspected cyberattack", "used_in": "bank-of-cyprus-suspends-services-suspicious-activity-2026-12"},
+  {"url": "https://albeu.com/lajme/bota/banka-e-qipros-nderpret-perkohesisht-disa-sherbime-pas-zbulimit-te-aktivitetit-te-dyshimte/1156323/", "title": "Albeu report on Bank of Cyprus services", "used_in": "bank-of-cyprus-suspends-services-suspicious-activity-2026-12"},
+  {"url": "https://tech-ish.com/2026/12/27/bank-of-cyprus-cyberattack-online-banking/", "title": "Tech-ish report on Bank of Cyprus online banking", "used_in": "bank-of-cyprus-suspends-services-suspicious-activity-2026-12"},
+  {"url": "https://www.sc.com.my/resources/media/media-release/sc-stay-vigilant-observe-good-cybersecurity-practices", "title": "SC: Stay Vigilant, Observe Good Cybersecurity Practices", "used_in": "sc-malaysia-capital-market-cyber-vigilance-advisory-2026-12"},
+  {"url": "https://www.thestar.com.my/business/business-news/2026/12/24/sc-urges-market-participants-investors-to-step-up-cybersecurity-vigilance", "title": "The Star report on the SC statement", "used_in": "sc-malaysia-capital-market-cyber-vigilance-advisory-2026-12"},
+  {"url": "https://supportinfoscale.cloud.com/external/article/1000766234/infoscale-license-management-service-lms.html", "title": "InfoScale LMS security bulletin", "used_in": "infoscale-license-management-service-cve-2026-112890-command-injection-2026-12"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-112890", "title": "CVE Program record CVE-2026-112890", "used_in": "infoscale-license-management-service-cve-2026-112890-command-injection-2026-12"}
+ ],
+ "added": [],
+ "updated": [],
+ "skipped": [],
+ "open_leads": [
+  {"title": "Build check fails: two event ids are stored twice", "url": "", "note": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12 and kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12 each exist in both data/events/2026-11 and data/events/2026-12. Not in this reviewer's assignment, so left unchanged.", "priority": "high"}
+ ],
+ "failed_sites": [],
+ "notes": "All three assigned events passed. node scripts/build.mjs --check failed on the two duplicated ids listed in open_leads, neither of them assigned here. The worker guard refused the first command (a shell loop with expansion in double quotes); it was not retried in that form. Start time was not recorded."
+}

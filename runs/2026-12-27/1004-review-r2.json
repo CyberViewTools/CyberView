@@ -1,0 +1,26 @@
+{
+ "job": "review-r2",
+ "started_at": "2026-12-27T10:00:00Z",
+ "finished_at": "2026-12-27T10:04:10Z",
+ "model": "claude-sonnet-5-6",
+ "searches": [],
+ "reviewed": [
+  {"id": "case-auto-hub-hard-coded-key-cve-2026-160158", "verdict": "passed", "note": "Matches the CVE Program record. The possible-duplicate flag is a different product and CVE."},
+  {"id": "net-netmask-perl-13-cves-cpan-2026-12", "verdict": "corrected", "note": "action advice: the upgrade is the advisory's own solution, now attributed to the CPAN Security Group."},
+  {"id": "cote-d-azur-airports-isoskele-customer-data-2026-12", "verdict": "corrected", "note": "stronger than the source: Univers Freebox cites Nice-Matin; 'republishing' removed."}
+ ],
+ "pages_read": [
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160158", "title": "CVE-2026-160158 record", "used_in": "case-auto-hub-hard-coded-key-cve-2026-160158"},
+  {"url": "https://seclists.org/oss-sec/2026/q4/1319", "title": "Net-Netmask for Perl (13 CVEs)", "used_in": "net-netmask-perl-13-cves-cpan-2026-12"},
+  {"url": "https://www.nice.aeroport.fr/actualites/information-relative-a-une-violation-de-donnees-personnelles-chez-un-prestataire-externe", "title": "Aéroports de la Côte d'Azur data breach notice", "used_in": "cote-d-azur-airports-isoskele-customer-data-2026-12"},
+  {"url": "https://www.universfreebox.com/article/603444/les-aeroports-azureens-alertent-leurs-clients-apres-une-cyberattaque", "title": "Univers Freebox article on the Côte d'Azur airports incident", "used_in": "cote-d-azur-airports-isoskele-customer-data-2026-12"}
+ ],
+ "added": [],
+ "updated": ["net-netmask-perl-13-cves-cpan-2026-12", "cote-d-azur-airports-isoskele-customer-data-2026-12"],
+ "skipped": [],
+ "open_leads": [
+  {"title": "Build check fails: two event ids are stored twice", "url": "", "note": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12 and kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12 each exist in both events/2026-11 and events/2026-12. Outside this reviewer's assignment, so not changed.", "priority": "high"}
+ ],
+ "failed_sites": [],
+ "notes": "node scripts/build.mjs --check failed with 2 errors, both duplicate ids on events not assigned to this run; neither is one of the three reviewed. All three reviewed events pass validate.mjs (checked before the verdicts). No correction files: no published fact changed. started_at is approximate."
+}

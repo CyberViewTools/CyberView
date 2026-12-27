@@ -1,0 +1,29 @@
+{
+ "job": "review-r3",
+ "started_at": "2026-12-27T10:03:09Z",
+ "finished_at": "2026-12-27T10:05:26Z",
+ "model": "claude-sonnet-5-6",
+ "searches": ["Karur Vysya Bank mobile banking app KVB DLite suspicious activity IP addresses exchange filing December 2026"],
+ "reviewed": [
+  {"id": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12", "verdict": "passed", "note": "Matches the Kaspersky press release (loaded this time, dated 30 November), ITWelt and La Estrella de Panama. Saving the verdict removed the stale 2026-12 copy of the same id (store.mjs saveEvent); the 2026-11 record is kept."},
+  {"id": "karur-vysya-bank-mobile-app-suspicious-activity-2026-12", "verdict": "passed", "note": "Matches Deshbandhu's report of the bank's stock exchange filing."},
+  {"id": "cloudflare-autonomous-waf-closed-beta-2026-12", "verdict": "passed", "note": "Matches Cloudflare's post and Daily CyberSecurity; the ten-minute quote and the use of AI models are on the Cloudflare page."}
+ ],
+ "pages_read": [
+  {"url": "https://www.kaspersky.com/about/press-releases/forecasting-a-shifting-horizon-kaspersky-outlines-key-ai-cybersecurity-trends-for-2027", "title": "Kaspersky press release on 2027 AI trends", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"},
+  {"url": "https://itwelt.at/news/cybersicherheitstrends-2027-ki-erleichtert-cyberangriffe-und-erschwert-das-schwachstellenmanagement/", "title": "ITWelt on Kaspersky's 2027 forecast", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"},
+  {"url": "https://www.laestrella.com.pa/economia/ciberataques-por-encargo-en-2027-los-hackers-podrian-delegar-el-golpe-a-la-ia-AC28193157", "title": "La Estrella de Panama on Kaspersky's 2027 forecast", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"},
+  {"url": "https://www.deshbandhu.co.in/business/karur-vysya-bank-kvb-delight-mobile-banking-app-cyber-security-threat-338317", "title": "Deshbandhu on Karur Vysya Bank app", "used_in": "karur-vysya-bank-mobile-app-suspicious-activity-2026-12"},
+  {"url": "https://blog.cloudflare.com/autonomous-waf/", "title": "Cloudflare: Autonomous WAF", "used_in": "cloudflare-autonomous-waf-closed-beta-2026-12"},
+  {"url": "https://securityonline.info/cloudflare-autonomous-waf-ai-beta/", "title": "Daily CyberSecurity on Cloudflare Autonomous WAF", "used_in": "cloudflare-autonomous-waf-closed-beta-2026-12"}
+ ],
+ "added": [],
+ "updated": [],
+ "skipped": [],
+ "open_leads": [
+  {"title": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12 is stored twice and fails the build", "url": "", "note": "Files exist in both events/2026-11 and events/2026-12; node scripts/build.mjs --check fails on this. Not in this reviewer's assignment, so left untouched.", "priority": "high"},
+  {"title": "Kaspersky forecast: validation still marked disputed", "url": "https://www.kaspersky.com/about/press-releases/forecasting-a-shifting-horizon-kaspersky-outlines-key-ai-cybersecurity-trends-for-2027", "note": "The dispute was that the press release would not load. It loaded in this run and confirms 30 November. For the verify job to settle; reviewer did not raise confidence.", "priority": "normal"}
+ ],
+ "failed_sites": [],
+ "notes": "The worker guard refused the first command (a shell loop with expansion in double quotes); it was replaced with one command per event. Final build check fails only on the authentik duplicate id, outside this assignment."
+}

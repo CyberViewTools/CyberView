@@ -1,0 +1,31 @@
+{
+  "job": "review-r1",
+  "started_at": "2026-12-27T10:03:08Z",
+  "finished_at": "2026-12-27T10:05:30Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "reviewed": [
+    {"id": "geek-navigation-hard-coded-key-cve-2026-160160", "verdict": "passed", "note": "Matches the CVE Program record; the possible-duplicate flag is a different project and CVE."},
+    {"id": "logz-io-stolen-api-tokens-customer-data-breach-2026-12", "verdict": "passed", "note": "Matches the Logz.io status page, Sophos and Daily CyberSecurity."},
+    {"id": "samsung-cloud-partner-document-leak-2026-12", "verdict": "corrected", "note": "Stronger than the source: plain said staff phone numbers, now staff and others; date note names IT Chosun."}
+  ],
+  "pages_read": [
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160160", "title": "CVE Program record", "used_in": "geek-navigation-hard-coded-key-cve-2026-160160"},
+    {"url": "https://status.logz.io/incidents/l3kg65v5hd5y", "title": "Logz.io status", "used_in": "logz-io-stolen-api-tokens-customer-data-breach-2026-12"},
+    {"url": "https://www.sophos.com/en-us/security-advisories/sophos-sa-20261224-logzio-security-incident", "title": "Sophos advisory", "used_in": "logz-io-stolen-api-tokens-customer-data-breach-2026-12"},
+    {"url": "https://securityonline.info/logz-io-data-breach/", "title": "Daily CyberSecurity", "used_in": "logz-io-stolen-api-tokens-customer-data-breach-2026-12"},
+    {"url": "https://biz.newdaily.co.kr/site/data/html/2026/12/27/2026122750101.html", "title": "NewDaily", "used_in": "samsung-cloud-partner-document-leak-2026-12"},
+    {"url": "https://www.womaneconomy.co.kr/news/articleView.html?idxno=262821", "title": "Women's Economy News", "used_in": "samsung-cloud-partner-document-leak-2026-12"},
+    {"url": "https://www.tecnoandroid.it/news/samsung-migliaia-di-documenti-rubati-tramite-un-partner-cloud-2032341/", "title": "TecnoAndroid", "used_in": "samsung-cloud-partner-document-leak-2026-12"},
+    {"url": "https://www.digitaltrends.com/computing/samsung-cyberattack-data-breach/", "title": "Digital Trends", "used_in": "samsung-cloud-partner-document-leak-2026-12"},
+    {"url": "https://tech-ish.com/2026/12/13/samsung-internal-files-hacked-cloud-contractor/", "title": "Tech-ish", "used_in": "samsung-cloud-partner-document-leak-2026-12"}
+  ],
+  "added": [],
+  "updated": ["samsung-cloud-partner-document-leak-2026-12"],
+  "skipped": [],
+  "open_leads": [
+    {"title": "Build check fails: two event ids stored twice", "url": "", "note": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12 and kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12 each exist under both events/2026-11 and events/2026-12. Outside this assignment; not changed.", "priority": "high"}
+  ],
+  "failed_sites": [],
+  "notes": "node scripts/build.mjs --check did not pass, only because of the two duplicate ids above (not assigned events). The correction file data/corrections/2026-12-27-samsung-cloud-partner-document-leak-2026-12.json already held the 09:04 review's note and was overwritten without being read first; it was rewritten as a combined summary from the record's review note and the before/after entry in data/evals/cases.jsonl. The original wording can be recovered from the data branch history. Refused calls: one shell command with a variable inside double quotes (worker guard), rerun as separate commands; one read of a saved tool-output file (permission denied), not retried."
+}

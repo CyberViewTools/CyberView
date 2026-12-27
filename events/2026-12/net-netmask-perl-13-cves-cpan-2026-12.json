@@ -1,34 +1,86 @@
 {
- "id": "net-netmask-perl-13-cves-cpan-2026-12",
- "date": "2026-12-24",
- "date_note": "The day the CPAN Security Group posted the advisory to the oss-security list.",
- "time_basis": "published",
- "category": "vuln",
- "severity": 2,
- "status": "confirmed",
- "title": "13 CVEs in Perl's Net::Netmask include flaws that can bypass IP deny rules",
- "summary": "The CPAN Security Group published 13 CVEs for Net::Netmask, a Perl module that parses, manipulates and looks up IP network blocks. According to the advisory, uppercase IPv6 addresses can be reported as outside a block, allowing a deny rule to be bypassed, and a malformed hexadecimal netmask can create 0.0.0.0/0. Affected ranges end before version 3.000, except CVE-2021-4483, which affects versions before 2.0000.",
- "plain": "A Perl add-on used to work with internet address ranges has 13 listed flaws; one can let an address slip past a block rule, according to the CPAN Security Group.",
- "exec": "Access or block lists built on Net::Netmask may not match addresses as intended, the CPAN Security Group's advisory indicates.",
- "action": "General advice: upgrade Net::Netmask to 3.000 or later and check any allow or deny lists that rely on it.",
- "org": "CPAN Security Group",
- "pin_type": "none",
- "geo_basis": "no place stated in the sources read",
- "attack": [],
- "products": ["Net::Netmask"],
- "tags": [],
- "cves": ["CVE-2021-4483", "CVE-2026-157853", "CVE-2026-157854", "CVE-2026-157855", "CVE-2026-157856", "CVE-2026-158683", "CVE-2026-158684", "CVE-2026-158685", "CVE-2026-158686", "CVE-2026-158687", "CVE-2026-158688", "CVE-2026-158689", "CVE-2026-158691"],
- "sectors": {"values": ["cross-sector"], "basis": "inferred"},
- "surface": {"value": "unknown", "basis": "inferred"},
- "evidence": [
-  {"url": "https://seclists.org/oss-sec/2026/q4/1319", "quote": "Net-Netmask for Perl (13 CVEs)"},
-  {"url": "https://seclists.org/oss-sec/2026/q4/1319", "quote": "Net::Netmask versions from 1.9104 before 3.000 for Perl accept malformed IPv6 addresses"}
- ],
- "source_tier": "primary",
- "validation": {"state": "single_source", "checked_at": "2026-12-27T09:45:14Z", "note": "The CPAN Security Group's own advisory on oss-security; no second publisher was read."},
- "sources": [
-  {"name": "CPAN Security Group (oss-security)", "url": "https://seclists.org/oss-sec/2026/q4/1319", "published": "2026-12-24", "read_depth": "full"}
- ],
- "first_seen": "2026-12-27T09:45:14Z",
- "updated_at": "2026-12-27T09:45:14Z"
+  "date": "2026-12-24",
+  "date_note": "The day the CPAN Security Group posted the advisory to the oss-security list.",
+  "time_basis": "published",
+  "category": "vuln",
+  "severity": 2,
+  "status": "confirmed",
+  "title": "13 CVEs in Perl's Net::Netmask include flaws that can bypass IP deny rules",
+  "summary": "The CPAN Security Group published 13 CVEs for Net::Netmask, a Perl module that parses, manipulates and looks up IP network blocks. According to the advisory, uppercase IPv6 addresses can be reported as outside a block, allowing a deny rule to be bypassed, and a malformed hexadecimal netmask can create 0.0.0.0/0. Affected ranges end before version 3.000, except CVE-2021-4483, which affects versions before 2.0000.",
+  "plain": "A Perl add-on used to work with internet address ranges has 13 listed flaws; one can let an address slip past a block rule, according to the CPAN Security Group.",
+  "exec": "Access or block lists built on Net::Netmask may not match addresses as intended, the CPAN Security Group's advisory indicates.",
+  "action": "The CPAN Security Group advises upgrading to Net::Netmask 3.000 or later. General advice: check any allow or deny lists that rely on the module.",
+  "org": "CPAN Security Group",
+  "pin_type": "none",
+  "geo_basis": "no place stated in the sources read",
+  "attack": [],
+  "products": [
+    "Net::Netmask"
+  ],
+  "tags": [],
+  "cves": [
+    "CVE-2021-4483",
+    "CVE-2026-157853",
+    "CVE-2026-157854",
+    "CVE-2026-157855",
+    "CVE-2026-157856",
+    "CVE-2026-158683",
+    "CVE-2026-158684",
+    "CVE-2026-158685",
+    "CVE-2026-158686",
+    "CVE-2026-158687",
+    "CVE-2026-158688",
+    "CVE-2026-158689",
+    "CVE-2026-158691"
+  ],
+  "sectors": {
+    "values": [
+      "cross-sector"
+    ],
+    "basis": "inferred"
+  },
+  "surface": {
+    "value": "unknown",
+    "basis": "inferred"
+  },
+  "evidence": [
+    {
+      "url": "https://seclists.org/oss-sec/2026/q4/1319",
+      "quote": "Net-Netmask for Perl (13 CVEs)"
+    },
+    {
+      "url": "https://seclists.org/oss-sec/2026/q4/1319",
+      "quote": "Net::Netmask versions from 1.9104 before 3.000 for Perl accept malformed IPv6 addresses"
+    }
+  ],
+  "source_tier": "primary",
+  "validation": {
+    "state": "single_source",
+    "checked_at": "2026-12-27T09:45:14Z",
+    "note": "The CPAN Security Group's own advisory on oss-security; no second publisher was read."
+  },
+  "sources": [
+    {
+      "name": "CPAN Security Group (oss-security)",
+      "url": "https://seclists.org/oss-sec/2026/q4/1319",
+      "published": "2026-12-24",
+      "read_depth": "full"
+    }
+  ],
+  "first_seen": "2026-12-27T09:45:14Z",
+  "updated_at": "2026-12-27T10:03:40Z",
+  "review": {
+    "state": "corrected",
+    "at": "2026-12-27T10:03:52Z",
+    "first_at": "2026-12-27T10:03:52Z",
+    "note": "action advice: upgrading to 3.000 or later is the advisory own solution and was marked General advice; now attributed to the CPAN Security Group. Date, 13 CVEs, version ranges and evidence quotes match the advisory.",
+    "flags": [
+      "no-cve-meta"
+    ],
+    "categories": [
+      "action",
+      "attribution"
+    ]
+  },
+  "qa_checked_at": "2026-12-27T10:03:52Z"
 }

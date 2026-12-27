@@ -1,0 +1,63 @@
+{
+  "job": "sweep-researcher-2",
+  "started_at": "2026-12-27T08:06:58Z",
+  "finished_at": "2026-12-27T08:08:03Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "GACWR OpenUBA hard-coded JWT secret key vulnerability CVE-2026-160155",
+    "OpenUBA GACWR security advisory default secret key authentication bypass issue"
+  ],
+  "pages_read": [
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-159412",
+      "title": "CVE Program record CVE-2026-159412",
+      "used_in": "skip decision"
+    },
+    {
+      "url": "https://patchstack.com/database/wordpress/plugin/sell-downloads/vulnerability/wordpress-sell-downloads-plugin-1-2-9-cross-site-scripting-xss-vulnerability",
+      "title": "Patchstack: Sell Downloads < 1.2.9 XSS",
+      "used_in": "skip decision"
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-160155",
+      "title": "CVE Program record CVE-2026-160155",
+      "used_in": "gacwr-openuba-hard-coded-key-cve-2026-160155"
+    },
+    {
+      "url": "https://www.chaincatcher.com/article/2315700",
+      "title": "ChainCatcher: CITA Lab and the Binance theft",
+      "used_in": "already-on-file check"
+    },
+    {
+      "url": "https://cryptocoin.news/news/scams/binances-6-3b-hack-linked-to-cita-lab-a-sham-employer-224985/",
+      "title": "CryptoCoin.News: Binance hack linked to CITA Lab",
+      "used_in": "already-on-file check"
+    }
+  ],
+  "added": [
+    "gacwr-openuba-hard-coded-key-cve-2026-160155"
+  ],
+  "updated": [],
+  "skipped": [
+    {
+      "title": "CVE-2026-159412 WordPress Sell Downloads plugin < 1.2.9 reflected XSS",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-159412",
+      "reason": "no reported exploitation, public exploit code, urgent official notice or stated wide use"
+    },
+    {
+      "title": "Binance's $6.3B hack linked to CITA Lab",
+      "url": "https://www.chaincatcher.com/article/2315700",
+      "reason": "already on file: fbi-cita-lab-fake-recruiter-crypto-devops-2026-12"
+    }
+  ],
+  "open_leads": [],
+  "failed_sites": [
+    {
+      "url": "https://github.com/GACWR/OpenUBA/issues/153",
+      "note": "403 to automated readers; not retried"
+    }
+  ],
+  "notes": "build.mjs --check fails on a file this researcher did not write: event id authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12 is stored in both data/events/2026-11 and data/events/2026-12. Left untouched; needs one copy removed or moved. review.mjs flags on the new event: no-cve-meta (feeds job fills it) and possible-duplicate with fastapi-boilerplate-hard-coded-secret-key-cve-2026-160150 (different product and CVE, not a duplicate).",
+  "worker_role": "researcher-deep",
+  "worker_model": "sonnet"
+}

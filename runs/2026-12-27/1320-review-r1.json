@@ -1,0 +1,25 @@
+{
+ "job": "review-r1",
+ "started_at": "2026-12-27T13:20:00Z",
+ "finished_at": "2026-12-27T13:22:30Z",
+ "model": "claude-sonnet-5-6",
+ "searches": ["Financial Times AI-assisted cyber attacks banks bank run fears December 2026 Jeremy Barnum"],
+ "pages_read": [
+  {"url": "https://www.kaspersky.com/about/press-releases/forecasting-a-shifting-horizon-kaspersky-outlines-key-ai-cybersecurity-trends-for-2027", "title": "Kaspersky: key AI cybersecurity trends for 2027", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"},
+  {"url": "https://itwelt.at/news/cybersicherheitstrends-2027-ki-erleichtert-cyberangriffe-und-erschwert-das-schwachstellenmanagement/", "title": "ITWelt: Cybersicherheitstrends 2027", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"},
+  {"url": "https://coinacademy.fr/actu/cyberattaques-ia-banques-visees-vague-fait-craindre-bank-run/", "title": "Coin Academy: AI cyberattacks on banks and bank-run fears", "used_in": "ft-ai-assisted-attacks-banks-bank-run-fears-2026-12"}
+ ],
+ "reviewed": [
+  {"id": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12", "verdict": "passed", "note": "Press release and ITWelt support title, summary, date and advice. validation is still 'disputed' from an earlier unreachable-source flag although the release now loads; not changed here (no upgrade of confidence by a reviewer)."},
+  {"id": "ft-ai-assisted-attacks-banks-bank-run-fears-2026-12", "verdict": "passed", "note": "Coin Academy supports title, summary, date, Barnum wording and the 24-hour quote. Financial Times article not read; the record says so."}
+ ],
+ "added": [],
+ "updated": [],
+ "skipped": [],
+ "open_leads": [
+  {"title": "Verify job: Kaspersky 2027 forecast validation note is out of date", "url": "https://www.kaspersky.com/about/press-releases/forecasting-a-shifting-horizon-kaspersky-outlines-key-ai-cybersecurity-trends-for-2027", "note": "The press release loaded in this run; validation still says disputed / source unreachable.", "priority": "medium"},
+  {"title": "Build error: duplicate id authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12", "url": "", "note": "The file exists in both data/events/2026-11 and data/events/2026-12, so build --check fails. Outside this reviewer's assignment; not changed.", "priority": "high"}
+ ],
+ "failed_sites": [],
+ "notes": "node scripts/build.mjs --check failed with 1 error, the duplicate authentik id (not an assigned event). validate.mjs found no problems on either assigned event. Three calls were refused by the worker guard: a loop with expansion in double quotes and a command with grep on a file (separate node commands and the Grep and Read tools were used instead), and a second build check with redirection (not retried, so the build result above is from the one run)."
+}

@@ -1,0 +1,28 @@
+{
+ "job": "review-r1",
+ "started_at": "2026-12-27T08:31:00Z",
+ "finished_at": "2026-12-27T08:39:44Z",
+ "model": "claude-sonnet-5-6",
+ "searches": [],
+ "reviewed": [
+  {"id": "korea-scia-investigates-hacks-five-institutions-2026-12", "verdict": "corrected", "note": "Plain called Korea Development Bank a state bank, which the page does not say. Already marked duplicate_of korea-scia-probes-five-core-infrastructure-hacks-2026-12 by another reviewer."},
+  {"id": "alpha-campaign-server-unauthorized-access-23548-2026-12", "verdict": "corrected", "note": "Added the 10,000 entries from a further campaign; removed unsourced advice from exec. Correction file added."},
+  {"id": "chile-cancilleria-presidency-servers-intrusion-2026-12", "verdict": "corrected", "note": "ANCI statement is about the Presidency case. Correction file added."},
+  {"id": "woongjin-employee-data-leak-erp-support-server-2026-12", "verdict": "passed", "note": "Matches Dailysecu."}
+ ],
+ "pages_read": [
+  {"url": "https://www.newsis.com/view/NISX20261227_0003924890", "title": "Newsis report on the Serious Crimes Investigation Agency inquiry", "used_in": "korea-scia-investigates-hacks-five-institutions-2026-12"},
+  {"url": "https://www.popalpha.co.jp/news/post-5335/", "title": "Alpha second notice", "used_in": "alpha-campaign-server-unauthorized-access-23548-2026-12"},
+  {"url": "https://www.popalpha.co.jp/news/post-5324/", "title": "Alpha first notice", "used_in": "alpha-campaign-server-unauthorized-access-23548-2026-12"},
+  {"url": "https://www.elmostrador.cl/unidad-de-investigacion/2026/12/27/presidencia-y-cancilleria-los-nuevos-blancos-de-ciberataques-en-chile/", "title": "El Mostrador on Presidency and Foreign Ministry intrusions", "used_in": "chile-cancilleria-presidency-servers-intrusion-2026-12"},
+  {"url": "https://www.dailysecu.com/news/articleView.html?idxno=210521", "title": "Dailysecu on Woongjin data leak and server malware", "used_in": "woongjin-employee-data-leak-erp-support-server-2026-12"}
+ ],
+ "added": [],
+ "updated": ["korea-scia-investigates-hacks-five-institutions-2026-12", "alpha-campaign-server-unauthorized-access-23548-2026-12", "chile-cancilleria-presidency-servers-intrusion-2026-12"],
+ "skipped": [],
+ "open_leads": [
+  {"title": "Build fails: authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12 is stored twice", "url": "", "note": "The id has a file in both data/events/2026-11 and data/events/2026-12. Not in this reviewer's assignment, so not touched. node scripts/build.mjs --check fails until one is resolved.", "priority": "high"}
+ ],
+ "failed_sites": [],
+ "notes": "One worker-guard refusal at the start (a shell loop with a variable); the commands were then run one by one. All four assigned events pass validate.mjs. build.mjs --check did not pass because of the duplicate id listed under open_leads, which is outside this assignment."
+}

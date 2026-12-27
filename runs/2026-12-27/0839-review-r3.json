@@ -1,0 +1,30 @@
+{
+  "job": "review-r3",
+  "started_at": "2026-12-27T08:38:16Z",
+  "finished_at": "2026-12-27T08:39:07Z",
+  "model": "claude-sonnet-5-6",
+  "reviewed": [
+    {"id": "naver-cloud-security-intrusion-kisa-investigating-2026-12", "verdict": "passed", "note": "Title, date, over 200 customers quote, status, API restrictions and action advice compared with Herald Business, Newsis, SBS, Asia Economy, Digital Today and Bloter."},
+    {"id": "korea-scia-probes-five-core-infrastructure-hacks-2026-12", "verdict": "corrected", "note": "Duplicate: merged the Newsis source from korea-scia-investigates-hacks-five-institutions-2026-12 and set duplicate_of on that later record. Stronger than the source: hack dates and leaks now attributed to the report. Validation left single_source (confidence not upgraded)."},
+    {"id": "zenn-vendetta-pro-btmob-craxsrat-repackaging-analysis-2026-12", "verdict": "passed", "note": "Title, date, 17 app quote, BTMOB and CraxsRAT builds, limitation and action advice compared with the author's Zenn post."}
+  ],
+  "pages_read": [
+    {"url": "https://biz.heraldcorp.com/article/10980431", "title": "Herald Business on Naver Cloud", "used_in": "naver-cloud-security-intrusion-kisa-investigating-2026-12"},
+    {"url": "https://www.newsis.com/view/NISX20261225_0003924130", "title": "Newsis on Naver Cloud", "used_in": "naver-cloud-security-intrusion-kisa-investigating-2026-12"},
+    {"url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008911241", "title": "SBS News on Naver Cloud", "used_in": "naver-cloud-security-intrusion-kisa-investigating-2026-12"},
+    {"url": "https://view.asiae.co.kr/article/2026122715453400538", "title": "Asia Economy on Naver Cloud", "used_in": "naver-cloud-security-intrusion-kisa-investigating-2026-12"},
+    {"url": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=725483", "title": "Digital Today on Naver Cloud", "used_in": "naver-cloud-security-intrusion-kisa-investigating-2026-12"},
+    {"url": "https://www.bloter.net/news/articleView.html?idxno=682469", "title": "Bloter on Naver Cloud", "used_in": "naver-cloud-security-intrusion-kisa-investigating-2026-12"},
+    {"url": "https://biz.heraldcorp.com/article/10980961", "title": "Herald Business on the agency inquiry, citing Yonhap", "used_in": "korea-scia-probes-five-core-infrastructure-hacks-2026-12"},
+    {"url": "https://www.newsis.com/view/NISX20261227_0003924890", "title": "Newsis on the agency inquiry", "used_in": "korea-scia-probes-five-core-infrastructure-hacks-2026-12"},
+    {"url": "https://zenn.dev/matcha_shake/articles/btmob-vendetta-pro-2026", "title": "Zenn post on Vendetta_PRO", "used_in": "zenn-vendetta-pro-btmob-craxsrat-repackaging-analysis-2026-12"}
+  ],
+  "added": [],
+  "updated": ["korea-scia-probes-five-core-infrastructure-hacks-2026-12", "korea-scia-investigates-hacks-five-institutions-2026-12"],
+  "skipped": [],
+  "open_leads": [
+    {"title": "Build fails: authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12 is stored twice", "url": "", "note": "The same id exists in data/events/2026-11 and data/events/2026-12. Not in this reviewer's assignment, so neither file was touched. node scripts/build.mjs --check failed on this twice.", "priority": "high"}
+  ],
+  "failed_sites": [],
+  "notes": "The worker guard refused the first command (a shell loop with expansion inside double quotes). The same listed scripts were then run one plain command at a time, as the job steps give them. build.mjs --check did not pass: its one error is the duplicate authentik id listed in open_leads. started_at is the first clock reading recorded in this run, not the true start."
+}

@@ -1,0 +1,63 @@
+{
+  "job": "updater-u1",
+  "started_at": "2026-12-27T14:49:00Z",
+  "finished_at": "2026-12-27T14:51:55Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "pages_read": [
+    {
+      "url": "https://retail-news.de/cleverreach-cyberangriff-update-newsletter/",
+      "title": "retail-news.de: CleverReach update on recipient addresses",
+      "used_in": "cleverreach-zero-day-data-breach-2026-12"
+    },
+    {
+      "url": "https://www.glas-javnosti.rs/vesti/svet/hakerski-napad-ugrozio-podatke-sa-mejling-lista-afd-a",
+      "title": "Glas javnosti: AfD mailing list data",
+      "used_in": ""
+    },
+    {
+      "url": "https://www.stuttgarter-zeitung.de/politik/bundestagsfraktion-betroffen-afd-mailverteiler-moeglicherweise-von-datenleck-betroffen-79896120.html",
+      "title": "Stuttgarter Zeitung (dpa)",
+      "used_in": "cleverreach-zero-day-data-breach-2026-12"
+    },
+    {
+      "url": "https://borncity.com/blog/2026/12/24/sicherheitsvorfall-bei-cleverreach-mit-datenabfluss/",
+      "title": "Borns IT Blog",
+      "used_in": "cleverreach-zero-day-data-breach-2026-12"
+    },
+    {
+      "url": "https://wortfilter.de/cleverreach-datenleck/",
+      "title": "wortfilter.de (first 100000 characters)",
+      "used_in": "cleverreach-zero-day-data-breach-2026-12"
+    },
+    {
+      "url": "https://stadt-bremerhaven.de/cleverreach-angreifer-hatten-zugriff-auf-kundendaten/",
+      "title": "Caschys Blog",
+      "used_in": "cleverreach-zero-day-data-breach-2026-12"
+    }
+  ],
+  "added": [],
+  "updated": [
+    {
+      "id": "cleverreach-zero-day-data-breach-2026-12",
+      "what": "Summary now says CleverReach's FAQ (per retail-news.de) says recipient email addresses of some accounts could be affected, and that police and a data protection regulator were told (dpa). Added retail-news.de as a source. No published fact was contradicted, so no correction file."
+    }
+  ],
+  "unchanged": [
+    "https://www.glas-javnosti.rs/vesti/svet/hakerski-napad-ugrozio-podatke-sa-mejling-lista-afd-a"
+  ],
+  "unrelated": [],
+  "skipped": [],
+  "open_leads": [
+    {
+      "title": "Build check fails: authentik CVE-2026-160086 event stored twice",
+      "url": "",
+      "note": "node scripts/build.mjs --check fails because id authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12 is in both events/2026-11/ and events/2026-12/. Not an assigned event, so left untouched; it blocks the build until one file is removed or moved.",
+      "priority": "high"
+    }
+  ],
+  "failed_sites": [],
+  "notes": "Worker guard refused one Bash call (a heredoc used to write a script in /tmp to edit the event); it was not retried in the shell, and the event was edited with the file edit tool instead. validate.mjs and review.mjs flags on the updated event are clean. build.mjs --check did NOT pass, because of the duplicate authentik id above (1 error), which is outside this assignment. The CleverReach support FAQ was not opened: it had refused automated reading (403) before.",
+  "worker_role": "updater-deep",
+  "worker_model": "sonnet"
+}

@@ -1,0 +1,25 @@
+{
+ "job": "review-r1",
+ "started_at": "2026-12-27T13:01:41Z",
+ "finished_at": "2026-12-27T13:02:54Z",
+ "model": "claude-sonnet-5-6",
+ "searches": ["\"Forecasting a shifting horizon: Kaspersky outlines key AI cybersecurity trends for 2027\""],
+ "reviewed": [
+  {"id": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12", "verdict": "flagged", "note": "source not read: the kaspersky.com press release gave a redirect loop on three tries, so the 30 November date was not checked against it. ITWelt and La Estrella de Panama support the content; in scope."}
+ ],
+ "pages_read": [
+  {"url": "https://itwelt.at/news/cybersicherheitstrends-2027-ki-erleichtert-cyberangriffe-und-erschwert-das-schwachstellenmanagement/", "title": "ITWelt: Cybersecurity trends 2027", "used_in": "review"},
+  {"url": "https://www.laestrella.com.pa/economia/ciberataques-por-encargo-en-2027-los-hackers-podrian-delegar-el-golpe-a-la-ia-AC28193157", "title": "La Estrella de Panama: Kaspersky 2027 forecast", "used_in": "review"},
+  {"url": "https://www.kaspersky.com/blog/cybersecurity-trends-2027/58871/", "title": "Kaspersky blog: cybersecurity trends 2027", "used_in": "checked only; does not cover the date or the forecast points in the record"},
+  {"url": "https://securitymea.com/2026/12/01/kaspersky-outlines-key-ai-cybersecurity-trends-for-2027/", "title": "Security MEA: Kaspersky outlines key AI cybersecurity trends for 2027", "used_in": "checked only; published 1 December, gives no announcement date"}
+ ],
+ "added": [],
+ "updated": ["kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"],
+ "skipped": [],
+ "open_leads": [
+  {"title": "Build check fails: authentik event stored twice", "url": "", "note": "node scripts/build.mjs --check fails because authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12 exists in both data/events/2026-11/ and data/events/2026-12/. Not in this reviewer's assignment, so not changed.", "priority": "high"},
+  {"title": "Kaspersky 2027 AI forecast: date to be checked against the press release", "url": "https://www.kaspersky.com/about/press-releases/forecasting-a-shifting-horizon-kaspersky-outlines-key-ai-cybersecurity-trends-for-2027", "note": "Redirect loop for this run; a search result also reported 30 November, which is not a page read.", "priority": "low"}
+ ],
+ "failed_sites": ["www.kaspersky.com press release (too many redirects, three tries)"],
+ "notes": "No 60 s or 120 s waits between retries: the worker guard allows no sleep command. build.mjs --check did not pass, for the duplicate id on an event outside this assignment; validate.mjs reported no problems on the assigned event."
+}

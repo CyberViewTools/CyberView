@@ -1,0 +1,31 @@
+{
+  "job": "review-r3",
+  "started_at": null,
+  "finished_at": "2026-12-27T20:27:39Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "reviewed": [
+    {"id": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12", "verdict": "passed", "note": "Scope, title, date, forecasts, attribution and advice match the Kaspersky press release (loaded this run) and ITWelt."},
+    {"id": "pocketsphinx-cve-2026-160243-public-exploit-2026-12", "verdict": "corrected", "note": "Date changed from 27 to 26 December (advisory disclosure in the CVE record timeline); correction file written."},
+    {"id": "eudi-wallet-deadline-missed-40c3-kastl-2026-12", "verdict": "passed", "note": "Title, summary and evidence quotes match heise."},
+    {"id": "shortpixel-image-optimizer-xss-cve-2026-159392-2026-12", "verdict": "corrected", "note": "Added the CVE Program record as the source for 'stored' XSS; neither listed source used the word."}
+  ],
+  "pages_read": [
+    {"url": "https://www.kaspersky.com/about/press-releases/forecasting-a-shifting-horizon-kaspersky-outlines-key-ai-cybersecurity-trends-for-2027", "title": "Kaspersky press release on AI trends for 2027", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"},
+    {"url": "https://itwelt.at/news/cybersicherheitstrends-2027-ki-erleichtert-cyberangriffe-und-erschwert-das-schwachstellenmanagement/", "title": "ITWelt on the Kaspersky forecast", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160243", "title": "CVE Program record CVE-2026-160243", "used_in": "pocketsphinx-cve-2026-160243-public-exploit-2026-12"},
+    {"url": "https://www.cve.org/CVERecord?id=CVE-2026-160243", "title": "cve.org page (loaded empty)", "used_in": ""},
+    {"url": "https://www.heise.de/news/40C3-Warum-die-EU-Staaten-die-EUDI-Wallet-Frist-gerissen-haben-11572233.html", "title": "heise on the 40C3 EUDI wallet talk", "used_in": "eudi-wallet-deadline-missed-40c3-kastl-2026-12"},
+    {"url": "https://patchstack.com/database/wordpress/plugin/shortpixel-image-optimiser/vulnerability/wordpress-shortpixel-image-optimizer-plugin-6-6-4-cross-site-scripting-xss-vulnerability", "title": "Patchstack advisory", "used_in": "shortpixel-image-optimizer-xss-cve-2026-159392-2026-12"},
+    {"url": "https://wordpress.org/plugins/shortpixel-image-optimiser/", "title": "ShortPixel plugin page", "used_in": "shortpixel-image-optimizer-xss-cve-2026-159392-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-159392", "title": "CVE Program record CVE-2026-159392", "used_in": "shortpixel-image-optimizer-xss-cve-2026-159392-2026-12"}
+  ],
+  "added": [],
+  "updated": ["pocketsphinx-cve-2026-160243-public-exploit-2026-12", "shortpixel-image-optimizer-xss-cve-2026-159392-2026-12"],
+  "skipped": [],
+  "open_leads": [
+    {"title": "Kaspersky forecast event still marked validation 'disputed'", "url": "https://www.kaspersky.com/about/press-releases/forecasting-a-shifting-horizon-kaspersky-outlines-key-ai-cybersecurity-trends-for-2027", "note": "The note says the press release was unreachable; it loaded in this run and matches. Validation was left unchanged because reviewers do not raise confidence. For the verify job to settle.", "priority": "low"}
+  ],
+  "failed_sites": [],
+  "notes": "The worker guard refused the first Bash call (a shell loop with expansion); the work was done with separate plain listed commands. build --check first failed on two ids stored twice (Kaspersky and authentik). The review.mjs verdict on the Kaspersky event removed its older 2026-12 copy (the script's own stale-copy handling; the 2026-11 record is the newer one). The authentik copy in 2026-12 was already gone when checked, not by this worker. The final build --check passed with 6669 events valid. started_at is null because the clock was not read at the start."
+}

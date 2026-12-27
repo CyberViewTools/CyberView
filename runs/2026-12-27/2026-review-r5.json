@@ -1,0 +1,31 @@
+{
+ "job": "review-r5",
+ "started_at": "2026-12-27T20:22:00Z",
+ "finished_at": "2026-12-27T20:26:30Z",
+ "model": "claude-sonnet-5-6",
+ "searches": ["PointClickCare headquartered in Mississauga, Ontario press release 2020"],
+ "reviewed": [
+  {"id": "golife-care-x-ble-out-of-bounds-write-cve-2026-160242", "verdict": "passed", "note": "Matches the CVE Program record and the CIRCL advisory copy."},
+  {"id": "translatepress-stored-xss-cve-2026-158768-2026-12", "verdict": "passed", "note": "Matches Patchstack, the WordPress.org changelog and the CVE record. figure-plus is as the plugin page writes it; the plugin page gives no publication day."},
+  {"id": "pointclickcare-senior-care-security-incident-2026-12", "verdict": "passed", "note": "Matches the status page, Hacked.com, Arageek and CBC via Yahoo; evidence quote found on the status page."}
+ ],
+ "pages_read": [
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160242", "title": "CVE-2026-160242 record", "used_in": "golife-care-x-ble-out-of-bounds-write-cve-2026-160242"},
+  {"url": "https://vulnerability.circl.lu/vuln/ghsa-vq3j-6gh3-8p5h", "title": "GHSA-vq3j-6gh3-8p5h", "used_in": "golife-care-x-ble-out-of-bounds-write-cve-2026-160242"},
+  {"url": "https://patchstack.com/database/wordpress/plugin/translatepress-multilingual/vulnerability/wordpress-translatepress-plugin-3-4-5-cross-site-scripting-xss-vulnerability", "title": "TranslatePress XSS advisory", "used_in": "translatepress-stored-xss-cve-2026-158768-2026-12"},
+  {"url": "https://wordpress.org/plugins/translatepress-multilingual/", "title": "TranslatePress plugin page", "used_in": "translatepress-stored-xss-cve-2026-158768-2026-12"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-158768", "title": "CVE-2026-158768 record", "used_in": "translatepress-stored-xss-cve-2026-158768-2026-12"},
+  {"url": "https://status.pointclickcare.com/pages/incident/5294ba94eb31165352000040/6b2e45621c9a31195ed83157", "title": "PointClickCare status page", "used_in": "pointclickcare-senior-care-security-incident-2026-12"},
+  {"url": "https://hacked.com/news/pointclickcare-christmas-outage-senior-care-records/", "title": "Hacked.com on PointClickCare", "used_in": "pointclickcare-senior-care-security-incident-2026-12"},
+  {"url": "https://www.arageek.com/en/pointclickcare-confirms-security-incident-behind-christmas-outage-at-nursing-homes", "title": "Arageek on PointClickCare", "used_in": "pointclickcare-senior-care-security-incident-2026-12"},
+  {"url": "https://ca.news.yahoo.com/cybersecurity-incident-electronic-health-records-195530366.html", "title": "CBC via Yahoo on PointClickCare", "used_in": "pointclickcare-senior-care-security-incident-2026-12"}
+ ],
+ "added": [],
+ "updated": [],
+ "skipped": [],
+ "open_leads": [
+  {"title": "Build check fails on two duplicate ids outside this assignment", "url": "", "note": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12 and kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12 are each stored in both events/2026-11 and events/2026-12.", "priority": "high"}
+ ],
+ "failed_sites": [],
+ "notes": "node scripts/build.mjs --check failed with 2 errors, both duplicate ids in events not assigned to this reviewer; left unchanged. Refused by the worker guard: one opening command (expansion inside double quotes), rerun as separate plain commands; one 'node -v' call (node flags not allowed), not retried."
+}

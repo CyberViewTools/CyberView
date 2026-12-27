@@ -1,0 +1,28 @@
+{
+ "job": "reviewer",
+ "started_at": "2026-12-27T20:25:00Z",
+ "finished_at": "2026-12-27T20:27:30Z",
+ "model": "claude-sonnet-5-6",
+ "searches": [],
+ "reviewed": [
+  {"id": "distr-oci-registry-authorization-flaw-cve-2026-160241-2026-12", "verdict": "passed", "note": "Matches the CVE Program record."},
+  {"id": "gitolite-deny-rules-bypass-cve-2026-158803-2026-12", "verdict": "corrected", "note": "Stronger than the source (detail credited to the maintainer is VulnCheck's) and action advice (maintainer did not advise upgrading). Correction file added."},
+  {"id": "blackboard-lms-offline-security-incident-2026-12", "verdict": "corrected", "note": "Action advice of CyberView's own now marked General advice."}
+ ],
+ "pages_read": [
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160241", "title": "CVE Program record CVE-2026-160241", "used_in": "distr-oci-registry-authorization-flaw-cve-2026-160241-2026-12"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-158803", "title": "CVE Program record CVE-2026-158803", "used_in": "gitolite-deny-rules-bypass-cve-2026-158803-2026-12"},
+  {"url": "https://groups.google.com/g/gitolite/c/QfL94_lI-uU/m/1ZCJpYDxAgAJ", "title": "Gitolite v3.6.16 announcement", "used_in": "gitolite-deny-rules-bypass-cve-2026-158803-2026-12"},
+  {"url": "https://www.vulncheck.com/advisories/gitolite-3.0-before-3.6.16-access-rule-bypass-via-non-canonical-repository-names", "title": "VulnCheck gitolite advisory", "used_in": "gitolite-deny-rules-bypass-cve-2026-158803-2026-12"},
+  {"url": "https://status.blackboard.com/incidents/c35ypdd8l8zq", "title": "Blackboard status page incident", "used_in": "blackboard-lms-offline-security-incident-2026-12"},
+  {"url": "https://www.dhnet.be/actu/belgique/2026/12/27/bonne-nouvelle-pour-les-etudiants-en-blocas-apres-la-cyberattaque-la-plateforme-blackboard-devrait-etre-disponible-dans-les-24-a-36-heures-YS7GYFYYLRBUBERBMAQLQNC7TM/", "title": "DH Les Sports+ (Belga) on Blackboard", "used_in": "blackboard-lms-offline-security-incident-2026-12"}
+ ],
+ "added": [],
+ "updated": ["gitolite-deny-rules-bypass-cve-2026-158803-2026-12", "blackboard-lms-offline-security-incident-2026-12"],
+ "skipped": [],
+ "open_leads": [
+  {"title": "Build check fails on events outside this assignment", "url": "", "note": "At 20:26:59Z build.mjs --check reported: kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12 stored in both the 2026-11 and 2026-12 folders; macnica-japan-personal-data-leaks-630-million-2026-12 has figure-no-evidence, figure-qualifier and action-unsourced errors. An earlier check also reported the authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12 id stored twice, which the later check no longer listed.", "priority": "high"}
+ ],
+ "failed_sites": [],
+ "notes": "The worker guard refused one command (a shell loop with expansion inside double quotes); the steps were run as separate plain commands. build.mjs --check did not pass because of errors in events not assigned to this reviewer; the three assigned events pass validate.mjs."
+}

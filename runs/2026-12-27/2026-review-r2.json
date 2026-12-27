@@ -1,0 +1,34 @@
+{
+  "job": "review-r2",
+  "started_at": "2026-12-27T20:26:16Z",
+  "finished_at": "2026-12-27T20:26:36Z",
+  "model": "claude-sonnet-5-6",
+  "reviewed": [
+    {"id": "starlink-user-terminal-hack-claim-ccc-2026-12", "verdict": "passed", "note": "Matches the CCC schedule abstract and the MeinBezirk community post; claimed, severity 1."},
+    {"id": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12", "verdict": "passed", "note": "The events/2026-11 record matches the authentik advisory, VulnCheck and the CVE Program record. A stale copy in events/2026-12 stops the build."},
+    {"id": "wbw-product-filter-wordpress-content-injection-cve-2026-159676-2026-12", "verdict": "passed", "note": "Matches Patchstack, the CVE record and the WordPress.org listing. 50,000+ is the source's own wording."},
+    {"id": "milli-gazete-mobile-app-attack-profane-notifications-2026-12", "verdict": "passed", "note": "Matches the newspaper's notice and its contact page address."}
+  ],
+  "searches": [],
+  "pages_read": [
+    {"url": "https://fahrplan.events.ccc.de/congress/2026/fahrplan/event/40c3-3336-a-spacex-odyssey-hacking-the-starlink-user-terminal/", "title": "A SpaceX Odyssey: Hacking the Starlink User Terminal", "used_in": "starlink-user-terminal-hack-claim-ccc-2026-12"},
+    {"url": "https://www.meinbezirk.at/wien/c-regionauten-community/starlink-gehackt-die-schattenseiten_a9091512", "title": "MeinBezirk community post on Starlink", "used_in": "starlink-user-terminal-hack-claim-ccc-2026-12"},
+    {"url": "https://docs.goauthentik.io/security/advisories/GHSA-55mc-jpww-xm3p/", "title": "authentik advisory GHSA-55mc-jpww-xm3p", "used_in": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12"},
+    {"url": "https://www.vulncheck.com/advisories/authentik-before-2026.5.9-and-2026.8.7-authentication-bypass-via-nginx-forward-auth-path-normalization", "title": "VulnCheck advisory", "used_in": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160086", "title": "CVE Program record", "used_in": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12"},
+    {"url": "https://patchstack.com/database/wordpress/plugin/woo-product-filter/vulnerability/wordpress-product-filter-by-wbw-plugin-4-1-4-content-injection-vulnerability", "title": "Patchstack advisory", "used_in": "wbw-product-filter-wordpress-content-injection-cve-2026-159676-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-159676", "title": "CVE Program record", "used_in": "wbw-product-filter-wordpress-content-injection-cve-2026-159676-2026-12"},
+    {"url": "https://wordpress.org/plugins/woo-product-filter/", "title": "WordPress.org plugin listing", "used_in": "wbw-product-filter-wordpress-content-injection-cve-2026-159676-2026-12"},
+    {"url": "https://www.milligazete.com.tr/okurlarimiza-onemli-duyuru-mobil-uygulamamiza-siber-saldiri", "title": "Millî Gazete notice to readers", "used_in": "milli-gazete-mobile-app-attack-profane-notifications-2026-12"},
+    {"url": "https://www.milligazete.com.tr/iletisim", "title": "Millî Gazete contact page", "used_in": "milli-gazete-mobile-app-attack-profane-notifications-2026-12"}
+  ],
+  "added": [],
+  "updated": [],
+  "skipped": [],
+  "open_leads": [
+    {"title": "Build fails: duplicate event id files", "url": "", "note": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12 and kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12 are each stored in both events/2026-11 and events/2026-12. For authentik, the 2026-11 file is the current record and the 2026-12 file is the stale flagged copy. A worker cannot remove or move files.", "priority": 1},
+    {"title": "Build fails: figure-no-evidence", "url": "", "note": "dian-certificates-of-origin-portal-alert-2026-12: the figure 320 in the summary is in no evidence quote. Not in this assignment.", "priority": 1}
+  ],
+  "failed_sites": [],
+  "notes": "started_at is the first clock reading of the run, not the true start. node scripts/build.mjs --check failed with 3 errors (listed in open_leads); none was caused by a change in this run, and no event record was edited. The worker guard refused one shell loop (expansion inside double quotes); the listed scripts were then run as separate plain commands."
+}

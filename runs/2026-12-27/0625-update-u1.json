@@ -1,0 +1,86 @@
+{
+  "job": "update-u1",
+  "started_at": "2026-12-27T06:24:08Z",
+  "finished_at": "2026-12-27T06:25:11Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "pages_read": [
+    {
+      "url": "https://www.kold.com/2026/12/27/christmas-eve-cybersecurity-incident-disrupts-university-arizona-systems-leaves-students-with-unanswered-questions/",
+      "title": "Christmas Eve cybersecurity incident disrupts University of Arizona systems",
+      "used_in": "university-of-arizona-cybersecurity-incident-netid-systems-offline-2026-12"
+    },
+    {
+      "url": "https://it.arizona.edu/incident",
+      "title": "University of Arizona incident notice",
+      "used_in": "university-of-arizona-cybersecurity-incident-netid-systems-offline-2026-12"
+    },
+    {
+      "url": "https://www.kgun9.com/news/local-news/cybersecurity-incident-at-university-of-arizona-under-investigation",
+      "title": "Cybersecurity incident at University of Arizona under investigation",
+      "used_in": "university-of-arizona-cybersecurity-incident-netid-systems-offline-2026-12"
+    },
+    {
+      "url": "https://securitycontext.com/cve/CVE-2022-51037",
+      "title": "CVE-2022-51037: public exploits 0 -> 1",
+      "used_in": ""
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2022-51037",
+      "title": "CVE Program record CVE-2022-51037",
+      "used_in": ""
+    },
+    {
+      "url": "https://registry.npmjs.org/node-fetch/latest",
+      "title": "npm registry: node-fetch latest",
+      "used_in": ""
+    }
+  ],
+  "added": [],
+  "updated": [
+    {
+      "id": "university-of-arizona-cybersecurity-incident-netid-systems-offline-2026-12",
+      "what": "Added KOLD (26 December): the university had not confirmed whether any personal information was compromised."
+    }
+  ],
+  "unchanged": [
+    {
+      "id": "node-fetch-redirect-dos-cve-2022-51037",
+      "url": "https://securitycontext.com/cve/CVE-2022-51037",
+      "reason": "A CVE tracker lists one public exploit on GitHub dated 26 December; the repository answered 403, so the exploit code could not be checked. No poc-public tag or severity change. CVE record still names no fixed version; npm latest is still 3.3.2."
+    }
+  ],
+  "unrelated": [],
+  "skipped": [],
+  "open_leads": [
+    {
+      "title": "node-fetch CVE-2022-51037: public exploit listed by a tracker",
+      "url": "https://securitycontext.com/cve/CVE-2022-51037",
+      "note": "SecurityContext lists https://github.com/zebbernCVE/CVE-2022-51037 (added 26 December). The repository answered 403. If a readable source confirms working exploit code, add the poc-public tag and reassess severity.",
+      "priority": 2
+    },
+    {
+      "title": "Electrolux card skimmer: syndicated follow-up not read",
+      "url": "https://www.mudgeeguardian.com.au/story/9414263/credit-cards-among-data-compromised-in-electrolux-hack/",
+      "note": "The four assigned copies of this story (Mudgee Guardian, Port Stephens Examiner, Great Lakes Advocate, Katherine Times) all answered 403.",
+      "priority": 3
+    },
+    {
+      "title": "Build check fails: authentik event id stored twice",
+      "url": "",
+      "note": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12 is in both data/events/2026-11 and data/events/2026-12. Outside this assignment, so not touched.",
+      "priority": 1
+    }
+  ],
+  "failed_sites": [
+    "mudgeeguardian.com.au (403)",
+    "portstephensexaminer.com.au (403)",
+    "greatlakesadvocate.com.au (403)",
+    "katherinetimes.com.au (403)",
+    "usatoday.com (fetch refused)",
+    "github.com/zebbernCVE (403)"
+  ],
+  "notes": "Arizona event passes validate and review flags with one warning, source-published-partial: the KGUN9 page shows no publication day. The worker guard refused one shell command that used redirection; it was not retried. build.mjs --check failed on the duplicate authentik id listed in open_leads.",
+  "worker_role": "updater",
+  "worker_model": "sonnet"
+}

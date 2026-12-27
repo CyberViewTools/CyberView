@@ -1,0 +1,28 @@
+{
+  "job": "reviewer",
+  "started_at": "2026-12-27T19:23:00Z",
+  "finished_at": "2026-12-27T19:26:00Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "reviewed": [
+    {"id": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12", "verdict": "passed", "note": "Compared with the Kaspersky release and ITWelt. La Estrella de Panama (third source) was not reopened in this run."},
+    {"id": "translatepress-stored-xss-cve-2026-158768-2026-12", "verdict": "passed", "note": "Compared with Patchstack, the WordPress.org page and the CVE record."},
+    {"id": "shortpixel-image-optimizer-xss-cve-2026-159392-2026-12", "verdict": "corrected", "note": "Removed the severity word 'medium', which the listed sources do not give. No correction file: the CVE record does say medium, so no fact was contradicted."}
+  ],
+  "pages_read": [
+    {"url": "https://www.kaspersky.com/about/press-releases/forecasting-a-shifting-horizon-kaspersky-outlines-key-ai-cybersecurity-trends-for-2027", "title": "Kaspersky 2027 AI forecast release", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"},
+    {"url": "https://itwelt.at/news/cybersicherheitstrends-2027-ki-erleichtert-cyberangriffe-und-erschwert-das-schwachstellenmanagement/", "title": "ITWelt on the Kaspersky forecast", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"},
+    {"url": "https://patchstack.com/database/wordpress/plugin/translatepress-multilingual/vulnerability/wordpress-translatepress-plugin-3-4-5-cross-site-scripting-xss-vulnerability", "title": "Patchstack TranslatePress advisory", "used_in": "translatepress-stored-xss-cve-2026-158768-2026-12"},
+    {"url": "https://wordpress.org/plugins/translatepress-multilingual/", "title": "TranslatePress plugin page", "used_in": "translatepress-stored-xss-cve-2026-158768-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-158768", "title": "CVE record CVE-2026-158768", "used_in": "translatepress-stored-xss-cve-2026-158768-2026-12"},
+    {"url": "https://patchstack.com/database/wordpress/plugin/shortpixel-image-optimiser/vulnerability/wordpress-shortpixel-image-optimizer-plugin-6-6-4-cross-site-scripting-xss-vulnerability", "title": "Patchstack ShortPixel advisory", "used_in": "shortpixel-image-optimizer-xss-cve-2026-159392-2026-12"},
+    {"url": "https://wordpress.org/plugins/shortpixel-image-optimiser/", "title": "ShortPixel plugin page", "used_in": "shortpixel-image-optimizer-xss-cve-2026-159392-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-159392", "title": "CVE record CVE-2026-159392", "used_in": "shortpixel-image-optimizer-xss-cve-2026-159392-2026-12"}
+  ],
+  "added": [],
+  "updated": ["shortpixel-image-optimizer-xss-cve-2026-159392-2026-12"],
+  "skipped": [],
+  "open_leads": [],
+  "failed_sites": [],
+  "notes": "The worker guard refused two commands: a first batch command with a shell loop and variables (expansion inside double quotes), replaced by separate node calls; and a curl call to the CVE record API, not retried with curl. The same record was then read with the WebFetch tool. build.mjs --check passed with hygiene warnings."
+}

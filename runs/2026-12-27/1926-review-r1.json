@@ -1,0 +1,43 @@
+{
+  "job": "review-r1",
+  "started_at": "2026-12-27T19:24:09Z",
+  "finished_at": "2026-12-27T19:26:10Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "HestiaCP 1.10.6 release security fix command injection v-delete-user-ssh-key v-change-web-domain-ftp-path",
+    "matrix-rust-sdk 0.20.0 security widget API send authorization fix"
+  ],
+  "reviewed": [
+    {"id": "gastownhall-beads-cve-2026-160197-tracker-trust-boundary-2026-12", "verdict": "corrected", "note": "Removed an absence claim (no vendor statement found) that no page states."},
+    {"id": "hestiacp-cve-2026-160185-160184-command-injection", "verdict": "corrected", "note": "Place: removed a map pin and country that no source states. Kept developing, severity 2: the CVE records link the project's own GitHub advisories, which were not read."},
+    {"id": "kadence-blocks-wordpress-cve-2026-152202-152200-2026-12", "verdict": "passed", "note": "Matches both WPScan pages, both CVE records and WordPress.org; the page itself writes 600,000+."},
+    {"id": "matrix-rust-sdk-cve-2026-160195-widget-api-authorization-2026-12", "verdict": "corrected", "note": "Validation: VulDB record only, so now claimed, severity 1, with a correction file."}
+  ],
+  "pages_read": [
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160197", "title": "CVE-2026-160197 record", "used_in": "gastownhall-beads-cve-2026-160197-tracker-trust-boundary-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160185", "title": "CVE-2026-160185 record", "used_in": "hestiacp-cve-2026-160185-160184-command-injection"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160184", "title": "CVE-2026-160184 record", "used_in": "hestiacp-cve-2026-160185-160184-command-injection"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160195", "title": "CVE-2026-160195 record", "used_in": "matrix-rust-sdk-cve-2026-160195-widget-api-authorization-2026-12"},
+    {"url": "https://wpscan.com/vulnerability/c1f0b21b-5646-420c-8b43-e0460f4c150d/", "title": "Kadence Blocks Editor+ stored XSS", "used_in": "kadence-blocks-wordpress-cve-2026-152202-152200-2026-12"},
+    {"url": "https://wpscan.com/vulnerability/da9570ca-0bc0-4098-9f37-33b85c3db135/", "title": "Kadence Blocks Contributor+ email sending", "used_in": "kadence-blocks-wordpress-cve-2026-152202-152200-2026-12"},
+    {"url": "https://wordpress.org/plugins/kadence-blocks/", "title": "Kadence Blocks plugin page", "used_in": "kadence-blocks-wordpress-cve-2026-152202-152200-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-152202", "title": "CVE-2026-152202 record", "used_in": "kadence-blocks-wordpress-cve-2026-152202-152200-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-152200", "title": "CVE-2026-152200 record", "used_in": "kadence-blocks-wordpress-cve-2026-152202-152200-2026-12"},
+    {"url": "https://www.linuxcompatible.org/story/hestiacp-1106-security-update-ships-with-ecdsa-and-autopatch-support/", "title": "HestiaCP 1.10.6 security update", "used_in": ""}
+  ],
+  "added": [],
+  "updated": [
+    "gastownhall-beads-cve-2026-160197-tracker-trust-boundary-2026-12",
+    "hestiacp-cve-2026-160185-160184-command-injection",
+    "matrix-rust-sdk-cve-2026-160195-widget-api-authorization-2026-12"
+  ],
+  "skipped": [],
+  "open_leads": [
+    {"title": "HestiaCP CVE-2026-160185 and CVE-2026-160184: vendor advisories", "url": "https://www.cve.org/CVERecord?id=CVE-2026-160185", "note": "The linked GitHub advisories were not read (403 noted by the writer; OSV answered 404 for both). The LinuxCompatible article on 1.10.6, dated 6 November, does not mention either flaw. If an advisory can be read, settle status.", "priority": 2}
+  ],
+  "failed_sites": [
+    "https://api.osv.dev/v1/vulns/GHSA-jhgf-cvhh-vr4x (404)",
+    "https://api.osv.dev/v1/vulns/GHSA-54r9-vp89-25w2 (404)"
+  ],
+  "notes": "build.mjs --check passed. CVE records were read through cveawg.mitre.org; events cite the same records at cve.org. No refused calls."
+}

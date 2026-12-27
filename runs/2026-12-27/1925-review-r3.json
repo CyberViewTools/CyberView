@@ -1,0 +1,29 @@
+{
+ "job": "review-r3",
+ "started_at": "2026-12-27T19:24:06Z",
+ "finished_at": "2026-12-27T19:24:58Z",
+ "model": "claude-sonnet-5-6",
+ "searches": [],
+ "reviewed": [
+  {"id": "distr-oci-registry-authorization-flaw-cve-2026-160241-2026-12", "verdict": "passed", "note": "Matches the CVE Program record (read through cveawg; the cve.org page loads empty)."},
+  {"id": "wbw-product-filter-wordpress-content-injection-cve-2026-159676-2026-12", "verdict": "passed", "note": "Matches Patchstack, the CVE record and the WordPress.org listing. The 50,000+ is the page's own wording; the WordPress.org listing source has no publication day."},
+  {"id": "axis-bank-cybersecurity-incident-2026-12", "verdict": "passed", "note": "Matches the Reuters report on KFGO and WMBD; one publisher, single_source."}
+ ],
+ "pages_read": [
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160241", "title": "CVE-2026-160241 record", "used_in": "distr-oci-registry-authorization-flaw-cve-2026-160241-2026-12"},
+  {"url": "https://www.cve.org/CVERecord?id=CVE-2026-160241", "title": "CVE.org page (loaded empty)", "used_in": "distr-oci-registry-authorization-flaw-cve-2026-160241-2026-12"},
+  {"url": "https://patchstack.com/database/wordpress/plugin/woo-product-filter/vulnerability/wordpress-product-filter-by-wbw-plugin-4-1-4-content-injection-vulnerability", "title": "Patchstack advisory", "used_in": "wbw-product-filter-wordpress-content-injection-cve-2026-159676-2026-12"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-159676", "title": "CVE-2026-159676 record", "used_in": "wbw-product-filter-wordpress-content-injection-cve-2026-159676-2026-12"},
+  {"url": "https://wordpress.org/plugins/woo-product-filter/", "title": "Product Filter by WBW listing", "used_in": "wbw-product-filter-wordpress-content-injection-cve-2026-159676-2026-12"},
+  {"url": "https://kfgo.com/2026/12/27/axis-bank-says-it-detected-cybersecurity-incident-but-no-impact-on-operations/", "title": "Axis Bank says it detected cybersecurity incident", "used_in": "axis-bank-cybersecurity-incident-2026-12"},
+  {"url": "https://wmbdradio.com/2026/12/27/axis-bank-says-it-detected-cybersecurity-incident-but-no-impact-on-operations/", "title": "Axis Bank says it detected cybersecurity incident", "used_in": "axis-bank-cybersecurity-incident-2026-12"}
+ ],
+ "added": [],
+ "updated": [],
+ "skipped": [],
+ "open_leads": [
+  {"title": "Build check fails: two event ids stored twice (not in this assignment)", "url": "", "note": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12 and kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12 each exist in both data/events/2026-11 and 2026-12. Not edited: outside this reviewer's assignment.", "priority": "high"}
+ ],
+ "failed_sites": [],
+ "notes": "node scripts/build.mjs --check failed on 2 duplicate-id errors in events not assigned to this reviewer; none of the 3 assigned events caused an error."
+}

@@ -1,0 +1,30 @@
+{
+ "job": "review-r2",
+ "started_at": "2026-12-27T19:24:10Z",
+ "finished_at": "2026-12-27T19:25:32Z",
+ "model": "claude-sonnet-5-6",
+ "searches": [],
+ "reviewed": [
+  {"id": "golife-care-x-ble-out-of-bounds-write-cve-2026-160242", "verdict": "passed", "note": "Matches the CVE Program record and the CIRCL advisory copy."},
+  {"id": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12", "verdict": "passed", "note": "Matches the authentik advisory, VulnCheck and the CVE record; the vendor page shows no publication day."},
+  {"id": "antarctic-wallet-internal-systems-hack-2026-12", "verdict": "corrected", "note": "Stronger than the source: plain now presents the drained funds as PublicAML's estimate."},
+  {"id": "pocketsphinx-cve-2026-160243-public-exploit-2026-12", "verdict": "corrected", "note": "Validation: now a claimed, unconfirmed flaw; title and plain say so; source tier established; correction file added."}
+ ],
+ "pages_read": [
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160242", "title": "CVE record CVE-2026-160242", "used_in": "golife-care-x-ble-out-of-bounds-write-cve-2026-160242"},
+  {"url": "https://vulnerability.circl.lu/vuln/ghsa-vq3j-6gh3-8p5h", "title": "CIRCL GHSA-vq3j-6gh3-8p5h", "used_in": "golife-care-x-ble-out-of-bounds-write-cve-2026-160242"},
+  {"url": "https://docs.goauthentik.io/security/advisories/GHSA-55mc-jpww-xm3p/", "title": "authentik GHSA-55mc-jpww-xm3p", "used_in": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12"},
+  {"url": "https://www.vulncheck.com/advisories/authentik-before-2026.5.9-and-2026.8.7-authentication-bypass-via-nginx-forward-auth-path-normalization", "title": "VulnCheck authentik advisory", "used_in": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160086", "title": "CVE record CVE-2026-160086", "used_in": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12"},
+  {"url": "https://www.panewslab.com/zh/articles/01a2b24f-00d0-773c-bf7c-b07b51ca13a2", "title": "PANews on Antarctic Wallet", "used_in": "antarctic-wallet-internal-systems-hack-2026-12"},
+  {"url": "https://www.chaincatcher.com/article/2315619", "title": "ChainCatcher on Antarctic Wallet", "used_in": "antarctic-wallet-internal-systems-hack-2026-12"},
+  {"url": "https://bits.media/u-polzovateley-antarctic-wallet-ukrali-2-4-mln-na-vosmi-blokcheynakh/", "title": "Bits Media on Antarctic Wallet", "used_in": "antarctic-wallet-internal-systems-hack-2026-12"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160243", "title": "CVE record CVE-2026-160243", "used_in": "pocketsphinx-cve-2026-160243-public-exploit-2026-12"}
+ ],
+ "added": [],
+ "updated": ["antarctic-wallet-internal-systems-hack-2026-12", "pocketsphinx-cve-2026-160243-public-exploit-2026-12"],
+ "skipped": [],
+ "open_leads": [],
+ "failed_sites": [],
+ "notes": "The worker guard refused one mkdir call (not needed; not retried). build.mjs --check passed with 6662 events valid and 323 hygiene warnings; of the four reviewed events only the authentik one has a warning from validate.mjs."
+}

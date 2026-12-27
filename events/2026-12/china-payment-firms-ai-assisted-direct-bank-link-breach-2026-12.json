@@ -3,10 +3,10 @@
   "time_basis": "occurred",
   "date_note": "Caixin, publishing on 26 December, says the most recent wave of attacks came on the night of 24 December; it gives no date for when the intrusions began.",
   "title": "AI-assisted hackers breached accounts at more than 50 Chinese payment firms, Caixin reports",
-  "summary": "Hackers using AI tools broke into settlement accounts on the bank-enterprise direct-link ports of more than 50 third-party payment institutions, Caixin reports; some corporate accounts lost several million yuan, the latest wave on 24 December. Caixin says attackers entered companies' ERP and office automation systems and sent transfer instructions to banks. 21st Century Business Herald says banks' core systems were not what was breached, and traces multiple incidents to .NET flaw CVE-2026-142748.",
+  "summary": "Hackers using AI tools broke into direct bank-link settlement accounts at more than 50 third-party payment institutions, Caixin reports; some corporate accounts lost several million yuan. Attackers entered companies' ERP and office systems to instruct banks, it says. 21st Century Business Herald says banks' core systems were not what was breached, and traces multiple incidents to .NET flaw CVE-2026-142748. Sina Tech reports a leaked Kingdee notice advising users to disable direct-link payments.",
   "plain": "Caixin reports that hackers using AI tools got into payment links between companies and banks, and some company accounts lost several million yuan.",
   "exec": "Business systems linked directly to banks were used to move company money, with some accounts losing several million yuan, Caixin reports.",
-  "action": "A major ERP vendor, not named, advised direct bank-link users to add secondary confirmation at the bank, set payee whitelists and per-transaction and daily limits, and switch off direct-link payments at night and on holidays, 21st Century Business Herald reports.",
+  "action": "A leaked Kingdee notice, per Sina Tech, advises switching off direct-link payment settlement and using payee whitelists and limits. An unnamed major ERP vendor also advised secondary confirmation at the bank, 21st Century Business Herald reports.",
   "category": "incident",
   "attack": [
     "AI-assisted intrusion",
@@ -43,7 +43,7 @@
   "validation": {
     "state": "corroborated",
     "checked_at": "2026-12-27T07:46:25Z",
-    "note": "Caixin and 21st Century Business Herald (via Eastmoney) each report intrusions into payment institutions' bank-enterprise direct-link ports with corporate losses in the millions. The count of more than 50 is Caixin's; the link to CVE-2026-142748 is 21st Century Business Herald's."
+    "note": "Caixin and 21st Century Business Herald (via Eastmoney) each report intrusions into payment institutions' bank-enterprise direct-link ports with corporate losses in the millions. The count of more than 50 is Caixin's; the link to CVE-2026-142748 is 21st Century Business Herald's. The Kingdee notice is reported by Sina Tech alone, which says Kingdee had not answered questions about a hack."
   },
   "source_tier": "established",
   "sources": [
@@ -68,6 +68,12 @@
     {
       "name": "Security Affairs",
       "url": "https://securityaffairs.com/206545/hacking/ai-powered-cyberattacks-hit-more-than-50-chinese-payment-firms.html",
+      "published": "2026-12-27",
+      "read_depth": "full"
+    },
+    {
+      "name": "Sina Tech",
+      "url": "https://finance.sina.com.cn/roll/2026-12-27/doc-inkfqpxf0646477.shtml",
       "published": "2026-12-27",
       "read_depth": "full"
     }
@@ -96,10 +102,14 @@
     {
       "url": "https://finance.eastmoney.com/a/202612273965197264.html",
       "quote": "头部ERP厂商被卷入更深，多起事件均可追溯至微软12月8日修复的.NET Framework远程代码执行漏洞。"
+    },
+    {
+      "url": "https://finance.sina.com.cn/roll/2026-12-27/doc-inkfqpxf0646477.shtml",
+      "quote": "关闭银企直联支付结算服务以阻断未授权支付风险"
     }
   ],
   "first_seen": "2026-12-26T21:09:36Z",
-  "updated_at": "2026-12-27T08:45:14Z",
+  "updated_at": "2026-12-27T11:47:16Z",
   "review": {
     "state": "passed",
     "at": "2026-12-27T08:53:59Z",

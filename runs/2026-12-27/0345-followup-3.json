@@ -1,0 +1,64 @@
+{
+  "job": "followup",
+  "started_at": "2026-12-27T03:44:21Z",
+  "finished_at": "2026-12-27T03:45:01Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "CVE-2026-10614 Hugging Face Transformers compressed-tensors remote code execution advisory",
+    "mcp-memory-service default API key docker-compose CVE-2026-157278"
+  ],
+  "pages_read": [
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-10614",
+      "title": "CVE Program record, CVE-2026-10614",
+      "used_in": "huggingface-transformers-rce-cve-2026-10614-2026-12"
+    },
+    {
+      "url": "https://huntr.com/bounties/cc142528-7ec0-4979-8951-525317f45285",
+      "title": "huntr (landing page only, no report text)",
+      "used_in": ""
+    },
+    {
+      "url": "https://pypi.org/pypi/transformers/5.10.1/json",
+      "title": "Python Package Index, transformers 5.10.1",
+      "used_in": ""
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-157278",
+      "title": "CVE Program record, CVE-2026-157278",
+      "used_in": ""
+    },
+    {
+      "url": "https://www.vulncheck.com/advisories/mcp-memory-service-5.0.4-before-13.0.0-default-api-key-via-docker-compose-http-yml",
+      "title": "VulnCheck advisory, mcp-memory-service default API key",
+      "used_in": ""
+    }
+  ],
+  "added": [],
+  "updated": [
+    "huggingface-transformers-rce-cve-2026-10614-2026-12"
+  ],
+  "unchanged_checked": [
+    {
+      "id": "mcp-memory-service-cve-2026-157278-default-api-key-2026-12",
+      "url": "https://www.vulncheck.com/advisories/mcp-memory-service-5.0.4-before-13.0.0-default-api-key-via-docker-compose-http-yml"
+    }
+  ],
+  "unfinished": [],
+  "skipped": [],
+  "open_leads": [
+    {
+      "title": "Hugging Face Transformers CVE-2026-10614: vendor advisory or independent report",
+      "url": "https://github.com/huggingface/transformers/commit/17e9aeb3a4b6f296d19c9adcbeda591ba2b32f4b",
+      "note": "The commit referenced by the CVE record answered 403 and the huntr report page showed only a landing page, so neither was used.",
+      "priority": "low"
+    }
+  ],
+  "failed_sites": [
+    "github.com (403 on the Transformers commit)",
+    "api.osv.dev (404 for GHSA-xv2j-8j5x-m228)"
+  ],
+  "notes": "Hugging Face: added CISA's proof-of-concept status from the CVE record to the summary. Severity kept at 2 and poc-public not added: the exploit reference could not be read, the record rates the attack vector local with user interaction, and no page read says exploit code is public. No correction file, as no published fact changed. mcp-memory-service: CVE record and VulnCheck advisory show no change. No page or record contained instructions to ignore.",
+  "worker_role": "followup",
+  "worker_model": "sonnet"
+}

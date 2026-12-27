@@ -1,0 +1,29 @@
+{
+ "job": "scout",
+ "started_at": "2026-12-27T07:13:26Z",
+ "finished_at": "2026-12-27T07:18:00Z",
+ "model": "claude-sonnet-5-6",
+ "searches": [],
+ "pages_read": [],
+ "added": [],
+ "updated": [],
+ "skipped": [
+  {"title": "Candidate feeds rejected by feed-check (59 candidates tried, 1 passed)", "url": "", "reason": "Already collected, HTTP 404 or 403, stale items, robots.txt refusal or unreadable, or timeout; feed-check named the counts per batch."},
+  {"title": "Status page additions", "url": "", "reason": "Optional this run: 46 of 46 provider pages read; no provider added."}
+ ],
+ "open_leads": [
+  {"title": "Build fails: two event ids are stored twice", "url": "", "note": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12 and kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12 each exist under events/2026-11 and events/2026-12. Nothing is written by the build until one copy of each is removed; not changed by this run.", "priority": "high"},
+  {"title": "Watch list review overdue since 2026-12-04", "url": "", "note": "scripts/efficiency.mjs is refused by the worker guard, so no verdict could be given; all watch entries left as they were.", "priority": "high"},
+  {"title": "pipecheck propose-feeds not run", "url": "", "note": "scripts/pipecheck.mjs is refused by the worker guard; either allow it for scout or run it from the finish step.", "priority": "high"},
+  {"title": "Ghana Data Protection Commission feed answers 404", "url": "https://dpc.gov.gh/feed/", "note": "Find the regulator's new feed address; dataprotection.org.gh/feed/ did not pass.", "priority": "medium"},
+  {"title": "Feeds answering 404 whose new address has not been looked for", "url": "", "note": "Nagarik News, Korea Tech Today, Turkmenistan Today (3 feeds), DPFZA, US House Energy and Commerce, EUAA, CloudSigma Status, Bahamas Tribune, Cinform and several blogs and local outlets.", "priority": "medium"},
+  {"title": "Feeds failing on certificates, robots.txt timeouts or 429", "url": "", "note": "Left in place: may recover (Tecmundo, Smart Africa, Kenya News Agency, Lesotho Government, Dataprev and others).", "priority": "low"},
+  {"title": "Feeds with HTTP 403 and fewer than 6 failed runs", "url": "", "note": "Retire at the next scout run if still refused.", "priority": "low"},
+  {"title": "Noise retirement not done", "url": "", "note": "Lead files start 2026-12-20, so two weeks without an event cannot be shown yet.", "priority": "low"},
+  {"title": "Standing searches exceed the limit of 60", "url": "", "note": "config/queries.json holds about 67; none added this run. The owner or improver should decide which to drop.", "priority": "medium"},
+  {"title": "Regional run logs not reviewed", "url": "", "note": "The runs listing was too large and the saved output could not be searched.", "priority": "low"}
+ ],
+ "failed_sites": ["cert-mu.govmu.org", "mitic.gov.py", "www.ttc.tv", "www.zicta.zm"],
+ "notes": "Retired 96 feeds in config/feeds.json that refuse automated readers (403), are disallowed by robots.txt, are gone (410) or are too large. Added 1 feed: Le Mauricien (Mauritius). Reworded 4 standing searches (Senegal, Ivory Coast, Chile, Peru). Worker guard refusals: ls; a command containing pipecheck.mjs; a command containing efficiency.mjs; COLLECT_BUDGET_S=60 node scripts/collect.mjs --test (step 6 dry run not done, not retried). A Grep of the saved tool output was denied. feed-check reported robots.txt refusals as not enforced for anci.gob.cl, csirt.gob.cl and agetic.gob.bo; nothing from them was added. Proposed scout_note: retired refusing and dead feeds; repaired none; added 1 (Africa); reworded 4 searches (Africa, Latin America).",
+ "scout_note": "Repaired 0; retired feeds that refuse automated readers or are gone; added 1 in Africa; reworded 4 searches."
+}

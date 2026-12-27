@@ -1,0 +1,25 @@
+{
+ "job": "review-r1",
+ "started_at": "2026-12-27T06:12:00Z",
+ "finished_at": "2026-12-27T06:15:00Z",
+ "model": "claude-sonnet-5-6",
+ "reviewed": [
+  {"id": "wpmu-dev-dashboard-auth-bypass-cve-2026-15459-public-exploit-2026-12", "verdict": "corrected", "note": "source published day added for securitycontext.com; facts match all four sources"},
+  {"id": "docker-engine-cve-2026-92543-public-exploit-2026-12", "verdict": "corrected", "note": "securitycontext.com published day changed from 2026-12-26 to 2026-10-07, as the page shows"},
+  {"id": "processmaker-sql-injection-cve-2026-107803-public-exploit-2026-12", "verdict": "passed", "note": "matches the CVE record and securitycontext.com"}
+ ],
+ "pages_read": [
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-15459"},
+  {"url": "https://patchstack.com/database/wordpress/plugin/wpmudev-updates/vulnerability/wordpress-wpmu-dev-dashboard-plugin-5-0-0-authentication-bypass-to-arbitrary-plugin-installation-remote-code-execution-vulnerability"},
+  {"url": "https://www.yorku.ca/uit/2026/08/wpmu-dev-dashboard-auth-bypass-cve-2026-15459/"},
+  {"url": "https://securitycontext.com/cve/CVE-2026-15459"},
+  {"url": "https://docs.docker.com/engine/release-notes/29/"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-92543"},
+  {"url": "https://securitycontext.com/cve/CVE-2026-92543"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-107803"},
+  {"url": "https://securitycontext.com/cve/CVE-2026-107803"}
+ ],
+ "failed_sites": ["github.com security advisories for ProcessMaker (GHSA-xf7p-gp7c-w7gh) and Moby (GHSA-7cfq-22r6-qp73): HTTP 403"],
+ "open_leads": [{"title": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12 is stored twice", "url": "", "note": "In events/2026-11 and events/2026-12; this fails node scripts/build.mjs --check. Not in this reviewer's assignment, so not changed.", "priority": "high"}],
+ "notes": "node scripts/build.mjs --check failed with one error, the duplicate authentik id in open_leads; it listed nothing against the three reviewed events.The Docker and ProcessMaker events are severity 2 although a public exploit is listed, which the severity rule may put at 3; reviewers do not upgrade severity, so both were left as they are."
+}

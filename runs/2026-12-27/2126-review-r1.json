@@ -1,0 +1,40 @@
+{
+  "job": "review-r1",
+  "started_at": "2026-12-27T21:24:00Z",
+  "finished_at": "2026-12-27T21:26:12Z",
+  "model": "claude-sonnet-5-6",
+  "searches": ["\"Forecasting a shifting horizon\" Kaspersky outlines key AI cybersecurity trends for 2027"],
+  "reviewed": [
+    {"id": "orlen-tauron-cyberattacks-poland-lithuania-czechia-2026-12-17", "verdict": "passed", "note": "All 9 sources opened; title, dates, ransomware, breach, attributions and severity match."},
+    {"id": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12", "verdict": "flagged", "note": "Source unreachable: Kaspersky press release gave too many redirects; ITWelt and La Estrella loaded and match."},
+    {"id": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12", "verdict": "passed", "note": "Matches authentik advisory, VulnCheck and CVE record; authentik page has no publication day."},
+    {"id": "jungwon-university-data-leak-2026-12", "verdict": "passed", "note": "Matches Boannews and DailySecu; evidence quotes found."}
+  ],
+  "pages_read": [
+    {"url": "https://therecord.media/poland-orlen-tauron-cyber-incidents-disruptions", "title": "The Record: Orlen and Tauron", "used_in": "orlen-tauron"},
+    {"url": "https://www.ilsole24ore.com/art/raffica-cyberattacchi-polonia-effetti-anche-lituania-e-repubblica-ceca-AJm3whpC", "title": "Il Sole 24 Ore", "used_in": "orlen-tauron"},
+    {"url": "https://energetyka24.com/gospodarka/spolki/atak-na-orlen-mial-zniszczyc-w-tauronie-chodzilo-o-okup-wiceminister-wskazuje-na-rosje", "title": "Energetyka24, 20 December", "used_in": "orlen-tauron"},
+    {"url": "https://nettg.pl/motyka-orlen-wskazal-ze-za-cyberatak-najprawdopodobniej-odpowiada-rosja", "title": "netTG (PAP)", "used_in": "orlen-tauron"},
+    {"url": "https://energetyka24.com/gospodarka/spolki/cyberatak-byl-dobra-nauczka-fafara-przyznaje-nie-odzyskalismy-100-proc-sprawnosci", "title": "Energetyka24, 22 December", "used_in": "orlen-tauron"},
+    {"url": "https://defence24.com/industry/a-cyberattack-a-russian-connection-and-a-lesson-for-orlen-an-expert-assesses-the-companys-response", "title": "Defence24", "used_in": "orlen-tauron"},
+    {"url": "https://stirileprotv.ro/stiri/international/doua-mari-companii-energetice-din-polonia-vizate-de-incidente-cibernetice-ce-se-intampla-la-orlen-si-tauron.html", "title": "Stirile ProTV", "used_in": "orlen-tauron"},
+    {"url": "https://www.lrt.lt/naujienos/eismas/7/3148062/penktadienio-ryta-zinia-is-orlen-lietuvoje-dirba-dar-ne-visos-degalines", "title": "LRT", "used_in": "orlen-tauron"},
+    {"url": "https://life.ru/p/v-litve-vosstanovili-rabotu-vseh-azs-orlen-posle-masshtabnoy-kiberataki", "title": "Life.ru", "used_in": "orlen-tauron"},
+    {"url": "https://itwelt.at/news/cybersicherheitstrends-2027-ki-erleichtert-cyberangriffe-und-erschwert-das-schwachstellenmanagement/", "title": "ITWelt", "used_in": "kaspersky-2027"},
+    {"url": "https://www.laestrella.com.pa/economia/ciberataques-por-encargo-en-2027-los-hackers-podrian-delegar-el-golpe-a-la-ia-AC28193157", "title": "La Estrella de Panama", "used_in": "kaspersky-2027"},
+    {"url": "https://securitymea.com/2026/12/01/kaspersky-outlines-key-ai-cybersecurity-trends-for-2027/", "title": "Security MEA (cross-check only, not added)", "used_in": "kaspersky-2027"},
+    {"url": "https://docs.goauthentik.io/security/advisories/GHSA-55mc-jpww-xm3p/", "title": "authentik advisory", "used_in": "authentik"},
+    {"url": "https://www.vulncheck.com/advisories/authentik-before-2026.5.9-and-2026.8.7-authentication-bypass-via-nginx-forward-auth-path-normalization", "title": "VulnCheck advisory", "used_in": "authentik"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160086", "title": "CVE Program record", "used_in": "authentik"},
+    {"url": "https://www.boannews.com/news/articleView.html?idxno=148246", "title": "Boannews", "used_in": "jungwon"},
+    {"url": "https://www.dailysecu.com/news/articleView.html?idxno=210502", "title": "DailySecu", "used_in": "jungwon"}
+  ],
+  "added": [],
+  "updated": [],
+  "skipped": [],
+  "open_leads": [
+    {"title": "Re-check the Kaspersky 2027 forecast press release", "url": "https://www.kaspersky.com/about/press-releases/forecasting-a-shifting-horizon-kaspersky-outlines-key-ai-cybersecurity-trends-for-2027", "note": "Redirect loop in this run; confirm the 30 November date and forecasts on the page, then clear the flag.", "priority": 3}
+  ],
+  "failed_sites": ["www.kaspersky.com (press release: too many redirects)"],
+  "notes": "One Bash call at the start was refused by the worker guard (expansion inside double quotes); it was replaced by separate plain node calls. build --check passed with existing hygiene warnings."
+}

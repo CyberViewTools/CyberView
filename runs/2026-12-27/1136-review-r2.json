@@ -1,0 +1,27 @@
+{
+  "job": "review",
+  "started_at": "2026-12-27T11:34:13Z",
+  "finished_at": "2026-12-27T11:36:00Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "reviewed": [
+    {"id": "djwoms-useful-hard-coded-key-cve-2026-160162", "verdict": "passed", "note": "Matches the CVE Program record. possible-duplicate is a different project and CVE."},
+    {"id": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12", "verdict": "passed", "note": "Matches the Kaspersky release, ITWelt and La Estrella de Panama. validation is still 'disputed' from an earlier source-unreachable flag; left unchanged."}
+  ],
+  "pages_read": [
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160162", "title": "CVE Program record CVE-2026-160162", "used_in": "djwoms-useful-hard-coded-key-cve-2026-160162"},
+    {"url": "https://www.kaspersky.com/about/press-releases/forecasting-a-shifting-horizon-kaspersky-outlines-key-ai-cybersecurity-trends-for-2027", "title": "Kaspersky press release on 2027 AI trends", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"},
+    {"url": "https://itwelt.at/news/cybersicherheitstrends-2027-ki-erleichtert-cyberangriffe-und-erschwert-das-schwachstellenmanagement/", "title": "ITWelt on Kaspersky forecast", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"},
+    {"url": "https://www.laestrella.com.pa/economia/ciberataques-por-encargo-en-2027-los-hackers-podrian-delegar-el-golpe-a-la-ia-AC28193157", "title": "La Estrella de Panama on Kaspersky forecast", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"}
+  ],
+  "added": [],
+  "updated": [],
+  "skipped": [],
+  "open_leads": [
+    {"title": "Kaspersky 2027 forecast still marked validation 'disputed'", "url": "https://www.kaspersky.com/about/press-releases/forecasting-a-shifting-horizon-kaspersky-outlines-key-ai-cybersecurity-trends-for-2027", "note": "The release loaded this run, so the earlier source-unreachable problem no longer applies. The verify job should settle the validation state.", "priority": "low"},
+    {"title": "Build check fails: authentik event stored twice", "url": "", "note": "events/2026-11 and events/2026-12 both hold authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12. Not in this assignment; not touched.", "priority": "high"},
+    {"title": "Build check fails: status.json is not valid JSON", "url": "", "note": "Workers do not edit status.json; the script or dispatcher needs to fix it.", "priority": "high"}
+  ],
+  "failed_sites": [],
+  "notes": "node scripts/build.mjs --check fails on 2 errors outside this assignment (listed in open_leads). Neither assigned event appears in its errors."
+}

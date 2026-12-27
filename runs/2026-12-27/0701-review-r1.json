@@ -1,0 +1,34 @@
+{
+  "job": "review-r1",
+  "started_at": "2026-12-27T07:01:12Z",
+  "finished_at": "2026-12-27T07:01:12Z",
+  "model": "claude-sonnet-5-6",
+  "reviewed": [
+    {
+      "id": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12",
+      "verdict": "passed",
+      "note": "In scope. Title, summary, plain, exec, action and the 30 November date match the Kaspersky press release (redirect loop on the first try, loaded on retry), ITWelt and La Estrella. Stored validation state 'disputed' (source unreachable) left unchanged for the verify job."
+    }
+  ],
+  "searches": ["Kaspersky \"Forecasting a shifting horizon\" key AI cybersecurity trends for 2027"],
+  "pages_read": [
+    {"url": "https://www.kaspersky.com/about/press-releases/forecasting-a-shifting-horizon-kaspersky-outlines-key-ai-cybersecurity-trends-for-2027", "title": "Kaspersky press release: AI cybersecurity trends for 2027", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"},
+    {"url": "https://itwelt.at/news/cybersicherheitstrends-2027-ki-erleichtert-cyberangriffe-und-erschwert-das-schwachstellenmanagement/", "title": "ITWelt: Cybersicherheitstrends 2027", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"},
+    {"url": "https://www.laestrella.com.pa/economia/ciberataques-por-encargo-en-2027-los-hackers-podrian-delegar-el-golpe-a-la-ia-AC28193157", "title": "La Estrella de Panamá: Kaspersky 2027 predictions", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"},
+    {"url": "https://securitymea.com/2026/12/01/kaspersky-outlines-key-ai-cybersecurity-trends-for-2027/", "title": "Security MEA: Kaspersky Outlines Key AI Cybersecurity Trends for 2027", "used_in": "cross-check only"},
+    {"url": "https://www.kaspersky.com/blog/cybersecurity-trends-2027/58871/", "title": "Kaspersky blog: cybersecurity trends 2027", "used_in": "not used"}
+  ],
+  "added": [],
+  "updated": [],
+  "skipped": [],
+  "open_leads": [
+    {
+      "title": "Build check fails: event id authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12 is stored twice",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-160086",
+      "note": "node scripts/build.mjs --check failed with one error: the same id exists under data/events/2026-11/ and data/events/2026-12/. Not in this reviewer's assignment, so not changed; needs the stale copy resolved.",
+      "priority": "high"
+    }
+  ],
+  "failed_sites": [],
+  "notes": "One refused call: a command starting with 'cd' was refused by the worker guard and was not retried in that form. build.mjs --check did not pass, because of the duplicate authentik file noted in open_leads; validate.mjs found no problems with the assigned event. started_at is the time the log was written; the start of the run was not recorded."
+}

@@ -1,0 +1,26 @@
+{
+  "job": "reviewer",
+  "started_at": null,
+  "finished_at": "2026-12-27T23:28:44Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "reviewed": [
+    {"id": "easypanel-api-missing-authorization-cve-2026-160324-2026-12", "verdict": "passed", "note": "Matches the three CVE records and the 2.32.2 changelog; both evidence quotes found. The shared changelog page with 160310 is not a duplicate."},
+    {"id": "easypanel-containershell-authorization-cve-2026-160307-2026-12", "verdict": "passed", "note": "Matches the CVE record; evidence quote found. Different component from 160308."},
+    {"id": "easypanel-getdockercontainers-authorization-cve-2026-160308-2026-12", "verdict": "passed", "note": "Matches the CVE record. Different component from 160307."}
+  ],
+  "pages_read": [
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160324", "title": "CVE-2026-160324 record", "used_in": "easypanel-api-missing-authorization-cve-2026-160324-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160323", "title": "CVE-2026-160323 record", "used_in": "easypanel-api-missing-authorization-cve-2026-160324-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160321", "title": "CVE-2026-160321 record", "used_in": "easypanel-api-missing-authorization-cve-2026-160324-2026-12"},
+    {"url": "https://easypanel.io/changelog/2-32-2", "title": "Easypanel 2.32.2 changelog", "used_in": "easypanel-api-missing-authorization-cve-2026-160324-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160307", "title": "CVE-2026-160307 record", "used_in": "easypanel-containershell-authorization-cve-2026-160307-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160308", "title": "CVE-2026-160308 record", "used_in": "easypanel-getdockercontainers-authorization-cve-2026-160308-2026-12"}
+  ],
+  "added": [],
+  "updated": [],
+  "skipped": [],
+  "open_leads": [],
+  "failed_sites": [],
+  "notes": "CVE records were read through the CVE Program API; the cve.org pages cited by the events were not opened. The worker guard refused one command (a shell loop with expansion in double quotes); the same node scripts were then run one by one. A first build --check failed because authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12 was stored under both events/2026-11 and events/2026-12 (not in this assignment, not touched by this reviewer); a later build --check passed. Start time was not recorded."
+}

@@ -1,0 +1,25 @@
+{
+ "job": "review-r1",
+ "started_at": "2026-12-27T03:16:33Z",
+ "finished_at": "2026-12-27T03:17:26Z",
+ "model": "claude-sonnet-5-6",
+ "searches": [],
+ "reviewed": [
+  {"id": "lightdash-query-builder-redos-cve-2026-160138-2026-12", "verdict": "corrected", "note": "plain wording went beyond the CVE record (data tool, slows it down); surface set to web-app, inferred."},
+  {"id": "super-agent-party-cve-2026-160136-extension-api-auth-2026-12", "verdict": "corrected", "note": "limited to direct Docker deployments as the researcher states; gist publication day added; 0,0 pin removed; surface web-app."},
+  {"id": "hilokal-backup-files-member-data-breach-2026-12", "verdict": "corrected", "note": "summary now includes the trainer applicant data that plain and exec already named."}
+ ],
+ "pages_read": [
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160138", "title": "CVE-2026-160138 record", "used_in": "lightdash-query-builder-redos-cve-2026-160138-2026-12"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160136", "title": "CVE-2026-160136 record", "used_in": "super-agent-party-cve-2026-160136-extension-api-auth-2026-12"},
+  {"url": "https://gist.github.com/raster0x2a/ef1951c777c4a24c571e7fb4b088ed43", "title": "Unauthenticated extension-management API report", "used_in": "super-agent-party-cve-2026-160136-extension-api-auth-2026-12"},
+  {"url": "https://gist.github.com/raster0x2a/ef1951c777c4a24c571e7fb4b088ed43/revisions", "title": "Gist revision dates", "used_in": "super-agent-party-cve-2026-160136-extension-api-auth-2026-12"},
+  {"url": "https://www.dailysecu.com/news/articleView.html?idxno=210518", "title": "Daily Security report on the Hilokal notice", "used_in": "hilokal-backup-files-member-data-breach-2026-12"}
+ ],
+ "added": [],
+ "updated": ["lightdash-query-builder-redos-cve-2026-160138-2026-12", "super-agent-party-cve-2026-160136-extension-api-auth-2026-12", "hilokal-backup-files-member-data-breach-2026-12"],
+ "skipped": [],
+ "open_leads": [],
+ "failed_sites": ["api.github.com (HTTP 403 on the gist lookup; the public gist revisions page was used instead)"],
+ "notes": "The CVE records were read through the CVE Program API (same record as the cited cve.org pages). The worker guard refused one command (a shell loop with expansion in double quotes); the commands were then run one by one. started_at is the first clock reading taken in this run, not the true start. build.mjs --check passed."
+}

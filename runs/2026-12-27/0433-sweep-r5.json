@@ -1,0 +1,50 @@
+{
+  "job": "sweep-r5",
+  "started_at": "2026-12-27T04:33:45Z",
+  "finished_at": "2026-12-27T04:34:33Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "New Zealand Police statement cyber attack externally provided system Matt Winter Christmas Eve 2026",
+    "NZ Police media release hackers retrieved information vendor system National Cyber Security Centre December 2026"
+  ],
+  "pages_read": [
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-160146",
+      "title": "CVE Program record for CVE-2026-160146",
+      "used_in": null
+    },
+    {
+      "url": "https://www.1news.co.nz/2026/12/27/hackers-retrieve-information-in-attack-on-police-system/",
+      "title": "Hackers 'retrieve information' in attack on police system",
+      "used_in": null
+    }
+  ],
+  "added": [],
+  "updated": [],
+  "skipped": [
+    {
+      "title": "b0e9d206 CVE-2026-160146 DoraCMS path traversal",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-160146",
+      "reason": "Medium rating, needs a low-privilege login, niche CMS, no exploitation or urgent notice found in the record. The record does say an exploit is public; kept off as a minor item, consistent with an earlier run's closure."
+    },
+    {
+      "title": "2e5cc717 Hackers 'retrieve information' in attack on police system",
+      "url": "https://www.1news.co.nz/2026/12/27/hackers-retrieve-information-in-attack-on-police-system/",
+      "reason": "Already on file: nz-police-external-system-attack-2026-12 (confirmed)."
+    },
+    {
+      "title": "bd7942e7 AI-assisted attack on Chinese payment accounts (Bloomberg Japan, citing Caixin)",
+      "url": "https://www.bloomberg.com/jp/news/articles/2026-12-27/TQOP9KT3BZLT00",
+      "reason": "Already on file: china-payment-firms-ai-assisted-direct-bank-link-breach-2026-12. The headline credits Caixin, the event's existing original source; Bloomberg page answered 403."
+    }
+  ],
+  "open_leads": [],
+  "failed_sites": [
+    "rnz.co.nz (403)",
+    "bloomberg.com/jp (403)",
+    "github.com/zast-ai/vulnerability-reports (403)"
+  ],
+  "notes": "The first story was closed last because it needed a page read. Note for the dispatcher: node scripts/build.mjs --check reported 'status.json: not valid JSON'; data/status.json holds unresolved merge conflict markers (line 2 '<<<<<<< Updated upstream', line 761 '=======', line 1030 '>>>>>>> Stashed changes'); it needs fixing before the build can pass. This worker did not edit it. The worker guard refused one call that chained the build check and the run list with an output redirection; the build check was then run on its own, without redirection, as step 7 prescribes. No event files written by this worker. The 1News page also carries the police story and could be added to nz-police-external-system-attack-2026-12 (single_source, Xinhua only); it relays the same RNZ report.",
+  "worker_role": "researcher-deep",
+  "worker_model": "sonnet"
+}

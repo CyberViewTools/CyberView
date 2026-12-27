@@ -1,0 +1,54 @@
+{
+  "job": "sweep-r2",
+  "started_at": "2026-12-27T10:56:32Z",
+  "finished_at": "2026-12-27T10:57:40Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "\"R&M International\" LLC data breach notice 2026 attorney general",
+    "\"R&M International\" notice of data security incident statement",
+    "DJWOMS useful CVE-2026-160162 hard-coded key auth settings.py advisory",
+    "DJWOMS/useful GitHub issue hard-coded SECRET_KEY auth settings.py"
+  ],
+  "pages_read": [
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-158677",
+      "title": "CVE Program record CVE-2026-158677",
+      "used_in": "closed, not written"
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-160162",
+      "title": "CVE Program record CVE-2026-160162",
+      "used_in": "djwoms-useful-hard-coded-key-cve-2026-160162"
+    },
+    {
+      "url": "https://www.almeidalawgroup.com/data-breach-news/rm-international-llc-data-breach-investigation/",
+      "title": "R&M International LLC Data Breach Investigation (law-firm lead page)",
+      "used_in": "pointer only, not cited"
+    }
+  ],
+  "added": [
+    "djwoms-useful-hard-coded-key-cve-2026-160162"
+  ],
+  "updated": [],
+  "skipped": [
+    {
+      "title": "CVE-2026-158677 Cozy Blocks plugin < 2.2.35 XSS",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-158677",
+      "reason": "CISA exploitation 'none', no public exploit code or urgent notice in the record, plugin not shown as widely used"
+    },
+    {
+      "title": "R&M International LLC data breach",
+      "url": "https://www.almeidalawgroup.com/data-breach-news/rm-international-llc-data-breach-investigation/",
+      "reason": "older than the map window: the lead page dates the company notice 14 December 2026; official pages answered 403, so the notice itself was not read"
+    }
+  ],
+  "open_leads": [],
+  "failed_sites": [
+    "https://www.mass.gov/doc/2026-2295-rm-international-llc/download (403)",
+    "https://ago.vermont.gov/categories/security-breach-notices (403)",
+    "https://github.com/DJWOMS/useful (403)"
+  ],
+  "notes": "The worker guard refused one Bash call that wrote the DJWOMS event with a heredoc (redirection not allowed); the file was then written with the Write tool under data/, and validate/flags were run separately. review.mjs flags: 'no-cve-meta' (the feeds job fills it) and 'possible-duplicate' with case-auto-hub-hard-coded-key-cve-2026-160158, which is a different project and CVE, so not a duplicate. build.mjs --check FAILED on a file this run did not write: id authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12 is stored twice (events/2026-11/ and events/2026-12/). Left unchanged, as workers touch only their own event files; it needs fixing before the build can pass. No error names the event written here.",
+  "worker_role": "researcher-deep",
+  "worker_model": "sonnet"
+}

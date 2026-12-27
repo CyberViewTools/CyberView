@@ -1,0 +1,56 @@
+{
+  "job": "followup",
+  "started_at": "2026-12-27T19:43:23Z",
+  "finished_at": "2026-12-27T19:43:59Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "CVE-2026-98432 Linux kernel TCP use-after-free exploited OR patch OR advisory December 2026",
+    "HarnessRouter CVE-2026-159334 default credentials 0.44.5"
+  ],
+  "pages_read": [
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-98432",
+      "title": "CVE Program record CVE-2026-98432",
+      "used_in": "google-project-zero-linux-tcp-cve-2026-98432-no-mptcp-2026-12"
+    },
+    {
+      "url": "https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0020",
+      "title": "Security Advisory (only the title loaded)",
+      "used_in": ""
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-159334",
+      "title": "CVE Program record CVE-2026-159334",
+      "used_in": "harnessrouter-console-default-credentials-cve-2026-159334-2026-12"
+    }
+  ],
+  "added": [],
+  "updated": [],
+  "unchanged_checked": [
+    {
+      "id": "google-project-zero-linux-tcp-cve-2026-98432-no-mptcp-2026-12",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-98432"
+    },
+    {
+      "id": "harnessrouter-console-default-credentials-cve-2026-159334-2026-12",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-159334"
+    }
+  ],
+  "unfinished": [],
+  "skipped": [],
+  "open_leads": [
+    {
+      "title": "HarnessRouter v0.44.5 release notes and advisory GHSA-r37g-f5m3-523c",
+      "url": "https://github.com/HarnessRouter/harnessrouter/releases/tag/v0.44.5",
+      "note": "Answered 403 in this run, so the project's own text is still unread.",
+      "priority": "low"
+    }
+  ],
+  "failed_sites": [
+    "github.com/HarnessRouter (403)",
+    "psirt.global.sonicwall.com (page body did not load)"
+  ],
+  "notes": "Followed up 2 assigned events; neither changed. CVE-2026-98432 record (last updated 2026-12-23) carries CISA's SSVC entry with exploitation 'none', consistent with the event's statement that no attacks using the route have been reported. No related story in fuse.mjs list; the searches showed nothing newer that changes either record. One worker-guard refusal: a fuse.mjs list call that redirected output to /tmp; not retried with redirection, the list was then run without it.",
+  "worker_role": "followup",
+  "worker_model": "sonnet"
+}

@@ -1,0 +1,28 @@
+{
+ "job": "reviewer",
+ "started_at": "2026-12-27T12:30:00Z",
+ "finished_at": "2026-12-27T12:35:00Z",
+ "model": "claude-sonnet-5-6",
+ "searches": [],
+ "pages_read": [
+  {"url": "https://www.kaspersky.com/about/press-releases/forecasting-a-shifting-horizon-kaspersky-outlines-key-ai-cybersecurity-trends-for-2027", "title": "Kaspersky 2027 AI cybersecurity forecast", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"},
+  {"url": "https://itwelt.at/news/cybersicherheitstrends-2027-ki-erleichtert-cyberangriffe-und-erschwert-das-schwachstellenmanagement/", "title": "ITWelt on the 2027 forecast", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"},
+  {"url": "https://www.laestrella.com.pa/economia/ciberataques-por-encargo-en-2027-los-hackers-podrian-delegar-el-golpe-a-la-ia-AC28193157", "title": "La Estrella de Panama on the 2027 forecast", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"},
+  {"url": "https://www.newsis.com/view/NISX20261227_0003924985", "title": "Newsis on the A Twosome Place employee data leak", "used_in": "a-twosome-place-employee-data-leak-lg-cns-gcss-2026-12"},
+  {"url": "https://atolltimes.mv/post/news/18084", "title": "Atoll Times on fake flat allocation list links", "used_in": "maldives-police-hulhumale-flat-list-phishing-warning-2026-12"}
+ ],
+ "reviewed": [
+  {"id": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12", "verdict": "passed", "note": "Matches the Kaspersky release (loaded this time), ITWelt and La Estrella de Panama."},
+  {"id": "a-twosome-place-employee-data-leak-lg-cns-gcss-2026-12", "verdict": "passed", "note": "Matches the Newsis article; evidence quote found word for word."},
+  {"id": "maldives-police-hulhumale-flat-list-phishing-warning-2026-12", "verdict": "corrected", "note": "Attribution: a sentence credited to police is the article's own; summary fixed and correction file added."}
+ ],
+ "added": [],
+ "updated": ["maldives-police-hulhumale-flat-list-phishing-warning-2026-12"],
+ "skipped": [],
+ "open_leads": [
+  {"title": "Build check fails: authentik CVE-2026-160086 event stored twice", "url": "", "note": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12 exists in both data/events/2026-11 and data/events/2026-12. Not in this assignment, so not changed; node scripts/build.mjs --check fails until one file is removed or moved.", "priority": "high"},
+  {"title": "Kaspersky 2027 forecast still marked disputed", "url": "https://www.kaspersky.com/about/press-releases/forecasting-a-shifting-horizon-kaspersky-outlines-key-ai-cybersecurity-trends-for-2027", "note": "The validation note says the press release was unreachable; it loaded in this run and supports the 30 November date. The review passed, but the validation state and note were not changed.", "priority": "low"}
+ ],
+ "failed_sites": [],
+ "notes": "The worker guard refused one command that piped the build check into scripts/none.mjs (not a worker script); it was not retried. build.mjs --check did not pass: one error, the duplicate authentik id above, outside the assigned events. validate.mjs reported no problems on the assigned events that were checked after review."
+}

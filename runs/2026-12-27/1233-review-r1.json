@@ -1,0 +1,26 @@
+{
+ "job": "review-r1",
+ "started_at": "2026-12-27T12:33:08Z",
+ "finished_at": "2026-12-27T12:34:35Z",
+ "model": "claude-sonnet-5-6",
+ "searches": [],
+ "reviewed": [
+  {"id": "nrao-internet-facing-services-offline-2026-12", "verdict": "passed", "note": "Title, date, timeline, outage, advice and quotes match the ALMA notice and the visible opening of SpaceNews."},
+  {"id": "hamagakuen-mypage-unauthorized-access-2026-12", "verdict": "corrected", "note": "Stronger than the source and action advice: exec facts added to the summary; action follows the notice wording."},
+  {"id": "credit-saison-monitoring-system-unauthorized-access-2026-12", "verdict": "corrected", "note": "Stronger than the source: use of the built-in ID is the company's presumption, now said so in summary and exec; correction file added."}
+ ],
+ "pages_read": [
+  {"url": "https://almascience.eso.org/news/temporary-changes-to-some-alma-services", "title": "Temporary changes to some ALMA services", "used_in": "nrao-internet-facing-services-offline-2026-12"},
+  {"url": "https://spacenews.com/radio-astronomy-observatory-disconnects-systems-from-the-internet-citing-cybersecurity-concerns/", "title": "Radio astronomy observatory disconnects systems from the internet, citing cybersecurity concerns", "used_in": "nrao-internet-facing-services-offline-2026-12"},
+  {"url": "https://www.hamagakuen.co.jp/member/press/press-39837", "title": "Hamagakuen notice", "used_in": "hamagakuen-mypage-unauthorized-access-2026-12"},
+  {"url": "https://www.saisoncard.co.jp/customer-support/information/20261227", "title": "Credit Saison notice", "used_in": "credit-saison-monitoring-system-unauthorized-access-2026-12"}
+ ],
+ "added": [],
+ "updated": ["hamagakuen-mypage-unauthorized-access-2026-12", "credit-saison-monitoring-system-unauthorized-access-2026-12"],
+ "skipped": [],
+ "open_leads": [
+  {"title": "Build check fails: authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12 is stored twice", "url": "https://github.com/CyberViewTools/CyberView", "note": "The same id is in data/events/2026-11/ and data/events/2026-12/. Not in this reviewer's assignment, so left unchanged.", "priority": "high"}
+ ],
+ "failed_sites": [],
+ "notes": "node scripts/build.mjs --check fails on one error outside this assignment (duplicate authentik id); validate.mjs reports no problems on the assigned events. The worker guard refused one build-check call that used redirection and a pipe; it was not retried in that form. SpaceNews is paywalled: only its opening paragraph was read."
+}

@@ -1,0 +1,62 @@
+{
+  "job": "updater",
+  "batch": "u1",
+  "started_at": "2026-12-27T11:56:02Z",
+  "finished_at": "2026-12-27T11:57:30Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "pages_read": [
+    {
+      "url": "https://news.mtn.co.kr/article/2026122715002336408",
+      "title": "MTN report on the Toss employee data leak",
+      "used_in": "toss-affiliate-partner-employee-data-leak-security-vendor-2026-12"
+    },
+    {
+      "url": "https://toss.im/notices/26426",
+      "title": "Toss notice",
+      "used_in": "toss-affiliate-partner-employee-data-leak-security-vendor-2026-12"
+    },
+    {
+      "url": "https://www.boannews.com/news/articleView.html?idxno=148253",
+      "title": "Boannews",
+      "used_in": "toss-affiliate-partner-employee-data-leak-security-vendor-2026-12"
+    },
+    {
+      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210519",
+      "title": "Dailysecu",
+      "used_in": "toss-affiliate-partner-employee-data-leak-security-vendor-2026-12"
+    },
+    {
+      "url": "https://www.hankyung.com/article/2026122741101",
+      "title": "Hankyung",
+      "used_in": "toss-affiliate-partner-employee-data-leak-security-vendor-2026-12"
+    },
+    {
+      "url": "https://www.thelec.kr/news/articleView.html?idxno=67411",
+      "title": "The Elec",
+      "used_in": "toss-affiliate-partner-employee-data-leak-security-vendor-2026-12"
+    }
+  ],
+  "added": [],
+  "updated": [
+    {
+      "id": "toss-affiliate-partner-employee-data-leak-security-vendor-2026-12",
+      "what": "Added to the summary that Toss says it revoked the key, cut the vendor integration and reported to authorities (Toss notice); added MTN as a source."
+    }
+  ],
+  "unchanged": [],
+  "unrelated": [],
+  "skipped": [],
+  "open_leads": [
+    {
+      "title": "Build fails: authentik CVE-2026-160086 event stored twice",
+      "url": "",
+      "note": "data/events/2026-11/ and data/events/2026-12/ both hold authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12.json; node scripts/build.mjs --check fails on it. Not in this worker's assignment, so left as is.",
+      "priority": "high"
+    }
+  ],
+  "failed_sites": [],
+  "notes": "validate.mjs and review.mjs flags are clean for the updated event. build.mjs --check did not pass: one error, the duplicate authentik id above, unrelated to this update. The MTN page says Toss learned of the incident on the 27th at 17:02, later than its own publication time; the Toss notice says the 24th, so MTN's date was not used. The worker guard refused one command (a redirection to a file in /tmp that was not needed); it was not retried.",
+  "worker_role": "updater",
+  "worker_model": "sonnet"
+}

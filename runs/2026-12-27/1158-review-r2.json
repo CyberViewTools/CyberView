@@ -1,0 +1,27 @@
+{
+  "job": "reviewer",
+  "started_at": "2026-12-27T11:54:00Z",
+  "finished_at": "2026-12-27T11:58:30Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "reviewed": [
+    {"id": "nasa-cryptolib-cve-2026-158087-158088-claims-2026-12", "verdict": "passed", "note": "Matches both CVE Program records; claim, severity 1."},
+    {"id": "international-bank-of-tajikistan-mass-cyberattack-2026-12", "verdict": "passed", "note": "Matches Izvestia and Giport (citing TASS)."},
+    {"id": "samsung-ds-partner-hack-personal-data-pipc-probe-2026-12", "verdict": "corrected", "note": "Validation: duplicate of samsung-cloud-partner-document-leak-2026-12; marked duplicate_of and Newsway merged into the earlier record, which now gives about 53 hours (NewDaily) and about 51 (Newsway)."}
+  ],
+  "pages_read": [
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-158087", "title": "CVE Program record CVE-2026-158087", "used_in": "nasa-cryptolib-cve-2026-158087-158088-claims-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-158088", "title": "CVE Program record CVE-2026-158088", "used_in": "nasa-cryptolib-cve-2026-158087-158088-claims-2026-12"},
+    {"url": "https://iz.ru/2226695/2026-12-26/rossiiskie-turisty-stolknulis-s-ogranicheniiami-dostupa-k-dengam-iz-za-banka-ibt", "title": "Izvestia on the IBT cyberattack", "used_in": "international-bank-of-tajikistan-mass-cyberattack-2026-12"},
+    {"url": "https://giport.ru/news/economic-news/ibt-vosstanovil-dostup-k-prilozheniyu-posle-massovoj-kiberataki", "title": "Giport on IBT restoring its app", "used_in": "international-bank-of-tajikistan-mass-cyberattack-2026-12"},
+    {"url": "https://www.newsway.co.kr/news/view?ud=2026122719301775677", "title": "Newsway on the Samsung chip division leak", "used_in": "samsung-cloud-partner-document-leak-2026-12"}
+  ],
+  "added": [],
+  "updated": ["samsung-cloud-partner-document-leak-2026-12", "samsung-ds-partner-hack-personal-data-pipc-probe-2026-12"],
+  "skipped": [],
+  "open_leads": [
+    {"title": "Build check fails: authentik event stored twice", "url": "", "note": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12 exists in both data/events/2026-11 and data/events/2026-12. Not in this reviewer's assignment; left unchanged.", "priority": "high"}
+  ],
+  "failed_sites": [],
+  "notes": "The correction file 2026-12-27-samsung-cloud-partner-document-leak-2026-12.json already held a note from an earlier review and was first overwritten by mistake; its earlier text was restored from site/data/bundle.json and the new change appended. The earlier Samsung record was not given a new review verdict because it is not in this assignment. build.mjs --check still failed at the end of the run on the authentik duplicate id. The worker guard refused one Bash call that piped the build output into another script (redirection not allowed); it was not retried in that form."
+}

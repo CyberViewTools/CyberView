@@ -1,0 +1,28 @@
+{
+  "job": "review-r3",
+  "started_at": null,
+  "finished_at": "2026-12-27T11:57:12Z",
+  "model": "claude-sonnet-5-6",
+  "reviewed": [
+    {"id": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12", "verdict": "passed", "note": "Kaspersky release loaded this run and supports the 30 November date; ITWelt supports the summary."},
+    {"id": "zikida-cloud-personal-data-leak-2026-12", "verdict": "passed", "note": "Matches the Dailysecu article, including the website notice, containment and report."},
+    {"id": "bank-of-cyprus-suspends-services-suspicious-activity-2026-12", "verdict": "passed", "note": "Matches Cyprus Mail and Albeu."}
+  ],
+  "searches": [],
+  "pages_read": [
+    {"url": "https://www.kaspersky.com/about/press-releases/forecasting-a-shifting-horizon-kaspersky-outlines-key-ai-cybersecurity-trends-for-2027", "title": "Kaspersky 2027 AI cybersecurity trends release", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"},
+    {"url": "https://itwelt.at/news/cybersicherheitstrends-2027-ki-erleichtert-cyberangriffe-und-erschwert-das-schwachstellenmanagement/", "title": "ITWelt on Kaspersky 2027 forecast", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"},
+    {"url": "https://www.dailysecu.com/news/articleView.html?idxno=210527", "title": "Dailysecu on ZIKIDA leak", "used_in": "zikida-cloud-personal-data-leak-2026-12"},
+    {"url": "https://cyprus-mail.com/2026/12/27/bank-of-cyprus-suspends-services-after-suspected-cyberattack", "title": "Cyprus Mail on Bank of Cyprus", "used_in": "bank-of-cyprus-suspends-services-suspicious-activity-2026-12"},
+    {"url": "https://albeu.com/lajme/bota/banka-e-qipros-nderpret-perkohesisht-disa-sherbime-pas-zbulimit-te-aktivitetit-te-dyshimte/1156323/", "title": "Albeu on Bank of Cyprus", "used_in": "bank-of-cyprus-suspends-services-suspicious-activity-2026-12"}
+  ],
+  "added": [],
+  "updated": [],
+  "skipped": [],
+  "open_leads": [
+    {"title": "Build check fails: event id stored twice (authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12)", "url": "", "note": "The same id is in data/events/2026-11 and data/events/2026-12. Outside this reviewer's assignment, so not changed. node scripts/build.mjs --check does not pass until one is resolved.", "priority": "high"},
+    {"title": "Kaspersky 2027 forecast still shows validation state 'disputed'", "url": "https://www.kaspersky.com/about/press-releases/forecasting-a-shifting-horizon-kaspersky-outlines-key-ai-cybersecurity-trends-for-2027", "note": "The validation note says the release could not be loaded; it loaded in this run and the review passed. Validation was left as it is because a reviewer does not raise confidence.", "priority": "low"}
+  ],
+  "failed_sites": [],
+  "notes": "Worker guard refused two calls: a shell loop with expansion in double quotes (the reads were then run one command per event) and a build check with redirection (the plain assigned build check was run instead). One build check also stopped on a temporary file that disappeared mid-read, probably another worker writing; the next run completed and reported only the duplicate id as an error."
+}

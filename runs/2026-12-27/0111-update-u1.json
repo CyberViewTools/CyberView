@@ -1,0 +1,62 @@
+{
+  "job": "update-u1",
+  "started_at": "2026-12-27T01:10:00Z",
+  "finished_at": "2026-12-27T01:11:41Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "pages_read": [
+    {
+      "url": "https://dev.to/phuongto/docker-pull-adminerlatest-patched-nothing-check-the-version-inside-your-container-599i",
+      "title": "docker pull adminer:latest patched nothing",
+      "used_in": "adminer-preauth-rce-ghsa-ppcf-545x-q33p-2026-12"
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html",
+      "title": "Adminer fixes critical pre-auth RCE",
+      "used_in": "adminer-preauth-rce-ghsa-ppcf-545x-q33p-2026-12"
+    },
+    {
+      "url": "https://www.adminer.org/en/",
+      "title": "Adminer",
+      "used_in": "adminer-preauth-rce-ghsa-ppcf-545x-q33p-2026-12"
+    },
+    {
+      "url": "https://packagist.org/packages/vrana/adminer/advisories",
+      "title": "vrana/adminer advisories",
+      "used_in": "adminer-preauth-rce-ghsa-ppcf-545x-q33p-2026-12"
+    },
+    {
+      "url": "https://hub.docker.com/v2/repositories/library/adminer/tags/latest",
+      "title": "Docker Hub adminer latest tag",
+      "used_in": "check only, not cited"
+    }
+  ],
+  "added": [],
+  "updated": [
+    {
+      "id": "adminer-preauth-rce-ghsa-ppcf-545x-q33p-2026-12",
+      "what": "Docker latest tag still served affected 6.3.2 early on 27 December, attributed to a DEV Community post; replaces the 25 December tag statement in summary and exec."
+    }
+  ],
+  "unchanged": [],
+  "unrelated": [],
+  "skipped": [],
+  "open_leads": [
+    {
+      "title": "Adminer official Docker latest tag not yet rebuilt",
+      "url": "https://hub.docker.com/v2/repositories/library/adminer/tags/latest",
+      "note": "Docker Hub showed latest last updated 2026-12-21 when read on 27 December; recheck and update the event once the tag carries 6.3.4.",
+      "priority": "medium"
+    },
+    {
+      "title": "Adminer second advisory: dump import runs table-row text as SQL (High, up to 6.3.3)",
+      "url": "https://packagist.org/packages/vrana/adminer/advisories",
+      "note": "Seen while checking sources; not part of this assignment.",
+      "priority": "low"
+    }
+  ],
+  "failed_sites": [],
+  "notes": "The worker guard refused one Bash call (a script written by shell redirection, then run). It was not repeated; the event file was edited with the editor instead. No correction file: the 25 December statement was not wrong.",
+  "worker_role": "updater-deep",
+  "worker_model": "sonnet"
+}

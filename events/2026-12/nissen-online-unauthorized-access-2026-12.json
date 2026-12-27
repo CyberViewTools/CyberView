@@ -1,9 +1,9 @@
 {
-  "title": "Nissen reports unauthorized access to its Nissen Online shop and leak of some customers' personal information",
+  "title": "Nissen says personal information of 10,012 people leaked from its Nissen Online mail-order site",
   "category": "incident",
-  "date": "2026-12-14",
-  "date_note": "Security NEXT's article is dated 14 December and is the only page read; it gives no earlier disclosure day.",
-  "time_basis": "published",
+  "date": "2026-12-09",
+  "date_note": "Nissen's notice, updated 25 December, gives 9 December as the date of its first report.",
+  "time_basis": "reported",
   "status": "confirmed",
   "severity": 2,
   "org": "Nissen",
@@ -11,24 +11,42 @@
   "place": "Japan",
   "lat": 36.2,
   "lng": 138.25,
-  "geo_basis": "country only; the article names no city",
+  "geo_basis": "country only; the pages read name no city",
   "pin_type": "country",
   "actor": "",
-  "attack": [
-    "unauthorized access"
-  ],
+  "attack": ["unauthorized access"],
   "products": [],
   "cves": [],
-  "tags": [
-    "data-breach"
+  "tags": ["data-breach"],
+  "records_affected": 10012,
+  "summary": "Nissen said on 25 December that personal information of 10,012 people leaked from its Nissen Online site through abuse of some site functions. It affects some customers who browsed while logged in between 26 November and 8 December. Data includes names, addresses, birth dates, email addresses, partial card details and, for 4,670 people, authentication tokens. Nissen says full card numbers and security codes did not leak.",
+  "plain": "Nissen says personal information of 10,012 people, including some card details, leaked from its online shop. Full card numbers and security codes did not leak.",
+  "exec": "Nissen puts its online shop leak at 10,012 people and says it has blocked the access route and invalidated the affected tokens.",
+  "action": "Nissen asks customers to delete suspicious emails or texts without opening links or attachments, and to contact their card company about any charges they do not recognize.",
+  "evidence": [
+    {
+      "url": "https://www.nissen.co.jp/oshirase/261208/",
+      "quote": "漏えいした情報および対象人数（2026年12月25日時点　合計10,012名）"
+    },
+    {
+      "url": "https://www.nissen.co.jp/oshirase/261208/",
+      "quote": "【4,670名】"
+    }
   ],
-  "summary": "Security NEXT reports that Nissen disclosed unauthorized access to its mail-order site Nissen Online that leaked some customers' personal information. According to the article, the cause was abuse of some site functions, the data includes names, contact details, dates of birth, part of a card number with expiry date and cardholder name, and Nissen is still investigating the scope and number of people affected.",
-  "plain": "Security NEXT reports that Nissen said its online shop was accessed without authorization and some customers' personal information leaked. Nissen is still investigating how many people are affected.",
-  "exec": "Per Security NEXT, Nissen says some customers' personal and partial card data leaked; the number affected is still under investigation.",
-  "evidence": [],
-  "action": "No action needed; for awareness. Per Security NEXT, Nissen will notify affected customers by email as they are identified.",
-  "source_tier": "established",
+  "source_tier": "primary",
   "sources": [
+    {
+      "name": "Nissen",
+      "url": "https://www.nissen.co.jp/oshirase/261208/",
+      "published": "2026-12-25",
+      "read_depth": "full"
+    },
+    {
+      "name": "Cybersecurity.com (Japan)",
+      "url": "https://cybersecurity-jp.com/news/121683",
+      "published": "2026-12-27",
+      "read_depth": "full"
+    },
     {
       "name": "Security NEXT",
       "url": "https://www.security-next.com/194015",
@@ -36,22 +54,14 @@
     }
   ],
   "validation": {
-    "state": "single_source",
-    "checked_at": "2026-12-14T17:51:54Z",
-    "note": "Only Security NEXT, relaying Nissen's disclosure, was read; Nissen's own notice was not found. Two searches (Japanese and English) found no second publisher or original."
+    "state": "corroborated",
+    "checked_at": "2026-12-27T01:11:12Z",
+    "note": "Nissen's own notice (primary), with Cybersecurity.com (Japan) reporting the second report; Security NEXT covered the first disclosure."
   },
-  "sectors": {
-    "values": [
-      "commercial-facilities"
-    ],
-    "basis": "inferred"
-  },
-  "surface": {
-    "value": "web-app",
-    "basis": "inferred"
-  },
+  "sectors": {"values": ["commercial-facilities"], "basis": "inferred"},
+  "surface": {"value": "web-app", "basis": "inferred"},
   "first_seen": "2026-12-14T17:51:54Z",
-  "updated_at": "2026-12-14T17:51:54Z",
+  "updated_at": "2026-12-27T01:11:12Z",
   "review": {
     "state": "passed",
     "at": "2026-12-14T17:56:03Z",

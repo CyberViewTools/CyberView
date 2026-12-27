@@ -24,9 +24,9 @@
   "geo_basis": "software flaw; no location stated",
   "pin_type": "none",
   "actor": "",
-  "summary": "Adminer released version 6.3.4 to close a critical flaw that let a visitor without an account run code on the server, The Hacker News reports. The maintainer rates it 9.8 out of 10; releases through 6.3.3 are affected. The published attack needs four conditions, including the pdo_pgsql driver. Its advisory includes a working proof of concept, and the official Docker image's latest tag still pointed at affected 6.3.2 on 25 December, the report says.",
+  "summary": "Adminer released version 6.3.4 to close a critical flaw that let a visitor without an account run code on the server, The Hacker News reports. The maintainer rates it 9.8 out of 10; releases through 6.3.3 are affected. The published attack needs four conditions, including the pdo_pgsql driver, and the advisory includes a working proof of concept. The official Docker latest tag still served affected 6.3.2 early on 27 December, a DEV Community post says.",
   "plain": "A critical flaw in Adminer let someone without an account run code on its server under certain conditions. Version 6.3.4 fixes it. The advisory includes a working example of the attack.",
-  "exec": "Critical Adminer flaw with a published proof of concept; the official Docker image's latest tag still pointed at an affected release on 25 December, The Hacker News says.",
+  "exec": "Critical Adminer flaw with a published proof of concept; the official Docker image's latest tag still served an affected release early on 27 December, a DEV Community post says.",
   "action": "The Hacker News advises replacing the deployed PHP file with 6.3.4 or later and removing old copies; on Docker, check the version inside the running container; until patched, restrict access to the login page. The advisory it quotes says the login-ip plugin does not stop the attack.",
   "impact": "",
   "products": [
@@ -55,6 +55,11 @@
       "name": "The Hacker News",
       "url": "https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html",
       "published": "2026-12-25"
+    },
+    {
+      "name": "DEV Community",
+      "url": "https://dev.to/phuongto/docker-pull-adminerlatest-patched-nothing-check-the-version-inside-your-container-599i",
+      "published": "2026-12-27"
     }
   ],
   "evidence": [
@@ -63,18 +68,18 @@
       "quote": "Its maintainer rates the flaw 9.8 out of 10 in a security advisory published today"
     },
     {
-      "url": "https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html",
-      "quote": "Shortly after 3:30 p.m. UTC today, the image's latest tag still pointed at 6.3.2, an affected release"
+      "url": "https://dev.to/phuongto/docker-pull-adminerlatest-patched-nothing-check-the-version-inside-your-container-599i",
+      "quote": "at our check on 27 Dec 00:19 UTC, the official Docker `latest` tag still delivered the vulnerable 6.3.2 image"
     }
   ],
   "source_tier": "primary",
   "validation": {
     "state": "corroborated",
     "checked_at": "2026-12-25T17:43:41Z",
-    "note": "Packagist lists the maintainer's critical advisory (GHSA-ppcf-545x-q33p, versions up to 6.3.3); The Hacker News reports it independently; adminer.org shows 6.3.4 dated 25 December. The GitHub advisory page refused the reader."
+    "note": "Packagist lists the maintainer's critical advisory (GHSA-ppcf-545x-q33p, versions up to 6.3.3); The Hacker News reports it independently; adminer.org shows 6.3.4 dated 25 December. The GitHub advisory page refused the reader. The 27 December state of the Docker latest tag is from one DEV Community post."
   },
   "first_seen": "2026-12-25T17:43:41Z",
-  "updated_at": "2026-12-25T20:27:15Z",
+  "updated_at": "2026-12-27T01:11:11Z",
   "review": {
     "state": "passed",
     "at": "2026-12-25T20:33:10Z",

@@ -1,0 +1,31 @@
+{
+ "job": "review",
+ "started_at": null,
+ "finished_at": "2026-12-27T08:21:06Z",
+ "model": "claude-sonnet-5-6",
+ "searches": [],
+ "reviewed": [
+  {"id": "gacwr-openuba-hard-coded-key-cve-2026-160155", "verdict": "passed", "note": "Matches the CVE Program record. The possible-duplicate flag is a different product and CVE."},
+  {"id": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12", "verdict": "passed", "note": "Content matches all three sources. validation is still 'disputed' with an old unreachable-source note."},
+  {"id": "saturnswap-server-provider-breach-offline-2026-12", "verdict": "passed", "note": "The company notice is on its home page and has no publication day."},
+  {"id": "central-bank-of-india-13-96-crore-intrusion-arrests-2026-12", "verdict": "passed", "note": "Figures, dates and evidence quotes match the Free Press Journal article."}
+ ],
+ "pages_read": [
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160155", "title": "CVE-2026-160155 record", "used_in": "gacwr-openuba-hard-coded-key-cve-2026-160155"},
+  {"url": "https://www.kaspersky.com/about/press-releases/forecasting-a-shifting-horizon-kaspersky-outlines-key-ai-cybersecurity-trends-for-2027", "title": "Kaspersky 2027 AI forecast release", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"},
+  {"url": "https://itwelt.at/news/cybersicherheitstrends-2027-ki-erleichtert-cyberangriffe-und-erschwert-das-schwachstellenmanagement/", "title": "ITWelt on Kaspersky's forecast", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"},
+  {"url": "https://www.laestrella.com.pa/economia/ciberataques-por-encargo-en-2027-los-hackers-podrian-delegar-el-golpe-a-la-ia-AC28193157", "title": "La Estrella de Panama on Kaspersky's forecast", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"},
+  {"url": "https://hacked.slowmist.io/#2026-12-22-saturn-swap", "title": "SlowMist Hacked: Saturn Swap", "used_in": "saturnswap-server-provider-breach-offline-2026-12"},
+  {"url": "https://saturnswap.io/", "title": "SaturnSwap offline notice", "used_in": "saturnswap-server-provider-breach-offline-2026-12"},
+  {"url": "https://www.freepressjournal.in/mumbai/maharashtra-cyber-police-arrest-five-more-accused-from-jalgaon-in-1396-crore-central-bank-of-india-fraud", "title": "Free Press Journal: five more arrests", "used_in": "central-bank-of-india-13-96-crore-intrusion-arrests-2026-12"}
+ ],
+ "added": [],
+ "updated": [],
+ "skipped": [],
+ "open_leads": [
+  {"title": "Kaspersky forecast: validation still 'disputed'", "url": "https://www.kaspersky.com/about/press-releases/forecasting-a-shifting-horizon-kaspersky-outlines-key-ai-cybersecurity-trends-for-2027", "note": "The release loaded on 27 December and matches the event, but the validation note still says it was unreachable. Left for the verify job, as reviewers do not raise confidence.", "priority": 2},
+  {"title": "Build check fails: authentik CVE-2026-160086 event stored twice", "url": "", "note": "Same id in data/events/2026-11 and data/events/2026-12. Not in this assignment, so not changed.", "priority": 1}
+ ],
+ "failed_sites": [],
+ "notes": "The worker guard refused one command (a shell loop with variable expansion in double quotes). It was not retried; the listed scripts were then run one by one as plain commands. build.mjs --check failed on one error outside this assignment (authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12 stored twice). started_at was not recorded."
+}

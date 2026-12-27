@@ -1,0 +1,42 @@
+{
+  "job": "updater",
+  "batch": "u1",
+  "started_at": "2026-12-27T23:46:09Z",
+  "finished_at": "2026-12-27T23:47:29Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "pages_read": [
+    {
+      "url": "https://www.irishexaminer.com/business/technology/arid-41954752.html",
+      "title": "Property website MyHome.ie taken down following cybersecurity incident",
+      "used_in": "myhome-ie-website-offline-data-accessed-2026-12"
+    },
+    {
+      "url": "https://www.irishtimes.com/business/2026/12/27/myhomeie-takes-down-property-website-after-cyberattack/",
+      "title": "MyHome.ie takes down property website after cyberattack",
+      "used_in": "myhome-ie-website-offline-data-accessed-2026-12"
+    }
+  ],
+  "added": [],
+  "updated": [
+    {
+      "id": "myhome-ie-website-offline-data-accessed-2026-12",
+      "what": "Added that the details had been provided by people making property enquiries, that MyHome says it moved to address the vulnerability and contacted potentially affected users; added the Irish Examiner as a source. Validation stays single_source. No published fact changed, so no correction file."
+    }
+  ],
+  "unchanged": [],
+  "unrelated": [],
+  "skipped": [],
+  "open_leads": [
+    {
+      "title": "Build check fails: authentik CVE-2026-160086 event stored twice",
+      "url": "",
+      "note": "Same id in data/events/2026-11/ and data/events/2026-12/. Not part of this assignment, so left as is; it needs one copy removed or moved by a run allowed to do so.",
+      "priority": "high"
+    }
+  ],
+  "failed_sites": [],
+  "notes": "node scripts/build.mjs --check did not pass: 1 error, the duplicate authentik id above; validate.mjs and review.mjs flags are clean for the updated event. One command using redirection was refused by the worker guard and was not retried in another form.",
+  "worker_role": "updater",
+  "worker_model": "sonnet"
+}

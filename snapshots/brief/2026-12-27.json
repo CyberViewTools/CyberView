@@ -1,0 +1,56 @@
+{
+  "generated_at": "2026-12-27T01:17:00Z",
+  "date": "2026-12-27",
+  "headline": "PaperCut servers are under targeted attack, and the vendor's fix is due on 29 December",
+  "plain_summary": "PaperCut says attackers are targeting its print management servers that are reachable from the internet, with a fix due on 29 December. A US agency's 26 December deadline to fix exploited Movable Type and Quantum CatDV flaws has passed. PointClickCare, a care records provider, and Blackboard, a learning platform, took services offline over security incidents; our records do not show whether data was taken. If you run PaperCut, Movable Type, CatDV or Adminer, act now.",
+  "items": [
+    {
+      "title": "PaperCut NG and MF servers are being targeted; fix is due 29 December",
+      "why": "PaperCut says it is aware of targeted exploitation of internet-reachable servers, and its update is scheduled for 29 December (AEDT).",
+      "action": "PaperCut advises considering taking internet-facing servers offline now or blocking inbound internet connections at the firewall, checking for signs of compromise and upgrading on 29 December.",
+      "event_id": "papercut-ng-mf-targeted-exploitation-internet-servers-2026-12"
+    },
+    {
+      "title": "Movable Type: deadline for exploited flaws passed on 26 December",
+      "why": "CISA lists CVE-2026-144980 and CVE-2026-125615 as known exploited, and Six Apart says it has also seen attacks on CVE-2026-139968.",
+      "action": "Upgrade Movable Type to 9.3.3, 9.0.13 or 8.8.9 (Premium 2.x: 2.21), as Six Apart advises; until then disable the Data API, restrict mt.cgi and mt-data-api.cgi, and check logs.",
+      "event_id": "movable-type-cve-2026-144980-data-api-exploited-2026-12"
+    },
+    {
+      "title": "Quantum CatDV Server: deadline for exploited flaws has also passed",
+      "why": "Quantum's investigation indicates attackers created unauthorized administrator accounts at a customer, and CISA lists the flaws as exploited.",
+      "action": "Quantum advises upgrading to CatDV Server 10.8.1 promptly, taking the server offline until then, restricting direct internet access, running the service as a non-system user, auditing accounts and admin rights, and checking logs and for unexpected executable files.",
+      "event_id": "quantum-catdv-server-cve-2026-156441-account-creation-2026-12-21"
+    },
+    {
+      "title": "NemesIIS: China reports a worm that attacks vulnerable Windows servers",
+      "why": "China's virus response centre says the worm exploits CVE-2026-142748, takes control of servers and installs botnet, information-stealing or ransomware programs.",
+      "action": "China's virus response centre advises checking servers for the warning's indicators, isolating and cleaning any infected system, and assessing and patching the .NET Framework flaw.",
+      "event_id": "cverc-china-nemesiis-worm-warning-2026-12"
+    },
+    {
+      "title": "Adminer: critical flaw lets visitors without an account run code",
+      "why": "Version 6.3.4 fixes it, the advisory includes a working proof of concept, and the published attack needs four conditions, including the pdo_pgsql driver.",
+      "action": "The Hacker News advises replacing the deployed PHP file with 6.3.4 or later and removing old copies; on Docker, check the version inside the running container; until patched, restrict access to the login page.",
+      "event_id": "adminer-preauth-rce-ghsa-ppcf-545x-q33p-2026-12"
+    },
+    {
+      "title": "PointClickCare took its Senior Care records platform offline",
+      "why": "The company has confirmed a security incident and said restoration was under way in phases; it had not said whether residents' data was accessed.",
+      "action": "PointClickCare urged all facilities on 25 December to immediately activate their established downtime procedures.",
+      "event_id": "pointclickcare-senior-care-security-incident-2026-12"
+    },
+    {
+      "title": "Blackboard took its learning platform offline over a security incident",
+      "why": "Blackboard says it believes impacted customers are an isolated subset and will contact them directly.",
+      "action": "General advice: if you rely on Blackboard LMS, use your continuity plan for courses and deadlines, and follow status.blackboard.com for updates.",
+      "event_id": "blackboard-lms-offline-security-incident-2026-12"
+    },
+    {
+      "title": "ZeroTier asks customers to recreate networks after an intrusion",
+      "why": "ZeroTier says hosted controller keys could have been accessed, but it cannot confirm this and has no evidence of it.",
+      "action": "ZeroTier advises creating new networks and moving devices to them, resetting multi-factor authentication, and checking for unfamiliar devices, administrators or settings.",
+      "event_id": "zerotier-intrusion-controller-keys-2026-12"
+    }
+  ]
+}

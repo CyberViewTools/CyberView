@@ -1,0 +1,32 @@
+{
+  "job": "review-r1",
+  "started_at": null,
+  "finished_at": "2026-12-27T16:02:01Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "reviewed": [
+    { "id": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12", "verdict": "passed", "note": "2026-11 record matches its three sources; no figures. Validation state is still the verify desk's to settle. Stale second copy in data/events/2026-12/ (see open_leads)." },
+    { "id": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12", "verdict": "passed", "note": "2026-11 record matches the vendor advisory, VulnCheck and the CVE Program record; source-published-partial stays because the vendor page shows no date. Stale second copy in data/events/2026-12/ (see open_leads)." },
+    { "id": "vodafone-uk-customer-data-unauthorised-access-2026-12", "verdict": "passed", "note": "Title, date, figure, evidence quotes, summary and action match the four sources." }
+  ],
+  "pages_read": [
+    { "url": "https://www.kaspersky.com/about/press-releases/forecasting-a-shifting-horizon-kaspersky-outlines-key-ai-cybersecurity-trends-for-2027", "title": "Kaspersky AI cybersecurity trends for 2027", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12" },
+    { "url": "https://itwelt.at/news/cybersicherheitstrends-2027-ki-erleichtert-cyberangriffe-und-erschwert-das-schwachstellenmanagement/", "title": "ITWelt on the Kaspersky forecast", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12" },
+    { "url": "https://www.laestrella.com.pa/economia/ciberataques-por-encargo-en-2027-los-hackers-podrian-delegar-el-golpe-a-la-ia-AC28193157", "title": "La Estrella de Panama on the Kaspersky forecast", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12" },
+    { "url": "https://docs.goauthentik.io/security/advisories/GHSA-55mc-jpww-xm3p/", "title": "authentik advisory GHSA-55mc-jpww-xm3p", "used_in": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12" },
+    { "url": "https://www.vulncheck.com/advisories/authentik-before-2026.5.9-and-2026.8.7-authentication-bypass-via-nginx-forward-auth-path-normalization", "title": "VulnCheck advisory", "used_in": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12" },
+    { "url": "https://cveawg.mitre.org/api/cve/CVE-2026-160086", "title": "CVE Program record CVE-2026-160086", "used_in": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12" },
+    { "url": "https://www.ispreview.co.uk/index.php/2026/12/vodafone-uk-confirms-data-breach-of-some-customer-details.html", "title": "ISPreview on Vodafone UK", "used_in": "vodafone-uk-customer-data-unauthorised-access-2026-12" },
+    { "url": "https://www.aol.co.uk/articles/vodafone-says-customer-information-accessed-141924000.html", "title": "Evening Standard on Vodafone UK", "used_in": "vodafone-uk-customer-data-unauthorised-access-2026-12" },
+    { "url": "https://www.aol.co.uk/articles/vodafone-says-limited-information-customers-151824000.html", "title": "The Guardian on Vodafone UK", "used_in": "vodafone-uk-customer-data-unauthorised-access-2026-12" },
+    { "url": "https://www.newsbomb.gr/kosmos/story/1785934/kyvernoepithesi-sti-vodafone-xaker-ypeklepsan-akomi-kai-trapezika-stoixeia-pelaton", "title": "Newsbomb on Vodafone UK", "used_in": "vodafone-uk-customer-data-unauthorised-access-2026-12" }
+  ],
+  "added": [],
+  "updated": [],
+  "skipped": [],
+  "open_leads": [
+    { "title": "URGENT: build fails, two event ids are stored twice", "url": "", "note": "node scripts/build.mjs --check at this run: 2 errors. authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12 and kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12 each exist in data/events/2026-11/ and data/events/2026-12/. The 2026-11 files are the reviewed ones; the 2026-12 files are older copies (dates 2026-12-26 and 2026-12-02) and need to be removed with git by the dispatcher or steward. A worker cannot remove them.", "priority": "high" }
+  ],
+  "failed_sites": [],
+  "notes": "build --check did NOT pass (the two stored-twice errors above). Worker guard refused two calls: a command with expansion inside double quotes, and ls. No workaround was attempted; separate commands and the file search tool were used. started_at was not recorded."
+}

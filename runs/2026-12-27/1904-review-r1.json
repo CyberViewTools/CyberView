@@ -1,0 +1,34 @@
+{
+  "job": "review-r1",
+  "started_at": "2026-12-27T19:02:56Z",
+  "finished_at": "2026-12-27T19:04:40Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "reviewed": [
+    {"id": "kadence-blocks-wordpress-cve-2026-152202-152200-2026-12", "verdict": "passed", "note": "Matches both WPScan pages, both CVE records and the WordPress.org page. The figure-plus warning stands because WordPress.org itself writes 600,000+."},
+    {"id": "gastownhall-beads-cve-2026-160197-tracker-trust-boundary-2026-12", "verdict": "corrected", "note": "date: 27 December to 26 December (CVE record timeline); correction file added."},
+    {"id": "dian-certificates-of-origin-portal-alert-2026-12", "verdict": "passed", "note": "Matches LA FM, El Heraldo and El Diario."},
+    {"id": "hestiacp-cve-2026-160185-160184-command-injection", "verdict": "passed", "note": "Matches both CVE records, evidence quotes included. Severity is 2; checklist item 6 (public exploit, internet-facing software) may call for 3, not raised because reviewers never upgrade severity."}
+  ],
+  "pages_read": [
+    {"url": "https://wpscan.com/vulnerability/c1f0b21b-5646-420c-8b43-e0460f4c150d/", "title": "WPScan CVE-2026-152202", "used_in": "kadence-blocks-wordpress-cve-2026-152202-152200-2026-12"},
+    {"url": "https://wpscan.com/vulnerability/da9570ca-0bc0-4098-9f37-33b85c3db135/", "title": "WPScan CVE-2026-152200", "used_in": "kadence-blocks-wordpress-cve-2026-152202-152200-2026-12"},
+    {"url": "https://wordpress.org/plugins/kadence-blocks/", "title": "Kadence Blocks plugin page", "used_in": "kadence-blocks-wordpress-cve-2026-152202-152200-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-152202", "title": "CVE Program record", "used_in": "kadence-blocks-wordpress-cve-2026-152202-152200-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-152200", "title": "CVE Program record", "used_in": "kadence-blocks-wordpress-cve-2026-152202-152200-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160197", "title": "CVE Program record", "used_in": "gastownhall-beads-cve-2026-160197-tracker-trust-boundary-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160185", "title": "CVE Program record", "used_in": "hestiacp-cve-2026-160185-160184-command-injection"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160184", "title": "CVE Program record", "used_in": "hestiacp-cve-2026-160185-160184-command-injection"},
+    {"url": "https://www.lafm.com.co/actualidad/dian-alerta-ciberseguridad-portal-certificados-origen-421408", "title": "LA FM on the DIAN alert", "used_in": "dian-certificates-of-origin-portal-alert-2026-12"},
+    {"url": "https://www.elheraldo.co/colombia/2026/12/27/nuevo-ataque-cibernetico-sufre-la-dian-servicios-operan-con-normalidad/", "title": "El Heraldo on the DIAN alert", "used_in": "dian-certificates-of-origin-portal-alert-2026-12"},
+    {"url": "https://www.eldiario.com.co/temas/tecnologia/dian-activa-protocolos-de-seguridad-tras-reportarse-un-posible-ciberataque/", "title": "El Diario on the DIAN alert", "used_in": "dian-certificates-of-origin-portal-alert-2026-12"}
+  ],
+  "added": [],
+  "updated": ["gastownhall-beads-cve-2026-160197-tracker-trust-boundary-2026-12"],
+  "skipped": [],
+  "open_leads": [
+    {"title": "Build check fails: two event ids stored twice", "url": "", "note": "node scripts/build.mjs --check fails on authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12 and kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12, each present in both events/2026-11 and events/2026-12. Neither is in this assignment, so they were left unchanged.", "priority": "high"}
+  ],
+  "failed_sites": [],
+  "notes": "The worker guard refused one first call (a shell loop with expansion inside double quotes); it was not retried, and the listed scripts were run one per call. build.mjs --check did not pass, only because of the two duplicated ids listed under open_leads."
+}

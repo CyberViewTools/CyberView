@@ -16,7 +16,7 @@
     "basis": "stated"
   },
   "surface": {
-    "value": "unknown",
+    "value": "supply-chain",
     "basis": "inferred"
   },
   "country": "Turkey",
@@ -26,15 +26,30 @@
   "geo_basis": "country: Uzmancoin calls Paribu a Turkey-based exchange; pin at the capital",
   "pin_type": "country",
   "actor": "",
-  "summary": "Paribu says it will bear all losses from unauthorized hot wallet withdrawals; Blockonomi reports it says no smart contract exploit was involved. CEO Yasin Oral said about US$13.6 million moved in 39 transactions, Turkish Minute reported. Turkiye Today reports Paribu offered wallet holders 20% if they return 80% within 48 hours, and told Cointelegraph some stolen funds were customers'. Cold wallets were unaffected, Yeni Şafak reports. Paribu's status page says deposits and withdrawals are open.",
-  "plain": "The crypto exchange Paribu says it will cover all losses after unauthorized withdrawals from hot wallets. Its status page now says deposits and withdrawals are open.",
-  "exec": "Paribu says it will bear all losses; CEO Yasin Oral said about US$13.6 million was moved out of hot wallets. Paribu's status page says withdrawals are open.",
-  "action": "GoPlus Security warned about fake support accounts, Blockonomi reports; Blockonomi advises avoiding links offering \"official verification\" or \"compensation\" and not connecting wallets to them.",
-  "attack": [],
+  "summary": "Paribu's preliminary report says an intruder got in through an SQL injection flaw in a third-party security product, obtained an employee's GitHub session cookie and reached deployment access keys. It reports US$13.58 million in 39 hot wallet transfers on 22 December and says customer account access was not compromised. It says more than half of the missing assets have been replaced from company funds, and replacement continues.",
+  "plain": "The crypto exchange Paribu says an intruder got in through a flaw in another company's security product and that it is replacing the missing assets from its own funds.",
+  "exec": "Paribu says a flaw in a third-party security product gave an intruder initial access; it reports US$13.58 million in hot wallet transfers and is replacing missing assets.",
+  "action": "Guardian Audits advises separating deployment, withdrawal initiation and approval permissions, and requiring independent review of withdrawal service releases.",
+  "attack": [
+    "SQL injection",
+    "session cookie theft"
+  ],
   "products": [],
-  "tags": [],
+  "tags": [
+    "third-party"
+  ],
   "cves": [],
   "sources": [
+    {
+      "name": "Paribu",
+      "url": "https://www.paribu.com/22-aralik-2026-on-bulgu-raporu",
+      "published": "2026-12-26"
+    },
+    {
+      "name": "Guardian Audits",
+      "url": "https://guardian.security/blog/paribu-hot-wallet-breach-preliminary-findings/",
+      "published": "2026-12-27"
+    },
     {
       "name": "Paribu",
       "url": "https://status.paribu.com/incidents/z51x7f2h1w52",
@@ -133,6 +148,18 @@
   ],
   "evidence": [
     {
+      "url": "https://www.paribu.com/22-aralik-2026-on-bulgu-raporu",
+      "quote": "Gönderilen toplam 13,58 milyon USD."
+    },
+    {
+      "url": "https://www.paribu.com/22-aralik-2026-on-bulgu-raporu",
+      "quote": "Eksik varlıkların şirket varlıklarından karşılanması sürüyor, %50'den fazlası yerine kondu."
+    },
+    {
+      "url": "https://guardian.security/blog/paribu-hot-wallet-breach-preliminary-findings/",
+      "quote": "Paribu recorded $13.58 million in gross outflows across 39 unauthorized transfers."
+    },
+    {
       "url": "https://guardian.security/blog/paribu-hot-wallet-breach/",
       "quote": "CEO Yasin Oral estimated gross outflows of about $13.6 million across 39 transactions, Bloomberg HT reported."
     },
@@ -164,11 +191,11 @@
   "source_tier": "primary",
   "validation": {
     "state": "corroborated",
-    "checked_at": "2026-12-23T16:47:57Z",
-    "note": "Paribu's status page and Oral's statement, as quoted by Turkish Minute, support the incident. Loss estimates differ: Turkish Minute, PANews and Guardian Audits attribute about 13.6 million US dollars to Oral, ChainCatcher (citing Lookonchain) gives about 13.58 million, and DonanimHaber cites on-chain data for 12.89 million."
+    "checked_at": "2026-12-27T02:30:32Z",
+    "note": "Paribu's preliminary report and status page are primary. The report gives 13.58 million US dollars in gross outflows; earlier reporting quoted Oral estimating about 13.6 million, and DonanimHaber cited on-chain data for 12.89 million."
   },
   "first_seen": "2026-12-22T21:20:57Z",
-  "updated_at": "2026-12-25T11:53:56Z",
+  "updated_at": "2026-12-27T02:30:32Z",
   "review": {
     "state": "passed",
     "at": "2026-12-25T12:00:39Z",

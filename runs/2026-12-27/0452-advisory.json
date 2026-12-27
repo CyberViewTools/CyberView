@@ -1,0 +1,46 @@
+{
+  "job": "advisory",
+  "started_at": "2026-12-27T04:52:02Z",
+  "finished_at": "2026-12-27T04:55:00Z",
+  "model": "claude-sonnet-5-6",
+  "searches": ["Forgejo 17.0.5 15.0.15 security release pull_request_target CVE-2026-159194 announcement"],
+  "pages_read": [
+    {"url": "https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/", "title": "PaperCut advance notice, both parts (no CVE ID)", "used_in": ""},
+    {"url": "https://www.adminer.org/en/", "title": "Adminer home page (no CVE ID)", "used_in": ""},
+    {"url": "https://webmin.com/security/", "title": "Webmin security page (no entry for CVE-2026-156569)", "used_in": ""},
+    {"url": "https://webmin.com/changelog/", "title": "Webmin changelog (no entry for CVE-2026-156569)", "used_in": ""},
+    {"url": "https://yootheme.com/support/yootheme-pro/changelog", "title": "YOOtheme Pro changelog, later sections (no 4.5 entries seen)", "used_in": ""},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-159194", "title": "CVE Program record, Forgejo", "used_in": ""},
+    {"url": "https://cmslr.carel.com/documents/d/global/202673_security_advisory", "title": "CAREL advisory PDF (text not extracted)", "used_in": ""},
+    {"url": "https://siberguvenlik.gov.tr/guvenlik-bildirimleri/detay/tr-26-1800", "title": "TR-CERT notice (loaded with no notice text)", "used_in": ""}
+  ],
+  "added": [],
+  "updated": [],
+  "skipped": [
+    {"title": "CVE-2026-159194 Forgejo (exploited)", "url": "https://codeberg.org/forgejo/security-announcements/issues/66", "reason": "Codeberg answered 429 on the 17.0.5 release notes and the announcement; no guide written from third-party coverage"},
+    {"title": "CVE-2026-149358 CAREL boss supervisors (exploited)", "url": "https://cmslr.carel.com/documents/d/global/202673_security_advisory", "reason": "Vendor PDF text not extracted; the saved copy was not opened because an earlier run's read of it was refused"},
+    {"title": "PaperCut NG/MF targeted exploitation", "url": "https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/", "reason": "No CVE ID published yet, so no guide can be filed"},
+    {"title": "Adminer pre-authentication RCE (GHSA-ppcf-545x-q33p)", "url": "https://www.adminer.org/en/", "reason": "No CVE ID found, so no guide can be filed"},
+    {"title": "CVE-2026-137819 Yordam", "url": "https://siberguvenlik.gov.tr/guvenlik-bildirimleri/detay/tr-26-1800", "reason": "No vendor advisory found and the national-CERT notice loaded without text"},
+    {"title": "CVE-2026-155832 NocoBase", "url": "https://github.com/nocobase/nocobase/releases/tag/v2.2.59", "reason": "GitHub answered 403 in an earlier run; not retried"},
+    {"title": "CVE-2026-159152 facileManager", "url": "https://github.com/facileManager/facileManager/security/advisories/GHSA-5v84-fh5m-7446", "reason": "GitHub answered 403 in an earlier run; not retried"}
+  ],
+  "open_leads": [
+    {"title": "CVE-2026-159194 Forgejo: write guide (exploited in December 2026)", "url": "https://codeberg.org/forgejo/forgejo/src/branch/forgejo/release-notes-published/17.0.5.md", "note": "Codeberg answered 429 again. CVE record gives 15.0.15 and 17.0.5 as fixed", "priority": 1},
+    {"title": "PaperCut NG/MF targeted exploitation: write guide once a CVE ID is published (fix due 29 December AEDT)", "url": "https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/", "note": "Earlier runs: fixed releases 26.0.8 and 25.0.15, mitigations and signs of compromise are on the page. PaperCut says CVE details come with the security bulletin at release", "priority": 1},
+    {"title": "CVE-2026-149358 CAREL boss: write guide (reported actively exploited)", "url": "https://cmslr.carel.com/documents/d/global/202673_security_advisory", "note": "Vendor PDF unreadable in several runs", "priority": 1},
+    {"title": "Duplicate event records stop build.mjs: two ids are stored in both data/events/2026-11 and data/events/2026-12", "url": "", "note": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12 and kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12. Needs a job that may move or remove event files; keep one copy of each after merging sources", "priority": 1},
+    {"title": "CVE-2026-154967 YOOtheme: confirm the 4.5 branch fix and add compromise signs if the vendor publishes any", "url": "https://yootheme.com/support/yootheme-pro/changelog", "note": "No vendor statement on the 4.5 fix seen; CVE record says 4.5.37, mySites.guru says 4.5.38", "priority": 2},
+    {"title": "CVE-2026-155832 NocoBase: write guide", "url": "https://github.com/nocobase/nocobase/releases/tag/v2.2.59", "note": "GitHub answered 403. VulnCheck gives 2.2.59 as fixed", "priority": 2},
+    {"title": "CVE-2026-159152 facileManager: write guide", "url": "https://github.com/facileManager/facileManager/security/advisories/GHSA-5v84-fh5m-7446", "note": "GitHub answered 403. CVE record gives 6.0.11 as fixed", "priority": 2},
+    {"title": "CVE-2026-156569 Webmin: add fixed version once the vendor names one", "url": "https://webmin.com/security/", "note": "Still not listed on 27 December", "priority": 2},
+    {"title": "CVE-2026-126983 SMB: add fixed builds when Microsoft releases the update", "url": "https://msrc.microsoft.com/update-guide/vulnerability/ADV260003", "note": "Not retried this run", "priority": 2},
+    {"title": "CVE-2026-137819 Yordam: write guide", "url": "https://siberguvenlik.gov.tr/guvenlik-bildirimleri/detay/tr-26-1800", "note": "Notice page loaded empty. CVE record gives 22.1 up to but not including 22.5 as affected", "priority": 3},
+    {"title": "CVE-2026-155818 Zbtlink: add fixed firmware and mitigations if the vendor publishes any", "url": "https://www.vulncheck.com/advisories/zbtlink-wg3526-and-z8103ax-webapi-set-wifi-client-unauthenticated-command-injection", "note": "Not retried this run", "priority": 3},
+    {"title": "CVE-2025-54249 Adobe AEM: add fixed versions", "url": "https://helpx.adobe.com/security/products/experience-manager/apsb25-90.html", "note": "Not retried: Adobe has answered 403", "priority": 3},
+    {"title": "CVE-2024-3157 Chrome: replace record-based guide with the vendor post", "url": "https://chromereleases.googleblog.com/2024/04/stable-channel-update-for-desktop_10.html", "note": "Not retried this run; post body was empty earlier", "priority": 3},
+    {"title": "CVE-2026-13403, CVE-2026-107105, CVE-2026-107101 Trellix HX: upgrade guides from the vendor advisory", "url": "https://support.trellix.com/s/article/000015975", "note": "Not retried: vendor answered 403 earlier", "priority": 3}
+  ],
+  "failed_sites": ["codeberg.org (429)", "cmslr.carel.com (PDF text not extracted)", "siberguvenlik.gov.tr (notice text empty)"],
+  "notes": "advisory_note: no guides written; Forgejo (429), CAREL (PDF unreadable), PaperCut and Adminer (no CVE ID), Yordam, NocoBase and facileManager (no usable advisory) skipped. Every known-exploited entry added since 12 November already had a guide. build.mjs --check FAILED twice with 2 errors, both duplicate event ids (authentik CVE-2026-160086 and the Kaspersky 2027 forecast, each stored in 2026-11 and 2026-12); no guide error was reported in the output seen, and this run changed no guide or event. No command was refused by the worker guard."
+}

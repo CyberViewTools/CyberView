@@ -1,0 +1,31 @@
+{
+ "job": "reviewer",
+ "started_at": "2026-12-27T03:07:30Z",
+ "finished_at": "2026-12-27T03:12:26Z",
+ "model": "claude-sonnet-5-6",
+ "searches": [],
+ "pages_read": [
+  {"url": "https://www.cna.com.tw/news/afe/202612270027.aspx", "title": "CNA: AI-versus-AI defence network", "used_in": ["taiwan-acs-government-incidents-ai-source-code-checks-2026-12"]},
+  {"url": "https://www.cna.com.tw/news/afe/202612270028.aspx", "title": "CNA: AI-driven attacks feature", "used_in": ["taiwan-acs-government-incidents-ai-source-code-checks-2026-12"]},
+  {"url": "https://udn.com/news/story/7240/9964273", "title": "UDN copy of the CNA feature", "used_in": ["taiwan-listed-companies-171-cyber-incident-disclosures-2026-12"]},
+  {"url": "https://udn.com/news/story/7240/9964272", "title": "UDN copy of the CNA interview", "used_in": ["taiwan-moda-ai-source-code-checks-300-government-systems-2026-12"]},
+  {"url": "https://www.kaspersky.com/about/press-releases/forecasting-a-shifting-horizon-kaspersky-outlines-key-ai-cybersecurity-trends-for-2027", "title": "Kaspersky release", "used_in": ["kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"]},
+  {"url": "https://itwelt.at/news/cybersicherheitstrends-2027-ki-erleichtert-cyberangriffe-und-erschwert-das-schwachstellenmanagement/", "title": "ITWelt article", "used_in": ["kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"]},
+  {"url": "https://www.kaspersky.co.za/about/press-releases/forecasting-a-shifting-horizon-kaspersky-outlines-key-ai-cybersecurity-trends-for-2027", "title": "Kaspersky regional copy of the release", "used_in": []},
+  {"url": "https://www.laestrella.com.pa/economia/ciberataques-por-encargo-en-2027-los-hackers-podrian-delegar-el-golpe-a-la-ia-AC28193157", "title": "La Estrella de Panama article", "used_in": ["kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"]}
+ ],
+ "reviewed": [
+  {"id": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12", "verdict": "passed", "note": "Matches the release, ITWelt and La Estrella. The disputed validation note saying the release was unreachable is out of date; validation state left unchanged."},
+  {"id": "taiwan-acs-government-incidents-ai-source-code-checks-2026-12", "verdict": "corrected", "note": "Merged two duplicates; added the vendor AI source-code scan plan to the summary with its quote."},
+  {"id": "taiwan-listed-companies-171-cyber-incident-disclosures-2026-12", "verdict": "corrected", "note": "Duplicate of the acs record (same CNA article)."},
+  {"id": "taiwan-moda-ai-source-code-checks-300-government-systems-2026-12", "verdict": "corrected", "note": "Duplicate of the acs record (same CNA interview)."}
+ ],
+ "added": [],
+ "updated": ["taiwan-acs-government-incidents-ai-source-code-checks-2026-12", "taiwan-listed-companies-171-cyber-incident-disclosures-2026-12", "taiwan-moda-ai-source-code-checks-300-government-systems-2026-12"],
+ "skipped": [],
+ "open_leads": [
+  {"title": "Build check fails on hilokal-backup-files-member-data-breach-2026-12", "url": "", "note": "sectors.values holds 'technology', which is not on the list. Not in this reviewer's assignment, so not changed.", "priority": "high"}
+ ],
+ "failed_sites": ["kaspersky.com release: redirect loop on the first try, loaded on the second"],
+ "notes": "One call was refused by the worker guard (a shell loop with expansion inside double quotes); replaced with separate calls. node scripts/build.mjs --check fails on one error in an event outside this assignment (hilokal, sectors-value); the four assigned events pass validate.mjs (the three Taiwan records) or did before review (Kaspersky)."
+}

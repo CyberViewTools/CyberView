@@ -1,0 +1,30 @@
+{
+ "job": "reviewer",
+ "started_at": "2026-12-27T21:05:00Z",
+ "finished_at": "2026-12-27T21:10:00Z",
+ "model": "claude-sonnet-5-6",
+ "reviewed": [
+  {"id": "puebla-public-servant-data-sale-claim-2026-12", "verdict": "passed", "note": "Scope, title, date, claimed status, severity, data types and police investigation match e-consulta."},
+  {"id": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12", "verdict": "passed", "note": "Matches authentik advisory, VulnCheck and the CVE record (read at cveawg.mitre.org). The authentik page shows no publication day."},
+  {"id": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12", "verdict": "flagged", "note": "Kaspersky press release unreachable (too many redirects, three tries), so the 30 November date and release text were not checked in this review."}
+ ],
+ "searches": ["\"Forecasting a shifting horizon\" Kaspersky outlines key AI cybersecurity trends for 2027"],
+ "pages_read": [
+  {"url": "https://www.e-consulta.com/seguridad/policia-cibernetica-de-puebla-investiga-venta-de-datos-de-servidores-publicos", "title": "e-consulta: Puebla data sale investigation", "used_in": "puebla-public-servant-data-sale-claim-2026-12"},
+  {"url": "https://docs.goauthentik.io/security/advisories/GHSA-55mc-jpww-xm3p/", "title": "authentik advisory GHSA-55mc-jpww-xm3p", "used_in": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12"},
+  {"url": "https://www.vulncheck.com/advisories/authentik-before-2026.5.9-and-2026.8.7-authentication-bypass-via-nginx-forward-auth-path-normalization", "title": "VulnCheck advisory", "used_in": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160086", "title": "CVE Program record", "used_in": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12"},
+  {"url": "https://itwelt.at/news/cybersicherheitstrends-2027-ki-erleichtert-cyberangriffe-und-erschwert-das-schwachstellenmanagement/", "title": "ITWelt: Kaspersky 2027 trends", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"},
+  {"url": "https://www.laestrella.com.pa/economia/ciberataques-por-encargo-en-2027-los-hackers-podrian-delegar-el-golpe-a-la-ia-AC28193157", "title": "La Estrella de Panamá: Kaspersky 2027", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"},
+  {"url": "https://securitymea.com/2026/12/01/kaspersky-outlines-key-ai-cybersecurity-trends-for-2027/", "title": "SecurityMEA: Kaspersky 2027 trends", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"}
+ ],
+ "added": [],
+ "updated": [],
+ "skipped": [],
+ "open_leads": [
+  {"title": "Build check fails: butter-network-router-exploit-wallet-drain-2026-12", "url": "", "note": "figure-no-evidence: '2.73 million' in summary is in no evidence quote. Not in this reviewer's assignment, so not edited.", "priority": "high"},
+  {"title": "Re-open the Kaspersky 2027 press release", "url": "https://www.kaspersky.com/about/press-releases/forecasting-a-shifting-horizon-kaspersky-outlines-key-ai-cybersecurity-trends-for-2027", "note": "An earlier review today recorded that it loaded; it redirected in a loop here.", "priority": "low"}
+ ],
+ "failed_sites": ["www.kaspersky.com (press release: too many redirects)"],
+ "notes": "node scripts/build.mjs --check failed on one error in an event outside this assignment (butter-network). None of the errors shown name the three assigned events; authentik has a source-published-partial warning. The 60 s and 120 s retry waits were not possible under the worker command limits, so retries were spaced between other page reads."
+}

@@ -6,7 +6,17 @@
   "category": "report",
   "status": "confirmed",
   "severity": 3,
-  "summary": "GovInfoSecurity reports that, according to investigators, the December 2025 attack on Polish energy sites likely started at internet-exposed FortiGate devices at wind farms that had unpatched, known vulnerabilities. It says attackers moved through cellular routers on a private APN without client isolation to a power plant, where the DynoWiper malware was blocked by an EDR tool. The article says the EU and Britain attributed the attacks to Russia's FSB in June.",
+  "summary": "GovInfoSecurity reports that, according to investigators, the December 2025 attack on Polish energy sites likely started at wind farms' internet-exposed FortiGate devices with unpatched, known flaws. CERT Polska says attackers used a private APN to reach operational technology, helped by a misconfiguration that let devices on it communicate. GovInfoSecurity says endpoint detection software blocked DynoWiper at a power plant, and the EU and Britain attributed the attacks to Russia's FSB in June.",
+  "actor": "Russia's FSB",
+  "attribution": {
+    "actor": "Russia's FSB",
+    "origin_country": "Russia",
+    "lat": 55.7558,
+    "lng": 37.6173,
+    "by": "European Union and United Kingdom",
+    "by_type": "government",
+    "url": "https://www.govinfosecurity.com/russia-used-unpatched-fortigate-devices-to-hack-polish-grid-a-33740"
+  },
   "plain": "A report says investigators think hackers entered Polish energy sites through unpatched FortiGate firewalls, then reached a power plant. Security software blocked the wiper malware. The EU and Britain attributed the attacks to Russia's FSB.",
   "exec": "Operators of energy and other critical sites should check internet-facing firewalls and private mobile networks, since the article says unpatched devices were the likely way in.",
   "action": "As CERT Polska's Marcin Dudek advises in the article, enable client isolation on private APNs.",
@@ -40,11 +50,11 @@
   },
   "validation": {
     "state": "single_source",
-    "note": "GovInfoSecurity and BankInfoSecurity carry the same article (one publisher, ISMG); CERT Polska's January 2026 post was read for context but does not mention FortiGate. Two searches found CERT Polska's report and other coverage, but no second page was opened that states the FortiGate and APN details. Other coverage in search results describes default credentials rather than unpatched flaws, so the entry-point detail rests on this one article."
+    "note": "CERT Polska's August 2026 follow-up post states the private APN path and the misconfiguration, but its page does not mention FortiGate. The entry point through unpatched FortiGate devices rests on GovInfoSecurity alone (BankInfoSecurity carries the same ISMG article). Other coverage seen in search results describes default credentials instead; CERT Polska's full PDF reports were not read."
   },
   "source_tier": "established",
   "first_seen": "2026-12-17T21:10:50Z",
-  "updated_at": "2026-12-17T21:14:10Z",
+  "updated_at": "2026-12-27T17:34:51Z",
   "sources": [
     {
       "name": "GovInfoSecurity",
@@ -56,6 +66,12 @@
       "name": "CERT Polska",
       "url": "https://cert.pl/en/posts/2026/01/incident-report-energy-sector-2025/",
       "published": "2026-01-30",
+      "read_depth": "summary"
+    },
+    {
+      "name": "CERT Polska",
+      "url": "https://cert.pl/en/posts/2026/08/incident-follow-up-report-energy-sector-2025/",
+      "published": "2026-08-08",
       "read_depth": "summary"
     }
   ],

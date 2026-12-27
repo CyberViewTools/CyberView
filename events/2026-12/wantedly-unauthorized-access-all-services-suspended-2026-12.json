@@ -1,19 +1,20 @@
 {
-  "title": "Wantedly suspends all services after unauthorized access, ITmedia reports",
+  "title": "Wantedly says attacker exploited a flaw to reach its data; web service restart planned",
   "category": "incident",
   "status": "confirmed",
   "severity": 2,
   "date": "2026-12-13",
-  "date_note": "ITmedia's article of 14 December says the company confirmed the access on 13 December.",
-  "summary": "Wantedly, Inc. confirmed unauthorized access on 13 December and suspended all of its services. In its second report, relayed by ITmedia NEWS and Cybersecurity.com, the company says the data obtained includes 5,472 names, 5,491 email addresses and 6,156 employer and job-title records, plus 3,540 Wantedly Hire contact usernames; these are per-item counts. It says no credit card numbers are included at this point.",
-  "plain": "Wantedly says an attacker took user data, including 5,472 names, 5,491 email addresses and 6,156 employer and job-title records. The company says no credit card numbers are included at this point.",
-  "exec": "Wantedly says an attacker obtained 5,472 names, 5,491 email addresses, 6,156 employer and job-title records and 3,540 Wantedly Hire contact usernames; it says no credit card numbers are included.",
-  "action": "Wantedly warns that suspicious emails or SMS impersonating it may arrive and says it will never ask for a password by email, SMS or phone.",
+  "date_note": "Wantedly's sixth notice (25 December) and ITmedia's article of 14 December give 13 December as the day the company confirmed the access.",
+  "summary": "Wantedly says it confirmed on 13 December that a third party exploited a vulnerability and accessed its cloud environment and data. Its 25 December notice lists 6,348 names, 5,491 email addresses and 5,494 employer and job-title records for Wantedly users, plus 1,263 names of Wantedly People users. It says no credit card numbers are included at this point, and it plans to resume the web service between 27 and 28 December.",
+  "plain": "Wantedly says an attacker got user data, including 6,348 names and 5,491 email addresses of Wantedly users. It says no credit card numbers are included at this point.",
+  "exec": "Wantedly says an attacker exploited a vulnerability and accessed its cloud data; it planned to resume its web service between 27 and 28 December.",
+  "action": "Wantedly says it will never ask for a password by email, SMS or phone, and recommends that users who use their Wantedly password on other services change it there.",
   "attack": [
     "intrusion"
   ],
   "tags": [
-    "data-breach"
+    "data-breach",
+    "cloud"
   ],
   "cves": [],
   "products": [
@@ -37,10 +38,16 @@
     "basis": "inferred"
   },
   "surface": {
-    "value": "unknown",
+    "value": "web-app",
     "basis": "inferred"
   },
   "sources": [
+    {
+      "name": "Wantedly (sixth notice)",
+      "url": "https://wantedlyinc.com/notice/6.html",
+      "published": "2026-12-25",
+      "read_depth": "full"
+    },
     {
       "name": "ITmedia NEWS",
       "url": "https://www.itmedia.co.jp/news/article/2612/14/2000003985/",
@@ -68,26 +75,34 @@
   ],
   "evidence": [
     {
-      "url": "https://cybersecurity-jp.com/news/120853",
-      "quote": "取得が確認された利用者の情報は、氏名5,472件、メールアドレス5,491件、勤務先・役職6,156件などである。"
+      "url": "https://wantedlyinc.com/notice/6.html",
+      "quote": "氏名：6,348件"
     },
     {
-      "url": "https://www.itmedia.co.jp/news/article/2612/14/2000004016/",
-      "quote": "攻撃者が取得したユーザーの情報で最も多いのは勤務先・役職の6156件で、メールアドレスは5491件。"
+      "url": "https://wantedlyinc.com/notice/6.html",
+      "quote": "メールアドレス：5,491件"
     },
     {
-      "url": "https://www.itmedia.co.jp/news/article/2612/14/2000004016/",
-      "quote": "企業側では、採用管理システム「Wantedly Hire」の担当者のユーザー名3540件が対象になった。"
+      "url": "https://wantedlyinc.com/notice/6.html",
+      "quote": "勤務先・役職：5,494件"
+    },
+    {
+      "url": "https://wantedlyinc.com/notice/6.html",
+      "quote": "氏名：1,263件"
+    },
+    {
+      "url": "https://wantedlyinc.com/notice/6.html",
+      "quote": "Wantedly（Web）は、新しいシステム環境の検証や認証情報の入れ替えの確認などを進めており、12月27日（日）〜12月28日（月）の間の再開を予定しております。"
     }
   ],
-  "source_tier": "established",
+  "source_tier": "primary",
   "validation": {
     "state": "corroborated",
-    "note": "ITmedia NEWS, INTERNET Watch and Cybersecurity.com (three publishers) each report the company's statement that it suspended all services after unauthorized access; Wantedly's own notice was not read.",
-    "checked_at": "2026-12-16T03:51:40Z"
+    "note": "Wantedly's own sixth notice was read on 27 December; ITmedia NEWS, INTERNET Watch and Cybersecurity.com had reported the company's earlier statements.",
+    "checked_at": "2026-12-27T21:50:15Z"
   },
   "first_seen": "2026-12-13T22:47:10Z",
-  "updated_at": "2026-12-16T03:51:40Z",
+  "updated_at": "2026-12-27T21:50:15Z",
   "review": {
     "state": "passed",
     "at": "2026-12-16T03:55:24Z",

@@ -1,0 +1,28 @@
+{
+  "job": "review-r1",
+  "started_at": "2026-12-27T14:19:29Z",
+  "finished_at": "2026-12-27T14:22:00Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "reviewed": [
+    {"id": "privacyaffairs-dbhunter-old-breaches-reposted-2026-12", "verdict": "passed", "note": "Title, date, 55 of 130 and 75 figures, quotes, advice and single-source status match the PrivacyAffairs article."},
+    {"id": "japan-npa-fy2027-draft-budget-cyber-24-1-billion-yen-2026-12", "verdict": "passed", "note": "Figures and quotes match Nikkei; NHK's readable opening states the 24.1 billion yen and 25 December approval. The rest of the NHK page was behind a terms screen."},
+    {"id": "woolworths-opposition-summon-executives-2026-12", "verdict": "corrected", "note": "place: Sydney pin came from the Reuters dateline; changed to a country pin for Australia."}
+  ],
+  "pages_read": [
+    {"url": "https://www.privacyaffairs.com/old-data-breaches-posted-as-new/", "title": "PrivacyAffairs: old data breaches posted as new", "used_in": "privacyaffairs-dbhunter-old-breaches-reposted-2026-12"},
+    {"url": "https://www.nikkei.com/article/DGXZQOUD231MF0T21C26A2000000/", "title": "Nikkei: police draft budget cyber funding", "used_in": "japan-npa-fy2027-draft-budget-cyber-24-1-billion-yen-2026-12"},
+    {"url": "https://news.web.nhk/newsweb/na/nd-20261225de97426", "title": "NHK: police cyber threat budget (opening only)", "used_in": "japan-npa-fy2027-draft-budget-cyber-24-1-billion-yen-2026-12"},
+    {"url": "https://www.thestar.com.my/tech/tech-news/2026/12/17/australia039s-opposition-plans-to-summon-woolworths-executives-over-cyberattack", "title": "The Star (Reuters): opposition plans to summon Woolworths executives", "used_in": "woolworths-opposition-summon-executives-2026-12"},
+    {"url": "https://www.esmmagazine.com/technology/australias-opposition-plans-to-summon-woolworths-executives-over-cyberattack-328598", "title": "ESM Magazine (Reuters): same report", "used_in": "woolworths-opposition-summon-executives-2026-12"},
+    {"url": "https://thenightly.com.au/australia/woolworths-cyber-attack-food-shortages-hoarding-warning-and-online-shopping-outage-could-last-until-easter-c-23309981", "title": "The Nightly: Woolworths cyber attack", "used_in": "woolworths-opposition-summon-executives-2026-12"}
+  ],
+  "added": [],
+  "updated": ["woolworths-opposition-summon-executives-2026-12"],
+  "skipped": [],
+  "open_leads": [
+    {"title": "Build check fails: two event ids are stored twice", "url": "", "note": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12 and kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12 each exist in both data/events/2026-11 and data/events/2026-12. Neither is in this assignment, so neither was touched.", "priority": "high"}
+  ],
+  "failed_sites": [],
+  "notes": "node scripts/build.mjs --check did NOT pass: 2 errors, both duplicate-stored ids listed in open_leads; validate.mjs on the corrected event found no problems. One call that combined a re-run of the check with redirection was refused by the worker guard and was not retried. No correction file added for the Woolworths change: only the map pin moved."
+}

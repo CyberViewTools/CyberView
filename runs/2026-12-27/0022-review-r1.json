@@ -1,0 +1,39 @@
+{
+  "job": "review-r1",
+  "started_at": "2026-12-27T00:20:31Z",
+  "finished_at": "2026-12-27T00:22:02Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "authentik 2026.8.7 2026.5.9 security release GHSA-55mc-jpww-xm3p nginx forward auth CVE-2026-160086",
+    "authentik security announcement November 2026 releases 2026.5.9 2026.8.7"
+  ],
+  "reviewed": [
+    {
+      "id": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12",
+      "verdict": "flagged",
+      "note": "date: dated 2026-12-26 (CVE record publication); the CVE record datePublic and authentik's announcement list give 25 November, older than the map window. Needs date 2026-11-25 and a move to data/events/2026-11/, which this worker cannot do. Summary, date note and a correction file now state 25 November."
+    }
+  ],
+  "pages_read": [
+    {"url": "https://docs.goauthentik.io/security/advisories/GHSA-55mc-jpww-xm3p/", "title": "authentik advisory GHSA-55mc-jpww-xm3p", "used_in": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12"},
+    {"url": "https://www.vulncheck.com/advisories/authentik-before-2026.5.9-and-2026.8.7-authentication-bypass-via-nginx-forward-auth-path-normalization", "title": "VulnCheck advisory", "used_in": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160086", "title": "CVE Program record CVE-2026-160086", "used_in": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12"},
+    {"url": "https://docs.goauthentik.io/releases/2026.8/", "title": "authentik 2026.8 release notes (first 100,000 characters)", "used_in": ""},
+    {"url": "https://docs.goauthentik.io/releases/2026.5/", "title": "authentik 2026.5 release notes (first 100,000 characters)", "used_in": ""},
+    {"url": "https://groups.google.com/g/authentik-security-announcements", "title": "authentik security announcements list", "used_in": ""},
+    {"url": "https://forethreat.com/news/authentik-cve-2026-160086-nginx-forward-auth-bypass-dec-2026/", "title": "Forethreat article on authentik advisories", "used_in": ""},
+    {"url": "https://changelogs.us/authentik/updates/version-2026.8.7/", "title": "authentik 2026.8.7 changelog mirror", "used_in": ""}
+  ],
+  "added": [],
+  "updated": ["authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12"],
+  "skipped": [],
+  "open_leads": [
+    {"title": "Move authentik CVE-2026-160086 event to November", "url": "https://cveawg.mitre.org/api/cve/CVE-2026-160086", "note": "Set date 2026-11-25 and git mv to data/events/2026-11/. It is then older than the seven-day map window.", "priority": "high"},
+    {"title": "authentik CVE-2026-160087 federated JWT account takeover", "url": "https://forethreat.com/news/authentik-cve-2026-160086-nginx-forward-auth-bypass-dec-2026/", "note": "Seen in search results only: same 25 November release; a result says public exploit code exists. Not checked against a primary source.", "priority": "low"}
+  ],
+  "failed_sites": [
+    "https://github.com/goauthentik/authentik/security/advisories/GHSA-55mc-jpww-xm3p (403)",
+    "https://github.com/goauthentik/authentik/releases/tag/version/2026.8.7 (403)"
+  ],
+  "notes": "node scripts/build.mjs --check passed (warnings only). GitHub answered 403 and was not retried or worked around."
+}

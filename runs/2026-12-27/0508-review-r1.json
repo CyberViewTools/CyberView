@@ -1,0 +1,35 @@
+{
+  "job": "review",
+  "started_at": "2026-12-27T05:05:00Z",
+  "finished_at": "2026-12-27T05:09:00Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "reviewed": [
+    {"id": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12", "verdict": "passed", "note": "Title, summary, predictions and advice match the Kaspersky release and ITWelt."},
+    {"id": "razorpay-woocommerce-coupon-injection-cve-2026-8150-2026-12", "verdict": "corrected", "note": "Summary length only: five sentences condensed to four; no fact changed."},
+    {"id": "pluto-ai-ides-vscode-debugger-rce-cve-2026-70094-2026-12-21", "verdict": "passed", "note": "Matches the Pluto post, CVE record and Posit release notes."},
+    {"id": "nguyen-tri-phuong-hospital-malware-2026-12", "verdict": "passed", "note": "Matches CafeF (Tien Phong) and VnExpress."}
+  ],
+  "pages_read": [
+    {"url": "https://www.kaspersky.com/about/press-releases/forecasting-a-shifting-horizon-kaspersky-outlines-key-ai-cybersecurity-trends-for-2027", "title": "Kaspersky press release on 2027 AI trends", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"},
+    {"url": "https://itwelt.at/news/cybersicherheitstrends-2027-ki-erleichtert-cyberangriffe-und-erschwert-das-schwachstellenmanagement/", "title": "ITWelt on Kaspersky forecast", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-8150", "title": "CVE-2026-8150 record", "used_in": "razorpay-woocommerce-coupon-injection-cve-2026-8150-2026-12"},
+    {"url": "https://patchstack.com/database/wordpress/plugin/woo-razorpay/vulnerability/wordpress-razorpay-for-woocommerce-plugin-4-8-3-unauthenticated-improper-input-validation-to-financial-fraud-vulnerability", "title": "Patchstack Razorpay for WooCommerce entry", "used_in": "razorpay-woocommerce-coupon-injection-cve-2026-8150-2026-12"},
+    {"url": "https://wordpress.org/plugins/woo-razorpay/", "title": "WordPress.org Razorpay for WooCommerce", "used_in": "razorpay-woocommerce-coupon-injection-cve-2026-8150-2026-12"},
+    {"url": "https://pluto.security/blog/ai-ides-zero-click-rce/", "title": "Pluto Security on AI IDEs", "used_in": "pluto-ai-ides-vscode-debugger-rce-cve-2026-70094-2026-12-21"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-70094", "title": "CVE-2026-70094 record", "used_in": "pluto-ai-ides-vscode-debugger-rce-cve-2026-70094-2026-12-21"},
+    {"url": "https://positron.posit.co/release-notes.html", "title": "Positron release notes", "used_in": "pluto-ai-ides-vscode-debugger-rce-cve-2026-70094-2026-12-21"},
+    {"url": "https://cafef.vn/benh-vien-o-tphcm-phai-tam-ngung-nhan-benh-nhan-vi-bi-ma-doc-tan-cong-188261226213322395.chn", "title": "CafeF (Tien Phong) on the hospital malware", "used_in": "nguyen-tri-phuong-hospital-malware-2026-12"},
+    {"url": "https://vnexpress.net/gap-su-co-ma-doc-benh-vien-o-tp-hcm-gian-doan-kham-benh-5160658.html", "title": "VnExpress on the hospital malware", "used_in": "nguyen-tri-phuong-hospital-malware-2026-12"}
+  ],
+  "added": [],
+  "updated": ["razorpay-woocommerce-coupon-injection-cve-2026-8150-2026-12"],
+  "skipped": [],
+  "open_leads": [
+    {"title": "Build check fails: authentik CVE-2026-160086 event stored twice", "url": "", "note": "node scripts/build.mjs --check reports the id authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12 in both events/2026-11 and events/2026-12. Not in this reviewer's assignment, so not changed. It blocks the build until one file is removed or moved.", "priority": "high"},
+    {"title": "Severity check: Nguyen Tri Phuong Hospital malware", "url": "https://vnexpress.net/gap-su-co-ma-doc-benh-vien-o-tp-hcm-gian-doan-kham-benh-5160658.html", "note": "Stored as severity 2; an attack on a hospital may meet the critical-infrastructure rule for 3. Reviewers do not raise severity.", "priority": "low"},
+    {"title": "Severity check: CVE-2026-70094 has public exploit code", "url": "https://pluto.security/blog/ai-ides-zero-click-rce/", "note": "Stored as severity 2; Pluto reports a weaponized proof-of-concept on GitHub, which may meet the rule for 3. Reviewers do not raise severity.", "priority": "medium"}
+  ],
+  "failed_sites": [],
+  "notes": "One worker-guard refusal: a shell for-loop was rejected (expansion inside double quotes); the commands were then run individually. build.mjs --check did not pass because of the duplicate authentik id, which is outside this assignment."
+}

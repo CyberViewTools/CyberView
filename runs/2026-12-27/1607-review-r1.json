@@ -1,0 +1,27 @@
+{
+ "job": "review-r1",
+ "started_at": "2026-12-27T16:05:00Z",
+ "finished_at": "2026-12-27T16:07:00Z",
+ "model": "claude-sonnet-5-6",
+ "reviewed": [
+  {"id": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12", "verdict": "passed", "note": "Scope, date, title, summary, exec, plain and action match the Kaspersky release, ITWelt and La Estrella; no figures. Validation state is still 'disputed', left for the verify desk."},
+  {"id": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12", "verdict": "passed", "note": "Matches the authentik advisory, VulnCheck and the CVE record; evidence quote found; advisory gives no publication day, so the source-published-partial flag stays."}
+ ],
+ "searches": [],
+ "pages_read": [
+  {"url": "https://www.kaspersky.com/about/press-releases/forecasting-a-shifting-horizon-kaspersky-outlines-key-ai-cybersecurity-trends-for-2027", "title": "Kaspersky 2027 AI cybersecurity forecast", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"},
+  {"url": "https://itwelt.at/news/cybersicherheitstrends-2027-ki-erleichtert-cyberangriffe-und-erschwert-das-schwachstellenmanagement/", "title": "ITWelt on Kaspersky's 2027 forecast", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"},
+  {"url": "https://www.laestrella.com.pa/economia/ciberataques-por-encargo-en-2027-los-hackers-podrian-delegar-el-golpe-a-la-ia-AC28193157", "title": "La Estrella de Panamá on Kaspersky's 2027 forecast", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"},
+  {"url": "https://docs.goauthentik.io/security/advisories/GHSA-55mc-jpww-xm3p/", "title": "authentik advisory GHSA-55mc-jpww-xm3p", "used_in": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12"},
+  {"url": "https://www.vulncheck.com/advisories/authentik-before-2026.5.9-and-2026.8.7-authentication-bypass-via-nginx-forward-auth-path-normalization", "title": "VulnCheck authentik advisory", "used_in": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160086", "title": "CVE Program record CVE-2026-160086", "used_in": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12"}
+ ],
+ "added": [],
+ "updated": [],
+ "skipped": [],
+ "open_leads": [
+  {"title": "Stale duplicate event files with the same ids", "url": "", "note": "data/events/2026-12/ still holds older copies of both assigned events (same id as the 2026-11 files). The 2026-12 authentik copy is dated 26 December and flagged; the 2026-12 Kaspersky copy has older wording ('AI-orchestrated attacks to become routine') and pins Austria. A steward should remove the 2026-12 copies.", "priority": "high"}
+ ],
+ "failed_sites": [],
+ "notes": "node scripts/build.mjs --check passed (6633 events valid; hygiene warnings on other events). No refused calls."
+}

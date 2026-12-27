@@ -1,0 +1,32 @@
+{
+ "job": "review-r1",
+ "started_at": "2026-12-27T14:35:00Z",
+ "finished_at": "2026-12-27T14:42:30Z",
+ "model": "claude-sonnet-5-6",
+ "reviewed": [
+  {"id": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12", "verdict": "passed", "note": "Matches the Kaspersky release, ITWelt and La Estrella. Validation state is still 'disputed' although its note says the dispute reasons are resolved; left for the verify desk."},
+  {"id": "dnb-finans-portal-data-breach-nordic-customers-2026-12", "verdict": "corrected", "note": "figure: added E24's count of affected customers (just short of 10,000) and that most are Norwegian, with evidence quotes."},
+  {"id": "krakow-city-office-cyberattack-reported-2026-12", "verdict": "passed", "note": "Matches both city notices, Radio Krakow, LoveKrakow and Onet."}
+ ],
+ "pages_read": [
+  {"url": "https://www.kaspersky.com/about/press-releases/forecasting-a-shifting-horizon-kaspersky-outlines-key-ai-cybersecurity-trends-for-2027", "title": "Kaspersky 2027 AI forecast release", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"},
+  {"url": "https://itwelt.at/news/cybersicherheitstrends-2027-ki-erleichtert-cyberangriffe-und-erschwert-das-schwachstellenmanagement/", "title": "ITWelt on the 2027 forecast", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"},
+  {"url": "https://www.laestrella.com.pa/economia/ciberataques-por-encargo-en-2027-los-hackers-podrian-delegar-el-golpe-a-la-ia-AC28193157", "title": "La Estrella de Panama on the 2027 forecast", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"},
+  {"url": "https://e24.no/i/2v3zax/dnb-datter-rammet-av-datainnbrudd", "title": "E24 on the DNB Finans breach", "used_in": "dnb-finans-portal-data-breach-nordic-customers-2026-12"},
+  {"url": "https://www.bt.no/innenriks/i/Br39Q9/datainnbrudd-hos-dnb-tar-hendelsen-svaert-alvorlig", "title": "Bergens Tidende on the DNB Finans breach", "used_in": "dnb-finans-portal-data-breach-nordic-customers-2026-12"},
+  {"url": "https://krakow.pl/aktualnosci/351190,29,komunikat,cyberatak_na_urzad_miasta_krakowa___informacje_o_funkcjonowaniu_urzedu_od_28_grudnia_i_dostepnosci_uslug_miejskich.html", "title": "City of Krakow notice, 27 December", "used_in": "krakow-city-office-cyberattack-reported-2026-12"},
+  {"url": "https://krakow.pl/aktualnosci/351169,29,komunikat,incydent_cyberbezpieczenstwa_w_urzedzie_miasta_krakowa.html", "title": "City of Krakow notice, 24 December", "used_in": "krakow-city-office-cyberattack-reported-2026-12"},
+  {"url": "https://radiokrakow.pl/wiadomosci/krakow/od-poniedzialku-trudniej-bedzie-zalatwic-sprawy-w-urzedzie-krakowski-magistrat-apeluje-do-mieszkancow/189395", "title": "Radio Krakow", "used_in": "krakow-city-office-cyberattack-reported-2026-12"},
+  {"url": "https://lovekrakow.pl/incydent-cyberbezpieczenstwa-w-krakowskim-magistracie-czesc-miejskich-uslug-nie-dziala", "title": "LoveKrakow.pl", "used_in": "krakow-city-office-cyberattack-reported-2026-12"},
+  {"url": "https://wiadomosci.onet.pl/krakow/incydent-cyberbezpieczenstwa-w-krakowie-zostala-poinformowana-nask/1c9vtt9", "title": "Onet Wiadomosci", "used_in": "krakow-city-office-cyberattack-reported-2026-12"}
+ ],
+ "searches": [],
+ "added": [],
+ "updated": ["dnb-finans-portal-data-breach-nordic-customers-2026-12"],
+ "skipped": [],
+ "open_leads": [
+  {"title": "Event id stored twice: authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12", "url": "", "note": "node scripts/build.mjs --check fails because the file is in both data/events/2026-11 and data/events/2026-12. Not in this reviewer's assignment, so not touched.", "priority": "high"}
+ ],
+ "failed_sites": [],
+ "notes": "build.mjs --check did not pass: the one remaining error is the duplicated authentik id above; validate.mjs reports no problem on the DNB event. figure-qualifier does not read Norwegian qualifiers ('i underkant av', 'rundt'): the DNB count is written 'just short of 10,000' (same meaning as the page's wording) and the 'about 70%' Norwegian share is written as 'most of them'. No worker guard refusal apart from one first command refused for shell expansion, replaced by separate calls."
+}

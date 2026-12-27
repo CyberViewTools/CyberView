@@ -1,0 +1,28 @@
+{
+  "job": "review-r1",
+  "started_at": "2026-12-27T23:06:15Z",
+  "finished_at": "2026-12-27T23:07:29Z",
+  "model": "claude-sonnet-5-6",
+  "reviewed": [
+    {"id": "easypanel-containershell-authorization-cve-2026-160307-2026-12", "verdict": "passed", "note": "Title, date, versions, CVSS score, exploit, vendor silence and evidence quote match the CVE Program record."},
+    {"id": "easypanel-getdockercontainers-authorization-cve-2026-160308-2026-12", "verdict": "corrected", "note": "Date 27 December changed to 26 December, the advisory disclosure day in the record's timeline."},
+    {"id": "easypanel-api-missing-authorization-cve-2026-160324-2026-12", "verdict": "corrected", "note": "Summary said the upgrade resolves all three flaws; the 160323 record says mitigate."}
+  ],
+  "searches": [],
+  "pages_read": [
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160307", "title": "CVE-2026-160307 record", "used_in": "easypanel-containershell-authorization-cve-2026-160307-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160308", "title": "CVE-2026-160308 record", "used_in": "easypanel-getdockercontainers-authorization-cve-2026-160308-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160324", "title": "CVE-2026-160324 record", "used_in": "easypanel-api-missing-authorization-cve-2026-160324-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160323", "title": "CVE-2026-160323 record", "used_in": "easypanel-api-missing-authorization-cve-2026-160324-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160321", "title": "CVE-2026-160321 record", "used_in": "easypanel-api-missing-authorization-cve-2026-160324-2026-12"},
+    {"url": "https://easypanel.io/changelog/2-32-2", "title": "Easypanel 2.32.2 changelog", "used_in": "easypanel-api-missing-authorization-cve-2026-160324-2026-12"}
+  ],
+  "added": [],
+  "updated": ["easypanel-getdockercontainers-authorization-cve-2026-160308-2026-12", "easypanel-api-missing-authorization-cve-2026-160324-2026-12"],
+  "skipped": [],
+  "open_leads": [
+    {"title": "Two event ids are stored twice, so build.mjs --check fails", "url": "https://www.cve.org/CVERecord?id=CVE-2026-160086", "note": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12 and kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12 each exist under both events/2026-11 and events/2026-12. Outside this assignment; not changed.", "priority": "high"}
+  ],
+  "failed_sites": [],
+  "notes": "build.mjs --check failed with 2 errors, both duplicate stored ids outside this assignment (see open_leads); none of the errors concerns the three reviewed events. The www.cve.org page for CVE-2026-160308 returned only its title, so the records were read through cveawg.mitre.org. The worker guard refused two calls: an initial shell loop (expansion inside double quotes) and a mkdir; neither was retried in another form. The remaining possible-duplicate flags are separate CVEs in different components."
+}

@@ -1,0 +1,33 @@
+{
+  "job": "review-r2",
+  "started_at": "2026-12-27T12:52:25Z",
+  "finished_at": "2026-12-27T12:53:02Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "reviewed": [
+    {"id": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12", "verdict": "passed", "note": "Title, summary, date, plain, exec and action compared with the Kaspersky release, ITWelt and La Estrella de Panama."},
+    {"id": "nasa-cryptolib-cve-2026-158087-158088-claims-2026-12", "verdict": "corrected", "note": "date: 23 December (record publication) changed to 22 December (advisory disclosure given by both CVE records); correction file added."},
+    {"id": "twig-sandbox-bypass-cve-2026-156287", "verdict": "corrected", "note": "stronger than the source: exec now keeps the deprecated sandbox feature condition; correction file added."}
+  ],
+  "pages_read": [
+    {"url": "https://www.kaspersky.com/about/press-releases/forecasting-a-shifting-horizon-kaspersky-outlines-key-ai-cybersecurity-trends-for-2027", "title": "Kaspersky press release on 2027 AI cybersecurity trends", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"},
+    {"url": "https://itwelt.at/news/cybersicherheitstrends-2027-ki-erleichtert-cyberangriffe-und-erschwert-das-schwachstellenmanagement/", "title": "ITWelt on Kaspersky's 2027 forecast", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"},
+    {"url": "https://www.laestrella.com.pa/economia/ciberataques-por-encargo-en-2027-los-hackers-podrian-delegar-el-golpe-a-la-ia-AC28193157", "title": "La Estrella de Panama on Kaspersky's 2027 forecast", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-158087", "title": "CVE Program record CVE-2026-158087", "used_in": "nasa-cryptolib-cve-2026-158087-158088-claims-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-158088", "title": "CVE Program record CVE-2026-158088", "used_in": "nasa-cryptolib-cve-2026-158087-158088-claims-2026-12"},
+    {"url": "https://symfony.com/cve-2026-156287", "title": "Symfony advisory CVE-2026-156287", "used_in": "twig-sandbox-bypass-cve-2026-156287"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-156287", "title": "CVE Program record CVE-2026-156287", "used_in": "twig-sandbox-bypass-cve-2026-156287"}
+  ],
+  "added": [],
+  "updated": [
+    "nasa-cryptolib-cve-2026-158087-158088-claims-2026-12",
+    "twig-sandbox-bypass-cve-2026-156287"
+  ],
+  "skipped": [],
+  "open_leads": [
+    {"title": "Kaspersky forecast event still marked disputed", "url": "https://www.kaspersky.com/about/press-releases/forecasting-a-shifting-horizon-kaspersky-outlines-key-ai-cybersecurity-trends-for-2027", "note": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12 keeps validation state 'disputed' with a note that the press release was unreachable. It loaded in this run and the event passed. Left unchanged because a reviewer may not raise confidence; a job allowed to reset validation should do so.", "priority": "medium"},
+    {"title": "Build check fails: Authentik event id stored twice", "url": "", "note": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12 exists in both data/events/2026-11 and data/events/2026-12. Not in this assignment, so not touched; it blocks the build.", "priority": "high"}
+  ],
+  "failed_sites": [],
+  "notes": "node scripts/build.mjs --check did NOT pass (run twice): one error, the duplicate Authentik id outside this assignment. validate.mjs reported no problems for the three assigned events. The worker guard refused one first command (a shell loop with a variable); the same reads were then run as separate calls. started_at is the first clock reading taken in this run, not the true start."
+}

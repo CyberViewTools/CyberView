@@ -1,0 +1,41 @@
+{
+  "job": "updater",
+  "batch": "u1",
+  "started_at": "2026-12-27T22:45:01Z",
+  "finished_at": "2026-12-27T22:45:01Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "pages_read": [],
+  "added": [],
+  "updated": [],
+  "unchanged": [],
+  "unrelated": [],
+  "unreachable": [
+    {
+      "id": "woolworths-online-shopping-rewards-shut-further-incident-2026-12",
+      "url": "https://www.rnz.co.nz/news/science-and-technology/3364960/supermarket-website-outages-leave-shoppers-with-disabilities-struggling-to-access-groceries",
+      "reason": "HTTP 403"
+    },
+    {
+      "id": "electrolux-australia-sites-card-skimmer-2026-12",
+      "url": "https://www.pulshr.pl/zarzadzanie/cyberatak-na-electrolux-dane-18-tys-klientow-mogly-wpasc-w-niepowolane-rece,124271.html",
+      "reason": "HTTP 403"
+    }
+  ],
+  "skipped": [],
+  "open_leads": [
+    {
+      "title": "Build check fails on two event ids stored twice (2026-11 and 2026-12)",
+      "url": "",
+      "note": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12 and kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12 each exist in both data/events/2026-11 and data/events/2026-12. Outside this assignment; not changed.",
+      "priority": "high"
+    }
+  ],
+  "failed_sites": [
+    "www.rnz.co.nz (403)",
+    "www.pulshr.pl (403)"
+  ],
+  "notes": "Both assigned pages answered 403; no other route was tried to get around the block and no event was changed. node scripts/build.mjs --check did not pass: 2 errors, both duplicate-id errors on events outside this assignment. Start and finish times are the single clock reading taken when the log was written.",
+  "worker_role": "updater",
+  "worker_model": "sonnet"
+}

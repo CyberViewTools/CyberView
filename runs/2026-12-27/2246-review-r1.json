@@ -1,0 +1,30 @@
+{
+ "job": "review-r1",
+ "started_at": "2026-12-27T22:45:31Z",
+ "finished_at": "2026-12-27T22:46:46Z",
+ "model": "claude-sonnet-5-6",
+ "searches": ["F6 Telegram гостевой бот «чат переезжает» мини-приложение угон аккаунтов декабрь"],
+ "reviewed": [
+  {"id": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12", "verdict": "passed", "note": "Matches the Kaspersky press release, ITWelt and La Estrella de Panama. The release loaded. Validation state (disputed) left unchanged."},
+  {"id": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12", "verdict": "passed", "note": "Matches the authentik advisory, VulnCheck and the CVE Program record. The authentik page shows no publication day."},
+  {"id": "f6-telegram-chat-moving-guest-bot-account-takeover-2026-12", "verdict": "passed", "note": "Matches Lenta.ru. 'Thousands' is vaguer than the source's more than 16 thousand but true; see notes."},
+  {"id": "facua-spain-company-breach-disclosures-72-hour-demand-2026-12", "verdict": "passed", "note": "Matches the FACUA statement (visible part, rest paywalled) and Forbes España."}
+ ],
+ "pages_read": [
+  {"url": "https://lenta.ru/news/2026/12/28/rossiyan-predupredili-o-novoy-sheme-vzloma-akkauntov-v-telegram/", "title": "Lenta.ru on F6's Telegram scheme warning", "used_in": "f6-telegram-chat-moving-guest-bot-account-takeover-2026-12"},
+  {"url": "https://facua.org/noticias/facua-alerta-de-la-mayor-ola-de-ciberataques-de-la-historia-en-espana-y-reclama-que-se-comuniquen-las-brechas-a-los-afectados-en-72-horas/", "title": "FACUA statement", "used_in": "facua-spain-company-breach-disclosures-72-hour-demand-2026-12"},
+  {"url": "https://forbes.es/ultima-hora/1096304/facua-alerta-de-la-mayor-ola-de-ciberataques-en-espana-y-reclama-comunicar-las-brechas-a-afectados-en-72-horas/", "title": "Forbes España on FACUA", "used_in": "facua-spain-company-breach-disclosures-72-hour-demand-2026-12"},
+  {"url": "https://docs.goauthentik.io/security/advisories/GHSA-55mc-jpww-xm3p/", "title": "authentik advisory", "used_in": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12"},
+  {"url": "https://www.vulncheck.com/advisories/authentik-before-2026.5.9-and-2026.8.7-authentication-bypass-via-nginx-forward-auth-path-normalization", "title": "VulnCheck advisory", "used_in": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160086", "title": "CVE Program record", "used_in": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12"},
+  {"url": "https://www.kaspersky.com/about/press-releases/forecasting-a-shifting-horizon-kaspersky-outlines-key-ai-cybersecurity-trends-for-2027", "title": "Kaspersky press release", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"},
+  {"url": "https://itwelt.at/news/cybersicherheitstrends-2027-ki-erleichtert-cyberangriffe-und-erschwert-das-schwachstellenmanagement/", "title": "ITWelt on Kaspersky's forecast", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"},
+  {"url": "https://www.laestrella.com.pa/economia/ciberataques-por-encargo-en-2027-los-hackers-podrian-delegar-el-golpe-a-la-ia-AC28193157", "title": "La Estrella de Panamá on Kaspersky's forecast", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"}
+ ],
+ "added": [],
+ "updated": [],
+ "skipped": [],
+ "open_leads": [],
+ "failed_sites": [],
+ "notes": "For the improver: the figure check in scripts/lib/validate.mjs does not read Russian qualifiers ('более 16 тысяч'), so 'more than 16,000' fails as figure-no-evidence or figure-qualifier. I tried that correction on the F6 event, then restored the original wording and passed it. data/corrections/2026-12-27-f6-telegram-chat-moving-guest-bot-account-takeover-2026-12.json was created for the withdrawn correction and now holds only null (the worker cannot delete files); the build leaves it off the site, and it can be deleted. The first command, a shell loop, was refused by the worker guard (substitution); the commands were then run one by one. started_at is the first clock reading taken, not the true start of the run."
+}

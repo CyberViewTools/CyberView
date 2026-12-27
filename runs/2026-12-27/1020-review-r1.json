@@ -1,0 +1,33 @@
+{
+ "job": "review-r1",
+ "started_at": "2026-12-27T10:11:30Z",
+ "finished_at": "2026-12-27T10:19:55Z",
+ "model": "claude-sonnet-5-6",
+ "searches": [],
+ "reviewed": [
+  {"id": "darkforums-breach-claim-165000-accounts-2026-12", "verdict": "corrected", "note": "Figure: evidence quote now matches the page; summary says the archive analysis counted slightly fewer accounts than 165,723. Correction file added."},
+  {"id": "totolink-n350rt-a950rg-x6000r-public-exploits-cve-2026-158535-2026-12", "verdict": "passed", "note": "Checked against five CVE Program records and SecurityOnline. SecurityOnline shows only a relative publication time."},
+  {"id": "claim-lockbit5-west-african-development-bank-2026-12", "verdict": "passed", "note": "Checked against Financial Afrik and DeXpose."},
+  {"id": "sky-labs-patient-reports-leaked-2026-12", "verdict": "passed", "note": "Checked against Dailysecu."}
+ ],
+ "pages_read": [
+  {"url": "https://kulturegeek.fr/news-366814/darkforums-forum-pirates-ete-pirate", "title": "KultureGeek: DarkForums breach claim", "used_in": "darkforums-breach-claim-165000-accounts-2026-12"},
+  {"url": "https://securityonline.info/totolink-vulnerabilities-public-exploits/", "title": "SecurityOnline: TOTOLINK flaws", "used_in": "totolink-n350rt-a950rg-x6000r-public-exploits-cve-2026-158535-2026-12"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-158535", "title": "CVE-2026-158535", "used_in": "totolink-n350rt-a950rg-x6000r-public-exploits-cve-2026-158535-2026-12"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-158533", "title": "CVE-2026-158533", "used_in": "totolink-n350rt-a950rg-x6000r-public-exploits-cve-2026-158535-2026-12"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-158534", "title": "CVE-2026-158534", "used_in": "totolink-n350rt-a950rg-x6000r-public-exploits-cve-2026-158535-2026-12"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-158543", "title": "CVE-2026-158543", "used_in": "totolink-n350rt-a950rg-x6000r-public-exploits-cve-2026-158535-2026-12"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-158545", "title": "CVE-2026-158545", "used_in": "totolink-n350rt-a950rg-x6000r-public-exploits-cve-2026-158535-2026-12"},
+  {"url": "https://www.financialafrik.com/2026/12/27/boad-cyberattaque-rancongiciel-divulgation-donnees/", "title": "Financial Afrik: BOAD ransomware", "used_in": "claim-lockbit5-west-african-development-bank-2026-12"},
+  {"url": "https://www.dexpose.io/lockbit-5-0-targets-west-african-development-bank/", "title": "DeXpose: LockBit 5.0 claim on BOAD", "used_in": "claim-lockbit5-west-african-development-bank-2026-12"},
+  {"url": "https://www.dailysecu.com/news/articleView.html?idxno=210525", "title": "Dailysecu: Sky Labs patient reports", "used_in": "sky-labs-patient-reports-leaked-2026-12"}
+ ],
+ "added": [],
+ "updated": ["darkforums-breach-claim-165000-accounts-2026-12"],
+ "skipped": [],
+ "open_leads": [
+  {"title": "Build fails: two event ids are stored in both 2026-11 and 2026-12", "url": "", "note": "node scripts/build.mjs --check fails on authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12 and kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12. Not in this assignment, so not changed.", "priority": "high"}
+ ],
+ "failed_sites": [],
+ "notes": "All four assigned events have verdicts and the edited event passes validate.mjs. The build check does not pass: it reports 2 duplicate-id errors on events outside this assignment."
+}

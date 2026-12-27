@@ -1,0 +1,29 @@
+{
+ "job": "review-r1",
+ "started_at": "2026-12-27T13:10:00Z",
+ "finished_at": "2026-12-27T13:15:00Z",
+ "model": "claude-sonnet-5-6",
+ "searches": ["Vodafone UK \"unauthorised access to limited parts of our digital environment\" customers 22 December"],
+ "reviewed": [
+  {"id": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12", "verdict": "passed", "note": "Press release now loads and supports the 30 November date and the content. validation.state is still 'disputed' with the old 'source unreachable' note; left for the verify job."},
+  {"id": "vodafone-uk-customer-data-unauthorised-access-2026-12", "verdict": "passed", "note": "Compared with the ISPreview article carrying Vodafone's statement. Vodafone news centre page could not be reached."},
+  {"id": "claude-code-web-cowork-sessions-unresponsive-2026-12-27", "verdict": "passed", "note": "Compared with Anthropic's status page, including the evidence quote."}
+ ],
+ "pages_read": [
+  {"url": "https://www.kaspersky.com/about/press-releases/forecasting-a-shifting-horizon-kaspersky-outlines-key-ai-cybersecurity-trends-for-2027", "title": "Kaspersky press release on 2027 AI trends", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"},
+  {"url": "https://itwelt.at/news/cybersicherheitstrends-2027-ki-erleichtert-cyberangriffe-und-erschwert-das-schwachstellenmanagement/", "title": "ITWelt on Kaspersky's 2027 forecast", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"},
+  {"url": "https://www.laestrella.com.pa/economia/ciberataques-por-encargo-en-2027-los-hackers-podrian-delegar-el-golpe-a-la-ia-AC28193157", "title": "La Estrella de Panama on Kaspersky's 2027 forecast", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"},
+  {"url": "https://www.ispreview.co.uk/index.php/2026/12/vodafone-uk-confirms-data-breach-of-some-customer-details.html", "title": "Vodafone UK confirms data breach of some customer details", "used_in": "vodafone-uk-customer-data-unauthorised-access-2026-12"},
+  {"url": "https://status.claude.com/incidents/vvbkfxvwkx5m", "title": "Some Claude Code on the web and Claude Cowork sessions unresponsive", "used_in": "claude-code-web-cowork-sessions-unresponsive-2026-12-27"}
+ ],
+ "added": [],
+ "updated": [],
+ "skipped": [],
+ "open_leads": [
+  {"title": "Build fails: authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12 is stored twice", "url": "", "note": "The id exists in both data/events/2026-11 and data/events/2026-12, so node scripts/build.mjs --check fails. Not in this reviewer's assignment; not edited.", "priority": "high"},
+  {"title": "Kaspersky forecast still marked disputed after passing review", "url": "https://www.kaspersky.com/about/press-releases/forecasting-a-shifting-horizon-kaspersky-outlines-key-ai-cybersecurity-trends-for-2027", "note": "The press release loads now; the verify job should settle validation for kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12.", "priority": "medium"},
+  {"title": "Vodafone UK news centre statement", "url": "https://mediacentre.vodafone.co.uk/news/statement-on-unauthorised-account-access", "note": "A search result titled as Vodafone UK's own statement on unauthorised account access; the proxy refused the connection, so it is unread and its subject is not confirmed. If it loads for another job and is about this incident, add it as a source.", "priority": "medium"}
+ ],
+ "failed_sites": ["mediacentre.vodafone.co.uk (proxy refused the connection)", "cybersixt.com (403)", "ispreview.co.uk (429 once, loaded on retry)"],
+ "notes": "One worker guard refusal: a first command using a loop with expansion inside double quotes was refused and not repeated; commands were run one by one. node scripts/build.mjs --check fails only on the duplicated authentik file named in open_leads; no error names an assigned event."
+}

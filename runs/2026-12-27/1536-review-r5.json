@@ -1,0 +1,31 @@
+{
+ "job": "review-r5",
+ "started_at": "2026-12-27T15:33:00Z",
+ "finished_at": "2026-12-27T15:36:00Z",
+ "model": "claude-sonnet-5-6",
+ "reviewed": [
+  {"id": "go-eagle-hard-coded-key-cve-2026-160164", "verdict": "passed", "note": "Matches the CVE Program record. The possible-duplicate flag is a different product."},
+  {"id": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12", "verdict": "passed", "note": "Matches the authentik advisory, VulnCheck and the CVE record. The authentik page gives no publication day."},
+  {"id": "ash-elixir-nil-actor-authorization-cve-2026-133554", "verdict": "passed", "note": "Matches the EEF CNA page and CVE record; evidence quote found."},
+  {"id": "proxmox-ve-spiceterm-vncterm-console-root-2026-12", "verdict": "passed", "note": "Matches the Proxmox advisory and John Jean's write-up; VulnCheck (third source) was not opened."}
+ ],
+ "searches": [],
+ "pages_read": [
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160164", "title": "CVE-2026-160164 record", "used_in": "go-eagle-hard-coded-key-cve-2026-160164"},
+  {"url": "https://docs.goauthentik.io/security/advisories/GHSA-55mc-jpww-xm3p/", "title": "authentik advisory GHSA-55mc-jpww-xm3p", "used_in": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12"},
+  {"url": "https://www.vulncheck.com/advisories/authentik-before-2026.5.9-and-2026.8.7-authentication-bypass-via-nginx-forward-auth-path-normalization", "title": "VulnCheck authentik advisory", "used_in": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160086", "title": "CVE-2026-160086 record", "used_in": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12"},
+  {"url": "https://cna.erlef.org/cves/CVE-2026-133554.html", "title": "EEF CNA CVE-2026-133554", "used_in": "ash-elixir-nil-actor-authorization-cve-2026-133554"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-133554", "title": "CVE-2026-133554 record", "used_in": "ash-elixir-nil-actor-authorization-cve-2026-133554"},
+  {"url": "https://forum.proxmox.com/threads/proxmox-virtual-environment-security-advisories.149331/latest", "title": "Proxmox security advisories", "used_in": "proxmox-ve-spiceterm-vncterm-console-root-2026-12"},
+  {"url": "https://johnjean.io/advisories/proxmox-ve-hypervisor-takeover-from-console/", "title": "John Jean write-up", "used_in": "proxmox-ve-spiceterm-vncterm-console-root-2026-12"}
+ ],
+ "added": [],
+ "updated": [],
+ "skipped": [],
+ "open_leads": [
+  {"title": "Kaspersky 2027 forecast event stored twice (2026-11 and 2026-12 folders)", "url": "", "note": "build --check failed once on this duplicate id and passed on the rerun; not in this assignment, so not touched. Worth confirming only one file remains.", "priority": "medium"}
+ ],
+ "failed_sites": [],
+ "notes": "One Bash call (a shell loop using variable expansion) was refused by the worker guard; the listed scripts were then run as separate plain commands. No event records were edited apart from the review verdicts. started_at is approximate (the clock was not read at the start)."
+}

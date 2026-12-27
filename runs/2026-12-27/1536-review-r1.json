@@ -1,0 +1,33 @@
+{
+  "job": "review-r1",
+  "started_at": "2026-12-27T15:30:00Z",
+  "finished_at": "2026-12-27T15:35:28Z",
+  "model": "claude-sonnet-5-6",
+  "reviewed": [
+    {"id": "authentik-federated-jwt-takeover-cve-2026-160087-2026-12", "verdict": "passed", "note": "Matches the authentik advisory, VulnCheck, the CVE record and securitycontext.com."},
+    {"id": "wpmu-dev-dashboard-auth-bypass-cve-2026-15459-public-exploit-2026-12", "verdict": "passed", "note": "Matches the CVE record, Patchstack, York University and securitycontext.com."},
+    {"id": "case-auto-hub-hard-coded-key-cve-2026-160158", "verdict": "passed", "note": "Matches the CVE record; duplicate flag is a different project and CVE."},
+    {"id": "djwoms-useful-hard-coded-key-cve-2026-160162", "verdict": "passed", "note": "Matches the CVE record; duplicate flag is a different project and CVE."},
+    {"id": "fastapi-boilerplate-hard-coded-secret-key-cve-2026-160150", "verdict": "corrected", "note": "Stronger than the source: added that the no-fix-release reference covers versions up to a 29 November restructure; correction file written. Duplicate flag is a different project and CVE."}
+  ],
+  "pages_read": [
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160087", "title": "CVE Program record CVE-2026-160087", "used_in": "authentik-federated-jwt-takeover-cve-2026-160087-2026-12"},
+    {"url": "https://docs.goauthentik.io/security/advisories/GHSA-6v2c-352p-ghmw/", "title": "authentik advisory", "used_in": "authentik-federated-jwt-takeover-cve-2026-160087-2026-12"},
+    {"url": "https://securitycontext.com/cve/CVE-2026-160087", "title": "securitycontext.com CVE-2026-160087", "used_in": "authentik-federated-jwt-takeover-cve-2026-160087-2026-12"},
+    {"url": "https://www.vulncheck.com/advisories/authentik-before-2026.5.9-and-2026.8.7-authentication-bypass-via-federated-jwt-username-matching", "title": "VulnCheck advisory", "used_in": "authentik-federated-jwt-takeover-cve-2026-160087-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-15459", "title": "CVE Program record CVE-2026-15459", "used_in": "wpmu-dev-dashboard-auth-bypass-cve-2026-15459-public-exploit-2026-12"},
+    {"url": "https://patchstack.com/database/wordpress/plugin/wpmudev-updates/vulnerability/wordpress-wpmu-dev-dashboard-plugin-5-0-0-authentication-bypass-to-arbitrary-plugin-installation-remote-code-execution-vulnerability", "title": "Patchstack entry", "used_in": "wpmu-dev-dashboard-auth-bypass-cve-2026-15459-public-exploit-2026-12"},
+    {"url": "https://www.yorku.ca/uit/2026/08/wpmu-dev-dashboard-auth-bypass-cve-2026-15459/", "title": "York University advisory", "used_in": "wpmu-dev-dashboard-auth-bypass-cve-2026-15459-public-exploit-2026-12"},
+    {"url": "https://securitycontext.com/cve/CVE-2026-15459", "title": "securitycontext.com CVE-2026-15459", "used_in": "wpmu-dev-dashboard-auth-bypass-cve-2026-15459-public-exploit-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160158", "title": "CVE Program record CVE-2026-160158", "used_in": "case-auto-hub-hard-coded-key-cve-2026-160158"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160162", "title": "CVE Program record CVE-2026-160162", "used_in": "djwoms-useful-hard-coded-key-cve-2026-160162"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160150", "title": "CVE Program record CVE-2026-160150", "used_in": "fastapi-boilerplate-hard-coded-secret-key-cve-2026-160150"}
+  ],
+  "searches": [],
+  "added": [],
+  "updated": ["fastapi-boilerplate-hard-coded-secret-key-cve-2026-160150"],
+  "skipped": [],
+  "open_leads": [],
+  "failed_sites": [],
+  "notes": "The first command, a shell loop, was refused by the worker guard (expansion inside double quotes); separate calls were used instead. Exploit repositories listed by securitycontext.com were not opened. build.mjs --check passed."
+}

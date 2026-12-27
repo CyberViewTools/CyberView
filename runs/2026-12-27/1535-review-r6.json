@@ -1,0 +1,32 @@
+{
+  "job": "reviewer",
+  "started_at": "2026-12-27T15:33:48Z",
+  "finished_at": "2026-12-27T15:35:29Z",
+  "model": "claude-sonnet-5-6",
+  "reviewed": [
+    {"id": "loonflow-hard-coded-key-cve-2026-160166", "verdict": "passed", "note": "Matches the CVE Program record. The possible-duplicate flag is a different product."},
+    {"id": "mysqlconnector-authentication-relay-cve-2026-160212-2026-12", "verdict": "corrected", "note": "figure: NuGet total downloads updated from 292.0M to 292.1M, with a correction file."},
+    {"id": "expr-lang-memory-budget-bypass-cve-2026-160397-2026-12", "verdict": "corrected", "note": "date: 26 December changed to 10 December (CVE record datePublic, pkg.go.dev release date), with a correction file. The event is now older than the map window."},
+    {"id": "sql-server-cve-2026-124237-public-exploit-2026-12", "verdict": "passed", "note": "Matches the MSRC data, CVE record and securitycontext.com. The checklist would put a public exploit for widely used software at severity 3; reviewers do not upgrade, so it stays at 2."}
+  ],
+  "searches": [],
+  "pages_read": [
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160166", "title": "CVE-2026-160166 record", "used_in": "loonflow-hard-coded-key-cve-2026-160166"},
+    {"url": "https://mysqlconnector.net/overview/version-history/", "title": "MySqlConnector version history", "used_in": "mysqlconnector-authentication-relay-cve-2026-160212-2026-12"},
+    {"url": "https://www.vulncheck.com/advisories/mysqlconnector-2.4.0-before-3.1.0-authentication-relay-via-deferred-tls-validation", "title": "VulnCheck MySqlConnector advisory", "used_in": "mysqlconnector-authentication-relay-cve-2026-160212-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160212", "title": "CVE-2026-160212 record", "used_in": "mysqlconnector-authentication-relay-cve-2026-160212-2026-12"},
+    {"url": "https://www.nuget.org/packages/MySqlConnector", "title": "NuGet MySqlConnector", "used_in": "mysqlconnector-authentication-relay-cve-2026-160212-2026-12"},
+    {"url": "https://www.vulncheck.com/advisories/expr-before-1.18.2-memory-budget-bypass-via-tojson-string-and-flatten", "title": "VulnCheck Expr advisory", "used_in": "expr-lang-memory-budget-bypass-cve-2026-160397-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160397", "title": "CVE-2026-160397 record", "used_in": "expr-lang-memory-budget-bypass-cve-2026-160397-2026-12"},
+    {"url": "https://pkg.go.dev/github.com/expr-lang/expr@v1.18.2", "title": "pkg.go.dev Expr v1.18.2", "used_in": "expr-lang-memory-budget-bypass-cve-2026-160397-2026-12"},
+    {"url": "https://api.msrc.microsoft.com/sug/v2.0/en-US/vulnerability/CVE-2026-124237", "title": "MSRC data for CVE-2026-124237", "used_in": "sql-server-cve-2026-124237-public-exploit-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-124237", "title": "CVE-2026-124237 record", "used_in": "sql-server-cve-2026-124237-public-exploit-2026-12"},
+    {"url": "https://securitycontext.com/cve/CVE-2026-124237", "title": "securitycontext.com CVE-2026-124237", "used_in": "sql-server-cve-2026-124237-public-exploit-2026-12"}
+  ],
+  "added": [],
+  "updated": ["mysqlconnector-authentication-relay-cve-2026-160212-2026-12", "expr-lang-memory-budget-bypass-cve-2026-160397-2026-12"],
+  "skipped": [],
+  "open_leads": [],
+  "failed_sites": ["msrc.microsoft.com update-guide page loaded with only its title; the MSRC API was read instead"],
+  "notes": "The worker guard refused one shell loop at the start (expansion inside double quotes). The steps were then run as separate listed commands. build.mjs --check passed."
+}

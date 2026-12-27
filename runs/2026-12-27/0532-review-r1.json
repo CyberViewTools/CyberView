@@ -1,0 +1,34 @@
+{
+  "job": "reviewer",
+  "started_at": "2026-12-27T05:27:00Z",
+  "finished_at": "2026-12-27T05:31:37Z",
+  "model": "claude-sonnet-5-6",
+  "reviewed": [
+    {"id": "themeum-tutor-lms-cve-2026-57694-exploited-2026-12", "verdict": "corrected", "note": "validation: corroborated changed to single_source; VulnCheck's listing cites Patchstack's entry. Summary, plain and exec say so; correction file added."},
+    {"id": "mysqlconnector-authentication-relay-cve-2026-160212-2026-12", "verdict": "passed", "note": "Matches version history, VulnCheck, CVE record and NuGet."},
+    {"id": "papercut-ng-mf-xmlrpc-auth-flaw-cve-2026-94182-2026-12", "verdict": "passed", "note": "Matches PaperCut bulletin, CIRCL, Daily Security Review and Previdian; the Print Deploy record is a different flaw."}
+  ],
+  "searches": [],
+  "pages_read": [
+    {"url": "https://patchstack.com/database/wordpress/plugin/tutor/vulnerability/wordpress-tutor-lms-plugin-3-9-13-insecure-direct-object-references-idor-vulnerability", "title": "Patchstack Tutor LMS entry", "used_in": "themeum-tutor-lms-cve-2026-57694-exploited-2026-12"},
+    {"url": "https://securitycontext.com/cve/CVE-2026-57694", "title": "SecurityContext CVE-2026-57694", "used_in": "themeum-tutor-lms-cve-2026-57694-exploited-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-57694", "title": "CVE record", "used_in": "themeum-tutor-lms-cve-2026-57694-exploited-2026-12"},
+    {"url": "https://wordpress.org/plugins/tutor/", "title": "Tutor LMS on WordPress.org", "used_in": "themeum-tutor-lms-cve-2026-57694-exploited-2026-12"},
+    {"url": "https://mysqlconnector.net/overview/version-history/", "title": "MySqlConnector version history", "used_in": "mysqlconnector-authentication-relay-cve-2026-160212-2026-12"},
+    {"url": "https://www.vulncheck.com/advisories/mysqlconnector-2.4.0-before-3.1.0-authentication-relay-via-deferred-tls-validation", "title": "VulnCheck advisory", "used_in": "mysqlconnector-authentication-relay-cve-2026-160212-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160212", "title": "CVE record", "used_in": "mysqlconnector-authentication-relay-cve-2026-160212-2026-12"},
+    {"url": "https://www.nuget.org/packages/MySqlConnector", "title": "NuGet MySqlConnector", "used_in": "mysqlconnector-authentication-relay-cve-2026-160212-2026-12"},
+    {"url": "https://www.papercut.com/kb/Main/security-bulletin-dec-2026/", "title": "PaperCut security bulletin", "used_in": "papercut-ng-mf-xmlrpc-auth-flaw-cve-2026-94182-2026-12"},
+    {"url": "https://previdian.com/CVE-2026-94182", "title": "Previdian CVE-2026-94182", "used_in": "papercut-ng-mf-xmlrpc-auth-flaw-cve-2026-94182-2026-12"},
+    {"url": "https://vulnerability.circl.lu/vuln/cve-2026-94182", "title": "CIRCL Vulnerability-Lookup", "used_in": "papercut-ng-mf-xmlrpc-auth-flaw-cve-2026-94182-2026-12"},
+    {"url": "https://dailysecurityreview.com/resources/papercut-fixes-eight-flaws-including-xml-rpc-bypass-cve-2026-94182/", "title": "Daily Security Review", "used_in": "papercut-ng-mf-xmlrpc-auth-flaw-cve-2026-94182-2026-12"}
+  ],
+  "added": [],
+  "updated": ["themeum-tutor-lms-cve-2026-57694-exploited-2026-12"],
+  "skipped": [],
+  "open_leads": [
+    {"title": "Build check fails: authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12 is stored twice", "url": "", "note": "The same id is in events/2026-11 and events/2026-12. Not one of this reviewer's events, so left as is; one copy needs to be resolved.", "priority": "high"}
+  ],
+  "failed_sites": [],
+  "notes": "node scripts/build.mjs --check failed twice on the duplicate-id error above; no error was printed for the assigned events in the output shown. One first command was refused by the worker guard (expansion inside double quotes) and was rewritten as separate plain script calls."
+}

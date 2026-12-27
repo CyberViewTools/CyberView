@@ -1,0 +1,32 @@
+{
+  "job": "reviewer",
+  "started_at": "2026-12-27T05:30:16Z",
+  "finished_at": "2026-12-27T05:31:06Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "reviewed": [
+    {"id": "jackc-pgx-verify-ca-hostname-validation-cve-2026-160082-2026-12", "verdict": "corrected", "note": "date: 26 December changed to 25 December, the day the CVE record says the flaw was first made public. Correction file added."},
+    {"id": "authentik-federated-jwt-takeover-cve-2026-160087-2026-12", "verdict": "passed", "note": "Matches the authentik advisory, VulnCheck, the CVE Program record and securitycontext.com. The two exploit repositories answered 403 and were not opened."},
+    {"id": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12", "verdict": "passed", "note": "Matches the Kaspersky release, ITWelt and La Estrella de Panama."}
+  ],
+  "pages_read": [
+    {"url": "https://www.kaspersky.com/about/press-releases/forecasting-a-shifting-horizon-kaspersky-outlines-key-ai-cybersecurity-trends-for-2027", "title": "Kaspersky 2027 AI forecast", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"},
+    {"url": "https://itwelt.at/news/cybersicherheitstrends-2027-ki-erleichtert-cyberangriffe-und-erschwert-das-schwachstellenmanagement/", "title": "ITWelt on the Kaspersky forecast", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"},
+    {"url": "https://www.laestrella.com.pa/economia/ciberataques-por-encargo-en-2027-los-hackers-podrian-delegar-el-golpe-a-la-ia-AC28193157", "title": "La Estrella de Panama on the Kaspersky forecast", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"},
+    {"url": "https://docs.goauthentik.io/security/advisories/GHSA-6v2c-352p-ghmw/", "title": "authentik advisory GHSA-6v2c-352p-ghmw", "used_in": "authentik-federated-jwt-takeover-cve-2026-160087-2026-12"},
+    {"url": "https://www.vulncheck.com/advisories/authentik-before-2026.5.9-and-2026.8.7-authentication-bypass-via-federated-jwt-username-matching", "title": "VulnCheck advisory, authentik", "used_in": "authentik-federated-jwt-takeover-cve-2026-160087-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160087", "title": "CVE record CVE-2026-160087", "used_in": "authentik-federated-jwt-takeover-cve-2026-160087-2026-12"},
+    {"url": "https://securitycontext.com/cve/CVE-2026-160087", "title": "securitycontext.com CVE-2026-160087", "used_in": "authentik-federated-jwt-takeover-cve-2026-160087-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160082", "title": "CVE record CVE-2026-160082", "used_in": "jackc-pgx-verify-ca-hostname-validation-cve-2026-160082-2026-12"},
+    {"url": "https://www.vulncheck.com/advisories/jackc-pgx-5.0.0-before-5.14.0-improper-certificate-host-validation-via-sslmode-verify-ca", "title": "VulnCheck advisory, jackc pgx", "used_in": "jackc-pgx-verify-ca-hostname-validation-cve-2026-160082-2026-12"},
+    {"url": "https://securitycontext.com/cve/CVE-2026-160082", "title": "securitycontext.com CVE-2026-160082", "used_in": "jackc-pgx-verify-ca-hostname-validation-cve-2026-160082-2026-12"}
+  ],
+  "added": [],
+  "updated": ["jackc-pgx-verify-ca-hostname-validation-cve-2026-160082-2026-12"],
+  "skipped": [],
+  "open_leads": [
+    {"title": "Build fails: authentik nginx forward-auth bypass event stored twice", "url": "", "note": "id authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12 exists in both data/events/2026-11 and data/events/2026-12, so node scripts/build.mjs --check fails. Not in this reviewer's assignment, so not changed. Merge into one file in the month of the event's date.", "priority": "high"}
+  ],
+  "failed_sites": ["https://github.com/superslop/CVE-2026-160087 (403)", "https://github.com/googlesky/CVE-2026-160087 (403)", "https://www.cve.org/CVERecord?id=CVE-2026-160082 (loads empty; the CVE Program API record was read instead)"],
+  "notes": "Verdicts written for all 3 assigned events. build.mjs --check did not pass: the one error is the duplicate-id file pair listed in open_leads, outside this assignment. started_at is the first clock reading taken in this run, not the true start. No guard refusals."
+}

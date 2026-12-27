@@ -1,0 +1,28 @@
+{
+  "job": "reviewer",
+  "started_at": "2026-12-27T09:24:03Z",
+  "finished_at": "2026-12-27T09:25:01Z",
+  "model": "claude-sonnet-5-6",
+  "reviewed": [
+    {
+      "id": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12",
+      "verdict": "flagged",
+      "note": "Source not read: the kaspersky.com press release (first source) gave a redirect loop on every try, so the 30 November date was not checked against it. ITWelt and La Estrella loaded. SecurityMEA (1 December, not a listed source) carries the same predictions and advice. No record text changed."
+    }
+  ],
+  "searches": ["\"Forecasting a shifting horizon\" Kaspersky outlines key AI cybersecurity trends for 2027"],
+  "pages_read": [
+    {"url": "https://itwelt.at/news/cybersicherheitstrends-2027-ki-erleichtert-cyberangriffe-und-erschwert-das-schwachstellenmanagement/", "title": "Cybersicherheitstrends 2027: KI erleichtert Cyberangriffe und erschwert das Schwachstellenmanagement", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"},
+    {"url": "https://www.laestrella.com.pa/economia/ciberataques-por-encargo-en-2027-los-hackers-podrian-delegar-el-golpe-a-la-ia-AC28193157", "title": "La Estrella de Panamá on Kaspersky's 2027 forecast", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"},
+    {"url": "https://securitymea.com/2026/12/01/kaspersky-outlines-key-ai-cybersecurity-trends-for-2027/", "title": "Kaspersky Outlines Key AI Cybersecurity Trends for 2027", "used_in": "review check only"}
+  ],
+  "added": [],
+  "updated": ["kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"],
+  "skipped": [],
+  "open_leads": [
+    {"title": "Re-check the Kaspersky 2027 forecast press release", "url": "https://www.kaspersky.com/about/press-releases/forecasting-a-shifting-horizon-kaspersky-outlines-key-ai-cybersecurity-trends-for-2027", "note": "Redirect loop in this run; confirm the 30 November date and then pass.", "priority": "low"},
+    {"title": "Build error: event id stored twice", "url": "", "note": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12 is in both data/events/2026-11 and data/events/2026-12, so node scripts/build.mjs --check fails. Not assigned to this reviewer; not changed.", "priority": "high"}
+  ],
+  "failed_sites": ["www.kaspersky.com (redirect loop on the press release and the blog post)"],
+  "notes": "node scripts/build.mjs --check did not pass: 1 error, the duplicate authentik event id, outside this assignment."
+}

@@ -1,0 +1,32 @@
+{
+  "job": "review-r1",
+  "started_at": "2026-12-27T22:28:00Z",
+  "finished_at": "2026-12-27T22:33:23Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "reviewed": [
+    {"id": "easypanel-cve-2026-160310-upload-path-traversal-2026-12", "verdict": "passed", "note": "Matches the CVE Program record and Easypanel 2.32.2 changelog, including both evidence quotes. Possible-duplicate is not real: different endpoint."},
+    {"id": "easypanel-servicelogs-command-injection-cve-2026-160309-2026-12", "verdict": "corrected", "note": "date: 27 December (record publication) changed to 26 December (advisory disclosed, per the record's timeline). Correction file added."},
+    {"id": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12", "verdict": "passed", "note": "Kaspersky press release loaded on the second try and agrees; ITWelt and La Estrella read. validation.state is still disputed from an earlier source-unreachable flag; left for the verify job."},
+    {"id": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12", "verdict": "passed", "note": "Matches the authentik advisory, CVE Program record and VulnCheck. The authentik page shows no publication day."}
+  ],
+  "pages_read": [
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160310", "title": "CVE-2026-160310 record", "used_in": "easypanel-cve-2026-160310-upload-path-traversal-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160309", "title": "CVE-2026-160309 record", "used_in": "easypanel-servicelogs-command-injection-cve-2026-160309-2026-12"},
+    {"url": "https://easypanel.io/changelog/2-32-2", "title": "Easypanel 2.32.2 changelog", "used_in": "both Easypanel events"},
+    {"url": "https://www.kaspersky.com/about/press-releases/forecasting-a-shifting-horizon-kaspersky-outlines-key-ai-cybersecurity-trends-for-2027", "title": "Kaspersky press release on 2027 AI trends", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"},
+    {"url": "https://itwelt.at/news/cybersicherheitstrends-2027-ki-erleichtert-cyberangriffe-und-erschwert-das-schwachstellenmanagement/", "title": "ITWelt on Kaspersky's forecast", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"},
+    {"url": "https://www.laestrella.com.pa/economia/ciberataques-por-encargo-en-2027-los-hackers-podrian-delegar-el-golpe-a-la-ia-AC28193157", "title": "La Estrella de Panama on Kaspersky's forecast", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"},
+    {"url": "https://docs.goauthentik.io/security/advisories/GHSA-55mc-jpww-xm3p/", "title": "authentik advisory GHSA-55mc-jpww-xm3p", "used_in": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160086", "title": "CVE-2026-160086 record", "used_in": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12"},
+    {"url": "https://www.vulncheck.com/advisories/authentik-before-2026.5.9-and-2026.8.7-authentication-bypass-via-nginx-forward-auth-path-normalization", "title": "VulnCheck advisory on authentik", "used_in": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12"}
+  ],
+  "added": [],
+  "updated": ["easypanel-servicelogs-command-injection-cve-2026-160309-2026-12"],
+  "skipped": [],
+  "open_leads": [
+    {"title": "Kaspersky 2027 forecast still marked disputed", "url": "https://www.kaspersky.com/about/press-releases/forecasting-a-shifting-horizon-kaspersky-outlines-key-ai-cybersecurity-trends-for-2027", "note": "The verify job should settle validation: the primary source loaded in this review and agrees with the record. Its note saying the source would not load is out of date.", "priority": "medium"}
+  ],
+  "failed_sites": [],
+  "notes": "The Kaspersky press release failed once (too many redirects) and loaded on a later try. One worker-guard refusal: a first command used variable expansion in double quotes; it was rewritten as separate plain script calls. Build check passed."
+}

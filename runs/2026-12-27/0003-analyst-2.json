@@ -1,0 +1,44 @@
+{
+  "job": "exploit-analyst-2",
+  "started_at": "2026-12-27T00:00:17Z",
+  "finished_at": "2026-12-27T00:04:30Z",
+  "model": "claude-opus-5-6",
+  "searches": [
+    "CVE-2026-133323 Mitel MiCollab command injection exploited analysis",
+    "CVE-2025-41450 Danfoss AK-SM 800A authentication bypass exploited analysis",
+    "CVE-2026-103406 Juniper Session Smart Router Conductor command injection exploited",
+    "Danfoss AK-SM 800A CVE-2025-41450 exploited in the wild December 2026 supermarkets firmware update CISA KEV attackers",
+    "Juniper Session Smart Conductor JSA112183 AutomatedProvisioner salt minion exploitation indicators restrict access December 2026",
+    "Mitel MiCollab AWV zero-day MTLVULN-1864 NCSC-NL Accenture exploitation before patch web shell indicators"
+  ],
+  "pages_read": [
+    {"url": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0012", "title": "Mitel MISA-2026-0012", "used_in": "CVE-2026-133323"},
+    {"url": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015", "title": "Mitel MISA-2026-0015", "used_in": "CVE-2026-133323"},
+    {"url": "https://accenture.github.io/cyber-intelligence/micollab-exploitation/", "title": "Accenture: MiCollab exploitation", "used_in": "CVE-2026-133323"},
+    {"url": "https://fieldeffect.com/blog/active-exploitation-micollab", "title": "Field Effect: Active exploitation of MiCollab", "used_in": "CVE-2026-133323"},
+    {"url": "https://thehackernews.com/2026/12/mitel-issues-revised-micollab-hardening.html", "title": "The Hacker News: Mitel issues revised MiCollab hardening", "used_in": "CVE-2026-133323"},
+    {"url": "https://www.ncsc.nl/alerts/kwetsbaarheden-in-mitel-micollab-met-actief-misbruik", "title": "NCSC (Netherlands): MiCollab alert", "used_in": ""},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-133323", "title": "CVE record CVE-2026-133323", "used_in": "CVE-2026-133323"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2025-41450", "title": "CVE record CVE-2025-41450", "used_in": "CVE-2025-41450"},
+    {"url": "https://www.cisa.gov/news-events/ics-advisories/icsa-25-140-03", "title": "CISA ICSA-25-140-03", "used_in": "CVE-2025-41450"},
+    {"url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-328-03", "title": "CISA ICSA-26-328-03", "used_in": "CVE-2025-41450"},
+    {"url": "https://blog.claroty.com/team82/research/freeze-the-controller-defrost-the-food-uncovering-vulnerabilities-in-danfoss-refrigeration-controllers", "title": "Claroty Team82: Freeze the controller, defrost the food", "used_in": "CVE-2025-41450"},
+    {"url": "https://cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-012/", "title": "CERT-FR CERTFR-2026-ALE-012", "used_in": "CVE-2025-41450"},
+    {"url": "https://socradar.io/blog/danfoss-ak-sm800a-flaw-takeover/", "title": "SOCRadar: Danfoss AK-SM800A flaws", "used_in": "CVE-2025-41450"},
+    {"url": "https://www.rescana.com/post/danfoss-ak-sm-800a-series-cisa-kev-rce-path-traversal-auth-bypass-upgrade-now", "title": "Rescana: Danfoss AK-SM 800A Series in CISA KEV", "used_in": "CVE-2025-41450"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-103406", "title": "CVE record CVE-2026-103406", "used_in": "CVE-2026-103406"},
+    {"url": "https://www.csa.gov.sg/alerts-and-advisories/alerts/al-2026-174/", "title": "CSA Singapore AL-2026-174", "used_in": "CVE-2026-103406"},
+    {"url": "https://networkingdocs.hpe.com/documentation/us/en/software/session-smart-router/docs/ts_ap_salt_minion", "title": "Juniper documentation: Automated Provisioner, Salt Minion", "used_in": "CVE-2026-103406"},
+    {"url": "https://www.esecurityplanet.com/cybersecurity-threats/news-juniper-session-smart-conductor-cve-2026-103406-exploited/", "title": "eSecurity Planet: Juniper Session Smart Conductor flaw exploited", "used_in": "CVE-2026-103406"}
+  ],
+  "added": [],
+  "updated": ["CVE-2026-133323", "CVE-2025-41450", "CVE-2026-103406"],
+  "skipped": [],
+  "open_leads": [
+    {"title": "Fix guide for CVE-2026-133323 predates MiCollab 10.3 HF1", "url": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015", "note": "data/guides/CVE-2026-133323.json was read on 26 Nov. It names only the November patch and has no compromise signs. Advisory desk should add 10.3 HF1 (10.3.0.105) and link Accenture's report under hunt.", "priority": "high"},
+    {"title": "Fix guide for CVE-2025-41450 says no public exploit", "url": "https://www.cve.org/CVERecord?id=CVE-2025-41450", "note": "The CVE record has a reference tagged exploit (not opened), but the guide has exploit_public false.", "priority": "medium"},
+    {"title": "Juniper bulletin JSA112183", "url": "https://supportportal.juniper.net/JSA112183", "note": "The portal rendered no content. Read it when it loads, to confirm whether the Router is affected and which service is exposed.", "priority": "medium"}
+  ],
+  "failed_sites": ["danfoss.com (403)", "supportportal.juniper.net (no content rendered)", "securityweek.com (403)", "CISA KEV JSON feed (too long; entries not reached)"],
+  "notes": "All three CVEs already had analyses from 26 Nov; they were rewritten with newer sources. node scripts/analyst.mjs check was refused by the worker guard (not a listed worker script) and was not retried. Instead, field lengths were searched against the limits in scripts/lib/validate.mjs and the code rule was compared by eye, so the validator itself has not confirmed these files. The instructions gave model claude-opus-5-5; the files name claude-opus-5-6, the model that wrote them. Exploit repository linked from the CVE-2025-41450 record was not opened. KEV dates come from CyberView's stored catalogue and the CVE records."
+}

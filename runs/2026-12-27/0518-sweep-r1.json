@@ -1,0 +1,65 @@
+{
+  "job": "sweep-r1",
+  "started_at": "2026-12-27T05:18:59Z",
+  "finished_at": "2026-12-27T05:22:01Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "authentik CVE-2026-160087 GHSA-6v2c-352p-ghmw federated JWT advisory",
+    "authentik security release 2026.8.7 2026.5.9 November 2026"
+  ],
+  "pages_read": [
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-160087",
+      "title": "CVE Program record, CVE-2026-160087",
+      "used_in": "authentik-federated-jwt-takeover-cve-2026-160087-2026-12"
+    },
+    {
+      "url": "https://docs.goauthentik.io/security/advisories/GHSA-6v2c-352p-ghmw/",
+      "title": "authentik advisory GHSA-6v2c-352p-ghmw",
+      "used_in": "authentik-federated-jwt-takeover-cve-2026-160087-2026-12"
+    },
+    {
+      "url": "https://www.vulncheck.com/advisories/authentik-before-2026.5.9-and-2026.8.7-authentication-bypass-via-federated-jwt-username-matching",
+      "title": "VulnCheck advisory",
+      "used_in": "authentik-federated-jwt-takeover-cve-2026-160087-2026-12"
+    },
+    {
+      "url": "https://securitycontext.com/cve/CVE-2026-160087",
+      "title": "securitycontext.com CVE-2026-160087",
+      "used_in": "authentik-federated-jwt-takeover-cve-2026-160087-2026-12"
+    },
+    {
+      "url": "https://diggers.news/local/2026/12/27/you-cant-hold-govt-to-ransom-over-term-limits-state-house-tells-hackers/",
+      "title": "State House tells hackers (paywalled preview)",
+      "used_in": ""
+    },
+    {
+      "url": "https://borncity.com/news/smartphone-malware-ungesendete-sms-und-unbekannte-apps-als-warnzeichen/",
+      "title": "Borncity smartphone malware warning signs",
+      "used_in": ""
+    }
+  ],
+  "added": [
+    "authentik-federated-jwt-takeover-cve-2026-160087-2026-12"
+  ],
+  "updated": [],
+  "skipped": [
+    {
+      "title": "You can't hold govt to ransom over term limits, State House tells hackers",
+      "url": "https://diggers.news/local/2026/12/27/you-cant-hold-govt-to-ransom-over-term-limits-state-house-tells-hackers/",
+      "reason": "already on file: zambia-labour-ministry-website-hacked-2026-12 (confirmed, corroborated)"
+    },
+    {
+      "title": "Smartphone-Malware: Ungesendete SMS und unbekannte Apps als Warnzeichen",
+      "url": "https://borncity.com/news/smartphone-malware-ungesendete-sms-und-unbekannte-apps-als-warnzeichen/",
+      "reason": "general advice article, no new attack, research or official warning"
+    }
+  ],
+  "open_leads": [],
+  "failed_sites": [
+    "github.com (403 on the authentik GitHub security advisory; the vendor's docs copy was used)"
+  ],
+  "notes": "NEEDS FIXING: node scripts/build.mjs --check fails because authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12 is stored twice (data/events/2026-11/ and data/events/2026-12/). Not a file of this run; a worker cannot move or delete it, so it was left in place. The 2026-11 copy carries the second review's date correction (25 November). The worker guard refused one shell call that used substitution; it was not retried in another form. securitycontext.com's linked exploit repositories on GitHub were not opened.",
+  "worker_role": "researcher-deep",
+  "worker_model": "sonnet"
+}

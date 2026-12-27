@@ -1,0 +1,35 @@
+{
+  "job": "analyst-1",
+  "started_at": "2026-12-27T02:07:08Z",
+  "finished_at": "2026-12-27T02:09:59Z",
+  "model": "claude-opus-5-6",
+  "searches": [
+    "Mitel MiCollab CVE-2026-133303 CVE-2026-133275 CVE-2026-133311 exploited technical analysis",
+    "Mitel MiCollab MISA-2026-0012 zero-day exploitation incident response indicators of compromise",
+    "Accenture Mitel MiCollab zero-days data theft campaign web shell report hunting guidance"
+  ],
+  "pages_read": [
+    {"url": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0012", "title": "Mitel MISA-2026-0012 (rev 2.0)", "used_in": "all three"},
+    {"url": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015", "title": "Mitel MISA-2026-0015 (rev 3.0)", "used_in": "all three"},
+    {"url": "https://accenture.github.io/cyber-intelligence/micollab-exploitation", "title": "Accenture APEX Labs: MiCollab exploitation", "used_in": "all three"},
+    {"url": "https://fieldeffect.com/blog/active-exploitation-micollab", "title": "Field Effect: Active exploitation of Mitel MiCollab AWV vulnerabilities", "used_in": "all three"},
+    {"url": "https://advisories.ncsc.nl/2026/ncsc-2026-0514.html", "title": "NCSC-2026-0514 (v1.0.1)", "used_in": "all three"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-133303", "title": "CVE record", "used_in": "CVE-2026-133303"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-133275", "title": "CVE record", "used_in": "CVE-2026-133275"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-133311", "title": "CVE record", "used_in": "CVE-2026-133311"},
+    {"url": "https://fieldeffect.com/blog/eight-additional-mitel-micollab-exploited", "title": "Field Effect: eight additional MiCollab flaws exploited", "used_in": "background only"},
+    {"url": "https://thehackernews.com/2026/12/mitel-issues-revised-micollab-hardening.html", "title": "The Hacker News: Mitel issues revised MiCollab hardening", "used_in": "background only"},
+    {"url": "https://www.ncsc.govt.nz/alerts/active-exploitation-affecting-mitel-micollab-2/", "title": "NCSC NZ alert, January 2025", "used_in": "not used: older flaws"},
+    {"url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-133303", "title": "CISA KEV catalogue", "used_in": "not cited: the page loaded without this entry"}
+  ],
+  "added": ["CVE-2026-133303", "CVE-2026-133275", "CVE-2026-133311"],
+  "updated": [],
+  "skipped": [],
+  "open_leads": [
+    {"title": "Guides for the MISA-2026-0012 flaws predate MiCollab 10.3 HF1", "url": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015", "note": "data/guides/CVE-2026-133303.json was read on 26 Nov and does not name 10.3 HF1 (10.3.0.105) or the Accenture indicators in hunt. The guides for 133275, 133311, 133323 and 133324 were not opened and probably need the same check. Guides are outside this job.", "priority": "high"},
+    {"title": "Lupovis report on a second actor targeting MiCollab in Canada and Germany", "url": "https://thehackernews.com/2026/12/mitel-issues-revised-micollab-hardening.html", "note": "Known only through The Hacker News; the original was not read. It appears to concern the later flaws, so it was left out of these analyses.", "priority": "medium"},
+    {"title": "CSA research note on MiCollab and MiVB SVI exploitation", "url": "https://labs.cloudsecurityalliance.org/wp-content/uploads/2026/12/CSA_research_note_mitel_micollab_mivb_svi_exploitation_20261220-csa-styled.pdf", "note": "The PDF came back as unreadable binary; not used.", "priority": "low"}
+  ],
+  "failed_sites": ["securityweek.com (403)", "labs.cloudsecurityalliance.org (PDF not readable as text)"],
+  "notes": "All three CVEs already had analyses from 26 Nov; they were replaced because Accenture, Field Effect and NCSC-NL reports and the 10.3 HF1 release came later. REFUSED CALL: node scripts/analyst.mjs check was refused by the worker guard (not in WORKER_SCRIPTS), so the required check was not run and was not retried. In its place, build.mjs --check passed (6541 events valid); by its source it applies checkAnalysis to every analysis file and lists analysis problems first, and it listed none. The prompt asks for model claude-opus-5-5; the files say claude-opus-5-6, the model that wrote them, as the validator requires the writer's name. Accenture does not map attack stages to CVEs, so each file marks any link between its flaw and the observed intrusion as unconfirmed. KEV dates come from the CVE records and CyberView's KEV data. Pages were read through a tool that returns summaries."
+}

@@ -1,0 +1,31 @@
+{
+ "job": "review",
+ "started_at": "2026-12-27T17:10:43Z",
+ "finished_at": "2026-12-27T17:12:09Z",
+ "model": "claude-sonnet-5-6",
+ "reviewed": [
+  {"id": "vodafone-uk-customer-data-unauthorised-access-2026-12", "verdict": "passed", "note": "compared with all four sources; date, figure, data types and quotes hold"},
+  {"id": "open5gs-cve-2026-160171-smf-amf-assertion-2026-12", "verdict": "corrected", "note": "date 27 to 26 December per the CVE timeline; removed an absence sentence from the summary; correction file added"},
+  {"id": "webterminal-cve-2026-160151-hard-coded-jwt-key-2026-12", "verdict": "corrected", "note": "plain now says the old version will no longer be maintained, as the record does"},
+  {"id": "launchnodes-infrastructure-compromise-lido-validator-exits-2026-12", "verdict": "passed", "note": "compared with the Lido forum posts and Crypto.news"}
+ ],
+ "searches": [],
+ "pages_read": [
+  {"url": "https://www.ispreview.co.uk/index.php/2026/12/vodafone-uk-confirms-data-breach-of-some-customer-details.html", "title": "Vodafone UK confirms data breach of some customer details", "used_in": "vodafone-uk-customer-data-unauthorised-access-2026-12"},
+  {"url": "https://www.aol.co.uk/articles/vodafone-says-customer-information-accessed-141924000.html", "title": "Vodafone says customer information accessed", "used_in": "vodafone-uk-customer-data-unauthorised-access-2026-12"},
+  {"url": "https://www.aol.co.uk/articles/vodafone-says-limited-information-customers-151824000.html", "title": "Vodafone says limited information about customers accessed", "used_in": "vodafone-uk-customer-data-unauthorised-access-2026-12"},
+  {"url": "https://www.newsbomb.gr/kosmos/story/1785934/kyvernoepithesi-sti-vodafone-xaker-ypeklepsan-akomi-kai-trapezika-stoixeia-pelaton", "title": "Newsbomb.gr report on the Vodafone breach", "used_in": "vodafone-uk-customer-data-unauthorised-access-2026-12"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160171", "title": "CVE record CVE-2026-160171", "used_in": "open5gs-cve-2026-160171-smf-amf-assertion-2026-12"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160151", "title": "CVE record CVE-2026-160151", "used_in": "webterminal-cve-2026-160151-hard-coded-jwt-key-2026-12"},
+  {"url": "https://research.lido.fi/t/security-disclosure-launchnodes-precautionary-exits/12340", "title": "Security disclosure: Launchnodes precautionary exits", "used_in": "launchnodes-infrastructure-compromise-lido-validator-exits-2026-12"},
+  {"url": "https://crypto.news/launchnodes-validator-exits-lido-security-breach/", "title": "Crypto.news report on Launchnodes validator exits", "used_in": "launchnodes-infrastructure-compromise-lido-validator-exits-2026-12"}
+ ],
+ "added": [],
+ "updated": ["open5gs-cve-2026-160171-smf-amf-assertion-2026-12", "webterminal-cve-2026-160151-hard-coded-jwt-key-2026-12"],
+ "skipped": [],
+ "open_leads": [
+  {"title": "Build check fails: two event ids stored twice", "url": "", "note": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12 and kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12 each exist under both events/2026-11 and events/2026-12. Not in this assignment, so not touched.", "priority": "high"}
+ ],
+ "failed_sites": [],
+ "notes": "node scripts/build.mjs --check fails on two duplicated ids outside this assignment; validate.mjs reports no problems on the two changed events. The worker guard refused one first command (a shell loop with expansion inside double quotes); the reads were then run one by one."
+}

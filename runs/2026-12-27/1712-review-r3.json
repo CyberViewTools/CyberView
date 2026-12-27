@@ -1,0 +1,25 @@
+{
+  "job": "reviewer",
+  "started_at": "2026-12-27T17:11:26Z",
+  "finished_at": "2026-12-27T17:12:32Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "reviewed": [
+    {"id": "linksys-e5600-cve-2026-160180-mod-session-authentication-2026-12", "verdict": "corrected", "note": "Stronger than the source: removed an absence statement from the summary."},
+    {"id": "koala-framework-open-redirect-cve-2026-160194", "verdict": "corrected", "note": "Stronger than the source: removed an absence statement from the summary; surface set to web-app (inferred)."},
+    {"id": "big-agi-cve-2026-160187-oaihost-credentials-2026-12", "verdict": "corrected", "note": "Attribution: title and plain now say the CVE record reports the public exploit."}
+  ],
+  "pages_read": [
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160180", "title": "CVE-2026-160180 record", "used_in": "linksys-e5600-cve-2026-160180-mod-session-authentication-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160194", "title": "CVE-2026-160194 record", "used_in": "koala-framework-open-redirect-cve-2026-160194"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160187", "title": "CVE-2026-160187 record", "used_in": "big-agi-cve-2026-160187-oaihost-credentials-2026-12"},
+    {"url": "https://newreleases.io/project/github/enricoros/big-AGI/release/v2.1.2", "title": "big-AGI v2.1.2 release notes (mirror)", "used_in": "big-agi-cve-2026-160187-oaihost-credentials-2026-12"},
+    {"url": "https://newreleases.io/project/github/enricoros/big-AGI/release/v2.1.4", "title": "big-AGI v2.1.4 release notes (mirror)", "used_in": "big-agi-cve-2026-160187-oaihost-credentials-2026-12"}
+  ],
+  "added": [],
+  "updated": ["linksys-e5600-cve-2026-160180-mod-session-authentication-2026-12", "koala-framework-open-redirect-cve-2026-160194", "big-agi-cve-2026-160187-oaihost-credentials-2026-12"],
+  "skipped": [],
+  "open_leads": [],
+  "failed_sites": [],
+  "notes": "started_at is the first clock reading taken, after the pages were read, not the true start. CVE records were read through the CVE Program API, which is the same record as the cited cve.org pages. The first worker-guard refusal was a shell loop with variable expansion; the commands were then run one by one. The big-AGI release pages show only relative dates, so no 'published' day was added. The first build --check failed on two ids stored twice, outside this assignment and not changed by this reviewer (authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12 and kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12, each in both 2026-11 and 2026-12); a second run about a minute later printed no error lines."
+}

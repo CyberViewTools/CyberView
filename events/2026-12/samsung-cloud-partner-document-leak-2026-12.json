@@ -1,18 +1,19 @@
 {
-  "title": "Samsung reportedly loses thousands of internal documents in an attack through a cloud partner",
-  "summary": "Tech sites relaying South Korea's Chosun reported on 11 December that thousands of internal Samsung Electronics documents leaked, apparently through a cloud-system contractor. On 27 December, ChainCatcher, citing Korean media, reported that hackers used a certificate stolen from a chip-division contractor to download files, more than 1,600 records including employee phone numbers leaked, and the privacy commission has investigated since 23 December. It does not say this is the same incident.",
-  "plain": "Press reports say internal Samsung files were taken through an outside contractor. A later report says more than 1,600 records, including staff phone numbers, leaked and South Korea's privacy regulator is investigating.",
-  "exec": "A contractor's access can expose a large company's internal files and staff data; these press reports are not confirmed by a Samsung statement read here.",
+  "title": "Samsung files and staff phone numbers reportedly leaked using a certificate stolen from a contractor",
+  "summary": "Hackers used a certificate stolen from a chip-division contractor to download files from Samsung Electronics' work cloud, Korean outlets NewDaily and Women's Economy News reported on 27 December. They report that the leak lasted about 53 hours from 6 December, exposed 1,625 records, mostly phone numbers, and that the privacy commission began investigating on 23 December. Tech sites earlier relayed Chosun's report that thousands of internal documents leaked.",
+  "plain": "Press reports say hackers used a certificate stolen from a contractor to take files from Samsung's work cloud, including staff phone numbers. South Korea's privacy regulator is reported to be investigating.",
+  "exec": "A certificate held by a contractor can open a company's cloud to outsiders and expose internal files and staff data, as these reports describe.",
   "action": "No action needed; for awareness.",
   "category": "incident",
   "status": "developing",
   "severity": 2,
-  "date": "2026-12-11",
-  "date_note": "Day of Chosun's original report as stated by Digital Trends and Tech-ish; no page says when the intrusion happened.",
+  "date": "2026-12-06",
+  "date_note": "Day NewDaily and Women's Economy News report the leak began; Chosun's first report of it was on 11 December.",
   "org": "Samsung Electronics",
   "country": "South Korea",
   "attack": [
-    "third-party compromise"
+    "third-party compromise",
+    "stolen certificate"
   ],
   "products": [],
   "cves": [],
@@ -22,6 +23,18 @@
     "cloud"
   ],
   "sources": [
+    {
+      "name": "NewDaily",
+      "url": "https://biz.newdaily.co.kr/site/data/html/2026/12/27/2026122750101.html",
+      "published": "2026-12-27",
+      "read_depth": "full"
+    },
+    {
+      "name": "Women's Economy News",
+      "url": "https://www.womaneconomy.co.kr/news/articleView.html?idxno=262821",
+      "published": "2026-12-27",
+      "read_depth": "full"
+    },
     {
       "name": "TecnoAndroid",
       "url": "https://www.tecnoandroid.it/news/samsung-migliaia-di-documenti-rubati-tramite-un-partner-cloud-2032341/",
@@ -39,18 +52,12 @@
       "url": "https://tech-ish.com/2026/12/13/samsung-internal-files-hacked-cloud-contractor/",
       "published": "2026-12-13",
       "read_depth": "full"
-    },
-    {
-      "name": "ChainCatcher",
-      "url": "https://www.chaincatcher.com/article/2315713",
-      "published": "2026-12-27",
-      "read_depth": "full"
     }
   ],
   "validation": {
     "state": "single_source",
-    "checked_at": "2026-12-27T08:54:12Z",
-    "note": "TecnoAndroid, Digital Trends and Tech-ish relay one Chosun report (11 December), which was not read. The certificate theft, record count and privacy commission inquiry come only from ChainCatcher, citing unnamed Korean media; searches found no second source, and it does not say this is the same incident. No Samsung statement was read."
+    "checked_at": "2026-12-27T09:03:43Z",
+    "note": "The NewDaily and Women's Economy News reports of 27 December appear to draw on the same privacy commission reply to a lawmaker's office, so they are not counted as independent. The earlier tech sites relay one Chosun report, which was not read; Digital Trends says Samsung said it was looking into it. No Samsung or commission document was read."
   },
   "source_tier": "established",
   "sectors": {
@@ -60,8 +67,8 @@
     "basis": "inferred"
   },
   "surface": {
-    "value": "unknown",
-    "basis": "inferred"
+    "value": "cloud-saas",
+    "basis": "stated"
   },
   "geo_basis": "Samsung Electronics, South Korea; the page names no city, country pin used",
   "lat": 37.5665,
@@ -69,18 +76,31 @@
   "pin_type": "headquarters",
   "evidence": [
     {
-      "url": "https://www.chaincatcher.com/article/2315713",
-      "quote": "韩媒报道称，三星电子发生数据泄露，超过 1600 条记录外泄，包含员工手机号等个人信息。"
+      "url": "https://biz.newdaily.co.kr/site/data/html/2026/12/27/2026122750101.html",
+      "quote": "유출은 지난 6일부터 8일까지 약 53시간 계속됐다."
+    },
+    {
+      "url": "https://www.womaneconomy.co.kr/news/articleView.html?idxno=262821",
+      "quote": "유출된 개인정보는 삼성전자 임직원 등의 휴대전화 번호 975건과 회사 전화번호 642건 등 총 1625건이다."
+    },
+    {
+      "url": "https://www.womaneconomy.co.kr/news/articleView.html?idxno=262821",
+      "quote": "개인정보보호위원회(개인정보위)는 지난 23일 삼성전자의 개인정보 유출 사고에 대한 조사에 착수했다."
     }
   ],
   "first_seen": "2026-12-14T09:32:16Z",
-  "updated_at": "2026-12-27T08:54:12Z",
+  "updated_at": "2026-12-27T09:03:43Z",
   "review": {
-    "state": "passed",
-    "at": "2026-12-14T09:35:51Z",
+    "state": "corrected",
+    "at": "2026-12-27T09:04:03Z",
     "first_at": "2026-12-14T09:35:51Z",
-    "note": "Compared title, summary, date and date_note, single_source status and severity against the TecnoAndroid page; attributed wording, no unsourced figures, no Samsung statement stated",
-    "flags": []
+    "note": "date, source and stronger or weaker wording: date is now 6 December when the leak is reported to have begun; summary now gives the certificate theft, 53 hours, 1,625 records and the commission inquiry from NewDaily and Womens Economy News, which replace ChainCatcher; Digital Trends statement that Sa",
+    "flags": [],
+    "categories": [
+      "overstated",
+      "figure",
+      "date"
+    ]
   },
-  "qa_checked_at": "2026-12-14T09:35:51Z"
+  "qa_checked_at": "2026-12-27T09:04:03Z"
 }

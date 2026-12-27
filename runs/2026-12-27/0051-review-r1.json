@@ -1,0 +1,27 @@
+{
+  "job": "review",
+  "started_at": "2026-12-27T00:50:08Z",
+  "finished_at": "2026-12-27T00:51:02Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "reviewed": [
+    {"id": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12", "verdict": "flagged", "note": "date: the CVE Program record gives 2026-11-25 as the date made public, outside the map window; the event is dated 2026-12-26 and the file needs moving to events/2026-11/, which a worker cannot do."},
+    {"id": "ash-elixir-nil-actor-authorization-cve-2026-133554", "verdict": "passed", "note": "Title, date, versions, fix, workaround, CVSS 7.4 and proof of concept match the Erlang Ecosystem Foundation page and the CVE Program record."}
+  ],
+  "pages_read": [
+    {"url": "https://docs.goauthentik.io/security/advisories/GHSA-55mc-jpww-xm3p/", "title": "authentik advisory GHSA-55mc-jpww-xm3p", "used_in": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12"},
+    {"url": "https://www.vulncheck.com/advisories/authentik-before-2026.5.9-and-2026.8.7-authentication-bypass-via-nginx-forward-auth-path-normalization", "title": "VulnCheck authentik advisory", "used_in": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160086", "title": "CVE-2026-160086 record", "used_in": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12"},
+    {"url": "https://docs.goauthentik.io/releases/2026.8/", "title": "authentik 2026.8 release notes (first part only; no release date shown)", "used_in": ""},
+    {"url": "https://cna.erlef.org/cves/CVE-2026-133554.html", "title": "CVE-2026-133554, Erlang Ecosystem Foundation", "used_in": "ash-elixir-nil-actor-authorization-cve-2026-133554"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-133554", "title": "CVE-2026-133554 record", "used_in": "ash-elixir-nil-actor-authorization-cve-2026-133554"}
+  ],
+  "added": [],
+  "updated": [],
+  "skipped": [],
+  "open_leads": [
+    {"title": "authentik CVE-2026-160086 date and month folder", "url": "https://cveawg.mitre.org/api/cve/CVE-2026-160086", "note": "Set date to 2026-11-25 and move the file to data/events/2026-11/ with git mv; needs a job that can move files.", "priority": "high"}
+  ],
+  "failed_sites": ["https://docs.goauthentik.io/security/ (404)"],
+  "notes": "The worker guard refused the first command, a shell loop with a variable inside double quotes; the listed scripts were then run one per call. build.mjs --check passed (297 hygiene warnings, none an error)."
+}

@@ -1,0 +1,72 @@
+{
+  "job": "researcher",
+  "started_at": "2026-12-27T12:16:19Z",
+  "finished_at": "2026-12-27T12:17:20Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "pages_read": [
+    {
+      "url": "https://10haber.net/bilim-teknoloji/topyekun-siber-saldiri-alarmi-para-transferi-durdu-internet-bankaciligi-kapatildi-768602/",
+      "title": "Topyekun siber saldırı alarmı",
+      "used_in": []
+    },
+    {
+      "url": "https://www.sondakika.com/haber/haber-kuresel-finans-sistemi-siber-saldiri-dalgasiyla-20566235/",
+      "title": "Küresel finans sistemi siber saldırı dalgasıyla sarsıldı",
+      "used_in": []
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-160210",
+      "title": "CVE Program record CVE-2026-160210",
+      "used_in": []
+    },
+    {
+      "url": "https://vulnerability.circl.lu/vuln/dhi-joh7-fptc-g64e-cxxp",
+      "title": "DHI-joh7-fptc-g64e-cxxp (CVE-2026-79921), first 100,000 characters read",
+      "used_in": []
+    }
+  ],
+  "added": [],
+  "updated": [],
+  "skipped": [
+    {
+      "title": "Turkish roundup of a wave of attacks on financial institutions and companies",
+      "url": "https://10haber.net/bilim-teknoloji/topyekun-siber-saldiri-alarmi-para-transferi-durdu-internet-bankaciligi-kapatildi-768602/",
+      "reason": "roundup of separate incidents, not one event; the article says there is no evidence they are linked"
+    },
+    {
+      "title": "CVE-2026-160210 markdown-to-jsx cross-site scripting",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-160210",
+      "reason": "older than the map window (public disclosure 2026-11-04 per the record); medium severity, no exploitation or public exploit code listed"
+    },
+    {
+      "title": "CVE-2026-79921 amqp091-go frame size limit bypass",
+      "url": "https://vulnerability.circl.lu/vuln/dhi-joh7-fptc-g64e-cxxp",
+      "reason": "older than the map window (published 2026-11-13); no exploitation reported"
+    }
+  ],
+  "open_leads": [
+    {
+      "title": "Delen and Van Breda banks restrict digital services (Belgium)",
+      "url": "https://10haber.net/bilim-teknoloji/topyekun-siber-saldiri-alarmi-para-transferi-durdu-internet-bankaciligi-kapatildi-768602/",
+      "note": "Named in the roundup; q.mjs find 'Delen' and 'Van Breda' since 2026-12-20 returned nothing. Needs the banks' own statement or a direct report.",
+      "priority": 2
+    },
+    {
+      "title": "Bunnings data incident affecting about 70,000 customers and suppliers (Australia)",
+      "url": "https://www.sondakika.com/haber/haber-kuresel-finans-sistemi-siber-saldiri-dalgasiyla-20566235/",
+      "note": "Named in the roundup; q.mjs find 'Bunnings' since 2026-12-20 returned nothing. Check the company's notice.",
+      "priority": 2
+    },
+    {
+      "title": "Japan Digital Agency: data of about 300,000 people may have leaked",
+      "url": "https://www.sondakika.com/haber/haber-kuresel-finans-sistemi-siber-saldiri-dalgasiyla-20566235/",
+      "note": "Named in the roundup; q.mjs find 'Digital Agency' returned nothing. It may be on file under other wording; check the agency's notice before adding.",
+      "priority": 2
+    }
+  ],
+  "failed_sites": [],
+  "notes": "All 3 assigned stories closed; no events written or changed. One Bash call was refused by the worker guard (expansion inside double quotes); it was not needed and the lookups were run as separate plain commands. Other roundup items checked against the file (China payment firms, Indian Bank, Bank of India, Nexi, Snappi, Korea Customs, Electrolux, Orlando Health, Blackboard) are already on file. BUILD CHECK FAILS (run three times; first run hit a missing file, the next two gave the same result) on two problems in files this worker did not write or change: (1) event id authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12 is stored twice, under data/events/2026-11/ and data/events/2026-12/; (2) data/status.json is not valid JSON. Both left untouched (not this worker's files); they need fixing before the site can build.",
+  "worker_role": "researcher-deep",
+  "worker_model": "sonnet"
+}

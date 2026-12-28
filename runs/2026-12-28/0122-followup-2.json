@@ -1,0 +1,55 @@
+{
+  "job": "followup",
+  "started_at": "2026-12-28T01:22:02Z",
+  "finished_at": "2026-12-28T01:22:50Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "Tutor LMS CVE-2026-57694 exploited attacks WordPress December 2026",
+    "LiteLLM Proxy advisories provider API keys exploited in the wild CVE assigned December 2026"
+  ],
+  "pages_read": [
+    {
+      "url": "https://patchstack.com/database/wordpress/plugin/tutor/vulnerability/wordpress-tutor-lms-plugin-3-9-13-insecure-direct-object-references-idor-vulnerability",
+      "title": "Patchstack: Tutor LMS 3.9.13 IDOR",
+      "used_in": "themeum-tutor-lms-cve-2026-57694-exploited-2026-12"
+    },
+    {
+      "url": "https://www.ox.security/blog/litellm-proxy-vulnerabilities-admin-takeover-key-theft/",
+      "title": "OX Security: five LiteLLM Proxy flaws",
+      "used_in": "litellm-proxy-five-advisories-key-theft-admin-2026-12"
+    },
+    {
+      "url": "https://docs.litellm.ai/blog",
+      "title": "LiteLLM blog index",
+      "used_in": "litellm-proxy-five-advisories-key-theft-admin-2026-12"
+    }
+  ],
+  "added": [],
+  "updated": [],
+  "unchanged_checked": [
+    {
+      "id": "themeum-tutor-lms-cve-2026-57694-exploited-2026-12",
+      "url": "https://patchstack.com/database/wordpress/plugin/tutor/vulnerability/wordpress-tutor-lms-plugin-3-9-13-insecure-direct-object-references-idor-vulnerability"
+    },
+    {
+      "id": "litellm-proxy-five-advisories-key-theft-admin-2026-12",
+      "url": "https://www.ox.security/blog/litellm-proxy-vulnerabilities-admin-takeover-key-theft/"
+    }
+  ],
+  "unfinished": [],
+  "skipped": [],
+  "open_leads": [
+    {
+      "title": "OX Security lists per-advisory affected and fixed versions for the five LiteLLM Proxy flaws",
+      "url": "https://www.ox.security/blog/litellm-proxy-vulnerabilities-admin-takeover-key-theft/",
+      "note": "Published 19 December, so not a later development. Could add fixed versions to the action after reading the exact sentences; only a tool summary was seen.",
+      "priority": "low"
+    }
+  ],
+  "failed_sites": [
+    "https://www.securityweek.com/fresh-litellm-vulnerability-exploited-shortly-after-disclosure/ (403; not retried or worked around)"
+  ],
+  "notes": "Tutor LMS: Patchstack still labels the flaw known exploited and gives 3.9.14 as the fix; it shows no update after 6 July. LiteLLM: OX Security, dated 19 December, reports no CVE IDs, no public exploit and no exploitation in the wild. The record attributes a proof-of-concept for one flaw to Vero Security via The Hacker News and was left as is. The searches showed no later report of exploitation of this batch. One command (piping the story list to node -e) was refused by the worker guard and was not retried that way; the listed script was run on its own.",
+  "worker_role": "followup",
+  "worker_model": "sonnet"
+}

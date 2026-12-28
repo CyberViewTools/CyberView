@@ -1,0 +1,30 @@
+{
+ "job": "review-r1",
+ "started_at": "2026-12-28T09:24:00Z",
+ "finished_at": "2026-12-28T09:26:35Z",
+ "model": "claude-sonnet-5-6",
+ "searches": ["Banxico Financial Stability Report December 2026 18 cyber incidents 125.63 million pesos"],
+ "reviewed": [
+  {"id": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12", "verdict": "passed", "note": "Matches the Kaspersky release, ITWelt and La Estrella; validation state 'disputed' left for the verify job (the release loaded this time)."},
+  {"id": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12", "verdict": "passed", "note": "Matches the authentik advisory, VulnCheck and the CVE Program record; authentik page shows no publication day."},
+  {"id": "banxico-18-cyber-incidents-125-63-million-pesos-2026-12", "verdict": "corrected", "note": "Spanish quotation removed from English fields; criminal-group claim limited to the second half of 2026; correction file added."}
+ ],
+ "pages_read": [
+  {"url": "https://www.kaspersky.com/about/press-releases/forecasting-a-shifting-horizon-kaspersky-outlines-key-ai-cybersecurity-trends-for-2027", "title": "Kaspersky forecast release", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"},
+  {"url": "https://itwelt.at/news/cybersicherheitstrends-2027-ki-erleichtert-cyberangriffe-und-erschwert-das-schwachstellenmanagement/", "title": "ITWelt", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"},
+  {"url": "https://www.laestrella.com.pa/economia/ciberataques-por-encargo-en-2027-los-hackers-podrian-delegar-el-golpe-a-la-ia-AC28193157", "title": "La Estrella de Panamá", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"},
+  {"url": "https://docs.goauthentik.io/security/advisories/GHSA-55mc-jpww-xm3p/", "title": "authentik advisory", "used_in": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12"},
+  {"url": "https://www.vulncheck.com/advisories/authentik-before-2026.5.9-and-2026.8.7-authentication-bypass-via-nginx-forward-auth-path-normalization", "title": "VulnCheck advisory", "used_in": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160086", "title": "CVE Program record", "used_in": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12"},
+  {"url": "https://www.excelsior.com.mx/finanzas/ciberataques-generan-perdidas-superiores-125-63-mdp-sistema-financiero-mexicano", "title": "Excélsior", "used_in": "banxico-18-cyber-incidents-125-63-million-pesos-2026-12"},
+  {"url": "https://www.globalmedia.mx/articles/banca_mexicana_enfrenta_18_ciberataques_en_2026_perdidas_rebasan_los_125_mdp", "title": "GlobalMedia", "used_in": "banxico-18-cyber-incidents-125-63-million-pesos-2026-12"}
+ ],
+ "added": [],
+ "updated": ["banxico-18-cyber-incidents-125-63-million-pesos-2026-12"],
+ "skipped": [],
+ "open_leads": [
+  {"title": "Restore the Banxico peso total (more than 125.63 million Mexican pesos)", "url": "https://www.excelsior.com.mx/finanzas/ciberataques-generan-perdidas-superiores-125-63-mdp-sistema-financiero-mexicano", "note": "The figure check reads '125.63 millones' as 125.63 and does not recognize 'superior a', so an English 'more than 125.63 million' fails the build. Needs a validator fix or an English source.", "priority": "medium"}
+ ],
+ "failed_sites": [],
+ "notes": "Worker guard refused one command (a shell loop with expansion inside double quotes); the same reads were then run as separate commands."
+}

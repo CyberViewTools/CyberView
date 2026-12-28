@@ -8,7 +8,7 @@
   "summary": "JFrog says it identified more than 40 systematically named Hugging Face repositories testing unsafe deserialization with malicious pickle files, SSRF, injection and malformed SafeTensors parsing. According to JFrog, the campaign appears designed to target LoRA model-ingestion systems, with indicators pointing to fal.ai as the intended target. JFrog says it cannot confirm that target was compromised and has not established who the operator is.",
   "plain": "JFrog says someone used Hugging Face to test ways of attacking systems that download and process AI models. It could not confirm that the suspected target, fal.ai, was compromised.",
   "exec": "JFrog's findings suggest services that ingest public AI models can be probed through the model files themselves.",
-  "action": "General advice: load untrusted models in isolated environments without stored credentials, and restrict outbound access from services that process them.",
+  "action": "Cyber Security News advises pinning model downloads to a revision, verifying file hashes, rejecting untrusted pickle files, isolating import workers and blocking cloud metadata access unless needed. Check logs against JFrog's published indicators.",
   "attack": [
     "malicious model repositories",
     "unsafe deserialization",
@@ -44,6 +44,11 @@
       "name": "JFrog Security Research",
       "url": "https://research.jfrog.com/post/hf-commit-history-exposed-an-attackers-ai-infrastructure-testing-lab/",
       "published": "2026-12-23"
+    },
+    {
+      "name": "Cyber Security News",
+      "url": "https://cybersecuritynews.com/hugging-face-ai-models-attacks/",
+      "published": "2026-12-27"
     }
   ],
   "evidence": [
@@ -55,11 +60,11 @@
   "source_tier": "established",
   "validation": {
     "state": "single_source",
-    "checked_at": "2026-12-23T16:21:29Z",
-    "note": "Only JFrog's research page was read; two searches found no second publisher."
+    "checked_at": "2026-12-28T10:05:52Z",
+    "note": "The findings are JFrog's alone; Cyber Security News relays JFrog's research and adds its own mitigation advice."
   },
   "first_seen": "2026-12-23T16:21:29Z",
-  "updated_at": "2026-12-23T16:21:29Z",
+  "updated_at": "2026-12-28T10:05:52Z",
   "review": {
     "state": "passed",
     "at": "2026-12-23T16:26:21Z",

@@ -17,23 +17,71 @@
   "plain": "A researcher says a group identified as UAC-0184 has a new tool that lets an operator control an infected Windows computer. In the researcher's test, its servers served Ukraine and some Starlink users.",
   "exec": "A researcher reports a new remote access tool in a campaign whose lure documents, the researcher says, speak to people who handle official property.",
   "action": "Researcher Robin Dost advises quarantining archives that contain .lnk files in mail and messenger downloads, and blocking outbound connections from powershell.exe on the host firewall.",
-  "products": ["Windows"],
-  "attack": ["Malicious shortcut files", "DLL sideloading", "Remote access agent"],
+  "products": [
+    "Windows"
+  ],
+  "attack": [
+    "Malicious shortcut files",
+    "DLL sideloading",
+    "Remote access agent"
+  ],
   "cves": [],
-  "tags": ["malware"],
-  "sectors": {"values": ["government-facilities", "defense-industrial-base"], "basis": "inferred"},
-  "surface": {"value": "endpoint", "basis": "inferred"},
+  "tags": [
+    "malware"
+  ],
+  "sectors": {
+    "values": [
+      "government-facilities",
+      "defense-industrial-base"
+    ],
+    "basis": "inferred"
+  },
+  "surface": {
+    "value": "endpoint",
+    "basis": "inferred"
+  },
   "sources": [
-    {"name": "Synaptic Security Blog", "url": "https://blog.synapticsystems.de/uac-0184-goodbye-remcos-hello-zr-agent/", "published": "2026-12-27", "read_depth": "full"},
-    {"name": "GBHackers", "url": "https://gbhackers.com/rust-based-malware/", "published": "2026-12-28", "read_depth": "summary"}
+    {
+      "name": "Synaptic Security Blog",
+      "url": "https://blog.synapticsystems.de/uac-0184-goodbye-remcos-hello-zr-agent/",
+      "published": "2026-12-27",
+      "read_depth": "full"
+    },
+    {
+      "name": "GBHackers",
+      "url": "https://gbhackers.com/rust-based-malware/",
+      "published": "2026-12-28",
+      "read_depth": "summary"
+    }
   ],
   "evidence": [
-    {"url": "https://blog.synapticsystems.de/uac-0184-goodbye-remcos-hello-zr-agent/", "quote": "It has 36 commands, proper cryptography, a WLAN scanner"},
-    {"url": "https://blog.synapticsystems.de/uac-0184-goodbye-remcos-hello-zr-agent/", "quote": "the servers only handed out the first script to Ukraine and to Starlink users in ten other countries."},
-    {"url": "https://blog.synapticsystems.de/uac-0184-goodbye-remcos-hello-zr-agent/", "quote": "The two waves from 22 and 23 December end in a remote access agent written in Rust and I found no public report on it (yet)."}
+    {
+      "url": "https://blog.synapticsystems.de/uac-0184-goodbye-remcos-hello-zr-agent/",
+      "quote": "It has 36 commands, proper cryptography, a WLAN scanner"
+    },
+    {
+      "url": "https://blog.synapticsystems.de/uac-0184-goodbye-remcos-hello-zr-agent/",
+      "quote": "the servers only handed out the first script to Ukraine and to Starlink users in ten other countries."
+    },
+    {
+      "url": "https://blog.synapticsystems.de/uac-0184-goodbye-remcos-hello-zr-agent/",
+      "quote": "The two waves from 22 and 23 December end in a remote access agent written in Rust and I found no public report on it (yet)."
+    }
   ],
   "source_tier": "primary",
-  "validation": {"state": "single_source", "checked_at": "2026-12-28T05:49:26Z", "note": "The findings are the researcher's own; GBHackers only relays the Synaptic Security post, so there is no independent confirmation."},
+  "validation": {
+    "state": "single_source",
+    "checked_at": "2026-12-28T05:49:26Z",
+    "note": "The findings are the researcher's own; GBHackers only relays the Synaptic Security post, so there is no independent confirmation."
+  },
   "first_seen": "2026-12-28T05:49:26Z",
-  "updated_at": "2026-12-28T05:49:26Z"
+  "updated_at": "2026-12-28T05:49:26Z",
+  "review": {
+    "state": "passed",
+    "at": "2026-12-28T05:54:42Z",
+    "first_at": "2026-12-28T05:54:42Z",
+    "note": "Compared date, attribution confidence, 36 commands, first-script targeting, no public report, lure audience, defender advice and three evidence quotes with the Synaptic Security post and the GBHackers relay; single source is correct.",
+    "flags": []
+  },
+  "qa_checked_at": "2026-12-28T05:54:42Z"
 }

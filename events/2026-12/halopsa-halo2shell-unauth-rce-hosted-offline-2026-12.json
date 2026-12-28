@@ -1,0 +1,40 @@
+{
+  "id": "halopsa-halo2shell-unauth-rce-hosted-offline-2026-12",
+  "date": "2026-12-27",
+  "occurred_at": "2026-12-27T22:37:00Z",
+  "time_basis": "occurred",
+  "first_seen": "2026-12-28T05:55:17Z",
+  "updated_at": "2026-12-28T05:55:17Z",
+  "category": "vuln",
+  "title": "Halo takes hosted HaloPSA offline over flaw as no-login exploit chain is made public",
+  "summary": "Halo says it identified a security issue in HaloPSA ticket creation through its API and took all instances offline as a precaution on 27 December, having found no evidence of a breach in its firewall logs. Huntress says an independent researcher released a working exploit chain, Halo2Shell, that day; it needs no login and can run code on servers. Huntress had not observed exploitation.",
+  "plain": "Halo took its HaloPSA service offline on purpose while fixing a security flaw. A researcher has published a way to break into servers without logging in, Huntress says.",
+  "exec": "Huntress says a public exploit can run code on HaloPSA servers without a login; Halo took instances offline as a precaution while it patched.",
+  "action": "Huntress advises on-premises HaloPSA users to act now and take it offline; Halo's early notice told them to block POST requests to /api/tickets and /api/kbarticle/vote or take the instance down.",
+  "severity": 3,
+  "status": "confirmed",
+  "validation": {
+    "state": "corroborated",
+    "checked_at": "2026-12-28T05:55:17Z",
+    "note": "Halo's own status page confirms the security issue and precaution; Huntress and The Hacker News report the public exploit chain. Halo's page does not name the exploit."
+  },
+  "source_tier": "primary",
+  "sources": [
+    { "name": "Halo Service Solutions status page", "url": "https://status.haloservicesolutions.com/pages/incident/63ef45da7ee94905308a1a4a/6b318584f2a4d403d2308306", "published": "2026-12-27", "read_depth": "full" },
+    { "name": "Huntress", "url": "https://www.huntress.com/blog/halo2shell-halopsa", "published": "2026-12-27", "read_depth": "full" },
+    { "name": "The Hacker News", "url": "https://thehackernews.com/2026/12/halo-takes-its-entire-hosted-psa.html", "published": "2026-12-28", "read_depth": "full" }
+  ],
+  "evidence": [
+    { "url": "https://www.huntress.com/blog/halo2shell-halopsa", "quote": "At 22:37 UTC, Halo announced that they had taken all clients offline as a precaution, stating they were working on a patch." }
+  ],
+  "org": "Halo Service Solutions",
+  "products": ["HaloPSA"],
+  "attack": ["unauthenticated remote code execution", "public exploit"],
+  "tags": ["rce", "poc-public", "cloud"],
+  "cves": [],
+  "actor": "",
+  "pin_type": "none",
+  "geo_basis": "no place stated by the pages read",
+  "sectors": { "values": ["information-technology"], "basis": "inferred" },
+  "surface": { "value": "web-app", "basis": "stated" }
+}

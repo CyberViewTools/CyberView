@@ -1,0 +1,29 @@
+{
+  "job": "review-r2",
+  "started_at": "2026-12-28T22:19:00Z",
+  "finished_at": "2026-12-28T22:23:30Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "reviewed": [
+    { "id": "rtklib-rtcm3-decoder-out-of-bounds-write-cve-2026-160879-2026-12", "verdict": "corrected", "note": "Removed the unsupported 'no listed fix' statement from summary, plain and exec; correction file added." },
+    { "id": "apache-mod-perl-apache2-status-cve-2026-154396-154398-2026-12", "verdict": "corrected", "note": "Narrowed exec to the Apache2::Status component (stronger than the source)." },
+    { "id": "rsync-daemon-auth-users-bypass-cve-2026-155834-2026-12", "verdict": "passed", "note": "Matches the security page, announcement and CVE record. source-published-partial warning left: the security page dates the release 29 December." }
+  ],
+  "pages_read": [
+    { "url": "https://www.vulncheck.com/advisories/rtklib-through-2.4.3-out-of-bounds-write-via-decode-type1007-and-decode-type1008", "title": "VulnCheck RTKLIB advisory", "used_in": "rtklib-rtcm3-decoder-out-of-bounds-write-cve-2026-160879-2026-12" },
+    { "url": "https://cveawg.mitre.org/api/cve/CVE-2026-160879", "title": "CVE Program record", "used_in": "rtklib-rtcm3-decoder-out-of-bounds-write-cve-2026-160879-2026-12" },
+    { "url": "https://seclists.org/oss-sec/2026/q4/1362", "title": "Apache announcement CVE-2026-154396", "used_in": "apache-mod-perl-apache2-status-cve-2026-154396-154398-2026-12" },
+    { "url": "https://seclists.org/oss-sec/2026/q4/1364", "title": "Apache announcement CVE-2026-154398", "used_in": "apache-mod-perl-apache2-status-cve-2026-154396-154398-2026-12" },
+    { "url": "https://cveawg.mitre.org/api/cve/CVE-2026-154396", "title": "CVE Program record", "used_in": "apache-mod-perl-apache2-status-cve-2026-154396-154398-2026-12" },
+    { "url": "https://cveawg.mitre.org/api/cve/CVE-2026-154398", "title": "CVE Program record", "used_in": "apache-mod-perl-apache2-status-cve-2026-154396-154398-2026-12" },
+    { "url": "https://rsync.samba.org/security.html", "title": "rsync security page", "used_in": "rsync-daemon-auth-users-bypass-cve-2026-155834-2026-12" },
+    { "url": "https://seclists.org/oss-sec/2026/q4/1377", "title": "rsync release announcement", "used_in": "rsync-daemon-auth-users-bypass-cve-2026-155834-2026-12" },
+    { "url": "https://cveawg.mitre.org/api/cve/CVE-2026-155834", "title": "CVE Program record", "used_in": "rsync-daemon-auth-users-bypass-cve-2026-155834-2026-12" }
+  ],
+  "added": [],
+  "updated": ["rtklib-rtcm3-decoder-out-of-bounds-write-cve-2026-160879-2026-12", "apache-mod-perl-apache2-status-cve-2026-154396-154398-2026-12"],
+  "skipped": [],
+  "open_leads": [],
+  "failed_sites": [],
+  "notes": "One worker guard refusal: the first command used a shell loop with variable expansion; it was replaced with separate plain commands."
+}

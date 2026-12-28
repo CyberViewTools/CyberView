@@ -1,0 +1,39 @@
+{
+  "title": "Researcher details new Rust remote access agent in December UAC-0184 campaign",
+  "date": "2026-12-27",
+  "date_note": "Date of the researcher's post; it dates the two waves that delivered the agent to 22 and 23 December.",
+  "category": "report",
+  "severity": 1,
+  "status": "developing",
+  "org": "Synaptic Security",
+  "country": "Ukraine",
+  "place": "Ukraine",
+  "lat": 50.4501,
+  "lng": 30.5234,
+  "pin_type": "country",
+  "geo_basis": "Country the researcher says the servers handed the first script to; capital used",
+  "actor": "UAC-0184",
+  "summary": "Researcher Robin Dost of Synaptic Security says December waves attributed, with medium to high confidence, to UAC-0184 end in a Rust remote access agent for which Dost found no public report. Dost says it has 36 commands, including a WLAN scanner, and that the servers handed the first script only to Ukraine and to Starlink users in ten other countries.",
+  "plain": "A researcher says a group identified as UAC-0184 has a new tool that lets an operator control an infected Windows computer. In the researcher's test, its servers served Ukraine and some Starlink users.",
+  "exec": "A researcher reports a new remote access tool in a campaign whose lure documents, the researcher says, speak to people who handle official property.",
+  "action": "Researcher Robin Dost advises quarantining archives that contain .lnk files in mail and messenger downloads, and blocking outbound connections from powershell.exe on the host firewall.",
+  "products": ["Windows"],
+  "attack": ["Malicious shortcut files", "DLL sideloading", "Remote access agent"],
+  "cves": [],
+  "tags": ["malware"],
+  "sectors": {"values": ["government-facilities", "defense-industrial-base"], "basis": "inferred"},
+  "surface": {"value": "endpoint", "basis": "inferred"},
+  "sources": [
+    {"name": "Synaptic Security Blog", "url": "https://blog.synapticsystems.de/uac-0184-goodbye-remcos-hello-zr-agent/", "published": "2026-12-27", "read_depth": "full"},
+    {"name": "GBHackers", "url": "https://gbhackers.com/rust-based-malware/", "published": "2026-12-28", "read_depth": "summary"}
+  ],
+  "evidence": [
+    {"url": "https://blog.synapticsystems.de/uac-0184-goodbye-remcos-hello-zr-agent/", "quote": "It has 36 commands, proper cryptography, a WLAN scanner"},
+    {"url": "https://blog.synapticsystems.de/uac-0184-goodbye-remcos-hello-zr-agent/", "quote": "the servers only handed out the first script to Ukraine and to Starlink users in ten other countries."},
+    {"url": "https://blog.synapticsystems.de/uac-0184-goodbye-remcos-hello-zr-agent/", "quote": "The two waves from 22 and 23 December end in a remote access agent written in Rust and I found no public report on it (yet)."}
+  ],
+  "source_tier": "primary",
+  "validation": {"state": "single_source", "checked_at": "2026-12-28T05:49:26Z", "note": "The findings are the researcher's own; GBHackers only relays the Synaptic Security post, so there is no independent confirmation."},
+  "first_seen": "2026-12-28T05:49:26Z",
+  "updated_at": "2026-12-28T05:49:26Z"
+}

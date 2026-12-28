@@ -1,0 +1,60 @@
+{
+  "job": "followup",
+  "started_at": "2026-12-28T05:48:08Z",
+  "finished_at": "2026-12-28T05:49:09Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "Basware data breach statement customers affected 27 December 2026",
+    "Linux TCP RCE Hyunwoo Kim exploit CVE kernel fix distributions advisory December 2026",
+    "Basware tietomurto tiedote asiakkaat laskut joulukuu 2026 päivitys",
+    "\"The TCP RCE\" Linux Kim exploit distributions Red Hat Debian response remote root TCP listener"
+  ],
+  "pages_read": [
+    {
+      "url": "https://v4bel.github.io/linux/2026/12/24/the-tcp-rce.html",
+      "title": "The TCP RCE (Hyunwoo Kim)",
+      "used_in": "linux-the-tcp-rce-public-exploit-remote-root-2026-12"
+    },
+    {
+      "url": "https://www.ramirent.com/stories/security-incident-at-our-service-provider-basware/",
+      "title": "Security incident at our service provider Basware",
+      "used_in": "basware-unauthorized-access-customer-data-2026-12"
+    },
+    {
+      "url": "https://www.europabank.be/nl/pers",
+      "title": "Europabank press page",
+      "used_in": "basware-unauthorized-access-customer-data-2026-12"
+    },
+    {
+      "url": "https://news.basware.com/en/an-update-from-baswares-ceo",
+      "title": "An Update from Basware's CEO (about a tender offer, not the incident)",
+      "used_in": ""
+    }
+  ],
+  "added": [],
+  "updated": [],
+  "unchanged_checked": [
+    {
+      "id": "linux-the-tcp-rce-public-exploit-remote-root-2026-12",
+      "url": "https://v4bel.github.io/linux/2026/12/24/the-tcp-rce.html"
+    },
+    {
+      "id": "basware-unauthorized-access-customer-data-2026-12",
+      "url": "https://www.europabank.be/nl/pers"
+    }
+  ],
+  "unfinished": [],
+  "skipped": [],
+  "open_leads": [
+    {
+      "title": "Europabank release gives a figure of 20,000 customers possibly concerned in the Basware incident",
+      "url": "https://www.europabank.be/nl/pers",
+      "note": "Quote: 'Het incident heeft mogelijk betrekking op gegevens van ongeveer 20.000 klanten.' Not added to basware-unauthorized-access-customer-data-2026-12: validate.mjs refused 'about 20,000' (figure-qualifier), apparently not reading Dutch 'ongeveer' as 'about'. The figure was not written without its qualifier. Needs a fix to the check or a page that states it in a form the check reads.",
+      "priority": 2
+    }
+  ],
+  "failed_sites": [],
+  "notes": "Neither event had new reporting in the stories list, searches or pages opened. Worker guard refused one call (fuse.mjs list redirected to a file under /tmp, chained with date); the two commands were then run plainly, without redirection. A trial edit adding the Europabank figure to the Basware record was reverted in full, including updated_at.",
+  "worker_role": "followup",
+  "worker_model": "sonnet"
+}

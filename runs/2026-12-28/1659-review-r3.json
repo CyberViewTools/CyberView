@@ -1,0 +1,30 @@
+{
+ "job": "review-r3",
+ "started_at": "2026-12-28T16:59:04Z",
+ "finished_at": "2026-12-28T16:59:38Z",
+ "model": "claude-sonnet-5-6",
+ "searches": [],
+ "reviewed": [
+  {"id": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12", "verdict": "passed", "note": "Matches the authentik advisory, VulnCheck and the CVE record."},
+  {"id": "kelag-website-customer-data-cyberattack-2026-12", "verdict": "corrected", "note": "Summary exceeded 75 words; shortened with no change of fact, so no correction file. Three evidence quotes found on their pages."},
+  {"id": "apache-httpclient-spki-pinning-bypass-cve-2026-135460-135461", "verdict": "corrected", "note": "Plain said widely used Java web library, not found in the sources read; now names Apache HttpClient."}
+ ],
+ "pages_read": [
+  {"url": "https://docs.goauthentik.io/security/advisories/GHSA-55mc-jpww-xm3p/", "title": "authentik advisory GHSA-55mc-jpww-xm3p", "used_in": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12"},
+  {"url": "https://www.vulncheck.com/advisories/authentik-before-2026.5.9-and-2026.8.7-authentication-bypass-via-nginx-forward-auth-path-normalization", "title": "VulnCheck advisory", "used_in": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160086", "title": "CVE-2026-160086 record", "used_in": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12"},
+  {"url": "https://presse.kelag.at/news-cyberangriff-auf-kelag-website?id=254644&menueid=27565&l=deutsch", "title": "Kelag press release", "used_in": "kelag-website-customer-data-cyberattack-2026-12"},
+  {"url": "https://kaernten.orf.at/stories/3384955/", "title": "ORF Kärnten report", "used_in": "kelag-website-customer-data-cyberattack-2026-12"},
+  {"url": "https://www.5min.at/kaernten/5202612231711/cyberangriff-auf-kelag-bis-zu-240-000-kundendatensaetze-betroffen/", "title": "5min.at report, 23 December", "used_in": "kelag-website-customer-data-cyberattack-2026-12"},
+  {"url": "https://www.5min.at/kaernten/5202612281736/nach-cyberangriff-auf-kelag-strafanzeige-eingebracht-banklaeufe-vorerst-gestoppt/", "title": "5min.at report, 28 December", "used_in": "kelag-website-customer-data-cyberattack-2026-12"},
+  {"url": "https://seclists.org/oss-sec/2026/q4/1365", "title": "oss-security: CVE-2026-135460", "used_in": "apache-httpclient-spki-pinning-bypass-cve-2026-135460-135461"},
+  {"url": "https://seclists.org/oss-sec/2026/q4/1366", "title": "oss-security: CVE-2026-135461", "used_in": "apache-httpclient-spki-pinning-bypass-cve-2026-135460-135461"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-135460", "title": "CVE-2026-135460 record", "used_in": "apache-httpclient-spki-pinning-bypass-cve-2026-135460-135461"}
+ ],
+ "added": [],
+ "updated": ["kelag-website-customer-data-cyberattack-2026-12", "apache-httpclient-spki-pinning-bypass-cve-2026-135460-135461"],
+ "skipped": [],
+ "open_leads": [],
+ "failed_sites": [],
+ "notes": "The worker guard refused one call at the start (a shell loop with variable expansion); the listed scripts were then run one command per event, as the job steps give them. build --check passed (6858 events valid, hygiene warnings only). started_at is the first clock reading of the run, taken after the sources were read."
+}

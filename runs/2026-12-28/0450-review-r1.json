@@ -1,0 +1,29 @@
+{
+  "job": "review-r1",
+  "started_at": "2026-12-28T04:49:01Z",
+  "finished_at": "2026-12-28T04:50:15Z",
+  "model": "claude-sonnet-5-6",
+  "reviewed": [
+    {"id": "swisscom-ceo-surge-in-cyberattacks-2026-12", "verdict": "passed", "note": "Matches the RTN and LFM Keystone-ATS reports."},
+    {"id": "japan-mlit-serviced-senior-housing-system-leak-2026-12", "verdict": "corrected", "note": "figure: 276 is people at local governments and other bodies, not local government records; correction file added."},
+    {"id": "snuh-card-payment-vendor-data-leak-2026-12", "verdict": "passed", "note": "Matches Segye Ilbo, Herald Business and Dailysecu 210544. Dailysecu 210490 and Boannews were not reopened in this run."}
+  ],
+  "searches": [],
+  "pages_read": [
+    {"url": "https://www.rtn.ch/rtn/Actualite/economie/20261228-Swisscom-fait-face-a-une-explosion-de-cyberattaques.html", "title": "Swisscom fait face à une explosion de cyberattaques", "used_in": "swisscom-ceo-surge-in-cyberattacks-2026-12"},
+    {"url": "https://www.lfm.ch/actualite/suisse/swisscom-fait-face-a-une-explosion-de-cyberattaques/", "title": "Swisscom face à une explosion de cyberattaques", "used_in": "swisscom-ceo-surge-in-cyberattacks-2026-12"},
+    {"url": "https://www.mlit.go.jp/report/press/house07_hh_000322.html", "title": "MLIT announcement on the serviced senior housing information system leak", "used_in": "japan-mlit-serviced-senior-housing-system-leak-2026-12"},
+    {"url": "https://www.techno-edge.net/article/2026/12/25/6175.html", "title": "Techno Edge report on the senior housing system intrusion", "used_in": "japan-mlit-serviced-senior-housing-system-leak-2026-12"},
+    {"url": "https://www.segye.com/newsView/20261224515400", "title": "Segye Ilbo report on the hospital's notice", "used_in": "snuh-card-payment-vendor-data-leak-2026-12"},
+    {"url": "https://biz.heraldcorp.com/article/10980146", "title": "Herald Business report on the hospital's notice", "used_in": "snuh-card-payment-vendor-data-leak-2026-12"},
+    {"url": "https://www.dailysecu.com/news/articleView.html?idxno=210544", "title": "Dailysecu report on KPN's notice", "used_in": "snuh-card-payment-vendor-data-leak-2026-12"}
+  ],
+  "added": [],
+  "updated": ["japan-mlit-serviced-senior-housing-system-leak-2026-12"],
+  "skipped": [],
+  "open_leads": [
+    {"title": "Build check fails on two event ids stored in both 2026-11 and 2026-12", "url": "", "note": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12 and kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12 each exist in data/events/2026-11 and data/events/2026-12. Not in this assignment, so not changed. One copy of each needs to be moved or removed.", "priority": "high"}
+  ],
+  "failed_sites": [],
+  "notes": "The worker guard refused one initial command (a shell loop with expansion inside double quotes); the commands were run individually instead. node scripts/build.mjs --check did not pass: the only two errors are the duplicate-stored ids listed in open_leads, outside this assignment. The japan-mlit event passed validate.mjs and review flags after the edit."
+}

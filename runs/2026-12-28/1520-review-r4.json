@@ -1,0 +1,45 @@
+{
+"job": "review-r4",
+"started_at": "2026-12-28T15:18:02Z",
+"finished_at": "2026-12-28T15:20:22Z",
+"model": "claude-sonnet-5-6",
+"searches": [],
+"reviewed": [
+{"id":"fastapi-boilerplate-hard-coded-secret-key-cve-2026-160150","verdict":"corrected","note":"date 27 to 26 December (record timeline disclosure day); correction file written"},
+{"id":"go-eagle-hard-coded-key-cve-2026-160164","verdict":"corrected","note":"date 27 to 26 December (record timeline disclosure day); correction file written"},
+{"id":"usememos-memo-import-authorization-cve-2026-160599","verdict":"passed","note":"matches the CVE record"},
+{"id":"koala-framework-open-redirect-cve-2026-160194","verdict":"passed","note":"matches the CVE record"},
+{"id":"webterminal-cve-2026-160151-hard-coded-jwt-key-2026-12","verdict":"passed","note":"matches the CVE record"},
+{"id":"evidian-wam-webauthn-account-takeover-cve-2026-146670-2026-12","verdict":"flagged","note":"CVE record (CNA) says exploited in the wild, CISA entry says none; statement added; severity left at 2, checklist points to 3"},
+{"id":"apache-mina-sshd-service-request-cve-2026-145781","verdict":"passed","note":"matches the oss-security advisory"},
+{"id":"hestiacp-cve-2026-160185-160184-command-injection","verdict":"passed","note":"matches both CVE records; public exploit in an internet-facing panel suggests severity 3 under checklist 6, not raised by reviewer"},
+{"id":"translatepress-stored-xss-cve-2026-158768-2026-12","verdict":"passed","note":"matches Patchstack, plugin page and CVE record"},
+{"id":"shortpixel-image-optimizer-xss-cve-2026-159392-2026-12","verdict":"passed","note":"matches Patchstack, plugin page and CVE record"}
+],
+"pages_read": [
+{"url":"https://cveawg.mitre.org/api/cve/CVE-2026-160150","title":"CVE record","used_in":"fastapi-boilerplate-hard-coded-secret-key-cve-2026-160150"},
+{"url":"https://cveawg.mitre.org/api/cve/CVE-2026-160164","title":"CVE record","used_in":"go-eagle-hard-coded-key-cve-2026-160164"},
+{"url":"https://cveawg.mitre.org/api/cve/CVE-2026-160599","title":"CVE record","used_in":"usememos-memo-import-authorization-cve-2026-160599"},
+{"url":"https://cveawg.mitre.org/api/cve/CVE-2026-160194","title":"CVE record","used_in":"koala-framework-open-redirect-cve-2026-160194"},
+{"url":"https://cveawg.mitre.org/api/cve/CVE-2026-160151","title":"CVE record","used_in":"webterminal-cve-2026-160151-hard-coded-jwt-key-2026-12"},
+{"url":"https://cveawg.mitre.org/api/cve/CVE-2026-146670","title":"CVE record","used_in":"evidian-wam-webauthn-account-takeover-cve-2026-146670-2026-12"},
+{"url":"https://customercare.evidian.com/page/q009697","title":"Q009697","used_in":"evidian-wam-webauthn-account-takeover-cve-2026-146670-2026-12"},
+{"url":"https://seclists.org/oss-sec/2026/q4/1347","title":"Apache advisory","used_in":"apache-mina-sshd-service-request-cve-2026-145781"},
+{"url":"https://cveawg.mitre.org/api/cve/CVE-2026-160185","title":"CVE record","used_in":"hestiacp-cve-2026-160185-160184-command-injection"},
+{"url":"https://cveawg.mitre.org/api/cve/CVE-2026-160184","title":"CVE record","used_in":"hestiacp-cve-2026-160185-160184-command-injection"},
+{"url":"https://patchstack.com/database/wordpress/plugin/translatepress-multilingual/vulnerability/wordpress-translatepress-plugin-3-4-5-cross-site-scripting-xss-vulnerability","title":"Patchstack TranslatePress","used_in":"translatepress-stored-xss-cve-2026-158768-2026-12"},
+{"url":"https://wordpress.org/plugins/translatepress-multilingual/","title":"TranslatePress plugin page","used_in":"translatepress-stored-xss-cve-2026-158768-2026-12"},
+{"url":"https://cveawg.mitre.org/api/cve/CVE-2026-158768","title":"CVE record","used_in":"translatepress-stored-xss-cve-2026-158768-2026-12"},
+{"url":"https://patchstack.com/database/wordpress/plugin/shortpixel-image-optimiser/vulnerability/wordpress-shortpixel-image-optimizer-plugin-6-6-4-cross-site-scripting-xss-vulnerability","title":"Patchstack ShortPixel","used_in":"shortpixel-image-optimizer-xss-cve-2026-159392-2026-12"},
+{"url":"https://wordpress.org/plugins/shortpixel-image-optimiser/","title":"ShortPixel plugin page","used_in":"shortpixel-image-optimizer-xss-cve-2026-159392-2026-12"},
+{"url":"https://cveawg.mitre.org/api/cve/CVE-2026-159392","title":"CVE record","used_in":"shortpixel-image-optimizer-xss-cve-2026-159392-2026-12"}
+],
+"added": [],
+"updated": ["fastapi-boilerplate-hard-coded-secret-key-cve-2026-160150","go-eagle-hard-coded-key-cve-2026-160164","evidian-wam-webauthn-account-takeover-cve-2026-146670-2026-12"],
+"skipped": [],
+"open_leads": [
+{"title":"Evidian WAM CVE-2026-146670 severity","url":"https://www.cve.org/CVERecord?id=CVE-2026-146670","note":"The CNA text says exploited in the wild; CISA's entry says none. Settle and consider severity 3. The Orange Cyberdefense advisory (https://advisories.orangecyberdefense.com/advisories/170) loaded with its title only.","priority":"high"}
+],
+"failed_sites": ["advisories.orangecyberdefense.com (title only)"],
+"notes": "The first node scripts/build.mjs --check failed with 3 errors, none in this batch's events (two duplicate ids and one figure-qualifier); a second run passed."
+}

@@ -1,0 +1,27 @@
+{
+  "job": "review-r1",
+  "started_at": "2026-12-28T06:08:00Z",
+  "finished_at": "2026-12-28T06:12:42Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "reviewed": [
+    {"id": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12", "verdict": "passed", "note": "The Kaspersky press release loaded this time and supports the forecast and the 30 November date. No change to the record's text. validation.state still reads 'disputed' from the earlier flag."},
+    {"id": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12", "verdict": "passed", "note": "Matches the authentik advisory, VulnCheck advisory and CVE Program record. source-published-partial remains because the authentik advisory shows no publication day."}
+  ],
+  "pages_read": [
+    {"url": "https://www.kaspersky.com/about/press-releases/forecasting-a-shifting-horizon-kaspersky-outlines-key-ai-cybersecurity-trends-for-2027", "title": "Kaspersky press release: AI cybersecurity trends for 2027", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"},
+    {"url": "https://itwelt.at/news/cybersicherheitstrends-2027-ki-erleichtert-cyberangriffe-und-erschwert-das-schwachstellenmanagement/", "title": "ITWelt: cybersecurity trends 2027", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"},
+    {"url": "https://www.laestrella.com.pa/economia/ciberataques-por-encargo-en-2027-los-hackers-podrian-delegar-el-golpe-a-la-ia-AC28193157", "title": "La Estrella de Panama: cyberattacks on demand in 2027", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"},
+    {"url": "https://docs.goauthentik.io/security/advisories/GHSA-55mc-jpww-xm3p/", "title": "authentik advisory GHSA-55mc-jpww-xm3p", "used_in": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12"},
+    {"url": "https://www.vulncheck.com/advisories/authentik-before-2026.5.9-and-2026.8.7-authentication-bypass-via-nginx-forward-auth-path-normalization", "title": "VulnCheck advisory: authentik Nginx forward-auth bypass", "used_in": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160086", "title": "CVE Program record CVE-2026-160086", "used_in": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12"}
+  ],
+  "added": [],
+  "updated": [],
+  "skipped": [],
+  "open_leads": [
+    {"title": "Kaspersky 2027 forecast still shows validation 'disputed' after passing review", "url": "https://www.kaspersky.com/about/press-releases/forecasting-a-shifting-horizon-kaspersky-outlines-key-ai-cybersecurity-trends-for-2027", "note": "The pass verdict did not reset validation.state or its 'source unreachable' note, which is now out of date. Not edited by hand because a reviewer does not raise confidence. Needs the owner or a script to restore it.", "priority": "medium"}
+  ],
+  "failed_sites": [],
+  "notes": "The worker guard refused one shell command (a search of scripts/review.mjs chained with date, because of quoting inside double quotes). The search was not retried by another route; only date was run afterwards. node scripts/build.mjs --check passed: 6744 events valid, 296 hygiene warnings, one of them on the authentik event (source-published-partial)."
+}

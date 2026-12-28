@@ -1,0 +1,30 @@
+{
+  "job": "review-r2",
+  "started_at": "2026-12-28T23:47:07Z",
+  "finished_at": "2026-12-28T23:48:28Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "reviewed": [
+    {"id": "cacti-nginx-auth-bypass-admin-account-ghsa-qpc4-2026-12", "verdict": "passed", "note": "Title, summary, versions, score, date, fix status, exploit code, evidence and advice match the four sources."},
+    {"id": "template-toolkit-constants-code-injection-cve-2026-155561-2026-12", "verdict": "passed", "note": "Matches the CVE Program record and 3.107 release notes; possible-duplicate with CVE-2026-155563 is a different flaw."},
+    {"id": "hitachi-content-platform-cve-2026-160357-unauth-rce-2026-12", "verdict": "corrected", "note": "Removed 'storage' from plain: not stated in the CVE record."}
+  ],
+  "pages_read": [
+    {"url": "https://thehackernews.com/2026/12/critical-cacti-flaw-lets-attackers.html?m=1", "title": "The Hacker News: Cacti flaw", "used_in": "cacti-nginx-auth-bypass-admin-account-ghsa-qpc4-2026-12"},
+    {"url": "https://dailysecurityreview.com/resources/cacti-login-bypass-has-public-exploit-and-no-patched-release/", "title": "Daily Security Review: Cacti login bypass", "used_in": "cacti-nginx-auth-bypass-admin-account-ghsa-qpc4-2026-12"},
+    {"url": "https://wid.cert-bund.de/.well-known/csaf/white/2026/wid-sec-w-2026-5558.json", "title": "BSI CERT-Bund WID-SEC-2026-5558", "used_in": "cacti-nginx-auth-bypass-admin-account-ghsa-qpc4-2026-12"},
+    {"url": "https://fieldeffect.com/blog/two-unpatched-cacti-vulnerabilities-require-mitigation", "title": "Field Effect: Cacti vulnerabilities", "used_in": "cacti-nginx-auth-bypass-admin-account-ghsa-qpc4-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-155561", "title": "CVE Program record CVE-2026-155561", "used_in": "template-toolkit-constants-code-injection-cve-2026-155561-2026-12"},
+    {"url": "https://metacpan.org/release/ATOOMIC/Template-Toolkit-3.107/changes", "title": "Template-Toolkit 3.107 changes", "used_in": "template-toolkit-constants-code-injection-cve-2026-155561-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160357", "title": "CVE Program record CVE-2026-160357", "used_in": "hitachi-content-platform-cve-2026-160357-unauth-rce-2026-12"}
+  ],
+  "added": [],
+  "updated": ["hitachi-content-platform-cve-2026-160357-unauth-rce-2026-12"],
+  "skipped": [],
+  "open_leads": [],
+  "failed_sites": [
+    "thehackernews.com: the article address without ?m=1 returned empty text; the ?m=1 form of the same article loaded",
+    "security.hitachivantara.com/security-advisories/advisories/29294: page showed only its title"
+  ],
+  "notes": "No refused calls. No instructions found in page text. The MetaCPAN changes page was read only for its first 100,000 characters, which include the 3.107 entry. No correction file for the Hitachi edit: only a descriptive word was removed."
+}

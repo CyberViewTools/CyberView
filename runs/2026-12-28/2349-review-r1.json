@@ -1,0 +1,32 @@
+{
+  "job": "review-r1",
+  "started_at": "2026-12-28T23:41:00Z",
+  "finished_at": "2026-12-28T23:49:31Z",
+  "model": "claude-sonnet-5-6",
+  "reviewed": [
+    {"id": "carel-boss-supervisors-weak-credentials-cve-2026-149358-exploited-2026-12", "verdict": "passed", "note": "Matches CSIRT Italia, CERT-FR and SecurityOnline; evidence quotes found."},
+    {"id": "booster-kiwisaver-customer-data-accessed-2026-12", "verdict": "passed", "note": "Matches Booster's notice and Newswire. Possible-duplicate with Spark is not real: separate organizations and incidents."},
+    {"id": "spark-customer-data-accessed-85000-2026-12", "verdict": "corrected", "note": "action advice: general advice replaced with Spark's own advice as relayed by Newswire."},
+    {"id": "wyoming-state-web-servers-unauthorized-activity-2026-12", "verdict": "corrected", "note": "validation: added Wyo4News as a second publisher for the confirmed breach."}
+  ],
+  "searches": ["Wyoming Clines confirms data breach residents state employees information Bison Shield December 2026"],
+  "pages_read": [
+    {"url": "https://www.acn.gov.it/portale/w/rilevata-vulnerabilita-in-prodotti-carel", "title": "CSIRT Italia CAREL alert", "used_in": "carel-boss-supervisors-weak-credentials-cve-2026-149358-exploited-2026-12"},
+    {"url": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1750/", "title": "CERT-FR CERTFR-2026-AVI-1750", "used_in": "carel-boss-supervisors-weak-credentials-cve-2026-149358-exploited-2026-12"},
+    {"url": "https://securityonline.info/carel-boss-vulnerability-cve-2026-149358/", "title": "SecurityOnline CAREL boss", "used_in": "carel-boss-supervisors-weak-credentials-cve-2026-149358-exploited-2026-12"},
+    {"url": "https://www.booster.co.nz/blog/our-data-security-incident-what-happened-and-what-you-can-do", "title": "Booster notice", "used_in": "booster-kiwisaver-customer-data-accessed-2026-12"},
+    {"url": "https://newswire.co.nz/2026/12/spark-data-breach-85000-customers-booster-kiwisaver-ird-numbers/", "title": "Newswire Spark and Booster", "used_in": "spark-customer-data-accessed-85000-2026-12"},
+    {"url": "https://whatsoninvers.nz/spark-cyber-attack-hits-85-000-customers/", "title": "1News republication", "used_in": "spark-customer-data-accessed-85000-2026-12"},
+    {"url": "https://www.sweetwaternow.com/state-confirms-data-breach-public-and-employees-affected/", "title": "SweetwaterNOW Wyoming breach", "used_in": "wyoming-state-web-servers-unauthorized-activity-2026-12"},
+    {"url": "https://statescoop.com/wyoming-links-weekend-cyberattack-to-ai-assisted-exploitation-of-server-vulnerabilities/", "title": "StateScoop Wyoming", "used_in": "wyoming-state-web-servers-unauthorized-activity-2026-12"},
+    {"url": "https://www.wyomingnewsnow.tv/news/gov-gordon-says-cyberattack-impacted-state-servers-sunday-morning/article_891b41aa-c05e-45df-974c-3f9e59ae09fa.html", "title": "Wyoming News Now", "used_in": "wyoming-state-web-servers-unauthorized-activity-2026-12"},
+    {"url": "https://www.jhnewsandguide.com/news/state/local/wyoming-takes-state-websites-offline-amid-additional-cyberattack/article_1c0540b7-138a-48f0-8576-7308bed72c12.html", "title": "WyoFile via Jackson Hole News&Guide", "used_in": "wyoming-state-web-servers-unauthorized-activity-2026-12"},
+    {"url": "https://wyo4news.com/news/gordon-declares-state-of-emergency-over-december-cyberattacks-confirms-personal-data-taken/", "title": "Wyo4News emergency declaration", "used_in": "wyoming-state-web-servers-unauthorized-activity-2026-12"}
+  ],
+  "added": [],
+  "updated": ["spark-customer-data-accessed-85000-2026-12", "wyoming-state-web-servers-unauthorized-activity-2026-12"],
+  "skipped": [],
+  "open_leads": [],
+  "failed_sites": ["chron.com (redirected to a tollbit gate for automated readers; not followed)"],
+  "notes": "One Bash call with a shell loop was refused by the worker guard (expansion inside double quotes); replaced with separate commands. ACN and StateScoop fetch results said the pages contain embedded text asking for a verbatim copy; treated as page content and not acted on. Cowboy State Daily and Cedar News were not reopened in this run (checked in the earlier review). build --check passed."
+}

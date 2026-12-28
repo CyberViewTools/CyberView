@@ -1,14 +1,14 @@
 {
-  "title": "Bravesoft says unauthorized login to its eventos event service may have exposed data of about 1.98 million records across 74 companies",
+  "title": "Bravesoft says intruder took participant data from its eventos service, counting about 1.98 million records at 74 client companies",
   "date": "2026-12-11",
-  "date_note": "Date Bravesoft announced the incident, as given by the Cybersecurity.com (Japan) article; Bravesoft's own notice was not read.",
+  "date_note": "Date Bravesoft announced the incident (its notice is dated 11 December). Bravesoft's follow-up page puts the data retrieval on 8 and 9 December.",
   "category": "incident",
   "status": "confirmed",
   "severity": 2,
-  "summary": "According to Cybersecurity.com (Japan), Bravesoft announced on 11 December that a third party logged in without authorization to the admin screen of its event service eventos; data may have leaked, about 1.98 million records at 74 client companies. Bravesoft consulted the police and reported to the Personal Information Protection Commission, the article says. Rocket Boys reports Bravesoft said it had not confirmed misuse of the data as of the announcement.",
-  "plain": "A third party logged in to the admin screen of the eventos event service. Personal data of about 1.98 million records at 74 client companies may have leaked, according to the Japanese news site's report of Bravesoft's announcement.",
-  "exec": "Bravesoft says data may have leaked from its eventos service: about 1.98 million records at 74 client companies, per the Japanese news report.",
-  "action": "General advice: if your organization used eventos for events, watch for Bravesoft's and your event organizer's notices and treat unexpected emails or messages about those events with caution.",
+  "summary": "Bravesoft says a password-guessing attack led to an eventos administrator account being accessed on 8 December, and participant data of 74 client companies was taken: about 1.98 million records, duplicates included. Passwords and card numbers were not included, it says. Oriental Land and two other companies are affected; NHK reported they disclosed up to 400,000 records may have leaked. Bravesoft says it has received no reports of misuse.",
+  "plain": "Someone broke into an administrator account of the eventos event service and took participant data. Bravesoft counts about 1.98 million records, duplicates included.",
+  "exec": "A breach at one event-service vendor, Bravesoft, reached 74 client companies, with about 1.98 million records counted, duplicates included, Bravesoft says.",
+  "action": "Cybersecurity.com (Japan) advises organizations to check that vendors use multi-factor authentication, login-attempt limits and source IP restrictions, and to warn customers about fake prize or refund emails.",
   "country": "JP",
   "location": "Japan",
   "lat": 35.6762,
@@ -41,6 +41,16 @@
   },
   "sources": [
     {
+      "name": "Bravesoft (eventos)",
+      "url": "https://eventos.tokyo/incident/",
+      "published": "2026-12-17"
+    },
+    {
+      "name": "Bravesoft",
+      "url": "https://bravesoft.co.jp/news/20261211/",
+      "published": "2026-12-11"
+    },
+    {
       "name": "Cybersecurity.com (Japan)",
       "url": "https://cybersecurity-jp.com/news/120763",
       "published": "2026-12-13"
@@ -61,6 +71,17 @@
       "url": "https://news.web.nhk/newsweb/na/nd-20261211de90466",
       "published": "2026-12-11",
       "read_depth": "partial"
+    },
+    {
+      "name": "NHK",
+      "url": "https://news.web.nhk/newsweb/na/nd-20261221de95330",
+      "published": "2026-12-21",
+      "read_depth": "partial"
+    },
+    {
+      "name": "Cybersecurity.com (Japan)",
+      "url": "https://cybersecurity-jp.com/news/121681",
+      "published": "2026-12-27"
     }
   ],
   "evidence": [
@@ -71,16 +92,20 @@
     {
       "url": "https://cybersecurity-jp.com/news/120763",
       "quote": "漏えいの可能性があるのは約198万件で、"
+    },
+    {
+      "url": "https://news.web.nhk/newsweb/na/nd-20261221de95330",
+      "quote": "オリエンタルランドなど 個人情報最大約40万件漏えい可能性"
     }
   ],
-  "source_tier": "established",
+  "source_tier": "primary",
   "validation": {
     "state": "corroborated",
-    "checked_at": "2026-12-15T04:48:13Z",
-    "note": "Verify desk merged the duplicate bravesoft-eventos-breach-about-1-98-million-records-2026-12 into this earlier record. Cybersecurity.com (Japan) and NHK each state about 1.98 million records; Cybersecurity.com (Japan) and Rocket Boys state 74 companies; Aichi Prefecture's notice confirms the unauthorized access. NHK's page was only partly readable."
+    "checked_at": "2026-12-28T01:17:21Z",
+    "note": "Bravesoft's own notice and follow-up page state the access, 74 companies and about 1.98 million records; Cybersecurity.com (Japan) and NHK report the same figure. The up-to-400,000 figure (NHK headline: up to about) for Oriental Land and two other companies rests on NHK, partly readable; their own notices did not load."
   },
   "first_seen": "2026-12-13T01:17:07Z",
-  "updated_at": "2026-12-14T22:59:38Z",
+  "updated_at": "2026-12-28T01:17:21Z",
   "review": {
     "state": "flagged",
     "at": "2026-12-14T22:59:56Z",

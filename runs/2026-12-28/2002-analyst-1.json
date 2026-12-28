@@ -1,0 +1,35 @@
+{
+  "job": "exploit-analyst",
+  "started_at": "2026-12-28T20:00:21Z",
+  "finished_at": "2026-12-28T20:04:00Z",
+  "model": "claude-opus-5-5",
+  "searches": [
+    "SonicWall SMA 1000 CVE-2026-152654 PSIRT advisory exploited 12.4.3-04052",
+    "Rocket Terminal Emulator Web Edition CVE-2026-155261 exploited analysis",
+    "Rocket Software RTE Web Web Deployment Manager security vulnerability December 2026 WebSocket proxy mainframe BlueZone exploitation CERT",
+    "SonicWall SMA 1000 re-image hardware redeploy virtual appliance compromised guidance reset passwords TOTP 2026"
+  ],
+  "pages_read": [
+    {"url": "https://community.rocketsoftware.com/rocket-host-access-24/rocket-te-web-rte-web-and-rocket-web-deployment-manager-wdm-security-vulnerability-36712", "title": "Rocket community post on RTE Web and WDM", "used_in": "CVE-2026-155261"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-155261", "title": "CVE record", "used_in": "CVE-2026-155261"},
+    {"url": "https://dev.to/jeffreyciend/rocket-te-web-10x-an-unauthenticated-websocket-path-into-reachable-networks-3k9e", "title": "DEV Community on RTE Web", "used_in": "CVE-2026-155261"},
+    {"url": "https://patchwire.news/p/57752f2f08736b55-rocket-terminal-emulator-web-edition-flaw-exploited-unauthen.html", "title": "Patchwire on RTE Web (says it is AI-written)", "used_in": ""},
+    {"url": "https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog", "title": "CISA adds three known exploited vulnerabilities", "used_in": "CVE-2026-155261, CVE-2026-152654"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-152654", "title": "CVE record", "used_in": "CVE-2026-152654"},
+    {"url": "https://www.sonicwall.com/support/notices/product-notice-sma-1000-series-12-4-3-firmware-affected-by-vulnerability/kA1VN000002vTyb0AE", "title": "SonicWall product notice", "used_in": "CVE-2026-152654"},
+    {"url": "https://www.sonicwall.com/support/notices/kA1VN000002AXmQ0AW", "title": "SonicWall product notice SNWLID-2026-0016", "used_in": "CVE-2026-152654"},
+    {"url": "https://www.sonicwall.com/support/knowledge-base/how-can-i-upgrade-firmware-in-sma-1000-series-appliance/kA1VN0000000KIA0A2", "title": "SonicWall upgrade article", "used_in": ""},
+    {"url": "https://fieldeffect.com/blog/sonicwall-sma-1000-flaw-suspected-exploitation", "title": "Field Effect on SMA 1000", "used_in": "CVE-2026-152654"},
+    {"url": "https://thehackernews.com/2026/12/sonicwall-warns-of-suspected.html", "title": "The Hacker News on SMA 1000", "used_in": "CVE-2026-152654"},
+    {"url": "https://cybersecuritydive.com/news/sonicwall-critical-flaw-sma-1000-exploitation/886429", "title": "Cybersecurity Dive on SMA 1000", "used_in": "CVE-2026-152654"}
+  ],
+  "added": ["CVE-2026-155261", "CVE-2026-152654"],
+  "updated": [],
+  "skipped": [],
+  "open_leads": [
+    {"title": "Rocket knowledge base article on CVE-2026-155261", "url": "https://my.rocketsoftware.com/RocketCommunity/s/article/Rocket-Software-Response-Rocket-TE-Web-RTE-Web-and-Rocket-Web-Deployment-Manager-WDM-Security-Vulnerability-CVE-2026-155261", "note": "Loaded empty; holds Rocket's interim mitigations and perhaps the WDM detail. Add workarounds if it can be read.", "priority": "medium"},
+    {"title": "SonicWall advisory SNWLID-2026-0024", "url": "https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0024", "note": "Loaded empty; check whether SonicWall now confirms exploitation, after CISA's listing of 28 December.", "priority": "medium"}
+  ],
+  "failed_sites": ["my.rocketsoftware.com (empty page)", "psirt.global.sonicwall.com (empty page)", "bleepingcomputer.com (403)", "securityweek.com (403)", "cve.report (522)"],
+  "notes": "The assignment asks for scripts/analyst.mjs check, but the worker guard refused it as not a worker script, so it was not run. The two files were compared by hand with checkAnalysis in scripts/lib/validate.mjs; the orchestrator should run the check. A directory listing was also refused. SonicWall's notice for CVE-2026-152654 has a related link that names CVE-2026-102256, which looks like a vendor slip. The model field is claude-opus-5-5 as the job text prescribes, but the session reports its model as claude-opus-5-6; the job text may need updating."
+}

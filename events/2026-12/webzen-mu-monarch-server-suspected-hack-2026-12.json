@@ -1,7 +1,8 @@
 {
-  "title": "Webzen says suspicious external access hit an operations server of its game 'MU Monarch'; a personal data leak is possible",
+  "id": "webzen-mu-monarch-server-suspected-hack-2026-12",
+  "title": "Webzen confirms player data leaked from a management server of its game 'MU Monarch'",
   "date": "2026-12-18",
-  "date_note": "Dailysecu (published 2026-12-19) says Webzen posted its notice on 18 December; Webzen's own notice was not read.",
+  "date_note": "Dailysecu (published 2026-12-19) says Webzen saw signs of a leak on 18 December and posted a notice; Digital Daily says Webzen announced the leak on 21 December. Webzen's own notice was not read.",
   "category": "incident",
   "severity": 2,
   "status": "confirmed",
@@ -10,13 +11,11 @@
   "country": "South Korea",
   "place": "Seoul",
   "sectors": {
-    "values": [
-      "unknown"
-    ],
+    "values": ["commercial-facilities"],
     "basis": "inferred"
   },
   "surface": {
-    "value": "unknown",
+    "value": "endpoint",
     "basis": "inferred"
   },
   "lat": 37.5665,
@@ -24,19 +23,14 @@
   "geo_basis": "Company and country as stated; Seoul used for Korea, the city is not given on the page.",
   "pin_type": "headquarters",
   "actor": "",
-  "summary": "Dailysecu reports that Webzen found signs of suspicious external access on 17 December to an operations management server of 'MU Monarch' run by an outsourced vendor. According to Webzen's notice as relayed by Dailysecu, it reported the incident to KISA, blocked external access and shut the server down. Whether personal data actually leaked and how many customers are affected is not yet confirmed.",
-  "plain": "Webzen says it saw suspicious outside access to a server of its game 'MU Monarch'. Whether customers' personal data actually leaked is not yet confirmed.",
-  "exec": "Webzen, per Dailysecu, has reported the incident to KISA and shut the server; it says the extent of any leak is still unconfirmed.",
-  "action": "Webzen advises users to change passwords, including on other sites where they use the same or similar ones, and to watch for phishing and smishing impersonating Webzen.",
-  "impact": "Dailysecu says data that may be exposed includes internal account numbers, character names, levels, access logs and purchase history; Webzen says phone numbers and email addresses were not leaked.",
-  "products": [
-    "MU Monarch"
-  ],
+  "summary": "Webzen found suspicious access to an outsourced operations server of its mobile game 'MU Monarch' on 17 December, Dailysecu reports. According to Digital Daily, the attacker exploited a security flaw to bypass an IP address check, and Webzen announced on 21 December that data had leaked, including internal account numbers, character names, cumulative top-up amounts, paid purchase history and access logs. Dailysecu later reported that some users' IP addresses also leaked.",
+  "plain": "Reports say Webzen has confirmed that player data from its game 'MU Monarch' leaked after an attacker got into a management server, including account numbers, character names and purchase history.",
+  "exec": "Digital Daily says the attacker bypassed an IP address check on a management server, and Webzen has since announced that player data leaked.",
+  "action": "Webzen advises users, as Dailysecu reports, to change their MU Monarch password and any same or similar password used on other sites.",
+  "impact": "Dailysecu reports the leaked data included internal account numbers, character information, cumulative top-up amounts, paid purchase history, game access logs and some users' IP addresses; Webzen said on 18 December it had confirmed no leak of phone numbers or email addresses.",
+  "products": ["MU Monarch"],
   "attack": [],
-  "tags": [
-    "data-breach",
-    "third-party"
-  ],
+  "tags": ["data-breach", "third-party"],
   "cves": [],
   "sources": [
     {
@@ -44,17 +38,38 @@
       "url": "https://www.dailysecu.com/news/articleView.html?idxno=210367",
       "published": "2026-12-19",
       "read_depth": "full"
+    },
+    {
+      "name": "Digital Daily",
+      "url": "https://www.ddaily.co.kr/page/view/2026122810224980031",
+      "published": "2026-12-28",
+      "read_depth": "full"
+    },
+    {
+      "name": "Dailysecu",
+      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210538",
+      "published": "2026-12-28",
+      "read_depth": "full"
     }
   ],
-  "evidence": [],
+  "evidence": [
+    {
+      "url": "https://www.ddaily.co.kr/page/view/2026122810224980031",
+      "quote": "웹젠은 당일 이용자들에게 개인정보 유출 가능성을 알린 데 이어 지난 21일 유출 사실을 공지했다."
+    },
+    {
+      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210367",
+      "quote": "지난 17일 외부의 불법적인 접근으로 의심되는 정황을 발견했으며"
+    }
+  ],
   "source_tier": "established",
   "validation": {
-    "state": "single_source",
-    "checked_at": "2026-12-19T13:40:11Z",
-    "note": "Only Dailysecu was read; it relays Webzen's notice. Searches in Korean and English found no second report and Webzen's own notice page was not found."
+    "state": "corroborated",
+    "checked_at": "2026-12-28T02:09:56Z",
+    "note": "Dailysecu and Digital Daily each report the leak from Webzen's notice; Webzen's own MU Monarch notice was not found."
   },
   "first_seen": "2026-12-19T13:40:11Z",
-  "updated_at": "2026-12-19T13:40:11Z",
+  "updated_at": "2026-12-28T02:09:56Z",
   "review": {
     "state": "passed",
     "at": "2026-12-19T13:45:49Z",

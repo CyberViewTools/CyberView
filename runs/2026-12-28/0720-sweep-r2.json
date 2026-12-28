@@ -1,0 +1,50 @@
+{
+  "job": "sweep-r2",
+  "started_at": "2026-12-28T07:20:05Z",
+  "finished_at": "2026-12-28T07:20:49Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "Microsoft ADV260003 SMB CVE-2026-126983 security update released December 2026 out-of-band"
+  ],
+  "pages_read": [
+    {
+      "url": "https://www.sostav.ru/publication/vzlom-postavshchika-samsung-privel-k-utechke-dannykh-sotrudnikov-89865.html",
+      "title": "Взлом поставщика Samsung привел к утечке данных сотрудников",
+      "used_in": "none (already on file)"
+    },
+    {
+      "url": "https://www.govcert.gov.hk/en/alerts_detail.php?id=2278",
+      "title": "High Threat Security Alert (A26-12-57): Vulnerability in Microsoft Products",
+      "used_in": "none (already on file)"
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-126983",
+      "title": "CVE Program record CVE-2026-126983",
+      "used_in": "none (already on file)"
+    },
+    {
+      "url": "https://api.msrc.microsoft.com/sug/v2.0/en-US/vulnerability/ADV260003",
+      "title": "Microsoft Security Response Center ADV260003",
+      "used_in": "none (checked patch status)"
+    }
+  ],
+  "added": [],
+  "updated": [],
+  "skipped": [
+    {
+      "title": "High Threat Security Alert (A26-12-57): Vulnerability in Microsoft Products",
+      "url": "https://www.govcert.gov.hk/en/alerts_detail.php?id=2278",
+      "reason": "already on file: microsoft-advisory-smb-aes-gmac-nonce-reuse-unpatched-2026-12"
+    },
+    {
+      "title": "Взлом поставщика Samsung привел к утечке данных сотрудников",
+      "url": "https://www.sostav.ru/publication/vzlom-postavshchika-samsung-privel-k-utechke-dannykh-sotrudnikov-89865.html",
+      "reason": "already on file: samsung-cloud-partner-document-leak-2026-12"
+    }
+  ],
+  "open_leads": [],
+  "failed_sites": [],
+  "notes": "Both stories already on file as confirmed events; no changes. GovCERT.HK wording mentions mitigations via Windows Update, so Microsoft's advisory was checked: its latest revision is 23 December 2026 and it lists no security update, so the stored 'yet to patch' wording still matches it. samsung-ds-partner-hack-personal-data-pipc-probe-2026-12 is already marked as a duplicate of the Samsung event. node scripts/build.mjs --check FAILS with 2 errors in files this run did not write or touch: ids authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12 and kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12 are each stored twice (under events/2026-11/ and events/2026-12/). Left as found; this needs fixing before the site can build.",
+  "worker_role": "researcher-deep",
+  "worker_model": "sonnet"
+}

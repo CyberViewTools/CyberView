@@ -30,7 +30,7 @@ import { dataCommit } from "./lib/data-commit-id.mjs";
 import { STAGES, lastRuns, limits as stageLimits } from "./lib/stages.mjs";
 import { sectorsOf, surfaceOf, SECTOR, SURFACE } from "./lib/taxonomy.mjs";
 import { advisory as psirtAdvisory, byCve as psirtByCve } from "./lib/psirt.mjs";
-import { checkAttribution, checkLinks, checkTabletop, checkHunt, checkGuide, checkChat, checkAnalysis, checkEventQuality, sharedSourceProblems, QUALITY_STRICT_FROM, TAGS } from "./lib/validate.mjs";
+import { checkAttribution, checkLinks, checkTabletop, checkHunt, checkGuide, checkChat, checkAnalysis, checkEventQuality, sharedSourceProblems, QUALITY_STRICT_FROM, TAGS, markupProblems } from "./lib/validate.mjs";
 import { runLogAt, stripCosts } from "./lib/runlog.mjs";
 import { usdEvent, deepUsd } from "./lib/usd.mjs";
 import { eventOutOfScope } from "./lib/scope.mjs";
@@ -58,6 +58,7 @@ function checkEvent(e, path) {
   const where = path.slice(DATA.length + 1);
   if (!/^[a-z0-9][a-z0-9-]{2,119}$/.test(e.id)) errors.push(`${where}: file name must be lowercase letters, digits and hyphens`);
   if (typeof e.title !== "string" || !e.title.trim()) errors.push(`${where}: missing title`);
+  markupProblems(e).forEach((m) => errors.push(`${where}: ${m}`));
   if (!/^\d{4}-\d{2}-\d{2}$/.test(e.date || "")) errors.push(`${where}: date must be YYYY-MM-DD`);
   else if (!path.includes(`/events/${monthOf(e)}/`)) errors.push(`${where}: stored in the wrong month folder; it belongs in events/${monthOf(e)}/`);
   if (!CATS.includes(e.category)) errors.push(`${where}: category "${e.category}" is not one of ${CATS.join(", ")}`);

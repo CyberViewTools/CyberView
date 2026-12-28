@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-28T00:03:38Z",
+  "generated_at": "2026-12-28T12:34:00Z",
   "date": "2026-12-28",
-  "headline": "PaperCut's fix for servers under targeted attack is due on 29 December (AEDT)",
-  "plain_summary": "PaperCut says attackers are targeting its internet-facing print management servers; its fix is due on 29 December (AEDT). Bank of Cyprus suspended online banking after suspicious activity that may be linked to a cyberattack; the bank says initial checks found no sign of personal data leaks or unauthorized transactions. Public exploit code is listed for flaws in the authentik sign-in software and the WPMU DEV Dashboard WordPress plugin. If you run PaperCut, authentik, that plugin, Movable Type or Acronis's cPanel backup plugin, act now.",
+  "headline": "PaperCut's fix is due 29 December (AEDT), and Halo has released HaloPSA fixes",
+  "plain_summary": "PaperCut says attackers are targeting its print management servers; its fix is due on 29 December (AEDT). Halo has released fixes for its HaloPSA IT service software after a no-login attack method became public. Singapore officials say AI attack tools were used in recent data breaches. Bloomberg reports losses from hacked Chinese company finance software; regulators had not commented. If you run PaperCut, HaloPSA, Movable Type, Cacti, Windows domain controllers or Acronis's cPanel backup plugin, act now.",
   "items": [
     {
       "title": "PaperCut NG and MF servers are being targeted; fix is due 29 December",
@@ -23,34 +23,34 @@
       "event_id": "movable-type-cve-2026-144980-data-api-exploited-2026-12"
     },
     {
-      "title": "WPMU DEV Dashboard WordPress plugin: public exploit listed",
-      "why": "The authentication bypass affects versions 5.0.0 and earlier, and Patchstack marks it as known to be exploited.",
-      "action": "Patchstack advises updating to 5.0.1 or later. York University advises updating to the latest version, connecting sites to the WPMU DEV Hub and checking plugins, themes and administrator accounts for unauthorized changes.",
-      "event_id": "wpmu-dev-dashboard-auth-bypass-cve-2026-15459-public-exploit-2026-12"
+      "title": "HaloPSA: fixes released after a no-login exploit chain was made public",
+      "why": "Huntress says the chain can run code on servers; it had not observed exploitation when it wrote, and Halo has uploaded fixes for self-hosted customers.",
+      "action": "Halo says fixed files are up for self-hosted customers. Huntress advises keeping on-premises HaloPSA offline until fixed and checking for compromise, such as unknown HALOPSA-OP-* API applications. Field Effect, per Daily Security Review, warns upgrading does not remove earlier access.",
+      "event_id": "halopsa-halo2shell-unauth-rce-hosted-offline-2026-12"
     },
     {
-      "title": "authentik: public exploits listed for an account takeover flaw",
-      "why": "It affects deployments whose OAuth2 provider accepts tokens from a federated sign-in source, and updates are available.",
-      "action": "authentik advises upgrading to 2026.5.9 or 2026.8.7; until then, it recommends that users of federated OIDC sources not be able to set their own username or nickname.",
-      "event_id": "authentik-federated-jwt-takeover-cve-2026-160087-2026-12"
+      "title": "Windows Kerberos flaw: proof of concept can crash some domain controllers",
+      "why": "Microsoft's CVE record rates it 9.8 Critical; Ostorlab says the published proof of concept crashes some unpatched domain controllers but does not achieve code execution.",
+      "action": "Ostorlab advises installing the December 2026 cumulative update on each domain controller and restarting. If that must wait, it points to the November 2026 update and limiting port 88 to domain-joined hosts and trusted admin networks, which do not fix the flaw.",
+      "event_id": "windows-kerberos-kdc-poc-cve-2026-132566-2026-12"
     },
     {
-      "title": "Bank of Cyprus suspends online banking after suspicious activity",
-      "why": "The activity may be linked to a cyberattack; the bank says it contained the incident, and its mobile app and cards work.",
-      "action": "Tech-ish reports the bank says it never sends links by SMS, so do not tap one claiming to restore online banking. The Cyprus banks association's spokesman warned of possible fraud attempts and said login details should not be shared, ORF reports.",
-      "event_id": "bank-of-cyprus-suspends-services-suspicious-activity-2026-12"
+      "title": "Cacti on some nginx setups: admin accounts without login, no fixed release",
+      "why": "The Hacker News says proof-of-concept code is public and it found no confirmed attack; Germany's CERT-Bund rates the flaw critical.",
+      "action": "The Hacker News advises limiting access to the Cacti web interface, adding a file-existence check to nginx PHP locations, setting cgi.fix_pathinfo=0 in PHP-FPM (test other apps first) and reviewing accounts; Daily Security Review also advises changing exposed community strings.",
+      "event_id": "cacti-nginx-auth-bypass-admin-account-ghsa-qpc4-2026-12"
     },
     {
-      "title": "Blackboard took its learning platform offline after unauthorized access",
-      "why": "Blackboard believes impacted customers are an isolated subset, and some must change their configuration before access is restored.",
-      "action": "Blackboard says some customers must change their configuration before access is restored and that it is communicating with them. General advice: watch for its message.",
-      "event_id": "blackboard-lms-offline-security-incident-2026-12"
+      "title": "Singapore: AI attack tools such as ARTEX used in recent data breaches",
+      "why": "Police and the Cyber Security Agency said so on 27 December, and they believe suspects based overseas deployed the tools.",
+      "action": "Police and CSA advise patching critical vulnerabilities promptly, using multi-factor authentication, taking systems that do not need it off the internet and replacing exposed passwords, API keys and access tokens.",
+      "event_id": "singapore-police-csa-ai-offensive-frameworks-data-breaches-2026-12"
     },
     {
-      "title": "Credit Saison: tokens and customer data may have leaked",
-      "why": "The company presumes the initial access used a built-in ID that had not been fully disabled, a point worth checking on your own monitoring systems.",
-      "action": "Credit Saison advises customers to be wary of suspicious emails, SMS messages or calls posing as the company, and not to enter login details or authentication codes through links in messages.",
-      "event_id": "credit-saison-monitoring-system-unauthorized-access-2026-12"
+      "title": "China: banks tighten direct payments after finance software hacks, report says",
+      "why": "Bloomberg reports that attacks exploiting flaws in corporate financial software caused losses of millions of yuan; regulators had not responded to requests for comment.",
+      "action": "General advice: review who and what can send payments through direct bank connections from your finance software, and require a separate approval for new payees.",
+      "event_id": "china-banks-erp-direct-payment-hacks-2026-12"
     }
   ]
 }

@@ -1,0 +1,27 @@
+{
+  "job": "brief",
+  "started_at": "2026-12-28T12:32:31Z",
+  "finished_at": "2026-12-28T12:35:00Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "q.mjs find --since 2026-12-26 (by category)",
+    "q.mjs kev",
+    "q.mjs runs --days 1",
+    "q.mjs find --since 2026-12-27 --until 2026-12-27 (by category)"
+  ],
+  "pages_read": [],
+  "added": [],
+  "updated": [],
+  "skipped": [],
+  "open_leads": [
+    {
+      "title": "PaperCut NG/MF fix due 29 December (AEDT): check whether 26.0.8 and 25.0.15 are out",
+      "url": "https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/",
+      "note": "The brief uses the stored event only; the brief job does no new research. Update the event and the next brief once the release is confirmed.",
+      "priority": "high"
+    }
+  ],
+  "unfinished": ["Passing build: blocked by two event ids stored twice (see notes)"],
+  "failed_sites": [],
+  "notes": "Wrote brief.json and snapshot (8 items), replacing the 00:03Z brief for the same date. Corrected the 2026-12-27 counts in history.json from 42 to 56; claimed events and records marked as duplicates are left out. One call was refused by the worker guard (output redirection to /tmp while counting); it was not worked around, and the counts came from the listed q.mjs find command without redirection. Reading a saved tool output outside the repository was also denied; narrower queries were run instead. Status file not edited (worker); last_brief_at is for the script. BUILD FAILED on two errors in event files this job did not touch: ids authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12 and kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12 are each stored twice (under events/2026-11/ and events/2026-12/). Until one copy of each is removed, the build writes nothing, so a redeploy may not publish this brief."
+}

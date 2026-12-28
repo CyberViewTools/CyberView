@@ -1,7 +1,7 @@
 {
   "title": "Adminer fixes critical flaw that let visitors without an account run code on the server",
   "date": "2026-12-25",
-  "date_note": "Day of the 6.3.4 release and of the advisory, as the project's site, Packagist and The Hacker News give it.",
+  "date_note": "Day of the 6.3.4 release and of the advisory, as Packagist and The Hacker News give it.",
   "category": "vuln",
   "severity": 3,
   "status": "confirmed",
@@ -42,11 +42,6 @@
   ],
   "sources": [
     {
-      "name": "Adminer",
-      "url": "https://www.adminer.org/en/",
-      "published": "2026-12-25"
-    },
-    {
       "name": "Packagist",
       "url": "https://packagist.org/packages/vrana/adminer/advisories",
       "published": "2026-12-25"
@@ -85,16 +80,22 @@
   "validation": {
     "state": "corroborated",
     "checked_at": "2026-12-28T08:12:25Z",
-    "note": "Packagist lists the maintainer's critical advisory (GHSA-ppcf-545x-q33p, versions up to 6.3.3); The Hacker News reports it independently; adminer.org shows 6.3.4 dated 25 December; ThaiCERT issued its own alert on 28 December. The GitHub advisory page refused the reader. The 27 December state of the Docker latest tag is from one DEV Community post."
+    "note": "Packagist lists the maintainer's critical advisory (GHSA-ppcf-545x-q33p, versions up to 6.3.3); The Hacker News reports it independently; ThaiCERT issued its own alert on 28 December. The GitHub advisory page refused the reader. The 27 December state of the Docker latest tag is from one DEV Community post."
   },
   "first_seen": "2026-12-25T17:43:41Z",
-  "updated_at": "2026-12-28T08:12:25Z",
+  "updated_at": "2026-12-28T08:17:53Z",
   "review": {
-    "state": "passed",
-    "at": "2026-12-27T01:27:14Z",
+    "state": "corrected",
+    "at": "2026-12-28T08:18:05Z",
     "first_at": "2026-12-25T17:49:47Z",
-    "note": "compared title, date, 6.3.4 release, 9.8 score, affected versions, four conditions, proof of concept, Docker latest tag, advice and both evidence quotes with The Hacker News, Packagist, adminer.org and DEV Community",
-    "flags": []
+    "note": "source: removed the adminer.org front page from sources, with its mentions in date_note and validation note; no published fact changed. Score, affected versions, conditions, proof of concept, Docker tag, advice and the three evidence quotes match The Hacker News, Packagist, DEV Community and ThaiCER",
+    "flags": [],
+    "categories": [
+      "date",
+      "validation",
+      "source",
+      "place"
+    ]
   },
-  "qa_checked_at": "2026-12-27T01:27:14Z"
+  "qa_checked_at": "2026-12-28T08:18:05Z"
 }

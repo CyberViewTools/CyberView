@@ -1,0 +1,30 @@
+{
+  "job": "review-r2",
+  "started_at": "2026-12-28T08:14:00Z",
+  "finished_at": "2026-12-28T08:18:47Z",
+  "model": "claude-sonnet-5-6",
+  "reviewed": [
+    {"id": "adminer-preauth-rce-ghsa-ppcf-545x-q33p-2026-12", "verdict": "corrected", "note": "source: removed the adminer.org front page and its mentions in date_note and validation note; no published fact changed, so no correction file. Figures, advice and evidence quotes match."},
+    {"id": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12", "verdict": "passed", "note": "Matches the authentik advisory, VulnCheck and CVE Program record. The authentik page shows no publication day (source-published-partial stays)."},
+    {"id": "federation-wallonie-bruxelles-cybersecurity-incident-2026-12", "verdict": "corrected", "note": "stronger than the source: exec 'some public services' changed to 'some services'; no correction file."}
+  ],
+  "pages_read": [
+    {"url": "https://www.adminer.org/en/", "title": "Adminer home page", "used_in": "adminer-preauth-rce-ghsa-ppcf-545x-q33p-2026-12"},
+    {"url": "https://packagist.org/packages/vrana/adminer/advisories", "title": "vrana/adminer advisories", "used_in": "adminer-preauth-rce-ghsa-ppcf-545x-q33p-2026-12"},
+    {"url": "https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html", "title": "Adminer Fixes Critical Pre-Auth RCE Flaw", "used_in": "adminer-preauth-rce-ghsa-ppcf-545x-q33p-2026-12"},
+    {"url": "https://dev.to/phuongto/docker-pull-adminerlatest-patched-nothing-check-the-version-inside-your-container-599i", "title": "DEV Community post on the Adminer Docker tag", "used_in": "adminer-preauth-rce-ghsa-ppcf-545x-q33p-2026-12"},
+    {"url": "https://www.thaicert.or.th/2026/12/28/%e0%b9%81%e0%b8%88%e0%b9%89%e0%b8%87%e0%b9%80%e0%b8%95%e0%b8%b7%e0%b8%ad%e0%b8%99-%e0%b8%9e%e0%b8%9a%e0%b8%8a%e0%b9%88%e0%b8%ad%e0%b8%87%e0%b9%82%e0%b8%ab%e0%b8%a7%e0%b9%88-pre-authentication-rce/", "title": "ThaiCERT alert on Adminer", "used_in": "adminer-preauth-rce-ghsa-ppcf-545x-q33p-2026-12"},
+    {"url": "https://docs.goauthentik.io/security/advisories/GHSA-55mc-jpww-xm3p/", "title": "GHSA-55mc-jpww-xm3p", "used_in": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12"},
+    {"url": "https://www.vulncheck.com/advisories/authentik-before-2026.5.9-and-2026.8.7-authentication-bypass-via-nginx-forward-auth-path-normalization", "title": "VulnCheck advisory", "used_in": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160086", "title": "CVE Program record", "used_in": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12"},
+    {"url": "https://www.lavenir.net/actu/belgique/2026/12/27/la-federation-wallonie-bruxelles-touchee-par-un-incident-majeur-de-cybersecurite-le-fonctionnement-de-plusieurs-infrastructures-informatiques-perturbe-N47ZLGYAMBAY3KF5DSVDA7QWLI/", "title": "L'Avenir (Belga) report", "used_in": "federation-wallonie-bruxelles-cybersecurity-incident-2026-12"},
+    {"url": "https://lpost.be/la-federation-wallonie-bruxelles-est-a-son-tour-touchee-par-un-incident-majeur-de-cybersecurite/", "title": "L-Post report", "used_in": "federation-wallonie-bruxelles-cybersecurity-incident-2026-12"}
+  ],
+  "searches": [],
+  "added": [],
+  "updated": ["adminer-preauth-rce-ghsa-ppcf-545x-q33p-2026-12", "federation-wallonie-bruxelles-cybersecurity-incident-2026-12"],
+  "skipped": [],
+  "open_leads": [],
+  "failed_sites": [],
+  "notes": "build --check passed (6763 events valid). One Bash call was refused by the worker guard (expansion inside double quotes); it was not retried in that form, and the same lookups were run as separate plain commands. started_at is approximate."
+}

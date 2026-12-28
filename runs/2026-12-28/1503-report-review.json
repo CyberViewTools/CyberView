@@ -1,0 +1,34 @@
+{
+  "job": "report-review",
+  "started_at": "2026-12-28T15:01:21Z",
+  "finished_at": "2026-12-28T15:03:23Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "threat research report December 27 2026 OR December 24 2026 campaign analysis Talos Unit 42 ESET Kaspersky Securelist",
+    "CISA OR NCSC OR Canadian Cyber Centre advisory December 24 2026 threat actors"
+  ],
+  "pages_read": [
+    {"url": "https://raw.githubusercontent.com/PaloAltoNetworks/Unit42-timely-threat-intel/main/2026-12-22-CVE-2026-128050-in-the-wild-exploitation.txt", "title": "Unit 42 timely threat intel, CVE-2026-128050", "used_in": "unit42-mirth-connect-cve-2026-128050-exploitation-2026-12"},
+    {"url": "https://socradar.io/research/artex-agents-us-government-networks/", "title": "SOCRadar ARTEX agents research", "used_in": "socradar-artex-agents-us-government-defence-suppliers-2026-12"},
+    {"url": "https://www.circl.lu/blog/ai-agents-through-the-lens-of-a-network-telescope/", "title": "CIRCL network telescope study", "used_in": "circl-network-telescope-offensive-ai-frameworks-traffic-2026-12"},
+    {"url": "https://www.microsoft.com/en-us/security/blog/2026/12/21/meeting-the-pace-of-ai-powered-attacks-new-agentic-defenses-against-artex/", "title": "Microsoft Security Blog on ARTEX", "used_in": "microsoft-artex-12551-hosts-71-countries-2026-12"},
+    {"url": "https://www.forescout.com/blog/behind-nemesiis-analysis-of-attacker-arsenal-targeting-iis-and-portainer/", "title": "Forescout NemesIIS analysis", "used_in": "forescout-nemesiis-attacker-arsenal-iis-portainer-2026-12"},
+    {"url": "https://www.seqrite.com/blog/anatomy-of-a-memory-only-sorry-ransomware-deployment-nemesiis/", "title": "Seqrite Sorry ransomware analysis", "used_in": "seqrite-sorry-ransomware-nemesiis-memory-only-2026-12"},
+    {"url": "https://intel.askharis.com/global/ah-gl-2026-008/", "title": "Ask Haris AH-GL-2026-008", "used_in": "askharis-shared-iphone-exploit-service-active-victims-2026-12"},
+    {"url": "https://unit42.paloaltonetworks.com/dnssec-insights-acm-ccs-2026/", "title": "Unit 42 DNSSEC research", "used_in": "unit42-dnssec-wildcard-cache-poisoning-research-2026-12-22"},
+    {"url": "https://blog.virustotal.com/2026/12/CorunaDarkSwordiOSDec26_0733860851.html", "title": "VirusTotal Coruna and DarkSword pages", "used_in": "virustotal-coruna-darksword-exploit-pages-871-urls-2026-12"}
+  ],
+  "added": [],
+  "updated": [
+    "askharis-shared-iphone-exploit-service-active-victims-2026-12",
+    "socradar-artex-agents-us-government-defence-suppliers-2026-12"
+  ],
+  "skipped": [],
+  "open_leads": [
+    {"title": "Build fails: two event ids are stored in both 2026-11 and 2026-12", "url": "", "note": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12 and kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12. In both, the 2026-11 copy has the later updated_at, so the 2026-12 copy looks like a leftover from a date move. A job that may run git has to merge and remove one copy. Not changed here: workers cannot run git or delete events.", "priority": "high"},
+    {"title": "PDF editions of the Ask Haris and SOCRadar reports not read", "url": "https://socradar.io/wp-content/uploads/2026/12/artex-agents-us-government-networks.pdf", "note": "The Ask Haris PDF was saved by the page tool, but reading the saved file was denied by permission settings. Both reviews stay read_depth summary; the SOCRadar PDF was not tried.", "priority": "low"},
+    {"title": "Apple zero-day story (fuse 1cc82266)", "url": "https://www.zdnet.fr/actualites/securite-apple-vient-de-corriger-une-faille-zero-day-liee-a-des-attaques-ciblees-511026.htm", "note": "Not read; probably the MobileBackup flaw already on file (apple-ios-27-3-1-mobilebackup-cve-2026-145459-exploited-2026-12). Story left open.", "priority": "low"}
+  ],
+  "failed_sites": [],
+  "notes": "All 9 planned reviews were re-read through the page tool, which returns a summary rather than the full text, so read_depth stays 'summary' on all of them. Changes: Ask Haris gained its 28 December update (three more organizations' websites still serving the line); SOCRadar key findings cut from six to five. The other seven showed nothing that contradicts the stored record. Two searches found no new government or vendor original to add. SOCRadar keeps the source-published-partial warning because its page shows no publication day. Refusals: the worker guard refused one command for using redirection (not retried that way); reading the saved Ask Haris PDF was denied (not worked around). node scripts/build.mjs fails on the two doubled ids listed in open_leads, which this run did not create."
+}

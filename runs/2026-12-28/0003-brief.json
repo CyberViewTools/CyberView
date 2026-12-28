@@ -1,0 +1,21 @@
+{
+  "job": "brief",
+  "started_at": "2026-12-28T00:02:59Z",
+  "finished_at": "2026-12-28T00:05:00Z",
+  "model": "claude-sonnet-5-6",
+  "searches": ["q.mjs find --since 2026-12-26 --limit 300", "q.mjs kev", "q.mjs find --since 2026-12-27 --until 2026-12-27 by category"],
+  "pages_read": [],
+  "added": [],
+  "updated": [],
+  "skipped": [],
+  "open_leads": [
+    {
+      "title": "Build fails: two event ids are each stored twice",
+      "url": "",
+      "note": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12 and kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12 each have a file in both data/events/2026-11 and data/events/2026-12. Compare each pair, merge sources and remove one copy. Not done by the brief job, which does not edit events.",
+      "priority": "high"
+    }
+  ],
+  "failed_sites": [],
+  "notes": "Wrote data/brief.json and data/snapshots/brief/2026-12-28.json with 8 items from stored events; neither duplicated id is among them. Added 2026-12-27 to data/history.json: 42 events, not counting claimed events or records marked as duplicates. node scripts/build.mjs FAILED (2 errors, nothing written) on the duplicated ids, so the build has not confirmed this brief. No worker guard refusals. data/status.json left to the script (last_brief_at)."
+}

@@ -1,36 +1,72 @@
 {
- "id": "cacti-nginx-auth-bypass-admin-account-ghsa-qpc4-2026-12",
- "title": "Cacti flaw lets attackers create admin accounts without login on some nginx setups; no fixed release",
- "summary": "A Cacti project advisory, as The Hacker News reports, describes a login bypass in versions 1.2.0 through 1.2.31 that lets someone with no login create a permanent administrator account. It affects nginx setups that pass requests to PHP-FPM without checking the file exists. The advisory scores it 9.8 out of 10 and names no fixed release. The Hacker News says proof-of-concept code is public and it found no confirmed attack.",
- "plain": "On some web server setups, the network monitoring tool Cacti lets a stranger create an administrator account. There is no fixed release yet, The Hacker News reports, and example attack code is public.",
- "exec": "If your Cacti monitoring runs on an affected nginx setup, The Hacker News reports an outsider could gain a lasting admin account, with no fixed release yet.",
- "action": "The Hacker News advises adding a file-existence check to nginx PHP locations that lack one until a fix ships, and removing any unauthorized accounts.",
- "category": "vuln",
- "status": "confirmed",
- "severity": 2,
- "date": "2026-12-27",
- "date_note": "The Hacker News article of 28 December says the advisory was published the day before.",
- "org": "Cacti",
- "country": "Global",
- "attack": ["authentication bypass"],
- "products": ["Cacti"],
- "cves": [],
- "tags": ["poc-public"],
- "sources": [
-  {"name": "The Hacker News", "url": "https://thehackernews.com/2026/12/critical-cacti-flaw-lets-attackers.html", "published": "2026-12-28", "read_depth": "full"}
- ],
- "validation": {"state": "single_source", "checked_at": "2026-12-28T08:18:39Z", "note": "Only The Hacker News was read. The Cacti advisory page on GitHub returned 403, and two searches found no second report of this flaw."},
- "source_tier": "established",
- "sectors": {"values": ["cross-sector"], "basis": "inferred"},
- "surface": {"value": "web-app", "basis": "inferred"},
- "lat": 20,
- "lng": 0,
- "pin_type": "researcher",
- "geo_basis": "no location stated",
- "evidence": [
-  {"url": "https://thehackernews.com/2026/12/critical-cacti-flaw-lets-attackers.html", "quote": "lists versions 1.2.0 through 1.2.31 as affected"},
-  {"url": "https://thehackernews.com/2026/12/critical-cacti-flaw-lets-attackers.html", "quote": "scores the flaw 9.8 out of 10"}
- ],
- "first_seen": "2026-12-28T08:18:39Z",
- "updated_at": "2026-12-28T08:18:39Z"
+  "title": "Cacti flaw lets attackers create admin accounts without login on some nginx setups; no fixed release",
+  "summary": "A Cacti project advisory, as The Hacker News reports, describes a login bypass in versions 1.2.0 through 1.2.31 that lets someone with no login create a permanent administrator account. It affects nginx setups that pass requests to PHP-FPM without checking the file exists. The advisory scores it 9.8 out of 10 and names no fixed release. The Hacker News says proof-of-concept code is public and it found no confirmed attack.",
+  "plain": "On some web server setups, the network monitoring tool Cacti lets a stranger create an administrator account. There is no fixed release yet, The Hacker News reports, and example attack code is public.",
+  "exec": "If your Cacti monitoring runs on an affected nginx setup, The Hacker News reports an outsider could gain a lasting admin account, with no fixed release yet.",
+  "action": "The Hacker News advises adding a file-existence check to nginx PHP locations that lack one until a fix ships, and removing any unauthorized accounts.",
+  "category": "vuln",
+  "status": "confirmed",
+  "severity": 2,
+  "date": "2026-12-27",
+  "date_note": "The Hacker News article of 28 December says the advisory was published the day before.",
+  "org": "Cacti",
+  "country": "Global",
+  "attack": [
+    "authentication bypass"
+  ],
+  "products": [
+    "Cacti"
+  ],
+  "cves": [],
+  "tags": [
+    "poc-public"
+  ],
+  "sources": [
+    {
+      "name": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/critical-cacti-flaw-lets-attackers.html",
+      "published": "2026-12-28",
+      "read_depth": "full"
+    }
+  ],
+  "validation": {
+    "state": "single_source",
+    "checked_at": "2026-12-28T08:18:39Z",
+    "note": "Only The Hacker News was read. The Cacti advisory page on GitHub returned 403, and two searches found no second report of this flaw."
+  },
+  "source_tier": "established",
+  "sectors": {
+    "values": [
+      "cross-sector"
+    ],
+    "basis": "inferred"
+  },
+  "surface": {
+    "value": "web-app",
+    "basis": "inferred"
+  },
+  "lat": 20,
+  "lng": 0,
+  "pin_type": "researcher",
+  "geo_basis": "no location stated",
+  "evidence": [
+    {
+      "url": "https://thehackernews.com/2026/12/critical-cacti-flaw-lets-attackers.html",
+      "quote": "lists versions 1.2.0 through 1.2.31 as affected"
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/critical-cacti-flaw-lets-attackers.html",
+      "quote": "scores the flaw 9.8 out of 10"
+    }
+  ],
+  "first_seen": "2026-12-28T08:18:39Z",
+  "updated_at": "2026-12-28T08:18:39Z",
+  "review": {
+    "state": "passed",
+    "at": "2026-12-28T08:24:50Z",
+    "first_at": "2026-12-28T08:24:50Z",
+    "note": "Compared title, date, versions, 9.8 score, no fixed release, public PoC, no confirmed attack and action advice against The Hacker News. Severity left at 2 as reviewers do not upgrade; public PoC may warrant 3",
+    "flags": []
+  },
+  "qa_checked_at": "2026-12-28T08:24:50Z"
 }

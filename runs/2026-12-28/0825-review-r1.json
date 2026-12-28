@@ -1,0 +1,34 @@
+{
+  "job": "reviewer",
+  "started_at": "2026-12-28T08:20:00Z",
+  "finished_at": "2026-12-28T08:25:13Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "Standard Chartered Singapore app online banking login issues 28 December 2026",
+    "Business Times \"StanChart mobile app down for some users\" December 2026",
+    "StanChart customers unable to log in Monday December 28 Downdetector Singapore Straits Times CNA Mothership"
+  ],
+  "reviewed": [
+    {"id": "amazon-health-ai-rein-security-code-disclosure-claim-2026-12", "verdict": "passed", "note": "Matches the NetEase relay of the Financial Times."},
+    {"id": "cacti-nginx-auth-bypass-admin-account-ghsa-qpc4-2026-12", "verdict": "passed", "note": "Matches The Hacker News. Severity is 2 although the page says PoC code is public; reviewers do not upgrade."},
+    {"id": "gc-green-cross-document-leak-2026-12", "verdict": "passed", "note": "Company statement, figures and both evidence quotes match the four sources."},
+    {"id": "standard-chartered-app-login-problems-2026-12-28", "verdict": "flagged", "note": "Source unreachable: Longbridge answered 403 and no other publisher of the report was found."}
+  ],
+  "pages_read": [
+    {"url": "https://www.163.com/dy/article/LF8CUPAG05198NMR.html", "title": "NetEase (Wallstreetcn) on Rein Security and Amazon Health AI", "used_in": "amazon-health-ai-rein-security-code-disclosure-claim-2026-12"},
+    {"url": "https://thehackernews.com/2026/12/critical-cacti-flaw-lets-attackers.html", "title": "Critical Cacti flaw", "used_in": "cacti-nginx-auth-bypass-admin-account-ghsa-qpc4-2026-12"},
+    {"url": "https://www.boannews.com/news/articleView.html?idxno=148270", "title": "Boannews on INC Ransom and GC Green Cross", "used_in": "gc-green-cross-document-leak-2026-12"},
+    {"url": "https://www.sentv.co.kr/article/view/sentv202612280143", "title": "Seoul Economic TV on GC Green Cross", "used_in": "gc-green-cross-document-leak-2026-12"},
+    {"url": "https://www.newsis.com/view/NISX20261228_0003926249", "title": "Newsis on GC Green Cross", "used_in": "gc-green-cross-document-leak-2026-12"},
+    {"url": "https://www.dailysecu.com/news/articleView.html?idxno=210552", "title": "Dailysecu on GC Green Cross", "used_in": "gc-green-cross-document-leak-2026-12"}
+  ],
+  "added": [],
+  "updated": [],
+  "skipped": [],
+  "open_leads": [
+    {"title": "Standard Chartered login problems of 28 December: needs a readable source", "url": "https://longbridge.com/en/news/309855449", "note": "403 to the reviewer. Look for a bank statement or a second publisher.", "priority": "medium"},
+    {"title": "Cacti nginx login bypass: check severity", "url": "https://thehackernews.com/2026/12/critical-cacti-flaw-lets-attackers.html", "note": "Public PoC code is reported; checklist item 6 may call for severity 3.", "priority": "medium"}
+  ],
+  "failed_sites": ["longbridge.com (403)"],
+  "notes": "node scripts/build.mjs --check passed. The first command was refused by the worker guard (expansion inside double quotes) and was replaced by separate commands without a loop. started_at is approximate."
+}

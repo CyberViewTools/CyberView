@@ -1,0 +1,33 @@
+{
+ "job": "review-r1",
+ "started_at": "2026-12-28T12:40:00Z",
+ "finished_at": "2026-12-28T12:45:22Z",
+ "model": "claude-sonnet-5-6",
+ "searches": [],
+ "reviewed": [
+  {"id": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12", "verdict": "passed", "note": "Kaspersky's release loaded this time and matches; validation still 'disputed' from the earlier failed load, not raised by this review."},
+  {"id": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12", "verdict": "passed", "note": "Matches the authentik advisory, VulnCheck and the CVE Program record. The authentik page shows no publication day."},
+  {"id": "microsoft-defender-engine-crash-older-cpus-2026-12-19", "verdict": "passed", "note": "Matches the five sources; the possible-duplicate flag is a separate Microsoft 365 sign-in event."}
+ ],
+ "pages_read": [
+  {"url": "https://www.kaspersky.com/about/press-releases/forecasting-a-shifting-horizon-kaspersky-outlines-key-ai-cybersecurity-trends-for-2027", "title": "Kaspersky 2027 AI forecast release", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"},
+  {"url": "https://itwelt.at/news/cybersicherheitstrends-2027-ki-erleichtert-cyberangriffe-und-erschwert-das-schwachstellenmanagement/", "title": "ITWelt on the forecast", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"},
+  {"url": "https://www.laestrella.com.pa/economia/ciberataques-por-encargo-en-2027-los-hackers-podrian-delegar-el-golpe-a-la-ia-AC28193157", "title": "La Estrella de Panama on the forecast", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"},
+  {"url": "https://docs.goauthentik.io/security/advisories/GHSA-55mc-jpww-xm3p/", "title": "authentik advisory GHSA-55mc-jpww-xm3p", "used_in": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12"},
+  {"url": "https://www.vulncheck.com/advisories/authentik-before-2026.5.9-and-2026.8.7-authentication-bypass-via-nginx-forward-auth-path-normalization", "title": "VulnCheck advisory", "used_in": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160086", "title": "CVE Program record", "used_in": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12"},
+  {"url": "https://www.hwupgrade.it/news/sistemi-operativi/vecchi-pc-windows-rimasti-senza-antivirus-per-giorni-microsoft-sistema-bug-su-defender_163748.html", "title": "Hardware Upgrade on the Defender crash", "used_in": "microsoft-defender-engine-crash-older-cpus-2026-12-19"},
+  {"url": "https://www.hdblog.it/portatili/articoli/n680780/microsoft-bug-vecchi-pc-virus/", "title": "HDblog on the Defender crash", "used_in": "microsoft-defender-engine-crash-older-cpus-2026-12-19"},
+  {"url": "https://hipertextual.com/software/microsoft-defender-fallo-antivirus-windows-10-pc-antiguos/", "title": "Hipertextual on the Defender crash", "used_in": "microsoft-defender-engine-crash-older-cpus-2026-12-19"},
+  {"url": "https://www.pcwelt.de/article/3318713/windows-10-ist-ab-sofort-wieder-sicherer-der-grund-defender-update-fix-antivirus.html", "title": "PC-WELT on the Defender fix", "used_in": "microsoft-defender-engine-crash-older-cpus-2026-12-19"},
+  {"url": "https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-endpoint-releases", "title": "Microsoft Defender release notes", "used_in": "microsoft-defender-engine-crash-older-cpus-2026-12-19"}
+ ],
+ "added": [],
+ "updated": [],
+ "skipped": [],
+ "open_leads": [
+  {"title": "Kaspersky 2027 forecast: validation still marked disputed", "url": "https://www.kaspersky.com/about/press-releases/forecasting-a-shifting-horizon-kaspersky-outlines-key-ai-cybersecurity-trends-for-2027", "note": "The stored note says the release gave too many redirects. It loaded in this review and supports the record. The verify job should settle validation for kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12.", "priority": "medium"}
+ ],
+ "failed_sites": ["github.com (403 on the authentik GHSA page; the authentik docs advisory was used; not retried)"],
+ "notes": "Two worker-guard refusals: the first command used a shell variable inside double quotes (each id was then run as a separate command), and a mkdir for the run-log folder (not retried; the file was written directly). build.mjs --check passed."
+}

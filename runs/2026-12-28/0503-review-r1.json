@@ -1,0 +1,28 @@
+{
+  "job": "review",
+  "started_at": "2026-12-28T05:00:00Z",
+  "finished_at": "2026-12-28T05:03:27Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "reviewed": [
+    {"id": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12", "verdict": "passed", "note": "All three sources opened; the Kaspersky release loads now. Scope, date, title, summary, plain, exec, action, severity and publication days match. validation.state is still 'disputed' from the earlier unreachable-source flag and was left for the verify job."},
+    {"id": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12", "verdict": "passed", "note": "authentik advisory, VulnCheck and CVE Program record support the record. source-published-partial is expected: the authentik page shows no publication day."}
+  ],
+  "pages_read": [
+    {"url": "https://www.kaspersky.com/about/press-releases/forecasting-a-shifting-horizon-kaspersky-outlines-key-ai-cybersecurity-trends-for-2027", "title": "Kaspersky AI cybersecurity predictions for 2027", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"},
+    {"url": "https://itwelt.at/news/cybersicherheitstrends-2027-ki-erleichtert-cyberangriffe-und-erschwert-das-schwachstellenmanagement/", "title": "ITWelt on Kaspersky's 2027 trends", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"},
+    {"url": "https://www.laestrella.com.pa/economia/ciberataques-por-encargo-en-2027-los-hackers-podrian-delegar-el-golpe-a-la-ia-AC28193157", "title": "La Estrella de Panama on Kaspersky's 2027 predictions", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"},
+    {"url": "https://docs.goauthentik.io/security/advisories/GHSA-55mc-jpww-xm3p/", "title": "authentik advisory GHSA-55mc-jpww-xm3p", "used_in": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12"},
+    {"url": "https://www.vulncheck.com/advisories/authentik-before-2026.5.9-and-2026.8.7-authentication-bypass-via-nginx-forward-auth-path-normalization", "title": "VulnCheck advisory on authentik", "used_in": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160086", "title": "CVE Program record CVE-2026-160086", "used_in": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12"}
+  ],
+  "added": [],
+  "updated": [],
+  "skipped": [],
+  "open_leads": [
+    {"title": "data/status.json holds unresolved merge conflict markers", "url": "", "note": "build.mjs --check fails with 'status.json: not valid JSON'. The file has 'Updated upstream' and 'Stashed changes' markers. Workers may not edit it. The dispatcher or owner needs to resolve it before committing.", "priority": "high"},
+    {"title": "Kaspersky forecast: validation still 'disputed' although the source now loads", "url": "https://www.kaspersky.com/about/press-releases/forecasting-a-shifting-horizon-kaspersky-outlines-key-ai-cybersecurity-trends-for-2027", "note": "For the verify job to settle. The reviewer did not raise confidence.", "priority": "low"}
+  ],
+  "failed_sites": [],
+  "notes": "One Bash call was refused by the worker guard (shell expansion inside double quotes) and was not repeated in that form; the commands were run one by one instead. build.mjs --check did not pass, because of data/status.json only among the errors it reported."
+}

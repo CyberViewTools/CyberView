@@ -1,0 +1,40 @@
+{
+  "job": "review-r1",
+  "started_at": null,
+  "finished_at": "2026-12-28T04:58:39Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "reviewed": [
+    {
+      "id": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12",
+      "verdict": "passed",
+      "note": "All three sources loaded, including the Kaspersky release. validation.state is still 'disputed' with an earlier source-unreachable note; not changed (see open_leads)."
+    },
+    {
+      "id": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12",
+      "verdict": "passed",
+      "note": "Compared with the authentik advisory, VulnCheck and the CVE Program record; evidence quote found on the advisory. Remaining flag source-published-partial: the authentik page shows no publication day."
+    }
+  ],
+  "pages_read": [
+    {"url": "https://www.kaspersky.com/about/press-releases/forecasting-a-shifting-horizon-kaspersky-outlines-key-ai-cybersecurity-trends-for-2027", "title": "Kaspersky press release on 2027 AI cybersecurity trends", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"},
+    {"url": "https://itwelt.at/news/cybersicherheitstrends-2027-ki-erleichtert-cyberangriffe-und-erschwert-das-schwachstellenmanagement/", "title": "ITWelt on cybersecurity trends 2027", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"},
+    {"url": "https://www.laestrella.com.pa/economia/ciberataques-por-encargo-en-2027-los-hackers-podrian-delegar-el-golpe-a-la-ia-AC28193157", "title": "La Estrella de Panama on the Kaspersky forecast", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"},
+    {"url": "https://docs.goauthentik.io/security/advisories/GHSA-55mc-jpww-xm3p/", "title": "authentik advisory GHSA-55mc-jpww-xm3p", "used_in": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12"},
+    {"url": "https://www.vulncheck.com/advisories/authentik-before-2026.5.9-and-2026.8.7-authentication-bypass-via-nginx-forward-auth-path-normalization", "title": "VulnCheck advisory for authentik", "used_in": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160086", "title": "CVE Program record CVE-2026-160086", "used_in": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12"}
+  ],
+  "added": [],
+  "updated": [],
+  "skipped": [],
+  "open_leads": [
+    {
+      "title": "Stale 'disputed' validation on the Kaspersky 2027 forecast event",
+      "url": "https://www.kaspersky.com/about/press-releases/forecasting-a-shifting-horizon-kaspersky-outlines-key-ai-cybersecurity-trends-for-2027",
+      "note": "review.state is passed but validation.state stays 'disputed' with a source-unreachable note from 04:49Z; the release loads now. A reviewer may not raise confidence, so this needs the job that owns validation. A review.mjs pass does not reset it.",
+      "priority": "medium"
+    }
+  ],
+  "failed_sites": [],
+  "notes": "The worker guard refused one combined shell loop at the start (expansion inside double quotes); the listed node commands were then run one at a time. No start time was taken with date, so started_at is null. build.mjs --check passed (6739 events valid, 296 hygiene warnings)."
+}

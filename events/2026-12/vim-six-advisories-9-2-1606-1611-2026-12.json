@@ -1,9 +1,9 @@
 {
   "title": "Vim maintainer discloses six flaws fixed in patches 9.2.1606 to 9.2.1611, one rated high",
-  "summary": "Vim's maintainer says six vulnerabilities are fixed in patches 9.2.1606 to 9.2.1611. The one rated high, CVE-2026-160591 (fixed in 9.2.1608), lets key codes be set from a modeline, leading to command execution. The other five, rated medium, cover code or command execution or injection, including through crafted file or directory names.",
+  "summary": "Vim's maintainer says six vulnerabilities are fixed in patches 9.2.1606 to 9.2.1611. The one rated high, CVE-2026-160591 (fixed in 9.2.1608), lets a crafted file's modeline set key codes, leading to command execution; The Hacker News says it affects terminal Vim on Unix-like systems, not the graphical version. Debian's tracker, as shown by CIRCL, lists its releases as still open. The other five, rated medium, cover code or command execution or injection.",
   "plain": "The Vim text editor has fixes for six security flaws. The maintainer rates one high: it can lead to commands being run on the computer.",
   "exec": "Vim's maintainer lists fixes for six flaws, one rated high that leads to command execution.",
-  "action": "General advice: update Vim to patch 9.2.1611 or later, where the maintainer's advisory places the last of the six fixes, or apply your distribution's update.",
+  "action": "The Hacker News advises using patch 9.2.1611 or later, checking distribution advisories by CVE and, until patched, not opening untrusted files or untrusted projects' tags files in terminal Vim.",
   "category": "vuln",
   "severity": 2,
   "status": "confirmed",
@@ -39,12 +39,22 @@
       "name": "CVE Program",
       "url": "https://www.cve.org/CVERecord?id=CVE-2026-160591",
       "published": "2026-12-27"
+    },
+    {
+      "name": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/vim-flaw-can-run-commands-when-users.html",
+      "published": "2026-12-28"
+    },
+    {
+      "name": "CIRCL Vulnerability-Lookup (Debian record)",
+      "url": "https://vulnerability.circl.lu/vuln/debian-cve-2026-160591",
+      "published": "2026-12-27"
     }
   ],
   "source_tier": "primary",
   "validation": {
     "state": "corroborated",
-    "note": "The Vim maintainer's own advisory (oss-security) is primary; the CVE Program record states the high-rated flaw. Searches found no independent press report of this batch.",
+    "note": "The Vim maintainer's own advisory (oss-security) is primary; the CVE Program record states the high-rated flaw, and The Hacker News reports the batch.",
     "checked_at": "2026-12-28T00:32:27Z"
   },
   "evidence": [
@@ -72,7 +82,7 @@
     "basis": "inferred"
   },
   "first_seen": "2026-12-28T00:32:27Z",
-  "updated_at": "2026-12-28T01:20:44Z",
+  "updated_at": "2026-12-28T08:45:39Z",
   "review": {
     "state": "passed",
     "at": "2026-12-28T01:29:15Z",

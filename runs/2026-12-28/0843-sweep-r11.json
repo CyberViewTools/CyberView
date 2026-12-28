@@ -1,0 +1,48 @@
+{
+  "job": "sweep-r11",
+  "started_at": "2026-12-28T08:43:01Z",
+  "finished_at": "2026-12-28T08:44:17Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "St. Elizabeth Healthcare n0n ransomware December 2026",
+    "St. Elizabeth Healthcare statement cybersecurity incident notice 2026"
+  ],
+  "pages_read": [
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-108508",
+      "title": "CVE Program record for CVE-2026-108508",
+      "used_in": "closed, not an event"
+    },
+    {
+      "url": "https://www.dexpose.io/n0n-ransomware-targets-st-elizabeth-healthcare/",
+      "title": "n0n Ransomware Targets St. Elizabeth Healthcare",
+      "used_in": "claim-n0n-lists-st-elizabeth-healthcare-2026-12"
+    },
+    {
+      "url": "https://www.ransomware.live/id/U3QuIEVsaXphYmV0aCBIZWFsdGhjYXJlQE4wbg==",
+      "title": "ransomware.live claim page (pointer only, not cited)",
+      "used_in": "not cited"
+    },
+    {
+      "url": "https://www.stelizabeth.com/",
+      "title": "St. Elizabeth Healthcare home page (checked for a notice; none shown, not cited)",
+      "used_in": "not cited"
+    }
+  ],
+  "added": [
+    "claim-n0n-lists-st-elizabeth-healthcare-2026-12"
+  ],
+  "updated": [],
+  "skipped": [
+    {
+      "title": "CVE-2026-108508 ZTE NX741J Telephony Service access control",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-108508",
+      "reason": "Local, high-privilege flaw (CVSS 4.2); no exploitation, public exploit code or urgent notice stated in the record"
+    }
+  ],
+  "open_leads": [],
+  "failed_sites": [],
+  "notes": "validate.mjs clean for the new event; review.mjs flags shows possible-duplicate with the Unilever n0n claim, a different organization. build.mjs --check failed only on data/status.json: not valid JSON, on two tries; the file holds Git merge-conflict markers (<<<<<<< Updated upstream) and needs fixing by the script or a maintainer before data is committed (not a file this worker writes or may edit); no error named a file written by this run. One sed call was refused by the worker guard; docs/schema.md was read with the Read tool instead.",
+  "worker_role": "researcher-deep",
+  "worker_model": "sonnet"
+}

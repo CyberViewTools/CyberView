@@ -101,15 +101,21 @@ export function commitData(msg, paths = [], root = ROOT) {
 /** Files that are never deleted by design (CLAUDE.md: never delete event files). A staged deletion of any of them means
  *  something went wrong (a wiped ./data, a bad merge): every staged deletion is put back from HEAD before committing. */
 export const NEVER_DELETED = /^(events|kev|corrections|guides|analyses)\/|^status\.json$|^orkl\/(cards|stories|corrections)\/|^orkl\/pilot\.json$|^match\/(alias|range|gold|review)\//;
-/** Pure: which staged deletions to put back. `deleted` are paths relative to the data root. */
-export function deletionsToRestore(deleted) {
-  return deleted.some((f) => NEVER_DELETED.test(f)) ? deleted : [];
+/** Pure: which staged deletions to put back. `deleted` are paths relative to the data root; `kept` are the event files that
+ *  stay. An event whose date moved it to another month is written to the new folder and its old copy removed (saveEvent):
+ *  that is a move, not a deletion. Putting the old copy back left the id "stored twice" and both copies quarantined. */
+export function deletionsToRestore(deleted, kept = []) {
+  const name = (f) => f.split("/").pop(), stays = new Set(kept.map(name));
+  const gone = deleted.filter((f) => !(/^events\/\d{4}-\d{2}\//.test(f) && stays.has(name(f))));
+  return gone.some((f) => NEVER_DELETED.test(f)) ? gone : [];
 }
 /** Run after `git add` and before `git commit` in the data checkout (cwd); prefix "data/" in the old layout. Returns
  *  how many deletions were undone. */
 export function protectDeletes(cwd, prefix = "") {
   const del = run(cwd, ["diff", "--cached", "--name-only", "--no-renames", "--diff-filter=D", "--", prefix || "."]).stdout.split("\n").filter(Boolean);
-  const back = deletionsToRestore(del.map((f) => f.slice(prefix.length)));
+  if (!del.length) return 0;
+  const kept = run(cwd, ["-c", "core.quotepath=off", "ls-files", "--", `${prefix}events`]).stdout.split("\n").filter(Boolean);   // the index: what this commit will hold
+  const back = deletionsToRestore(del.map((f) => f.slice(prefix.length)), kept.map((f) => f.slice(prefix.length)));
   if (!back.length) return 0;
   const paths = back.map((f) => prefix + f);
   for (let i = 0; i < paths.length; i += 500) run(cwd, ["checkout", "HEAD", "--", ...paths.slice(i, i + 500)]);

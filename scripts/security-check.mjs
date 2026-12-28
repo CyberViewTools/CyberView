@@ -15,6 +15,7 @@ import { pathToFileURL } from "node:url";
 import { railProblems } from "./lib/scanner-rail-check.mjs";
 import { helloProblems } from "./lib/scanner-hello-check.mjs";
 import { icsProblems } from "./lib/scanner-ics-check.mjs";
+import { markupProblems, quarantinedPaths } from "./lib/validate.mjs";
 import { ANALYTICS, analyticsOn } from "./lib/analytics.mjs";
 
 const fails = [], passes = [];
@@ -122,13 +123,16 @@ for (const f of [".env", ".env.local", "credentials.json"]) if (tracked.includes
 passes.push(`${scanned} tracked file(s) scanned for secrets`);
 
 // 6. data
-const TEXT = ["title", "summary", "plain", "exec", "action", "impact", "org", "place", "actor", "date_note"];
+// a record the build quarantined is not in what gets published, so it is reported, never fatal (one bad record once stopped
+// every deploy for 3.5 hours, 2026-12-28); a bad record that is NOT quarantined still fails
+let health = null; try { health = JSON.parse(read(join(SITE, "data", "health.json"))); } catch {}
+const leftOut = quarantinedPaths(health);
 let n = 0;
 for (const { e, path } of listEventFiles()) {
   if (!e) continue; n++;
-  for (const k of TEXT) if (/<\s*\/?\s*(script|iframe|img|svg|a|object|embed)\b|javascript:/i.test(String(e[k] || ""))) fails.push(`${rel(path)}: field "${k}" contains markup or a script URL`);
-  for (const s of e.sources || []) if (s && !/^https?:\/\//i.test(String(s.url || ""))) fails.push(`${rel(path)}: source url is not http(s)`);
-  if (e.report && e.report.url && !/^https?:\/\//i.test(e.report.url)) fails.push(`${rel(path)}: report.url is not http(s)`);
+  const bad = markupProblems(e), short = rel(path).replace(/\\/g, "/").replace(/^data\//, "");
+  if (bad.length && leftOut.has(short)) { passes.push(`${short} is quarantined, not published: ${bad.join("; ")}`); continue; }
+  for (const m of bad) fails.push(`${rel(path)}: ${m}`);
 }
 passes.push(`${n} event(s) checked for injected markup`);
 

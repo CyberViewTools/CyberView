@@ -16,6 +16,21 @@ const ID = /^[a-z0-9][a-z0-9-]{2,119}$/;
 // The controlled vocabulary for event `tags` (kinds of threat); sector, country and product belong in their own fields. Keep docs/schema.md in step.
 export const TAGS = ["ransomware","data-breach","supply-chain","zero-day","ddos","espionage","critical-infrastructure","ai-enabled","third-party","phishing","insider","hacktivism","ot-ics","cloud","identity","fraud","takedown","regulation","funding","acquisition","malware","rce","poc-public"];
 
+/** Pure: markup or script URLs in an event's shown text, and links that are not http(s). One rule for the build, which
+ *  quarantines the record, and scripts/security-check.mjs, which refuses to publish one that got past it. */
+const SHOWN_TEXT = ["title", "summary", "plain", "exec", "action", "impact", "org", "place", "actor", "date_note"];
+export function markupProblems(e) {
+  const out = [];
+  for (const k of SHOWN_TEXT) if (/<\s*\/?\s*(script|iframe|img|svg|a|object|embed)\b|javascript:/i.test(String(e[k] || ""))) out.push(`field "${k}" contains markup or a script URL; describe it in words (write "a JavaScript link", not the address itself)`);
+  for (const s of Array.isArray(e.sources) ? e.sources : []) if (s && !/^https?:\/\//i.test(String(s.url || ""))) out.push("source url is not http(s)");
+  if (e.report && e.report.url && !/^https?:\/\//i.test(e.report.url)) out.push("report.url is not http(s)");
+  return out;
+}
+/** Pure: the event files a build left out, from its own report (site/data/health.json), as paths under data/. */
+export function quarantinedPaths(health) {
+  return new Set(((health && health.quarantined) || []).map((x) => (/^(events\/[^:\s]+\.json): /.exec(String(x)) || [])[1]).filter(Boolean));
+}
+
 export function checkAttribution(a) {
   if (a == null) return [];
   if (typeof a !== "object" || Array.isArray(a)) return ["attribution must be an object"];

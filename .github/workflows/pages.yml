@@ -5,7 +5,8 @@ name: Deploy to GitHub Pages
 #   2. the build is verified before publishing (every file parses, fingerprints match, nothing essential is empty,
 #      and it has not lost a large share of what is live); if that fails, the previous deployment stays live;
 #   3. after publishing, the live site is fetched and compared byte for byte with the build;
-#   4. any of these opens (or updates) one GitHub issue labelled job-failure, and closes it again on recovery.
+#   4. any of these opens (or updates) one GitHub issue, and closes it again on recovery: publish-stopped when
+#      nothing was published, job-failure when it was published but could not be confirmed live.
 # Code and data live on separate branches (scripts/lib/repo.mjs): this builds main's code with the data branch mounted at
 # ./data (.github/actions/data; main's own data/ while no data branch exists). It runs:
 #   - on every push to main that changes code (data/** is ignored: data on main is not what the site shows once the
@@ -165,17 +166,33 @@ jobs:
           else
             echo "No records are quarantined." > q.md; bash .github/scripts/alert.sh data-quarantine "Data records quarantined from the site" q.md healthy
           fi
-      - name: Alert when the deploy fails
-        if: failure()
+      # Nothing was published: its own label, so it is never a comment inside another alert. (Until 2026-12-28 it shared
+      # job-failure with "published but Cloudflare refused the check", which was open for weeks and hid a real stop.)
+      - name: Alert when nothing was published
+        if: failure() && steps.live1.outcome != 'success' && steps.live1.outcome != 'failure'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          echo "**The site deploy failed or could not be confirmed.** The previous deployment is still live, so visitors see older data until this is fixed. Check the failing step in the run below." > d.md
-          bash .github/scripts/alert.sh job-failure "Site deploy is failing" d.md failing
+          echo "**Nothing new is reaching the site.** This deploy stopped before publishing, so visitors see older data until the failing step in the run below is fixed." > stopped.md
+          bash .github/scripts/alert.sh publish-stopped "The site is not publishing" stopped.md failing
+      - name: Clear the publishing alert
+        if: always() && (steps.live1.outcome == 'success' || steps.live1.outcome == 'failure')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo "the site is publishing again." > stopped.md
+          bash .github/scripts/alert.sh publish-stopped "The site is not publishing" stopped.md healthy
+      - name: Alert when the published build could not be confirmed
+        if: failure() && (steps.live1.outcome == 'success' || steps.live1.outcome == 'failure')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo "**The site was published but the live copy could not be confirmed.** Check the failing step in the run below." > d.md
+          bash .github/scripts/alert.sh job-failure "Site deploy could not be confirmed" d.md failing
       - name: Clear the deploy alert
         if: success()
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           echo "The site deployed and the live copy was verified." > d.md
-          gh issue list --label job-failure --state open --search "Site deploy is failing in:title" --json number --jq '.[].number' | while read n; do gh issue comment "$n" --body "Recovered: the site deployed and the live copy was verified."; gh issue close "$n"; done
+          gh issue list --label job-failure --state open --search "Site deploy could not be confirmed in:title" --json number --jq '.[].number' | while read n; do gh issue comment "$n" --body "Recovered: the site deployed and the live copy was verified."; gh issue close "$n"; done

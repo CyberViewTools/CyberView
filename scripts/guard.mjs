@@ -43,6 +43,25 @@ const HEAL_BY_WF = Object.fromEntries(Object.entries(HEAL).map(([k, v]) => [v, k
  *  head: main's newest commit {sha, date}. dataHead: the data branch's newest commit, or null while there is no data branch.
  *  dataLagFiles: files changed between the live data commit and dataHead (only looked up when they differ).
  *  forward: { mark: {sha, date} of the main commit in the data branch's .forwarded, main: [{sha, date}] main commits touching data/ }. */
+/** Pure: when the site was last published, from the newest deploy runs ([{ created_at, steps: [{name, conclusion, completed_at}] }],
+ *  newest first). A run published when a deploy-pages step succeeded, whatever its overall result: Cloudflare refuses GitHub's
+ *  confirmation, so a published run can still end red. */
+export function publishState(runs) {
+  const sent = (r) => (r.steps || []).filter((s) => /deploy-pages/.test(s.name) && s.conclusion === "success").pop();
+  const ran = (runs || []).filter((r) => (r.steps || []).length), last = ran.map(sent).find(Boolean), newest = ran[0];
+  const stop = newest && !sent(newest) ? (newest.steps.find((s) => s.conclusion === "failure") || {}).name || "" : "";
+  return ran.length ? { at: last ? last.completed_at : "", stopped_at: stop, since: ran[ran.length - 1].created_at } : null;
+}
+/** Pure: the check when the site cannot be read from here (a session's network may refuse it): GitHub's own record of
+ *  publishing decides, so a refused connection is not reported as an outage and a real stop still is. */
+export function assessUnread(pub, now = Date.now()) {
+  const fails = [], warns = [], heal = [];
+  if (!pub) { fails.push("the live site's data files could not be read"); heal.push("deploy"); return { fails, warns, heal }; }
+  const age = mins(pub.at || pub.since, now), ago = `${pub.at ? "" : "more than "}${Math.round(age)} minutes`;
+  if (!pub.at || !(age <= LIMITS.build_min)) { fails.push(`nothing has been published for ${ago} (limit ${LIMITS.build_min})${pub.stopped_at ? `; the newest deploy stopped at "${pub.stopped_at}"` : ""}`); heal.push("deploy"); }
+  else warns.push(`the live site could not be read from here; GitHub last published it ${ago} ago${pub.stopped_at ? `, but the newest deploy stopped at "${pub.stopped_at}"` : ""}`);
+  return { fails, warns, heal };
+}
 export function assess({ manifest, health, bundle, head, deploy, leases, dataHead, dataLagFiles, forward, monitor }, now = Date.now()) {
   const fails = [], warns = [], heal = [];
   if (!manifest || !health || !bundle) { fails.push("the live site's data files could not be read"); heal.push("deploy"); return { fails, warns, heal }; }
@@ -134,7 +153,17 @@ async function main() {
       if (Array.isArray(list)) forward = { mark: { sha, date }, main: list.map((c) => ({ sha: c.sha, date: c.commit && c.commit.committer && c.commit.committer.date })) };
     }
   }
-  const r = assess({ manifest, health, bundle, head, deploy, leases, dataHead, dataLagFiles, forward, monitor });
+  let pub = null;
+  if (!manifest || !health || !bundle) {
+    const recent = await api("actions/workflows/pages.yml/runs?per_page=60&status=completed"), detail = [];
+    for (const x of ((recent && recent.workflow_runs) || []).filter((x) => x.conclusion !== "cancelled").slice(0, 12)) {
+      const jobs = await api(`actions/runs/${x.id}/jobs`);
+      detail.push({ created_at: x.created_at, steps: ((jobs && jobs.jobs) || []).flatMap((k) => k.steps || []) });
+      if (publishState(detail.slice(-1))?.at) break;
+    }
+    pub = publishState(detail);
+  }
+  const r = !manifest || !health || !bundle ? assessUnread(pub) : assess({ manifest, health, bundle, head, deploy, leases, dataHead, dataLagFiles, forward, monitor });
   const healed = [];
   if (process.argv.includes("--heal")) for (const h of r.heal) {
     // grid: collect.yml runs grid collect, the analysis and the news when the research loop has not

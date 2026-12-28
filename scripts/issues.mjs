@@ -5,7 +5,7 @@
 //   node scripts/issues.mjs request "<title>" <body-file>   open an enhancement issue for the owner (the improver; workers
 //     have no gh since the 2026-11-30 pressure test): plain text, capped, @-mentions defused, at most 3 a day
 // What is listed:
-//   - pipeline issues (data-quarantine, site-monitor, job-failure, security, pipeline-alert) only when opened by the repo's
+//   - pipeline issues (publish-stopped, data-quarantine, site-monitor, job-failure, security, pipeline-alert) only when opened by the repo's
 //     own automation or a person with write access: a visitor cannot fake one;
 //   - event-report issues from anyone (the site's report form): as a reader's tip, fenced, capped, links listed separately;
 //   - nothing else. Other public issues are only counted.
@@ -15,7 +15,7 @@ import { pathToFileURL } from "node:url";
 import { fence, plain, httpsLinks } from "./lib/untrusted.mjs";
 
 const REPO = "CyberViewTools/CyberView";
-const PIPELINE = new Set(["data-quarantine", "site-monitor", "job-failure", "security", "pipeline-alert"]);
+const PIPELINE = new Set(["publish-stopped", "data-quarantine", "site-monitor", "job-failure", "security", "pipeline-alert"]);
 const TRUSTED = new Set(["OWNER", "MEMBER", "COLLABORATOR"]);
 const labelsOf = (i) => ((i && i.labels) || []).map((l) => String((l && l.name) || l).toLowerCase());
 

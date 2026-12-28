@@ -124,6 +124,11 @@ test("data branch: deletions of records that are never deleted are put back befo
   assert.deepEqual(deletionsToRestore(["runs/2026-11-01/0100-x.json", "grid/series/2026-10-01.jsonl"]), [], "routine compaction passes");
   assert.deepEqual(deletionsToRestore(["leads/d.jsonl", "events/2026-11/a.json"]), ["leads/d.jsonl", "events/2026-11/a.json"], "a wipe is undone whole");
   assert.deepEqual(deletionsToRestore(["status.json"]), ["status.json"]);
+  // an event whose date moved it to another month: the old copy goes, or the id is "stored twice" and both are quarantined
+  const kept = ["events/2026-11/a.json", "events/2026-12/b.json"];
+  assert.deepEqual(deletionsToRestore(["events/2026-12/a.json"], kept), [], "a moved event is not a deletion");
+  assert.deepEqual(deletionsToRestore(["events/2026-12/a.json", "events/2026-12/c.json"], kept), ["events/2026-12/c.json"], "a real deletion beside a move is still undone");
+  assert.deepEqual(deletionsToRestore(["events/2026-12/a.json"], []), ["events/2026-12/a.json"]);
   // the Library's own records (cards, stories, corrections, the pilot latch) are never deleted either
   for (const f of ["orkl/cards/ab.json", "orkl/stories/a-1.json", "orkl/corrections/a-1.json", "orkl/pilot.json"]) assert.deepEqual(deletionsToRestore([f]), [f], f);
   assert.deepEqual(deletionsToRestore(["orkl/state.json", "orkl/pilot.json.bak"]), [], "the mirror's state file is rewritten, not protected");
@@ -135,6 +140,14 @@ test("data branch: deletions of records that are never deleted are put back befo
   mkdirSync(join(A, "data", "events"), { recursive: true }); writeFileSync(join(A, "data", "events", "e.json"), "{}\n");
   let r = sh(A, "node", ["-e", 'import("./scripts/lib/repo.mjs").then(m=>process.exit(m.commitData("data: e",["data/events"]).pushed?0:1))']);
   assert.equal(r.status, 0, r.stderr);
+  // a move between months is committed as a move
+  mkdirSync(join(A, "data", "events", "2026-11"), { recursive: true }); mkdirSync(join(A, "data", "events", "2026-12"), { recursive: true });
+  writeFileSync(join(A, "data", "events", "2026-12", "m.json"), "{}\n");
+  sh(A, "node", ["-e", 'import("./scripts/lib/repo.mjs").then(m=>{m.commitData("data: m");})']);
+  spawnSync("mv", [join(A, "data", "events", "2026-12", "m.json"), join(A, "data", "events", "2026-11", "m.json")]);
+  sh(A, "node", ["-e", 'import("./scripts/lib/repo.mjs").then(m=>{m.commitData("data: moved");})']);
+  assert.equal(existsSync(join(A, "data", "events", "2026-12", "m.json")), false, "the old month's copy is gone");
+  assert.equal(existsSync(join(A, "data", "events", "2026-11", "m.json")), true);
   for (const f of ["status.json", "events/e.json", "leads/d.jsonl"]) spawnSync("rm", ["-f", join(A, "data", f)]);
   r = sh(A, "node", ["-e", 'import("./scripts/lib/repo.mjs").then(m=>{m.commitData("data: wipe");})']);
   assert.match(r.stderr, /DATA PROTECTED/);

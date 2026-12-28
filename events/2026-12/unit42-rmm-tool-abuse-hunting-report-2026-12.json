@@ -1,0 +1,55 @@
+{
+  "id": "unit42-rmm-tool-abuse-hunting-report-2026-12",
+  "title": "Palo Alto Networks details remote management tool abuse in a download scheme and a government intrusion",
+  "date": "2026-12-28",
+  "date_note": "The day Unit 42 published the report; the activity it describes is earlier.",
+  "category": "report",
+  "severity": 2,
+  "status": "official",
+  "org": "Palo Alto Networks Unit 42",
+  "sector": "Cross-sector",
+  "sectors": {"values": ["cross-sector"], "basis": "inferred"},
+  "surface": {"value": "endpoint", "basis": "inferred"},
+  "country": "Unknown",
+  "lat": null,
+  "lng": null,
+  "geo_basis": "research report; no single victim location",
+  "pin_type": "none",
+  "actor": "",
+  "summary": "Palo Alto Networks researchers describe attackers abusing legitimate remote management tools for remote control. They say a financially motivated cluster, CL-CRI-1313, has run a fake-download scheme since January 2026 that infected hundreds of victims globally. In a separate suspected espionage case at a Southeast Asian government entity, attackers added AnyDesk as a fallback and kept access to a server hosting sensitive data for nearly four months.",
+  "plain": "Attackers are using ordinary remote-support software to control victims' computers, Palo Alto Networks says. These tools are signed and often allowed, which makes abuse harder to spot.",
+  "exec": "Palo Alto Networks says signed, commonly allowed remote management tools give attackers trojan-like control, so detection depends on context.",
+  "action": "Palo Alto Networks advises organizations to know exactly which remote monitoring and management tools they use and to restrict the rest.",
+  "impact": "",
+  "attack": ["legitimate tool abuse", "fake software downloads", "web shell"],
+  "products": ["ScreenConnect", "AnyDesk"],
+  "tags": ["malware", "espionage"],
+  "cves": [],
+  "sources": [
+    {"name": "Palo Alto Networks Unit 42", "url": "https://unit42.paloaltonetworks.com/rmm-abuse-threat-hunting/", "published": "2026-12-28"}
+  ],
+  "evidence": [
+    {"url": "https://unit42.paloaltonetworks.com/rmm-abuse-threat-hunting/", "quote": "The attackers maintained access to a server hosting sensitive data for nearly four months,"}
+  ],
+  "source_tier": "primary",
+  "validation": {"state": "single_source", "checked_at": "2026-12-28T16:09:19Z", "note": "Unit 42's own research page; a search found no second publisher."},
+  "report": {
+    "publisher": "Palo Alto Networks Unit 42",
+    "publisher_type": "vendor",
+    "doc_id": "",
+    "published": "2026-12-28",
+    "key_findings": [
+      "A financially motivated cluster, CL-CRI-1313, has used trojanized installers from look-alike domains to install a rogue ScreenConnect client that deploys a previously unknown RAT.",
+      "In a suspected espionage intrusion at a Southeast Asian government entity, attackers installed AnyDesk as a fallback means of access.",
+      "The authors propose hunting on four layers: context, delivery, hiding and impact."
+    ],
+    "recommendations": [
+      "Know exactly which RMM tools the organization uses and restrict the rest."
+    ],
+    "iocs_available": true,
+    "read_depth": "summary",
+    "url": "https://unit42.paloaltonetworks.com/rmm-abuse-threat-hunting/"
+  },
+  "first_seen": "2026-12-28T16:09:19Z",
+  "updated_at": "2026-12-28T16:09:19Z"
+}

@@ -1,0 +1,70 @@
+{
+  "job": "update-u1",
+  "started_at": "2026-12-28T15:25:47Z",
+  "finished_at": "2026-12-28T15:27:05Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "pages_read": [
+    {
+      "url": "https://uzcert.uz/halo2shell-halopsa-serverlarini-autentifikatsiyasiz-toliq-nazorat-ostiga-olis-imkonini-beruvci-kritik-zaifliklar-aniqlandi/",
+      "title": "UzCERT: Halo2Shell critical HaloPSA flaws",
+      "used_in": ""
+    },
+    {
+      "url": "https://dev.to/etairos/halo2shell-public-no-login-exploit-for-halopsa-forces-halo-to-take-every-hosted-instance-offline-3lm2",
+      "title": "Halo2Shell: public no-login exploit for HaloPSA",
+      "used_in": ""
+    },
+    {
+      "url": "https://status.haloservicesolutions.com/pages/incident/63ef45da7ee94905308a1a4a/6b318584f2a4d403d2308306",
+      "title": "Halo status page",
+      "used_in": "halopsa-halo2shell-unauth-rce-hosted-offline-2026-12"
+    },
+    {
+      "url": "https://www.huntress.com/blog/halo2shell-halopsa",
+      "title": "Huntress: Halo2Shell",
+      "used_in": "halopsa-halo2shell-unauth-rce-hosted-offline-2026-12"
+    },
+    {
+      "url": "https://cybersecuritynews.com/halo2shell-zero-day-exploit/",
+      "title": "Cyber Security News: Halo2Shell",
+      "used_in": "halopsa-halo2shell-unauth-rce-hosted-offline-2026-12"
+    },
+    {
+      "url": "https://dailysecurityreview.com/resources/halopsa-restores-hosted-service-after-halo2shell-exploit-release/",
+      "title": "Daily Security Review: HaloPSA restored",
+      "used_in": "halopsa-halo2shell-unauth-rce-hosted-offline-2026-12"
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/halo-takes-its-entire-hosted-psa.html",
+      "title": "The Hacker News: Halo takes hosted PSA offline",
+      "used_in": "halopsa-halo2shell-unauth-rce-hosted-offline-2026-12"
+    }
+  ],
+  "added": [],
+  "updated": [],
+  "unchanged": [
+    {
+      "id": "halopsa-halo2shell-unauth-rce-hosted-offline-2026-12",
+      "url": "https://uzcert.uz/halo2shell-halopsa-serverlarini-autentifikatsiyasiz-toliq-nazorat-ostiga-olis-imkonini-beruvci-kritik-zaifliklar-aniqlandi/"
+    },
+    {
+      "id": "halopsa-halo2shell-unauth-rce-hosted-offline-2026-12",
+      "url": "https://dev.to/etairos/halo2shell-public-no-login-exploit-for-halopsa-forces-halo-to-take-every-hosted-instance-offline-3lm2"
+    }
+  ],
+  "unrelated": [],
+  "skipped": [],
+  "open_leads": [
+    {
+      "title": "Halo root cause analysis for the HaloPSA flaws",
+      "url": "https://status.haloservicesolutions.com/pages/incident/63ef45da7ee94905308a1a4a/6b318584f2a4d403d2308306",
+      "note": "The status page says an RCA is expected within 7 days of 28 December; not yet published when read.",
+      "priority": "medium"
+    }
+  ],
+  "failed_sites": [],
+  "notes": "Both new pages repeat what the event and its sources already report (public chain, no-login code execution, hosted patch, self-hosted risk). Their firewall-rule mitigation is Halo's interim advice from before the fixed files were uploaded, so the action was left as is. node scripts/build.mjs --check fails on two errors in events this worker did not touch: authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12 and kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12 are each stored twice (events/2026-11 and events/2026-12). Not fixed: outside this assignment.",
+  "worker_role": "updater-deep",
+  "worker_model": "sonnet"
+}

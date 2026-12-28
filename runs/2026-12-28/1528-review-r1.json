@@ -1,0 +1,34 @@
+{
+  "job": "review-r1",
+  "started_at": "2026-12-28T15:26:07Z",
+  "finished_at": "2026-12-28T15:28:30Z",
+  "model": "claude-sonnet-5-6",
+  "reviewed": [
+    {"id": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12", "verdict": "passed", "note": "Kaspersky release loaded this time and matches. The record still carries validation 'disputed' from the earlier unreachable-source check; not changed here, since a reviewer does not raise confidence."},
+    {"id": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12", "verdict": "passed", "note": "Matches the advisory, VulnCheck and CVE Program record. The advisory shows no publication day, so source-published-partial stays."},
+    {"id": "nagelmackers-website-app-offline-security-flaws-2026-12", "verdict": "corrected", "note": "VRT NWS wording was stronger than the source; validation lowered to single_source; exec now restates the summary. possible-duplicate is not real (different banks). outage-as-attack comes from VRT's attributed statement that a cyberattack was not yet established."},
+    {"id": "china-banks-erp-direct-payment-hacks-2026-12", "verdict": "corrected", "note": "Exec stated unauthorized payments that the summary did not; it now restates the summary."}
+  ],
+  "searches": [],
+  "pages_read": [
+    {"url": "https://www.kaspersky.com/about/press-releases/forecasting-a-shifting-horizon-kaspersky-outlines-key-ai-cybersecurity-trends-for-2027", "title": "Kaspersky 2027 AI forecast release", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"},
+    {"url": "https://itwelt.at/news/cybersicherheitstrends-2027-ki-erleichtert-cyberangriffe-und-erschwert-das-schwachstellenmanagement/", "title": "ITWelt on Kaspersky forecast", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"},
+    {"url": "https://www.laestrella.com.pa/economia/ciberataques-por-encargo-en-2027-los-hackers-podrian-delegar-el-golpe-a-la-ia-AC28193157", "title": "La Estrella de Panama on Kaspersky forecast", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"},
+    {"url": "https://docs.goauthentik.io/security/advisories/GHSA-55mc-jpww-xm3p/", "title": "authentik advisory", "used_in": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12"},
+    {"url": "https://www.vulncheck.com/advisories/authentik-before-2026.5.9-and-2026.8.7-authentication-bypass-via-nginx-forward-auth-path-normalization", "title": "VulnCheck advisory", "used_in": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160086", "title": "CVE Program record", "used_in": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12"},
+    {"url": "https://www.rtbf.be/article/on-a-du-revenir-a-l-ancienne-quand-les-cyberattaques-ramenent-les-banques-au-telephone-et-aux-guichets-11835326", "title": "RTBF on Nagelmackers", "used_in": "nagelmackers-website-app-offline-security-flaws-2026-12"},
+    {"url": "https://www.vrt.be/vrtnws/nl/2026/12/27/cyberdreiging-bij-banken/", "title": "VRT NWS on banks and cyber threat", "used_in": "nagelmackers-website-app-offline-security-flaws-2026-12"},
+    {"url": "https://www.bloombergtechnoz.com/detail-news/131780/china-perketat-layanan-transaksi-keuangan-usai-hacker-menyerang", "title": "Bloomberg Technoz page 1", "used_in": "china-banks-erp-direct-payment-hacks-2026-12"},
+    {"url": "https://www.bloombergtechnoz.com/detail-news/131780/china-perketat-layanan-transaksi-keuangan-usai-hacker-menyerang/2", "title": "Bloomberg Technoz page 2", "used_in": "china-banks-erp-direct-payment-hacks-2026-12"},
+    {"url": "https://aitnews.com/2026/12/28/%D8%A7%D9%84%D8%B5%D9%8A%D9%86-%D8%AA%D8%AD%D9%88%D9%8A%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%B4%D8%B1%D9%83%D8%A7%D8%AA/", "title": "AITnews on Chinese banks", "used_in": "china-banks-erp-direct-payment-hacks-2026-12"}
+  ],
+  "added": [],
+  "updated": ["nagelmackers-website-app-offline-security-flaws-2026-12", "china-banks-erp-direct-payment-hacks-2026-12"],
+  "skipped": [],
+  "open_leads": [
+    {"title": "Kaspersky 2027 forecast: stale 'disputed' validation", "url": "https://www.kaspersky.com/about/press-releases/forecasting-a-shifting-horizon-kaspersky-outlines-key-ai-cybersecurity-trends-for-2027", "note": "The press release loaded on 28 December; the validation note saying it was unreachable may be out of date.", "priority": "low"}
+  ],
+  "failed_sites": [],
+  "notes": "build.mjs --check passed (6846 events valid, 310 hygiene warnings). No worker-guard refusals."
+}

@@ -1,0 +1,21 @@
+{
+ "job": "outage-o1",
+ "started_at": "2026-12-28T15:25:58Z",
+ "finished_at": "2026-12-28T15:26:47Z",
+ "model": "claude-sonnet-5-6",
+ "searches": ["Amazon Connect eu-central-1 Frankfurt real-time metrics issue December 28, 2026"],
+ "pages_read": [
+  {"url": "https://health.aws.amazon.com/public/currentevents", "title": "AWS Health current events (Amazon Connect, EU-CENTRAL-1)", "used_in": "aws-amazon-connect-realtime-metrics-eu-central-1-2026-12"}
+ ],
+ "added": ["aws-amazon-connect-realtime-metrics-eu-central-1-2026-12"],
+ "updated": [],
+ "skipped": [
+  {"title": "AWS Health status page (script-rendered)", "url": "https://health.aws.amazon.com/health/status", "reason": "Loaded empty; the current-events feed was read instead."},
+  {"title": "Web search results on Amazon Connect real-time metrics", "url": "https://aws.amazon.com/premiumsupport/knowledge-center/connect-real-time-metric-issues/", "reason": "Search returned only general troubleshooting documentation, no report of this incident; page not opened."}
+ ],
+ "open_leads": [
+  {"title": "Amazon Connect EU-CENTRAL-1 real-time metrics: resolution", "url": "https://health.aws.amazon.com/public/currentevents", "note": "Still open when read, with early signs of recovery and another update promised by 7:45 AM PST. Add the end time and any cause once AWS states them.", "priority": 3}
+ ],
+ "failed_sites": [],
+ "notes": "One service report: confirmed on AWS's own feed, 1 event written. Only the first 100,000 characters of the feed were returned; the Amazon Connect entry was within them. No refused commands. build.mjs --check failed on 2 errors in other records, not touched by this run: ids authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12 and kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12 are each stored in both events/2026-11 and events/2026-12. They need settling. validate.mjs and review.mjs flags reported nothing on the new event."
+}

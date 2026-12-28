@@ -1,0 +1,46 @@
+{
+  "job": "sweep-r4",
+  "started_at": "2026-12-28T15:25:44Z",
+  "finished_at": "2026-12-28T15:27:21Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "Orlando Health nurse lawsuit cyberattack outage disability pay",
+    "Linux kernel perf subsystem local privilege escalation exploit kernel 6.12 proof of concept December 2026",
+    "github exploit \"perf\" local privilege escalation kernel 6.12 use-after-free root PoC released"
+  ],
+  "pages_read": [
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-160634",
+      "title": "CVE Program record CVE-2026-160634",
+      "used_in": null
+    }
+  ],
+  "added": [],
+  "updated": [],
+  "skipped": [
+    {
+      "title": "CVE-2026-160634 pH7Builder payment bypass",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-160634",
+      "reason": "CVE record lists exploitation none and states no public exploit or urgent notice; the software is not shown to be widely used"
+    },
+    {
+      "title": "Nurse Sues Orlando Health, Says Cyberattack Outage Cost Her Disability Pay",
+      "url": "https://nurse.org/news/orlando-health-nurse-cyberattack-lawsuit/",
+      "reason": "Cyberattack already on file (orlando-health-cyber-event-outage-2026-12); the lawsuit over disability pay is money between the parties (scope hard edge e)"
+    }
+  ],
+  "open_leads": [
+    {
+      "title": "Linux perf subsystem local privilege escalation exploit for kernel 6.12",
+      "url": "https://sploitus.com/exploit?id=5E8B0107-898D-5C6A-A5CA-C7EC64083DD2",
+      "note": "Story b8177d90: could not confirm. Sploitus and Vulners listings not opened (they refuse automated readers); no CVE named for this exploit in the lead; two searches found no independent page. Possibly related to CVE-2026-89791 (linux-kernel-perf-mmap-cve-2026-89791-poc-2026-12), but no page read says so.",
+      "priority": "low"
+    }
+  ],
+  "failed_sites": [
+    "nurse.org (403)"
+  ],
+  "notes": "All 3 assigned stories closed. The one search on the Orlando Health lawsuit was run after nurse.org answered 403; nothing from it was used to write. node scripts/build.mjs --check fails on two duplicate ids in files this worker did not write or touch: authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12 and kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12, each stored under both events/2026-11 and events/2026-12. Left for the dispatcher or a later run.",
+  "worker_role": "researcher-deep",
+  "worker_model": "sonnet"
+}

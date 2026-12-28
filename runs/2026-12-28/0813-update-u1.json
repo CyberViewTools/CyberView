@@ -1,0 +1,71 @@
+{
+  "job": "update-u1",
+  "started_at": "2026-12-28T08:11:00Z",
+  "finished_at": "2026-12-28T08:13:03Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "updated": [
+    {
+      "id": "adminer-preauth-rce-ghsa-ppcf-545x-q33p-2026-12",
+      "what": "Added ThaiCERT's 28 December alert: no fixed 5.x release at its publication, log indicators to search for, database password change."
+    }
+  ],
+  "unchanged": [
+    {
+      "id": "microsoft-advisory-smb-aes-gmac-nonce-reuse-unpatched-2026-12",
+      "why": "GovCERT.HK alert and Qiita how-to repeat the exploitation reports, affected versions and mitigations already on file."
+    }
+  ],
+  "unrelated": [],
+  "added": [],
+  "skipped": [],
+  "open_leads": [
+    {
+      "title": "Build check fails on naver-cloud-security-intrusion-kisa-investigating-2026-12",
+      "url": "",
+      "note": "figure-qualifier: 'about 200' in summary but the page says 'over 200'. Not one of this worker's assigned events, so not edited.",
+      "priority": "high"
+    }
+  ],
+  "pages_read": [
+    {
+      "url": "https://www.govcert.gov.hk/en/alerts_detail.php?id=2278",
+      "title": "High Threat Security Alert (A26-12-57)",
+      "used_in": ""
+    },
+    {
+      "url": "https://qiita.com/Taira_Fujita/items/b85b17ee55b3952b86c8",
+      "title": "Qiita: SMB signing flaw CVE-2026-126983 mitigations",
+      "used_in": ""
+    },
+    {
+      "url": "https://www.thaicert.or.th/2026/12/28/%e0%b9%81%e0%b8%88%e0%b9%89%e0%b8%87%e0%b9%80%e0%b8%95%e0%b8%b7%e0%b8%ad%e0%b8%99-%e0%b8%9e%e0%b8%9a%e0%b8%8a%e0%b9%88%e0%b8%ad%e0%b8%87%e0%b9%82%e0%b8%ab%e0%b8%a7%e0%b9%88-pre-authentication-rce/",
+      "title": "ThaiCERT: Pre-Authentication RCE in Adminer and Docker image",
+      "used_in": "adminer-preauth-rce-ghsa-ppcf-545x-q33p-2026-12"
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html",
+      "title": "The Hacker News: Adminer fixes critical pre-auth RCE",
+      "used_in": "adminer-preauth-rce-ghsa-ppcf-545x-q33p-2026-12"
+    },
+    {
+      "url": "https://dev.to/phuongto/docker-pull-adminerlatest-patched-nothing-check-the-version-inside-your-container-599i",
+      "title": "DEV Community: check the Adminer version inside your container",
+      "used_in": "adminer-preauth-rce-ghsa-ppcf-545x-q33p-2026-12"
+    },
+    {
+      "url": "https://packagist.org/packages/vrana/adminer/advisories",
+      "title": "Packagist: vrana/adminer advisories",
+      "used_in": "adminer-preauth-rce-ghsa-ppcf-545x-q33p-2026-12"
+    },
+    {
+      "url": "https://www.adminer.org/en/",
+      "title": "Adminer",
+      "used_in": "adminer-preauth-rce-ghsa-ppcf-545x-q33p-2026-12"
+    }
+  ],
+  "failed_sites": [],
+  "notes": "Validate and review flags pass on the updated event. node scripts/build.mjs --check failed with 1 error on an event outside this assignment (see open_leads). No published fact was changed, so no correction file.",
+  "worker_role": "updater-deep",
+  "worker_model": "sonnet"
+}

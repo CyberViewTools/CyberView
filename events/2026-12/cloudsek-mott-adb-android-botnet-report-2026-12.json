@@ -5,7 +5,7 @@
   "category": "report",
   "status": "confirmed",
   "severity": 2,
-  "summary": "CloudSEK says an exposed attacker server showed a botnet it calls MOTT.ADB, which targets Android phones and TV boxes through reachable Android Debug Bridge (ADB) services on TCP port 5555. It reports 2,720 reported victims across 83 countries and territories. The malware includes DDoS attack routines, but CloudSEK says its logs show no execution of them.",
+  "summary": "CloudSEK says an exposed attacker server showed a botnet it calls MOTT.ADB, which targets Android phones and TV boxes through reachable Android Debug Bridge (ADB) services on TCP port 5555. CloudSEK reports 2,720 unique IP addresses across 83 countries and territories; Daily Secu notes the number of infected devices is unknown. ThaiCERT's alert lists 53 affected IP addresses in Thailand. CloudSEK says its logs show no execution of the DDoS routines.",
   "plain": "Researchers at CloudSEK found a botnet that gets into Android phones and TV boxes left open to remote debugging. It is built to flood targets with traffic, but the logs show no such attack.",
   "exec": "CloudSEK says Android devices with a reachable debugging service can be taken over and fitted with malware that includes DDoS attack routines.",
   "action": "CloudSEK advises disabling ADB over TCP/5555 on internet-facing devices, revoking or rotating potentially exposed ADB keys, and isolating and reimaging devices that show signs of infection.",
@@ -38,18 +38,38 @@
       "url": "https://www.cloudsek.com/blog/mott-adb-botnet-android-devices-ddos-attacks",
       "published": "2026-12-22",
       "read_depth": "full"
+    },
+    {
+      "name": "ThaiCERT",
+      "url": "https://www.thaicert.or.th/2026/12/28/%e0%b9%80%e0%b8%95%e0%b8%b7%e0%b8%ad%e0%b8%99%e0%b8%a0%e0%b8%b1%e0%b8%a2%e0%b8%9a%e0%b8%ad%e0%b8%95%e0%b9%80%e0%b8%99%e0%b9%87%e0%b8%95-mott-adb-%e0%b9%82%e0%b8%88%e0%b8%a1%e0%b8%95%e0%b8%b5%e0%b8%a1/",
+      "published": "2026-12-28",
+      "read_depth": "full"
+    },
+    {
+      "name": "Daily Secu (Korea)",
+      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210504",
+      "published": "2026-12-26",
+      "read_depth": "full"
     }
   ],
   "validation": {
     "state": "single_source",
-    "checked_at": "2026-12-22T14:10:18Z",
-    "note": "Only CloudSEK's own research post was read; two searches found no second source."
+    "checked_at": "2026-12-28T08:12:55Z",
+    "note": "The findings come from CloudSEK's own research post; ThaiCERT and Daily Secu relay it and do not independently confirm the botnet."
   },
   "source_tier": "primary",
   "evidence": [
     {
       "url": "https://www.cloudsek.com/blog/mott-adb-botnet-android-devices-ddos-attacks",
       "quote": "2,720 reported MOTT ADB botnet victims across 83 countries and territories"
+    },
+    {
+      "url": "https://www.cloudsek.com/blog/mott-adb-botnet-android-devices-ddos-attacks",
+      "quote": "contained 4,678 raw records, representing 2,720 unique IP addresses"
+    },
+    {
+      "url": "https://www.thaicert.or.th/2026/12/28/%e0%b9%80%e0%b8%95%e0%b8%b7%e0%b8%ad%e0%b8%99%e0%b8%a0%e0%b8%b1%e0%b8%a2%e0%b8%9a%e0%b8%ad%e0%b8%95%e0%b9%80%e0%b8%99%e0%b9%87%e0%b8%95-mott-adb-%e0%b9%82%e0%b8%88%e0%b8%a1%e0%b8%95%e0%b8%b5%e0%b8%a1/",
+      "quote": "และพบหมายเลขไอพีที่ได้รับผลกระทบในประเทศไทยจำนวน 53 รายการ"
     },
     {
       "url": "https://www.cloudsek.com/blog/mott-adb-botnet-android-devices-ddos-attacks",
@@ -61,7 +81,7 @@
   "pin_type": "none",
   "geo_basis": "no place stated; attacker unknown; reported victims in many countries",
   "first_seen": "2026-12-22T14:10:18Z",
-  "updated_at": "2026-12-22T14:10:18Z",
+  "updated_at": "2026-12-28T08:12:55Z",
   "review": {
     "state": "passed",
     "at": "2026-12-22T14:16:12Z",

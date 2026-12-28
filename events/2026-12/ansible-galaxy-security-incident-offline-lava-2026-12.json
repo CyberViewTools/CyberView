@@ -1,14 +1,22 @@
 {
   "title": "Ansible takes Galaxy offline after security incident; Lava reports a zero-day compromise",
   "date": "2026-12-26",
-  "date_note": "Date of the Ansible Community's forum notice and of Lava's discovery; Lava says the attack took place on December 7.",
+  "date_note": "Day the Ansible Community's forum notice was posted and Lava says it discovered the compromise; the notice shows an update on December 28. Lava says the attack took place on December 7.",
   "category": "incident",
   "severity": 2,
   "status": "confirmed",
   "org": "Ansible Community (Red Hat)",
   "sector": "software",
-  "sectors": { "values": ["information-technology"], "basis": "inferred" },
-  "surface": { "value": "web-app", "basis": "inferred" },
+  "sectors": {
+    "values": [
+      "information-technology"
+    ],
+    "basis": "inferred"
+  },
+  "surface": {
+    "value": "web-app",
+    "basis": "inferred"
+  },
   "country": "United States",
   "place": "Raleigh, North Carolina",
   "lat": 35.7796,
@@ -21,18 +29,48 @@
   "exec": "Lava says the compromise raises the risk of malicious updates being distributed through trusted Ansible collections.",
   "action": "Lava advises keeping build logs and cached artifacts, and checking collections downloaded from Galaxy since December 7 against saved copies or recorded checksums; investigate any mismatch before running them again.",
   "attack": [],
-  "products": ["Ansible Galaxy"],
-  "tags": ["zero-day"],
+  "products": [
+    "Ansible Galaxy"
+  ],
+  "tags": [
+    "zero-day"
+  ],
   "cves": [],
   "sources": [
-    { "name": "Ansible Community Forum", "url": "https://forum.ansible.com/t/galaxy-ansible-com-currently-down/47041", "published": "2026-12-26" },
-    { "name": "Lava", "url": "https://lava.security/blog/ansible-galaxy-compromise", "published": "2026-12-28" }
+    {
+      "name": "Ansible Community Forum",
+      "url": "https://forum.ansible.com/t/galaxy-ansible-com-currently-down/47041",
+      "published": "2026-12-26"
+    },
+    {
+      "name": "Lava",
+      "url": "https://lava.security/blog/ansible-galaxy-compromise",
+      "published": "2026-12-28"
+    }
   ],
   "evidence": [
-    { "url": "https://lava.security/blog/ansible-galaxy-compromise", "quote": "On December 26, 2026, Lava discovered that an attacker had exploited a zero-day vulnerability" }
+    {
+      "url": "https://lava.security/blog/ansible-galaxy-compromise",
+      "quote": "On December 26, 2026, Lava discovered that an attacker had exploited a zero-day vulnerability"
+    }
   ],
   "source_tier": "primary",
-  "validation": { "state": "corroborated", "checked_at": "2026-12-28T18:23:36Z", "note": "The Ansible Community forum notice and Lava both state a security incident affecting Galaxy. The zero-day and the December 7 date come from Lava alone." },
+  "validation": {
+    "state": "corroborated",
+    "checked_at": "2026-12-28T18:23:36Z",
+    "note": "The Ansible Community forum notice and Lava both state a security incident affecting Galaxy. The zero-day and the December 7 date come from Lava alone."
+  },
   "first_seen": "2026-12-28T18:23:36Z",
-  "updated_at": "2026-12-28T18:23:36Z"
+  "updated_at": "2026-12-28T18:32:46Z",
+  "review": {
+    "state": "corrected",
+    "at": "2026-12-28T18:32:53Z",
+    "first_at": "2026-12-28T18:32:53Z",
+    "note": "date: date note now says the forum notice was posted December 26 and shows an update on December 28; compared title, summary, action, exec, evidence quote and status with the forum post and Lava",
+    "flags": [],
+    "categories": [
+      "other"
+    ]
+  },
+  "qa_checked_at": "2026-12-28T18:32:53Z"
 }

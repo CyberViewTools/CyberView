@@ -1,0 +1,28 @@
+{
+ "job": "review-r2",
+ "started_at": null,
+ "finished_at": "2026-12-28T23:16:30Z",
+ "model": "claude-sonnet-5-6",
+ "searches": [],
+ "pages_read": [
+  {"url": "https://frenchbreaches.com/blog/deloitte-cyberattaque-revendication-piratage-fuite-donnees", "title": "FrenchBreaches: Deloitte claim by Wasp", "used_in": ["claim-wasp-lists-deloitte-2026-12"]},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-155563", "title": "CVE Program record CVE-2026-155563", "used_in": ["template-toolkit-stash-request-leak-cve-2026-155563-2026-12"]},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-155564", "title": "CVE Program record CVE-2026-155564", "used_in": ["template-toolkit-stash-request-leak-cve-2026-155563-2026-12"]},
+  {"url": "https://metacpan.org/release/ATOOMIC/Template-Toolkit-3.107/changes", "title": "Template-Toolkit 3.107 changes", "used_in": ["template-toolkit-stash-request-leak-cve-2026-155563-2026-12"]},
+  {"url": "https://revenue.state.mn.us/press-release/2026-12-28/minnesota-department-revenue-discovers-unauthorized-access-public-website", "title": "Minnesota Department of Revenue release", "used_in": ["minnesota-revenue-website-unauthorized-access-2026-12"]},
+  {"url": "https://kfgo.com/2026/12/28/minnesota-department-of-revenue-reports-website-data-breach/", "title": "KFGO: Minnesota Department of Revenue website data breach", "used_in": ["minnesota-revenue-website-unauthorized-access-2026-12"]}
+ ],
+ "reviewed": [
+  {"id": "claim-wasp-lists-deloitte-2026-12", "verdict": "passed", "note": "Claim status, date, countdown, deloitte.com and no Deloitte confirmation match FrenchBreaches."},
+  {"id": "template-toolkit-stash-request-leak-cve-2026-155563-2026-12", "verdict": "passed", "note": "Matches both CVE records and the 3.107 notes. possible-duplicate with the CONSTANTS event (CVE-2026-155561) judged not the same event."},
+  {"id": "minnesota-revenue-website-unauthorized-access-2026-12", "verdict": "passed", "note": "Date, figures, quotes and form advice match the department release and KFGO."}
+ ],
+ "added": [],
+ "updated": [],
+ "skipped": [],
+ "open_leads": [
+  {"title": "Template Toolkit 3.107: two events from one release", "url": "https://metacpan.org/release/ATOOMIC/Template-Toolkit-3.107/changes", "note": "template-toolkit-constants-code-injection-cve-2026-155561-2026-12 was not assigned here. It was kept separate (different CVE and flaw); an editor may choose to merge it into the earlier record.", "priority": "low"}
+ ],
+ "failed_sites": [],
+ "notes": "The first command was refused by the worker guard (expansion inside double quotes); it was not retried that way, and the lookups were run as separate plain commands. Start time was not recorded. build.mjs --check passed."
+}

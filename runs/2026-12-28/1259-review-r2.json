@@ -1,0 +1,37 @@
+{
+  "job": "review-r2",
+  "started_at": "2026-12-28T12:55:00Z",
+  "finished_at": "2026-12-28T12:59:30Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "reviewed": [
+    {"id": "mongodb-ops-manager-password-reset-cve-2026-155101", "verdict": "corrected", "note": "Stronger than the source: the CVE-2026-159120 account takeover applies only to accounts with no local password. Correction file added."},
+    {"id": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12", "verdict": "passed", "note": "Kaspersky release, ITWelt and La Estrella de Panama all loaded and support the record."},
+    {"id": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12", "verdict": "passed", "note": "Matches the authentik advisory, VulnCheck and the CVE record. The authentik page shows no publication day, so source-published-partial stays."},
+    {"id": "dubrovnik-airport-website-cyberattack-2026-12", "verdict": "corrected", "note": "Normal traffic was attributed to the airport; it is Index.hr's own statement. Correction file added."}
+  ],
+  "pages_read": [
+    {"url": "https://www.mongodb.com/resources/products/alerts", "title": "MongoDB alerts", "used_in": "mongodb-ops-manager-password-reset-cve-2026-155101"},
+    {"url": "https://www.mongodb.com/docs/ops-manager/current/release-notes/application/", "title": "Ops Manager release notes", "used_in": "mongodb-ops-manager-password-reset-cve-2026-155101"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-155101", "title": "CVE-2026-155101 record", "used_in": "mongodb-ops-manager-password-reset-cve-2026-155101"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-159120", "title": "CVE-2026-159120 record", "used_in": "mongodb-ops-manager-password-reset-cve-2026-155101"},
+    {"url": "https://thehackernews.com/2026/12/critical-mongodb-ops-manager-flaw-lets.html", "title": "The Hacker News on the Ops Manager flaw", "used_in": "mongodb-ops-manager-password-reset-cve-2026-155101"},
+    {"url": "https://www.thaicert.or.th/2026/12/25/%e0%b9%81%e0%b8%88%e0%b9%89%e0%b8%87%e0%b9%80%e0%b8%95%e0%b8%b7%e0%b8%ad%e0%b8%99-%e0%b8%8a%e0%b9%88%e0%b8%ad%e0%b8%87%e0%b9%82%e0%b8%ab%e0%b8%a7%e0%b9%88%e0%b8%a3%e0%b8%b0%e0%b8%94%e0%b8%b1-19/", "title": "ThaiCERT alert", "used_in": "mongodb-ops-manager-password-reset-cve-2026-155101"},
+    {"url": "https://www.kaspersky.com/about/press-releases/forecasting-a-shifting-horizon-kaspersky-outlines-key-ai-cybersecurity-trends-for-2027", "title": "Kaspersky 2027 forecast", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"},
+    {"url": "https://itwelt.at/news/cybersicherheitstrends-2027-ki-erleichtert-cyberangriffe-und-erschwert-das-schwachstellenmanagement/", "title": "ITWelt on the forecast", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"},
+    {"url": "https://www.laestrella.com.pa/economia/ciberataques-por-encargo-en-2027-los-hackers-podrian-delegar-el-golpe-a-la-ia-AC28193157", "title": "La Estrella de Panama on the forecast", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"},
+    {"url": "https://docs.goauthentik.io/security/advisories/GHSA-55mc-jpww-xm3p/", "title": "authentik advisory", "used_in": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12"},
+    {"url": "https://www.vulncheck.com/advisories/authentik-before-2026.5.9-and-2026.8.7-authentication-bypass-via-nginx-forward-auth-path-normalization", "title": "VulnCheck advisory", "used_in": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160086", "title": "CVE-2026-160086 record", "used_in": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12"},
+    {"url": "https://dubrovackidnevnik.net.hr/vijesti/zupanija/zracna-luka-dubrovnik-na-meti-kibernetickog-napada-internetska-stranica-trenutacno-nije-u-funkciji", "title": "Dubrovacki dnevnik on the airport website", "used_in": "dubrovnik-airport-website-cyberattack-2026-12"},
+    {"url": "https://www.index.hr/vijesti/clanak/stranica-dubrovacke-zracne-luke-nedostupna-zbog-kibernetickog-napada/2873447.aspx", "title": "Index.hr on the airport website", "used_in": "dubrovnik-airport-website-cyberattack-2026-12"}
+  ],
+  "added": [],
+  "updated": ["mongodb-ops-manager-password-reset-cve-2026-155101", "dubrovnik-airport-website-cyberattack-2026-12"],
+  "skipped": [],
+  "open_leads": [
+    {"title": "Kaspersky forecast still marked disputed", "url": "https://www.kaspersky.com/about/press-releases/forecasting-a-shifting-horizon-kaspersky-outlines-key-ai-cybersecurity-trends-for-2027", "note": "validation.state is disputed because the release did not load in an earlier review. It loaded in this run and supports the record. Left unchanged because a reviewer may not upgrade confidence; for the verify job to settle.", "priority": "low"}
+  ],
+  "failed_sites": [],
+  "notes": "One worker guard refusal: a first command used a shell variable inside double quotes; it was replaced with plain commands. build --check passed."
+}

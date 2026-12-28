@@ -1,0 +1,51 @@
+{
+  "job": "advisory",
+  "started_at": "2026-12-28T17:59:00Z",
+  "finished_at": "2026-12-28T18:02:00Z",
+  "model": "claude-sonnet-5-6",
+  "searches": ["PaperCut NG/MF security bulletin December 2026", "CAREL boss security advisory CVE-2026-149358", "CERT-FR Forgejo CVE-2026-159194", "Adminer GHSA-ppcf-545x-q33p CVE", "HaloPSA Halo2Shell CVE"],
+  "pages_read": [
+    {"url": "https://www.systancia.com/cstd-rce-pre-authentifiee-avec-elevation-de-privilege-pour-les-produits-cyberelements-gate-et-cyberelements-cleanroom/", "title": "Systancia advisory, CyberElements Gate and Cleanroom", "used_in": "CVE-2026-145722, CVE-2026-145723"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-145722", "title": "CVE Program record, Systancia", "used_in": "CVE-2026-145722"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-145723", "title": "CVE Program record, Systancia", "used_in": "CVE-2026-145723"},
+    {"url": "https://customercare.evidian.com/page/q009697", "title": "Evidian advisory (only the title loaded)", "used_in": ""},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-146670", "title": "CVE Program record, Evidian Web Access Manager", "used_in": "CVE-2026-146670"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-81735", "title": "CVE Program record, UI-TARS-desktop", "used_in": "CVE-2026-81735"},
+    {"url": "https://pluto.security/blog/cvss-10-in-bytedance/", "title": "Pluto Security research on UI-TARS-desktop (third party, not used in the guide)", "used_in": ""},
+    {"url": "https://advisories.orangecyberdefense.com/advisories/171", "title": "Orange Cyberdefense advisory (only the title loaded)", "used_in": ""},
+    {"url": "https://cmslr.carel.com/documents/d/global/202673_security_advisory", "title": "CAREL advisory PDF (unreadable)", "used_in": ""},
+    {"url": "https://webmin.com/security/", "title": "Webmin security page (no entry for CVE-2026-156569)", "used_in": ""},
+    {"url": "https://yootheme.com/support/yootheme-pro/changelog", "title": "YOOtheme Pro changelog (first 100,000 characters; no 4.5 fix seen)", "used_in": ""},
+    {"url": "https://api.msrc.microsoft.com/sug/v2.0/en-US/vulnerability/CVE-2026-126983", "title": "Microsoft data, SMB flaw (no fixed builds yet)", "used_in": ""}
+  ],
+  "added": ["CVE-2026-145722", "CVE-2026-145723", "CVE-2026-146670", "CVE-2026-81735"],
+  "updated": [],
+  "skipped": [
+    {"title": "CVE-2026-159194 Forgejo (exploited)", "url": "https://codeberg.org/forgejo/forgejo/src/branch/forgejo/release-notes-published/17.0.5.md", "reason": "Codeberg answered 429 for both the 17.0.5 and 15.0.15 release notes; no CERT advisory found"},
+    {"title": "CVE-2026-149358 CAREL boss supervisors (exploited)", "url": "https://cmslr.carel.com/documents/d/global/202673_security_advisory", "reason": "Vendor PDF unreadable through the fetch tool, reading the saved copy was denied by permission settings, CVE record answers 404; no guide from search summaries"},
+    {"title": "PaperCut NG/MF targeted exploitation", "url": "https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/", "reason": "Security bulletin and CVE ids not yet published (fix due 28 December 23:00 UTC)"},
+    {"title": "Adminer pre-authentication RCE (GHSA-ppcf-545x-q33p)", "url": "https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html", "reason": "No CVE ID yet, so no guide can be filed"},
+    {"title": "HaloPSA Halo2Shell", "url": "https://www.huntress.com/blog/halo2shell-halopsa", "reason": "No CVE ID found, so no guide can be filed"},
+    {"title": "CVE-2026-159152 facileManager", "url": "https://github.com/facileManager/facileManager/security/advisories/GHSA-5v84-fh5m-7446", "reason": "GitHub answered 403 in an earlier run; not retried"},
+    {"title": "CVE-2026-137819 Yordam", "url": "https://siberguvenlik.gov.tr/guvenlik-bildirimleri/detay/tr-26-1800", "reason": "No vendor advisory found; notice loaded empty in earlier runs (not retried)"}
+  ],
+  "open_leads": [
+    {"title": "PaperCut NG/MF targeted exploitation: write guide once the security bulletin is out (due 28 December 23:00 UTC)", "url": "https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/", "note": "Earlier runs: fixed releases 26.0.8 and 25.0.15, mitigations and signs of compromise are on the page", "priority": 1},
+    {"title": "CVE-2026-159194 Forgejo: write guide (exploited in December 2026)", "url": "https://codeberg.org/forgejo/forgejo/src/branch/forgejo/release-notes-published/17.0.5.md", "note": "Codeberg answered 429. CVE record gives 15.0.15 and 17.0.5 as fixed", "priority": 1},
+    {"title": "CVE-2026-149358 CAREL boss: write guide (reported actively exploited)", "url": "https://cmslr.carel.com/documents/d/global/202673_security_advisory", "note": "Vendor PDF unreadable in several runs", "priority": 1},
+    {"title": "Duplicate event records stop build.mjs: two ids are stored in both data/events/2026-11 and data/events/2026-12", "url": "", "note": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12 and kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12. Needs a job that may move or remove event files; keep one copy of each after merging sources", "priority": 1},
+    {"title": "HaloPSA Halo2Shell: write guide once a CVE ID is published", "url": "https://www.huntress.com/blog/halo2shell-halopsa", "note": "A search result mentions SecurityWeek coverage of CVE-2026-83548 and CVE-2026-83549 in Halo ITSM; link to Halo2Shell unverified", "priority": 2},
+    {"title": "CVE-2026-159152 facileManager: write guide", "url": "https://github.com/facileManager/facileManager/security/advisories/GHSA-5v84-fh5m-7446", "note": "GitHub answered 403. CVE record gives 6.0.11 as fixed", "priority": 2},
+    {"title": "CVE-2026-76581 WPMU DEV Dashboard second authentication bypass: not on file as an event", "url": "https://patchstack.com/database/wordpress/plugin/wpmudev-updates/vulnerability/wordpress-wpmu-dev-dashboard-plugin-5-0-1-authentication-bypass-to-administrator-via-sso-hmac-canonicalization-confusion-vulnerability", "note": "For a news job to check; seen in search results only", "priority": 2},
+    {"title": "CVE-2026-156569 Webmin: add fixed version once the vendor names one", "url": "https://webmin.com/security/", "note": "Still not listed on 28 December", "priority": 2},
+    {"title": "CVE-2026-126983 SMB: add fixed builds when Microsoft releases the update", "url": "https://msrc.microsoft.com/update-guide/vulnerability/ADV260003", "note": "Checked 28 December: no fixed builds", "priority": 2},
+    {"title": "CVE-2026-154967 YOOtheme: confirm the 4.5 branch fix", "url": "https://yootheme.com/support/yootheme-pro/changelog", "note": "Not found in the part of the changelog read on 28 December", "priority": 3},
+    {"title": "CVE-2026-137819 Yordam: write guide", "url": "https://siberguvenlik.gov.tr/guvenlik-bildirimleri/detay/tr-26-1800", "note": "CVE record gives 22.1 up to but not including 22.5 as affected", "priority": 3},
+    {"title": "CVE-2026-155818 Zbtlink: add fixed firmware and mitigations if the vendor publishes any", "url": "https://www.vulncheck.com/advisories/zbtlink-wg3526-and-z8103ax-webapi-set-wifi-client-unauthenticated-command-injection", "note": "Not retried this run", "priority": 3},
+    {"title": "CVE-2025-54249 Adobe AEM: add fixed versions", "url": "https://helpx.adobe.com/security/products/experience-manager/apsb25-90.html", "note": "Not retried: Adobe has answered 403", "priority": 3},
+    {"title": "CVE-2024-3157 Chrome: replace record-based guide with the vendor post", "url": "https://chromereleases.googleblog.com/2024/04/stable-channel-update-for-desktop_10.html", "note": "Not retried this run", "priority": 3},
+    {"title": "CVE-2026-13403, CVE-2026-107105, CVE-2026-107101 Trellix HX: upgrade guides from the vendor advisory", "url": "https://support.trellix.com/s/article/000015975", "note": "Not retried: vendor answered 403 earlier", "priority": 3}
+  ],
+  "failed_sites": ["codeberg.org (429)", "cmslr.carel.com (PDF unreadable)", "cveawg.mitre.org/api/cve/CVE-2026-149358 (404)", "customercare.evidian.com (only the title loaded)", "advisories.orangecyberdefense.com (only the title loaded)", "papercut.com/kb/Main/security-bulletin-december-2026/ (404, guessed address)"],
+  "notes": "advisory_note: 4 guides written (CVE-2026-145722 and CVE-2026-145723 Systancia; CVE-2026-146670 Evidian and CVE-2026-81735 UI-TARS-desktop from CVE records); Forgejo (429), CAREL (PDF unreadable), PaperCut (bulletin not out), Adminer and HaloPSA (no CVE ID), facileManager (GitHub 403) and Yordam (no vendor advisory) skipped. Every known-exploited entry seen as added since 13 November already has a guide. build.mjs --check FAILED with 2 errors, both the pre-existing duplicate event ids; no guide error was reported. Two shell commands using ls were refused by the worker guard; the file search tool was used instead. One read of a downloaded PDF was denied by permission settings and was not retried."
+}

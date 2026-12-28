@@ -1,11 +1,11 @@
 {
-  "title": "Kinda municipality says business register data leaked in a breach at former supplier Tankbar",
-  "date": "2026-12-28",
-  "date_note": "The day the municipality announced it (Monday, per Corren); the page does not say when the breach happened.",
+  "title": "Breach of Update System business register service hits Swedish municipalities, including Nyköping",
+  "date": "2026-12-23",
+  "date_note": "Fagersta municipality says the intrusion happened or was discovered on 23 December.",
   "category": "incident",
   "severity": 2,
   "status": "confirmed",
-  "org": "Kinda kommun",
+  "org": "Update System",
   "sector": "local government",
   "sectors": {
     "values": [
@@ -18,17 +18,17 @@
     "basis": "stated"
   },
   "country": "Sweden",
-  "place": "Kisa",
-  "lat": 57.987,
-  "lng": 15.634,
-  "pin_type": "victim",
-  "geo_basis": "Kisa, the seat of Kinda municipality",
+  "place": "Sweden",
+  "lat": 59.3293,
+  "lng": 18.0686,
+  "pin_type": "country",
+  "geo_basis": "several Swedish municipalities are affected; pin at the capital",
   "actor": "",
-  "summary": "Sweden's Kinda municipality says personal and company data leaked in a breach at Tankbar, a former supplier that stored its business register, Update System Business, Corren reports. The data includes sole proprietors' personal identity numbers and company information. The municipality has reported the incident to the Swedish Authority for Privacy Protection (IMY).",
-  "plain": "Kinda municipality in Sweden says data about businesses, including sole traders' personal identity numbers, leaked after a break-in at a former supplier.",
-  "exec": "Data held by a former supplier leaked, Kinda municipality says, according to Corren.",
-  "action": "Kinda municipality urges people who have or have had businesses registered there to watch for unexpected emails, calls, links and requests for personal or login details, Corren reports.",
-  "impact": "Personal identity numbers of sole proprietors and company information leaked, according to the municipality.",
+  "summary": "A breach of Update System's business register service affects Swedish municipalities including Nyköping, Fagersta, Arboga and Kinda. Fagersta says the supplier's investigation shows company data was copied, and lists personal identity numbers linked to some sole proprietors among the data concerned. Kinda's register was stored at Tankbar, where the breach occurred, Corren reports. HurBra counts at least nine affected municipalities.",
+  "plain": "Hackers got into a business register service used by several Swedish municipalities. Fagersta says company data was copied.",
+  "exec": "One supplier breach reaches several municipalities; Fagersta says company data was copied.",
+  "action": "Fagersta municipality urges watching for unexpected emails and messages, not giving out passwords or sensitive details by email or phone, and taking particular care with links and attachments from unknown or unexpected senders.",
+  "impact": "Company data was copied, Fagersta says; Nyköping says company and contact details may have been exposed.",
   "products": [
     "Update System Business"
   ],
@@ -36,24 +36,65 @@
   "cves": [],
   "tags": [
     "data-breach",
-    "third-party"
+    "third-party",
+    "supply-chain"
   ],
   "sources": [
+    {
+      "name": "Fagersta kommun",
+      "url": "https://fagersta.se/nyheter/nyheter/2026-12-27-fagersta-kommun-informerar-om-dataintrang-hos-extern-systemleverantor",
+      "published": "2026-12-27",
+      "read_depth": "partial"
+    },
+    {
+      "name": "Arboga kommun",
+      "url": "https://arboga.se/nyheter/2026-12-27-information-om-dataintrang-hos-systemleverantor.html",
+      "published": "2026-12-27",
+      "read_depth": "full"
+    },
+    {
+      "name": "SVT Nyheter",
+      "url": "https://www.svt.se/nyheter/lokalt/sormland/dataintrang-hos-it-leverantor-till-nykopings-kommun",
+      "published": "2026-12-28",
+      "read_depth": "full"
+    },
+    {
+      "name": "Södermanlands Nyheter",
+      "url": "https://www.sn.se/nyheter/nykoping/artikel/dataintrang-hos-update-system-ab-drabbar-nykoping/r0evv29j",
+      "published": "2026-12-28",
+      "read_depth": "full"
+    },
     {
       "name": "Corren",
       "url": "https://www.corren.se/nyheter/kinda-kommun/artikel/kinda-kommun-varnar-efter-dataintrang-hos-tankbar/jvz660pr",
       "published": "2026-12-28",
       "read_depth": "full"
+    },
+    {
+      "name": "HurBra",
+      "url": "https://hurbra.se/dataintrang-update-systems-kommuner-2026/",
+      "published": "2026-12-28",
+      "read_depth": "full"
     }
   ],
-  "source_tier": "established",
+  "evidence": [
+    {
+      "url": "https://fagersta.se/nyheter/nyheter/2026-12-27-fagersta-kommun-informerar-om-dataintrang-hos-extern-systemleverantor",
+      "quote": "Intrånget ska ha inträffat eller upptäckts den 23 december"
+    },
+    {
+      "url": "https://hurbra.se/dataintrang-update-systems-kommuner-2026/",
+      "quote": "går det att identifiera minst nio kommuner"
+    }
+  ],
+  "source_tier": "primary",
   "validation": {
-    "state": "single_source",
-    "checked_at": "2026-12-28T16:39:52Z",
-    "note": "Only Corren was read, relaying the municipality's statement; searches found no second source and the municipality's own notice was not found."
+    "state": "corroborated",
+    "checked_at": "2026-12-28T18:54:00Z",
+    "note": "Notices from Fagersta and Arboga municipalities, and SVT and Södermanlands Nyheter on Nyköping, independently report the supplier breach. Update System's own statement did not load."
   },
   "first_seen": "2026-12-28T16:39:52Z",
-  "updated_at": "2026-12-28T16:45:31Z",
+  "updated_at": "2026-12-28T18:54:00Z",
   "review": {
     "state": "corrected",
     "at": "2026-12-28T16:45:37Z",

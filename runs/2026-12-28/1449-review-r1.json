@@ -1,0 +1,24 @@
+{
+  "job": "reviewer",
+  "started_at": "2026-12-28T14:47:20Z",
+  "finished_at": "2026-12-28T14:48:46Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "reviewed": [
+    {"id": "impro-celojumi-booking-system-breach-2026-12", "verdict": "corrected", "note": "CERT.LV wording was stronger than Apollo.lv. Traveller count stays 'thousands': the notice says 'nepilnu 5000' and the build's qualifier check does not read the Latvian word. The IMPRO page text as fetched shows no posting date; the stored published day was left as it was."},
+    {"id": "anpd-radar-ransomware-incident-notices-brazil-2026-12", "verdict": "corrected", "note": "ANPD is called an Agency, not an authority, on its page."},
+    {"id": "d-link-dcs-6501lh-cve-2026-160176-command-injection-2026-12", "verdict": "passed", "note": "Matches the CVE Program record; duplicate flag is a different product and CVE."}
+  ],
+  "pages_read": [
+    {"url": "https://impro.lv/c_article.php?id=DATU_INCIDENTS_2026", "title": "IMPRO data incident notice", "used_in": "impro-celojumi-booking-system-breach-2026-12"},
+    {"url": "https://www.apollo.lv/8608403/impro-celojumi-rezervaciju-sistema-noticis-drosibas-incidents-krapnieki-turfirmas-varda-izsuta-zinas", "title": "Apollo.lv report on the IMPRO incident", "used_in": "impro-celojumi-booking-system-breach-2026-12"},
+    {"url": "https://www.gov.br/anpd/pt-br/assuntos/noticias/em-meio-ao-aumento-de-incidentes-de-seguranca-anpd-publica-radar-tecnologico-sobre-ataques-ciberneticos", "title": "ANPD ransomware Technology Radar announcement", "used_in": "anpd-radar-ransomware-incident-notices-brazil-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160176", "title": "CVE Program record for CVE-2026-160176", "used_in": "d-link-dcs-6501lh-cve-2026-160176-command-injection-2026-12"}
+  ],
+  "added": [],
+  "updated": ["impro-celojumi-booking-system-breach-2026-12", "anpd-radar-ransomware-incident-notices-brazil-2026-12"],
+  "skipped": [],
+  "open_leads": [],
+  "failed_sites": [],
+  "notes": "One worker guard refusal: a shell loop with a variable inside double quotes; the commands were then run one by one. One 'ls' call was also refused and not retried. Build --check passed. The figure-qualifier check does not recognize Latvian 'nepilnu' (just under), which blocks stating IMPRO's count."
+}

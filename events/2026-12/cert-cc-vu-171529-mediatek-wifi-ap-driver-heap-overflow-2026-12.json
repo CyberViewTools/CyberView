@@ -1,7 +1,8 @@
 {
   "title": "Researcher demonstrates takeover of TP-Link and Asus routers via MediaTek WiFi driver flaw, ComputerBase reports",
-  "date": "2026-12-15",
-  "date_note": "CERT/CC's note is dated 15 December 2026; the page gives no earlier day.",
+  "date": "2026-12-07",
+  "date_note": "MediaTek's December security bulletin, published 7 December and last updated 28 December, lists the CVE; CERT/CC's note followed on 15 December.",
+  "time_basis": "published",
   "category": "vuln",
   "severity": 2,
   "status": "confirmed",
@@ -45,6 +46,12 @@
   "action": "TP-Link advises installing its listed fixed firmware as soon as possible; CERT/CC advises monitoring vendor advisories, updating drivers and placing affected devices behind additional network controls.",
   "sources": [
     {
+      "name": "MediaTek",
+      "url": "https://www.mediatek.com/product-security-bulletin/December-2026",
+      "published": "2026-12-07",
+      "read_depth": "full"
+    },
+    {
       "name": "CERT/CC",
       "url": "https://kb.cert.org/vuls/id/171529",
       "published": "2026-12-15",
@@ -81,15 +88,21 @@
     "note": "28 Dec: CERT/CC, TP-Link's own advisory and ComputerBase each state the fragment-reassembly flaw; the 40C3 talk page (Chaos Computer Club) was also read. 15 Dec:the CVE Program record CVE-2026-79062 (MediaTek as CNA, published 14 Dec) was read; it lists VU#171529 among its references, so the CVE is attached. It describes a heap-based buffer overflow in wlan (possible out-of-bounds write from a missing bounds check) in chipsets MT7613, MT7615, MT7629, MT7915, MT7916, MT7981, MT7986, MT7990, MT7992 and MT7996; CISA's note rates exploitation as none."
   },
   "first_seen": "2026-12-15T15:53:07Z",
-  "updated_at": "2026-12-28T18:39:46Z",
+  "updated_at": "2026-12-28T18:46:17Z",
   "review": {
-    "state": "passed",
-    "at": "2026-12-17T15:23:51Z",
+    "state": "corrected",
+    "at": "2026-12-28T18:46:30Z",
     "first_at": "2026-12-15T15:59:22Z",
-    "note": "Compared date 15 Dec, MediaTek 9 Dec statement, Keenetic 5.2 on 5 Nov, CVE record and advice against CERT/CC note and CVE Program record",
-    "flags": []
+    "note": "date: was 15 December (CERT/CC note), now 7 December, the publication day of the MediaTek December bulletin listing the CVE; bulletin added as a source",
+    "flags": [
+      "source-published-partial"
+    ],
+    "categories": [
+      "date",
+      "source"
+    ]
   },
-  "qa_checked_at": "2026-12-17T15:23:51Z",
+  "qa_checked_at": "2026-12-28T18:46:30Z",
   "cve_meta": [
     {
       "id": "CVE-2026-79062",

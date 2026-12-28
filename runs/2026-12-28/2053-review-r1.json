@@ -1,0 +1,29 @@
+{
+  "job": "review-r1",
+  "started_at": "2026-12-28T20:45:00Z",
+  "finished_at": "2026-12-28T20:53:18Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "pages_read": [
+    {"url": "https://fahrplan.events.ccc.de/congress/2026/fahrplan/event/40c3-3336-a-spacex-odyssey-hacking-the-starlink-user-terminal/", "title": "A SpaceX Odyssey (40C3 schedule)", "used_in": "starlink-user-terminal-hack-claim-ccc-2026-12"},
+    {"url": "https://www.heise.de/news/40C3-Erfolgreicher-Root-Zugriff-auf-Starlink-Nutzerterminal-demonstriert-11572662.html", "title": "heise: Starlink terminal root access", "used_in": "starlink-user-terminal-hack-claim-ccc-2026-12"},
+    {"url": "https://www.notebookcheck.net/Starlink-dish-hacked-by-two-students-over-a-network-cable.1490375.0.html", "title": "Notebookcheck: Starlink dish hacked", "used_in": "starlink-user-terminal-hack-claim-ccc-2026-12"},
+    {"url": "https://status.haloservicesolutions.com/pages/incident/63ef45da7ee94905308a1a4a/6b318584f2a4d403d2308306", "title": "Halo status page incident", "used_in": "halopsa-halo2shell-unauth-rce-hosted-offline-2026-12"},
+    {"url": "https://www.huntress.com/blog/halo2shell-halopsa", "title": "Huntress: Halo2Shell", "used_in": "halopsa-halo2shell-unauth-rce-hosted-offline-2026-12"},
+    {"url": "https://thehackernews.com/2026/12/halo-takes-its-entire-hosted-psa.html", "title": "The Hacker News: Halo takes hosted PSA offline", "used_in": "halopsa-halo2shell-unauth-rce-hosted-offline-2026-12"},
+    {"url": "https://cybersecuritynews.com/halo2shell-zero-day-exploit/", "title": "Cyber Security News: Halo2Shell", "used_in": "halopsa-halo2shell-unauth-rce-hosted-offline-2026-12"},
+    {"url": "https://dailysecurityreview.com/resources/halopsa-restores-hosted-service-after-halo2shell-exploit-release/", "title": "Daily Security Review: HaloPSA restored", "used_in": "halopsa-halo2shell-unauth-rce-hosted-offline-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160245", "title": "CVE Program record CVE-2026-160245", "used_in": "emba-cve-2026-160245-html-report-file-inclusion-2026-12"}
+  ],
+  "reviewed": [
+    {"id": "starlink-user-terminal-hack-claim-ccc-2026-12", "verdict": "passed", "note": "Matches the schedule, heise and Notebookcheck. heise and the schedule show no full publication day, so the source-published-partial warning stays."},
+    {"id": "halopsa-halo2shell-unauth-rce-hosted-offline-2026-12", "verdict": "passed", "note": "Matches the Halo status page and Huntress, quotes included."},
+    {"id": "emba-cve-2026-160245-html-report-file-inclusion-2026-12", "verdict": "corrected", "note": "Affected versions now read up to 2.0.5-ice-edt, as in the CVE record; correction file added."}
+  ],
+  "added": [],
+  "updated": ["emba-cve-2026-160245-html-report-file-inclusion-2026-12"],
+  "skipped": [],
+  "open_leads": [],
+  "failed_sites": [],
+  "notes": "One worker guard refusal: a shell loop with variable expansion; the commands were then run one at a time without expansion. The no-cve-meta flag on the EMBA record is left for the feeds job. build.mjs --check passed."
+}

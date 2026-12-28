@@ -1,0 +1,17 @@
+{"job":"review-r2","started_at":"2026-12-28T02:14:51Z","finished_at":"2026-12-28T02:17:00Z","model":"claude-sonnet-5-6","searches":["Sagrada Família ciberataque ransomware The Gentlemen diciembre 2026"],
+"reviewed":[
+{"id":"claim-thegentlemen-sagrada-familia-2026-12","verdict":"passed","note":"Matches the DeXpose page; search showed no statement or second report about the basilica."},
+{"id":"authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12","verdict":"passed","note":"Matches authentik, VulnCheck and the CVE record; authentik page shows no publication day."},
+{"id":"cu-school-store-app-data-leak-48000-2026-12","verdict":"passed","note":"Figures and both evidence quotes match the Newsis article."}
+],
+"pages_read":[
+{"url":"https://www.dexpose.io/thegentlemen-launches-ransomware-attack-on-sagrada-familia/","title":"DeXpose: TheGentlemen claim on Sagrada Família","used_in":"claim-thegentlemen-sagrada-familia-2026-12"},
+{"url":"https://docs.goauthentik.io/security/advisories/GHSA-55mc-jpww-xm3p/","title":"authentik GHSA-55mc-jpww-xm3p","used_in":"authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12"},
+{"url":"https://www.vulncheck.com/advisories/authentik-before-2026.5.9-and-2026.8.7-authentication-bypass-via-nginx-forward-auth-path-normalization","title":"VulnCheck advisory","used_in":"authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12"},
+{"url":"https://cveawg.mitre.org/api/cve/CVE-2026-160086","title":"CVE Program record CVE-2026-160086","used_in":"authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12"},
+{"url":"https://www.newsis.com/view/NISX20261228_0003925517","title":"Newsis: CU School data leak","used_in":"cu-school-store-app-data-leak-48000-2026-12"}
+],
+"added":[],"updated":[],"skipped":[],
+"open_leads":[],
+"failed_sites":[],
+"notes":"One worker-guard refusal: first command used shell expansion inside double quotes; rerun as plain node calls. node scripts/build.mjs --check first failed only on the duplicate Kaspersky id above, outside the assigned events; reruns at about 02:17 UTC showed no error lines, so it appears another worker resolved it. A later call with redirection was also refused by the guard and not retried."}

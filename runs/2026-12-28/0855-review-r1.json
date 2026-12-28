@@ -1,0 +1,31 @@
+{
+  "job": "reviewer",
+  "started_at": null,
+  "finished_at": "2026-12-28T08:55:35Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "reviewed": [
+    {"id": "claim-n0n-lists-geisinger-2026-12", "verdict": "passed", "note": "Matches the DeXpose page. The possible-duplicate flag is St. Elizabeth Healthcare, a different organization."},
+    {"id": "bengaluru-fintech-unauthorized-payouts-ai-probe-2026-12", "verdict": "passed", "note": "Figures, dates, compromise statement and evidence quotes match Business Today."},
+    {"id": "halopsa-halo2shell-unauth-rce-hosted-offline-2026-12", "verdict": "passed", "note": "Matches the Halo status page, Huntress, The Hacker News and Cyber Security News."},
+    {"id": "vim-six-advisories-9-2-1606-1611-2026-12", "verdict": "passed", "note": "Matches the oss-security post, CVE Program record, The Hacker News and CIRCL."}
+  ],
+  "pages_read": [
+    {"url": "https://www.dexpose.io/n0n-ransomware-group-targets-geisinger/", "title": "DeXpose: n0n claim against Geisinger", "used_in": "claim-n0n-lists-geisinger-2026-12"},
+    {"url": "https://www.businesstoday.in/technology/story/hackers-siphon-off-crores-from-fintech-firms-now-cyber-sleuths-are-tracking-a-new-wave-of-ai-powered-attacks-575919-2026-12-28", "title": "Business Today: fintech payouts", "used_in": "bengaluru-fintech-unauthorized-payouts-ai-probe-2026-12"},
+    {"url": "https://status.haloservicesolutions.com/pages/incident/63ef45da7ee94905308a1a4a/6b318584f2a4d403d2308306", "title": "Halo status page", "used_in": "halopsa-halo2shell-unauth-rce-hosted-offline-2026-12"},
+    {"url": "https://www.huntress.com/blog/halo2shell-halopsa", "title": "Huntress: Halo2Shell", "used_in": "halopsa-halo2shell-unauth-rce-hosted-offline-2026-12"},
+    {"url": "https://thehackernews.com/2026/12/halo-takes-its-entire-hosted-psa.html", "title": "The Hacker News: HaloPSA", "used_in": "halopsa-halo2shell-unauth-rce-hosted-offline-2026-12"},
+    {"url": "https://cybersecuritynews.com/halo2shell-zero-day-exploit/", "title": "Cyber Security News: Halo2Shell", "used_in": "halopsa-halo2shell-unauth-rce-hosted-offline-2026-12"},
+    {"url": "https://seclists.org/oss-sec/2026/q4/1354", "title": "oss-security: Vim advisories", "used_in": "vim-six-advisories-9-2-1606-1611-2026-12"},
+    {"url": "https://www.cve.org/CVERecord?id=CVE-2026-160591", "title": "CVE Program record, read through cveawg.mitre.org", "used_in": "vim-six-advisories-9-2-1606-1611-2026-12"},
+    {"url": "https://thehackernews.com/2026/12/vim-flaw-can-run-commands-when-users.html", "title": "The Hacker News: Vim", "used_in": "vim-six-advisories-9-2-1606-1611-2026-12"},
+    {"url": "https://vulnerability.circl.lu/vuln/debian-cve-2026-160591", "title": "CIRCL: Debian record", "used_in": "vim-six-advisories-9-2-1606-1611-2026-12"}
+  ],
+  "added": [],
+  "updated": [],
+  "skipped": [],
+  "open_leads": [],
+  "failed_sites": [],
+  "notes": "build.mjs --check passed (6774 events valid; hygiene warnings are on other events apart from the Geisinger possible-duplicate flag). One refused call: a shell loop over the event ids was blocked by the worker guard (expansion inside double quotes); replaced with separate plain script calls. Page reads returned summaries with short exact quotes, so evidence quotes were checked sentence by sentence. Start time was not recorded."
+}

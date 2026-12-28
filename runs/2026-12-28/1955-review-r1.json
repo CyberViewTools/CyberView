@@ -1,0 +1,37 @@
+{
+ "job": "reviewer",
+ "started_at": "2026-12-28T19:54:34Z",
+ "finished_at": "2026-12-28T19:55:14Z",
+ "model": "claude-sonnet-5-6",
+ "searches": [],
+ "reviewed": [
+  {"id": "greensboro-water-bill-vendor-csg-cyber-incident-2026-12", "verdict": "passed", "note": "Matches both WXII articles and Rhino Times; the 25,000 evidence quote is on the page."},
+  {"id": "rocket-rte-web-cve-2026-155261-exploited-2026-12", "verdict": "corrected", "note": "action advice: added the Web Deployment Manager 10.3.1.5 upgrade; exec now names RTE Web customers."},
+  {"id": "sonicwall-sma1000-auth-bypass-cve-2026-152654-2026-12", "verdict": "passed", "note": "Versions, listing and due dates match the CISA feed, CVE record, The Hacker News and Security NEXT. The date stays at the CVE publication day (17 December), as date_note explains."},
+  {"id": "klm-uniform-supplier-staff-data-breach-2026-12", "verdict": "passed", "note": "Matches NL Times, ANP, Ladevi and aeroTELEGRAPH."}
+ ],
+ "pages_read": [
+  {"url": "https://www.wxii12.com/article/greensboro-water-bills-cybersecurity-incident/74745284", "title": "WXII: Greensboro water bills cybersecurity incident", "used_in": ["greensboro-water-bill-vendor-csg-cyber-incident-2026-12"]},
+  {"url": "https://www.wxii12.com/article/greensboro-water-billing-csg-cyber-incident-update/74763242", "title": "WXII: water bill relief after CSG incident", "used_in": ["greensboro-water-bill-vendor-csg-cyber-incident-2026-12"]},
+  {"url": "https://www.rhinotimes.com/news/cyberattack-leaves-thousands-of-greensboro-water-bills-in-limbo/", "title": "Rhino Times: Greensboro water bills in limbo", "used_in": ["greensboro-water-bill-vendor-csg-cyber-incident-2026-12"]},
+  {"url": "https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog", "title": "CISA adds three known exploited vulnerabilities", "used_in": ["rocket-rte-web-cve-2026-155261-exploited-2026-12"]},
+  {"url": "https://community.rocketsoftware.com/rocket-host-access-24/rocket-te-web-rte-web-and-rocket-web-deployment-manager-wdm-security-vulnerability-36712", "title": "Rocket Software: CVE-2026-155261 update", "used_in": ["rocket-rte-web-cve-2026-155261-exploited-2026-12"]},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-155261", "title": "CVE Program record CVE-2026-155261", "used_in": ["rocket-rte-web-cve-2026-155261-exploited-2026-12"]},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-152654", "title": "CVE Program record CVE-2026-152654", "used_in": ["sonicwall-sma1000-auth-bypass-cve-2026-152654-2026-12"]},
+  {"url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json", "title": "CISA KEV feed", "used_in": ["sonicwall-sma1000-auth-bypass-cve-2026-152654-2026-12"]},
+  {"url": "https://thehackernews.com/2026/12/sonicwall-warns-of-suspected.html", "title": "The Hacker News: SonicWall warns of suspected exploitation", "used_in": ["sonicwall-sma1000-auth-bypass-cve-2026-152654-2026-12"]},
+  {"url": "https://www.security-next.com/194436", "title": "Security NEXT: SonicWall SMA 1000", "used_in": ["sonicwall-sma1000-auth-bypass-cve-2026-152654-2026-12"]},
+  {"url": "https://nltimes.nl/2026/12/25/hackers-steal-klm-employees-personal-information-data-breach", "title": "NL Times: KLM employee data", "used_in": ["klm-uniform-supplier-staff-data-breach-2026-12"]},
+  {"url": "https://haarlemmermeer.nieuws.nl/schiphol/gegevens-klm-personeel-buitgemaakt-door-hack-bij-leverancier", "title": "Haarlemmermeer Nieuws (ANP): KLM staff data", "used_in": ["klm-uniform-supplier-staff-data-breach-2026-12"]},
+  {"url": "https://mexico.ladevi.info/transporte/companias-aereas/klm-sufre-ciberataque-roban-datos-30000-empleados-air-france-klm-n111041", "title": "Ladevi: KLM cyberattack", "used_in": ["klm-uniform-supplier-staff-data-breach-2026-12"]},
+  {"url": "https://www.aerotelegraph.com/ticker/datendiebstahl-bei-uniformlieferanten-klm-fordert-30000-mitarbeitende-zum/re4qt02", "title": "aeroTELEGRAPH: data theft at KLM uniform supplier", "used_in": ["klm-uniform-supplier-staff-data-breach-2026-12"]}
+ ],
+ "added": [],
+ "updated": ["rocket-rte-web-cve-2026-155261-exploited-2026-12"],
+ "skipped": [],
+ "open_leads": [
+  {"title": "Build check fails on ccc-40c3-mailing-list-archive-leak-hyperkitty-2026-12", "url": "", "note": "node scripts/build.mjs --check: figure-no-evidence, '1,949' in summary is in no evidence quote. Not in reviewer 1's assignment, so not edited.", "priority": "high"}
+ ],
+ "failed_sites": [],
+ "notes": "build.mjs --check did not pass: one error, on an event outside this assignment (see open_leads). validate.mjs reported no problems on the corrected Rocket event; its only remaining flag is no-cve-meta, which the feeds job fills. started_at is the first clock reading taken in this run, not the moment the run began."
+}

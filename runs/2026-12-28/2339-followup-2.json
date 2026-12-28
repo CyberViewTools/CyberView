@@ -1,0 +1,58 @@
+{
+  "job": "followup",
+  "started_at": "2026-12-28T23:39:16Z",
+  "finished_at": "2026-12-28T23:40:40Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "CVE-2026-155832 NocoBase plugin-block-template privilege escalation",
+    "CAREL boss CVE-2026-149358 exploited advisory"
+  ],
+  "pages_read": [
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-155832",
+      "title": "CVE Program record CVE-2026-155832",
+      "used_in": "nocobase-block-template-cve-2026-155832-privilege-escalation-2026-12"
+    },
+    {
+      "url": "https://securityonline.info/carel-boss-vulnerability-cve-2026-149358/",
+      "title": "CAREL boss vulnerability CVE-2026-149358",
+      "used_in": "carel-boss-supervisors-weak-credentials-cve-2026-149358-exploited-2026-12"
+    },
+    {
+      "url": "https://www.rescana.com/post/carel-boss-cve-2026-149358-predictable-service-account-credentials-exploited-upgrade-now",
+      "title": "CAREL boss CVE-2026-149358 (Rescana)",
+      "used_in": ""
+    },
+    {
+      "url": "https://cmslr.carel.com/documents/d/global/202673_security_advisory",
+      "title": "CAREL security advisory (PDF, text not decoded)",
+      "used_in": ""
+    }
+  ],
+  "added": [],
+  "updated": [
+    "carel-boss-supervisors-weak-credentials-cve-2026-149358-exploited-2026-12"
+  ],
+  "unchanged_checked": [
+    {
+      "id": "nocobase-block-template-cve-2026-155832-privilege-escalation-2026-12",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-155832"
+    }
+  ],
+  "unfinished": [],
+  "skipped": [],
+  "open_leads": [
+    {
+      "title": "CAREL security advisory 26073 (vendor original)",
+      "url": "https://cmslr.carel.com/documents/d/global/202673_security_advisory",
+      "note": "PDF text could not be decoded by WebFetch and reading the saved file was denied; cite it once its text can be read.",
+      "priority": "low"
+    }
+  ],
+  "failed_sites": [
+    "https://github.com/nocobase/nocobase/releases/tag/v2.2.59 (403)"
+  ],
+  "notes": "NocoBase: CVE record updated 28 December, same versions and facts; CISA SSVC data in it lists exploitation as none. GitHub release page answered 403, not retried or worked around. CAREL: added SecurityOnline, which quotes CAREL's own advisory on November exploitation and on release 2.x not being affected; no correction file, no stored fact was wrong. Refused calls: a 'node -e' filter on the stories list (worker guard; listed the stories with plain fuse.mjs list instead), and reading the saved CAREL PDF (directory denied by permission settings; left unread). node scripts/build.mjs fails on an event outside this assignment, events/2026-12/china-payment-firms-ai-assisted-direct-bank-link-breach-2026-12.json (figure-no-evidence for more than 18 million; figure-qualifier for more than 400); not changed here. The CAREL event passes validate.mjs and has no review flags.",
+  "worker_role": "followup",
+  "worker_model": "sonnet"
+}

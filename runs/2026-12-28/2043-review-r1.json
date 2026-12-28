@@ -1,0 +1,34 @@
+{
+  "job": "review-r1",
+  "started_at": "2026-12-28T20:36:00Z",
+  "finished_at": "2026-12-28T20:43:02Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "reviewed": [
+    {"id": "wyoming-governor-state-of-emergency-cyberattacks-2026-12", "verdict": "passed", "note": "Date, declaration, National Guard, four listed dates and evidence quote match SVI-NEWS, Wyoming Public Media and Cowboy State Daily."},
+    {"id": "kansas-unemployment-portal-offline-2026-12", "verdict": "corrected", "note": "action advice, stronger than the source: backdating applies to people who could not file while offline; exec now says new claims. Correction file added."},
+    {"id": "france-dgfip-cadastre-gouv-fr-data-theft-2026-12", "verdict": "passed", "note": "Title, date, statement and evidence quote match franceinfo."},
+    {"id": "ipsos-global-news-poll-canadians-cash-cyberattack-2026-12", "verdict": "corrected", "note": "Out of scope: consumer poll about keeping cash, not research about attacks."}
+  ],
+  "pages_read": [
+    {"url": "https://svinews.com/2026/highlight/126019/governor-gordon-announces-state-of-emergency-designation-following-cyber-attacks/", "title": "SVI-NEWS: Wyoming state of emergency", "used_in": "wyoming-governor-state-of-emergency-cyberattacks-2026-12"},
+    {"url": "https://www.wyomingpublicmedia.org/politics-government/2026-12-28/gordon-declares-state-of-emergency-over-cyberattacks", "title": "Wyoming Public Media: state of emergency", "used_in": "wyoming-governor-state-of-emergency-cyberattacks-2026-12"},
+    {"url": "https://cowboystatedaily.com/2026/12/28/wyoming-declares-state-of-emergency-over-cyberattacks-puts-national-guard-on-call/", "title": "Cowboy State Daily: state of emergency", "used_in": "wyoming-governor-state-of-emergency-cyberattacks-2026-12"},
+    {"url": "https://www.franceinfo.fr/internet/securite-sur-internet/cyberattaques/le-site-des-donnees-cadastrales-victime-d-une-cyberattaque_8347592.html", "title": "franceinfo: cadastre site cyberattack", "used_in": "france-dgfip-cadastre-gouv-fr-data-theft-2026-12"},
+    {"url": "https://globalnews.ca/news/12207731/cash-on-hand-cyberattack-polling/", "title": "Global News: cash on hand poll", "used_in": "ipsos-global-news-poll-canadians-cash-cyberattack-2026-12"},
+    {"url": "https://www.kctv5.com/2026/12/28/phone-access-returns-kansas-unemployment-claims-after-cyberattack/", "title": "KCTV5: phone claims return", "used_in": "kansas-unemployment-portal-offline-2026-12"},
+    {"url": "https://www.kwch.com/2026/12/28/kansas-department-labor-resumes-unemployment-claim-filing-by-phone-after-cyberattack/", "title": "KWCH: phone filing resumes", "used_in": "kansas-unemployment-portal-offline-2026-12"},
+    {"url": "https://www.kmbc.com/article/kansas-cyber-attack-disaster-declaration/74763029", "title": "KMBC: disaster declaration", "used_in": "kansas-unemployment-portal-offline-2026-12"},
+    {"url": "https://www.wibw.com/2026/12/21/kdol-personal-information-may-have-been-accessed-ai-driven-cyberattack/", "title": "WIBW: personal information accessed", "used_in": "kansas-unemployment-portal-offline-2026-12"},
+    {"url": "https://littleapplepost.com/posts/9a0ee8ff-e563-4401-bb0b-e4ea5bb85fe6", "title": "Little Apple Post: governor's order", "used_in": "kansas-unemployment-portal-offline-2026-12"},
+    {"url": "https://www.gbtribune.com/news/local-news/kdol-announces-outage-of-unemployment-insurance-system/", "title": "Great Bend Tribune: KDOL outage", "used_in": "kansas-unemployment-portal-offline-2026-12"}
+  ],
+  "added": [],
+  "updated": ["kansas-unemployment-portal-offline-2026-12", "ipsos-global-news-poll-canadians-cash-cyberattack-2026-12"],
+  "skipped": [],
+  "open_leads": [
+    {"title": "Build check fails on maine-unemployment-portal-offline-precaution-2026-12", "url": "", "note": "figure-no-evidence: the figure 14 in the summary is in no evidence quote. Not in this reviewer's assignment, so it was not changed.", "priority": "high"}
+  ],
+  "failed_sites": [],
+  "notes": "node scripts/build.mjs --check failed with one error on an event outside this assignment (maine-unemployment-portal-offline-precaution-2026-12); the four assigned events validate cleanly. The worker guard refused two commands for quoting (a loop with expansion in double quotes, and one verdict note with an apostrophe, retried once with plainer wording). Page text was read through WebFetch, which returns short quoted extracts rather than full pages."
+}

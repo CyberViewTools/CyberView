@@ -1,0 +1,29 @@
+{
+  "job": "review-r1",
+  "started_at": "2026-12-28T04:21:00Z",
+  "finished_at": "2026-12-28T04:23:30Z",
+  "model": "claude-sonnet-5-6",
+  "searches": ["\"Forecasting a shifting horizon\" Kaspersky outlines key AI cybersecurity trends for 2027"],
+  "reviewed": [
+    {"id": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12", "verdict": "passed", "note": "Matches the authentik advisory, VulnCheck and the CVE record; the authentik page shows no publication day."},
+    {"id": "cverc-china-ai-dev-environment-trojan-2026-12", "verdict": "passed", "note": "Matches the CVERC warning and the Sina News relay; 18 browsers quote found."},
+    {"id": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12", "verdict": "flagged", "note": "Source unreachable: Kaspersky press release gave too many redirects. ITWelt and La Estrella de Panama read, no error found against ITWelt."}
+  ],
+  "pages_read": [
+    {"url": "https://docs.goauthentik.io/security/advisories/GHSA-55mc-jpww-xm3p/", "title": "authentik advisory GHSA-55mc-jpww-xm3p", "used_in": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12"},
+    {"url": "https://www.vulncheck.com/advisories/authentik-before-2026.5.9-and-2026.8.7-authentication-bypass-via-nginx-forward-auth-path-normalization", "title": "VulnCheck authentik advisory", "used_in": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160086", "title": "CVE Program record CVE-2026-160086", "used_in": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12"},
+    {"url": "https://www.cverc.org.cn/head/zhaiyao/news20261228-fhxmmbd.htm", "title": "CVERC warning on AI development environment Trojan", "used_in": "cverc-china-ai-dev-environment-trojan-2026-12"},
+    {"url": "https://news.sina.com.cn/o/2026-12-28/doc-inkfrzym5294203.shtml", "title": "Sina News relay of CCTV News on the Trojan", "used_in": "cverc-china-ai-dev-environment-trojan-2026-12"},
+    {"url": "https://itwelt.at/news/cybersicherheitstrends-2027-ki-erleichtert-cyberangriffe-und-erschwert-das-schwachstellenmanagement/", "title": "ITWelt on Kaspersky 2027 forecast", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"},
+    {"url": "https://www.laestrella.com.pa/economia/ciberataques-por-encargo-en-2027-los-hackers-podrian-delegar-el-golpe-a-la-ia-AC28193157", "title": "La Estrella de Panama on Kaspersky 2027 forecast", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"}
+  ],
+  "added": [],
+  "updated": [],
+  "skipped": [],
+  "open_leads": [
+    {"title": "Recheck the Kaspersky 2027 AI forecast press release", "url": "https://www.kaspersky.com/about/press-releases/forecasting-a-shifting-horizon-kaspersky-outlines-key-ai-cybersecurity-trends-for-2027", "note": "Did not load in this run (too many redirects); an earlier review reported it loaded after several errors.", "priority": 3}
+  ],
+  "failed_sites": ["www.kaspersky.com (too many redirects)", "kaspersky.com (too many redirects)"],
+  "notes": "The worker guard refused one Bash call that contained a redirection (a stray no-op chained before the two pass commands). The redirection was not retried; the two review.mjs pass commands were then run on their own. The retry waits of 60 s and 120 s could not be timed; retries were spread across turns. build.mjs --check passed (6737 events valid)."
+}

@@ -1,0 +1,32 @@
+{
+  "job": "review-r2",
+  "started_at": "2026-12-28T17:50:00Z",
+  "finished_at": "2026-12-28T17:52:00Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "reviewed": [
+    {"id": "systancia-cyberelements-cve-2026-145722-exploited-2026-12", "verdict": "passed", "note": "Matches the Systancia advisory, both CVE records and Brandefense. The exploitation statement is from Orange Cyberdefense, the assigner of both records; CISA SSVC in them shows exploitation as none."},
+    {"id": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12", "verdict": "passed", "note": "Matches the Kaspersky press release, ITWelt (including the expert fields) and La Estrella de Panama."},
+    {"id": "vandalia-ohio-cybersecurity-event-2026-12", "verdict": "passed", "note": "Matches the city notice, WHIO and WYSO."}
+  ],
+  "pages_read": [
+    {"url": "https://www.systancia.com/cstd-rce-pre-authentifiee-avec-elevation-de-privilege-pour-les-produits-cyberelements-gate-et-cyberelements-cleanroom/", "title": "Systancia advisory", "used_in": "systancia-cyberelements-cve-2026-145722-exploited-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-145722", "title": "CVE record CVE-2026-145722", "used_in": "systancia-cyberelements-cve-2026-145722-exploited-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-145723", "title": "CVE record CVE-2026-145723", "used_in": "systancia-cyberelements-cve-2026-145722-exploited-2026-12"},
+    {"url": "https://brandefense.io/security-news/systancia-cyberelements-rce/", "title": "Brandefense on Systancia CyberElements", "used_in": "systancia-cyberelements-cve-2026-145722-exploited-2026-12"},
+    {"url": "https://www.kaspersky.com/about/press-releases/forecasting-a-shifting-horizon-kaspersky-outlines-key-ai-cybersecurity-trends-for-2027", "title": "Kaspersky press release on 2027 AI trends", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"},
+    {"url": "https://itwelt.at/news/cybersicherheitstrends-2027-ki-erleichtert-cyberangriffe-und-erschwert-das-schwachstellenmanagement/", "title": "ITWelt on 2027 trends", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"},
+    {"url": "https://www.laestrella.com.pa/economia/ciberataques-por-encargo-en-2027-los-hackers-podrian-delegar-el-golpe-a-la-ia-AC28193157", "title": "La Estrella de Panama on 2027 trends", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"},
+    {"url": "https://www.vandaliaohio.org/CivicAlerts.aspx?AID=1171", "title": "City of Vandalia notice", "used_in": "vandalia-ohio-cybersecurity-event-2026-12"},
+    {"url": "https://www.whio.com/news/local/city-vandalia-hit-by-cybersecurity-event/OGF4LKWYCVAARHOWDQVCHDB3UM/", "title": "WHIO on Vandalia", "used_in": "vandalia-ohio-cybersecurity-event-2026-12"},
+    {"url": "https://www.wyso.org/government-politics-news/2026-12-28/vandalia-investing-cybersecurity-incident-on-its-computer-systems", "title": "WYSO on Vandalia", "used_in": "vandalia-ohio-cybersecurity-event-2026-12"}
+  ],
+  "added": [],
+  "updated": [],
+  "skipped": [],
+  "open_leads": [
+    {"title": "Build check fails: authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12 is stored twice", "url": "", "note": "Present in both data/events/2026-11 and data/events/2026-12. Not in this reviewer's assignment, so left unchanged. Needs the two files reconciled into the month of the event's date.", "priority": "high"}
+  ],
+  "failed_sites": ["https://advisories.orangecyberdefense.com/advisories/171 (loaded with a title only; not a source of the record)"],
+  "notes": "node scripts/build.mjs --check did not pass: one error, the duplicated authentik event id, unrelated to the three assigned events. The first command was refused by the worker guard (expansion inside double quotes in a loop) and was not retried in that form."
+}

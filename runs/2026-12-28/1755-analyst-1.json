@@ -1,0 +1,38 @@
+{
+  "job": "analyst-1",
+  "started_at": "2026-12-28T17:52:39Z",
+  "finished_at": "2026-12-28T17:55:34Z",
+  "model": "claude-opus-5-6",
+  "searches": [
+    "CVE-2026-145722 CVE-2026-145723 Systancia CyberElements Gate Cleanroom CERT-FR exploited",
+    "CVE-2026-81735 UI-TARS-desktop agent-infra MCP server exploited",
+    "Systancia CyberElements Gate Cleanroom vulnerability Login Sécurité Orange Cyberdefense exploited December 2026",
+    "VulnCheck canary UI-TARS MCP server CVE-2026-81735 exploitation observed December 2026",
+    "Systancia LastDisco vulnérabilité cyberelements Gate Cleanroom Mediation Controller correctif juillet 2026",
+    "Login Sécurité VILLELLA VILLAEYS Systancia IPdiva vulnérabilité blog",
+    "CISA vulnerability summary week of August 24 2026 bulletin UI-TARS-desktop CVE-2026-81735"
+  ],
+  "pages_read": [
+    { "url": "https://www.systancia.com/cstd-rce-pre-authentifiee-avec-elevation-de-privilege-pour-les-produits-cyberelements-gate-et-cyberelements-cleanroom/", "title": "Systancia advisory: pre-login code execution with privilege escalation", "used_in": "CVE-2026-145722, CVE-2026-145723" },
+    { "url": "https://cveawg.mitre.org/api/cve/CVE-2026-145722", "title": "CVE Program record", "used_in": "CVE-2026-145722, CVE-2026-145723" },
+    { "url": "https://cveawg.mitre.org/api/cve/CVE-2026-145723", "title": "CVE Program record", "used_in": "CVE-2026-145722, CVE-2026-145723" },
+    { "url": "https://brandefense.io/security-news/systancia-cyberelements-rce/", "title": "Brandefense on the Systancia flaws", "used_in": "CVE-2026-145722, CVE-2026-145723" },
+    { "url": "https://hol.org/blog/systancia-cyberelements-145722-rce", "title": "HOL on the Systancia flaws", "used_in": "CVE-2026-145722, CVE-2026-145723" },
+    { "url": "https://cveawg.mitre.org/api/cve/CVE-2026-81735", "title": "CVE Program record", "used_in": "CVE-2026-81735" },
+    { "url": "https://www.cisa.gov/news-events/bulletins/sb26-243", "title": "CISA Vulnerability Summary for the Week of August 24, 2026 (first part, with this flaw's entry)", "used_in": "CVE-2026-81735" },
+    { "url": "https://pluto.security/blog/cvss-10-in-bytedance/", "title": "Pluto Security on UI-TARS MCP servers", "used_in": "CVE-2026-81735" },
+    { "url": "https://www.vulncheck.com/advisories/ui-tars-desktop-agent-infra-mcp-servers-bind-every-interface-without-authentication-exposing-arbitrary-command-execution", "title": "VulnCheck advisory", "used_in": "CVE-2026-81735" },
+    { "url": "https://docs.vulncheck.com/initial-access/2026-09-25", "title": "VulnCheck Initial Access, 25 Sep 2026", "used_in": "CVE-2026-81735" },
+    { "url": "https://cve.cat/CVE-2026-81735/", "title": "cve.cat entry", "used_in": "CVE-2026-81735" }
+  ],
+  "added": ["CVE-2026-145722", "CVE-2026-145723", "CVE-2026-81735"],
+  "updated": [],
+  "skipped": [],
+  "open_leads": [
+    { "title": "Orange Cyberdefense advisories 171 and 172 on the Systancia flaws", "url": "https://advisories.orangecyberdefense.com/advisories/171", "note": "Loaded with a title only. They are the cited basis for exploitation in the wild and may hold a timeline or detection advice.", "priority": "high" },
+    { "title": "Systancia LastDisco patch guide, July 2026", "url": "https://www.systancia.com/download/37857/?version=fr", "note": "The PDF text could not be read. Search results describe an earlier patch for on-premises Gate and Cleanroom servers. No link to the two CVEs was confirmed, so it is not mentioned in the analyses.", "priority": "medium" },
+    { "title": "ByteDance fix, pull request 1918", "url": "https://github.com/bytedance/UI-TARS-desktop/pull/1918", "note": "Refused our reader (403). Merge date and archive status rest on Pluto Security and cve.cat.", "priority": "low" }
+  ],
+  "failed_sites": ["advisories.orangecyberdefense.com (title only)", "github.com (403)", "npmjs.com (403)", "incibe.es (error page)", "cve.cert.hr (proxy refused the connection)"],
+  "notes": "NOT RUN: node scripts/analyst.mjs check. The worker guard refused it because analyst.mjs is not on the list of worker scripts, and it was not tried another way. The three files were compared by hand and by text search with the length, count and wording rules in scripts/lib/validate.mjs, and no problem was found. The script that commits should run the check. MODEL FIELD: the job text says to write claude-opus-5-5, but this run was made by claude-opus-5-6, so the files name the model that really wrote them. ByteDance has no advisory we could find, so that analysis rests on CISA's weekly bulletin with medium confidence. Exploitation of the Systancia flaws rests on the CVE records and coverage of Orange Cyberdefense; CISA's assessment in the same records lists none."
+}

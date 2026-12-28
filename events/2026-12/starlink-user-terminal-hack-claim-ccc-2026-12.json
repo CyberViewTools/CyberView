@@ -1,5 +1,5 @@
 {
-  "title": "Researchers claim a full hack of the Starlink user terminal from its local network",
+  "title": "Researchers claim a root hack of the Starlink user terminal and say SpaceX fixed the flaw",
   "date": "2026-12-27",
   "date_note": "Day the research was presented at the Chaos Communication Congress, Sunday 27 December, per the congress schedule.",
   "category": "vuln",
@@ -8,9 +8,7 @@
   "org": "SpaceX (Starlink)",
   "sector": "satellite internet",
   "sectors": {
-    "values": [
-      "communications"
-    ],
+    "values": ["communications"],
     "basis": "stated"
   },
   "surface": {
@@ -24,21 +22,14 @@
   "geo_basis": "Hamburg, where the research was presented",
   "pin_type": "researcher",
   "actor": "",
-  "summary": "Researchers say in their Chaos Communication Congress talk abstract that they got root access on a Starlink user terminal, needing only access to its local network. A MeinBezirk community post names them as TU Wien students Georg Felber and Johannes Berndorfer and says they reported it to SpaceX, which took security measures and paid an undisclosed reward. The post says the demonstrated attack required local network access.",
-  "plain": "Researchers say they took over a Starlink dish's system from the local network it serves. A community news post says they told SpaceX, which took security measures.",
-  "exec": "Researchers report that someone on the local network could take over a Starlink terminal; a community post says SpaceX took security measures.",
+  "summary": "Researchers Georg Felber and Johannes Berndorfer demonstrated a claimed root hack of a Starlink user terminal at the Chaos Communication Congress, heise reports. The attack needs no physical access, only access to the terminal's local network. They informed SpaceX in March 2026, and Berndorfer says SpaceX fixed the reported flaw, CVE-2026-90478, the same day, according to heise.",
+  "plain": "Researchers showed what they say is a takeover of a Starlink dish's system from its local network. One of them says SpaceX fixed the reported flaw.",
+  "exec": "Researchers claim someone on the local network could take over a Starlink terminal; one says SpaceX fixed the reported flaw, heise reports.",
   "action": "No action needed; for awareness.",
-  "products": [
-    "Starlink user terminal"
-  ],
-  "attack": [
-    "remote code execution",
-    "privilege escalation"
-  ],
-  "cves": [],
-  "tags": [
-    "rce"
-  ],
+  "products": ["Starlink user terminal"],
+  "attack": ["remote code execution", "privilege escalation"],
+  "cves": ["CVE-2026-90478"],
+  "tags": ["rce"],
   "sources": [
     {
       "name": "Chaos Communication Congress schedule",
@@ -46,28 +37,21 @@
       "read_depth": "summary"
     },
     {
-      "name": "MeinBezirk (community post)",
-      "url": "https://www.meinbezirk.at/wien/c-regionauten-community/starlink-gehackt-die-schattenseiten_a9091512",
-      "published": "2026-12-27",
+      "name": "heise Security",
+      "url": "https://www.heise.de/news/40C3-Erfolgreicher-Root-Zugriff-auf-Starlink-Nutzerterminal-demonstriert-11572662.html",
       "read_depth": "summary"
     }
+  ],
+  "evidence": [
+    {"url": "https://www.heise.de/news/40C3-Erfolgreicher-Root-Zugriff-auf-Starlink-Nutzerterminal-demonstriert-11572662.html", "quote": "Bereits im März 2026 hatte Gerfalk SpaceX über ihre Ergebnisse informiert."},
+    {"url": "https://www.heise.de/news/40C3-Erfolgreicher-Root-Zugriff-auf-Starlink-Nutzerterminal-demonstriert-11572662.html", "quote": "Laut Berndorfer behob SpaceX die gemeldete Schwachstelle (CVE-2026-90478) noch am selben Tag."}
   ],
   "source_tier": "established",
   "validation": {
     "state": "unconfirmed_claim",
-    "checked_at": "2026-12-27T20:19:39Z",
-    "note": "The claim rests on the researchers' own talk abstract and a MeinBezirk community post. No SpaceX statement was read. Two searches found no other report of this work; the Futurezone article answered 403 and the Vorarlberger Nachrichten article is paywalled."
+    "checked_at": "2026-12-28T17:51:07Z",
+    "note": "The hack and the fix rest on the researchers' talk, as reported by heise. No SpaceX statement was read, and the CVE Program record for CVE-2026-90478 answered 404."
   },
   "first_seen": "2026-12-27T20:19:39Z",
-  "updated_at": "2026-12-27T20:19:39Z",
-  "review": {
-    "state": "passed",
-    "at": "2026-12-27T20:26:31Z",
-    "first_at": "2026-12-27T20:26:31Z",
-    "note": "compared scope, claim wording, local network access, names, SpaceX mitigations, talk date, claimed status and severity 1 with the CCC schedule abstract and the MeinBezirk community post. The schedule page gives no publication day",
-    "flags": [
-      "source-published-partial"
-    ]
-  },
-  "qa_checked_at": "2026-12-27T20:26:31Z"
+  "updated_at": "2026-12-28T17:51:07Z"
 }

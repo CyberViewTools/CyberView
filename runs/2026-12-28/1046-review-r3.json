@@ -1,0 +1,33 @@
+{
+  "job": "review-r3",
+  "started_at": "2026-12-28T10:40:00Z",
+  "finished_at": "2026-12-28T10:46:00Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "reviewed": [
+    {"id": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12", "verdict": "passed", "note": "Matches the authentik advisory, VulnCheck and the CVE record."},
+    {"id": "flask-cors-origin-bypass-cve-2026-160572-2026-12", "verdict": "corrected", "note": "Status claimed, severity 1, unconfirmed_claim, title says claim; removed 'popular' from plain. Correction file added."},
+    {"id": "korea-labour-ministry-12-agencies-data-protection-inspection-2026-12", "verdict": "passed", "note": "Matches Herald Business, Newspim and Daily Security, evidence quotes included."},
+    {"id": "croatia-tax-refund-sms-phishing-cert-hr-2026-12", "verdict": "passed", "note": "Matches the CERT.hr warning."}
+  ],
+  "pages_read": [
+    {"url": "https://docs.goauthentik.io/security/advisories/GHSA-55mc-jpww-xm3p/", "title": "authentik advisory GHSA-55mc-jpww-xm3p", "used_in": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12"},
+    {"url": "https://www.vulncheck.com/advisories/authentik-before-2026.5.9-and-2026.8.7-authentication-bypass-via-nginx-forward-auth-path-normalization", "title": "VulnCheck authentik advisory", "used_in": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160086", "title": "CVE record CVE-2026-160086", "used_in": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12"},
+    {"url": "https://www.vulncheck.com/advisories/flask-cors-through-6.0.5-cors-origin-bypass-via-unanchored-regex-match", "title": "VulnCheck Flask-CORS advisory", "used_in": "flask-cors-origin-bypass-cve-2026-160572-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160572", "title": "CVE record CVE-2026-160572", "used_in": "flask-cors-origin-bypass-cve-2026-160572-2026-12"},
+    {"url": "https://security-tracker.debian.org/tracker/CVE-2026-160572", "title": "Debian tracker CVE-2026-160572", "used_in": "flask-cors-origin-bypass-cve-2026-160572-2026-12"},
+    {"url": "https://biz.heraldcorp.com/article/10981835", "title": "Herald Business", "used_in": "korea-labour-ministry-12-agencies-data-protection-inspection-2026-12"},
+    {"url": "https://www.newspim.com/news/view/20261228000775", "title": "Newspim", "used_in": "korea-labour-ministry-12-agencies-data-protection-inspection-2026-12"},
+    {"url": "https://www.dailysecu.com/news/articleView.html?idxno=210567", "title": "Daily Security", "used_in": "korea-labour-ministry-12-agencies-data-protection-inspection-2026-12"},
+    {"url": "https://cert.hr/novosti/oprez-lazne-sms-poruke-o-povratu-poreza/", "title": "CERT.hr warning on fake tax refund texts", "used_in": "croatia-tax-refund-sms-phishing-cert-hr-2026-12"}
+  ],
+  "added": [],
+  "updated": ["flask-cors-origin-bypass-cve-2026-160572-2026-12"],
+  "skipped": [],
+  "open_leads": [
+    {"title": "Flask-CORS CVE-2026-160572: maintainer confirmation", "url": "https://github.com/corydolphin/flask-cors/issues/417", "note": "No project statement read (the event's note records that GitHub answered 403). The CVE record gives 24 November as an earlier public date; the event is dated 27 December.", "priority": 3}
+  ],
+  "failed_sites": [],
+  "notes": "One call using a shell loop was refused by the worker guard (expansion inside double quotes); the commands were then run one by one. build.mjs --check passed."
+}

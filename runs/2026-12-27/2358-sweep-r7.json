@@ -1,0 +1,59 @@
+{
+  "job": "sweep-r7",
+  "started_at": "2026-12-27T23:58:16Z",
+  "finished_at": "2026-12-27T23:59:59Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "Nodemailer 11.4.1 STARTTLS stripping advisory CVE-2026-160626",
+    "Nodemailer service presets requireTLS credentials cleartext fix 11.4.1",
+    "sqladmin CVE-2026-160463 ModelView authorization smithyhq",
+    "smithyhq sqladmin security advisory edit delete authorization bypass issue 1192"
+  ],
+  "pages_read": [
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-160626",
+      "title": "CVE record CVE-2026-160626",
+      "used_in": "nodemailer-starttls-stripping-cve-2026-160626"
+    },
+    {
+      "url": "https://www.vulncheck.com/advisories/nodemailer-before-11.4.1-credential-disclosure-via-starttls-stripping-in-service-presets",
+      "title": "VulnCheck advisory on Nodemailer",
+      "used_in": "nodemailer-starttls-stripping-cve-2026-160626"
+    },
+    {
+      "url": "https://unpkg.com/nodemailer@11.4.1/CHANGELOG.md",
+      "title": "Nodemailer changelog",
+      "used_in": "nodemailer-starttls-stripping-cve-2026-160626"
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-160463",
+      "title": "CVE record CVE-2026-160463",
+      "used_in": "sqladmin-modelview-authorization-cve-2026-160463"
+    },
+    {
+      "url": "https://vulnerability.circl.lu/vuln/cve-2026-160463",
+      "title": "CIRCL copy of CVE-2026-160463",
+      "used_in": ""
+    }
+  ],
+  "added": [
+    "nodemailer-starttls-stripping-cve-2026-160626",
+    "sqladmin-modelview-authorization-cve-2026-160463"
+  ],
+  "updated": [],
+  "skipped": [
+    {
+      "title": "Mistral AI Vibe sandbox intrusion (ITHome)",
+      "url": "https://www.ithome.com/1/048/271.htm",
+      "reason": "already on file: mistral-ai-vibe-sandboxes-unauthorized-access-2026-12 (confirmed, corroborated); not opened"
+    }
+  ],
+  "open_leads": [],
+  "failed_sites": [
+    "github.com (403: Nodemailer GHSA-66j7-cqp9-q65m and sqladmin issue 1192)",
+    "api.osv.dev (404 for GHSA-66j7-cqp9-q65m)"
+  ],
+  "notes": "Worker guard refused one Bash call that included ls (not allowed for workers); it was not retried. review.mjs flags: no-cve-meta on both (feeds job fills it); possible-duplicate on sqladmin against an EasyPanel authorization CVE is a different product, so kept.",
+  "worker_role": "researcher-deep",
+  "worker_model": "sonnet"
+}

@@ -1,0 +1,34 @@
+{
+  "title": "RabbitMQ flaw lets authenticated MQTT users read messages published to other clients' topics",
+  "date": "2026-12-27",
+  "date_note": "The VulnCheck advisory and the CVE record were published on 27 December 2026; they give no earlier disclosure day.",
+  "category": "vuln",
+  "severity": 2,
+  "status": "developing",
+  "org": "RabbitMQ",
+  "sector": "software",
+  "sectors": { "values": ["cross-sector"], "basis": "inferred" },
+  "surface": { "value": "unknown", "basis": "inferred" },
+  "pin_type": "none",
+  "actor": "",
+  "summary": "A VulnCheck advisory describes a topic permission bypass in RabbitMQ Server (CVE-2026-160624). An authenticated MQTT user who connects with a client ID of * or # can subscribe to receive messages published to other clients' topics, where permission patterns use {client_id}. VulnCheck lists versions 3.13.23, 4.1.19, 4.2.14, 4.3.9 and 4.4.2 as fixed.",
+  "plain": "A flaw in RabbitMQ, software that passes messages between systems, can let a logged-in user read messages meant for others. Fixed versions are listed.",
+  "exec": "Where RabbitMQ serves MQTT clients with per-client topic rules, one logged-in client could read other clients' messages.",
+  "action": "General advice: upgrade to a fixed release; VulnCheck lists 3.13.23, 4.1.19, 4.2.14, 4.3.9 and 4.4.2 as fixed. Check whether your MQTT topic permissions use {client_id}.",
+  "impact": "",
+  "products": ["RabbitMQ Server"],
+  "attack": [],
+  "cves": ["CVE-2026-160624"],
+  "tags": [],
+  "sources": [
+    { "name": "VulnCheck", "url": "https://www.vulncheck.com/advisories/rabbitmq-server-before-3.13.23-4.1.19-4.2.14-4.3.9-4.4.2-topic-permission-bypass", "published": "2026-12-27" },
+    { "name": "CVE Program", "url": "https://www.cve.org/CVERecord?id=CVE-2026-160624", "published": "2026-12-27" }
+  ],
+  "evidence": [
+    { "url": "https://www.cve.org/CVERecord?id=CVE-2026-160624", "quote": "RabbitMQ Server before 3.13.23, 4.1.19, 4.2.14, 4.3.9, 4.4.2 Topic Permission Bypass" }
+  ],
+  "source_tier": "established",
+  "validation": { "state": "single_source", "checked_at": "2026-12-27T23:59:40Z", "note": "VulnCheck advisory and the CVE Program record, which carry the same report. The RabbitMQ GitHub advisory answered 403; two searches found no second independent account." },
+  "first_seen": "2026-12-27T23:59:31Z",
+  "updated_at": "2026-12-27T23:59:40Z"
+}

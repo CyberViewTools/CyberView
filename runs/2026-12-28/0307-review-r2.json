@@ -1,0 +1,26 @@
+{
+  "job": "review-r2",
+  "started_at": "2026-12-28T03:05:00Z",
+  "finished_at": "2026-12-28T03:07:00Z",
+  "model": "claude-sonnet-5-6",
+  "reviewed": [
+    {"id": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12", "verdict": "passed", "note": "Matches the Kaspersky release and ITWelt. Older 'disputed' validation note left for the verify job; the release now loads."},
+    {"id": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12", "verdict": "passed", "note": "Matches the authentik advisory, VulnCheck page and CVE Program record."},
+    {"id": "university-of-tokyo-mdx-i-research-platform-breach-2026-12", "verdict": "passed", "note": "Figures, date, evidence lines and advice match the university's notice."}
+  ],
+  "searches": [],
+  "pages_read": [
+    {"url": "https://www.kaspersky.com/about/press-releases/forecasting-a-shifting-horizon-kaspersky-outlines-key-ai-cybersecurity-trends-for-2027", "title": "Kaspersky 2027 AI forecast", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"},
+    {"url": "https://itwelt.at/news/cybersicherheitstrends-2027-ki-erleichtert-cyberangriffe-und-erschwert-das-schwachstellenmanagement/", "title": "ITWelt on the Kaspersky forecast", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"},
+    {"url": "https://docs.goauthentik.io/security/advisories/GHSA-55mc-jpww-xm3p/", "title": "authentik advisory GHSA-55mc-jpww-xm3p", "used_in": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12"},
+    {"url": "https://www.vulncheck.com/advisories/authentik-before-2026.5.9-and-2026.8.7-authentication-bypass-via-nginx-forward-auth-path-normalization", "title": "VulnCheck authentik advisory", "used_in": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160086", "title": "CVE Program record CVE-2026-160086", "used_in": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12"},
+    {"url": "https://www.u-tokyo.ac.jp/focus/ja/articles/z0310_00005.html", "title": "University of Tokyo notice on mdx I", "used_in": "university-of-tokyo-mdx-i-research-platform-breach-2026-12"}
+  ],
+  "added": [],
+  "updated": [],
+  "skipped": [],
+  "open_leads": [],
+  "failed_sites": [],
+  "notes": "One worker-guard refusal: the first command used a shell loop with a variable inside double quotes; it was replaced by separate plain commands. The authentik event's date (25 November, the CVE record's public date) is older than the seven-day map window although its advisory pages were published 26 December; left as is. started_at is approximate. build --check passed with hygiene warnings, including the known source-published-partial on the authentik event."
+}

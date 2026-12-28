@@ -1,0 +1,29 @@
+{
+  "job": "review-r3",
+  "started_at": "2026-12-28T15:45:27Z",
+  "finished_at": "2026-12-28T15:47:30Z",
+  "model": "claude-sonnet-5-6",
+  "searches": ["SPIP security update December 2026 forum XSS url_site 4.4.26 CVE-2026-111796"],
+  "reviewed": [
+    {"id": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12", "verdict": "passed", "note": "Matches the authentik advisory, CVE record and VulnCheck page. The advisory shows no publication day, so source-published-partial stays. Its date, 25 November, is the record's public date and falls outside the seven-day window."},
+    {"id": "spip-forum-stored-xss-cve-2026-111796-2026-12", "verdict": "corrected", "note": "Validation: now an unconfirmed claim (claimed, severity 1); correction file added."},
+    {"id": "aws-amazon-connect-realtime-metrics-eu-central-1-2026-12", "verdict": "passed", "note": "Matches the AWS Health Dashboard entry. Only the first 100,000 characters of the page were read; no resolved update appeared there."}
+  ],
+  "pages_read": [
+    {"url": "https://docs.goauthentik.io/security/advisories/GHSA-55mc-jpww-xm3p/", "title": "authentik advisory GHSA-55mc-jpww-xm3p", "used_in": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160086", "title": "CVE-2026-160086 record", "used_in": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12"},
+    {"url": "https://www.vulncheck.com/advisories/authentik-before-2026.5.9-and-2026.8.7-authentication-bypass-via-nginx-forward-auth-path-normalization", "title": "VulnCheck advisory", "used_in": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-111796", "title": "CVE-2026-111796 record", "used_in": "spip-forum-stored-xss-cve-2026-111796-2026-12"},
+    {"url": "https://offsec1337.com/posts/CVE-2026-111796-PoC.html", "title": "CVE-2026-111796 PoC", "used_in": "spip-forum-stored-xss-cve-2026-111796-2026-12"},
+    {"url": "https://health.aws.amazon.com/public/currentevents", "title": "AWS Health Dashboard current events", "used_in": "aws-amazon-connect-realtime-metrics-eu-central-1-2026-12"}
+  ],
+  "added": [],
+  "updated": ["spip-forum-stored-xss-cve-2026-111796-2026-12"],
+  "skipped": [],
+  "open_leads": [
+    {"title": "Duplicate event id stops build --check", "url": "", "note": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12 is stored in both data/events/2026-11 and data/events/2026-12. Outside this assignment; not changed.", "priority": "high"},
+    {"title": "SPIP security releases after 4.4.25", "url": "https://blog.spip.net/Mise-a-jour-de-securite-sortie-de-SPIP-4-4-33.html", "note": "A search result says CERT-FR relayed a SPIP 4.4.33 security release of 3 December. Page not read; unknown whether it covers CVE-2026-111796.", "priority": "low"}
+  ],
+  "failed_sites": [],
+  "notes": "The worker guard refused one shell loop (expansion inside double quotes); it was not retried, and the listed scripts were run one at a time instead. node scripts/build.mjs --check fails on the duplicate Kaspersky id above; it printed no error for the three assigned events (authentik keeps the source-published-partial warning)."
+}

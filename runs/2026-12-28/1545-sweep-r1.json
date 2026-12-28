@@ -1,0 +1,46 @@
+{
+  "job": "researcher-1",
+  "started_at": "2026-12-28T15:45:02Z",
+  "finished_at": "2026-12-28T15:47:26Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "Darrois Villey Maillot Brochier cybersecurity notice statement darrois.com cyberattack December 2026",
+    "Darrois Villey Maillot Brochier communiqué cybersécurité attaque informatique cabinet site internet parquet de Paris"
+  ],
+  "pages_read": [
+    {
+      "url": "https://therecord.media/france-cyberattack-ransomware-anubis",
+      "title": "French law firm whose clients include Telegram's Durov confirms cyberattack",
+      "used_in": "darrois-villey-law-firm-cyberattack-2026-12-26"
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-111796",
+      "title": "CVE Program record for CVE-2026-111796",
+      "used_in": "checked only, no change to spip-forum-stored-xss-cve-2026-111796-2026-12"
+    }
+  ],
+  "added": [],
+  "updated": [
+    "darrois-villey-law-firm-cyberattack-2026-12-26"
+  ],
+  "skipped": [
+    {
+      "title": "Vulnerabilities in Invoice Ninja software",
+      "url": "https://cert.pl/en/posts/2026/12/CVE-2026-153756/",
+      "reason": "already on file: invoice-ninja-authorization-flaws-cert-polska-2026-12"
+    },
+    {
+      "title": "CVE-2026-111796",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-111796",
+      "reason": "already on file: spip-forum-stored-xss-cve-2026-111796-2026-12; story leads only relay the CVE record"
+    }
+  ],
+  "open_leads": [],
+  "failed_sites": [
+    "https://www.darrois.com/en/ (403, not retried)",
+    "https://www.lefigaro.fr (fetch tool cannot read it)"
+  ],
+  "notes": "Darrois: added The Record (prosecutor's investigation, December 29 release threat) and moved validation to corroborated. One Bash call using cat was refused by the worker guard; the file was read with the Read tool instead. A session hook asked for skills to be invoked; no Skill tool is available in this worker. The CVE-2026-111796 record now carries a CISA SSVC 'poc' note (2026-12-28), consistent with the event on file. The first build check failed on an id stored twice (kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12, not a file of this worker, not touched); the rerun passed.",
+  "worker_role": "researcher-deep",
+  "worker_model": "sonnet"
+}

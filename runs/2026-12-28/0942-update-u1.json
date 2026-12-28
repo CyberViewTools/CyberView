@@ -1,0 +1,38 @@
+{
+  "job": "update-u1",
+  "started_at": "2026-12-28T09:41:58Z",
+  "finished_at": "2026-12-28T09:42:48Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "pages_read": [
+    {
+      "url": "https://imasters.com.br/back-end/exploit-sem-login-faz-halopsa-desligar-a-nuvem-e-deixa-servidor-proprio-exposto",
+      "title": "HaloPSA: falha sem login e o que fazer no servidor próprio",
+      "used_in": "halopsa-halo2shell-unauth-rce-hosted-offline-2026-12 (unchanged)"
+    },
+    {
+      "url": "https://www.huntress.com/blog/halo2shell-halopsa",
+      "title": "Huntress: Halo2Shell HaloPSA",
+      "used_in": "comparison only"
+    }
+  ],
+  "added": [],
+  "updated": [],
+  "unchanged": [
+    "halopsa-halo2shell-unauth-rce-hosted-offline-2026-12"
+  ],
+  "unrelated": [],
+  "skipped": [],
+  "open_leads": [
+    {
+      "title": "build --check fails: two event ids are stored in both 2026-11 and 2026-12",
+      "url": "",
+      "note": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12 and kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12. Not in this assignment, so not changed.",
+      "priority": "high"
+    }
+  ],
+  "failed_sites": [],
+  "notes": "The iMasters page predates any confirmation of Halo's patch: it repeats the exploit chain and the hosted shutdown. Its WAF stopgap (block POST to /api/tickets and /api/kbarticle/vote, attributed to Halo) is also on the Huntress page already cited, and the event's advice stands. node scripts/build.mjs --check exited 1 on the two duplicate ids listed in open_leads; no event was edited by this run. The worker guard refused one shell call that used a redirection to write this log; the log was written with the file tool.",
+  "worker_role": "updater-deep",
+  "worker_model": "sonnet"
+}

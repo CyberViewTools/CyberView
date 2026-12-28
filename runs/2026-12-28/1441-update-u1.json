@@ -1,0 +1,44 @@
+{
+  "job": "update-u1",
+  "started_at": "2026-12-28T14:39:58Z",
+  "finished_at": "2026-12-28T14:40:59Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "pages_read": [
+    {
+      "url": "https://hangingcontext.com/stories/2026-12-27/unsafe-defaults-decide-agent-exposure/",
+      "title": "Blood Browser is pre-alpha with unaudited TLS, ARTEX has an empty allow list, and a Movable Type flaw is exploited",
+      "used_in": []
+    },
+    {
+      "url": "https://hangingcontext.com/stories/2026-12-27/response-capacity-is-the-real-threshold/",
+      "title": "Sigma says review thresholds should match flags a team can clear, while a CVSS 9.3 flaw is exploited in the wild",
+      "used_in": []
+    }
+  ],
+  "added": [],
+  "updated": [],
+  "unchanged": [
+    "movable-type-cve-2026-144980-data-api-exploited-2026-12"
+  ],
+  "unrelated": [],
+  "skipped": [],
+  "open_leads": [
+    {
+      "title": "CVE-2026-139968: VulnCheck KEV listing (24 December) and CVSS 9.3",
+      "url": "https://hangingcontext.com/stories/2026-12-27/response-capacity-is-the-real-threshold/",
+      "note": "Second-hand from Ethiack via an aggregator; not added. Read the original before using.",
+      "priority": "low"
+    },
+    {
+      "title": "Build check fails: two event ids are stored twice",
+      "url": "",
+      "note": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12 and kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12 each exist in both data/events/2026-11 and data/events/2026-12. Outside this assignment; not changed.",
+      "priority": "high"
+    }
+  ],
+  "failed_sites": [],
+  "notes": "node scripts/build.mjs --check failed with 2 errors (the duplicate ids above), on events this run did not touch. No event was edited. The worker guard refused one Bash call (mkdir plus a heredoc redirection for this log); it was not retried in the shell, and the log was written with the Write tool under data/.",
+  "worker_role": "updater-deep",
+  "worker_model": "sonnet"
+}

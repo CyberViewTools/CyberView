@@ -7,8 +7,16 @@
   "status": "developing",
   "org": "Google",
   "sector": "Technology",
-  "sectors": { "values": ["cross-sector"], "basis": "inferred" },
-  "surface": { "value": "mobile", "basis": "stated" },
+  "sectors": {
+    "values": [
+      "cross-sector"
+    ],
+    "basis": "inferred"
+  },
+  "surface": {
+    "value": "mobile",
+    "basis": "stated"
+  },
   "pin_type": "none",
   "geo_basis": "No place: a software change in Android, not tied to a location.",
   "actor": "",
@@ -16,17 +24,34 @@
   "plain": "A test version of Android 18 reportedly adds protection meant to stop saved encrypted traffic from being cracked later by quantum computers. Google has not confirmed it for the final release.",
   "exec": "Android Police reports an Android 18 beta change toward quantum-resistant connections; the server must support it too, and Google has not confirmed it for release.",
   "action": "Google's 10 December post advises developers: if your app sets custom key exchange algorithms, consider moving X25519MLKEM768 to the top of your list.",
-  "products": ["Android 18", "Conscrypt"],
+  "products": [
+    "Android 18",
+    "Conscrypt"
+  ],
   "attack": [],
   "cves": [],
   "tags": [],
   "sources": [
-    { "name": "Android Police", "url": "https://www.androidpolice.com/android-18-post-quantum/", "published": "2026-12-28" },
-    { "name": "Google", "url": "https://blog.google/security/post-quantum-security-on-android/", "published": "2026-12-10" }
+    {
+      "name": "Android Police",
+      "url": "https://www.androidpolice.com/android-18-post-quantum/",
+      "published": "2026-12-28"
+    },
+    {
+      "name": "Google",
+      "url": "https://blog.google/security/post-quantum-security-on-android/",
+      "published": "2026-12-10"
+    }
   ],
   "evidence": [
-    { "url": "https://www.androidpolice.com/android-18-post-quantum/", "quote": "Google hasn't officially confirmed this for the stable Android 18 release." },
-    { "url": "https://www.androidpolice.com/android-18-post-quantum/", "quote": "moving a key exchange method called X25519MLKEM768 to the top of Android's default list." }
+    {
+      "url": "https://www.androidpolice.com/android-18-post-quantum/",
+      "quote": "Google hasn't officially confirmed this for the stable Android 18 release."
+    },
+    {
+      "url": "https://www.androidpolice.com/android-18-post-quantum/",
+      "quote": "moving a key exchange method called X25519MLKEM768 to the top of Android's default list."
+    }
   ],
   "source_tier": "established",
   "validation": {
@@ -35,5 +60,13 @@
     "note": "Only Android Police, relaying Android Authority's finding, was read for the beta change; Android Authority and TechRepublic refused the request (403). A search found no Google confirmation; Google's 10 December post, used for the developer advice, does not mention Android 18."
   },
   "first_seen": "2026-12-28T14:33:08Z",
-  "updated_at": "2026-12-28T14:33:08Z"
+  "updated_at": "2026-12-28T14:33:08Z",
+  "review": {
+    "state": "passed",
+    "at": "2026-12-28T14:41:14Z",
+    "first_at": "2026-12-28T14:41:14Z",
+    "note": "Compared title, date, beta change, server condition, no official confirmation and both quotes with Android Police, and the developer advice with the Google post of 10 December.",
+    "flags": []
+  },
+  "qa_checked_at": "2026-12-28T14:41:14Z"
 }

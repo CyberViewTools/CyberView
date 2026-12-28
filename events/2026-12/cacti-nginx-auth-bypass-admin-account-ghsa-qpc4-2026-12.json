@@ -1,6 +1,6 @@
 {
   "title": "Cacti flaw lets attackers create admin accounts without login on some nginx setups; no fixed release",
-  "summary": "Unauthenticated attackers can create permanent administrator accounts in versions 1.2.0 through 1.2.31 on nginx setups passing requests to PHP-FPM without file-existence checks, The Hacker News reports, citing a Cacti advisory. It scores 9.8 out of 10, with no fixed release named. Germany's CERT-Bund rates it critical. The Hacker News says proof-of-concept code is public and it found no confirmed attack. A researcher reports SNMP community strings can also be exposed.",
+  "summary": "Unauthenticated attackers can create permanent administrator accounts in versions 1.2.0 through 1.2.31 on nginx setups passing requests to PHP-FPM without file-existence checks, The Hacker News reports, citing a Cacti advisory. It scores 9.8 out of 10 with no fixed release named, and Germany's CERT-Bund rates it critical. The Hacker News says proof-of-concept code is public and it found no confirmed attack. A researcher reports SNMP community strings can also be exposed.",
   "plain": "On some web server setups, the network monitoring tool Cacti lets a stranger create an administrator account. There is no fixed release yet, The Hacker News reports, and example attack code is public.",
   "exec": "If your Cacti monitoring runs on an affected nginx setup, The Hacker News reports an outsider could gain a lasting admin account, with no fixed release yet.",
   "action": "The Hacker News advises limiting access to the Cacti web interface, adding a file-existence check to nginx PHP locations, setting cgi.fix_pathinfo=0 in PHP-FPM (test other apps first) and reviewing accounts; Daily Security Review also advises changing exposed community strings.",
@@ -72,13 +72,16 @@
     }
   ],
   "first_seen": "2026-12-28T08:18:39Z",
-  "updated_at": "2026-12-28T12:22:34Z",
+  "updated_at": "2026-12-28T12:28:31Z",
   "review": {
-    "state": "passed",
-    "at": "2026-12-28T11:27:32Z",
+    "state": "corrected",
+    "at": "2026-12-28T12:28:40Z",
     "first_at": "2026-12-28T08:24:50Z",
-    "note": "Compared versions, 9.8 score, evidence quotes, advisory date of 27 December, no fixed release, public exploit code and advice with The Hacker News and Daily Security Review. Severity left at 2 as reviewers do not upgrade.",
-    "flags": []
+    "note": "Format: summary had five sentences, over the limit of four; two were joined with no change of fact. Versions, score, evidence quotes, date, no fixed release, public exploit code and advice match The Hacker News, Daily Security Review and CERT-Bund.",
+    "flags": [],
+    "categories": [
+      "action"
+    ]
   },
-  "qa_checked_at": "2026-12-28T11:27:32Z"
+  "qa_checked_at": "2026-12-28T12:28:40Z"
 }

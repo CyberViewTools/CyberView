@@ -1,7 +1,7 @@
 {
   "title": "Hardware Upgrade reports a Microsoft Defender engine update crashed on older PCs until a fix shipped on 14 December",
   "date": "2026-12-18",
-  "date_note": "No single day for the crashes is given; the date is that of the earliest report among the sources (Hipertextual, 18 December). Hardware Upgrade says the fixed engine shipped from 14 December, HDblog says 17 December.",
+  "date_note": "No single day for the crashes is given; the date is that of the earliest report among the sources (Hipertextual, 18 December). Hardware Upgrade says the fixed engine shipped from 14 December, HDblog and PCWelt say 17 December.",
   "category": "outage",
   "severity": 2,
   "status": "developing",
@@ -13,7 +13,7 @@
   "lng": -122.1215,
   "geo_basis": "vendor headquarters; the affected PCs are not tied to a place",
   "pin_type": "hq",
-  "summary": "Hardware Upgrade reports that Microsoft Defender's antimalware engine crashed repeatedly on Windows PCs with older processors after engine 1.1.26110.6, leaving real-time protection off. It says the build required SSE4.2 and POPCNT instructions and that engine 1.1.26110.10 fixed this from 14 December; HDblog says 17 December. Microsoft's release notes date that engine to 14 December and do not mention the crash.",
+  "summary": "Hardware Upgrade reports that Microsoft Defender's antimalware engine crashed repeatedly on Windows PCs with older processors after engine 1.1.26110.6, leaving real-time protection off. It says that build required SSE4.2 and POPCNT instructions and 1.1.26110.10 fixed it from 14 December; HDblog and PCWelt say 17 December. PCWelt reported on 25 December that Microsoft had not commented. Microsoft's release notes now list a newer engine, 1.1.26110.12, dated 27 December, without mentioning the crash.",
   "plain": "Hardware Upgrade reports that Defender stopped working on older PCs after an engine update, and that a newer engine fixed it from 14 December.",
   "exec": "Hardware Upgrade reports that older PCs lost Defender real-time protection after an engine update; a fixed engine is out.",
   "action": "Hardware Upgrade advises forcing an update through Windows Security or the Update-MpSignature PowerShell command, and checking the engine version with Get-MpComputerStatus.",
@@ -45,17 +45,31 @@
     {
       "name": "Microsoft",
       "url": "https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-endpoint-releases"
+    },
+    {
+      "name": "PC-WELT",
+      "url": "https://www.pcwelt.de/article/3318713/windows-10-ist-ab-sofort-wieder-sicherer-der-grund-defender-update-fix-antivirus.html",
+      "published": "2026-12-25"
     }
   ],
-  "evidence": [],
+  "evidence": [
+    {
+      "url": "https://www.pcwelt.de/article/3318713/windows-10-ist-ab-sofort-wieder-sicherer-der-grund-defender-update-fix-antivirus.html",
+      "quote": "Am Donnerstag letzte Woche, also am 17. Dezember 2026,"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-endpoint-releases",
+      "quote": "| Engine | 1.1.26110.12 | December 27, 2026 |"
+    }
+  ],
   "source_tier": "established",
   "validation": {
     "state": "corroborated",
-    "checked_at": "2026-12-25T16:03:25Z",
-    "note": "Hardware Upgrade, Hdblog and Hipertextual each report the Defender failure on older Intel CPUs and the fixed engine 1.1.26110.10. They differ on the fix day: Hardware Upgrade says 14 December, Hdblog 17 December, Hipertextual gives none. Microsoft's release notes list engine 1.1.26110.10 dated 14 December; the listed changes do not mention the crash."
+    "checked_at": "2026-12-28T12:28:35Z",
+    "note": "Hardware Upgrade, Hdblog, Hipertextual and PC-WELT each report the Defender failure on older CPUs and the fixed engine 1.1.26110.10. They differ on the fix day: Hardware Upgrade says 14 December, Hdblog and PC-WELT 17 December. Microsoft's release notes, read 28 December, list engine 1.1.26110.12 dated 27 December and no longer show 1.1.26110.10; the entry does not mention the crash."
   },
   "first_seen": "2026-12-19T08:21:08Z",
-  "updated_at": "2026-12-25T16:09:18Z",
+  "updated_at": "2026-12-28T12:28:35Z",
   "sectors": {
     "values": [
       "cross-sector"

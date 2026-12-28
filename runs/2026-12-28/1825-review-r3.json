@@ -1,0 +1,32 @@
+{
+ "job": "review",
+ "started_at": "2026-12-28T18:20:00Z",
+ "finished_at": "2026-12-28T18:25:08Z",
+ "model": "claude-sonnet-5-6",
+ "reviewed": [
+  {"id": "china-passport-certificates-weak-rsa-keys-claim-2026-12", "verdict": "corrected", "note": "Forgery consequence attributed to Blognone's headline; 38 sets described as keys of passport-issuing certificates."},
+  {"id": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12", "verdict": "passed", "note": "Matches authentik, VulnCheck and the CVE record."},
+  {"id": "proofpoint-completes-varonis-acquisition-2026-12", "verdict": "passed", "note": "Matches the Proofpoint release and Clubic."},
+  {"id": "aepd-president-cotino-health-companies-cyberattack-wave-interview-2026-12", "verdict": "corrected", "note": "'Health companies' must act faster was headline wording; Cotino says everyone."}
+ ],
+ "searches": [],
+ "pages_read": [
+  {"url": "https://www.blognone.com/node/152503", "title": "Blognone on China passport RSA keys", "used_in": "china-passport-certificates-weak-rsa-keys-claim-2026-12"},
+  {"url": "https://blog.hboeck.de/archives/911-Insecure-RSA-Keys-in-Chinas-Passport-issuing-certificates.html", "title": "Insecure RSA Keys in China's Passport-issuing certificates", "used_in": ""},
+  {"url": "https://docs.goauthentik.io/security/advisories/GHSA-55mc-jpww-xm3p/", "title": "authentik advisory GHSA-55mc-jpww-xm3p", "used_in": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12"},
+  {"url": "https://www.vulncheck.com/advisories/authentik-before-2026.5.9-and-2026.8.7-authentication-bypass-via-nginx-forward-auth-path-normalization", "title": "VulnCheck advisory", "used_in": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160086", "title": "CVE Program record", "used_in": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12"},
+  {"url": "https://www.proofpoint.com/us/newsroom/press-releases/proofpoint-completes-acquisition-varonis", "title": "Proofpoint completes acquisition of Varonis", "used_in": "proofpoint-completes-varonis-acquisition-2026-12"},
+  {"url": "https://www.clubic.com/actualite-646003-proofpoint-boucle-le-rachat-de-varonis-a-6-3-milliards-de-dollars-pour-garder-les-omnipresents-agents-ia-a-l-il.html", "title": "Clubic on Proofpoint and Varonis", "used_in": "proofpoint-completes-varonis-acquisition-2026-12"},
+  {"url": "https://www.redaccionmedica.com/empresas/20261228/lorenzo-cotino-aepd-ante-la-oleada-de-ciberataques-las-empresas-sanitarias-deben-actuar-mucho-mas-rapido/369297_0.html", "title": "Redacción Médica interview with Lorenzo Cotino", "used_in": "aepd-president-cotino-health-companies-cyberattack-wave-interview-2026-12"}
+ ],
+ "added": [],
+ "updated": ["china-passport-certificates-weak-rsa-keys-claim-2026-12", "aepd-president-cotino-health-companies-cyberattack-wave-interview-2026-12"],
+ "skipped": [],
+ "open_leads": [
+  {"title": "data/status.json contains unresolved merge conflict markers; node scripts/build.mjs --check fails", "url": "", "note": "The file starts with '<<<<<<< Updated upstream'. Reviewers may not edit it. Resolve before the next data push.", "priority": "high"},
+  {"title": "Hanno Böck's post on China passport certificates could not be cited", "url": "https://blog.hboeck.de/archives/911-Insecure-RSA-Keys-in-Chinas-Passport-issuing-certificates.html", "note": "Post also reports 20 certificates with keys breakable by Fermat's algorithm (besides 38 with shared primes) and an ICAO response of 18 December. The validator's listing-source rule rejects any /archives/<name> path, which looks like a false positive for this permalink; add the post as first source once the rule is fixed.", "priority": "medium"}
+ ],
+ "failed_sites": [],
+ "notes": "All four assigned events have verdicts. build.mjs --check did not pass: its one error is data/status.json not valid JSON (merge conflict markers), outside this assignment. Validation of the two corrected events found no problems. The authentik event keeps the source-published-partial warning because the vendor page gives no date. A first worker-guard call was refused for expansion inside double quotes (a shell loop) and was replaced by separate plain commands."
+}

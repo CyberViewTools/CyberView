@@ -1,0 +1,30 @@
+{
+ "job": "review-r1",
+ "started_at": "2026-12-28T18:22:47Z",
+ "finished_at": "2026-12-28T18:24:34Z",
+ "model": "claude-sonnet-5-6",
+ "searches": [],
+ "reviewed": [
+  {"id": "symantec-cloverworm-fake-meetings-1900-victims-2026-12", "verdict": "corrected", "note": "surface was unknown, now email-phishing (inferred). Title, summary, date, attribution, figures and evidence quotes compared with the Symantec page."},
+  {"id": "avantages-jeunes-records-forum-claim-2026-12", "verdict": "passed", "note": "Matches the ZATAZ article; claim status and severity 1 are right."},
+  {"id": "dify-cve-2026-158233-retrieval-test-missing-authentication-2026-12", "verdict": "passed", "note": "Matches VulnCheck and the CVE record."},
+  {"id": "redis-commander-cve-2026-157031-sso-missing-authentication-2026-12", "verdict": "passed", "note": "Matches the CVE record, VulnCheck and Skycloak."}
+ ],
+ "pages_read": [
+  {"url": "https://www.security.com/threat-intelligence/cloverworm-crypto-north-korea-ai", "title": "Symantec: Cloverworm", "used_in": "symantec-cloverworm-fake-meetings-1900-victims-2026-12"},
+  {"url": "https://www.zataz.com/avantages-jeunes-18-million-de-fiches-revendiquees/", "title": "ZATAZ: Avantages Jeunes", "used_in": "avantages-jeunes-records-forum-claim-2026-12"},
+  {"url": "https://www.vulncheck.com/advisories/dify-before-1.17.0-missing-authentication-via-console-api-test-retrieval", "title": "VulnCheck: Dify", "used_in": "dify-cve-2026-158233-retrieval-test-missing-authentication-2026-12"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-158233", "title": "CVE record CVE-2026-158233", "used_in": "dify-cve-2026-158233-retrieval-test-missing-authentication-2026-12"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-157031", "title": "CVE record CVE-2026-157031", "used_in": "redis-commander-cve-2026-157031-sso-missing-authentication-2026-12"},
+  {"url": "https://www.vulncheck.com/advisories/redis-commander-0.7.0-before-1.0.2-missing-authentication-via-sso-only-configuration", "title": "VulnCheck: Redis Commander", "used_in": "redis-commander-cve-2026-157031-sso-missing-authentication-2026-12"},
+  {"url": "https://skycloak.io/blog/redis-commander-cve-2026-157031-sso-authentication-bypass/", "title": "Skycloak: Redis Commander", "used_in": "redis-commander-cve-2026-157031-sso-missing-authentication-2026-12"}
+ ],
+ "added": [],
+ "updated": ["symantec-cloverworm-fake-meetings-1900-victims-2026-12"],
+ "skipped": [],
+ "open_leads": [
+  {"title": "Build check fails on files outside this assignment", "url": "", "note": "node scripts/build.mjs --check at 18:24Z: (1) id authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12 stored in both events/2026-11 and events/2026-12; (2) china-passport-certificates-weak-rsa-keys-claim-2026-12 has a listing-source error; (3) status.json is not valid JSON. Not edited: outside this assignment, and workers do not edit status.json.", "priority": "high"}
+ ],
+ "failed_sites": [],
+ "notes": "started_at is the first clock reading taken in this run; the run began somewhat earlier. The worker guard refused one build-check command because it used redirection; the plain required command was then run. None of the build errors names an assigned event; the Symantec event passes validate.mjs and has no mechanical flags."
+}

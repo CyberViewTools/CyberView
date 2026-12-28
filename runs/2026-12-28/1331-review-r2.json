@@ -1,0 +1,26 @@
+{
+  "job": "review-r2",
+  "started_at": "2026-12-28T13:25:00Z",
+  "finished_at": "2026-12-28T13:31:00Z",
+  "model": "claude-sonnet-5-6",
+  "reviewed": [
+    {"id": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12", "verdict": "passed", "note": "Release, ITWelt and La Estrella de Panama all loaded and match. validation.state is still 'disputed' from an earlier unreachable-source flag."},
+    {"id": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12", "verdict": "passed", "note": "Matches the authentik advisory, VulnCheck and the CVE record. source-published-partial stays: the authentik page shows no publication day."},
+    {"id": "bastion-hotels-guest-data-id-numbers-breach-2026-12", "verdict": "corrected", "note": "Added addresses, date and place of birth and nationality from the company's 26 December update; correction file written."}
+  ],
+  "pages_read": [
+    {"url": "https://www.kaspersky.com/about/press-releases/forecasting-a-shifting-horizon-kaspersky-outlines-key-ai-cybersecurity-trends-for-2027", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"},
+    {"url": "https://itwelt.at/news/cybersicherheitstrends-2027-ki-erleichtert-cyberangriffe-und-erschwert-das-schwachstellenmanagement/", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"},
+    {"url": "https://www.laestrella.com.pa/economia/ciberataques-por-encargo-en-2027-los-hackers-podrian-delegar-el-golpe-a-la-ia-AC28193157", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"},
+    {"url": "https://docs.goauthentik.io/security/advisories/GHSA-55mc-jpww-xm3p/", "used_in": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12"},
+    {"url": "https://www.vulncheck.com/advisories/authentik-before-2026.5.9-and-2026.8.7-authentication-bypass-via-nginx-forward-auth-path-normalization", "used_in": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160086", "used_in": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12"},
+    {"url": "https://www.bastionhotels.com/nl-nl/klantenservice/cybersecurity-incident", "used_in": "bastion-hotels-guest-data-id-numbers-breach-2026-12"},
+    {"url": "https://www.security.nl/posting/967647/Bastion+Hotels+getroffen+door+datalek%3A+paspoortnummers+gasten+gestolen", "used_in": "bastion-hotels-guest-data-id-numbers-breach-2026-12"}
+  ],
+  "open_leads": [
+    {"title": "Kaspersky forecast: validation still marked disputed", "url": "https://www.kaspersky.com/about/press-releases/forecasting-a-shifting-horizon-kaspersky-outlines-key-ai-cybersecurity-trends-for-2027", "note": "The release loaded in this review, so the 'source unreachable' validation note looks out of date. Left unchanged because a reviewer never upgrades confidence; for the verify job.", "priority": "low"}
+  ],
+  "failed_sites": ["github.com (403 on the authentik GHSA page; not retried)"],
+  "notes": "One worker guard refusal: a first command used a shell variable inside double quotes; it was replaced by separate commands without variables. build.mjs --check passed with 6829 events valid."
+}

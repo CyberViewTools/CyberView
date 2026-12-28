@@ -1,0 +1,35 @@
+{
+ "job": "reviewer",
+ "started_at": "2026-12-28T15:53:00Z",
+ "finished_at": "2026-12-28T15:55:30Z",
+ "model": "claude-sonnet-5-6",
+ "reviewed": [
+  {"id": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12", "verdict": "passed", "note": "Matches the Kaspersky press release and ITWelt. ITWelt shows no clear article date."},
+  {"id": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12", "verdict": "passed", "note": "Matches the authentik advisory, VulnCheck and the CVE record (public date 25 November). The advisory shows no publication day."},
+  {"id": "janus-webrtc-audiobridge-cve-2026-158941-heap-overflow-2026-12", "verdict": "passed", "note": "Matches VulnCheck, the CVE record, SecurityContext and Debian's tracker."},
+  {"id": "darrois-villey-law-firm-cyberattack-2026-12-26", "verdict": "passed", "note": "Matches franceinfo, Clubic and The Record; data theft stays unconfirmed."}
+ ],
+ "searches": [],
+ "pages_read": [
+  {"url": "https://www.kaspersky.com/about/press-releases/forecasting-a-shifting-horizon-kaspersky-outlines-key-ai-cybersecurity-trends-for-2027", "title": "Kaspersky 2027 AI forecast", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"},
+  {"url": "https://itwelt.at/news/cybersicherheitstrends-2027-ki-erleichtert-cyberangriffe-und-erschwert-das-schwachstellenmanagement/", "title": "ITWelt on the Kaspersky forecast", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"},
+  {"url": "https://docs.goauthentik.io/security/advisories/GHSA-55mc-jpww-xm3p/", "title": "authentik advisory", "used_in": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12"},
+  {"url": "https://www.vulncheck.com/advisories/authentik-before-2026.5.9-and-2026.8.7-authentication-bypass-via-nginx-forward-auth-path-normalization", "title": "VulnCheck authentik advisory", "used_in": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160086", "title": "CVE record", "used_in": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12"},
+  {"url": "https://www.vulncheck.com/advisories/janus-webrtc-server-before-0.16.6-and-1.4.6-heap-buffer-overflow-via-audiobridge-rnnoise-denoising", "title": "VulnCheck Janus advisory", "used_in": "janus-webrtc-audiobridge-cve-2026-158941-heap-overflow-2026-12"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-158941", "title": "CVE record", "used_in": "janus-webrtc-audiobridge-cve-2026-158941-heap-overflow-2026-12"},
+  {"url": "https://securitycontext.com/cve/CVE-2026-158941", "title": "SecurityContext CVE-2026-158941", "used_in": "janus-webrtc-audiobridge-cve-2026-158941-heap-overflow-2026-12"},
+  {"url": "https://security-tracker.debian.org/tracker/CVE-2026-158941", "title": "Debian tracker", "used_in": "janus-webrtc-audiobridge-cve-2026-158941-heap-overflow-2026-12"},
+  {"url": "https://www.franceinfo.fr/internet/securite-sur-internet/cyberattaques/le-cabinet-d-avocat-de-nicolas-sarkozy-francois-bayrou-ou-pavel-durov-victime-d-une-cyberattaque_8345423.html", "title": "franceinfo on Darrois", "used_in": "darrois-villey-law-firm-cyberattack-2026-12-26"},
+  {"url": "https://www.clubic.com/actualite-645823-darrois-cabinet-avocats-cyberattaque-anubis-plainte.html", "title": "Clubic on Darrois", "used_in": "darrois-villey-law-firm-cyberattack-2026-12-26"},
+  {"url": "https://therecord.media/france-cyberattack-ransomware-anubis", "title": "The Record on Darrois", "used_in": "darrois-villey-law-firm-cyberattack-2026-12-26"}
+ ],
+ "added": [],
+ "updated": [],
+ "skipped": [],
+ "open_leads": [
+  {"title": "Janus CVE-2026-158941 severity", "url": "https://securitycontext.com/cve/CVE-2026-158941", "note": "Severity is 2 while a public exploit is listed. Reviewers do not raise severity; an editor may weigh whether checklist item 6 calls for 3.", "priority": "low"}
+ ],
+ "failed_sites": [],
+ "notes": "The worker guard refused one first command (a shell loop with expansion inside double quotes); it was not retried, and only plain listed commands were run afterwards. build.mjs --check passed with hygiene warnings; source-published-partial remains on the authentik and Janus events because one page each shows no publication day."
+}

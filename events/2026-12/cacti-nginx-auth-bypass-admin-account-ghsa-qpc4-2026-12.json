@@ -3,7 +3,7 @@
   "summary": "A Cacti project advisory, as The Hacker News reports, describes a login bypass in versions 1.2.0 through 1.2.31 that lets unauthenticated attackers create a permanent administrator account on nginx setups that pass requests to PHP-FPM without checking the file exists. It scores 9.8 out of 10 and names no fixed release. The Hacker News says proof-of-concept code is public and it found no confirmed attack. A researcher reports SNMP community strings can also be exposed.",
   "plain": "On some web server setups, the network monitoring tool Cacti lets a stranger create an administrator account. There is no fixed release yet, The Hacker News reports, and example attack code is public.",
   "exec": "If your Cacti monitoring runs on an affected nginx setup, The Hacker News reports an outsider could gain a lasting admin account, with no fixed release yet.",
-  "action": "The Hacker News advises limiting access to the Cacti web interface, adding a file-existence check to nginx PHP locations, setting cgi.fix_pathinfo=0 in PHP-FPM (test other applications first) and reviewing accounts, as an added account persists.",
+  "action": "The Hacker News advises limiting access to the Cacti web interface, adding a file-existence check to nginx PHP locations, setting cgi.fix_pathinfo=0 in PHP-FPM (test other apps first) and reviewing accounts; Daily Security Review also advises changing exposed community strings.",
   "category": "vuln",
   "status": "confirmed",
   "severity": 2,
@@ -27,12 +27,18 @@
       "url": "https://thehackernews.com/2026/12/critical-cacti-flaw-lets-attackers.html",
       "published": "2026-12-28",
       "read_depth": "full"
+    },
+    {
+      "name": "Daily Security Review",
+      "url": "https://dailysecurityreview.com/resources/cacti-login-bypass-has-public-exploit-and-no-patched-release/",
+      "published": "2026-12-28",
+      "read_depth": "full"
     }
   ],
   "validation": {
     "state": "single_source",
-    "checked_at": "2026-12-28T08:55:04Z",
-    "note": "Only The Hacker News is cited. The Cacti advisory page on GitHub returned 403 on an earlier run, and no independent second report of this flaw is on file."
+    "checked_at": "2026-12-28T11:20:20Z",
+    "note": "The Hacker News and Daily Security Review both relay the same Cacti project advisory, counted as one account. The advisory page on GitHub returned 403 on an earlier run."
   },
   "source_tier": "established",
   "sectors": {
@@ -60,7 +66,7 @@
     }
   ],
   "first_seen": "2026-12-28T08:18:39Z",
-  "updated_at": "2026-12-28T08:55:04Z",
+  "updated_at": "2026-12-28T11:20:20Z",
   "review": {
     "state": "passed",
     "at": "2026-12-28T09:00:44Z",

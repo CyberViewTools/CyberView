@@ -14,23 +14,25 @@
     "basis": "stated"
   },
   "surface": {
-    "value": "cloud-saas",
-    "basis": "inferred"
+    "value": "identity",
+    "basis": "stated"
   },
   "pin_type": "none",
   "geo_basis": "no place stated: a global service interruption, and the status page names no location",
   "actor": "",
-  "summary": "Blackboard says it took its learning management system offline on 26 December over a security incident. On 27 December it reported unauthorized access, said it believes impacted customers are an isolated subset, and announced restoration had begun for most customers, with all services expected over 24-36 hours; some must change configurations. Escudo Digital reports that universities in Spain, including Alcalá and Seville, told students of access problems.",
-  "plain": "Blackboard took its online learning platform offline over a security incident involving unauthorized access. It says it has begun restoring service for most customers, expected over 24-36 hours.",
-  "exec": "Blackboard says restoration has begun for most customers, with all services expected over 24-36 hours; some customers must change configurations.",
-  "action": "Blackboard says some customers will need configuration changes and that the SAML signed assertion update set for 31 December is part of this release; contact Blackboard Support for help with SAML settings.",
+  "summary": "Blackboard took its learning management system offline on 26 December over a security incident and on 27 December began restoring most customers, expecting 24-36 hours; some must change settings. Daily Security Review reports that, according to Blackboard, unauthorized access to a limited number of customer environments came through a single sign-on configuration issue; its CEO says no unauthorized data access occurred outside those institutions. Escudo Digital reports disruption at Spanish universities.",
+  "plain": "Blackboard took its online learning platform offline. Daily Security Review reports that, according to Blackboard, intruders reached a limited number of customers' systems through a sign-in setup problem. Restoration has begun.",
+  "exec": "Daily Security Review reports that, according to Blackboard, a single sign-on configuration issue let in unauthorized access to a limited number of customer environments.",
+  "action": "Blackboard says some customers must change configurations; contact Blackboard Support for SAML help. Techinside relays guidance to require multi-factor authentication and have identity providers sign both SAML responses and assertions.",
   "impact": "Blackboard LMS taken offline globally; Blackboard reports unauthorized access.",
   "attack": [],
   "products": [
     "Blackboard LMS"
   ],
   "cves": [],
-  "tags": [],
+  "tags": [
+    "identity"
+  ],
   "sources": [
     {
       "name": "Blackboard status page",
@@ -49,6 +51,18 @@
       "url": "https://www.escudodigital.com/ciberseguridad/un-ciberataque-deja-sin-campus-virtual-a-los-estudiantes-de-numerosas-universidades-espanolas.html",
       "published": "2026-12-27",
       "read_depth": "full"
+    },
+    {
+      "name": "Daily Security Review",
+      "url": "https://dailysecurityreview.com/cyber-security/blackboard-takes-learning-platform-offline-after-cyber-intrusion/",
+      "published": "2026-12-28",
+      "read_depth": "full"
+    },
+    {
+      "name": "Techinside (Turkey)",
+      "url": "https://www.techinside.com/blackboard-lms-siber-saldiri-kesinti-sso",
+      "published": "2026-12-28",
+      "read_depth": "full"
     }
   ],
   "evidence": [
@@ -65,10 +79,10 @@
   "validation": {
     "state": "corroborated",
     "checked_at": "2026-12-28T07:58:40Z",
-    "note": "Primary source: Blackboard's own status page. DH Les Sports+, carrying a Belga report, and Escudo Digital also report the outage."
+    "note": "Primary source: Blackboard's own status page. DH Les Sports+, carrying a Belga report, and Escudo Digital also report the outage. The single sign-on cause and the CEO's statement are as Daily Security Review and Techinside relay Blackboard; the status page read does not state them."
   },
   "first_seen": "2026-12-26T21:29:25Z",
-  "updated_at": "2026-12-28T07:58:40Z",
+  "updated_at": "2026-12-28T11:20:54Z",
   "review": {
     "state": "passed",
     "at": "2026-12-28T08:12:33Z",

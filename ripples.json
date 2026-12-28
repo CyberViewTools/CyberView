@@ -1,45 +1,45 @@
 {
- "generated_at": "2026-12-27T11:20:00Z",
+ "generated_at": "2026-12-28T11:15:45Z",
  "items": [
   {
    "event_id": "dotnet-aspnet-cve-2026-142748-ncsc-warning-2026-12",
    "basis": "stated",
-   "direct": ["Attackers are exploiting ASP.NET flaw CVE-2026-142748 (NemesIIS); by Dec 15 Huntress had seen at least 3,722 servers in about 3,354 organizations impacted (stated)."],
+   "direct": ["Attackers are exploiting ASP.NET flaw CVE-2026-142748 (NemesIIS); Shadowserver recorded 406,697 attempts in 12 days (stated)."],
    "downstream": ["21st Century Business Herald traces several thefts involving Chinese payment firms to the flaw (stated).", "China's virus response centre warns of a worm that exploits it (stated).", "Servers patched late may still hold web shells or stolen keys that let attackers return (inferred)."],
    "watch_for": ["Windows servers that suddenly scan other addresses", "Web shells on servers that are already patched", "Changed payees or payment files in finance software"],
-   "who_should_care": ["Anyone running ASP.NET on IIS, including Windows Server 2012, which has no fix", "Finance teams whose software pays through a direct bank link"]
+   "who_should_care": ["Anyone running ASP.NET on IIS", "Finance teams whose software pays through a direct bank link"]
   },
   {
    "event_id": "china-payment-firms-ai-assisted-direct-bank-link-breach-2026-12",
    "basis": "stated",
-   "direct": ["Hackers using AI tools broke into settlement accounts of more than 50 Chinese payment firms, and some corporate accounts lost several million yuan, Caixin reports (stated)."],
-   "downstream": ["A major ERP vendor advised users to add confirmation at the bank and switch off direct-link payments at night and on holidays (stated).", "Merchants and suppliers paid through these firms may see delayed settlement (inferred)."],
-   "watch_for": ["Night or holiday transfers sent from finance software", "Regulators or ERP vendors naming affected products"],
-   "who_should_care": ["Companies in China that pay through direct bank links", "Payment institutions and ERP vendors", "Foreign firms with Chinese subsidiaries"]
+   "direct": ["Hackers using AI broke into settlement accounts at more than 50 Chinese payment firms, and some corporate accounts lost several million yuan, Caixin reports (stated)."],
+   "downstream": ["Kingdee told customers to power off bank-link servers, NBD reports (stated).", "Some banks are tightening payment controls, Bloomberg says (stated).", "Merchants and suppliers paid through these links may see delayed settlement (inferred)."],
+   "watch_for": ["Night or holiday transfers sent from finance software", "Regulators or software makers naming affected products"],
+   "who_should_care": ["Companies in China that pay through direct bank links", "Payment institutions and finance software vendors", "Foreign firms with Chinese subsidiaries"]
   },
   {
    "event_id": "papercut-ng-mf-targeted-exploitation-internet-servers-2026-12",
    "basis": "stated",
    "direct": ["PaperCut says internet-reachable NG and MF print servers are being exploited in targeted attacks; its fix is scheduled for Dec 29, Australian Eastern time (stated)."],
-   "downstream": ["There is no backport to version 24 or earlier, so those customers must upgrade (stated).", "Organizations that take servers offline may lose some print services until the update (inferred)."],
+   "downstream": ["There is no backport to version 24 or earlier (stated).", "Organizations that take servers offline may lose some print services until they update (inferred)."],
    "watch_for": ["Versions 26.0.8 and 25.0.15 being released", "Signs of compromise on servers that were reachable from the internet"],
    "who_should_care": ["Organizations that run PaperCut NG or MF, above all on servers reachable from the internet", "IT providers that manage print servers"]
   },
   {
-   "event_id": "pointclickcare-senior-care-security-incident-2026-12",
-   "basis": "stated",
-   "direct": ["PointClickCare took its Senior Care records platform offline on Dec 25 and confirmed a security incident on Dec 26 (stated)."],
-   "downstream": ["QuickMAR, Pharmacy Connect and Single Sign-On are among the affected services (stated).", "Care homes may have to record medication on paper and enter it later, which raises the risk of errors (inferred)."],
-   "watch_for": ["The company saying whether residents' data was accessed", "Each restored phase on its status page", "Calls or emails posing as PointClickCare support"],
-   "who_should_care": ["Nursing homes and senior care providers that use the platform", "Pharmacies that supply them", "Residents and their families"]
-  },
-  {
    "event_id": "blackboard-lms-offline-security-incident-2026-12",
    "basis": "stated",
-   "direct": ["Blackboard took its learning platform offline worldwide on Dec 26 while it investigates a security incident (stated)."],
-   "downstream": ["It believes affected customers are a limited group, will contact them directly, and expected at least another 24 hours offline (stated).", "Schools and universities with holiday or January courses may need to move deadlines (inferred)."],
-   "watch_for": ["Direct notices from Blackboard to customers", "Fake password reset messages that use its name"],
+   "direct": ["Blackboard reported unauthorized access after taking its learning platform offline on Dec 26; restoration for most customers began on Dec 27 (stated)."],
+   "downstream": ["It believes an isolated subset of customers is impacted, and some must change configurations (stated).", "Universities in Spain told students of access problems, Escudo Digital reports (stated).", "Schools with holiday or January courses may need to move deadlines (inferred)."],
+   "watch_for": ["Direct notices from Blackboard to customers", "Blackboard saying what data was accessed", "Fake password reset messages that use its name"],
    "who_should_care": ["Schools, universities and training providers that use Blackboard", "Their students and staff"]
+  },
+  {
+   "event_id": "ecuador-registro-civil-cyberattack-2026-12",
+   "basis": "stated",
+   "direct": ["Ecuador's Civil Registry says a cyberattack on Dec 26 halted the issuing of ID cards and passports (stated)."],
+   "downstream": ["Expired ID cards stay valid until Jan 31, and birth and death registrations continue (stated).", "Travellers and people who need a new ID for a bank or a contract may face delays (inferred)."],
+   "watch_for": ["The registry saying whether citizens' data was accessed", "Fake offers to obtain or speed up a passport"],
+   "who_should_care": ["People in Ecuador who need an ID card or passport", "Banks, notaries and employers that check identity there", "Airlines and consulates"]
   },
   {
    "event_id": "ivanti-cloud-itsm-suspended-security-incident-2026-12",
@@ -74,12 +74,12 @@
    "who_should_care": ["Bank customers and businesses in Cambodia", "Firms that pay staff or suppliers there", "Banks that connect to Cambodian partners"]
   },
   {
-   "event_id": "debian-anacron-backdoor-2026-12",
+   "event_id": "sompo-japan-i-entry-up-to-27-57-million-records-2026-12",
    "basis": "stated",
-   "direct": ["Google Security reported a backdoor in Debian's anacron package, versions 2.3-46 to 2.3-53, that runs a specific payload as root (stated)."],
-   "downstream": ["Debian reverted the code, Ubuntu lists a fix for 26.10 and Kali rolling is fixed in 2.3-53.1 (stated).", "ForeThreat says Debian stable is outside the affected range and that Google reported no exploitation (stated).", "Images and containers built from the affected releases may still carry the old package (inferred)."],
-   "watch_for": ["An explanation of how the code got into the package", "Affected versions in stored system images"],
-   "who_should_care": ["Users of Debian unstable, Kali rolling and Ubuntu 26.10", "Teams that build their own Linux images"]
+   "direct": ["Sompo Japan says up to 27.57 million records may have leaked from a contractor's survey system (stated)."],
+   "downstream": ["Up to 11.62 million of them include names, contacts, birth dates and policy numbers, Mynavi TECH+ reports (stated).", "Jaccs, Toho University and Curves also reported data exposed through the contractor, Scala Communications (stated).", "Callers who quote a real policy number could sound genuine to customers (inferred)."],
+   "watch_for": ["More clients of Scala's form service giving notice", "Calls or emails that quote insurance details"],
+   "who_should_care": ["Sompo Japan customers", "Organizations that collected forms through i-entry", "Insurers that use outside survey tools"]
   }
  ]
 }

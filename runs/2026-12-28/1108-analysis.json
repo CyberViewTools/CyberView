@@ -1,0 +1,21 @@
+{
+ "job": "analysis",
+ "started_at": "2026-12-28T11:08:46Z",
+ "finished_at": "2026-12-28T11:16:30Z",
+ "model": "claude-opus-5-6",
+ "searches": ["q.mjs find --since 2026-12-21 (by category and day)", "LG CNS", "Sagawa", "Yotpo", "ARTEX", "Peraichi", "Nightfall", "KOCES", "i-entry"],
+ "pages_read": [],
+ "added": [],
+ "updated": [],
+ "skipped": [
+  {"title": "Unverified leak-site claims (n0n, Redwire, Wasp, The Gentlemen) against health organizations", "url": "", "reason": "claims only; not used as a pattern"},
+  {"title": "Yesterday's patterns on Korea's five institutions, online checkouts and holiday lockdowns", "url": "", "reason": "little or nothing new in the events seen; replaced to stay within 12 patterns"}
+ ],
+ "open_leads": [
+  {"title": "Two event ids are stored twice and fail the build", "url": "", "note": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12 and kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12 exist in both events/2026-11 and events/2026-12. The 2026-11 copies are newer and carry the corrected dates (25 and 30 November); the 2026-12 copies look like stale leftovers of the move. This job does not remove event files.", "priority": "high"},
+  {"title": "Sompo Japan and the i-entry breach at Scala Communications", "url": "https://www.itmedia.co.jp/news/article/2612/21/2000004258/", "note": "Edge from the Curves event kept as inferred: check which page names i-entry or Scala for Sompo Japan, then add the stated link.", "priority": "normal"},
+  {"title": "LG CNS G-CSS and the technical support inquiry system", "url": "https://www.newsis.com/view/NISX20261227_0003924985", "note": "Newsis dates the G-CSS access to 19 December, the date of our LG CNS event. Confirm it is the same system, then link the two events; other clients are reportedly affected.", "priority": "normal"}
+ ],
+ "failed_sites": [],
+ "notes": "12 patterns, 10 ripples and today's snapshot written from events on file; no web pages opened. Every stated edge carries a source url. The stated edges' links were compared on the ASP.NET, ARTEX, CSG, Yotpo, Curves, ChatPlus, FaceStealer, Bangladesh and Israel hotel events: all were already there, so no event was edited. Not every incident of 21 to 24 December was listed: some queries were cut at their limit. Reads of saved long tool output were refused, so queries were run in smaller parts instead. build.mjs failed at 11:12 with two errors, both the duplicate ids above; no error named the analysis files."
+}

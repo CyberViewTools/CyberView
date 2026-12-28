@@ -9,7 +9,8 @@
   "sector": "Healthcare",
   "sectors": {
     "values": [
-      "healthcare-public-health"
+      "healthcare-public-health",
+      "financial-services"
     ],
     "basis": "stated"
   },
@@ -23,10 +24,10 @@
   "lng": 126.99,
   "pin_type": "victim",
   "geo_basis": "Seoul National University Hospital is in Seoul.",
-  "summary": "Seoul National University Hospital's notice says unauthorized access on 12 December at Korea Payment Networks (KPN), its payment contractor, leaked some patient data, Segye Ilbo reports. Patient numbers and encrypted or partly masked card numbers from some January-to-March and August 2026 payments were exposed; Herald Business reports 2014 card numbers and expiry dates also leaked. The hospital said security codes and medical information were not leaked. Boannews reports KPN suspended the web service.",
-  "plain": "Seoul National University Hospital says patient data leaked from its card payment company. Herald Business reports card numbers and expiry dates from 2014 payments were among it.",
-  "exec": "A payment contractor's system exposed data of some of the hospital's patients, according to the hospital's notice as reported.",
-  "action": "The hospital urges customers to beware of phone calls and text messages posing as medical fee refunds or damage compensation, Dailysecu reports.",
+  "summary": "Seoul National University Hospital's notice says unauthorized access on 12 December at Korea Payment Networks (KPN), its payment contractor, leaked some patient data, but no security codes or medical information, Segye Ilbo reports. Dailysecu reports KPN's 21 December notice: 354,537 transaction records leaked, including card numbers and expiry dates. KPN says the 275,751 records from 2026 were masked and hashed and the 78,786 from 2014 involve expired cards.",
+  "plain": "Seoul National University Hospital says patient data leaked from its card payment company. That company's notice, as Dailysecu reports it, counts 354,537 leaked transaction records.",
+  "exec": "A payment contractor's breach exposed some of the hospital's patient data; the contractor counts 354,537 leaked transaction records, Dailysecu reports.",
+  "action": "KPN asks users to avoid messages, emails and links of unclear origin and to check card statements often, Dailysecu reports.",
   "tags": [
     "data-breach",
     "third-party"
@@ -58,6 +59,12 @@
       "url": "https://www.boannews.com/news/articleView.html?idxno=148241",
       "published": "2026-12-25",
       "read_depth": "full"
+    },
+    {
+      "name": "Dailysecu",
+      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210544",
+      "published": "2026-12-28",
+      "read_depth": "full"
     }
   ],
   "evidence": [
@@ -70,22 +77,26 @@
       "quote": "카드 뒷면 보안코드(CVC) 정보와 진료정보는 유출되지 않았다고 서울대학교병원은 밝혔다."
     },
     {
-      "url": "https://biz.heraldcorp.com/article/10980146",
-      "quote": "2014년 결제 정보 중에는 카드번호와 유효기간이 유출됐다."
+      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210544",
+      "quote": "총 35만4537건이다."
     },
     {
-      "url": "https://www.boannews.com/news/articleView.html?idxno=148241",
-      "quote": "또한 외부 접근이 불가능하도록 문제가 된 해당 웹서비스를 전면 중단한 상태다."
+      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210544",
+      "quote": "2026년 1~3월 및 8월 거래 데이터 27만5751건과 2014년 거래 데이터 7만8786건"
+    },
+    {
+      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210544",
+      "quote": "2026년 거래 데이터의 경우 마스킹 및 해시 처리가 적용된 정보이며, 2014년 데이터는 카드 유효기간이 경과해 사용할 수 없는 정보라고 설명했다."
     }
   ],
   "source_tier": "established",
   "validation": {
     "state": "corroborated",
-    "checked_at": "2026-12-24T13:25:14Z",
-    "note": "Segye Ilbo and Herald Business each report the leak at the card payment contractor and what the hospital said. The hospital's notice itself was not read. The 2014 payment data is from Herald Business."
+    "checked_at": "2026-12-28T04:44:26Z",
+    "note": "Segye Ilbo and Herald Business each report the leak at the card payment contractor and what the hospital said. The record counts are KPN's notice as reported by Dailysecu alone. Neither notice was read."
   },
   "first_seen": "2026-12-24T12:40:05Z",
-  "updated_at": "2026-12-25T16:38:39Z",
+  "updated_at": "2026-12-28T04:44:26Z",
   "review": {
     "state": "passed",
     "at": "2026-12-25T16:42:57Z",

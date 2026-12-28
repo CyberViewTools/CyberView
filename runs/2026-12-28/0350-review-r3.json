@@ -1,0 +1,26 @@
+{
+ "job": "reviewer",
+ "started_at": "2026-12-28T03:44:00Z",
+ "finished_at": "2026-12-28T03:50:30Z",
+ "model": "claude-sonnet-5-6",
+ "reviewed": [
+  {"id": "easypanel-wordpress-command-injection-cve-2026-160325-2026-12", "verdict": "passed", "note": "Matches the CVE Program record and Easypanel changelog; duplicate flags are other flaws."},
+  {"id": "glinet-ping-traceroute-command-injection-claim-cve-2026-160464-2026-12", "verdict": "corrected", "note": "Stronger than the source: removed an absence statement from plain."},
+  {"id": "dataiku-cloud-unauthorized-access-customer-data-2026-12", "verdict": "corrected", "note": "Place not in source: removed the France pin; correction file added."}
+ ],
+ "searches": [],
+ "pages_read": [
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160325", "title": "CVE Program record CVE-2026-160325", "used_in": "easypanel-wordpress-command-injection-cve-2026-160325-2026-12"},
+  {"url": "https://easypanel.io/changelog/2-32-2", "title": "Easypanel 2.32.2 changelog", "used_in": "easypanel-wordpress-command-injection-cve-2026-160325-2026-12"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160464", "title": "CVE Program record CVE-2026-160464", "used_in": "glinet-ping-traceroute-command-injection-claim-cve-2026-160464-2026-12"},
+  {"url": "https://www.dataiku.com/ja/company/news/dataiku-cloud-notice-20261224", "title": "Dataiku Cloud notice", "used_in": "dataiku-cloud-unauthorized-access-customer-data-2026-12"}
+ ],
+ "added": [],
+ "updated": ["glinet-ping-traceroute-command-injection-claim-cve-2026-160464-2026-12", "dataiku-cloud-unauthorized-access-customer-data-2026-12"],
+ "skipped": [],
+ "open_leads": [
+  {"title": "Build check fails: two event ids are stored in both 2026-11 and 2026-12", "url": "", "note": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12 and kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12 each have two files. Outside this reviewer's assignment; not changed.", "priority": "high"}
+ ],
+ "failed_sites": [],
+ "notes": "node scripts/build.mjs --check did not pass: 2 errors, both duplicate ids in events outside this assignment. The three assigned events have no validate errors. One first command using a shell loop was refused by the worker guard (expansion inside double quotes); the reads were then run as separate plain commands."
+}

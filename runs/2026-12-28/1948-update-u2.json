@@ -1,0 +1,119 @@
+{
+  "job": "update-u2",
+  "started_at": "2026-12-28T19:43:00Z",
+  "finished_at": "2026-12-28T19:48:30Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "CVE-2026-152654 SonicWall SMA 1000 actively exploited December 28 2026",
+    "CISA adds CVE-2026-152654 SonicWall Known Exploited Vulnerabilities catalog December 28, 2026",
+    "KLM uniform supplier breach \"30,000\" employees asked to change passwords"
+  ],
+  "pages_read": [
+    {
+      "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2026-160273",
+      "title": "ENISA EUVD record (API)",
+      "used_in": "sonicwall check, not cited"
+    },
+    {
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+      "title": "CISA KEV catalogue 2026.12.28",
+      "used_in": "sonicwall-sma1000-auth-bypass-cve-2026-152654-2026-12"
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-152654",
+      "title": "CVE record CVE-2026-152654",
+      "used_in": "sonicwall-sma1000-auth-bypass-cve-2026-152654-2026-12"
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/sonicwall-warns-of-suspected.html",
+      "title": "The Hacker News",
+      "used_in": "sonicwall-sma1000-auth-bypass-cve-2026-152654-2026-12"
+    },
+    {
+      "url": "https://www.security-next.com/194436",
+      "title": "Security NEXT",
+      "used_in": "sonicwall-sma1000-auth-bypass-cve-2026-152654-2026-12"
+    },
+    {
+      "url": "https://therecord.media/arizona-cyberattack-university-ai",
+      "title": "The Record",
+      "used_in": "unchanged"
+    },
+    {
+      "url": "https://www.blognone.com/node/152502",
+      "title": "Blognone",
+      "used_in": "unchanged"
+    },
+    {
+      "url": "https://www.kjzz.org/education/2026-12-28/university-of-arizona-shuts-down-email-delays-winter-classes-after-christmas-eve-cyberattack",
+      "title": "KJZZ",
+      "used_in": "unchanged"
+    },
+    {
+      "url": "https://www.boannews.com/news/articleView.html?idxno=148260",
+      "title": "Boannews",
+      "used_in": "unchanged"
+    },
+    {
+      "url": "https://tucson.com/news/local/education/college/article_92c88916-0622-4b29-8ccc-80b89630195d.html",
+      "title": "Arizona Daily Star",
+      "used_in": "unchanged"
+    },
+    {
+      "url": "https://it.arizona.edu/incident",
+      "title": "University of Arizona incident page",
+      "used_in": "unchanged"
+    },
+    {
+      "url": "https://www.aerotelegraph.com/ticker/datendiebstahl-bei-uniformlieferanten-klm-fordert-30000-mitarbeitende-zum/re4qt02",
+      "title": "aeroTELEGRAPH",
+      "used_in": "klm-uniform-supplier-staff-data-breach-2026-12"
+    },
+    {
+      "url": "https://nltimes.nl/2026/12/25/hackers-steal-klm-employees-personal-information-data-breach",
+      "title": "NL Times",
+      "used_in": "klm-uniform-supplier-staff-data-breach-2026-12"
+    },
+    {
+      "url": "https://haarlemmermeer.nieuws.nl/schiphol/gegevens-klm-personeel-buitgemaakt-door-hack-bij-leverancier",
+      "title": "Haarlemmermeer Nieuws (ANP)",
+      "used_in": "klm-uniform-supplier-staff-data-breach-2026-12"
+    },
+    {
+      "url": "https://mexico.ladevi.info/transporte/companias-aereas/klm-sufre-ciberataque-roban-datos-30000-empleados-air-france-klm-n111041",
+      "title": "Ladevi",
+      "used_in": "klm-uniform-supplier-staff-data-breach-2026-12"
+    }
+  ],
+  "added": [],
+  "updated": [
+    {
+      "id": "sonicwall-sma1000-auth-bypass-cve-2026-152654-2026-12",
+      "what": "CISA added the flaw to KEV on 28 December (due 31 December); severity 2 to 3, title, summary, plain, exec, action, sources and correction file."
+    },
+    {
+      "id": "klm-uniform-supplier-staff-data-breach-2026-12",
+      "what": "Added aeroTELEGRAPH: tens of thousands of employees asked to change passwords (page says rund 30.000); KLM blames a security flaw at the supplier."
+    }
+  ],
+  "unchanged": [
+    "university-of-arizona-cybersecurity-incident-netid-systems-offline-2026-12"
+  ],
+  "unrelated": [],
+  "skipped": [],
+  "open_leads": [
+    {
+      "title": "data/kev entry for CVE-2026-152654",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+      "note": "No data/kev entry yet at the time of this run; outside this worker's assignment.",
+      "priority": "medium"
+    }
+  ],
+  "failed_sites": [
+    "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-160273 (page app did not load; same record read through the EUVD API)",
+    "https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0024 (returned no content)"
+  ],
+  "notes": "The validator does not recognize German 'rund' as 'about', so the KLM figure is written as 'tens of thousands' with the original sentence in evidence. No refused calls.",
+  "worker_role": "updater",
+  "worker_model": "sonnet"
+}

@@ -1,0 +1,77 @@
+{
+  "job": "update-u1",
+  "started_at": "2026-12-28T19:45:16Z",
+  "finished_at": "2026-12-28T19:47:06Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "CISA adds Movable Type CVE-2026-139968 Known Exploited Vulnerabilities December 28 2026",
+    "\"CISA Adds\" \"Known Exploited Vulnerability to Catalog\" CVE-2026-139968 Movable Type code injection (cisa.gov only)"
+  ],
+  "pages_read": [
+    {
+      "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2026-165390",
+      "title": "EUVD-2026-165390 record (ENISA API, for the assigned page)",
+      "used_in": "lead to the CISA listing; not cited"
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-139968",
+      "title": "CVE Program record CVE-2026-139968",
+      "used_in": "lead to the CISA listing; not cited"
+    },
+    {
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+      "title": "CISA KEV feed, version 2026.12.28 (first part)",
+      "used_in": "movable-type-cve-2026-144980-data-api-exploited-2026-12"
+    },
+    {
+      "url": "https://www.sixapart.jp/movabletype/news/2026/12/22-1100.html",
+      "title": "Six Apart security notice",
+      "used_in": "movable-type-cve-2026-144980-data-api-exploited-2026-12"
+    },
+    {
+      "url": "https://movabletype.org/news/2026/12/mt-933-released.html",
+      "title": "Movable Type 9.3.3 release post",
+      "used_in": "movable-type-cve-2026-144980-data-api-exploited-2026-12"
+    },
+    {
+      "url": "https://jvn.jp/en/jp/JVN87281170/",
+      "title": "JVN#87281170",
+      "used_in": "movable-type-cve-2026-144980-data-api-exploited-2026-12"
+    },
+    {
+      "url": "https://www.jpcert.or.jp/english/at/2026/at260042.html",
+      "title": "JPCERT/CC alert",
+      "used_in": "movable-type-cve-2026-144980-data-api-exploited-2026-12"
+    },
+    {
+      "url": "https://www.powercms.jp/news/jvn87281170_powercms.html",
+      "title": "PowerCMS developer notice",
+      "used_in": "movable-type-cve-2026-144980-data-api-exploited-2026-12"
+    }
+  ],
+  "added": [],
+  "updated": [
+    {
+      "id": "movable-type-cve-2026-144980-data-api-exploited-2026-12",
+      "what": "Added that CISA listed CVE-2026-139968 as known exploited on 28 December (summary, plain, exec, sources, validation note). No earlier published fact changed, so no correction file."
+    }
+  ],
+  "unchanged": [],
+  "unrelated": [],
+  "skipped": [],
+  "open_leads": [
+    {
+      "title": "CISA KEV addition of CVE-2026-139968 (Movable Type)",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+      "note": "Dated 28 December, due 31 December. q.mjs kev returned no entry on file at this run, and the event's cve_meta still shows kev false; for the KEV job.",
+      "priority": "high"
+    }
+  ],
+  "failed_sites": [
+    "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-165390 (application did not load; the record was read from ENISA's API)",
+    "https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-one-known-exploited-vulnerability-catalog (guessed address, 404)"
+  ],
+  "notes": "The worker guard refused one Bash call (a heredoc writing a script under /tmp, chained with validation). The call was not retried; the event was edited with the file editor and the checks were run as separate node commands. validate and review flags leave one warning, possible-duplicate with the mt-wizard CVE-2026-125615 event, which the earlier second review settled as a different flaw. build --check passed.",
+  "worker_role": "updater-deep",
+  "worker_model": "sonnet"
+}

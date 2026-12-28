@@ -1,0 +1,54 @@
+{
+  "job": "sweep-r7",
+  "started_at": "2026-12-28T13:22:14Z",
+  "finished_at": "2026-12-28T13:23:45Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "Nexi statement unauthorized access 42,000 transactions card data CVV December 2026",
+    "Vodafone UK cyber attack December 2026",
+    "보다폰 사이버공격 해킹 2026년 12월 영국"
+  ],
+  "pages_read": [
+    {
+      "url": "https://vulnerability.circl.lu/vuln/dhi-tpvx-nwqp-wopd-kgvp",
+      "title": "DHI-tpvx-nwqp-wopd-kgvp (first 100,000 characters)",
+      "used_in": []
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-95818",
+      "title": "CVE Program record CVE-2026-95818",
+      "used_in": []
+    },
+    {
+      "url": "https://cyberdefence24.pl/cyberbezpieczenstwo/cyberataki/atak-na-wlasciciela-polskich-systemow-platnosci-wyciekly-dane-kart-kredytowych",
+      "title": "Atak na właściciela polskich systemów płatności. Wyciekły dane kart kredytowych",
+      "used_in": []
+    }
+  ],
+  "added": [],
+  "updated": [],
+  "skipped": [
+    {
+      "title": "glibc ld.so stack buffer overflow (CVE-2026-95818, DHI-tpvx-nwqp-wopd-kgvp)",
+      "url": "https://vulnerability.circl.lu/vuln/dhi-tpvx-nwqp-wopd-kgvp",
+      "reason": "older than the map window: CVE record published 2026-09-22; local, low severity, CISA note says no exploitation"
+    },
+    {
+      "title": "Atak na właściciela polskich systemów płatności. Wyciekły dane kart kredytowych",
+      "url": "https://cyberdefence24.pl/cyberbezpieczenstwo/cyberataki/atak-na-wlasciciela-polskich-systemow-platnosci-wyciekly-dane-kart-kredytowych",
+      "reason": "already on file: nexi-unauthorized-access-card-data-cvv-2026-12 (confirmed, corroborated)"
+    },
+    {
+      "title": "영국서 잇단 사이버공격…최대이동통신업체 보다폰도 피해",
+      "url": "https://www.yna.co.kr/view/AKR20261228001600085",
+      "reason": "already on file: vodafone-uk-customer-data-unauthorised-access-2026-12 (confirmed, corroborated)"
+    }
+  ],
+  "open_leads": [],
+  "failed_sites": [
+    "www.yna.co.kr (fetch tool could not fetch it; story already on file)"
+  ],
+  "notes": "build.mjs --check failed on two ids stored twice, in files this worker did not write and did not change: authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12 and kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12, each in both events/2026-11 and events/2026-12. A rerun moments later passed (6829 events valid, 306 warnings), so no action is needed.The Nexi page was read and searches were run before the on-file status was checked; neither changed any record. The CIRCL page was only read in part.",
+  "worker_role": "researcher",
+  "worker_model": "sonnet"
+}

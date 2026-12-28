@@ -1,0 +1,64 @@
+{
+  "job": "sweep-r4",
+  "started_at": "2026-12-28T06:37:43Z",
+  "finished_at": "2026-12-28T06:39:13Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "BOV suspends some banking services precaution cyber attack Bank of Valletta December 2026",
+    "Bank of Valletta statement December 2026 services temporarily suspended cyber security precaution notice bov.com"
+  ],
+  "pages_read": [
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-157204",
+      "title": "CVE Program record CVE-2026-157204",
+      "used_in": "skip decision"
+    },
+    {
+      "url": "https://maltabusinessweekly.com/aps-bank-and-bov-temporarily-suspend-online-banking-services-amid-cyber-threats/31471/",
+      "title": "APS Bank and BOV temporarily suspend online banking services amid cyber threats",
+      "used_in": "checked against the 23 December event on file"
+    },
+    {
+      "url": "https://maltabusinessweekly.com/",
+      "title": "Malta Business Weekly front page",
+      "used_in": "search for a second publisher, none found"
+    },
+    {
+      "url": "https://lovinmalta.com/",
+      "title": "Lovin Malta front page",
+      "used_in": "search for a second publisher, none found"
+    }
+  ],
+  "added": [],
+  "updated": [],
+  "skipped": [
+    {
+      "title": "Canada's Rogers says cyber incident hit some internet, TV customers; data accessed",
+      "url": "https://www.channelnewsasia.com/business/canadas-rogers-says-cyber-incident-hit-some-internet-tv-customers-data-accessed-6737766",
+      "reason": "already on file: rogers-internal-system-customer-data-breach-2026-12"
+    },
+    {
+      "title": "CVE-2026-157204 (jiransecurity OfficeHARD VEX authentication bypass)",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-157204",
+      "reason": "new CVE with no exploitation, public exploit code, urgent notice or sign of wide use"
+    }
+  ],
+  "open_leads": [
+    {
+      "title": "BOV suspends some banking services as precaution over cyber attack fears (story c0503fdb)",
+      "url": "https://timesofmalta.com/article/bov-suspends-banking-services-precaution-cyberattack-fears.1139129",
+      "note": "Could not confirm. The lead is dated 2026-12-28 and its snippet mentions a midnight statement and suspended internet and mobile banking, so it looks like a new suspension, separate from aps-bank-bov-online-banking-suspension-cyber-threats-2026-12 (23 December). The article was never read. Look for BOV's statement or another Maltese publisher (Newsbook, MaltaToday, Malta Business Weekly) later today.",
+      "priority": "high"
+    }
+  ],
+  "failed_sites": [
+    "timesofmalta.com (fetch refused)",
+    "maltatoday.com.mt (403)",
+    "bov.com (403)",
+    "independent.com.mt (403)",
+    "newsbook.com.mt (connection reset, front page and feed)"
+  ],
+  "notes": "No events written or changed. build.mjs --check failed on two files this worker did not write and left alone: events/2026-12/cverc-ai-developer-mining-trojan-warning-2026-12.json (sectors-value: 'technology') and events/2026-12/spark-customer-data-accessed-85000-2026-12.json (figure-no-evidence: 'around 2,000').No delayed retry of newsbook.com.mt: the worker guard allows no wait command. The front pages of Lovin Malta and Malta Business Weekly showed no 27 or 28 December report on BOV. The BOV story went past the one-extra-page limit while looking for a readable source.",
+  "worker_role": "researcher-deep",
+  "worker_model": "sonnet"
+}

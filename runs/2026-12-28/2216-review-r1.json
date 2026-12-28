@@ -1,0 +1,24 @@
+{
+ "job": "review-r1",
+ "started_at": "2026-12-28T22:15:00Z",
+ "finished_at": "2026-12-28T22:16:23Z",
+ "model": "claude-sonnet-5-6",
+ "reviewed": [
+  {"id": "claim-thegentlemen-lists-vishay-intertechnology-2026-12", "verdict": "corrected", "note": "validation and source: added Chip Dispatch, which also reports the claim, and fixed the note that said there was no independent report"},
+  {"id": "template-toolkit-stash-request-leak-cve-2026-155563-2026-12", "verdict": "passed", "note": "compared with the CVE Program record and the MetaCPAN 3.107 notes"},
+  {"id": "claim-thegentlemen-tsmc-2026-12", "verdict": "corrected", "note": "stronger than the source (Chip Dispatch wording) and place (Hsinchu not stated on any cited page); correction file written"}
+ ],
+ "pages_read": [
+  {"url": "https://www.dexpose.io/thegentlemen-targets-vishay-intertechnology-in-ransomware-attack/", "title": "TheGentlemen targets Vishay Intertechnology", "used_in": "claim-thegentlemen-lists-vishay-intertechnology-2026-12"},
+  {"url": "https://www.dexpose.io/the-gentlemen-target-tsmc-in-ransomware-incident/", "title": "The Gentlemen target TSMC", "used_in": "claim-thegentlemen-tsmc-2026-12"},
+  {"url": "https://chipdispatch.com/articles/the-gentlemen-targets-tsmc-and-seven-chip-sector-firms-in-cyber-claim", "title": "The Gentlemen targets TSMC and seven chip-sector firms in cyber claim", "used_in": "claim-thegentlemen-tsmc-2026-12, claim-thegentlemen-lists-vishay-intertechnology-2026-12"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-155563", "title": "CVE-2026-155563 record", "used_in": "template-toolkit-stash-request-leak-cve-2026-155563-2026-12"},
+  {"url": "https://metacpan.org/release/ATOOMIC/Template-Toolkit-3.107/changes", "title": "Template-Toolkit 3.107 changes (first part of the page)", "used_in": "template-toolkit-stash-request-leak-cve-2026-155563-2026-12"}
+ ],
+ "added": [],
+ "updated": ["claim-thegentlemen-lists-vishay-intertechnology-2026-12", "claim-thegentlemen-tsmc-2026-12"],
+ "skipped": [],
+ "open_leads": [],
+ "failed_sites": [],
+ "notes": "The possible-duplicate warning between the Vishay and TSMC claims is settled as not a duplicate: they name different organizations and share only the Chip Dispatch article. The cve.org record page was also fetched and showed only a heading; the CVE Program API record was used to check it. Chip Dispatch also names AMD, IBM, Amkor, ASE, Siliconware and ams OSRAM as claimed by the group; not researched in this review. build.mjs --check passed."
+}

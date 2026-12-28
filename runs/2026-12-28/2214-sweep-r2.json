@@ -1,0 +1,62 @@
+{
+  "job": "sweep-r2",
+  "started_at": "2026-12-28T22:14:42Z",
+  "finished_at": "2026-12-28T22:17:40Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "OpenSSH 10.7 released security fixes CVE-2026-161214",
+    "OpenSSH 10.7 release announcement openssh-unix-announce December 2026 security advisory"
+  ],
+  "pages_read": [
+    {
+      "url": "https://www.openssh.org/txt/release-10.7",
+      "title": "OpenSSH 10.7 release notes",
+      "used_in": "openssh-10-7-release-security-fixes-2026-12"
+    },
+    {
+      "url": "https://www.openssh.org/releasenotes.html",
+      "title": "OpenSSH release notes (first part, 10.7 section)",
+      "used_in": "openssh-10-7-security-release-cve-2026-161210-2026-12"
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-161214",
+      "title": "CVE Program record CVE-2026-161214",
+      "used_in": "openssh-10-7-security-release-cve-2026-161210-2026-12"
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-160401",
+      "title": "CVE Program record CVE-2026-160401",
+      "used_in": ""
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-160882",
+      "title": "CVE Program record CVE-2026-160882",
+      "used_in": ""
+    },
+    {
+      "url": "https://www.vulncheck.com/advisories/m3u-editor-before-0.14.13-authorization-bypass-via-webdav-media-channel-url",
+      "title": "VulnCheck advisory on m3u-editor",
+      "used_in": ""
+    }
+  ],
+  "added": [
+    "openssh-10-7-release-security-fixes-2026-12"
+  ],
+  "updated": [
+    "openssh-10-7-security-release-cve-2026-161210-2026-12"
+  ],
+  "skipped": [
+    {
+      "title": "m3u-editor authorization bypass and local file read (CVE-2026-160401, CVE-2026-160882)",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-160401",
+      "reason": "Minor: authenticated-only flaws in a niche self-hosted IPTV editor. CISA notes a proof of concept; no page read reports exploitation or wide use."
+    }
+  ],
+  "open_leads": [],
+  "failed_sites": [
+    "github.com (GHSA-h853-4wfw-63wv answered 403)"
+  ],
+  "notes": "Another worker wrote openssh-10-7-security-release-cve-2026-161210-2026-12 for the same release while this run was writing. That earlier record was kept, CVE-2026-161214, its CVE record and the @revoked/CheckHostIP fact were merged into it, and openssh-10-7-release-security-fixes-2026-12 was marked duplicate_of it. Worker guard refused two calls: one using ls, and one using output redirection; the second was rerun as the plain required validate and build-check commands. The last build check passed; an earlier one reported a figure-no-evidence error in grande-loge-de-france-subcontractor-data-leak-2026-12 (not this worker's file), which the later check did not.",
+  "worker_role": "researcher-deep",
+  "worker_model": "sonnet"
+}

@@ -1,0 +1,69 @@
+{
+  "title": "OpenSSH 10.7 fixes a client use-after-free and gaps in revoked host key checks",
+  "duplicate_of": "openssh-10-7-security-release-cve-2026-161210-2026-12",
+  "category": "vuln",
+  "date": "2026-12-28",
+  "time_basis": "occurred",
+  "date_note": "OpenSSH's release notes say 10.7 was released on 28 December 2026.",
+  "status": "confirmed",
+  "severity": 2,
+  "summary": "OpenSSH 10.7 fixes several security bugs, the project's release notes say, including a remotely exploitable client-side use-after-free in non-default \"-O proxy\" multiplexing and gaps in @revoked and CheckHostIP enforcement. The CVE Program record for CVE-2026-161214 says ssh before 10.7 does not properly honor certain revocation and CheckHostIP settings; it rates that flaw low and records no exploitation.",
+  "plain": "A new version of OpenSSH, a widely used remote login tool, fixes security bugs, including cases where its checks on revoked server keys had gaps.",
+  "exec": "OpenSSH's maintainers released 10.7 with security fixes, including for the ssh client's checks on revoked server keys.",
+  "action": "General advice: upgrade to OpenSSH 10.7, or to your operating system's patched package when it is available.",
+  "actor": "",
+  "attack": [],
+  "org": "OpenSSH",
+  "products": [
+    "OpenSSH"
+  ],
+  "cves": [
+    "CVE-2026-161214"
+  ],
+  "tags": [],
+  "sector": "Software",
+  "sectors": {
+    "values": [
+      "cross-sector"
+    ],
+    "basis": "inferred"
+  },
+  "surface": {
+    "value": "endpoint",
+    "basis": "inferred"
+  },
+  "country": "",
+  "place": "",
+  "lat": null,
+  "lng": null,
+  "pin_type": "none",
+  "geo_basis": "no location stated in the sources",
+  "sources": [
+    {
+      "name": "OpenSSH",
+      "url": "https://www.openssh.org/txt/release-10.7",
+      "published": "2026-12-28",
+      "read_depth": "partial"
+    },
+    {
+      "name": "CVE Program",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-161214",
+      "published": "2026-12-28",
+      "read_depth": "full"
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://www.openssh.org/txt/release-10.7",
+      "quote": "OpenSSH 10.7 was released on 2026-12-28."
+    }
+  ],
+  "source_tier": "primary",
+  "validation": {
+    "state": "corroborated",
+    "checked_at": "2026-12-28T22:16:18Z",
+    "note": "The OpenSSH project's own 10.7 release notes and the CVE Program record for CVE-2026-161214. Two searches found no independent news report yet."
+  },
+  "first_seen": "2026-12-28T22:16:18Z",
+  "updated_at": "2026-12-28T22:16:18Z"
+}

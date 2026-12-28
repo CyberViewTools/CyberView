@@ -1,0 +1,69 @@
+{
+  "job": "followup",
+  "started_at": "2026-12-28T03:35:33Z",
+  "finished_at": "2026-12-28T03:36:36Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "CVE-2026-158983 Webmin exploited OR advisory sudo root session",
+    "TRENDnet TEW-921DAP CVE-2026-155980 firmware update advisory",
+    "TEW-921DAP security vulnerability firmware download TRENDnet support (trendnet.com only)"
+  ],
+  "pages_read": [
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-155980",
+      "title": "CVE Program record CVE-2026-155980",
+      "used_in": "trendnet-tew-921dap-cve-2026-155980-ezmesh-command-injection-2026-12-20"
+    },
+    {
+      "url": "https://www.trendnet.com/support/view.asp?cat=4&id=64",
+      "title": "TRENDnet technical bulletin page (unrelated)",
+      "used_in": ""
+    },
+    {
+      "url": "https://www.trendnet.com/support/support-detail.asp?prod=125_TEW-921DAP",
+      "title": "TRENDnet TEW-921DAP support page",
+      "used_in": "trendnet-tew-921dap-cve-2026-155980-ezmesh-command-injection-2026-12-20"
+    },
+    {
+      "url": "https://webmin.com/security/",
+      "title": "Webmin security advisories",
+      "used_in": "webmin-cve-2026-158983-sudo-check-bypass-2026-12"
+    },
+    {
+      "url": "https://cloudnews.tech/webmin-cve-2026-158983-root-session-no-release-yet/",
+      "title": "Webmin CVE-2026-158983: root session, no release yet (25 December)",
+      "used_in": ""
+    },
+    {
+      "url": "https://webmin.com/download/",
+      "title": "Webmin downloads",
+      "used_in": "webmin-cve-2026-158983-sudo-check-bypass-2026-12"
+    }
+  ],
+  "added": [],
+  "updated": [
+    "webmin-cve-2026-158983-sudo-check-bypass-2026-12"
+  ],
+  "unchanged_checked": [
+    {
+      "id": "trendnet-tew-921dap-cve-2026-155980-ezmesh-command-injection-2026-12-20",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-155980"
+    }
+  ],
+  "unfinished": [],
+  "skipped": [],
+  "open_leads": [
+    {
+      "title": "TRENDnet TEW-921DAP firmware 2.18B03 and end-of-life status",
+      "url": "https://www.trendnet.com/support/support-detail.asp?prod=125_TEW-921DAP",
+      "note": "The page offers 2.18B03, dated 8/6/2026, noted 'Fixed vulnerability bug'. The CVE record lists 2.18B03 as affected, so this was not added as a fix. A search summary mentioned an end-of-life advisory, but no page read showed it.",
+      "priority": "low"
+    }
+  ],
+  "failed_sites": [
+    "https://github.com/webmin/webmin/releases (403)"
+  ],
+  "notes": "Webmin: the download page now offers 2.690; added to the summary and sources, status set to confirmed on Webmin's own security page, validation corroborated (primary). cloudnews.tech reported on 25 December that no release yet contained the fix; that is earlier than the download page read today, so it was not cited. Validator warnings left: source-published-partial (the two Webmin pages give no publication day) and possible-duplicate with webmin-cve-2026-156569-pam-auth-bypass-2026-12 (a different CVE and flaw that shares the advisory page; not merged). TRENDnet: the CVE record shows no fix and no vendor response; CISA's note of 21 December gives exploitation as none. No change. The worker guard refused one command that ran the build with redirection; it was not retried, so the build was not run here. The updated event was validated on its own before that.",
+  "worker_role": "followup",
+  "worker_model": "sonnet"
+}

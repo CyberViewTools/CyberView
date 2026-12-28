@@ -1,0 +1,26 @@
+{
+  "job": "reviewer-1",
+  "started_at": "2026-12-28T12:08:00Z",
+  "finished_at": "2026-12-28T12:12:00Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "pages_read": [
+    {"url": "https://www.acn.gov.it/portale/w/papercut-smtp-disponibile-poc-per-lo-sfruttamento-della-cve-2026-160657", "title": "ACN alert on Papercut SMTP", "used_in": "papercut-smtp-rules-api-rce-cve-2026-160657-poc-2026-12"},
+    {"url": "https://www.vulncheck.com/advisories/papercut-smtp-8.0.0-before-8.1.1-unauthenticated-rce-via-rules-api", "title": "VulnCheck advisory", "used_in": "papercut-smtp-rules-api-rce-cve-2026-160657-poc-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160657", "title": "CVE Program record", "used_in": "papercut-smtp-rules-api-rce-cve-2026-160657-poc-2026-12"},
+    {"url": "https://www.20min.ch/fr/story/cyberattaque-le-site-de-la-ville-de-lausanne-est-inaccessible-103692762", "title": "20 minutes on the Lausanne website outage", "used_in": "claim-wasp-lists-city-of-lausanne-2026-12"},
+    {"url": "https://www.group-ib.com/blog/caravancrawler-ai-agents-uzbekistan/", "title": "Group-IB CaravanCrawler research", "used_in": "group-ib-caravancrawler-ai-agents-uzbekistan-2026-12"},
+    {"url": "https://cyberpress.org/ai-agents-breach-government/", "title": "Cyber Press relay", "used_in": "group-ib-caravancrawler-ai-agents-uzbekistan-2026-12"}
+  ],
+  "reviewed": [
+    {"id": "papercut-smtp-rules-api-rce-cve-2026-160657-poc-2026-12", "verdict": "passed", "note": "Matches ACN, VulnCheck and the CVE record, including the 26 November disclosure date."},
+    {"id": "claim-wasp-lists-city-of-lausanne-2026-12", "verdict": "passed", "note": "Matches 20 minutes; claim status and no established link kept."},
+    {"id": "group-ib-caravancrawler-ai-agents-uzbekistan-2026-12", "verdict": "corrected", "note": "exec was stronger than the source and referred to advice not in the summary."}
+  ],
+  "added": [],
+  "updated": ["group-ib-caravancrawler-ai-agents-uzbekistan-2026-12"],
+  "skipped": [],
+  "open_leads": [],
+  "failed_sites": [],
+  "notes": "Pages were read through a page summary tool that returns short exact quotes. The ACN summary reported a hidden instruction on the page asking for the full alert to be reproduced; it matched the tool request and nothing was done on it. One command was refused by the worker guard (expansion inside double quotes) and was replaced by separate plain commands. No correction file: only the exec wording changed. build.mjs --check passed; its warnings shown did not name the assigned events."
+}

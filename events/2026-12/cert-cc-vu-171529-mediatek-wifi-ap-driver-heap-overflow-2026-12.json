@@ -1,5 +1,5 @@
 {
-  "title": "CERT/CC: MediaTek WiFi AP driver heap buffer overflow in WiFi fragment reassembly",
+  "title": "Researcher demonstrates takeover of TP-Link and Asus routers via MediaTek WiFi driver flaw, ComputerBase reports",
   "date": "2026-12-15",
   "date_note": "CERT/CC's note is dated 15 December 2026; the page gives no earlier day.",
   "category": "vuln",
@@ -32,15 +32,17 @@
     "MediaTek WiFi AP drivers",
     "MT7628",
     "MT7613",
-    "MT7915"
+    "MT7915",
+    "TP-Link Archer C20",
+    "Asus RT-AX53U"
   ],
   "cves": [
     "CVE-2026-79062"
   ],
-  "summary": "CERT/CC says multiple generations of MediaTek WiFi AP drivers contain a heap-based buffer overflow in WiFi fragment reassembly that an attacker within wireless range can trigger before authentication, and that may allow remote code execution with kernel privileges. CERT/CC lists MediaTek as affected, with a vendor statement dated December 9, 2026 saying it is fixed and patches went to OEM partners. CERT/CC says Keenetic released a patched driver in KeeneticOS 5.2 on November 5, 2026.",
-  "plain": "CERT/CC says some MediaTek WiFi router drivers have a flaw that someone in wireless range could use, without logging in, to possibly run code on the device. MediaTek says it is fixed.",
-  "exec": "CERT/CC says routers built on affected MediaTek WiFi drivers could be taken over by a nearby attacker; the fix has to come from each device maker.",
-  "action": "CERT/CC advises updating drivers, monitoring vendor advisories and placing affected devices behind additional network controls; MediaTek's statement says end users should contact their device makers.",
+  "summary": "CERT/CC says MediaTek WiFi AP drivers have a heap overflow that an attacker in wireless range can trigger before authentication and that may allow code execution with kernel privileges. ComputerBase reports that researcher Daniil Gordeev demonstrated an attack at 40C3 on TP-Link Archer C20 and Asus RT-AX53U routers. MediaTek says it has addressed the flaw, and TP-Link lists fixed firmware for affected products.",
+  "plain": "A researcher showed an attack on two home routers through a MediaTek WiFi flaw, ComputerBase reports. It needs only wireless range, not a login. MediaTek says it has addressed it; routers need firmware updates.",
+  "exec": "A MediaTek WiFi driver flaw was demonstrated against TP-Link and Asus routers, ComputerBase reports; fixes come as firmware from each device maker.",
+  "action": "TP-Link advises installing its listed fixed firmware as soon as possible; CERT/CC advises monitoring vendor advisories, updating drivers and placing affected devices behind additional network controls.",
   "sources": [
     {
       "name": "CERT/CC",
@@ -53,16 +55,33 @@
       "url": "https://www.cve.org/CVERecord?id=CVE-2026-79062",
       "published": "2026-12-14",
       "read_depth": "full"
+    },
+    {
+      "name": "TP-Link",
+      "url": "https://www.tp-link.com/us/support/faq/5434/",
+      "read_depth": "full"
+    },
+    {
+      "name": "Chaos Computer Club (media.ccc.de)",
+      "url": "https://media.ccc.de/v/40c3-2843-frag8-how-one-wifi-driver-bug-hits-every-router-that-ships-it",
+      "published": "2026-12-27",
+      "read_depth": "full"
+    },
+    {
+      "name": "ComputerBase",
+      "url": "https://www.computerbase.de/news/internet/mediatek-wlan-treiber-zehn-jahre-alte-luecke-ermoeglicht-router-uebernahme.101013/",
+      "published": "2026-12-28",
+      "read_depth": "full"
     }
   ],
   "evidence": [],
   "source_tier": "primary",
   "validation": {
-    "state": "single_source",
-    "note": "Only CERT/CC's own note (a coordinating authority, carrying MediaTek's statement) was read; no second search was run because the original is on file. 15 Dec: the CVE Program record CVE-2026-79062 (MediaTek as CNA, published 14 Dec) was read; it lists VU#171529 among its references, so the CVE is attached. It describes a heap-based buffer overflow in wlan (possible out-of-bounds write from a missing bounds check) in chipsets MT7613, MT7615, MT7629, MT7915, MT7916, MT7981, MT7986, MT7990, MT7992 and MT7996; CISA's note rates exploitation as none."
+    "state": "corroborated",
+    "note": "28 Dec: CERT/CC, TP-Link's own advisory and ComputerBase each state the fragment-reassembly flaw; the 40C3 talk page (Chaos Computer Club) was also read. 15 Dec:the CVE Program record CVE-2026-79062 (MediaTek as CNA, published 14 Dec) was read; it lists VU#171529 among its references, so the CVE is attached. It describes a heap-based buffer overflow in wlan (possible out-of-bounds write from a missing bounds check) in chipsets MT7613, MT7615, MT7629, MT7915, MT7916, MT7981, MT7986, MT7990, MT7992 and MT7996; CISA's note rates exploitation as none."
   },
   "first_seen": "2026-12-15T15:53:07Z",
-  "updated_at": "2026-12-17T15:13:02Z",
+  "updated_at": "2026-12-28T18:39:46Z",
   "review": {
     "state": "passed",
     "at": "2026-12-17T15:23:51Z",

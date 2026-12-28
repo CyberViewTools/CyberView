@@ -1,0 +1,29 @@
+{
+  "job": "review-r2",
+  "started_at": "2026-12-28T00:12:00Z",
+  "finished_at": "2026-12-28T00:15:30Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "pages_read": [
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160316", "title": "CVE Program record CVE-2026-160316", "used_in": "seerr-notification-settings-authorization-cve-2026-160316"},
+    {"url": "https://gist.github.com/Hebing123/7665953951820f095bd011a1cbefac59", "title": "Researcher's report on the Seerr notification settings flaw", "used_in": "seerr-notification-settings-authorization-cve-2026-160316"},
+    {"url": "https://www.kaspersky.com/about/press-releases/forecasting-a-shifting-horizon-kaspersky-outlines-key-ai-cybersecurity-trends-for-2027", "title": "Kaspersky press release on AI cybersecurity trends for 2027", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"},
+    {"url": "https://itwelt.at/news/cybersicherheitstrends-2027-ki-erleichtert-cyberangriffe-und-erschwert-das-schwachstellenmanagement/", "title": "ITWelt article on the Kaspersky forecast", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"},
+    {"url": "https://docs.goauthentik.io/security/advisories/GHSA-55mc-jpww-xm3p/", "title": "authentik advisory GHSA-55mc-jpww-xm3p", "used_in": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12"},
+    {"url": "https://www.vulncheck.com/advisories/authentik-before-2026.5.9-and-2026.8.7-authentication-bypass-via-nginx-forward-auth-path-normalization", "title": "VulnCheck advisory on authentik", "used_in": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160086", "title": "CVE Program record CVE-2026-160086", "used_in": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12"}
+  ],
+  "reviewed": [
+    {"id": "seerr-notification-settings-authorization-cve-2026-160316", "verdict": "corrected", "note": "date: 27 December (CVE record publication) changed to 15 December (public disclosure in the researcher's report); summary adds that, per the researcher, maintainers closed the private report as not a security vulnerability; correction file added. The new date is older than the map window."},
+    {"id": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12", "verdict": "passed", "note": "Date, forecasts and advice match the Kaspersky release and ITWelt."},
+    {"id": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12", "verdict": "passed", "note": "Flaw, date, fixed versions and advice match the authentik advisory, VulnCheck and the CVE record."}
+  ],
+  "added": [],
+  "updated": ["seerr-notification-settings-authorization-cve-2026-160316"],
+  "skipped": [],
+  "open_leads": [
+    {"title": "Kaspersky forecast: validation state still reads disputed", "url": "https://www.kaspersky.com/about/press-releases/forecasting-a-shifting-horizon-kaspersky-outlines-key-ai-cybersecurity-trends-for-2027", "note": "It was marked disputed only because the release would not load on 27 December; it loaded in this run and agrees with the record. Left unchanged because a reviewer does not raise confidence.", "priority": "low"}
+  ],
+  "failed_sites": [],
+  "notes": "The worker guard refused three calls that began with cd; the same node commands were then run without it. La Estrella de Panama (third Kaspersky source) was not opened in this run. The authentik advisory page shows no publication date, so the source-published-partial flag stays."
+}

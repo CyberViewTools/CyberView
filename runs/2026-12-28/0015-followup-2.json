@@ -1,0 +1,69 @@
+{
+  "job": "followup",
+  "started_at": "2026-12-28T00:14:00Z",
+  "finished_at": "2026-12-28T00:15:47Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "llama.cpp ggml-rpc-server CVE-2026-155920 fix merged",
+    "Zbtlink CVE-2026-155818 Sekoia exploitation WG3526 Z8103AX firmware"
+  ],
+  "pages_read": [
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-155920",
+      "title": "CVE Program record CVE-2026-155920",
+      "used_in": "llama-cpp-rpc-server-cve-2026-155920-2026-12"
+    },
+    {
+      "url": "https://blog.barrack.ai/llama-cpp-rpc-cve-2026-155920-unpatched",
+      "title": "Barrack AI: llama.cpp RPC CVE-2026-155920 unpatched",
+      "used_in": "llama-cpp-rpc-server-cve-2026-155920-2026-12"
+    },
+    {
+      "url": "https://www.vulncheck.com/advisories/zbtlink-wg3526-and-z8103ax-webapi-set-wifi-client-unauthenticated-command-injection",
+      "title": "VulnCheck advisory CVE-2026-155818",
+      "used_in": "zbtlink-wg3526-z8103ax-cve-2026-155818-command-injection-2026-12"
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-155818",
+      "title": "CVE Program record CVE-2026-155818",
+      "used_in": "zbtlink-wg3526-z8103ax-cve-2026-155818-command-injection-2026-12"
+    },
+    {
+      "url": "https://cyber.gc.ca/en/alerts-advisories/zbtlink-security-advisory-av26-779",
+      "title": "Zbtlink security advisory (AV26-779)",
+      "used_in": ""
+    }
+  ],
+  "added": [],
+  "updated": [],
+  "unchanged_checked": [
+    {
+      "id": "llama-cpp-rpc-server-cve-2026-155920-2026-12",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-155920"
+    },
+    {
+      "id": "zbtlink-wg3526-z8103ax-cve-2026-155818-command-injection-2026-12",
+      "url": "https://www.vulncheck.com/advisories/zbtlink-wg3526-and-z8103ax-webapi-set-wifi-client-unauthenticated-command-injection"
+    }
+  ],
+  "unfinished": [],
+  "skipped": [
+    {
+      "title": "Zbtlink security advisory (AV26-779)",
+      "url": "https://cyber.gc.ca/en/alerts-advisories/zbtlink-security-advisory-av26-779",
+      "reason": "Dated 5 August 2026 and lists no CVE; not about CVE-2026-155818 as far as the page shows"
+    }
+  ],
+  "open_leads": [
+    {
+      "title": "llama.cpp fix for CVE-2026-155920 (pull requests 34105 and 35110)",
+      "url": "https://github.com/ggml-org/llama.cpp/pull/34105",
+      "note": "No page read today reports a merge. Barrack AI (20 December) says neither fix was in build b13544. GitHub was not opened this run.",
+      "priority": "medium"
+    }
+  ],
+  "failed_sites": [],
+  "notes": "No change to either event. llama.cpp: the CVE record (updated 23 December) gives the same upper build b13656 and states no fixed version; CISA-ADP marks exploitation as none. Zbtlink: VulnCheck advisory and CVE record give the same versions and the same Sekoia observation, with no fixed version; no KEV entry on file for either CVE. Worker guard refused one command (story list with output redirected to /tmp); it was not retried that way, and the story list was read with the plain listed command, which showed no open stories for these events.",
+  "worker_role": "followup-deep",
+  "worker_model": "sonnet"
+}

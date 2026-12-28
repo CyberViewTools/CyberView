@@ -8,10 +8,10 @@
   "actor": "",
   "org": "QEMU",
   "country": "Global",
-  "summary": "Daily CyberSecurity reports that researchers released HostFall, a proof of concept chaining three QEMU flaws to run code on the host. It says the chain needs privileged guest code and the non-default usb-ccid device, and that QEMU 11.x fixes all three. Red Hat rates one, the e1000 flaw CVE-2026-144214, Important, lists RHEL 8, 9 and 10 as affected, and says a public PoC uses this defect class in a complete escape.",
+  "summary": "Daily CyberSecurity reports that researchers released HostFall, a three-flaw QEMU chain to run code on the host, needing privileged guest code and the non-default usb-ccid device. It says QEMU 11.x fixes all three, but Debian lists its QEMU 11.1.4 package as vulnerable to one, CVE-2026-144214. Red Hat rates that flaw Important, lists RHEL 8, 9 and 10 as affected, and says a public PoC uses its defect class in a complete escape.",
   "plain": "Daily CyberSecurity says researchers published a proof of concept that chains three QEMU flaws to break out of a virtual machine, but only on setups with a non-default smart card device.",
   "exec": "Daily CyberSecurity says a public proof of concept chains three QEMU flaws to reach the host, but only where the non-default usb-ccid device is configured.",
-  "action": "Daily CyberSecurity advises removing the usb-ccid device from VM configurations, which it says breaks the chain, and upgrading to QEMU 11.x, which it says already fixes all three defects. Red Hat says no available mitigation for CVE-2026-144214 meets its criteria.",
+  "action": "Daily CyberSecurity advises removing the usb-ccid device from VM configurations, which it says breaks the chain, and upgrading to QEMU 11.x; but Debian lists its 11.1.4 package as vulnerable to CVE-2026-144214. Red Hat says no available mitigation for that flaw meets its criteria.",
   "sources": [
     {
       "name": "Daily CyberSecurity",
@@ -36,9 +36,18 @@
       "url": "https://access.redhat.com/security/cve/CVE-2026-144214",
       "published": "2026-12-22",
       "read_depth": "full"
+    },
+    {
+      "name": "Debian",
+      "url": "https://security-tracker.debian.org/tracker/CVE-2026-144214",
+      "read_depth": "full"
     }
   ],
   "evidence": [
+    {
+      "url": "https://security-tracker.debian.org/tracker/CVE-2026-144214",
+      "quote": "1:11.1.4+ds-1"
+    },
     {
       "url": "https://access.redhat.com/security/cve/CVE-2026-144214",
       "quote": "A publicly available PoC shows this defect class being used as part of a complete guest-to-host escape."
@@ -59,7 +68,7 @@
   "validation": {
     "state": "single_source",
     "checked_at": "2026-12-25T00:56:34Z",
-    "note": "HostFall by name and its three-flaw chain rest on Daily CyberSecurity alone. Red Hat says a public PoC uses the CVE-2026-144214 defect class in a complete guest-to-host escape, without naming HostFall. The CVE Program records cover the individual flaws."
+    "note": "HostFall by name and its three-flaw chain rest on Daily CyberSecurity alone. Red Hat says a public PoC uses the CVE-2026-144214 defect class in a complete guest-to-host escape, without naming HostFall. The CVE Program records cover the individual flaws. Daily CyberSecurity says QEMU 11.x fixes all three; Debian's tracker lists its 11.1.4 package as vulnerable to CVE-2026-144214."
   },
   "source_tier": "established",
   "attack": [
@@ -91,7 +100,7 @@
   "lng": null,
   "pin_type": "none",
   "first_seen": "2026-12-20T03:50:17Z",
-  "updated_at": "2026-12-25T14:35:57Z",
+  "updated_at": "2026-12-28T00:15:47Z",
   "review": {
     "state": "passed",
     "at": "2026-12-25T14:43:40Z",

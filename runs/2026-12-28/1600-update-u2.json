@@ -1,0 +1,63 @@
+{
+  "job": "update-u2",
+  "started_at": "2026-12-28T16:00:59Z",
+  "finished_at": "2026-12-28T16:02:40Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "Le Temps Cyberattacke Benutzerdaten gestohlen Hackerangriffe Schweizer Unternehmen derbund"
+  ],
+  "pages_read": [
+    {
+      "url": "https://www.zataz.com/cyberattaque-les-aeroports-de-la-cote-dazur-touches/",
+      "title": "Cyberattaque : les aéroports de la Côte d’Azur touchés",
+      "used_in": "cote-d-azur-airports-isoskele-customer-data-2026-12"
+    },
+    {
+      "url": "https://www.nice.aeroport.fr/actualites/information-relative-a-une-violation-de-donnees-personnelles-chez-un-prestataire-externe",
+      "title": "Aéroports de la Côte d'Azur data breach notice",
+      "used_in": "cote-d-azur-airports-isoskele-customer-data-2026-12"
+    },
+    {
+      "url": "https://www.universfreebox.com/article/603444/les-aeroports-azureens-alertent-leurs-clients-apres-une-cyberattaque",
+      "title": "Univers Freebox on the Côte d'Azur airports",
+      "used_in": "cote-d-azur-airports-isoskele-customer-data-2026-12"
+    },
+    {
+      "url": "https://www.lemondeinformatique.fr/cybersecurite-conformite/xefi-vise-par-le-groupe-de-hackers-wasp-qui-menace-de-publier-des-donnees",
+      "title": "XEFI visé par le groupe de hackers WASP",
+      "used_in": ""
+    }
+  ],
+  "added": [],
+  "updated": [
+    {
+      "id": "cote-d-azur-airports-isoskele-customer-data-2026-12",
+      "what": "Added email addresses, the CNIL notification and the credential renewal (all in the operator's notice); added ZATAZ as a source; correction filed."
+    }
+  ],
+  "unchanged": [
+    "claim-wasp-lists-xefi-2026-12"
+  ],
+  "unrelated": [],
+  "skipped": [],
+  "open_leads": [
+    {
+      "title": "Cyberattacke: Hacker stehlen Benutzerdaten von Le Temps",
+      "url": "https://www.derbund.ch/hackerangriffe-treffen-zahlreiche-schweizer-unternehmen-1-974523856363",
+      "note": "Not read: too many redirects on two tries. Recorded as unreachable for le-temps-website-cyberattack-personal-data-2026-12.",
+      "priority": 2
+    },
+    {
+      "title": "Build fails on two event ids stored in both 2026-11 and 2026-12",
+      "url": "",
+      "note": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12 and kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12 each have a file in both month folders. Outside this assignment; not touched.",
+      "priority": 1
+    }
+  ],
+  "failed_sites": [
+    "derbund.ch"
+  ],
+  "notes": "node scripts/build.mjs --check did not pass: run twice, each time 2 errors, all in events outside this assignment. The first run had the two duplicate ids (see open_leads); the second still had the authentik one, no longer the kaspersky one, plus figure-qualifier in rajasthan-cooperative-banks-six-monthly-security-audits-2026-12.The one updated event passes validate.mjs and has no review flags. No retry wait for derbund.ch: the two tries were under a minute apart and no wait command is allowed.",
+  "worker_role": "updater",
+  "worker_model": "sonnet"
+}

@@ -1,0 +1,28 @@
+{
+ "job": "reviewer-3",
+ "started_at": "2026-12-28T15:58:00Z",
+ "finished_at": "2026-12-28T16:03:10Z",
+ "model": "claude-sonnet-5-6",
+ "reviewed": [
+  {"id": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12", "verdict": "passed", "note": "Matches the authentik advisory, VulnCheck and the CVE Program record. The authentik page shows no publication day."},
+  {"id": "f6-telegram-chat-moving-guest-bot-account-takeover-2026-12", "verdict": "corrected", "note": "Plain mentioned a fake check the summary does not have."},
+  {"id": "murowaniec-shelter-whatsapp-possible-data-breach-2026-12", "verdict": "corrected", "note": "Stronger than the source: phishing is most likely, and targets online banking information, not logins."}
+ ],
+ "searches": [],
+ "pages_read": [
+  {"url": "https://docs.goauthentik.io/security/advisories/GHSA-55mc-jpww-xm3p/", "title": "authentik advisory GHSA-55mc-jpww-xm3p", "used_in": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12"},
+  {"url": "https://www.vulncheck.com/advisories/authentik-before-2026.5.9-and-2026.8.7-authentication-bypass-via-nginx-forward-auth-path-normalization", "title": "VulnCheck advisory", "used_in": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160086", "title": "CVE Program record", "used_in": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12"},
+  {"url": "https://lenta.ru/news/2026/12/28/rossiyan-predupredili-o-novoy-sheme-vzloma-akkauntov-v-telegram/", "title": "Lenta.ru on the F6 warning", "used_in": "f6-telegram-chat-moving-guest-bot-account-takeover-2026-12"},
+  {"url": "https://maldita.es/desinfo/20261228/mensajes-de-telegram-con-enlaces-de-mudanza-de-grupo-hackearon-la-cuenta-de-los-usuarios/", "title": "Maldita.es on Telegram chat-move messages", "used_in": "f6-telegram-chat-moving-guest-bot-account-takeover-2026-12"},
+  {"url": "https://cyberdefence24.pl/cyberbezpieczenstwo/wycieki-danych/wyciek-danych-ze-schroniska-murowaniec-podejrzane-wiadomosci-na-whatsapp", "title": "Cyberdefence24 on the Murowaniec shelter", "used_in": "murowaniec-shelter-whatsapp-possible-data-breach-2026-12"}
+ ],
+ "added": [],
+ "updated": ["f6-telegram-chat-moving-guest-bot-account-takeover-2026-12", "murowaniec-shelter-whatsapp-possible-data-breach-2026-12"],
+ "skipped": [],
+ "open_leads": [
+  {"title": "Build check fails on an event outside this batch", "url": "", "note": "rajasthan-cooperative-banks-six-monthly-security-audits-2026-12: figure-qualifier, summary says 'about 350' but the page says '350'. Not assigned to reviewer 3, so left unchanged.", "priority": "high"}
+ ],
+ "failed_sites": [],
+ "notes": "The three assigned events pass validate.mjs apart from a source-published-partial warning on authentik. node scripts/build.mjs --check failed with one error, on the unassigned rajasthan event. One earlier call was refused by the worker guard (a shell loop with variables); the same commands were then run without a loop."
+}

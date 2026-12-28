@@ -1,0 +1,61 @@
+{
+  "job": "verify",
+  "started_at": "2026-12-28T03:59:42Z",
+  "finished_at": "2026-12-28T04:06:00Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "eCash Cashtab malicious wallet (English)",
+    "eCash XECX Cashtab hack (Chinese)",
+    "Axis Bank cybersecurity incident filing (English)",
+    "Axis Bank cybersecurity incident filing (Hindi)",
+    "FPÖ newsletter hack (German)",
+    "Plusnet Cologne data theft (German)",
+    "Chile Foreign Ministry and Presidency intrusion (Spanish)",
+    "Umbra Solana V1 pool",
+    "Taiwan OCAC scholarship system attack (Chinese)",
+    "Princess Cruises payment phishing emails"
+  ],
+  "pages_read": [
+    {"url": "https://www.kaspersky.com/about/press-releases/forecasting-a-shifting-horizon-kaspersky-outlines-key-ai-cybersecurity-trends-for-2027", "title": "Kaspersky forecast release", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"},
+    {"url": "https://itwelt.at/news/cybersicherheitstrends-2027-ki-erleichtert-cyberangriffe-und-erschwert-das-schwachstellenmanagement/", "title": "ITWelt", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"},
+    {"url": "https://www.chaincatcher.com/article/2315788", "title": "ChainCatcher on eCash", "used_in": "ecash-cashtab-deployment-infrastructure-malicious-version-2026-12"},
+    {"url": "https://orf.at/stories/3452142/", "title": "ORF on FPÖ", "used_in": "fpoe-newsletter-cloud-provider-hack-emails-2026-12"},
+    {"url": "https://borncity.com/blog/2026/12/27/sicherheitsvorfall-datenabfluss-bei-plusnet/", "title": "Borns IT blog on Plusnet", "used_in": "plusnet-cologne-unauthorized-access-customer-data-stolen-2026-12"},
+    {"url": "https://www.elmostrador.cl/unidad-de-investigacion/2026/12/27/presidencia-y-cancilleria-los-nuevos-blancos-de-ciberataques-en-chile/", "title": "El Mostrador", "used_in": "chile-cancilleria-presidency-servers-intrusion-2026-12"},
+    {"url": "https://kfgo.com/2026/12/27/axis-bank-says-it-detected-cybersecurity-incident-but-no-impact-on-operations/", "title": "KFGO (Reuters)", "used_in": "axis-bank-cybersecurity-incident-2026-12"},
+    {"url": "https://www.chaincatcher.com/article/2315711", "title": "ChainCatcher on FSL", "used_in": "fsl-mooar-infrastructure-cyberattack-compensation-2026-12"},
+    {"url": "https://www.chaincatcher.com/article/2315601", "title": "ChainCatcher on Umbra", "used_in": "umbra-solana-v1-pool-suspicious-activity-2026-12"},
+    {"url": "https://money.udn.com/money/story/7307/9963116", "title": "Economic Daily News (CNA)", "used_in": "taiwan-ocac-scholarship-system-attack-2026-12"},
+    {"url": "https://www.cruisehive.com/princess-cruises-payment-emails-raise-data-breach-concerns/229010", "title": "Cruise Hive", "used_in": "princess-cruises-payment-phishing-emails-booking-details-2026-12"},
+    {"url": "https://cryptobriefing.com/gopax-halts-trading-email-hacking-threats/", "title": "Crypto Briefing", "used_in": "south-korea-crypto-exchanges-hacking-threat-emails-fss-2026-12"}
+  ],
+  "added": [],
+  "updated": [
+    "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12",
+    "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12",
+    "princess-cruises-payment-phishing-emails-booking-details-2026-12",
+    "ecash-cashtab-deployment-infrastructure-malicious-version-2026-12",
+    "fpoe-newsletter-cloud-provider-hack-emails-2026-12",
+    "plusnet-cologne-unauthorized-access-customer-data-stolen-2026-12",
+    "chile-cancilleria-presidency-servers-intrusion-2026-12",
+    "axis-bank-cybersecurity-incident-2026-12",
+    "fsl-mooar-infrastructure-cyberattack-compensation-2026-12",
+    "umbra-solana-v1-pool-suspicious-activity-2026-12",
+    "taiwan-ocac-scholarship-system-attack-2026-12",
+    "south-korea-crypto-exchanges-hacking-threat-emails-fss-2026-12",
+    "korea-four-crypto-exchanges-hacking-threat-emails-2026-12"
+  ],
+  "skipped": [
+    {"title": "73 older disputed events (event dates before the 10-day window)", "url": "", "reason": "Step 3 covers the last 10 days; only the stale authentik copy fell in that window."},
+    {"title": "figure-plus and source-published-partial warnings", "url": "", "reason": "Not in the step 5 list; each needs its page reread."}
+  ],
+  "open_leads": [
+    {"title": "Stored-twice records keep coming back", "url": "", "note": "Kaspersky and authentik were stored twice again, after earlier verify runs removed the stale copies. Needs a code fix; reported on #605.", "priority": "high"},
+    {"title": "Older disputed backlog", "url": "", "note": "q.mjs disputed --since 2026-11-25 lists 73, many because a source cannot be read. The 10-day rule in this job never reaches most of them.", "priority": "medium"},
+    {"title": "Issue #606 has no comment", "url": "", "note": "Under 24 hours old at this run; the next verify run should reply if it is still open.", "priority": "medium"},
+    {"title": "Issue list shows no comment dates", "url": "", "note": "Step 7 cannot tell whether an issue had a comment in the last 24 hours, so issues that already have comments were not commented again.", "priority": "medium"},
+    {"title": "Duplicate check (step 6) was partial", "url": "", "note": "Checked the recent listing, a few titles and the visible build warnings; the build prints only the first 40 warnings.", "priority": "low"}
+  ],
+  "failed_sites": [],
+  "notes": "Build failed at the start (authentik and Kaspersky each stored twice) and passes now with 296 hygiene warnings; the start count could not be printed by the failed build. Both stale 2026-12 copies were removed by saving the 2026-11 record with review.mjs. Kaspersky's disputed state settled to corroborated after the release and ITWelt both loaded; authentik's disputed flag was on the stale copy. No reader reports. 9 single-source events rechecked, all stay single-source; Princess Cruises summary now includes the statement to travel agents that Cruise Hive reports. 1 duplicate merged (Korean crypto threat emails). No hygiene fixes. Replied on #605. Refused by the worker guard and not retried as made: scripts/guard.mjs (not a worker script), so health was NOT checked; a build output filter with expansion inside double quotes; a find command piped to tail. status.json not edited (worker rule). Suggested values: last_validation_at 2026-12-28T04:06:00Z; last_validation_checked 11; validation_note '1 disputed settled, 9 single-source rechecked and unchanged, 0 reports, 0 hygiene fixes, 1 merged, 2 stored-twice records fixed'; health note 'not checked by verify (guard.mjs refused to workers); 13 desk issues open'."
+}

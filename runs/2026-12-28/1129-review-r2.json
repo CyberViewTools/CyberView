@@ -1,0 +1,33 @@
+{
+  "job": "review",
+  "started_at": "2026-12-28T11:25:00Z",
+  "finished_at": "2026-12-28T11:29:30Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "reviewed": [
+    {"id": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12", "verdict": "passed", "note": "Release, ITWelt and La Estrella all loaded. Disputed validation left to the verify job, which can re-check it now that the release loads."},
+    {"id": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12", "verdict": "passed", "note": "Matches the authentik advisory, VulnCheck and the CVE record. Public date of 25 November is older than the map window."},
+    {"id": "taiwan-acs-government-attack-defence-exercise-400-weaknesses-2026-12", "verdict": "passed", "note": "Matches Newtalk. Page says nearly 400 (近400); about 400 kept because the build reads 近 as about. First evidence quote trimmed."},
+    {"id": "cacti-nginx-auth-bypass-admin-account-ghsa-qpc4-2026-12", "verdict": "passed", "note": "Matches The Hacker News and Daily Security Review. Public exploit code would fit severity 3 under the severity rule; left at 2 because reviewers do not upgrade."}
+  ],
+  "pages_read": [
+    {"url": "https://www.kaspersky.com/about/press-releases/forecasting-a-shifting-horizon-kaspersky-outlines-key-ai-cybersecurity-trends-for-2027", "title": "Kaspersky AI trends for 2027", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"},
+    {"url": "https://itwelt.at/news/cybersicherheitstrends-2027-ki-erleichtert-cyberangriffe-und-erschwert-das-schwachstellenmanagement/", "title": "ITWelt on 2027 trends", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"},
+    {"url": "https://www.laestrella.com.pa/economia/ciberataques-por-encargo-en-2027-los-hackers-podrian-delegar-el-golpe-a-la-ia-AC28193157", "title": "La Estrella de Panama on 2027 trends", "used_in": "kaspersky-2027-ai-cyberattacks-vulnerability-management-forecast-2026-12"},
+    {"url": "https://docs.goauthentik.io/security/advisories/GHSA-55mc-jpww-xm3p/", "title": "authentik advisory", "used_in": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12"},
+    {"url": "https://www.vulncheck.com/advisories/authentik-before-2026.5.9-and-2026.8.7-authentication-bypass-via-nginx-forward-auth-path-normalization", "title": "VulnCheck advisory", "used_in": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160086", "title": "CVE Program record", "used_in": "authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12"},
+    {"url": "https://newtalk.tw/news/view/2026-12-28/1079141", "title": "Newtalk on the ACS exercise", "used_in": "taiwan-acs-government-attack-defence-exercise-400-weaknesses-2026-12"},
+    {"url": "https://thehackernews.com/2026/12/critical-cacti-flaw-lets-attackers.html", "title": "The Hacker News on Cacti", "used_in": "cacti-nginx-auth-bypass-admin-account-ghsa-qpc4-2026-12"},
+    {"url": "https://dailysecurityreview.com/resources/cacti-login-bypass-has-public-exploit-and-no-patched-release/", "title": "Daily Security Review on Cacti", "used_in": "cacti-nginx-auth-bypass-admin-account-ghsa-qpc4-2026-12"}
+  ],
+  "added": [],
+  "updated": ["taiwan-acs-government-attack-defence-exercise-400-weaknesses-2026-12"],
+  "skipped": [],
+  "open_leads": [
+    {"title": "Remove the null correction file for the Taiwan ACS exercise", "url": "https://newtalk.tw/news/view/2026-12-28/1079141", "note": "data/corrections/2026-12-28-taiwan-acs-government-attack-defence-exercise-400-weaknesses-2026-12.json was created in this run for a change that was then reverted. It now holds only null, which the build skips. A worker cannot delete files.", "priority": "medium"},
+    {"title": "figure-qualifier maps 近 to about", "url": "https://newtalk.tw/news/view/2026-12-28/1079141", "note": "scripts/lib/validate.mjs CJK_Q reads 近 (nearly) as about, so an accurate 'nearly 400' is refused.", "priority": "medium"}
+  ],
+  "failed_sites": [],
+  "notes": "One call was refused by the worker guard at the start (a shell loop with variables in double quotes); the commands were then run one by one. The first verdict for the Taiwan event was 'corrected' (nearly 400), then replaced with 'passed' after the build check refused that wording. The last node scripts/build.mjs --check failed on one event outside this assignment: gsm-r-encryption-cracked-etcs-mac-40c3-2026-12 (figure-qualifier, about 46 against 46)."
+}

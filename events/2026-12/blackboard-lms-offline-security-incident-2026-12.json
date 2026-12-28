@@ -20,10 +20,10 @@
   "pin_type": "none",
   "geo_basis": "no place stated: a global service interruption, and the status page names no location",
   "actor": "",
-  "summary": "Blackboard took its learning management system offline on 26 December over a security incident and on 27 December began restoring most customers, expecting 24-36 hours; some must change settings. Daily Security Review reports that, according to Blackboard, unauthorized access to a limited number of customer environments came through a single sign-on configuration issue; its CEO says no unauthorized data access occurred outside those institutions. Escudo Digital reports disruption at Spanish universities.",
-  "plain": "Blackboard took its online learning platform offline. Daily Security Review reports that, according to Blackboard, intruders reached a limited number of customers' systems through a sign-in setup problem. Restoration has begun.",
-  "exec": "Daily Security Review reports that, according to Blackboard, a single sign-on configuration issue let in unauthorized access to a limited number of customer environments.",
-  "action": "Blackboard says some customers must change configurations; contact Blackboard Support for SAML help. Techinside relays guidance to require multi-factor authentication and have identity providers sign both SAML responses and assertions.",
+  "summary": "Blackboard took its learning management system offline on 26 December over a security incident and on 27 December began restoring most customers, expecting 24-36 hours; some must change settings. Blackboard says a single sign-on configuration issue led to unauthorized access to a limited number of customer LMS environments, and that unauthorized data access was limited to those institutions. Escudo Digital reports disruption at Spanish universities.",
+  "plain": "Blackboard took its online learning platform offline. It says a sign-in setup problem led to unauthorized access to a limited number of customers' learning environments. Restoration has begun.",
+  "exec": "Blackboard says a single sign-on configuration issue led to unauthorized access to a limited number of customer LMS environments.",
+  "action": "Blackboard advises using single sign-on with multi-factor authentication and signing both SAML responses and assertions; some customers must change configurations, with help from Blackboard Support.",
   "impact": "Blackboard LMS taken offline globally; Blackboard reports unauthorized access.",
   "attack": [],
   "products": [
@@ -38,6 +38,12 @@
       "name": "Blackboard status page",
       "url": "https://status.blackboard.com/incidents/c35ypdd8l8zq",
       "published": "2026-12-26",
+      "read_depth": "full"
+    },
+    {
+      "name": "Blackboard",
+      "url": "https://www.blackboard.com/outage-updates",
+      "published": "2026-12-27",
       "read_depth": "full"
     },
     {
@@ -79,16 +85,21 @@
   "validation": {
     "state": "corroborated",
     "checked_at": "2026-12-28T07:58:40Z",
-    "note": "Primary source: Blackboard's own status page. DH Les Sports+, carrying a Belga report, and Escudo Digital also report the outage. The single sign-on cause and the CEO's statement are as Daily Security Review and Techinside relay Blackboard; the status page read does not state them."
+    "note": "Primary source: Blackboard's own status page. DH Les Sports+, carrying a Belga report, and Escudo Digital also report the outage. The single sign-on cause and the limit on data access are from Blackboard's outage updates page."
   },
   "first_seen": "2026-12-26T21:29:25Z",
-  "updated_at": "2026-12-28T11:20:54Z",
+  "updated_at": "2026-12-28T11:27:10Z",
   "review": {
-    "state": "passed",
-    "at": "2026-12-28T08:12:33Z",
+    "state": "corrected",
+    "at": "2026-12-28T11:27:23Z",
     "first_at": "2026-12-26T21:35:41Z",
-    "note": "Title, date, unauthorized access, isolated subset, restoration estimate, SAML advice and evidence quotes compared with the Blackboard status page, DH Belga report and Escudo Digital.",
-    "flags": []
+    "note": "source: added the Blackboard outage updates page and attributed the single sign-on cause and data access limit to Blackboard directly instead of through a news site; action advice now the advice from that page",
+    "flags": [],
+    "categories": [
+      "action",
+      "source",
+      "attribution"
+    ]
   },
-  "qa_checked_at": "2026-12-28T08:12:33Z"
+  "qa_checked_at": "2026-12-28T11:27:23Z"
 }

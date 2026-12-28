@@ -1,0 +1,41 @@
+{
+  "id": "vim-six-advisories-9-2-1606-1611-2026-12",
+  "title": "Vim maintainer discloses six flaws fixed in patches 9.2.1606 to 9.2.1611, one rated high",
+  "summary": "Vim's maintainer says six vulnerabilities are fixed in patches 9.2.1606 to 9.2.1611. The one rated high, CVE-2026-160591 (fixed in 9.2.1608), lets key codes be set from a modeline, leading to command execution. The other five, rated medium, cover code or command execution or injection, including through crafted file or directory names.",
+  "plain": "The Vim text editor has fixes for six security flaws. The maintainer rates one high: it can lead to commands being run on the computer.",
+  "exec": "Vim's maintainer lists fixes for six flaws, one rated high that leads to command execution.",
+  "action": "General advice: update Vim to patch 9.2.1611 or later, where the maintainer's advisory places the last of the six fixes, or apply your distribution's update.",
+  "category": "vuln",
+  "severity": 2,
+  "status": "confirmed",
+  "date": "2026-12-27",
+  "date_note": "Date of the maintainer's advisory post to oss-security; it gives no earlier disclosure day.",
+  "org": "Vim project",
+  "sector": "Software",
+  "actor": "",
+  "attack": [],
+  "cves": ["CVE-2026-160590", "CVE-2026-160589", "CVE-2026-160591", "CVE-2026-160592", "CVE-2026-160593", "CVE-2026-160641"],
+  "products": ["Vim"],
+  "tags": ["rce"],
+  "pin_type": "none",
+  "geo_basis": "no place: open-source project, no location stated",
+  "sources": [
+    {"name": "Vim maintainer (oss-security)", "url": "https://seclists.org/oss-sec/2026/q4/1354", "published": "2026-12-27"},
+    {"name": "CVE Program", "url": "https://www.cve.org/CVERecord?id=CVE-2026-160591", "published": "2026-12-27"}
+  ],
+  "source_tier": "primary",
+  "validation": {
+    "state": "corroborated",
+    "note": "The Vim maintainer's own advisory (oss-security) is primary; the CVE Program record states the high-rated flaw. Searches found no independent press report of this batch.",
+    "checked_at": "2026-12-28T00:32:27Z"
+  },
+  "evidence": [
+    {"url": "https://seclists.org/oss-sec/2026/q4/1354", "quote": "The following vulnerabilities have been fixed in Vim patches 9.2.1606 - 9.2.1611."},
+    {"url": "https://seclists.org/oss-sec/2026/q4/1354", "quote": "All of those are of MEDIUM severity, except 9.2.1608 which is HIGH."},
+    {"url": "https://seclists.org/oss-sec/2026/q4/1354", "quote": "9.2.1608: CVE-2026-160591  [HIGH] key codes can be set from a modeline, leading to command execution"}
+  ],
+  "sectors": {"values": ["cross-sector"], "basis": "inferred"},
+  "surface": {"value": "unknown", "basis": "inferred"},
+  "first_seen": "2026-12-28T00:32:27Z",
+  "updated_at": "2026-12-28T00:32:27Z"
+}

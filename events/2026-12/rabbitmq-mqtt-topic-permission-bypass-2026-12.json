@@ -19,10 +19,10 @@
   },
   "pin_type": "none",
   "actor": "",
-  "summary": "VulnCheck describes two RabbitMQ Server flaws. In CVE-2026-160624, an authenticated MQTT user with a client ID of * or # can subscribe to receive other clients' messages, where permission patterns use {client_id}. In CVE-2026-160623, a user whose topic read permission is revoked while connected keeps receiving messages until disconnecting. VulnCheck lists 3.13.23, 4.1.19, 4.2.14, 4.3.9 and 4.4.2 as fixed.",
+  "summary": "VulnCheck describes two RabbitMQ Server flaws. In CVE-2026-160624, an authenticated MQTT user with a client ID of * or # can subscribe to receive other clients' messages, where permission patterns use {client_id}. In CVE-2026-160623, a user whose topic read permission is revoked while connected keeps receiving messages until disconnecting. VulnCheck lists 3.13.23, 4.1.19, 4.2.14, 4.3.9 and 4.4.2 as fixed. Debian's security tracker lists Debian's rabbitmq-server packages as vulnerable to both.",
   "plain": "Two flaws in RabbitMQ, software that passes messages between systems, can let a logged-in user receive messages they should not. Fixed versions are listed.",
   "exec": "Where RabbitMQ serves MQTT clients, a logged-in client could receive messages that topic permissions should block.",
-  "action": "General advice: upgrade to a fixed release; VulnCheck lists 3.13.23, 4.1.19, 4.2.14, 4.3.9 and 4.4.2 as fixed. Check MQTT topic permissions and recently revoked users.",
+  "action": "General advice: upgrade to a fixed release; VulnCheck lists 3.13.23, 4.1.19, 4.2.14, 4.3.9 and 4.4.2 as fixed. Debian users: its tracker still marks rabbitmq-server packages vulnerable, so watch for a Debian fix. Check MQTT topic permissions and recently revoked users.",
   "impact": "",
   "products": [
     "RabbitMQ Server"
@@ -53,6 +53,14 @@
       "name": "CVE Program",
       "url": "https://www.cve.org/CVERecord?id=CVE-2026-160623",
       "published": "2026-12-27"
+    },
+    {
+      "name": "Debian Security Tracker",
+      "url": "https://security-tracker.debian.org/tracker/CVE-2026-160624"
+    },
+    {
+      "name": "Debian Security Tracker",
+      "url": "https://security-tracker.debian.org/tracker/CVE-2026-160623"
     }
   ],
   "evidence": [
@@ -72,7 +80,7 @@
     "note": "VulnCheck advisories and the CVE Program records, which carry the same reports. The RabbitMQ GitHub advisory for CVE-2026-160624 answered 403; two searches for that flaw found no second independent account."
   },
   "first_seen": "2026-12-27T23:59:31Z",
-  "updated_at": "2026-12-28T00:32:29Z",
+  "updated_at": "2026-12-28T10:39:24Z",
   "review": {
     "state": "passed",
     "at": "2026-12-28T00:38:27Z",

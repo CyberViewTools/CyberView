@@ -1,0 +1,33 @@
+{
+  "job": "reviewer",
+  "started_at": "2026-12-28T19:12:50Z",
+  "finished_at": "2026-12-28T19:14:09Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "reviewed": [
+    {"id": "starlink-user-terminal-hack-claim-ccc-2026-12", "verdict": "passed", "note": "Matched the CCC schedule and heise; both German quotes found; CVE record still answers 404."},
+    {"id": "invoice-ninja-authorization-flaws-cert-polska-2026-12", "verdict": "corrected", "note": "Stronger than the source: added that overwriting a document needs knowledge of its path."},
+    {"id": "node-forge-150-certificate-verification-flaws-cve-2026-159115", "verdict": "passed", "note": "Matched the four CVE Program records."},
+    {"id": "apache-httpclient-spki-pinning-bypass-cve-2026-135460-135461", "verdict": "corrected", "note": "Stronger than the source: added that CVE-2026-135460 needs a certificate already trusted for the host."}
+  ],
+  "pages_read": [
+    {"url": "https://fahrplan.events.ccc.de/congress/2026/fahrplan/event/40c3-3336-a-spacex-odyssey-hacking-the-starlink-user-terminal/", "title": "A SpaceX Odyssey: Hacking the Starlink User Terminal", "used_in": "starlink-user-terminal-hack-claim-ccc-2026-12"},
+    {"url": "https://www.heise.de/news/40C3-Erfolgreicher-Root-Zugriff-auf-Starlink-Nutzerterminal-demonstriert-11572662.html", "title": "heise Security report on the 40C3 Starlink talk", "used_in": "starlink-user-terminal-hack-claim-ccc-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-90478", "title": "CVE Program record (404)", "used_in": "starlink-user-terminal-hack-claim-ccc-2026-12"},
+    {"url": "https://cert.pl/en/posts/2026/12/CVE-2026-153756/", "title": "CERT Polska advisory", "used_in": "invoice-ninja-authorization-flaws-cert-polska-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-153756", "title": "CVE Program record", "used_in": "invoice-ninja-authorization-flaws-cert-polska-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-159115", "title": "CVE Program record", "used_in": "node-forge-150-certificate-verification-flaws-cve-2026-159115"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-159116", "title": "CVE Program record", "used_in": "node-forge-150-certificate-verification-flaws-cve-2026-159115"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-159084", "title": "CVE Program record", "used_in": "node-forge-150-certificate-verification-flaws-cve-2026-159115"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-159083", "title": "CVE Program record", "used_in": "node-forge-150-certificate-verification-flaws-cve-2026-159115"},
+    {"url": "https://seclists.org/oss-sec/2026/q4/1365", "title": "Apache advisory CVE-2026-135460", "used_in": "apache-httpclient-spki-pinning-bypass-cve-2026-135460-135461"},
+    {"url": "https://seclists.org/oss-sec/2026/q4/1366", "title": "Apache advisory CVE-2026-135461", "used_in": "apache-httpclient-spki-pinning-bypass-cve-2026-135460-135461"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-135460", "title": "CVE Program record", "used_in": "apache-httpclient-spki-pinning-bypass-cve-2026-135460-135461"}
+  ],
+  "added": [],
+  "updated": ["invoice-ninja-authorization-flaws-cert-polska-2026-12", "apache-httpclient-spki-pinning-bypass-cve-2026-135460-135461"],
+  "skipped": [],
+  "open_leads": [],
+  "failed_sites": [],
+  "notes": "No worker-guard refusals. build.mjs --check passed (6893 events valid; hygiene warnings shown were for events outside this assignment)."
+}

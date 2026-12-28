@@ -19,7 +19,7 @@
   },
   "pin_type": "none",
   "actor": "",
-  "summary": "CERT Polska disclosed three authorization flaws in Invoice Ninja version 5.13.43. It says a company administrator could overwrite another company's documents or take the owner role, and a user who knows a document's full hash could download it without permission. CERT Polska says Invoice Ninja disputes the determination, has neither confirmed nor denied the flaws and has not provided an affected version range.",
+  "summary": "CERT Polska disclosed three authorization flaws in Invoice Ninja version 5.13.43. It says a company administrator who knows another company's document path could overwrite that document, any company administrator could take the owner role, and a user who knows a document's full hash could download it without permission. CERT Polska says Invoice Ninja disputes the determination, has neither confirmed nor denied the flaws and has not provided an affected version range.",
   "plain": "Poland's national cyber team reports three access-control flaws in the Invoice Ninja invoicing software. The software maker disputes the findings.",
   "exec": "CERT Polska reports flaws that could let some Invoice Ninja users get past access limits on documents and owner roles; the vendor disputes the findings.",
   "action": "General advice: if you run Invoice Ninja, limit company administrator rights to trusted users, check which accounts hold the owner role and watch the project's releases.",
@@ -54,20 +54,18 @@
     "note": "CERT Polska's advisory and the CVE record carry the same account, so it is one source; Invoice Ninja disputes it."
   },
   "first_seen": "2026-12-28T15:27:21Z",
-  "updated_at": "2026-12-28T19:03:12Z",
+  "updated_at": "2026-12-28T19:13:28Z",
   "review": {
     "state": "corrected",
-    "at": "2026-12-28T15:46:38Z",
+    "at": "2026-12-28T19:13:39Z",
     "first_at": "2026-12-28T15:46:38Z",
-    "note": "action advice: exec told businesses to review administrator rights, which no page advises; it now restates the CERT Polska findings and the vendor dispute. Date, version, CVE ids and vendor response matched CERT Polska and the CVE records.",
-    "flags": [
-      "no-cve-meta"
-    ],
+    "note": "stronger than the source: the summary left out that overwriting a document needs knowledge of its path; it now says so. Title, date, version, CVE ids and vendor dispute matched CERT Polska; the CVE record for CVE-2026-153756 agrees.",
+    "flags": [],
     "categories": [
-      "action"
+      "overstated"
     ]
   },
-  "qa_checked_at": "2026-12-28T15:46:38Z",
+  "qa_checked_at": "2026-12-28T19:13:39Z",
   "cve_meta": [
     {
       "id": "CVE-2026-153756",

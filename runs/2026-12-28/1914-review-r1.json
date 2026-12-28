@@ -1,0 +1,33 @@
+{
+ "job": "reviewer",
+ "started_at": "2026-12-28T19:08:00Z",
+ "finished_at": "2026-12-28T19:14:30Z",
+ "model": "claude-sonnet-5-6",
+ "reviewed": [
+  {"id": "bytedance-ui-tars-desktop-mcp-cve-2026-81735-exploited-2026-12", "verdict": "passed", "note": "Matches Pluto Security, VulnCheck and the CVE record."},
+  {"id": "systancia-cyberelements-cve-2026-145722-exploited-2026-12", "verdict": "passed", "note": "Matches the Systancia advisory, both CVE records and Brandefense. CISA ADP field in the records says exploitation none, against the assigner's statement of exploitation."},
+  {"id": "spip-forum-stored-xss-cve-2026-111796-2026-12", "verdict": "passed", "note": "Matches the CVE record and the proof-of-concept page."},
+  {"id": "claim-wasp-lists-city-of-lausanne-2026-12", "verdict": "passed", "note": "Matches Radio Lac, Watson, 20 minutes and tio.ch."}
+ ],
+ "pages_read": [
+  {"url": "https://pluto.security/blog/cvss-10-in-bytedance/"},
+  {"url": "https://www.vulncheck.com/advisories/ui-tars-desktop-agent-infra-mcp-servers-bind-every-interface-without-authentication-exposing-arbitrary-command-execution"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-81735"},
+  {"url": "https://www.systancia.com/cstd-rce-pre-authentifiee-avec-elevation-de-privilege-pour-les-produits-cyberelements-gate-et-cyberelements-cleanroom/"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-145722"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-145723"},
+  {"url": "https://brandefense.io/security-news/systancia-cyberelements-rce/"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-111796"},
+  {"url": "https://offsec1337.com/posts/CVE-2026-111796-PoC.html"},
+  {"url": "https://www.radiolac.ch/actualite/suisse/la-ville-de-lausanne-visee-par-une-attaque-informatique/"},
+  {"url": "https://www.watson.ch/fr/suisse/vaud/526093714-le-site-de-la-ville-de-lausanne-pirate-par-des-hackers"},
+  {"url": "https://www.20min.ch/fr/story/cyberattaque-le-site-de-la-ville-de-lausanne-est-inaccessible-103692762"},
+  {"url": "https://www.tio.ch/svizzera/cronaca/1970733/attacco-losanna-misure-servizi-citta"}
+ ],
+ "added": [],
+ "updated": [],
+ "skipped": [],
+ "open_leads": [],
+ "failed_sites": ["https://www.cve.org/CVERecord?id=CVE-2026-81735 loaded empty; the same record was read from cveawg.mitre.org"],
+ "notes": "The worker guard refused: one command that used a shell variable inside double quotes, and four calls to node scripts/fetch.mjs (not a worker script). The CVE records were then read with WebFetch. build.mjs --check passed (315 hygiene warnings, none on the assigned events in the printed part of the list)."
+}

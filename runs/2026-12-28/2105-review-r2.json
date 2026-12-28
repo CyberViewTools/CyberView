@@ -1,0 +1,27 @@
+{
+ "job": "review-r2",
+ "started_at": "2026-12-28T21:00:00Z",
+ "finished_at": "2026-12-28T21:05:00Z",
+ "model": "claude-sonnet-5-6",
+ "reviewed": [
+  {"id": "testlink-installer-code-injection-cve-2026-160967-2026-12", "verdict": "passed", "note": "Matches the VulnCheck advisory and the CVE Program record."},
+  {"id": "sogo-session-cookie-sql-injection-cve-2026-160954-2026-12", "verdict": "corrected", "note": "Title and plain now attribute the no-account attack to VulnCheck."},
+  {"id": "patria-finance-client-login-names-obtained-2026-12", "verdict": "corrected", "note": "Removed 'Czech' (not on the cited page); pin basis is now the headquarters given on the company website; correction file added."}
+ ],
+ "searches": ["Patria Finance přihlašovací jména klientů neoprávněná osoba sídlo Praha ČSOB"],
+ "pages_read": [
+  {"url": "https://www.vulncheck.com/advisories/testlink-version-1.9.20-and-prior-code-injection-vulnerability", "title": "VulnCheck TestLink advisory", "used_in": "testlink-installer-code-injection-cve-2026-160967-2026-12"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160967", "title": "CVE record CVE-2026-160967", "used_in": "testlink-installer-code-injection-cve-2026-160967-2026-12"},
+  {"url": "https://www.sogo.nu/news/2026/sogo-v51213-released.html", "title": "SOGo v5.12.13 released", "used_in": "sogo-session-cookie-sql-injection-cve-2026-160954-2026-12"},
+  {"url": "https://www.vulncheck.com/advisories/sogo-2.0.0-before-5.12.13-unauthenticated-sql-injection-via-session-cookie", "title": "VulnCheck SOGo advisory", "used_in": "sogo-session-cookie-sql-injection-cve-2026-160954-2026-12"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160954", "title": "CVE record CVE-2026-160954", "used_in": "sogo-session-cookie-sql-injection-cve-2026-160954-2026-12"},
+  {"url": "https://novinky.cz/clanek/ekonomika-utocnici-ukradli-prihlasovaci-udaje-klientu-patria-finance-40615343", "title": "Útočníci ukradli přihlašovací údaje klientů Patria Finance", "used_in": "patria-finance-client-login-names-obtained-2026-12"},
+  {"url": "https://finance.patria.cz/", "title": "Patria Finance website (registered seat only)", "used_in": "patria-finance-client-login-names-obtained-2026-12"}
+ ],
+ "added": [],
+ "updated": ["sogo-session-cookie-sql-injection-cve-2026-160954-2026-12", "patria-finance-client-login-names-obtained-2026-12"],
+ "skipped": [],
+ "open_leads": [],
+ "failed_sites": ["www.patria-finance.com (certificate does not match the host name)"],
+ "notes": "Worker guard refused one first command that used a shell loop with variables; the listed scripts were then run one per call. Reading the saved copy of a Patria PDF (cdn.patria.cz) was denied by permission settings; it was not used, and the registered seat was taken from finance.patria.cz. build.mjs --check passed."
+}

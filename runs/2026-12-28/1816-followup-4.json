@@ -1,0 +1,45 @@
+{
+  "job": "followup",
+  "started_at": "2026-12-28T18:15:00Z",
+  "finished_at": "2026-12-28T18:16:44Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "Dify CVE-2026-158233 retrieval test missing authentication exploited OR fix 1.17.0",
+    "Redis Commander CVE-2026-157031 SSO authentication bypass 1.0.2 exploited"
+  ],
+  "pages_read": [
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-158233",
+      "title": "CVE Program record CVE-2026-158233",
+      "used_in": "dify-cve-2026-158233-retrieval-test-missing-authentication-2026-12"
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-157031",
+      "title": "CVE Program record CVE-2026-157031",
+      "used_in": "redis-commander-cve-2026-157031-sso-missing-authentication-2026-12"
+    },
+    {
+      "url": "https://skycloak.io/blog/redis-commander-cve-2026-157031-sso-authentication-bypass/",
+      "title": "CVE-2026-157031: Redis Commander SSO Authentication Bypass",
+      "used_in": "redis-commander-cve-2026-157031-sso-missing-authentication-2026-12"
+    },
+    {
+      "url": "https://www.rescana.com/post/redis-commander-cve-2026-157031-sso-jwt-missing-authentication-upgrade-now",
+      "title": "Rescana post on Redis Commander CVE-2026-157031",
+      "used_in": ""
+    }
+  ],
+  "added": [],
+  "updated": [
+    "dify-cve-2026-158233-retrieval-test-missing-authentication-2026-12",
+    "redis-commander-cve-2026-157031-sso-missing-authentication-2026-12"
+  ],
+  "unchanged_checked": [],
+  "unfinished": [],
+  "skipped": [],
+  "open_leads": [],
+  "failed_sites": [],
+  "notes": "Dify: added CISA's 28 December SSVC assessment (exploitation none) from the CVE record. Redis Commander: added Skycloak's report that the maintainer's advisory scores the flaw 8.1 (High), and its advice; still single_source. No published fact was contradicted, so no correction file. The worker guard refused one combined command because it used redirection to /tmp; the redirection was not needed and the story list was read directly.",
+  "worker_role": "followup",
+  "worker_model": "sonnet"
+}

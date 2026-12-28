@@ -1,0 +1,30 @@
+{
+  "title": "Nine AdalFlow releases on PyPI carried a credential stealer, researchers report",
+  "date": "2026-12-24",
+  "date_note": "StepSecurity says the first malicious release, 1.1.5, appeared on PyPI on 24 December.",
+  "category": "incident",
+  "severity": 2,
+  "status": "developing",
+  "org": "AdalFlow (SylphAI)",
+  "sector": "open-source Python library",
+  "sectors": {"values": ["information-technology"], "basis": "inferred"},
+  "surface": {"value": "supply-chain", "basis": "stated"},
+  "pin_type": "none",
+  "summary": "StepSecurity reports that nine backdoored versions of the AdalFlow Python library, 1.1.5 to 1.1.13, were published to PyPI on 24 December. The code runs on import and steals credentials, browser data and crypto wallets; uninstalling does not remove its persistence. PyPI removed adalflow and two related packages, StepSecurity says. How the attacker obtained publishing access is not known.",
+  "plain": "Researchers say tampered versions of AdalFlow, an open-source Python library, stole passwords, keys and wallet data from computers that ran it.",
+  "exec": "StepSecurity says the tampered library steals cloud and code-repository credentials and stays on a machine after uninstall.",
+  "action": "StepSecurity advises blocking adalflow 1.1.5 to 1.1.13, isolating affected hosts and disabling persistence before running Python or pip, then rotating reachable credentials from a clean machine.",
+  "products": ["AdalFlow", "PyPI"],
+  "attack": ["malicious package", "credential theft"],
+  "tags": ["supply-chain", "malware"],
+  "cves": [],
+  "sources": [
+    {"name": "StepSecurity", "url": "https://www.stepsecurity.io/blog/adalflow-pypi-supply-chain-attack", "published": "2026-12-24"},
+    {"name": "The Hacker News", "url": "https://thehackernews.com/2026/12/nine-backdoored-adalflow-releases-on.html", "published": "2026-12-28"},
+    {"name": "OpenSSF Malicious Packages (OSV)", "url": "https://api.osv.dev/v1/vulns/MAL-2026-22343", "published": "2026-12-24"}
+  ],
+  "source_tier": "established",
+  "validation": {"state": "corroborated", "checked_at": "2026-12-28T16:51:38Z", "note": "StepSecurity and the OpenSSF Malicious Packages record (credited to Amazon Inspector and Kamil Mańkowski) each state the malicious releases; The Hacker News relays StepSecurity. No maintainer statement was read."},
+  "first_seen": "2026-12-28T16:51:38Z",
+  "updated_at": "2026-12-28T16:51:38Z"
+}

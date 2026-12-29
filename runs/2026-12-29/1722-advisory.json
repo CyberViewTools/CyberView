@@ -1,0 +1,48 @@
+{
+  "job": "advisory",
+  "started_at": "2026-12-29T17:22:00Z",
+  "finished_at": "2026-12-29T17:24:42Z",
+  "model": "claude-sonnet-5-6",
+  "searches": ["Forgejo CVE-2026-159194 advisory CERT Forgejo 17.0.5 15.0.15 Actions secrets", "CTX696939 NetScaler CVE-2026-19490 security bulletin preconditions fixed versions NCSC OR CCCS advisory"],
+  "pages_read": [
+    {"url": "https://support.citrix.com/external/article/CTX696939/netscaler-adc-and-netscaler-gateway-secu.html", "title": "Citrix security bulletin CTX696939", "used_in": "CVE-2026-19490"},
+    {"url": "https://cert.europa.eu/publications/security-advisories/2026-010/", "title": "CERT-EU Security Advisory 2026-010", "used_in": "CVE-2026-19490"},
+    {"url": "https://www.csa.gov.sg/alerts-and-advisories/alerts/al-2026-115/", "title": "CSA Singapore alert, NetScaler", "used_in": ""},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-19490", "title": "CVE Program record", "used_in": ""},
+    {"url": "https://code.forgejo.org/forgejo/forgejo/raw/branch/forgejo/release-notes-published/17.0.5.md", "title": "Forgejo 17.0.5 release notes", "used_in": "CVE-2026-159194"},
+    {"url": "https://code.forgejo.org/forgejo/forgejo/raw/branch/forgejo/release-notes-published/15.0.15.md", "title": "Forgejo 15.0.15 release notes", "used_in": "CVE-2026-159194"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-159194", "title": "CVE Program record", "used_in": "CVE-2026-159194"},
+    {"url": "https://www.vulncheck.com/advisories/mikopbx-2026.11.1-unauthenticated-path-traversal-via-cdr-v2-playback-endpoint", "title": "VulnCheck advisory, MikoPBX", "used_in": "CVE-2026-160790"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160790", "title": "CVE Program record", "used_in": "CVE-2026-160790"},
+    {"url": "https://webmin.com/security/", "title": "Webmin security page (CVE-2026-156569 not listed)", "used_in": ""},
+    {"url": "https://api.msrc.microsoft.com/sug/v2.0/en-US/vulnerability/CVE-2026-126983", "title": "Microsoft data, SMB flaw (no fixed builds yet)", "used_in": ""},
+    {"url": "https://siberguvenlik.gov.tr/guvenlik-bildirimleri/detay/tr-26-1800", "title": "Turkish notice, Yordam (loaded empty)", "used_in": ""}
+  ],
+  "added": ["CVE-2026-19490", "CVE-2026-159194", "CVE-2026-160790"],
+  "updated": [],
+  "skipped": [
+    {"title": "CVE-2026-137819 Yordam", "url": "https://siberguvenlik.gov.tr/guvenlik-bildirimleri/detay/tr-26-1800", "reason": "No vendor advisory found; the notice loaded empty"},
+    {"title": "CVE-2026-149358 CAREL boss", "url": "https://cmslr.carel.com/documents/d/global/202673_security_advisory", "reason": "Vendor PDF unreadable in earlier runs; not retried"},
+    {"title": "CVE-2026-159152 facileManager", "url": "https://github.com/facileManager/facileManager/security/advisories/GHSA-5v84-fh5m-7446", "reason": "GitHub answered 403 in an earlier run; not retried"},
+    {"title": "mailcow SOGo, Cacti GHSA-qpc4 and Adminer flaws", "url": "", "reason": "No CVE ID seen in earlier runs, so no guide can be filed; not retried"}
+  ],
+  "open_leads": [
+    {"title": "data/status.json holds unresolved merge conflict markers, so node scripts/build.mjs fails", "url": "", "note": "'Updated upstream' and 'Stashed changes' blocks start at line 2. The advisory worker may not edit this file. The script or a maintainer needs to resolve it", "priority": 1},
+    {"title": "CVE-2026-149358 CAREL boss: write guide (reported actively exploited)", "url": "https://cmslr.carel.com/documents/d/global/202673_security_advisory", "note": "Vendor PDF unreadable in several runs", "priority": 1},
+    {"title": "mailcow SOGo flaw (2026-12b): write guide once a CVE ID is published", "url": "https://mailcow.email/posts/2026/release-2026-12/", "note": "Post gives the fix (2026-12b) and workarounds", "priority": 2},
+    {"title": "CVE-2026-159152 facileManager: write guide", "url": "https://github.com/facileManager/facileManager/security/advisories/GHSA-5v84-fh5m-7446", "note": "GitHub answered 403. CVE record gives 6.0.11 as fixed", "priority": 2},
+    {"title": "CVE-2026-160790 MikoPBX: add the fixed release once one is named", "url": "https://www.vulncheck.com/advisories/mikopbx-2026.11.1-unauthenticated-path-traversal-via-cdr-v2-playback-endpoint", "note": "Only a commit on the develop branch so far", "priority": 2},
+    {"title": "CVE-2026-159194 Forgejo: add workaround and signs of compromise from the Forgejo or Codeberg announcement", "url": "https://codeberg.org/forgejo/security-announcements/issues/66", "note": "codeberg.org answered 429; the release notes list neither", "priority": 2},
+    {"title": "CVE-2026-156569 Webmin: add fixed version once the vendor names one", "url": "https://webmin.com/security/", "note": "Still not listed on 29 December", "priority": 2},
+    {"title": "CVE-2026-126983 SMB: add fixed builds when Microsoft releases the update", "url": "https://msrc.microsoft.com/update-guide/vulnerability/ADV260003", "note": "Checked 29 December: no fixed builds", "priority": 2},
+    {"title": "CVE-2026-160616, 160617, 160618, 160621 and 150054 PaperCut: no guides written", "url": "https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/", "note": "Write guides if the vendor confirms one was exploited", "priority": 3},
+    {"title": "CVE-2026-137819 Yordam: write guide", "url": "https://siberguvenlik.gov.tr/guvenlik-bildirimleri/detay/tr-26-1800", "note": "CVE record gives 22.1 up to but not including 22.5 as affected", "priority": 3},
+    {"title": "CVE-2026-154967 YOOtheme: confirm the 4.5 branch fix", "url": "https://yootheme.com/support/yootheme-pro/changelog", "note": "Not retried this run", "priority": 3},
+    {"title": "CVE-2026-155818 Zbtlink: add fixed firmware and mitigations if the vendor publishes any", "url": "https://www.vulncheck.com/advisories/zbtlink-wg3526-and-z8103ax-webapi-set-wifi-client-unauthenticated-command-injection", "note": "Not retried this run", "priority": 3},
+    {"title": "CVE-2025-54249 Adobe AEM: add fixed versions", "url": "https://helpx.adobe.com/security/products/experience-manager/apsb25-90.html", "note": "Not retried: Adobe has answered 403", "priority": 3},
+    {"title": "CVE-2024-3157 Chrome: replace record-based guide with the vendor post", "url": "https://chromereleases.googleblog.com/2024/04/stable-channel-update-for-desktop_10.html", "note": "Not retried this run", "priority": 3},
+    {"title": "CVE-2026-13403, CVE-2026-107105, CVE-2026-107101 Trellix HX: upgrade guides from the vendor advisory", "url": "https://support.trellix.com/s/article/000015975", "note": "Not retried: vendor answered 403 earlier", "priority": 3}
+  ],
+  "failed_sites": ["codeberg.org (429)", "ccb.belgium.be (403, not retried)", "support.citrix.com/support-home article page (loaded only 'Loading...'; the external article link loaded)", "support.citrix.com/external/article?articleUrl=... (404, guessed address)", "siberguvenlik.gov.tr (loaded empty)"],
+  "notes": "advisory_note: 3 guides written (CVE-2026-19490 NetScaler, CVE-2026-159194 Forgejo, CVE-2026-160790 MikoPBX from VulnCheck as no vendor advisory was found); Yordam, CAREL, facileManager, mailcow, Cacti and Adminer skipped (no readable vendor advisory or no CVE ID). No unguided known-exploited entry was seen among those added in November and December. build.mjs --check FAILED with 1 error, data/status.json is not valid JSON (merge conflict markers); no guide error was reported. data/status.json was not edited, so last_advisory_at and advisory_note were not written there. Refused calls: the worker guard refused two shell commands containing ls (the file search tool was used to list files instead); reading a saved copy of long command output was denied twice (the second time on a different saved file); neither file was read."
+}

@@ -1,0 +1,50 @@
+{
+  "job": "sweep-r5",
+  "started_at": "2026-12-29T02:30:48Z",
+  "finished_at": "2026-12-29T02:32:01Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "ArangoDB 3.12.12 security advisory CVE-2026-161268 Foxx critical",
+    "ArangoDB critical vulnerabilities December 2026 upgrade notice JWT superuser CVE-2026-161269"
+  ],
+  "pages_read": [
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-161268",
+      "title": "CVE Program record CVE-2026-161268",
+      "used_in": "arangodb-foxx-jwt-critical-flaws-2026-12"
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-161269",
+      "title": "CVE Program record CVE-2026-161269",
+      "used_in": "arangodb-foxx-jwt-critical-flaws-2026-12"
+    },
+    {
+      "url": "https://www.dexpose.io/play-ransomware-targets-televere-systems/",
+      "title": "Play Ransomware Targets Televere Systems",
+      "used_in": ""
+    }
+  ],
+  "added": [
+    "arangodb-foxx-jwt-critical-flaws-2026-12"
+  ],
+  "updated": [],
+  "skipped": [
+    {
+      "title": "Play Ransomware Targets Televere Systems",
+      "url": "https://www.dexpose.io/play-ransomware-targets-televere-systems/",
+      "reason": "Leak-site claim only; no page read shows an organization of public importance, and no company statement was among the sources."
+    },
+    {
+      "title": "[Forex] Dollar-Won Breaches 1,340 Mark Amid US Airstrike on Cuba, Pauses at 2.70 Won Up",
+      "url": "https://en.infomaxai.com/news/articleView.html?idxno=154993",
+      "reason": "Outside CyberView's scope: currency market report, judged from the headline; the page could not be fetched."
+    }
+  ],
+  "open_leads": [],
+  "failed_sites": [
+    "en.infomaxai.com (fetch not allowed)"
+  ],
+  "notes": "ArangoDB event covers only the two CVE records read (CVE-2026-161268 and CVE-2026-161269). Neither record states exploitation or public exploit code, so severity 2. Vendor advisories on github.com were not opened (earlier runs got 403). Search results mentioned a separate ArangoDB flaw, CVE-2026-126755, with exploitation reported since September and fixed in 3.12.11; q.mjs find ArangoDB returned nothing before this run. Its pages were not read and it is older than the map window. The worker guard refused one final build-check command because it used redirection; it was not retried. The build check had passed before the last edit, which changed only the wording of validation.note.",
+  "worker_role": "researcher-deep",
+  "worker_model": "sonnet"
+}

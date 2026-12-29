@@ -3,10 +3,10 @@
   "occurred_at": "2026-12-27T22:37:00Z",
   "time_basis": "occurred",
   "first_seen": "2026-12-28T05:55:17Z",
-  "updated_at": "2026-12-28T20:41:08Z",
+  "updated_at": "2026-12-29T02:31:40Z",
   "category": "vuln",
   "title": "HaloPSA flaw now exploited on some unpatched self-hosted servers, Halo says; hosted service patched",
-  "summary": "Halo took hosted HaloPSA offline on 27 December over an API ticket-creation flaw. On 28 December it said hosted instances are patched and show no evidence of compromise, but exploitation has been observed on some unpatched self-hosted instances. Huntress says it saw active exploitation that day, with one organization impacted, and that the published Halo2Shell exploit needs no login and can run programs on servers.",
+  "summary": "Halo took hosted HaloPSA offline on 27 December over an API ticket-creation flaw. On 28 December it reported exploitation on some unpatched self-hosted instances and no evidence of compromise on patched hosted ones. Huntress says it saw one organization impacted, and that the public Halo2Shell exploit needs no login and can run programs on servers. The CVE record CVE-2026-160777 describes an authentication bypass in versions prior to 2.250.115 and beta builds prior to 2.264.9.",
   "plain": "Halo says attackers have now exploited its HaloPSA software on some self-run servers that were not patched. Its own hosted service is patched, and Halo says it shows no evidence of compromise.",
   "exec": "Halo says unpatched self-hosted HaloPSA servers are being exploited. Huntress says the public exploit needs no login and can run programs on the server.",
   "action": "Halo strongly recommends taking unpatched self-hosted instances offline until patched and checked with its published indicators of compromise, preserving logs, and isolating any server suspected of compromise.",
@@ -48,9 +48,19 @@
       "url": "https://dailysecurityreview.com/resources/halopsa-restores-hosted-service-after-halo2shell-exploit-release/",
       "published": "2026-12-28",
       "read_depth": "full"
+    },
+    {
+      "name": "CVE Program",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-160777",
+      "published": "2026-12-28",
+      "read_depth": "full"
     }
   ],
   "evidence": [
+    {
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-160777",
+      "quote": "HaloPSA prior to 2.250.115, and beta builds prior to 2.264.9, contains an authentication bypass vulnerability"
+    },
     {
       "url": "https://www.huntress.com/blog/halo2shell-halopsa",
       "quote": "At 22:37 UTC, Halo announced that they had taken all clients offline as a precaution, stating they were working on a patch."
@@ -78,7 +88,9 @@
     "poc-public",
     "cloud"
   ],
-  "cves": [],
+  "cves": [
+    "CVE-2026-160777"
+  ],
   "actor": "",
   "pin_type": "none",
   "geo_basis": "no place stated by the pages read",

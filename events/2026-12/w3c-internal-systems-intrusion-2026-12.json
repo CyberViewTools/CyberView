@@ -26,11 +26,11 @@
   "geo_basis": "Country-level pin for the organization's headquarters country; the pages read state no location.",
   "pin_type": "country",
   "actor": "",
-  "summary": "W3C says an attacker who entered through its Nu HTML Checker on 19 and 20 December used SSH keys and passwords found along the way to reach other systems. The attacker copied account password hashes and searched stolen mail for payment, banking and cryptocurrency terms, W3C says; it reset all passwords and has no evidence so far of misuse. The Hacker News reports flaw GHSA-h42g-x9f9-rgvr, rated 9.8, is fixed in 26.12.22.",
+  "summary": "W3C says an attacker who entered through its Nu HTML Checker on 19 and 20 December reached other systems, copied password hashes and searched stolen mail for payment terms. It reset all passwords, has no evidence so far of misuse, and later reported a smaller secondary intrusion discovered on 26 December. The flaw advisory W3C linked is now CVE-2026-161211, rated 9.8 and fixed in 26.12.22, the CVE Program record shows.",
   "plain": "W3C, a web standards body, says an attacker broke into some of its internal systems and copied scrambled account passwords. It has reset all account passwords.",
   "exec": "W3C says the attacker copied account password hashes and searched stolen mail for payment terms; it has no evidence so far of misuse.",
   "action": "Nu HTML Checker operators: upgrade to 26.12.22, or block untrusted access or bad schema/preset input (POST too), CSO Online says; treat exposed servers as possibly compromised, maintainers told users, per The Hacker News. W3C: change reused passwords; verify payments.",
-  "impact": "According to W3C, the attacker copied the directory storing account credentials, with passwords in hashed form, and a number of staff and board mailboxes were copied or read. Internal databases including member and participant records, internal documents, support tickets, source code and configurations could be read. W3C says over the next 32 hours the attacker moved to other internal systems, and that the attack spread because a single compromised public service could reach too much of its internal network and some long-standing credentials gave broad access. W3C says the mail searches suggest a financial motive. It says it verified that the attacker did not change W3C specifications or published documents, and has no evidence that the attacker sent email from W3C systems. W3C says an alert about an access token it had not created led it to discover the intrusion on 20 December. It says it has seen no attacker activity since 20 December at 16:40 UTC. The HTML validator and other validator services are offline or suspended. W3C says it has started taking steps to communicate with authorities as legally required. The Hacker News reports the maintainers rate the flaw critical, with a CVSS score of 9.8. Dark Web Informer, reporting the GitHub advisory, says no authentication is required, versions before 26.12.22 are affected, and command-line use is not affected by itself but is exposed if a service passes it untrusted schema URLs. IT-Administrator, reporting the same advisory, says the web service, the vnu.war file and the Docker image are affected; with the Maven artifact (Saxon-HE), Java calls fail but local files can still be read. CSO Online reports that unauthenticated attackers could run commands through the schema and preset parameters, and that the npm package is also exposed. The Hacker News reports the flaw has no CVE identifier.",
+  "impact": "According to W3C, the attacker copied the directory storing account credentials, with passwords in hashed form, and a number of staff and board mailboxes were copied or read. Internal databases including member and participant records, internal documents, support tickets, source code and configurations could be read. W3C says over the next 32 hours the attacker moved to other internal systems, and that the attack spread because a single compromised public service could reach too much of its internal network and some long-standing credentials gave broad access. W3C says the mail searches suggest a financial motive. It says it verified that the attacker did not change W3C specifications or published documents, and has no evidence that the attacker sent email from W3C systems. W3C says an alert about an access token it had not created led it to discover the intrusion on 20 December. It says it has seen no attacker activity since 20 December at 16:40 UTC. W3C also reports discovering a secondary intrusion of smaller scope and impact on 26 December, after which it temporarily disabled more public services, including publication tools. The HTML validator and other validator services are offline or suspended. W3C says it has started taking steps to communicate with authorities as legally required. The Hacker News reports the maintainers rate the flaw critical, with a CVSS score of 9.8. Dark Web Informer, reporting the GitHub advisory, says no authentication is required, versions before 26.12.22 are affected, and command-line use is not affected by itself but is exposed if a service passes it untrusted schema URLs. IT-Administrator, reporting the same advisory, says the web service, the vnu.war file and the Docker image are affected; with the Maven artifact (Saxon-HE), Java calls fail but local files can still be read. CSO Online reports that unauthenticated attackers could run commands through the schema and preset parameters, and that the npm package is also exposed. The Hacker News reported on 22 December that the flaw had no CVE identifier; the CVE Program record published on 28 December now gives it CVE-2026-161211.",
   "products": [
     "Nu HTML Checker"
   ],
@@ -38,7 +38,9 @@
     "exploitation of a web service vulnerability",
     "lateral movement with stolen credentials"
   ],
-  "cves": [],
+  "cves": [
+    "CVE-2026-161211"
+  ],
   "tags": [
     "data-breach",
     "rce"
@@ -103,13 +105,19 @@
       "url": "https://dailysecurityreview.com/cyber-security/w3c-breached-via-critical-nu-html-checker-flaw-hashes-copied/",
       "published": "2026-12-23",
       "read_depth": "summary"
+    },
+    {
+      "name": "CVE Program",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-161211",
+      "published": "2026-12-28",
+      "read_depth": "full"
     }
   ],
   "source_tier": "primary",
   "validation": {
     "state": "corroborated",
     "checked_at": "2026-12-23T08:06:22Z",
-    "note": "W3C (primary source: blog post and status page), IT Home (China), The Hacker News and Daily Security (Korea) each state the intrusion; the latter three relay W3C's account. The fixed version and score are from The Hacker News, authentication and affected versions from Dark Web Informer, affected packages from IT-Administrator; the GitHub advisory could not be read. CSO Online supplies the parameters, npm package and parameter-blocking mitigation; Daily Security Review repeats the account."
+    "note": "W3C (primary source: blog post and status page), IT Home (China), The Hacker News and Daily Security (Korea) each state the intrusion; the latter three relay W3C's account. The fixed version and score are from The Hacker News, authentication and affected versions from Dark Web Informer, affected packages from IT-Administrator; the GitHub advisory could not be read. CSO Online supplies the parameters, npm package and parameter-blocking mitigation; Daily Security Review repeats the account. The CVE Program record gives the CVE identifier for the advisory W3C linked."
   },
   "evidence": [
     {
@@ -131,10 +139,14 @@
     {
       "url": "https://thehackernews.com/2026/12/hacker-breaches-w3c-via-critical-html.html",
       "quote": "They rate it critical, with a CVSS score of 9.8."
+    },
+    {
+      "url": "https://www.w3.org/blog/2026/security-incident-of-19-20-december-2026/",
+      "quote": "On 26 December 2026 we discovered a secondary intrusion of smaller scope and impact"
     }
   ],
   "first_seen": "2026-12-22T15:20:58Z",
-  "updated_at": "2026-12-23T12:04:10Z",
+  "updated_at": "2026-12-29T02:32:23Z",
   "review": {
     "state": "corrected",
     "at": "2026-12-23T12:04:44Z",

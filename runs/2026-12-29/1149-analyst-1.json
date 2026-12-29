@@ -1,0 +1,36 @@
+{
+  "job": "analyst-1",
+  "started_at": "2026-12-29T11:47:01Z",
+  "finished_at": "2026-12-29T11:49:05Z",
+  "model": "claude-opus-5-6",
+  "searches": [
+    "Wireshark CVE-2026-152831 CVE-2026-153957 code execution analysis wnpa-sec-2026-165",
+    "Wireshark Export Objects Preview code execution Digant Prajapati December 2026",
+    "Wireshark Capture File Properties dialog NTLM credentials leak Windows CVE-2026-153957"
+  ],
+  "pages_read": [
+    {"url": "https://www.wireshark.org/security/wnpa-sec-2026-165.html", "title": "wnpa-sec-2026-165", "used_in": "CVE-2026-152831"},
+    {"url": "https://www.wireshark.org/security/wnpa-sec-2026-166.html", "title": "wnpa-sec-2026-166", "used_in": "CVE-2026-153957"},
+    {"url": "https://www.wireshark.org/docs/relnotes/wireshark-5.0.1.html", "title": "Wireshark 5.0.1 release notes", "used_in": "CVE-2026-153957"},
+    {"url": "https://www.wireshark.org/docs/relnotes/wireshark-4.6.11.html", "title": "Wireshark 4.6.11 release notes", "used_in": "CVE-2026-152831"},
+    {"url": "https://www.acn.gov.it/portale/w/wireshark-disponibile-poc-per-lo-sfruttamento-della-cve-2026-152831", "title": "CSIRT Italy alert AL05/261229", "used_in": "CVE-2026-152831"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-152831", "title": "CVE record CVE-2026-152831", "used_in": "CVE-2026-152831"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-153957", "title": "CVE record CVE-2026-153957", "used_in": "CVE-2026-153957"},
+    {"url": "https://cybersecuritynews.com/wireshark-5-0-1-addresses-17-vulnerabilities/", "title": "Cyber Security News on Wireshark 5.0.1", "used_in": "CVE-2026-152831, CVE-2026-153957"},
+    {"url": "https://mallory.ai/vulnerabilities/CVE-2026-152831", "title": "Mallory page on CVE-2026-152831", "used_in": "CVE-2026-152831"},
+    {"url": "https://mallory.ai/vulnerabilities/CVE-2026-153957", "title": "Mallory page on CVE-2026-153957", "used_in": "CVE-2026-153957"},
+    {"url": "https://junglewise.com/threats/cve-2026-152831-the-export-objects-dialog-preview-feature-could-execute-code-in", "title": "Junglewise on CVE-2026-152831", "used_in": "CVE-2026-152831"},
+    {"url": "https://junglewise.com/threats/cve-2026-153957-the-capture-file-properties-dialog-in-5-0-0-and-4-6-0-to-4-6-10", "title": "Junglewise on CVE-2026-153957", "used_in": "CVE-2026-153957"},
+    {"url": "https://learn.microsoft.com/en-us/windows/security/threat-protection/security-policy-settings/network-security-restrict-ntlm-outgoing-ntlm-traffic-to-remote-servers", "title": "Microsoft policy setting for outgoing NTLM traffic", "used_in": "CVE-2026-153957"},
+    {"url": "https://app.opencve.io/cve/CVE-2026-152831", "title": "OpenCVE page on CVE-2026-152831", "used_in": ""}
+  ],
+  "added": ["CVE-2026-152831", "CVE-2026-153957"],
+  "updated": [],
+  "skipped": [],
+  "open_leads": [
+    {"title": "Assignment and workbench title for CVE-2026-153957", "url": "https://www.wireshark.org/security/wnpa-sec-2026-166.html", "note": "CVE-2026-153957 inherits the event title about code execution, but it is a separate flaw: an NTLM credential leak on Windows, advisory wnpa-sec-2026-166. That advisory is not among the references on file; a writer should add it to event wireshark-5-0-1-17-security-fixes-2026-12.", "priority": "high"},
+    {"title": "Finder's own write-up of the two Wireshark flaws", "url": "https://www.wireshark.org/security/wnpa-sec-2026-165.html", "note": "No write-up by the finder was found. If one appears, use its prose to confirm the mechanism and affected platforms, and review the medium confidence.", "priority": "low"}
+  ],
+  "failed_sites": [],
+  "notes": "The required check with scripts/analyst.mjs was NOT run: the worker guard refused that script (called once with --help) because it is not on the worker list, so it was not called again. The analysis limits in scripts/lib/validate.mjs were read and followed, and build.mjs --check passed after both analyses were written. Whoever maintains the guard should add analyst.mjs to WORKER_SCRIPTS or drop the step from the prompt. The prompt asks for model claude-opus-5-5; the analyses name claude-opus-5-6, the model that wrote them. Wireshark GitLab issues 21815 and 21820 were not opened because they may hold proof-of-concept material. Pages were read through a summarizing fetch tool. The detection advice on process and file behaviour is inferred from the mechanism and labelled so."
+}

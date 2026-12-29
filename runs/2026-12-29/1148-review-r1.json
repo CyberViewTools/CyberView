@@ -1,0 +1,31 @@
+{
+  "job": "reviewer",
+  "started_at": "2026-12-29T11:42:00Z",
+  "finished_at": "2026-12-29T11:48:28Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "reviewed": [
+    {"id": "wireshark-5-0-1-17-security-fixes-2026-12", "verdict": "corrected", "note": "Stronger than the source: exec added version 4.6.11, which the summary does not state; removed. Remaining flag source-published-partial: the release notes page gives no release date."},
+    {"id": "kazakhstan-weighs-state-control-key-information-systems-2026-12", "verdict": "passed", "note": "Matches Ulysmedia.kz, Kursiv and Tengrinews."},
+    {"id": "pkp-ojs-omp-ops-cve-2026-139821-admin-escalation-2026-12", "verdict": "passed", "note": "Matches the CERT Polska advisory and the CVE record. Remaining flag no-cve-meta is filled by the feeds job."}
+  ],
+  "pages_read": [
+    {"url": "https://www.wireshark.org/security/wnpa-sec-2026-165.html", "title": "wnpa-sec-2026-165", "used_in": "wireshark-5-0-1-17-security-fixes-2026-12"},
+    {"url": "https://www.wireshark.org/docs/relnotes/wireshark-5.0.1.html", "title": "Wireshark 5.0.1 release notes", "used_in": "wireshark-5-0-1-17-security-fixes-2026-12"},
+    {"url": "https://www.acn.gov.it/portale/w/wireshark-disponibile-poc-per-lo-sfruttamento-della-cve-2026-152831", "title": "CSIRT Italy alert on CVE-2026-152831", "used_in": "wireshark-5-0-1-17-security-fixes-2026-12"},
+    {"url": "https://cybersecuritynews.com/wireshark-5-0-1-addresses-17-vulnerabilities/", "title": "Wireshark 5.0.1 Addresses 17 Vulnerabilities", "used_in": "wireshark-5-0-1-17-security-fixes-2026-12"},
+    {"url": "https://ulysmedia.kz/news/87821-kazhdyi-sboi-chemu-to-uchit-ministr-o-vzlome-obrazovatelnykh-platform/", "title": "Ulysmedia.kz on the minister's remarks", "used_in": "kazakhstan-weighs-state-control-key-information-systems-2026-12"},
+    {"url": "https://kz.kursiv.media/2026-12-29/rlzh-populyarnye-servisy-v-kazahstane-hotyat-po-novomu-zashhishhat-ot-hakerov/", "title": "Kursiv on new protection requirements", "used_in": "kazakhstan-weighs-state-control-key-information-systems-2026-12"},
+    {"url": "https://en.tengrinews.kz/tech/kazakhstan-warned-of-ai-powered-cyberattacks-in-2027-275729/", "title": "Tengrinews on AI-powered attacks in 2027", "used_in": "kazakhstan-weighs-state-control-key-information-systems-2026-12"},
+    {"url": "https://cert.pl/en/posts/2026/12/CVE-2026-139821/", "title": "CERT Polska advisory CVE-2026-139821", "used_in": "pkp-ojs-omp-ops-cve-2026-139821-admin-escalation-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-139821", "title": "CVE record CVE-2026-139821", "used_in": "pkp-ojs-omp-ops-cve-2026-139821-admin-escalation-2026-12"}
+  ],
+  "added": [],
+  "updated": ["wireshark-5-0-1-17-security-fixes-2026-12"],
+  "skipped": [],
+  "open_leads": [
+    {"title": "PKP CVE-2026-139821 is tagged known-exploited in its CVE record", "url": "https://cveawg.mitre.org/api/cve/CVE-2026-139821", "note": "The record carries x_known-exploited-vulnerability with no detail. Check the vendor advisory or a CISA listing before any change to severity; the reviewer did not upgrade it.", "priority": "medium"}
+  ],
+  "failed_sites": [],
+  "notes": "One worker guard refusal: a combined shell loop with expansion was refused; the commands were then run one by one. node scripts/build.mjs --check passed (hygiene warnings only)."
+}

@@ -1,5 +1,5 @@
 {
-  "title": "Lantern VPN breach reportedly exposed user emails and an Android app signing key",
+  "title": "Lantern VPN breach reportedly exposed user emails and Android and Linux signing keys",
   "date": "2026-12-21",
   "date_note": "Privacy Affairs, citing a user's summary of a Lantern email, says an attacker got into an employee's computer on 15 and 16 December; it says Lantern noticed on 18 December. The date here is the 21 December Lantern GitHub note, the earliest dated public disclosure the article cites.",
   "category": "incident",
@@ -19,9 +19,9 @@
   },
   "pin_type": "none",
   "actor": "",
-  "summary": "Privacy Affairs, citing a user's summary of a Lantern email, reports that an attacker got into an employee's computer on 15 and 16 December, used saved logins to open cloud systems and copied data including email addresses and account IDs. The Hacker News reports that direct-download Android apps are still signed with the exposed release key, and that no public evidence shows the key was used to push a fake update.",
-  "plain": "According to a user's account of a Lantern email, someone broke into a Lantern VPN employee's computer and copied email addresses. An Android app signing key was also exposed, and The Hacker News says direct downloads still use it.",
-  "exec": "A user's summary of a Lantern email says an employee's saved logins opened cloud systems; The Hacker News says direct Android downloads still use the exposed key.",
+  "summary": "Privacy Affairs, citing a user's summary of a Lantern email, reports that an attacker got into an employee's computer on 15 and 16 December, used saved logins to open cloud systems and copied email addresses and account IDs. The Hacker News reports that the intruder read the store holding the Linux package signing key, since replaced, and that direct-download Android apps still use the exposed key, with no public evidence of a fake update.",
+  "plain": "According to a user's account of a Lantern email, someone broke into a Lantern VPN employee's computer and copied email addresses. The Hacker News says Android and Linux signing keys were exposed, and Android direct downloads still use the old one.",
+  "exec": "The Hacker News reports that Lantern replaced its exposed Linux signing key, but direct Android downloads still use the exposed Android key.",
   "action": "The Hacker News advises getting the app only from Google Play, lantern.io or the project's GitHub releases, not from files shared by chat, email or file-sharing sites.",
   "products": [
     "Lantern"
@@ -42,6 +42,11 @@
       "name": "The Hacker News",
       "url": "https://thehackernews.com/2026/12/lantern-vpn-breach-exposed-android-and.html",
       "published": "2026-12-29"
+    },
+    {
+      "name": "CyberInsider",
+      "url": "https://cyberinsider.com/lantern-vpn-data-breach-signing-keys-exposed/",
+      "published": "2026-12-29"
     }
   ],
   "evidence": [
@@ -56,16 +61,20 @@
     {
       "url": "https://www.privacyaffairs.com/lantern-vpn-data-breach/",
       "quote": "Lantern noticed on 18 December"
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/lantern-vpn-breach-exposed-android-and.html",
+      "quote": "The key signing the project's Linux package repositories sat in a production credential store that the intruder read."
     }
   ],
   "source_tier": "established",
   "validation": {
     "state": "corroborated",
-    "note": "Privacy Affairs and The Hacker News each report the breach and the exposed Android signing key, quoting a maintainer's note. The copied user data rests on a forum user's summary of a Lantern email, as relayed by both.",
-    "checked_at": "2026-12-29T04:46:23Z"
+    "note": "Privacy Affairs and The Hacker News each report the breach and the exposed Android and Linux signing keys, citing maintainers' notes; CyberInsider also reports both keys. The copied user data rests on a forum user's summary of a Lantern email.",
+    "checked_at": "2026-12-29T11:40:05Z"
   },
   "first_seen": "2026-12-28T17:51:25Z",
-  "updated_at": "2026-12-29T04:51:53Z",
+  "updated_at": "2026-12-29T11:40:05Z",
   "review": {
     "state": "corrected",
     "at": "2026-12-29T04:52:06Z",

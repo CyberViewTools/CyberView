@@ -1,10 +1,10 @@
 {
-  "title": "Wireshark 5.0.1 fixes 17 security issues, including a code-execution flaw and an NTLM credential leak",
+  "title": "Wireshark code-execution flaw fixed in 5.0.1 now has public proof-of-concept code, CSIRT Italy says",
   "category": "vuln",
   "status": "confirmed",
-  "severity": 2,
+  "severity": 3,
   "date": "2026-12-16",
-  "date_note": "Date is the advisory date given by Cyber Security News; the Wireshark release notes page gives no release date.",
+  "date_note": "Date is the 16 December date of Wireshark's wnpa-sec-2026-165 advisory; the release notes page gives no release date.",
   "actor": "",
   "attack": [],
   "cves": [
@@ -16,7 +16,8 @@
     "Wireshark"
   ],
   "tags": [
-    "rce"
+    "rce",
+    "poc-public"
   ],
   "country": "",
   "place": "Global",
@@ -24,14 +25,24 @@
   "lat": null,
   "lng": null,
   "geo_basis": "product flaw, no location",
-  "summary": "The Wireshark 5.0.1 release notes list 17 security advisories. One says the Export Objects dialog Preview feature could execute code (CVE-2026-152831); another says the Capture File Properties dialog could leak NTLM credentials on Windows (CVE-2026-153957). The release notes list the others as crashes, hangs, infinite loops or memory leaks in protocol dissectors and parsers. Cyber Security News says Wireshark was unaware of exploits for the two.",
-  "plain": "Wireshark 5.0.1 fixes 17 security problems. One advisory says the Export Objects preview feature could execute code, and another says a dialog on Windows could leak NTLM credentials.",
-  "exec": "Wireshark's release notes list a code-execution flaw and an NTLM credential leak among 17 security advisories fixed in 5.0.1.",
-  "action": "Cyber Security News says users on 5.0.0 should upgrade to 5.0.1 or later, and users on 4.6.0 through 4.6.10 to 4.6.11 or later.",
+  "summary": "The Wireshark 5.0.1 release notes list 17 security advisories. One says the Export Objects dialog Preview feature could execute code (CVE-2026-152831); another says the Capture File Properties dialog could leak NTLM credentials on Windows (CVE-2026-153957). On 29 December, CSIRT Italy said a proof of concept for CVE-2026-152831 is publicly available. Wireshark's 16 December advisory said it was unaware of exploits for that flaw.",
+  "plain": "Wireshark 5.0.1 fixes 17 security problems. CSIRT Italy says public proof-of-concept code now exists for one of them, in the Export Objects preview feature, which could execute code.",
+  "exec": "CSIRT Italy says proof-of-concept code is public for a Wireshark code-execution flaw fixed in 5.0.1 and 4.6.11.",
+  "action": "CSIRT Italy advises updating to the latest version. Cyber Security News says users on 5.0.0 should move to 5.0.1 or later, and users on 4.6.0 through 4.6.10 to 4.6.11 or later.",
   "sources": [
     {
       "name": "Wireshark",
+      "url": "https://www.wireshark.org/security/wnpa-sec-2026-165.html",
+      "published": "2026-12-16"
+    },
+    {
+      "name": "Wireshark",
       "url": "https://www.wireshark.org/docs/relnotes/wireshark-5.0.1.html"
+    },
+    {
+      "name": "CSIRT Italy",
+      "url": "https://www.acn.gov.it/portale/w/wireshark-disponibile-poc-per-lo-sfruttamento-della-cve-2026-152831",
+      "published": "2026-12-29"
     },
     {
       "name": "Cyber Security News",
@@ -47,8 +58,8 @@
   ],
   "validation": {
     "state": "primary",
-    "note": "Wireshark's own 5.0.1 release notes list the advisories; Cyber Security News adds the advisory date, exploitation status and upgrade advice.",
-    "checked_at": "2026-12-20T16:56:41Z"
+    "note": "Wireshark's advisory and release notes state the flaws; CSIRT Italy states that a proof of concept is public; Cyber Security News adds upgrade advice.",
+    "checked_at": "2026-12-29T11:40:05Z"
   },
   "source_tier": "primary",
   "sectors": {
@@ -62,7 +73,7 @@
     "basis": "inferred"
   },
   "first_seen": "2026-12-20T16:56:41Z",
-  "updated_at": "2026-12-20T17:02:54Z",
+  "updated_at": "2026-12-29T11:40:05Z",
   "review": {
     "state": "corrected",
     "at": "2026-12-20T17:00:47Z",

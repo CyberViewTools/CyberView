@@ -1,13 +1,14 @@
 {
   "title": "Maeil Dairies and Paldo customer phone numbers leaked in hack of call centre vendor",
-  "summary": "A 25 December hack of call centre vendor Matrix Cloud leaked 1,711 Maeil Dairies customer phone numbers and hit 225 Paldo customers, according to Etnews. Matrix Cloud says more than 24,000 phone numbers from 10 client companies leaked, with call dates, but not names, addresses, consultations or recordings. Etoday reports Matrix Cloud blocked the intrusion path and notified Korea's internet security agency. Both companies notified affected customers.",
+  "summary": "Call centre vendor Matrix Cloud says a 25 December intrusion leaked more than 24,000 phone numbers from 10 client companies, with call dates, but not names, addresses, consultations or recordings, according to Etnews. According to EBN, the way in was SQL injection, and Matrix Cloud reported the breach to Korea's internet security agency on 26 December. Etnews reports 1,711 Maeil Dairies customer phone numbers leaked and 225 Paldo customers were affected.",
   "plain": "A hack at a call centre supplier leaked customer phone numbers from Maeil Dairies and Paldo, Etnews reports. The supplier says names, addresses and call recordings did not leak.",
   "exec": "One hacked call centre vendor exposed customer data of several client companies, Etnews reports.",
   "action": "General advice: treat unexpected calls or text messages that claim to come from these companies with caution.",
   "category": "incident",
   "attack": [
     "data-theft",
-    "supply-chain"
+    "supply-chain",
+    "sql injection"
   ],
   "tags": [
     "data-breach",
@@ -53,6 +54,12 @@
       "name": "Etoday",
       "url": "https://www.etoday.co.kr/news/view/2666504",
       "published": "2026-12-29"
+    },
+    {
+      "name": "EBN",
+      "url": "https://www.ebn.co.kr/news/articleView.html?idxno=1735403",
+      "published": "2026-12-29",
+      "read_depth": "full"
     }
   ],
   "evidence": [
@@ -75,16 +82,24 @@
     {
       "url": "https://www.etnews.com/20261229000350",
       "quote": "회사가 공개한 전체 전화번호 유출 규모는 2만4000여건이다."
+    },
+    {
+      "url": "https://www.ebn.co.kr/news/articleView.html?idxno=1735403",
+      "quote": "지난 25일 웹 프로그램 취약점인 SQL 인젝션을 통한 외부 침입으로 음성콜백 서비스를 이용하는 고객사 10곳의 전화번호 2만4000여건이 유출됐다고 밝혔다."
+    },
+    {
+      "url": "https://www.ebn.co.kr/news/articleView.html?idxno=1735403",
+      "quote": "매트릭스클라우드는 지난 26일 한국인터넷진흥원(KISA)에 침해사고를 신고했다."
     }
   ],
   "source_tier": "established",
   "validation": {
     "state": "corroborated",
-    "checked_at": "2026-12-29T09:32:02Z",
-    "note": "Etnews, Digital Daily and Etoday each report the leak at Maeil Dairies and Paldo through Matrix Cloud; no company notice was read."
+    "checked_at": "2026-12-29T10:57:00Z",
+    "note": "Etnews, Digital Daily, Etoday and EBN each report the leak at Maeil Dairies and Paldo through Matrix Cloud; no company notice was read."
   },
   "first_seen": "2026-12-29T06:54:26Z",
-  "updated_at": "2026-12-29T09:32:02Z",
+  "updated_at": "2026-12-29T10:57:00Z",
   "review": {
     "state": "passed",
     "at": "2026-12-29T09:38:25Z",

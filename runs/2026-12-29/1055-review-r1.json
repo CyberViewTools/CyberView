@@ -1,0 +1,34 @@
+{
+  "job": "review-r1",
+  "started_at": "2026-12-29T10:53:16Z",
+  "finished_at": "2026-12-29T10:56:36Z",
+  "model": "claude-sonnet-5-6",
+  "searches": ["Dromara warm-flow 2.1.2 release SpelHelper"],
+  "reviewed": [
+    {"id": "hestiacp-cve-2026-160185-160184-command-injection", "verdict": "passed", "note": "Matches both CVE records and LinuxCompatible; evidence quotes found. Severity left at 2 (reviewers do not raise it), though public exploit code may warrant 3."},
+    {"id": "dromara-warm-flow-spel-sandbox-bypass-cve-2026-160656-2026-12", "verdict": "corrected", "note": "Stronger than the source: release-list wording implied no newer version exists, but the list also lacks 2.1.1, named in the tracker report. Summary and action reworded."},
+    {"id": "china-banks-erp-direct-payment-hacks-2026-12", "verdict": "corrected", "note": "Facts match Bloomberg Technoz (both pages), AITnews and Securities Times on ifeng; 24 December quote found. Duplicate of china-payment-firms-ai-assisted-direct-bank-link-breach-2026-12: sources merged, duplicate_of set, correction file added."}
+  ],
+  "pages_read": [
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160185", "title": "CVE-2026-160185 record", "used_in": "hestiacp-cve-2026-160185-160184-command-injection"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160184", "title": "CVE-2026-160184 record", "used_in": "hestiacp-cve-2026-160185-160184-command-injection"},
+    {"url": "https://www.linuxcompatible.org/story/hestiacp-1107-security-release-closes-rootescalation-flaws/", "title": "HestiaCP 1.10.7 security release", "used_in": "hestiacp-cve-2026-160185-160184-command-injection"},
+    {"url": "https://www.vulncheck.com/advisories/dromara-warm-flow-1.8.6-before-2.1.2-spel-sandbox-bypass-via-spelhelper-parseexpression", "title": "Warm-Flow SpEL sandbox bypass", "used_in": "dromara-warm-flow-spel-sandbox-bypass-cve-2026-160656-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160656", "title": "CVE-2026-160656 record", "used_in": "dromara-warm-flow-spel-sandbox-bypass-cve-2026-160656-2026-12"},
+    {"url": "https://gitee.com/dromara/RuoYi-Vue-Plus/issues/IL31KL", "title": "RuoYi-Vue-Plus issue IL31KL", "used_in": "dromara-warm-flow-spel-sandbox-bypass-cve-2026-160656-2026-12"},
+    {"url": "https://gitee.com/dromara/warm-flow/releases", "title": "Warm-Flow releases", "used_in": "dromara-warm-flow-spel-sandbox-bypass-cve-2026-160656-2026-12"},
+    {"url": "https://www.bloombergtechnoz.com/detail-news/131780/china-perketat-layanan-transaksi-keuangan-usai-hacker-menyerang", "title": "Bloomberg Technoz page 1", "used_in": "china-banks-erp-direct-payment-hacks-2026-12"},
+    {"url": "https://www.bloombergtechnoz.com/detail-news/131780/china-perketat-layanan-transaksi-keuangan-usai-hacker-menyerang/2", "title": "Bloomberg Technoz page 2", "used_in": "china-banks-erp-direct-payment-hacks-2026-12"},
+    {"url": "https://aitnews.com/2026/12/28/%D8%A7%D9%84%D8%B5%D9%8A%D9%86-%D8%AA%D8%AD%D9%88%D9%8A%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%B4%D8%B1%D9%83%D8%A7%D8%AA/", "title": "AITnews on Chinese bank transfers", "used_in": "china-banks-erp-direct-payment-hacks-2026-12"},
+    {"url": "https://finance.ifeng.com/c/8zCgtcNSQ7l", "title": "Securities Times report on ifeng", "used_in": "china-banks-erp-direct-payment-hacks-2026-12"}
+  ],
+  "added": [],
+  "updated": ["dromara-warm-flow-spel-sandbox-bypass-cve-2026-160656-2026-12", "china-banks-erp-direct-payment-hacks-2026-12", "china-payment-firms-ai-assisted-direct-bank-link-breach-2026-12"],
+  "skipped": [],
+  "open_leads": [
+    {"title": "Add the Chinese banks' overnight limits and payment checks to the earlier China payment-firms record", "url": "https://www.bloombergtechnoz.com/detail-news/131780/china-perketat-layanan-transaksi-keuangan-usai-hacker-menyerang", "note": "Sources merged but its summary, already near 75 words, was not rewritten.", "priority": "low"},
+    {"title": "Does Warm-Flow 2.1.2 exist (fix for CVE-2026-160656)?", "url": "https://gitee.com/sgs98/warm-flow/releases/tag/2.1.2", "note": "Gitee release list lacks 2.1.x; Maven Central metadata answered 429 and the tags page 405, so availability of a fixed build is unconfirmed.", "priority": "low"}
+  ],
+  "failed_sites": ["repo1.maven.org (429, both group paths, not retried: no wait available to a worker)", "gitee.com/dromara/warm-flow/tags (405)"],
+  "notes": "Worker guard refused one first call (a shell loop with expansion inside double quotes); the same allowed read commands were then run individually. gitee.com/sgs98/warm-flow/releases loaded with no versions listed. build.mjs --check passed with hygiene warnings, none from these events seen in the shown lines."
+}

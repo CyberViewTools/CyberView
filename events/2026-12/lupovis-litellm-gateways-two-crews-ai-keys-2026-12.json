@@ -1,5 +1,4 @@
 {
-  "id": "lupovis-litellm-gateways-two-crews-ai-keys-2026-12",
   "category": "report",
   "title": "Lupovis reports two operators going after AI provider keys held by LiteLLM gateways",
   "summary": "Lupovis says it observed two operators going after AI provider keys on LiteLLM gateways. According to Lupovis, one entered a Turkish company's Kubernetes cluster through React2Shell (CVE-2025-55182) and obtained nine working keys, including OpenAI, Anthropic and Gemini keys. The other used a SQL injection flaw (CVE-2026-42208) from the internet; Lupovis says the database alone did not yield usable keys. It advises upgrading to releases carrying the 18 December fixes.",
@@ -17,24 +16,66 @@
   },
   "source_tier": "primary",
   "sources": [
-    {"name": "Lupovis", "url": "https://www.lupovis.io/blog/litellm-gateways-ai-provider-keys-two-crews", "published": "2026-12-21"}
+    {
+      "name": "Lupovis",
+      "url": "https://www.lupovis.io/blog/litellm-gateways-ai-provider-keys-two-crews",
+      "published": "2026-12-21"
+    }
   ],
   "evidence": [
-    {"url": "https://www.lupovis.io/blog/litellm-gateways-ai-provider-keys-two-crews", "quote": "nine keys that worked, two each for Anthropic, OpenAI, Gemini and Replicate and one for ElevenLabs."},
-    {"url": "https://www.lupovis.io/blog/litellm-gateways-ai-provider-keys-two-crews", "quote": "Upgrade to a release that carries the 18 December fixes (1.108.33, 1.112.9, 1.113.7, 1.114.1 or later on each line)."},
-    {"url": "https://www.lupovis.io/blog/litellm-gateways-ai-provider-keys-two-crews", "quote": "The commit the operator saved is the fix for CVE-2026-42208"}
+    {
+      "url": "https://www.lupovis.io/blog/litellm-gateways-ai-provider-keys-two-crews",
+      "quote": "nine keys that worked, two each for Anthropic, OpenAI, Gemini and Replicate and one for ElevenLabs."
+    },
+    {
+      "url": "https://www.lupovis.io/blog/litellm-gateways-ai-provider-keys-two-crews",
+      "quote": "Upgrade to a release that carries the 18 December fixes (1.108.33, 1.112.9, 1.113.7, 1.114.1 or later on each line)."
+    },
+    {
+      "url": "https://www.lupovis.io/blog/litellm-gateways-ai-provider-keys-two-crews",
+      "quote": "The commit the operator saved is the fix for CVE-2026-42208"
+    }
   ],
   "org": "Lupovis",
   "pin_type": "none",
   "lat": null,
   "lng": null,
   "geo_basis": "Research report on gateways in no single place.",
-  "sectors": {"values": ["cross-sector"], "basis": "inferred"},
-  "surface": {"value": "unknown", "basis": "inferred"},
+  "sectors": {
+    "values": [
+      "cross-sector"
+    ],
+    "basis": "inferred"
+  },
+  "surface": {
+    "value": "web-app",
+    "basis": "inferred"
+  },
   "attack": [],
-  "products": ["LiteLLM"],
-  "tags": ["identity", "cloud"],
-  "cves": ["CVE-2025-55182", "CVE-2026-42208"],
+  "products": [
+    "LiteLLM"
+  ],
+  "tags": [
+    "identity",
+    "cloud"
+  ],
+  "cves": [
+    "CVE-2025-55182",
+    "CVE-2026-42208"
+  ],
   "first_seen": "2026-12-29T06:55:13Z",
-  "updated_at": "2026-12-29T06:55:13Z"
+  "updated_at": "2026-12-29T07:02:04Z",
+  "review": {
+    "state": "corrected",
+    "at": "2026-12-29T07:02:13Z",
+    "first_at": "2026-12-29T07:02:13Z",
+    "note": "surface: was unknown although the report describes entry through a web front end and a SQL injection in the gateway; now web-app, inferred. Title, date, Turkish company, nine keys, recommendations, quotes and exec checked against the Lupovis report.",
+    "flags": [
+      "no-cve-meta"
+    ],
+    "categories": [
+      "unsourced"
+    ]
+  },
+  "qa_checked_at": "2026-12-29T07:02:13Z"
 }

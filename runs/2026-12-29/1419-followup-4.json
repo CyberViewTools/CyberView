@@ -1,0 +1,60 @@
+{
+  "job": "followup",
+  "started_at": "2026-12-29T14:19:00Z",
+  "finished_at": "2026-12-29T14:19:23Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "İstanbul Senin verileri DarkForums mütalaa İBB davası Aralık 2026",
+    "pgx CVE-2026-160082 sslmode=verify-ca 5.14.0 hostname validation"
+  ],
+  "pages_read": [
+    {
+      "url": "https://www.trthaber.com/haber/gundem/imamoglu-davasinin-mutalaasinda-istanbul-senin-ve-ibb-hanem-uygulamalariyla-967483.html",
+      "title": "TRT Haber on the prosecutor's opinion (22 December)",
+      "used_in": "istanbul-senin-app-data-sale-prosecutor-opinion-2026-12 (checked, no change)"
+    },
+    {
+      "url": "https://securityonline.info/cve-watchtower/cve-2026-160082/",
+      "title": "CVE-2026-160082: jackc pgx improper certificate host validation via sslmode=verify-ca",
+      "used_in": "jackc-pgx-verify-ca-hostname-validation-cve-2026-160082-2026-12"
+    },
+    {
+      "url": "https://www.vulncheck.com/advisories/jackc-pgx-5.0.0-before-5.14.0-improper-certificate-host-validation-via-sslmode-verify-ca",
+      "title": "VulnCheck advisory on pgx",
+      "used_in": "jackc-pgx-verify-ca-hostname-validation-cve-2026-160082-2026-12 (no workaround stated there)"
+    }
+  ],
+  "added": [],
+  "updated": [
+    "jackc-pgx-verify-ca-hostname-validation-cve-2026-160082-2026-12"
+  ],
+  "unchanged_checked": [
+    {
+      "id": "istanbul-senin-app-data-sale-prosecutor-opinion-2026-12",
+      "url": "https://www.trthaber.com/haber/gundem/imamoglu-davasinin-mutalaasinda-istanbul-senin-ve-ibb-hanem-uygulamalariyla-967483.html"
+    }
+  ],
+  "unfinished": [],
+  "skipped": [],
+  "open_leads": [
+    {
+      "title": "Court-appointed expert report of March 2026 reportedly disputes that the İBB data leak happened under İmamoğlu (Medyascope)",
+      "url": "https://medyascope.tv/2026/03/14/mahkemenin-atadigi-bilirkisinin-raporu-ibbdeki-veri-sizintisi-imamoglu-oncesinde-oldu/",
+      "note": "Seen only as a search result; the page answered 403, so the event was not changed. Find another publisher that loads and check whether the report covers the İstanbul Senin allegation.",
+      "priority": "medium"
+    },
+    {
+      "title": "İBB trial verdict hearing due to start on 4 January",
+      "url": "https://www.cumhuriyet.com.tr/siyaset/ibb-davasinda-yeni-gelisme-savci-esas-hakkinda-1234-sayfalik-mutalaayi-dosyaya-sundu-2567001",
+      "note": "Check for any finding on the İstanbul Senin data allegation.",
+      "priority": "medium"
+    }
+  ],
+  "failed_sites": [
+    "medyascope.tv (403)",
+    "github.com/jackc/pgx CHANGELOG.md (403)"
+  ],
+  "notes": "Updated pgx: added SecurityOnline's statement of the unaffected settings to the action; no published fact changed, so no correction file. SecurityOnline shows no labelled publication date, so its source has no 'published' day and validate.mjs and review.mjs warn source-published-partial (warning left rather than guess). Worker guard refused one Bash call that redirected fuse.mjs list output to /tmp; the listed command was then run without redirection. A Grep of the saved tool output was denied by permission and not retried, so the stories list was only seen as a preview. started_at is the first clock reading taken in the run, not the true start.",
+  "worker_role": "followup",
+  "worker_model": "sonnet"
+}

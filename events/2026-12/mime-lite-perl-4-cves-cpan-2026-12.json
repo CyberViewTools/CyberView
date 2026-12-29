@@ -1,14 +1,14 @@
 {
-  "title": "Perl's MIME-Lite fixes four flaws that can inject email headers or redirect mail",
+  "title": "Perl's MIME-Lite needs 3.040: a fix for one of four email flaws was incomplete",
   "date": "2026-12-26",
-  "date_note": "The CPAN Security Group posted its advisory on 26 December; the 3.039 release notes are dated 25 December.",
+  "date_note": "The CPAN Security Group posted its first advisory on 26 December and the advisory on the incomplete fix on 29 December.",
   "category": "vuln",
   "status": "confirmed",
   "severity": 2,
-  "summary": "The CPAN Security Group reported four flaws in MIME-Lite, a Perl email library, in versions before 3.039. They involve predictable message boundaries that can let an attacker inject MIME parts, header injection through line breaks, severe CPU use or a failed send from a crafted content type, and mail delivered to an address other than the one shown. Version 3.039 fixes them.",
-  "plain": "A building block that Perl programs use to send email has flaws that could let outsiders tamper with messages or send them to the wrong address. An update fixes them.",
-  "exec": "Applications that send email with Perl's MIME-Lite may allow tampered messages or misdirected mail until updated.",
-  "action": "The CPAN Security Group's advisory says to upgrade MIME-Lite to version 3.039 or later.",
+  "summary": "The CPAN Security Group reported four flaws in MIME-Lite, a Perl email library, in versions before 3.039, including header injection and mail delivered to an address other than the one shown. On 29 December it said the address fix was incomplete (CVE-2026-161366): in 3.039, without Mail::Address installed, an escaped quote in a display name can still send mail to an attacker-chosen address. It advises upgrading to 3.040 or later.",
+  "plain": "A building block that Perl programs use to send email has flaws that could let outsiders tamper with messages or send them to the wrong address. One earlier fix fell short; version 3.040 closes that gap.",
+  "exec": "Perl applications using MIME-Lite 3.039 without Mail::Address can still send mail to an attacker-chosen address; 3.040 fixes this.",
+  "action": "The CPAN Security Group advises upgrading MIME-Lite to 3.040 or later; its advisory says the maintainer recommends switching to alternatives such as Email::MIME.",
   "org": "CPAN Security Group",
   "actor": "",
   "attack": [],
@@ -20,7 +20,8 @@
     "CVE-2026-118506",
     "CVE-2026-118507",
     "CVE-2026-118508",
-    "CVE-2026-118509"
+    "CVE-2026-118509",
+    "CVE-2026-161366"
   ],
   "pin_type": "none",
   "geo_basis": "no place stated in the sources read",
@@ -42,6 +43,18 @@
       "read_depth": "full"
     },
     {
+      "name": "CPAN Security Group (oss-security, CVE-2026-161366)",
+      "url": "https://seclists.org/oss-sec/2026/q4/1384",
+      "published": "2026-12-29",
+      "read_depth": "full"
+    },
+    {
+      "name": "MetaCPAN (MIME-Lite 3.040 release notes)",
+      "url": "https://metacpan.org/release/RJBS/MIME-Lite-3.040/changes",
+      "published": "2026-12-27",
+      "read_depth": "full"
+    },
+    {
       "name": "MetaCPAN (MIME-Lite 3.039 release notes)",
       "url": "https://metacpan.org/release/RJBS/MIME-Lite-3.039/changes",
       "published": "2026-12-25",
@@ -50,13 +63,13 @@
   ],
   "validation": {
     "state": "corroborated",
-    "checked_at": "2026-12-29T02:39:45Z",
-    "note": "The CPAN Security Group's advisory and the MIME-Lite release notes on MetaCPAN both state the flaws and the 3.039 fix."
+    "checked_at": "2026-12-29T20:06:31Z",
+    "note": "The CPAN Security Group's advisories and the MIME-Lite release notes on MetaCPAN both state the flaws, the incomplete fix and the 3.040 remedy."
   },
   "source_tier": "primary",
   "evidence": [],
   "first_seen": "2026-12-29T02:39:45Z",
-  "updated_at": "2026-12-29T02:54:43Z",
+  "updated_at": "2026-12-29T20:06:31Z",
   "review": {
     "state": "corrected",
     "at": "2026-12-29T02:46:21Z",

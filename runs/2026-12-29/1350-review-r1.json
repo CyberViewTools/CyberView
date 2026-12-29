@@ -1,0 +1,28 @@
+{
+  "job": "review-r1",
+  "started_at": "2026-12-29T13:48:57Z",
+  "finished_at": "2026-12-29T13:50:17Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "reviewed": [
+    {"id": "mikopbx-cdr-playback-file-read-cve-2026-160790-2026-12", "verdict": "passed", "note": "Matches VulnCheck, the CVE record and Daily Security Review."},
+    {"id": "redcap-seven-vulnerabilities-cert-polska-cve-2026-113588", "verdict": "passed", "note": "Matches the CERT Polska advisory, including both evidence quotes."},
+    {"id": "xwiki-platform-createwiki-rce-cve-2026-160819", "verdict": "corrected", "note": "Source attribution: the XWiki tracker report describes guest reflected XSS becoming code execution via a link sent to an admin, unlike the CVE record. Both are now given; correction file added."}
+  ],
+  "pages_read": [
+    {"url": "https://www.vulncheck.com/advisories/mikopbx-2026.11.1-unauthenticated-path-traversal-via-cdr-v2-playback-endpoint", "title": "VulnCheck MikoPBX advisory", "used_in": "mikopbx-cdr-playback-file-read-cve-2026-160790-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160790", "title": "CVE Program record CVE-2026-160790", "used_in": "mikopbx-cdr-playback-file-read-cve-2026-160790-2026-12"},
+    {"url": "https://dailysecurityreview.com/resources/mikopbx-file-read-flaw-exploited-with-no-stable-fix-available/", "title": "Daily Security Review on MikoPBX", "used_in": "mikopbx-cdr-playback-file-read-cve-2026-160790-2026-12"},
+    {"url": "https://cert.pl/en/posts/2026/12/CVE-2026-113586/", "title": "CERT Polska REDCap advisory", "used_in": "redcap-seven-vulnerabilities-cert-polska-cve-2026-113588"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160819", "title": "CVE Program record CVE-2026-160819", "used_in": "xwiki-platform-createwiki-rce-cve-2026-160819"},
+    {"url": "https://jira.xwiki.org/browse/XWIKI-24236", "title": "XWiki issue XWIKI-24236", "used_in": "xwiki-platform-createwiki-rce-cve-2026-160819"}
+  ],
+  "added": [],
+  "updated": ["xwiki-platform-createwiki-rce-cve-2026-160819"],
+  "skipped": [],
+  "open_leads": [
+    {"title": "data/status.json contains merge conflict markers", "url": "", "note": "node scripts/build.mjs --check fails with 'status.json: not valid JSON'; a conflict marker is at line 2. Not edited: workers must not change this file. The dispatcher or owner needs to resolve it before the build can pass.", "priority": "high"}
+  ],
+  "failed_sites": [],
+  "notes": "build --check did not pass: status.json is not valid JSON (merge conflict markers), a file this worker may not edit. validate.mjs and review.mjs flags are clean for the corrected event. The worker guard refused two calls, not retried: a mkdir command, and a build check piped with redirection."
+}

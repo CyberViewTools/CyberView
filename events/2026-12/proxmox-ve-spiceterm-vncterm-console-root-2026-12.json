@@ -3,14 +3,14 @@
   "date": "2026-12-22",
   "date_note": "The day Proxmox published its advisory and the CVE records appeared.",
   "first_seen": "2026-12-22T16:44:53Z",
-  "updated_at": "2026-12-27T15:25:56Z",
+  "updated_at": "2026-12-29T08:32:26Z",
   "category": "vuln",
   "status": "confirmed",
   "severity": 2,
-  "summary": "Proxmox says flaws in spiceterm and vncterm let an authenticated attacker with console access run code as root on the host; spiceterm 3.4.3 and vncterm 1.9.3 fix them. Researcher John Jean, who reported them, says an account limited to one container's console is enough. Jean reproduced command execution and says the proof of concept is not published.",
+  "summary": "Proxmox says flaws in spiceterm and vncterm let an authenticated attacker with console access run code as root on the host; spiceterm 3.4.3 and vncterm 1.9.3 fix them. Researcher John Jean, who reported them, says an account limited to one container's console is enough and the proof of concept is not published. HUP.hu reports no fixed packages were known for the unsupported Proxmox VE 7 and 8 as of 24 December.",
   "plain": "Proxmox, software used to run virtual machines, fixed flaws that let a user with access to a virtual console take control of the host server, according to Proxmox.",
-  "exec": "Proxmox says a user with console access could run code as root on the host; fixed packages are available.",
-  "action": "Apply Proxmox's fixes: spiceterm 3.4.3 and vncterm 1.9.3 or later. Until then, John Jean advises keeping console rights to accounts trusted with the host.",
+  "exec": "Proxmox says a user with console access could run code as root on the host. Fixes exist, but HUP.hu reports none known for VE 7 and 8 as of 24 December.",
+  "action": "Apply Proxmox's fixes: spiceterm 3.4.3 and vncterm 1.9.3 or later; HUP.hu says to close consoles opened before the update. Until then, John Jean advises keeping console rights to accounts trusted with the host.",
   "attack": [
     "rce"
   ],
@@ -70,6 +70,12 @@
       "name": "VulnCheck",
       "url": "https://www.vulncheck.com/advisories/proxmox-ve-spiceterm-before-3.4.3-heap-overflow-via-vd-agent-monitors-config-resize",
       "published": "2026-12-22",
+      "read_depth": "full"
+    },
+    {
+      "name": "HUP.hu",
+      "url": "https://hup.hu/cikkek/20261228/proxmox-ve-kritikus-konzol-serulekenysegek",
+      "published": "2026-12-28",
       "read_depth": "full"
     }
   ],

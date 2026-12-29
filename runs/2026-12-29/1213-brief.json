@@ -1,0 +1,29 @@
+{
+  "job": "brief",
+  "started_at": "2026-12-29T12:11:38Z",
+  "finished_at": "2026-12-29T12:14:00Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "q.mjs find --since 2026-12-27 --limit 300",
+    "q.mjs find by category, --since 2026-12-28/29",
+    "q.mjs find --since 2026-12-28 --until 2026-12-28 --limit 500",
+    "q.mjs kev",
+    "q.mjs runs --days 1",
+    "q.mjs leads"
+  ],
+  "pages_read": [],
+  "added": [],
+  "updated": ["brief.json", "snapshots/brief/2026-12-29.json", "history.json (2026-12-28 recounted)"],
+  "skipped": [
+    {"title": "HaloPSA attacks on unpatched self-hosted servers", "url": "", "reason": "In the 00:47 brief; left out of this one for the 8 item limit"},
+    {"title": "Systancia CyberElements exploited chain", "url": "", "reason": "In the 00:47 brief; left out of this one for the 8 item limit"},
+    {"title": "Citrix XenMobile Server, CVE-2026-90436", "url": "", "reason": "8 item limit; CISA marked it exploited in November"},
+    {"title": "Banks closing online services as a precaution (NIBC, Ayvens)", "url": "", "reason": "8 item limit; no compromise confirmed in the stored events read"},
+    {"title": "Yale New Haven Health settlement", "url": "", "reason": "8 item limit; no reader action"}
+  ],
+  "open_leads": [
+    {"title": "data/status.json holds unresolved merge conflict markers, so the build fails and writes nothing", "url": "", "note": "Lines 2, 590 and 850 ('Updated upstream' / 'Stashed changes'). node scripts/build.mjs --check at about 12:13 UTC: 'status.json: not valid JSON', 1 problem. Workers may not edit status.json; the dispatcher or ops session needs to resolve it before committing, or the site will not rebuild.", "priority": 1}
+  ],
+  "failed_sites": [],
+  "notes": "Brief rewritten with 8 items. Build check NOT passing: see open lead on status.json. Refused call: 'date -d yesterday' (worker guard: date -d not allowed); not retried, yesterday taken as 2026-12-28. Reading the saved large tool output was denied by permission settings; used smaller queries instead. History for 2026-12-28 updated from 107 to 128: 160 records on file, less 21 claimed and 11 marked duplicate."
+}

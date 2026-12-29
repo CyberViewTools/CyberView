@@ -1,14 +1,20 @@
 {
-  "generated_at": "2026-12-29T00:47:00Z",
+  "generated_at": "2026-12-29T12:13:00Z",
   "date": "2026-12-29",
-  "headline": "Exploited flaws in SonicWall, Rocket and Movable Type face a 31 December US deadline",
-  "plain_summary": "The US cyber agency CISA lists flaws in SonicWall remote access appliances, Rocket terminal software and Movable Type as exploited, with a 31 December deadline for US federal agencies. Halo also reports attacks on some unpatched HaloPSA servers, and PaperCut reports targeted attacks; its fix was scheduled for 29 December (AEDT). If your organization runs any of these, or Systancia CyberElements, act now.",
+  "headline": "PaperCut releases fixes after attacks, and three exploited flaws face a 31 December US deadline",
+  "plain_summary": "PaperCut has released fixes after attacks on internet-facing servers. The US cyber agency CISA lists flaws in SonicWall, Rocket and Movable Type software as exploited, with a 31 December deadline for federal agencies. Separately, Taiwan says hundreds of thousands of household records may have been accessed; its view that AI tools were used is an assessment. If your organization runs the affected software, update now.",
   "items": [
     {
       "title": "SonicWall SMA 1000: exploited login bypass, deadline 31 December",
       "why": "CISA added CVE-2026-152654, an authentication bypass in the management console, to its known-exploited list on 28 December.",
-      "action": "Update to 12.4.3-04052 (platform-hotfix) or higher and restrict management access to trusted administrative networks and SSH to specific administrator addresses, as SonicWall advises per The Hacker News.",
+      "action": "Update to 12.4.3-04052 (platform-hotfix) or higher, restrict management access to trusted administrative networks and limit SSH to specific administrator addresses, as SonicWall advises per The Hacker News.",
       "event_id": "sonicwall-sma1000-auth-bypass-cve-2026-152654-2026-12"
+    },
+    {
+      "title": "Movable Type: exploited code execution flaw, deadline 31 December",
+      "why": "CISA added CVE-2026-139968, which JVN says may let attackers without a login run code, and Six Apart says it has seen attacks on it.",
+      "action": "Upgrade Movable Type to 9.3.3, 9.0.13 or 8.8.9 (Premium 2.x: 2.21), as Six Apart advises; until then disable the Data API, restrict mt.cgi and mt-data-api.cgi, and check logs.",
+      "event_id": "movable-type-cve-2026-144980-data-api-exploited-2026-12"
     },
     {
       "title": "Rocket Terminal Emulator Web Edition: exploited flaw, deadline 31 December",
@@ -17,34 +23,28 @@
       "event_id": "rocket-rte-web-cve-2026-155261-exploited-2026-12"
     },
     {
-      "title": "Movable Type: newly listed exploited flaw, deadline 31 December",
-      "why": "CISA added CVE-2026-139968, which JVN says may let attackers without a login run code, and Six Apart says it has seen attacks on it.",
-      "action": "Upgrade Movable Type to 9.3.3, 9.0.13 or 8.8.9 (Premium 2.x: 2.21), as Six Apart advises; until then disable the Data API, restrict mt.cgi and mt-data-api.cgi, and check logs.",
-      "event_id": "movable-type-cve-2026-144980-data-api-exploited-2026-12"
-    },
-    {
-      "title": "HaloPSA: attacks now seen on some unpatched self-hosted servers",
-      "why": "Halo reports exploitation on some unpatched self-hosted instances; it says hosted instances are patched and show no evidence of compromise.",
-      "action": "Halo strongly recommends taking unpatched self-hosted instances offline until patched and checked with its published indicators of compromise, preserving logs, and isolating any server suspected of compromise.",
-      "event_id": "halopsa-halo2shell-unauth-rce-hosted-offline-2026-12"
-    },
-    {
-      "title": "PaperCut NG and MF: targeted attacks, fix scheduled for 29 December (AEDT)",
-      "why": "PaperCut reports targeted exploitation of internet-reachable servers and says there will be no backport to version 24 or earlier.",
-      "action": "PaperCut advises considering taking internet-facing servers offline now or blocking inbound internet connections, checking for signs of compromise, rebuilding from a clean backup if compromise is suspected, and upgrading on 29 December.",
+      "title": "PaperCut NG and MF: fixes released after attacks on internet-facing servers",
+      "why": "PaperCut reports a small number of attacks that chained flaws to run code remotely; versions 24 and earlier get no fix.",
+      "action": "PaperCut recommends all customers upgrade as soon as possible: to 26.0.8 or 25.0.15, depending on their release line; users of version 24 or earlier should move to 26.0.8.",
       "event_id": "papercut-ng-mf-targeted-exploitation-internet-servers-2026-12"
     },
     {
-      "title": "Systancia CyberElements: patches for an exploited no-login code execution chain",
-      "why": "The CVE Program record, citing Orange Cyberdefense advisories, says the flaws in CyberElements Gate and Cleanroom have been exploited.",
-      "action": "Systancia advises applying the patches from your Systancia customer area without delay.",
-      "event_id": "systancia-cyberelements-cve-2026-145722-exploited-2026-12"
+      "title": "Mailcow: SOGo flaw reported exploited, update available",
+      "why": "Mailcow says the flaw gives access to every mailbox without a login, affects installations with SOGo enabled (the default), and is reportedly already being exploited.",
+      "action": "Mailcow advises updating to 2026-12b now, or setting SKIP_SOGO=y if you cannot, and changing DOVECOT_MASTER_PASS after the update if you set it.",
+      "event_id": "mailcow-sogo-file-read-exploited-2026-12b-2026-12"
     },
     {
-      "title": "Yale New Haven Health to pay US$7 million over patient data breach",
-      "why": "Connecticut's attorney general says the attacker got in during October 2024, using compromised accounts, after some multi-factor authentication was temporarily disabled.",
-      "action": "No action needed; for awareness.",
-      "event_id": "yale-new-haven-health-state-settlement-2026-12"
+      "title": "Taiwan: 458,986 household records may have been accessed via MyData",
+      "why": "The digital ministry assesses that attackers used AI tools to get past identity checks and took data in small, repeated batches from early November.",
+      "action": "Taiwan's cyber security administration advises agencies and firms, before the holidays, to consider suspending non-essential services and public APIs, limit unneeded foreign connections, fix major flaws, and check system logs afterwards.",
+      "event_id": "taiwan-mydata-household-records-exposure-2026-12"
+    },
+    {
+      "title": "Kakao Cloud: signs an outsider took over an administrator account",
+      "why": "Kakao Enterprise says email addresses, user names and passwords leaked, with signs that access and secret keys did too.",
+      "action": "Kakao Enterprise asks users to change reused passwords elsewhere and check personal-information lookup and download records, Newsis reports; The Elec reports customers were asked to replace existing credentials and check for unauthorized account creation.",
+      "event_id": "kakao-cloud-admin-account-takeover-data-leak-2026-12"
     },
     {
       "title": "Malaysia: Cybercrime Act 2026 takes effect on 1 January 2027",

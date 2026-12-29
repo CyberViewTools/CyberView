@@ -1,0 +1,53 @@
+{
+  "job": "updater",
+  "started_at": "2026-12-29T02:10:19Z",
+  "finished_at": "2026-12-29T02:12:04Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "澳門司警 網絡安全 關鍵基礎設施 每日逾萬次 攻擊 14宗網絡安全事故 清網行動",
+    "Macau Judiciary Police 14 cybersecurity incidents this year CARIC critical infrastructure December 2026"
+  ],
+  "pages_read": [
+    {
+      "url": "https://www.macaushimbun.com/archives/62968",
+      "title": "Macau Shimbun on PJ cyberattack figures",
+      "used_in": "not cited (listing-source error)"
+    },
+    {
+      "url": "https://macaudailytimes.com.mo/police-to-review-cybersecurity-law-as-attacks-on-critical-infrastructure-exceed-10000-a-day.html",
+      "title": "Police to review cybersecurity law",
+      "used_in": "macau-pj-cybersecurity-law-review-attacks-10000-a-day-2026-12"
+    }
+  ],
+  "added": [],
+  "updated": [],
+  "unchanged": [
+    "macau-pj-cybersecurity-law-review-attacks-10000-a-day-2026-12"
+  ],
+  "unrelated": [],
+  "unreachable": [
+    "axis-bank-cybersecurity-incident-2026-12"
+  ],
+  "skipped": [],
+  "open_leads": [
+    {
+      "title": "Macau: 14 cybersecurity incidents reported to CARIC this year, not added to the event",
+      "url": "https://www.macaushimbun.com/archives/62968",
+      "note": "The page is a single article with new facts (14 incidents, mostly November and December; data leaks, ransomware, service disruption, targeted fraud). validate.mjs rejects it as listing-source because the LISTING pattern in scripts/lib/validate.mjs matches /archives/<number>, which looks like a false positive. A maintainer should check the pattern; the outcome was recorded as unchanged although the page does add facts. macaubusiness.com answered 403, and two searches found no other page giving the 14 incidents.",
+      "priority": 2
+    },
+    {
+      "title": "Axis Bank: Economic Times follow-up not read",
+      "url": "https://economictimes.indiatimes.com/markets/stocks/news/axis-bank-reports-cybersecurity-incident-says-no-impact-on-operations/articleshow/137125020.cms",
+      "note": "WebFetch could not fetch economictimes.indiatimes.com; recorded as unreachable.",
+      "priority": 3
+    }
+  ],
+  "failed_sites": [
+    "economictimes.indiatimes.com (fetch not possible)",
+    "macaubusiness.com (403)"
+  ],
+  "notes": "The worker guard refused one Bash call (a heredoc writing a temporary edit script under /tmp: redirection not allowed). It was not retried; the data edit was made with the file editor. The same refused call also chained git diff, which did not run. The Macau edit was then reverted to the original values after the listing-source error, so the event is as it was. build.mjs --check passed.",
+  "worker_role": "updater",
+  "worker_model": "sonnet"
+}

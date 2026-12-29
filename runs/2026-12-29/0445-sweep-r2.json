@@ -1,0 +1,77 @@
+{
+  "job": "sweep-r2",
+  "started_at": "2026-12-29T04:45:00Z",
+  "finished_at": "2026-12-29T04:46:50Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "node-forge CVE-2026-159119 certificate name truncation setSubject fixed 1.4.6",
+    "Digital Bazaar forge GHSA-v27q-xm59-5w47 security advisory node-forge certificate issuance"
+  ],
+  "pages_read": [
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-118872",
+      "title": "CVE Program record CVE-2026-118872",
+      "used_in": ""
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-159119",
+      "title": "CVE Program record CVE-2026-159119",
+      "used_in": "node-forge-150-certificate-verification-flaws-cve-2026-159115"
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-159115",
+      "title": "CVE Program record CVE-2026-159115",
+      "used_in": "node-forge-150-certificate-verification-flaws-cve-2026-159115"
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-159116",
+      "title": "CVE Program record CVE-2026-159116",
+      "used_in": "node-forge-150-certificate-verification-flaws-cve-2026-159115"
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-159084",
+      "title": "CVE Program record CVE-2026-159084",
+      "used_in": "node-forge-150-certificate-verification-flaws-cve-2026-159115"
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-159083",
+      "title": "CVE Program record CVE-2026-159083",
+      "used_in": "node-forge-150-certificate-verification-flaws-cve-2026-159115"
+    },
+    {
+      "url": "https://dev.to/cverports/cve-2026-159119-cve-2026-159119-x509-certificate-name-truncation-via-wide-character-asn1-4e96",
+      "title": "Dev.to (cverports) write-up of CVE-2026-159119",
+      "used_in": ""
+    }
+  ],
+  "added": [],
+  "updated": [
+    "node-forge-150-certificate-verification-flaws-cve-2026-159115"
+  ],
+  "skipped": [
+    {
+      "title": "CVE-2026-118872 ZTE NX741J Third-Party Proxy Service access control",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-118872",
+      "reason": "CVSS 2.0 local flaw; no exploitation, public exploit code or urgent notice"
+    },
+    {
+      "title": "Poland's Second-Largest City Hit by Major Cyberattack",
+      "url": "https://the420.in/krakow-cyberattack-disrupts-municipal-digital-services/",
+      "reason": "already on file: krakow-city-office-cyberattack-reported-2026-12 (confirmed, corroborated); page not opened"
+    }
+  ],
+  "open_leads": [
+    {
+      "title": "Public proof of concept for CVE-2026-159119 (node-forge)",
+      "url": "https://github.com/digitalbazaar/forge/security/advisories/GHSA-v27q-xm59-5w47",
+      "note": "A Dev.to auto-written post says a PoC test file is public; the GitHub advisory answered 403, so it was not confirmed. CISA's note in the CVE record lists exploitation as none. No poc-public tag and severity left at 2.",
+      "priority": "low"
+    }
+  ],
+  "failed_sites": [
+    "github.com (403 on the Forge advisory and the v1.4.6 release page)"
+  ],
+  "notes": "CVE-2026-159119 was folded into the existing Forge event (same library, records published the same day). The worker guard refused one shell command (a script written to /tmp with redirection to edit the event); it was not retried, and the event was edited with the file editing tool. Story 59a83918 closed to that event.",
+  "worker_role": "researcher-deep",
+  "worker_model": "sonnet"
+}

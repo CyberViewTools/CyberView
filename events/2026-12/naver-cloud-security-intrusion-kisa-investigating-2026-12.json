@@ -9,10 +9,10 @@
   "attack": [],
   "actor": "",
   "org": "Naver Cloud",
-  "summary": "Naver Cloud says abnormal external access to its public-sector Kubernetes service (NKS) leaked some customer administrators' email addresses and phone numbers. Newsis reports more than 200 customers' administrator accounts could be affected. Kukmin Ilbo reports public NKS API keys were deleted or deactivated and some API functions restricted for all customers. Newsis says the privacy commission and KISA began investigating on 28 December. Business Korea reports no harm to general users has been confirmed.",
-  "plain": "Naver Cloud says an outside attacker got at its cloud service for public institutions, and some administrators' email addresses and phone numbers leaked. Business Korea reports no harm to general users has been confirmed.",
-  "exec": "Naver Cloud says some customers' administrator contact details leaked from its public-sector Kubernetes service; the cause is under investigation.",
-  "action": "Naver Cloud advises customers whose apps reuse temporary authentication keys to apply new keys or restart the apps, Business Korea reports.",
+  "summary": "Naver Cloud says external access to its public-sector Kubernetes service (NKS) leaked some customer administrators' email addresses and phone numbers; Newsis reports more than 200 customers could be affected. Dailysecu reports Naver Cloud says the attacker stole customer API keys by an unidentified method and obtained some clusters' configuration and authentication data, and told AI firm Mindlogic its cluster credentials leaked. Business Korea reports no harm to general users is confirmed.",
+  "plain": "Naver Cloud says an outside attacker got at its cloud service for public institutions, and some administrators' email addresses and phone numbers leaked. Dailysecu reports the company says customers' access keys were stolen.",
+  "exec": "Naver Cloud says some customers' administrator contact details leaked; Dailysecu reports it says stolen customer API keys were used to reach some cloud clusters.",
+  "action": "Dailysecu reports Naver Cloud asked Mindlogic to reissue authentication keys and block unnecessary external IP access; Business Korea reports it advises apps reusing temporary keys to apply new ones or restart.",
   "sectors": {
     "values": [
       "information-technology",
@@ -21,8 +21,8 @@
     "basis": "stated"
   },
   "surface": {
-    "value": "unknown",
-    "basis": "inferred"
+    "value": "cloud-saas",
+    "basis": "stated"
   },
   "country": "South Korea",
   "lat": 36.5,
@@ -39,7 +39,7 @@
   ],
   "validation": {
     "state": "corroborated",
-    "note": "Herald Business, Newsis and Hankyung each report Naver Cloud's statement of the leak; Dailysecu separately quoted a KISA official on the incident. No notice on Naver Cloud's own site was read.",
+    "note": "Herald Business, Newsis and Hankyung each report Naver Cloud's statement of the leak; Dailysecu separately quoted a KISA official on the incident. No notice on Naver Cloud's own site was read. The API key theft and the Mindlogic notice come from Dailysecu only.",
     "checked_at": "2026-12-25T12:05:11Z"
   },
   "source_tier": "established",
@@ -114,16 +114,25 @@
       "name": "Business Korea",
       "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=284770",
       "published": "2026-12-28"
+    },
+    {
+      "name": "Dailysecu (Korea)",
+      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210558",
+      "published": "2026-12-28"
     }
   ],
   "evidence": [
     {
       "url": "https://www.newsis.com/view/NISX20261227_0003924841",
       "quote": "NKS 서비스 이용 고객사 200여곳의 관리 계정이 영향을 받을 수 있는 것으로 네이버클라우드측은 자체 판단했다."
+    },
+    {
+      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210558",
+      "quote": "네이버클라우드는 공격자가 확인되지 않은 방법으로 고객사의 API 키를 탈취한 뒤 NKS에 접근해 일부 고객 클러스터의 구성정보와 인증정보를 확보했다고 밝혔다."
     }
   ],
   "first_seen": "2026-12-25T09:21:04Z",
-  "updated_at": "2026-12-28T08:12:55Z",
+  "updated_at": "2026-12-29T04:46:23Z",
   "review": {
     "state": "passed",
     "at": "2026-12-28T08:18:14Z",

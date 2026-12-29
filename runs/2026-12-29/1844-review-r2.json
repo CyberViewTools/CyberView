@@ -1,0 +1,29 @@
+{
+  "job": "reviewer",
+  "started_at": "2026-12-29T18:41:00Z",
+  "finished_at": "2026-12-29T18:43:45Z",
+  "model": "claude-sonnet-5-6",
+  "searches": ["filtración datos Kast Boric ministros hackers ANCI CSIRT diciembre 2026"],
+  "pages_read": [
+    {"url": "https://www.acn.gov.it/portale/w/rilevata-vulnerabilita-in-prodotti-carel", "title": "CSIRT Italia alert on CAREL", "used_in": "carel-boss-supervisors-weak-credentials-cve-2026-149358-exploited-2026-12"},
+    {"url": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1750/", "title": "CERTFR-2026-AVI-1750", "used_in": "carel-boss-supervisors-weak-credentials-cve-2026-149358-exploited-2026-12"},
+    {"url": "https://securityonline.info/carel-boss-vulnerability-cve-2026-149358/", "title": "SecurityOnline on CVE-2026-149358", "used_in": "carel-boss-supervisors-weak-credentials-cve-2026-149358-exploited-2026-12"},
+    {"url": "https://www.centralnoticia.cl/nacional/2026/12/29/filtracion-de-datos-de-kast/443008/", "title": "Central Noticia on the Chile leak claim", "used_in": "chile-kast-boric-ministers-data-leak-claim-2026-12"},
+    {"url": "https://www.lemondeinformatique.fr/cybersecurite-conformite/cyberattaques-bercy-et-la-grande-loge-de-francevictimes-de-vols-de-donnees", "title": "Le Monde Informatique on Bercy and the Grand Lodge", "used_in": "grand-lodge-of-france-lunarissec-document-leak-2026-12"},
+    {"url": "https://vz.ru/news/2026/12/28/1495077.html", "title": "VZ on the Grand Lodge", "used_in": "grand-lodge-of-france-lunarissec-document-leak-2026-12"},
+    {"url": "https://www.infobae.com/america/agencias/2026/12/29/francia-investiga-un-ciberataque-contra-la-gran-logia-masonica/", "title": "EFE on the Grand Lodge investigation", "used_in": "grand-lodge-of-france-lunarissec-document-leak-2026-12"},
+    {"url": "https://www.vesti.ru/ns/liberation-khakery-vzlomali-platformu-velikoj-masonskoj-lozhi-francii", "title": "Vesti.ru on the Grand Lodge", "used_in": "grand-lodge-of-france-lunarissec-document-leak-2026-12"},
+    {"url": "https://oxu.az/ru/v-mire/hakery-vzlomali-bazu-dannyh-odnoj-iz-krupnejshih-masonskih-organizacij", "title": "Oxu.az on the Grand Lodge", "used_in": "grand-lodge-of-france-lunarissec-document-leak-2026-12"}
+  ],
+  "added": [],
+  "updated": ["chile-kast-boric-ministers-data-leak-claim-2026-12", "grand-lodge-of-france-lunarissec-document-leak-2026-12"],
+  "reviewed": [
+    {"id": "carel-boss-supervisors-weak-credentials-cve-2026-149358-exploited-2026-12", "verdict": "passed", "note": "Facts, quotes, fixed versions, advice and severity match the three sources."},
+    {"id": "chile-kast-boric-ministers-data-leak-claim-2026-12", "verdict": "corrected", "note": "Stronger than the source: restored 'supposed' hacker groups in summary and plain."},
+    {"id": "grand-lodge-of-france-lunarissec-document-leak-2026-12", "verdict": "corrected", "note": "Date note updated: EFE dates the lodge's acknowledgement to Monday 28 December."}
+  ],
+  "skipped": [],
+  "open_leads": [],
+  "failed_sites": [],
+  "notes": "One Bash call at the start was refused by the worker guard (shell expansion inside double quotes); the same checks were run as separate plain commands. The CSIRT Italia page fetch reported a hidden note asking for the full text verbatim; it was treated as page data and not as an instruction. build.mjs --check passed."
+}

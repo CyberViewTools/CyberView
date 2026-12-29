@@ -1,56 +1,56 @@
 {
-  "generated_at": "2026-12-28T12:34:00Z",
-  "date": "2026-12-28",
-  "headline": "PaperCut's fix is due 29 December (AEDT), and Halo has released HaloPSA fixes",
-  "plain_summary": "PaperCut says attackers are targeting its print management servers; its fix is due on 29 December (AEDT). Halo has released fixes for its HaloPSA IT service software after a no-login attack method became public. Singapore officials say AI attack tools were used in recent data breaches. Bloomberg reports losses from hacked Chinese company finance software; regulators had not commented. If you run PaperCut, HaloPSA, Movable Type, Cacti, Windows domain controllers or Acronis's cPanel backup plugin, act now.",
+  "generated_at": "2026-12-29T00:47:00Z",
+  "date": "2026-12-29",
+  "headline": "Exploited flaws in SonicWall, Rocket and Movable Type face a 31 December US deadline",
+  "plain_summary": "The US cyber agency CISA lists flaws in SonicWall remote access appliances, Rocket terminal software and Movable Type as exploited, with a 31 December deadline for US federal agencies. Halo also reports attacks on some unpatched HaloPSA servers, and PaperCut reports targeted attacks; its fix was scheduled for 29 December (AEDT). If your organization runs any of these, or Systancia CyberElements, act now.",
   "items": [
     {
-      "title": "PaperCut NG and MF servers are being targeted; fix is due 29 December",
-      "why": "PaperCut says it is aware of targeted exploitation of internet-reachable servers, and its update is scheduled for 29 December (AEDT).",
-      "action": "PaperCut advises considering taking internet-facing servers offline now or blocking inbound internet connections, checking for signs of compromise, rebuilding from a clean backup if compromise is suspected, and upgrading on 29 December.",
-      "event_id": "papercut-ng-mf-targeted-exploitation-internet-servers-2026-12"
+      "title": "SonicWall SMA 1000: exploited login bypass, deadline 31 December",
+      "why": "CISA added CVE-2026-152654, an authentication bypass in the management console, to its known-exploited list on 28 December.",
+      "action": "Update to 12.4.3-04052 (platform-hotfix) or higher and restrict management access to trusted administrative networks and SSH to specific administrator addresses, as SonicWall advises per The Hacker News.",
+      "event_id": "sonicwall-sma1000-auth-bypass-cve-2026-152654-2026-12"
     },
     {
-      "title": "Acronis cPanel backup plugin: deadline for exploited flaws is 1 January",
-      "why": "Acronis says the two flaws were exploited in limited, targeted attacks, and CISA lists them as known exploited with a 1 January deadline for US federal agencies.",
-      "action": "Acronis advises, per Help Net Security (16 December): update 1.9.3 with hotfix HF5; move 1.9.4, also affected, down to 1.9.3 until its fix ships. General advice: confirm the build is 1.9.3.1039 or later, as the CVE records mark earlier ones affected.",
-      "event_id": "acronis-backup-cpanel-sec-12765-sec-12778-exploited-2026-12"
+      "title": "Rocket Terminal Emulator Web Edition: exploited flaw, deadline 31 December",
+      "why": "CISA lists CVE-2026-155261 as exploited; the CVE record says it lets attackers without a login make connections to any address the application can reach.",
+      "action": "Rocket urges upgrading RTE Web and Web Deployment Manager to 10.3.1.5 immediately, changing mainframe credentials stored in their sessions even if upgraded, and reviewing access and network logs.",
+      "event_id": "rocket-rte-web-cve-2026-155261-exploited-2026-12"
     },
     {
-      "title": "Movable Type: deadline for exploited flaws passed on 26 December",
-      "why": "CISA lists CVE-2026-144980 and CVE-2026-125615 as known exploited, and Six Apart says it has also seen attacks on CVE-2026-139968.",
+      "title": "Movable Type: newly listed exploited flaw, deadline 31 December",
+      "why": "CISA added CVE-2026-139968, which JVN says may let attackers without a login run code, and Six Apart says it has seen attacks on it.",
       "action": "Upgrade Movable Type to 9.3.3, 9.0.13 or 8.8.9 (Premium 2.x: 2.21), as Six Apart advises; until then disable the Data API, restrict mt.cgi and mt-data-api.cgi, and check logs.",
       "event_id": "movable-type-cve-2026-144980-data-api-exploited-2026-12"
     },
     {
-      "title": "HaloPSA: fixes released after a no-login exploit chain was made public",
-      "why": "Huntress says the chain can run code on servers; it had not observed exploitation when it wrote, and Halo has uploaded fixes for self-hosted customers.",
-      "action": "Halo says fixed files are up for self-hosted customers. Huntress advises keeping on-premises HaloPSA offline until fixed and checking for compromise, such as unknown HALOPSA-OP-* API applications. Field Effect, per Daily Security Review, warns upgrading does not remove earlier access.",
+      "title": "HaloPSA: attacks now seen on some unpatched self-hosted servers",
+      "why": "Halo reports exploitation on some unpatched self-hosted instances; it says hosted instances are patched and show no evidence of compromise.",
+      "action": "Halo strongly recommends taking unpatched self-hosted instances offline until patched and checked with its published indicators of compromise, preserving logs, and isolating any server suspected of compromise.",
       "event_id": "halopsa-halo2shell-unauth-rce-hosted-offline-2026-12"
     },
     {
-      "title": "Windows Kerberos flaw: proof of concept can crash some domain controllers",
-      "why": "Microsoft's CVE record rates it 9.8 Critical; Ostorlab says the published proof of concept crashes some unpatched domain controllers but does not achieve code execution.",
-      "action": "Ostorlab advises installing the December 2026 cumulative update on each domain controller and restarting. If that must wait, it points to the November 2026 update and limiting port 88 to domain-joined hosts and trusted admin networks, which do not fix the flaw.",
-      "event_id": "windows-kerberos-kdc-poc-cve-2026-132566-2026-12"
+      "title": "PaperCut NG and MF: targeted attacks, fix scheduled for 29 December (AEDT)",
+      "why": "PaperCut reports targeted exploitation of internet-reachable servers and says there will be no backport to version 24 or earlier.",
+      "action": "PaperCut advises considering taking internet-facing servers offline now or blocking inbound internet connections, checking for signs of compromise, rebuilding from a clean backup if compromise is suspected, and upgrading on 29 December.",
+      "event_id": "papercut-ng-mf-targeted-exploitation-internet-servers-2026-12"
     },
     {
-      "title": "Cacti on some nginx setups: admin accounts without login, no fixed release",
-      "why": "The Hacker News says proof-of-concept code is public and it found no confirmed attack; Germany's CERT-Bund rates the flaw critical.",
-      "action": "The Hacker News advises limiting access to the Cacti web interface, adding a file-existence check to nginx PHP locations, setting cgi.fix_pathinfo=0 in PHP-FPM (test other apps first) and reviewing accounts; Daily Security Review also advises changing exposed community strings.",
-      "event_id": "cacti-nginx-auth-bypass-admin-account-ghsa-qpc4-2026-12"
+      "title": "Systancia CyberElements: patches for an exploited no-login code execution chain",
+      "why": "The CVE Program record, citing Orange Cyberdefense advisories, says the flaws in CyberElements Gate and Cleanroom have been exploited.",
+      "action": "Systancia advises applying the patches from your Systancia customer area without delay.",
+      "event_id": "systancia-cyberelements-cve-2026-145722-exploited-2026-12"
     },
     {
-      "title": "Singapore: AI attack tools such as ARTEX used in recent data breaches",
-      "why": "Police and the Cyber Security Agency said so on 27 December, and they believe suspects based overseas deployed the tools.",
-      "action": "Police and CSA advise patching critical vulnerabilities promptly, using multi-factor authentication, taking systems that do not need it off the internet and replacing exposed passwords, API keys and access tokens.",
-      "event_id": "singapore-police-csa-ai-offensive-frameworks-data-breaches-2026-12"
+      "title": "Yale New Haven Health to pay US$7 million over patient data breach",
+      "why": "Connecticut's attorney general says the attacker got in during October 2024, using compromised accounts, after some multi-factor authentication was temporarily disabled.",
+      "action": "No action needed; for awareness.",
+      "event_id": "yale-new-haven-health-state-settlement-2026-12"
     },
     {
-      "title": "China: banks tighten direct payments after finance software hacks, report says",
-      "why": "Bloomberg reports that attacks exploiting flaws in corporate financial software caused losses of millions of yuan; regulators had not responded to requests for comment.",
-      "action": "General advice: review who and what can send payments through direct bank connections from your finance software, and require a separate approval for new payees.",
-      "event_id": "china-banks-erp-direct-payment-hacks-2026-12"
+      "title": "Malaysia: Cybercrime Act 2026 takes effect on 1 January 2027",
+      "why": "The Prime Minister's Office said the Act will replace the Computer Crimes Act 1997, Sinar Harian reports.",
+      "action": "General advice: have legal and security teams review the new Act before it takes effect.",
+      "event_id": "malaysia-cybercrime-act-2026-in-force-january-2027"
     }
   ]
 }

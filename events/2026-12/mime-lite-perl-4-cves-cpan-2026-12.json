@@ -6,7 +6,7 @@
   "status": "confirmed",
   "severity": 2,
   "summary": "The CPAN Security Group reported four flaws in MIME-Lite, a Perl email library, in versions before 3.039. They involve predictable message boundaries that can let an attacker inject MIME parts, header injection through line breaks, severe CPU use or a failed send from a crafted content type, and mail delivered to an address other than the one shown. Version 3.039 fixes them.",
-  "plain": "A widely shared building block that Perl programs use to send email has flaws that could let outsiders tamper with messages or send them to the wrong address. An update fixes them.",
+  "plain": "A building block that Perl programs use to send email has flaws that could let outsiders tamper with messages or send them to the wrong address. An update fixes them.",
   "exec": "Applications that send email with Perl's MIME-Lite may allow tampered messages or misdirected mail until updated.",
   "action": "The CPAN Security Group's advisory says to upgrade MIME-Lite to version 3.039 or later.",
   "org": "CPAN Security Group",
@@ -56,5 +56,20 @@
   "source_tier": "primary",
   "evidence": [],
   "first_seen": "2026-12-29T02:39:45Z",
-  "updated_at": "2026-12-29T02:39:45Z"
+  "updated_at": "2026-12-29T02:46:10Z",
+  "review": {
+    "state": "corrected",
+    "at": "2026-12-29T02:46:21Z",
+    "first_at": "2026-12-29T02:46:21Z",
+    "note": "stronger than the source: plain said the library is widely shared, which neither source states; removed. Compared CVEs, versions, effects, date and advice with the CPAN advisory and MetaCPAN notes.",
+    "flags": [
+      "no-cve-meta"
+    ],
+    "categories": [
+      "overstated",
+      "action",
+      "misstated"
+    ]
+  },
+  "qa_checked_at": "2026-12-29T02:46:21Z"
 }

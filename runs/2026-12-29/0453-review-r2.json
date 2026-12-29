@@ -1,0 +1,29 @@
+{
+  "job": "reviewer",
+  "started_at": "2026-12-29T04:50:00Z",
+  "finished_at": "2026-12-29T04:53:00Z",
+  "model": "claude-sonnet-5-6",
+  "reviewed": [
+    {"id": "halopsa-halo2shell-unauth-rce-hosted-offline-2026-12", "verdict": "passed", "note": "Matches the Halo status page, Huntress and the CVE Program record; the other four listed sources were read."},
+    {"id": "citrix-endpoint-management-cloud-data-theft-2026-12", "verdict": "passed", "note": "Matches The Hacker News article; Citrix notice not read. Remaining flag no-cve-meta is for the feeds job."},
+    {"id": "endowus-client-data-nightfall-access-breach-2026-12", "verdict": "corrected", "note": "Stronger than the source: removed a general lesson from exec."}
+  ],
+  "searches": [],
+  "pages_read": [
+    {"url": "https://status.haloservicesolutions.com/pages/incident/63ef45da7ee94905308a1a4a/6b318584f2a4d403d2308306", "title": "Halo status page", "used_in": "halopsa-halo2shell-unauth-rce-hosted-offline-2026-12"},
+    {"url": "https://www.huntress.com/blog/halo2shell-halopsa", "title": "Huntress", "used_in": "halopsa-halo2shell-unauth-rce-hosted-offline-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160777", "title": "CVE Program record", "used_in": "halopsa-halo2shell-unauth-rce-hosted-offline-2026-12"},
+    {"url": "https://thehackernews.com/2026/12/halo-takes-its-entire-hosted-psa.html", "title": "The Hacker News", "used_in": "halopsa-halo2shell-unauth-rce-hosted-offline-2026-12"},
+    {"url": "https://thehackernews.com/2026/12/halo-confirms-hackers-are-exploiting.html", "title": "The Hacker News", "used_in": "halopsa-halo2shell-unauth-rce-hosted-offline-2026-12"},
+    {"url": "https://cybersecuritynews.com/halo2shell-zero-day-exploit/", "title": "Cyber Security News", "used_in": "halopsa-halo2shell-unauth-rce-hosted-offline-2026-12"},
+    {"url": "https://dailysecurityreview.com/resources/halopsa-restores-hosted-service-after-halo2shell-exploit-release/", "title": "Daily Security Review", "used_in": "halopsa-halo2shell-unauth-rce-hosted-offline-2026-12"},
+    {"url": "https://thehackernews.com/2026/12/citrix-says-hacker-stole-customer-data.html", "title": "The Hacker News", "used_in": "citrix-endpoint-management-cloud-data-theft-2026-12"},
+    {"url": "https://www.freemalaysiatoday.com/category/business/2026/12/29/singapore-wealth-manager-endowus-reports-hack-of-client-data", "title": "Free Malaysia Today (Bloomberg)", "used_in": "endowus-client-data-nightfall-access-breach-2026-12"}
+  ],
+  "added": [],
+  "updated": ["endowus-client-data-nightfall-access-breach-2026-12"],
+  "skipped": [],
+  "open_leads": [],
+  "failed_sites": ["support.citrix.com bulletin CTX697472 (returned only 'Loading...')", "https://www.cve.org/CVERecord?id=CVE-2026-160777 (loaded empty; record read at cveawg.mitre.org)"],
+  "notes": "node scripts/build.mjs --check FAILED on two problems outside this assignment, not edited: (1) data/status.json is not valid JSON; it holds unresolved git stash conflict markers ('<<<<<<< Updated upstream' at line 2, '=======' at line 603, '>>>>>>> Stashed changes' at line 852) and needs the dispatcher to resolve it; (2) events/2026-12/indonesia-bakom-convene-komdigi-bssn-bank-cyber-threats-2026-12.json has sectors values 'finance' and 'government', which are not on the list. No build error names any of the three assigned events. One refused call: the worker guard rejected the first record-reading command for shell expansion; it was rewritten as plain node calls."
+}

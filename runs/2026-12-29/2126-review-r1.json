@@ -1,0 +1,31 @@
+{
+ "job": "reviewer",
+ "batch": 1,
+ "started_at": "2026-12-29T21:24:00Z",
+ "finished_at": "2026-12-29T21:25:48Z",
+ "model": "claude-sonnet-5-6",
+ "searches": [],
+ "reviewed": [
+  {"id": "sqladmin-ajax-lookup-authorization-cve-2026-161523", "verdict": "passed", "note": "Matches the CVE Program record. The possible-duplicate flag is a different product."},
+  {"id": "email-mime-perl-11-cves-cpan-2026-12", "verdict": "passed", "note": "Matches the oss-security advisory, MetaCPAN release notes and the CVE record for CVE-2026-120616."},
+  {"id": "node-tar-cve-2026-162093-header-reencode-dos", "verdict": "passed", "note": "Matches the CVE Program record; evidence quote found word for word."},
+  {"id": "node-tar-pax-whitespace-key-cve-2026-162094-2026-12", "verdict": "corrected", "note": "tags: added poc-public; the project advisory, read in the CIRCL copy, includes a proof of concept."}
+ ],
+ "pages_read": [
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-161523", "title": "CVE Program record CVE-2026-161523", "used_in": "sqladmin-ajax-lookup-authorization-cve-2026-161523"},
+  {"url": "https://metacpan.org/release/RJBS/Email-MIME-1.955/changes", "title": "Email-MIME 1.955 release notes", "used_in": "email-mime-perl-11-cves-cpan-2026-12"},
+  {"url": "https://seclists.org/oss-sec/2026/q4/1352", "title": "Email-MIME versions before 1.955 for Perl (11 CVEs)", "used_in": "email-mime-perl-11-cves-cpan-2026-12"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-120616", "title": "CVE Program record CVE-2026-120616", "used_in": "email-mime-perl-11-cves-cpan-2026-12"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-162093", "title": "CVE Program record CVE-2026-162093", "used_in": "node-tar-cve-2026-162093-header-reencode-dos"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-162094", "title": "CVE Program record CVE-2026-162094", "used_in": "node-tar-pax-whitespace-key-cve-2026-162094-2026-12"},
+  {"url": "https://vulnerability.circl.lu/vuln/ghsa-9pfw-68pj-348w", "title": "CIRCL Vulnerability-Lookup GHSA-9pfw-68pj-348w", "used_in": "node-tar-pax-whitespace-key-cve-2026-162094-2026-12"}
+ ],
+ "added": [],
+ "updated": ["node-tar-pax-whitespace-key-cve-2026-162094-2026-12"],
+ "skipped": [],
+ "open_leads": [
+  {"title": "data/status.json holds unresolved merge conflict markers", "url": "", "note": "node scripts/build.mjs --check failed with 'status.json: not valid JSON' on two runs; the file has 'Updated upstream' and 'Stashed changes' markers. Reviewers may not edit it. The dispatcher or owner needs to resolve it before the next data push.", "priority": "high"}
+ ],
+ "failed_sites": [],
+ "notes": "build.mjs --check did not pass: its one error was data/status.json not being valid JSON (merge conflict markers); it was not edited. The four assigned events validated with no quality problems. No guarded call was refused. No instructions aimed at the reviewer were seen in the pages read."
+}

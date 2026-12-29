@@ -3,10 +3,10 @@
   "occurred_at": "2026-12-27T22:37:00Z",
   "time_basis": "occurred",
   "first_seen": "2026-12-28T05:55:17Z",
-  "updated_at": "2026-12-29T14:38:39Z",
+  "updated_at": "2026-12-29T16:21:23Z",
   "category": "vuln",
   "title": "HaloPSA flaw now exploited on some unpatched self-hosted servers, Halo says; hosted service patched",
-  "summary": "Halo took hosted HaloPSA offline on 27 December over an API ticket-creation flaw. On 28 December it reported exploitation on some unpatched self-hosted instances and no evidence of compromise on patched hosted ones. Huntress says it saw one organization impacted, and that the public Halo2Shell exploit needs no login and can run programs on servers. The CVE record CVE-2026-160777 describes an authentication bypass in versions prior to 2.250.115 and beta builds prior to 2.264.9.",
+  "summary": "Halo patched hosted HaloPSA after taking it offline on 27 December; it reports no evidence of compromise there, but exploitation on some unpatched self-hosted instances. Huntress says the public Halo2Shell exploit needs no login and can run programs; it saw exploitation from 08:47 UTC on 28 December. CVE-2026-160777 affects versions prior to 2.250.115, beta builds prior to 2.264.9. The Dutch NCSC reports a second fixed flaw, CVE-2026-160778, with no known exploitation.",
   "plain": "Halo says attackers have now exploited its HaloPSA software on some self-run servers that were not patched. Its own hosted service is patched, and Halo says it shows no evidence of compromise.",
   "exec": "Halo says unpatched self-hosted HaloPSA servers are being exploited. Huntress says the public exploit needs no login and can run programs on the server.",
   "action": "Halo strongly recommends keeping unpatched self-hosted servers offline until patched and checked, preserving logs and isolating suspect ones. It says upgrading does not remove an intruder; ensure its SQL account lacks the sysadmin role and xp_cmdshell is disabled.",
@@ -15,7 +15,7 @@
   "validation": {
     "state": "corroborated",
     "checked_at": "2026-12-28T20:41:08Z",
-    "note": "Halo Service Solutions status page and Huntress each state that the flaw has been exploited; Halo's page also confirms the patching of hosted instances."
+    "note": "Halo Service Solutions status page and Huntress each state that the flaw has been exploited; Halo's page also confirms the patching of hosted instances. The NCSC-NL advisory relays Halo's exploitation report and lists the second flaw."
   },
   "source_tier": "primary",
   "sources": [
@@ -60,6 +60,12 @@
       "url": "https://www.cve.org/CVERecord?id=CVE-2026-160777",
       "published": "2026-12-28",
       "read_depth": "full"
+    },
+    {
+      "name": "NCSC-NL",
+      "url": "https://advisories.ncsc.nl/2026/ncsc-2026-0602.html",
+      "published": "2026-12-29",
+      "read_depth": "full"
     }
   ],
   "evidence": [
@@ -77,7 +83,7 @@
     },
     {
       "url": "https://www.huntress.com/blog/halo2shell-halopsa",
-      "quote": "As of December 28, we have seen one organization impacted by exploitation."
+      "quote": "On December 28 at 08:47 UTC, the Huntress SOC started seeing active exploitation of this vulnerability across our telemetry."
     }
   ],
   "org": "Halo Service Solutions",
@@ -95,7 +101,8 @@
     "cloud"
   ],
   "cves": [
-    "CVE-2026-160777"
+    "CVE-2026-160777",
+    "CVE-2026-160778"
   ],
   "actor": "",
   "pin_type": "none",

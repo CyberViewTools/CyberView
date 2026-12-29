@@ -1,0 +1,45 @@
+{
+  "job": "exploit-analyst",
+  "started_at": "2026-12-29T00:14:15Z",
+  "finished_at": "2026-12-29T00:20:00Z",
+  "model": "claude-opus-5-6",
+  "searches": [
+    "CVE-2026-120705 CVE-2026-129243 GeoServer exploited in the wild analysis",
+    "CVE-2026-136716 Drupal core SA-CORE-2026-019 exploited analysis detection",
+    "GeoServer CVE-2026-120705 December 2026 attacks observed Rapid7 watchTowr GreyNoise webshell cryptominer detection guidance",
+    "Drupal installer CVE-2026-136716 December 2026 technical analysis incomplete install state attacks observed compromised sites",
+    "Rapid7 GeoServer unauthenticated RCE chain Jonah Burgess CVE-2026-129243 CVE-2026-129245 blog mitigation rememberme filter chain",
+    "drupal.org guide check whether site was compromised through the installer install.php user 1 SA-CORE-2026-017 securing the installer",
+    "GeoServer December 2026 release security 3.0.3 OR 2.28.7 exploitation CrowdSec GeoServer CVE-2026-120705 signals"
+  ],
+  "pages_read": [
+    {"url": "https://geoserver.org/vulnerability/2026/11/23/cve-update.html", "title": "GeoServer Security Update - November 2026", "used_in": "CVE-2026-120705, CVE-2026-129243"},
+    {"url": "https://geoserver.org/announcements/vulnerability/2026/10/19/geoserver-3-0-2-released.html", "title": "GeoServer 3.0.2 Release", "used_in": ""},
+    {"url": "https://geoserver.org/blog/", "title": "GeoServer blog index", "used_in": ""},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-120705", "title": "CVE record", "used_in": "CVE-2026-120705"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-129243", "title": "CVE record", "used_in": "CVE-2026-129243"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-136716", "title": "CVE record", "used_in": ""},
+    {"url": "https://www.govcert.gov.hk/en/alerts_detail.php?id=2220", "title": "GovCERT.HK alert A26-11-65", "used_in": "CVE-2026-120705, CVE-2026-129243"},
+    {"url": "https://labs.eye.security/unauthenticated-remote-code-execution-vulnerability-in-geoserver/", "title": "Eye Security on GeoServer", "used_in": "CVE-2026-120705, CVE-2026-129243"},
+    {"url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-geoserver-kev-rce-chains-20261129-csa-styl/", "title": "Cloud Security Alliance research note on GeoServer", "used_in": "CVE-2026-120705, CVE-2026-129243"},
+    {"url": "https://www.csoonline.com/article/4253667/new-geoserver-rce-exploit-chain-seen-in-the-wild-two-days-after-disclosure.html", "title": "CSO on the GeoServer chain", "used_in": "CVE-2026-120705, CVE-2026-129243"},
+    {"url": "https://thehackernews.com/2026/11/hackers-exploit-two-geoserver-flaws-as.html", "title": "The Hacker News on GeoServer", "used_in": "CVE-2026-120705, CVE-2026-129243"},
+    {"url": "https://classic.drupal.org/sa-core-2026-019", "title": "Drupal SA-CORE-2026-019", "used_in": "CVE-2026-136716"},
+    {"url": "https://classic.drupal.org/node/3641666", "title": "Drupal guide: checking whether your site was compromised through the installer", "used_in": "CVE-2026-136716"},
+    {"url": "https://classic.drupal.org/docs/administering-a-drupal-site/security-in-drupal/securing-the-installer-installphp", "title": "Drupal guide: securing the installer", "used_in": "CVE-2026-136716"},
+    {"url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-136716", "title": "CISA catalogue entry", "used_in": "CVE-2026-136716"},
+    {"url": "https://www.crowdsec.net/vulntracking-report/cve-2026-136716-drupal-installer-access-bypass", "title": "CrowdSec on Drupal installer probing", "used_in": "CVE-2026-136716"},
+    {"url": "https://blog.ostorlab.co/drupal-core-installer-reinstall-rce-cve-2026-132165.html", "title": "Ostorlab on the Drupal installer flaws", "used_in": "CVE-2026-136716"},
+    {"url": "https://www.sherlockforensics.com/blog/cve-2026-136716-drupal-installer-takeover-forensics.html", "title": "Sherlock Forensics on Drupal installer compromise checks", "used_in": "CVE-2026-136716"}
+  ],
+  "added": [],
+  "updated": ["CVE-2026-120705", "CVE-2026-136716", "CVE-2026-129243"],
+  "skipped": [],
+  "open_leads": [
+    {"title": "Drupal installer probing wave since 16 December", "url": "https://www.crowdsec.net/vulntracking-report/cve-2026-136716-drupal-installer-access-bypass", "note": "CrowdSec: 7,460 signals from 16 to 20 December and 454 IP addresses by 21 December. The event on file for CVE-2026-136716 does not mention it. Outside this job's files, so not changed.", "priority": "high"},
+    {"title": "Fix guides for the three flaws are out of date", "url": "https://www.drupal.org/docs/administering-a-drupal-site/security-in-drupal/checking-whether-your-site-was-compromised-through-the-installer", "note": "The Drupal guide on file lacks the official compromise checks and the advice to save evidence before the database update. Both GeoServer guides have exploit_public false and no workaround, while CSO reports public exploit code and interim measures. Outside this job's files, so not changed.", "priority": "high"},
+    {"title": "GeoServer GitHub advisories GHSA-39mw-5chv-jh47 and GHSA-rv5g-g2r9-58rj", "url": "https://github.com/geoserver/geoserver/security/advisories/GHSA-39mw-5chv-jh47", "note": "Both answered 403, so the interim measures attributed to the maintainers could not be confirmed at the source.", "priority": "medium"}
+  ],
+  "failed_sites": ["github.com security advisories (403)", "securityweek.com (403)", "bleepingcomputer.com (403)"],
+  "notes": "All three analyses dated from 28 November and were due for the 30-day refresh; each was rewritten. Main correction: the earlier CVE-2026-129243 analysis implied that only sites relying on their own service security rules were affected, but the CVE record says the default configuration is. The assignment asks for scripts/analyst.mjs check, but the worker guard refused it as not a worker script, so it was not run; the files were compared by hand with checkAnalysis in scripts/lib/validate.mjs and the orchestrator should run the check. The analyses carry model claude-opus-5-5 because the job text prescribes it, but this session reports its model as claude-opus-5-6; the job text may need updating. Exploit repositories were not opened. Pages were read through a tool that returns summaries. Sherlock Forensics gives an EPSS of about 5.5 percent as of 29 November, while the file shows 0.65; not used."
+}

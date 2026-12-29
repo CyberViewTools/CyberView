@@ -1,7 +1,7 @@
 {
   "title": "Korean food chain Yupdduk says member data may have leaked after web server intrusion",
   "date": "2026-12-24",
-  "date_note": "Day of the company's notice; it says the intrusion and suspicious file uploads ran from 10 to 12 December.",
+  "date_note": "Day of the company's notice; it says it found signs of abnormal access and suspicious file uploads from 10 to 12 December.",
   "category": "incident",
   "severity": 2,
   "status": "confirmed",
@@ -12,15 +12,19 @@
   "lat": 36.5,
   "lng": 127.8,
   "geo_basis": "country",
-  "pin_type": "hq",
-  "summary": "Dongdaemun Yupdduk's operator says outsiders accessed its web server and uploaded suspicious files from 10 to 12 December, and member data may have leaked. Its notice lists names, IDs, contact details, resident registration numbers, account numbers and passwords, some encrypted. The company says it believes a flaw in its IIS web server (NemesIIS) was exploited and is still investigating whether data actually left.",
-  "plain": "The company behind the Yupdduk food chain says someone broke into its web server and member details, possibly including national ID and bank account numbers, may have leaked. It is still checking.",
+  "pin_type": "country",
+  "summary": "Dongdaemun Yupdduk's operator says it found signs of abnormal outside access and suspicious file uploads on its web server from 10 to 12 December, and member data may have leaked. Its notice lists names, IDs, contact details, resident registration numbers, account numbers and passwords, some encrypted. The company says it believes a flaw in its IIS web server (NemesIIS) was exploited and is still investigating whether data actually left.",
+  "plain": "The company behind the Yupdduk food chain says it found signs of outside access to its web server, and member details, possibly including national ID and bank account numbers, may have leaked. It is still checking.",
   "exec": "A Korean restaurant franchise reports a web server intrusion that may have exposed sensitive member data; the extent is still under investigation.",
   "action": "As the company urges, members should change their Yupdduk password and the same password elsewhere, and watch for smishing and voice phishing that impersonate it.",
-  "impact": "The company says member data may have leaked; it has not confirmed a leak or given a number of people.",
-  "tags": ["data-breach"],
+  "impact": "The company says member data may have leaked; it says it is still investigating whether data left and how much.",
+  "tags": [
+    "data-breach"
+  ],
   "cves": [],
-  "products": ["Microsoft IIS"],
+  "products": [
+    "Microsoft IIS"
+  ],
   "attack": [],
   "sources": [
     {
@@ -35,7 +39,10 @@
     }
   ],
   "evidence": [
-    {"url": "https://www.yupdduk.com/sub/cs-info/yup-notice-detail?pnum=1&row=5&pidx=119&f_stype=&f_sval=", "quote": "당사는 2026년 12월10일(목)부터12월12일(토)까지당사에서 운영 중인 웹서버에서 외부의 비정상적인 접근 및 이상 파일 업로드 정황을 확인하였습니다."}
+    {
+      "url": "https://www.yupdduk.com/sub/cs-info/yup-notice-detail?pnum=1&row=5&pidx=119&f_stype=&f_sval=",
+      "quote": "당사는 2026년 12월10일(목)부터12월12일(토)까지당사에서 운영 중인 웹서버에서 외부의 비정상적인 접근 및 이상 파일 업로드 정황을 확인하였습니다."
+    }
   ],
   "source_tier": "primary",
   "validation": {
@@ -44,7 +51,27 @@
     "checked_at": "2026-12-29T09:32:30Z"
   },
   "first_seen": "2026-12-29T09:32:30Z",
-  "updated_at": "2026-12-29T09:32:30Z",
-  "sectors": {"values": ["commercial-facilities"], "basis": "inferred"},
-  "surface": {"value": "web-app", "basis": "stated"}
+  "updated_at": "2026-12-29T09:38:09Z",
+  "sectors": {
+    "values": [
+      "commercial-facilities"
+    ],
+    "basis": "inferred"
+  },
+  "surface": {
+    "value": "web-app",
+    "basis": "stated"
+  },
+  "review": {
+    "state": "corrected",
+    "at": "2026-12-29T09:38:23Z",
+    "first_at": "2026-12-29T09:38:23Z",
+    "note": "Stronger than the source: the company notice says it found signs of abnormal outside access and file uploads, not that access was established. Summary, plain and date note now say so; impact wording restated from the notice; pin type set to country. Compared against the company notice and Boannews.",
+    "flags": [],
+    "categories": [
+      "overstated",
+      "place"
+    ]
+  },
+  "qa_checked_at": "2026-12-29T09:38:23Z"
 }

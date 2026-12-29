@@ -1,0 +1,37 @@
+{
+  "job": "reports",
+  "started_at": "2026-12-29T14:28:30Z",
+  "finished_at": "2026-12-29T14:30:51Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "pages_read": [
+    {"url": "https://raw.githubusercontent.com/PaloAltoNetworks/Unit42-timely-threat-intel/main/2026-12-22-CVE-2026-128050-in-the-wild-exploitation.txt", "title": "Unit 42: CVE-2026-128050 exploitation", "used_in": "unit42-mirth-connect-cve-2026-128050-exploitation-2026-12"},
+    {"url": "https://socradar.io/research/artex-agents-us-government-networks/", "title": "SOCRadar: ARTEX agents and US government networks", "used_in": "socradar-artex-agents-us-government-defence-suppliers-2026-12"},
+    {"url": "https://www.circl.lu/blog/ai-agents-through-the-lens-of-a-network-telescope/", "title": "CIRCL: AI agents through a network telescope", "used_in": "circl-network-telescope-offensive-ai-frameworks-traffic-2026-12"},
+    {"url": "https://www.microsoft.com/en-us/security/blog/2026/12/21/meeting-the-pace-of-ai-powered-attacks-new-agentic-defenses-against-artex/", "title": "Microsoft: new agentic defences against ARTEX", "used_in": "microsoft-artex-12551-hosts-71-countries-2026-12"},
+    {"url": "https://www.forescout.com/blog/behind-nemesiis-analysis-of-attacker-arsenal-targeting-iis-and-portainer/", "title": "Forescout: behind NemesIIS", "used_in": "forescout-nemesiis-attacker-arsenal-iis-portainer-2026-12"},
+    {"url": "https://www.seqrite.com/blog/anatomy-of-a-memory-only-sorry-ransomware-deployment-nemesiis/", "title": "Seqrite: memory-only Sorry ransomware deployment", "used_in": "seqrite-sorry-ransomware-nemesiis-memory-only-2026-12"},
+    {"url": "https://socradar.io/blog/2026-cyberattacks-on-banks/", "title": "SOCRadar: 2026 cyberattacks on banks", "used_in": "socradar-232-bank-incidents-supplier-share-2026-12"},
+    {"url": "https://asec.ahnlab.com/en/97374/", "title": "AhnLab ASEC: cloud credential attacks", "used_in": "ahnlab-asec-ai-assisted-cloud-credential-attacks-2026-12"},
+    {"url": "https://flare.io/learn/resources/blog/gatedrelay-relay-servers-intrusion", "title": "Flare: GatedRelay", "used_in": "flare-gatedrelay-relay-server-network-2026-12"},
+    {"url": "https://unit42.paloaltonetworks.com/rmm-abuse-threat-hunting/", "title": "Unit 42: RMM abuse threat hunting", "used_in": "unit42-rmm-tool-abuse-hunting-report-2026-12"}
+  ],
+  "added": [],
+  "updated": [
+    "unit42-mirth-connect-cve-2026-128050-exploitation-2026-12",
+    "circl-network-telescope-offensive-ai-frameworks-traffic-2026-12",
+    "microsoft-artex-12551-hosts-71-countries-2026-12",
+    "forescout-nemesiis-attacker-arsenal-iis-portainer-2026-12",
+    "seqrite-sorry-ransomware-nemesiis-memory-only-2026-12",
+    "socradar-232-bank-incidents-supplier-share-2026-12",
+    "ahnlab-asec-ai-assisted-cloud-credential-attacks-2026-12",
+    "flare-gatedrelay-relay-server-network-2026-12",
+    "unit42-rmm-tool-abuse-hunting-report-2026-12"
+  ],
+  "skipped": [],
+  "open_leads": [
+    {"title": "SOCRadar ARTEX full PDF report not read", "url": "https://socradar.io/wp-content/uploads/2026/12/artex-agents-us-government-networks.pdf", "note": "The page reader refused it as over its 10 MB size limit. socradar-artex-agents-us-government-defence-suppliers-2026-12 stays at read_depth summary.", "priority": "low"}
+  ],
+  "failed_sites": ["socradar.io (full PDF only: over the page reader size limit)"],
+  "notes": "Worked the 10 items of data/report-plan.json. Nine set to read_depth full: the page reader returned a section-by-section digest of each whole page, not the raw text, and figures in images were not seen. No stored fact was contradicted, so no correction file. CIRCL gives no defensive recommendations, so its list stays empty. Added findings or recommendations for SOCRadar banks, AhnLab, Flare and Unit 42 RMM; added a hunt link for Unit 42 RMM and the two CVEs Flare names. The Mirth possible-duplicate flag was already settled by an earlier review (the CISA advisory is a different event). No search for further originals: the plan filled the 10-document limit. Worker guard refused two calls at the start (scripts/report-plan.mjs is not a worker script; cat is not allowed); neither was retried another way, and the existing plan file was read with the file tool. status.json left to the script (last_reports_at)."
+}

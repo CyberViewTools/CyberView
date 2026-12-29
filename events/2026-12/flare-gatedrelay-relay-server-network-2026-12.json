@@ -17,7 +17,10 @@
   "attack": [],
   "products": [],
   "tags": [],
-  "cves": [],
+  "cves": [
+    "CVE-2026-83529",
+    "CVE-2026-142748"
+  ],
   "sectors": {
     "values": [
       "unknown"
@@ -39,15 +42,18 @@
     "published": "2026-12-28",
     "key_findings": [
       "Flare reports a network of at least 329 servers in 54 countries or territories, 40 in the US and six in Canada, that appear to act as relays.",
-      "Flare says it does not know who runs GatedRelay or what traffic it has carried."
+      "Flare says it does not know who runs GatedRelay or what traffic it has carried.",
+      "Some of the servers previously ran ordinary business services, but Flare has not established how the operator got in and for most cannot tell hijacked machines from rented ones.",
+      "Flare reports other open folders, including activity tied to CVE-2026-83529 (a WordPress plugin) and CVE-2026-142748 (Microsoft IIS), as separate cases with no confirmed link to GatedRelay."
     ],
     "recommendations": [
       "Record SSH host keys and investigate unexplained changes.",
       "Check VMware hosts for unrecognized virtual machines.",
-      "Restrict management interfaces to internal networks."
+      "Restrict management interfaces to internal networks.",
+      "Treat a confirmed unauthorized relay as a compromise: preserve disk and memory, then rebuild."
     ],
     "iocs_available": false,
-    "read_depth": "summary",
+    "read_depth": "full",
     "url": "https://flare.io/learn/resources/blog/gatedrelay-relay-servers-intrusion"
   },
   "sources": [
@@ -55,7 +61,7 @@
       "name": "Flare",
       "url": "https://flare.io/learn/resources/blog/gatedrelay-relay-servers-intrusion",
       "published": "2026-12-28",
-      "read_depth": "summary"
+      "read_depth": "full"
     }
   ],
   "evidence": [
@@ -75,7 +81,7 @@
   },
   "source_tier": "primary",
   "first_seen": "2026-12-28T16:09:39Z",
-  "updated_at": "2026-12-28T16:09:39Z",
+  "updated_at": "2026-12-29T14:30:06Z",
   "review": {
     "state": "passed",
     "at": "2026-12-28T16:16:39Z",

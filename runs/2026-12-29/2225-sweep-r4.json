@@ -1,0 +1,59 @@
+{
+  "job": "researcher",
+  "started_at": "2026-12-29T22:25:13Z",
+  "finished_at": "2026-12-29T22:26:30Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "qpdf 12.4.4 security advisory linearization denial of service CVE-2026-162073",
+    "needle npm 3.5.3 4.0.1 multipart CRLF injection advisory CVE-2026-162144"
+  ],
+  "pages_read": [
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-162073",
+      "title": "CVE Program record CVE-2026-162073",
+      "used_in": "scope decision b27044ba"
+    },
+    {
+      "url": "https://www.vulncheck.com/advisories/qpdf-before-12.4.4-denial-of-service-via-shared-object-hint-table-group-sizes",
+      "title": "VulnCheck qpdf advisory",
+      "used_in": "scope decision b27044ba"
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-162144",
+      "title": "CVE Program record CVE-2026-162144",
+      "used_in": "scope decision 7bb80071"
+    },
+    {
+      "url": "https://www.vulncheck.com/advisories/needle-3.5.2-before-3.5.3-and-4.0.0-before-4.0.1-multipart-field-injection",
+      "title": "VulnCheck needle advisory",
+      "used_in": "scope decision 7bb80071"
+    }
+  ],
+  "added": [],
+  "updated": [],
+  "skipped": [
+    {
+      "title": "CVE-2026-162073 and CVE-2026-162072 (qpdf)",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-162073",
+      "reason": "No exploitation, public exploit code or urgent notice on the pages read; resource exhaustion when checking a crafted linearized PDF, fixed in 12.4.4. The CVE-2026-162072 record was not opened."
+    },
+    {
+      "title": "CVE-2026-162144 (needle)",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-162144",
+      "reason": "Medium-severity CRLF field injection needing attacker-controlled field names or content types; fixed in 3.5.3 and 4.0.1; no exploitation, public exploit code or urgent notice on the pages read."
+    },
+    {
+      "title": "Connecticut unemployment cyberattack raises concerns about data security as system remains offline",
+      "url": "https://www.fox61.com/article/news/politics/national-politics/connecticut-unemployment-cyberattack-raises-concerns-about-data-security-system-remains-offline/520-f5112e2d-ed54-46c0-902a-4593d18c7b63",
+      "reason": "Already on file (ct-dol-reemployct-shutdown-possible-cyberattack-2026-12, confirmed, corroborated); headline adds nothing new."
+    }
+  ],
+  "open_leads": [],
+  "failed_sites": [
+    "www.fox61.com (403)",
+    "github.com security advisories for qpdf and needle (403)"
+  ],
+  "notes": "One worker-guard refusal: a Bash call that wrote this run log by redirection was refused; the log was written with the file tool instead. The fox61 page was requested before the on-file check was applied; it returned 403 and was not retried.",
+  "worker_role": "researcher-deep",
+  "worker_model": "sonnet"
+}

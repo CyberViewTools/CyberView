@@ -27,7 +27,7 @@
   "tags": [
     "cloud"
   ],
-  "summary": "According to CodeAnt AI, its SyncJack exploit chain used two flaws in the Sysbox container runtime to get root on seven CPU runners and a GPU node in Daytona's AI agent cloud, exposing customer environment variables covering about seven weeks. CodeAnt says Daytona deployed a hotfix on 5 October, three days after its report. One flaw is tracked as CVE-2026-138002; CodeAnt says Sysbox CE 0.7.2, EE 0.7.10 and Docker Desktop 4.101.0 fix both.",
+  "summary": "CodeAnt AI says two Sysbox flaws gave it root on seven CPU runners and a GPU node in Daytona's cloud, exposing customer environment variables covering about seven weeks. It says Daytona hotfixed on 5 October, three days after its report; The Next Web reports Daytona told CodeAnt on 18 December that all its servers now run the fixed release. CodeAnt says Sysbox CE 0.7.2, EE 0.7.10 and Docker Desktop 4.101.0 fix both.",
   "plain": "Researchers at CodeAnt AI say two flaws in Sysbox let them reach root on Daytona's servers and see customer secrets. They say Daytona hotfixed them on 5 October and that fixed versions are out.",
   "exec": "CodeAnt AI says customer environment variables covering about seven weeks were exposed on Daytona's platform.",
   "action": "CodeAnt AI says Sysbox CE 0.7.2, EE 0.7.10 and Docker Desktop 4.101.0 fix both bugs, and advises Daytona customers to rotate secrets passed to or left in sandboxes before 5 October.",
@@ -65,9 +65,19 @@
       "url": "https://www.scworld.com/brief/security-researchers-uncover-critical-vulnerabilities-in-daytona-ai-agent-cloud",
       "published": "2026-12-21",
       "read_depth": "full"
+    },
+    {
+      "name": "The Next Web",
+      "url": "https://thenextweb.com/news/daytona-sandbox-exploit-syncjack-sysbox-root-codeant",
+      "published": "2026-12-21",
+      "read_depth": "full"
     }
   ],
   "evidence": [
+    {
+      "url": "https://thenextweb.com/news/daytona-sandbox-exploit-syncjack-sysbox-root-codeant",
+      "quote": "Daytona told CodeAnt on 18 December that all its servers now run the fixed Sysbox release."
+    },
     {
       "url": "https://codeant.ai/security-research/syncjack-daytona-sysbox-container-escape",
       "quote": "7 CPU runners in two regions and an 8x H100 GPU node, with persistent root SSH."
@@ -88,11 +98,11 @@
   "source_tier": "established",
   "validation": {
     "state": "single_source",
-    "checked_at": "2026-12-23T11:07:17Z",
-    "note": "The root access on Daytona rests on CodeAnt AI's own account, which SiliconANGLE and SC Media relay. The CVE Program record confirms the Sysbox flaw CVE-2026-138002 and its fixed versions, not the Daytona intrusion. No Daytona statement was read; the GitHub advisory answered 403."
+    "checked_at": "2026-12-29T16:30:30Z",
+    "note": "The root access on Daytona rests on CodeAnt AI's own account, which SiliconANGLE, SC Media and The Next Web relay. The CVE Program record confirms the Sysbox flaw CVE-2026-138002 and its fixed versions, not the Daytona intrusion. No Daytona statement was read; the GitHub advisory answered 403."
   },
   "first_seen": "2026-12-21T23:09:13Z",
-  "updated_at": "2026-12-26T20:59:01Z",
+  "updated_at": "2026-12-29T16:30:30Z",
   "review": {
     "state": "corrected",
     "at": "2026-12-26T20:59:32Z",

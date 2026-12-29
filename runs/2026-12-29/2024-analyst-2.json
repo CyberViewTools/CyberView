@@ -1,0 +1,49 @@
+{
+  "job": "exploit-analyst-2",
+  "started_at": "2026-12-29T20:21:23Z",
+  "finished_at": "2026-12-29T20:25:10Z",
+  "model": "claude-opus-5-6",
+  "searches": [
+    "CAREL boss supervisor CVE-2026-149358 weak credentials exploited advisory",
+    "MikoPBX CVE-2026-160790 path traversal playback security advisory fixed release",
+    "\"CVE-2026-160790\" MikoPBX CERT advisory firewall web interface",
+    "MikoPBX CVE-2026-160790 BDU FSTEC or CERT, December 2026 (in Russian)",
+    "MikoPBX official security notice December 2026 CDR playback vulnerability update release 2026.12"
+  ],
+  "pages_read": [
+    {"url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-149358", "title": "CISA catalogue entry for CVE-2026-149358", "used_in": "CVE-2026-149358"},
+    {"url": "https://www.acn.gov.it/portale/w/rilevata-vulnerabilita-in-prodotti-carel", "title": "CSIRT Italia alert on CAREL products", "used_in": "CVE-2026-149358"},
+    {"url": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1750/", "title": "CERTFR-2026-AVI-1750", "used_in": "CVE-2026-149358"},
+    {"url": "https://www.carel.com/cybersecurity", "title": "CAREL cybersecurity page", "used_in": "CVE-2026-149358"},
+    {"url": "https://www.rescana.com/post/carel-boss-cve-2026-149358-predictable-service-account-credentials-exploited-upgrade-now", "title": "Rescana on CVE-2026-149358", "used_in": "CVE-2026-149358"},
+    {"url": "https://securityonline.info/carel-boss-vulnerability-cve-2026-149358/", "title": "SecurityOnline on CVE-2026-149358", "used_in": "CVE-2026-149358"},
+    {"url": "https://cloudnews.tech/carel-boss-cve-2026-149358-timeline-data-center-cooling-checks/", "title": "Cloud News on CVE-2026-149358", "used_in": "CVE-2026-149358"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160790", "title": "CVE Program record CVE-2026-160790", "used_in": ""},
+    {"url": "https://www.vulncheck.com/advisories/mikopbx-2026.11.1-unauthenticated-path-traversal-via-cdr-v2-playback-endpoint", "title": "VulnCheck advisory on MikoPBX", "used_in": ""},
+    {"url": "https://dailysecurityreview.com/resources/mikopbx-file-read-flaw-exploited-with-no-stable-fix-available/", "title": "Daily Security Review on MikoPBX", "used_in": ""},
+    {"url": "https://securityonline.info/mikopbx-vulnerability-cve-2026-160790/", "title": "SecurityOnline on MikoPBX", "used_in": ""},
+    {"url": "https://app.opencve.io/cve/CVE-2026-160790", "title": "OpenCVE on CVE-2026-160790", "used_in": ""},
+    {"url": "https://docs.mikopbx.com/mikopbx/english/manual/connectivity/firewall.md", "title": "MikoPBX firewall documentation", "used_in": ""},
+    {"url": "https://docs.mikopbx.com/mikopbx/english/manual/connectivity.md", "title": "MikoPBX network and firewall documentation", "used_in": ""},
+    {"url": "https://docs.mikopbx.com/mikopbx/english/manual/maintenance.md", "title": "MikoPBX maintenance documentation", "used_in": ""},
+    {"url": "https://docs.mikopbx.com/mikopbx/english/", "title": "MikoPBX documentation index", "used_in": ""},
+    {"url": "https://www.mikopbx.com/", "title": "MikoPBX home page (no security notice)", "used_in": ""}
+  ],
+  "added": [],
+  "updated": ["CVE-2026-149358"],
+  "skipped": [
+    {"title": "CVE-2026-160790 MikoPBX file-read flaw", "url": "https://www.vulncheck.com/advisories/mikopbx-2026.11.1-unauthenticated-path-traversal-via-cdr-v2-playback-endpoint", "reason": "No analysis written: the MikoPBX project's advisories, fix commit and release page on GitHub all answered 403, and no government advisory was found. The job rule is to skip when neither a vendor advisory nor a government source can be read. MikoPBX's general product documentation loads but does not discuss this flaw, so it was not used to satisfy the source rule."}
+  ],
+  "open_leads": [
+    {"title": "CVE-2026-160790 MikoPBX: write the analysis once a vendor or government source can be read", "url": "https://github.com/mikopbx/Core/releases", "note": "Facts gathered: file read without signing in, through 2026.11.1; exposes the configuration database with SIP trunk and extension credentials; VulnCheck first saw exploitation 2026-12-19, while CISA's assessment in the CVE record says none; fix committed to the develop branch 2026-12-23, no stable release per Daily Security Review and SecurityOnline on 2026-12-29. Suggested by news sites, not the vendor: limit the web interface to a VPN or trusted addresses, block the playback path at a reverse proxy, review web logs from 2026-12-19 and call records, change SIP and administrator passwords. MikoPBX's firewall documentation says that in Docker bridge mode the built-in firewall does not protect the web interface.", "priority": "high"},
+    {"title": "CVE-2026-149358: read CAREL's own advisory PDF", "url": "https://cmslr.carel.com/documents/d/global/202673_security_advisory", "note": "Loads as a PDF whose text the page reader cannot extract. Confirm the 2.x statement, the port advice and the recovery steps, which now rest on third-party reports of it.", "priority": "medium"}
+  ],
+  "failed_sites": [
+    "github.com (403 on two MikoPBX advisories, the fix commit and the releases page)",
+    "cmslr.carel.com and www.carel.com advisory PDF (loaded, text not extractable)",
+    "cveawg.mitre.org record for CVE-2026-149358 (404)",
+    "www.incibe.es (error page, then timeout)",
+    "echelongraph.io (403)"
+  ],
+  "notes": "Refused calls, not retried: node scripts/analyst.mjs check (not on the worker guard's script list, although this job asks for it), so that check did NOT run; and reading the saved CAREL PDF from the tool results folder (denied by permission settings). The analysis rules in scripts/lib/validate.mjs were compared with the file by hand (field lengths, item counts, sources, no-code rule) and no problem was found. node scripts/build.mjs --check passed, but it reports analysis problems only as warnings and shows only the first 40 of 294, so it does not prove the analysis is valid. The CVE-2026-149358 analysis replaces the one of 2026-12-22, which became stale when CISA listed the flaw on 2026-12-29. The model field says claude-opus-5-6, the model that ran, not claude-opus-5-5 as the job text says. Suggested fix for the owner: allow scripts/analyst.mjs check for workers."
+}

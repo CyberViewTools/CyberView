@@ -1,0 +1,59 @@
+{
+  "job": "sweep-r5",
+  "started_at": "2026-12-29T20:18:55Z",
+  "finished_at": "2026-12-29T20:20:00Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "smithyhq sqladmin CVE-2026-161523 ajax_lookup authorization advisory",
+    "sqladmin GitHub security advisory ajax lookup is_accessible bypass fixed release 2026",
+    "\"Ransomware Is Inevitable. A Healthcare Crisis Doesn't Have to Be in 2027\" Delinea Vukovits"
+  ],
+  "pages_read": [
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-161523",
+      "title": "CVE Program record CVE-2026-161523",
+      "used_in": "sqladmin-ajax-lookup-authorization-cve-2026-161523"
+    },
+    {
+      "url": "https://vulnerability.circl.lu/vuln/cve-2026-161523",
+      "title": "CIRCL mirror of CVE-2026-161523",
+      "used_in": "sqladmin-ajax-lookup-authorization-cve-2026-161523 (cross-check only)"
+    },
+    {
+      "url": "https://hitconsultant.net/feed/",
+      "title": "HIT Consultant feed",
+      "used_in": ""
+    }
+  ],
+  "added": [
+    "sqladmin-ajax-lookup-authorization-cve-2026-161523"
+  ],
+  "updated": [],
+  "skipped": [
+    {
+      "title": "New BunkerBuster Linux Kernel Flaw Lets Attackers Reach Services Blocked by IPv6 Firewall Rules",
+      "url": "https://thehackernews.com/2026/12/new-bunkerbuster-linux-kernel-flaw-lets.html",
+      "reason": "already on file: linux-ipv6-reassembly-firewall-bypass-cve-2026-157642"
+    },
+    {
+      "title": "Ransomware Is Inevitable. A Healthcare Crisis Doesn't Have to Be in 2027",
+      "url": "https://hitconsultant.net/2026/12/29/ransomware-inevitable-healthcare-crisis-delinea-frank-vukovits/",
+      "reason": "could not confirm: page returned 404; nothing read"
+    }
+  ],
+  "open_leads": [
+    {
+      "title": "d3c4e4df Ransomware Is Inevitable. A Healthcare Crisis Doesn't Have to Be in 2027",
+      "url": "https://hitconsultant.net/2026/12/29/ransomware-inevitable-healthcare-crisis-delinea-frank-vukovits/",
+      "note": "HTTP 404 twice, also not found by search or in the readable part of the feed. Headline suggests a vendor opinion column, which was not verified.",
+      "priority": "low"
+    }
+  ],
+  "failed_sites": [
+    "hitconsultant.net article (404)",
+    "github.com/smithyhq/sqladmin/issues/1195 (403, not retried)"
+  ],
+  "notes": "The possible-duplicate flag on the new sqladmin event points to a different product's CVE. The sqladmin record for CVE-2026-160463 on file is a separate CVE and other functions. Search results mention an earlier ajax_lookup advisory (CVE-2026-46645, fixed in 0.25.1); not opened and not used in the record. A reference title in the CVE-2026-161523 record gives <= 0.32.0 while the record lists up to 0.34.0. cve_meta is left to the feeds job.",
+  "worker_role": "researcher-deep",
+  "worker_model": "sonnet"
+}

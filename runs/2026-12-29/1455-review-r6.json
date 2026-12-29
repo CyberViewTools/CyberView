@@ -1,0 +1,47 @@
+{
+  "job": "review-r6",
+  "started_at": null,
+  "finished_at": "2026-12-29T14:55:45Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "reviewed": [
+    {"id": "flask-cors-origin-bypass-cve-2026-160572-2026-12", "verdict": "passed", "note": "Matches VulnCheck and the Debian tracker."},
+    {"id": "citrix-endpoint-management-cloud-data-theft-2026-12", "verdict": "passed", "note": "Matches The Hacker News and Cyber Press."},
+    {"id": "windmill-cve-2026-160598-schedule-authorization-2026-12", "verdict": "passed", "note": "Matches the CVE Program record."},
+    {"id": "adobe-experience-manager-cve-2026-121278-path-traversal-2026-12", "verdict": "passed", "note": "Matches the Adobe bulletin and GBHackers."},
+    {"id": "dromara-warm-flow-spel-sandbox-bypass-cve-2026-160656-2026-12", "verdict": "corrected", "note": "validation: now claimed, severity 1, claim title."},
+    {"id": "itfoxtec-saml2-signature-bypass-cve-2026-160694", "verdict": "corrected", "note": "validation: now claimed, severity 1, claim title; plain reworded."},
+    {"id": "nodemailer-starttls-stripping-cve-2026-160626", "verdict": "passed", "note": "Matches the 11.4.1 changelog and VulnCheck."},
+    {"id": "testlink-installer-code-injection-cve-2026-160967-2026-12", "verdict": "corrected", "note": "validation: now claimed, severity 1, claim title."},
+    {"id": "rsync-daemon-auth-users-bypass-cve-2026-155834-2026-12", "verdict": "passed", "note": "Matches the rsync security page and the oss-security announcement."}
+  ],
+  "pages_read": [
+    {"url": "https://www.vulncheck.com/advisories/flask-cors-through-6.0.5-cors-origin-bypass-via-unanchored-regex-match", "title": "VulnCheck Flask-CORS advisory", "used_in": "flask-cors-origin-bypass-cve-2026-160572-2026-12"},
+    {"url": "https://security-tracker.debian.org/tracker/CVE-2026-160572", "title": "Debian tracker", "used_in": "flask-cors-origin-bypass-cve-2026-160572-2026-12"},
+    {"url": "https://thehackernews.com/2026/12/citrix-says-hacker-stole-customer-data.html", "title": "The Hacker News on Citrix", "used_in": "citrix-endpoint-management-cloud-data-theft-2026-12"},
+    {"url": "https://cyberpress.org/citrix-cloud-security-breach/", "title": "Cyber Press on Citrix", "used_in": "citrix-endpoint-management-cloud-data-theft-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160598", "title": "CVE record", "used_in": "windmill-cve-2026-160598-schedule-authorization-2026-12"},
+    {"url": "https://www.adobe.com/trust/security/products/experience-manager/apsb26-199.html", "title": "APSB26-199", "used_in": "adobe-experience-manager-cve-2026-121278-path-traversal-2026-12"},
+    {"url": "https://gbhackers.com/critical-adobe-experience-manager-vulnerability/", "title": "GBHackers on AEM", "used_in": "adobe-experience-manager-cve-2026-121278-path-traversal-2026-12"},
+    {"url": "https://www.vulncheck.com/advisories/dromara-warm-flow-1.8.6-before-2.1.2-spel-sandbox-bypass-via-spelhelper-parseexpression", "title": "VulnCheck Warm-Flow advisory", "used_in": "dromara-warm-flow-spel-sandbox-bypass-cve-2026-160656-2026-12"},
+    {"url": "https://gitee.com/dromara/RuoYi-Vue-Plus/issues/IL31KL", "title": "Tracker report", "used_in": "dromara-warm-flow-spel-sandbox-bypass-cve-2026-160656-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160694", "title": "CVE record", "used_in": "itfoxtec-saml2-signature-bypass-cve-2026-160694"},
+    {"url": "https://www.nuget.org/packages/ITfoxtec.Identity.Saml2/4.23.1", "title": "NuGet package page", "used_in": "itfoxtec-saml2-signature-bypass-cve-2026-160694"},
+    {"url": "https://unpkg.com/nodemailer@11.4.1/CHANGELOG.md", "title": "Nodemailer changelog", "used_in": "nodemailer-starttls-stripping-cve-2026-160626"},
+    {"url": "https://www.vulncheck.com/advisories/nodemailer-before-11.4.1-credential-disclosure-via-starttls-stripping-in-service-presets", "title": "VulnCheck Nodemailer advisory", "used_in": "nodemailer-starttls-stripping-cve-2026-160626"},
+    {"url": "https://www.vulncheck.com/advisories/testlink-version-1.9.20-and-prior-code-injection-vulnerability", "title": "VulnCheck TestLink advisory", "used_in": "testlink-installer-code-injection-cve-2026-160967-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160967", "title": "CVE record", "used_in": "testlink-installer-code-injection-cve-2026-160967-2026-12"},
+    {"url": "https://rsync.samba.org/security.html", "title": "rsync security page", "used_in": "rsync-daemon-auth-users-bypass-cve-2026-155834-2026-12"},
+    {"url": "https://seclists.org/oss-sec/2026/q4/1377", "title": "rsync announcement", "used_in": "rsync-daemon-auth-users-bypass-cve-2026-155834-2026-12"}
+  ],
+  "added": [],
+  "updated": ["dromara-warm-flow-spel-sandbox-bypass-cve-2026-160656-2026-12", "itfoxtec-saml2-signature-bypass-cve-2026-160694", "testlink-installer-code-injection-cve-2026-160967-2026-12"],
+  "skipped": [],
+  "open_leads": [
+    {"title": "data/status.json holds merge conflict markers", "url": "", "note": "node scripts/build.mjs --check fails with 'status.json: not valid JSON'; the file has a '<<<<<<< Updated upstream' marker. Not edited: outside this job.", "priority": "high"},
+    {"title": "Build error on an unassigned event: iraq-nss-shadow-networks-salary-fraud-hacking-2026-12", "url": "", "note": "figure-no-evidence for 'more than 3 billion' in the title. Not edited: outside this assignment.", "priority": "high"},
+    {"title": "Restore the earlier Warm-Flow correction text if needed", "url": "", "note": "This run overwrote the earlier 2026-12-29 correction file for dromara-warm-flow-spel-sandbox-bypass-cve-2026-160656-2026-12. The new text restates it from the earlier review note; the original wording and time should be in the data branch history.", "priority": "low"}
+  ],
+  "failed_sites": [],
+  "notes": "node scripts/build.mjs --check did not pass, for the two problems listed in open_leads; validate.mjs reported no problems on the three changed events. The worker guard refused the first two commands (a shell loop with variable expansion inside double quotes); they were replaced by plain node calls. The Hacker News page carried an embedded instruction to use a site search API; it was ignored. The Citrix notice and the Warm-Flow release list were not opened. started_at was not recorded."
+}

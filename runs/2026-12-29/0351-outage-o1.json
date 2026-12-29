@@ -1,0 +1,35 @@
+{
+  "job": "outage-o1",
+  "started_at": "2026-12-29T03:50:32Z",
+  "finished_at": "2026-12-29T03:51:05Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "Federated States of Micronesia internet outage December 2026 FSMTC",
+    "Tuvalu internet outage December 2026 Tuvalu Telecommunications Corporation",
+    "Saint Lucia internet outage December 2026 Flow Digicel",
+    "Marshall Islands internet outage December 2026 NTA",
+    "\"Saint Lucia\" internet service disruption 28 December 2026",
+    "Pacific internet disruption 28 December 2026 Marshall Islands Micronesia Tuvalu cable satellite outage",
+    "St. Lucia Times December 2026 Flow OR Digicel internet outage customers 22 December",
+    "RNZ Pacific December 2026 internet outage Marshall Islands OR Tuvalu OR Micronesia 22 December"
+  ],
+  "pages_read": [
+    {"url": "https://ioda.inetintel.cc.gatech.edu/country/FM", "title": "IODA country page (rendered no data)", "used_in": ""},
+    {"url": "https://api.ioda.inetintel.cc.gatech.edu/v2/outages/events?entityType=country&entityCode=FM,TV,LC,MH&from=1798329600&until=1798516800", "title": "IODA outage events for FM, TV, LC, MH", "used_in": "net-fm-20261229, net-tv-20261229, net-lc-20261229, net-mh-20261229"},
+    {"url": "https://yapstate.gov.fm/post/fsmtc-reports-temporary-telecommunications-service-disruption-in-yap-state", "title": "FSMTC Reports Temporary Telecommunications Service Disruption in Yap State", "used_in": "net-fm-20261229"},
+    {"url": "https://api.ioda.inetintel.cc.gatech.edu/v2/signals/raw/country/FM?from=1797724800&until=1798516800&datasource=bgp&maxPoints=100", "title": "IODA BGP signal for FM", "used_in": ""}
+  ],
+  "added": [],
+  "updated": [],
+  "skipped": [
+    {"title": "FSMTC Yap State telecom disruption", "url": "https://yapstate.gov.fm/post/fsmtc-reports-temporary-telecommunications-service-disruption-in-yap-state", "reason": "Dated 16 December, restored the same morning; not the drop that began 22 December"}
+  ],
+  "open_leads": [
+    {"title": "IODA routing drop in FM, TV, LC and MH from 22 December 02:45 UTC", "url": "https://api.ioda.inetintel.cc.gatech.edu/v2/outages/events?entityType=country&entityCode=FM,TV,LC,MH&from=1798329600&until=1798516800", "note": "Four countries share one start time, still listed after 7 days. This may be a measurement artifact (our inference; no IODA note was read saying so). No operator or press report found.", "priority": "low"}
+  ],
+  "failed_sites": [
+    "api.ioda.inetintel.cc.gatech.edu signals endpoint for LC answered 403; not retried",
+    "ioda.inetintel.cc.gatech.edu country page showed no data to the page reader"
+  ],
+  "notes": "All four reports not confirmed. No events written. FM BGP signal fell from 83 to 76 between 21 December 12:00 and 22 December 00:00 UTC and stayed there."
+}

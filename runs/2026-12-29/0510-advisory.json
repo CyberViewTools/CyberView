@@ -1,0 +1,50 @@
+{
+  "job": "advisory",
+  "started_at": "2026-12-29T05:10:00Z",
+  "finished_at": "2026-12-29T05:14:00Z",
+  "model": "claude-sonnet-5-6",
+  "searches": ["Cacti nginx authentication bypass GHSA-qpc4 CVE id December 2026", "SonicWall SMA1000 SNWLID-2026-0024 CVE-2026-152654 fixed version hotfix indicators of compromise", "mailcow SOGo vulnerability CVE December 2026 unauthenticated file read 2026-12b", "SonicWall product notice SMA 1000 management API authentication bypass SNWLID-2026-0024 12.4.3-04052", "CCCS/CSA/NCSC advisory SonicWall SMA1000 CVE-2026-152654 (vendor and government domains only)"],
+  "pages_read": [
+    {"url": "https://www.sonicwall.com/support/notices/product-notice-sma-1000-series-12-4-3-firmware-affected-by-vulnerability/kA1VN000002vTyb0AE", "title": "SonicWall product notice, SMA 1000", "used_in": "CVE-2026-152654"},
+    {"url": "https://psirtapi.global.sonicwall.com/api/v1/vulnsummary/?srch=SNWLID-2026-0024", "title": "SonicWall PSIRT advisory text", "used_in": "CVE-2026-152654"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-152654", "title": "CVE Program record", "used_in": "CVE-2026-152654"},
+    {"url": "https://community.rocketsoftware.com/rocket-host-access-24/rocket-te-web-rte-web-and-rocket-web-deployment-manager-wdm-security-vulnerability-36712", "title": "Rocket Software security post", "used_in": "CVE-2026-155261"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-155261", "title": "CVE Program record", "used_in": "CVE-2026-155261"},
+    {"url": "https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/", "title": "PaperCut NG/MF security bulletin, 29 December", "used_in": "CVE-2026-160619, CVE-2026-160620"},
+    {"url": "https://www.usehalo.com/checking-for-a-halo2shell-exploit", "title": "Halo: checking an on-premise server", "used_in": "CVE-2026-160777"},
+    {"url": "https://status.haloservicesolutions.com/pages/incident/63ef45da7ee94905308a1a4a/6b318584f2a4d403d2308306", "title": "Halo status page incident", "used_in": "CVE-2026-160777"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160777", "title": "CVE Program record", "used_in": "CVE-2026-160777"},
+    {"url": "https://mailcow.email/posts/2026/release-2026-12/", "title": "mailcow 2026-12b release post (no CVE ID)", "used_in": ""},
+    {"url": "https://wid.cert-bund.de/.well-known/csaf/white/2026/wid-sec-w-2026-5558.json", "title": "BSI CERT-Bund, Cacti (no CVE ID)", "used_in": ""},
+    {"url": "https://forgejo.org/releases/", "title": "Forgejo releases (no security detail)", "used_in": ""},
+    {"url": "https://fieldeffect.com/blog/sonicwall-sma-1000-flaw-suspected-exploitation", "title": "Field Effect (checked for advisory links only)", "used_in": ""}
+  ],
+  "added": ["CVE-2026-152654", "CVE-2026-155261", "CVE-2026-160619", "CVE-2026-160620", "CVE-2026-160777"],
+  "updated": [],
+  "skipped": [
+    {"title": "CVE-2026-159194 Forgejo", "url": "https://codeberg.org/forgejo/forgejo/src/branch/forgejo/release-notes-published/17.0.5.md", "reason": "Codeberg answered 429 again (release notes and security-announcements); code.forgejo.org release page has no security detail"},
+    {"title": "mailcow SOGo file read", "url": "https://mailcow.email/posts/2026/release-2026-12/", "reason": "No CVE ID, so no guide can be filed"},
+    {"title": "Cacti nginx authentication bypass (GHSA-qpc4-4j9q-wc9g)", "url": "https://github.com/Cacti/cacti/security/advisories/GHSA-qpc4-4j9q-wc9g", "reason": "GitHub answered 403; CERT-Bund lists no CVE ID"},
+    {"title": "Adminer pre-authentication RCE", "url": "https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html", "reason": "No CVE ID seen in the previous run; not retried"},
+    {"title": "CVE-2026-149358 CAREL boss", "url": "https://cmslr.carel.com/documents/d/global/202673_security_advisory", "reason": "Vendor PDF unreadable in earlier runs and a read of the saved copy was denied; not retried"},
+    {"title": "CVE-2026-159152 facileManager", "url": "https://github.com/facileManager/facileManager/security/advisories/GHSA-5v84-fh5m-7446", "reason": "GitHub answered 403 in an earlier run; not retried"},
+    {"title": "CVE-2026-137819 Yordam", "url": "https://siberguvenlik.gov.tr/guvenlik-bildirimleri/detay/tr-26-1800", "reason": "No vendor advisory found; not retried"}
+  ],
+  "open_leads": [
+    {"title": "CVE-2026-159194 Forgejo: write guide (exploited in December 2026)", "url": "https://codeberg.org/forgejo/forgejo/src/branch/forgejo/release-notes-published/17.0.5.md", "note": "Codeberg answered 429. CVE record gives 15.0.15 and 17.0.5 as fixed", "priority": 1},
+    {"title": "CVE-2026-149358 CAREL boss: write guide (reported actively exploited)", "url": "https://cmslr.carel.com/documents/d/global/202673_security_advisory", "note": "Vendor PDF unreadable in several runs", "priority": 1},
+    {"title": "mailcow SOGo flaw (2026-12b): write guide once a CVE ID is published", "url": "https://mailcow.email/posts/2026/release-2026-12/", "note": "Post gives the fix (2026-12b) and workarounds (SKIP_SOGO=y or nginx rules)", "priority": 2},
+    {"title": "CVE-2026-160616, 160617, 160618, 160621 and 150054 PaperCut: no guides written", "url": "https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/", "note": "Vendor has not said which flaws were used in attacks; write guides if one is confirmed exploited", "priority": 3},
+    {"title": "CVE-2026-159152 facileManager: write guide", "url": "https://github.com/facileManager/facileManager/security/advisories/GHSA-5v84-fh5m-7446", "note": "GitHub answered 403. CVE record gives 6.0.11 as fixed", "priority": 2},
+    {"title": "CVE-2026-156569 Webmin: add fixed version once the vendor names one", "url": "https://webmin.com/security/", "note": "Not retried this run", "priority": 2},
+    {"title": "CVE-2026-126983 SMB: add fixed builds when Microsoft releases the update", "url": "https://msrc.microsoft.com/update-guide/vulnerability/ADV260003", "note": "Not retried this run", "priority": 2},
+    {"title": "CVE-2026-154967 YOOtheme: confirm the 4.5 branch fix", "url": "https://yootheme.com/support/yootheme-pro/changelog", "note": "Not retried this run", "priority": 3},
+    {"title": "CVE-2026-137819 Yordam: write guide", "url": "https://siberguvenlik.gov.tr/guvenlik-bildirimleri/detay/tr-26-1800", "note": "CVE record gives 22.1 up to but not including 22.5 as affected", "priority": 3},
+    {"title": "CVE-2026-155818 Zbtlink: add fixed firmware and mitigations if the vendor publishes any", "url": "https://www.vulncheck.com/advisories/zbtlink-wg3526-and-z8103ax-webapi-set-wifi-client-unauthenticated-command-injection", "note": "Not retried this run", "priority": 3},
+    {"title": "CVE-2025-54249 Adobe AEM: add fixed versions", "url": "https://helpx.adobe.com/security/products/experience-manager/apsb25-90.html", "note": "Not retried: Adobe has answered 403", "priority": 3},
+    {"title": "CVE-2024-3157 Chrome: replace record-based guide with the vendor post", "url": "https://chromereleases.googleblog.com/2024/04/stable-channel-update-for-desktop_10.html", "note": "Not retried this run", "priority": 3},
+    {"title": "CVE-2026-13403, CVE-2026-107105, CVE-2026-107101 Trellix HX: upgrade guides from the vendor advisory", "url": "https://support.trellix.com/s/article/000015975", "note": "Not retried: vendor answered 403 earlier", "priority": 3}
+  ],
+  "failed_sites": ["codeberg.org (429)", "github.com/Cacti advisory (403)", "psirt.global.sonicwall.com/vuln-detail (only the title loaded; advisory text read from the PSIRT API and product notice)", "my.rocketsoftware.com knowledge article (loaded empty)"],
+  "notes": "advisory_note: 5 guides written (CVE-2026-152654 SonicWall, CVE-2026-155261 Rocket, CVE-2026-160619 and CVE-2026-160620 PaperCut, CVE-2026-160777 Halo); skipped Forgejo (429), CAREL (PDF unreadable), mailcow, Cacti and Adminer (no CVE ID), facileManager (403), Yordam (no vendor advisory). PaperCut has not confirmed which individual CVEs were attacked; the two guides cover its critical ones and say so. build.mjs --check passed. The worker guard refused two shell commands containing ls; the file search tool was used for listing, and the permitted node commands were then run on their own."
+}

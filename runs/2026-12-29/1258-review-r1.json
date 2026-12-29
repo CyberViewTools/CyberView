@@ -1,0 +1,35 @@
+{
+  "job": "reviewer",
+  "started_at": "2026-12-29T12:54:46Z",
+  "finished_at": "2026-12-29T12:57:16Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "reviewed": [
+    { "id": "redcap-seven-vulnerabilities-cert-polska-cve-2026-113588", "verdict": "passed", "note": "Matches the CERT Polska advisory. Flag no-cve-meta: the ids are on the advisory itself; the feeds job fills cve_meta." },
+    { "id": "ansible-galaxy-security-incident-offline-lava-2026-12", "verdict": "passed", "note": "Matches the forum notice, Lava, StepSecurity and The Hacker News. RedesZone not opened." },
+    { "id": "apache-mina-sshd-client-auth-cve-2026-147699-2026-12", "verdict": "passed", "note": "Matches the oss-security advisory, CVE Program record and Debian tracker. source-published-partial remains: the Debian page states no publication day." },
+    { "id": "nguyen-tri-phuong-hospital-malware-2026-12", "verdict": "passed", "note": "Matches both CafeF copies of Tien Phong, VnExpress and Tuoi Tre. Tap chi An ninh mang not opened." }
+  ],
+  "pages_read": [
+    { "url": "https://cert.pl/en/posts/2026/12/CVE-2026-113586/", "used_in": "redcap-seven-vulnerabilities-cert-polska-cve-2026-113588" },
+    { "url": "https://forum.ansible.com/t/galaxy-ansible-com-currently-down/47041", "used_in": "ansible-galaxy-security-incident-offline-lava-2026-12" },
+    { "url": "https://lava.security/blog/ansible-galaxy-compromise", "used_in": "ansible-galaxy-security-incident-offline-lava-2026-12" },
+    { "url": "https://www.stepsecurity.io/blog/ansible-galaxy-compromise-what-we-verified-how-to-check-exposure", "used_in": "ansible-galaxy-security-incident-offline-lava-2026-12" },
+    { "url": "https://thehackernews.com/2026/12/hackers-breached-ansible-galaxy-and.html", "used_in": "ansible-galaxy-security-incident-offline-lava-2026-12" },
+    { "url": "https://seclists.org/oss-sec/2026/q4/1348", "used_in": "apache-mina-sshd-client-auth-cve-2026-147699-2026-12" },
+    { "url": "https://cveawg.mitre.org/api/cve/CVE-2026-147699", "used_in": "apache-mina-sshd-client-auth-cve-2026-147699-2026-12" },
+    { "url": "https://security-tracker.debian.org/tracker/CVE-2026-147699", "used_in": "apache-mina-sshd-client-auth-cve-2026-147699-2026-12" },
+    { "url": "https://cafef.vn/benh-vien-o-tphcm-phai-tam-ngung-nhan-benh-nhan-vi-bi-ma-doc-tan-cong-188261226213322395.chn", "used_in": "nguyen-tri-phuong-hospital-malware-2026-12" },
+    { "url": "https://vnexpress.net/gap-su-co-ma-doc-benh-vien-o-tp-hcm-gian-doan-kham-benh-5160658.html", "used_in": "nguyen-tri-phuong-hospital-malware-2026-12" },
+    { "url": "https://tuoitre.vn/benh-vien-nguyen-tri-phuong-khac-phuc-duoc-ma-doc-tan-cong-kham-chua-benh-binh-thuong-100261227113637417.htm", "used_in": "nguyen-tri-phuong-hospital-malware-2026-12" },
+    { "url": "https://cafef.vn/sau-su-co-ma-doc-tan-cong-du-lieu-benh-nhan-tai-benh-vien-nguyen-tri-phuong-ra-sao-188261227212411497.chn", "used_in": "nguyen-tri-phuong-hospital-malware-2026-12" }
+  ],
+  "added": [],
+  "updated": [],
+  "skipped": [],
+  "open_leads": [
+    { "title": "data/status.json holds unresolved merge conflict markers", "url": "", "note": "Lines 2, 598 and 860 ('Updated upstream' / 'Stashed changes'). node scripts/build.mjs --check fails with 'status.json: not valid JSON'. Not edited: reviewers may not change status.json.", "priority": "high" }
+  ],
+  "failed_sites": ["www.cve.org (CVE record page loaded empty; cveawg.mitre.org used instead)"],
+  "notes": "The worker guard refused one shell loop (expansion inside double quotes); it was not worked around, and only plain listed script commands were run after it. build.mjs --check did not pass because of the merge conflict in data/status.json; the four assigned events passed validate.mjs with no errors."
+}

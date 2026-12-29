@@ -1,0 +1,28 @@
+{
+  "job": "review-r4",
+  "started_at": "2026-12-29T12:54:43Z",
+  "finished_at": "2026-12-29T12:58:00Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "reviewed": [
+    {"id": "xwiki-blog-application-rce-cve-2026-161496", "verdict": "passed", "note": "Matched XWiki BLOG-258 and the CVE Program record (read through the cveawg API)."},
+    {"id": "glowpick-profile-api-scraping-leak-2026-12", "verdict": "corrected", "note": "Stronger than the source: removed exec's own conclusion about scraping going unnoticed; plain descriptor now 'beauty information platform'."},
+    {"id": "international-bank-of-tajikistan-mass-cyberattack-2026-12", "verdict": "passed", "note": "Matched Izvestia, Giport citing TASS and Sputnik Tajikistan."}
+  ],
+  "pages_read": [
+    {"url": "https://jira.xwiki.org/browse/BLOG-258", "title": "XWiki issue BLOG-258", "used_in": "xwiki-blog-application-rce-cve-2026-161496"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-161496", "title": "CVE Program record", "used_in": "xwiki-blog-application-rce-cve-2026-161496"},
+    {"url": "https://www.dailysecu.com/news/articleView.html?idxno=210590", "title": "Dailysecu on the second Glowpick leak", "used_in": "glowpick-profile-api-scraping-leak-2026-12"},
+    {"url": "https://iz.ru/2226695/2026-12-26/rossiiskie-turisty-stolknulis-s-ogranicheniiami-dostupa-k-dengam-iz-za-banka-ibt", "title": "Izvestia on the IBT cyberattack", "used_in": "international-bank-of-tajikistan-mass-cyberattack-2026-12"},
+    {"url": "https://giport.ru/news/economic-news/ibt-vosstanovil-dostup-k-prilozheniyu-posle-massovoj-kiberataki", "title": "Giport on IBT restoring its app", "used_in": "international-bank-of-tajikistan-mass-cyberattack-2026-12"},
+    {"url": "https://tj.sputniknews.ru/20261229/natsbank-tajikistan-detali-kiberataka-banki-1083764272.html", "title": "Sputnik Tajikistan on the National Bank's account", "used_in": "international-bank-of-tajikistan-mass-cyberattack-2026-12"}
+  ],
+  "added": [],
+  "updated": ["glowpick-profile-api-scraping-leak-2026-12"],
+  "skipped": [],
+  "open_leads": [
+    {"title": "data/status.json has unresolved merge conflict markers", "url": "", "note": "build.mjs --check fails with 'status.json: not valid JSON' (markers at lines 2, 598 and 860). Workers may not edit status.json; the dispatcher or owner needs to resolve it.", "priority": "high"}
+  ],
+  "failed_sites": [],
+  "notes": "All three assigned events pass validate.mjs. build.mjs --check failed only on data/status.json (one error, not from this worker's events); not edited. Worker guard refusals, not worked around: a shell loop with variable expansion, scripts/fetch.mjs (not a worker script), and a command piped into node -e."
+}

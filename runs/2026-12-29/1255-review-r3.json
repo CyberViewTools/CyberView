@@ -1,0 +1,26 @@
+{
+ "job": "review-r3",
+ "started_at": "2026-12-29T12:55:18Z",
+ "finished_at": "2026-12-29T12:57:02Z",
+ "model": "claude-sonnet-5-6",
+ "searches": [],
+ "reviewed": [
+  {"id": "pkp-ojs-omp-ops-cve-2026-139821-admin-escalation-2026-12", "verdict": "passed", "note": "Matches CERT Polska advisory and CVE Program record. Vendor GitHub advisory answered 403."},
+  {"id": "tstt-amplia-cybersecurity-incidents-trinidad-2026-12", "verdict": "corrected", "note": "date: removed time_basis occurred; 22 December is when TSTT became aware."},
+  {"id": "cyprus-dsa-over-30-cyberattacks-six-months-2026-12", "verdict": "corrected", "note": "spelling (organizations) and exec wording (says what the figure of 30 counts)."}
+ ],
+ "pages_read": [
+  {"url": "https://cert.pl/en/posts/2026/12/CVE-2026-139821/", "title": "CERT Polska advisory, CVE-2026-139821", "used_in": "pkp-ojs-omp-ops-cve-2026-139821-admin-escalation-2026-12"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-139821", "title": "CVE Program record", "used_in": "pkp-ojs-omp-ops-cve-2026-139821-admin-escalation-2026-12"},
+  {"url": "https://trinidadexpress.com/business/local/tstt-amplia-probe-cyber-incidents/article_b05ca1ab-4c9e-413b-9840-3db8226c0856.html", "title": "TSTT, Amplia probe cyber incidents", "used_in": "tstt-amplia-cybersecurity-incidents-trinidad-2026-12"},
+  {"url": "https://cyprus-mail.com/2026/12/29/over-30-cyberattacks-recorded-in-cyprus-in-six-months", "title": "Over 30 cyberattacks recorded in Cyprus in six months", "used_in": "cyprus-dsa-over-30-cyberattacks-six-months-2026-12"}
+ ],
+ "added": [],
+ "updated": ["tstt-amplia-cybersecurity-incidents-trinidad-2026-12", "cyprus-dsa-over-30-cyberattacks-six-months-2026-12"],
+ "skipped": [],
+ "open_leads": [
+  {"title": "data/status.json has unresolved merge-conflict markers", "url": "", "note": "node scripts/build.mjs --check fails with 'status.json: not valid JSON' (markers 'Updated upstream' at line 2, separator at line 598, 'Stashed changes' at line 860). Workers may not edit status.json; the dispatcher or owner needs to resolve it before committing.", "priority": "high"}
+ ],
+ "failed_sites": ["github.com (403 on the PKP security advisory GHSA-5jjv-g78w-pmj9)"],
+ "notes": "build.mjs --check did NOT pass: the one error is data/status.json (merge-conflict markers). Validation of the two edited events reported no quality problems."
+}

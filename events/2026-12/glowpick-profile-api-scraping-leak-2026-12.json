@@ -1,9 +1,8 @@
 {
-  "id": "glowpick-profile-api-scraping-leak-2026-12",
   "title": "Glowpick reports a second, separate leak of personal data on 83,858 customers",
   "summary": "Dailysecu reports Glowpick found a separate leak while investigating its earlier one: an automated program exploiting access-control flaws in customer profile pages and an API queried 134,061 customers. According to the company, 83,858 had personal data leaked and 50,203 others may have. It identified leak periods on 28 December 2021, 1 April to 12 August 2024, and 20 June to 17 December 2026. Glowpick says it has reported this to regulators.",
-  "plain": "Glowpick, a Korean beauty review service, says an automated program collected personal data of 83,858 customers, separately from its earlier account leak.",
-  "exec": "Glowpick says it confirmed data of 83,858 customers leaked and traced collection back to 2021, showing how long automated scraping can go unnoticed.",
+  "plain": "Glowpick, a Korean beauty information platform, says an automated program collected personal data of 83,858 customers, separately from its earlier account leak.",
+  "exec": "Glowpick says data of 83,858 customers leaked through access-control flaws in profile pages and an API, with leak periods dating back to 2021.",
   "action": "As reported by Dailysecu, Glowpick warns customers to watch for smishing and voice phishing posing as prize deliveries, event wins or cosmetics recommendations.",
   "category": "incident",
   "status": "confirmed",
@@ -17,18 +16,36 @@
   "lng": 126.98,
   "pin_type": "headquarters",
   "geo_basis": "Korean service; the pages read give no city, so the pin is placed at Seoul, the national capital",
-  "attack": ["automated data scraping"],
+  "attack": [
+    "automated data scraping"
+  ],
   "products": [],
   "cves": [],
-  "tags": ["data-breach"],
+  "tags": [
+    "data-breach"
+  ],
   "records_affected": 83858,
   "sources": [
-    {"name": "Dailysecu", "url": "https://www.dailysecu.com/news/articleView.html?idxno=210590", "published": "2026-12-29", "read_depth": "full"}
+    {
+      "name": "Dailysecu",
+      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210590",
+      "published": "2026-12-29",
+      "read_depth": "full"
+    }
   ],
   "evidence": [
-    {"url": "https://www.dailysecu.com/news/articleView.html?idxno=210590", "quote": "자동 수집 프로그램이 조회한 고객은 총 13만4061명이다."},
-    {"url": "https://www.dailysecu.com/news/articleView.html?idxno=210590", "quote": "이 가운데 8만3858명의 개인정보 유출이 확인됐으며, 나머지 5만203명도 개인정보가 유출됐을 가능성이 있는 것으로 조사됐다."},
-    {"url": "https://www.dailysecu.com/news/articleView.html?idxno=210590", "quote": "글로우픽에 따르면 개인정보가 외부로 유출된 시기는 ▲2021년 12월 28일 ▲2024년 4월 1일~8월 12일 ▲2026년 6월 20일~12월 17일 등 세 차례에 걸쳐 확인됐다."}
+    {
+      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210590",
+      "quote": "자동 수집 프로그램이 조회한 고객은 총 13만4061명이다."
+    },
+    {
+      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210590",
+      "quote": "이 가운데 8만3858명의 개인정보 유출이 확인됐으며, 나머지 5만203명도 개인정보가 유출됐을 가능성이 있는 것으로 조사됐다."
+    },
+    {
+      "url": "https://www.dailysecu.com/news/articleView.html?idxno=210590",
+      "quote": "글로우픽에 따르면 개인정보가 외부로 유출된 시기는 ▲2021년 12월 28일 ▲2024년 4월 1일~8월 12일 ▲2026년 6월 20일~12월 17일 등 세 차례에 걸쳐 확인됐다."
+    }
   ],
   "validation": {
     "state": "single_source",
@@ -36,8 +53,28 @@
     "note": "Only Dailysecu was found reporting this, citing the company's 29 December notice; a search found no second source, and the notice itself was not read."
   },
   "source_tier": "established",
-  "sectors": {"values": ["commercial-facilities", "individuals"], "basis": "inferred"},
-  "surface": {"value": "web-app", "basis": "stated"},
+  "sectors": {
+    "values": [
+      "commercial-facilities",
+      "individuals"
+    ],
+    "basis": "inferred"
+  },
+  "surface": {
+    "value": "web-app",
+    "basis": "stated"
+  },
   "first_seen": "2026-12-29T12:46:40Z",
-  "updated_at": "2026-12-29T12:46:40Z"
+  "updated_at": "2026-12-29T12:55:34Z",
+  "review": {
+    "state": "corrected",
+    "at": "2026-12-29T12:55:45Z",
+    "first_at": "2026-12-29T12:55:45Z",
+    "note": "stronger than the source: exec drew its own conclusion about scraping going unnoticed, now states the access-control cause and leak periods back to 2021; plain descriptor is now beauty information platform as Dailysecu says. Title, figures, dates, evidence quotes, action and status matched Dailysecu",
+    "flags": [],
+    "categories": [
+      "overstated"
+    ]
+  },
+  "qa_checked_at": "2026-12-29T12:55:45Z"
 }

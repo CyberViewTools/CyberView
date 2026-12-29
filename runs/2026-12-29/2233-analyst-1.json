@@ -1,0 +1,36 @@
+{
+  "job": "analyst-1",
+  "started_at": "2026-12-29T22:33:13Z",
+  "finished_at": "2026-12-29T22:37:00Z",
+  "model": "claude-opus-5-6",
+  "searches": [
+    "MikoPBX CVE-2026-160790 path traversal playback security advisory fixed version exploited",
+    "MikoPBX documentation firewall restrict web interface access allowed subnets fail2ban",
+    "MikoPBX GHSA-29cw-5q24-xq86 getRecordFile unauthenticated file read CVE Redis firewall disabled 2026.6.99",
+    "MikoPBX new release December 2026 stable version changelog security fix cdr playback VulnCheck exploitation",
+    "MikoPBX documentation system logs nginx access log view diagnostics",
+    "MikoPBX 2026.12.2 release notes",
+    "MikoPBX 2026.12.29 release CVE-2026-160790 fixed nightly pre-release"
+  ],
+  "pages_read": [
+    {"url": "https://www.vulncheck.com/advisories/mikopbx-2026.11.1-unauthenticated-path-traversal-via-cdr-v2-playback-endpoint", "title": "VulnCheck advisory", "used_in": "CVE-2026-160790"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160790", "title": "CVE Program record", "used_in": "CVE-2026-160790"},
+    {"url": "https://dailysecurityreview.com/resources/mikopbx-file-read-flaw-exploited-with-no-stable-fix-available/", "title": "Daily Security Review report", "used_in": "CVE-2026-160790"},
+    {"url": "https://docs.mikopbx.com/mikopbx/english/security/guide", "title": "MikoPBX security guide", "used_in": "CVE-2026-160790"},
+    {"url": "https://docs.mikopbx.com/mikopbx/english/security/external-firewall-enforcement", "title": "MikoPBX external firewall guide", "used_in": "CVE-2026-160790"},
+    {"url": "https://docs.mikopbx.com/mikopbx/english/manual/connectivity/firewall", "title": "MikoPBX firewall manual", "used_in": ""},
+    {"url": "https://docs.mikopbx.com/mikopbx/english/other/changelog", "title": "MikoPBX changelog", "used_in": "CVE-2026-160790"},
+    {"url": "https://docs.mikopbx.com/mikopbx/english/manual/maintenance/system-diagnostic", "title": "MikoPBX system diagnostic guide", "used_in": "CVE-2026-160790"},
+    {"url": "https://packagist.org/packages/mikopbx/core", "title": "Packagist listing for mikopbx/core", "used_in": ""},
+    {"url": "https://releasealert.dev/github/mikopbx/Core", "title": "Release Alert listing for MikoPBX", "used_in": ""},
+    {"url": "https://o3.security/vulnerability/CVE-2026-160790", "title": "O3 Security CVE page", "used_in": ""}
+  ],
+  "added": ["CVE-2026-160790"],
+  "updated": [],
+  "skipped": [],
+  "open_leads": [
+    {"title": "MikoPBX stable release with the CVE-2026-160790 fix", "url": "https://docs.mikopbx.com/mikopbx/english/other/changelog", "note": "On 29 December the newest stable version was 2026.11.1, with no fix. A search result summary said a third-party scanner project found the fix in a 2026.12.29 image; not confirmed, and that page was not opened because it may hold exploit detection code. Update fixed_versions when a stable release is confirmed.", "priority": "high"}
+  ],
+  "failed_sites": ["github.com (403 on the MikoPBX commit, advisories and releases)", "docs.mikopbx.com changelog page for 2026.12.2 (not found)"],
+  "notes": "The vendor's own advisory on this flaw was not found or readable, so confidence is medium. The analysis records the model that ran, claude-opus-5-6, not the claude-opus-5-5 named in the job text. finished_at is approximate. The worker guard refused 'node scripts/analyst.mjs check CVE-2026-160790' (not on its list of worker scripts), so that check was not run; the analysis warnings printed by 'node scripts/build.mjs --check' were used instead."
+}

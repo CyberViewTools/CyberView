@@ -1,0 +1,33 @@
+{
+ "job": "reviewer",
+ "started_at": "2026-12-29T05:12:00Z",
+ "finished_at": "2026-12-29T05:20:00Z",
+ "model": "claude-sonnet-5-6",
+ "reviewed": [
+  {"id": "cverc-china-ai-dev-environment-trojan-2026-12", "verdict": "flagged", "note": "source unreachable: cverc.org.cn reset the connection on every try; Sina News and Cointelegraph support the record. No change."},
+  {"id": "lec-tokyo-livecall-unauthorized-access-248-2026-12", "verdict": "flagged", "note": "figure: the notice decodes garbled, so the unit after 248 in the first evidence quote could not be confirmed word for word. No change."},
+  {"id": "federation-wallonie-bruxelles-cybersecurity-incident-2026-12", "verdict": "passed", "note": "Matches L'Avenir (Belga), L-Post and Haberler."}
+ ],
+ "searches": [
+  "LEC LiveCall 不正アクセス 個人情報漏えい 248人 スピンシェル",
+  "国家计算机病毒应急处理中心 针对AI开发环境的木马 挖矿 官方渠道 18款浏览器"
+ ],
+ "pages_read": [
+  {"url": "https://news.sina.com.cn/o/2026-12-28/doc-inkfrzym5294203.shtml", "title": "Sina News report on the CVERC Trojan warning", "used_in": "cverc-china-ai-dev-environment-trojan-2026-12"},
+  {"url": "https://cointelegraph.com/news/china-ai-malware-mine-30-cryptocurrencies", "title": "Cointelegraph report on the CVERC warning", "used_in": "cverc-china-ai-dev-environment-trojan-2026-12"},
+  {"url": "https://www.lec-jp.com/news/2026/261225.html", "title": "LEC notice (text garbled)", "used_in": "lec-tokyo-livecall-unauthorized-access-248-2026-12"},
+  {"url": "https://www.lavenir.net/actu/belgique/2026/12/27/la-federation-wallonie-bruxelles-touchee-par-un-incident-majeur-de-cybersecurite-le-fonctionnement-de-plusieurs-infrastructures-informatiques-perturbe-N47ZLGYAMBAY3KF5DSVDA7QWLI/", "title": "L'Avenir (Belga)", "used_in": "federation-wallonie-bruxelles-cybersecurity-incident-2026-12"},
+  {"url": "https://lpost.be/la-federation-wallonie-bruxelles-est-a-son-tour-touchee-par-un-incident-majeur-de-cybersecurite/", "title": "L-Post", "used_in": "federation-wallonie-bruxelles-cybersecurity-incident-2026-12"},
+  {"url": "https://www.haberler.com/dunya/belcikada-hukumete-siber-saldiri-1800-sunucu-20570556-haberi/", "title": "Haberler.com", "used_in": "federation-wallonie-bruxelles-cybersecurity-incident-2026-12"}
+ ],
+ "added": [],
+ "updated": [],
+ "skipped": [],
+ "open_leads": [
+  {"title": "CVERC primary warning not compared", "url": "https://www.cverc.org.cn/head/zhaiyao/news20261228-fhxmmbd.htm", "note": "Connection reset on every try on 29 December.", "priority": "low"},
+  {"title": "LEC notice: confirm the unit after 248", "url": "https://www.lec-jp.com/news/2026/261225.html", "note": "Needs a reader that decodes the page's Japanese encoding.", "priority": "low"},
+  {"title": "Build check fails on the Yonsei University event (figure-qualifier)", "url": "", "note": "events/2026-12/yonsei-university-suspected-ransomware-2026-12.json: summary says 'at least 3,609,505' but the page gives the figure without that qualifier. Not in this reviewer's assignment; left unchanged.", "priority": "high"}
+ ],
+ "failed_sites": ["www.cverc.org.cn"],
+ "notes": "node scripts/build.mjs --check failed with 1 error, in an event outside this assignment (yonsei-university-suspected-ransomware-2026-12); none of the 3 assigned events produced the error. One first command was refused by the worker guard (expansion inside double quotes) and was replaced by separate plain commands."
+}

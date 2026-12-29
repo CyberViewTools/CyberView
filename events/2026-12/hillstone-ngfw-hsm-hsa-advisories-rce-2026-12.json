@@ -1,54 +1,132 @@
 {
- "id": "hillstone-ngfw-hsm-hsa-advisories-rce-2026-12",
- "title": "Hillstone fixes flaws in firewall, security management and audit products, some allowing remote code execution",
- "category": "vuln",
- "severity": 2,
- "status": "confirmed",
- "date": "2026-12-29",
- "date_note": "Date is the publication day of Hillstone's advisories and the GovCERT.HK alert (29 December 2026).",
- "time_basis": "published",
- "org": "Hillstone Networks",
- "country": "Hong Kong",
- "city": "Hong Kong",
- "lat": 22.32,
- "lng": 114.17,
- "pin_type": "agency",
- "geo_basis": "agency",
- "actor": "",
- "impact": "",
- "attack": [],
- "products": ["Hillstone NGFW", "Hillstone Security Management Platform (HSM)", "Hillstone Log Audit Platform (HSA)", "Hillstone iSource", "Hillstone Operation Security Gateway"],
- "tags": ["rce"],
- "cves": ["CVE-2026-50229"],
- "summary": "Hillstone Networks published security advisories on 29 December for firewall, management, log audit, security operations and bastion host products. According to the vendor, some flaws let attackers who are not logged in run code on its HSM, HSA and iSource platforms, while NGFW versions before 5.5R6 allow authentication bypass and file reading. GovCERT.HK says exploitation could lead to remote code execution and information disclosure, and patches are available.",
- "plain": "Security company Hillstone has released fixes for flaws in its firewalls and management products. The company says some could let an outsider take control without logging in.",
- "exec": "Hillstone says some flaws in its security products allow code execution without a login; GovCERT.HK urges immediate action.",
- "action": "GovCERT.HK advises acting immediately. Hillstone's fixes: NGFW 5.5R6, HSM 5.7.1, HSA 2.25.0, iSource R16P4; for the bastion host, install the command injection fix package 261029.",
- "validation": {
-  "checked_at": "2026-12-29T09:02:27Z",
-  "state": "primary",
-  "note": "Read Hillstone's own advisories and GovCERT.HK alert A26-12-60. Two searches found no independent report. CVE-2026-50229 is the Apache Tomcat XSS covered by one of the advisories."
- },
- "source_tier": "primary",
- "sources": [
-  {"name": "Hillstone Networks", "url": "https://www.hillstonenet.com.cn/security-notification/2026/12/29/sswkaqglptwsqycmlzxld/", "published": "2026-12-29"},
-  {"name": "GovCERT.HK", "url": "https://www.govcert.gov.hk/en/alerts_detail.php?id=2281", "published": "2026-12-29"},
-  {"name": "Hillstone Networks", "url": "https://www.hillstonenet.com.cn/security-notification/2026/12/29/sswkhsajqtwzjsqlzrxrjbdmzxld/", "published": "2026-12-29"},
-  {"name": "Hillstone Networks", "url": "https://www.hillstonenet.com.cn/security-notification/2026/12/29/sswkzyisourcegmdfwwsqmlzxld/", "published": "2026-12-29"},
-  {"name": "Hillstone Networks", "url": "https://www.hillstonenet.com.cn/security-notification/2026/12/29/sswkzyisourcersyncnmkxdsrwmlzxld/", "published": "2026-12-29"},
-  {"name": "Hillstone Networks", "url": "https://www.hillstonenet.com.cn/security-notification/2026/12/29/sswkngfwwebglmcookiewzrzrgld/", "published": "2026-12-29"},
-  {"name": "Hillstone Networks", "url": "https://www.hillstonenet.com.cn/security-notification/2026/12/29/sswkngfwlocalefilejkrywjdqld/", "published": "2026-12-29"},
-  {"name": "Hillstone Networks", "url": "https://www.hillstonenet.com.cn/security-notification/2026/12/29/sswkbljmmbfgnsftpmmmlzrld/", "published": "2026-12-29"},
-  {"name": "Hillstone Networks", "url": "https://www.hillstonenet.com.cn/security-notification/2026/12/29/sswkbljsjwjbfgnsftpmmmlzrld/", "published": "2026-12-29"},
-  {"name": "Hillstone Networks", "url": "https://www.hillstonenet.com.cn/security-notification/2026/12/29/sswkhsawlpzdnszdhhzrmlzxld/", "published": "2026-12-29"},
-  {"name": "Hillstone Networks", "url": "https://www.hillstonenet.com.cn/security-notification/2026/12/29/sswkhsasftpfgdsrwmlzxld/", "published": "2026-12-29"},
-  {"name": "Hillstone Networks", "url": "https://www.hillstonenet.com.cn/security-notification/2026/12/29/sswkaqglptsdapachetomcatxssldcve-2026-50229yx/", "published": "2026-12-29"}
- ],
- "evidence": [
-  {"url": "https://www.hillstonenet.com.cn/security-notification/2026/12/29/sswkbljmmbfgnsftpmmmlzrld/", "quote": "命令注入修复包–261029"}
- ],
- "sectors": {"values": ["cross-sector"], "basis": "inferred"},
- "surface": {"value": "edge-appliance", "basis": "inferred"},
- "first_seen": "2026-12-29T09:02:27Z",
- "updated_at": "2026-12-29T09:02:27Z"
+  "title": "Hillstone fixes flaws in firewall, security management and audit products, some allowing remote code execution",
+  "category": "vuln",
+  "severity": 2,
+  "status": "confirmed",
+  "date": "2026-12-29",
+  "date_note": "Date is the publication day of Hillstone's advisories and the GovCERT.HK alert (29 December 2026).",
+  "time_basis": "published",
+  "org": "Hillstone Networks",
+  "country": "Hong Kong",
+  "city": "Hong Kong",
+  "lat": 22.32,
+  "lng": 114.17,
+  "pin_type": "agency",
+  "geo_basis": "agency",
+  "actor": "",
+  "impact": "",
+  "attack": [],
+  "products": [
+    "Hillstone NGFW",
+    "Hillstone Security Management Platform (HSM)",
+    "Hillstone Log Audit Platform (HSA)",
+    "Hillstone iSource",
+    "Hillstone Operation Security Gateway"
+  ],
+  "tags": [
+    "rce"
+  ],
+  "cves": [
+    "CVE-2026-50229"
+  ],
+  "summary": "Hillstone Networks published security advisories on 29 December for firewall, management, log audit, security operations and bastion host products. According to the vendor, some flaws let attackers who are not logged in run code on its HSM, HSA and iSource platforms, while NGFW versions before 5.5R6 allow authentication bypass and file reading. GovCERT.HK says exploitation could lead to remote code execution and information disclosure, and patches are available.",
+  "plain": "Security company Hillstone has released fixes for flaws in its firewalls and management products. The company says some could let an outsider take control without logging in.",
+  "exec": "Hillstone says some flaws in its security products allow code execution without a login; GovCERT.HK urges immediate action.",
+  "action": "GovCERT.HK advises acting immediately. Hillstone's fixes: NGFW 5.5R6, HSM 5.7.1, HSA 2.25.0, iSource R16P4; for the bastion host, install the command injection fix package 261029.",
+  "validation": {
+    "checked_at": "2026-12-29T09:02:27Z",
+    "state": "primary",
+    "note": "Read Hillstone's own advisories and GovCERT.HK alert A26-12-60. Two searches found no independent report. CVE-2026-50229 is the Apache Tomcat XSS covered by one of the advisories."
+  },
+  "source_tier": "primary",
+  "sources": [
+    {
+      "name": "Hillstone Networks",
+      "url": "https://www.hillstonenet.com.cn/security-notification/2026/12/29/sswkaqglptwsqycmlzxld/",
+      "published": "2026-12-29"
+    },
+    {
+      "name": "GovCERT.HK",
+      "url": "https://www.govcert.gov.hk/en/alerts_detail.php?id=2281",
+      "published": "2026-12-29"
+    },
+    {
+      "name": "Hillstone Networks",
+      "url": "https://www.hillstonenet.com.cn/security-notification/2026/12/29/sswkhsajqtwzjsqlzrxrjbdmzxld/",
+      "published": "2026-12-29"
+    },
+    {
+      "name": "Hillstone Networks",
+      "url": "https://www.hillstonenet.com.cn/security-notification/2026/12/29/sswkzyisourcegmdfwwsqmlzxld/",
+      "published": "2026-12-29"
+    },
+    {
+      "name": "Hillstone Networks",
+      "url": "https://www.hillstonenet.com.cn/security-notification/2026/12/29/sswkzyisourcersyncnmkxdsrwmlzxld/",
+      "published": "2026-12-29"
+    },
+    {
+      "name": "Hillstone Networks",
+      "url": "https://www.hillstonenet.com.cn/security-notification/2026/12/29/sswkngfwwebglmcookiewzrzrgld/",
+      "published": "2026-12-29"
+    },
+    {
+      "name": "Hillstone Networks",
+      "url": "https://www.hillstonenet.com.cn/security-notification/2026/12/29/sswkngfwlocalefilejkrywjdqld/",
+      "published": "2026-12-29"
+    },
+    {
+      "name": "Hillstone Networks",
+      "url": "https://www.hillstonenet.com.cn/security-notification/2026/12/29/sswkbljmmbfgnsftpmmmlzrld/",
+      "published": "2026-12-29"
+    },
+    {
+      "name": "Hillstone Networks",
+      "url": "https://www.hillstonenet.com.cn/security-notification/2026/12/29/sswkbljsjwjbfgnsftpmmmlzrld/",
+      "published": "2026-12-29"
+    },
+    {
+      "name": "Hillstone Networks",
+      "url": "https://www.hillstonenet.com.cn/security-notification/2026/12/29/sswkhsawlpzdnszdhhzrmlzxld/",
+      "published": "2026-12-29"
+    },
+    {
+      "name": "Hillstone Networks",
+      "url": "https://www.hillstonenet.com.cn/security-notification/2026/12/29/sswkhsasftpfgdsrwmlzxld/",
+      "published": "2026-12-29"
+    },
+    {
+      "name": "Hillstone Networks",
+      "url": "https://www.hillstonenet.com.cn/security-notification/2026/12/29/sswkaqglptsdapachetomcatxssldcve-2026-50229yx/",
+      "published": "2026-12-29"
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://www.hillstonenet.com.cn/security-notification/2026/12/29/sswkbljmmbfgnsftpmmmlzrld/",
+      "quote": "命令注入修复包–261029"
+    }
+  ],
+  "sectors": {
+    "values": [
+      "cross-sector"
+    ],
+    "basis": "inferred"
+  },
+  "surface": {
+    "value": "edge-appliance",
+    "basis": "inferred"
+  },
+  "first_seen": "2026-12-29T09:02:27Z",
+  "updated_at": "2026-12-29T09:02:27Z",
+  "review": {
+    "state": "passed",
+    "at": "2026-12-29T09:10:20Z",
+    "first_at": "2026-12-29T09:10:20Z",
+    "note": "date, no-login RCE on HSM, HSA and iSource, NGFW bypass and file read, fixed versions, bastion fix package and status compared with the Hillstone advisories and GovCERT.HK alert A26-12-60.",
+    "flags": [
+      "no-cve-meta"
+    ]
+  },
+  "qa_checked_at": "2026-12-29T09:10:20Z"
 }

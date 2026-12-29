@@ -1,5 +1,5 @@
 {
-  "title": "Ansible Galaxy offline after incident; researchers report zero-day and code seeking GitHub tokens",
+  "title": "Ansible Galaxy offline after breach; Lava says public logs exposed Galaxy and GitHub tokens",
   "date": "2026-12-26",
   "date_note": "Day the Ansible Community's forum notice was posted and Lava says it discovered the compromise; the notice shows an update on December 28. Lava says the attack took place on December 7.",
   "category": "incident",
@@ -24,8 +24,8 @@
   "geo_basis": "headquarters of Red Hat, Ansible's sponsor",
   "pin_type": "hq",
   "actor": "",
-  "summary": "The Ansible Community says Galaxy is offline after a security incident, with credentials rotated and sessions ended. Lava reports a zero-day attack on December 7. StepSecurity found 14 uploads that day that ran code in Galaxy's import worker, targeting Galaxy's credentials and users' GitHub OAuth tokens; Red Hat disabled the abused step December 27. Token theft is not established, The Hacker News reports, nor is any collection change, StepSecurity says.",
-  "plain": "The official library for sharing Ansible automation code is offline after a security incident. Planted code reportedly sought users' GitHub access tokens; nothing published shows any were taken.",
+  "summary": "The Ansible Community says Galaxy is offline after a security incident, with credentials rotated and sessions ended. Lava says a December 7 zero-day attack obtained administrator credentials, and public import logs exposed 31 Galaxy API tokens and 62 GitHub user tokens. StepSecurity found 14 uploads that day with code targeting users' GitHub OAuth tokens, and says no collection change is established. Red Hat disabled the abused step December 27.",
+  "plain": "The official library for sharing Ansible automation code is offline after a security incident. Researchers at Lava say access tokens, including users' GitHub tokens, were exposed in public logs.",
   "exec": "Lava says the compromise raises the risk of malicious updates being distributed through trusted Ansible collections.",
   "action": "StepSecurity advises GitHub sign-in users to revoke the Ansible Galaxy app and publishers to rotate Galaxy API tokens; self-hosted galaxy_ng users should set run_ansible_doc = False. Lava advises checking collections downloaded since December 7 against saved copies or checksums.",
   "attack": [],
@@ -34,7 +34,8 @@
   ],
   "tags": [
     "zero-day",
-    "malware"
+    "malware",
+    "data-breach"
   ],
   "cves": [],
   "sources": [
@@ -47,6 +48,11 @@
       "name": "Lava",
       "url": "https://lava.security/blog/ansible-galaxy-compromise",
       "published": "2026-12-28"
+    },
+    {
+      "name": "Lava",
+      "url": "https://lava.security/blog/ansible-galaxy-zero-day-breach",
+      "published": "2026-12-29"
     },
     {
       "name": "StepSecurity",
@@ -62,12 +68,17 @@
       "name": "RedesZone",
       "url": "https://www.redeszone.net/noticias/seguridad/ansible-galaxy-ataque-tokens-github/",
       "published": "2026-12-29"
+    },
+    {
+      "name": "Tom's Hardware Italia",
+      "url": "https://www.tomshw.it/hardware/red-hat-sospende-ansible-galaxy-dopo-un-attacco-informatico",
+      "published": "2026-12-29"
     }
   ],
   "evidence": [
     {
-      "url": "https://thehackernews.com/2026/12/hackers-breached-ansible-galaxy-and.html",
-      "quote": "Nothing published so far establishes that any token was taken or used."
+      "url": "https://lava.security/blog/ansible-galaxy-zero-day-breach",
+      "quote": "In total, the logs exposed 31 Galaxy API tokens, 62 GitHub user tokens, the production database password,"
     },
     {
       "url": "https://lava.security/blog/ansible-galaxy-compromise",
@@ -81,11 +92,11 @@
   "source_tier": "primary",
   "validation": {
     "state": "corroborated",
-    "checked_at": "2026-12-29T12:47:57Z",
-    "note": "The Ansible Community forum notice and Lava both state a security incident affecting Galaxy. The zero-day comes from Lava; the 14 uploads, targeted tokens and Red Hat's change come from StepSecurity's investigation."
+    "checked_at": "2026-12-29T13:23:24Z",
+    "note": "The Ansible Community forum notice and Lava both state a security incident affecting Galaxy. The zero-day, administrator credentials and exposed token counts come from Lava; the 14 uploads and collection finding come from StepSecurity."
   },
   "first_seen": "2026-12-28T18:23:36Z",
-  "updated_at": "2026-12-29T12:47:57Z",
+  "updated_at": "2026-12-29T13:23:24Z",
   "review": {
     "state": "passed",
     "at": "2026-12-29T12:55:42Z",

@@ -1,0 +1,41 @@
+{
+  "job": "analyst-1",
+  "started_at": "2026-12-29T13:55:08Z",
+  "finished_at": "2026-12-29T13:57:30Z",
+  "model": "claude-opus-5-6",
+  "searches": [
+    "MikoPBX CVE-2026-160790 path traversal exploited fix release security advisory",
+    "MikoPBX firewall web interface restrict access network filter documentation fail2ban nginx logs",
+    "MikoPBX documentation system logs nginx access log view download",
+    "MikoPBX GHSA-29cw-5q24-xq86 OR GHSA-v6rc-m82g-g2hx unauthenticated call recordings CDR CVE",
+    "MikoPBX CVE-2026-160790 in Russian, with the FSTEC vulnerability database and NKTsKI",
+    "MikoPBX CVE-2026-160790 national CERT advisory alert",
+    "MikoPBX release notes 2026.11.1 changelog security"
+  ],
+  "pages_read": [
+    {"url": "https://www.vulncheck.com/advisories/mikopbx-2026.11.1-unauthenticated-path-traversal-via-cdr-v2-playback-endpoint", "title": "VulnCheck advisory for CVE-2026-160790", "used_in": "open lead"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160790", "title": "CVE Program record for CVE-2026-160790", "used_in": "open lead"},
+    {"url": "https://dailysecurityreview.com/resources/mikopbx-file-read-flaw-exploited-with-no-stable-fix-available/", "title": "Daily Security Review on the MikoPBX file-read flaw", "used_in": "open lead"},
+    {"url": "https://securityonline.info/mikopbx-vulnerability-cve-2026-160790/", "title": "SecurityOnline on CVE-2026-160790", "used_in": "open lead"},
+    {"url": "https://cve.cat/CVE-2026-160790/", "title": "cve.cat entry for CVE-2026-160790", "used_in": ""},
+    {"url": "https://docs.mikopbx.com/mikopbx/english/other/changelog", "title": "MikoPBX changelog", "used_in": "open lead"},
+    {"url": "https://docs.mikopbx.com/mikopbx/english/other/changelog/mikopbx-2026.11.1", "title": "MikoPBX changelog address for 2026.11.1 (returned the general changelog)", "used_in": ""},
+    {"url": "https://docs.mikopbx.com/mikopbx/llms.txt", "title": "MikoPBX documentation index", "used_in": ""},
+    {"url": "https://docs.mikopbx.com/mikopbx/english/security/guide", "title": "MikoPBX security guide", "used_in": "open lead"},
+    {"url": "https://docs.mikopbx.com/mikopbx/english/readme/security", "title": "Securing MikoPBX", "used_in": ""},
+    {"url": "https://docs.mikopbx.com/mikopbx/english/manual/connectivity/firewall", "title": "MikoPBX network firewall manual", "used_in": "open lead"},
+    {"url": "https://docs.mikopbx.com/mikopbx/english/manual/maintenance/system-diagnostic", "title": "MikoPBX system log manual", "used_in": "open lead"},
+    {"url": "https://releasealert.dev/github/mikopbx/Core", "title": "MikoPBX Core release list", "used_in": "open lead"}
+  ],
+  "added": [],
+  "updated": [],
+  "skipped": [
+    {"title": "CVE-2026-160790 MikoPBX file read through call-recording playback", "url": "https://www.vulncheck.com/advisories/mikopbx-2026.11.1-unauthenticated-path-traversal-via-cdr-v2-playback-endpoint", "reason": "No analysis written: neither a vendor advisory nor a government source could be read. GitHub refused the vendor's two related advisories, its fix commit, its releases and its advisory list (403). The vendor documentation that loads does not mention this flaw, and searches found no national CERT or CISA advisory."}
+  ],
+  "open_leads": [
+    {"title": "Write the CVE-2026-160790 analysis once a vendor or government source is readable", "url": "https://docs.mikopbx.com/mikopbx/english/other/changelog", "note": "Watch for a stable release after 2026.11.1 that contains the 23 December fix, or a CERT or CISA notice. Read so far: VulnCheck and the CVE record say all versions through 2026.11.1 let an unauthenticated attacker read files, including the configuration database with SIP trunk and extension credentials; VulnCheck first saw exploitation evidence on 19 December 2026. News reports on 29 December say the fix is only on the development branch, and the vendor changelog lists nothing newer than 2026.11.1 (16 December).", "priority": "high"},
+    {"title": "Defensive guidance from MikoPBX documentation for that analysis", "url": "https://docs.mikopbx.com/mikopbx/english/security/guide", "note": "General hardening advice, not specific to this flaw: allow WEB access only from the office subnet or VPN. In Docker bridge mode the built-in firewall and Fail2Ban do not protect the web interface. After a compromise: isolate, change SIP, web and SSH passwords, save logs, tell the telephony provider. Logs are under Maintenance, System log entries.", "priority": "medium"}
+  ],
+  "failed_sites": ["github.com (403 on five MikoPBX pages: two advisories, the fix commit, releases, advisory list)"],
+  "notes": "The 403 was treated as final and no other route to GitHub was tried. The CVE record names VulnCheck as the issuer, so it was not counted as a vendor or government source. The job prompt names model claude-opus-5-5, but this run used claude-opus-5-6, recorded above. Page facts come from the fetch tool's summaries. The worker guard refused the analyst.mjs check command (not on the worker script list), so that check was not run; there is no analysis file for it to check. The build check passed."
+}

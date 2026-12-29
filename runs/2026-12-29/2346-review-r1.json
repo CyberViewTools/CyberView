@@ -1,0 +1,28 @@
+{
+ "job": "review-r1",
+ "started_at": "2026-12-29T23:42:00Z",
+ "finished_at": "2026-12-29T23:46:30Z",
+ "model": "claude-sonnet-5-6",
+ "reviewed": [
+  {"id": "bentoml-dockerfile-injection-cve-2026-162158-2026-12", "verdict": "corrected", "note": "Stronger than the source: plain lacked attribution and added an unsupported description."},
+  {"id": "mercado-libre-stolen-card-fraud-43-charged-2026-12", "verdict": "passed", "note": "Matches the Ambito article."},
+  {"id": "needle-npm-multipart-field-injection-cve-2026-162144", "verdict": "passed", "note": "Matches the VulnCheck advisory and CVE record."}
+ ],
+ "searches": [],
+ "pages_read": [
+  {"url": "https://www.vulncheck.com/advisories/bentoml-1.3.10-through-1.4.40-command-injection-via-image-python-version", "title": "VulnCheck BentoML python_version advisory", "used_in": "bentoml-dockerfile-injection-cve-2026-162158-2026-12"},
+  {"url": "https://www.vulncheck.com/advisories/bentoml-1.4.31-and-1.4.36-through-1.4.40-dockerfile-instruction-injection-via-build-include", "title": "VulnCheck BentoML build_include advisory", "used_in": "bentoml-dockerfile-injection-cve-2026-162158-2026-12"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-162155", "title": "CVE-2026-162155 record", "used_in": "bentoml-dockerfile-injection-cve-2026-162158-2026-12"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-162157", "title": "CVE-2026-162157 record", "used_in": "bentoml-dockerfile-injection-cve-2026-162158-2026-12"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-162158", "title": "CVE-2026-162158 record", "used_in": "bentoml-dockerfile-injection-cve-2026-162158-2026-12"},
+  {"url": "https://www.ambito.com/informacion-general/mercado-libre-sufrio-un-ciberfraude-100-millones-y-hay-43-imputados-n6360751", "title": "Ambito: Mercado Libre card fraud", "used_in": "mercado-libre-stolen-card-fraud-43-charged-2026-12"},
+  {"url": "https://www.vulncheck.com/advisories/needle-3.5.2-before-3.5.3-and-4.0.0-before-4.0.1-multipart-field-injection", "title": "VulnCheck needle advisory", "used_in": "needle-npm-multipart-field-injection-cve-2026-162144"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-162144", "title": "CVE-2026-162144 record", "used_in": "needle-npm-multipart-field-injection-cve-2026-162144"}
+ ],
+ "added": [],
+ "updated": ["bentoml-dockerfile-injection-cve-2026-162158-2026-12"],
+ "skipped": [],
+ "open_leads": [],
+ "failed_sites": [],
+ "notes": "The first combined shell command was refused by the worker guard (expansion inside double quotes); it was not retried and the reads were run as separate plain node calls. started_at is approximate. build.mjs --check passed with hygiene warnings, none naming the assigned events in the lines shown."
+}

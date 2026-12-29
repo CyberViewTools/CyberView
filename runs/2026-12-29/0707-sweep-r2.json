@@ -1,0 +1,70 @@
+{
+  "job": "sweep-r2",
+  "started_at": "2026-12-29T07:07:22Z",
+  "finished_at": "2026-12-29T07:08:57Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "authentik outpost authentication bypass vulnerability advisory CVE December 2026",
+    "goauthentik security advisory proxy outpost auth bypass proof-of-concept GHSA 2026",
+    "Convex Auth phone number injection vulnerability advisory 2026",
+    "CVE-2026-160086 authentik proof-of-concept exploit github public",
+    "\"CWE-79\" phishing proof-of-concept page XSS exploit December 2026 advisory",
+    "Convex statement Convex Auth v1 account takeover phone sign-in upgrade 0.0.99 notice stack.convex.dev"
+  ],
+  "pages_read": [
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-159417",
+      "title": "CVE Program record CVE-2026-159417",
+      "used_in": ""
+    },
+    {
+      "url": "https://www.vulncheck.com/advisories/convex-auth-before-0.0.99-account-takeover-via-phone-sign-in-provider",
+      "title": "VulnCheck: Convex Auth before 0.0.99 account takeover",
+      "used_in": ""
+    },
+    {
+      "url": "https://corgea.com/advisories/vulnerabilities/GHSA-v5f6-vr9p-5pr6",
+      "title": "Convex Auth v1: Account takeover with phone sign-in",
+      "used_in": ""
+    },
+    {
+      "url": "https://www.rescana.com/post/convex-auth-account-takeover-phone-sign-in-verification-code-brute-force-upgrade-now",
+      "title": "Rescana: Convex Auth account takeover",
+      "used_in": ""
+    }
+  ],
+  "added": [],
+  "updated": [],
+  "skipped": [
+    {
+      "title": "Goauthentik Outpost Auth Bypass PoC exploit",
+      "url": "https://sploitus.com/exploit?id=40297210-B724-5D80-AE1F-BC2B7DD91BA5",
+      "reason": "already on file: authentik-nginx-forward-auth-bypass-cve-2026-160086-2026-12 (confirmed, corroborated); no readable page confirmed a public PoC for it, so not updated"
+    },
+    {
+      "title": "Convex Auth phone sign-in account takeover (CVE-2026-159417)",
+      "url": "https://corgea.com/advisories/vulnerabilities/GHSA-v5f6-vr9p-5pr6",
+      "reason": "older than the map window: the vendor advisory is dated in early to mid December (Rescana says 2 December, Corgea says 14 December); the CVE record of 24 December is not the disclosure"
+    },
+    {
+      "title": "CWE-79 Phishing Proof-of-Concept Page exploit",
+      "url": "https://sploitus.com/exploit?id=68FF5B41-7EA1-5501-9FA7-D7B81B209E29",
+      "reason": "could not confirm: only source refuses automated readers, no product or CVE named, one search found no second source"
+    }
+  ],
+  "open_leads": [
+    {
+      "title": "Public PoC for authentik CVE-2026-160086",
+      "url": "https://docs.goauthentik.io/security/advisories/GHSA-55mc-jpww-xm3p/",
+      "note": "A search summary said a Mend/vulners listing shows a public exploit dated 27 December; vulners refuses automated readers, so not confirmed. Add poc-public only when a readable page shows exploit code.",
+      "priority": 2
+    }
+  ],
+  "failed_sites": [
+    "sploitus.com (refuses automated readers, not opened)",
+    "github.com/convex/convex-auth/security/advisories/GHSA-v5f6-vr9p-5pr6 (403, not retried)"
+  ],
+  "notes": "Both assigned stories closed. build.mjs --check passed with hygiene warnings only, none on files from this run.",
+  "worker_role": "researcher",
+  "worker_model": "sonnet"
+}

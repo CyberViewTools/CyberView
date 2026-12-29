@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-28T11:15:45Z",
+ "generated_at": "2026-12-29T12:08:00Z",
  "items": [
   {
    "event_id": "dotnet-aspnet-cve-2026-142748-ncsc-warning-2026-12",
@@ -12,34 +12,34 @@
   {
    "event_id": "china-payment-firms-ai-assisted-direct-bank-link-breach-2026-12",
    "basis": "stated",
-   "direct": ["Hackers using AI broke into settlement accounts at more than 50 Chinese payment firms, and some corporate accounts lost several million yuan, Caixin reports (stated)."],
-   "downstream": ["Kingdee told customers to power off bank-link servers, NBD reports (stated).", "Some banks are tightening payment controls, Bloomberg says (stated).", "Merchants and suppliers paid through these links may see delayed settlement (inferred)."],
+   "direct": ["China's public security ministry warned that hackers using AI breached payment institutions' bank links and stole some companies' funds, Jiemian reports (stated)."],
+   "downstream": ["Shenzhen's financial regulator told banks and payment firms to tighten monitoring, Shenzhen Commercial Daily reports (stated).", "Merchants and suppliers paid through these links may see delayed settlement (inferred)."],
    "watch_for": ["Night or holiday transfers sent from finance software", "Regulators or software makers naming affected products"],
    "who_should_care": ["Companies in China that pay through direct bank links", "Payment institutions and finance software vendors", "Foreign firms with Chinese subsidiaries"]
   },
   {
+   "event_id": "citrix-endpoint-management-cloud-data-theft-2026-12",
+   "basis": "stated",
+   "direct": ["Citrix says an attacker copied customer data from its Endpoint Management cloud service, The Hacker News reports (stated)."],
+   "downstream": ["Citrix advises all customers of the cloud service to replace every credential configured through it and renew certificates (stated).", "Exploits of the same Apache Axis flaw were observed against XenMobile servers without the mitigation (stated).", "Credentials stored in the service could open other company systems until they are replaced (inferred)."],
+   "watch_for": ["Devices or accounts you do not recognize since Dec 24", "Citrix saying how many customers are affected"],
+   "who_should_care": ["Citrix Endpoint Management cloud customers", "Teams that run their own XenMobile Server", "Organizations that manage staff phones and tablets with it"]
+  },
+  {
    "event_id": "papercut-ng-mf-targeted-exploitation-internet-servers-2026-12",
    "basis": "stated",
-   "direct": ["PaperCut says internet-reachable NG and MF print servers are being exploited in targeted attacks; its fix is scheduled for Dec 29, Australian Eastern time (stated)."],
-   "downstream": ["There is no backport to version 24 or earlier (stated).", "Organizations that take servers offline may lose some print services until they update (inferred)."],
-   "watch_for": ["Versions 26.0.8 and 25.0.15 being released", "Signs of compromise on servers that were reachable from the internet"],
-   "who_should_care": ["Organizations that run PaperCut NG or MF, above all on servers reachable from the internet", "IT providers that manage print servers"]
+   "direct": ["PaperCut released versions 26.0.8 and 25.0.15 to fix seven flaws after a small number of attacks on print servers reachable from the internet (stated)."],
+   "downstream": ["Version 24 or earlier gets no fix, so those users need to move to 26.0.8 (stated).", "Servers that were exposed before the fix may already be compromised and need checking (inferred)."],
+   "watch_for": ["Signs of compromise on servers that were reachable from the internet", "Old versions still running at schools, offices and branches"],
+   "who_should_care": ["Organizations that run PaperCut NG or MF", "IT providers that manage print servers"]
   },
   {
-   "event_id": "blackboard-lms-offline-security-incident-2026-12",
+   "event_id": "halopsa-halo2shell-unauth-rce-hosted-offline-2026-12",
    "basis": "stated",
-   "direct": ["Blackboard reported unauthorized access after taking its learning platform offline on Dec 26; restoration for most customers began on Dec 27 (stated)."],
-   "downstream": ["It believes an isolated subset of customers is impacted, and some must change configurations (stated).", "Universities in Spain told students of access problems, Escudo Digital reports (stated).", "Schools with holiday or January courses may need to move deadlines (inferred)."],
-   "watch_for": ["Direct notices from Blackboard to customers", "Blackboard saying what data was accessed", "Fake password reset messages that use its name"],
-   "who_should_care": ["Schools, universities and training providers that use Blackboard", "Their students and staff"]
-  },
-  {
-   "event_id": "ecuador-registro-civil-cyberattack-2026-12",
-   "basis": "stated",
-   "direct": ["Ecuador's Civil Registry says a cyberattack on Dec 26 halted the issuing of ID cards and passports (stated)."],
-   "downstream": ["Expired ID cards stay valid until Jan 31, and birth and death registrations continue (stated).", "Travellers and people who need a new ID for a bank or a contract may face delays (inferred)."],
-   "watch_for": ["The registry saying whether citizens' data was accessed", "Fake offers to obtain or speed up a passport"],
-   "who_should_care": ["People in Ecuador who need an ID card or passport", "Banks, notaries and employers that check identity there", "Airlines and consulates"]
+   "direct": ["Halo reports exploitation of a HaloPSA flaw on some unpatched self-hosted servers; Huntress says the public exploit needs no login (stated)."],
+   "downstream": ["Halo took its hosted service offline on Dec 27 and reports no evidence of compromise on patched hosted systems (stated).", "A service provider's HaloPSA server can hold details of many client networks, so one break-in could expose others (inferred)."],
+   "watch_for": ["Self-hosted servers older than version 2.250.115", "Tickets or programs on the server that nobody created"],
+   "who_should_care": ["Managed service providers and IT teams that host HaloPSA themselves", "Their clients"]
   },
   {
    "event_id": "ivanti-cloud-itsm-suspended-security-incident-2026-12",
@@ -50,12 +50,28 @@
    "who_should_care": ["Ivanti cloud ITSM customers", "Microsoft Entra ID administrators", "Managed service providers"]
   },
   {
-   "event_id": "zerotier-intrusion-controller-keys-2026-12",
+   "event_id": "kakao-cloud-admin-account-takeover-data-leak-2026-12",
    "basis": "stated",
-   "direct": ["ZeroTier reports unauthorized access from Dec 18 to 22 and says hosted controller keys could have been accessed, though it has no evidence of this (stated)."],
-   "downstream": ["It asks customers to create new networks and reset multi-factor authentication (stated).", "Remote access that depends on ZeroTier may be interrupted while devices are moved (inferred)."],
-   "watch_for": ["Unfamiliar devices, administrators or settings on ZeroTier networks", "ZeroTier confirming whether keys or code were taken"],
-   "who_should_care": ["Customers whose networks use controllers hosted by ZeroTier", "Teams that use it for remote access"]
+   "direct": ["The operator of Kakao Cloud reports signs that an outsider took over an administrator account; email addresses, user names and passwords leaked (stated)."],
+   "downstream": ["There are signs that customers' access keys and secret keys leaked too (stated).", "The science ministry plans on-site inspections of hacked cloud firms (stated).", "Services built on the cloud could be entered with keys that are not replaced (inferred)."],
+   "watch_for": ["Accounts or cloud resources you did not create", "More Kakao Cloud customers giving notice of leaks", "Results of the ministry's inspections"],
+   "who_should_care": ["Kakao Cloud customers", "People who reuse the same password elsewhere", "Organizations that rely on Korean cloud providers"]
+  },
+  {
+   "event_id": "indonesia-dukcapil-siak-ransomware-2026-12",
+   "basis": "stated",
+   "direct": ["Indonesia's civil registration directorate says ransomware has hit old servers at several local offices and some support servers since Dec 24 (stated)."],
+   "downstream": ["446 of 514 regency and city offices were active again on Dec 29, with 68 still recovering, kumparanTEKNO reports (stated).", "Kuansing's agency reports ID card, family card and birth certificate services stopped since Dec 23 (stated).", "People who need new papers for a bank, school or trip may face delays (inferred)."],
+   "watch_for": ["The forensic result on whether population data leaked", "Fake offers to speed up an ID card"],
+   "who_should_care": ["People in Indonesia who need civil documents", "Banks and telecom firms that check identity there", "Local governments that run old servers"]
+  },
+  {
+   "event_id": "bng-bank-security-incident-municipal-benefit-payments-2026-12",
+   "basis": "stated",
+   "direct": ["A security incident at BNG Bank stopped some Dutch municipalities, including Oss and Raalte, from paying benefits, Security.NL reports (stated)."],
+   "downstream": ["BNG took certain systems out of use and did not expect recovery on Dec 29 (stated).", "Residents who depend on benefits may miss rent or bills at the turn of the month (inferred)."],
+   "watch_for": ["BNG saying whether there was unauthorized access", "Municipalities announcing emergency payments", "Fake messages that offer to release a benefit"],
+   "who_should_care": ["Dutch municipalities that pay through BNG", "Benefit recipients", "Landlords and utilities that may see late payments"]
   },
   {
    "event_id": "csg-forte-security-incident-payment-services-degraded-2026-12-17",
@@ -64,22 +80,6 @@
    "downstream": ["DC Water, Omaha's M.U.D., Greensboro, Orange County Utilities and Buckeye Broadband reported billing or payment disruption (stated).", "Utilities and towns may face late revenue and a backlog of payments in January (inferred)."],
    "watch_for": ["CSG saying whether customer data was compromised", "Fake late-payment notices"],
    "who_should_care": ["Utilities, local governments and telecom companies that use CSG or Forte", "Their customers"]
-  },
-  {
-   "event_id": "cambodia-banks-hacked-interbank-transfer-cap-2026-12",
-   "basis": "stated",
-   "direct": ["Cambodia's central bank governor says fraudsters took control of several banks' IT systems and moved money from customers' accounts (stated)."],
-   "downstream": ["Transfers between banks are capped at 2 million riel per transaction until Jan 8 (stated).", "Some banks are verifying transactions or suspending KHQR transfers (stated).", "Salaries, rent and supplier payments above the cap may be delayed or split (inferred)."],
-   "watch_for": ["The cap being extended past Jan 8", "Calls that offer to refund or unlock an account"],
-   "who_should_care": ["Bank customers and businesses in Cambodia", "Firms that pay staff or suppliers there", "Banks that connect to Cambodian partners"]
-  },
-  {
-   "event_id": "sompo-japan-i-entry-up-to-27-57-million-records-2026-12",
-   "basis": "stated",
-   "direct": ["Sompo Japan says up to 27.57 million records may have leaked from a contractor's survey system (stated)."],
-   "downstream": ["Up to 11.62 million of them include names, contacts, birth dates and policy numbers, Mynavi TECH+ reports (stated).", "Jaccs, Toho University and Curves also reported data exposed through the contractor, Scala Communications (stated).", "Callers who quote a real policy number could sound genuine to customers (inferred)."],
-   "watch_for": ["More clients of Scala's form service giving notice", "Calls or emails that quote insurance details"],
-   "who_should_care": ["Sompo Japan customers", "Organizations that collected forms through i-entry", "Insurers that use outside survey tools"]
   }
  ]
 }

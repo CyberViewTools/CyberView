@@ -1,0 +1,78 @@
+{
+  "title": "Perl's Email::MIME 1.955 fixes 11 flaws, some of which hide message content from filters",
+  "date": "2026-12-26",
+  "date_note": "Email::MIME 1.955 and the CPAN Security Group's advisory were both released on 26 December.",
+  "category": "vuln",
+  "status": "confirmed",
+  "severity": 2,
+  "summary": "The CPAN Security Group reported 11 CVEs in Email::MIME, a Perl library that parses, builds and modifies email messages, in versions before 1.955; some affect only later releases in that range. According to its advisory, flaws include ones that hide message parts from filters, add recipients to replies or forwards, or exhaust memory and processing power. One is an incomplete fix for CVE-2024-4140. Version 1.955 fixes them.",
+  "plain": "A building block that Perl programs use to handle email has flaws that could let content slip past filters or overload a system. Version 1.955 fixes them.",
+  "exec": "Perl systems that process email with Email::MIME, including filtering, may miss hidden content; version 1.955 fixes the flaws.",
+  "action": "The CVE Program record for CVE-2026-120616 advises upgrading to Email-MIME 1.955 or later.",
+  "org": "CPAN Security Group",
+  "actor": "",
+  "attack": [],
+  "products": [
+    "Email-MIME (Email::MIME) for Perl"
+  ],
+  "tags": [],
+  "cves": [
+    "CVE-2026-120363",
+    "CVE-2026-120603",
+    "CVE-2026-120604",
+    "CVE-2026-120605",
+    "CVE-2026-120606",
+    "CVE-2026-120607",
+    "CVE-2026-120608",
+    "CVE-2026-120609",
+    "CVE-2026-120610",
+    "CVE-2026-120615",
+    "CVE-2026-120616"
+  ],
+  "pin_type": "none",
+  "geo_basis": "no place stated in the sources read",
+  "sectors": {
+    "values": [
+      "cross-sector"
+    ],
+    "basis": "inferred"
+  },
+  "surface": {
+    "value": "unknown",
+    "basis": "inferred"
+  },
+  "sources": [
+    {
+      "name": "MetaCPAN (Email-MIME 1.955 release notes)",
+      "url": "https://metacpan.org/release/RJBS/Email-MIME-1.955/changes",
+      "published": "2026-12-26",
+      "read_depth": "full"
+    },
+    {
+      "name": "CPAN Security Group (oss-security)",
+      "url": "https://seclists.org/oss-sec/2026/q4/1352",
+      "published": "2026-12-26",
+      "read_depth": "full"
+    },
+    {
+      "name": "CVE Program (CVE-2026-120616)",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-120616",
+      "published": "2026-12-26",
+      "read_depth": "full"
+    }
+  ],
+  "validation": {
+    "state": "corroborated",
+    "checked_at": "2026-12-29T20:37:16Z",
+    "note": "The CPAN Security Group's advisory and the Email-MIME maintainer's release notes on MetaCPAN both state the security fixes in 1.955."
+  },
+  "source_tier": "primary",
+  "evidence": [
+    {
+      "url": "https://seclists.org/oss-sec/2026/q4/1352",
+      "quote": "Email-MIME versions before 1.955 for Perl (11 CVEs)"
+    }
+  ],
+  "first_seen": "2026-12-29T20:37:16Z",
+  "updated_at": "2026-12-29T20:37:16Z"
+}

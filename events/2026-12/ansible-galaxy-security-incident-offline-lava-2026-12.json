@@ -1,5 +1,5 @@
 {
-  "title": "Ansible takes Galaxy offline after security incident; Lava reports a zero-day compromise",
+  "title": "Ansible Galaxy offline after incident; Lava reports zero-day and code seeking GitHub tokens",
   "date": "2026-12-26",
   "date_note": "Day the Ansible Community's forum notice was posted and Lava says it discovered the compromise; the notice shows an update on December 28. Lava says the attack took place on December 7.",
   "category": "incident",
@@ -24,16 +24,17 @@
   "geo_basis": "headquarters of Red Hat, Ansible's sponsor",
   "pin_type": "hq",
   "actor": "",
-  "summary": "The Ansible Community says Ansible Community Galaxy is offline after a security incident, and that it rotated credentials and invalidated all Galaxy sessions. Security company Lava reports that an attacker exploited a zero-day flaw to compromise Galaxy's production infrastructure, and says the attack took place on December 7. Lava advises checking the integrity of collections downloaded since then.",
-  "plain": "The official library for sharing Ansible automation code is offline after a security incident. A security company, Lava, says an attacker broke into it using a previously unknown flaw.",
+  "summary": "The Ansible Community says Galaxy is offline after a security incident, and that it rotated credentials and ended all Galaxy sessions. Lava reports an attacker exploited a zero-day flaw, and dates the attack to December 7. The Hacker News reports that uploaded code ran on Galaxy's servers and queried its database for users' GitHub OAuth tokens, but nothing published establishes any token was taken or used.",
+  "plain": "The official library for sharing Ansible automation code is offline after a security incident. Planted code reportedly sought users' GitHub access tokens; nothing published shows any were taken.",
   "exec": "Lava says the compromise raises the risk of malicious updates being distributed through trusted Ansible collections.",
-  "action": "Lava advises keeping build logs and cached artifacts, and checking collections downloaded from Galaxy since December 7 against saved copies or recorded checksums; investigate any mismatch before running them again.",
+  "action": "Researchers advise anyone who has signed in to Galaxy with GitHub to revoke the Ansible Galaxy app's access; Lava advises checking collections downloaded since December 7 against saved copies or checksums.",
   "attack": [],
   "products": [
     "Ansible Galaxy"
   ],
   "tags": [
-    "zero-day"
+    "zero-day",
+    "malware"
   ],
   "cves": [],
   "sources": [
@@ -46,9 +47,18 @@
       "name": "Lava",
       "url": "https://lava.security/blog/ansible-galaxy-compromise",
       "published": "2026-12-28"
+    },
+    {
+      "name": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/hackers-breached-ansible-galaxy-and.html",
+      "published": "2026-12-29"
     }
   ],
   "evidence": [
+    {
+      "url": "https://thehackernews.com/2026/12/hackers-breached-ansible-galaxy-and.html",
+      "quote": "Nothing published so far establishes that any token was taken or used."
+    },
     {
       "url": "https://lava.security/blog/ansible-galaxy-compromise",
       "quote": "On December 26, 2026, Lava discovered that an attacker had exploited a zero-day vulnerability"
@@ -57,11 +67,11 @@
   "source_tier": "primary",
   "validation": {
     "state": "corroborated",
-    "checked_at": "2026-12-28T18:23:36Z",
-    "note": "The Ansible Community forum notice and Lava both state a security incident affecting Galaxy. The zero-day and the December 7 date come from Lava alone."
+    "checked_at": "2026-12-29T06:54:53Z",
+    "note": "The Ansible Community forum notice and Lava both state a security incident affecting Galaxy. The zero-day and the December 7 date come from Lava; the token-seeking code comes from The Hacker News, relaying Lava's investigation."
   },
   "first_seen": "2026-12-28T18:23:36Z",
-  "updated_at": "2026-12-28T18:32:46Z",
+  "updated_at": "2026-12-29T06:54:53Z",
   "review": {
     "state": "corrected",
     "at": "2026-12-28T18:32:53Z",

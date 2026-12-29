@@ -1,0 +1,41 @@
+{
+  "job": "analyst-1",
+  "started_at": "2026-12-29T18:08:13Z",
+  "finished_at": "2026-12-29T18:12:00Z",
+  "model": "claude-opus-5-6",
+  "searches": [
+    "CVE-2026-160778 HaloPSA kbarticle vote missing authorization VulnCheck advisory feedback configuration",
+    "MikoPBX CVE-2026-160790 CDR playback path traversal advisory fix release",
+    "MikoPBX GHSA-29cw-5q24-xq86 GHSA-v6rc-m82g-g2hx unauthenticated call recordings CDR CVE advisory",
+    "MikoPBX documentation firewall network filter web interface access",
+    "MikoPBX CVE-2026-160790 national CERT advisory",
+    "MikoPBX CDR playback fix release and forum search in Russian, December 2026"
+  ],
+  "pages_read": [
+    {"url": "https://status.haloservicesolutions.com/pages/incident/63ef45da7ee94905308a1a4a/6b318584f2a4d403d2308306", "title": "Halo status page incident", "used_in": "CVE-2026-160778"},
+    {"url": "https://www.usehalo.com/checking-for-a-halo2shell-exploit", "title": "Checking for a Halo2Shell exploit", "used_in": "CVE-2026-160778"},
+    {"url": "https://advisories.ncsc.nl/2026/ncsc-2026-0602.html", "title": "NCSC-2026-0602", "used_in": "CVE-2026-160778"},
+    {"url": "https://www.vulncheck.com/advisories/halopsa-2.250.115-and-beta-2.264.9-missing-authorization-via-knowledge-base-article-vote-in-api-kbarticle-vote", "title": "VulnCheck advisory, HaloPSA missing authorization", "used_in": "CVE-2026-160778"},
+    {"url": "https://www.huntress.com/blog/halo2shell-halopsa", "title": "Huntress on Halo2Shell", "used_in": "CVE-2026-160778"},
+    {"url": "https://fieldeffect.com/blog/halo2shell-could-compromise-windows-servers", "title": "Field Effect on Halo2Shell", "used_in": "CVE-2026-160778"},
+    {"url": "https://www.cve.org/CVERecord?id=CVE-2026-160778", "title": "CVE record (read through the CVE Program API)", "used_in": "CVE-2026-160778"},
+    {"url": "https://thehackernews.com/2026/12/halo-takes-its-entire-hosted-psa.html", "title": "The Hacker News on the Halo shutdown", "used_in": ""},
+    {"url": "https://blog.previdian.com/halo2shell-halopsa/", "title": "Previdian FAQ (does not cover this CVE)", "used_in": ""},
+    {"url": "https://www.vulncheck.com/advisories/mikopbx-2026.11.1-unauthenticated-path-traversal-via-cdr-v2-playback-endpoint", "title": "VulnCheck advisory, MikoPBX", "used_in": ""},
+    {"url": "https://www.cve.org/CVERecord?id=CVE-2026-160790", "title": "CVE record (read through the CVE Program API)", "used_in": ""},
+    {"url": "https://dailysecurityreview.com/resources/mikopbx-file-read-flaw-exploited-with-no-stable-fix-available/", "title": "Daily Security Review on MikoPBX", "used_in": ""},
+    {"url": "https://securityonline.info/mikopbx-vulnerability-cve-2026-160790/", "title": "SecurityOnline on MikoPBX", "used_in": ""},
+    {"url": "https://docs.mikopbx.com/mikopbx/v/english/manual/connectivity/firewall", "title": "MikoPBX firewall documentation", "used_in": ""}
+  ],
+  "added": ["CVE-2026-160778"],
+  "updated": [],
+  "skipped": [
+    {"title": "CVE-2026-160790 MikoPBX", "url": "https://www.vulncheck.com/advisories/mikopbx-2026.11.1-unauthenticated-path-traversal-via-cdr-v2-playback-endpoint", "reason": "No vendor or government source could be read. The GitHub advisory, commit and release pages of the project returned 403, and no government advisory was found. The vendor firewall documentation is not an advisory on this flaw, so it was not used to meet the source rule."}
+  ],
+  "open_leads": [
+    {"title": "CVE-2026-160790 MikoPBX: write the analysis when a vendor or government source loads", "url": "https://github.com/mikopbx/Core/releases", "note": "VulnCheck saw exploitation from 19 December 2026; all versions through 2026.11.1 are affected; fix commit on the develop branch dated 23 December; no stable release with the fix as of 29 December per Daily Security Review. Vendor documentation says a firewall rule can limit the WEB service by subnet, but in Docker bridge mode the built-in firewall does not protect the web interface.", "priority": "high"},
+    {"title": "Halo root cause analysis", "url": "https://status.haloservicesolutions.com/pages/incident/63ef45da7ee94905308a1a4a/6b318584f2a4d403d2308306", "note": "Promised on 28 December within 7 days. May name the feedback configuration behind CVE-2026-160778; refresh the analysis then.", "priority": "medium"}
+  ],
+  "failed_sites": ["github.com (403 on four MikoPBX pages)", "euvd.enisa.europa.eu (application did not load)", "vulnerabilities.ncsc.nl (page loads empty)"],
+  "notes": "The worker guard refused scripts/analyst.mjs check (not a worker script), so that check was not run (it was called twice, once for CVE-2026-160777 and once for CVE-2026-160778, and refused both times). The build check of step 4 passed; it lists analysis problems ahead of other warnings and showed none for CVE-2026-160778. The model field names claude-opus-5-6, the model that ran, not claude-opus-5-5 as in the job text. The search tool reported that a MikoPBX documentation page and some CVE aggregator pages carry text addressed to AI agents; it was ignored."
+}

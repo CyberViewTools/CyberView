@@ -1,0 +1,32 @@
+{
+ "job": "review-r2",
+ "started_at": "2026-12-29T18:07:23Z",
+ "finished_at": "2026-12-29T18:09:12Z",
+ "model": "claude-sonnet-5-6",
+ "searches": [],
+ "reviewed": [
+  {"id": "cse-italy-bank-it-supplier-attack-2026-12", "verdict": "corrected", "note": "Place: pin moved from Rome (country level) to San Lazzaro di Savena, where both sources place CSE."},
+  {"id": "gname-icann-breach-notice-abuse-reports-2026-12", "verdict": "passed", "note": "Title, notice date, deadline, figure, quotes and status match Domain Name Wire and Dark Web Informer."},
+  {"id": "rsync-daemon-auth-users-bypass-cve-2026-155834-2026-12", "verdict": "passed", "note": "Versions, ratings, conditions, date, advice and Debian status match the cited pages."},
+  {"id": "save-solend-solana-lending-exploit-10k-2026-12", "verdict": "passed", "note": "Date, figure, quote and paused or open functions match Crypto Economy."}
+ ],
+ "pages_read": [
+  {"url": "https://www.quotidiano.net/economia/attacco-hacker-al-consorzio-cse-bloccati-5-milioni-di-clienti-online-nibim10g", "title": "Attacco hacker al Consorzio Cse", "used_in": "cse-italy-bank-it-supplier-attack-2026-12"},
+  {"url": "https://www.pugliapress.org/2026/12/29/attacco-hacker-banche-natale-popolare-pugliese/", "title": "PugliaPress on the CSE attack", "used_in": "cse-italy-bank-it-supplier-attack-2026-12"},
+  {"url": "https://domainnamewire.com/2026/12/29/breach-notice-gname/", "title": "Domain Name Wire on the Gname breach notice", "used_in": "gname-icann-breach-notice-abuse-reports-2026-12"},
+  {"url": "https://darkwebinformer.com/icann-warns-registrar-gname-over-phishing-report-failures/", "title": "Dark Web Informer on the Gname breach notice", "used_in": "gname-icann-breach-notice-abuse-reports-2026-12"},
+  {"url": "https://rsync.samba.org/security.html", "title": "rsync security page", "used_in": "rsync-daemon-auth-users-bypass-cve-2026-155834-2026-12"},
+  {"url": "https://seclists.org/oss-sec/2026/q4/1377", "title": "rsync release announcement", "used_in": "rsync-daemon-auth-users-bypass-cve-2026-155834-2026-12"},
+  {"url": "https://security-tracker.debian.org/tracker/CVE-2026-155834", "title": "Debian tracker CVE-2026-155834", "used_in": "rsync-daemon-auth-users-bypass-cve-2026-155834-2026-12"},
+  {"url": "https://security-tracker.debian.org/tracker/CVE-2026-155835", "title": "Debian tracker CVE-2026-155835", "used_in": "rsync-daemon-auth-users-bypass-cve-2026-155834-2026-12"},
+  {"url": "https://crypto-economy.com/solana-lender-save-pauses-deposits/", "title": "Crypto Economy on the Save exploit", "used_in": "save-solend-solana-lending-exploit-10k-2026-12"}
+ ],
+ "added": [],
+ "updated": ["cse-italy-bank-it-supplier-attack-2026-12"],
+ "skipped": [],
+ "open_leads": [
+  {"title": "Check the restored CSE correction file from git history", "url": "", "note": "data/corrections/2026-12-29-cse-italy-bank-it-supplier-attack-2026-12.json already existed (15:18 review) and was overwritten by this run without being read. It was rewritten from that review's note, so its wording may differ from the original. The pin change is in the new file ending -pin.json.", "priority": "medium"}
+ ],
+ "failed_sites": ["www.icann.org compliance notice PDF for Gname: loaded as binary and the text could not be read"],
+ "notes": "started_at is the first clock reading of this run, not its true start. build.mjs --check first failed on one error in jt-banka-cyberattacks-online-banking-restricted-2026-12, outside this assignment and not changed by this run; a later check passed. The first rsync pass call crashed (ENOENT on another worker's temporary file) and succeeded on retry. Two calls were refused by the worker guard (expansion inside double quotes; redirection) and were reissued as plain script calls without those features."
+}

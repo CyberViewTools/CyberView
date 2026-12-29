@@ -1,0 +1,32 @@
+{
+ "job": "review-r1",
+ "started_at": "2026-12-29T15:06:00Z",
+ "finished_at": "2026-12-29T15:08:00Z",
+ "model": "claude-sonnet-5-6",
+ "reviewed": [
+  {"id": "socradar-netscaler-cve-2026-19490-mass-session-bypass-2026-12-24", "verdict": "passed", "note": "Date, figures, fixed versions, advice and evidence quotes match SOCRadar; flaw and exploitation checked with the CVE Program record and CSA Singapore. Only the first 100,000 of 106,107 characters of SOCRadar's page were read. Remaining flag no-cve-meta is for the feeds job."},
+  {"id": "predator-trial-athens-appeal-objections-witnesses-dilian-summons-2026-12", "verdict": "passed", "note": "Matches Tovima English, Naftemporiki and bankingnews.gr. date_note says 'Both pages' although three sources are dated 21 December; wording only, left as is."},
+  {"id": "brasil-bitcoin-suspicious-outflows-possible-hack-2026-12", "verdict": "passed", "note": "Company statement, figures, time and quotes match Livecoins, BitNotícias and DailyCoin."}
+ ],
+ "searches": [],
+ "pages_read": [
+  {"url": "https://socradar.io/blog/cve-2026-19490-netscaler-mass-exploitation/", "title": "SOCRadar CVE-2026-19490", "used_in": "socradar-netscaler-cve-2026-19490-mass-session-bypass-2026-12-24"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-19490", "title": "CVE Program record", "used_in": "socradar-netscaler-cve-2026-19490-mass-session-bypass-2026-12-24"},
+  {"url": "https://www.csa.gov.sg/alerts-and-advisories/alerts/al-2026-115/", "title": "CSA Singapore AL-2026-115", "used_in": "socradar-netscaler-cve-2026-19490-mass-session-bypass-2026-12-24"},
+  {"url": "https://www.naftemporiki.gr/english/2206215/greeces-spyware-trial-predator-export-licences-audio-message-and-former-intelligence-chiefs-refusal-to-answer-questions/", "title": "Naftemporiki", "used_in": "predator-trial-athens-appeal-objections-witnesses-dilian-summons-2026-12"},
+  {"url": "https://www.tovima.com/politics/predator-trial-resumes-as-defense-challenges-legality-of-case/", "title": "Tovima English, 21 December", "used_in": "predator-trial-athens-appeal-objections-witnesses-dilian-summons-2026-12"},
+  {"url": "https://www.tovima.com/politics/dendias-and-top-ministers-to-testify-in-greeces-predator-trial-in-january/", "title": "Tovima English, 28 December", "used_in": "predator-trial-athens-appeal-objections-witnesses-dilian-summons-2026-12"},
+  {"url": "https://www.bankingnews.gr/politiki/articles/918412/greeces-predator-spyware-trial-in-chaos-tears-courtroom-tension-and-surprise-summons-as-prosecutor-rejects-defense-objections", "title": "bankingnews.gr", "used_in": "predator-trial-athens-appeal-objections-witnesses-dilian-summons-2026-12"},
+  {"url": "https://livecoins.com.br/possivel-ataque-hacker-contra-corretora-brasil-bitcoin-leva-r-38-milhoes-em-cripto-da-empresa/", "title": "Livecoins", "used_in": "brasil-bitcoin-suspicious-outflows-possible-hack-2026-12"},
+  {"url": "https://bitnoticias.com.br/noticias/saida-suspeita-bitcoins-reservas-brasil-bitcoin/", "title": "BitNotícias", "used_in": "brasil-bitcoin-suspicious-outflows-possible-hack-2026-12"},
+  {"url": "https://dailycoin.com/brasil-bitcoin-wallets-flagged-4m-outflows-15-chains/", "title": "DailyCoin", "used_in": "brasil-bitcoin-suspicious-outflows-possible-hack-2026-12"}
+ ],
+ "added": [],
+ "updated": [],
+ "skipped": [],
+ "open_leads": [
+  {"title": "data/status.json has unresolved git conflict markers and fails the build", "url": "", "note": "node scripts/build.mjs --check stopped with 'status.json: not valid JSON'; line 2 is '<<<<<<< Updated upstream'. Reviewers may not edit this file; the dispatcher or owner must resolve it.", "priority": "high"}
+ ],
+ "failed_sites": [],
+ "notes": "All three verdicts written. build.mjs --check did NOT pass: 1 error, data/status.json is not valid JSON (git conflict markers), a file outside this job. The visible warnings shown did not include errors for the three assigned events, and validate.mjs found no problems in them. The cve.org page loaded empty; the CVE Program record was read through cveawg.mitre.org. One early command was refused by the worker guard (expansion inside double quotes) and was replaced by separate plain calls."
+}

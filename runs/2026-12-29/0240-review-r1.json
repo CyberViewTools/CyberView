@@ -1,0 +1,37 @@
+{
+  "job": "reviewer",
+  "started_at": "2026-12-29T02:37:00Z",
+  "finished_at": "2026-12-29T02:39:56Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "reviewed": [
+    {"id": "arangodb-foxx-jwt-critical-flaws-2026-12", "verdict": "corrected", "note": "Stronger than the source: a read-only user can trigger installed service code, not run any code; installing needs write access. Correction file added."},
+    {"id": "fujicco-online-shop-customer-records-leak-2026-12", "verdict": "passed", "note": "Figures, dates, evidence quotes and advice match the two sources."},
+    {"id": "w3c-internal-systems-intrusion-2026-12", "verdict": "passed", "note": "Figures, dates, attribution of advice and evidence quotes match the sources. Remaining flag no-cve-meta is left to the feeds job."}
+  ],
+  "pages_read": [
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-161268", "title": "CVE Program record CVE-2026-161268", "used_in": "arangodb-foxx-jwt-critical-flaws-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-161269", "title": "CVE Program record CVE-2026-161269", "used_in": "arangodb-foxx-jwt-critical-flaws-2026-12"},
+    {"url": "https://cybersecurity-jp.com/news/121736", "title": "Cybersecurity.com (Japan) on Fujicco", "used_in": "fujicco-online-shop-customer-records-leak-2026-12"},
+    {"url": "https://fintechgate.net/261158", "title": "Fintechgate on Fujicco", "used_in": "fujicco-online-shop-customer-records-leak-2026-12"},
+    {"url": "https://www.w3.org/blog/2026/security-incident-of-19-20-december-2026/", "title": "W3C incident notice", "used_in": "w3c-internal-systems-intrusion-2026-12"},
+    {"url": "https://status.w3.org/incidents/rldclvrkyfxb", "title": "W3C status page", "used_in": "w3c-internal-systems-intrusion-2026-12"},
+    {"url": "https://www.ithome.com/1/045/949.htm", "title": "IT Home on W3C", "used_in": "w3c-internal-systems-intrusion-2026-12"},
+    {"url": "https://thehackernews.com/2026/12/hacker-breaches-w3c-via-critical-html.html", "title": "The Hacker News on W3C", "used_in": "w3c-internal-systems-intrusion-2026-12"},
+    {"url": "https://brandefense.io/security-news/w3c-html-validator-breach-response/", "title": "Brandefense on W3C", "used_in": "w3c-internal-systems-intrusion-2026-12"},
+    {"url": "https://darkwebinformer.com/w3c-breached-through-critical-nu-html-checker-rce-flaw/", "title": "Dark Web Informer on W3C", "used_in": "w3c-internal-systems-intrusion-2026-12"},
+    {"url": "https://www.dailysecu.com/news/articleView.html?idxno=210461", "title": "Daily Security (Korea) on W3C", "used_in": "w3c-internal-systems-intrusion-2026-12"},
+    {"url": "https://www.it-administrator.de/W3C-gehackt-HTML-validator-einfallstor", "title": "IT-Administrator on W3C", "used_in": "w3c-internal-systems-intrusion-2026-12"},
+    {"url": "https://www.csoonline.com/article/4264889/w3cs-html-checker-checked-hackers-into-its-internal-network.html", "title": "CSO Online on W3C", "used_in": "w3c-internal-systems-intrusion-2026-12"},
+    {"url": "https://dailysecurityreview.com/cyber-security/w3c-breached-via-critical-nu-html-checker-flaw-hashes-copied/", "title": "Daily Security Review on W3C", "used_in": "w3c-internal-systems-intrusion-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-161211", "title": "CVE Program record CVE-2026-161211", "used_in": "w3c-internal-systems-intrusion-2026-12"}
+  ],
+  "added": [],
+  "updated": ["arangodb-foxx-jwt-critical-flaws-2026-12"],
+  "skipped": [],
+  "open_leads": [],
+  "failed_sites": [
+    "github.com/arangodb/arangodb/security/advisories (403 on GHSA-7qxq-9hwh-278c and GHSA-8v35-895w-232p; not retried or worked around)"
+  ],
+  "notes": "The worker guard refused one command (a Node version check with output redirection, run together with date); it was not retried in that form, and date was then run on its own. Page reads returned summaries and short quotations rather than full page text. Build check passed after the verdicts, then failed on a later run: events/2026-12/papercut-ng-mf-targeted-exploitation-internet-servers-2026-12.json, figure-no-evidence for 25 in action. That event is outside this assignment and was not changed; the three assigned events pass validate.mjs."
+}

@@ -1,0 +1,60 @@
+{
+  "title": "Perl's MIME-Lite fixes four flaws that can inject email headers or redirect mail",
+  "date": "2026-12-26",
+  "date_note": "The CPAN Security Group posted its advisory on 26 December; the 3.039 release notes are dated 25 December.",
+  "category": "vuln",
+  "status": "confirmed",
+  "severity": 2,
+  "summary": "The CPAN Security Group reported four flaws in MIME-Lite, a Perl email library, in versions before 3.039. They involve predictable message boundaries that can let an attacker inject MIME parts, header injection through line breaks, severe CPU use or a failed send from a crafted content type, and mail delivered to an address other than the one shown. Version 3.039 fixes them.",
+  "plain": "A widely shared building block that Perl programs use to send email has flaws that could let outsiders tamper with messages or send them to the wrong address. An update fixes them.",
+  "exec": "Applications that send email with Perl's MIME-Lite may allow tampered messages or misdirected mail until updated.",
+  "action": "The CPAN Security Group's advisory says to upgrade MIME-Lite to version 3.039 or later.",
+  "org": "CPAN Security Group",
+  "actor": "",
+  "attack": [],
+  "products": [
+    "MIME-Lite (MIME::Lite) for Perl"
+  ],
+  "tags": [],
+  "cves": [
+    "CVE-2026-118506",
+    "CVE-2026-118507",
+    "CVE-2026-118508",
+    "CVE-2026-118509"
+  ],
+  "pin_type": "none",
+  "geo_basis": "no place stated in the sources read",
+  "sectors": {
+    "values": [
+      "cross-sector"
+    ],
+    "basis": "inferred"
+  },
+  "surface": {
+    "value": "unknown",
+    "basis": "inferred"
+  },
+  "sources": [
+    {
+      "name": "CPAN Security Group (oss-security)",
+      "url": "https://seclists.org/oss-sec/2026/q4/1342",
+      "published": "2026-12-26",
+      "read_depth": "full"
+    },
+    {
+      "name": "MetaCPAN (MIME-Lite 3.039 release notes)",
+      "url": "https://metacpan.org/release/RJBS/MIME-Lite-3.039/changes",
+      "published": "2026-12-25",
+      "read_depth": "full"
+    }
+  ],
+  "validation": {
+    "state": "corroborated",
+    "checked_at": "2026-12-29T02:39:45Z",
+    "note": "The CPAN Security Group's advisory and the MIME-Lite release notes on MetaCPAN both state the flaws and the 3.039 fix."
+  },
+  "source_tier": "primary",
+  "evidence": [],
+  "first_seen": "2026-12-29T02:39:45Z",
+  "updated_at": "2026-12-29T02:39:45Z"
+}

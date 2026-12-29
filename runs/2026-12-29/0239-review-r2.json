@@ -1,0 +1,32 @@
+{
+  "job": "reviewer",
+  "started_at": "2026-12-29T02:33:00Z",
+  "finished_at": "2026-12-29T02:39:30Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "reviewed": [
+    {"id": "halopsa-halo2shell-unauth-rce-hosted-offline-2026-12", "verdict": "passed", "note": "Title, summary, action, date, severity 3, status, versions and quotes compared with the Halo status page, Huntress and the CVE record; the other three sources were also read."},
+    {"id": "arangodb-aardvark-javascript-flaws-cve-2026-161262-2026-12", "verdict": "corrected", "note": "Stronger than the source: exec now states the function-registration condition; action no longer limits the upgrade to self-hosted installs."},
+    {"id": "ahnlab-asec-ai-assisted-cloud-credential-attacks-2026-12", "verdict": "corrected", "note": "Plain restatement: summary now states that some attacks used no malware, which exec already said."}
+  ],
+  "pages_read": [
+    {"url": "https://status.haloservicesolutions.com/pages/incident/63ef45da7ee94905308a1a4a/6b318584f2a4d403d2308306", "title": "Halo Service Solutions status page", "used_in": "halopsa-halo2shell-unauth-rce-hosted-offline-2026-12"},
+    {"url": "https://www.huntress.com/blog/halo2shell-halopsa", "title": "Huntress: Halo2Shell", "used_in": "halopsa-halo2shell-unauth-rce-hosted-offline-2026-12"},
+    {"url": "https://thehackernews.com/2026/12/halo-takes-its-entire-hosted-psa.html", "title": "The Hacker News", "used_in": "halopsa-halo2shell-unauth-rce-hosted-offline-2026-12"},
+    {"url": "https://cybersecuritynews.com/halo2shell-zero-day-exploit/", "title": "Cyber Security News", "used_in": "halopsa-halo2shell-unauth-rce-hosted-offline-2026-12"},
+    {"url": "https://dailysecurityreview.com/resources/halopsa-restores-hosted-service-after-halo2shell-exploit-release/", "title": "Daily Security Review", "used_in": "halopsa-halo2shell-unauth-rce-hosted-offline-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160777", "title": "CVE-2026-160777", "used_in": "halopsa-halo2shell-unauth-rce-hosted-offline-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-161262", "title": "CVE-2026-161262", "used_in": "arangodb-aardvark-javascript-flaws-cve-2026-161262-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-161273", "title": "CVE-2026-161273", "used_in": "arangodb-aardvark-javascript-flaws-cve-2026-161262-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-161278", "title": "CVE-2026-161278", "used_in": "arangodb-aardvark-javascript-flaws-cve-2026-161262-2026-12"},
+    {"url": "https://asec.ahnlab.com/en/97374/", "title": "AhnLab ASEC article", "used_in": "ahnlab-asec-ai-assisted-cloud-credential-attacks-2026-12"}
+  ],
+  "added": [],
+  "updated": ["arangodb-aardvark-javascript-flaws-cve-2026-161262-2026-12", "ahnlab-asec-ai-assisted-cloud-credential-attacks-2026-12"],
+  "skipped": [],
+  "open_leads": [
+    {"title": "Build check fails on snu-student-data-public-github-repository-2026-12", "url": "", "note": "figure-no-evidence: \"1,974\" in title is in no evidence quote. The event is not in this reviewer's assignment, so it was not edited.", "priority": "high"}
+  ],
+  "failed_sites": [],
+  "notes": "node scripts/build.mjs --check failed with 1 error, on an event outside this assignment (see open_leads); validate.mjs reports no problems on the three assigned events. The worker guard refused two commands: one with expansion inside double quotes (the first record dump, rerun as separate commands) and one node version check with a flag (not needed, not retried)."
+}

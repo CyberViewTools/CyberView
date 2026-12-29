@@ -1,20 +1,31 @@
 {
   "actor": "VantaCore",
-  "attack": ["ransomware"],
-  "cves": ["CVE-2026-16232", "CVE-2026-0257"],
-  "products": ["Check Point SmartConsole", "Palo Alto GlobalProtect"],
+  "attack": [
+    "ransomware"
+  ],
+  "cves": [
+    "CVE-2026-16232",
+    "CVE-2026-0257"
+  ],
+  "products": [
+    "Check Point SmartConsole",
+    "Palo Alto GlobalProtect"
+  ],
   "severity": 2,
   "status": "confirmed",
   "source_tier": "primary",
   "first_seen": "2026-12-29T15:54:24Z",
-  "updated_at": "2026-12-29T15:54:24Z",
+  "updated_at": "2026-12-29T16:04:08Z",
   "pin_type": "country",
   "validation": {
     "state": "single_source",
     "checked_at": "2026-12-29T15:54:24Z",
     "note": "F6's own post was read; Security Lab's article relays F6, so the findings rest on F6 alone."
   },
-  "surface": {"value": "edge-appliance", "basis": "inferred"},
+  "surface": {
+    "value": "edge-appliance",
+    "basis": "inferred"
+  },
   "category": "report",
   "country": "Russia",
   "date": "2026-12-29",
@@ -24,23 +35,40 @@
   "lat": 61.5,
   "lng": 105.3,
   "geo_basis": "country only: F6 says the victims it knows of are organizations in Russia and Belarus",
-  "title": "F6: VantaCore ransomware poses as a support desk and asks victims to name the ransom",
-  "summary": "According to cybersecurity firm F6, the VantaCore ransomware group deals with victims as \"VantaCore Support\" and often asks them to propose the ransom amount. F6 assesses that VantaCore is a rebrand of the pro-Ukrainian group THOR. It reports the group claims entry through flaws including CVE-2026-16232 in Check Point SmartConsole and CVE-2026-0257 in Palo Alto GlobalProtect. Paying does not guarantee full restoration, F6 says.",
-  "plain": "Security firm F6 says the VantaCore ransomware group acts like a help desk and often asks victims to suggest what to pay. Paying does not guarantee that systems will be fully restored.",
-  "exec": "F6 says VantaCore ransomware often asks victims to propose the ransom, and that paying does not guarantee full restoration.",
+  "title": "F6: VantaCore ransomware poses as a support desk and has asked some victims to name the ransom",
+  "summary": "According to cybersecurity firm F6, the VantaCore ransomware group deals with victims as \"VantaCore Support\" and in some cases has asked them to propose the ransom amount. F6 assesses that VantaCore is a rebrand of the pro-Ukrainian group THOR. It reports the group claims entry through flaws including CVE-2026-16232 in Check Point SmartConsole and CVE-2026-0257 in Palo Alto GlobalProtect. Paying does not guarantee full restoration, F6 says.",
+  "plain": "Security firm F6 says the VantaCore ransomware group acts like a help desk and in some cases has asked victims to suggest what to pay. Paying does not guarantee that systems will be fully restored.",
+  "exec": "F6 says VantaCore ransomware has in some cases asked victims to propose the ransom, and that paying does not guarantee full restoration.",
   "action": "General advice: keep remote-access and management systems such as Check Point SmartConsole and Palo Alto GlobalProtect patched, and keep tested offline backups.",
-  "tags": ["ransomware"],
+  "tags": [
+    "ransomware"
+  ],
   "sector": "Cross-sector",
-  "sectors": {"values": ["unknown"], "basis": "inferred"},
+  "sectors": {
+    "values": [
+      "unknown"
+    ],
+    "basis": "inferred"
+  },
   "sources": [
-    {"name": "F6", "url": "https://www.f6.ru/blog/vantacore-dls/", "published": "2026-12-29", "read_depth": "full"},
-    {"name": "Security Lab (Russia)", "url": "https://www.securitylab.ru/news/586032.php", "published": "2026-12-29", "read_depth": "full"}
+    {
+      "name": "F6",
+      "url": "https://www.f6.ru/blog/vantacore-dls/",
+      "published": "2026-12-29",
+      "read_depth": "full"
+    },
+    {
+      "name": "Security Lab (Russia)",
+      "url": "https://www.securitylab.ru/news/586032.php",
+      "published": "2026-12-29",
+      "read_depth": "full"
+    }
   ],
   "report": {
     "doc_id": "",
     "iocs_available": false,
     "key_findings": [
-      "VantaCore often asks victims to propose the ransom amount before bargaining, F6 says.",
+      "In some cases VantaCore has asked victims to propose the ransom amount as a starting point for bargaining, F6 says.",
       "F6 assesses the group is a rebrand of the pro-Ukrainian group THOR."
     ],
     "published": "2026-12-29",
@@ -48,5 +76,19 @@
     "publisher_type": "vendor",
     "read_depth": "full",
     "recommendations": []
-  }
+  },
+  "review": {
+    "state": "corrected",
+    "at": "2026-12-29T16:04:31Z",
+    "first_at": "2026-12-29T16:04:31Z",
+    "note": "stronger than the source: title, summary, plain, exec and key finding said victims are often asked to name the ransom; F6 says in some cases. Name, THOR link, CVEs, date and restoration point compared with F6 and Security Lab.",
+    "flags": [
+      "no-cve-meta"
+    ],
+    "categories": [
+      "overstated",
+      "misstated"
+    ]
+  },
+  "qa_checked_at": "2026-12-29T16:04:31Z"
 }

@@ -1,0 +1,40 @@
+{
+  "job": "analyst-1",
+  "started_at": "2026-12-29T16:02:35Z",
+  "finished_at": "2026-12-29T16:05:17Z",
+  "model": "claude-opus-5-6",
+  "searches": [
+    "Citrix security bulletin CVE-2026-19490 NetScaler ADC Gateway",
+    "MikoPBX CVE-2026-160790 security advisory fix release",
+    "CVE-2026-19490 NetScaler exploitation in the wild incident response",
+    "MikoPBX 2026.11.1 release notes security update",
+    "MikoPBX CVE-2026-160790 exploited VulnCheck",
+    "MikoPBX vulnerability CERT advisory December 2026",
+    "Bishop Fox CVE-2026-19490 analysis detection"
+  ],
+  "pages_read": [
+    { "url": "https://support.citrix.com/external/article/CTX696939/", "title": "Citrix security bulletin CTX696939", "used_in": "CVE-2026-19490" },
+    { "url": "https://support.citrix.com/external/article/CTX697390/", "title": "Citrix security bulletin CTX697390", "used_in": "CVE-2026-19490" },
+    { "url": "https://cyber.gc.ca/en/alerts-advisories/al26-019-vulnerabilities-impacting-citrix-netscaler-adc-netscaler-gateway-cve-2026-19490-cve-2026-19489", "title": "Canadian Centre for Cyber Security AL26-019", "used_in": "CVE-2026-19490" },
+    { "url": "https://www.csa.gov.sg/alerts-and-advisories/alerts/al-2026-115/", "title": "CSA Singapore AL-2026-115", "used_in": "CVE-2026-19490" },
+    { "url": "https://socradar.io/blog/cve-2026-19490-netscaler-mass-exploitation/", "title": "SOCRadar on NetScaler mass exploitation", "used_in": "CVE-2026-19490" },
+    { "url": "https://rapid7.com/blog/post/etr-cve-2026-19490-critical-vulnerability-affecting-citrix-netscaler-adc-and-netscaler-gateway", "title": "Rapid7 on CVE-2026-19490", "used_in": "CVE-2026-19490" },
+    { "url": "https://cveawg.mitre.org/api/cve/CVE-2026-19490", "title": "CVE record for CVE-2026-19490", "used_in": "CVE-2026-19490" },
+    { "url": "https://cert.europa.eu/publications/security-advisories/2026-010/", "title": "CERT-EU 2026-010", "used_in": "" },
+    { "url": "https://cveawg.mitre.org/api/cve/CVE-2026-160790", "title": "CVE record for CVE-2026-160790", "used_in": "" },
+    { "url": "https://www.vulncheck.com/advisories/mikopbx-2026.11.1-unauthenticated-path-traversal-via-cdr-v2-playback-endpoint", "title": "VulnCheck advisory for MikoPBX", "used_in": "" },
+    { "url": "https://dailysecurityreview.com/resources/mikopbx-file-read-flaw-exploited-with-no-stable-fix-available/", "title": "Daily Security Review on MikoPBX", "used_in": "" },
+    { "url": "https://docs.mikopbx.com/mikopbx/english/other/changelog.md", "title": "MikoPBX changelog", "used_in": "" }
+  ],
+  "added": ["CVE-2026-19490"],
+  "updated": [],
+  "skipped": [
+    { "title": "CVE-2026-160790 MikoPBX", "url": "https://www.vulncheck.com/advisories/mikopbx-2026.11.1-unauthenticated-path-traversal-via-cdr-v2-playback-endpoint", "reason": "No vendor advisory or government source for this flaw could be read, and the job rules require one. The vendor's fix commit and releases page on GitHub answered 403, the vendor's changelog does not mention the flaw, one search found no national CERT notice, and it is not in the CISA catalogue on file." }
+  ],
+  "open_leads": [
+    { "title": "CVE-2026-160790 MikoPBX: write the analysis when a vendor or government source appears", "url": "https://docs.mikopbx.com/mikopbx/english/other/changelog.md", "note": "VulnCheck reports exploitation first seen 2026-12-19, all versions through 2026.11.1 affected, fix only on the develop branch. On 2026-12-29 the vendor changelog listed 2026.11.1 (2026-12-16) as newest, with no mention of this flaw. Check for a newer stable release, a vendor advisory or a CISA listing.", "priority": "high" },
+    { "title": "CVE-2026-19490: date exploitation began", "url": "https://www.securityweek.com/critical-netscaler-vulnerability-exploited-in-attacks/", "note": "A search summary says exploitation dates from at least 2026-09-03, citing Previdian. The page answered 403, so the date was left out of the analysis.", "priority": "low" }
+  ],
+  "failed_sites": ["github.com (403)", "www.securityweek.com (403)", "bleepingcomputer.com (403)", "www.cisa.gov alert address guessed (404)"],
+  "notes": "The assigned check, scripts/analyst.mjs, was refused by the worker guard (not a listed worker script), so it was not run. The build check applies the same validator to every analysis and prints any problem first; it passed with none for CVE-2026-19490. One ls call was also refused. The model field names the model that actually wrote the analysis, claude-opus-5-6, not the claude-opus-5-5 given in the job text. Pages were read through a fetch tool that returns summaries; the last 6,107 characters of the SOCRadar page came back as site navigation only. The Bishop Fox write-up was not opened because its title says it covers weaponizing the flaw."
+}

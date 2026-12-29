@@ -1,0 +1,32 @@
+{
+  "job": "reviewer",
+  "started_at": "2026-12-29T15:55:00Z",
+  "finished_at": "2026-12-29T16:04:50Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "reviewed": [
+    {"id": "socradar-netscaler-cve-2026-19490-mass-session-bypass-2026-12-24", "verdict": "passed", "note": "Figures, date, advice and evidence quotes match SOCRadar; flaw and exploitation match the CVE record and CSA Singapore."},
+    {"id": "starface-netcup-firstcolo-qemu-cve-2026-137688-restart-2026-12", "verdict": "corrected", "note": "Stronger than the source: 'widely used' removed from exec."},
+    {"id": "euroguitar-customer-data-intrusion-2026-12", "verdict": "passed", "note": "Matches cyberattaque.org, which relays the company's email to customers."},
+    {"id": "russia-nii-integral-public-usb-charging-warning-2026-12", "verdict": "passed", "note": "Matches the CNews article."}
+  ],
+  "pages_read": [
+    {"url": "https://socradar.io/blog/cve-2026-19490-netscaler-mass-exploitation/", "title": "SOCRadar on CVE-2026-19490 (first 100,000 characters)", "used_in": ["socradar-netscaler-cve-2026-19490-mass-session-bypass-2026-12-24"]},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-19490", "title": "CVE Program record CVE-2026-19490", "used_in": ["socradar-netscaler-cve-2026-19490-mass-session-bypass-2026-12-24"]},
+    {"url": "https://www.csa.gov.sg/alerts-and-advisories/alerts/al-2026-115/", "title": "CSA Singapore AL-2026-115", "used_in": ["socradar-netscaler-cve-2026-19490-mass-session-bypass-2026-12-24"]},
+    {"url": "https://support.starface.de/forum/thread/15003-vorbeugende-sicherheitsma%C3%9Fnahme-bei-cloud-hosting-anbietern-netcup-firstcolo-28/", "title": "STARFACE community announcement", "used_in": ["starface-netcup-firstcolo-qemu-cve-2026-137688-restart-2026-12"]},
+    {"url": "https://borncity.com/blog/2026/12/29/starface-vserver-reboot-bei-netcup-und-firstkolo-erforderlich/", "title": "Borns IT-Blog on the STARFACE restart", "used_in": ["starface-netcup-firstcolo-qemu-cve-2026-137688-restart-2026-12"]},
+    {"url": "https://access.redhat.com/security/cve/CVE-2026-137688", "title": "Red Hat CVE-2026-137688", "used_in": ["starface-netcup-firstcolo-qemu-cve-2026-137688-restart-2026-12"]},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-137688", "title": "CVE Program record CVE-2026-137688", "used_in": ["starface-netcup-firstcolo-qemu-cve-2026-137688-restart-2026-12"]},
+    {"url": "https://www.cyberattaque.org/euroguitar-les-coordonnees-des-clients-derobes-apres-une-cyberattaque/", "title": "cyberattaque.org on Euroguitar", "used_in": ["euroguitar-customer-data-intrusion-2026-12"]},
+    {"url": "https://www.cnews.ru/news/top/2026-12-29_dannye_iz_smartfonov_rossiyan", "title": "CNews on the NII Integral warning", "used_in": ["russia-nii-integral-public-usb-charging-warning-2026-12"]}
+  ],
+  "added": [],
+  "updated": ["starface-netcup-firstcolo-qemu-cve-2026-137688-restart-2026-12"],
+  "skipped": [],
+  "open_leads": [
+    {"title": "Star's Music customer data notification (same operator as Euroguitar)", "url": "https://www.cyberattaque.org/euroguitar-les-coordonnees-des-clients-derobes-apres-une-cyberattaque/", "note": "The Euroguitar article mentions a similar notification for Star's Music; no Star's Music event found on file. Not researched by this reviewer.", "priority": "medium"}
+  ],
+  "failed_sites": ["https://www.cve.org/CVERecord?id=CVE-2026-19490 loaded empty; the same record was read at cveawg.mitre.org"],
+  "notes": "One guard refusal: a command combining 'node -v' with a redirection was refused and not retried in that form. STARFACE keeps the source-published-partial warning because the Red Hat page gives no publication day. build.mjs --check passed."
+}

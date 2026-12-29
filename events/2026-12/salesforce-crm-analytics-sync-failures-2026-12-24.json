@@ -1,43 +1,76 @@
 {
- "id": "salesforce-crm-analytics-sync-failures-2026-12-24",
- "title": "Salesforce reports CRM Analytics recipe and data sync failures",
- "summary": "Salesforce's status record shows a minor CRM Analytics degradation on five instances, starting 24 December and still active when read on 29 December. Salesforce says recipes and data syncs may fail and dashboards may show stale data, because limited storage capacity is causing an automated cleanup process to delete temporary synced-data copies.",
- "plain": "Salesforce says an analytics tool on five of its systems may fail to refresh data, so dashboards could show old figures. It links this to limited storage.",
- "exec": "Salesforce says CRM Analytics dashboards may show stale data while the problem lasts.",
- "action": "Salesforce advises rerunning affected syncs or recipes, and running affected recipes manually while its engineers work to increase storage capacity.",
- "category": "outage",
- "severity": 1,
- "status": "confirmed",
- "validation": {
-  "state": "primary",
-  "checked_at": "2026-12-29T12:33:00Z",
-  "note": "Salesforce's own status record for incident 20004680, read in this run; incident still active."
- },
- "source_tier": "primary",
- "date": "2026-12-24",
- "date_note": "Start time given by Salesforce's status record; the record was posted on 29 December.",
- "occurred_at": "2026-12-24T11:27:00Z",
- "time_basis": "occurred",
- "first_seen": "2026-12-29T12:33:00Z",
- "updated_at": "2026-12-29T12:33:00Z",
- "org": "Salesforce",
- "actor": "",
- "attack": [],
- "products": ["CRM Analytics"],
- "tags": ["cloud"],
- "cves": [],
- "sources": [
-  {"name": "Salesforce", "url": "https://api.status.salesforce.com/v1/incidents/20004680", "published": "2026-12-29", "read_depth": "full"}
- ],
- "evidence": [
-  {"url": "https://api.status.salesforce.com/v1/incidents/20004680", "quote": "2026-12-24T11:27:00.000Z"}
- ],
- "sectors": {"values": ["information-technology"], "basis": "inferred"},
- "surface": {"value": "cloud-saas", "basis": "inferred"},
- "country": "United States",
- "place": "United States",
- "lat": 39.8,
- "lng": -98.6,
- "pin_type": "country",
- "geo_basis": "country only (United States, Salesforce's home country); the status record names no location, pin placed at the middle of the country"
+  "title": "Salesforce reports CRM Analytics recipe and data sync failures",
+  "summary": "Salesforce's status record shows a minor CRM Analytics degradation on five instances, starting 24 December and still active when read on 29 December. Recipes and data syncs may fail and dashboards may show stale data, Salesforce says. It reports that limited storage capacity is causing scheduled recipe runs to fail; its initial findings indicate an automated cleanup is removing temporary synced-data copies.",
+  "plain": "Salesforce says an analytics tool on five of its systems may fail to refresh data, so dashboards could show old figures. It links this to limited storage.",
+  "exec": "Salesforce says CRM Analytics dashboards may show stale data while the problem lasts.",
+  "action": "Salesforce advises rerunning affected syncs or recipes, and running affected recipes manually while its engineers work to increase storage capacity.",
+  "category": "outage",
+  "severity": 1,
+  "status": "confirmed",
+  "validation": {
+    "state": "primary",
+    "checked_at": "2026-12-29T12:33:00Z",
+    "note": "Salesforce's own status record for incident 20004680, read in this run; incident still active."
+  },
+  "source_tier": "primary",
+  "date": "2026-12-24",
+  "date_note": "Start time given by Salesforce's status record; the record was posted on 29 December.",
+  "occurred_at": "2026-12-24T11:27:00Z",
+  "time_basis": "occurred",
+  "first_seen": "2026-12-29T12:33:00Z",
+  "updated_at": "2026-12-29T12:46:07Z",
+  "org": "Salesforce",
+  "actor": "",
+  "attack": [],
+  "products": [
+    "CRM Analytics"
+  ],
+  "tags": [
+    "cloud"
+  ],
+  "cves": [],
+  "sources": [
+    {
+      "name": "Salesforce",
+      "url": "https://api.status.salesforce.com/v1/incidents/20004680",
+      "published": "2026-12-29",
+      "read_depth": "full"
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://api.status.salesforce.com/v1/incidents/20004680",
+      "quote": "2026-12-24T11:27:00.000Z"
+    }
+  ],
+  "sectors": {
+    "values": [
+      "information-technology"
+    ],
+    "basis": "inferred"
+  },
+  "surface": {
+    "value": "cloud-saas",
+    "basis": "inferred"
+  },
+  "country": "United States",
+  "place": "United States",
+  "lat": 39.8,
+  "lng": -98.6,
+  "pin_type": "country",
+  "geo_basis": "country only (United States, Salesforce's home country); the status record names no location, pin placed at the middle of the country",
+  "review": {
+    "state": "corrected",
+    "at": "2026-12-29T12:46:20Z",
+    "first_at": "2026-12-29T12:46:20Z",
+    "note": "Stronger than the source: the summary stated the automated cleanup as cause; it is now given as Salesforce initial finding, with limited storage causing recipe run failures. Compared title, start time, instances, status and advice with the status record.",
+    "flags": [
+      "possible-duplicate"
+    ],
+    "categories": [
+      "overstated",
+      "misstated"
+    ]
+  },
+  "qa_checked_at": "2026-12-29T12:46:20Z"
 }

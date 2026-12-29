@@ -1,0 +1,63 @@
+{
+  "job": "followup",
+  "started_at": "2026-12-29T10:45:28Z",
+  "finished_at": "2026-12-29T10:46:43Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "ArangoDB security advisory CVE-2026-161262 Aardvark 3.12.10 fix",
+    "Warm-Flow CVE-2026-160656 SpEL sandbox bypass fixed release 2.1.2"
+  ],
+  "pages_read": [
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-161262",
+      "title": "CVE record CVE-2026-161262",
+      "used_in": "arangodb-aardvark-javascript-flaws-cve-2026-161262-2026-12"
+    },
+    {
+      "url": "https://docs.arango.ai/arangodb/3.12/release-notes/version-3.12/incompatible-changes-in-3-12/",
+      "title": "ArangoDB 3.12 incompatible changes (first 100,000 characters)",
+      "used_in": ""
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-160656",
+      "title": "CVE record CVE-2026-160656",
+      "used_in": "dromara-warm-flow-spel-sandbox-bypass-cve-2026-160656-2026-12"
+    },
+    {
+      "url": "https://gitee.com/dromara/warm-flow/releases",
+      "title": "Dromara Warm-Flow releases",
+      "used_in": "dromara-warm-flow-spel-sandbox-bypass-cve-2026-160656-2026-12"
+    },
+    {
+      "url": "https://repo1.maven.org/maven2/org/dromara/warm/warm-flow-core/maven-metadata.xml",
+      "title": "Maven Central metadata, warm-flow-core",
+      "used_in": ""
+    }
+  ],
+  "added": [],
+  "updated": [
+    "dromara-warm-flow-spel-sandbox-bypass-cve-2026-160656-2026-12"
+  ],
+  "unchanged_checked": [
+    {
+      "id": "arangodb-aardvark-javascript-flaws-cve-2026-161262-2026-12",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-161262"
+    }
+  ],
+  "unfinished": [],
+  "skipped": [],
+  "open_leads": [
+    {
+      "title": "Warm-Flow fixed release for CVE-2026-160656",
+      "url": "https://gitee.com/dromara/warm-flow/releases",
+      "note": "The CVE record ends the affected range at 2.1.2, but the Gitee release list and Maven Central (org.dromara.warm) showed 1.8.9 as newest and no 2.x on 29 December. The record names the older package io.github.sgs98, so the version numbering could not be reconciled.",
+      "priority": 2
+    }
+  ],
+  "failed_sites": [
+    "threatcluster.io answered 403 (the new reporting for the ArangoDB event); not retried"
+  ],
+  "notes": "ArangoDB: the CVE record for CVE-2026-161262 matches the event (3.12.0 to before 3.12.10, no fix for 3.10 and 3.11, no exploitation note). The other two CVE records were not reopened. Warm-Flow: action, summary and sources updated and a correction filed. One shell call with output redirection was refused by the worker guard; the stories list was then read without redirection and had nothing on either event.",
+  "worker_role": "followup",
+  "worker_model": "sonnet"
+}

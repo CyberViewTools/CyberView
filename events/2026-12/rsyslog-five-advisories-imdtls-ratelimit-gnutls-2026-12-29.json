@@ -1,0 +1,45 @@
+{
+  "id": "rsyslog-five-advisories-imdtls-ratelimit-gnutls-2026-12-29",
+  "category": "vuln",
+  "date": "2026-12-29",
+  "first_seen": "2026-12-29T20:31:51Z",
+  "updated_at": "2026-12-29T20:31:51Z",
+  "date_note": "The rsyslog advisories were posted to oss-security on 29 December 2026.",
+  "title": "rsyslog discloses five flaws that can crash the logging daemon, use up resources or accept expired certificates",
+  "summary": "The rsyslog project published five security advisories, four rated Medium and one Low. It says the flaws can exhaust CPU or memory, crash rsyslogd, or let the GnuTLS driver accept expired certificates from unknown issuers when expired certificates are permitted. The fix is in daily stable 8.2612.30, with the first packages expected on 2026-12-30. The advisories list none as known exploited.",
+  "plain": "The makers of the rsyslog logging software reported five flaws that could crash it, tie up its resources or, in some setups, accept expired certificates. A fix is out.",
+  "exec": "rsyslog disclosed five flaws that can disrupt logging or weaken certificate checks; the project lists none as known exploited.",
+  "action": "The rsyslog project says the fix is in daily stable 8.2612.30. Its workarounds include limiting DTLS senders by firewall, setting permitExpiredCerts=\"off\" and setting $RepeatedMsgReduction off.",
+  "org": "rsyslog",
+  "country": "",
+  "lat": null,
+  "lng": null,
+  "pin_type": "none",
+  "geo_basis": "open-source project advisory, no place stated",
+  "severity": 2,
+  "status": "confirmed",
+  "validation": {
+    "state": "corroborated",
+    "checked_at": "2026-12-29T20:31:51Z",
+    "note": "The rsyslog project's own advisory post on oss-security is the primary source. A search found no second publisher, and the GitHub advisory page answered 403."
+  },
+  "source_tier": "primary",
+  "sectors": { "values": ["cross-sector"], "basis": "inferred" },
+  "surface": { "value": "endpoint", "basis": "inferred" },
+  "attack": ["denial-of-service", "certificate-validation"],
+  "products": ["rsyslog"],
+  "tags": [],
+  "cves": [],
+  "sources": [
+    {
+      "name": "oss-security (rsyslog advisory)",
+      "url": "https://www.openwall.com/lists/oss-security/2026/12/29/6",
+      "published": "2026-12-29",
+      "read_depth": "full"
+    }
+  ],
+  "evidence": [
+    { "url": "https://www.openwall.com/lists/oss-security/2026/12/29/6", "quote": "Fixed in the daily stable 8.2612.30." },
+    { "url": "https://www.openwall.com/lists/oss-security/2026/12/29/6", "quote": "The first packages that contain it come after the publication; we expect them on 2026-12-30." }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "job": "updater",
+  "started_at": "2026-12-29T18:54:00Z",
+  "finished_at": "2026-12-29T18:57:30Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "\"Exposed Attacker Server Shows 238 FortiGate Firewalls Were Breached Across 27 Countries\""
+  ],
+  "pages_read": [
+    {
+      "url": "https://www.cysecurity.news/2026/12/exposed-attacker-server-shows-238.html",
+      "title": "Exposed Attacker Server Shows 238 FortiGate Firewalls Were Breached Across 27 Countries (body read through the site's feed)",
+      "used_in": "socradar-contracon-ransomware-affiliate-server-2026-12"
+    },
+    {
+      "url": "https://www.cysecurity.news/2026/12/blackboards-global-outage-and-single.html",
+      "title": "Blackboard's Global Outage and the Single Sign-On Flaw Behind It (body read through the site's feed)",
+      "used_in": ""
+    },
+    {
+      "url": "https://socradar.io/blog/contracon-ransomware-the-gentlemen-krybit/",
+      "title": "SOCRadar Contracon research",
+      "used_in": "socradar-contracon-ransomware-affiliate-server-2026-12"
+    },
+    {
+      "url": "https://tugatech.com.pt/t95868-firewalls-fortigate-erro-deixa-servidor-de-ransomware-aberto-e-expoe-invasao-global",
+      "title": "Tugatech on the exposed FortiGate ransomware server",
+      "used_in": "socradar-contracon-ransomware-affiliate-server-2026-12"
+    }
+  ],
+  "added": [],
+  "updated": [
+    {
+      "id": "socradar-contracon-ransomware-affiliate-server-2026-12",
+      "what": "Added SOCRadar's 9 verified intrusions and the forticloud-sync backdoor account to summary and action; added CySecurity News as a source."
+    }
+  ],
+  "unchanged": [
+    "blackboard-lms-offline-security-incident-2026-12"
+  ],
+  "unrelated": [],
+  "unreachable": [
+    "ripio-developer-device-unauthorized-access-2026-12"
+  ],
+  "skipped": [],
+  "open_leads": [],
+  "failed_sites": [
+    "www.clarin.com (WebFetch is unable to fetch it; not worked around)"
+  ],
+  "notes": "cysecurity.news article pages returned only menus, so both bodies were read from the site's own feed. One shell command of mine that contained a redirection was refused by the worker guard; it was not needed and was not retried. A page-reading summary of the SOCRadar page mentioned ignoring an embedded instruction; the quoted text matched this run's own prompt, and nothing was acted on. node scripts/build.mjs --check passed.",
+  "worker_role": "updater",
+  "worker_model": "sonnet"
+}

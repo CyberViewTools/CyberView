@@ -1,5 +1,5 @@
 {
-  "action": "SOCRadar advises treating affected FortiGate devices as compromised and rebuilding them, rotating admin, VPN and LDAP credentials, restricting management interfaces, and enabling lockdown mode on VMware ESXi.",
+  "action": "SOCRadar advises checking for unknown admin accounts such as \"forticloud-sync\", treating affected FortiGate devices as compromised and rebuilding them, rotating admin, VPN and LDAP credentials, restricting management access, and enforcing ESXi lockdown mode.",
   "actor": "Contracon (affiliate label), per SOCRadar",
   "attack": [],
   "category": "report",
@@ -31,10 +31,15 @@
       "name": "Tugatech",
       "url": "https://tugatech.com.pt/t95868-firewalls-fortigate-erro-deixa-servidor-de-ransomware-aberto-e-expoe-invasao-global",
       "published": "2026-12-11"
+    },
+    {
+      "name": "CySecurity News",
+      "url": "https://www.cysecurity.news/2026/12/exposed-attacker-server-shows-238.html",
+      "published": "2026-12-28"
     }
   ],
   "status": "developing",
-  "summary": "SOCRadar analyzed an exposed staging server used by a ransomware affiliate. It says the server held two previously unreported encryptors branded Contracon, built on The Gentlemen's code, plus a Krybit exfiltration client. SOCRadar says the actor holds authenticated administrator sessions on 238 FortiGate devices spanning 27 countries. It calls its attribution tooling-level, not operator identity.",
+  "summary": "SOCRadar analyzed an exposed staging server used by a ransomware affiliate. It says the server held two previously unreported encryptors branded Contracon, built on The Gentlemen's code, plus a Krybit exfiltration client. SOCRadar says the actor holds authenticated administrator sessions on 238 FortiGate devices spanning 27 countries, reports verified intrusions at 9 targets, and describes a \"forticloud-sync\" backdoor administrator account. It calls its attribution tooling-level, not operator identity.",
   "tags": [
     "ransomware",
     "malware"
@@ -45,9 +50,9 @@
   "validation": {
     "state": "single_source",
     "checked_at": "2026-12-10T18:07:31Z",
-    "note": "Single vendor research report by SOCRadar; no independent publisher read."
+    "note": "Single vendor research report by SOCRadar; Tugatech and CySecurity News relay it and add no independent confirmation."
   },
-  "updated_at": "2026-12-13T03:57:45Z",
+  "updated_at": "2026-12-29T18:56:24Z",
   "sectors": {
     "values": [
       "cross-sector"

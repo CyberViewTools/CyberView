@@ -1,13 +1,16 @@
 {
-  "title": "SEPPmail disables GINA in SEPPMAIL.cloud after targeted attacks using it as an entry point",
-  "summary": "SEPPmail's status page says it is observing targeted attacks on SEPPMAIL that use GINA, its web-based encrypted email feature, as their entry point. It disabled GINA in SEPPMAIL.cloud on 23 December 2026 at 16:25 CET. External recipients temporarily cannot decrypt or reply to encrypted emails through GINA, though sending remains possible. SEPPmail asks appliance users to disable GINA too.",
-  "plain": "SEPPmail says attackers are targeting its GINA encrypted email feature. It has switched GINA off in its cloud service, so outside recipients cannot open or answer those emails that way for now.",
-  "exec": "SEPPmail says outside recipients temporarily cannot decrypt or reply to encrypted email through GINA in its cloud, after targeted attacks.",
-  "action": "SEPPmail advises appliance users to disable GINA regardless of version (System menu, GINA GUI, uncheck HTTPS Port 443, Save) and to update appliances older than 15.1.2 as soon as possible.",
-  "impact": "External recipients temporarily cannot decrypt or reply to encrypted emails through GINA in SEPPMAIL.cloud, according to SEPPmail.",
+  "title": "SEPPmail fixes GINA flaw exploited in AI-assisted attack on SEPPMAIL.cloud",
+  "summary": "SEPPmail says an AI-assisted attack exploited a vulnerability in the self-registration of GINA, its web-based encrypted email feature, on a very small, single-digit number of cloud instances. As of 24 December it had found no data exposed or exfiltrated. Hotfix 15.1.2.2 fixes the flaw, and SEPPmail said on 26 December that GINA is fully available again in SEPPMAIL.cloud. Appliance users must install the hotfix.",
+  "plain": "SEPPmail says an AI-assisted attacker abused a flaw in its GINA encrypted email feature. The flaw is fixed and the cloud service is back; customers running their own appliance need to install the update.",
+  "exec": "SEPPmail says its cloud GINA service is restored after an AI-assisted attack; organizations running their own appliances must install hotfix 15.1.2.2.",
+  "action": "SEPPmail urges appliance users to install hotfix 15.1.2.2 immediately and keep GINA disabled until then, keep logs and check the scan result; version 15.1.2.1 is not sufficient.",
+  "impact": "SEPPmail disabled GINA in SEPPMAIL.cloud on 23 December, so external recipients could not decrypt or reply to encrypted emails through it; it reported on 26 December that GINA is available again.",
   "category": "incident",
   "attack": [],
-  "tags": [],
+  "tags": [
+    "zero-day",
+    "ai-enabled"
+  ],
   "products": [
     "SEPPMAIL.cloud",
     "SEPPmail Secure E-Mail Gateway"
@@ -37,8 +40,8 @@
   },
   "validation": {
     "state": "corroborated",
-    "checked_at": "2026-12-24T15:46:00Z",
-    "note": "Primary source: SEPPmail's own status page notice, read by an earlier run. Borns IT- und Windows-Blog reports the same notice. A new search found no other publisher."
+    "checked_at": "2026-12-29T23:15:16Z",
+    "note": "SEPPmail status page (primary source, updates of 24 to 26 December read) and Borns IT- und Windows-Blog each state the attacks on GINA; the later findings and the fix rest on SEPPmail's page."
   },
   "source_tier": "primary",
   "sources": [
@@ -62,15 +65,31 @@
     },
     {
       "url": "https://seppmail.statuspal.eu/incidents/260837",
-      "quote": "in the \"System\" menu, open the \"GINA GUI\" section, uncheck \"HTTPS Port\" (443) and click \"Save\"."
+      "quote": "An AI-assisted attack exploited a vulnerability in GINA self-registration."
     },
     {
       "url": "https://seppmail.statuspal.eu/incidents/260837",
-      "quote": "Appliances running a version older than 15.1.2 should additionally be updated as soon as possible."
+      "quote": "The attack vector was only exploited on a very small, single-digit number of cloud instances;"
+    },
+    {
+      "url": "https://seppmail.statuspal.eu/incidents/260837",
+      "quote": "Based on our current findings, no data was exposed or exfiltrated."
+    },
+    {
+      "url": "https://seppmail.statuspal.eu/incidents/260837",
+      "quote": "The security vulnerability in GINA has been fixed with version 15.1.2.2."
+    },
+    {
+      "url": "https://seppmail.statuspal.eu/incidents/260837",
+      "quote": "The hotfix has been installed on all systems and GINA is fully available again."
+    },
+    {
+      "url": "https://seppmail.statuspal.eu/incidents/260837",
+      "quote": "Version 15.1.2.1 is not sufficient."
     }
   ],
   "first_seen": "2026-12-24T13:19:02Z",
-  "updated_at": "2026-12-24T13:19:02Z",
+  "updated_at": "2026-12-29T23:15:16Z",
   "review": {
     "state": "passed",
     "at": "2026-12-24T13:25:56Z",

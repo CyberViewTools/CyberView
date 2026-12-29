@@ -24,7 +24,7 @@
   "geo_basis": "headquarters of Red Hat, Ansible's sponsor",
   "pin_type": "hq",
   "actor": "",
-  "summary": "The Ansible Community says Galaxy is offline after a security incident, with credentials rotated and sessions ended. Lava says a December 7 zero-day attack obtained administrator credentials, and public import logs exposed 31 Galaxy API tokens and 62 GitHub user tokens. StepSecurity found 14 uploads that day with code targeting users' GitHub OAuth tokens, and says no collection change is established. Red Hat disabled the abused step December 27.",
+  "summary": "The Ansible Community says Galaxy is offline after a security incident, with credentials rotated and sessions ended. Lava says a December 7 zero-day attack obtained administrator credentials, and public import logs exposed 31 Galaxy API tokens and 62 GitHub user tokens. StepSecurity found 14 uploads that day, including code targeting users' GitHub OAuth tokens; it says no collection change is established. Red Hat changed a galaxy_ng configuration December 27 to disable the abused step.",
   "plain": "The official library for sharing Ansible automation code is offline after a security incident. Researchers at Lava say access tokens, including users' GitHub tokens, were exposed in public logs.",
   "exec": "Lava says the compromise raises the risk of malicious updates being distributed through trusted Ansible collections.",
   "action": "StepSecurity advises GitHub sign-in users to revoke the Ansible Galaxy app and publishers to rotate Galaxy API tokens; self-hosted galaxy_ng users should set run_ansible_doc = False. Lava advises checking collections downloaded since December 7 against saved copies or checksums.",
@@ -96,13 +96,17 @@
     "note": "The Ansible Community forum notice and Lava both state a security incident affecting Galaxy. The zero-day, administrator credentials and exposed token counts come from Lava; the 14 uploads and collection finding come from StepSecurity."
   },
   "first_seen": "2026-12-28T18:23:36Z",
-  "updated_at": "2026-12-29T13:23:24Z",
+  "updated_at": "2026-12-29T13:31:52Z",
   "review": {
-    "state": "passed",
-    "at": "2026-12-29T12:55:42Z",
+    "state": "corrected",
+    "at": "2026-12-29T13:32:13Z",
     "first_at": "2026-12-28T18:32:53Z",
-    "note": "Compared dates, offline status, zero-day attribution, 14 uploads, targeted tokens, Red Hat change, no established token theft or collection change and advice with the forum notice, Lava, StepSecurity and The Hacker News; RedesZone not opened",
-    "flags": []
+    "note": "stronger than the source: summary implied all 14 uploads targeted GitHub OAuth tokens; now says the uploads included such code and names the galaxy_ng configuration change. Compared forum notice, both Lava posts and StepSecurity",
+    "flags": [],
+    "categories": [
+      "overstated",
+      "misstated"
+    ]
   },
-  "qa_checked_at": "2026-12-29T12:55:42Z"
+  "qa_checked_at": "2026-12-29T13:32:13Z"
 }

@@ -1,0 +1,33 @@
+{
+  "job": "update-u1",
+  "started_at": "2026-12-29T15:16:36Z",
+  "finished_at": "2026-12-29T15:17:16Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "pages_read": [
+    {
+      "url": "https://www.security.nl/posting/967838/Red+Hat+haalt+Ansible+Galaxy+offline+wegens+security-incident?channel=rss",
+      "title": "Red Hat haalt Ansible Galaxy offline wegens security-incident",
+      "used_in": ""
+    }
+  ],
+  "added": [],
+  "updated": [],
+  "unchanged": [
+    "ansible-galaxy-security-incident-offline-lava-2026-12"
+  ],
+  "unrelated": [],
+  "skipped": [],
+  "open_leads": [
+    {
+      "title": "Ansible Galaxy: further exposed secrets reported in Security.nl's retelling of Lava",
+      "url": "https://lava.security/blog/ansible-galaxy-zero-day-breach",
+      "note": "Security.nl, relaying Lava, mentions six malicious collections, an AWS key pair and password hashes of four admins, which the event does not mention. Not checked against Lava's posts in this run.",
+      "priority": "low"
+    }
+  ],
+  "failed_sites": [],
+  "notes": "Security.nl page read through a fetch tool that returned a summary, not the full text; it retells Lava, which the event already cites. No event file changed. build.mjs --check passed (warnings on other events, not touched). The worker guard refused one 'mkdir' call; not retried.",
+  "worker_role": "updater-deep",
+  "worker_model": "sonnet"
+}

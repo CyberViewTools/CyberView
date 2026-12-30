@@ -6,26 +6,57 @@
   "severity": 2,
   "status": "confirmed",
   "org": "musl libc",
-  "sectors": {"values": ["cross-sector"], "basis": "inferred"},
-  "surface": {"value": "endpoint", "basis": "inferred"},
+  "sectors": {
+    "values": [
+      "cross-sector"
+    ],
+    "basis": "inferred"
+  },
+  "surface": {
+    "value": "endpoint",
+    "basis": "inferred"
+  },
   "pin_type": "none",
   "summary": "An advisory posted to oss-security by Rich Felker of libc.org says a process with the CAP_NET_ADMIN capability can forge netlink packets that corrupt memory in programs calling if_nameindex or getifaddrs in musl libc, potentially leading to code execution. It affects versions 1.1.4 through 1.2.6, and the advisory supplies a patch. It says the impact may be more complex in certain containerized setups.",
   "plain": "A flaw in musl, a basic software library, could let a program with network administration rights take control of other programs. A patch is available.",
   "exec": "Systems and containers built on musl libc may need patching, according to the advisory's affected version range.",
   "action": "The advisory says affected users should apply the attached patch, which rejects netlink packets from non-kernel sources.",
-  "products": ["musl libc"],
+  "products": [
+    "musl libc"
+  ],
   "attack": [],
   "cves": [],
   "tags": [],
-  "aliases": ["OVE-20261229-0001"],
+  "aliases": [
+    "OVE-20261229-0001"
+  ],
   "sources": [
-    {"name": "oss-security (musl advisory by Rich Felker)", "url": "https://seclists.org/oss-sec/2026/q4/1393", "published": "2026-12-29"}
+    {
+      "name": "oss-security (musl advisory by Rich Felker)",
+      "url": "https://seclists.org/oss-sec/2026/q4/1393",
+      "published": "2026-12-29"
+    }
   ],
   "evidence": [
-    {"url": "https://seclists.org/oss-sec/2026/q4/1393", "quote": "The affected code was introduced in version 1.1.4 and affects all versions up through 1.2.6."}
+    {
+      "url": "https://seclists.org/oss-sec/2026/q4/1393",
+      "quote": "The affected code was introduced in version 1.1.4 and affects all versions up through 1.2.6."
+    }
   ],
   "source_tier": "primary",
-  "validation": {"state": "single_source", "checked_at": "2026-12-30T01:11:34Z", "note": "The advisory itself was read; two searches found no second source."},
+  "validation": {
+    "state": "single_source",
+    "checked_at": "2026-12-30T01:11:34Z",
+    "note": "The advisory itself was read; two searches found no second source."
+  },
   "first_seen": "2026-12-30T01:11:34Z",
-  "updated_at": "2026-12-30T01:11:34Z"
+  "updated_at": "2026-12-30T01:11:34Z",
+  "review": {
+    "state": "passed",
+    "at": "2026-12-30T01:18:31Z",
+    "first_at": "2026-12-30T01:18:31Z",
+    "note": "Compared title, date, CAP_NET_ADMIN condition, affected versions 1.1.4 to 1.2.6, evidence quote, patch advice and container caveat against the oss-security advisory.",
+    "flags": []
+  },
+  "qa_checked_at": "2026-12-30T01:18:31Z"
 }

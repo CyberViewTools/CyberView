@@ -1,0 +1,68 @@
+{
+  "job": "sweep-r1",
+  "started_at": "2026-12-30T16:21:32Z",
+  "finished_at": "2026-12-30T16:23:34Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "Apache Software Foundation statement security incident December 2026 Syncope demo intrusion news.apache.org",
+    "\"Apache Software Foundation\" security notice December 2026 unauthorized access 8 December Syncope demo disclosed"
+  ],
+  "pages_read": [
+    {
+      "url": "https://infra.apache.org/blog/security-notice-2026.html",
+      "title": "ASF security notice (posted 2026-12-21)",
+      "used_in": "skip decision, 41ba7047"
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/apache-software-foundation-breached-via.html",
+      "title": "Apache Software Foundation Breached via Public Syncope Demo",
+      "used_in": "skip decision, 41ba7047"
+    },
+    {
+      "url": "https://cybersecuritynews.com/apache-software-foundation-breach/",
+      "title": "Apache Software Foundation Hacked via Public Demo",
+      "used_in": "skip decision, 41ba7047"
+    },
+    {
+      "url": "https://darkwebinformer.com/apache-software-foundation-discloses-breach-of-internal-systems/",
+      "title": "Apache Software Foundation Discloses Breach of Internal Systems",
+      "used_in": "skip decision, 41ba7047"
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html",
+      "title": "Hacker Exploits Critical Citrix NetScaler Flaw",
+      "used_in": "already-on-file check, 88041659"
+    },
+    {
+      "url": "https://socradar.io/blog/cve-2026-19490-netscaler-mass-exploitation/",
+      "title": "SOCRadar CVE-2026-19490 mass exploitation",
+      "used_in": "already-on-file check, 88041659"
+    }
+  ],
+  "added": [],
+  "updated": [],
+  "skipped": [
+    {
+      "title": "Apache Software Foundation breached via public Syncope demo",
+      "url": "https://infra.apache.org/blog/security-notice-2026.html",
+      "reason": "older than the map window: the ASF notice is dated 2026-12-21 and the intrusion was identified on 8 December; The Hacker News (30 December) says the notice was posted last week"
+    },
+    {
+      "title": "Hacker Exploits Critical Citrix NetScaler Flaw to Obtain 94 Unauthorized Sessions in 8 Seconds",
+      "url": "https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html",
+      "reason": "already on file: socradar-netscaler-cve-2026-19490-mass-session-bypass-2026-12-24; the article relays SOCRadar, so it is not a second independent account of the campaign"
+    },
+    {
+      "title": "Hacker stole Gemini 4 AI code in Christmas intrusion, Google says",
+      "url": "https://www.wwaytv3.com/hacker-stole-gemini-4-ai-code-in-christmas-intrusion-google-says/",
+      "reason": "already on file: google-gemini-model-code-stolen-testing-environment-2026-12 (confirmed, corroborated); not opened"
+    }
+  ],
+  "open_leads": [],
+  "failed_sites": [
+    "www.bleepingcomputer.com (403, not retried)"
+  ],
+  "notes": "Worker guard refused one Bash call (a grep of docs/schema.md chained with q.mjs find and date): expansion inside double quotes. The grep was not retried; the q.mjs find and date commands were then run on their own. The Hacker News Citrix page carried an embedded instruction aimed at agents (use a site search API), reported by the page reader; ignored. No event files written. build --check passed (existing hygiene warnings only, none from this run).",
+  "worker_role": "researcher-deep",
+  "worker_model": "sonnet"
+}

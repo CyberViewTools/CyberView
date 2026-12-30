@@ -1,5 +1,5 @@
 {
-  "title": "Blackboard says its platform is restored except for customers hit in security incident",
+  "title": "Blackboard says seven customers' learning environments were accessed without authorization",
   "date": "2026-12-26",
   "date_note": "Blackboard's status page posted its first notice on 26 December and gives no earlier day.",
   "category": "incident",
@@ -20,11 +20,11 @@
   "pin_type": "none",
   "geo_basis": "no place stated: a global service interruption, and the status page names no location",
   "actor": "",
-  "summary": "Blackboard took its learning management system offline on 26 December over a security incident. Its status page said on 28 December that all LMS instances were restored, except for the small number of affected and notified customers. Blackboard says a single sign-on configuration issue led to unauthorized access to a limited number of customer LMS environments, with unauthorized data access limited to them. It says it rotated potentially exposed credentials and hired a forensics firm.",
-  "plain": "Blackboard took its learning platform offline and now says it is restored, except for a small number of affected customers. It says a sign-in setup problem led to unauthorized access to a limited number of customers' learning environments.",
-  "exec": "Blackboard says a single sign-on configuration issue led to unauthorized access to a limited number of customer LMS environments.",
-  "action": "Blackboard advises using single sign-on with multi-factor authentication and signing both SAML responses and assertions; some customers must change configurations, with help from Blackboard Support.",
-  "impact": "Blackboard LMS taken offline globally; Blackboard reports unauthorized access.",
+  "summary": "Blackboard took its learning management system offline on 26 December over a security incident. It says a single sign-on configuration issue led to unauthorized access to seven customers' environments in Spain (2), Bahrain, France, the Netherlands, the United Kingdom and Ireland. As of 29 December, it said it had no evidence other environments or customer data were accessed, and that the service was fully operational for the vast majority of customers.",
+  "plain": "Blackboard says a sign-in setup problem led to unauthorized access to seven customers' learning environments. It took the platform offline and said on 29 December it was working again for the vast majority of customers.",
+  "exec": "Blackboard says a single sign-on configuration issue led to unauthorized access to seven customers' LMS environments.",
+  "action": "Blackboard advises using single sign-on where possible, enabling MFA where SSO is not used, and having identity providers sign both the SAML response and assertion; contact Blackboard Support for help.",
+  "impact": "Blackboard LMS taken offline; Blackboard reports unauthorized access to seven customers' environments.",
   "attack": [],
   "products": [
     "Blackboard LMS"
@@ -75,30 +75,32 @@
       "url": "https://elplaneta.com/2026/12/28/tecnologia/blackboard-ciberataque-caida-universidades-boston-university-que-hacer/",
       "published": "2026-12-28",
       "read_depth": "full"
+    },
+    {
+      "name": "Shattered",
+      "url": "https://shattered.io/blackboard-lms-offline-54-hours-sso-breach-seven-customers-dec-30/",
+      "published": "2026-12-30",
+      "read_depth": "full"
     }
   ],
   "evidence": [
     {
+      "url": "https://www.blackboard.com/outage-updates",
+      "quote": "unauthorized access to the Blackboard LMS environments of seven (7) customers located in Spain (2), Bahrain (1),"
+    },
+    {
       "url": "https://status.blackboard.com/incidents/c35ypdd8l8zq",
       "quote": "At this time all Blackboard LMS instances have been restored across all environments"
-    },
-    {
-      "url": "https://status.blackboard.com/incidents/c35ypdd8l8zq",
-      "quote": "We expect all services to be made available over the course of 24-36 hours."
-    },
-    {
-      "url": "https://status.blackboard.com/incidents/c35ypdd8l8zq",
-      "quote": "The SAML signed assertion update previously scheduled for 12/31 will be part of this release."
     }
   ],
   "source_tier": "primary",
   "validation": {
     "state": "corroborated",
-    "checked_at": "2026-12-28T07:58:40Z",
-    "note": "Primary source: Blackboard's own status page. DH Les Sports+, carrying a Belga report, and Escudo Digital also report the outage. The single sign-on cause and the limit on data access are from Blackboard's outage updates page."
+    "checked_at": "2026-12-30T10:03:18Z",
+    "note": "Primary source: Blackboard's own status and outage updates pages. DH Les Sports+, carrying a Belga report, and Escudo Digital also report the outage. The single sign-on cause, the seven customers and the limit on data access are from Blackboard's outage updates page."
   },
   "first_seen": "2026-12-26T21:29:25Z",
-  "updated_at": "2026-12-28T23:09:28Z",
+  "updated_at": "2026-12-30T10:03:18Z",
   "review": {
     "state": "passed",
     "at": "2026-12-28T23:15:55Z",

@@ -1,0 +1,44 @@
+{
+  "id": "breakdance-wordpress-builder-rce-incomplete-fix-3-0-6-2026-12",
+  "title": "Breakdance WordPress builder 3.0.6 closes code execution flaw that earlier updates fixed only partly",
+  "summary": "Breakdance says version 3.0.6 of its WordPress builder fixes a flaw in how it renders user-supplied dynamic data, which 3.0.4 and 3.0.5 had fixed only partly, and that exploitation requires specific conditions. Patchstack describes it as unauthenticated remote code execution in versions 3.0.5 and earlier. Patchstack also labels it known to be exploited, but its advisory gives no details of attacks.",
+  "plain": "Breakdance, a tool for building WordPress websites, has a new fix for a flaw that could let outsiders run code on some sites. Patchstack says it is known to be exploited. Earlier fixes were incomplete.",
+  "exec": "Sites on Breakdance 3.0.4 or 3.0.5 are not fully protected; Patchstack labels the flaw known to be exploited.",
+  "action": "Breakdance advises updating to 3.0.6 from Dashboard, then Updates, in WordPress, including sites already on 3.0.4 or 3.0.5.",
+  "actor": "",
+  "attack": [],
+  "category": "vuln",
+  "country": "Unknown",
+  "cves": [],
+  "date": "2026-12-25",
+  "date_note": "Date of Breakdance's 3.0.6 security release; Patchstack's advisory is dated 22 December.",
+  "first_seen": "2026-12-30T16:32:27Z",
+  "updated_at": "2026-12-30T16:32:27Z",
+  "geo_basis": "location not stated in sources; placeholder",
+  "lat": 0,
+  "lng": 0,
+  "org": "Breakdance",
+  "pin_type": "country",
+  "place": "Not stated",
+  "products": ["Breakdance"],
+  "sector": "Software",
+  "severity": 3,
+  "source_tier": "primary",
+  "status": "confirmed",
+  "tags": ["rce"],
+  "sources": [
+    {"name": "Breakdance", "url": "https://breakdance.com/breakdance-3-0-6-security-update/", "published": "2026-12-25", "read_depth": "full"},
+    {"name": "Patchstack", "url": "https://patchstack.com/database/wordpress/plugin/breakdance/vulnerability/breakdance-3-0-3-unauthenticated-remote-code-execution-rce", "published": "2026-12-22", "read_depth": "full"}
+  ],
+  "validation": {
+    "state": "corroborated",
+    "checked_at": "2026-12-30T16:32:27Z",
+    "note": "Breakdance (the vendor) and Patchstack each state the flaw and that 3.0.4 and 3.0.5 did not fully fix it. The known-exploited label is Patchstack's alone."
+  },
+  "sectors": {"values": ["cross-sector"], "basis": "inferred"},
+  "surface": {"value": "web-app", "basis": "inferred"},
+  "evidence": [
+    {"url": "https://breakdance.com/breakdance-3-0-6-security-update/", "quote": "were meant to fix this issue, but fixed it only partly."},
+    {"url": "https://patchstack.com/database/wordpress/plugin/breakdance/vulnerability/breakdance-3-0-3-unauthenticated-remote-code-execution-rce", "quote": "Note that 3.0.4 and 3.0.5 both contained an incomplete fix, the RCE has not been correctly patched."}
+  ]
+}

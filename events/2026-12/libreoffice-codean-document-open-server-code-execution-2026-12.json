@@ -1,0 +1,44 @@
+{
+ "id": "libreoffice-codean-document-open-server-code-execution-2026-12",
+ "title": "LibreOffice flaws let crafted documents run code, including on preview servers, ComputerBase reports",
+ "date": "2026-12-30",
+ "date_note": "ComputerBase reported the Codean researchers' findings on 30 December and gives no earlier publication day for them; the flaws were fixed earlier.",
+ "category": "vuln",
+ "severity": 2,
+ "status": "confirmed",
+ "org": "The Document Foundation",
+ "sector": "Software",
+ "sectors": {"values": ["cross-sector"], "basis": "inferred"},
+ "surface": {"value": "endpoint", "basis": "inferred"},
+ "country": "",
+ "place": "",
+ "lat": null,
+ "lng": null,
+ "geo_basis": "The sources state no location.",
+ "pin_type": "none",
+ "actor": "",
+ "summary": "ComputerBase reports that Codean researchers found LibreOffice flaws, some letting a crafted document run commands when opened, including on servers that open uploads automatically to make previews. ComputerBase says all 13 flaws are fixed as of LibreOffice 26.8.2 and some Linux long-term-support releases still lack fixes. One, CVE-2026-104007, could make LibreOffice run document-supplied Java code, according to its CVE record.",
+ "plain": "Opening a booby-trapped document in some LibreOffice versions could run an attacker's code, even on servers that preview uploaded files automatically, ComputerBase reports. Fixes are out.",
+ "exec": "Services that preview or convert uploaded documents with LibreOffice could be exposed without any user action, ComputerBase reports.",
+ "action": "General advice: update to LibreOffice 26.8.2 or later, the version ComputerBase says fixes all the flaws; Codean, as ComputerBase reports, also recommends running LibreOffice in a sandbox.",
+ "impact": "",
+ "products": ["LibreOffice", "Apache OpenOffice"],
+ "attack": ["Malicious document"],
+ "cves": ["CVE-2026-104007"],
+ "tags": ["rce"],
+ "sources": [
+  {"name": "ComputerBase", "url": "https://www.computerbase.de/news/apps/libreoffice-dokumentvorschau-ermoeglicht-code-ausfuehrung.101037/", "published": "2026-12-30", "read_depth": "full"},
+  {"name": "CVE Program", "url": "https://www.cve.org/CVERecord?id=CVE-2026-104007", "published": "2026-11-16", "read_depth": "full"}
+ ],
+ "evidence": [
+  {"url": "https://www.computerbase.de/news/apps/libreoffice-dokumentvorschau-ermoeglicht-code-ausfuehrung.101037/", "quote": "Mit LibreOffice 26.8.2 sind inzwischen alle 13 Sicherheitslücken behoben."}
+ ],
+ "source_tier": "established",
+ "validation": {
+  "state": "corroborated",
+  "checked_at": "2026-12-30T16:32:16Z",
+  "note": "ComputerBase and the CVE Program record for CVE-2026-104007, which credits Codean researchers among the finders, each describe code running from a crafted document. The 13-flaw count and the server preview scenario rest on ComputerBase alone; the Codean report was not read."
+ },
+ "first_seen": "2026-12-30T16:32:16Z",
+ "updated_at": "2026-12-30T16:32:16Z"
+}

@@ -1,0 +1,61 @@
+{
+  "job": "sweep-r4",
+  "started_at": "2026-12-30T16:30:27Z",
+  "finished_at": "2026-12-30T16:31:32Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "Windows infostealer fake BSOD wallet injection multi-stage malware analysis December 2026",
+    "CVE-2026-115560 OR CVE-2026-129289 PHP exploited in the wild December 2026"
+  ],
+  "pages_read": [
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-115560",
+      "title": "CVE Program record CVE-2026-115560",
+      "used_in": "duplicate check only"
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-129289",
+      "title": "CVE Program record CVE-2026-129289",
+      "used_in": "duplicate check only"
+    }
+  ],
+  "added": [],
+  "updated": [],
+  "skipped": [
+    {
+      "title": "Hacker stole Gemini 4 AI code in Christmas intrusion, Google says",
+      "url": "https://www.ksl.com:443/article/51655439/hacker-stole-gemini-4-ai-code-in-christmas-intrusion-google-says",
+      "reason": "already on file: google-gemini-model-code-stolen-testing-environment-2026-12 (confirmed, corroborated); page not opened"
+    },
+    {
+      "title": "CSIRT Panamá Aviso 2026-dic-30: PHP session and PHP-FPM remote code execution flaws",
+      "url": "https://cert.pa/?p=6677",
+      "reason": "already on file: php-critical-security-release-announced-2026-11 (official, corroborated; lists both CVEs)"
+    },
+    {
+      "title": "Multi-stage Windows infostealer with fake BSOD and wallet injection",
+      "url": "https://vulners.com/sploithound/3DD36D91-5ACE-596E-B5E7-A5B8E35CEA05",
+      "reason": "could not confirm: only leads are Vulners and Sploitus listings (refuse automated readers, not opened); one search found no independent report, organization or victim"
+    }
+  ],
+  "open_leads": [
+    {
+      "title": "Action1 vendor page reportedly says CVE-2026-129289 (PHP-FPM) is being actively exploited",
+      "url": "https://www.action1.com/vulnerabilities/cve-2026-115560",
+      "note": "Seen only in a WebSearch summary; page not opened, and the URL given is the only Action1 link in the results (its address names CVE-2026-115560, so the exploitation claim may be on another Action1 page). The CVE Program record read this run shows CISA exploitation 'none' (20 November) and q.mjs kev had no entry. If a vendor or authority confirms exploitation, update php-critical-security-release-announced-2026-11. That record also links a public proof-of-concept repository for CVE-2026-129289 and one for CVE-2026-115560.",
+      "priority": "medium"
+    },
+    {
+      "title": "Multi-stage Windows infostealer with fake BSOD and wallet injection (story c2038531)",
+      "url": "https://vulners.com/sploithound/3DD36D91-5ACE-596E-B5E7-A5B8E35CEA05",
+      "note": "Could not confirm: the sources refuse automated readers and no other report was found.",
+      "priority": "low"
+    }
+  ],
+  "failed_sites": [
+    "cert.pa (socket hang up, 3 attempts on two pages; story closed as on file without it)"
+  ],
+  "notes": "No events added or changed. One q.mjs call chain was refused by the worker guard (grep may only filter piped output); not worked around in the shell, the Grep tool was used to read the earlier run log. cert.pa retries were made without the 60 s and 120 s waits. build.mjs --check passed (hygiene warnings only, none in files written by this run).",
+  "worker_role": "researcher-deep",
+  "worker_model": "sonnet"
+}

@@ -1,0 +1,47 @@
+{
+  "job": "advisory",
+  "started_at": "2026-12-30T05:49:34Z",
+  "finished_at": "2026-12-30T05:52:00Z",
+  "model": "claude-sonnet-5-6",
+  "searches": ["CAREL boss CVE-2026-149358 advisory CSIRT OR CISA weak credentials fixed version", "GenericObject GLPI plugin CVE-2026-52728 advisory CERT fixed version", "Nu HTML Checker CVE-2026-161211 schema code execution advisory 26.12.22", "HestiaCP 1.10.6 release security fixes", "INCIBE-CERT CAREL boss INCIBE-2026-1064 CERTFR-2026-AVI-1750", "W3C statement December 2026 validator compromise Nu HTML Checker", "ACN CSIRT Italia CAREL boss CVE-2026-149358"],
+  "pages_read": [
+    {"url": "https://www.acn.gov.it/portale/w/rilevata-vulnerabilita-in-prodotti-carel", "title": "CSIRT Italia alert AL09/261221, CAREL", "used_in": "CVE-2026-149358"},
+    {"url": "https://cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1750/", "title": "CERT-FR advisory, CAREL", "used_in": ""},
+    {"url": "https://www.glpi-project.org/en/glpi-9-5-2", "title": "GLPI 9.5.2 release post", "used_in": "CVE-2020-15175"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2020-15175", "title": "CVE Program record", "used_in": "CVE-2020-15175"},
+    {"url": "https://www.glpi-project.org/en/security-advisory-glpi-plugins-update/", "title": "GLPI plugins advisory (no versions in text)", "used_in": ""},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-52728", "title": "CVE Program record", "used_in": "CVE-2026-52728"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-161211", "title": "CVE Program record", "used_in": "CVE-2026-161211"},
+    {"url": "https://w3.org/blog/2026/security-incident-of-19-20-december-2026", "title": "W3C: security incident of 19 and 20 December 2026", "used_in": ""},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160185", "title": "CVE Program record", "used_in": "CVE-2026-160185"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160184", "title": "CVE Program record", "used_in": "CVE-2026-160184"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-159152", "title": "CVE Program record", "used_in": ""},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-137819", "title": "CVE Program record", "used_in": ""}
+  ],
+  "added": ["CVE-2026-149358", "CVE-2020-15175", "CVE-2026-52728", "CVE-2026-161211", "CVE-2026-160185", "CVE-2026-160184"],
+  "updated": [],
+  "skipped": [
+    {"title": "CVE-2026-159152 facileManager", "url": "https://cveawg.mitre.org/api/cve/CVE-2026-159152", "reason": "The record lists no exploitation; the guide run is for exploited flaws and severity 3 events without a readable vendor advisory were not prioritized"},
+    {"title": "CVE-2026-137819 Yordam", "url": "https://cveawg.mitre.org/api/cve/CVE-2026-137819", "reason": "The record lists no exploitation and gives almost no detail to act on"},
+    {"title": "mailcow SOGo, Cacti GHSA-qpc4 and Adminer flaws", "url": "", "reason": "No CVE ID seen in earlier runs, so no guide can be filed; not retried"}
+  ],
+  "open_leads": [
+    {"title": "CVE-2026-52728 GenericObject and CVE-2026-161211 Nu Html Checker: upgrade guides from the vendor advisories (workarounds, signs of compromise)", "url": "https://github.com/validator/validator/security/advisories/GHSA-h42g-x9f9-rgvr", "note": "GitHub answered 403 for both advisories (GenericObject: GHSA-6r3j-74pf-v7q5). Guides are from the CVE records", "priority": 2},
+    {"title": "CVE-2020-15175 GLPI: add workaround from the GitHub advisory GHSA-rm52-jx9h-rwcp", "url": "https://github.com/glpi-project/glpi/security/advisories/GHSA-rm52-jx9h-rwcp", "note": "GitHub answered 403", "priority": 3},
+    {"title": "CVE-2026-149358 CAREL boss: add mitigation steps from the vendor bulletin", "url": "https://cmslr.carel.com/documents/d/global/202673_security_advisory", "note": "Vendor PDF returns as an unreadable binary. Guide is from the CSIRT Italia alert", "priority": 3},
+    {"title": "CVE-2026-160185 and CVE-2026-160184 HestiaCP: check the vendor advisories", "url": "https://github.com/hestiacp/hestiacp/releases/tag/1.10.6", "note": "Guides are from the CVE records; vendor pages are on GitHub, which answered 403 this run", "priority": 3},
+    {"title": "CVE-2026-159194 Forgejo: add workaround and signs of compromise", "url": "https://codeberg.org/forgejo/security-announcements/issues/66", "note": "codeberg.org answered 429 again", "priority": 2},
+    {"title": "mailcow SOGo flaw (2026-12b): write guide once a CVE ID is published", "url": "https://mailcow.email/posts/2026/release-2026-12/", "note": "Not retried this run", "priority": 2},
+    {"title": "CVE-2026-160790 MikoPBX: add the fixed release once one is named", "url": "https://www.vulncheck.com/advisories/mikopbx-2026.11.1-unauthenticated-path-traversal-via-cdr-v2-playback-endpoint", "note": "Not retried this run", "priority": 2},
+    {"title": "CVE-2026-156569 Webmin: add fixed version once the vendor names one", "url": "https://webmin.com/security/", "note": "Not retried this run", "priority": 2},
+    {"title": "CVE-2026-126983 SMB: add fixed builds when Microsoft releases the update", "url": "https://msrc.microsoft.com/update-guide/vulnerability/ADV260003", "note": "Not retried this run", "priority": 2},
+    {"title": "PaperCut CVE-2026-160616, 160617, 160618, 160621 and 150054: write guides if the vendor confirms exploitation", "url": "https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/", "note": "Not retried this run", "priority": 3},
+    {"title": "CVE-2026-154967 YOOtheme: confirm the 4.5 branch fix", "url": "https://yootheme.com/support/yootheme-pro/changelog", "note": "Not retried this run", "priority": 3},
+    {"title": "CVE-2026-155818 Zbtlink: add fixed firmware and mitigations if published", "url": "https://www.vulncheck.com/advisories/zbtlink-wg3526-and-z8103ax-webapi-set-wifi-client-unauthenticated-command-injection", "note": "Not retried this run", "priority": 3},
+    {"title": "CVE-2025-54249 Adobe AEM: add fixed versions", "url": "https://helpx.adobe.com/security/products/experience-manager/apsb25-90.html", "note": "Not retried: Adobe has answered 403", "priority": 3},
+    {"title": "CVE-2024-3157 Chrome: replace record-based guide with the vendor post", "url": "https://chromereleases.googleblog.com/2024/04/stable-channel-update-for-desktop_10.html", "note": "Not retried this run", "priority": 3},
+    {"title": "Trellix HX CVE-2026-13403, CVE-2026-107105, CVE-2026-107101: upgrade guides from the vendor advisory", "url": "https://support.trellix.com/s/article/000015975", "note": "Not retried: vendor answered 403 earlier", "priority": 3}
+  ],
+  "failed_sites": ["github.com security advisories for GLPI, GenericObject and Nu.Validator (403)", "codeberg.org (429)", "cmslr.carel.com PDF (unreadable)"],
+  "notes": "advisory_note: 6 guides written (CVE-2026-149358 CAREL from CSIRT Italia; CVE-2020-15175 GLPI; CVE-2026-52728 GenericObject, CVE-2026-161211 Nu Html Checker, CVE-2026-160185 and CVE-2026-160184 HestiaCP from CVE records); skipped facileManager and Yordam (no exploitation listed) and mailcow, Cacti and Adminer (no CVE ID). node scripts/build.mjs --check passed (282 hygiene warnings on event files, no error). data/status.json was not edited (worker). No worker guard refusal this run. No page text seen that tried to give instructions."
+}

@@ -1,0 +1,25 @@
+{
+  "job": "review-r5",
+  "started_at": "2026-12-30T06:43:05Z",
+  "finished_at": "2026-12-30T06:44:30Z",
+  "model": "claude-sonnet-5-6",
+  "reviewed": [
+    {"id": "madong-admin-config-secrets-cve-2026-160839-2026-12", "verdict": "passed", "note": "Matches VulnCheck advisory, CVE record and securitycontext.com."},
+    {"id": "scadabr-project-import-path-traversal-cve-2026-162033", "verdict": "passed", "note": "Matches CVE record and researcher write-up."},
+    {"id": "eprosima-fast-dds-sequence-number-assertion-cve-2026-161321", "verdict": "passed", "note": "Matches CVE record, including evidence quote."},
+    {"id": "oshmi-cve-2026-160558-local-file-read-2026-12", "verdict": "corrected", "note": "validation: official, severity 2 became claimed, severity 1; correction file added."},
+    {"id": "template-toolkit-provider-cache-cve-2026-155605-2026-12", "verdict": "passed", "note": "Matches CVE record."}
+  ],
+  "pages_read": [
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160839", "title": "CVE record CVE-2026-160839", "used_in": "madong-admin-config-secrets-cve-2026-160839-2026-12"},
+    {"url": "https://www.vulncheck.com/advisories/madong-admin-through-5.1.6-missing-authorization-via-system-config-group-group-code", "title": "VulnCheck madong-admin advisory", "used_in": "madong-admin-config-secrets-cve-2026-160839-2026-12"},
+    {"url": "https://securitycontext.com/cve/CVE-2026-160839", "title": "securitycontext.com CVE-2026-160839", "used_in": "madong-admin-config-secrets-cve-2026-160839-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-162033", "title": "CVE record CVE-2026-162033", "used_in": "scadabr-project-import-path-traversal-cve-2026-162033"},
+    {"url": "https://gist.github.com/sparkEchooo/623c2ca6aa49132f6fbc02c2566c5665", "title": "Researcher write-up on ScadaBR", "used_in": "scadabr-project-import-path-traversal-cve-2026-162033"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-161321", "title": "CVE record CVE-2026-161321", "used_in": "eprosima-fast-dds-sequence-number-assertion-cve-2026-161321"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160558", "title": "CVE record CVE-2026-160558", "used_in": "oshmi-cve-2026-160558-local-file-read-2026-12"},
+    {"url": "https://www.vulncheck.com/advisories/oshmi-through-6.32-local-file-read-via-file-scheme-bypass-in-proxy-php", "title": "VulnCheck OSHMI advisory", "used_in": "oshmi-cve-2026-160558-local-file-read-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-155605", "title": "CVE record CVE-2026-155605", "used_in": "template-toolkit-provider-cache-cve-2026-155605-2026-12"}
+  ],
+  "notes": "build.mjs --check passed (hygiene warnings are on other events). One first command was refused by the worker guard (shell expansion) and was replaced by separate plain commands."
+}

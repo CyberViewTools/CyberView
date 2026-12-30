@@ -1,0 +1,33 @@
+{
+  "job": "review",
+  "started_at": "2026-12-30T06:40:00Z",
+  "finished_at": "2026-12-30T06:44:39Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "reviewed": [
+    {"id": "iot-master-file-upload-cve-2026-160561-2026-12", "verdict": "passed", "note": "Matches VulnCheck advisory, CVE record and securitycontext.com."},
+    {"id": "netis-wf2419e-cve-2026-161499-command-injection-2026-12", "verdict": "passed", "note": "Matches the CVE record, including both quotes."},
+    {"id": "template-toolkit-list-join-memory-flaws-cve-2026-155554-2026-12", "verdict": "corrected", "note": "Stronger than the source: added the UTF-8 and separator-above-0x7F condition to the summary; correction file added. The possible-duplicate flag is a separate flaw."},
+    {"id": "meteor-passwordless-nosql-injection-cve-2026-162164-2026-12", "verdict": "corrected", "note": "Surface changed from supply-chain to web-app."},
+    {"id": "proxygen-http3-use-after-free-cve-2026-155693-2026-12", "verdict": "passed", "note": "Matches the CVE record; CVSS 9.8 is in the CISA ADP container."}
+  ],
+  "pages_read": [
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160561", "title": "CVE-2026-160561 record", "used_in": "iot-master-file-upload-cve-2026-160561-2026-12"},
+    {"url": "https://www.vulncheck.com/advisories/iot-master-0.7.0-unauthenticated-file-upload-via-post-api-upload", "title": "VulnCheck iot-master advisory", "used_in": "iot-master-file-upload-cve-2026-160561-2026-12"},
+    {"url": "https://securitycontext.com/cve/CVE-2026-160561", "title": "securitycontext.com CVE-2026-160561", "used_in": "iot-master-file-upload-cve-2026-160561-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-161499", "title": "CVE-2026-161499 record", "used_in": "netis-wf2419e-cve-2026-161499-command-injection-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-155554", "title": "CVE-2026-155554 record", "used_in": "template-toolkit-list-join-memory-flaws-cve-2026-155554-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-155621", "title": "CVE-2026-155621 record", "used_in": "template-toolkit-list-join-memory-flaws-cve-2026-155554-2026-12"},
+    {"url": "https://metacpan.org/release/ATOOMIC/Template-Toolkit-3.107/changes", "title": "Template-Toolkit 3.107 changes (first part)", "used_in": "template-toolkit-list-join-memory-flaws-cve-2026-155554-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-162164", "title": "CVE-2026-162164 record", "used_in": "meteor-passwordless-nosql-injection-cve-2026-162164-2026-12"},
+    {"url": "https://www.vulncheck.com/advisories/meteor-before-3.4.4-and-3.5.5-nosql-injection-via-requestlogintokenforuser-selector-id", "title": "VulnCheck Meteor advisory", "used_in": "meteor-passwordless-nosql-injection-cve-2026-162164-2026-12"},
+    {"url": "https://v3-docs.meteor.com/history.html", "title": "Meteor changelog", "used_in": "meteor-passwordless-nosql-injection-cve-2026-162164-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-155693", "title": "CVE-2026-155693 record", "used_in": "proxygen-http3-use-after-free-cve-2026-155693-2026-12"}
+  ],
+  "added": [],
+  "updated": ["template-toolkit-list-join-memory-flaws-cve-2026-155554-2026-12", "meteor-passwordless-nosql-injection-cve-2026-162164-2026-12"],
+  "skipped": [],
+  "open_leads": [],
+  "failed_sites": [],
+  "notes": "One Bash call using shell variables inside double quotes was refused by the worker guard; the commands were then run written out. CVE records were read through cveawg.mitre.org, not the cve.org pages listed as sources. build.mjs --check passed with hygiene warnings. started_at is approximate: the clock was not read at the start."
+}

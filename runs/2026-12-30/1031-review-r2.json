@@ -1,0 +1,32 @@
+{
+  "job": "review-r2",
+  "started_at": "2026-12-30T10:28:00Z",
+  "finished_at": "2026-12-30T10:31:30Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "reviewed": [
+    {"id": "ubiquiti-unifi-os-sql-injection-cve-2026-162363", "verdict": "passed", "note": "Matches the CVE Program record; vendor bulletin not opened."},
+    {"id": "jt-banka-cyberattacks-online-banking-restricted-2026-12", "verdict": "passed", "note": "Matches Lupa.cz, Novinky, Pravda, CTK and Hospodarske noviny."},
+    {"id": "intersport-club-member-data-copied-service-provider-2026-12", "verdict": "corrected", "note": "validation of place: added Munich, as t-online states. The Convercus source carries published 2026-12-23, but the page as read today shows only 'Stand: 27 December'; left unchanged."},
+    {"id": "unifi-os-cve-2026-162364-missing-authorization-2026-12", "verdict": "corrected", "note": "source not supporting place: removed New York headquarters pin."}
+  ],
+  "pages_read": [
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-162363", "title": "CVE-2026-162363 record", "used_in": "ubiquiti-unifi-os-sql-injection-cve-2026-162363"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-162364", "title": "CVE-2026-162364 record", "used_in": "unifi-os-cve-2026-162364-missing-authorization-2026-12"},
+    {"url": "https://www.lupa.cz/aktuality/ceska-banka-po-kyberutoku-vypla-bankovnictvi-i-platby-unikla-data-zakazniku/", "title": "Lupa.cz on J&T Banka", "used_in": "jt-banka-cyberattacks-online-banking-restricted-2026-12"},
+    {"url": "https://www.novinky.cz/clanek/ekonomika-j-t-bance-nefunguje-web-penta-bank-zase-internetove-bankovnictvi-40615549", "title": "Novinky on J&T Banka", "used_in": "jt-banka-cyberattacks-online-banking-restricted-2026-12"},
+    {"url": "https://www.pravda.sk/spravy/domace/clanok/2107227-hackeri-udreli-na-dalsiu-banku-z-uctov-klientov-zmizlo-takmer-1-3-miliona-eur", "title": "Pravda on J&T Banka", "used_in": "jt-banka-cyberattacks-online-banking-restricted-2026-12"},
+    {"url": "https://www.ceskenoviny.cz/zpravy/2920030", "title": "CTK on J&T Banka", "used_in": "jt-banka-cyberattacks-online-banking-restricted-2026-12"},
+    {"url": "https://archiv.hn.cz/c1-67978090-banky-a-investicni-spolecnosti-celi-v-cesku-vlne-kyberutoku-hackeri-odcizili-casti-klientu-osobni-udaje-a-nekterym-i-penize", "title": "Hospodarske noviny on J&T Banka (redirect from byznys.hn.cz)", "used_in": "jt-banka-cyberattacks-online-banking-restricted-2026-12"},
+    {"url": "https://www.convercus.com/news/aktuelle-sicherheitsinformation", "title": "Convercus security notice", "used_in": "intersport-club-member-data-copied-service-provider-2026-12"},
+    {"url": "https://www.t-online.de/digital/aktuelles/id_101590788/datenleck-bei-toom-obi-und-intersport-was-kunden-jetzt-wissen-muessen.html", "title": "t-online on the Convercus breach", "used_in": "intersport-club-member-data-copied-service-provider-2026-12"},
+    {"url": "https://www.it-daily.net/shortnews/datenleck-toom-obi-adler", "title": "IT Daily on the Convercus breach", "used_in": "intersport-club-member-data-copied-service-provider-2026-12"},
+    {"url": "https://stadt-bremerhaven.de/intersport-club-unbekannte-haben-mitgliederdaten-kopiert/", "title": "Caschys Blog on Intersport CLUB", "used_in": "intersport-club-member-data-copied-service-provider-2026-12"}
+  ],
+  "added": [],
+  "updated": ["intersport-club-member-data-copied-service-provider-2026-12", "unifi-os-cve-2026-162364-missing-authorization-2026-12"],
+  "skipped": [],
+  "open_leads": [],
+  "failed_sites": [],
+  "notes": "One worker-guard refusal: a shell loop with expansion inside double quotes; replaced by plain separate calls. One review.mjs pass for J&T Banka crashed (ENOENT on another event's temporary file, likely a parallel worker writing) and succeeded on retry. node scripts/build.mjs --check passed."
+}

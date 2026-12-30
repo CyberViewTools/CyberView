@@ -1,0 +1,42 @@
+{
+ "id": "openssl-advisory-20261229-ccm-x931-gost-four-low-2026-12",
+ "title": "OpenSSL discloses four Low-severity flaws, two in CCM mode; releases with fixes scheduled for 26 January 2027",
+ "category": "vuln",
+ "date": "2026-12-29",
+ "date_note": "Date is the day of OpenSSL's security advisory.",
+ "country": "Global",
+ "place": "Global",
+ "lat": null,
+ "lng": null,
+ "geo_basis": "software flaw, no location",
+ "pin_type": "none",
+ "org": "OpenSSL",
+ "actor": "",
+ "attack": ["authentication bypass", "denial of service"],
+ "cves": ["CVE-2026-107495", "CVE-2026-72896", "CVE-2026-133887", "CVE-2026-136763"],
+ "products": ["OpenSSL 4.1", "OpenSSL 4.0", "OpenSSL 3.5", "OpenSSL 3.0", "OpenSSL 1.1.1", "OpenSSL 1.0.2"],
+ "tags": [],
+ "severity": 1,
+ "status": "official",
+ "source_tier": "primary",
+ "sources": [
+  {"name": "OpenSSL Security Advisory (29 December 2026)", "url": "https://openssl-library.org/news/secadv/20261229.txt", "published": "2026-12-29"},
+  {"name": "GovCERT.HK", "url": "https://www.govcert.gov.hk/en/alerts_detail.php?id=2283", "published": "2026-12-30"}
+ ],
+ "summary": "OpenSSL's 29 December advisory rates four flaws Low. Two involve CCM mode: in certain uses, one can let forged messages be accepted and another can expose plaintext. OpenSSL says fixes are in its public GitHub repository, with releases containing them scheduled for 26 January 2027. Hong Kong's GovCERT.HK said on 30 December that patches are available and warned of possible denial of service, information disclosure or tampering.",
+ "plain": "OpenSSL disclosed four flaws it rates Low. In certain uses, forged data could be accepted, message content exposed or a program crashed. It says releases with the fixes are scheduled for 26 January 2027.",
+ "exec": "OpenSSL rates all four flaws Low. It says releases containing the fixes are scheduled for 26 January 2027, though the fixes are already in its public repository.",
+ "action": "GovCERT.HK advises administrators to follow their software vendor's recommendations and act immediately. OpenSSL says releases with the fixes are scheduled for 26 January 2027. General advice: ask your software vendor whether it has already shipped the fixes.",
+ "validation": {
+  "state": "primary",
+  "note": "OpenSSL's own advisory and the GovCERT.HK alert were read through a summarizing fetch tool. They differ on availability: OpenSSL schedules releases for 26 January 2027, while GovCERT.HK says patches are available.",
+  "checked_at": "2026-12-30T09:48:45Z"
+ },
+ "evidence": [
+  {"url": "https://openssl-library.org/news/secadv/20261229.txt", "quote": "Releases containing these fixes are scheduled for 26th January 2027."}
+ ],
+ "sectors": {"values": ["cross-sector"], "basis": "inferred"},
+ "surface": {"value": "endpoint", "basis": "inferred"},
+ "first_seen": "2026-12-30T09:48:45Z",
+ "updated_at": "2026-12-30T09:48:45Z"
+}

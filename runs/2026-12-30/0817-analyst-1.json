@@ -1,0 +1,34 @@
+{
+  "job": "analyst-1",
+  "started_at": "2026-12-30T08:17:01Z",
+  "finished_at": "2026-12-30T08:20:00Z",
+  "model": "claude-opus-5-5",
+  "searches": [
+    "esm.sh CVE-2026-102883 security advisory npm package read server files version 138",
+    "CVE-2026-44594 esm.sh path traversal package.json config.json registry tokens advisory analysis INCIBE"
+  ],
+  "pages_read": [
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-102883", "title": "CVE Program record CVE-2026-102883", "used_in": "CVE-2026-102883"},
+    {"url": "https://cve.circl.lu/vuln/CVE-2026-102883", "title": "CIRCL vulnerability lookup CVE-2026-102883", "used_in": "CVE-2026-102883"},
+    {"url": "https://raw.githubusercontent.com/esm-dev/esm.sh/main/HOSTING.md", "title": "esm.sh self-hosting guide", "used_in": "CVE-2026-102883"},
+    {"url": "https://securityonline.info/cve-watchtower/cve-2026-102883/", "title": "SecurityOnline CVE Watchtower CVE-2026-102883", "used_in": "CVE-2026-102883"},
+    {"url": "https://www.endorlabs.com/vulnerability/cve-2026-102883", "title": "Endor Labs CVE-2026-102883", "used_in": "CVE-2026-102883"},
+    {"url": "https://www.ox.security/ox-radar/cve/CVE-2026-102883/", "title": "OX Radar CVE-2026-102883", "used_in": null}
+  ],
+  "added": ["CVE-2026-102883"],
+  "updated": [],
+  "skipped": [],
+  "open_leads": [
+    {"title": "esm.sh advisory GHSA-qcj6-wfc2-w359", "url": "https://github.com/esm-dev/esm.sh/security/advisories/GHSA-qcj6-wfc2-w359", "note": "GitHub answered 403; read it when it loads to confirm the fixed version, any workaround and whether the public esm.sh service was affected.", "priority": "medium"},
+    {"title": "CVE-2026-102545: self-hosted esm.sh with private npm registry credentials, versions 136 up to 138", "url": "https://www.ox.security/ox-radar/cve/CVE-2026-102545/", "note": "Seen only in a search result, page not read; a separate flaw said to be fixed in the same version 138.", "priority": "medium"}
+  ],
+  "failed_sites": [
+    "github.com (403 on the advisory, pull request 1377 and release v138)",
+    "api.osv.dev (404 for GHSA-qcj6-wfc2-w359)",
+    "raw.githubusercontent.com (404 for the esm.sh changelog)",
+    "incibe.es (error page)",
+    "advisories.gitlab.com (404)",
+    "cve.report (522)"
+  ],
+  "notes": "The worker guard refused 'node scripts/analyst.mjs check CVE-2026-102883' (not on the worker script list), so that check was NOT run and still needs running by the script; build.mjs --check passed. Vendor advisory not readable, so confidence is medium and the caveats say so. No exploit code was opened. Failed sites were not retried after a wait: other sources gave the needed facts."
+}

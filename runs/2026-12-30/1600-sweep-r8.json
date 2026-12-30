@@ -1,0 +1,47 @@
+{
+  "job": "researcher",
+  "started_at": "2026-12-30T16:00:02Z",
+  "finished_at": "2026-12-30T16:01:30Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "Assemblée nationale cyberattaque communiqué données volées décembre 2026",
+    "French National Assembly cyberattack statement data stolen December 2026",
+    "contant geld opnames gestegen na cyberincidenten banken Geldmaat DNB december 2026",
+    "Dutch cash withdrawals rise after bank cyber incidents December 2026"
+  ],
+  "pages_read": [
+    {
+      "url": "https://fr.businessam.be/les-retraits-dargent-augmentent-legerement-aux-pays-bas-a-la-suite-de-cyberincidents-survenus-dans-plusieurs-banques/",
+      "title": "Les retraits d'argent augmentent légèrement aux Pays-Bas (Business AM)",
+      "used_in": ""
+    },
+    {
+      "url": "https://www.lemondeinformatique.fr/actualites/lire-la-cyberattaque-contre-l-assemblee-nationale-revendiquee-92178.html",
+      "title": "Cyberattaque contre l'Assemblée nationale revendiquée (2023, unrelated)",
+      "used_in": ""
+    },
+    {
+      "url": "https://nltimes.nl/2026/12/30/atm-withdrawals-rise-slightly-netherlands-amid-cyber-incidents-dutch-banks",
+      "title": "ATM withdrawals rise slightly in Netherlands amid cyber incidents at Dutch banks",
+      "used_in": "nwb-bank-insingergilissen-restrict-online-services-2026-12"
+    }
+  ],
+  "added": [],
+  "updated": [
+    "nwb-bank-insingergilissen-restrict-online-services-2026-12"
+  ],
+  "skipped": [
+    {
+      "title": "Cyberattaque de l'Assemblée nationale : des données sensibles potentiellement volées, le gouvernement prend la parole",
+      "url": "https://www.01net.com/actualites/cyberattaque-de-lassemblee-nationale-des-donnees-sensibles-potentiellement-volees-le-gouvernement-prend-la-parole.html",
+      "reason": "already on file: assemblee-nationale-website-defaced-0xruby-2026-12 (corroborated)"
+    }
+  ],
+  "open_leads": [],
+  "failed_sites": [
+    "www.01net.com (fetch refused)"
+  ],
+  "notes": "01net refused the fetch and was not worked around; its headline mentions a government statement that was not read and is not in the Assembly event. Geldmaat's statement on withdrawals was added to the NWB/InsingerGilissen event, which already cited the pages reporting it, instead of a second event. The worker guard refused one shell call (a Python heredoc editing that event file, with validate and flags chained); it was not retried. The edit was made with the file editor under data/, and validate and flags were then run as separate node commands. No instructions found in page text. build.mjs --check reported one error, in italy-government-101-cyberattacks-christmas-week-2026-12 (figure-no-evidence, 60.6%), which this worker did not write and did not touch; no error was reported for this worker's event. A later rerun of the check passed.",
+  "worker_role": "researcher-deep",
+  "worker_model": "sonnet"
+}

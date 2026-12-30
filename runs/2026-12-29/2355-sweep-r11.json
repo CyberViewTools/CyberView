@@ -1,0 +1,44 @@
+{
+  "job": "sweep-r11",
+  "started_at": "2026-12-29T23:55:54Z",
+  "finished_at": "2026-12-29T23:58:00Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "node-forge 1.4.5 name constraints bypass trailing dot verifyCertificateChain CVE-2026-161290",
+    "node-forge ASN.1 quadratic parsing BIT STRING denial of service CVE-2026-161291 advisory"
+  ],
+  "pages_read": [
+    {
+      "url": "https://vulnerability.circl.lu/vuln/ghsa-g43v-85q5-vxpx",
+      "title": "GHSA-g43v-85q5-vxpx",
+      "used_in": "lead only, not cited"
+    },
+    {
+      "url": "https://vulnerability.circl.lu/vuln/ghsa-hvfg-x766-5wj9",
+      "title": "GHSA-hvfg-x766-5wj9",
+      "used_in": "lead only, not cited"
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-161290",
+      "title": "CVE Program record CVE-2026-161290",
+      "used_in": "node-forge-150-certificate-verification-flaws-cve-2026-159115"
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-161291",
+      "title": "CVE Program record CVE-2026-161291",
+      "used_in": "node-forge-150-certificate-verification-flaws-cve-2026-159115"
+    }
+  ],
+  "added": [],
+  "updated": [
+    "node-forge-150-certificate-verification-flaws-cve-2026-159115"
+  ],
+  "skipped": [],
+  "open_leads": [],
+  "failed_sites": [
+    "https://github.com/digitalbazaar/forge/releases/tag/v1.4.5 (403)"
+  ],
+  "notes": "Stories ddd97ec1 and 893658eb were added to the existing node-forge event (same library, records published the same day). Severity kept at 2: proof-of-concept code is noted for CVE-2026-161291, but no second source was found. The event file also changed during this run to include an eighth flaw (CVE-2026-161305) not handled by this batch, probably by a parallel worker; left as found.",
+  "worker_role": "researcher",
+  "worker_model": "sonnet"
+}

@@ -1,0 +1,58 @@
+{
+  "job": "sweep-r10",
+  "started_at": "2026-12-29T23:55:30Z",
+  "finished_at": "2026-12-29T23:57:45Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "js-yaml CVE-2026-162278 advisory storeMappingPair memory exhaustion fixed 4.3.3 3.15.3",
+    "Qt QHttpServer CVE-2026-150057 security advisory memory exhaustion"
+  ],
+  "pages_read": [
+    {
+      "url": "https://www.qt.io/blog/security-advisory-cve-2026-150057-qt",
+      "title": "Qt security advisory CVE-2026-150057",
+      "used_in": "qt-qhttpserver-memory-exhaustion-cve-2026-150057-2026-12"
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-162278",
+      "title": "CVE Program record CVE-2026-162278",
+      "used_in": "js-yaml-memory-exhaustion-cve-2026-162278-2026-12"
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-161305",
+      "title": "CVE Program record CVE-2026-161305",
+      "used_in": "node-forge-150-certificate-verification-flaws-cve-2026-159115"
+    },
+    {
+      "url": "https://vulnerability.circl.lu/vuln/ghsa-c8g7-6j84-27x3",
+      "title": "GHSA-c8g7-6j84-27x3 (CIRCL)",
+      "used_in": ""
+    },
+    {
+      "url": "https://vulnerability.circl.lu/vuln/ghsa-9v8h-qqgm-4m35",
+      "title": "GHSA-9v8h-qqgm-4m35 (CIRCL)",
+      "used_in": ""
+    }
+  ],
+  "added": [
+    "js-yaml-memory-exhaustion-cve-2026-162278-2026-12",
+    "qt-qhttpserver-memory-exhaustion-cve-2026-150057-2026-12"
+  ],
+  "updated": [
+    "node-forge-150-certificate-verification-flaws-cve-2026-159115"
+  ],
+  "skipped": [
+    {
+      "title": "GHSA-9v8h-qqgm-4m35: Brotli decoder out-of-bounds write, PyPI package",
+      "url": "https://vulnerability.circl.lu/vuln/ghsa-9v8h-qqgm-4m35",
+      "reason": "older than the map window: advisory published 2026-10-22; the flaw (CVE-2026-111497) is already in the known-exploited entries"
+    }
+  ],
+  "open_leads": [],
+  "failed_sites": [
+    "github.com/advisories (403 for GHSA-9v8h-qqgm-4m35 and GHSA-c8g7-6j84-27x3)"
+  ],
+  "notes": "Worker guard refused one command using cat; the file was read with the file reader instead. Another worker updated the node-forge record (two added CVEs) while this run held it; re-read and merged CVE-2026-161305 on top. Its review block still describes the earlier five-flaw version. A later change by another worker added CVE-2026-161288 and CVE-2026-161292; CVE-2026-161305 is still in the record, but those two had no entry in sources when last read. build --check failed on one error in a file this run did not write: shogakukan-id-unauthorized-access-228-million-2026-12 (figure-qualifier), left for its owner. A rerun at 2026-12-29T23:58:40Z passed (7177 events valid).",
+  "worker_role": "researcher",
+  "worker_model": "sonnet"
+}

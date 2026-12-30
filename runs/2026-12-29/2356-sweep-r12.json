@@ -1,0 +1,54 @@
+{
+  "job": "sweep-r12",
+  "started_at": "2026-12-29T23:56:19Z",
+  "finished_at": "2026-12-29T23:58:46Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "node-forge 1.4.5 name constraints wildcard bypass CVE-2026-161288 advisory",
+    "node-forge PKCS#12 iteration count denial of service CVE-2026-161292"
+  ],
+  "pages_read": [
+    {
+      "url": "https://vulnerability.circl.lu/vuln/ghsa-v534-89xw-5wvm",
+      "title": "GHSA-v534-89xw-5wvm: Forge name constraints bypass via wildcard dNSNames",
+      "used_in": "node-forge-150-certificate-verification-flaws-cve-2026-159115"
+    },
+    {
+      "url": "https://vulnerability.circl.lu/vuln/ghsa-6pgf-8pq2-6hv6",
+      "title": "GHSA-6pgf-8pq2-6hv6: Forge denial of service via unbounded PBE iteration counts",
+      "used_in": "node-forge-150-certificate-verification-flaws-cve-2026-159115"
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-161288",
+      "title": "CVE-2026-161288 record",
+      "used_in": "node-forge-150-certificate-verification-flaws-cve-2026-159115"
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-161292",
+      "title": "CVE-2026-161292 record",
+      "used_in": "node-forge-150-certificate-verification-flaws-cve-2026-159115"
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-161290",
+      "title": "CVE-2026-161290 record",
+      "used_in": "node-forge-150-certificate-verification-flaws-cve-2026-159115"
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-161291",
+      "title": "CVE-2026-161291 record",
+      "used_in": "node-forge-150-certificate-verification-flaws-cve-2026-159115"
+    }
+  ],
+  "added": [],
+  "updated": [
+    "node-forge-150-certificate-verification-flaws-cve-2026-159115"
+  ],
+  "skipped": [],
+  "open_leads": [],
+  "failed_sites": [
+    "github.com GHSA advisory pages for GHSA-v534-89xw-5wvm and GHSA-6pgf-8pq2-6hv6 (403)"
+  ],
+  "notes": "Both stories (CVE-2026-161288 and CVE-2026-161292, fixed in node-forge 1.4.5) were merged into the existing node-forge event instead of creating new ones. Other workers were editing the same event during this run (CVE-2026-161290, -161291, -161305 added by them); their additions were kept, three edits of mine were first refused because the file had changed and were redone on a fresh read. CVE-2026-161305 wording is theirs; its record was not read in this run. A later concurrent write could overwrite these additions: check that both CVEs are still on the event. Severity left at 2: proof-of-concept code is noted, but no page read says how widely the library is used or reports exploitation. Searches found no independent report of either CVE.",
+  "worker_role": "researcher",
+  "worker_model": "sonnet"
+}

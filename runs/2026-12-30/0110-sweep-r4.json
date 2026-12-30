@@ -1,0 +1,55 @@
+{
+  "job": "sweep-r4",
+  "started_at": "2026-12-30T01:10:05Z",
+  "finished_at": "2026-12-30T01:11:44Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "Star Micronics TSP100 CVE-2026-161538 hard-coded credentials Telnet web interface",
+    "Star Micronics TSP100 printer security advisory default password web configuration Telnet"
+  ],
+  "pages_read": [
+    {
+      "url": "https://vulnerability.circl.lu/vuln/ghsa-xwp2-qq8q-mgqw",
+      "title": "GHSA-xwp2-qq8q-mgqw",
+      "used_in": "pointer only"
+    },
+    {
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-161538",
+      "title": "CVE-2026-161538 record (read through cveawg.mitre.org API)",
+      "used_in": "star-micronics-tsp100-hard-coded-credentials-cve-2026-161538"
+    },
+    {
+      "url": "https://asharq.com/variety/207728/3-%D8%A8%D9%86%D9%88%D9%83-%D9%87%D9%88%D9%84%D9%86%D8%AF%D9%8A%D8%A9-%D8%AA%D9%82%D9%8A%D8%AF-%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%D9%87%D8%A7-%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%81%D9%8A%D8%A9-%D8%A8%D8%B3%D8%A8%D8%A8-%D8%AA%D9%87%D8%AF%D9%8A%D8%AF%D8%A7%D8%AA-%D8%B3%D9%8A%D8%A8%D8%B1%D8%A7%D9%86%D9%8A%D8%A9/",
+      "title": "Asharq News: three Dutch banks restrict online services over cyber threats",
+      "used_in": "nothing new: already on file"
+    },
+    {
+      "url": "https://www.tech42.co.kr/https-www-tech42-co-kr-dutch-banks-cyber-outage/",
+      "title": "Tech42 Korea: three Dutch banks halt online services over cyber threats",
+      "used_in": "nothing new: already on file"
+    }
+  ],
+  "added": [
+    "star-micronics-tsp100-hard-coded-credentials-cve-2026-161538"
+  ],
+  "updated": [],
+  "skipped": [
+    {
+      "title": "Asharq News: three Dutch banks restrict online services (bf1b0321)",
+      "url": "https://asharq.com/variety/207728/",
+      "reason": "already on file: ayvens-bank-logins-disabled-increased-cyber-activity-2026-12-28 (also NIBC and BNG records)"
+    },
+    {
+      "title": "Tech42 Korea: three Dutch banks halt online services (7887462e)",
+      "url": "https://www.tech42.co.kr/https-www-tech42-co-kr-dutch-banks-cyber-outage/",
+      "reason": "already on file: bng-bank-security-incident-municipal-benefit-payments-2026-12"
+    }
+  ],
+  "open_leads": [],
+  "failed_sites": [
+    "github.com/DavCloudz/cve (403 on the exploit write-up; not retried)"
+  ],
+  "notes": "All 3 assigned stories closed. The Dutch bank stories were already on file and corroborated or primary. review.mjs flags on the new event: no-cve-meta (feeds job fills it) and possible-duplicate with go-eagle-hard-coded-key-cve-2026-160164, a different product, so not a duplicate. build.mjs --check passed with hygiene warnings on other files. The worker guard refused one command (an extra flags re-run that used output redirection, plus date); it was not retried.",
+  "worker_role": "researcher",
+  "worker_model": "sonnet"
+}

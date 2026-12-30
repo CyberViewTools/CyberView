@@ -1,0 +1,38 @@
+{
+ "id": "hexstrike-ai-unfixed-cves-attacker-use-socradar-2026-12",
+ "title": "SOCRadar finds no code fix for published flaws in HexStrike AI, a tool some attackers use",
+ "date": "2026-12-30",
+ "date_note": "The day SOCRadar published its research; the page is the source of the date.",
+ "category": "report",
+ "severity": 2,
+ "status": "confirmed",
+ "org": "SOCRadar",
+ "sector": "cross-sector",
+ "sectors": {"values": ["cross-sector"], "basis": "inferred"},
+ "surface": {"value": "endpoint", "basis": "inferred"},
+ "pin_type": "none",
+ "lat": null,
+ "lng": null,
+ "geo_basis": "No location stated.",
+ "summary": "SOCRadar says six CVEs have been published against HexStrike AI, an open-source server that lets AI assistants run security tools, and it found no change to the program files since September 2025. It says the server listens on every network interface, although its startup message shows a local address. SOCRadar assesses that HexStrike is part of some attackers' toolkits, though detailed public cases mostly involve other frameworks.",
+ "plain": "SOCRadar says an AI hacking and testing tool called HexStrike has six published security flaws, and it found no code fix. Some attackers use the tool too.",
+ "exec": "SOCRadar says HexStrike AI, a testing tool some attackers also use, has six published CVEs and no visible code fix.",
+ "action": "SOCRadar advises running HexStrike only in a dedicated virtual machine, blocking inbound access to its server port and enforcing target scope with network rules.",
+ "impact": "Users of HexStrike AI may be exposing a command server to others on their network, according to SOCRadar.",
+ "tags": ["ai-enabled", "rce"],
+ "products": ["HexStrike AI"],
+ "attack": [],
+ "cves": ["CVE-2025-35028", "CVE-2026-90619", "CVE-2026-90620", "CVE-2026-90690", "CVE-2026-90691", "CVE-2026-153062"],
+ "sources": [
+  {"name": "SOCRadar", "url": "https://socradar.io/blog/hexstrike-ai-attacker-toolkit/", "published": "2026-12-30"},
+  {"name": "CVE Program", "url": "https://www.cve.org/CVERecord?id=CVE-2025-35028", "published": "2025-11-30"}
+ ],
+ "evidence": [
+  {"url": "https://socradar.io/blog/hexstrike-ai-attacker-toolkit/", "quote": "Every commit after September 20, 2025 touches only the README, the license, or a logo."},
+  {"url": "https://socradar.io/blog/hexstrike-ai-attacker-toolkit/", "quote": "The startup message shows the address 127.0.0.1 by default, but the code listens on every network interface."}
+ ],
+ "source_tier": "primary",
+ "validation": {"state": "primary", "checked_at": "2026-12-30T11:37:18Z", "note": "SOCRadar's own research was read, with the CVE Program record for CVE-2025-35028. Two searches found no second publisher of SOCRadar's findings."},
+ "first_seen": "2026-12-30T11:37:18Z",
+ "updated_at": "2026-12-30T11:37:18Z"
+}

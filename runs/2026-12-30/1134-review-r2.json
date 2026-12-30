@@ -1,0 +1,33 @@
+{
+  "job": "review-r2",
+  "started_at": "2026-12-30T11:34:21Z",
+  "finished_at": "2026-12-30T11:36:37Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "Raast Payments Pakistan says system secure and operational December 2026 cyberattack reports",
+    "Raast Payments Pakistan statement national instant payment system remains secure and operational, banks suspend Raast December 2026"
+  ],
+  "reviewed": [
+    {"id": "dib-pakistan-raast-suspension-cyber-threat-2026-12", "verdict": "corrected", "note": "source not read: ProPakistani answered 403; the Raast operator statement is now cited to Dawn"},
+    {"id": "blackboard-lms-offline-security-incident-2026-12", "verdict": "corrected", "note": "stronger than the source: 'no unauthorized data access elsewhere' now reads as Blackboard's 'no evidence so far'; correction file added"},
+    {"id": "ghana-sec-data-providers-24-hour-incident-notice-2026-12", "verdict": "corrected", "note": "stronger than the source: added that the 24-hour duty covers events affecting providers' services; evidence quote fixed; correction file added"}
+  ],
+  "pages_read": [
+    {"url": "https://pakobserver.net/dubai-islamic-bank-suspends-raast-payment-services-amid-cybersecurity-threat/", "title": "Dubai Islamic Bank suspends Raast payment services amid cybersecurity threat", "used_in": "dib-pakistan-raast-suspension-cyber-threat-2026-12"},
+    {"url": "https://www.techjuice.pk/dubai-islamic-bank-suspends-fund-transfers-over-growing-cybersecurity-threats/", "title": "Dubai Islamic Bank suspends services over cybersecurity threats", "used_in": "dib-pakistan-raast-suspension-cyber-threat-2026-12"},
+    {"url": "https://www.dawn.com/news/2054752", "title": "Central bank says customers' funds, bank deposits remain safe amid reports of cyberattacks", "used_in": "dib-pakistan-raast-suspension-cyber-threat-2026-12"},
+    {"url": "https://www.techjuice.pk/banking-disruptions-raast-says-its-system-is-still-secure/", "title": "Banking disruptions? Raast says its system is still secure", "used_in": ""},
+    {"url": "https://status.blackboard.com/incidents/c35ypdd8l8zq", "title": "Blackboard status incident", "used_in": "blackboard-lms-offline-security-incident-2026-12"},
+    {"url": "https://www.blackboard.com/outage-updates", "title": "Blackboard outage updates", "used_in": "blackboard-lms-offline-security-incident-2026-12"},
+    {"url": "https://thehighstreetjournal.com/sec-gives-industry-players-24-hour-ultimatum-to-report-cyber-attacks-data-breaches-outages/", "title": "SEC gives industry players 24-hour ultimatum to report cyber attacks, data breaches, outages", "used_in": "ghana-sec-data-providers-24-hour-incident-notice-2026-12"}
+  ],
+  "added": [],
+  "updated": ["dib-pakistan-raast-suspension-cyber-threat-2026-12", "blackboard-lms-offline-security-incident-2026-12", "ghana-sec-data-providers-24-hour-incident-notice-2026-12"],
+  "skipped": [],
+  "open_leads": [
+    {"title": "Build check fails: mobiliere-cyberattack-digital-services-restricted-2026-12-11", "url": "", "note": "figure-no-evidence: 'nearly 700,000' in the title has no evidence quote. Not assigned to this reviewer, so not changed.", "priority": "high"},
+    {"title": "State Bank of Pakistan and several Pakistani banks: precautionary suspensions amid cyberattack reports", "url": "https://www.dawn.com/news/2054752", "note": "Seen while checking the Raast statement. Check q.mjs for an existing event before writing one.", "priority": "medium"}
+  ],
+  "failed_sites": ["propakistani.pk (403)"],
+  "notes": "The worker guard refused one first command (a shell loop with a variable inside double quotes); the listed scripts were then run one at a time. node scripts/build.mjs --check failed on one error in an unassigned event (mobiliere); it reported no error for the three assigned events, and validate.mjs shows only a source-published-partial warning on the DIB event (TechJuice gives a relative date only)."
+}

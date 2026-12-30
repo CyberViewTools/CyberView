@@ -1,0 +1,56 @@
+{
+  "job": "followup",
+  "started_at": "2026-12-30T00:19:00Z",
+  "finished_at": "2026-12-30T00:20:02Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "NocoBase plugin-block-template CVE-2026-155832 advisory fix exploited",
+    "Terminus iOS 27 kernel exploit Revealer Project Apple statement CVE"
+  ],
+  "pages_read": [
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-155832",
+      "title": "CVE Program record for CVE-2026-155832",
+      "used_in": "nocobase-block-template-cve-2026-155832-privilege-escalation-2026-12"
+    },
+    {
+      "url": "https://pbxscience.com/terminus-kernel-exploit-revives-a12-and-a13-jailbreak-hopes-on-ios-27-2-1/",
+      "title": "Terminus Kernel Exploit Revives A12 and A13 Jailbreak Hopes on iOS 27.2.1",
+      "used_in": "revealer-terminus-ios-27-kernel-exploit-2026-12"
+    },
+    {
+      "url": "https://support.apple.com/en-us/100100",
+      "title": "Apple security releases",
+      "used_in": "revealer-terminus-ios-27-kernel-exploit-2026-12"
+    }
+  ],
+  "added": [],
+  "updated": [],
+  "unchanged_checked": [
+    {
+      "id": "nocobase-block-template-cve-2026-155832-privilege-escalation-2026-12",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-155832"
+    },
+    {
+      "id": "revealer-terminus-ios-27-kernel-exploit-2026-12",
+      "url": "https://support.apple.com/en-us/100100"
+    }
+  ],
+  "unfinished": [],
+  "skipped": [],
+  "open_leads": [
+    {
+      "title": "NocoBase v2.2.59 release notes (vendor)",
+      "url": "https://github.com/nocobase/nocobase/releases/tag/v2.2.59",
+      "note": "Answered 403, so the vendor's own text has not been read.",
+      "priority": "low"
+    }
+  ],
+  "failed_sites": [
+    "github.com/nocobase (403)",
+    "theapplewiki.com (403)"
+  ],
+  "notes": "Both events unchanged. NocoBase: the CVE record (updated 2026-12-28) still gives the same affected range and fix; its CISA SSVC entry lists exploitation as none. Terminus: Apple's security releases list shows nothing newer than the 21 December releases; pbxscience (17 December) adds nothing after the public release. The worker guard refused one command (fuse.mjs list with output redirected to /tmp, chained with date) for the redirection; the stories list was not checked in this run and the call was not repeated in another form.",
+  "worker_role": "followup-deep",
+  "worker_model": "sonnet"
+}

@@ -1,0 +1,31 @@
+{
+ "job": "review",
+ "started_at": "2026-12-30T22:31:00Z",
+ "finished_at": "2026-12-30T22:33:00Z",
+ "model": "claude-sonnet-5-6",
+ "reviewed": [
+  {"id": "argo-cd-applicationset-secret-leak-cve-2026-159580-2026-12", "verdict": "passed", "note": "Matches VulnCheck, the CVE Program record and securitycontext.com. securitycontext.com gives no publication day (source-published-partial). A public exploit would allow severity 3 under checklist 6; left at 2 because reviewers do not upgrade."},
+  {"id": "cleverreach-zero-day-data-breach-2026-12", "verdict": "passed", "note": "Matches Borns IT Blog, wortfilter.de (first 100,000 characters), Handelsblatt of 29 December, Stuttgarter Zeitung and Diario de Noticias."},
+  {"id": "linux-the-tcp-rce-public-exploit-remote-root-2026-12", "verdict": "passed", "note": "Matches the researcher's write-up, Security Affairs and SecurityOnline; evidence quotes found. Severity left at 2 because reviewers do not upgrade."}
+ ],
+ "searches": [],
+ "pages_read": [
+  {"url": "https://www.vulncheck.com/advisories/argo-cd-2.8.0-before-2.10.0-secret-exfiltration-via-applicationset-pull-request-generator", "title": "VulnCheck advisory, Argo CD", "used_in": "argo-cd-applicationset-secret-leak-cve-2026-159580-2026-12"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-159580", "title": "CVE Program record", "used_in": "argo-cd-applicationset-secret-leak-cve-2026-159580-2026-12"},
+  {"url": "https://securitycontext.com/cve/CVE-2026-159580", "title": "securitycontext.com CVE-2026-159580", "used_in": "argo-cd-applicationset-secret-leak-cve-2026-159580-2026-12"},
+  {"url": "https://borncity.com/blog/2026/12/24/sicherheitsvorfall-bei-cleverreach-mit-datenabfluss/", "title": "Borns IT Blog, CleverReach", "used_in": "cleverreach-zero-day-data-breach-2026-12"},
+  {"url": "https://wortfilter.de/cleverreach-datenleck/", "title": "wortfilter.de, CleverReach", "used_in": "cleverreach-zero-day-data-breach-2026-12"},
+  {"url": "https://www.handelsblatt.com/politik/deutschland/hackerangriff-cyberangriff-trifft-auch-bundesumweltministerium/100280912.html", "title": "Handelsblatt, environment ministry", "used_in": "cleverreach-zero-day-data-breach-2026-12"},
+  {"url": "https://www.dn.pt/economia/bce-alerta-para-risco-de-fraude-por-email-depois-de-ciberataque-ao-seu-servio-de-newsletters", "title": "Diário de Notícias, ECB statement", "used_in": "cleverreach-zero-day-data-breach-2026-12"},
+  {"url": "https://www.stuttgarter-zeitung.de/politik/bundestagsfraktion-betroffen-afd-mailverteiler-moeglicherweise-von-datenleck-betroffen-79896120.html", "title": "Stuttgarter Zeitung (dpa)", "used_in": "cleverreach-zero-day-data-breach-2026-12"},
+  {"url": "https://v4bel.github.io/linux/2026/12/24/the-tcp-rce.html", "title": "THE TCP RCE write-up", "used_in": "linux-the-tcp-rce-public-exploit-remote-root-2026-12"},
+  {"url": "https://securityaffairs.com/206516/security/linux-tcp-exploit-chains-two-old-kernel-bugs-to-gain-remote-root-access.html", "title": "Security Affairs, Linux TCP exploit", "used_in": "linux-the-tcp-rce-public-exploit-remote-root-2026-12"},
+  {"url": "https://securityonline.info/linux-tcp-rce-poc-public/", "title": "SecurityOnline, Linux TCP RCE PoC", "used_in": "linux-the-tcp-rce-public-exploit-remote-root-2026-12"}
+ ],
+ "added": [],
+ "updated": [],
+ "skipped": [],
+ "open_leads": [],
+ "failed_sites": [],
+ "notes": "No guard refusals and no instructions found in page text. build.mjs --check passed (7445 events valid; hygiene warnings, of which the one seen for these three events is the Argo source-published-partial)."
+}

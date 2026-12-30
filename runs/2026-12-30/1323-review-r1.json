@@ -1,0 +1,40 @@
+{
+  "job": "review-r1",
+  "started_at": "2026-12-30T13:21:48Z",
+  "finished_at": "2026-12-30T13:23:13Z",
+  "model": "claude-sonnet-5-6",
+  "reviewed": [
+    {"id": "lantern-vpn-employee-computer-breach-2026-12", "verdict": "passed", "note": "Checked against all four sources."},
+    {"id": "ayvens-bank-logins-disabled-increased-cyber-activity-2026-12-28", "verdict": "corrected", "note": "Stronger than the source on personal data; summary and plain fixed, correction file added. Possible-duplicate flag is NIBC, a different bank."},
+    {"id": "degroof-petercam-beobank-precautionary-online-restrictions-2026-12", "verdict": "corrected", "note": "Summary had five sentences; joined to four, no facts changed."},
+    {"id": "nwb-bank-insingergilissen-restrict-online-services-2026-12", "verdict": "passed", "note": "Checked against all four sources."}
+  ],
+  "searches": [],
+  "pages_read": [
+    {"url": "https://www.privacyaffairs.com/lantern-vpn-data-breach/", "title": "Privacy Affairs: Lantern", "used_in": "lantern-vpn-employee-computer-breach-2026-12"},
+    {"url": "https://thehackernews.com/2026/12/lantern-vpn-breach-exposed-android-and.html", "title": "The Hacker News: Lantern", "used_in": "lantern-vpn-employee-computer-breach-2026-12"},
+    {"url": "https://cyberinsider.com/lantern-vpn-data-breach-signing-keys-exposed/", "title": "CyberInsider: Lantern", "used_in": "lantern-vpn-employee-computer-breach-2026-12"},
+    {"url": "https://www.bitdefender.com/en-us/blog/hotforsecurity/lantern-vpn-data-breach", "title": "Bitdefender: Lantern", "used_in": "lantern-vpn-employee-computer-breach-2026-12"},
+    {"url": "https://www.ayvensbank.de/hilfe-und-kontakt/verfuegbarkeit", "title": "Ayvens Bank status page", "used_in": "ayvens-bank-logins-disabled-increased-cyber-activity-2026-12-28"},
+    {"url": "https://www.transport-online.nl/149794/ayvens-bank-zet-overboeken-weer-uit-vanwege-veiligheidsredenen/", "title": "Transport-online: Ayvens", "used_in": "ayvens-bank-logins-disabled-increased-cyber-activity-2026-12-28"},
+    {"url": "https://nos.nl/l/2645693", "title": "NOS: Ayvens", "used_in": "ayvens-bank-logins-disabled-increased-cyber-activity-2026-12-28"},
+    {"url": "https://www.rd.nl/a/ayvens-bank-heeft-inloggen-uitgezet-om-veiligheidsredenen", "title": "RD: Ayvens", "used_in": "ayvens-bank-logins-disabled-increased-cyber-activity-2026-12-28"},
+    {"url": "https://www.dutchnews.nl/2026/12/ayvens-bank-locks-savers-out-over-increased-cyber-activity/", "title": "DutchNews: Ayvens", "used_in": "ayvens-bank-logins-disabled-increased-cyber-activity-2026-12-28"},
+    {"url": "https://www.lalibre.be/economie/entreprises-startup/2026/12/28/les-banques-face-aux-cyberattaques-cest-une-menace-serieuse-2O6I2YE66NEHZLPKOPG5OBVQ5A/", "title": "La Libre", "used_in": "degroof-petercam-beobank-precautionary-online-restrictions-2026-12"},
+    {"url": "https://www.aa.com.tr/tr/dunya/belcika-ve-hollandadaki-bankalardan-cevrim-ici-hizmetlerde-kisitlama/4175812", "title": "Anadolu Agency", "used_in": "degroof-petercam-beobank-precautionary-online-restrictions-2026-12"},
+    {"url": "https://itdaily.be/nieuws/beveiliging/nagelmackers-degroof-petercam-offline/", "title": "ITdaily", "used_in": "degroof-petercam-beobank-precautionary-online-restrictions-2026-12"},
+    {"url": "https://www.haberler.com/3-sayfa/belcika-da-degroof-petercam-ve-nagelmackers-20572378-haberi/", "title": "Haberler.com (IHA)", "used_in": "degroof-petercam-beobank-precautionary-online-restrictions-2026-12"},
+    {"url": "https://www.rd.nl/artikel/iets-meer-drukte-bij-geldautomaten-na-cyberincidenten-bij-banken", "title": "RD (ANP)", "used_in": "nwb-bank-insingergilissen-restrict-online-services-2026-12"},
+    {"url": "https://dutchreview.com/news/dutch-banks-offline-due-to-security-risks-what-to-know/", "title": "DutchReview", "used_in": "nwb-bank-insingergilissen-restrict-online-services-2026-12"},
+    {"url": "https://nltimes.nl/2026/12/30/atm-withdrawals-rise-slightly-netherlands-amid-cyber-incidents-dutch-banks", "title": "NL Times", "used_in": "nwb-bank-insingergilissen-restrict-online-services-2026-12"},
+    {"url": "https://www.dhnet.be/dernieres-depeches/2026/12/30/cyberattaques-pays-bas-legere-hausse-des-retraits-dargent-apres-des-cyberattaques-contre-des-banques-VXJHZSDJ2JGPNK6MGAH3ANQLLI/", "title": "DHnet (Belga)", "used_in": "nwb-bank-insingergilissen-restrict-online-services-2026-12"}
+  ],
+  "added": [],
+  "updated": ["ayvens-bank-logins-disabled-increased-cyber-activity-2026-12-28", "degroof-petercam-beobank-precautionary-online-restrictions-2026-12"],
+  "skipped": [],
+  "open_leads": [
+    {"title": "Build check fails on an event outside this assignment", "url": "", "note": "france-lecornu-unprecedented-cyberattack-wave-2026-12: figure-no-evidence, '130 million' in summary is in no evidence quote. Not edited by reviewer 1.", "priority": "high"}
+  ],
+  "failed_sites": [],
+  "notes": "node scripts/build.mjs --check failed with one error, on an event not assigned to this reviewer. Two calls were refused by the worker guard and not worked around: a shell loop (expansion inside double quotes) and ls. started_at is the first clock reading taken in this run, not the true start."
+}

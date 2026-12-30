@@ -1,0 +1,26 @@
+{
+ "job": "review-r2",
+ "started_at": "2026-12-30T08:41:07Z",
+ "finished_at": "2026-12-30T08:42:27Z",
+ "model": "claude-sonnet-5-6",
+ "searches": ["Dunnes Stores checkout page unauthorised activity card details December 2026"],
+ "reviewed": [
+  {"id": "freemodbus-file-record-out-of-bounds-cve-2026-162046-2026-12", "verdict": "corrected", "note": "date: 30 December (record publication) changed to 29 December (disclosure day in the CVE record timeline)."},
+  {"id": "ruckus-unleashed-t750se-cve-2026-162040-missing-authentication-2026-12", "verdict": "corrected", "note": "date: 30 December changed to 29 December; the date note wrongly said the record gave no earlier disclosure day."},
+  {"id": "dunnes-stores-website-checkout-card-data-2026-12", "verdict": "corrected", "note": "stronger than the source: the Data Protection Commission wording and 'credit card details'; Canadian spelling."}
+ ],
+ "pages_read": [
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-162046", "title": "CVE-2026-162046 record", "used_in": ["freemodbus-file-record-out-of-bounds-cve-2026-162046-2026-12"]},
+  {"url": "https://gist.github.com/sparkEchooo/607ff7787371bd9eb2b94b65d4460997", "title": "FreeModbus file record write-up", "used_in": ["freemodbus-file-record-out-of-bounds-cve-2026-162046-2026-12"]},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-162040", "title": "CVE-2026-162040 record", "used_in": ["ruckus-unleashed-t750se-cve-2026-162040-missing-authentication-2026-12"]},
+  {"url": "https://businessplus.ie/news/shoppers-irish-supermarket-data-breach/", "title": "Business Plus report on Dunnes Stores", "used_in": ["dunnes-stores-website-checkout-card-data-2026-12"]}
+ ],
+ "added": [],
+ "updated": ["freemodbus-file-record-out-of-bounds-cve-2026-162046-2026-12", "ruckus-unleashed-t750se-cve-2026-162040-missing-authentication-2026-12", "dunnes-stores-website-checkout-card-data-2026-12"],
+ "skipped": [],
+ "open_leads": [
+  {"title": "Dunnes Stores event date is older than the seven-day window", "url": "https://businessplus.ie/news/shoppers-irish-supermarket-data-breach/", "note": "Dated 21 December (start of the affected payment window), published 30 December; no disclosure day is stated. Date left unchanged; a Dunnes notice would settle it and give a second source.", "priority": 2}
+ ],
+ "failed_sites": [],
+ "notes": "The existing Ruckus correction file from the 07:38 review was overwritten by mistake in this run. It was rewritten from that review's note (same 'at' time), so its wording may differ from the original; git history on the data branch has the original if it had been committed. Today's date change is in a separate file ending -date.json. started_at is the first clock reading taken in this run, not the true start. build.mjs --check passed."
+}

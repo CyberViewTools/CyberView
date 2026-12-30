@@ -1,0 +1,45 @@
+{
+  "job": "analyst-1",
+  "started_at": "2026-12-30T02:44:00Z",
+  "finished_at": "2026-12-30T02:48:00Z",
+  "model": "claude-opus-5-6",
+  "searches": [
+    "HestiaCP CVE-2026-160185 CVE-2026-160184 command injection 1.10.6 advisory",
+    "forum.hestiacp.com HestiaCP 1.10.6 1.10.7 security release announcement advisories upgrade",
+    "HestiaCP GHSA-jhgf-cvhh-vr4x GHSA-54r9-vp89-25w2 authenticated user root",
+    "HestiaCP servers hacked exploited December 2026 root compromise panel user command injection"
+  ],
+  "pages_read": [
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160185", "title": "CVE record CVE-2026-160185", "used_in": "CVE-2026-160185"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160184", "title": "CVE record CVE-2026-160184", "used_in": "CVE-2026-160184"},
+    {"url": "https://www.linuxcompatible.org/story/hestiacp-1107-security-release-closes-rootescalation-flaws/", "title": "HestiaCP 1.10.7 security release", "used_in": "both"},
+    {"url": "https://www.linuxcompatible.org/story/hestiacp-1106-security-update-ships-with-ecdsa-and-autopatch-support/", "title": "HestiaCP 1.10.6 security update", "used_in": ""},
+    {"url": "https://www.linuxcompatible.org/story/hestiacp-11011-isolates-phpfpm-pools-in-securityfocused-release/", "title": "HestiaCP 1.10.11", "used_in": "both"},
+    {"url": "https://forum.hestiacp.com/c/announcements/21", "title": "Hestia announcements", "used_in": ""},
+    {"url": "https://forum.hestiacp.com/t/hestia-1-10-6-released/22431", "title": "Hestia 1.10.6 released", "used_in": "both"},
+    {"url": "https://forum.hestiacp.com/t/hestia-1-10-7-release/22465", "title": "Hestia 1.10.7 release", "used_in": ""},
+    {"url": "https://forum.hestiacp.com/t/hestia-1-10-10-and-hestia-nginx-1-30-8-released/22524", "title": "Hestia 1.10.10 released", "used_in": ""},
+    {"url": "https://hestiacp.com/docs/reference/cli.html", "title": "Hestia CLI reference", "used_in": "both"},
+    {"url": "https://hestiacp.com/docs/introduction/getting-started.html", "title": "Hestia getting started", "used_in": "both"},
+    {"url": "https://hestiacp.com/docs/introduction/best-practices.html", "title": "Hestia best practices", "used_in": ""},
+    {"url": "https://hestiacp.com/docs/server-administration/rest-api.html", "title": "Hestia REST API", "used_in": ""},
+    {"url": "https://hestiacp.com/docs/server-administration/firewall.html", "title": "Hestia firewall", "used_in": ""},
+    {"url": "https://hestiacp.com/docs/server-administration/troubleshooting.html", "title": "Hestia troubleshooting", "used_in": ""},
+    {"url": "https://securityonline.info/cve-watchtower/cve-2026-160185/", "title": "CVE-2026-160185", "used_in": "CVE-2026-160185"},
+    {"url": "https://securityonline.info/cve-watchtower/cve-2026-160184/", "title": "CVE-2026-160184", "used_in": "CVE-2026-160184"},
+    {"url": "https://intel.fencer.dev/CVE-2026-160185", "title": "CVE-2026-160185", "used_in": "CVE-2026-160185"},
+    {"url": "https://www.tenable.com/cve/CVE-2026-160184", "title": "CVE-2026-160184", "used_in": "CVE-2026-160184"},
+    {"url": "https://vuln.today/cve/CVE-2026-160184", "title": "CVE-2026-160184", "used_in": "CVE-2026-160184"},
+    {"url": "https://vuln.today/cve/CVE-2026-160185", "title": "CVE-2026-160185", "used_in": "CVE-2026-160185"},
+    {"url": "https://www.thehackerwire.com/cve-2026-160185-hestiacp-os-command-injection-enables-remote-system-takeover/", "title": "CVE-2026-160185", "used_in": "both"}
+  ],
+  "added": ["CVE-2026-160185", "CVE-2026-160184"],
+  "updated": [],
+  "skipped": [],
+  "open_leads": [
+    {"title": "HestiaCP CVE-2026-154146, another command injection in 1.10.0 to 1.10.5", "url": "https://osv.dev/vulnerability/CVE-2026-154146", "note": "Search result only, page not opened (URL inferred from the CVE id). Said to have a public proof of concept. Check the CVE record.", "priority": "medium"},
+    {"title": "HestiaCP CVE-2026-43633, web terminal flaw said to be exploited", "url": "https://mallory.ai/vulnerabilities/CVE-2026-43633", "note": "Search result only. An unauthenticated root flaw in 1.9.0 to 1.9.4, which one database says is exploited in the wild. Not confirmed.", "priority": "medium"}
+  ],
+  "failed_sites": ["github.com (403 on the HestiaCP releases and advisories pages; not retried)", "hestiacp.com ssh-and-sftp and upgrading pages (404, guessed addresses)"],
+  "notes": "The worker guard refused 'node scripts/analyst.mjs check' (not on the worker script list), so that final check was not run; the analyses were checked with 'node scripts/build.mjs --check' instead, which names analysis files that break a rule.Hestia's own advisories are on GitHub, which refused the reader, so confidence is medium. The vendor sources cited are Hestia's forum and documentation, which do not describe the two flaws; the flaw details come from the CVE records and SecurityOnline. The job text asks for model claude-opus-5-5, but the files record claude-opus-5-6, the model that ran."
+}

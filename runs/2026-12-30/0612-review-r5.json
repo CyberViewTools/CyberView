@@ -1,0 +1,26 @@
+{
+ "job": "review-r5",
+ "started_at": "2026-12-30T06:10:00Z",
+ "finished_at": "2026-12-30T06:12:30Z",
+ "model": "claude-sonnet-5-6",
+ "reviewed": [
+  {"id": "iot-master-password-reset-cve-2026-160560", "verdict": "corrected", "note": "Removed 'the advisory lists no fix' from summary and action (the advisory does not say so); correction file added."},
+  {"id": "template-toolkit-list-join-memory-flaws-cve-2026-155554-2026-12", "verdict": "passed", "note": "Matches both CVE records and the 3.107 release notes. Possible-duplicate with the CVE-2026-155561 event: separate flaw, kept apart."},
+  {"id": "proxygen-http3-use-after-free-cve-2026-155693-2026-12", "verdict": "passed", "note": "Matches the CVE record assigned by Meta."}
+ ],
+ "searches": [],
+ "pages_read": [
+  {"url": "https://www.vulncheck.com/advisories/iot-master-0.7.0-missing-authorization-via-post-api-password-id", "title": "iot-master 0.7.0 Missing Authorization via POST /api/password/:id", "used_in": "iot-master-password-reset-cve-2026-160560"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160560", "title": "CVE Program record CVE-2026-160560", "used_in": "iot-master-password-reset-cve-2026-160560"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-155554", "title": "CVE Program record CVE-2026-155554", "used_in": "template-toolkit-list-join-memory-flaws-cve-2026-155554-2026-12"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-155621", "title": "CVE Program record CVE-2026-155621", "used_in": "template-toolkit-list-join-memory-flaws-cve-2026-155554-2026-12"},
+  {"url": "https://metacpan.org/release/ATOOMIC/Template-Toolkit-3.107/changes", "title": "Template-Toolkit 3.107 changes (first 100,000 characters)", "used_in": "template-toolkit-list-join-memory-flaws-cve-2026-155554-2026-12"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-155693", "title": "CVE Program record CVE-2026-155693", "used_in": "proxygen-http3-use-after-free-cve-2026-155693-2026-12"}
+ ],
+ "added": [],
+ "updated": ["iot-master-password-reset-cve-2026-160560"],
+ "skipped": [],
+ "open_leads": [],
+ "failed_sites": [],
+ "notes": "Worker guard refused one command for expansion inside double quotes and three for using cd; the listed scripts were then run directly, without either. The first review.mjs verdict call for iot-master crashed (ENOENT on another worker's temporary file in data/events/2026-12) and succeeded when run again. build.mjs --check passed."
+}

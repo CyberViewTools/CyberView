@@ -1,0 +1,43 @@
+{
+ "job": "reviewer",
+ "started_at": "2026-12-30T06:10:00Z",
+ "finished_at": "2026-12-30T06:13:15Z",
+ "model": "claude-sonnet-5-6",
+ "searches": [],
+ "reviewed": [
+  {"id": "xwiki-dashboard-gadget-title-rce-cve-2026-161903", "verdict": "passed", "note": "Date, versions, CVSS, workaround, advice and quotes match the CVE record; dates and public script match XWIKI-24262."},
+  {"id": "l-shop-robokassa-payment-forgery-cve-2026-160446", "verdict": "corrected", "note": "Stronger than the source: removed an unsourced no-fix statement and a claim that stores could hand out purchases."},
+  {"id": "eprosima-fast-dds-sequence-number-assertion-cve-2026-161321", "verdict": "passed", "note": "Date, fixed versions, rating and quote match the CVE record."},
+  {"id": "node-forge-150-certificate-verification-flaws-cve-2026-159115", "verdict": "corrected", "note": "Wrong description of CVE-2026-159119 ('unvalidated ASCII-name signing'); summary also kept within 75 words."}
+ ],
+ "pages_read": [
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-161903", "title": "CVE record", "used_in": "xwiki-dashboard-gadget-title-rce-cve-2026-161903"},
+  {"url": "https://jira.xwiki.org/browse/XWIKI-24262", "title": "XWiki issue", "used_in": "xwiki-dashboard-gadget-title-rce-cve-2026-161903"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160446", "title": "CVE record", "used_in": "l-shop-robokassa-payment-forgery-cve-2026-160446"},
+  {"url": "https://www.vulncheck.com/advisories/l-shop-1.0.0-beta2-payment-callback-forgery-via-disabled-robokassa-payer", "title": "VulnCheck advisory", "used_in": "l-shop-robokassa-payment-forgery-cve-2026-160446"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-161321", "title": "CVE record", "used_in": "eprosima-fast-dds-sequence-number-assertion-cve-2026-161321"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-159115", "title": "CVE record", "used_in": "node-forge-150-certificate-verification-flaws-cve-2026-159115"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-159116", "title": "CVE record", "used_in": "node-forge-150-certificate-verification-flaws-cve-2026-159115"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-159084", "title": "CVE record", "used_in": "node-forge-150-certificate-verification-flaws-cve-2026-159115"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-159083", "title": "CVE record", "used_in": "node-forge-150-certificate-verification-flaws-cve-2026-159115"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-159119", "title": "CVE record", "used_in": "node-forge-150-certificate-verification-flaws-cve-2026-159115"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-161290", "title": "CVE record", "used_in": "node-forge-150-certificate-verification-flaws-cve-2026-159115"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-161291", "title": "CVE record", "used_in": "node-forge-150-certificate-verification-flaws-cve-2026-159115"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-161305", "title": "CVE record", "used_in": "node-forge-150-certificate-verification-flaws-cve-2026-159115"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-161288", "title": "CVE record", "used_in": "node-forge-150-certificate-verification-flaws-cve-2026-159115"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-161292", "title": "CVE record", "used_in": "node-forge-150-certificate-verification-flaws-cve-2026-159115"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-161285", "title": "CVE record", "used_in": "node-forge-150-certificate-verification-flaws-cve-2026-159115"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-161316", "title": "CVE record", "used_in": "node-forge-150-certificate-verification-flaws-cve-2026-159115"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-161308", "title": "CVE record", "used_in": "node-forge-150-certificate-verification-flaws-cve-2026-159115"},
+  {"url": "https://vulnerability.circl.lu/vuln/ghsa-v534-89xw-5wvm", "title": "CIRCL advisory copy", "used_in": "node-forge-150-certificate-verification-flaws-cve-2026-159115"},
+  {"url": "https://vulnerability.circl.lu/vuln/ghsa-6pgf-8pq2-6hv6", "title": "CIRCL advisory copy", "used_in": "node-forge-150-certificate-verification-flaws-cve-2026-159115"}
+ ],
+ "added": [],
+ "updated": ["l-shop-robokassa-payment-forgery-cve-2026-160446", "node-forge-150-certificate-verification-flaws-cve-2026-159115"],
+ "skipped": [],
+ "open_leads": [
+  {"title": "Check the earlier node-forge correction file against data-branch history", "url": "", "note": "This run overwrote data/corrections/2026-12-30-node-forge-150-certificate-verification-flaws-cve-2026-159115.json without reading it first. The new text restates the earlier correction from the 00:06 review run log, not verbatim. The original 'at' and wording should be in git history.", "priority": "medium"}
+ ],
+ "failed_sites": [],
+ "notes": "One worker guard refusal: a first shell loop using a variable inside double quotes; the commands were then run one by one. The cve.org source pages were checked through the same records at cveawg.mitre.org. build.mjs --check passed."
+}

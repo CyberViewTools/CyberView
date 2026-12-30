@@ -1,0 +1,36 @@
+{
+  "job": "analyst-1",
+  "started_at": "2026-12-30T06:12:29Z",
+  "finished_at": "2026-12-30T06:16:00Z",
+  "model": "claude-opus-5-6",
+  "searches": [
+    "CVE-2026-161903 XWiki dashboard remote code execution guest security advisory GHSA",
+    "XWiki December 2026 dashboard gadget title guest RCE CVE-2026-161903 exploitation 18.4.0 17.10.9 16.10.18",
+    "XWiki CVE-2025-24893 exploitation incident detection logs java process spawned shell cryptominer remediation"
+  ],
+  "pages_read": [
+    { "url": "https://cveawg.mitre.org/api/cve/CVE-2026-161903", "title": "CVE Program record, CVE-2026-161903", "used_in": "CVE-2026-161903" },
+    { "url": "https://jira.xwiki.org/browse/XWIKI-24262", "title": "Guest RCE via Dashboard gadget-title", "used_in": "CVE-2026-161903" },
+    { "url": "https://jira.xwiki.org/browse/XWIKI-17794", "title": "RCE via Gadget title", "used_in": "CVE-2026-161903" },
+    { "url": "https://jira.xwiki.org/browse/XWIKI-22817", "title": "Dashboards of users without script right have translation calls in gadget titles", "used_in": "" },
+    { "url": "https://cveawg.mitre.org/api/cve/CVE-2026-161908", "title": "CVE Program record, CVE-2026-161908", "used_in": "CVE-2026-161903" },
+    { "url": "https://forethreat.com/news/xwiki-cve-2026-161903-guest-rce-dashboard-dec-2026/", "title": "XWiki fixes two guest remote code execution flaws", "used_in": "CVE-2026-161903" },
+    { "url": "https://hol.org/blog/xwiki-dashboard-gadget-title-rce", "title": "A guest could turn a dashboard gadget title into code on your XWiki server", "used_in": "" },
+    { "url": "https://www.vulncheck.com/blog/xwiki-cve-2025-24893-eitw", "title": "XWiki CVE-2025-24893 exploited in the wild", "used_in": "CVE-2026-161903" },
+    { "url": "https://www.vulncheck.com/blog/xwiki-under-increased-attack", "title": "XWiki under increased attack", "used_in": "CVE-2026-161903" }
+  ],
+  "added": ["CVE-2026-161903"],
+  "updated": [],
+  "skipped": [],
+  "open_leads": [
+    { "title": "XWiki advisory GHSA-wf4j-mqqr-3jm2", "url": "https://github.com/xwiki/xwiki-platform/security/advisories/GHSA-wf4j-mqqr-3jm2", "note": "Refused automated reading (403). Confirm whether closing the wiki to guests prevents the attack, then raise confidence.", "priority": "medium" },
+    { "title": "CVE-2026-161908: XWiki notifications sheet guest code execution", "url": "https://www.cve.org/CVERecord?id=CVE-2026-161908", "note": "Same severity and same fixed versions as CVE-2026-161903. Not on file (q.mjs find gave 0 matches); needs an event.", "priority": "high" }
+  ],
+  "failed_sites": [
+    "github.com (403, XWiki advisory)",
+    "www.xwiki.org (403, release notes and security guide)",
+    "ccb.belgium.be (403)",
+    "api.osv.dev (404, advisory not found)"
+  ],
+  "notes": "The worker guard refused 'node scripts/analyst.mjs check CVE-2026-161903' (not a worker script), so that check was not run; build.mjs --check applies the same checkAnalysis rules, prints analysis problems first, and printed none for this file. The first build check failed on one file from another job, events/2026-12/minimax-simulated-ai-attacks-security-overhaul-2026-12.json (confirmed-on-secondary), which this worker may not edit and did not; the rerun on the final analysis passed (7255 events valid). The model field names claude-opus-5-6, the model that wrote the analysis, not claude-opus-5-5 as in the instructions. The XWiki issue tracker page holds a public script; only its prose was used."
+}

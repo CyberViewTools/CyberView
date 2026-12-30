@@ -1,0 +1,44 @@
+{
+ "id": "tp-link-omada-controller-six-flaws-2026-12",
+ "title": "TP-Link fixes six flaws in Omada Controller, including a critical remote code execution bug",
+ "category": "vuln",
+ "status": "confirmed",
+ "severity": 2,
+ "date": "2026-12-29",
+ "date_note": "The publication date of TP-Link's advisory.",
+ "org": "TP-Link",
+ "actor": "",
+ "attack": [],
+ "cves": ["CVE-2026-126501", "CVE-2026-126502", "CVE-2026-126503", "CVE-2026-126504", "CVE-2026-126505", "CVE-2026-126506"],
+ "products": ["Omada Software Controller", "Omada Hardware Controller"],
+ "tags": ["rce"],
+ "country": "China",
+ "place": "Shenzhen",
+ "lat": 22.54,
+ "lng": 114.06,
+ "pin_type": "hq",
+ "geo_basis": "vendor headquarters",
+ "sector": "Networking",
+ "summary": "TP-Link's 29 December advisory lists six flaws in Omada Controller. The most serious, CVE-2026-126502, rated 9.3, lets an attacker with access to the affected cluster-coordination service run code on the controller. The advisory gives 6.3.0.111 as the fix for that flaw in the Windows Software Controller and 6.4.0.53 on Linux; hardware controllers have firmware updates. GBHackers reports 6.4.0.53 is needed to fix all six.",
+ "plain": "TP-Link has fixed six security flaws in the software and devices used to manage its Omada business networks. The worst one could let an attacker run their own code on the management controller.",
+ "exec": "A critical flaw in TP-Link's Omada network controllers could let an attacker who can reach an internal service run code on the system that manages the network.",
+ "action": "TP-Link recommends promptly applying the available firmware updates; check the fixed version for your controller model and platform in its advisory.",
+ "status_note": "",
+ "validation": {
+  "state": "corroborated",
+  "checked_at": "2026-12-30T08:31:54Z",
+  "note": "TP-Link Omada (the vendor's own advisory, primary) and GBHackers each state the flaws and fixed versions."
+ },
+ "source_tier": "primary",
+ "sources": [
+  {"name": "TP-Link Omada", "url": "https://support.omadanetworks.com/us/document/143607/", "published": "2026-12-29"},
+  {"name": "GBHackers", "url": "https://gbhackers.com/critical-tp-link-omada-controller-flaw/", "published": "2026-12-30"}
+ ],
+ "evidence": [
+  {"url": "https://support.omadanetworks.com/us/document/143607/", "quote": "Successful exploitation may allow an attacker with access to the affected service to execute arbitrary code on the Controller."}
+ ],
+ "sectors": {"values": ["cross-sector"], "basis": "inferred"},
+ "surface": {"value": "edge-appliance", "basis": "inferred"},
+ "first_seen": "2026-12-30T08:31:54Z",
+ "updated_at": "2026-12-30T08:31:54Z"
+}

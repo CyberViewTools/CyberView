@@ -5,27 +5,73 @@
   "category": "report",
   "severity": 2,
   "org": "Elastic",
-  "sectors": {"values": ["cross-sector"], "basis": "inferred"},
-  "surface": {"value": "cloud-saas", "basis": "stated"},
+  "sectors": {
+    "values": [
+      "cross-sector"
+    ],
+    "basis": "inferred"
+  },
+  "surface": {
+    "value": "cloud-saas",
+    "basis": "stated"
+  },
   "pin_type": "none",
-  "summary": "Elastic reported that it linked a Hong Kong server behind an AWS intrusion to two other hosts, which appeared to run CyberStrikeAI, ARTEX and PentAGI. Its November 13 account says one server used credentials of eight IAM identities across four AWS accounts over 16 days and read 56 EC2 user data scripts in 141 milliseconds. Elastic says it cannot confirm which console issued the requests.",
+  "summary": "Elastic reported that it linked a Hong Kong server behind an AWS intrusion to two other hosts, and that the server and one of those hosts showed evidence of running CyberStrikeAI, ARTEX and PentAGI. Its November 13 account says one server used credentials of eight IAM identities across four AWS accounts over 16 days and read 56 EC2 user data scripts in 141 milliseconds. Elastic says it cannot confirm which console issued the requests.",
   "plain": "Researchers at Elastic linked a break-in to Amazon cloud accounts to servers that appeared to run AI-driven hacking tools. They could not confirm which tool made the requests.",
   "exec": "Elastic reports cloud credentials used at machine speed to read server startup scripts, which it says often hold passwords and keys.",
   "action": "Elastic advises moving secrets out of EC2 user data, restricting ec2:DescribeInstanceAttribute to roles that need it, and rotating credentials of affected identities.",
-  "products": ["AWS", "CyberStrikeAI", "ARTEX", "PentAGI"],
+  "products": [
+    "AWS",
+    "CyberStrikeAI",
+    "ARTEX",
+    "PentAGI"
+  ],
   "attack": [],
   "cves": [],
-  "tags": ["ai-enabled", "cloud", "identity"],
+  "tags": [
+    "ai-enabled",
+    "cloud",
+    "identity"
+  ],
   "sources": [
-    {"name": "Elastic Security Labs", "url": "https://www.elastic.co/security-labs/threat-command/cyberstrikeai-aws-intrusion-infrastructure", "published": "2026-12-28"},
-    {"name": "Elastic Security Labs", "url": "https://www.elastic.co/security-labs/threat-command/cyberstrikeai-aws-cloudtrail-intrusion", "published": "2026-11-13"}
+    {
+      "name": "Elastic Security Labs",
+      "url": "https://www.elastic.co/security-labs/threat-command/cyberstrikeai-aws-intrusion-infrastructure",
+      "published": "2026-12-28"
+    },
+    {
+      "name": "Elastic Security Labs",
+      "url": "https://www.elastic.co/security-labs/threat-command/cyberstrikeai-aws-cloudtrail-intrusion",
+      "published": "2026-11-13"
+    }
   ],
   "evidence": [
-    {"url": "https://www.elastic.co/security-labs/threat-command/cyberstrikeai-aws-cloudtrail-intrusion", "quote": "One CyberStrikeAI server used credentials belonging to eight IAM identities across four AWS accounts over 16 days."},
-    {"url": "https://www.elastic.co/security-labs/threat-command/cyberstrikeai-aws-cloudtrail-intrusion", "quote": "One server read 56 EC2 user data scripts in 141 milliseconds."}
+    {
+      "url": "https://www.elastic.co/security-labs/threat-command/cyberstrikeai-aws-cloudtrail-intrusion",
+      "quote": "One CyberStrikeAI server used credentials belonging to eight IAM identities across four AWS accounts over 16 days, with activity on four of those days."
+    },
+    {
+      "url": "https://www.elastic.co/security-labs/threat-command/cyberstrikeai-aws-cloudtrail-intrusion",
+      "quote": "One server read 56 EC2 user data scripts in 141 milliseconds."
+    }
   ],
   "source_tier": "primary",
-  "validation": {"state": "single_source", "checked_at": "2026-12-30T08:42:17Z", "note": "Both pages are Elastic's own research; Cyber Press relays it. No independent confirmation was read."},
+  "validation": {
+    "state": "single_source",
+    "checked_at": "2026-12-30T08:42:17Z",
+    "note": "Both pages are Elastic's own research; Cyber Press relays it. No independent confirmation was read."
+  },
   "first_seen": "2026-12-30T08:42:17Z",
-  "updated_at": "2026-12-30T08:42:17Z"
+  "updated_at": "2026-12-30T08:49:42Z",
+  "review": {
+    "state": "corrected",
+    "at": "2026-12-30T08:50:18Z",
+    "first_at": "2026-12-30T08:50:18Z",
+    "note": "stronger than the source: tools were seen on the Hong Kong server and one other host, not on both other hosts. Evidence quote on 16 days now copies the full sentence. Figures and advice match Elastic.",
+    "flags": [],
+    "categories": [
+      "overstated"
+    ]
+  },
+  "qa_checked_at": "2026-12-30T08:50:18Z"
 }

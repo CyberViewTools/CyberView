@@ -1,0 +1,65 @@
+{
+  "job": "update-u1",
+  "started_at": "2026-12-30T21:13:00Z",
+  "finished_at": "2026-12-30T21:15:40Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "CSIRT Panamá Aviso 2026-dic-30 PaperCut CVE-2026-94182 CVE-2026-160619"
+  ],
+  "pages_read": [
+    {
+      "url": "https://status.nexcess.net/incidents/26r2qshysrcp",
+      "title": "Linux Kernel Security Vulnerabilities – CVE-2026-143204 and CVE-2026-143466 (Nexcess Status)",
+      "used_in": "linux-kernel-use-after-rebirth-cve-2026-143204-2026-12"
+    },
+    {
+      "url": "https://status.liquidweb.com/incidents/z2rq3hknt535",
+      "title": "Linux Kernel Security Vulnerabilities – CVE-2026-143204 and CVE-2026-143466 (Liquid Web Status)",
+      "used_in": "linux-kernel-use-after-rebirth-cve-2026-143204-2026-12"
+    }
+  ],
+  "added": [],
+  "updated": [],
+  "unchanged": [
+    {
+      "id": "linux-kernel-use-after-rebirth-cve-2026-143204-2026-12",
+      "urls": [
+        "https://status.nexcess.net/incidents/26r2qshysrcp",
+        "https://status.liquidweb.com/incidents/z2rq3hknt535"
+      ],
+      "reason": "Hosting providers' status of their own patching (fix implemented, monitoring); nothing new about the flaws or distribution fixes."
+    }
+  ],
+  "unrelated": [],
+  "unreachable": [
+    {
+      "id": "papercut-ng-mf-targeted-exploitation-internet-servers-2026-12",
+      "urls": [
+        "https://cert.pa/?p=6694",
+        "https://cert.pa/?p=6692",
+        "https://cert.pa/?p=6693"
+      ]
+    },
+    {
+      "id": "papercut-ng-mf-xmlrpc-auth-flaw-cve-2026-94182-2026-12",
+      "urls": [
+        "https://cert.pa/?p=6691"
+      ]
+    }
+  ],
+  "skipped": [],
+  "open_leads": [
+    {
+      "title": "CSIRT Panamá PaperCut advisories of 30 December (four pages)",
+      "url": "https://cert.pa/?p=6691",
+      "note": "cert.pa closed every connection (socket hang up); not read. Also ?p=6692, 6693, 6694.",
+      "priority": "low"
+    }
+  ],
+  "failed_sites": [
+    "cert.pa (socket hang up on post links, feed, wp-json and www host)"
+  ],
+  "notes": "No event files changed. No guard refusals. Retries to cert.pa were spaced only by other work, because workers cannot run a timed wait. build.mjs --check passed (warnings on other events only were seen in the shown output).",
+  "worker_role": "updater-deep",
+  "worker_model": "sonnet"
+}

@@ -1,0 +1,26 @@
+{
+ "job": "review-r1",
+ "started_at": "2026-12-30T23:30:00Z",
+ "finished_at": "2026-12-30T23:36:41Z",
+ "model": "claude-sonnet-5-6",
+ "searches": [],
+ "reviewed": [
+  {"id": "binance-moves-funds-nine-hot-wallets-after-hack-2026-12", "verdict": "passed", "note": "Title, date, figures, statements and status match Crypto.news; Coinotag teaser states the same announcement."},
+  {"id": "osceola-water-works-online-payments-csg-forte-2026-12", "verdict": "corrected", "note": "Stronger than the source (field consistency): plain stated cheque or cash only, which the summary did not have; summary now says it, as the utility notice does."},
+  {"id": "uk-ncsc-statement-nsa-pqc-algorithm-priorities-2026-12", "verdict": "passed", "note": "Title, date, wording, 2031 deadline and evidence quote match the NCSC statement."}
+ ],
+ "pages_read": [
+  {"url": "https://crypto.news/binance-hot-wallet-migration-six-networks-after-hack/", "title": "Crypto.news: Binance hot wallet migration", "used_in": "binance-moves-funds-nine-hot-wallets-after-hack-2026-12"},
+  {"url": "https://en.coinotag.com/binance-nine-hot-wallets-fund-transfers", "title": "Coinotag: Binance nine hot wallets (teaser only loaded)", "used_in": "binance-moves-funds-nine-hot-wallets-after-hack-2026-12"},
+  {"url": "https://osceolawaterworks.com/important-notice-fire-hydrant-replacement-that-will-affect-water-service-2/", "title": "Osceola Water Works official statement", "used_in": "osceola-water-works-online-payments-csg-forte-2026-12"},
+  {"url": "https://www.ncsc.gov.uk/news/statement-on-algorithms-requiring-post-quantum-cryptography-migration", "title": "NCSC statement on PQC algorithm priorities", "used_in": "uk-ncsc-statement-nsa-pqc-algorithm-priorities-2026-12"}
+ ],
+ "added": [],
+ "updated": ["osceola-water-works-online-payments-csg-forte-2026-12"],
+ "skipped": [],
+ "open_leads": [
+  {"title": "build.mjs --check fails: status.json is not valid JSON", "url": "", "note": "Seen twice, last at 23:36Z. Reviewers may not edit data/status.json; the dispatcher or a maintainer needs to fix it. None of the three assigned events has a validate.mjs problem.", "priority": "high"}
+ ],
+ "failed_sites": [],
+ "notes": "Coinotag loaded only a cut-off teaser. Worker guard refused two calls (a shell loop with expansion in double quotes, and a redirection of build output); neither was worked around. build.mjs --check did not pass because of data/status.json."
+}

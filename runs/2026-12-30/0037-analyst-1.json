@@ -1,0 +1,32 @@
+{
+  "job": "analyst-1",
+  "started_at": "2026-12-30T00:37:00Z",
+  "finished_at": "2026-12-30T00:38:33Z",
+  "model": "claude-opus-5-6",
+  "searches": [
+    "CVE-2026-160795 SOGo SOPE file read vulnerability advisory exploited",
+    "mailcow 2026-12b SOGo critical exploited logs compromised DOVECOT_MASTER_PASS",
+    "SOGo 5.12.15 release SOPE path traversal fix Alinto security December 2026"
+  ],
+  "pages_read": [
+    {"url": "https://mailcow.email/posts/2026/release-2026-12/", "title": "mailcow release 2026-12", "used_in": "CVE-2026-160795"},
+    {"url": "https://docs.mailcow.email/maintenance/update/", "title": "mailcow update guide", "used_in": "CVE-2026-160795"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160795", "title": "CVE record", "used_in": "CVE-2026-160795"},
+    {"url": "https://www.vulncheck.com/advisories/sope-through-5.12.14-unauthenticated-path-traversal-file-read-via-woresourcerequesthandler", "title": "VulnCheck advisory", "used_in": "CVE-2026-160795"},
+    {"url": "https://orca.security/resources/blog/actively-exploited-sogo-flaw-in-mailcow-exposes-every-mailbox-on-the-server-cve-2026-160795/", "title": "Orca Security on the SOGo flaw in mailcow", "used_in": "CVE-2026-160795"},
+    {"url": "https://intel.threadlinqs.com/threat/TL-2026-9120", "title": "Threadlinqs TL-2026-9120", "used_in": "CVE-2026-160795"},
+    {"url": "https://securityonline.info/mailcow-sogo-file-read-exploited/", "title": "SecurityOnline on the mailcow SOGo flaw", "used_in": "CVE-2026-160795"},
+    {"url": "https://atlabyte.com/en/news/sogo-flaw-in-mailcow-is-exploited-attack-can-expose-every-mailbox-on-the-server", "title": "Atlabyte on the mailcow SOGo flaw", "used_in": "CVE-2026-160795"},
+    {"url": "https://cloudnews.tech/mailcow-sogo-exploited-bug-2026-12b-timeline-master-login/", "title": "Cloudnews timeline", "used_in": ""},
+    {"url": "https://teckhustlers.com/mailcow-sogo-vulnerability-every-mailbox/", "title": "Teck Hustlers on the mailcow SOGo flaw", "used_in": ""}
+  ],
+  "added": ["CVE-2026-160795"],
+  "updated": [],
+  "skipped": [],
+  "open_leads": [
+    {"title": "SOGo release containing the SOPE path traversal fix", "url": "https://github.com/Alinto/sogo/releases", "note": "No fixed standalone SOGo release found on 30 December; add the version to fixed_versions when Alinto ships one.", "priority": "high"},
+    {"title": "CISA listing of CVE-2026-160795", "url": "https://www.cve.org/CVERecord?id=CVE-2026-160795", "note": "Not in the exploited catalogue data on file; check again.", "priority": "medium"}
+  ],
+  "failed_sites": ["github.com (403 on the mailcow release, pull request 7866 and the SOPE commit; not retried)"],
+  "notes": "The job text gives claude-opus-5-5 as the model value; the analysis records claude-opus-5-6, the model that actually ran. One combined command containing ls was refused by the worker guard; the allowed parts were run separately and the file check was done with the file search tool. The final check, scripts/analyst.mjs check CVE-2026-160795, was refused by the worker guard because it is not a listed worker script, so it was not run; only build.mjs --check was run on the analysis."
+}

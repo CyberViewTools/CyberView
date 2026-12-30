@@ -1,0 +1,26 @@
+{
+  "job": "review-r1",
+  "started_at": "2026-12-30T04:00:00Z",
+  "finished_at": "2026-12-30T04:04:00Z",
+  "model": "claude-sonnet-5-6",
+  "reviewed": [
+    {"id": "taiwan-mydata-household-records-exposure-2026-12", "verdict": "passed", "note": "Matches udn, BlockTempo and Newtalk."},
+    {"id": "washington-county-maine-email-cyberattacks-2026-12", "verdict": "passed", "note": "Matches The Maine Monitor."},
+    {"id": "cryptolab-pqc-transition-service-2026-12", "verdict": "corrected", "note": "validation: two articles relaying one company announcement, now single_source."}
+  ],
+  "searches": [],
+  "pages_read": [
+    {"url": "https://udn.com/news/story/7240/9968842", "title": "Economic Daily News: MyData incident", "used_in": "taiwan-mydata-household-records-exposure-2026-12"},
+    {"url": "https://www.blocktempo.com/taiwan-mydata-breach-household-registration-458986-households/", "title": "BlockTempo: MyData incident", "used_in": "taiwan-mydata-household-records-exposure-2026-12"},
+    {"url": "https://newtalk.tw/news/view/2026-12-30/1079447", "title": "Newtalk: MyData public lookup", "used_in": "taiwan-mydata-household-records-exposure-2026-12"},
+    {"url": "https://themainemonitor.org/washington-county-cyberattacks-jolt-operations/", "title": "Cyberattacks jolt Washington County operations", "used_in": "washington-county-maine-email-cyberattacks-2026-12"},
+    {"url": "https://www.etnews.com/20261230000209", "title": "Etnews: CryptoLab PQC transition service", "used_in": "cryptolab-pqc-transition-service-2026-12"},
+    {"url": "https://www.dailysecu.com/news/articleView.html?idxno=210595", "title": "Daily Security: CryptoLab PQC transition service", "used_in": "cryptolab-pqc-transition-service-2026-12"}
+  ],
+  "added": [],
+  "updated": ["cryptolab-pqc-transition-service-2026-12"],
+  "skipped": [],
+  "open_leads": [],
+  "failed_sites": [],
+  "notes": "Page reads came back through a fetch tool that summarizes, so quotes were checked by asking for the exact sentences. No correction file for CryptoLab: only the validation state changed, no stated fact. build.mjs --check passed (warnings are on other events). One first command was refused by the worker guard (shell variable in double quotes); the reads were run as separate commands without it."
+}

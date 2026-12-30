@@ -1,0 +1,56 @@
+{
+  "job": "followup-2",
+  "started_at": "2026-12-30T20:15:09Z",
+  "finished_at": "2026-12-30T20:15:43Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "HostFall QEMU usb-ccid guest-to-host escape CVE-2026-144214 fix",
+    "Tenda AC9 CVE-2022-25438 SetIPTVCfg exploited VulnCheck firmware advisory"
+  ],
+  "pages_read": [
+    {
+      "url": "https://security-tracker.debian.org/tracker/CVE-2026-144214",
+      "title": "Debian tracker CVE-2026-144214",
+      "used_in": "hostfall-qemu-vm-escape-poc-usb-ccid-2026-12-20"
+    },
+    {
+      "url": "https://access.redhat.com/security/cve/CVE-2026-144214",
+      "title": "Red Hat CVE-2026-144214",
+      "used_in": "hostfall-qemu-vm-escape-poc-usb-ccid-2026-12-20"
+    },
+    {
+      "url": "https://gitlab.com/qemu-project/qemu/-/work_items/4895",
+      "title": "QEMU work item 4895",
+      "used_in": "hostfall-qemu-vm-escape-poc-usb-ccid-2026-12-20"
+    },
+    {
+      "url": "https://securitycontext.com/cve/CVE-2022-25438",
+      "title": "securitycontext.com CVE-2022-25438",
+      "used_in": "tenda-ac9-setiptvcfg-cve-2022-25438-vulncheck-kev-2026-12"
+    }
+  ],
+  "added": [],
+  "updated": [
+    "hostfall-qemu-vm-escape-poc-usb-ccid-2026-12-20"
+  ],
+  "unchanged_checked": [
+    {
+      "id": "tenda-ac9-setiptvcfg-cve-2022-25438-vulncheck-kev-2026-12",
+      "url": "https://securitycontext.com/cve/CVE-2022-25438"
+    }
+  ],
+  "unfinished": [],
+  "skipped": [],
+  "open_leads": [
+    {
+      "title": "Component affected by CVE-2026-144214 in the HostFall chain",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-144214",
+      "note": "The QEMU issue Debian links describes an e1000 use-after-free; Daily CyberSecurity's chain is recorded as needing usb-ccid. Check the CVE record and the Daily CyberSecurity page on which component the CVE covers. Not opened this run: 3-page limit.",
+      "priority": "medium"
+    }
+  ],
+  "failed_sites": [],
+  "notes": "HostFall: added the QEMU issue report as a source and said in the summary that it places CVE-2026-144214 in the e1000 device; no correction file, as no stored fact was withdrawn. The issue page shows no date, so that source has no 'published' day (validator warning source-published-partial only). Debian still lists all shown packages as vulnerable. Tenda: listing unchanged; search found no second source for exploitation and no vendor advisory. One Grep of the saved story list was refused (permission) and not retried. started_at is the first clock reading of the run, taken partway through.",
+  "worker_role": "followup-deep",
+  "worker_model": "sonnet"
+}

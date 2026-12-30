@@ -8,7 +8,7 @@
   "actor": "",
   "org": "QEMU",
   "country": "Global",
-  "summary": "Daily CyberSecurity reports that researchers released HostFall, a three-flaw QEMU chain to run code on the host, needing privileged guest code and the non-default usb-ccid device. It says QEMU 11.x fixes all three, but Debian lists its QEMU 11.1.4 package as vulnerable to one, CVE-2026-144214. Red Hat rates that flaw Important, lists RHEL 8, 9 and 10 as affected, and says a public PoC uses its defect class in a complete escape.",
+  "summary": "Daily CyberSecurity reports researchers released HostFall, a three-flaw chain escaping QEMU guests to the host, requiring privileged guest code and non-default usb-ccid. It says QEMU 11.x fixes all three; Debian lists 11.1.4 as vulnerable to CVE-2026-144214, which a linked QEMU issue report places in the e1000 network device. Red Hat rates it Important, lists RHEL 8, 9 and 10 as affected, and says a public PoC uses its defect class in a complete escape.",
   "plain": "Daily CyberSecurity says researchers published a proof of concept that chains three QEMU flaws to break out of a virtual machine, but only on setups with a non-default smart card device.",
   "exec": "Daily CyberSecurity says a public proof of concept chains three QEMU flaws to reach the host, but only where the non-default usb-ccid device is configured.",
   "action": "Daily CyberSecurity advises removing the usb-ccid device from VM configurations, which it says breaks the chain, and upgrading to QEMU 11.x; but Debian lists its 11.1.4 package as vulnerable to CVE-2026-144214. Red Hat says no available mitigation for that flaw meets its criteria.",
@@ -40,6 +40,11 @@
     {
       "name": "Debian",
       "url": "https://security-tracker.debian.org/tracker/CVE-2026-144214",
+      "read_depth": "full"
+    },
+    {
+      "name": "QEMU issue tracker",
+      "url": "https://gitlab.com/qemu-project/qemu/-/work_items/4895",
       "read_depth": "full"
     }
   ],
@@ -100,7 +105,7 @@
   "lng": null,
   "pin_type": "none",
   "first_seen": "2026-12-20T03:50:17Z",
-  "updated_at": "2026-12-28T00:15:47Z",
+  "updated_at": "2026-12-30T20:15:09Z",
   "review": {
     "state": "passed",
     "at": "2026-12-28T00:21:19Z",

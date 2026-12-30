@@ -1,0 +1,34 @@
+{
+ "job": "review",
+ "started_at": "2026-12-30T15:12:00Z",
+ "finished_at": "2026-12-30T15:14:30Z",
+ "model": "claude-sonnet-5-6",
+ "reviewed": [
+  {"id": "apache-commons-lang-stacktrace-injection-cve-2026-159126-2026-12", "verdict": "passed", "note": "Matches the Apache list, CVE record and Debian tracker. source-published-partial remains: the Debian page gives no publication day."},
+  {"id": "node-tar-pax-whitespace-key-cve-2026-162094-2026-12", "verdict": "passed", "note": "Matches the CVE record and the CIRCL copy of the project advisory."},
+  {"id": "qt-qhttpserver-memory-exhaustion-cve-2026-150057-2026-12", "verdict": "passed", "note": "Matches the Qt advisory."},
+  {"id": "serialize-javascript-cve-2026-162284-script-escape-2026-12", "verdict": "passed", "note": "Matches the CVE Program record."},
+  {"id": "tp-link-omada-controller-six-flaws-2026-12", "verdict": "passed", "note": "Matches the TP-Link advisory, GBHackers and Daily Security Review."},
+  {"id": "xwiki-blog-application-rce-cve-2026-161496", "verdict": "passed", "note": "Matches the CVE record and XWiki BLOG-258."}
+ ],
+ "pages_read": [
+  {"url": "https://lists.apache.org/api/thread.lua?id=624yzrfl6osm4fy6sqbvl5d4q00vchw3", "title": "Apache Commons advisory (direct link to the list thread)", "used_in": "apache-commons-lang-stacktrace-injection-cve-2026-159126-2026-12"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-159126", "title": "CVE record", "used_in": "apache-commons-lang-stacktrace-injection-cve-2026-159126-2026-12"},
+  {"url": "https://security-tracker.debian.org/tracker/CVE-2026-159126", "title": "Debian security tracker", "used_in": "apache-commons-lang-stacktrace-injection-cve-2026-159126-2026-12"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-162094", "title": "CVE record", "used_in": "node-tar-pax-whitespace-key-cve-2026-162094-2026-12"},
+  {"url": "https://vulnerability.circl.lu/vuln/ghsa-9pfw-68pj-348w", "title": "CIRCL Vulnerability-Lookup", "used_in": "node-tar-pax-whitespace-key-cve-2026-162094-2026-12"},
+  {"url": "https://www.qt.io/blog/security-advisory-cve-2026-150057-qt", "title": "Qt advisory", "used_in": "qt-qhttpserver-memory-exhaustion-cve-2026-150057-2026-12"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-162284", "title": "CVE record", "used_in": "serialize-javascript-cve-2026-162284-script-escape-2026-12"},
+  {"url": "https://support.omadanetworks.com/us/document/143607/", "title": "TP-Link Omada advisory", "used_in": "tp-link-omada-controller-six-flaws-2026-12"},
+  {"url": "https://gbhackers.com/critical-tp-link-omada-controller-flaw/", "title": "GBHackers", "used_in": "tp-link-omada-controller-six-flaws-2026-12"},
+  {"url": "https://dailysecurityreview.com/resources/tp-link-fixes-six-omada-controller-flaws-including-critical-rce/", "title": "Daily Security Review", "used_in": "tp-link-omada-controller-six-flaws-2026-12"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-161496", "title": "CVE record", "used_in": "xwiki-blog-application-rce-cve-2026-161496"},
+  {"url": "https://jira.xwiki.org/browse/BLOG-258", "title": "XWiki issue BLOG-258", "used_in": "xwiki-blog-application-rce-cve-2026-161496"}
+ ],
+ "added": [],
+ "updated": [],
+ "skipped": [],
+ "open_leads": [],
+ "failed_sites": [],
+ "notes": "The worker guard refused two commands that used a shell loop variable inside double quotes; each command was then written out in full. The www.cve.org record page and the Apache list web page load without their text, so the CVE Program API and the list's thread link were read instead. build.mjs --check passed with hygiene warnings on other events."
+}

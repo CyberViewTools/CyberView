@@ -1,0 +1,35 @@
+{
+  "job": "reviewer",
+  "started_at": "2026-12-30T15:12:00Z",
+  "finished_at": "2026-12-30T15:14:30Z",
+  "model": "claude-sonnet-5-6",
+  "reviewed": [
+    {"id": "apache-httpclient-spki-pinning-bypass-cve-2026-135460-135461", "verdict": "passed", "note": "Matches both Apache advisories on oss-security."},
+    {"id": "openssl-advisory-20261229-ccm-x931-gost-four-low-2026-12", "verdict": "passed", "note": "Matches the OpenSSL advisory and the GovCERT.HK alert, including the release date quote."},
+    {"id": "qt-qimage-createalphamask-out-of-bounds-write-cve-2026-141946-2026-12", "verdict": "passed", "note": "Matches the Qt advisory and CVE record; three evidence quotes found."},
+    {"id": "serialize-javascript-prototype-pollution-cve-2026-162294-2026-12", "verdict": "passed", "note": "Matches the CVE Program record."},
+    {"id": "twenty-crm-cve-2026-161950-approved-domain-signup-2026-12", "verdict": "passed", "note": "Matches VulnCheck, the CVE record and SecurityContext."},
+    {"id": "yuanta-oneapi-weak-encryption-cve-2026-162317-2026-12", "verdict": "passed", "note": "Matches the Chinese and English TWCERT/CC advisories."}
+  ],
+  "searches": [],
+  "pages_read": [
+    {"url": "https://seclists.org/oss-sec/2026/q4/1365", "title": "Apache HttpClient advisory, CVE-2026-135460", "used_in": "apache-httpclient-spki-pinning-bypass-cve-2026-135460-135461"},
+    {"url": "https://seclists.org/oss-sec/2026/q4/1366", "title": "Apache HttpClient advisory, CVE-2026-135461", "used_in": "apache-httpclient-spki-pinning-bypass-cve-2026-135460-135461"},
+    {"url": "https://openssl-library.org/news/secadv/20261229.txt", "title": "OpenSSL Security Advisory, 29 December 2026", "used_in": "openssl-advisory-20261229-ccm-x931-gost-four-low-2026-12"},
+    {"url": "https://www.govcert.gov.hk/en/alerts_detail.php?id=2283", "title": "GovCERT.HK alert A26-12-62", "used_in": "openssl-advisory-20261229-ccm-x931-gost-four-low-2026-12"},
+    {"url": "https://www.qt.io/blog/security-advisory-cve-2026-141946-qt", "title": "Qt security advisory, CVE-2026-141946", "used_in": "qt-qimage-createalphamask-out-of-bounds-write-cve-2026-141946-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-141946", "title": "CVE Program record", "used_in": "qt-qimage-createalphamask-out-of-bounds-write-cve-2026-141946-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-162294", "title": "CVE Program record", "used_in": "serialize-javascript-prototype-pollution-cve-2026-162294-2026-12"},
+    {"url": "https://www.vulncheck.com/advisories/twenty-before-2.36.0-improper-authentication-via-approved-access-domain-sign-up", "title": "VulnCheck advisory on Twenty", "used_in": "twenty-crm-cve-2026-161950-approved-domain-signup-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-161950", "title": "CVE Program record", "used_in": "twenty-crm-cve-2026-161950-approved-domain-signup-2026-12"},
+    {"url": "https://securitycontext.com/cve/CVE-2026-161950", "title": "SecurityContext CVE page", "used_in": "twenty-crm-cve-2026-161950-approved-domain-signup-2026-12"},
+    {"url": "https://www.twcert.org.tw/tw/cp-132-11709-f0c00-1.html", "title": "TWCERT/CC advisory (Chinese)", "used_in": "yuanta-oneapi-weak-encryption-cve-2026-162317-2026-12"},
+    {"url": "https://www.twcert.org.tw/en/cp-139-11710-dd857-2.html", "title": "TWCERT/CC advisory (English)", "used_in": "yuanta-oneapi-weak-encryption-cve-2026-162317-2026-12"}
+  ],
+  "added": [],
+  "updated": [],
+  "skipped": [],
+  "open_leads": [],
+  "failed_sites": [],
+  "notes": "Worker guard refused two shell loops at the start (expansion inside double quotes); the same commands were then run one event at a time without loops. build.mjs --check passed with hygiene warnings; the lines shown do not name any assigned event, and 261 further lines were not shown. validate.mjs reported no problems for the six assigned events."
+}

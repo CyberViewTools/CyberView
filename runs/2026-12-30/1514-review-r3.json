@@ -1,0 +1,41 @@
+{
+ "job": "review",
+ "started_at": "2026-12-30T15:12:00Z",
+ "finished_at": "2026-12-30T15:14:30Z",
+ "model": "claude-sonnet-5-6",
+ "reviewed": [
+  {"id": "apache-airflow-snowflake-cve-2026-149386-sql-injection-2026-12", "verdict": "passed", "note": "Matches Apache advisory and CVE record."},
+  {"id": "node-glob-absolute-ignore-bypass-cve-2026-162274-162277-2026-12", "verdict": "passed", "note": "Matches both CVE records."},
+  {"id": "pulumi-mcp-server-unauthenticated-rce-cve-2026-82515-2026-12", "verdict": "passed", "note": "Matches npm registry and VulnCheck advisory."},
+  {"id": "rsync-daemon-auth-users-bypass-cve-2026-155834-2026-12", "verdict": "passed", "note": "Matches sources. The rsync security page dates the fixes 29 December; the announcement forwarded to oss-security is dated 28 December, which the event uses. source-published-partial remains."},
+  {"id": "sql-abstract-cve-2026-159183-sql-injection-2026-12", "verdict": "passed", "note": "Matches advisory, CVE record and MetaCPAN changes."},
+  {"id": "vim-six-advisories-9-2-1606-1611-2026-12", "verdict": "passed", "note": "Matches maintainer post, The Hacker News, CIRCL and Debian tracker."}
+ ],
+ "searches": [],
+ "pages_read": [
+  {"url": "https://airflow.apache.org/security/cve-2026-149386/", "title": "Apache Airflow advisory CVE-2026-149386", "used_in": "apache-airflow-snowflake-cve-2026-149386-sql-injection-2026-12"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-149386", "title": "CVE record", "used_in": "apache-airflow-snowflake-cve-2026-149386-sql-injection-2026-12"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-162274", "title": "CVE record", "used_in": "node-glob-absolute-ignore-bypass-cve-2026-162274-162277-2026-12"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-162277", "title": "CVE record", "used_in": "node-glob-absolute-ignore-bypass-cve-2026-162274-162277-2026-12"},
+  {"url": "https://registry.npmjs.org/@pulumi/mcp-server", "title": "npm registry", "used_in": "pulumi-mcp-server-unauthenticated-rce-cve-2026-82515-2026-12"},
+  {"url": "https://www.vulncheck.com/advisories/pulumi-mcp-server-0.3.0-unauthenticated-remote-code-execution-via-http-transport", "title": "VulnCheck advisory", "used_in": "pulumi-mcp-server-unauthenticated-rce-cve-2026-82515-2026-12"},
+  {"url": "https://rsync.samba.org/security.html", "title": "rsync security page", "used_in": "rsync-daemon-auth-users-bypass-cve-2026-155834-2026-12"},
+  {"url": "https://seclists.org/oss-sec/2026/q4/1377", "title": "rsync release announcement", "used_in": "rsync-daemon-auth-users-bypass-cve-2026-155834-2026-12"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-155834", "title": "CVE record", "used_in": "rsync-daemon-auth-users-bypass-cve-2026-155834-2026-12"},
+  {"url": "https://security-tracker.debian.org/tracker/CVE-2026-155834", "title": "Debian tracker", "used_in": "rsync-daemon-auth-users-bypass-cve-2026-155834-2026-12"},
+  {"url": "https://security-tracker.debian.org/tracker/CVE-2026-155835", "title": "Debian tracker", "used_in": "rsync-daemon-auth-users-bypass-cve-2026-155834-2026-12"},
+  {"url": "https://seclists.org/oss-sec/2026/q4/1355", "title": "CPAN Security Group advisory", "used_in": "sql-abstract-cve-2026-159183-sql-injection-2026-12"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-159183", "title": "CVE record", "used_in": "sql-abstract-cve-2026-159183-sql-injection-2026-12"},
+  {"url": "https://metacpan.org/release/GETTY/SQL-Abstract-2.000004/changes", "title": "SQL-Abstract 2.000004 changes", "used_in": "sql-abstract-cve-2026-159183-sql-injection-2026-12"},
+  {"url": "https://seclists.org/oss-sec/2026/q4/1354", "title": "Vim maintainer post", "used_in": "vim-six-advisories-9-2-1606-1611-2026-12"},
+  {"url": "https://thehackernews.com/2026/12/vim-flaw-can-run-commands-when-users.html", "title": "The Hacker News on the Vim flaw", "used_in": "vim-six-advisories-9-2-1606-1611-2026-12"},
+  {"url": "https://vulnerability.circl.lu/vuln/debian-cve-2026-160591", "title": "CIRCL Debian record", "used_in": "vim-six-advisories-9-2-1606-1611-2026-12"},
+  {"url": "https://security-tracker.debian.org/tracker/CVE-2026-160591", "title": "Debian tracker", "used_in": "vim-six-advisories-9-2-1606-1611-2026-12"}
+ ],
+ "added": [],
+ "updated": [],
+ "skipped": [],
+ "open_leads": [],
+ "failed_sites": [],
+ "notes": "Pages were read through WebFetch, which summarizes; evidence quotes were checked by asking for the exact sentence. The worker guard refused two first commands that used shell loops with variables; they were rerun as plain node calls. build.mjs --check passed."
+}

@@ -1,0 +1,36 @@
+{
+  "job": "reviewer",
+  "started_at": "2026-12-30T15:12:00Z",
+  "finished_at": "2026-12-30T15:14:30Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "reviewed": [
+    {"id": "apache-commons-lang-formatperiod-dos-cve-2026-159125-2026-12", "verdict": "passed", "note": "Matches the Apache advisory (list API and oss-security copy), the CVE record and the Debian statuses on CIRCL. The CVE record now also carries a CISA ADP 7.5 score; the event correctly reports Apache's own low rating."},
+    {"id": "node-tar-cve-2026-162093-header-reencode-dos", "verdict": "passed", "note": "Matches the CVE record; the duplicate flag points to a different CVE and flaw."},
+    {"id": "python-asyncio-start-tls-plaintext-cve-2026-159501-2026-12", "verdict": "corrected", "note": "CVE record now loads: added as a source with affected version ranges; validation note and action updated. No published fact was wrong, so no correction file."},
+    {"id": "ruby-debug-gem-remote-cookie-bypass-cve-2026-162280-2026-12", "verdict": "passed", "note": "Matches both CVE records."},
+    {"id": "template-toolkit-provider-cache-cve-2026-155605-2026-12", "verdict": "passed", "note": "Matches the CVE record."},
+    {"id": "wps-hide-login-missing-authorization-cve-2026-162298-2026-12", "verdict": "passed", "note": "Matches VulnCheck, the CVE record and WordPress.org. '2+ million' is the source's own wording; the plugin page gives no publication day."}
+  ],
+  "pages_read": [
+    {"url": "https://lists.apache.org/api/email.lua?id=s0dkjk5d12bk7jc7zq2s02fk9tf0odys", "title": "Apache Commons Lang advisory (list API)", "used_in": "apache-commons-lang-formatperiod-dos-cve-2026-159125-2026-12"},
+    {"url": "http://www.openwall.com/lists/oss-security/2026/12/24/17", "title": "oss-security copy of the Apache advisory", "used_in": "apache-commons-lang-formatperiod-dos-cve-2026-159125-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-159125", "title": "CVE-2026-159125 record", "used_in": "apache-commons-lang-formatperiod-dos-cve-2026-159125-2026-12"},
+    {"url": "https://vulnerability.circl.lu/vuln/debian-cve-2026-159125", "title": "Debian CVE-2026-159125 on CIRCL", "used_in": "apache-commons-lang-formatperiod-dos-cve-2026-159125-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-162093", "title": "CVE-2026-162093 record", "used_in": "node-tar-cve-2026-162093-header-reencode-dos"},
+    {"url": "https://mail.python.org/archives/list/security-announce@python.org/message/WUBVHC65VBB33ZEPHN5FZKN6Y64POSSZ/", "title": "Python security announcement CVE-2026-159501", "used_in": "python-asyncio-start-tls-plaintext-cve-2026-159501-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-159501", "title": "CVE-2026-159501 record", "used_in": "python-asyncio-start-tls-plaintext-cve-2026-159501-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-162279", "title": "CVE-2026-162279 record", "used_in": "ruby-debug-gem-remote-cookie-bypass-cve-2026-162280-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-162280", "title": "CVE-2026-162280 record", "used_in": "ruby-debug-gem-remote-cookie-bypass-cve-2026-162280-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-155605", "title": "CVE-2026-155605 record", "used_in": "template-toolkit-provider-cache-cve-2026-155605-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-162298", "title": "CVE-2026-162298 record", "used_in": "wps-hide-login-missing-authorization-cve-2026-162298-2026-12"},
+    {"url": "https://www.vulncheck.com/advisories/wps-hide-login-1.9.13-before-1.9.24-missing-authorization-via-dismiss-admin-notice", "title": "VulnCheck advisory: WPS Hide Login", "used_in": "wps-hide-login-missing-authorization-cve-2026-162298-2026-12"},
+    {"url": "https://wordpress.org/plugins/wps-hide-login/", "title": "WPS Hide Login plugin page", "used_in": "wps-hide-login-missing-authorization-cve-2026-162298-2026-12"}
+  ],
+  "added": [],
+  "updated": ["python-asyncio-start-tls-plaintext-cve-2026-159501-2026-12"],
+  "skipped": [],
+  "open_leads": [],
+  "failed_sites": ["https://lists.apache.org/thread/s0dkjk5d12bk7jc7zq2s02fk9tf0odys (page returned no text; read through the list's API instead)"],
+  "notes": "One shell command using a variable loop was refused by the worker guard and was not retried in that form; the lookups were run one by one. build.mjs --check passed."
+}

@@ -1,0 +1,44 @@
+{
+  "job": "followup",
+  "started_at": null,
+  "finished_at": "2026-12-30T21:22:08Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "Platypush CVE-2026-159153 path traversal exploited 1.4.2",
+    "HestiaCP CVE-2026-160185 CVE-2026-160184 command injection 1.10.6"
+  ],
+  "pages_read": [
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-159153",
+      "title": "CVE Program record CVE-2026-159153",
+      "used_in": "platypush-path-traversal-cve-2026-159153-2026-12"
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-160185",
+      "title": "CVE Program record CVE-2026-160185",
+      "used_in": "hestiacp-cve-2026-160185-160184-command-injection"
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-160184",
+      "title": "CVE Program record CVE-2026-160184",
+      "used_in": "hestiacp-cve-2026-160185-160184-command-injection"
+    }
+  ],
+  "added": [],
+  "updated": [
+    "hestiacp-cve-2026-160185-160184-command-injection"
+  ],
+  "unchanged_checked": [
+    {
+      "id": "platypush-path-traversal-cve-2026-159153-2026-12",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-159153"
+    }
+  ],
+  "unfinished": [],
+  "skipped": [],
+  "open_leads": [],
+  "failed_sites": [],
+  "notes": "Platypush: the CVE record (updated 28 December, CISA ADP exploitation 'poc') adds nothing new; not on the KEV list on file; no report of exploitation seen in search. HestiaCP: both CVE records show CISA ADP exploitation 'poc' and CVSS vectors with low privileges required (PR:L); added the latter to summary, plain and exec, with a correction file. Not on the KEV list on file for CVE-2026-160185. Worker guard refused one combined command (fuse.mjs list redirected to /tmp plus two q.mjs searches) for redirection; the listed commands were then run separately without redirection. A search of the saved fuse.mjs output file was denied by permissions and was not retried, so only the visible preview of the stories list was seen. started_at was not recorded.",
+  "worker_role": "followup-deep",
+  "worker_model": "sonnet"
+}

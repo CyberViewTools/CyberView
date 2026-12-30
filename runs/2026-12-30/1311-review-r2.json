@@ -1,0 +1,35 @@
+{
+  "job": "review-r2",
+  "started_at": "2026-12-30T13:05:00Z",
+  "finished_at": "2026-12-30T13:11:30Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "reviewed": [
+    {"id": "suchai-flight-software-command-injection-cve-2026-162122-2026-12", "verdict": "corrected", "note": "Stronger than the source: 'satellite' removed from title, plain and exec; correction file added."},
+    {"id": "cinc-server-oc-id-reset-link-default-key-cve-2026-160458", "verdict": "passed", "note": "Matches the Cinc advisory and the CVE record."},
+    {"id": "kaizencoders-update-urls-object-injection-cve-2026-157155-2026-12", "verdict": "passed", "note": "Matches Patchstack, the CVE record and WordPress.org. The 20,000+ figure is the page's own wording; the WordPress.org source has no publication day."},
+    {"id": "ripio-developer-device-unauthorized-access-2026-12", "verdict": "passed", "note": "Matches Punto biz, Infobae, El Destape and El Dia."}
+  ],
+  "pages_read": [
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-162122", "title": "CVE-2026-162122 record", "used_in": "suchai-flight-software-command-injection-cve-2026-162122-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-162123", "title": "CVE-2026-162123 record", "used_in": "suchai-flight-software-command-injection-cve-2026-162122-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-162124", "title": "CVE-2026-162124 record", "used_in": "suchai-flight-software-command-injection-cve-2026-162122-2026-12"},
+    {"url": "https://cinc.sh/blog/2026/12/cve-2026-160458-oc-id-links/", "title": "Cinc project advisory", "used_in": "cinc-server-oc-id-reset-link-default-key-cve-2026-160458"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160458", "title": "CVE-2026-160458 record", "used_in": "cinc-server-oc-id-reset-link-default-key-cve-2026-160458"},
+    {"url": "https://patchstack.com/database/wordpress/plugin/update-urls/vulnerability/wordpress-update-urls-quick-and-easy-way-to-search-old-links-and-replace-them-with-new-links-in-wordpress-plugin-1-5-6-php-object-injection-vulnerability", "title": "Patchstack: Update URLs PHP object injection", "used_in": "kaizencoders-update-urls-object-injection-cve-2026-157155-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-157155", "title": "CVE-2026-157155 record", "used_in": "kaizencoders-update-urls-object-injection-cve-2026-157155-2026-12"},
+    {"url": "https://wordpress.org/plugins/update-urls/", "title": "Update URLs plugin page", "used_in": "kaizencoders-update-urls-object-injection-cve-2026-157155-2026-12"},
+    {"url": "https://puntobiz.com.ar/negocios/otro-ciberataque-jaquea-a-una-de-las-mayores-billeteras-cripto-del-pais-20261229141800", "title": "Punto biz on Ripio", "used_in": "ripio-developer-device-unauthorized-access-2026-12"},
+    {"url": "https://www.infobae.com/economia/2026/12/29/posible-hackeo-una-de-las-principales-billeteras-cripto-de-la-argentina-lleva-38-horas-sin-permitir-retiros-de-sus-usuarios/", "title": "Infobae on Ripio", "used_in": "ripio-developer-device-unauthorized-access-2026-12"},
+    {"url": "https://www.eldestapeweb.com/economia/ripio-freno-servicios-acceso-no-autorizado-usuarios-llevan-36-horas-poder-retirar-dinero-20261229153142", "title": "El Destape on Ripio", "used_in": "ripio-developer-device-unauthorized-access-2026-12"},
+    {"url": "https://www.eldia.com/politica-y-economia/tension-en-el-mundo-cripto-por-el-hackeo-a-una-billetera-politica-y-economia_1798609429", "title": "El Dia on Ripio", "used_in": "ripio-developer-device-unauthorized-access-2026-12"}
+  ],
+  "added": [],
+  "updated": ["suchai-flight-software-command-injection-cve-2026-162122-2026-12"],
+  "skipped": [],
+  "open_leads": [
+    {"title": "Build check fails on an event outside this assignment", "url": "", "note": "data/events/2026-12/amsp-cr-contact-database-provider-cyberattack-2026-12.json has surface.value 'third-party', which is not on the list (surface-value). Not edited by this reviewer.", "priority": 1}
+  ],
+  "failed_sites": ["github.com/spel-uchile/SUCHAI-Flight-Software (403; not retried another way)"],
+  "notes": "node scripts/build.mjs --check did not pass on either of two runs, each time on an event outside this assignment: first a surface-value error on amsp-cr-contact-database-provider-cyberattack-2026-12 (not reported on the second run), then a figure-qualifier error on kairos-research-hijacked-ai-servers-pearl-mining-2026-12. Neither was edited by this reviewer."
+}

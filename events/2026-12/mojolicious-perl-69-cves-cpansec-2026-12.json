@@ -1,9 +1,9 @@
 {
   "title": "Perl web framework Mojolicious: 69 flaws disclosed, upgrade to 9.56 advised",
   "summary": "CPAN Security Group advisories posted to oss-sec list 69 CVEs in the Mojolicious web framework for Perl. They describe flaws allowing HTTP request smuggling, access-check bypass and memory or CPU exhaustion. Most affect versions before 9.56; the advisories say to upgrade to 9.56 or later.",
-  "plain": "Many security flaws were disclosed in Mojolicious, a tool for building websites in the Perl language. They could let attackers slip past checks or overload a server. An update fixes them.",
+  "plain": "Many security flaws were disclosed in Mojolicious, a tool for building websites in the Perl language. They could let attackers slip past checks or overload a server. An update is available, but a setup file the tool generated earlier has to be changed by hand.",
   "exec": "Web applications built on older Mojolicious versions may be open to access bypass or overload, the advisories indicate.",
-  "action": "The CPAN Security Group advisories say to upgrade to Mojolicious 9.56 or later.",
+  "action": "The CPAN Security Group advisories say to upgrade to Mojolicious 9.56 or later. Upgrading does not change an already generated Dockerfile (CVE-2026-160338): add -m production to its prefork command and rebuild the image.",
   "category": "vuln",
   "type": "vuln",
   "status": "confirmed",
@@ -11,7 +11,7 @@
   "date": "2026-12-30",
   "date_note": "The day the advisories were posted to oss-sec; MetaCPAN dates the 9.56 release to 26 December 2026.",
   "first_seen": "2026-12-30T02:25:07Z",
-  "updated_at": "2026-12-30T12:55:41Z",
+  "updated_at": "2026-12-30T13:09:35Z",
   "org": "Mojolicious",
   "actor": "",
   "attack": [],
@@ -79,13 +79,16 @@
     }
   ],
   "review": {
-    "state": "passed",
-    "at": "2026-12-30T12:41:40Z",
+    "state": "corrected",
+    "at": "2026-12-30T13:09:49Z",
     "first_at": "2026-12-30T02:32:25Z",
-    "note": "compared title, 69 count, 9.56 advice, listed CVE ids in the index, flaw types and date with the oss-sec post, the CVE-2026-160270 record and the MetaCPAN 9.56 release",
-    "flags": []
+    "note": "action advice: plain and action said an update fixes everything; they now add the advisory step for an already generated Dockerfile (CVE-2026-160338). Compared title, count, versions and date with the oss-sec post, CVE-2026-160270 record and MetaCPAN 9.56.",
+    "flags": [],
+    "categories": [
+      "action"
+    ]
   },
-  "qa_checked_at": "2026-12-30T12:41:40Z",
+  "qa_checked_at": "2026-12-30T13:09:49Z",
   "cve_meta": [
     {
       "id": "CVE-2026-160270",

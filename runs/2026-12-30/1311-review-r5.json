@@ -1,0 +1,37 @@
+{
+  "job": "review-r5",
+  "started_at": "2026-12-30T12:57:00Z",
+  "finished_at": "2026-12-30T13:11:06Z",
+  "model": "claude-sonnet-5-6",
+  "reviewed": [
+    {"id": "u-boot-fit-signature-verification-cve-2026-162430-2026-12", "verdict": "passed", "note": "Matches the VulnCheck advisory and CVE record. The advisory links a fix commit, which the event does not mention; the commit was not read."},
+    {"id": "cyberchimps-responsive-theme-sqli-cve-2026-159675-2026-12", "verdict": "corrected", "note": "Validation: status confirmed to developing and source tier primary to established, as no Cyberchimps statement about the flaw was read. Correction file added."},
+    {"id": "mistral-ai-vibe-sandboxes-unauthorized-access-2026-12", "verdict": "passed", "note": "Matches the sources opened; AI Times Korea was not reopened and no field depends on it alone."},
+    {"id": "node-glob-absolute-ignore-bypass-cve-2026-162274-162277-2026-12", "verdict": "passed", "note": "Matches both CVE records."}
+  ],
+  "searches": ["Cyberchimps Responsive theme 6.5.6 changelog security fix SQL injection"],
+  "pages_read": [
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-162430", "title": "CVE record CVE-2026-162430", "used_in": "u-boot-fit-signature-verification-cve-2026-162430-2026-12"},
+    {"url": "https://www.vulncheck.com/advisories/u-boot-2013.07-through-2026.10-improper-signature-verification-via-fit-image-verify-sig", "title": "VulnCheck advisory", "used_in": "u-boot-fit-signature-verification-cve-2026-162430-2026-12"},
+    {"url": "https://patchstack.com/database/wordpress/theme/responsive/vulnerability/wordpress-responsive-theme-6-5-5-sql-injection-vulnerability", "title": "Patchstack Responsive theme SQL injection", "used_in": "cyberchimps-responsive-theme-sqli-cve-2026-159675-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-159675", "title": "CVE record CVE-2026-159675", "used_in": "cyberchimps-responsive-theme-sqli-cve-2026-159675-2026-12"},
+    {"url": "https://wordpress.org/themes/responsive/", "title": "Responsive theme directory page", "used_in": "cyberchimps-responsive-theme-sqli-cve-2026-159675-2026-12"},
+    {"url": "https://themes.svn.wordpress.org/responsive/6.5.6/readme.txt", "title": "Responsive 6.5.6 readme (no changelog)", "used_in": ""},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-162274", "title": "CVE record CVE-2026-162274", "used_in": "node-glob-absolute-ignore-bypass-cve-2026-162274-162277-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-162277", "title": "CVE record CVE-2026-162277", "used_in": "node-glob-absolute-ignore-bypass-cve-2026-162274-162277-2026-12"},
+    {"url": "https://www.franceinfo.fr/internet/securite-sur-internet/cyberattaques/mistral-ai-confirme-avoir-ete-victime-d-une-cyberattaque-avec-des-intrusions-dans-certains-de-ses-espaces-de-travail_8346209.html", "title": "franceinfo on Mistral AI", "used_in": "mistral-ai-vibe-sandboxes-unauthorized-access-2026-12"},
+    {"url": "https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html", "title": "The Hacker News on Mistral AI", "used_in": "mistral-ai-vibe-sandboxes-unauthorized-access-2026-12"},
+    {"url": "https://www.actuia.com/en/news/mistral-ai-warns-some-vibe-users-of-an-intrusion-in-early-november/", "title": "ActuIA on Mistral AI", "used_in": "mistral-ai-vibe-sandboxes-unauthorized-access-2026-12"},
+    {"url": "https://www.hdblog.it/sicurezza/articoli/n681515/mistral-ai-vibe-data-breach-credenziali/", "title": "HDblog on Mistral AI", "used_in": "mistral-ai-vibe-sandboxes-unauthorized-access-2026-12"},
+    {"url": "https://cybersecuritynews.com/mistral-ai-breach/", "title": "Cyber Security News on Mistral AI", "used_in": "mistral-ai-vibe-sandboxes-unauthorized-access-2026-12"},
+    {"url": "https://www.ithome.com/1/049/346.htm", "title": "ITHome on Mistral AI", "used_in": "mistral-ai-vibe-sandboxes-unauthorized-access-2026-12"}
+  ],
+  "added": [],
+  "updated": ["cyberchimps-responsive-theme-sqli-cve-2026-159675-2026-12"],
+  "skipped": [],
+  "open_leads": [
+    {"title": "Cyberchimps statement or changelog for Responsive 6.5.6", "url": "https://themes.trac.wordpress.org/log/responsive", "note": "Answered 429; a vendor statement would support status confirmed.", "priority": "low"}
+  ],
+  "failed_sites": ["themes.trac.wordpress.org (429)", "cyberchimps.com/responsive-theme-changelog/ (404)"],
+  "notes": "started_at is approximate. build --check passed; the remaining warnings on the Cyberchimps event are figure-plus (10,000+ is how WordPress.org writes it) and source-published-partial (the theme page gives no publication day)."
+}

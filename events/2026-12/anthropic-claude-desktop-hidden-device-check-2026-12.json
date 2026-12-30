@@ -1,7 +1,7 @@
 {
-  "title": "Anthropic removes hidden device check from Claude Desktop, Gizmodo reports",
+  "title": "Anthropic removes hidden device check from Claude Desktop, says it is deleting the data",
   "date": "2026-12-27",
-  "date_note": "The day Anthropic's Addy Osmani said the test was turned off, per MadRobot; a researcher had published the findings.",
+  "date_note": "The last day of the test, which Anthropic's Help Center page says ran from December 15 to 27.",
   "category": "report",
   "severity": 2,
   "status": "confirmed",
@@ -24,11 +24,11 @@
   "pin_type": "hq",
   "geo_basis": "hq",
   "actor": "",
-  "summary": "Anthropic has turned off a hidden device check in Claude Desktop that a researcher known as WildVariable01 publicized, CyberInsider reports. According to the researcher's analysis, it could collect hardware identifiers, network settings, security software details and activity counts. Anthropic's Addy Osmani said it was a test to catch account farms and did not read chats. Gizmodo reports Anthropic removed the code in version 20.3155.2 for Windows and macOS, released 28 December.",
-  "plain": "Anthropic's Claude app for computers ran a hidden check of details on some users' devices. An Anthropic employee says it was a test to catch account farms and did not read chats. Gizmodo reports the code has now been removed.",
-  "exec": "Gizmodo reports Anthropic removed a hidden device check from Claude Desktop; Anthropic staff had called it a test to catch account farms.",
-  "action": "General advice: update Claude Desktop to version 20.3155.2 or later, the version in which Gizmodo reports the code was removed.",
-  "impact": "The check was a test on some Claude Desktop accounts, according to Anthropic's Addy Osmani.",
+  "summary": "Anthropic says a Claude Desktop fraud-prevention test, run December 15 to 27 on fewer than 10% of Free, Pro, Max, and Ultra accounts, collected device identifiers including hardware serial numbers. It says it did not read chats or documents, turned off similar mobile test code and is deleting the data, except where legally required. It lists versions 20.3155.2 (stable), 20.9373.0 (latest) and 19.39161.8 (staggered). Researcher Patrick Wardle would not call it spyware.",
+  "plain": "Anthropic says its Claude computer app collected device details from some users in a test against fraud. It says it did not read chats or documents, has turned the test off and is deleting the data.",
+  "exec": "Anthropic says a Claude Desktop fraud-prevention test collected device identifiers from some personal accounts and is now turned off.",
+  "action": "Anthropic lists these versions: 20.3155.2 on the stable (default) channel, 20.9373.0 or higher on the latest channel, and 19.39161.8 or higher on the staggered channel.",
+  "impact": "Anthropic says the test ran on fewer than 10% of Free, Pro, Max, and Ultra accounts, and not on Team or Enterprise accounts.",
   "products": [
     "Claude Desktop"
   ],
@@ -36,6 +36,23 @@
   "cves": [],
   "tags": [],
   "sources": [
+    {
+      "name": "Anthropic",
+      "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
+      "read_depth": "summary"
+    },
+    {
+      "name": "Objective-See",
+      "url": "https://objective-see.org/blog/blog_0x8B.html",
+      "published": "2026-12-28",
+      "read_depth": "summary"
+    },
+    {
+      "name": "Decrypt",
+      "url": "https://decrypt.co/385755/anthropic-spyware-claude-desktop-smartphone-too",
+      "published": "2026-12-29",
+      "read_depth": "summary"
+    },
     {
       "name": "CyberInsider",
       "url": "https://cyberinsider.com/anthropic-claude-desktop-device-fingerprinting/",
@@ -63,18 +80,30 @@
   ],
   "evidence": [
     {
-      "url": "https://gizmodo.com/anthropic-pulls-hidden-spyware-module-from-claude-desktop-after-backlash-2000857174",
-      "quote": "Anthropic removed umber-finch.bin and related code from the Windows and macOS versions of Claude Desktop in version 20.3155.2"
+      "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
+      "quote": "The test ran on fewer than 10% of Free, Pro, Max and Ultra accounts using Claude Desktop between December 15 and 27."
+    },
+    {
+      "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
+      "quote": "Version 20.3155.2 on the “stable” release channel (the default channel)."
+    },
+    {
+      "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
+      "quote": "For the “latest” release channel, use version 20.9373.0 or higher."
+    },
+    {
+      "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
+      "quote": "For the “staggered” release channel, use 19.39161.8 or higher."
     }
   ],
-  "source_tier": "established",
+  "source_tier": "primary",
   "validation": {
     "state": "corroborated",
-    "checked_at": "2026-12-29T01:25:42Z",
-    "note": "CyberInsider, MadRobot and Digit each report the hidden check and Anthropic staff saying the test is off; the removal in version 20.3155.2 is Gizmodo's report. The researcher's analysis was not read directly."
+    "checked_at": "2026-12-30T00:05:49Z",
+    "note": "Anthropic's Help Center page describes the test and its removal; Decrypt reports the same. Patrick Wardle's Objective-See post covers the Mac app. The Help Center page gives no publication date."
   },
   "first_seen": "2026-12-28T11:28:12Z",
-  "updated_at": "2026-12-29T01:32:38Z",
+  "updated_at": "2026-12-30T00:05:49Z",
   "review": {
     "state": "corrected",
     "at": "2026-12-29T01:32:49Z",

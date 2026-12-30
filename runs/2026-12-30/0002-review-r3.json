@@ -1,0 +1,26 @@
+{
+  "job": "review-r3",
+  "started_at": "2026-12-30T00:02:00Z",
+  "finished_at": "2026-12-30T00:06:11Z",
+  "model": "claude-sonnet-5-6",
+  "reviewed": [
+    {"id": "js-yaml-memory-exhaustion-cve-2026-162278-2026-12", "verdict": "passed", "note": "Matches the CVE Program record. GitHub advisory answered 403 and was not used."},
+    {"id": "university-of-panama-applicant-data-claim-2026-12", "verdict": "corrected", "note": "validation and severity: claimed, severity 1, unconfirmed_claim; correction file added."},
+    {"id": "qt-qhttpserver-memory-exhaustion-cve-2026-150057-2026-12", "verdict": "passed", "note": "Matches Qt's advisory."}
+  ],
+  "searches": [],
+  "pages_read": [
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-162278", "title": "CVE-2026-162278 record", "used_in": "js-yaml-memory-exhaustion-cve-2026-162278-2026-12"},
+    {"url": "https://www.qt.io/blog/security-advisory-cve-2026-150057-qt", "title": "Qt security advisory CVE-2026-150057", "used_in": "qt-qhttpserver-memory-exhaustion-cve-2026-150057-2026-12"},
+    {"url": "https://www.tvn-2.com/nacionales/presunta-filtracion-datos-obliga-universidad-panama-sistema-admision_1_2277431.html", "title": "TVN on the University of Panama admission system", "used_in": "university-of-panama-applicant-data-claim-2026-12"},
+    {"url": "https://www.laestrella.com.pa/panama/nacional/alertan-de-presunta-filtracion-de-datos-en-la-universidad-de-panama-BM28240001", "title": "La Estrella de Panamá on the alleged leak", "used_in": "university-of-panama-applicant-data-claim-2026-12"}
+  ],
+  "added": [],
+  "updated": ["university-of-panama-applicant-data-claim-2026-12"],
+  "skipped": [],
+  "open_leads": [
+    {"title": "js-yaml CVE-2026-162278 severity", "url": "https://www.cve.org/CVERecord?id=CVE-2026-162278", "note": "CISA's note marks exploitation as proof of concept and js-yaml is widely used, so the severity rule for public exploit code may call for 3. Left at 2 because a review does not raise severity.", "priority": 2}
+  ],
+  "failed_sites": ["github.com (js-yaml advisory GHSA-2xrw-5p2q-h55j, 403)"],
+  "notes": "started_at is approximate. build --check passed; its warnings are on other events."
+}

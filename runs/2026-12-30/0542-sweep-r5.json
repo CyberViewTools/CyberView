@@ -1,0 +1,72 @@
+{
+  "job": "sweep-r5",
+  "started_at": "2026-12-30T05:42:57Z",
+  "finished_at": "2026-12-30T05:45:10Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "Tunarr 2026.12.1 security advisory media source access token CVE-2026-161355",
+    "Meteor 3.5.5 security release accounts-passwordless NoSQL injection CVE-2026-162164 account takeover"
+  ],
+  "pages_read": [
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-161355",
+      "title": "CVE-2026-161355 record",
+      "used_in": ""
+    },
+    {
+      "url": "https://www.vulncheck.com/advisories/tunarr-before-2026.12.1-credential-exposure-via-media-source-uri-rebinding",
+      "title": "VulnCheck Tunarr advisory",
+      "used_in": ""
+    },
+    {
+      "url": "https://securitycontext.com/cve/CVE-2026-161355",
+      "title": "securitycontext CVE-2026-161355",
+      "used_in": ""
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-162164",
+      "title": "CVE-2026-162164 record",
+      "used_in": "meteor-passwordless-nosql-injection-cve-2026-162164-2026-12"
+    },
+    {
+      "url": "https://www.vulncheck.com/advisories/meteor-before-3.4.4-and-3.5.5-nosql-injection-via-requestlogintokenforuser-selector-id",
+      "title": "VulnCheck Meteor advisory",
+      "used_in": "meteor-passwordless-nosql-injection-cve-2026-162164-2026-12"
+    },
+    {
+      "url": "https://v3-docs.meteor.com/history.html",
+      "title": "Meteor changelog",
+      "used_in": "meteor-passwordless-nosql-injection-cve-2026-162164-2026-12"
+    }
+  ],
+  "added": [
+    "meteor-passwordless-nosql-injection-cve-2026-162164-2026-12"
+  ],
+  "updated": [],
+  "skipped": [
+    {
+      "title": "Google confirms theft of code from two Gemini AI models",
+      "url": "https://timesofoman.com/article/181010-google-confirms-theft-of-code-from-two-gemini-ai-models-in-cyberattack-no-customer-data-accessed",
+      "reason": "already on file: google-gemini-model-code-stolen-testing-environment-2026-12"
+    },
+    {
+      "title": "CVE-2026-161355 Tunarr credential exposure",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-161355",
+      "reason": "CVE bar not met: record lists exploitation none; public exploit repository listed by securitycontext answered 403 and could not be checked; no official urgent notice or wide use"
+    }
+  ],
+  "open_leads": [
+    {
+      "title": "74755b55 CVE-2026-161355 Tunarr: public exploit listed, not verified",
+      "url": "https://securitycontext.com/cve/CVE-2026-161355",
+      "note": "securitycontext lists https://github.com/googlesky/CVE-2026-161355 (added 2026-12-29); it answered 403, so public exploit code is unconfirmed",
+      "priority": "low"
+    }
+  ],
+  "failed_sites": [
+    "github.com (403: Tunarr release v2026.12.1, googlesky/CVE-2026-161355, Meteor release 3.5.5)"
+  ],
+  "notes": "Worker guard refused one Bash command that used cat on docs/schema.md (only node scripts and date allowed); not retried. build.mjs --check failed on one error in a file this worker did not write: events/2026-12/draytek-vigorap-drayos5-unauthenticated-flaws-cve-2026-89014-2026-12.json, figure-no-evidence for \"805\" in summary; left unchanged; a later rerun in this run passed. The new Meteor event passes validate.mjs; review flags shows only no-cve-meta, which the feeds job fills.",
+  "worker_role": "researcher-deep",
+  "worker_model": "sonnet"
+}

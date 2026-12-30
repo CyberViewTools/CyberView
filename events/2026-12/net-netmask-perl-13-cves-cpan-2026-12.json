@@ -6,7 +6,7 @@
   "severity": 2,
   "status": "confirmed",
   "title": "13 CVEs in Perl's Net::Netmask include flaws that can bypass IP deny rules",
-  "summary": "The CPAN Security Group published 13 CVEs for Net::Netmask, a Perl module that parses, manipulates and looks up IP network blocks. According to the advisory, uppercase IPv6 addresses can be reported as outside a block, allowing a deny rule to be bypassed, and a malformed hexadecimal netmask can create 0.0.0.0/0. Affected ranges end before version 3.000, except CVE-2021-4483, which affects versions before 2.0000.",
+  "summary": "The CPAN Security Group published 13 CVEs for Net::Netmask, a Perl module for IP network blocks. According to the advisory, uppercase IPv6 addresses can be reported as outside a block, allowing a deny rule to be bypassed, and a malformed hexadecimal netmask can create 0.0.0.0/0. CISA, in data added to the CVE record, rates CVE-2026-158688 critical (CVSS 9.1). Affected ranges end before version 3.000, except CVE-2021-4483, which affects versions before 2.0000.",
   "plain": "A Perl add-on used to work with internet address ranges has 13 listed flaws; one can let an address slip past a block rule, according to the CPAN Security Group.",
   "exec": "Access or block lists built on Net::Netmask may not match addresses as intended, the CPAN Security Group's advisory indicates.",
   "action": "The CPAN Security Group advises upgrading to Net::Netmask 3.000 or later. General advice: check any allow or deny lists that rely on the module.",
@@ -56,8 +56,8 @@
   "source_tier": "primary",
   "validation": {
     "state": "single_source",
-    "checked_at": "2026-12-27T09:45:14Z",
-    "note": "The CPAN Security Group's own advisory on oss-security; no second publisher was read."
+    "checked_at": "2026-12-30T05:45:53Z",
+    "note": "The CPAN Security Group's own advisory on oss-security and the CVE Program record it assigned, which carries CISA's rating; the flaws are stated by the same assigner."
   },
   "sources": [
     {
@@ -65,10 +65,16 @@
       "url": "https://seclists.org/oss-sec/2026/q4/1319",
       "published": "2026-12-24",
       "read_depth": "full"
+    },
+    {
+      "name": "CVE Program",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-158688",
+      "published": "2026-12-24",
+      "read_depth": "full"
     }
   ],
   "first_seen": "2026-12-27T09:45:14Z",
-  "updated_at": "2026-12-27T10:36:37Z",
+  "updated_at": "2026-12-30T05:45:53Z",
   "review": {
     "state": "passed",
     "at": "2026-12-27T10:42:54Z",

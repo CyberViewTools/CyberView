@@ -5,10 +5,10 @@
   "severity": 2,
   "status": "developing",
   "title": "Researcher reports RCS attachment flaw chain in Google Messages leading to zero-click code execution",
-  "summary": "The Hacker News reports researcher Gabriele Digregorio chained a path traversal in Google Messages' handling of RCS attachments to zero-click native code execution inside the app, tested on a Pixel 9 Pro XL. Cyber Security News reports Google's fixes broke the chain. According to The Hacker News, which reports no CVE or real-world exploitation, the researcher says a second path traversal and memory-corruption bug remain. WinFuture reports planted files persist until app data is cleared.",
+  "summary": "The Hacker News reports researcher Gabriele Digregorio chained a Google Messages RCS attachment path traversal to zero-click native code execution inside the app on a Pixel 9 Pro XL. IT-Connect reports version 20261113 or later blocks the attack, per the researcher's analysis. The Hacker News, which reports no CVE or real-world exploitation, says the researcher reports a second path traversal and memory-corruption bug remain. WinFuture reports planted files persist until app data is cleared.",
   "plain": "A researcher showed that a crafted RCS message could run code inside Google Messages with no tap. Google's fixes broke that attack chain, Cyber Security News reports, but the researcher says some flaws remain.",
   "exec": "A researcher showed zero-click code execution in Google Messages on a Pixel 9 Pro XL; Cyber Security News reports fixes broke the chain, though the researcher says flaws remain.",
-  "action": "Cyber Security News advises updating Google Messages through Google Play and, if no update is available, temporarily turning off RCS chats.",
+  "action": "IT-Connect advises updating Google Messages to version 20261113 or later; Cyber Security News advises temporarily turning off RCS chats if no update is available.",
   "attack": [
     "rce"
   ],
@@ -54,17 +54,28 @@
       "url": "https://winfuture.de/news,163493.html",
       "published": "2026-12-23",
       "read_depth": "full"
+    },
+    {
+      "name": "IT-Connect",
+      "url": "https://www.it-connect.fr/rcs2shell-faille-google-messages-rcs/",
+      "published": "2026-12-23",
+      "read_depth": "full"
     }
   ],
-  "evidence": [],
+  "evidence": [
+    {
+      "url": "https://www.it-connect.fr/rcs2shell-faille-google-messages-rcs/",
+      "quote": "20261113 (13 novembre 2026) ou plus récent : l'attaque est bloquée à plusieurs niveaux, d'après l'analyse du chercheur."
+    }
+  ],
   "validation": {
     "state": "single_source",
-    "checked_at": "2026-12-24T07:11:41Z",
-    "note": "The Hacker News, Cyber Security News and WinFuture all relay the same researcher's disclosure, so it counts as one origin. The broken chain and RCS advice are from Cyber Security News; the persisting planted files are from WinFuture. No Google page was read."
+    "checked_at": "2026-12-30T14:23:34Z",
+    "note": "The Hacker News, Cyber Security News, WinFuture and IT-Connect all relay the same researcher's disclosure, so it counts as one origin. The fixed version is from IT-Connect, the RCS advice from Cyber Security News and the persisting planted files from WinFuture. No Google page was read."
   },
   "source_tier": "established",
   "first_seen": "2026-12-21T19:20:01Z",
-  "updated_at": "2026-12-24T07:11:41Z",
+  "updated_at": "2026-12-30T14:23:34Z",
   "review": {
     "state": "passed",
     "at": "2026-12-24T07:17:25Z",

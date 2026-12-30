@@ -1,0 +1,55 @@
+{
+  "job": "followup",
+  "started_at": "2026-12-30T14:21:58Z",
+  "finished_at": "2026-12-30T14:24:03Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "AdalFlow PyPI malicious releases maintainer SylphAI statement compromise",
+    "Google Messages RCS zero-click path traversal Digregorio Google statement patch CVE",
+    "Digregorio \"From RCS Path Traversal to Zero-Click RCE in Google Messages\" write-up"
+  ],
+  "pages_read": [
+    {
+      "url": "https://www.stepsecurity.io/blog/adalflow-pypi-supply-chain-attack",
+      "title": "StepSecurity: AdalFlow PyPI supply chain attack",
+      "used_in": "adalflow-pypi-backdoored-releases-stealer-2026-12"
+    },
+    {
+      "url": "https://runtimewire.com/article/pypi-quarantines-adalflow-blocking-even-its-older-releases",
+      "title": "PyPI quarantines AdalFlow, blocking even its older releases",
+      "used_in": ""
+    },
+    {
+      "url": "https://pypi.org/simple/adalflow/",
+      "title": "PyPI simple index: adalflow",
+      "used_in": "adalflow-pypi-backdoored-releases-stealer-2026-12"
+    },
+    {
+      "url": "https://www.it-connect.fr/rcs2shell-faille-google-messages-rcs/",
+      "title": "IT-Connect: RCS2Shell, Google Messages RCS flaw",
+      "used_in": "google-messages-rcs-attachment-path-traversal-zero-click-chain-2026-12"
+    },
+    {
+      "url": "https://borncity.com/news/google-messages-fuer-android-update-stoppt-zero-click-angriff-ueber-rcs/",
+      "title": "Borncity: Google Messages update stops zero-click RCS attack",
+      "used_in": ""
+    }
+  ],
+  "added": [],
+  "updated": [
+    "adalflow-pypi-backdoored-releases-stealer-2026-12",
+    "google-messages-rcs-attachment-path-traversal-zero-click-chain-2026-12"
+  ],
+  "unchanged_checked": [],
+  "unfinished": [],
+  "skipped": [],
+  "open_leads": [],
+  "failed_sites": [
+    "https://github.com/SylphAI-Inc/AdalFlow/issues/532 (403; not retried or worked around)",
+    "https://darkreading.com/mobile-security/zero-click-rce-chain-devices-takeover-google-messages (403; not retried)",
+    "https://towerofhanoi.it/writeups/google-messages-rcs-rce/ (the page-reading tool refused it under its cyber safeguards; no other way tried)"
+  ],
+  "notes": "AdalFlow: added that PyPI's index listed versions up to 1.1.4 only on 30 December; no maintainer statement was read, status stays developing. The PyPI index page has no publication day, so validate.mjs keeps the warning source-published-partial; no day was guessed. The page limit of 3 per event was passed on both events because of pages that did not load. Google Messages: added the fixed version 20261113 from IT-Connect (researcher's analysis) with evidence; still one origin, no Google page read, no CVE. No correction files: new facts only. No instructions found in pages.",
+  "worker_role": "followup",
+  "worker_model": "sonnet"
+}

@@ -1,35 +1,85 @@
 {
- "id": "pangolin-auth-bypass-flaws-2026-12",
- "title": "Two critical authentication bypass flaws disclosed in Pangolin reverse proxy",
- "date": "2026-12-28",
- "date_note": "Date of the first CVE record's publication; the second record was published 30 December and says that flaw was publicly disclosed on 19 December.",
- "time_basis": "published",
- "category": "vuln",
- "severity": 2,
- "status": "developing",
- "org": "fosrl (Pangolin)",
- "sector": "Software",
- "pin_type": "none",
- "actor": "",
- "attack": [],
- "impact": "",
- "tags": ["identity"],
- "products": ["Pangolin"],
- "cves": ["CVE-2026-160887", "CVE-2026-162435"],
- "summary": "CVE records from VulnCheck describe two critical authentication bypass flaws in Pangolin. CVE-2026-160887, fixed in 1.26.0, lets a session for one resource be reused briefly to reach another organization's protected resource. CVE-2026-162435, fixed in 1.29.0, lets unauthenticated attackers evade resource authentication through path rules. CISA's note on the first records no exploitation.",
- "plain": "Pangolin, software that controls remote access to internal services, has two serious flaws that can let people reach protected resources they should not. Updates fix both.",
- "exec": "Organizations using Pangolin to protect internal applications should check their version; both flaws can expose protected resources.",
- "action": "General advice: upgrade Pangolin to 1.29.0 or later, which VulnCheck's records put outside both affected ranges, and review any Bypass Auth path rules.",
- "sources": [
-  {"name": "CVE Program (CVE-2026-160887)", "url": "https://www.cve.org/CVERecord?id=CVE-2026-160887", "published": "2026-12-28"},
-  {"name": "CVE Program (CVE-2026-162435)", "url": "https://www.cve.org/CVERecord?id=CVE-2026-162435", "published": "2026-12-30"},
-  {"name": "VulnCheck (CVE-2026-160887)", "url": "https://www.vulncheck.com/advisories/pangolin-1.0.0-beta.9-before-1.26.0-authentication-bypass-via-verifyresourcesession-cache", "published": "2026-12-28"},
-  {"name": "VulnCheck (CVE-2026-162435)", "url": "https://www.vulncheck.com/advisories/pangolin-before-1.29.0-authentication-bypass-via-path-segments-in-rules", "published": "2026-12-30"}
- ],
- "source_tier": "established",
- "validation": {"state": "single_source", "checked_at": "2026-12-30T12:42:06Z", "note": "VulnCheck's advisories and the CVE records it assigned are one source. The vendor's GitHub advisories answered 403 and were not read."},
- "sectors": {"values": ["cross-sector"], "basis": "inferred"},
- "surface": {"value": "edge-appliance", "basis": "inferred"},
- "first_seen": "2026-12-30T12:42:06Z",
- "updated_at": "2026-12-30T12:42:06Z"
+  "title": "Two critical authentication bypass flaws disclosed in Pangolin reverse proxy",
+  "date": "2026-12-28",
+  "date_note": "Date of the first CVE record's publication; the second record was published 30 December and says that flaw was publicly disclosed on 19 December.",
+  "time_basis": "published",
+  "category": "vuln",
+  "severity": 2,
+  "status": "developing",
+  "org": "fosrl (Pangolin)",
+  "sector": "Software",
+  "pin_type": "none",
+  "actor": "",
+  "attack": [],
+  "impact": "",
+  "tags": [
+    "identity"
+  ],
+  "products": [
+    "Pangolin"
+  ],
+  "cves": [
+    "CVE-2026-160887",
+    "CVE-2026-162435"
+  ],
+  "summary": "CVE records from VulnCheck describe two critical authentication bypass flaws in Pangolin. CVE-2026-160887, fixed in 1.26.0, lets a session for one resource be reused briefly to reach another organization's protected resource. CVE-2026-162435, fixed in 1.29.0, lets unauthenticated attackers evade resource authentication through path rules. CISA's note on the first records no exploitation.",
+  "plain": "Pangolin, software that controls remote access to internal services, has two serious flaws that can let people reach protected resources they should not. Updates fix both.",
+  "exec": "Organizations using Pangolin to protect internal applications should check their version; both flaws can expose protected resources.",
+  "action": "General advice: upgrade Pangolin to 1.29.0 or later, which VulnCheck's records put outside both affected ranges, and review any Bypass Auth path rules.",
+  "sources": [
+    {
+      "name": "CVE Program (CVE-2026-160887)",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-160887",
+      "published": "2026-12-28"
+    },
+    {
+      "name": "CVE Program (CVE-2026-162435)",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-162435",
+      "published": "2026-12-30"
+    },
+    {
+      "name": "VulnCheck (CVE-2026-160887)",
+      "url": "https://www.vulncheck.com/advisories/pangolin-1.0.0-beta.9-before-1.26.0-authentication-bypass-via-verifyresourcesession-cache",
+      "published": "2026-12-28"
+    },
+    {
+      "name": "VulnCheck (CVE-2026-162435)",
+      "url": "https://www.vulncheck.com/advisories/pangolin-before-1.29.0-authentication-bypass-via-path-segments-in-rules",
+      "published": "2026-12-30"
+    }
+  ],
+  "source_tier": "established",
+  "validation": {
+    "state": "single_source",
+    "checked_at": "2026-12-30T12:42:06Z",
+    "note": "VulnCheck's advisories and the CVE records it assigned are one source. The vendor's GitHub advisories answered 403 and were not read."
+  },
+  "sectors": {
+    "values": [
+      "cross-sector"
+    ],
+    "basis": "inferred"
+  },
+  "surface": {
+    "value": "edge-appliance",
+    "basis": "inferred"
+  },
+  "first_seen": "2026-12-30T12:42:06Z",
+  "updated_at": "2026-12-30T12:55:41Z",
+  "cve_meta": [
+    {
+      "id": "CVE-2026-160887",
+      "cvss": null,
+      "epss": 0.00944,
+      "kev": false,
+      "kev_due": ""
+    },
+    {
+      "id": "CVE-2026-162435",
+      "cvss": null,
+      "epss": null,
+      "kev": false,
+      "kev_due": ""
+    }
+  ]
 }

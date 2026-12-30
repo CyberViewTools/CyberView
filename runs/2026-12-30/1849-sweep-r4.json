@@ -1,0 +1,57 @@
+{
+  "job": "sweep-r4",
+  "started_at": "2026-12-30T18:49:49Z",
+  "finished_at": "2026-12-30T18:51:04Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "Cyberangriff Landesamt für Vermessung und Geoinformation Sachsen-Anhalt Pressemitteilung Dezember 2026",
+    "\"Cyberangriff auf Landesvermessungsamt\" Sachsen-Anhalt Magdeburg 30.12.2026 MDR",
+    "datalek TUI fly Connections klantengegevens december 2026",
+    "TUI Belgium Connections travel data breach customers statement December 2026"
+  ],
+  "pages_read": [
+    {
+      "url": "https://www.connections.be/nl",
+      "title": "Connections home page (no incident notice in the text returned)",
+      "used_in": null
+    },
+    {
+      "url": "https://www.connections.be/nl-be/legal/privacy-policy",
+      "title": "Connections privacy policy (no incident notice)",
+      "used_in": null
+    },
+    {
+      "url": "https://presse.sachsen-anhalt.de/",
+      "title": "Sachsen-Anhalt press portal (no page text returned)",
+      "used_in": null
+    }
+  ],
+  "added": [],
+  "updated": [],
+  "skipped": [],
+  "open_leads": [
+    {
+      "title": "Cyberangriff auf Landesvermessungsamt (story db042d2d)",
+      "url": "https://www.zeit.de/news/2026-12/30/cyberangriff-auf-landesvermessungsamt",
+      "note": "Could not confirm: zeit.de and welt.de could not be fetched, the LVermGeo site reset the connection, and two searches found no other report or official notice. Look for a notice from LVermGeo Sachsen-Anhalt or another publisher.",
+      "priority": "high"
+    },
+    {
+      "title": "TUI Airline and travel organisation Connections reportedly affected by data breach (story d3f120d2)",
+      "url": "https://www.aviation24.be/airlines/tui-aviation/tui-fly-belgium/tui-airline-and-travel-organisation-connections-reportedly-affected-by-data-breach/",
+      "note": "Could not confirm: aviation24.be answered 403. A search result showed a Connections notice at https://www.connections.be/en/legal/protection-personal-data saying it is investigating an incident with the Centre for Cybersecurity Belgium, but that page returned 404 and is undated. Check for the notice or a second publisher.",
+      "priority": "high"
+    }
+  ],
+  "failed_sites": [
+    "www.zeit.de (fetch refused by the tool)",
+    "www.welt.de (fetch refused by the tool)",
+    "www.mdr.de (fetch refused by the tool)",
+    "www.aviation24.be (403)",
+    "www.lvermgeo.sachsen-anhalt.de (connection reset; root and start page)",
+    "www.connections.be legal/protection-personal-data (404)"
+  ],
+  "notes": "Worker guard refused one 'sleep 60' call (not an allowed command), so the timed retry wait was not done. No events written: neither story could be read from a source.",
+  "worker_role": "researcher-deep",
+  "worker_model": "sonnet"
+}

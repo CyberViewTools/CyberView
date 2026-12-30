@@ -1,0 +1,59 @@
+{
+  "job": "updater",
+  "batch": "u1",
+  "started_at": "2026-12-30T14:46:00Z",
+  "finished_at": "2026-12-30T14:49:38Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "Regione Toscana avviso SMS falso app Toscana Salute malware dicembre 2026"
+  ],
+  "pages_read": [
+    {
+      "url": "https://cert-agid.gov.it/news/btmob-rat-diffuso-via-sms-attraverso-un-falso-sito-della-regione-toscana/",
+      "title": "BTMob RAT diffuso via SMS attraverso un falso sito della Regione Toscana",
+      "used_in": "cert-agid-btmob-rat-sms-fake-regione-toscana-2026-12"
+    },
+    {
+      "url": "https://www.lanazione.it/firenze/cronaca/migliaia-di-falsi-sms-c730651f",
+      "title": "La Nazione: false SMS posing as the Toscana Salute app",
+      "used_in": "cert-agid-btmob-rat-sms-fake-regione-toscana-2026-12"
+    },
+    {
+      "url": "https://www.webnews.it/sms-phishing-toscana-salute-riconoscere/",
+      "title": "Webnews: fake Tuscany Region SMS with malware",
+      "used_in": "cert-agid-btmob-rat-sms-fake-regione-toscana-2026-12 (pointed to the Region's statement; not cited)"
+    },
+    {
+      "url": "https://www.tecnoandroid.it/news/sms-truffa-regione-toscana-finta-app-toscana-salute-con-malware-2041637/",
+      "title": "TecnoAndroid: Tuscany Region SMS scam with fake app",
+      "used_in": ""
+    }
+  ],
+  "added": [],
+  "updated": [
+    {
+      "id": "cert-agid-btmob-rat-sms-fake-regione-toscana-2026-12",
+      "what": "Added a Tuscany Region official's statement (messages are not the Region's, page blocked, warning sent to app users) from La Nazione; validation now corroborated."
+    }
+  ],
+  "unchanged": [
+    "https://www.tecnoandroid.it/news/sms-truffa-regione-toscana-finta-app-toscana-salute-con-malware-2041637/"
+  ],
+  "unrelated": [],
+  "skipped": [],
+  "open_leads": [
+    {
+      "title": "Public exploit code may exist for glibc CVE-2026-136270",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-136270",
+      "note": "Sploitus RSS headlines of 30 December list exploit kits. Sploitus refuses automated readers, so they were not opened and nothing was changed. If a readable source says exploit code is public, review severity (3) and the poc-public tag.",
+      "priority": "high"
+    }
+  ],
+  "failed_sites": [
+    "01net.com (WebFetch unable to fetch)",
+    "sploitus.com (refuses automated readers; not opened)"
+  ],
+  "notes": "Outcomes: CERT-AGID event had one page updated (webnews) and one unchanged (tecnoandroid); the 01net page and five Sploitus pages are unreachable. One shell call was refused by the worker guard because it used redirection; it was not needed and was not retried in that form. build.mjs --check passed.",
+  "worker_role": "updater",
+  "worker_model": "sonnet"
+}

@@ -1,0 +1,34 @@
+{
+  "job": "reviewer",
+  "started_at": "2026-12-30T10:13:21Z",
+  "finished_at": "2026-12-30T10:14:04Z",
+  "model": "claude-sonnet-5-6",
+  "searches": ["Starlink user terminal hack CVE-2026-90478 sxtftpd firmware version patched Gerfalk"],
+  "reviewed": [
+    {"id": "starlink-user-terminal-hack-claim-ccc-2026-12", "verdict": "corrected", "note": "Source metadata: added published 2026-12-28 to heise. The CCC schedule shows no publication day, so source-published-partial remains."},
+    {"id": "jamf-rpg-stealer-fake-chrome-update-macos-2026-12", "verdict": "passed", "note": "Matches the Jamf report and Cyber Security News."},
+    {"id": "jio-payments-bank-unauthorized-transfers-2026-12-19", "verdict": "corrected", "note": "Stronger than the source: the police freeze of about Rs 68 lakh is now attributed to Aaj Tak and Digit."}
+  ],
+  "pages_read": [
+    {"url": "https://www.tuwien.at/en/tu-wien/news/news-articles/news/starlink-gehackt-studierende-der-tu-wien-uebernehmen-die-volle-kontrolle-ueber-die-satellitenantenne", "title": "TU Wien: Starlink hacked", "used_in": "starlink-user-terminal-hack-claim-ccc-2026-12"},
+    {"url": "https://fahrplan.events.ccc.de/congress/2026/fahrplan/event/40c3-3336-a-spacex-odyssey-hacking-the-starlink-user-terminal/", "title": "40C3 schedule", "used_in": "starlink-user-terminal-hack-claim-ccc-2026-12"},
+    {"url": "https://www.heise.de/news/40C3-Erfolgreicher-Root-Zugriff-auf-Starlink-Nutzerterminal-demonstriert-11572662.html", "title": "heise Security: 40C3 Starlink root access", "used_in": "starlink-user-terminal-hack-claim-ccc-2026-12"},
+    {"url": "https://www.notebookcheck.net/Starlink-dish-hacked-by-two-students-over-a-network-cable.1490375.0.html", "title": "Notebookcheck: Starlink dish hacked", "used_in": "starlink-user-terminal-hack-claim-ccc-2026-12"},
+    {"url": "https://www.jamf.com/blog/rpg-stealer-signed-macos-stealer/", "title": "Jamf Threat Labs: RPG Stealer", "used_in": "jamf-rpg-stealer-fake-chrome-update-macos-2026-12"},
+    {"url": "https://cybersecuritynews.com/fake-chrome-update/", "title": "Cyber Security News: fake Chrome update", "used_in": "jamf-rpg-stealer-fake-chrome-update-macos-2026-12"},
+    {"url": "https://www.freepressjournal.in/mumbai/navi-mumbai-cyber-fraud-hackers-allegedly-siphon-off-363-crore-from-jio-payments-bank-through-111-transactions-in-17-minutes", "title": "Free Press Journal", "used_in": "jio-payments-bank-unauthorized-transfers-2026-12-19"},
+    {"url": "https://ianslive.in/jio-payments-bank-reports-cyber-incident-involving-third-party-vendor-system--20261230123924", "title": "IANS", "used_in": "jio-payments-bank-unauthorized-transfers-2026-12-19"},
+    {"url": "https://kelo.com/2026/12/30/indias-jio-financial-services-reports-cyber-incident-at-payments-bank-unit/", "title": "Reuters via KELO", "used_in": "jio-payments-bank-unauthorized-transfers-2026-12-19"},
+    {"url": "https://www.digit.in/news/general/jio-payments-bank-cyberattack-over-100-transactions-led-to-theft-of-rs-3-63-crore-full-story-in-5-points.html", "title": "Digit", "used_in": "jio-payments-bank-unauthorized-transfers-2026-12-19"},
+    {"url": "https://www.aajtak.in/technology/tech-news/story/jio-payments-bank-3-63-crore-cyber-fraud-110-unauthorised-transactions-prym-dskc-2732087-2026-12-27?utm_source=rssfeed", "title": "Aaj Tak", "used_in": "jio-payments-bank-unauthorized-transfers-2026-12-19"},
+    {"url": "https://www.tribuneindia.com/news/business/jio-financial-flags-cyber-incident-at-payments-bank-amid-rising-security-concerns-across-lenders", "title": "The Tribune", "used_in": "jio-payments-bank-unauthorized-transfers-2026-12-19"}
+  ],
+  "added": [],
+  "updated": ["starlink-user-terminal-hack-claim-ccc-2026-12", "jio-payments-bank-unauthorized-transfers-2026-12-19"],
+  "skipped": [],
+  "open_leads": [
+    {"title": "Build check fails on hkma-banks-endpoint-scan-direct-attacks-incidents-2026-12", "url": "", "note": "figure-no-evidence for 'more than 10' in the summary. Not in this reviewer's assignment, so not changed.", "priority": "high"}
+  ],
+  "failed_sites": ["cveawg.mitre.org returned 404 for CVE-2026-90478"],
+  "notes": "node scripts/build.mjs --check did not pass: one error on an event outside this assignment (see open_leads). The three assigned events have no errors. The worker guard refused the first command (a shell loop); it was replaced with separate plain commands. started_at is the first clock reading taken in this run, not the true start."
+}

@@ -1,24 +1,27 @@
 {
-  "title": "Music leak forum LEAKED.CX is reportedly closing for good after its database was stolen",
-  "summary": "ZATAZ reports that LEAKED.CX, a forum for unreleased music, is closing for good after an intruder reportedly took its database on the night of 26 to 27 December. Data reportedly taken includes pseudonyms, email addresses, password hashes and private messages. According to ZATAZ, administrator hl3 acknowledged security lapses, including long-postponed updates and unpatched flaws, and says the forum and its backups were deleted.",
-  "plain": "A forum that shared unreleased music is reportedly shutting down after someone broke in and took its user database, according to the news site ZATAZ.",
-  "exec": "ZATAZ reports that a music leak forum is closing after its database was stolen; its administrator acknowledged postponed updates and unpatched flaws.",
-  "action": "The forum's administrator, as reported by ZATAZ, advises former users to change any password reused elsewhere right away and watch for phishing attempts.",
+  "title": "Music leak forum LEAKED.CX closes after its database was copied; Have I Been Pwned lists 327,296 accounts",
+  "summary": "LEAKED.CX, a forum for unreleased music, has closed; its notice says an attacker copied the entire database on the night of 26 to 27 December. Have I Been Pwned lists 327,296 accounts, while Ransomnews counted 325,270 email addresses, 268,529 bcrypt password hashes and 1,184,875 private messages in a copy. Ransomnews says the forum installed XenForo's 28 November security release only on 25 December, but how the database was copied is unclear.",
+  "plain": "A forum that shared unreleased music has closed after an attacker copied its whole database. The breach-alert service Have I Been Pwned lists about 327,000 accounts.",
+  "exec": "The forum's closure notice, as quoted by Ransomnews, admits that \"Updates were left undone for too long.\"",
+  "action": "The forum's closure notice, as relayed by ZATAZ, tells former users to change any password reused elsewhere right away and to watch for phishing attempts.",
   "date": "2026-12-27",
-  "date_note": "ZATAZ places the intrusion on the night of 26 to 27 December 2026.",
+  "date_note": "Ransomnews places the database copy on the night of 26 to 27 December 2026.",
   "category": "incident",
-  "status": "developing",
-  "severity": 1,
+  "status": "confirmed",
+  "severity": 2,
   "org": "LEAKED.CX",
   "actor": "",
   "attack": [
     "intrusion"
   ],
-  "products": [],
+  "products": [
+    "XenForo"
+  ],
   "tags": [
     "data-breach"
   ],
   "cves": [],
+  "records_affected": 327296,
   "sectors": {
     "values": [
       "commercial-facilities"
@@ -31,8 +34,23 @@
   },
   "country": "",
   "pin_type": "none",
-  "geo_basis": "The page read states no place for the forum or its users.",
+  "geo_basis": "The pages read state no place for the forum or its users.",
   "sources": [
+    {
+      "name": "Have I Been Pwned",
+      "url": "https://haveibeenpwned.com/api/v3/breach/LeakedCX",
+      "published": "2026-12-28"
+    },
+    {
+      "name": "Ransomnews",
+      "url": "https://ransomnews.com/leaked-cx-database-dump-analysis-2026/",
+      "published": "2026-12-28"
+    },
+    {
+      "name": "Security Affairs",
+      "url": "https://securityaffairs.com/206862/cyber-crime/leaked-cx-shuts-down-after-massive-data-breach-exposed-325000-accounts.html",
+      "published": "2026-12-30"
+    },
     {
       "name": "ZATAZ",
       "url": "https://www.zataz.com/leaked-cx-ferme-apres-le-vol-de-sa-base-de-donnees/",
@@ -41,18 +59,34 @@
   ],
   "evidence": [
     {
-      "url": "https://www.zataz.com/leaked-cx-ferme-apres-le-vol-de-sa-base-de-donnees/",
-      "quote": "Dans la nuit du 26 au 27 décembre 2026"
+      "url": "https://haveibeenpwned.com/api/v3/breach/LeakedCX",
+      "quote": "\"PwnCount\": 327296"
+    },
+    {
+      "url": "https://ransomnews.com/leaked-cx-database-dump-analysis-2026/",
+      "quote": "325,270 distinct email addresses in the user table."
+    },
+    {
+      "url": "https://ransomnews.com/leaked-cx-database-dump-analysis-2026/",
+      "quote": "268,529 accounts have a bcrypt password hash."
+    },
+    {
+      "url": "https://ransomnews.com/leaked-cx-database-dump-analysis-2026/",
+      "quote": "1,184,875 messages in 216,113 conversations going back to January 2021."
+    },
+    {
+      "url": "https://ransomnews.com/leaked-cx-database-dump-analysis-2026/",
+      "quote": "closed for good after its whole database was copied on the night of 26 to 27 December 2026."
     }
   ],
   "validation": {
-    "state": "single_source",
-    "checked_at": "2026-12-30T00:45:30Z",
-    "note": "Only ZATAZ was read; it relays the administrator's closing post, which was not read itself. Two searches (English and French) found no second source."
+    "state": "corroborated",
+    "checked_at": "2026-12-30T10:13:35Z",
+    "note": "Have I Been Pwned and Ransomnews each report the database copy from their own analysis; Ransomnews, Security Affairs and ZATAZ relay the forum's closure notice. Account and message counts come from Have I Been Pwned and Ransomnews, not from the forum."
   },
   "source_tier": "established",
   "first_seen": "2026-12-30T00:45:30Z",
-  "updated_at": "2026-12-30T00:57:21Z",
+  "updated_at": "2026-12-30T10:13:35Z",
   "review": {
     "state": "corrected",
     "at": "2026-12-30T00:57:33Z",

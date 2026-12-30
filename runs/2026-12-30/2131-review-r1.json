@@ -1,0 +1,31 @@
+{
+ "job": "review-r1",
+ "started_at": null,
+ "finished_at": "2026-12-30T21:31:15Z",
+ "model": "claude-sonnet-5-6",
+ "reviewed": [
+  {"id": "hestiacp-cve-2026-160185-160184-command-injection", "verdict": "passed", "note": "Matched both CVE Program records (CVE API) and LinuxCompatible."},
+  {"id": "bytedance-ui-tars-desktop-mcp-cve-2026-81735-exploited-2026-12", "verdict": "passed", "note": "Matched Pluto Security, VulnCheck, the CVE record and Ostorlab."},
+  {"id": "korea-labour-ministry-bodies-42-data-leaks-since-2023-2026-12", "verdict": "passed", "note": "Matched both Newsis pages; Korean evidence quotes found."},
+  {"id": "rtl-panel-netherlands-data-breach-notifications-survey-2026-12", "verdict": "passed", "note": "Matched the NL Times page and its quotes."}
+ ],
+ "searches": [],
+ "pages_read": [
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160185", "title": "CVE-2026-160185 record", "used_in": "hestiacp-cve-2026-160185-160184-command-injection"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160184", "title": "CVE-2026-160184 record", "used_in": "hestiacp-cve-2026-160185-160184-command-injection"},
+  {"url": "https://www.linuxcompatible.org/story/hestiacp-1107-security-release-closes-rootescalation-flaws/", "title": "HestiaCP 1.10.7 security release", "used_in": "hestiacp-cve-2026-160185-160184-command-injection"},
+  {"url": "https://pluto.security/blog/cvss-10-in-bytedance/", "title": "Pluto Security on UI-TARS-desktop", "used_in": "bytedance-ui-tars-desktop-mcp-cve-2026-81735-exploited-2026-12"},
+  {"url": "https://www.vulncheck.com/advisories/ui-tars-desktop-agent-infra-mcp-servers-bind-every-interface-without-authentication-exposing-arbitrary-command-execution", "title": "VulnCheck advisory", "used_in": "bytedance-ui-tars-desktop-mcp-cve-2026-81735-exploited-2026-12"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-81735", "title": "CVE-2026-81735 record", "used_in": "bytedance-ui-tars-desktop-mcp-cve-2026-81735-exploited-2026-12"},
+  {"url": "https://blog.ostorlab.co/ui-tars-unauthenticated-rce-cve-2026-81735.html", "title": "Ostorlab on CVE-2026-81735", "used_in": "bytedance-ui-tars-desktop-mcp-cve-2026-81735-exploited-2026-12"},
+  {"url": "https://www.newsis.com/view/NISX20261224_0003922645", "title": "Newsis, 27 December", "used_in": "korea-labour-ministry-bodies-42-data-leaks-since-2023-2026-12"},
+  {"url": "https://mobile.newsis.com/view/NISX20261228_0003925958", "title": "Newsis, 28 December", "used_in": "korea-labour-ministry-bodies-42-data-leaks-since-2023-2026-12"},
+  {"url": "https://nltimes.nl/2026/12/30/7-10-people-netherlands-told-personal-data-stolen", "title": "NL Times on the RTL News Panel survey", "used_in": "rtl-panel-netherlands-data-breach-notifications-survey-2026-12"}
+ ],
+ "added": [],
+ "updated": [],
+ "skipped": [],
+ "open_leads": [],
+ "failed_sites": [],
+ "notes": "The worker guard refused one command at the start of the run (a shell loop over the ids, using variable expansion inside double quotes). The listed scripts were then run one per call without any expansion. started_at is null because no start time was taken. build.mjs --check passed with 309 hygiene warnings; none shown named an assigned event, and the list was truncated."
+}

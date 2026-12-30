@@ -1,0 +1,68 @@
+{
+  "job": "sweep-r1",
+  "started_at": "2026-12-30T23:18:00Z",
+  "finished_at": "2026-12-30T23:20:30Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "Tenda AC18 formGetDhcpServer dhcps.start stack-based overflow CVE-2026-162415",
+    "Tenda security advisory AC18 AC6 httpd formGetDhcpServer firmware update 2026"
+  ],
+  "pages_read": [
+    {
+      "url": "https://api.msrc.microsoft.com/sug/v2.0/en-US/vulnerability/CVE-2018-8256",
+      "title": "MSRC: CVE-2018-8256",
+      "used_in": "91affd78 (closed)"
+    },
+    {
+      "url": "https://api.msrc.microsoft.com/sug/v2.0/en-US/vulnerability/CVE-2026-62801",
+      "title": "MSRC: CVE-2026-62801",
+      "used_in": "91affd78 (closed)"
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-162415",
+      "title": "CVE Program record CVE-2026-162415",
+      "used_in": "tenda-ac18-formgetdhcpserver-stack-overflow-cve-2026-162415-2026-12"
+    },
+    {
+      "url": "https://vulnerability.circl.lu/vuln/cve-2026-162415",
+      "title": "CIRCL: CVE-2026-162415",
+      "used_in": "relays the CVE record; not cited"
+    },
+    {
+      "url": "https://siliconangle.com/2026/12/30/anthropic-reportedly-fends-off-intrusion-attempts-after-google-model-theft/",
+      "title": "Anthropic reportedly fends off intrusion attempts after Google model theft",
+      "used_in": "3edaa083: relays the same Reuters report already on file"
+    }
+  ],
+  "added": [
+    "tenda-ac18-formgetdhcpserver-stack-overflow-cve-2026-162415-2026-12"
+  ],
+  "updated": [],
+  "skipped": [
+    {
+      "title": "CVE-2018-8256 / CVE-2026-62801 Microsoft PowerShell",
+      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2018-8256",
+      "reason": "28 and 29 December revisions are acknowledgement changes only; MSRC lists neither as exploited"
+    },
+    {
+      "title": "Anthropic reportedly fends off intrusion attempts after Google model theft",
+      "url": "https://siliconangle.com/2026/12/30/anthropic-reportedly-fends-off-intrusion-attempts-after-google-model-theft/",
+      "reason": "already on file: anthropic-foiled-intrusion-attempts-reuters-2026-12; same Reuters report, so no new fact and no second independent source"
+    }
+  ],
+  "open_leads": [
+    {
+      "title": "CVE-2026-162554: Tenda AC6 15.03.05.16 formGetDhcpServer stack-based overflow",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-162554",
+      "note": "Came in the same cluster (ead224ed); the CVE record returned 404, so nothing was written about it",
+      "priority": "low"
+    }
+  ],
+  "failed_sites": [
+    "https://github.com/qwq-nm/CVE/tree/main/CVE21 (403)",
+    "https://cveawg.mitre.org/api/cve/CVE-2026-162554 (404)"
+  ],
+  "notes": "Worker guard refused one 'cat' call (reading an existing event and listing runs); not retried, the file was read with the Read tool. review flags: possible-duplicate with the Tenda AC6 CVE-2026-162192 record is settled (different CVE, model and function); no-cve-meta is filled by the feeds job. Run log written once at the end, not after each story. build.mjs --check passed.",
+  "worker_role": "researcher-deep",
+  "worker_model": "sonnet"
+}

@@ -1,0 +1,63 @@
+{
+  "job": "followup",
+  "started_at": "2026-12-30T19:06:00Z",
+  "finished_at": "2026-12-30T19:08:14Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "Lucee security advisory CVE-2026-157914 Admin.cfc dev.lucee.org",
+    "Apple iOS 26.7.5 iPhone security update iOS 26 users December 29 2026"
+  ],
+  "pages_read": [
+    {
+      "url": "https://dev.lucee.org/c/news/8",
+      "title": "Lucee forum news listing",
+      "used_in": "lucee-admin-cfc-unauth-rce-cve-2026-157914-2026-12"
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-157914",
+      "title": "CVE Program record CVE-2026-157914",
+      "used_in": "lucee-admin-cfc-unauth-rce-cve-2026-157914-2026-12"
+    },
+    {
+      "url": "https://support.apple.com/en-us/100100",
+      "title": "Apple security releases",
+      "used_in": "apple-ios-26-iphone-security-updates-appear-ended-2026-12"
+    },
+    {
+      "url": "https://support.apple.com/en-us/123075",
+      "title": "About iOS 26 Updates",
+      "used_in": "apple-ios-26-iphone-security-updates-appear-ended-2026-12"
+    },
+    {
+      "url": "https://www.apfeltalk.de/magazin/news/apple-veroeffentlicht-ios-26-7-5-mit-sicherheitskorrekturen/",
+      "title": "Apfeltalk: Apple releases iOS 26.7.5 with security fixes",
+      "used_in": "apple-ios-26-iphone-security-updates-appear-ended-2026-12"
+    }
+  ],
+  "added": [],
+  "updated": [],
+  "unchanged_checked": [
+    {
+      "id": "lucee-admin-cfc-unauth-rce-cve-2026-157914-2026-12",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-157914"
+    },
+    {
+      "id": "apple-ios-26-iphone-security-updates-appear-ended-2026-12",
+      "url": "https://support.apple.com/en-us/100100"
+    }
+  ],
+  "unfinished": [],
+  "skipped": [],
+  "open_leads": [
+    {
+      "title": "Apfeltalk says Apple released iOS 26.7.5 for iPhone",
+      "url": "https://www.apfeltalk.de/magazin/news/apple-veroeffentlicht-ios-26-7-5-mit-sicherheitskorrekturen/",
+      "note": "Conflicts with Apple: the security releases list shows only iPadOS 26.7.5 on 21 December, and About iOS 26 Updates lists nothing newer than iOS 26.7.4 (both read in this run). The page gives only a relative date. Not added to apple-ios-26-iphone-security-updates-appear-ended-2026-12. Recheck Apple's two pages; if iOS 26.7.5 for iPhone appears there, update the event and add a correction.",
+      "priority": "high"
+    }
+  ],
+  "failed_sites": [],
+  "notes": "followup: updated 0, unchanged 2, pages read 5. Lucee: the CVE record was last updated 24 December, same affected versions and exploit reference; CISA's entry in it marks exploitation as poc. The forum news listing showed no post titled as an advisory for this CVE (listing only, so no absence is written to the event). Apple: no release newer than 21 December on the security releases list as fetched. Worker guard refused one call (a pipe into node -e, sent with fuse list and date); it was not retried in that form, and the story list was read with plain fuse.mjs list.",
+  "worker_role": "followup-deep",
+  "worker_model": "sonnet"
+}

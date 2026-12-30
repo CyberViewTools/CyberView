@@ -1,5 +1,5 @@
 {
-  "title": "Benesse suspends digital services after unauthorized access to some member sites",
+  "title": "Benesse says a program flaw let unauthorized access view course members' data",
   "date": "2026-12-24",
   "time_basis": "occurred",
   "date_note": "Benesse's help desk page says the unauthorized access occurred on 24 December.",
@@ -16,23 +16,32 @@
   },
   "surface": {
     "value": "web-app",
-    "basis": "inferred"
+    "basis": "stated"
   },
   "country": "Japan",
   "lat": 36.2,
   "lng": 138.25,
   "pin_type": "country",
   "geo_basis": "country of the company; the pages read for this event state no city",
-  "summary": "Benesse Corporation says it detected unauthorized access to some member sites on 24 December and suspended all its digital services for individuals and schools to check their safety. Its notice says the matter is still under investigation. As of 26 December, the company had not identified the affected sites or how access was gained, or addressed whether data leaked, according to security blog piyolog.",
-  "plain": "Japanese education company Benesse says someone got into some of its member websites without permission, and it has stopped its online services for individuals and schools while it checks them.",
-  "exec": "Benesse says it suspended all digital services for individuals and schools, so organizations relying on them should plan for the interruption.",
-  "action": "As Benesse's high school course notice says, according to piyolog, the company will not ask for IDs, passwords or payment details by email, SMS or phone; treat such requests as fraudulent.",
-  "impact": "All Benesse digital services for individuals and schools suspended for safety checks.",
+  "summary": "Benesse Corporation says unauthorized access through a flaw in a program on its Shinkenzemi junior high course member site viewed customer information, including 22,863 member numbers. For 22,690, only the number was accessed. Names, contact, school and other details may have been viewed for another 114, and passwords for 61 were changed without authorization, then reset. Benesse had detected no unauthorized access to other services as of 28 December; all remain suspended for checks.",
+  "plain": "Japanese education company Benesse says an outsider used a software flaw to view information about some course members. Its online services for individuals and schools are stopped while it checks them.",
+  "exec": "Benesse says all its digital services for individuals and schools are suspended for checks, so organizations relying on them should plan for the interruption.",
+  "action": "Benesse advises anyone who receives an unfamiliar email or similar message not to open attachments, visit links in it or enter personal information, and to delete it.",
+  "impact": "22,863 member numbers accessed; all Benesse digital services for individuals and schools suspended for checks.",
+  "records_affected": 22863,
   "attack": [],
   "products": [],
   "cves": [],
-  "tags": [],
+  "tags": [
+    "data-breach"
+  ],
   "sources": [
+    {
+      "name": "Benesse Corporation",
+      "url": "https://company.benesse.co.jp/notice/007.html",
+      "published": "2026-12-28",
+      "read_depth": "full"
+    },
     {
       "name": "Benesse Corporation",
       "url": "https://company.benesse.co.jp/notice/post.html",
@@ -50,16 +59,40 @@
       "url": "https://piyolog.hatenadiary.jp/entry/2026/12/27/011149",
       "published": "2026-12-27",
       "read_depth": "full"
+    },
+    {
+      "name": "Impress Watch",
+      "url": "https://www.watch.impress.co.jp/docs/news/2168521.html",
+      "published": "2026-12-28",
+      "read_depth": "full"
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://company.benesse.co.jp/notice/007.html",
+      "quote": "進研ゼミ中学講座を中心とした通信教育講座のお客様の会員番号：22,863件※"
+    },
+    {
+      "url": "https://company.benesse.co.jp/notice/007.html",
+      "quote": "上記のうち、22,690件については会員番号のみへのアクセスが確認され"
+    },
+    {
+      "url": "https://company.benesse.co.jp/notice/007.html",
+      "quote": "その他、114件については会員番号の他、会員氏名、保護者氏名、生年月日、性別、電話番号、メールアドレス、サービス利用履歴、学校情報等を参照された可能性があり"
+    },
+    {
+      "url": "https://company.benesse.co.jp/notice/007.html",
+      "quote": "また61件についてはパスワードが不正に変更されたことが確認されており、お客様の安全のために初期化させていただきました"
     }
   ],
   "source_tier": "primary",
   "validation": {
     "state": "corroborated",
-    "checked_at": "2026-12-26T21:29:52Z",
-    "note": "Benesse's own notice and help desk page confirm the unauthorized access; piyolog reports it independently of the company's site."
+    "checked_at": "2026-12-30T02:38:26Z",
+    "note": "Benesse's own notices confirm the unauthorized access and the figures; Impress Watch and piyolog report it independently of the company's site."
   },
   "first_seen": "2026-12-26T21:29:52Z",
-  "updated_at": "2026-12-26T21:29:52Z",
+  "updated_at": "2026-12-30T02:38:26Z",
   "review": {
     "state": "passed",
     "at": "2026-12-26T21:35:42Z",

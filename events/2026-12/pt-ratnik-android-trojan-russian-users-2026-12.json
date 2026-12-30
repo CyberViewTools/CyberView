@@ -4,7 +4,35 @@
   "date_note": "Date the research was published, as SecurityLab states; no date for the start of the activity is used.",
   "category": "report",
   "severity": 2,
-  "status": "developing",
+  "status": "official",
+  "report": {
+    "publisher": "Positive Technologies",
+    "publisher_type": "vendor",
+    "doc_id": "",
+    "published": "2026-12-29",
+    "key_findings": [
+      "Ratnik is an Android remote-access trojan that the researchers assess targets Russian users, citing its geographic filter, Russian-language interface and certificates.",
+      "Disguised as a sync or service app, it uses accessibility and notification access to read the screen, messages and notifications and to act as the user.",
+      "The main sample set holds 460 builds tied to one shared builder, with packages, certificates and control servers changing between waves.",
+      "The researchers did not cover how the trojan spreads or how many devices are infected."
+    ],
+    "recommendations": [
+      "Do not rely on a single hash, package name or certificate to detect the campaign.",
+      "Hunt for new branches by combining behavioural and network indicators.",
+      "Use the published indicators as a starting point and expect some to go stale."
+    ],
+    "iocs_available": true,
+    "read_depth": "summary",
+    "url": "https://habr.com/ru/companies/pt/articles/1124324/"
+  },
+  "hunt": [
+    {
+      "name": "Positive Technologies indicators for the Ratnik Android trojan",
+      "format": "text",
+      "url": "https://habr.com/ru/companies/pt/articles/1124324/",
+      "publisher": "Positive Technologies"
+    }
+  ],
   "org": "Positive Technologies (reporting firm)",
   "sector": "Android users in Russia",
   "sectors": {
@@ -62,7 +90,7 @@
     "note": "Primary source: Positive Technologies' own research on its Habr company blog. SecurityLab.ru relays the same research and is not counted as independent; searches found no other account of it."
   },
   "first_seen": "2026-12-29T15:17:26Z",
-  "updated_at": "2026-12-29T15:17:26Z",
+  "updated_at": "2026-12-30T15:07:12Z",
   "review": {
     "state": "passed",
     "at": "2026-12-29T15:25:53Z",

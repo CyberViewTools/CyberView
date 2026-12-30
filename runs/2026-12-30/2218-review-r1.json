@@ -1,0 +1,41 @@
+{
+  "job": "review-r1",
+  "started_at": "2026-12-30T22:12:00Z",
+  "finished_at": "2026-12-30T22:18:40Z",
+  "model": "claude-sonnet-5-6",
+  "reviewed": [
+    {"id": "apple-ios-18-7-13-boringssl-certificate-flaw-cve-2026-114015-2026-12", "verdict": "passed", "note": "All 14 sources opened (CVE record read at cveawg.mitre.org); possible-duplicate flag is a different story."},
+    {"id": "siemens-ssa-166980-php2shell-wtv776-fix-2026-12", "verdict": "corrected", "note": "Stronger-than-needed narrowing fixed: both PHP CVEs are listed as exploited, not only one. Correction file added."},
+    {"id": "xchanging-italy-cyberattack-financial-firms-2026-12", "verdict": "passed", "note": "Checked against Reuters via WMBD and the Saxo SIM notice; Saxo page states no publication day."}
+  ],
+  "searches": [],
+  "pages_read": [
+    {"url": "https://darkwebinformer.com/new-tool-exploits-apple-tls-flaw-cve-2026-114015/", "title": "Dark Web Informer", "used_in": "apple"},
+    {"url": "https://calif.io/research/airdrop", "title": "Calif AirDrop research", "used_in": "apple"},
+    {"url": "https://cybersecuritynews.com/zero-click-airdrop-attack/", "title": "Cyber Security News", "used_in": "apple"},
+    {"url": "https://macworld.com/article/3319163/apple-patches-serious-network-flaw-with-slew-of-iphone-mac-software-updates.html", "title": "Macworld", "used_in": "apple"},
+    {"url": "https://support.apple.com/en-us/150281", "title": "Apple iOS 27.3.1", "used_in": "apple"},
+    {"url": "https://support.apple.com/en-us/150283", "title": "Apple iOS 18.7.13", "used_in": "apple"},
+    {"url": "https://support.apple.com/en-us/150290", "title": "Apple watchOS 27.3.1", "used_in": "apple"},
+    {"url": "https://support.apple.com/en-us/150291", "title": "Apple watchOS 26.6.2", "used_in": "apple"},
+    {"url": "https://support.apple.com/en-us/150289", "title": "Apple tvOS 27.3.1", "used_in": "apple"},
+    {"url": "https://support.apple.com/en-us/150292", "title": "Apple visionOS 27.3.1", "used_in": "apple"},
+    {"url": "https://support.apple.com/en-us/150298", "title": "Apple HomePod Software 27.3.1", "used_in": "apple"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-114015", "title": "CVE Program record", "used_in": "apple"},
+    {"url": "https://weekly.ascii.jp/elem/000/004/463/4463272/", "title": "Weekly ASCII", "used_in": "apple"},
+    {"url": "https://www.panewslab.com/zh/articles/01a2a68f-43f3-729a-b3d3-36865e53f524", "title": "PANews", "used_in": "apple"},
+    {"url": "https://cert-portal.siemens.com/productcert/html/ssa-166980.html", "title": "Siemens SSA-166980", "used_in": "siemens"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-109618", "title": "CVE Program record", "used_in": "siemens"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-109619", "title": "CVE Program record", "used_in": "siemens"},
+    {"url": "https://wmbdradio.com/2026/12/30/exclusive-cyberattack-on-it-provider-affects-dozens-of-italian-financial-firms-sources-say/", "title": "Reuters via WMBD", "used_in": "xchanging"},
+    {"url": "https://www.home.saxo/it-it/legal/privacy-policy/notices", "title": "Saxo SIM notice", "used_in": "xchanging"}
+  ],
+  "added": [],
+  "updated": ["siemens-ssa-166980-php2shell-wtv776-fix-2026-12"],
+  "skipped": [],
+  "open_leads": [
+    {"title": "Siemens PHP2Shell event is severity 2 although both CVEs are listed as exploited", "url": "https://cert-portal.siemens.com/productcert/html/ssa-166980.html", "note": "The checklist gives known-exploited flaws severity 3; a reviewer may not raise severity. For a writing job to decide.", "priority": 2}
+  ],
+  "failed_sites": [],
+  "notes": "One earlier command using a loop was refused by the worker guard (expansion inside double quotes); it was replaced by separate calls. started_at is approximate. build.mjs --check passed."
+}

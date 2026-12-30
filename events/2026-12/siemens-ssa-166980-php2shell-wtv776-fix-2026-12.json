@@ -31,9 +31,9 @@
     "ot-ics",
     "rce"
   ],
-  "summary": "Siemens updated its PHP2Shell advisory on 30 December, adding a fix for WTV776-HB6035 firmware: version FW7.0.22-3.5 or later. The advisory, covering PHP remote code execution flaws CVE-2026-109618 and CVE-2026-109619, lists no current fix for some products, including Spectrum Power 4. CISA's note in the CVE record lists CVE-2026-109618 as known to be exploited.",
+  "summary": "Siemens updated its PHP2Shell advisory on 30 December, adding a fix for WTV776-HB6035 firmware: version FW7.0.22-3.5 or later. The advisory, covering PHP remote code execution flaws CVE-2026-109618 and CVE-2026-109619, lists no current fix for some products, including Spectrum Power 4. CISA's notes in the CVE records list both flaws as known to be exploited.",
   "plain": "Siemens has released another fix for the PHP2Shell flaws, this one for its WTV776 firmware. Some other Siemens products still have no fix.",
-  "exec": "Some affected Siemens products still have no fix, and CISA lists one of the underlying PHP flaws as exploited.",
+  "exec": "Some affected Siemens products still have no fix, and CISA lists both underlying PHP flaws as exploited.",
   "action": "Siemens advises updating WTV776-HB6035 firmware to FW7.0.22-3.5 or later, and protecting network access with firewalls, segmentation or VPN where fixes are not available.",
   "sources": [
     {
@@ -47,6 +47,12 @@
       "url": "https://www.cve.org/CVERecord?id=CVE-2026-109618",
       "published": "2026-10-21",
       "read_depth": "full"
+    },
+    {
+      "name": "CVE Program",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-109619",
+      "published": "2026-10-21",
+      "read_depth": "full"
     }
   ],
   "evidence": [
@@ -58,7 +64,7 @@
   "validation": {
     "state": "single_source",
     "checked_at": "2026-12-30T21:30:52Z",
-    "note": "Single publisher for the revision: the vendor's own advisory (primary). Two searches found no second source for version 1.7. Exploitation is from CISA's note in the CVE record."
+    "note": "Single publisher for the revision: the vendor's own advisory (primary). Two searches found no second source for version 1.7. Exploitation is from CISA's notes in the two CVE records."
   },
   "source_tier": "primary",
   "sectors": {
@@ -72,17 +78,18 @@
     "basis": "inferred"
   },
   "first_seen": "2026-12-30T21:30:52Z",
-  "updated_at": "2026-12-30T22:03:59Z",
+  "updated_at": "2026-12-30T22:18:01Z",
   "review": {
-    "state": "passed",
-    "at": "2026-12-30T21:38:29Z",
+    "state": "corrected",
+    "at": "2026-12-30T22:18:08Z",
     "first_at": "2026-12-30T21:38:29Z",
-    "note": "Compared title, date, V1.7 history, WTV776 fix quote, products without fix, advice and both CVEs against Siemens SSA-166980; exploitation note against the CVE record and KEV on file. Severity left at 2 (not raised by review).",
-    "flags": [
-      "no-cve-meta"
+    "note": "weaker than the source: text said only CVE-2026-109618 was listed as exploited; CISA notes in the CVE records list both 109618 and 109619, text now says both and the second record is a source. Severity left at 2, not raised by review.",
+    "flags": [],
+    "categories": [
+      "figure"
     ]
   },
-  "qa_checked_at": "2026-12-30T21:38:29Z",
+  "qa_checked_at": "2026-12-30T22:18:08Z",
   "cve_meta": [
     {
       "id": "CVE-2026-109618",

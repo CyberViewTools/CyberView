@@ -1,0 +1,31 @@
+{
+ "job": "reviewer",
+ "started_at": "2026-12-30T06:22:00Z",
+ "finished_at": "2026-12-30T06:29:00Z",
+ "model": "claude-sonnet-5-6",
+ "searches": [],
+ "reviewed": [
+  {"id": "apache-mod-perl-requestrec-read-heap-overflow-cve-2026-151086-2026-12", "verdict": "passed", "note": "Title, versions, fix, date and ratings match the oss-security post and the CVE record."},
+  {"id": "vibe-kanban-cve-2026-160695-dns-rebinding-2026-12", "verdict": "passed", "note": "Description, fix version, date, advice and proof-of-concept listing match the CVE record, securitycontext.com and SecurityOnline."},
+  {"id": "profimo-prometeusz-finanse-customer-data-breach-2026-12", "verdict": "corrected", "note": "Action advice: PESEL blocking advice is the company's, as Cyberdefence24 reports. Correction file added."},
+  {"id": "apache-airflow-snowflake-cve-2026-149386-sql-injection-2026-12", "verdict": "passed", "note": "Versions, cause, date, ratings and advice match the Apache advisory and the CVE record."}
+ ],
+ "pages_read": [
+  {"url": "https://seclists.org/oss-sec/2026/q4/1361", "title": "CVE-2026-151086 oss-security announcement", "used_in": "apache-mod-perl-requestrec-read-heap-overflow-cve-2026-151086-2026-12"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-151086", "title": "CVE Program record CVE-2026-151086", "used_in": "apache-mod-perl-requestrec-read-heap-overflow-cve-2026-151086-2026-12"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160695", "title": "CVE Program record CVE-2026-160695", "used_in": "vibe-kanban-cve-2026-160695-dns-rebinding-2026-12"},
+  {"url": "https://securitycontext.com/cve/CVE-2026-160695", "title": "securitycontext.com CVE-2026-160695", "used_in": "vibe-kanban-cve-2026-160695-dns-rebinding-2026-12"},
+  {"url": "https://securityonline.info/cve-watchtower/cve-2026-160695/", "title": "SecurityOnline CVE-2026-160695", "used_in": "vibe-kanban-cve-2026-160695-dns-rebinding-2026-12"},
+  {"url": "https://cyberdefence24.pl/cyberbezpieczenstwo/wycieki-danych/cyberatak-na-polska-firme-pozyczkowa-wyciekly-dane-klientow", "title": "Cyberdefence24 on the Profimo data breach", "used_in": "profimo-prometeusz-finanse-customer-data-breach-2026-12"},
+  {"url": "https://airflow.apache.org/security/cve-2026-149386/", "title": "Apache Airflow advisory CVE-2026-149386", "used_in": "apache-airflow-snowflake-cve-2026-149386-sql-injection-2026-12"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-149386", "title": "CVE Program record CVE-2026-149386", "used_in": "apache-airflow-snowflake-cve-2026-149386-sql-injection-2026-12"}
+ ],
+ "added": [],
+ "updated": ["profimo-prometeusz-finanse-customer-data-breach-2026-12"],
+ "skipped": [],
+ "open_leads": [
+  {"title": "Build check fails: listing-source on china-passport-certificates-weak-rsa-keys-claim-2026-12", "url": "https://blog.hboeck.de/archives/911-Insecure-RSA-Keys-in-Chinas-Passport-issuing-certificates.html", "note": "node scripts/build.mjs --check reports 1 error on this event, which is not in reviewer 4's assignment, so it was not changed. The URL looks like a specific article, so the rule may be a false match.", "priority": "high"}
+ ],
+ "failed_sites": [],
+ "notes": "build.mjs --check did not pass because of the one error listed under open_leads; none of the 4 assigned events caused an error. The worker guard refused two first calls that used a shell loop with a variable inside double quotes; the listed scripts were then run one plain call at a time."
+}

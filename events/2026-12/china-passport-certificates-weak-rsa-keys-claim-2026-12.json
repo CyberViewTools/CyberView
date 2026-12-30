@@ -1,7 +1,7 @@
 {
   "title": "Researcher claims China passport-issuing RSA keys can be broken",
   "date": "2026-12-28",
-  "date_note": "Blognone published at 00:26 on 29 December Thai time, which is 28 December UTC; it says the report to ICAO and CNCERT was made in October.",
+  "date_note": "BlockTempo says Hanno Böck made the findings public on 28 December, after reporting them to ICAO and CNCERT in October.",
   "category": "vuln",
   "severity": 1,
   "status": "claimed",
@@ -24,10 +24,10 @@
   "geo_basis": "Country named by the source; pin placed at the capital",
   "pin_type": "country",
   "actor": "",
-  "summary": "Blognone reports that researcher Hanno Böck found the RSA keys of 38 sets of Chinese passport-issuing certificates share prime factors, so private keys can be derived. It says Böck reported the flaw to ICAO and CNCERT in October and that ICAO has added the keys to its Certificate Revocation List. Blognone's headline says the flaw opens the way for criminals to forge chip data.",
+  "summary": "BlockTempo reports researcher Hanno Böck found 58 Chinese passport-issuing certificates with weak RSA keys, so private keys can be recovered: 20 through Fermat factorization and 38 through shared prime factors. It says ICAO replied on 18 December that they were added to a revocation list, but 45 carry list addresses returning 404 errors. Blognone's headline says criminals could forge chip data.",
   "plain": "A researcher says some digital keys China uses to issue passports can be cracked. Blognone's headline says this could let criminals forge data on the chip.",
-  "exec": "Blognone reports a researcher found breakable keys used to issue China's passports; its headline warns criminals could forge chip data.",
-  "action": "No action needed; for awareness.",
+  "exec": "A researcher says keys used to issue China's passports can be broken; Blognone's headline warns criminals could forge chip data.",
+  "action": "General advice: if you verify Chinese e-passports, confirm your system checks a current revocation list; BlockTempo reports some embedded list addresses are wrong and the correct file name is CHN.crl.",
   "products": [],
   "attack": [],
   "tags": [
@@ -36,6 +36,11 @@
   "cves": [],
   "sources": [
     {
+      "name": "BlockTempo",
+      "url": "https://www.blocktempo.com/china-passport-signing-certificates-insecure-rsa-keys-allow-private-recovery/",
+      "published": "2026-12-29"
+    },
+    {
       "name": "Blognone",
       "url": "https://www.blognone.com/node/152503",
       "published": "2026-12-29"
@@ -43,18 +48,30 @@
   ],
   "evidence": [
     {
-      "url": "https://www.blognone.com/node/152503",
-      "quote": "จำนวน 38 ชุดมีการใช้จำนวนเฉพาะซ้ำกัน"
+      "url": "https://www.blocktempo.com/china-passport-signing-certificates-insecure-rsa-keys-allow-private-recovery/",
+      "quote": "中國用來簽發電子護照的 58 張憑證，RSA 金鑰存在兩類弱點，任何人都能從公開的憑證反推出對應的私鑰。"
+    },
+    {
+      "url": "https://www.blocktempo.com/china-passport-signing-certificates-insecure-rsa-keys-allow-private-recovery/",
+      "quote": "Böck 發現 20 張中國護照簽發憑證的 RSA 金鑰可以用這個方法破解。"
+    },
+    {
+      "url": "https://www.blocktempo.com/china-passport-signing-certificates-insecure-rsa-keys-allow-private-recovery/",
+      "quote": "Böck 用 Nadia Heninger 的 fastgcd 工具，找出 38 張有共用質因數的中國護照簽發憑證。"
+    },
+    {
+      "url": "https://www.blocktempo.com/china-passport-signing-certificates-insecure-rsa-keys-allow-private-recovery/",
+      "quote": "58 張憑證中有 45 張內建了撤銷清單網址，但這些網址的檔名是 CHN_CHN.crl，開啟後只會得到 404 找不到頁面；正確的檔名是 CHN.crl。"
     }
   ],
   "source_tier": "established",
   "validation": {
     "state": "unconfirmed_claim",
-    "checked_at": "2026-12-28T18:23:45Z",
-    "note": "One publisher cited (Blognone), relaying Hanno Böck's findings. No ICAO or CNCERT statement was read."
+    "checked_at": "2026-12-30T06:28:16Z",
+    "note": "BlockTempo and Blognone both relay Hanno Böck's own findings. No ICAO or CNCERT statement was read."
   },
   "first_seen": "2026-12-28T18:13:27Z",
-  "updated_at": "2026-12-28T18:23:45Z",
+  "updated_at": "2026-12-30T06:28:16Z",
   "review": {
     "state": "corrected",
     "at": "2026-12-28T18:24:38Z",

@@ -1,0 +1,32 @@
+{
+ "job": "review-r2",
+ "started_at": "2026-12-30T06:27:03Z",
+ "finished_at": "2026-12-30T06:28:41Z",
+ "model": "claude-sonnet-5-6",
+ "searches": [],
+ "reviewed": [
+  {"id": "scadabr-http-retriever-ssrf-cve-2026-160219", "verdict": "corrected", "note": "Evidence quote did not match the CVE record word for word (added period). Fixed."},
+  {"id": "nokia-cmm-key-management-cve-2026-61395-2026-12", "verdict": "passed", "note": "Compared with the three CVE records; the 9.8 score is in the CISA-ADP container."},
+  {"id": "convex-auth-cve-2026-159421-code-brute-force-2026-12", "verdict": "corrected", "note": "Update advice moved from VulnCheck to SecurityContext; date note now gives the record's 9 November public date; correction file added."},
+  {"id": "korea-ftc-portal-payment-unfair-terms-data-leak-liability-2026-12", "verdict": "passed", "note": "Compared with the EBN article; evidence sentence matches."}
+ ],
+ "pages_read": [
+  {"url": "https://www.vulncheck.com/advisories/scadabr-through-1.2.0-ssrf-via-datasourceeditdwr-http-retriever-test-methods", "title": "VulnCheck ScadaBR advisory", "used_in": "scadabr-http-retriever-ssrf-cve-2026-160219"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160219", "title": "CVE-2026-160219 record", "used_in": "scadabr-http-retriever-ssrf-cve-2026-160219"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-61395", "title": "CVE-2026-61395 record", "used_in": "nokia-cmm-key-management-cve-2026-61395-2026-12"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-61394", "title": "CVE-2026-61394 record", "used_in": "nokia-cmm-key-management-cve-2026-61395-2026-12"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-61393", "title": "CVE-2026-61393 record", "used_in": "nokia-cmm-key-management-cve-2026-61395-2026-12"},
+  {"url": "https://www.vulncheck.com/advisories/convex-auth-0.0.25-before-0.0.98-account-takeover-via-verification-code-brute-force", "title": "VulnCheck Convex Auth advisory", "used_in": "convex-auth-cve-2026-159421-code-brute-force-2026-12"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-159421", "title": "CVE-2026-159421 record", "used_in": "convex-auth-cve-2026-159421-code-brute-force-2026-12"},
+  {"url": "https://securitycontext.com/cve/CVE-2026-159421", "title": "SecurityContext CVE-2026-159421", "used_in": "convex-auth-cve-2026-159421-code-brute-force-2026-12"},
+  {"url": "https://www.ebn.co.kr/news/articleView.html?idxno=1735420", "title": "EBN on FTC unfair terms", "used_in": "korea-ftc-portal-payment-unfair-terms-data-leak-liability-2026-12"}
+ ],
+ "added": [],
+ "updated": ["scadabr-http-retriever-ssrf-cve-2026-160219", "convex-auth-cve-2026-159421-code-brute-force-2026-12"],
+ "skipped": [],
+ "open_leads": [
+  {"title": "Build check fails on china-passport-certificates-weak-rsa-keys-claim-2026-12", "url": "https://blog.hboeck.de/archives/911-Insecure-RSA-Keys-in-Chinas-Passport-issuing-certificates.html", "note": "Not assigned to this reviewer, so not changed. build.mjs --check reports listing-source for this source URL; it looks like a specific article (the word 'keys' or the URL shape may trip the rule), so someone should check the event or the rule.", "priority": "high"}
+ ],
+ "failed_sites": [],
+ "notes": "One Bash call was refused by the worker guard (expansion inside double quotes); the commands were rerun without a loop. node scripts/build.mjs --check failed with 1 error, in an event outside this assignment; validate.mjs on both edited events found no quality problems."
+}

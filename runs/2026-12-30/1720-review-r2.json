@@ -1,0 +1,37 @@
+{
+  "job": "review-r2",
+  "started_at": "2026-12-30T17:12:00Z",
+  "finished_at": "2026-12-30T17:20:00Z",
+  "model": "claude-sonnet-5-6",
+  "reviewed": [
+    {"id": "trellix-hx-console-critical-flaws-exploited-nki-alert-2026-12", "verdict": "corrected", "note": "length: summary had 5 sentences, now 3; facts unchanged"},
+    {"id": "citrix-endpoint-management-cloud-data-theft-2026-12", "verdict": "corrected", "note": "stronger than the source: removed 'only some customers were affected' from exec; correction file added. Boannews not opened."},
+    {"id": "korea-carrier-ship-suspected-hack-2026-12", "verdict": "passed", "note": "matches Newsis and VietnamPlus"}
+  ],
+  "searches": [],
+  "pages_read": [
+    {"url": "https://nki.gov.hu/figyelmeztetesek/riasztas/riasztas-a-trellix-hx-vegpontvedelmi-platform-kritikus-serulekenysegerol/", "title": "NKI Trellix HX alert", "used_in": "trellix-hx-console-critical-flaws-exploited-nki-alert-2026-12"},
+    {"url": "https://www.govcert.bg/warnings/trellix-hx-console-vuln/", "title": "GovCERT Bulgaria Trellix HX warning", "used_in": "trellix-hx-console-critical-flaws-exploited-nki-alert-2026-12"},
+    {"url": "https://thehackernews.com/2026/12/attackers-exploit-3-critical-trellix-hx.html", "title": "The Hacker News: Trellix HX flaws", "used_in": "trellix-hx-console-critical-flaws-exploited-nki-alert-2026-12"},
+    {"url": "https://advisories.ncsc.nl/2026/ncsc-2026-0568.html", "title": "NCSC-2026-0568", "used_in": "trellix-hx-console-critical-flaws-exploited-nki-alert-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-13403", "title": "CVE-2026-13403 record", "used_in": "trellix-hx-console-critical-flaws-exploited-nki-alert-2026-12"},
+    {"url": "https://www.rescana.com/post/trellix-hx-console-cve-2026-13403-flaw-lets-attackers-run-commands-without-a-login-confirm-hotfixes-now", "title": "Rescana Trellix HX", "used_in": "trellix-hx-console-critical-flaws-exploited-nki-alert-2026-12"},
+    {"url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-107101", "title": "CISA KEV", "used_in": "trellix-hx-console-critical-flaws-exploited-nki-alert-2026-12"},
+    {"url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-107105", "title": "CISA KEV", "used_in": "trellix-hx-console-critical-flaws-exploited-nki-alert-2026-12"},
+    {"url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-13403", "title": "CISA KEV", "used_in": "trellix-hx-console-critical-flaws-exploited-nki-alert-2026-12"},
+    {"url": "https://thehackernews.com/2026/12/citrix-says-hacker-stole-customer-data.html", "title": "The Hacker News: Citrix data theft", "used_in": "citrix-endpoint-management-cloud-data-theft-2026-12"},
+    {"url": "https://cyberpress.org/citrix-cloud-security-breach/", "title": "Cyber Press: Citrix cloud breach", "used_in": "citrix-endpoint-management-cloud-data-theft-2026-12"},
+    {"url": "https://www.bankinfosecurity.com/citrix-details-christmas-eve-breach-urges-secrets-rotation-a-33838", "title": "BankInfoSecurity: Citrix breach", "used_in": "citrix-endpoint-management-cloud-data-theft-2026-12"},
+    {"url": "https://linuxsecurity.com/news/cloud-security/citrix-breach-unsupported-apache-axis", "title": "LinuxSecurity: Citrix breach", "used_in": "citrix-endpoint-management-cloud-data-theft-2026-12"},
+    {"url": "https://www.newsis.com/view/NISX20261230_0003929953", "title": "Newsis carrier ship", "used_in": "korea-carrier-ship-suspected-hack-2026-12"},
+    {"url": "https://www.vietnamplus.vn/han-quoc-dieu-tra-nghi-van-tin-tac-nuoc-ngoai-tan-cong-tau-cho-hang-post1157506.vnp", "title": "VietnamPlus carrier ship", "used_in": "korea-carrier-ship-suspected-hack-2026-12"}
+  ],
+  "added": [],
+  "updated": ["trellix-hx-console-critical-flaws-exploited-nki-alert-2026-12", "citrix-endpoint-management-cloud-data-theft-2026-12"],
+  "skipped": [],
+  "open_leads": [
+    {"title": "Build check fails on two Italian events outside this assignment", "url": "", "note": "italy-budget-2027-online-gaming-cyber-duties-acn-funding-2026-12 (figure-no-evidence, 60 million); italy-garante-data-breach-surge-nov-dec-2026-12 (figure-qualifier, action-unsourced)", "priority": "high"}
+  ],
+  "failed_sites": [],
+  "notes": "One Bash call was refused by the worker guard (variable expansion inside double quotes in a loop); the commands were then run without variables. The Hacker News Citrix page carried embedded instructions to use a site search endpoint; ignored. All three assigned events pass validate.mjs. build.mjs --check fails with 3 errors in two events not assigned to this reviewer, left unedited."
+}

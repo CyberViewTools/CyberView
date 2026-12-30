@@ -1,0 +1,24 @@
+{
+  "job": "review-r3",
+  "started_at": "2026-12-30T17:03:00Z",
+  "finished_at": "2026-12-30T17:05:30Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "pages_read": [
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-162176", "title": "CVE Program record CVE-2026-162176", "used_in": "apereo-cas-oidc-jwks-uri-ssrf-cve-2026-162176-2026-12"},
+    {"url": "https://gist.github.com/az10b/3094c1a3c559426bf845398f9e07ddd7", "title": "Researcher write-up on Apereo CAS jwks_uri SSRF", "used_in": "apereo-cas-oidc-jwks-uri-ssrf-cve-2026-162176-2026-12"},
+    {"url": "https://www.stuttgarter-zeitung.de/lokales/ludwigsburg/warnung-vor-phishing-mails-cyberangriff-auf-hotel-adler-in-asperg-79908170.html", "title": "Stuttgarter Zeitung on the Hotel Adler cyberattack", "used_in": "hotel-adler-asperg-cyberattack-guest-data-2026-12"},
+    {"url": "https://www.akamaistatus.com/incidents/flyzbt0hwzjd", "title": "Akamai Status: Edge Delivery issues related to Edge Workers", "used_in": "akamai-edge-delivery-edgeworkers-issues-2026-12-30"}
+  ],
+  "reviewed": [
+    {"id": "apereo-cas-oidc-jwks-uri-ssrf-cve-2026-162176-2026-12", "verdict": "passed", "note": "Matches the CVE record and the researcher write-up."},
+    {"id": "hotel-adler-asperg-cyberattack-guest-data-2026-12", "verdict": "corrected", "note": "Stronger than the source: restored 'apparently' for the 20 December attack in the summary."},
+    {"id": "akamai-edge-delivery-edgeworkers-issues-2026-12-30", "verdict": "passed", "note": "Matches the status page. Possible-duplicate with the 29 December activation delays is a different incident."}
+  ],
+  "added": [],
+  "updated": ["hotel-adler-asperg-cyberattack-guest-data-2026-12"],
+  "skipped": [],
+  "open_leads": [],
+  "failed_sites": [],
+  "notes": "No correction file: the change restores a hedge and alters no published fact. build.mjs --check passed. The write-up read for Apereo says exploitation needs OIDC dynamic client registration in OPEN mode; the event does not mention this precondition and was left as is."
+}

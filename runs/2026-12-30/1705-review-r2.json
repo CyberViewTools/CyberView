@@ -1,0 +1,32 @@
+{
+ "job": "review-r2",
+ "started_at": "2026-12-30T17:03:00Z",
+ "finished_at": "2026-12-30T17:05:41Z",
+ "model": "claude-sonnet-5-6",
+ "searches": ["Centre for Cybersecurity Belgium Quintin 1 January 2027 budget five million euros official statement CCB"],
+ "reviewed": [
+  {"id": "papercut-ng-mf-targeted-exploitation-internet-servers-2026-12", "verdict": "passed", "note": "All five sources opened; the possible-duplicate flag is a shared bulletin with the CVE-2026-94182 record, a different flaw and disclosure."},
+  {"id": "belgium-ccb-interior-ministry-transfer-budget-2027", "verdict": "passed", "note": "Matches ITdaily and BRF, both relaying VRT (ITdaily also Belga); single_source stands."},
+  {"id": "mojolicious-perl-69-cves-cpansec-2026-12", "verdict": "passed", "note": "Matches the oss-sec post, the CVE-2026-160270 record and the MetaCPAN 9.56 release page."}
+ ],
+ "pages_read": [
+  {"url": "https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/", "title": "PaperCut NG/MF Security Bulletin (29 Dec 2026)", "used_in": "papercut-ng-mf-targeted-exploitation-internet-servers-2026-12"},
+  {"url": "https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/", "title": "PaperCut advance notice", "used_in": "papercut-ng-mf-targeted-exploitation-internet-servers-2026-12"},
+  {"url": "https://fieldeffect.com/blog/active-exploitation-of-zero-day-vulnerabilities-in-ngmf-servers", "title": "Field Effect on PaperCut zero-days", "used_in": "papercut-ng-mf-targeted-exploitation-internet-servers-2026-12"},
+  {"url": "https://www.tenable.com/blog/frequently-asked-questions-about-papercut-ngmf-zero-day-vulnerabilities", "title": "Tenable PaperCut FAQ", "used_in": "papercut-ng-mf-targeted-exploitation-internet-servers-2026-12"},
+  {"url": "https://cybersecuritynews.com/papercut-zero-day-flaws/", "title": "Cyber Security News on PaperCut", "used_in": "papercut-ng-mf-targeted-exploitation-internet-servers-2026-12"},
+  {"url": "https://itdaily.be/nieuws/beveiliging/centrum-cybersecurity-belgie-binnenlandse-zaken/", "title": "ITdaily on the CCB transfer", "used_in": "belgium-ccb-interior-ministry-transfer-budget-2027"},
+  {"url": "https://brf.be/national/2137288/", "title": "BRF on the CCB budget", "used_in": "belgium-ccb-interior-ministry-transfer-budget-2027"},
+  {"url": "https://seclists.org/oss-sec/2026/q4/1394", "title": "Mojolicious for Perl (69 CVEs)", "used_in": "mojolicious-perl-69-cves-cpansec-2026-12"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160270", "title": "CVE Program record CVE-2026-160270", "used_in": "mojolicious-perl-69-cves-cpansec-2026-12"},
+  {"url": "https://metacpan.org/release/SRI/Mojolicious-9.56", "title": "Mojolicious 9.56 release", "used_in": "mojolicious-perl-69-cves-cpansec-2026-12"}
+ ],
+ "added": [],
+ "updated": [],
+ "skipped": [],
+ "open_leads": [
+  {"title": "Belgian government announcement on moving the CCB under the Interior and Security Minister", "url": "https://news.belgium.be/nl/node/44460/pdf", "note": "Seen in search results; the page answered 403 and was not read. An official text readable elsewhere could make belgium-ccb-interior-ministry-transfer-budget-2027 primary-sourced and show whether the decision has an earlier date.", "priority": "low"}
+ ],
+ "failed_sites": ["news.belgium.be (403)"],
+ "notes": "One call at the start was refused by the worker guard (shell expansion inside double quotes); the commands were rerun without it. A cve.org record page loaded empty, so the CVE Program's API record was read instead. build.mjs --check passed (7387 events valid, 304 hygiene warnings)."
+}

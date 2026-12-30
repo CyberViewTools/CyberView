@@ -1,0 +1,44 @@
+{
+  "job": "analyst-1",
+  "started_at": "2026-12-30T17:05:43Z",
+  "finished_at": "2026-12-30T17:12:00Z",
+  "model": "claude-opus-5-6",
+  "searches": [
+    "Trellix HX Console CVE-2026-107101 CVE-2026-107105 CVE-2026-13403 exploited",
+    "NCSC advisory Trellix HX Console vulnerabilities exploited CVE-2026-13403 hotfix Canadian Centre for Cyber Security",
+    "Trellix HX zero-day incident response analysis attackers persistence console indicators of compromise Mandiant OR watchTowr OR Rapid7 OR Arctic Wolf December 2026",
+    "SideDoor backdoor Trellix HX appliance analysis persistence detection"
+  ],
+  "pages_read": [
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-13403", "title": "CVE Program record CVE-2026-13403", "used_in": "CVE-2026-13403"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-107101", "title": "CVE Program record CVE-2026-107101", "used_in": "CVE-2026-107101"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-107105", "title": "CVE Program record CVE-2026-107105", "used_in": "CVE-2026-107105"},
+    {"url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-13403", "title": "CISA KEV entry CVE-2026-13403", "used_in": "CVE-2026-13403"},
+    {"url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-107101", "title": "CISA KEV entry CVE-2026-107101", "used_in": "CVE-2026-107101"},
+    {"url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-107105", "title": "CISA KEV entry CVE-2026-107105", "used_in": "CVE-2026-107105"},
+    {"url": "https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk", "title": "CISA BOD 26-04 implementation guidance, forensic triage", "used_in": "all three"},
+    {"url": "https://nki.gov.hu/figyelmeztetesek/riasztas/riasztas-a-trellix-hx-vegpontvedelmi-platform-kritikus-serulekenysegerol/", "title": "NBSZ NKI alert on Trellix HX", "used_in": "all three"},
+    {"url": "https://advisories.ncsc.nl/2026/ncsc-2026-0568.html", "title": "NCSC-2026-0568 Trellix HX Console", "used_in": "all three"},
+    {"url": "https://www.govcert.bg/warnings/trellix-hx-console-vuln/", "title": "GovCERT Bulgaria alert on CVE-2026-107105", "used_in": "all three"},
+    {"url": "https://www.cyber.gc.ca/fr/alertes-avis/bulletin-securite-trellix-av26-1293", "title": "Canadian Centre for Cyber Security AV26-1293, update 1", "used_in": "all three"},
+    {"url": "https://fieldeffect.com/blog/trellix-hx-zero-day-exploitation", "title": "Field Effect: Trellix HX zero-day exploitation", "used_in": "all three"},
+    {"url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-trellix-hx-console-zero-day-exploitation-2/", "title": "Cloud Security Alliance research note on Trellix HX", "used_in": "all three"},
+    {"url": "https://securityaffairs.com/206270/security/attackers-exploit-critical-trellix-hx-vulnerabilities-before-patches.html", "title": "Security Affairs on Trellix HX", "used_in": "all three"},
+    {"url": "https://thehackernews.com/2026/12/attackers-exploit-3-critical-trellix-hx.html", "title": "The Hacker News on Trellix HX", "used_in": null}
+  ],
+  "added": [],
+  "updated": ["CVE-2026-13403", "CVE-2026-107101", "CVE-2026-107105"],
+  "skipped": [],
+  "open_leads": [
+    {"title": "Trellix advisory for HX appliances", "url": "https://www.trellix.com/trust/security-update-for-trellix-hx-appliances/", "note": "Answered 403. When readable, confirm the fixed content versions and hotfixes, releases not listed by Field Effect, and which flaw was the zero-day.", "priority": "high"},
+    {"title": "Guides for the three Trellix HX flaws are out of date", "url": "https://fieldeffect.com/blog/trellix-hx-zero-day-exploitation", "note": "data/guides for these CVEs give only security content 999.108. Field Effect says HX Primary 5.3.0 to 5.3.2 need 999.109, and HX-DMZ needs 999.110 plus HX-DMZ Hotfix 1. Guides are outside this job's files.", "priority": "high"},
+    {"title": "SideDoor backdoor technical detail", "url": "https://www.govcert.bg/warnings/trellix-hx-console-vuln/", "note": "Only GovCERT Bulgaria reports it, with no indicators or behaviour. Watch for a technical report or a second source.", "priority": "medium"}
+  ],
+  "failed_sites": [
+    "trellix.com (403 on both advisory pages)",
+    "support.trellix.com (article 000015975 loaded empty)",
+    "securityweek.com (403)",
+    "advisories.ncsc.nl (the query-style address only redirected; the direct advisory page loaded)"
+  ],
+  "notes": "Rewrote the three analyses of 2026-12-16, which predated the CISA listing. The worker guard refused 'node scripts/analyst.mjs check' (not on the worker script list), so that command was NOT run; build.mjs --check applies the same checkAnalysis rules, passed, and printed no analysis warning. The guard also refused one looped lookup command; the lookups were then run one at a time for CVE-2026-13403 only. The model field says claude-opus-5-6, the model that wrote the files, not the claude-opus-5-5 named in the job text. Pages were read through a fetch tool that summarizes them. Vendor advisory not readable, so confidence is medium. Fixed content versions per release rest on Field Effect, with the Cloud Security Alliance note in agreement. No exploit code was opened; a trigger path named in secondary coverage was left out."
+}

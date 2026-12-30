@@ -1,0 +1,26 @@
+{
+ "job": "reviewer",
+ "started_at": "2026-12-30T17:50:00Z",
+ "finished_at": "2026-12-30T17:56:15Z",
+ "model": "claude-sonnet-5-6",
+ "searches": [],
+ "reviewed": [
+  {"id": "vmware-vcenter-cve-2026-149566-command-injection-exploited-2026-12", "verdict": "passed", "note": "Matches Broadcom advisory, CISA catalogue and CVE record; possible-duplicate is a different CVE in the same advisory."},
+  {"id": "linux-kernel-xdp-zero-copy-skb-overflow-cve-2026-157741-2026-12", "verdict": "passed", "note": "Matches the CVE Program record."},
+  {"id": "minimatch-mergerows-dos-cve-2026-162207-2026-12", "verdict": "passed", "note": "Matches the CVE record and the CIRCL advisory copy."}
+ ],
+ "pages_read": [
+  {"url": "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39937", "title": "Broadcom VMware vCenter advisory", "used_in": "vmware-vcenter-cve-2026-149566-command-injection-exploited-2026-12"},
+  {"url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json", "title": "CISA Known Exploited Vulnerabilities catalogue", "used_in": "vmware-vcenter-cve-2026-149566-command-injection-exploited-2026-12"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-149566", "title": "CVE record CVE-2026-149566", "used_in": "vmware-vcenter-cve-2026-149566-command-injection-exploited-2026-12"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-157741", "title": "CVE record CVE-2026-157741", "used_in": "linux-kernel-xdp-zero-copy-skb-overflow-cve-2026-157741-2026-12"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-162207", "title": "CVE record CVE-2026-162207", "used_in": "minimatch-mergerows-dos-cve-2026-162207-2026-12"},
+  {"url": "https://vulnerability.circl.lu/vuln/ghsa-p9q2-3w37-w9wr", "title": "CIRCL copy of GHSA-p9q2-3w37-w9wr", "used_in": "minimatch-mergerows-dos-cve-2026-162207-2026-12"}
+ ],
+ "added": [],
+ "updated": [],
+ "skipped": [],
+ "open_leads": [],
+ "failed_sites": [],
+ "notes": "The worker guard refused the first command (a shell loop with variable expansion); the commands were then run one event at a time. The Broadcom advisory did not answer on the first attempt and loaded on a later one. CVE records were read at cveawg.mitre.org, the same record as the cited cve.org page. build.mjs --check passed with hygiene warnings, including the vCenter possible-duplicate."
+}

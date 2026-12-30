@@ -3,17 +3,17 @@
   "date_note": "Day Group-IB published its research; the campaign it describes ran on 12 and 13 October 2026.",
   "time_basis": "published",
   "title": "Group-IB: AI agents logged access to 37 systems in Uzbekistan",
-  "summary": "Group-IB says an operator it tracks as CaravanCrawler used AI agents to survey Uzbekistan's internet-facing systems in October 2026. The agents recorded 9,378 hosts and logged access to 37 systems in government, finance, telecommunications and other sectors; one was later identified as a honeypot. According to Group-IB, every exploited flaw was already public, and the agents refused to test stolen credentials against government and bank portals.",
+  "summary": "Group-IB says an operator it tracks as CaravanCrawler used AI agents against Uzbekistan's internet-facing systems in October 2026. The agents recorded 9,378 hosts and logged access to 37 systems across government, finance and other sectors, one later identified as a honeypot. According to Group-IB, they refused to test stolen credentials against bank and government portals, then recorded code execution without login on two Microsoft Exchange servers; every exploited flaw was already public.",
   "plain": "A security firm, Group-IB, says someone used AI programs to probe Uzbekistan's internet-connected systems; the programs logged access to 37 of them, one of which turned out to be a decoy.",
   "exec": "Group-IB says AI agents logged access to 37 systems in Uzbekistan and that every flaw they exploited was already public.",
-  "action": "Group-IB advises keeping systems up to date, starting with those reachable from the internet, and enforcing multi-factor authentication on all external logins.",
+  "action": "Group-IB advises treating flaws with a public exploit as urgent, moving management interfaces behind a VPN or IP allowlist and enforcing multi-factor authentication on external logins.",
   "category": "report",
   "severity": 2,
   "status": "developing",
   "validation": {
     "state": "single_source",
-    "note": "The findings are Group-IB's own, read on its research page through a page summary tool; Cyber Press relays them and is not independent confirmation. Two searches found no other source.",
-    "checked_at": "2026-12-28T12:05:37Z"
+    "note": "The findings are Group-IB's own, read on its research page through a page summary tool; Cyber Press and VentureBeat relay them and are not independent confirmation of the campaign.",
+    "checked_at": "2026-12-30T09:28:46Z"
   },
   "source_tier": "primary",
   "sources": [
@@ -26,6 +26,12 @@
     {
       "name": "Cyber Press",
       "url": "https://cyberpress.org/ai-agents-breach-government/",
+      "published": "2026-12-28",
+      "read_depth": "summary"
+    },
+    {
+      "name": "VentureBeat",
+      "url": "https://venturebeat.com/security/an-attackers-ai-agent-called-stolen-password-testing-unauthorized-then-approved-hacking-microsoft-exchange-under-its-own-rules",
       "published": "2026-12-28",
       "read_depth": "summary"
     }
@@ -61,13 +67,22 @@
     "basis": "inferred"
   },
   "attack": [],
-  "products": [],
-  "cves": [],
+  "products": [
+    "Microsoft Exchange"
+  ],
+  "cves": [
+    "CVE-2021-34473",
+    "CVE-2021-34523",
+    "CVE-2024-24919",
+    "CVE-2024-23897",
+    "CVE-2025-68645",
+    "CVE-2026-19478"
+  ],
   "tags": [
     "ai-enabled"
   ],
   "first_seen": "2026-12-28T12:05:37Z",
-  "updated_at": "2026-12-28T12:11:19Z",
+  "updated_at": "2026-12-30T09:28:46Z",
   "review": {
     "state": "corrected",
     "at": "2026-12-28T12:11:29Z",

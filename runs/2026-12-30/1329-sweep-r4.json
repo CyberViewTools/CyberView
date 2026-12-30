@@ -1,0 +1,57 @@
+{
+  "job": "sweep-r4",
+  "started_at": "2026-12-30T13:29:37Z",
+  "finished_at": "2026-12-30T13:32:21Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "Apple security update December 2026 iOS macOS malicious file intercept communications CVE",
+    "Apple mise à jour de sécurité décembre 2026 fichiers malveillants correctif iPhone Mac",
+    "Tilburg gemeente digitale dienstverlening offline feestdagen cyberaanvallen NCSC",
+    "Tilburg municipality takes online services offline over holidays heightened cyberattack risk statement"
+  ],
+  "pages_read": [
+    {
+      "url": "https://24tv.ua/pidtrimka-microsoft-zlamala-windows-11-pro-dlya-kliyenta-za-dopomogoyu_n3235664",
+      "title": "Microsoft activated Windows for a licensed client with a hacker script (24 Kanal)",
+      "used_in": null
+    },
+    {
+      "url": "https://www.security.nl/posting/967980/Tilburg+haalt+dienstverlening+deels+offline+wegens+risico+op+cyberaanvallen",
+      "title": "Security.nl on Tilburg services offline",
+      "used_in": "tilburg-holiday-precaution-services-offline-2026-12"
+    },
+    {
+      "url": "https://www.tilburg.nl/nieuws/item/digitale-dienstverlening-deels-offline-tijdens-feestdagen",
+      "title": "Gemeente Tilburg holiday notice",
+      "used_in": "tilburg-holiday-precaution-services-offline-2026-12"
+    },
+    {
+      "url": "https://www.ncsc.nl/nieuws/cybercriminelen-werken-door-tijdens-de-feestdagen-zo-sluit-je-het-jaar-digitaal-veilig-af",
+      "title": "NCSC Netherlands holiday advice",
+      "used_in": "tilburg-holiday-precaution-services-offline-2026-12"
+    }
+  ],
+  "added": [
+    "tilburg-holiday-precaution-services-offline-2026-12"
+  ],
+  "updated": [],
+  "skipped": [
+    {
+      "title": "Microsoft support activated Windows with a hacker script",
+      "url": "https://24tv.ua/pidtrimka-microsoft-zlamala-windows-11-pro-dlya-kliyenta-za-dopomogoyu_n3235664",
+      "reason": "outside CyberView's scope: one Reddit user's account relayed by 24 Kanal; no attack or compromise reported"
+    },
+    {
+      "title": "Apple fix for malicious files and intercepted communications (01net)",
+      "url": "https://www.01net.com/actualites/fichiers-malveillants-communications-espionnees-apple-deploie-un-correctif-pour-des-millions-dappareils.html",
+      "reason": "already on file: apple-ios-18-7-13-boringssl-certificate-flaw-cve-2026-114015-2026-12 and apple-ios-27-3-1-mobilebackup-cve-2026-145459-exploited-2026-12"
+    }
+  ],
+  "open_leads": [],
+  "failed_sites": [
+    "www.01net.com (fetch tool refused the site)"
+  ],
+  "notes": "Worker guard refused one shell call (command substitution in a date command); not retried that way. Review flag outage-as-attack on the Tilburg event left as is: the municipality's notice itself cites the NCSC's warning of heightened cyberattack risk, and the event reports a precaution, not an attack. Omroep Brabant search result mentions a similar holiday shutdown in Dongen (not opened, not assigned). The first build --check failed on another worker's file (jt-banka-cyberattacks-online-banking-restricted-2026-12, figure-no-evidence), which this run did not touch; the rerun passed.",
+  "worker_role": "researcher",
+  "worker_model": "sonnet"
+}

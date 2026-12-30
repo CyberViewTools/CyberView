@@ -1,0 +1,27 @@
+{
+  "job": "reviewer",
+  "started_at": "2026-12-30T19:40:00Z",
+  "finished_at": "2026-12-30T19:45:00Z",
+  "model": "claude-sonnet-5-6",
+  "reviewed": [
+    {"id": "malwaremustdie-linux-vc2-iot-botnet-2026-12", "verdict": "passed", "note": "Matches the MalwareMustDie post, including the honeypot quote and factory-reset advice."},
+    {"id": "ubiquiti-unifi-os-bulletin-075-ten-flaws-2026-12", "verdict": "corrected", "note": "Format: summary cut from five sentences to four; no published fact changed."},
+    {"id": "anthropic-foiled-intrusion-attempts-reuters-2026-12", "verdict": "passed", "note": "Matches the Reuters report republished by WMBD Radio."}
+  ],
+  "pages_read": [
+    {"url": "https://blog.malwaremustdie.org/2026/12/mmd-074-2026-linuxvc2-yet-another-elf.html", "title": "MMD-074-2026 Linux/VC2", "used_in": "malwaremustdie-linux-vc2-iot-botnet-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-162357", "title": "CVE-2026-162357 record", "used_in": "ubiquiti-unifi-os-bulletin-075-ten-flaws-2026-12"},
+    {"url": "https://cybersecuritynews.com/ubiquiti-unifi-os-login-bypass/", "title": "Cyber Security News on UniFi OS flaws", "used_in": "ubiquiti-unifi-os-bulletin-075-ten-flaws-2026-12"},
+    {"url": "https://dailysecurityreview.com/resources/ubiquiti-patches-10-unifi-os-flaws-three-rated-critical/", "title": "Ubiquiti Patches 10 UniFi OS Flaws, Three Rated Critical", "used_in": "ubiquiti-unifi-os-bulletin-075-ten-flaws-2026-12"},
+    {"url": "https://advisories.ncsc.nl/2026/ncsc-2026-0603.html", "title": "NCSC-2026-0603", "used_in": "ubiquiti-unifi-os-bulletin-075-ten-flaws-2026-12"},
+    {"url": "https://fieldeffect.com/blog/ubiquiti-patches-three-critical-unifi-os-flaws", "title": "Field Effect on UniFi OS flaws", "used_in": "ubiquiti-unifi-os-bulletin-075-ten-flaws-2026-12"},
+    {"url": "https://wmbdradio.com/2026/12/30/exclusive-anthropic-saw-unsuccessful-hacking-attempts-around-same-time-as-google-ai-breach-source-says/", "title": "Reuters report on Anthropic, via WMBD Radio", "used_in": "anthropic-foiled-intrusion-attempts-reuters-2026-12"}
+  ],
+  "searches": [],
+  "added": [],
+  "updated": ["ubiquiti-unifi-os-bulletin-075-ten-flaws-2026-12"],
+  "skipped": [],
+  "open_leads": [],
+  "failed_sites": ["https://www.cve.org/CVERecord?id=CVE-2026-162357 loaded empty; the same record was read at cveawg.mitre.org"],
+  "notes": "First command of the run was refused by the worker guard (shell expansion inside double quotes); it was not retried in that form. Separate plain node commands were used instead. CVE-2026-162355 and CVE-2026-162356 records were not reopened; their scores and privilege requirement were checked against Cyber Security News and the NCSC advisory. build.mjs --check passed with existing hygiene warnings."
+}

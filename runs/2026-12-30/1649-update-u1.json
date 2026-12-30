@@ -1,0 +1,72 @@
+{
+  "job": "updater",
+  "started_at": "2026-12-30T16:45:48Z",
+  "finished_at": "2026-12-30T16:49:34Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "CISA Known Exploited Vulnerabilities PaperCut CVE-2026-94182 December 30 2026",
+    "CISA Adds Known Exploited Vulnerability to Catalog December 30, 2026 PaperCut alert"
+  ],
+  "pages_read": [
+    {
+      "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2026-152394",
+      "title": "EUVD-2026-152394 record (data service behind the assigned page, which did not render)",
+      "used_in": "papercut-ng-mf-xmlrpc-auth-flaw-cve-2026-94182-2026-12"
+    },
+    {
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-94182",
+      "title": "CISA KEV entry for CVE-2026-94182",
+      "used_in": "papercut-ng-mf-xmlrpc-auth-flaw-cve-2026-94182-2026-12"
+    },
+    {
+      "url": "https://www.papercut.com/kb/Main/security-bulletin-dec-2026/",
+      "title": "PaperCut NG/MF Security Bulletin (10 Dec 2026)",
+      "used_in": "papercut-ng-mf-xmlrpc-auth-flaw-cve-2026-94182-2026-12"
+    },
+    {
+      "url": "https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/",
+      "title": "PaperCut NG/MF Security Bulletin (29 Dec 2026)",
+      "used_in": "papercut-ng-mf-xmlrpc-auth-flaw-cve-2026-94182-2026-12"
+    },
+    {
+      "url": "https://previdian.com/CVE-2026-94182",
+      "title": "Previdian CVE-2026-94182",
+      "used_in": "papercut-ng-mf-xmlrpc-auth-flaw-cve-2026-94182-2026-12"
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-94182",
+      "title": "CVE Program record",
+      "used_in": null
+    }
+  ],
+  "added": [],
+  "updated": [
+    {
+      "id": "papercut-ng-mf-xmlrpc-auth-flaw-cve-2026-94182-2026-12",
+      "what": "CISA added the flaw to its KEV catalogue on 30 December (due 2 January 2027); ENISA lists it as exploited since that day; action adds 26.0.8 / 25.0.15 from PaperCut's 29 December bulletin; correction filed."
+    }
+  ],
+  "unchanged": [],
+  "unrelated": [],
+  "skipped": [],
+  "open_leads": [
+    {
+      "title": "CVE-2026-94182 has no known-exploited entry on file",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-94182",
+      "note": "q.mjs kev returned 0 entries although CISA's catalogue shows it added 30 December; the event's cve_meta still says kev false. Outside this job's assignment.",
+      "priority": "high"
+    },
+    {
+      "title": "PaperCut 29 December bulletin: seven further NG/MF issues, fixed in 26.0.8 and 25.0.15",
+      "url": "https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/",
+      "note": "Check whether these are on file (see also papercut-ng-mf-targeted-exploitation-internet-servers-2026-12). A search snippet also suggested CVE-2026-160618 is in CISA KEV with date added 30 December; not verified.",
+      "priority": "high"
+    }
+  ],
+  "failed_sites": [
+    "euvd.enisa.europa.eu (assigned page showed only an application load error; the record was read from ENISA's data service)"
+  ],
+  "notes": "Only the second part of the 29 December bulletin returned its content (read_depth partial). CIRCL and Daily Security Review were kept as sources and not reopened. The two validator warnings (source-published-partial, possible-duplicate) were already on the record at its last review.",
+  "worker_role": "updater-deep",
+  "worker_model": "sonnet"
+}

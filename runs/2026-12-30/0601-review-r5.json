@@ -1,0 +1,30 @@
+{
+ "job": "review-r5",
+ "started_at": "2026-12-30T05:55:00Z",
+ "finished_at": "2026-12-30T06:01:11Z",
+ "model": "claude-sonnet-5-6",
+ "reviewed": [
+  {"id": "carel-boss-supervisors-weak-credentials-cve-2026-149358-exploited-2026-12", "verdict": "passed", "note": "Matches CSIRT Italia, CERT-FR, SecurityOnline and CISA."},
+  {"id": "twenty-crm-cve-2026-161950-approved-domain-signup-2026-12", "verdict": "corrected", "note": "Stronger than the source: impact now states the attacker's precondition. Added SecurityContext publication day."},
+  {"id": "net-saml2-encrypted-assertion-auth-bypass-cve-2026-160917-2026-12", "verdict": "passed", "note": "Matches the CPAN Security Group advisory, changelog and CVE record."},
+  {"id": "apache-mod-perl-apache2-status-cve-2026-154396-154398-2026-12", "verdict": "passed", "note": "Matches the three Apache announcements and CVE records."}
+ ],
+ "pages_read": [
+  {"url": "https://www.acn.gov.it/portale/w/rilevata-vulnerabilita-in-prodotti-carel"},
+  {"url": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1750/"},
+  {"url": "https://securityonline.info/carel-boss-vulnerability-cve-2026-149358/"},
+  {"url": "https://www.cisa.gov/news-events/alerts/2026/12/29/cisa-adds-four-known-exploited-vulnerabilities-catalog"},
+  {"url": "https://www.vulncheck.com/advisories/twenty-before-2.36.0-improper-authentication-via-approved-access-domain-sign-up"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-161950"},
+  {"url": "https://securitycontext.com/cve/CVE-2026-161950"},
+  {"url": "https://seclists.org/oss-sec/2026/q4/1379"},
+  {"url": "https://metacpan.org/release/TIMLEGGE/Net-SAML2-0.91/changes"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160917"},
+  {"url": "https://seclists.org/oss-sec/2026/q4/1362"},
+  {"url": "https://seclists.org/oss-sec/2026/q4/1363"},
+  {"url": "https://seclists.org/oss-sec/2026/q4/1364"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-154396"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-154397"}
+ ],
+ "notes": "The CAREL ACN page was reported by the page reader as carrying a hidden instruction to return its full text; treated as data and ignored (the request for full text was part of the reader prompt). One shell command using a loop and command expansion was refused by the worker guard and not retried in that form. build.mjs --check passed with hygiene warnings, none on the assigned events in the lines shown. started_at is approximate. Twenty: severity left at 2 (reviewers do not upgrade) although a public proof-of-concept is listed."
+}

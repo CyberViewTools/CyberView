@@ -1,0 +1,32 @@
+{
+  "job": "review-r3",
+  "started_at": "2026-12-30T05:59:00Z",
+  "finished_at": "2026-12-30T06:01:30Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "reviewed": [
+    {"id": "glpi-cve-2020-15175-exploited-2026-12", "verdict": "corrected", "note": "figure: count of four public exploits removed (two entries are one repository)"},
+    {"id": "cansnippet-cve-2026-160552-sql-injection-2026-12", "verdict": "passed", "note": "matches CVE record and VulnCheck advisory"},
+    {"id": "draytek-vigorap-drayos5-unauthenticated-flaws-cve-2026-89014-2026-12", "verdict": "passed", "note": "matches VulnCheck advisory and both CVE records"},
+    {"id": "phpxmlrpc-cve-2026-160850-wrapper-code-injection-2026-12", "verdict": "passed", "note": "matches maintainer page, VulnCheck advisory and CVE record"}
+  ],
+  "pages_read": [
+    {"url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2020-15175", "title": "CISA KEV entry, CVE-2020-15175", "used_in": "glpi-cve-2020-15175-exploited-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2020-15175", "title": "CVE record CVE-2020-15175", "used_in": "glpi-cve-2020-15175-exploited-2026-12"},
+    {"url": "https://securitycontext.com/cve/CVE-2020-15175", "title": "SecurityContext CVE-2020-15175", "used_in": "glpi-cve-2020-15175-exploited-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160552", "title": "CVE record CVE-2026-160552", "used_in": "cansnippet-cve-2026-160552-sql-injection-2026-12"},
+    {"url": "https://www.vulncheck.com/advisories/cansnippet-through-2.0.0-sql-injection-via-tag-parameter-in-tags-php", "title": "VulnCheck canSnippet advisory", "used_in": "cansnippet-cve-2026-160552-sql-injection-2026-12"},
+    {"url": "https://www.vulncheck.com/advisories/draytek-vigorap-drayos5-before-5.1.2-unauthenticated-os-command-injection-via-pid-parameter", "title": "VulnCheck DrayTek VigorAP advisory", "used_in": "draytek-vigorap-drayos5-unauthenticated-flaws-cve-2026-89014-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-89014", "title": "CVE record CVE-2026-89014", "used_in": "draytek-vigorap-drayos5-unauthenticated-flaws-cve-2026-89014-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-89015", "title": "CVE record CVE-2026-89015", "used_in": "draytek-vigorap-drayos5-unauthenticated-flaws-cve-2026-89014-2026-12"},
+    {"url": "https://gggeek.github.io/phpxmlrpc/security.html", "title": "phpxmlrpc security page", "used_in": "phpxmlrpc-cve-2026-160850-wrapper-code-injection-2026-12"},
+    {"url": "https://www.vulncheck.com/advisories/phpxmlrpc-before-4.11.8-php-code-injection-via-wrapper-buildwrapmethodsource", "title": "VulnCheck phpxmlrpc advisory", "used_in": "phpxmlrpc-cve-2026-160850-wrapper-code-injection-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160850", "title": "CVE record CVE-2026-160850", "used_in": "phpxmlrpc-cve-2026-160850-wrapper-code-injection-2026-12"}
+  ],
+  "added": [],
+  "updated": ["glpi-cve-2020-15175-exploited-2026-12"],
+  "skipped": [],
+  "open_leads": [],
+  "failed_sites": [],
+  "notes": "Two shell calls were refused by the worker guard (a variable inside double quotes in a loop; a redirection) and were not retried in that form; the commands needed were run plainly. Correction file added for the GLPI summary change. build.mjs --check passed: 7236 events valid, 281 hygiene warnings."
+}

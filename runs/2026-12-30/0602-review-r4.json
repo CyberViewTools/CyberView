@@ -1,0 +1,34 @@
+{
+  "job": "reviewer",
+  "started_at": "2026-12-30T05:54:00Z",
+  "finished_at": "2026-12-30T06:02:00Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "reviewed": [
+    {"id": "ping-identity-pingidm-cve-2026-80325-80326-kev-2026-12", "verdict": "corrected", "note": "Removed the CISA required-action clause, which could not be re-read; 7 December evidence now quotes Security Affairs. Correction file added."},
+    {"id": "pyscada-write-property2-missing-authorization-cve-2026-160557-2026-12", "verdict": "passed", "note": "Matches the VulnCheck advisory and CVE record."},
+    {"id": "ruby-debug-gem-remote-cookie-bypass-cve-2026-162280-2026-12", "verdict": "passed", "note": "Matches both CVE records."},
+    {"id": "meteor-ejson-prototype-pollution-cve-2026-162163-2026-12", "verdict": "passed", "note": "Matches the VulnCheck advisory, CVE record and Meteor release history."}
+  ],
+  "pages_read": [
+    {"url": "https://orca.security/resources/blog/critical-pingidm-vulnerabilities-actively-exploited-in-the-wild/", "title": "Orca Security on PingIDM", "used_in": "ping-identity"},
+    {"url": "https://securityaffairs.com/204704/hacking/u-s-cisa-adds-microsoft-azure-api-and-ping-identity-pingidm-flaws-to-its-known-exploited-vulnerabilities-catalog.html", "title": "Security Affairs on PingIDM", "used_in": "ping-identity"},
+    {"url": "https://cvefeed.io/vuln/detail/CVE-2026-80325", "title": "CVE Feed", "used_in": "ping-identity"},
+    {"url": "https://securitycontext.com/cve/CVE-2026-80325", "title": "SecurityContext", "used_in": "ping-identity"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-80325", "title": "CVE record", "used_in": "ping-identity"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-80326", "title": "CVE record", "used_in": "ping-identity"},
+    {"url": "https://www.vulncheck.com/advisories/pyscada-through-0.8.3-missing-authorization-via-form-write-property2", "title": "VulnCheck PyScada advisory", "used_in": "pyscada"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160557", "title": "CVE record", "used_in": "pyscada"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-162279", "title": "CVE record", "used_in": "ruby-debug"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-162280", "title": "CVE record", "used_in": "ruby-debug"},
+    {"url": "https://docs.meteor.com/history", "title": "Meteor release history", "used_in": "meteor"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-162163", "title": "CVE record", "used_in": "meteor"},
+    {"url": "https://www.vulncheck.com/advisories/meteor-before-3.3.4-3.4.3-and-3.5.4-prototype-pollution-via-ejson-escape", "title": "VulnCheck Meteor advisory", "used_in": "meteor"}
+  ],
+  "added": [],
+  "updated": ["ping-identity-pingidm-cve-2026-80325-80326-kev-2026-12"],
+  "skipped": [],
+  "open_leads": [],
+  "failed_sites": ["cisa.gov KEV catalogue filtered pages returned only the landing page; the KEV JSON was truncated before the PingIDM entries"],
+  "notes": "One call was refused by the worker guard (a shell loop with expansion inside double quotes); the commands were run one by one instead. The KEV dates for both PingIDM flaws were checked against the file on record with q.mjs kev. started_at is approximate."
+}

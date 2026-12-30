@@ -1,0 +1,74 @@
+{
+  "job": "sweep-r8",
+  "started_at": "2026-12-30T06:01:23Z",
+  "finished_at": "2026-12-30T06:03:45Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "Meta Proxygen HTTP/3 use-after-free CVE-2026-155693 advisory",
+    "Template-Toolkit 3.107 security fix Template::Stash::XS CVE-2026-155554 heap overflow Perl",
+    "VulnCheck advisory madong-admin-saas missing authorization menu delete CVE-2026-160838",
+    "madong-admin-saas 菜单删除 越权 漏洞 MenuController"
+  ],
+  "pages_read": [
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-155693",
+      "title": "CVE record CVE-2026-155693",
+      "used_in": "proxygen-http3-use-after-free-cve-2026-155693-2026-12"
+    },
+    {
+      "url": "https://www.facebook.com/security/advisories/cve-2026-155693",
+      "title": "Meta advisory",
+      "used_in": "not cited: the validator rejects the domain"
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-155554",
+      "title": "CVE record CVE-2026-155554",
+      "used_in": "template-toolkit-list-join-memory-flaws-cve-2026-155554-2026-12"
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-155621",
+      "title": "CVE record CVE-2026-155621",
+      "used_in": "template-toolkit-list-join-memory-flaws-cve-2026-155554-2026-12"
+    },
+    {
+      "url": "https://metacpan.org/release/ATOOMIC/Template-Toolkit-3.107/changes",
+      "title": "Template-Toolkit 3.107 changes",
+      "used_in": "template-toolkit-list-join-memory-flaws-cve-2026-155554-2026-12"
+    },
+    {
+      "url": "https://openwall.com/lists/oss-security/2026/12/18/1",
+      "title": "oss-security: Template-Toolkit CVEs",
+      "used_in": ""
+    },
+    {
+      "url": "https://corgea.com/research/template-toolkit-3-107-perl-12-cves-eval-perl-bypass-december-2026/",
+      "title": "Corgea: Template Toolkit 3.107",
+      "used_in": ""
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-160838",
+      "title": "CVE record CVE-2026-160838",
+      "used_in": "madong-admin-saas-menu-delete-authorization-cve-2026-160838-2026-12"
+    },
+    {
+      "url": "https://www.vulncheck.com/advisories/madong-admin-saas-through-5.2.1-missing-authorization-via-delete-adminapi-system-menu-id",
+      "title": "VulnCheck advisory",
+      "used_in": "madong-admin-saas-menu-delete-authorization-cve-2026-160838-2026-12"
+    }
+  ],
+  "added": [
+    "proxygen-http3-use-after-free-cve-2026-155693-2026-12",
+    "template-toolkit-list-join-memory-flaws-cve-2026-155554-2026-12",
+    "madong-admin-saas-menu-delete-authorization-cve-2026-160838-2026-12"
+  ],
+  "updated": [],
+  "skipped": [],
+  "open_leads": [],
+  "failed_sites": [
+    "github.com security advisories GHSA-746p-x5x2-r4wx and GHSA-x5h9-43rf-9mp7 (403)",
+    "github.com/madong-code/madong-admin-saas/issues/6 (403)"
+  ],
+  "notes": "Worker guard refused one 'sed' call used to read docs/schema.md; the file was read with the Read tool instead. The validator rejects facebook.com/security/advisories as a social-media source, so the Proxygen event cites only the CVE record; the rule may need an exception for Meta's security advisories. CVE-2026-155554 is labelled a heap overflow by VulDB, but the CVE record describes malformed UTF-8 that can expose heap memory; the event follows the record. The possible-duplicate warning on the Template Toolkit event is a shared release-notes page covering different CVEs.",
+  "worker_role": "researcher-deep",
+  "worker_model": "sonnet"
+}

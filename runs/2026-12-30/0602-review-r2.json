@@ -1,0 +1,38 @@
+{
+  "job": "review-r2",
+  "started_at": "2026-12-30T05:50:00Z",
+  "finished_at": "2026-12-30T06:02:00Z",
+  "model": "claude-sonnet-5-6",
+  "reviewed": [
+    {"id": "w3c-internal-systems-intrusion-2026-12", "verdict": "passed", "note": "All 12 sources opened; dates, figures, evidence quotes, action advice and KEV addition match."},
+    {"id": "mercury-b360g-cve-2026-161581-password-authorization-2026-12", "verdict": "passed", "note": "Matches the CVE record and securitycontext.com; remains a claim at severity 1."},
+    {"id": "linux-ipv6-reassembly-firewall-bypass-cve-2026-157642", "verdict": "corrected", "note": "Stronger than the source: availability of updates in plain, and the scope of the Red Hat warning in action. Correction file added."},
+    {"id": "pulumi-mcp-server-unauthenticated-rce-cve-2026-82515-2026-12", "verdict": "corrected", "note": "Surface changed from supply-chain to web-app (inferred)."}
+  ],
+  "pages_read": [
+    {"url": "https://www.w3.org/blog/2026/security-incident-of-19-20-december-2026/"},
+    {"url": "https://status.w3.org/incidents/rldclvrkyfxb"},
+    {"url": "https://www.ithome.com/1/045/949.htm"},
+    {"url": "https://thehackernews.com/2026/12/hacker-breaches-w3c-via-critical-html.html"},
+    {"url": "https://brandefense.io/security-news/w3c-html-validator-breach-response/"},
+    {"url": "https://darkwebinformer.com/w3c-breached-through-critical-nu-html-checker-rce-flaw/"},
+    {"url": "https://www.dailysecu.com/news/articleView.html?idxno=210461"},
+    {"url": "https://www.it-administrator.de/W3C-gehackt-HTML-validator-einfallstor"},
+    {"url": "https://www.csoonline.com/article/4264889/w3cs-html-checker-checked-hackers-into-its-internal-network.html"},
+    {"url": "https://dailysecurityreview.com/cyber-security/w3c-breached-via-critical-nu-html-checker-flaw-hashes-copied/"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-161211"},
+    {"url": "https://www.cisa.gov/news-events/alerts/2026/12/29/cisa-adds-four-known-exploited-vulnerabilities-catalog"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-161581"},
+    {"url": "https://securitycontext.com/cve/CVE-2026-161581"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-157642"},
+    {"url": "https://ikotaslabs.com/en/news/2026-12-28"},
+    {"url": "https://access.redhat.com/security/cve/CVE-2026-157642"},
+    {"url": "https://ubuntu.com/security/CVE-2026-157642"},
+    {"url": "https://thehackernews.com/2026/12/new-bunkerbuster-linux-kernel-flaw-lets.html"},
+    {"url": "https://cybersecuritynews.com/linux-firewalls-bypass-flaw/"},
+    {"url": "https://registry.npmjs.org/@pulumi/mcp-server"},
+    {"url": "https://www.vulncheck.com/advisories/pulumi-mcp-server-0.3.0-unauthenticated-remote-code-execution-via-http-transport"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-82515"}
+  ],
+  "notes": "build.mjs --check passed. One worker guard refusal at the start: a shell loop with a variable was refused; the commands were then run one event at a time. started_at is approximate. Daily Security Review says the W3C intrusion likely occurred between 14 and 19 December, which differs from W3C's own dates; the record does not use it."
+}

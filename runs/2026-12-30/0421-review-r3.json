@@ -1,0 +1,29 @@
+{
+  "job": "reviewer",
+  "started_at": "2026-12-30T04:14:00Z",
+  "finished_at": "2026-12-30T04:21:30Z",
+  "model": "claude-sonnet-5-6",
+  "searches": ["LEC東京リーガルマインド LiveCall 不正アクセス 248人 個人情報漏えい"],
+  "reviewed": [
+    {"id": "claim-thegentlemen-ase-amkor-ibm-spil-2026-12", "verdict": "passed", "note": "Matches Chip Dispatch and BlockTempo. BlockTempo gives both 28 and 29 December for the listings; the roundup-source flag is not a problem."},
+    {"id": "ibusz-travel-agency-booking-database-access-2026-12", "verdict": "passed", "note": "Matches HVG and Index, including the evidence quote."},
+    {"id": "snu-student-data-public-github-repository-2026-12", "verdict": "passed", "note": "Matches the Korea Herald, including all three evidence quotes."},
+    {"id": "lec-tokyo-livecall-unauthorized-access-248-2026-12", "verdict": "flagged", "note": "source not read: the notice decodes garbled. The evidence quote 305件（248人） is not confirmed; the unit after 248 may be 名, not 人. Record left unchanged."}
+  ],
+  "pages_read": [
+    {"url": "https://chipdispatch.com/articles/the-gentlemen-targets-tsmc-and-seven-chip-sector-firms-in-cyber-claim", "title": "Chip Dispatch: The Gentlemen claim", "used_in": "claim-thegentlemen-ase-amkor-ibm-spil-2026-12"},
+    {"url": "https://www.blocktempo.com/the-gentlemen-ransomware-lists-tsmc-ase-countdown-no-breach-evidence/", "title": "BlockTempo: The Gentlemen listings", "used_in": "claim-thegentlemen-ase-amkor-ibm-spil-2026-12"},
+    {"url": "https://hvg.hu/itthon/20261229_ibusz-informatikai-rendszer-tamadas-szemelyes-adatok", "title": "HVG: IBUSZ", "used_in": "ibusz-travel-agency-booking-database-access-2026-12"},
+    {"url": "https://index.hu/belfold/2026/12/29/ibusz-informatikai-rendszer-tamadas-adatbazis-ugyfelek/", "title": "Index: IBUSZ", "used_in": "ibusz-travel-agency-booking-database-access-2026-12"},
+    {"url": "https://www.koreaherald.com/article/10982718", "title": "Korea Herald: Seoul National University", "used_in": "snu-student-data-public-github-repository-2026-12"},
+    {"url": "https://www.lec-jp.com/news/2026/261225.html", "title": "LEC notice (garbled)", "used_in": "lec-tokyo-livecall-unauthorized-access-248-2026-12"}
+  ],
+  "added": [],
+  "updated": [],
+  "skipped": [],
+  "open_leads": [
+    {"title": "LEC notice: confirm the unit after 248", "url": "https://www.lec-jp.com/news/2026/261225.html", "note": "Page decodes garbled (likely Shift_JIS). Needs a readable copy to confirm the evidence quote; the unit may be 名 rather than 人.", "priority": 3}
+  ],
+  "failed_sites": [],
+  "notes": "One batched shell command was refused by the worker guard (expansion inside double quotes); the same checks were then run as separate plain node calls. build.mjs --check passed with hygiene warnings."
+}

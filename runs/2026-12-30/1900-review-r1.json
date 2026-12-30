@@ -1,0 +1,37 @@
+{
+  "job": "reviewer",
+  "started_at": "2026-12-30T19:00:00Z",
+  "finished_at": "2026-12-30T19:01:00Z",
+  "model": "claude-sonnet-5-6",
+  "reviewed": [
+    {"id": "malwaremustdie-linux-vc2-iot-botnet-2026-12", "verdict": "passed", "note": "Matches the MalwareMustDie post; CVE-2026-128988 matches the CVE Program record."},
+    {"id": "slovenia-nlb-gorenjska-banka-restrict-access-abroad-2026-12", "verdict": "passed", "note": "Matches the Gorenjska banka notice and Monitor; no NLB notice was found beyond what Monitor quotes."},
+    {"id": "slovakia-nbs-cash-at-home-advice-cyberattacks-2026-12", "verdict": "corrected", "note": "Startitup answered 403: removed with its sentence; status confirmed to developing; correction file added."}
+  ],
+  "searches": [
+    "NLB začasno omejen dostop do NLB Klik iz nekaterih držav kibernetski napadi december 2026",
+    "NBS odporúča mať doma hotovosť kybernetické útoky Národná banka Slovenska december 2026",
+    "NLB omejili dostop do spletne banke iz tujine zaradi kibernetskih napadov 30. december 2026 obvestilo"
+  ],
+  "pages_read": [
+    {"url": "https://blog.malwaremustdie.org/2026/12/mmd-074-2026-linuxvc2-yet-another-elf.html", "title": "MalwareMustDie on Linux/VC2", "used_in": "malwaremustdie-linux-vc2-iot-botnet-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-128988", "title": "CVE Program record CVE-2026-128988", "used_in": "malwaremustdie-linux-vc2-iot-botnet-2026-12"},
+    {"url": "https://www.gbkr.si/preventivne-omejitve-nekaterih-digitalnih-storitev-v-casu-novoletnih-praznikov/", "title": "Gorenjska banka notice", "used_in": "slovenia-nlb-gorenjska-banka-restrict-access-abroad-2026-12"},
+    {"url": "https://www.monitor.si/novica/nlb-in-gorenjska-banka-omejili-dostop-iz-tujine/255056/", "title": "Monitor on NLB and Gorenjska banka", "used_in": "slovenia-nlb-gorenjska-banka-restrict-access-abroad-2026-12"},
+    {"url": "https://n1info.si/magazin/digitalno/imate-tezave-z-delovanjem-klika-nlb-pojasnjuje-zakaj/", "title": "N1 on an earlier NLB Klik fault (10 December)", "used_in": ""},
+    {"url": "https://napalete.sk/kyberneticke-utoky-pribudaju-nbs-radi-mat-doma-hotovost/", "title": "napalete.sk on NBS cash advice", "used_in": "slovakia-nbs-cash-at-home-advice-cyberattacks-2026-12"},
+    {"url": "https://www.techbyte.sk/2026/12/slovakom-radia-vybrat-hotovost-hackeri-naburali-banky-urady/", "title": "Techbyte on cash advice and bank attacks", "used_in": "slovakia-nbs-cash-at-home-advice-cyberattacks-2026-12"},
+    {"url": "https://www.ta3.com/slovensko/clanok/1090543/hrozia-vypadky-platieb-aj-na-slovensku-po-utokoch-v-polsku-a-cesku-nbs-odporuca-mat-hotovost", "title": "TA3 on NBS cash advice", "used_in": ""}
+  ],
+  "added": [],
+  "updated": ["slovakia-nbs-cash-at-home-advice-cyberattacks-2026-12"],
+  "skipped": [],
+  "open_leads": [
+    {"title": "Build check fails on wall-street-cibr-cyber-stocks-record-high-2026-12-30", "url": "", "note": "figure-no-evidence: 6.29% in its summary has no evidence quote. Not in this reviewer's assignment, so not changed.", "priority": "high"}
+  ],
+  "failed_sites": [
+    "www.startitup.sk (403)",
+    "dennikn.sk (403)"
+  ],
+  "notes": "node scripts/build.mjs --check failed with 1 error, in an event outside this assignment (wall-street-cibr-cyber-stocks-record-high-2026-12-30). The three assigned events passed validate.mjs or had no quality problems. One earlier worker-guard refusal: a shell loop with a variable inside double quotes; the commands were then run one by one. started_at and finished_at are approximate to the minute."
+}

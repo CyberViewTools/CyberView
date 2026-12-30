@@ -1,0 +1,34 @@
+{
+  "job": "review-r1",
+  "started_at": "2026-12-30T22:20:00Z",
+  "finished_at": "2026-12-30T22:25:51Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "reviewed": [
+    {"id": "allen-county-water-district-payment-processor-incident-2026-12", "verdict": "passed", "note": "Matches the WNKY article."},
+    {"id": "linux-kernel-confusedtcp-memory-corruption-cve-2026-157840", "verdict": "passed", "note": "Matches the CVE record, researcher page, oss-sec, Debian tracker and Borns blog. Remaining warning: the Debian tracker page has no publication day."},
+    {"id": "mailcow-sogo-file-read-exploited-2026-12b-2026-12", "verdict": "passed", "note": "Matches mailcow, SOGo, SecurityOnline, the CVE record and Orca Security."}
+  ],
+  "pages_read": [
+    {"url": "https://www.wnky.com/allen-county-water-district-impacted-by-reported-cybersecurity-incident/", "title": "WNKY: Allen County Water District", "used_in": "allen-county-water-district-payment-processor-incident-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-157840", "title": "CVE Program record CVE-2026-157840", "used_in": "linux-kernel-confusedtcp-memory-corruption-cve-2026-157840"},
+    {"url": "https://agus.red/ConfusedTCP", "title": "ConfusedTCP", "used_in": "linux-kernel-confusedtcp-memory-corruption-cve-2026-157840"},
+    {"url": "https://seclists.org/oss-sec/2026/q4/1386", "title": "oss-security 1386", "used_in": "linux-kernel-confusedtcp-memory-corruption-cve-2026-157840"},
+    {"url": "https://seclists.org/oss-sec/2026/q4/1388", "title": "oss-security 1388", "used_in": "linux-kernel-confusedtcp-memory-corruption-cve-2026-157840"},
+    {"url": "https://security-tracker.debian.org/tracker/CVE-2026-157840", "title": "Debian security tracker", "used_in": "linux-kernel-confusedtcp-memory-corruption-cve-2026-157840"},
+    {"url": "https://borncity.com/blog/2026/12/30/confusedtcp-linux-tcp-ip-luecke-cve-2026-157840/", "title": "Borns IT- und Windows-Blog", "used_in": "linux-kernel-confusedtcp-memory-corruption-cve-2026-157840"},
+    {"url": "https://mailcow.email/posts/2026/release-2026-12/", "title": "mailcow release 2026-12", "used_in": "mailcow-sogo-file-read-exploited-2026-12b-2026-12"},
+    {"url": "https://www.sogo.nu/news/2026/sogo-v51215-released.html", "title": "SOGo 5.12.15 released", "used_in": "mailcow-sogo-file-read-exploited-2026-12b-2026-12"},
+    {"url": "https://securityonline.info/mailcow-sogo-file-read-exploited/", "title": "SecurityOnline: mailcow SOGo", "used_in": "mailcow-sogo-file-read-exploited-2026-12b-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160795", "title": "CVE Program record CVE-2026-160795", "used_in": "mailcow-sogo-file-read-exploited-2026-12b-2026-12"},
+    {"url": "https://orca.security/resources/blog/actively-exploited-sogo-flaw-in-mailcow-exposes-every-mailbox-on-the-server-cve-2026-160795/", "title": "Orca Security: SOGo flaw", "used_in": "mailcow-sogo-file-read-exploited-2026-12b-2026-12"}
+  ],
+  "added": [],
+  "updated": [],
+  "skipped": [],
+  "open_leads": [
+    {"title": "Build check fails on mercado-libre-stolen-card-fraud-43-charged-2026-12", "url": "", "note": "figure-no-evidence: 'more than 100 million' in the summary is in no evidence quote. Not in this reviewer's assignment, so left unchanged.", "priority": "high"}
+  ],
+  "failed_sites": [],
+  "notes": "The worker guard refused one first call (a shell loop with variable expansion); the same listed scripts were then run one by one without expansion. The www.cve.org page for CVE-2026-157840 loaded empty; the CVE Program API record was read instead. node scripts/build.mjs --check failed on one error in an event outside this assignment (see open_leads); no error was reported for the three assigned events in the visible output, and validate.mjs showed only the Debian source-published-partial warning."
+}

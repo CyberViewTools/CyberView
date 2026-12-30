@@ -1,0 +1,31 @@
+{
+  "job": "review-r1",
+  "started_at": "2026-12-30T02:22:00Z",
+  "finished_at": "2026-12-30T02:25:00Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "reviewed": [
+    {"id": "nginx-proxy-manager-cve-2025-71507-dns-credentials-logs", "verdict": "corrected", "note": "date: date note now says the CVE record gives 1 February 2025 as its public date"},
+    {"id": "sqlbot-embedded-app-authorization-cve-2026-161584", "verdict": "passed", "note": "Matches CVE record and researcher write-up; possible-duplicate flag is a separate flaw (CVE-2026-161585)"},
+    {"id": "wps-hide-login-missing-authorization-cve-2026-162298-2026-12", "verdict": "passed", "note": "Matches VulnCheck, CVE record and WordPress.org; the '+' in 2+ million is the source's own wording"},
+    {"id": "yuanta-oneapi-weak-encryption-cve-2026-162317-2026-12", "verdict": "passed", "note": "Matches both TWCERT/CC advisories and the CVE record"}
+  ],
+  "pages_read": [
+    {"url": "https://www.vulncheck.com/advisories/nginx-proxy-manager-before-2.15.0-dns-credential-exposure-via-startup-command-logging", "title": "VulnCheck: Nginx Proxy Manager advisory", "used_in": "nginx-proxy-manager-cve-2025-71507-dns-credentials-logs"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2025-71507", "title": "CVE-2025-71507 record", "used_in": "nginx-proxy-manager-cve-2025-71507-dns-credentials-logs"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-161584", "title": "CVE-2026-161584 record", "used_in": "sqlbot-embedded-app-authorization-cve-2026-161584"},
+    {"url": "https://gist.github.com/sqx1950059869-star/4f283fbbce94244cdedfce0940667941", "title": "Researcher's SQLBot write-up", "used_in": "sqlbot-embedded-app-authorization-cve-2026-161584"},
+    {"url": "https://www.vulncheck.com/advisories/wps-hide-login-1.9.13-before-1.9.24-missing-authorization-via-dismiss-admin-notice", "title": "VulnCheck: WPS Hide Login advisory", "used_in": "wps-hide-login-missing-authorization-cve-2026-162298-2026-12"},
+    {"url": "https://wordpress.org/plugins/wps-hide-login/", "title": "WPS Hide Login plugin page", "used_in": "wps-hide-login-missing-authorization-cve-2026-162298-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-162298", "title": "CVE-2026-162298 record", "used_in": "wps-hide-login-missing-authorization-cve-2026-162298-2026-12"},
+    {"url": "https://www.twcert.org.tw/tw/cp-132-11709-f0c00-1.html", "title": "TWCERT/CC advisory TVN-202612016", "used_in": "yuanta-oneapi-weak-encryption-cve-2026-162317-2026-12"},
+    {"url": "https://www.twcert.org.tw/en/cp-139-11710-dd857-2.html", "title": "TWCERT/CC English advisory", "used_in": "yuanta-oneapi-weak-encryption-cve-2026-162317-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-162317", "title": "CVE-2026-162317 record", "used_in": "yuanta-oneapi-weak-encryption-cve-2026-162317-2026-12"}
+  ],
+  "added": [],
+  "updated": ["nginx-proxy-manager-cve-2025-71507-dns-credentials-logs"],
+  "skipped": [],
+  "open_leads": [],
+  "failed_sites": [],
+  "notes": "One worker-guard refusal: a loop using variable expansion in the first command; replaced with one plain node command per event. build.mjs --check failed on one event outside this assignment: events/2026-12/fortinet-uruguay-48-million-attack-attempts-2026-12.json (figure-no-evidence: 48.2 million in title is in no evidence quote). Not edited; no build error named an assigned event in the output seen."
+}

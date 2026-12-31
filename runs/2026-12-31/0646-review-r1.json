@@ -1,0 +1,28 @@
+{
+  "job": "review-r1",
+  "started_at": "2026-12-31T06:44:43Z",
+  "finished_at": "2026-12-31T06:46:18Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "reviewed": [
+    {"id": "node-fetch-redirect-dos-cve-2022-51037", "verdict": "passed", "note": "Versions, redirect paths, dates, CISA proof of concept note and npm latest 3.3.2 match. The source-published-partial flag is the npm registry page."},
+    {"id": "plusnet-cologne-unauthorized-access-customer-data-stolen-2026-12", "verdict": "corrected", "note": "Stronger than the source: added Plusnet's statement that it has no confirmed findings that customer or partner IT systems were compromised; correction file added."},
+    {"id": "obihiro-it-firm-suspected-north-korean-it-workers-2026-12", "verdict": "passed", "note": "Matches the Nikkei opening, Newsis and Herald Business; single_source holds."}
+  ],
+  "pages_read": [
+    {"url": "https://www.vulncheck.com/advisories/node-fetch-3.0.0-through-3.3.2-denial-of-service-via-redirect-handling", "title": "VulnCheck advisory on node-fetch", "used_in": "node-fetch-redirect-dos-cve-2022-51037"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2022-51037", "title": "CVE Program record CVE-2022-51037", "used_in": "node-fetch-redirect-dos-cve-2022-51037"},
+    {"url": "https://registry.npmjs.org/node-fetch/latest", "title": "npm registry: node-fetch latest", "used_in": "node-fetch-redirect-dos-cve-2022-51037"},
+    {"url": "https://www.plusnet.de/blog/2026/12/aktueller-sicherheitsvorfall", "title": "Plusnet security incident notice", "used_in": "plusnet-cologne-unauthorized-access-customer-data-stolen-2026-12"},
+    {"url": "https://borncity.com/blog/2026/12/27/sicherheitsvorfall-datenabfluss-bei-plusnet/", "title": "Borns IT blog on the Plusnet incident", "used_in": "plusnet-cologne-unauthorized-access-customer-data-stolen-2026-12"},
+    {"url": "https://www.newsis.com/view/NISX20261230_0003928729", "title": "Newsis on the Nikkei report", "used_in": "obihiro-it-firm-suspected-north-korean-it-workers-2026-12"},
+    {"url": "https://biz.heraldcorp.com/article/10984212", "title": "Herald Business on the Nikkei report", "used_in": "obihiro-it-firm-suspected-north-korean-it-workers-2026-12"},
+    {"url": "https://www.nikkei.com/article/DGXZQOUE2540X0V21C26A1000000/", "title": "Nikkei report, public opening only", "used_in": "obihiro-it-firm-suspected-north-korean-it-workers-2026-12"}
+  ],
+  "added": [],
+  "updated": ["plusnet-cologne-unauthorized-access-customer-data-stolen-2026-12"],
+  "skipped": [],
+  "open_leads": [],
+  "failed_sites": [],
+  "notes": "No guard refusals. build.mjs --check passed (hygiene warnings on other events only)."
+}

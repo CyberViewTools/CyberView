@@ -1,13 +1,13 @@
 {
   "date": "2026-12-30",
-  "date_note": "The day Datadog sent its notice to a partner, as reported by The Information and relayed by Reuters; the report says the access was earlier that week and gives no day.",
+  "date_note": "The day Datadog sent a security notice to at least one partner, as The Information reported and Reuters relayed (via SiliconANGLE); the day of the access is not given.",
   "category": "incident",
   "severity": 2,
-  "status": "developing",
-  "title": "Datadog system reportedly breached, exposing a partner's API keys, The Information reports",
-  "summary": "An unauthorized party accessed a Datadog system earlier in the week, The Information reported, citing Datadog's 30 December notice to a partner, Reuters says. According to the report, a stored application key was used to reach the partner's API keys, organization settings and user contacts, including names and email addresses. Datadog removed the access, blocked IP addresses and found no evidence accounts were changed, the report says. Datadog did not immediately comment to Reuters.",
-  "plain": "Datadog, an enterprise software firm, was reportedly hacked. A report says a partner's access keys and contact details were exposed.",
-  "exec": "A reported Datadog breach exposed a partner's API keys and user contact details, according to The Information, relayed by Reuters.",
+  "status": "confirmed",
+  "title": "Datadog confirms leaked employee credentials affected some partner accounts",
+  "summary": "Datadog says it notified a small number of partners of an issue affecting some Partner Network accounts after an employee's credentials leaked, Reuters reported. Datadog says the issue is remediated and no other systems or customers were affected. Citing a 30 December notice to a partner, The Information reported that an unauthorized party used a stored application key to reach the partner's API keys, organization settings, and users' names and email addresses.",
+  "plain": "Datadog, an enterprise software firm, says an employee's leaked login details led to a problem affecting some partner accounts. It says the issue is fixed.",
+  "exec": "Datadog says leaked employee credentials affected some partner accounts; The Information reports a partner's API keys were reached.",
   "action": "General advice: if you use Datadog, review where API and application keys are stored, rotate any that may be exposed and check audit logs for unfamiliar use.",
   "org": "Datadog",
   "actor": "",
@@ -17,7 +17,8 @@
   ],
   "tags": [
     "data-breach",
-    "cloud"
+    "cloud",
+    "identity"
   ],
   "cves": [],
   "sectors": {
@@ -38,8 +39,8 @@
   "geo_basis": "Datadog's headquarters in New York City",
   "validation": {
     "state": "single_source",
-    "checked_at": "2026-12-31T18:27:18Z",
-    "note": "Reuters (via WKZO) and Yahoo Finance (via AOL) both relay The Information's one report, so it counts as a single source. No Datadog public statement has been read."
+    "checked_at": "2026-12-31T23:11:56Z",
+    "note": "Datadog's spokesperson statement is quoted by Reuters (via WKZO) and relayed by SiliconANGLE, which is one wire account; the technical details come from The Information's one report. No notice on Datadog's own site was read."
   },
   "source_tier": "established",
   "sources": [
@@ -50,15 +51,26 @@
       "read_depth": "full"
     },
     {
+      "name": "SiliconANGLE",
+      "url": "https://siliconangle.com/2026/12/31/datadog-confirms-leaked-employee-credentials-gave-hackers-access-to-partner-accounts/",
+      "published": "2026-12-31",
+      "read_depth": "full"
+    },
+    {
       "name": "Yahoo Finance (via AOL)",
       "url": "https://www.aol.com/articles/datadog-stock-hit-reported-breach-190936000.html",
       "published": "2026-12-31",
       "read_depth": "full"
     }
   ],
-  "evidence": [],
+  "evidence": [
+    {
+      "url": "https://siliconangle.com/2026/12/31/datadog-confirms-leaked-employee-credentials-gave-hackers-access-to-partner-accounts/",
+      "quote": "Datadog sent a security notice about the incident to at least one partner on Wednesday."
+    }
+  ],
   "first_seen": "2026-12-31T18:27:18Z",
-  "updated_at": "2026-12-31T20:29:54Z",
+  "updated_at": "2026-12-31T23:11:56Z",
   "review": {
     "state": "corrected",
     "at": "2026-12-31T20:30:00Z",

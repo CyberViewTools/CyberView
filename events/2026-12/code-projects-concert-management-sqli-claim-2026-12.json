@@ -1,5 +1,5 @@
 {
-  "title": "Claim: SQL injection flaws in Concert Management System 1.0, with exploits public",
+  "title": "Claim: SQL injection and missing authentication flaws in Concert Management System 1.0, with exploits public",
   "date": "2026-12-31",
   "date_note": "The day the CVE records were published; they give no earlier disclosure day.",
   "category": "vuln",
@@ -17,19 +17,21 @@
     "basis": "inferred"
   },
   "pin_type": "none",
-  "summary": "CVE Program records report SQL injection flaws in code-projects Concert Management System 1.0: CVE-2026-162955 in viewvendor.php and CVE-2026-162953 in login_check.php. According to the records, both can be attacked remotely and exploit code has been made public.",
-  "plain": "Public CVE records say a concert management web program has two flaws that could let outsiders tamper with its database, and that attack code is public.",
-  "exec": "Anyone running this web application should know that CVE records report public exploit code for two flaws in it.",
-  "action": "General advice: if you run code-projects Concert Management System 1.0, limit who can reach it, especially login_check.php and viewvendor.php, and watch for unexpected database queries.",
+  "summary": "CVE Program records report flaws in code-projects Concert Management System 1.0: SQL injection in viewvendor.php (CVE-2026-162955) and login_check.php (CVE-2026-162953), and missing authentication in managerhome.php (CVE-2026-162954). According to the records, all can be attacked remotely and exploit code has been made public.",
+  "plain": "Public CVE records say a concert management web program has three flaws that outsiders could attack over a network, and that attack code is public.",
+  "exec": "Anyone running this web application should know that CVE records report public exploit code for three flaws in it.",
+  "action": "General advice: if you run code-projects Concert Management System 1.0, limit who can reach it, especially login_check.php, viewvendor.php and managerhome.php, and watch for unexpected access or database queries.",
   "products": [
     "Concert Management System 1.0"
   ],
   "attack": [
-    "SQL injection"
+    "SQL injection",
+    "Missing authentication"
   ],
   "cves": [
     "CVE-2026-162955",
-    "CVE-2026-162953"
+    "CVE-2026-162953",
+    "CVE-2026-162954"
   ],
   "tags": [
     "poc-public"
@@ -44,16 +46,21 @@
       "name": "CVE Program",
       "url": "https://www.cve.org/CVERecord?id=CVE-2026-162953",
       "published": "2026-12-31"
+    },
+    {
+      "name": "CVE Program",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-162954",
+      "published": "2026-12-31"
     }
   ],
   "source_tier": "established",
   "validation": {
     "state": "unconfirmed_claim",
-    "checked_at": "2026-12-31T22:09:24Z",
-    "note": "Only the CVE Program records were read; two searches found no vendor statement or second source."
+    "checked_at": "2026-12-31T23:11:15Z",
+    "note": "Only the CVE Program records were read; searches found no vendor statement or second source."
   },
   "first_seen": "2026-12-31T22:09:24Z",
-  "updated_at": "2026-12-31T22:19:45Z",
+  "updated_at": "2026-12-31T23:11:15Z",
   "review": {
     "state": "passed",
     "at": "2026-12-31T22:17:00Z",

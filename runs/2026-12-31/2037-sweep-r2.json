@@ -1,0 +1,74 @@
+{
+  "job": "sweep-r2",
+  "started_at": "2026-12-31T20:37:24Z",
+  "finished_at": "2026-12-31T20:39:17Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "CVE-2026-161207 Net::Config libnet 3.19 .libnetrc set-gid advisory",
+    "libnet 3.19 Perl security fix Net::Config set-gid oss-security CPANSec",
+    "CVE-2026-162946 ffmpeg_mcp radzevich command injection run_ffmpeg_command",
+    "radzevich ffmpeg_mcp MCP server OS command injection advisory",
+    "Handala hackers Israeli Air Force female F-16 pilot images published claim",
+    "هکرهای حنظله خلبان زن اف-۱۶ اسرائیل تصاویر منتشر کردند"
+  ],
+  "pages_read": [
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-161207",
+      "title": "CVE Program record CVE-2026-161207",
+      "used_in": "perl-libnet-tls-plaintext-cve-2026-160809-2026-12"
+    },
+    {
+      "url": "https://metacpan.org/release/SHAY/libnet-3.19/changes",
+      "title": "libnet 3.19 release notes",
+      "used_in": "perl-libnet-tls-plaintext-cve-2026-160809-2026-12"
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-160809",
+      "title": "CVE Program record CVE-2026-160809",
+      "used_in": "perl-libnet-tls-plaintext-cve-2026-160809-2026-12"
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-160808",
+      "title": "CVE Program record CVE-2026-160808",
+      "used_in": "perl-libnet-tls-plaintext-cve-2026-160809-2026-12"
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-162946",
+      "title": "CVE Program record CVE-2026-162946",
+      "used_in": "ffmpeg-mcp-command-injection-cve-2026-162946-2026-12"
+    },
+    {
+      "url": "https://www.islamicinvitationturkey.com/handala-hacking-group-publishes-female-f-16-pilot-s/",
+      "title": "Handala Hacking Group Publishes Female F-16 Pilot's Images and Deployment Information",
+      "used_in": ""
+    }
+  ],
+  "added": [
+    "perl-libnet-net-config-set-gid-cve-2026-161207-2026-12",
+    "ffmpeg-mcp-command-injection-cve-2026-162946-2026-12"
+  ],
+  "updated": [
+    "perl-libnet-tls-plaintext-cve-2026-160809-2026-12"
+  ],
+  "skipped": [
+    {
+      "title": "Handala Hacking Group Publishes Female F-16 Pilot's Images and Deployment Information",
+      "url": "https://www.islamicinvitationturkey.com/handala-hacking-group-publishes-female-f-16-pilot-s/",
+      "reason": "could not confirm: the one page names no air force or organization and two searches found no second source"
+    }
+  ],
+  "open_leads": [
+    {
+      "title": "Handala claim of access to F-16 pilots' private information (story 8b47300f)",
+      "url": "https://www.islamicinvitationturkey.com/handala-hacking-group-publishes-female-f-16-pilot-s/",
+      "note": "One source, which names no air force or organization. Needs a second publisher that says whose pilots and what was accessed.",
+      "priority": 3
+    }
+  ],
+  "failed_sites": [
+    "https://github.com/radzevich/ffmpeg_mcp/issues/2 (403, not retried)"
+  ],
+  "notes": "perl-libnet-net-config-set-gid-cve-2026-161207-2026-12 is marked duplicate_of the libnet 3.19 TLS record (same release), which now carries the Net::Config flaw. For the reviewer: validate warns that the TLS record shares the release notes page with perl-net-smtp-esmtp-parameter-injection-cve-2026-160810, written outside this batch and left unchanged; it may belong in the same record. The worker guard refused a 'sed' command (docs/schema.md was read with the Read tool) and a command with redirection (only a clock check, not repeated in that form).",
+  "worker_role": "researcher-deep",
+  "worker_model": "sonnet"
+}

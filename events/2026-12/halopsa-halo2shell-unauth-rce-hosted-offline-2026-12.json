@@ -3,19 +3,19 @@
   "occurred_at": "2026-12-27T22:37:00Z",
   "time_basis": "occurred",
   "first_seen": "2026-12-28T05:55:17Z",
-  "updated_at": "2026-12-30T14:45:55Z",
+  "updated_at": "2026-12-31T02:08:52Z",
   "category": "vuln",
   "title": "HaloPSA flaw now exploited on some unpatched self-hosted servers, Halo says; hosted service patched",
-  "summary": "Halo patched hosted HaloPSA after taking it offline on 27 December, reporting no compromise evidence there but exploitation on some unpatched self-hosted instances; it advises self-hosted checks, some reaching back to 1 November. Huntress says the public exploit needs no login and can run programs; it saw exploitation from 08:47 UTC on 28 December. CVE-2026-160777 affects versions prior to 2.250.115, beta builds prior to 2.264.9. NCSC-NL lists another fixed flaw, CVE-2026-160778, not known exploited.",
+  "summary": "Halo patched hosted HaloPSA, reporting no compromise evidence there but exploitation of some unpatched self-hosted instances. Huntress says the public exploit needs no login and can run programs. Lupovis reports AI-assisted ticket abuse on 3 December, without evidence of Halo2Shell knowledge; The Hacker News reports a separate crew targeting HaloPSA to mine Monero. CVE-2026-160777 affects versions prior to 2.250.115, beta builds prior to 2.264.9; NCSC-NL says CVE-2026-160778, also fixed, isn't known exploited.",
   "plain": "Halo says attackers have now exploited its HaloPSA software on some self-run servers that were not patched. Its own hosted service is patched, and Halo says it shows no evidence of compromise.",
   "exec": "Halo says some unpatched self-hosted HaloPSA servers have been exploited. Huntress says the public exploit needs no login and can run programs on the server.",
-  "action": "Halo says all self-hosted customers should run its checks, regardless of when they patched; some queries start at 1 November 2026. Keep unpatched servers offline, preserve logs, isolate suspect ones. Its SQL account should lack sysadmin; disable xp_cmdshell.",
+  "action": "Halo says all self-hosted customers should run its checks, regardless of when they patched; keep unpatched servers offline, preserve logs, isolate suspect ones, disable xp_cmdshell. Lupovis advises searching tickets since 1 December for 'numa' or 'authorized assessment'.",
   "severity": 3,
   "status": "confirmed",
   "validation": {
     "state": "corroborated",
     "checked_at": "2026-12-28T20:41:08Z",
-    "note": "Halo Service Solutions status page and Huntress each state that the flaw has been exploited; Halo's page also confirms the patching of hosted instances. The NCSC-NL advisory relays Halo's exploitation report and lists the second flaw."
+    "note": "Halo Service Solutions status page and Huntress each state that the flaw has been exploited; Halo's page also confirms the patching of hosted instances. The NCSC-NL advisory relays Halo's exploitation report and lists the second flaw. The 3 December ticket activity rests on Lupovis research, and the miner targeting on The Hacker News."
   },
   "source_tier": "primary",
   "sources": [
@@ -70,6 +70,18 @@
       "name": "NCSC-NL",
       "url": "https://advisories.ncsc.nl/2026/ncsc-2026-0602.html",
       "published": "2026-12-29",
+      "read_depth": "full"
+    },
+    {
+      "name": "Lupovis",
+      "url": "https://www.lupovis.io/blog/halo2shell-numa-anonymous-tickets-24-days-before",
+      "published": "2026-12-28",
+      "read_depth": "full"
+    },
+    {
+      "name": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/ai-assisted-hackers-abused-halopsa.html",
+      "published": "2026-12-31",
       "read_depth": "full"
     }
   ],

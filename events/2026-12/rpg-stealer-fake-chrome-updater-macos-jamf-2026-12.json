@@ -1,0 +1,50 @@
+{
+ "title": "Jamf details RPG Stealer, a Mac infostealer disguised as a Chrome updater",
+ "date": "2026-12-29",
+ "date_note": "The day Jamf Threat Labs published its research.",
+ "category": "report",
+ "severity": 2,
+ "org": "Jamf Threat Labs",
+ "country": "",
+ "place": "",
+ "lat": null,
+ "lng": null,
+ "geo_basis": "Malware research; no victim location stated",
+ "pin_type": "none",
+ "sectors": {"values": ["individuals"], "basis": "inferred"},
+ "surface": {"value": "endpoint", "basis": "stated"},
+ "actor": "",
+ "summary": "Jamf Threat Labs describes RPG Stealer, a macOS infostealer and remote access tool disguised as a Chrome updater, delivered through a command victims are told to paste into Terminal. According to Jamf, it steals browser data, keychain files and crypto wallet data, and shows fake Ledger and Trezor windows asking for the 24-word recovery phrase. Jamf says Apple has revoked the Developer ID that signed it.",
+ "plain": "Jamf researchers found Mac malware posing as a Chrome update that steals saved browser data and asks crypto wallet users for their recovery phrase.",
+ "exec": "According to Jamf, the malware takes browser, keychain and crypto wallet data from Macs and gives its operator remote access.",
+ "action": "Jamf says a hardware wallet never needs its recovery phrase typed into a desktop app, so treat such a window as a sign of compromise.",
+ "attack": ["infostealer", "social engineering"],
+ "products": ["macOS", "Google Chrome", "Ledger Live", "Trezor Suite"],
+ "tags": ["malware"],
+ "cves": [],
+ "sources": [
+  {"name": "Jamf Threat Labs", "url": "https://www.jamf.com/blog/rpg-stealer-signed-macos-stealer/", "published": "2026-12-29"},
+  {"name": "Digital Today", "url": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=726781", "published": "2026-12-31"}
+ ],
+ "evidence": [
+  {"url": "https://www.jamf.com/blog/rpg-stealer-signed-macos-stealer/", "quote": "asks for the 24-word phrase"}
+ ],
+ "report": {
+  "publisher": "Jamf",
+  "publisher_type": "vendor",
+  "published": "2026-12-29",
+  "key_findings": [
+   "RPG Stealer is a Developer ID-signed macOS infostealer and remote access tool disguised as a Chrome updater.",
+   "Fake Ledger and Trezor windows ask for the 24-word recovery phrase.",
+   "Apple has revoked the Developer ID that signed it."
+  ],
+  "recommendations": ["Treat a desktop window asking for a hardware wallet recovery phrase as a sign of compromise."],
+  "read_depth": "summary",
+  "url": "https://www.jamf.com/blog/rpg-stealer-signed-macos-stealer/"
+ },
+ "source_tier": "primary",
+ "validation": {"state": "corroborated", "checked_at": "2026-12-31T04:47:05Z", "note": "Jamf Threat Labs' own research page is the primary source; Digital Today relays it."},
+ "duplicate_of": "jamf-rpg-stealer-fake-chrome-update-macos-2026-12",
+ "first_seen": "2026-12-31T04:47:05Z",
+ "updated_at": "2026-12-31T04:47:05Z"
+}

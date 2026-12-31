@@ -1,0 +1,36 @@
+{
+ "title": "Claim: SlowMist reports a flash loan attack on WhaleBit",
+ "date": "2026-12-31",
+ "date_note": "PANews's report is dated 31 December and gives no separate day for the attack.",
+ "category": "incident",
+ "severity": 1,
+ "status": "claimed",
+ "org": "WhaleBit",
+ "country": "",
+ "place": "",
+ "lat": null,
+ "lng": null,
+ "geo_basis": "On-chain exploit; no organization location stated",
+ "pin_type": "none",
+ "sectors": {"values": ["financial-services"], "basis": "inferred"},
+ "surface": {"value": "unknown", "basis": "inferred"},
+ "actor": "",
+ "summary": "According to SlowMist monitoring, reported by PANews, WhaleBit was attacked and lost about 103,000 US dollars. PANews reports that the attacker exploited a flaw in the contract's redeem function, using a flash loan to manipulate liquidity pool reserves and the spot oracle price. With no minimum output or slippage protection, the attacker burned a small number of ERC1155 tokens and drained the contract's balance in one transaction.",
+ "plain": "A security firm, SlowMist, reports that an attacker used a flash loan to take about 103,000 US dollars from a WhaleBit crypto contract.",
+ "exec": "SlowMist's finding, reported by PANews, is that a contract flaw let a flash-loan attacker drain funds in one transaction.",
+ "action": "General advice: contracts that pay out on redemption should not rely on live pool reserves for prices and should enforce a minimum output amount.",
+ "attack": ["flash loan", "smart contract exploit"],
+ "products": ["WhaleBit"],
+ "tags": [],
+ "cves": [],
+ "sources": [
+  {"name": "PANews", "url": "https://www.panewslab.com/zh/articles/01a2ca42-dfa1-76f4-a399-a0ee49b75322", "published": "2026-12-31"}
+ ],
+ "evidence": [
+  {"url": "https://www.panewslab.com/zh/articles/01a2ca42-dfa1-76f4-a399-a0ee49b75322", "quote": "PANews 12月31日消息，据SlowMist监测，WhaleBit遭遇攻击，损失约10.3万美元。"}
+ ],
+ "source_tier": "established",
+ "validation": {"state": "unconfirmed_claim", "checked_at": "2026-12-31T04:47:05Z", "note": "Only PANews's report of SlowMist's monitoring was read; no statement from the project was found. Two searches found no second source."},
+ "first_seen": "2026-12-31T04:47:05Z",
+ "updated_at": "2026-12-31T04:47:05Z"
+}

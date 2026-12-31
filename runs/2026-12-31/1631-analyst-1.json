@@ -1,0 +1,35 @@
+{
+  "job": "analyst-1",
+  "started_at": "2026-12-31T16:30:02Z",
+  "finished_at": "2026-12-31T16:32:32Z",
+  "model": "claude-opus-5-6",
+  "searches": [
+    "Apple security content iOS 27.3.1 CVE-2026-132519 CVE-2026-113897 WebKit",
+    "CVE-2026-132519 WebKit iOS 27.2.1 exploit analysis JavaScriptCore out-of-bounds write researchers",
+    "CVE-2026-113897 WebKit sandbox escape Safari iOS 27.2 \"removing the vulnerable code\" analysis"
+  ],
+  "pages_read": [
+    { "url": "https://www.iverify.com/blog/attackers-build-d0wnp0ur-ios-27-exploit-kit", "title": "iVerify on the d0wnp0ur iOS 27 exploit kit", "used_in": "CVE-2026-132519, CVE-2026-113897" },
+    { "url": "https://blog.report-uri.com/discovering-d0wnp0ur-a-new-ios-27-exploit-kit-in-the-wild/", "title": "Report URI on discovering d0wnp0ur", "used_in": "CVE-2026-132519, CVE-2026-113897" },
+    { "url": "https://wmbdradio.com/2026/12/31/hackers-race-to-weaponize-recently-discovered-ios-vulnerabilities-researchers-say/", "title": "Reuters via WMBD", "used_in": "CVE-2026-132519, CVE-2026-113897" },
+    { "url": "https://support.apple.com/en-us/150141", "title": "About the security content of iOS 27.3 and iPadOS 27.3", "used_in": "CVE-2026-132519" },
+    { "url": "https://support.apple.com/en-us/150142", "title": "About the security content of iPadOS 26.7.4", "used_in": "CVE-2026-132519, CVE-2026-113897" },
+    { "url": "https://support.apple.com/en-us/150143", "title": "About the security content of macOS Golden Gate 27.3", "used_in": "CVE-2026-132519" },
+    { "url": "https://support.apple.com/en-us/150148", "title": "About the security content of visionOS 27.3", "used_in": "CVE-2026-132519" },
+    { "url": "https://support.apple.com/en-us/150281", "title": "About the security content of iOS 27.3.1 and iPadOS 27.3.1", "used_in": "CVE-2026-132519" },
+    { "url": "https://support.apple.com/en-us/149230", "title": "About the security content of iOS 27.2 and iPadOS 27.2", "used_in": "CVE-2026-113897" },
+    { "url": "https://support.apple.com/en-us/149526", "title": "About the security content of visionOS 27.2", "used_in": "CVE-2026-113897" },
+    { "url": "https://cveawg.mitre.org/api/cve/CVE-2026-132519", "title": "CVE record CVE-2026-132519", "used_in": "CVE-2026-132519" },
+    { "url": "https://cveawg.mitre.org/api/cve/CVE-2026-113897", "title": "CVE record CVE-2026-113897", "used_in": "CVE-2026-113897" }
+  ],
+  "added": ["CVE-2026-132519", "CVE-2026-113897"],
+  "updated": [],
+  "skipped": [],
+  "open_leads": [
+    { "title": "CISA catalogue: CVE-2026-132519 and CVE-2026-113897", "url": "https://www.iverify.com/blog/attackers-build-d0wnp0ur-ios-27-exploit-kit", "note": "Neither CVE is in the exploited-flaw data on file as of this run. Recheck, and update both analyses if CISA adds them or iVerify confirms theft from a device.", "priority": "high" },
+    { "title": "Event iverify-d0wnp0ur-ios-exploit-development-reuters-2026-12: which release fixes which flaw", "url": "https://support.apple.com/en-us/149230", "note": "The event says fixes are in iOS 27.3 and 27.3.1. Apple lists CVE-2026-113897 as fixed in 27.2 (October 26) and CVE-2026-132519 in 27.3 (December 14); the 27.3.1 advisory lists neither. The advice to install 27.3.1 still stands. This job may not edit events.", "priority": "medium" },
+    { "title": "Apple iOS 27.3.1: CVE-2026-145459 in MobileBackup, possibly exploited", "url": "https://support.apple.com/en-us/150281", "note": "Apple says it may have been exploited in a targeted attack on versions before iOS 27.3. Check it is on file and has an analysis; not looked up in this run.", "priority": "medium" }
+  ],
+  "failed_sites": [],
+  "notes": "Refused by the worker guard and not retried: node scripts/analyst.mjs check (not on the worker script list), so the final analysis check asked for in the assignment was NOT run; the files were written to the limits in scripts/lib/validate.mjs instead and the script should run the check. A directory listing was also refused. The model field names the model that actually ran (claude-opus-5-6), not claude-opus-5-5 as in the job text. Pages were read through a fetch tool that returns extracts, so most sources are marked read_depth summary. No exploit repository or exploit code was opened."
+}

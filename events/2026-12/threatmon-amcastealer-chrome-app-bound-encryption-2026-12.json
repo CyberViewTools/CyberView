@@ -17,7 +17,7 @@
   },
   "pin_type": "none",
   "geo_basis": "A research finding about malware; no single victim location.",
-  "summary": "Threatmon reports that AmcaStealer, a Windows infostealer, tries five methods to break Chrome's App-Bound Encryption. It targets browser logins and cookies, payment cards, crypto wallet data, Discord and Telegram data and FTP credentials, and sends data to a Discord webhook. Threatmon says every public MalwareBazaar submission so far came from Turkey, but the code does not target any country.",
+  "summary": "Threatmon reports that AmcaStealer, a Windows infostealer, tries five methods to break Chrome's App-Bound Encryption. It targets browser logins and cookies, payment cards, crypto wallets, Discord and Telegram data and FTP credentials. NeoTeo reports that 4Tify's sandbox runs showed such attempts but did not establish success against current Chrome. Threatmon says every public MalwareBazaar submission so far came from Turkey, but the code targets no country.",
   "plain": "Researchers at Threatmon describe malware for Windows computers that tries to steal saved passwords, browser cookies and payment card details.",
   "exec": "Threatmon's research shows an infostealer built to get saved logins and cookies past a Chrome protection.",
   "action": "Threatmon advises checking for a WindowsSystemService value under the HKCU Run key and unexpected Defender exclusions; on a confirmed infection, treat saved browser passwords, session cookies, Discord accounts and wallet seed phrases as compromised.",
@@ -42,6 +42,11 @@
       "name": "GBHackers",
       "url": "https://gbhackers.com/amcastealer-malware/",
       "published": "2026-12-28"
+    },
+    {
+      "name": "NeoTeo",
+      "url": "https://www.neoteo.com/en/amcastealers-chrome-encryption-bypass-attempts",
+      "published": "2026-12-28"
     }
   ],
   "evidence": [
@@ -54,10 +59,10 @@
   "validation": {
     "state": "single_source",
     "checked_at": "2026-12-28T08:11:59Z",
-    "note": "The findings are Threatmon's own research; GBHackers relays them and is not counted as independent. A search found no second source."
+    "note": "The findings are Threatmon's own research; GBHackers relays them and is not counted as independent. NeoTeo relays 4Tify's sandbox runs, which did not establish success against current Chrome; the 4Tify report itself was not read."
   },
   "first_seen": "2026-12-28T08:11:59Z",
-  "updated_at": "2026-12-28T08:11:59Z",
+  "updated_at": "2026-12-31T14:37:39Z",
   "review": {
     "state": "passed",
     "at": "2026-12-28T08:17:50Z",

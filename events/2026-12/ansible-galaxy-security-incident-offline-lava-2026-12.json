@@ -1,7 +1,7 @@
 {
-  "title": "Ansible Galaxy offline after breach; Lava says public logs exposed Galaxy and GitHub tokens",
+  "title": "Ansible Galaxy resumes with uploads off after breach; Lava says public logs exposed tokens",
   "date": "2026-12-26",
-  "date_note": "Day the Ansible Community's forum notice was posted and Lava says it discovered the compromise; the notice shows an update on December 28. Lava says the attack took place on December 7.",
+  "date_note": "Day the Ansible Community's forum notice was posted and Lava says it discovered the compromise; the notice shows an update on December 30. Lava says the attack took place on December 7.",
   "category": "incident",
   "severity": 2,
   "status": "confirmed",
@@ -24,8 +24,8 @@
   "geo_basis": "headquarters of Red Hat, Ansible's sponsor",
   "pin_type": "hq",
   "actor": "",
-  "summary": "The Ansible Community says Galaxy went offline after a security incident. Lava says a December 7 zero-day attack exposed 31 Galaxy API tokens and 62 GitHub user tokens in public logs. StepSecurity found 14 uploads that day; it says no collection change is established. Red Hat's CVE-2026-146619 record, citing Lava, describes code execution in Automation Hub by users who can upload collections, and gives mitigations.",
-  "plain": "The official library for sharing Ansible automation code is offline after a security incident. Researchers at Lava say access tokens, including users' GitHub tokens, were exposed in public logs.",
+  "summary": "Ansible Galaxy, offline from December 26, has resumed with downloads enabled and uploads disabled. The Ansible Community says it observed no evidence of data corruption or tampering in stored artifacts. Lava says a December 7 zero-day attack exposed 31 Galaxy API tokens and 62 GitHub user tokens in public logs. Red Hat's CVE-2026-146619 record, citing Lava, describes Automation Hub code execution by users who can upload collections, and gives mitigations.",
+  "plain": "The official library for sharing Ansible automation code is back with uploads turned off. Researchers at Lava say access tokens, including users' GitHub tokens, were exposed in public logs.",
   "exec": "Lava says the compromise raises the risk of malicious updates being distributed through trusted Ansible collections.",
   "action": "Red Hat advises Automation Hub admins to set run_ansible_doc and run_ansible_lint to False. StepSecurity advises revoking the Ansible Galaxy GitHub app and rotating Galaxy API tokens. Lava advises checking collections downloaded since December 7.",
   "attack": [],
@@ -98,24 +98,31 @@
       "quote": "On December 26, 2026, Lava discovered that an attacker had exploited a zero-day vulnerability"
     },
     {
-      "url": "https://www.stepsecurity.io/blog/ansible-galaxy-compromise-what-we-verified-how-to-check-exposure",
-      "quote": "A public mirror recorded 14 uploads from a single Galaxy namespace on 7 December between 09:11 and 09:22 UTC"
+      "url": "https://forum.ansible.com/t/galaxy-ansible-com-currently-down/47041",
+      "quote": "we did not observe any evidence of data corruption or tampering."
     }
   ],
   "source_tier": "primary",
   "validation": {
     "state": "corroborated",
     "checked_at": "2026-12-31T17:21:31Z",
-    "note": "The Ansible Community forum notice and Lava both state a security incident affecting Galaxy. The zero-day and exposed token counts come from Lava; the 14 uploads and collection finding from StepSecurity; the Automation Hub flaw and its mitigation from Red Hat and the CVE record."
+    "note": "The Ansible Community forum notice states the security actions taken on Galaxy and its limited return; Lava states the compromise. The zero-day and exposed token counts come from Lava; the Automation Hub flaw and its mitigation from Red Hat and the CVE record."
   },
   "first_seen": "2026-12-28T18:23:36Z",
-  "updated_at": "2026-12-31T17:21:31Z",
+  "updated_at": "2026-12-31T17:29:01Z",
   "review": {
-    "state": "passed",
-    "at": "2026-12-29T18:08:04Z",
+    "state": "corrected",
+    "at": "2026-12-31T17:29:11Z",
     "first_at": "2026-12-28T18:32:53Z",
-    "note": "Compared outage notice, dates, 31, 62, 38,215 and 14 figures, evidence quotes, Red Hat change and advice with the forum notice, both Lava posts and StepSecurity.",
-    "flags": []
+    "note": "Stronger than the source and out of date: record said Galaxy is offline; the community notice says it resumed with downloads on and uploads off, with no evidence of corruption or tampering observed. Title, summary, plain, date note and evidence updated; correction file added.",
+    "flags": [
+      "no-cve-meta",
+      "source-published-partial"
+    ],
+    "categories": [
+      "overstated",
+      "misstated"
+    ]
   },
-  "qa_checked_at": "2026-12-29T18:08:04Z"
+  "qa_checked_at": "2026-12-31T17:29:11Z"
 }

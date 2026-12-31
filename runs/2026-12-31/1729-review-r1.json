@@ -1,0 +1,37 @@
+{
+  "job": "reviewer",
+  "started_at": "2026-12-31T17:25:00Z",
+  "finished_at": "2026-12-31T17:29:28Z",
+  "model": "claude-sonnet-5-6",
+  "reviewed": [
+    {"id": "ansible-galaxy-security-incident-offline-lava-2026-12", "verdict": "corrected", "note": "Stronger than the source and out of date: Galaxy is no longer offline; it resumed with uploads disabled. Correction file added."},
+    {"id": "csis-rejects-nsira-curbs-hacked-stolen-information-2026-12", "verdict": "passed", "note": "Matches the Canadian Press report and the NSIRA backgrounder."},
+    {"id": "certik-december-2026-crypto-losses-179-6m", "verdict": "passed", "note": "Figures match the CertiK dashboard and Crypto Economy."},
+    {"id": "virginia-cyber-state-of-emergency-eo-27-2026-12", "verdict": "passed", "note": "Matches WDBJ and WFIR; EO 27 listed on the governor's executive actions page. Order PDF text not read."}
+  ],
+  "pages_read": [
+    {"url": "https://forum.ansible.com/t/galaxy-ansible-com-currently-down/47041", "title": "Ansible forum notice", "used_in": "ansible"},
+    {"url": "https://forum.ansible.com/raw/47041/1", "title": "Ansible forum notice, first post", "used_in": "ansible"},
+    {"url": "https://lava.security/blog/ansible-galaxy-zero-day-breach", "title": "Lava technical post", "used_in": "ansible"},
+    {"url": "https://lava.security/blog/ansible-galaxy-compromise", "title": "Lava advisory post", "used_in": "ansible"},
+    {"url": "https://www.stepsecurity.io/blog/ansible-galaxy-compromise-what-we-verified-how-to-check-exposure", "title": "StepSecurity", "used_in": "ansible"},
+    {"url": "https://access.redhat.com/security/cve/CVE-2026-146619", "title": "Red Hat CVE page", "used_in": "ansible"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-146619", "title": "CVE Program record", "used_in": "ansible"},
+    {"url": "https://thehackernews.com/2026/12/hackers-breached-ansible-galaxy-and.html", "title": "The Hacker News", "used_in": "ansible"},
+    {"url": "https://www.redeszone.net/noticias/seguridad/ansible-galaxy-ataque-tokens-github/", "title": "RedesZone", "used_in": "ansible"},
+    {"url": "https://www.tomshw.it/hardware/red-hat-sospende-ansible-galaxy-dopo-un-attacco-informatico", "title": "Tom's Hardware Italia", "used_in": "ansible"},
+    {"url": "https://nsira-ossnr.gc.ca/en/reviews/find-a-review/24-07/backgrounder/", "title": "NSIRA backgrounder", "used_in": "csis"},
+    {"url": "https://www.narcity.com/csis-rejects-call-for-curbs-on-use-of-hacked-data", "title": "Canadian Press via Narcity", "used_in": "csis"},
+    {"url": "https://www.certik.com/certik-report/dashboard", "title": "CertiK dashboard", "used_in": "certik"},
+    {"url": "https://crypto-economy.com/certik-reports-179-6m-stolen-in-december-crypto-hacks/", "title": "Crypto Economy", "used_in": "certik"},
+    {"url": "https://www.wdbj7.com/2026/12/31/governor-issues-state-emergency-regarding-statewide-cyber-threats/", "title": "WDBJ", "used_in": "virginia"},
+    {"url": "https://wfirnews.com/news/gov-spanberger-declares-state-of-emergency-in-response-to-escalating-cyber-threats-across-virginia", "title": "WFIR News", "used_in": "virginia"},
+    {"url": "https://www.governor.virginia.gov/executive-actions/", "title": "Virginia executive actions", "used_in": "virginia"}
+  ],
+  "searches": ["Spanberger Executive Order 27 state of emergency cyber threats governor.virginia.gov"],
+  "open_leads": [
+    {"title": "Virginia Executive Order 27 text", "url": "https://www.governor.virginia.gov/media/governorvirginiagov/governor-of-virginia/pdf/eo/eo-27-declaration-of-a-state-of-emergency-due-to-escalating-cyber-threats.pdf", "note": "The official order. The fetched PDF could not be decoded and reading the saved copy was refused by permission settings. Once read, add it as the first source of virginia-cyber-state-of-emergency-eo-27-2026-12.", "priority": "medium"}
+  ],
+  "failed_sites": [],
+  "notes": "A first shell command with a variable inside double quotes was refused by the worker guard; reissued as plain commands. Reading the saved EO 27 PDF was refused by permission settings and not retried. started_at is approximate. build --check passed."
+}

@@ -1,0 +1,51 @@
+{
+  "job": "followup",
+  "started_at": "2026-12-31T17:07:46Z",
+  "finished_at": "2026-12-31T17:08:59Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "CVE-2026-81735 UI-TARS-desktop ByteDance exploited",
+    "HestiaCP CVE-2026-160185 CVE-2026-160184 command injection"
+  ],
+  "pages_read": [
+    {
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-cvss-100-bytedance-ui.html",
+      "title": "The Hacker News on UI-TARS CVE-2026-81735",
+      "used_in": "bytedance-ui-tars-desktop-mcp-cve-2026-81735-exploited-2026-12"
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-160185",
+      "title": "CVE Program record CVE-2026-160185",
+      "used_in": "hestiacp-cve-2026-160185-160184-command-injection"
+    }
+  ],
+  "added": [],
+  "updated": [],
+  "unchanged_checked": [
+    {
+      "id": "bytedance-ui-tars-desktop-mcp-cve-2026-81735-exploited-2026-12",
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-cvss-100-bytedance-ui.html"
+    },
+    {
+      "id": "hestiacp-cve-2026-160185-160184-command-injection",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-160185"
+    }
+  ],
+  "unfinished": [],
+  "skipped": [],
+  "open_leads": [
+    {
+      "title": "HestiaCP advisory GHSA-jhgf-cvhh-vr4x and release notes",
+      "url": "https://github.com/hestiacp/hestiacp/releases",
+      "note": "Answered 403 again; the vendor's own statement on CVE-2026-160185 and 160184 has not been read.",
+      "priority": "low"
+    }
+  ],
+  "failed_sites": [
+    "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/ (403)",
+    "https://github.com/hestiacp/hestiacp/releases (403)"
+  ],
+  "notes": "Follow-up 1: no change to either event. UI-TARS: The Hacker News (29 December) reports active exploitation and that the npm packages are unpatched, which matches what is on file; it gives no details of the attacks. HestiaCP: the CVE-2026-160185 record (last updated 28 December) matches the stored versions, score, exploit statement and fix; CISA's assessment in it lists exploitation as poc. The CVE-2026-160184 record was not reopened. No ByteDance or HestiaCP statement was found in the story list or searches. The worker guard refused one command that piped fuse.mjs list through grep and cut; the list was then run without a pipe.",
+  "worker_role": "followup-deep",
+  "worker_model": "sonnet"
+}

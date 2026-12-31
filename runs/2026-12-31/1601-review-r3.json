@@ -1,0 +1,30 @@
+{
+ "job": "review-r3",
+ "started_at": "2026-12-31T15:55:00Z",
+ "finished_at": "2026-12-31T16:01:30Z",
+ "model": "claude-sonnet-5-6",
+ "searches": [
+  "Sodra neteisėti prisijungimai gyventojų portalas 5550 paskyrų sodra.lt pranešimas",
+  "Sodra cyber incident 5,550 accounts 1,450 data summaries leaked Lithuania social insurance"
+ ],
+ "reviewed": [
+  {"id": "inhand-ir302-cve-2026-162750-command-injection-2026-12", "verdict": "corrected", "note": "Removed 'No vendor advisory for this CVE was found' from the summary: no cited page says so. Correction file added."},
+  {"id": "iverify-d0wnp0ur-ios-exploit-development-reuters-2026-12", "verdict": "passed", "note": "Matches the Reuters report on WMBD."},
+  {"id": "sodra-resident-portal-accounts-accessed-data-leak-2026-12", "verdict": "passed", "note": "Matches 15min and Sekunde. 'Thousands' and 'more than a thousand' stand for 5 550 and 1 450: exact figures were tried and withdrawn because the build cannot read space-grouped numbers in evidence quotes. The correction file for this id holds only null, as it did before this run."}
+ ],
+ "pages_read": [
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-162750", "title": "CVE Program record CVE-2026-162750", "used_in": "inhand-ir302-cve-2026-162750-command-injection-2026-12"},
+  {"url": "https://wmbdradio.com/2026/12/31/hackers-race-to-weaponize-recently-discovered-ios-vulnerabilities-researchers-say/", "title": "Reuters via WMBD", "used_in": "iverify-d0wnp0ur-ios-exploit-development-reuters-2026-12"},
+  {"url": "https://www.15min.lt/verslas/naujiena/mokslas-it/isilauzta-i-sodros-gyventoju-paskyras-nutekejo-dalis-asmens-duomenu-1290-2839924", "title": "15min: Sodra accounts", "used_in": "sodra-resident-portal-accounts-accessed-data-leak-2026-12"},
+  {"url": "https://sekunde.lt/isilauzta-i-sodros-sistema-nutekejo-gyventoju-duomenys/", "title": "Sekunde: Sodra", "used_in": "sodra-resident-portal-accounts-accessed-data-leak-2026-12"}
+ ],
+ "added": [],
+ "updated": ["inhand-ir302-cve-2026-162750-command-injection-2026-12"],
+ "skipped": [],
+ "open_leads": [
+  {"title": "Build check fails on events outside this assignment", "url": "", "note": "figure-no-evidence or figure-qualifier in adventist-hospital-hk-website-portal-data-breach-2026-12 (2), ap-datalekken-cyberaanvallen-ai-nl-2026-12, dutch-ap-over-5000-cyberattack-data-breaches-2026-12 and mikar-carsharing-fleetster-booking-software-data-download-2026-12. Not edited.", "priority": "high"},
+  {"title": "Figure checks do not read space-grouped numbers in evidence quotes", "url": "", "note": "Forces vaguer wording on the Sodra event (5 550, 1 450). Needs a code fix in quoteCountables.", "priority": "medium"}
+ ],
+ "failed_sites": ["www.delfi.lt (fetch refused by the tool)"],
+ "notes": "Refused by the worker guard and not retried as written: one command using expansion inside double quotes (rerun as separate plain calls) and one using cat (files read with the Read tool). build.mjs --check failed with 5 errors, none in the assigned events; validate.mjs reports no problems on all three."
+}

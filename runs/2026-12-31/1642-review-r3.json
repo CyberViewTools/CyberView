@@ -1,0 +1,29 @@
+{
+  "job": "review-r3",
+  "started_at": "2026-12-31T16:38:00Z",
+  "finished_at": "2026-12-31T16:43:00Z",
+  "model": "claude-sonnet-5-6",
+  "reviewed": [
+    {"id": "inhand-ir302-cve-2026-162750-command-injection-2026-12", "verdict": "corrected", "note": "place: map pin at 0, 0 removed (pin_type none, no coordinates); other facts match the CVE record"},
+    {"id": "websockets-ws-decompression-dos-cve-2026-162250-2026-12", "verdict": "passed", "note": "matches the four CVE Program records"},
+    {"id": "campos-do-jordao-city-website-hack-2026-12", "verdict": "passed", "note": "matches the city notice and the Meon report"}
+  ],
+  "searches": [],
+  "pages_read": [
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-162750", "title": "CVE-2026-162750 record", "used_in": "inhand-ir302-cve-2026-162750-command-injection-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-162250", "title": "CVE-2026-162250 record", "used_in": "websockets-ws-decompression-dos-cve-2026-162250-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-162251", "title": "CVE-2026-162251 record", "used_in": "websockets-ws-decompression-dos-cve-2026-162250-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-162252", "title": "CVE-2026-162252 record", "used_in": "websockets-ws-decompression-dos-cve-2026-162250-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-162253", "title": "CVE-2026-162253 record", "used_in": "websockets-ws-decompression-dos-cve-2026-162250-2026-12"},
+    {"url": "https://camposdojordao.sp.gov.br/noticias/?i=3158&c=14", "title": "Site oficial do município sofre ataque hacker", "used_in": "campos-do-jordao-city-website-hack-2026-12"},
+    {"url": "https://www.meon.com.br/noticias/vale-do-paraiba-regiao/site-prefeitura-campos-do-jordao-ataque-hacker", "title": "Meon report on the Campos do Jordão website attack", "used_in": "campos-do-jordao-city-website-hack-2026-12"}
+  ],
+  "added": [],
+  "updated": ["inhand-ir302-cve-2026-162750-command-injection-2026-12"],
+  "skipped": [],
+  "open_leads": [
+    {"title": "Build check fails on kela-internal-system-staff-data-breach-2026-12", "url": "", "note": "figure-no-evidence: \"about 8,000\" in summary is in no evidence quote. Not in this reviewer's assignment, so not edited.", "priority": "high"}
+  ],
+  "failed_sites": [],
+  "notes": "node scripts/build.mjs --check did not pass: one error, in an event outside this assignment (see open_leads). No build error names any of the three assigned events in the output shown (the warning list was truncated); validate.mjs on the corrected event reports no problems."
+}

@@ -1,22 +1,22 @@
 {
-  "at": "2026-12-30T10:42:29Z",
+  "at": "2026-12-31T10:08:31Z",
   "days": 7,
-  "events_added": 1458,
-  "cost_usd": 2374.69,
-  "cost_per_event": 1.629,
+  "events_added": 1425,
+  "cost_usd": 2385.03,
+  "cost_per_event": 1.674,
   "review": {
-    "reviewed": 1449,
-    "corrected_or_flagged": 390,
+    "reviewed": 1417,
+    "corrected_or_flagged": 381,
     "rate": 0.269
   },
   "backlog": {
-    "at": "2026-12-30T10:39:41Z",
-    "waiting": 0,
-    "incidents": 0,
-    "strong": 0,
+    "at": "2026-12-31T10:05:22Z",
+    "waiting": 59,
+    "incidents": 13,
+    "strong": 7,
     "closable_by_rule": 0,
-    "claims": 7,
-    "oldest_hours": 0,
+    "claims": 5,
+    "oldest_hours": 1,
     "oldest_incident_hours": 0
   },
   "guard": {
@@ -26,131 +26,141 @@
   "roles": {
     "reviewer": {
       "model": "sonnet",
-      "runs": 1456,
+      "runs": 1433,
       "ok_rate": 1,
-      "cost": 431.28,
-      "cost_per_run": 0.296,
+      "cost": 428.06,
+      "cost_per_run": 0.299,
       "turns_per_run": 29,
+      "min_per_run": 2,
+      "timeouts": 0
+    },
+    "updater": {
+      "model": "sonnet",
+      "runs": 1246,
+      "ok_rate": 1,
+      "cost": 291.02,
+      "cost_per_run": 0.234,
+      "turns_per_run": 21,
+      "min_per_run": 1.4,
+      "timeouts": 0
+    },
+    "backlog-triager": {
+      "model": "haiku",
+      "runs": 548,
+      "ok_rate": 1,
+      "cost": 8.18,
+      "cost_per_run": 0.015,
+      "turns_per_run": 2,
+      "min_per_run": 0.5,
+      "timeouts": 0
+    },
+    "followup": {
+      "model": "sonnet",
+      "runs": 459,
+      "ok_rate": 1,
+      "cost": 115.14,
+      "cost_per_run": 0.251,
+      "turns_per_run": 18,
+      "min_per_run": 1.5,
+      "timeouts": 0
+    },
+    "followup-deep": {
+      "model": "sonnet",
+      "runs": 73,
+      "ok_rate": 1,
+      "cost": 17.17,
+      "cost_per_run": 0.235,
+      "turns_per_run": 17,
+      "min_per_run": 1.4,
+      "timeouts": 0
+    },
+    "updater-deep": {
+      "model": "sonnet",
+      "runs": 199,
+      "ok_rate": 1,
+      "cost": 37.97,
+      "cost_per_run": 0.191,
+      "turns_per_run": 15,
+      "min_per_run": 1.3,
+      "timeouts": 0
+    },
+    "researcher-deep": {
+      "model": "sonnet",
+      "runs": 2453,
+      "ok_rate": 1,
+      "cost": 743.58,
+      "cost_per_run": 0.303,
+      "turns_per_run": 21,
       "min_per_run": 1.9,
+      "timeouts": 0
+    },
+    "researcher": {
+      "model": "sonnet",
+      "runs": 1384,
+      "ok_rate": 1,
+      "cost": 424.65,
+      "cost_per_run": 0.307,
+      "turns_per_run": 20,
+      "min_per_run": 1.9,
+      "timeouts": 0
+    },
+    "outage": {
+      "model": "sonnet",
+      "runs": 235,
+      "ok_rate": 1,
+      "cost": 50.35,
+      "cost_per_run": 0.214,
+      "turns_per_run": 15,
+      "min_per_run": 0.9,
       "timeouts": 0
     },
     "improver": {
       "model": "sonnet",
       "runs": 7,
-      "ok_rate": 0.86,
-      "cost": 3.59,
-      "cost_per_run": 0.513,
-      "turns_per_run": 29,
-      "min_per_run": 4.8,
-      "timeouts": 1
+      "ok_rate": 1,
+      "cost": 3.41,
+      "cost_per_run": 0.487,
+      "turns_per_run": 33,
+      "min_per_run": 4.1,
+      "timeouts": 0
+    },
+    "grid": {
+      "model": "sonnet",
+      "runs": 49,
+      "ok_rate": 1,
+      "cost": 10.5,
+      "cost_per_run": 0.214,
+      "turns_per_run": 17,
+      "min_per_run": 0.9,
+      "timeouts": 0
+    },
+    "exploit-analyst": {
+      "model": "opus",
+      "runs": 43,
+      "ok_rate": 1,
+      "cost": 44.21,
+      "cost_per_run": 1.028,
+      "turns_per_run": 49,
+      "min_per_run": 3.1,
+      "timeouts": 0
     },
     "analysis": {
       "model": "opus",
       "runs": 7,
       "ok_rate": 0.14,
-      "cost": 5.36,
-      "cost_per_run": 0.766,
+      "cost": 7.36,
+      "cost_per_run": 1.051,
       "turns_per_run": 22,
       "min_per_run": 7.7,
       "timeouts": 6
-    },
-    "backlog-triager": {
-      "model": "haiku",
-      "runs": 533,
-      "ok_rate": 0.99,
-      "cost": 7.85,
-      "cost_per_run": 0.015,
-      "turns_per_run": 2,
-      "min_per_run": 0.4,
-      "timeouts": 0
-    },
-    "followup": {
-      "model": "sonnet",
-      "runs": 466,
-      "ok_rate": 1,
-      "cost": 117.23,
-      "cost_per_run": 0.252,
-      "turns_per_run": 19,
-      "min_per_run": 1.5,
-      "timeouts": 0
-    },
-    "researcher-deep": {
-      "model": "sonnet",
-      "runs": 2412,
-      "ok_rate": 1,
-      "cost": 730.11,
-      "cost_per_run": 0.303,
-      "turns_per_run": 21,
-      "min_per_run": 1.8,
-      "timeouts": 0
-    },
-    "updater": {
-      "model": "sonnet",
-      "runs": 1282,
-      "ok_rate": 1,
-      "cost": 296.24,
-      "cost_per_run": 0.231,
-      "turns_per_run": 20,
-      "min_per_run": 1.4,
-      "timeouts": 0
-    },
-    "researcher": {
-      "model": "sonnet",
-      "runs": 1363,
-      "ok_rate": 1,
-      "cost": 415.51,
-      "cost_per_run": 0.305,
-      "turns_per_run": 20,
-      "min_per_run": 1.8,
-      "timeouts": 0
-    },
-    "claims": {
-      "model": "sonnet",
-      "runs": 549,
-      "ok_rate": 1,
-      "cost": 144.63,
-      "cost_per_run": 0.263,
-      "turns_per_run": 17,
-      "min_per_run": 0.9,
-      "timeouts": 0
-    },
-    "updater-deep": {
-      "model": "sonnet",
-      "runs": 200,
-      "ok_rate": 0.99,
-      "cost": 37.11,
-      "cost_per_run": 0.186,
-      "turns_per_run": 15,
-      "min_per_run": 1.2,
-      "timeouts": 0
-    },
-    "outage": {
-      "model": "sonnet",
-      "runs": 238,
-      "ok_rate": 1,
-      "cost": 51.93,
-      "cost_per_run": 0.218,
-      "turns_per_run": 15,
-      "min_per_run": 0.9,
-      "timeouts": 0
-    },
-    "followup-deep": {
-      "model": "sonnet",
-      "runs": 70,
-      "ok_rate": 1,
-      "cost": 16.65,
-      "cost_per_run": 0.238,
-      "turns_per_run": 17,
-      "min_per_run": 1.3,
-      "timeouts": 0
     },
     "brief": {
       "model": "sonnet",
       "runs": 14,
       "ok_rate": 1,
-      "cost": 6.83,
-      "cost_per_run": 0.488,
-      "turns_per_run": 37,
+      "cost": 6.72,
+      "cost_per_run": 0.48,
+      "turns_per_run": 35,
       "min_per_run": 2.2,
       "timeouts": 0
     },
@@ -158,70 +168,60 @@
       "model": "haiku",
       "runs": 26,
       "ok_rate": 1,
-      "cost": 0.38,
-      "cost_per_run": 0.015,
-      "turns_per_run": 14,
+      "cost": 0.37,
+      "cost_per_run": 0.014,
+      "turns_per_run": 12,
       "min_per_run": 1.5,
+      "timeouts": 0
+    },
+    "claims": {
+      "model": "sonnet",
+      "runs": 547,
+      "ok_rate": 1,
+      "cost": 142.1,
+      "cost_per_run": 0.26,
+      "turns_per_run": 16,
+      "min_per_run": 0.8,
       "timeouts": 0
     },
     "report-review": {
       "model": "sonnet",
       "runs": 7,
       "ok_rate": 1,
-      "cost": 4.55,
-      "cost_per_run": 0.65,
-      "turns_per_run": 46,
-      "min_per_run": 3.6,
-      "timeouts": 0
-    },
-    "grid": {
-      "model": "sonnet",
-      "runs": 47,
-      "ok_rate": 1,
-      "cost": 9.76,
-      "cost_per_run": 0.208,
-      "turns_per_run": 16,
-      "min_per_run": 0.9,
+      "cost": 4.91,
+      "cost_per_run": 0.702,
+      "turns_per_run": 51,
+      "min_per_run": 3.9,
       "timeouts": 0
     },
     "verify": {
       "model": "sonnet",
       "runs": 12,
       "ok_rate": 0.42,
-      "cost": 13.91,
-      "cost_per_run": 1.159,
+      "cost": 14.16,
+      "cost_per_run": 1.18,
       "turns_per_run": 49,
       "min_per_run": 7.3,
       "timeouts": 7
-    },
-    "exploit-analyst": {
-      "model": "opus",
-      "runs": 46,
-      "ok_rate": 1,
-      "cost": 46.69,
-      "cost_per_run": 1.015,
-      "turns_per_run": 48,
-      "min_per_run": 3.1,
-      "timeouts": 0
     },
     "advisory": {
       "model": "sonnet",
       "runs": 13,
       "ok_rate": 1,
-      "cost": 6.86,
-      "cost_per_run": 0.528,
-      "turns_per_run": 47,
-      "min_per_run": 2.4,
+      "cost": 7.05,
+      "cost_per_run": 0.543,
+      "turns_per_run": 48,
+      "min_per_run": 2.5,
       "timeouts": 0
     },
     "regional": {
       "model": "sonnet",
       "runs": 7,
       "ok_rate": 1,
-      "cost": 5.89,
-      "cost_per_run": 0.841,
-      "turns_per_run": 57,
-      "min_per_run": 3.6,
+      "cost": 5.78,
+      "cost_per_run": 0.826,
+      "turns_per_run": 56,
+      "min_per_run": 3.3,
       "timeouts": 0
     },
     "tabletop": {
@@ -266,152 +266,48 @@
     }
   },
   "jobs": {
-    "claims": {
-      "runs": 541,
-      "added": 7,
-      "updated": 11,
-      "skipped": 1213,
-      "cost": null,
-      "add_rate": 0.01
-    },
-    "backlog-auto": {
-      "runs": 898,
-      "added": 0,
-      "updated": 0,
-      "skipped": 16919,
-      "cost": null,
-      "add_rate": 0
-    },
-    "triage": {
-      "runs": 786,
-      "added": 0,
-      "updated": 0,
-      "skipped": 4295,
-      "cost": 2.39,
-      "add_rate": 0
-    },
-    "library": {
-      "runs": 933,
-      "added": 0,
-      "updated": 0,
-      "skipped": 0,
-      "cost": null,
-      "add_rate": null
-    },
-    "grid": {
-      "runs": 896,
-      "added": 0,
-      "updated": 0,
-      "skipped": 136,
-      "cost": null,
-      "add_rate": 0
-    },
-    "outage": {
-      "runs": 156,
-      "added": 7,
-      "updated": 0,
-      "skipped": 372,
-      "cost": null,
-      "add_rate": 0.02
-    },
-    "sweep": {
-      "runs": 2966,
-      "added": 1208,
-      "updated": 436,
-      "skipped": 5802,
-      "cost": 2310.99,
-      "add_rate": 0.22
-    },
     "review": {
-      "runs": 1136,
+      "runs": 1160,
       "added": 1,
-      "updated": 887,
-      "skipped": 4,
-      "cost": 9.45,
+      "updated": 919,
+      "skipped": 3,
+      "cost": 10.87,
       "add_rate": 1
     },
+    "reviewer": {
+      "runs": 355,
+      "added": 0,
+      "updated": 244,
+      "skipped": 1,
+      "cost": null,
+      "add_rate": 1
+    },
+    "update-u1": {
+      "runs": 673,
+      "added": 1,
+      "updated": 300,
+      "skipped": 30,
+      "cost": null,
+      "add_rate": 0.91
+    },
     "updater": {
-      "runs": 471,
+      "runs": 442,
       "added": 0,
-      "updated": 332,
-      "skipped": 27,
-      "cost": null,
-      "add_rate": 0.92
-    },
-    "claims-desk": {
-      "runs": 328,
-      "added": 11,
-      "updated": 640,
-      "skipped": 262,
-      "cost": null,
-      "add_rate": 0.71
-    },
-    "outage-desk": {
-      "runs": 235,
-      "added": 0,
-      "updated": 336,
+      "updated": 310,
       "skipped": 20,
       "cost": null,
       "add_rate": 0.94
     },
-    "update": {
-      "runs": 162,
-      "added": 1,
-      "updated": 96,
-      "skipped": 20,
+    "claims-desk": {
+      "runs": 317,
+      "added": 9,
+      "updated": 616,
+      "skipped": 241,
       "cost": null,
-      "add_rate": 0.83
+      "add_rate": 0.72
     },
-    "backlog-triage": {
-      "runs": 407,
-      "added": 0,
-      "updated": 0,
-      "skipped": 7839,
-      "cost": null,
-      "add_rate": 0
-    },
-    "update-u1": {
-      "runs": 678,
-      "added": 1,
-      "updated": 303,
-      "skipped": 35,
-      "cost": null,
-      "add_rate": 0.9
-    },
-    "followup": {
-      "runs": 572,
-      "added": 0,
-      "updated": 243,
-      "skipped": 91,
-      "cost": null,
-      "add_rate": 0.73
-    },
-    "reviewer": {
-      "runs": 416,
-      "added": 0,
-      "updated": 310,
-      "skipped": 0,
-      "cost": null,
-      "add_rate": 1
-    },
-    "feeds": {
-      "runs": 227,
-      "added": 0,
-      "updated": 0,
-      "skipped": 0,
-      "cost": null,
-      "add_rate": null
-    },
-    "context": {
-      "runs": 227,
-      "added": 0,
-      "updated": 0,
-      "skipped": 0,
-      "cost": null,
-      "add_rate": null
-    },
-    "scams": {
-      "runs": 227,
+    "library": {
+      "runs": 932,
       "added": 0,
       "updated": 0,
       "skipped": 0,
@@ -422,161 +318,113 @@
       "runs": 15,
       "added": 0,
       "updated": 3,
-      "skipped": 23,
-      "cost": 7.73,
-      "add_rate": 0.12
+      "skipped": 19,
+      "cost": 7.62,
+      "add_rate": 0.14
     },
-    "researcher": {
-      "runs": 1051,
-      "added": 297,
-      "updated": 136,
-      "skipped": 2164,
+    "claims": {
+      "runs": 550,
+      "added": 6,
+      "updated": 4,
+      "skipped": 1226,
       "cost": null,
-      "add_rate": 0.17
+      "add_rate": 0.01
+    },
+    "triage": {
+      "runs": 776,
+      "added": 0,
+      "updated": 0,
+      "skipped": 4114,
+      "cost": 2.38,
+      "add_rate": 0
+    },
+    "backlog-auto": {
+      "runs": 877,
+      "added": 0,
+      "updated": 0,
+      "skipped": 16943,
+      "cost": null,
+      "add_rate": 0
+    },
+    "grid": {
+      "runs": 916,
+      "added": 0,
+      "updated": 0,
+      "skipped": 134,
+      "cost": null,
+      "add_rate": 0
     },
     "exploit-analyst": {
-      "runs": 16,
-      "added": 15,
-      "updated": 14,
-      "skipped": 5,
-      "cost": null,
-      "add_rate": 0.85
-    },
-    "update-u2": {
-      "runs": 253,
-      "added": 0,
-      "updated": 161,
-      "skipped": 15,
+      "runs": 12,
+      "added": 9,
+      "updated": 12,
+      "skipped": 2,
       "cost": null,
       "add_rate": 0.91
     },
-    "grid-g1": {
-      "runs": 4,
+    "sweep": {
+      "runs": 2882,
+      "added": 1153,
+      "updated": 419,
+      "skipped": 5773,
+      "cost": 2317.52,
+      "add_rate": 0.21
+    },
+    "outage": {
+      "runs": 137,
+      "added": 6,
+      "updated": 0,
+      "skipped": 324,
+      "cost": null,
+      "add_rate": 0.02
+    },
+    "backlog-triage": {
+      "runs": 421,
       "added": 0,
       "updated": 0,
-      "skipped": 7,
+      "skipped": 8266,
       "cost": null,
       "add_rate": 0
     },
-    "grid-desk": {
-      "runs": 53,
-      "added": 0,
-      "updated": 69,
-      "skipped": 0,
-      "cost": null,
-      "add_rate": 1
-    },
-    "verify": {
-      "runs": 9,
-      "added": 0,
-      "updated": 119,
-      "skipped": 23,
-      "cost": 13.91,
-      "add_rate": 0.84
-    },
-    "advisory": {
-      "runs": 14,
-      "added": 20,
-      "updated": 0,
-      "skipped": 66,
-      "cost": 8.32,
-      "add_rate": 0.23
-    },
-    "analyst": {
-      "runs": 33,
-      "added": 50,
-      "updated": 5,
-      "skipped": 7,
-      "cost": null,
-      "add_rate": 0.89
-    },
-    "regional": {
-      "runs": 8,
-      "added": 3,
-      "updated": 2,
-      "skipped": 35,
-      "cost": 6.38,
-      "add_rate": 0.13
-    },
-    "researcher-1 sweep": {
-      "runs": 1,
-      "added": 0,
-      "updated": 0,
-      "skipped": 3,
-      "cost": null,
-      "add_rate": 0
-    },
-    "cams": {
-      "runs": 9,
+    "context": {
+      "runs": 223,
       "added": 0,
       "updated": 0,
       "skipped": 0,
       "cost": null,
       "add_rate": null
     },
-    "report": {
-      "runs": 1,
-      "added": 0,
-      "updated": 4,
-      "skipped": 0,
-      "cost": null,
-      "add_rate": 1
-    },
-    "updater-u1": {
-      "runs": 14,
-      "added": 0,
-      "updated": 14,
-      "skipped": 1,
-      "cost": null,
-      "add_rate": 0.93
-    },
-    "sweep researcher 7": {
-      "runs": 2,
-      "added": 1,
-      "updated": 1,
-      "skipped": 3,
-      "cost": null,
-      "add_rate": 0.4
-    },
-    "reviewer-1-unfinished": {
-      "runs": 1,
+    "feeds": {
+      "runs": 223,
       "added": 0,
       "updated": 0,
       "skipped": 0,
       "cost": null,
       "add_rate": null
     },
-    "reviewer-2-unfinished": {
-      "runs": 1,
+    "outage-desk": {
+      "runs": 230,
+      "added": 0,
+      "updated": 322,
+      "skipped": 22,
+      "cost": null,
+      "add_rate": 0.94
+    },
+    "scams": {
+      "runs": 223,
       "added": 0,
       "updated": 0,
       "skipped": 0,
       "cost": null,
       "add_rate": null
     },
-    "reviewer-3-unfinished": {
-      "runs": 1,
+    "followup": {
+      "runs": 568,
       "added": 0,
-      "updated": 0,
-      "skipped": 0,
+      "updated": 220,
+      "skipped": 71,
       "cost": null,
-      "add_rate": null
-    },
-    "updater-1-unfinished": {
-      "runs": 1,
-      "added": 0,
-      "updated": 0,
-      "skipped": 0,
-      "cost": null,
-      "add_rate": null
-    },
-    "updater-2-unfinished": {
-      "runs": 1,
-      "added": 0,
-      "updated": 0,
-      "skipped": 0,
-      "cost": null,
-      "add_rate": null
+      "add_rate": 0.76
     },
     "sweep researcher 3": {
       "runs": 1,
@@ -586,13 +434,77 @@
       "cost": null,
       "add_rate": 0.5
     },
-    "outage-o1": {
-      "runs": 94,
-      "added": 9,
-      "updated": 0,
-      "skipped": 205,
+    "researcher": {
+      "runs": 1183,
+      "added": 324,
+      "updated": 154,
+      "skipped": 2451,
       "cost": null,
-      "add_rate": 0.04
+      "add_rate": 0.16
+    },
+    "grid-desk": {
+      "runs": 52,
+      "added": 0,
+      "updated": 71,
+      "skipped": 0,
+      "cost": null,
+      "add_rate": 1
+    },
+    "update-u2": {
+      "runs": 252,
+      "added": 0,
+      "updated": 158,
+      "skipped": 7,
+      "cost": null,
+      "add_rate": 0.96
+    },
+    "update": {
+      "runs": 156,
+      "added": 1,
+      "updated": 90,
+      "skipped": 21,
+      "cost": null,
+      "add_rate": 0.81
+    },
+    "verify": {
+      "runs": 8,
+      "added": 0,
+      "updated": 106,
+      "skipped": 20,
+      "cost": 14.16,
+      "add_rate": 0.84
+    },
+    "outage-o1": {
+      "runs": 112,
+      "added": 12,
+      "updated": 0,
+      "skipped": 234,
+      "cost": null,
+      "add_rate": 0.05
+    },
+    "advisory": {
+      "runs": 14,
+      "added": 31,
+      "updated": 1,
+      "skipped": 68,
+      "cost": 8.52,
+      "add_rate": 0.32
+    },
+    "cams": {
+      "runs": 9,
+      "added": 0,
+      "updated": 0,
+      "skipped": 0,
+      "cost": null,
+      "add_rate": null
+    },
+    "analyst": {
+      "runs": 35,
+      "added": 50,
+      "updated": 9,
+      "skipped": 7,
+      "cost": null,
+      "add_rate": 0.89
     },
     "researcher (sweep batch 1)": {
       "runs": 1,
@@ -602,12 +514,20 @@
       "cost": null,
       "add_rate": 0
     },
+    "regional": {
+      "runs": 8,
+      "added": 3,
+      "updated": 1,
+      "skipped": 35,
+      "cost": 6.27,
+      "add_rate": 0.1
+    },
     "improver": {
-      "runs": 6,
+      "runs": 7,
       "added": 0,
       "updated": 0,
       "skipped": 0,
-      "cost": 4.17,
+      "cost": 4,
       "add_rate": null
     },
     "sweep researcher 2": {
@@ -639,32 +559,48 @@
       "added": 0,
       "updated": 3,
       "skipped": 0,
-      "cost": 4.97,
+      "cost": 5.33,
       "add_rate": 1
     },
     "updater u2": {
-      "runs": 1,
+      "runs": 2,
       "added": 0,
       "updated": 1,
       "skipped": 0,
       "cost": null,
       "add_rate": 1
     },
+    "grid-g1": {
+      "runs": 3,
+      "added": 0,
+      "updated": 0,
+      "skipped": 6,
+      "cost": null,
+      "add_rate": 0
+    },
+    "updater-u1": {
+      "runs": 16,
+      "added": 0,
+      "updated": 19,
+      "skipped": 1,
+      "cost": null,
+      "add_rate": 0.95
+    },
     "claims-c1": {
-      "runs": 28,
+      "runs": 29,
       "added": 0,
       "updated": 1,
-      "skipped": 57,
+      "skipped": 58,
       "cost": null,
       "add_rate": 0.02
     },
     "reports": {
-      "runs": 3,
+      "runs": 4,
       "added": 0,
-      "updated": 13,
-      "skipped": 4,
+      "updated": 17,
+      "skipped": 7,
       "cost": null,
-      "add_rate": 0.76
+      "add_rate": 0.71
     },
     "researcher (sweep, batch 3)": {
       "runs": 1,
@@ -743,11 +679,11 @@
       "added": 0,
       "updated": 0,
       "skipped": 2,
-      "cost": 5.36,
+      "cost": 7.36,
       "add_rate": 0
     },
     "updater-u2": {
-      "runs": 2,
+      "runs": 3,
       "added": 0,
       "updated": 2,
       "skipped": 0,
@@ -779,102 +715,130 @@
       "add_rate": 0.33
     },
     "updater u1": {
-      "runs": 2,
+      "runs": 4,
       "added": 0,
-      "updated": 1,
+      "updated": 2,
+      "skipped": 0,
+      "cost": null,
+      "add_rate": 1
+    },
+    "exploit analyst 2": {
+      "runs": 1,
+      "added": 1,
+      "updated": 2,
+      "skipped": 0,
+      "cost": null,
+      "add_rate": 1
+    },
+    "sweep researcher 1": {
+      "runs": 1,
+      "added": 1,
+      "updated": 0,
+      "skipped": 1,
+      "cost": null,
+      "add_rate": 0.5
+    },
+    "researcher-7 sweep": {
+      "runs": 1,
+      "added": 1,
+      "updated": 0,
+      "skipped": 2,
+      "cost": null,
+      "add_rate": 0.33
+    },
+    "updater 2": {
+      "runs": 1,
+      "added": 0,
+      "updated": 2,
       "skipped": 0,
       "cost": null,
       "add_rate": 1
     }
   },
   "skip_reasons": {
-    "already on file": 16891,
-    "other": 16671,
-    "not an event (commentary or marketing)": 2505,
-    "minor advisory": 2206,
-    "too old": 718,
-    "source unreadable": 706
+    "already on file": 17988,
+    "other": 16299,
+    "not an event (commentary or marketing)": 2463,
+    "minor advisory": 1944,
+    "too old": 730,
+    "source unreadable": 727
   },
   "review_notes": [
     {
-      "id": "goldsky-security-intrusion-api-key-rotation-2026-12",
+      "id": "france-titres-intrusion-driving-licence-service-suspended-2026-12",
       "state": "corrected",
       "flags": [],
-      "note": "stronger than the source: title and exec now say potential security intrusion, as on the Goldsky status page. Date, advice, restoration state and unnamed flaw compared with the status page and Daily S"
+      "note": "stale and stronger than the source: franceinfo says the site was accessible again late on 31 December morning; title, summary, plain and exec now say so; compared date and minister statement with fran"
     },
     {
-      "id": "unifi-os-cve-2026-162364-missing-authorization-2026-12",
-      "state": "corrected",
-      "flags": [
-        "no-cve-meta"
-      ],
-      "note": "source not supporting place: record pinned a New York headquarters that the only source does not state; pin removed. Description, CVSS 5.4, fixed versions and date match the CVE record."
-    },
-    {
-      "id": "intersport-club-member-data-copied-service-provider-2026-12",
+      "id": "france-nunez-cyberattacks-rising-presidential-election-2026-12",
       "state": "corrected",
       "flags": [],
-      "note": "validation of place: record had no location although t-online calls Convercus a Munich company; pin now Munich. Data types, detection date, advice and retailer statements match Convercus, t-online, IT"
+      "note": "Weaker than the source: summary said foreign powers may be behind the attacks; the source reports Nunez argued they are behind them. Fixed and attributed; correction file added."
     },
     {
-      "id": "wall-street-cibr-cyber-stocks-record-high-2026-12-30",
+      "id": "hy-electronic-signature-system-data-leak-2026-12",
       "state": "corrected",
       "flags": [],
-      "note": "stronger or looser than the source: Globes describes pre-market trading, not early trading; title, summary, plain and exec now say pre-market. Compared record high, the three companies and evidence qu"
+      "note": "Sector: was unknown, now food and agriculture (inferred), since Digital Daily identifies hy as the former Korea Yakult. Title, dates, 24,000 figure, leaked items, advice and quotes matched Newsis and "
     },
     {
-      "id": "madagascar-police-online-passport-platform-restored-2026-12",
-      "state": "corrected",
-      "flags": [
-        "outage-as-attack"
-      ],
-      "note": "Stronger than the source: the summary left out that the website hacking was reported by governments worldwide, not said of Madagascar; it now says so. Date, restoration, 10 December suspension and off"
-    },
-    {
-      "id": "hkma-banks-endpoint-scan-direct-attacks-incidents-2026-12",
+      "id": "otp-banka-croatia-client-personal-data-access-2026-12",
       "state": "corrected",
       "flags": [],
-      "note": "stronger than the summary: plain and exec said banks may briefly suspend services, which the summary did not. The HKMA article states it, and the summary now does too. Title, date, 80 per cent figure "
+      "note": "stronger than the source: the exposed data list is the banks analysis so far per Index.hr, now said in the summary; date, status and advice match"
     },
     {
-      "id": "jio-payments-bank-unauthorized-transfers-2026-12-19",
+      "id": "icici-bank-imobile-net-banking-disruption-2026-12",
       "state": "corrected",
       "flags": [],
-      "note": "stronger than the source: the police freeze of about Rs 68 lakh was stated without saying who reported it; summary now attributes it to Aaj Tak and Digit. Compared 32 minutes, 111 and 110 transactions"
+      "note": "source not read: removed Prabhat Khabar, which answers 410 Gone. 880 and 1,000 quotes, DDoS message and no official explanation match Business Today, Aaj Tak and Punjab Kesari."
     },
     {
-      "id": "starlink-user-terminal-hack-claim-ccc-2026-12",
+      "id": "cse-italy-bank-it-supplier-attack-2026-12",
+      "state": "corrected",
+      "flags": [],
+      "note": "stronger than the source: summary and plain said the new suspension was a precaution and to patch systems; the cited Cybersecurity360 page says extraordinary maintenance. Added its 29 December article"
+    },
+    {
+      "id": "saxony-anhalt-surveying-office-servers-intrusion-2026-12",
+      "state": "corrected",
+      "flags": [],
+      "note": "validation: was corroborated, now single_source, because both pages rest on the same ministry statement. Three servers, data retrieval, personal data wording, response steps and offline services match"
+    },
+    {
+      "id": "ahnlab-eps-for-ros-robot-security-launch-2026-12",
+      "state": "corrected",
+      "flags": [],
+      "note": "validation: was corroborated, now single_source, because Dailysecu and ZDNet Korea relay the same AhnLab announcement. Title, date, product functions and pilot plans match both pages."
+    },
+    {
+      "id": "cisco-ise-cve-2026-20305-public-poc-2026-12",
+      "state": "corrected",
+      "flags": [],
+      "note": "typo: missing space in exec. Advisory fixes, CVSS, credentials requirement and tracker PoC date match."
+    },
+    {
+      "id": "kroki-tikz-rce-cve-2026-162920-2026-12",
       "state": "corrected",
       "flags": [
         "source-published-partial"
       ],
-      "note": "source metadata: added the publication day 2026-12-28 to the heise source; the CCC schedule shows none. Compared title, claimed status, severity 1, CVE id, March 2026 report, firmware 2026.02.25, US$1"
+      "note": "place: pin used the CVE assigner location, not one for the vendor; removed. Versions, rating, secure mode wording and 0.38.0 advice match the CVE record and GitLab."
     },
     {
-      "id": "bank-of-india-customer-accounts-theft-mfa-bypass-2026-12",
-      "state": "corrected",
-      "flags": [],
-      "note": "figure: title dropped the qualifier at least from Rs 5.22 crore; it now says at least, as The Daily Jagran does. Compared figures, date, status and quotes with The Daily Jagran and Mathrubhumi English"
-    },
-    {
-      "id": "f5-big-ip-traffix-sdc-cve-2026-23303-govcert-2026-12",
+      "id": "wrolpi-archive-microservice-command-injection-cve-2026-162641-2026-12",
       "state": "corrected",
       "flags": [
-        "no-cve-meta"
+        "possible-duplicate"
       ],
-      "note": "figure: evidence quotes used the word to between version numbers, but the GovCERT.HK page writes hyphens; replaced with the page line word for word. Surface changed from unknown to edge-appliance, inf"
+      "note": "date: CVE record timeline gives the advisory as disclosed on 30 December; 31 December was only the record publication day. Correction file added."
     },
     {
-      "id": "france-dgfip-cadastre-gouv-fr-data-theft-2026-12",
+      "id": "taiwan-acs-government-incidents-ai-source-code-checks-2026-12",
       "state": "corrected",
       "flags": [],
-      "note": "stronger than the source: exec gave the shutdown and user notification, which the summary does not have; it now restates the summary. Compared date, status, 81 million claim, 30.8 million count and al"
-    },
-    {
-      "id": "taiwan-mydata-household-records-exposure-2026-12",
-      "state": "corrected",
-      "flags": [],
-      "note": "misstated: summary had five sentences, over the limit of four; two were merged, attribution kept to the ministry. Compared 458,986, 4.6 percent, date and all four evidence quotes with udn, BlockTempo "
+      "note": "summary attribution: the listed-company announcement figures were stated without a source; the summary now says they are agency statistics. Figures, quotes, date and action advice match the three CNA "
     }
   ],
   "review_errors": {
@@ -882,39 +846,39 @@
       {
         "key": "overstated",
         "n": 178,
-        "pct_of_corrected": 49.4,
+        "pct_of_corrected": 50.3,
         "checks": [
           "claim-title"
         ]
       },
       {
         "key": "misstated",
-        "n": 102,
-        "pct_of_corrected": 28.3,
+        "n": 101,
+        "pct_of_corrected": 28.5,
         "checks": [
           "figure-no-evidence"
         ]
       },
       {
         "key": "action",
-        "n": 68,
-        "pct_of_corrected": 18.9,
+        "n": 64,
+        "pct_of_corrected": 18.1,
         "checks": [
           "action-unsourced"
         ]
       },
       {
         "key": "attribution",
-        "n": 56,
-        "pct_of_corrected": 15.6,
+        "n": 58,
+        "pct_of_corrected": 16.4,
         "checks": [
           "actor-unsourced"
         ]
       },
       {
         "key": "figure",
-        "n": 52,
-        "pct_of_corrected": 14.4,
+        "n": 56,
+        "pct_of_corrected": 15.8,
         "checks": [
           "figure-no-evidence",
           "figure-qualifier",
@@ -923,8 +887,8 @@
       },
       {
         "key": "unsourced",
-        "n": 52,
-        "pct_of_corrected": 14.4,
+        "n": 48,
+        "pct_of_corrected": 13.6,
         "checks": [
           "figure-no-evidence",
           "figure-not-in-summary"
@@ -932,8 +896,8 @@
       },
       {
         "key": "source",
-        "n": 39,
-        "pct_of_corrected": 10.8,
+        "n": 45,
+        "pct_of_corrected": 12.7,
         "checks": [
           "listing-source",
           "confirmed-on-secondary",
@@ -941,15 +905,9 @@
         ]
       },
       {
-        "key": "other",
-        "n": 37,
-        "pct_of_corrected": 10.3,
-        "checks": []
-      },
-      {
         "key": "validation",
-        "n": 36,
-        "pct_of_corrected": 10,
+        "n": 38,
+        "pct_of_corrected": 10.7,
         "checks": [
           "corroborated-one-host",
           "corroborated-note",
@@ -958,9 +916,23 @@
         ]
       },
       {
-        "key": "date",
+        "key": "other",
+        "n": 33,
+        "pct_of_corrected": 9.3,
+        "checks": []
+      },
+      {
+        "key": "place",
         "n": 30,
-        "pct_of_corrected": 8.3,
+        "pct_of_corrected": 8.5,
+        "checks": [
+          "no-pin"
+        ]
+      },
+      {
+        "key": "date",
+        "n": 29,
+        "pct_of_corrected": 8.2,
         "checks": [
           "date-is-publication",
           "source-published-missing",
@@ -968,33 +940,25 @@
         ]
       },
       {
-        "key": "place",
-        "n": 28,
-        "pct_of_corrected": 7.8,
-        "checks": [
-          "no-pin"
-        ]
-      },
-      {
         "key": "summary",
-        "n": 13,
-        "pct_of_corrected": 3.6,
+        "n": 12,
+        "pct_of_corrected": 3.4,
         "checks": [
           "long-summary"
         ]
       },
       {
         "key": "tags",
-        "n": 5,
-        "pct_of_corrected": 1.4,
+        "n": 3,
+        "pct_of_corrected": 0.8,
         "checks": [
           "tag-unsupported"
         ]
       },
       {
         "key": "occurred_at",
-        "n": 1,
-        "pct_of_corrected": 0.3,
+        "n": 2,
+        "pct_of_corrected": 0.6,
         "checks": [
           "occurred-placeholder",
           "occurred-no-evidence"
@@ -1013,122 +977,116 @@
       {
         "role": "reviewer",
         "model": "sonnet",
-        "reviewed": 332,
-        "corrected": 330,
+        "reviewed": 336,
+        "corrected": 333,
         "flagged": 0,
         "types": {
-          "overstated": 168,
-          "misstated": 95,
-          "action": 58,
-          "attribution": 50,
-          "figure": 48,
-          "unsourced": 48,
-          "source": 37,
-          "validation": 34,
-          "other": 31,
+          "overstated": 170,
+          "misstated": 96,
+          "figure": 55,
+          "action": 54,
+          "attribution": 51,
+          "unsourced": 47,
+          "source": 43,
+          "validation": 37,
+          "other": 30,
           "date": 29,
-          "place": 26,
-          "summary": 13,
-          "tags": 5,
-          "occurred_at": 1,
+          "place": 28,
+          "summary": 12,
+          "tags": 3,
+          "occurred_at": 2,
           "duplicate": 1
         },
-        "corrected_pct": 99.4
+        "corrected_pct": 99.1
       },
       {
         "role": "researcher-deep",
         "model": "sonnet",
-        "reviewed": 316,
-        "corrected": 3,
+        "reviewed": 298,
+        "corrected": 2,
         "flagged": 0,
         "types": {
-          "overstated": 1,
-          "unsourced": 1,
+          "overstated": 2,
           "action": 1
         },
-        "corrected_pct": 0.9
+        "corrected_pct": 0.7
       },
       {
         "role": "feeds",
         "model": "unknown",
-        "reviewed": 218,
-        "corrected": 14,
+        "reviewed": 228,
+        "corrected": 8,
         "flagged": 0,
         "types": {
           "action": 5,
           "attribution": 4,
-          "other": 3,
-          "unsourced": 3,
           "overstated": 3,
-          "misstated": 3,
-          "figure": 2,
-          "validation": 2,
-          "date": 1,
-          "source": 1,
-          "place": 1
+          "misstated": 2,
+          "validation": 1,
+          "other": 1,
+          "unsourced": 1,
+          "source": 1
         },
-        "corrected_pct": 6.4
+        "corrected_pct": 3.5
       },
       {
         "role": "updater",
         "model": "sonnet",
-        "reviewed": 206,
+        "reviewed": 190,
         "corrected": 3,
         "flagged": 0,
         "types": {
           "action": 2,
           "other": 1,
-          "overstated": 1,
-          "misstated": 1,
           "figure": 1,
           "source": 1
         },
-        "corrected_pct": 1.5
+        "corrected_pct": 1.6
       },
       {
         "role": "researcher",
         "model": "sonnet",
-        "reviewed": 183,
-        "corrected": 5,
-        "flagged": 1,
+        "reviewed": 173,
+        "corrected": 3,
+        "flagged": 0,
         "types": {
-          "other": 2,
           "place": 1,
           "attribution": 1,
-          "overstated": 1,
-          "action": 1,
-          "figure": 1,
-          "misstated": 1
+          "other": 1
         },
-        "corrected_pct": 2.7
+        "corrected_pct": 1.7
       },
       {
         "role": "followup",
         "model": "sonnet",
-        "reviewed": 38,
-        "corrected": 0,
+        "reviewed": 45,
+        "corrected": 1,
         "flagged": 0,
-        "types": {},
-        "corrected_pct": 0
+        "types": {
+          "overstated": 1,
+          "action": 1,
+          "place": 1,
+          "misstated": 1
+        },
+        "corrected_pct": 2.2
       },
       {
         "role": "verify",
         "model": "sonnet",
-        "reviewed": 33,
-        "corrected": 5,
-        "flagged": 4,
+        "reviewed": 24,
+        "corrected": 3,
+        "flagged": 2,
         "types": {
-          "overstated": 4,
+          "overstated": 2,
           "misstated": 2,
-          "attribution": 1,
-          "action": 1
+          "attribution": 1
         },
-        "corrected_pct": 15.2
+        "corrected_pct": 12.5
       },
       {
         "role": "outage-o1",
         "model": "sonnet",
-        "reviewed": 11,
+        "reviewed": 15,
         "corrected": 0,
         "flagged": 0,
         "types": {},
@@ -1137,25 +1095,19 @@
       {
         "role": "updater-deep",
         "model": "sonnet",
-        "reviewed": 7,
-        "corrected": 0,
+        "reviewed": 8,
+        "corrected": 1,
         "flagged": 0,
-        "types": {},
-        "corrected_pct": 0
+        "types": {
+          "action": 1,
+          "attribution": 1
+        },
+        "corrected_pct": 12.5
       },
       {
         "role": "reports",
         "model": "sonnet",
-        "reviewed": 4,
-        "corrected": 0,
-        "flagged": 0,
-        "types": {},
-        "corrected_pct": 0
-      },
-      {
-        "role": "report-review",
-        "model": "sonnet",
-        "reviewed": 2,
+        "reviewed": 6,
         "corrected": 0,
         "flagged": 0,
         "types": {},
@@ -1164,7 +1116,16 @@
       {
         "role": "followup-deep",
         "model": "sonnet",
-        "reviewed": 2,
+        "reviewed": 6,
+        "corrected": 0,
+        "flagged": 0,
+        "types": {},
+        "corrected_pct": 0
+      },
+      {
+        "role": "regional-researcher",
+        "model": "sonnet",
+        "reviewed": 1,
         "corrected": 0,
         "flagged": 0,
         "types": {},
@@ -1173,209 +1134,209 @@
     ]
   },
   "evals": {
-    "reviews": 4470,
-    "corrected_pct": 27,
-    "first_review_corrected_pct": 36.3,
-    "with_diff": 1206,
+    "reviews": 4464,
+    "corrected_pct": 26.3,
+    "first_review_corrected_pct": 36.5,
+    "with_diff": 1176,
     "mistakes": [
       {
         "key": "detail-not-in-source",
         "label": "a detail no page states was removed or reworded (summary, plain, exec)",
-        "n": 342,
-        "pct_of_corrected": 28.4,
+        "n": 336,
+        "pct_of_corrected": 28.6,
         "caught_pct": 0,
-        "missed": 342,
+        "missed": 336,
         "by_writer": {
           "researcher-deep/sonnet": 167,
-          "researcher/sonnet": 90,
-          "updater/sonnet": 46,
-          "followup/sonnet": 18,
-          "updater-deep/sonnet": 11
+          "researcher/sonnet": 88,
+          "updater/sonnet": 44,
+          "followup/sonnet": 15,
+          "updater-deep/sonnet": 13
         },
         "examples": [
-          "hkma-banks-endpoint-scan-direct-attacks-incidents-2026-12",
-          "france-dgfip-cadastre-gouv-fr-data-theft-2026-12",
-          "eztaxreturn-data-breach-2-6-million-2026-12"
-        ]
-      },
-      {
-        "key": "action-not-from-source",
-        "label": "action gave advice no page gives, or did not say whose advice it is",
-        "n": 150,
-        "pct_of_corrected": 12.4,
-        "caught_pct": 0,
-        "missed": 150,
-        "by_writer": {
-          "researcher-deep/sonnet": 75,
-          "updater/sonnet": 30,
-          "researcher/sonnet": 27,
-          "followup/sonnet": 10,
-          "updater-deep/sonnet": 5
-        },
-        "examples": [
-          "croatia-hpb-digital-banking-unavailable-attack-unconfirmed-2026-12",
-          "china-payment-firms-ai-assisted-direct-bank-link-breach-2026-12",
-          "malaysia-flight-ticketing-system-intrusion-travel-agents-2026-12"
+          "france-nunez-cyberattacks-rising-presidential-election-2026-12",
+          "cse-italy-bank-it-supplier-attack-2026-12",
+          "kahramanmaras-sutcu-imam-university-egitim365-access-2026-12"
         ]
       },
       {
         "key": "who-said-it-missing",
         "label": "a finding in CyberView's voice; the reviewer added who said it",
-        "n": 143,
-        "pct_of_corrected": 11.9,
+        "n": 141,
+        "pct_of_corrected": 12,
         "caught_pct": 0,
-        "missed": 143,
+        "missed": 141,
         "by_writer": {
-          "researcher-deep/sonnet": 67,
-          "researcher/sonnet": 42,
-          "updater/sonnet": 19,
+          "researcher-deep/sonnet": 75,
+          "researcher/sonnet": 36,
+          "updater/sonnet": 16,
           "updater-deep/sonnet": 5,
-          "followup/sonnet": 4
+          "followup/sonnet": 3
         },
         "examples": [
-          "madagascar-police-online-passport-platform-restored-2026-12",
-          "bank-of-india-customer-accounts-theft-mfa-bypass-2026-12",
-          "slovenia-dbs-lon-online-mobile-banking-outage-2026-12-27"
+          "france-titres-intrusion-driving-licence-service-suspended-2026-12",
+          "otp-banka-croatia-client-personal-data-access-2026-12",
+          "mediamtx-all-others-legacy-credentials-auth-bypass-cve-2026-162436-2026-12"
+        ]
+      },
+      {
+        "key": "action-not-from-source",
+        "label": "action gave advice no page gives, or did not say whose advice it is",
+        "n": 140,
+        "pct_of_corrected": 11.9,
+        "caught_pct": 0,
+        "missed": 140,
+        "by_writer": {
+          "researcher-deep/sonnet": 73,
+          "researcher/sonnet": 29,
+          "updater/sonnet": 27,
+          "followup/sonnet": 5,
+          "updater-deep/sonnet": 4
+        },
+        "examples": [
+          "italy-pm-office-cyberattack-count-oct-dec-2026",
+          "cyprus-dsa-over-30-cyberattacks-six-months-2026-12",
+          "ilias-mystaff-sql-injection-cve-2026-52351-2026-12"
         ]
       },
       {
         "key": "place-or-class-wrong",
         "label": "place, pin, organization, sector or surface wrong",
-        "n": 143,
-        "pct_of_corrected": 11.9,
+        "n": 133,
+        "pct_of_corrected": 11.3,
         "caught_pct": 0,
-        "missed": 143,
+        "missed": 133,
         "by_writer": {
-          "researcher-deep/sonnet": 70,
-          "researcher/sonnet": 31,
-          "updater/sonnet": 17,
-          "followup/sonnet": 16,
+          "researcher-deep/sonnet": 71,
+          "researcher/sonnet": 27,
+          "updater/sonnet": 15,
+          "followup/sonnet": 11,
           "updater-deep/sonnet": 3
         },
         "examples": [
-          "unifi-os-cve-2026-162364-missing-authorization-2026-12",
-          "intersport-club-member-data-copied-service-provider-2026-12",
-          "f5-big-ip-traffix-sdc-cve-2026-23303-govcert-2026-12"
+          "hy-electronic-signature-system-data-leak-2026-12",
+          "emperador-claims-brunello-cucinelli-careers-database-2026-12",
+          "kroki-tikz-rce-cve-2026-162920-2026-12"
         ]
       },
       {
         "key": "evidence-missing",
         "label": "an evidence quote was missing or not word for word",
-        "n": 142,
-        "pct_of_corrected": 11.8,
+        "n": 131,
+        "pct_of_corrected": 11.1,
         "caught_pct": 0,
-        "missed": 142,
+        "missed": 131,
         "by_writer": {
           "researcher-deep/sonnet": 59,
-          "updater/sonnet": 35,
-          "researcher/sonnet": 31,
-          "followup/sonnet": 11,
-          "updater-deep/sonnet": 4
+          "updater/sonnet": 33,
+          "researcher/sonnet": 28,
+          "updater-deep/sonnet": 5,
+          "followup/sonnet": 4
         },
         "examples": [
-          "elastic-cyberstrikeai-aws-intrusion-three-hosts-2026-12",
-          "iverify-p7-iphone-stealer-server-list-brand-logos-2026-12",
-          "pulumi-mcp-server-unauthenticated-rce-cve-2026-82515-2026-12"
+          "poland-uodo-90000-breach-notifications-2026-12-22",
+          "astro-indonesia-grocery-app-customer-data-breach-2026-12",
+          "thorchain-ethereum-double-spend-attempt-halted-2026-12"
         ]
       },
       {
         "key": "source-list-wrong",
         "label": "a source was unread, unrelated, a tracker or a listing; or the original was missing",
-        "n": 97,
-        "pct_of_corrected": 8,
+        "n": 98,
+        "pct_of_corrected": 8.3,
         "caught_pct": 0,
-        "missed": 97,
+        "missed": 98,
         "by_writer": {
-          "researcher-deep/sonnet": 35,
-          "researcher/sonnet": 29,
-          "updater/sonnet": 21,
-          "updater-deep/sonnet": 5,
-          "followup-deep/sonnet": 2
+          "researcher-deep/sonnet": 37,
+          "researcher/sonnet": 28,
+          "updater/sonnet": 22,
+          "updater-deep/sonnet": 4,
+          "followup/sonnet": 3
         },
         "examples": [
-          "poland-minister-switch-off-threatened-systems-ai-attacks-2026-12-30",
-          "kg-steel-business-systems-personal-data-leak-2026-12",
-          "kbiz-yellow-umbrella-site-breach-2026-11"
+          "icici-bank-imobile-net-banking-disruption-2026-12",
+          "base-compute-superfluid-defence-launch-2026-12",
+          "anthropic-foiled-intrusion-attempts-reuters-2026-12"
         ]
       },
       {
         "key": "certainty-overstated",
         "label": "stated as fact what the source hedges (may have, reportedly, claims)",
-        "n": 95,
-        "pct_of_corrected": 7.9,
+        "n": 96,
+        "pct_of_corrected": 8.2,
         "caught_pct": 0,
-        "missed": 95,
+        "missed": 96,
         "by_writer": {
-          "researcher-deep/sonnet": 48,
-          "researcher/sonnet": 21,
-          "updater/sonnet": 13,
-          "followup/sonnet": 5,
-          "updater-deep/sonnet": 3
+          "researcher-deep/sonnet": 52,
+          "researcher/sonnet": 19,
+          "updater/sonnet": 12,
+          "updater-deep/sonnet": 5,
+          "followup/sonnet": 5
         },
         "examples": [
-          "goldsky-security-intrusion-api-key-rotation-2026-12",
-          "tp-link-omada-controller-six-flaws-2026-12",
-          "oshmi-cve-2026-160558-local-file-read-2026-12"
+          "vmware-esx-svga-cve-2026-149556-2026-12",
+          "linktree-intercom-account-access-2026-12",
+          "xchanging-italy-cyberattack-financial-firms-2026-12"
         ]
       },
       {
         "key": "date-wrong",
         "label": "date was the article's, roundup's or reading day, not the day it happened",
-        "n": 87,
-        "pct_of_corrected": 7.2,
+        "n": 86,
+        "pct_of_corrected": 7.3,
         "caught_pct": 0,
-        "missed": 87,
+        "missed": 86,
         "by_writer": {
-          "researcher-deep/sonnet": 55,
-          "researcher/sonnet": 13,
-          "updater/sonnet": 7,
+          "researcher-deep/sonnet": 57,
+          "researcher/sonnet": 12,
           "followup/sonnet": 6,
-          "verify/sonnet": 6
+          "verify/sonnet": 6,
+          "updater/sonnet": 4
         },
         "examples": [
-          "ruckus-unleashed-t750se-cve-2026-162040-missing-authentication-2026-12",
-          "freemodbus-file-record-out-of-bounds-cve-2026-162046-2026-12",
-          "mercury-b360g-cve-2026-161581-password-authorization-2026-12"
+          "wrolpi-archive-microservice-command-injection-cve-2026-162641-2026-12",
+          "roll-call-websites-iphone-exploit-code-reconx-claim-2026-12",
+          "unit42-fake-it-support-synkloader-azcopy-2026-12"
         ]
       },
       {
         "key": "date-note-missing",
         "label": "date_note missing or wrong (what the date is, why it is added now)",
-        "n": 84,
+        "n": 82,
         "pct_of_corrected": 7,
         "caught_pct": 0,
-        "missed": 84,
+        "missed": 82,
         "by_writer": {
-          "researcher-deep/sonnet": 41,
+          "researcher-deep/sonnet": 36,
           "updater/sonnet": 18,
-          "researcher/sonnet": 15,
+          "researcher/sonnet": 18,
           "followup/sonnet": 4,
           "updater-deep/sonnet": 2
         },
         "examples": [
-          "convex-auth-cve-2026-159421-code-brute-force-2026-12",
-          "meteor-passwordless-nosql-injection-cve-2026-162164-2026-12",
-          "iverify-news-sites-darksword-coruna-iphone-exploit-kits-2026-12"
+          "pangolin-auth-bypass-flaws-2026-12",
+          "naver-cloud-security-intrusion-kisa-investigating-2026-12",
+          "wall-street-cibr-cyber-stocks-record-high-2026-12-30"
         ]
       },
       {
         "key": "validation-overstated",
         "label": "validation, status, severity or source_tier claimed more than the sources carry",
-        "n": 70,
-        "pct_of_corrected": 5.8,
+        "n": 75,
+        "pct_of_corrected": 6.4,
         "caught_pct": 0,
-        "missed": 70,
+        "missed": 75,
         "by_writer": {
-          "researcher-deep/sonnet": 38,
-          "researcher/sonnet": 10,
+          "researcher-deep/sonnet": 43,
+          "researcher/sonnet": 11,
           "verify/sonnet": 8,
           "followup/sonnet": 7,
           "updater/sonnet": 5
         },
         "examples": [
-          "netis-wf2419e-cve-2026-161499-command-injection-2026-12",
-          "cryptolab-pqc-transition-service-2026-12",
-          "nibc-savings-platform-closed-increased-cyber-activity-2026-12-29"
+          "saxony-anhalt-surveying-office-servers-intrusion-2026-12",
+          "ahnlab-eps-for-ros-robot-security-launch-2026-12",
+          "camden-council-online-forms-bank-details-exposed-2026-12"
         ]
       }
     ],
@@ -1383,44 +1344,44 @@
       {
         "role": "researcher-deep",
         "model": "sonnet",
-        "reviewed": 1837,
+        "reviewed": 1855,
         "corrected_pct": 29.9,
         "mistakes": {
           "detail-not-in-source": 167,
-          "action-not-from-source": 75,
-          "place-or-class-wrong": 70,
-          "who-said-it-missing": 67
+          "who-said-it-missing": 75,
+          "action-not-from-source": 73,
+          "place-or-class-wrong": 71
         }
       },
       {
         "role": "updater",
         "model": "sonnet",
         "reviewed": 794,
-        "corrected_pct": 23.7,
+        "corrected_pct": 22.9,
         "mistakes": {
-          "detail-not-in-source": 46,
-          "evidence-missing": 35,
-          "action-not-from-source": 30,
-          "source-list-wrong": 21
+          "detail-not-in-source": 44,
+          "evidence-missing": 33,
+          "action-not-from-source": 27,
+          "source-list-wrong": 22
         }
       },
       {
         "role": "researcher",
         "model": "sonnet",
-        "reviewed": 738,
-        "corrected_pct": 33.6,
+        "reviewed": 727,
+        "corrected_pct": 33.1,
         "mistakes": {
-          "detail-not-in-source": 90,
-          "who-said-it-missing": 42,
-          "evidence-missing": 31,
-          "place-or-class-wrong": 31
+          "detail-not-in-source": 88,
+          "who-said-it-missing": 36,
+          "action-not-from-source": 29,
+          "evidence-missing": 28
         }
       },
       {
         "role": "verify",
         "model": "sonnet",
-        "reviewed": 697,
-        "corrected_pct": 14.2,
+        "reviewed": 694,
+        "corrected_pct": 13.8,
         "mistakes": {
           "duplicate": 21,
           "validation-overstated": 8,
@@ -1431,56 +1392,55 @@
       {
         "role": "followup",
         "model": "sonnet",
-        "reviewed": 214,
-        "corrected_pct": 33.2,
+        "reviewed": 197,
+        "corrected_pct": 26.4,
         "mistakes": {
-          "detail-not-in-source": 18,
-          "place-or-class-wrong": 16,
-          "evidence-missing": 11,
-          "action-not-from-source": 10
+          "detail-not-in-source": 15,
+          "place-or-class-wrong": 11,
+          "validation-overstated": 7,
+          "date-wrong": 6
         }
       },
       {
         "role": "updater-deep",
         "model": "sonnet",
-        "reviewed": 111,
-        "corrected_pct": 24.3,
+        "reviewed": 119,
+        "corrected_pct": 26.1,
         "mistakes": {
-          "detail-not-in-source": 11,
-          "action-not-from-source": 5,
+          "detail-not-in-source": 13,
           "who-said-it-missing": 5,
-          "source-list-wrong": 5
+          "evidence-missing": 5,
+          "certainty-overstated": 5
         }
       },
       {
         "role": "followup-deep",
         "model": "sonnet",
-        "reviewed": 26,
-        "corrected_pct": 19.2,
+        "reviewed": 25,
+        "corrected_pct": 16,
         "mistakes": {
-          "source-list-wrong": 2,
-          "validation-overstated": 2,
-          "certainty-overstated": 1,
-          "who-said-it-missing": 1
+          "source-list-wrong": 1,
+          "validation-overstated": 1,
+          "place-or-class-wrong": 1
         }
       },
       {
         "role": "outage-o1",
         "model": "sonnet",
-        "reviewed": 15,
-        "corrected_pct": 26.7,
+        "reviewed": 18,
+        "corrected_pct": 16.7,
         "mistakes": {
-          "certainty-overstated": 2,
-          "detail-not-in-source": 2,
+          "certainty-overstated": 1,
           "occurred-at-invented": 1,
-          "date-note-missing": 1
+          "date-note-missing": 1,
+          "who-said-it-missing": 1
         }
       },
       {
         "role": "reports",
         "model": "sonnet",
-        "reviewed": 15,
-        "corrected_pct": 6.7,
+        "reviewed": 17,
+        "corrected_pct": 5.9,
         "mistakes": {
           "place-or-class-wrong": 1
         }
@@ -1488,7 +1448,7 @@
       {
         "role": "claims-desk",
         "model": "unknown",
-        "reviewed": 8,
+        "reviewed": 7,
         "corrected_pct": 100,
         "mistakes": {
           "who-said-it-missing": 3,
@@ -1500,30 +1460,30 @@
       {
         "role": "report",
         "model": "sonnet",
-        "reviewed": 7,
+        "reviewed": 3,
         "corrected_pct": 0,
         "mistakes": {}
       },
       {
         "role": "regional-researcher",
         "model": "sonnet",
-        "reviewed": 4,
-        "corrected_pct": 50,
-        "mistakes": {
-          "evidence-missing": 1
-        }
+        "reviewed": 3,
+        "corrected_pct": 33.3,
+        "mistakes": {}
       }
     ]
   },
   "flag_counts": {
-    "source-published-partial": 89,
-    "outage-as-attack": 9,
-    "possible-duplicate": 104,
-    "figure-plus": 15,
-    "no-cve-meta": 37,
-    "roundup-source": 5,
-    "number-check": 3,
+    "source-published-partial": 85,
+    "outage-as-attack": 8,
+    "possible-duplicate": 96,
+    "no-cve-meta": 28,
+    "roundup-source": 2,
+    "figure-plus": 9,
     "single-source-high": 1,
-    "front-page-source": 1
+    "long-summary": 1,
+    "figure-no-evidence": 1,
+    "front-page-source": 1,
+    "number-check": 1
   }
 }

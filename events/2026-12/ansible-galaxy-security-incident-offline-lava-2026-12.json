@@ -24,25 +24,38 @@
   "geo_basis": "headquarters of Red Hat, Ansible's sponsor",
   "pin_type": "hq",
   "actor": "",
-  "summary": "The Ansible Community says Galaxy is offline after a security incident. Lava says a December 7 zero-day attack obtained administrator credentials, public import logs exposed 31 Galaxy API tokens and 62 GitHub user tokens, and the attacker's code counted 38,215 database user accounts. StepSecurity found 14 uploads that day, including code targeting users' GitHub OAuth tokens; it says no collection change is established. Red Hat changed a galaxy_ng configuration December 27, disabling the abused step.",
+  "summary": "The Ansible Community says Galaxy went offline after a security incident. Lava says a December 7 zero-day attack exposed 31 Galaxy API tokens and 62 GitHub user tokens in public logs. StepSecurity found 14 uploads that day; it says no collection change is established. Red Hat's CVE-2026-146619 record, citing Lava, describes code execution in Automation Hub by users who can upload collections, and gives mitigations.",
   "plain": "The official library for sharing Ansible automation code is offline after a security incident. Researchers at Lava say access tokens, including users' GitHub tokens, were exposed in public logs.",
   "exec": "Lava says the compromise raises the risk of malicious updates being distributed through trusted Ansible collections.",
-  "action": "StepSecurity advises GitHub sign-in users to revoke the Ansible Galaxy app and publishers to rotate Galaxy API tokens; self-hosted galaxy_ng users should set run_ansible_doc = False. Lava advises checking collections downloaded since December 7 against saved copies or checksums.",
+  "action": "Red Hat advises Automation Hub admins to set run_ansible_doc and run_ansible_lint to False. StepSecurity advises revoking the Ansible Galaxy GitHub app and rotating Galaxy API tokens. Lava advises checking collections downloaded since December 7.",
   "attack": [],
   "products": [
-    "Ansible Galaxy"
+    "Ansible Galaxy",
+    "Red Hat Ansible Automation Platform"
   ],
   "tags": [
     "zero-day",
     "malware",
-    "data-breach"
+    "data-breach",
+    "rce"
   ],
-  "cves": [],
+  "cves": [
+    "CVE-2026-146619"
+  ],
   "sources": [
     {
       "name": "Ansible Community Forum",
       "url": "https://forum.ansible.com/t/galaxy-ansible-com-currently-down/47041",
       "published": "2026-12-26"
+    },
+    {
+      "name": "Red Hat",
+      "url": "https://access.redhat.com/security/cve/CVE-2026-146619"
+    },
+    {
+      "name": "CVE Program",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-146619",
+      "published": "2026-12-31"
     },
     {
       "name": "Lava",
@@ -87,20 +100,16 @@
     {
       "url": "https://www.stepsecurity.io/blog/ansible-galaxy-compromise-what-we-verified-how-to-check-exposure",
       "quote": "A public mirror recorded 14 uploads from a single Galaxy namespace on 7 December between 09:11 and 09:22 UTC"
-    },
-    {
-      "url": "https://lava.security/blog/ansible-galaxy-zero-day-breach",
-      "quote": "The attacker's code also counted what the database held: 38,215 user accounts"
     }
   ],
   "source_tier": "primary",
   "validation": {
     "state": "corroborated",
-    "checked_at": "2026-12-29T13:23:24Z",
-    "note": "The Ansible Community forum notice and Lava both state a security incident affecting Galaxy. The zero-day, administrator credentials and exposed token counts come from Lava; the 14 uploads and collection finding come from StepSecurity."
+    "checked_at": "2026-12-31T17:21:31Z",
+    "note": "The Ansible Community forum notice and Lava both state a security incident affecting Galaxy. The zero-day and exposed token counts come from Lava; the 14 uploads and collection finding from StepSecurity; the Automation Hub flaw and its mitigation from Red Hat and the CVE record."
   },
   "first_seen": "2026-12-28T18:23:36Z",
-  "updated_at": "2026-12-29T17:59:11Z",
+  "updated_at": "2026-12-31T17:21:31Z",
   "review": {
     "state": "passed",
     "at": "2026-12-29T18:08:04Z",

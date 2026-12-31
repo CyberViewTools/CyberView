@@ -32,18 +32,29 @@
     "CVE-2026-149217"
   ],
   "tags": [
-    "rce"
+    "rce",
+    "poc-public"
   ],
-  "summary": "The Apache Pinot PMC's advisory says release 1.6.1 fixes 24 vulnerabilities, including code execution and authorization bypasses. The Critical flaw, CVE-2026-138352, lets users who can configure a realtime table and supply a JAR run code on Servers. The advisory recommends that users of affected versions upgrade to 1.6.1.",
-  "plain": "The Apache Pinot project released version 1.6.1, which fixes 24 security flaws, including one rated Critical that could allow code execution on servers. It recommends upgrading.",
-  "exec": "Pinot's maintainers rate one of the fixed flaws Critical; the advisory recommends users of affected versions upgrade to 1.6.1.",
-  "action": "The Apache Pinot PMC recommends upgrading to 1.6.1; if you use ZooKeeper-backed Basic Auth, it says to rotate default admin credentials, as upgrading does not rotate existing passwords.",
+  "summary": "The Apache Pinot PMC's advisory says release 1.6.1 fixes 24 vulnerabilities, including code execution and authorization bypasses. The Critical flaw, CVE-2026-138352, lets users who can configure a realtime table and supply a JAR run code on Servers. Another, CVE-2026-138348, affects 1.3.0 through 1.6.0 according to its CVE record, and securitycontext.com lists a public proof-of-concept for it. The advisory recommends that users of affected versions upgrade to 1.6.1.",
+  "plain": "The Apache Pinot project released version 1.6.1, which fixes 24 security flaws, including one rated Critical. securitycontext.com lists public demonstration code for another of them. The project recommends upgrading.",
+  "exec": "securitycontext.com lists a public proof-of-concept for one of the fixed flaws; Pinot's advisory recommends users of affected versions upgrade to 1.6.1.",
+  "action": "The Apache Pinot PMC recommends upgrading to 1.6.1 and, with ZooKeeper-backed Basic Auth, rotating default admin credentials. For CVE-2026-138348, its CVE record advises restricting each server's query-worker port to trusted Pinot workloads.",
   "sources": [
     {
       "name": "oss-security (Apache Pinot PMC)",
       "url": "https://seclists.org/oss-sec/2026/q4/1229",
       "published": "2026-12-17",
       "read_depth": "full"
+    },
+    {
+      "name": "CVE Program",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-138348",
+      "published": "2026-12-17"
+    },
+    {
+      "name": "securitycontext.com",
+      "url": "https://securitycontext.com/cve/CVE-2026-138348",
+      "published": "2026-12-17"
     }
   ],
   "evidence": [
@@ -58,8 +69,8 @@
   ],
   "validation": {
     "state": "single_source",
-    "checked_at": "2026-12-17T07:05:21Z",
-    "note": "The Apache Pinot PMC's own advisory is the source; two searches found no second publisher or CVE Program record to cite. The advisory does not say whether any flaw is exploited."
+    "checked_at": "2026-12-31T09:07:37Z",
+    "note": "The Apache Pinot PMC's own advisory and the CVE Program record for CVE-2026-138348 are the primary sources. The public proof-of-concept is listed by securitycontext.com only; the GitHub repository it points to could not be read."
   },
   "source_tier": "primary",
   "sectors": {
@@ -73,7 +84,7 @@
     "basis": "inferred"
   },
   "first_seen": "2026-12-17T07:05:21Z",
-  "updated_at": "2026-12-19T15:21:13Z",
+  "updated_at": "2026-12-31T09:07:37Z",
   "review": {
     "state": "passed",
     "at": "2026-12-19T15:30:25Z",

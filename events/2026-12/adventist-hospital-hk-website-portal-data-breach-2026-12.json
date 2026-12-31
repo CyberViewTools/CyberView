@@ -3,16 +3,16 @@
   "attack": [],
   "cves": [],
   "products": [],
-  "severity": 2,
+  "severity": 3,
   "status": "confirmed",
-  "source_tier": "established",
+  "source_tier": "primary",
   "first_seen": "2026-12-01T15:10:00Z",
-  "updated_at": "2026-12-01T23:20:18Z",
+  "updated_at": "2026-12-31T15:42:45Z",
   "pin_type": "victim",
   "validation": {
-    "state": "corroborated",
-    "checked_at": "2026-12-01T17:59:05Z",
-    "note": "Two independent publishers, RTHK and Sing Tao Headline, each state the 1,244 figure and the 18 November detection, relaying the hospital's own statement; the hospital's notice itself was not read."
+    "state": "primary",
+    "checked_at": "2026-12-31T15:42:45Z",
+    "note": "The Health Bureau's release of December 31 states that medical records leaked at both branches, as reported to it by the hospital. The about 646,000 and about 965,000 figures are quoted from Dim Sum Daily; the release writes the Stubbs Road figure slightly higher. RTHK gives the hospital's earlier figure of 1,244."
   },
   "surface": {
     "value": "web-app",
@@ -27,10 +27,10 @@
   "lat": 22.2705,
   "lng": 114.1752,
   "geo_basis": "hospital's address on Stubbs Road, Hong Kong, as stated by RTHK; coordinates approximate to the road",
-  "title": "Adventist Hospital in Hong Kong reports data breach involving 1,244 patients and individuals",
-  "summary": "RTHK reports that Adventist Hospital on Stubbs Road reported a data breach in which the personal information of 1,244 patients and individuals was exposed, after unusual activity on its website portal on November 18. Sing Tao reports the Health Bureau suspended the hospital's eHealth connection. A government spokesperson told RTHK there is no evidence the eHealth system was hacked or leaked personal data.",
-  "plain": "A Hong Kong hospital says personal details of 1,244 patients and individuals were exposed after unusual activity on its website portal. Sing Tao reports its eHealth connection was suspended.",
-  "exec": "The hospital reported the exposure of personal information of 1,244 patients and individuals, and Sing Tao reports the Health Bureau suspended its eHealth connection.",
+  "title": "Hong Kong Adventist Hospital leak widens to about 646,000 and about 965,000 people",
+  "summary": "Hong Kong Adventist Hospital's leak covers medical records of about 646,000 people at Stubbs Road and about 965,000 at Tsuen Wan, Dim Sum Daily reports; the Health Bureau gives a slightly higher Stubbs Road figure. Stubbs Road data included partial credit card information, the news site says. The hospital first reported 1,244 affected. The bureau suspended eHealth connections for all the hospital's institutions and says there is no indication eHealth data was involved.",
+  "plain": "A Hong Kong hospital's leak covers medical records of about 646,000 people at one branch and about 965,000 at another, Dim Sum Daily reports, far more than the 1,244 first reported.",
+  "exec": "Medical records of about 646,000 and about 965,000 people leaked at two branches, Dim Sum Daily reports; the hospital's eHealth connections are suspended.",
   "action": "The hospital urges those affected to stay vigilant against suspicious calls, SMS messages, emails or WhatsApp messages claiming to be from it and asking for personal information, RTHK reports.",
   "tags": [
     "data-breach"
@@ -43,6 +43,16 @@
     "basis": "stated"
   },
   "sources": [
+    {
+      "name": "Hong Kong Government (Health Bureau)",
+      "url": "https://www.info.gov.hk/gia/general/202612/31/P2026123100761.htm",
+      "published": "2026-12-31"
+    },
+    {
+      "name": "Dim Sum Daily",
+      "url": "https://www.dimsumdaily.hk/hong-kong-adventist-hospital-branches-hit-by-unauthorised-access-affecting-over-1-61m-people/",
+      "published": "2026-12-31"
+    },
     {
       "name": "RTHK",
       "url": "https://news.rthk.hk/rthk/en/component/k2/1879946-20261201.htm",
@@ -61,6 +71,18 @@
   ],
   "evidence": [
     {
+      "url": "https://www.dimsumdaily.hk/hong-kong-adventist-hospital-branches-hit-by-unauthorised-access-affecting-over-1-61m-people/",
+      "quote": "approximately 646,000 individuals"
+    },
+    {
+      "url": "https://www.dimsumdaily.hk/hong-kong-adventist-hospital-branches-hit-by-unauthorised-access-affecting-over-1-61m-people/",
+      "quote": "approximately 965,000 individuals"
+    },
+    {
+      "url": "https://www.info.gov.hk/gia/general/202612/31/P2026123100761.htm",
+      "quote": "medical records of 646 600 and 965 000 individuals respectively"
+    },
+    {
       "url": "https://www.stheadline.com/society/3643254/跑馬地港安醫院網站疑資料外洩-醫務局暫停院方與醫健通連接-衞生署令四周內交調查報告",
       "quote": "位於司徒拔道的香港港安醫院今日（12月1日）公布，上月18日偵測到網站曾出現異常活動，部分資料可能面臨未經授權披露風險，共涉1,244名病人及人士。"
     },
@@ -73,7 +95,8 @@
     "doc_id": "",
     "iocs_available": false,
     "key_findings": [
-      "Personal information of 1,244 patients and individuals exposed; unusual activity on website portal detected on November 18."
+      "Personal information of 1,244 patients and individuals exposed; unusual activity on website portal detected on November 18.",
+      "Dim Sum Daily, December 31: medical records of about 646,000 and about 965,000 individuals affected at two branches."
     ],
     "published": "2026-12-01",
     "publisher": "RTHK",

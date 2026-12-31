@@ -2,7 +2,7 @@
   "title": "iTerm2 3.7.11 fixes SSH Integration flaws that could let terminal output or a malicious server run commands on a Mac",
   "summary": "iTerm2's 3.7.11 release notes say text printed in a terminal, or a malicious SSH server, could imitate SSH Integration control sequences to make iTerm2 type into a shell or run a command (CVE-2026-160198, CVE-2026-160199). The CVE record for CVE-2026-160199 says an attacker could run a command when the user chooses Split Pane, Duplicate Session or Clone Session. CISA's assessment there lists exploitation as none.",
   "plain": "A flaw in the iTerm2 terminal app for Mac could let a malicious server or printed text run commands when the user splits or copies a session. Version 3.7.11 fixes it.",
-  "exec": "A malicious server or printed text could run commands on Macs that use iTerm2. Version 3.7.11 fixes the flaws.",
+  "exec": "According to iTerm2, a malicious server or printed text could make it type into a shell, or run a command when a session is duplicated or split. 3.7.11 fixes this.",
   "action": "General advice: update iTerm2 to 3.7.11, the release that iTerm2's notes and the CVE Program record give as fixing the flaw.",
   "category": "vuln",
   "status": "official",
@@ -10,7 +10,7 @@
   "date": "2026-12-26",
   "date_note": "Date is the day iTerm2 3.7.11, which carries the fix, was built according to its release notes; the CVE record was published on 30 December.",
   "first_seen": "2026-12-31T08:02:23Z",
-  "updated_at": "2026-12-31T15:19:45Z",
+  "updated_at": "2026-12-31T15:39:22Z",
   "org": "iTerm2",
   "actor": "",
   "attack": [
@@ -60,13 +60,16 @@
     "note": "Primary: iTerm2's own 3.7.11 release notes, with the CVE Program record. Two searches found no independent news report. A tracker lists a proof of concept that could not be opened (403), so public exploit code is not stated."
   },
   "review": {
-    "state": "passed",
-    "at": "2026-12-31T09:01:31Z",
+    "state": "corrected",
+    "at": "2026-12-31T15:39:53Z",
     "first_at": "2026-12-31T08:14:43Z",
-    "note": "Compared title, summary, plain, exec, action, date 26 December, both CVE ids, affected and fixed versions and exploitation none with the 3.7.11 release notes and the CVE Program record for CVE-2026-160199",
-    "flags": []
+    "note": "Stronger than the source: exec dropped the conditions; it now says typing into a shell, or running a command when a session is duplicated or split, according to iTerm2. Date, CVEs and fixed version match the release notes and CVE record.",
+    "flags": [],
+    "categories": [
+      "overstated"
+    ]
   },
-  "qa_checked_at": "2026-12-31T09:01:31Z",
+  "qa_checked_at": "2026-12-31T15:39:53Z",
   "cve_meta": [
     {
       "id": "CVE-2026-160199",

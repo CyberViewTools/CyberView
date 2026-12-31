@@ -1,33 +1,65 @@
 {
- "id": "qt-tls-ipv6-certificate-check-bypass-claim-2026-12",
- "date": "2026-12-31",
- "date_note": "Posted to the oss-security list on 31 December; the post says Qt has known of the flaw since 24 December.",
- "category": "vuln",
- "status": "claimed",
- "severity": 1,
- "title": "Researcher claims Qt's TLS certificate check can be bypassed for IPv6 addresses",
- "summary": "A researcher posting to the oss-security list says Qt 5.9 to 6.12.1 are affected by a flaw that lets an attacker on the network path impersonate a server reached by IPv6 address, using a certificate for the attacker's own IPv6 address. The researcher says that in a test with their own certificate authority, Nextcloud's nextcloudcmd sent its user name and password to such a server. The post says there is no fix yet.",
- "plain": "A researcher says some apps built with the Qt toolkit could be fooled by a fake server when connecting to a numeric IPv6 address.",
- "exec": "Researcher's unconfirmed claim: software built on Qt may accept an impostor server over IPv6 addresses; the post says there is no fix yet.",
- "action": "The researcher's post attaches a proposed patch (qt_ipv6_certificate_fix.diff) and says there is no fix yet.",
- "org": "Qt",
- "country": "",
- "pin_type": "none",
- "attack": [],
- "sectors": { "values": ["cross-sector"], "basis": "inferred" },
- "surface": { "value": "endpoint", "basis": "inferred" },
- "actor": "",
- "products": ["Qt"],
- "cves": [],
- "tags": [],
- "sources": [
-  { "name": "oss-security", "url": "https://seclists.org/oss-sec/2026/q4/1425", "published": "2026-12-31" }
- ],
- "evidence": [
-  { "url": "https://seclists.org/oss-sec/2026/q4/1425", "quote": "Qt 5.9 to 6.12.1 are affected." }
- ],
- "validation": { "state": "unconfirmed_claim", "checked_at": "2026-12-31T22:16:13Z", "note": "One researcher's oss-security post; two searches found no Qt statement or second source." },
- "source_tier": "established",
- "first_seen": "2026-12-31T22:16:13Z",
- "updated_at": "2026-12-31T22:16:13Z"
+  "date": "2026-12-31",
+  "date_note": "Posted to the oss-security list on 31 December; the post says Qt was notified on 24 December.",
+  "category": "vuln",
+  "status": "claimed",
+  "severity": 1,
+  "title": "Researcher claims Qt's TLS certificate check can be bypassed for IPv6 addresses",
+  "summary": "A researcher posting to the oss-security list says Qt 5.9 to 6.12.1 are affected by a flaw that lets an attacker on the network path impersonate a server reached by IPv6 address, using a certificate for the attacker's own IPv6 address. The researcher says that in a test with their own certificate authority, Nextcloud's nextcloudcmd sent its user name and password to such a server. The post says there is no fix yet.",
+  "plain": "A researcher says some apps built with the Qt toolkit could be fooled by a fake server when connecting to a numeric IPv6 address.",
+  "exec": "Researcher's unconfirmed claim: software built on Qt may accept an impostor server over IPv6 addresses; the post says there is no fix yet.",
+  "action": "General advice: watch for a Qt advisory or fix. The researcher's post, which says there is no fix yet, attaches a proposed patch.",
+  "org": "Qt",
+  "country": "",
+  "pin_type": "none",
+  "attack": [],
+  "sectors": {
+    "values": [
+      "cross-sector"
+    ],
+    "basis": "inferred"
+  },
+  "surface": {
+    "value": "endpoint",
+    "basis": "inferred"
+  },
+  "actor": "",
+  "products": [
+    "Qt"
+  ],
+  "cves": [],
+  "tags": [],
+  "sources": [
+    {
+      "name": "oss-security",
+      "url": "https://seclists.org/oss-sec/2026/q4/1425",
+      "published": "2026-12-31"
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://seclists.org/oss-sec/2026/q4/1425",
+      "quote": "Qt 5.9 to 6.12.1 are affected."
+    }
+  ],
+  "validation": {
+    "state": "unconfirmed_claim",
+    "checked_at": "2026-12-31T22:16:13Z",
+    "note": "One researcher's oss-security post; two searches found no Qt statement or second source."
+  },
+  "source_tier": "established",
+  "first_seen": "2026-12-31T22:16:13Z",
+  "updated_at": "2026-12-31T22:21:57Z",
+  "review": {
+    "state": "corrected",
+    "at": "2026-12-31T22:22:09Z",
+    "first_at": "2026-12-31T22:22:09Z",
+    "note": "Action advice: the action was not an instruction, now marked General advice to watch for a Qt fix. Date note was stronger than the source: it now says Qt was notified on 24 December. Checked title, versions, quote and claimed status against the oss-security post.",
+    "flags": [],
+    "categories": [
+      "overstated",
+      "action"
+    ]
+  },
+  "qa_checked_at": "2026-12-31T22:22:09Z"
 }

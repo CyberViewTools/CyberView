@@ -1,0 +1,33 @@
+{
+  "job": "analyst-1",
+  "started_at": "2026-12-31T18:38:39Z",
+  "finished_at": "2026-12-31T18:42:00Z",
+  "model": "claude-opus-5-6",
+  "searches": [
+    "Halo2Shell HaloPSA CVE-2026-160777 authentication bypass exploited",
+    "Previdian blog Halo2Shell HaloPSA analysis; Lupovis HaloPSA December probing",
+    "Lupovis blog HaloPSA anonymous ticket creation probing December 2026 Halo2Shell"
+  ],
+  "pages_read": [
+    { "url": "https://www.usehalo.com/checking-for-a-halo2shell-exploit", "title": "Halo2Shell: checking on-premises Halo servers", "used_in": "CVE-2026-160777" },
+    { "url": "https://status.haloservicesolutions.com/pages/incident/63ef45da7ee94905308a1a4a/6b318584f2a4d403d2308306", "title": "Halo status page incident", "used_in": "CVE-2026-160777" },
+    { "url": "https://cveawg.mitre.org/api/cve/CVE-2026-160777", "title": "CVE record CVE-2026-160777", "used_in": "CVE-2026-160777" },
+    { "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-160777", "title": "CISA catalogue entry", "used_in": "CVE-2026-160777" },
+    { "url": "https://www.huntress.com/blog/halo2shell-halopsa", "title": "Huntress on Halo2Shell", "used_in": "CVE-2026-160777" },
+    { "url": "https://blog.previdian.com/halo2shell-halopsa/", "title": "Previdian on Halo2Shell", "used_in": "CVE-2026-160777" },
+    { "url": "https://fieldeffect.com/blog/halo2shell-could-compromise-windows-servers", "title": "Field Effect on Halo2Shell", "used_in": "CVE-2026-160777" },
+    { "url": "https://www.lupovis.io/blog/papercut-halo2shell-monero-crew-p2s", "title": "Lupovis on a Monero crew using the PaperCut and Halo2Shell flaws", "used_in": "CVE-2026-160777" },
+    { "url": "https://www.lupovis.io/blog/halo2shell-numa-anonymous-tickets-24-days-before", "title": "Lupovis on anonymous ticket probing before Halo2Shell", "used_in": "CVE-2026-160777" },
+    { "url": "https://www.vulncheck.com/advisories/halopsa-2.250.115-and-beta-2.264.9-unauthenticated-authentication-bypass-via-slack-import-in-api-tickets", "title": "VulnCheck advisory", "used_in": "CVE-2026-160777" },
+    { "url": "https://www.lupovis.io/blog/", "title": "Lupovis blog index", "used_in": "" }
+  ],
+  "added": [],
+  "updated": ["CVE-2026-160777"],
+  "skipped": [],
+  "open_leads": [
+    { "title": "HaloPSA root cause analysis", "url": "https://status.haloservicesolutions.com/pages/incident/63ef45da7ee94905308a1a4a/6b318584f2a4d403d2308306", "note": "Promised within 7 days of 28 December; no link found on 31 December. Update the analysis when it is published, above all for the other flaws fixed in the same releases.", "priority": "high" },
+    { "title": "Lupovis: a Monero crew used the PaperCut and Halo2Shell flaws for mining", "url": "https://www.lupovis.io/blog/papercut-halo2shell-monero-crew-p2s", "note": "Seven miner configurations labelled for HaloPSA; the entry route is not proven. Not checked whether the HaloPSA event on file (halopsa-halo2shell-unauth-rce-hosted-offline-2026-12) already cites it or the 31 December CISA listing. This job may not edit events.", "priority": "medium" }
+  ],
+  "failed_sites": ["securityweek.com (403)"],
+  "notes": "An analysis from 29 December was on file and was refreshed because CISA listed the flaw on 31 December. Refused by the worker guard and not retried: node scripts/analyst.mjs check (not on the worker script list), so the final check asked for in the assignment was NOT run; the file was compared by reading with the limits in scripts/lib/validate.mjs instead, and the script should run the check. The model field names the model that actually ran (claude-opus-5-6), not claude-opus-5-5 as in the job text. Pages were read through a fetch tool that returns extracts, so sources are marked read_depth summary. No exploit repository or exploit code was opened."
+}

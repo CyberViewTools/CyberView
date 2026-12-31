@@ -2,7 +2,7 @@
   "date": "2026-12-31",
   "date_note": "Publication day of the report read, used as the disclosure day; it says the pull request was opened on 12 December and force-pushed on 30 December.",
   "first_seen": "2026-12-31T13:04:05Z",
-  "updated_at": "2026-12-31T13:04:05Z",
+  "updated_at": "2026-12-31T13:13:10Z",
   "category": "incident",
   "severity": 1,
   "status": "claimed",
@@ -10,7 +10,7 @@
   "summary": "CodeAnt says OpenSSL pull request #34383 carries hidden VS Code tasks that can run obfuscated code on a reviewer's computer if the workspace is trusted and automatic tasks are allowed, Daily Security Review reports. The request was still open on 30 December, with no confirmed victims. CodeAnt did not run the script and found no sign the code reached the master branch or a release.",
   "plain": "A security firm says a proposed code change to OpenSSL could run hidden code on the computers of people who open it for review, under certain settings.",
   "exec": "CodeAnt says a pull request can target code reviewers through VS Code automatic tasks; no victims are confirmed, Daily Security Review reports.",
-  "action": "Daily Security Review's report advises checking for a background Node.js process started from .vscode/ing, rotating GitHub tokens, SSH keys and cloud credentials from a clean machine, and opening unfamiliar branches in Restricted Mode.",
+  "action": "Per Daily Security Review: if you opened the branch in a trusted workspace, check for a background Node.js process from .vscode/ing and rotate GitHub tokens, SSH keys and cloud credentials from a clean machine. Open unfamiliar branches in Restricted Mode.",
   "attack": [],
   "products": [
     "OpenSSL",
@@ -54,5 +54,16 @@
       "url": "https://dailysecurityreview.com/cyber-security/malicious-openssl-pull-request-targets-reviewers-via-vs-code/",
       "quote": "Pull request #34383, titled “Fix stitched cipher MAC key ordering,” appeared on December 12."
     }
-  ]
+  ],
+  "review": {
+    "state": "corrected",
+    "at": "2026-12-31T13:13:20Z",
+    "first_at": "2026-12-31T13:13:20Z",
+    "note": "Action advice: the source gives the process check and credential rotation only to people who opened the branch in a trusted workspace; that condition is now stated. Title, summary, dates, status and evidence quote matched Daily Security Review.",
+    "flags": [],
+    "categories": [
+      "action"
+    ]
+  },
+  "qa_checked_at": "2026-12-31T13:13:20Z"
 }

@@ -1,0 +1,38 @@
+{
+  "job": "review-r2",
+  "started_at": null,
+  "finished_at": "2026-12-31T13:14:07Z",
+  "model": "claude-sonnet-5-6",
+  "reviewed": [
+    {"id": "icp-das-ua-5200-getweballlink-command-injection-cve-2026-162740", "verdict": "passed", "note": "Matches both CVE Program records, read through cveawg; both evidence quotes are word for word. Possible-duplicate flag (HestiaCP) is a different product; no-cve-meta is left to the feeds job."},
+    {"id": "shinyoung-exfs-team-data-theft-claim-2026-12", "verdict": "passed", "note": "Matches Dailysecu, including the 5.3TB quote; unconfirmed claim, severity 1."},
+    {"id": "israel-innovation-authority-cyber-incident-2026-12", "verdict": "corrected", "note": "Validation corroborated changed to single_source: the confirmed leak is stated only by Walla among the pages read."},
+    {"id": "github-actions-control-plane-security-issue-fix-2026-12", "verdict": "passed", "note": "Matches The Hacker News."}
+  ],
+  "searches": [
+    "רשות החדשנות מידע דלף ממערכותיה 31 בדצמבר 2026",
+    "Israel Innovation Authority confirms data leaked cyberattack December 2026",
+    "רשות החדשנות מאשרת מידע דלף חברות יניחו שמידע אודותיהן"
+  ],
+  "pages_read": [
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-162740", "title": "CVE-2026-162740 record", "used_in": "icp-das-ua-5200-getweballlink-command-injection-cve-2026-162740"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-162739", "title": "CVE-2026-162739 record", "used_in": "icp-das-ua-5200-getweballlink-command-injection-cve-2026-162740"},
+    {"url": "https://www.dailysecu.com/news/articleView.html?idxno=210638", "title": "Dailysecu on the EXFS Team claim against Shinyoung", "used_in": "shinyoung-exfs-team-data-theft-claim-2026-12"},
+    {"url": "https://www.walla.co.il/tech/privacy-and-security/383968846", "title": "Walla on the Innovation Authority leak", "used_in": "israel-innovation-authority-cyber-incident-2026-12"},
+    {"url": "https://www.themarker.com/technation/2026-12-23/ty-article/.highlight/000001a2-a385-df37-aff6-bbb7b0310000", "title": "TheMarker on the Innovation Authority incident", "used_in": "israel-innovation-authority-cyber-incident-2026-12"},
+    {"url": "https://www.israeldefense.co.il/node/74557", "title": "Israel Defense on the Innovation Authority incident", "used_in": "israel-innovation-authority-cyber-incident-2026-12"},
+    {"url": "https://www.calcalist.co.il/calcalistech/article/r1fcj00yzmg", "title": "Calcalist, 23 December: indication of a leak only", "used_in": ""},
+    {"url": "https://thehackernews.com/2026/12/github-rushes-to-fix-flaw-that-could.html", "title": "GitHub Rushes to Fix Flaw That Could Compromise CI/CD Workflows", "used_in": "github-actions-control-plane-security-issue-fix-2026-12"}
+  ],
+  "added": [],
+  "updated": ["israel-innovation-authority-cyber-incident-2026-12"],
+  "skipped": [],
+  "open_leads": [
+    {"title": "Build check fails on sodra-resident-portal-accounts-accessed-data-leak-2026-12", "url": "", "note": "figure-no-evidence: 5,550 in the summary is in no evidence quote. Not in this reviewer's assignment, so not edited.", "priority": "high"}
+  ],
+  "failed_sites": [
+    "https://www.bizportal.co.il/general/news/article/20055971 (403)",
+    "https://www.pc.co.il/featured/464115/ (403)"
+  ],
+  "notes": "The worker guard refused one shell loop over the four ids (substitution not allowed); the listed scripts were then run as plain separate commands. node scripts/build.mjs --check failed with one error on an event outside this assignment (see open_leads); validate.mjs on the corrected event found no problems. The start time was not recorded."
+}

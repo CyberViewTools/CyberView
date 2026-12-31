@@ -1,0 +1,31 @@
+{
+  "job": "review-r1",
+  "started_at": "2026-12-31T09:01:24Z",
+  "finished_at": "2026-12-31T09:02:05Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "reviewed": [
+    {"id": "wrolpi-archive-microservice-command-injection-cve-2026-162641-2026-12", "verdict": "corrected", "note": "date: 31 to 30 December, the day the CVE record's timeline gives for the advisory disclosure; correction file added. Possible-duplicate flag is a different product."},
+    {"id": "kroki-tikz-rce-cve-2026-162920-2026-12", "verdict": "corrected", "note": "place: removed the pin taken from the CVE assigner's location. GitLab page shows no publication day, so that warning remains."},
+    {"id": "cisco-ise-cve-2026-20305-public-poc-2026-12", "verdict": "corrected", "note": "typo: missing space in exec. Severity left at 2 (reviewers do not upgrade), although a tracker lists a public proof of concept."},
+    {"id": "zen-internet-customer-data-breach-2026-12", "verdict": "passed", "note": "Matches the ISPreview article, including the evidence quote."}
+  ],
+  "pages_read": [
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-162641", "title": "CVE-2026-162641 record", "used_in": "wrolpi-archive-microservice-command-injection-cve-2026-162641-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-162920", "title": "CVE-2026-162920 record", "used_in": "kroki-tikz-rce-cve-2026-162920-2026-12"},
+    {"url": "https://docs.gitlab.com/administration/integration/kroki/", "title": "GitLab Kroki documentation", "used_in": "kroki-tikz-rce-cve-2026-162920-2026-12"},
+    {"url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-ise-cmd-inj-e2CuZCYZ", "title": "Cisco ISE command injection advisory", "used_in": "cisco-ise-cve-2026-20305-public-poc-2026-12"},
+    {"url": "https://securitycontext.com/cve/CVE-2026-20305", "title": "securitycontext.com CVE-2026-20305", "used_in": "cisco-ise-cve-2026-20305-public-poc-2026-12"},
+    {"url": "https://www.ispreview.co.uk/index.php/2026/12/zen-internet-becomes-latest-uk-broadband-isp-to-suffer-data-breach.html", "title": "ISPreview on Zen Internet data breach", "used_in": "zen-internet-customer-data-breach-2026-12"}
+  ],
+  "added": [],
+  "updated": [
+    "wrolpi-archive-microservice-command-injection-cve-2026-162641-2026-12",
+    "kroki-tikz-rce-cve-2026-162920-2026-12",
+    "cisco-ise-cve-2026-20305-public-poc-2026-12"
+  ],
+  "skipped": [],
+  "open_leads": [],
+  "failed_sites": ["https://www.cve.org/CVERecord?id=CVE-2026-162641 loaded with a title only; the same record was read at cveawg.mitre.org"],
+  "notes": "The worker guard refused one first command (a shell loop with expansion in double quotes); the steps were run as separate plain commands instead. node scripts/build.mjs --check passed."
+}

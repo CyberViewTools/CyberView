@@ -1,0 +1,31 @@
+{
+ "job": "reviewer-3",
+ "started_at": "2026-12-31T08:55:00Z",
+ "finished_at": "2026-12-31T09:01:52Z",
+ "model": "claude-sonnet-5-6",
+ "searches": [],
+ "reviewed": [
+  {"id": "iterm2-ssh-integration-command-injection-3-7-11-2026-12", "verdict": "passed", "note": "Matches the 3.7.11 release notes and the CVE Program record for CVE-2026-160199."},
+  {"id": "node-forge-150-certificate-verification-flaws-cve-2026-159115", "verdict": "passed", "note": "All 15 CVE records and four CIRCL advisory copies match. Severity left at 2 (reviewers do not upgrade), although public proof of concept code in a widely used library could meet the severity 3 rule."},
+  {"id": "sqlite-cve-2026-162442-generated-column-stack-exhaustion-2026-12", "verdict": "passed", "note": "Matches the SQLite forum post, check-in, CVE record and VulnCheck advisory."}
+ ],
+ "pages_read": [
+  {"url": "https://iterm2.com/downloads/stable/iTerm2-3_7_11.changelog", "title": "iTerm2 3.7.11 release notes", "used_in": "iterm2-ssh-integration-command-injection-3-7-11-2026-12"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160199", "title": "CVE record", "used_in": "iterm2-ssh-integration-command-injection-3-7-11-2026-12"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-159115", "title": "CVE records CVE-2026-159115, -159116, -159084, -159083, -159119, -161290, -161291, -161305, -161288, -161292, -161285, -161316, -161308, -161286, -161315 (same API path)", "used_in": "node-forge-150-certificate-verification-flaws-cve-2026-159115"},
+  {"url": "https://vulnerability.circl.lu/vuln/ghsa-7v6x-962f-pq9p", "title": "CIRCL copy of GitHub advisory", "used_in": "node-forge-150-certificate-verification-flaws-cve-2026-159115"},
+  {"url": "https://vulnerability.circl.lu/vuln/ghsa-v534-89xw-5wvm", "title": "CIRCL copy of GitHub advisory", "used_in": "node-forge-150-certificate-verification-flaws-cve-2026-159115"},
+  {"url": "https://vulnerability.circl.lu/vuln/ghsa-6pgf-8pq2-6hv6", "title": "CIRCL copy of GitHub advisory", "used_in": "node-forge-150-certificate-verification-flaws-cve-2026-159115"},
+  {"url": "https://vulnerability.circl.lu/vuln/ghsa-g43v-85q5-vxpx", "title": "CIRCL copy of GitHub advisory", "used_in": "node-forge-150-certificate-verification-flaws-cve-2026-159115"},
+  {"url": "https://sqlite.org/bugs/forumpost/2026-12-29T19:00:38Z", "title": "SQLite forum report", "used_in": "sqlite-cve-2026-162442-generated-column-stack-exhaustion-2026-12"},
+  {"url": "https://sqlite.org/src/info/a920708e936e798a", "title": "SQLite check-in", "used_in": "sqlite-cve-2026-162442-generated-column-stack-exhaustion-2026-12"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-162442", "title": "CVE record", "used_in": "sqlite-cve-2026-162442-generated-column-stack-exhaustion-2026-12"},
+  {"url": "https://www.vulncheck.com/advisories/sqlite-3.55.0-stack-exhaustion-via-nested-generated-column-expressions", "title": "VulnCheck advisory", "used_in": "sqlite-cve-2026-162442-generated-column-stack-exhaustion-2026-12"}
+ ],
+ "added": [],
+ "updated": [],
+ "skipped": [],
+ "open_leads": [],
+ "failed_sites": [],
+ "notes": "CVE records were read through cveawg.mitre.org, not the cve.org pages the events cite. One first command was refused by the worker guard (shell expansion inside double quotes); the commands were then run without expansion. node scripts/build.mjs --check passed. started_at is approximate: the clock was not read when the run began."
+}

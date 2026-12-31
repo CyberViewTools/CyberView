@@ -1,0 +1,31 @@
+{
+  "job": "reviewer",
+  "started_at": "2026-12-31T08:13:10Z",
+  "finished_at": "2026-12-31T08:16:30Z",
+  "model": "claude-sonnet-5-6",
+  "reviewed": [
+    {"id": "kroki-tikz-rce-cve-2026-162920-2026-12", "verdict": "passed", "note": "Matches the CVE record and GitLab documentation. The GitLab page has no publication day."},
+    {"id": "vmware-esx-svga-cve-2026-149556-2026-12", "verdict": "corrected", "note": "Added the 3D acceleration condition to summary, plain and exec; correction file written. The possible-duplicate flag is a separate event (CVE-2026-149566 exploitation listing)."},
+    {"id": "iterm2-ssh-integration-command-injection-3-7-11-2026-12", "verdict": "corrected", "note": "Summary now states the command consequence from the release notes; removed 0,0 coordinates."},
+    {"id": "sqlite-cve-2026-162442-generated-column-stack-exhaustion-2026-12", "verdict": "passed", "note": "Matches the forum post, check-in, CVE record and VulnCheck. Severity left at 1: reviewers do not upgrade, although public exploit code could support a higher rating under the severity rule."}
+  ],
+  "pages_read": [
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-162920"},
+    {"url": "https://docs.gitlab.com/administration/integration/kroki/"},
+    {"url": "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39937"},
+    {"url": "https://thehackernews.com/2026/12/four-critical-vmware-flaws-could-enable.html"},
+    {"url": "https://www.csa.gov.sg/alerts-and-advisories/alerts/al-2026-186"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-149556"},
+    {"url": "https://iterm2.com/downloads/stable/iTerm2-3_7_11.changelog"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160199"},
+    {"url": "https://sqlite.org/bugs/forumpost/2026-12-29T19:00:38Z"},
+    {"url": "https://sqlite.org/src/info/a920708e936e798a"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-162442"},
+    {"url": "https://www.vulncheck.com/advisories/sqlite-3.55.0-stack-exhaustion-via-nested-generated-column-expressions"}
+  ],
+  "failed_sites": ["https://cveawg.mitre.org/api/cve/CVE-2026-160198 (404; not a listed source)"],
+  "open_leads": [
+    {"title": "Build check fails on an unassigned event", "url": "", "note": "node scripts/build.mjs --check fails on aytemiz-akaryakit-dealer-portal-data-breach-kvkk-2026-12: figure-qualifier, title says 'about 24,244' but the page says '24,244'. Not in this reviewer's assignment, so not edited.", "priority": "high"}
+  ],
+  "notes": "The worker guard refused two first calls that looped over ids with a variable inside double quotes (expansion not allowed); each listed script was then run as a separate plain command. build.mjs --check does not pass because of the unassigned event above; validate.mjs showed only a possible-duplicate warning on the VMware event, which is settled."
+}

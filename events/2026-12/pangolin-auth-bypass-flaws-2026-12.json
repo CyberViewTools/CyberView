@@ -1,7 +1,7 @@
 {
-  "title": "Two critical authentication bypass flaws disclosed in Pangolin reverse proxy",
+  "title": "Two critical authentication bypass flaws disclosed in Pangolin",
   "date": "2026-12-28",
-  "date_note": "Date of the first CVE record's publication; the second record was published 30 December and says that flaw was publicly disclosed on 19 December.",
+  "date_note": "Date of the first CVE record's publication; that record gives 16 November as the flaw's public date. The second record was published 30 December and gives 19 December as its public date.",
   "time_basis": "published",
   "category": "vuln",
   "severity": 2,
@@ -23,8 +23,8 @@
     "CVE-2026-162435"
   ],
   "summary": "CVE records from VulnCheck describe two critical authentication bypass flaws in Pangolin. CVE-2026-160887, fixed in 1.26.0, lets a session for one resource be reused briefly to reach another organization's protected resource. CVE-2026-162435, fixed in 1.29.0, lets unauthenticated attackers evade resource authentication through path rules. CISA's notes on both records report no exploitation.",
-  "plain": "Pangolin, software that controls remote access to internal services, has two serious flaws that can let people reach protected resources they should not. Updates fix both.",
-  "exec": "Organizations using Pangolin to protect internal applications should check their version; both flaws can expose protected resources.",
+  "plain": "The Pangolin software has two serious flaws that can let people reach protected resources they should not. Updates fix both.",
+  "exec": "Organizations using Pangolin should check their version; both flaws can expose protected resources.",
   "action": "General advice: upgrade Pangolin to 1.29.0 or later, which VulnCheck's records put outside both affected ranges, and review any Bypass Auth path rules.",
   "sources": [
     {
@@ -65,7 +65,7 @@
     "basis": "inferred"
   },
   "first_seen": "2026-12-30T12:42:06Z",
-  "updated_at": "2026-12-31T07:43:51Z",
+  "updated_at": "2026-12-31T07:51:08Z",
   "cve_meta": [
     {
       "id": "CVE-2026-160887",
@@ -83,11 +83,16 @@
     }
   ],
   "review": {
-    "state": "passed",
-    "at": "2026-12-30T13:11:02Z",
+    "state": "corrected",
+    "at": "2026-12-31T07:51:36Z",
     "first_at": "2026-12-30T13:09:44Z",
-    "note": "titles, publication dates, fixed versions 1.26.0 and 1.29.0, the CISA no-exploitation note and the 19 December disclosure against both CVE records and both VulnCheck advisories",
-    "flags": []
+    "note": "Stronger than the source: removed reverse proxy and remote access description not on the pages; date note now gives the 16 November public date from the first CVE record. Versions and no-exploitation notes match both records and VulnCheck pages.",
+    "flags": [],
+    "categories": [
+      "overstated",
+      "unsourced",
+      "source"
+    ]
   },
-  "qa_checked_at": "2026-12-30T13:11:02Z"
+  "qa_checked_at": "2026-12-31T07:51:36Z"
 }

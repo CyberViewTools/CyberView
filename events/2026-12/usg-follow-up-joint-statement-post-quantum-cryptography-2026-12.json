@@ -2,15 +2,15 @@
   "date": "2026-12-30",
   "date_note": "The CISA page is dated 30 December 2026, the day of release; it gives no earlier day for the statement.",
   "first_seen": "2026-12-30T22:17:29Z",
-  "updated_at": "2026-12-31T02:19:53Z",
+  "updated_at": "2026-12-31T04:53:23Z",
   "category": "policy",
   "severity": 2,
   "status": "official",
   "title": "US agencies urge faster post-quantum migration and name the algorithms to fix first",
-  "summary": "ODNI, ONCD, NSA, CISA and NIST followed up the 2 December joint statement, saying mathematical discoveries by U.S. \"frontier SI labs\" call for more urgent post-quantum migration. They say DSA, deprecated Diffie-Hellman groups and pairing-based cryptography should be mitigated immediately; prime field elliptic curves other than P-384 or P-521, such as P-256 or Ed25519, are also priorities. A senior administration official said the threat had not escalated since 2 December, Reuters reported.",
+  "summary": "ODNI, ONCD, NSA, CISA and NIST followed up the 2 December statement, urging faster post-quantum migration. They say DSA, deprecated Diffie-Hellman groups and pairing-based cryptography should be mitigated immediately. NIST says elliptic curves smaller than 384 bits, including P-256 and Ed25519, are now deprecated and will be disallowed after 31 December 2027, except for verifying signatures and recomputing keys for protected information. A senior official said the threat had not escalated, Reuters reported.",
   "plain": "US government agencies say organizations should move faster to encryption built to resist quantum computers, and fix some older methods immediately.",
   "exec": "US agencies say post-quantum migration should get more urgency and priority, and some older cryptographic algorithms should be mitigated immediately.",
-  "action": "The agencies advise mitigating DSA, deprecated Diffie-Hellman groups and pairing-based cryptography immediately by configuring or updating to approved cryptography, and transitioning elliptic curve cryptography quickly.",
+  "action": "The agencies advise mitigating DSA, deprecated Diffie-Hellman groups and pairing-based cryptography immediately by configuring or updating to approved cryptography; NIST recommends migrating off elliptic curves smaller than 384 bits now.",
   "attack": [],
   "products": [],
   "tags": [
@@ -36,7 +36,7 @@
   },
   "validation": {
     "state": "corroborated",
-    "checked_at": "2026-12-31T02:19:53Z",
+    "checked_at": "2026-12-31T04:53:23Z",
     "note": "CISA and NBC News (Reuters) each state that vulnerable algorithms were named and their replacement urged; the CISA page is the agencies' own statement."
   },
   "links": [
@@ -51,6 +51,12 @@
     {
       "name": "CISA",
       "url": "https://www.cisa.gov/news-events/news/usg-follow-joint-statement-post-quantum-cryptography",
+      "published": "2026-12-30",
+      "read_depth": "full"
+    },
+    {
+      "name": "NIST",
+      "url": "https://csrc.nist.gov/News/2026/accelerating-cryptographic-algorithm-transition",
       "published": "2026-12-30",
       "read_depth": "full"
     },
@@ -77,6 +83,14 @@
     {
       "url": "https://www.cisa.gov/news-events/news/usg-follow-joint-statement-post-quantum-cryptography",
       "quote": "should be mitigated immediately by configuring or updating to approved cryptography"
+    },
+    {
+      "url": "https://csrc.nist.gov/News/2026/accelerating-cryptographic-algorithm-transition",
+      "quote": "elliptic-curve cryptography on curves smaller than 384 bits, including P-256 and Ed25519, is deprecated."
+    },
+    {
+      "url": "https://csrc.nist.gov/News/2026/accelerating-cryptographic-algorithm-transition",
+      "quote": "After December 31, 2027: those elliptic curves are disallowed, except for verifying signatures"
     }
   ],
   "review": {

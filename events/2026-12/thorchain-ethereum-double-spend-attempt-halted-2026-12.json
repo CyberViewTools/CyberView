@@ -1,11 +1,10 @@
 {
-  "id": "thorchain-ethereum-double-spend-attempt-halted-2026-12",
   "title": "THORChain says it halted an attempted double-spend attack on Ethereum",
   "category": "incident",
-  "date": "2026-12-18",
-  "date_note": "The ChainCatcher page, published 18 December 2026, gives no earlier day.",
+  "date": "2026-12-11",
+  "date_note": "PANews says THORChain detected the attempt on 11 December; ChainCatcher and PANews published on 18 December.",
   "first_seen": "2026-12-18T08:41:57Z",
-  "updated_at": "2026-12-31T05:18:40Z",
+  "updated_at": "2026-12-31T05:31:43Z",
   "org": "THORChain",
   "country": "",
   "lat": 0,
@@ -14,25 +13,70 @@
   "geo_basis": "Decentralized protocol; no headquarters or victim city is stated in the source",
   "status": "confirmed",
   "severity": 2,
-  "attack": ["double-spend"],
-  "products": ["THORChain"],
+  "attack": [
+    "double-spend"
+  ],
+  "products": [
+    "THORChain"
+  ],
   "tags": [],
   "cves": [],
   "actor": "",
-  "summary": "ChainCatcher reports that THORChain said it stopped an attempted double-spend attack on the Ethereum network, in which an attacker reportedly tried to reuse the same asset by exploiting a weakness in transaction confirmation. According to the article, THORChain's monitoring flagged the abnormal activity, no funds were lost and network operations remained normal. The article names no attacker.",
-  "plain": "THORChain says it stopped an attempt to spend the same Ethereum asset twice. The article says no funds were lost and the network kept running normally.",
-  "exec": "A cross-chain exchange protocol says it blocked a double-spend attempt; the report says no funds were lost.",
+  "summary": "PANews, citing The Defiant, reports that THORChain detected an attempted double-spend against its Ethereum cross-chain channel on 11 December, paused the network within minutes and then deployed a patch. THORChain's 17 December incident review found no loss of user, liquidity pool or protocol funds, according to the report. It says Ethereum and Bitcoin cross-chain swaps were still intermittently paused because of an outbound transaction backlog.",
+  "plain": "THORChain says it stopped an attempt to get paid more than once for the same funds on its Ethereum link. It paused the network, and PANews reports some swaps were still pausing at times.",
+  "exec": "PANews reports THORChain paused its network to stop a double-spend attempt; the company's review found no loss of user, pool or protocol funds.",
   "action": "No action needed; for awareness.",
-  "sectors": {"values": ["financial-services"], "basis": "inferred"},
-  "surface": {"value": "unknown", "basis": "inferred"},
+  "sectors": {
+    "values": [
+      "financial-services"
+    ],
+    "basis": "inferred"
+  },
+  "surface": {
+    "value": "unknown",
+    "basis": "inferred"
+  },
   "validation": {
     "state": "single_source",
-    "checked_at": "2026-12-31T05:19:11Z",
-    "note": "ChainCatcher and PANews both relay one report by The Defiant, so they count as one source. THORChain's own review was not read. Undid a two-way duplicate mark that hid this event."
+    "checked_at": "2026-12-31T05:31:43Z",
+    "note": "PANews and ChainCatcher both relay one report by The Defiant, so they count as one source. The Defiant answered 403 and THORChain's own review was not read. Phemex, an aggregator not listed as a source, reports 0.667 ETH drained on 11 December and covered by slashing node bonds; no THORChain statement of that was found."
   },
   "source_tier": "established",
   "sources": [
-    {"name": "ChainCatcher", "url": "https://www.chaincatcher.com/article/2314001", "published": "2026-12-18"},
-    {"name": "PANews", "url": "https://www.panewslab.com/zh/articles/01a2881c-3a1f-7544-bdfd-a9b6f56498e6", "published": "2026-12-18", "read_depth": "full"}  ],
-  "evidence": []
+    {
+      "name": "PANews",
+      "url": "https://www.panewslab.com/zh/articles/01a2881c-3a1f-7544-bdfd-a9b6f56498e6",
+      "published": "2026-12-18",
+      "read_depth": "full"
+    },
+    {
+      "name": "ChainCatcher",
+      "url": "https://www.chaincatcher.com/article/2314001",
+      "published": "2026-12-18"
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://www.panewslab.com/zh/articles/01a2881c-3a1f-7544-bdfd-a9b6f56498e6",
+      "quote": "THORChain于12月11日发现针对其以太坊跨链通道的双花攻击尝试，并在数分钟内暂停网络，阻止攻击者重复提取资金。"
+    },
+    {
+      "url": "https://www.panewslab.com/zh/articles/01a2881c-3a1f-7544-bdfd-a9b6f56498e6",
+      "quote": "THORChain在12月17日的事件回顾中表示，未发现用户、流动性池或协议资金损失。"
+    }
+  ],
+  "review": {
+    "state": "corrected",
+    "at": "2026-12-31T05:31:56Z",
+    "first_at": "2026-12-31T05:31:56Z",
+    "note": "Date fixed: 18 December was publication; PANews says the attempt was detected on 11 December. Stronger than the source: removed that network operations remained normal; PANews says the network was paused and some swaps stayed intermittently paused. No-loss finding now attributed to the 17 December r",
+    "flags": [],
+    "categories": [
+      "overstated",
+      "date",
+      "source",
+      "attribution"
+    ]
+  },
+  "qa_checked_at": "2026-12-31T05:31:56Z"
 }

@@ -1,37 +1,37 @@
 {
-  "generated_at": "2026-12-31T00:45:00Z",
+  "generated_at": "2026-12-31T12:04:00Z",
   "date": "2026-12-31",
-  "headline": "US deadlines for SonicWall, Movable Type and Rocket flaws fall today; PaperCut reports attacks",
-  "plain_summary": "US federal agencies must act today on attacked flaws in SonicWall, Movable Type and Rocket software. Software maker PaperCut confirms a small number of attacks on servers reachable from the internet. The US cyber agency CISA also lists Trellix and VMware vCenter flaws as exploited, with a 2 January deadline. If your organization runs any of this software, apply the vendor's fixes or protective steps now.",
+  "headline": "US deadlines for attacked SonicWall, Movable Type and Rocket flaws fall today",
+  "plain_summary": "US federal agencies must act today on attacked flaws in SonicWall, Movable Type and Rocket software. PaperCut confirms a small number of attacks on servers reachable from the internet, and flaws in Trellix and VMware software are listed as exploited, with a 2 January deadline. Singapore's health minister says hackers are targeting healthcare. If your organization runs any of this software, apply the vendor's fixes or protective steps now.",
   "items": [
     {
       "title": "PaperCut: attacks on internet-facing servers, update and check for compromise",
-      "why": "PaperCut reports attacks chaining flaws to run code, and CISA listed three of the flaws as exploited on 30 December, including one due 2 January.",
+      "why": "PaperCut reports attacks chaining flaws to run code, and CISA listed three of the flaws as exploited on 30 December.",
       "action": "PaperCut advises upgrading to 26.0.8 or 25.0.15 (26.0.8 or later on Linux and macOS), blocking inbound internet access if you cannot patch yet, and checking every installation for compromise; if suspected, secure backups, then wipe and rebuild the server.",
       "event_id": "papercut-ng-mf-targeted-exploitation-internet-servers-2026-12"
     },
     {
       "title": "SonicWall SMA 1000: exploited login bypass, deadline today",
       "why": "CISA lists CVE-2026-152654, an authentication bypass in the management console, as exploited, with a due date of 31 December.",
-      "action": "Update to 12.4.3-04052 (platform-hotfix) or higher and restrict management and SSH access, as SonicWall advises per The Hacker News.",
+      "action": "CISA: apply vendor mitigations by December 31. SonicWall, per The Hacker News, advises 12.4.3-04052 (platform-hotfix) or higher and restricted management and SSH access. SOCRadar: if log checks match, preserve logs and rotate configuration passwords and keys.",
       "event_id": "sonicwall-sma1000-auth-bypass-cve-2026-152654-2026-12"
     },
     {
       "title": "Movable Type: exploited code execution flaw, deadline today",
       "why": "CISA lists CVE-2026-139968, which JVN says may let attackers without a login run code, and Six Apart says it has seen attacks on it.",
-      "action": "Upgrade Movable Type to 9.3.3, 9.0.13 or 8.8.9 (Premium 2.x: 2.21), as Six Apart advises; until then disable the Data API, restrict mt.cgi and mt-data-api.cgi, and check logs.",
+      "action": "Upgrade Movable Type to 9.3.3, 9.0.13 or 8.8.9 (Premium 2.x: 2.21), as Six Apart advises; until then disable the Data API, restrict mt.cgi and mt-data-api.cgi, and check logs. PowerCMS's developer advises limiting admin access and restricting or disabling the Data API.",
       "event_id": "movable-type-cve-2026-144980-data-api-exploited-2026-12"
     },
     {
       "title": "Rocket Terminal Emulator Web Edition: exploited flaw, deadline today",
       "why": "CISA lists CVE-2026-155261 as exploited; the CVE record says attackers without a login can make connections to addresses the application reaches.",
-      "action": "Upgrade RTE Web and Web Deployment Manager to 10.3.1.5 immediately, change mainframe credentials stored in their sessions, and review access and network logs, as Rocket urges.",
+      "action": "Rocket urges upgrading RTE Web to 10.3.1.5 immediately and Web Deployment Manager (WDM) to 10.3.1.5, changing mainframe credentials stored in RTE Web or WDM sessions even if upgraded, and reviewing access and network logs for unusual activity.",
       "event_id": "rocket-rte-web-cve-2026-155261-exploited-2026-12"
     },
     {
       "title": "Trellix HX Console: three exploited flaws, deadline 2 January",
       "why": "The flaws allow login bypass, file upload and command execution; Trellix has confirmed exploitation and CISA lists all three.",
-      "action": "Hungary's NKI advises installing Hotfix 25 on every HX system, limiting internet access to HX controllers, reviewing logs and isolating any suspected compromise; per The Hacker News, Trellix says to disconnect HX-DMZ appliances and apply HX-DMZ HF1.",
+      "action": "NKI advises installing Hotfix 25 on every HX system, limiting internet access to HX controllers, reviewing logs and isolating any suspected compromise. Per The Hacker News, Trellix says to disconnect HX-DMZ appliances and apply HX-DMZ HF1.",
       "event_id": "trellix-hx-console-critical-flaws-exploited-nki-alert-2026-12"
     },
     {
@@ -41,16 +41,16 @@
       "event_id": "vmware-vcenter-cve-2026-149566-command-injection-exploited-2026-12"
     },
     {
-      "title": "Dutch railway NS: job applicant data exposed at a supplier",
-      "why": "NS says hackers could view data at its recruitment supplier Ubeeo, affecting tens of thousands of people, and what was done with it is unknown.",
-      "action": "General advice: if you use an outside recruitment system, check with the supplier how applicant data is protected and be ready to cut its connection to your systems if it is breached.",
-      "event_id": "ns-ubeeo-job-applicant-data-breach-2026-12"
+      "title": "Dutch financial sector: check sign-up flows for AI-assisted probing",
+      "why": "The Dutch NCSC reports mostly exploratory activity using AI tools to open customer accounts and probe systems, with many attempts failing.",
+      "action": "The NCSC advises checking logs for unusual sign-ups, especially through APIs and onboarding flows, making sure users cannot skip mandatory checks, adding CAPTCHA and limiting attempts per IP address, device and account.",
+      "event_id": "ncsc-nl-financial-sector-exploratory-ai-attacks-2026-12"
     },
     {
-      "title": "Italy: NIS registration window opens tomorrow",
-      "why": "Organizations covered by Italy's NIS decree must register with the National Cybersecurity Agency (ACN) by 28 February 2027, Cybersecurity Italia reports.",
-      "action": "Cybersecurity Italia says covered organizations must designate a contact point and register on the ACN services portal from 1 January to 28 February 2027.",
-      "event_id": "italy-acn-nis-registration-window-2027-2026-12"
+      "title": "Singapore: health minister says hackers are targeting healthcare",
+      "why": "Ong Ye Kung says some internet-facing systems linked to core systems may have to be temporarily disabled.",
+      "action": "No action needed; for awareness.",
+      "event_id": "singapore-ong-ye-kung-healthcare-cyberattacks-statement-2026-12"
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "title": "Perl web framework Mojolicious: 69 flaws disclosed, upgrade to 9.56 advised",
   "summary": "CPAN Security Group advisories on oss-sec list 69 CVEs in the Mojolicious web framework for Perl, including HTTP request smuggling, access-check bypass and memory or CPU exhaustion. Most affect versions before 9.56; they advise upgrading to 9.56 or later. Proxy helpers from version 8.18 before 9.56 also share backend cookies between clients and buffer whole HEAD responses in memory, they say. CISA-ADP rates one memory flaw, CVE-2026-146561, 9.1 (critical).",
-  "plain": "Many security flaws were disclosed in Mojolicious, a tool for building websites in the Perl language. They could let attackers slip past checks or overload a server. An update is available, but a setup file the tool generated earlier has to be changed by hand.",
+  "plain": "Many security flaws were disclosed in Mojolicious, a tool for building websites in the Perl language. They could let attackers slip past checks or overload a server. An update is available.",
   "exec": "Web applications built on older Mojolicious versions may be open to access bypass or overload, the advisories indicate.",
   "action": "The CPAN Security Group advisories say to upgrade to Mojolicious 9.56 or later. Upgrading does not change an already generated Dockerfile (CVE-2026-160338): add -m production to its prefork command and rebuild the image.",
   "category": "vuln",
@@ -11,7 +11,7 @@
   "date": "2026-12-30",
   "date_note": "The day the advisories were posted to oss-sec; MetaCPAN dates the 9.56 release to 26 December 2026.",
   "first_seen": "2026-12-30T02:25:07Z",
-  "updated_at": "2026-12-31T02:28:23Z",
+  "updated_at": "2026-12-31T02:35:45Z",
   "org": "Mojolicious",
   "actor": "",
   "attack": [],
@@ -106,13 +106,18 @@
     }
   ],
   "review": {
-    "state": "passed",
-    "at": "2026-12-30T17:04:44Z",
+    "state": "corrected",
+    "at": "2026-12-31T02:35:53Z",
     "first_at": "2026-12-30T02:32:25Z",
-    "note": "Compared count of 69, fixed version 9.56, smuggling, access bypass and exhaustion flaws, proxy helper range, Dockerfile step, date and evidence quote with the oss-sec post, the CVE Program record for CVE-2026-160270 and the MetaCPAN 9.56 release page.",
-    "flags": []
+    "note": "plain stated a fact the summary does not have (a generated setup file must be changed by hand); removed it from plain, the sourced advice stays in action. Checked count of 69, version 9.56, proxy helper flaws, 9.1 CISA-ADP score and release date against the sources.",
+    "flags": [],
+    "categories": [
+      "action",
+      "figure",
+      "misstated"
+    ]
   },
-  "qa_checked_at": "2026-12-30T17:04:44Z",
+  "qa_checked_at": "2026-12-31T02:35:53Z",
   "cve_meta": [
     {
       "id": "CVE-2026-160270",

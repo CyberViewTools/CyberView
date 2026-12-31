@@ -1,18 +1,20 @@
 {
-  "title": "Vermont police records system Valcour offline for about a month after \"potential security incident\"",
+  "title": "Vermont says data was stolen from police records system Valcour in November intrusion",
   "category": "incident",
   "status": "confirmed",
   "severity": 2,
-  "date": "2026-11-16",
-  "date_note": "WCAX (18 November) says the vendor notified the state on Monday, which is 16 November; the Rutland Herald of 30 November says the system was taken offline about two weeks earlier. The outage was still ongoing on 30 November.",
+  "date": "2026-11-11",
+  "date_note": "The Department of Public Safety's update of 31 December says the access ran from 11 November into the early morning of 12 November. CrossWind notified the state on 16 November and Valcour was taken out of service on 17 November.",
   "first_seen": "2026-12-01T02:46:19Z",
-  "updated_at": "2026-12-21T22:12:44Z",
-  "summary": "Valcour, the records system used by most Vermont police agencies, was taken offline after a potential security incident, the Rutland Herald reported. VTDigger said on 4 December the state is working with the FBI; officials have not said what the risk was. On 21 December VTDigger reported the Department of Public Safety had deployed Spillman Flex, run by Motorola Solutions, as interim software, rolling out first to dispatchers.",
-  "plain": "Vermont's shared police records system, Valcour, was taken offline over a security threat and stayed down. The state has not said what the threat was; on 21 December VTDigger reported interim software was being rolled out, starting with dispatchers.",
-  "exec": "Most Vermont police agencies lost their shared records system after a potential security incident, and VTDigger reported on 21 December that interim software was being rolled out.",
+  "updated_at": "2026-12-31T21:53:24Z",
+  "summary": "Vermont's Department of Public Safety says an intruder accessed Valcour, the police records system, from 11 November into early 12 November and copied a large amount of data. It believes this included information on police calls, and that some user login information was taken. It says it found no evidence of access to state-owned systems and received no ransom demand. WCAX reported agencies are moving to an interim records system.",
+  "plain": "Vermont says an intruder copied a large amount of data from its police records system in November. The state believes it included information on police calls and some login information.",
+  "exec": "Vermont says data was copied from its Valcour police records system and believes some user login information was taken.",
   "action": "No action needed; for awareness.",
   "attack": [],
-  "tags": [],
+  "tags": [
+    "data-breach"
+  ],
   "cves": [],
   "products": [
     "Valcour"
@@ -36,6 +38,24 @@
     "basis": "inferred"
   },
   "sources": [
+    {
+      "name": "Vermont State Police: DPS Commissioner provides update on investigation into Valcour security incident (distributed by EIN Presswire)",
+      "url": "https://www.einpresswire.com/article/965937323/dps-commissioner-provides-update-on-investigation-into-valcour-security-incident",
+      "published": "2026-12-31",
+      "read_depth": "full"
+    },
+    {
+      "name": "WCAX: Vermont police records stolen in cyberattack",
+      "url": "https://www.wcax.com/2026/12/31/vermont-police-records-stolen-cyberattack/",
+      "published": "2026-12-31",
+      "read_depth": "full"
+    },
+    {
+      "name": "Vermont Daily Chronicle: Malicious actors stole Vermont police records",
+      "url": "https://vermontdailychronicle.com/malicious-actors-stole-vermont-police-records/",
+      "published": "2026-12-31",
+      "read_depth": "full"
+    },
     {
       "name": "VTDigger: State deploys temporary public safety software as security threat-related outage persists",
       "url": "https://vtdigger.org/2026/12/21/state-deploys-temporary-public-safety-software-as-security-threat-related-outage-persists/",
@@ -79,12 +99,17 @@
       "read_depth": "full"
     }
   ],
-  "evidence": [],
-  "source_tier": "established",
+  "evidence": [
+    {
+      "url": "https://www.einpresswire.com/article/965937323/dps-commissioner-provides-update-on-investigation-into-valcour-security-incident",
+      "quote": "From Nov. 11 into the early morning hours of Nov. 12, a malicious actor or actors gained access"
+    }
+  ],
+  "source_tier": "primary",
   "validation": {
     "state": "corroborated",
-    "checked_at": "2026-12-01T02:46:19Z",
-    "note": "Rutland Herald (30 Nov) and WCAX (18 Nov) are independent publishers that each state the system was taken offline over a potential security incident; WCAX quotes the joint statement of the Department of Public Safety and Agency of Digital Services. The Times Argus carries the same article as the Rutland Herald and counts with it as one publisher. The state's own page (dps.vermont.gov/RMSinfo) answered 403 and was not read."
+    "checked_at": "2026-12-31T21:53:24Z",
+    "note": "The Vermont State Police release of the Department of Public Safety update (31 December, read on EIN Presswire) is the state's own statement; WCAX and Vermont Daily Chronicle report the same data theft. The state has not verified the contents or volume of the copied files."
   },
   "review": {
     "state": "corrected",

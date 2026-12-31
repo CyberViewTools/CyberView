@@ -1,85 +1,77 @@
 {
- "generated_at": "2026-12-30T12:55:00Z",
+ "generated_at": "2026-12-31T11:08:00Z",
  "items": [
   {
    "event_id": "dotnet-aspnet-cve-2026-142748-ncsc-warning-2026-12",
    "basis": "stated",
-   "direct": ["Attackers are exploiting ASP.NET flaw CVE-2026-142748 (NemesIIS); Shadowserver recorded 406,697 attempts in 12 days (stated)."],
-   "downstream": ["Korean food chain Yupdduk believes the flaw was used on its web server and says member data may have leaked (stated).", "21st Century Business Herald traces several thefts involving Chinese payment firms to it (stated).", "More organizations may report breaches dating from early December (inferred)."],
+   "direct": ["Attackers are exploiting ASP.NET flaw CVE-2026-142748 (NemesIIS); by Dec 15 Huntress saw at least 3,722 affected servers (stated)."],
+   "downstream": ["CIS says attackers planted web shells and stole machine keys at US state and local government bodies (stated).", "Korean food chain Yupdduk believes the flaw was used on its web server and says member data may have leaked (stated).", "More organizations may report breaches dating from early December (inferred)."],
    "watch_for": ["Web shells or unexpected uploads on servers that are already patched", "Sign-ins with old machine keys or stored credentials"],
    "who_should_care": ["Anyone running ASP.NET on IIS", "Owners of Windows Server 2012 and 2012 R2, which have no fix"]
   },
   {
-   "event_id": "china-payment-firms-ai-assisted-direct-bank-link-breach-2026-12",
+   "event_id": "xchanging-italy-cyberattack-financial-firms-2026-12",
    "basis": "stated",
-   "direct": ["China's police ministry warned that hackers using AI breached payment institutions' bank links and stole company funds, Jiemian reports (stated)."],
-   "downstream": ["China's biggest banks are resuming manual payment checks, Reuters sources say (stated).", "Merchants and suppliers may be paid more slowly while checks are manual (inferred)."],
-   "watch_for": ["Payment orders sent at night, at weekends or on holidays", "Software makers naming affected products"],
-   "who_should_care": ["Companies in China that pay through direct bank links", "Payment institutions and finance software vendors", "Foreign firms with Chinese subsidiaries"]
+   "direct": ["An attack on IT provider Xchanging Italy affected around 30 Italian financial firms, according to one Reuters source (stated)."],
+   "downstream": ["Saxo SIM says copied files may include clients' tax codes, addresses and ID details (stated).", "Eurizon told customers some personal data was stolen, and Italy's privacy regulator is investigating (stated).", "Clients of firms that have not yet spoken may still receive notices (inferred)."],
+   "watch_for": ["More Italian banks and fund managers naming the provider", "Calls or letters that quote a real tax code"],
+   "who_should_care": ["Italian financial firms that use the provider", "Their current and former clients"]
+  },
+  {
+   "event_id": "commsec-au10tix-identity-documents-data-breach-2026-12",
+   "basis": "stated",
+   "direct": ["AAP reports that copies of CommSec customers' driver's licences and passports were stolen through identity checker AU10TIX (stated)."],
+   "downstream": ["Saxo and Coinbase customers were affected at the same provider (stated).", "Copied identity documents could be used to open accounts elsewhere (inferred)."],
+   "watch_for": ["Other AU10TIX clients giving notice", "Accounts or loans opened in a customer's name"],
+   "who_should_care": ["Firms that send identity checks to an outside provider", "People who were asked to upload a passport or licence"]
+  },
+  {
+   "event_id": "bng-bank-security-incident-municipal-benefit-payments-2026-12",
+   "basis": "stated",
+   "direct": ["A security incident at BNG Bank left some Dutch municipalities unable to pay benefits or living allowances, Security.NL reports (stated)."],
+   "downstream": ["Residents of Dongen were still waiting on Dec 30, though an alderman had heard the money was sent, Omroep Brabant reports (stated).", "People who depend on benefits may miss rent or bills at the turn of the month (inferred)."],
+   "watch_for": ["BNG saying whether there was unauthorized access", "Municipalities confirming that delayed payments arrived"],
+   "who_should_care": ["Dutch municipalities that pay through BNG", "Benefit recipients", "Landlords and utilities that may see late payments"]
   },
   {
    "event_id": "citrix-endpoint-management-cloud-data-theft-2026-12",
    "basis": "stated",
    "direct": ["Citrix says an attacker copied customer data from its Endpoint Management cloud; credentials and location history may be included, BankInfoSecurity reports (stated)."],
-   "downstream": ["Citrix advises all customers of the cloud service to replace every credential configured in it (stated).", "The same Apache Axis flaw is being exploited against XenMobile servers without the mitigation (stated).", "Credentials that are not replaced could open other company systems (inferred)."],
+   "downstream": ["Citrix advises all customers of the cloud service to replace the credentials configured in it (stated).", "The same Apache Axis flaw is being exploited against XenMobile servers without the mitigation (stated).", "Credentials that are not replaced could open other company systems (inferred)."],
    "watch_for": ["Sign-ins with accounts that were set up in the service", "Citrix saying how many customers are affected"],
    "who_should_care": ["Citrix Endpoint Management cloud customers", "Teams that run their own XenMobile Server"]
   },
   {
-   "event_id": "halopsa-halo2shell-unauth-rce-hosted-offline-2026-12",
+   "event_id": "csg-forte-security-incident-payment-services-degraded-2026-12-17",
    "basis": "stated",
-   "direct": ["Halo reports exploitation of a HaloPSA flaw on some unpatched self-hosted servers; Huntress saw attacks from Dec 28 (stated)."],
-   "downstream": ["Halo advises self-hosted customers to check their servers, with some checks reaching back to Nov 1 (stated).", "A service provider's server can hold details of many client networks, so one break-in could expose others (inferred)."],
-   "watch_for": ["Self-hosted servers older than version 2.250.115", "Programs or accounts on the server that nobody created"],
-   "who_should_care": ["Managed service providers and IT teams that host HaloPSA themselves", "Their clients"]
-  },
-  {
-   "event_id": "kakao-cloud-admin-account-takeover-data-leak-2026-12",
-   "basis": "stated",
-   "direct": ["The operator of Kakao Cloud reports signs that an outsider took over an administrator account; email addresses, user names and passwords leaked (stated)."],
-   "downstream": ["There are signs that access and secret keys leaked too (stated).", "The science ministry plans on-site inspections of hacked cloud firms (stated).", "Services built on the cloud could be entered with keys that are not replaced (inferred)."],
-   "watch_for": ["Cloud resources or accounts you did not create", "Customers of the provider giving notice of their own leaks", "Results of the inspections"],
-   "who_should_care": ["Kakao Cloud customers", "People who reuse the same password elsewhere"]
-  },
-  {
-   "event_id": "maeil-dairies-paldo-matrix-cloud-call-centre-hack-2026-12",
-   "basis": "stated",
-   "direct": ["Call centre vendor Matrix Cloud says an intrusion on Dec 25 leaked more than 24,000 phone numbers from 10 client companies (stated)."],
-   "downstream": ["Wadiz, Ottogi, Dongwon F&B, Maeil Dairies and Paldo customers are affected (stated).", "Callers could pose as a company the customer really did phone (inferred)."],
-   "watch_for": ["The remaining client companies giving notice", "Calls that mention a recent enquiry"],
-   "who_should_care": ["Companies that use outside call centres", "People who phoned these brands' customer lines"]
+   "direct": ["A cybersecurity incident disrupted payment and billing services at CSG and its Forte platform (stated)."],
+   "downstream": ["Clarksville, Tennessee, has not mailed gas and water bills since Dec 17 (stated).", "Osceola Water Works in Iowa takes only cheque or cash and has delayed disconnections to at least Jan 5 (stated).", "Late bills may arrive together in January and strain household budgets (inferred)."],
+   "watch_for": ["CSG saying whether customer data was compromised", "Fake late-payment notices sent while real bills are delayed"],
+   "who_should_care": ["Utilities and local governments that use CSG or Forte", "Their customers"]
   },
   {
    "event_id": "ecuador-registro-civil-cyberattack-2026-12",
    "basis": "stated",
    "direct": ["Ecuador's Civil Registry says a cyberattack on Dec 26 suspended ID card and passport issuance (stated)."],
-   "downstream": ["Expired ID cards stay valid until Jan 31, 2027 (stated).", "Notary and Central Bank e-signature services are disabled, Primicias reports, and some driver's licence services stopped, El Mercurio reports (stated).", "Travel, property sales and bank paperwork may be delayed (inferred)."],
-   "watch_for": ["A date for ID cards and passports to resume", "Evidence for or against the unverified forum claim of a full compromise", "Fake offers to speed up a document"],
+   "downstream": ["Expired ID cards stay valid until Jan 31, 2027 (stated).", "Notary and Central Bank e-signature services are disabled, Primicias reports (stated).", "Travel, property sales and bank paperwork may be delayed (inferred)."],
+   "watch_for": ["A date for ID cards and passports to resume", "Fake offers to speed up a document"],
    "who_should_care": ["People in Ecuador who need identity papers", "Notaries, banks and employers that check identity there"]
   },
   {
-   "event_id": "bng-bank-security-incident-municipal-benefit-payments-2026-12",
+   "event_id": "nhg-health-singapore-crm-data-breach-2026-12",
    "basis": "stated",
-   "direct": ["A security incident at BNG Bank stopped some Dutch municipalities, including Oss and Raalte, from paying benefits, Security.NL reports (stated)."],
-   "downstream": ["BNG took certain systems out of use and is investigating possible unauthorized access (stated).", "Residents who depend on benefits may miss rent or bills at the turn of the month (inferred)."],
-   "watch_for": ["BNG saying whether there was unauthorized access", "Municipalities announcing emergency payments"],
-   "who_should_care": ["Dutch municipalities that pay through BNG", "Benefit recipients", "Landlords and utilities that may see late payments"]
+   "direct": ["NHG Health says personal data of about 1.1 million people in Singapore was accessed without authorization (stated)."],
+   "downstream": ["About 246,000 of them also had Healthier SG information accessed, The Straits Times and CNA report (stated).", "The health minister says some internet-facing healthcare systems may have to be disabled temporarily (stated).", "Patients may face slower online booking or records access if that happens (inferred)."],
+   "watch_for": ["The statement to Parliament expected in January", "Messages that quote an ID number or a health condition"],
+   "who_should_care": ["Patients of healthcare providers in Singapore", "Healthcare providers that rely on outside customer systems"]
   },
   {
-   "event_id": "caselle-utility-billing-software-cybersecurity-incident-2026-12",
+   "event_id": "roll-call-websites-iphone-exploit-code-reconx-claim-2026-12",
    "basis": "stated",
-   "direct": ["Software provider Caselle took services offline on Dec 25, leaving cities in Iowa, Illinois and Colorado without online utility payments (stated)."],
-   "downstream": ["Norwalk and Clive, Iowa, say names, addresses, account numbers and billing history may have been accessed (stated).", "Other towns that use the software may face the same outage and a backlog of payments in January (inferred)."],
-   "watch_for": ["More cities naming Caselle", "Fake late-payment notices that quote real account numbers"],
-   "who_should_care": ["Local governments that use Caselle", "Their utility customers"]
-  },
-  {
-   "event_id": "table-online-restaurant-booking-breach-2026-12",
-   "basis": "stated",
-   "direct": ["Restaurant booking service Table Online reports a breach that may affect 1.3 to 1.6 million people (stated)."],
-   "downstream": ["The data was used in WhatsApp prepayment scams, Yle says (stated).", "Restaurants may lose bookings or trust when guests are cheated in their name (inferred)."],
-   "watch_for": ["Messages that ask for a deposit on a real booking", "Restaurants warning their own guests"],
-   "who_should_care": ["People who booked a table through the service", "Restaurants that use online booking"]
+   "direct": ["ReconX claims to have found iPhone malware, or scripts leading to it, on more than 2,000 websites; it says a visit does not mean a phone was hacked (stated)."],
+   "downstream": ["More than 500 of the sites belong to public bodies, banks, schools, hospitals, companies and news outlets, ReconX says (stated).", "Staff phones that are not updated could expose work accounts and saved passwords (inferred)."],
+   "watch_for": ["Outside scripts on your website that nobody recognizes", "Website owners confirming or denying the findings"],
+   "who_should_care": ["Website owners who load outside scripts", "People and organizations with iPhones on older iOS versions"]
   }
  ]
 }

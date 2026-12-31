@@ -3,10 +3,10 @@
   "occurred_at": "2026-12-27T22:37:00Z",
   "time_basis": "occurred",
   "first_seen": "2026-12-28T05:55:17Z",
-  "updated_at": "2026-12-31T02:08:52Z",
+  "updated_at": "2026-12-31T02:18:25Z",
   "category": "vuln",
   "title": "HaloPSA flaw now exploited on some unpatched self-hosted servers, Halo says; hosted service patched",
-  "summary": "Halo patched hosted HaloPSA, reporting no compromise evidence there but exploitation of some unpatched self-hosted instances. Huntress says the public exploit needs no login and can run programs. Lupovis reports AI-assisted ticket abuse on 3 December, without evidence of Halo2Shell knowledge; The Hacker News reports a separate crew targeting HaloPSA to mine Monero. CVE-2026-160777 affects versions prior to 2.250.115, beta builds prior to 2.264.9; NCSC-NL says CVE-2026-160778, also fixed, isn't known exploited.",
+  "summary": "Halo patched hosted HaloPSA, reporting no compromise evidence there but exploitation of some unpatched self-hosted instances. Huntress says the public exploit needs no login and can run programs. Lupovis reports AI-assisted ticket abuse on 3 December, without evidence of Halo2Shell knowledge, and, per The Hacker News, a separate crew targeting HaloPSA to mine Monero. CVE-2026-160777 affects versions prior to 2.250.115, beta builds prior to 2.264.9; NCSC-NL says CVE-2026-160778, also fixed, isn't known exploited.",
   "plain": "Halo says attackers have now exploited its HaloPSA software on some self-run servers that were not patched. Its own hosted service is patched, and Halo says it shows no evidence of compromise.",
   "exec": "Halo says some unpatched self-hosted HaloPSA servers have been exploited. Huntress says the public exploit needs no login and can run programs on the server.",
   "action": "Halo says all self-hosted customers should run its checks, regardless of when they patched; keep unpatched servers offline, preserve logs, isolate suspect ones, disable xp_cmdshell. Lupovis advises searching tickets since 1 December for 'numa' or 'authorized assessment'.",
@@ -15,7 +15,7 @@
   "validation": {
     "state": "corroborated",
     "checked_at": "2026-12-28T20:41:08Z",
-    "note": "Halo Service Solutions status page and Huntress each state that the flaw has been exploited; Halo's page also confirms the patching of hosted instances. The NCSC-NL advisory relays Halo's exploitation report and lists the second flaw. The 3 December ticket activity rests on Lupovis research, and the miner targeting on The Hacker News."
+    "note": "Halo Service Solutions status page and Huntress each state that the flaw has been exploited; Halo's page also confirms the patching of hosted instances. The NCSC-NL advisory relays Halo's exploitation report and lists the second flaw. The 3 December ticket activity rests on Lupovis research, and the miner targeting on Lupovis findings as relayed by The Hacker News."
   },
   "source_tier": "primary",
   "sources": [
@@ -139,15 +139,19 @@
     "basis": "stated"
   },
   "review": {
-    "state": "passed",
-    "at": "2026-12-30T14:58:40Z",
+    "state": "corrected",
+    "at": "2026-12-31T02:18:41Z",
     "first_at": "2026-12-28T06:01:33Z",
-    "note": "Compared title, summary, times, versions, second flaw, advice and severity with the Halo status page and guide, Huntress, NCSC-NL, the CVE record and the news pages.",
+    "note": "attribution: the Monero crew finding is Lupovis research relayed by The Hacker News and now says so; compared exploitation wording, versions, times, advice and severity with the Halo status page and guide, Huntress, NCSC-NL, the CVE record and news pages",
     "flags": [
       "source-published-partial"
+    ],
+    "categories": [
+      "action",
+      "attribution"
     ]
   },
-  "qa_checked_at": "2026-12-30T14:58:40Z",
+  "qa_checked_at": "2026-12-31T02:18:41Z",
   "cve_meta": [
     {
       "id": "CVE-2026-160777",

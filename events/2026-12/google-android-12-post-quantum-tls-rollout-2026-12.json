@@ -1,0 +1,65 @@
+{
+ "id": "google-android-12-post-quantum-tls-rollout-2026-12",
+ "date": "2026-12-29",
+ "date_note": "Day Google published its Android Developers Blog post announcing the plan.",
+ "category": "report",
+ "severity": 2,
+ "status": "confirmed",
+ "title": "Google plans post-quantum key exchange for Android 12 and higher devices through January 2027",
+ "summary": "Google says it will roll out the hybrid post-quantum key exchange X25519MLKEM768 as the preferred TLS 1.3 choice on supported Android 12 and higher devices through January 2027. It also plans to stop trusting public ECDSA P-256 root and intermediate certificates shortly after Chrome's transition in March 2027. Google says these safeguards need no setting changes from users and help protect apps using the default network stack as server support expands.",
+ "plain": "Google says supported phones running Android 12 or later will get stronger encryption for app connections, meant to resist future quantum computers, without users changing settings.",
+ "exec": "Google's Android plan affects app servers and certificates: public P-256 root and intermediate certificates are to be distrusted after Chrome's March 2027 transition.",
+ "action": "Google advises app developers to check that servers handle TLS 1.3 and larger ClientHello messages, avoid certificate chains relying on P-256 public CA certificates, and test in the January beta.",
+ "org": "Google",
+ "pin_type": "none",
+ "geo_basis": "No place: a software change in Android, not tied to a location.",
+ "sectors": {
+  "values": [
+   "cross-sector"
+  ],
+  "basis": "inferred"
+ },
+ "surface": {
+  "value": "mobile",
+  "basis": "stated"
+ },
+ "attack": [],
+ "products": [
+  "Android"
+ ],
+ "tags": [],
+ "cves": [],
+ "sources": [
+  {
+   "name": "Google (Android Developers Blog)",
+   "url": "https://developer.android.com/blog/posts/securing-androids-network-connections-for-the-quantum-era",
+   "published": "2026-12-29",
+   "read_depth": "full"
+  },
+  {
+   "name": "Android Police",
+   "url": "https://www.androidpolice.com/google-preparing-android-for-security-threat-thats-years-away/",
+   "published": "2026-12-30",
+   "read_depth": "summary"
+  }
+ ],
+ "validation": {
+  "state": "corroborated",
+  "checked_at": "2026-12-31T03:26:47Z",
+  "note": "Google's own Android Developers Blog post states the plan; Android Police independently reports the rollout to Android 12 and later from January 2027."
+ },
+ "source_tier": "primary",
+ "first_seen": "2026-12-31T03:26:47Z",
+ "updated_at": "2026-12-31T03:26:47Z",
+ "evidence": [
+  {
+   "url": "https://developer.android.com/blog/posts/securing-androids-network-connections-for-the-quantum-era",
+   "quote": "Roll out hybrid post-quantum key exchange (X25519MLKEM768) as the preferred TLS 1.3 key exchange mechanism on supported Android 12 and higher devices through January 2027"
+  },
+  {
+   "url": "https://developer.android.com/blog/posts/securing-androids-network-connections-for-the-quantum-era",
+   "quote": "Android plans to distrust public P-256 root and intermediate certificates shortly after Chrome's transition in March 2027."
+  }
+ ],
+ "actor": ""
+}

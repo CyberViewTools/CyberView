@@ -1,0 +1,34 @@
+{
+  "job": "review-r1",
+  "started_at": "2026-12-31T20:42:00Z",
+  "finished_at": "2026-12-31T20:44:12Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "reviewed": [
+    {"id": "wyoming-governor-state-of-emergency-cyberattacks-2026-12", "verdict": "passed", "note": "Date, attack dates, AI statement, data taken, containment, advice and evidence quotes match the pages read."},
+    {"id": "d-link-dir-868l-cve-2026-162945-hnap-authentication-replay-2026-12", "verdict": "passed", "note": "Matches the CVE record and the end-of-life notice; possible-duplicate flag is a different flaw."},
+    {"id": "perl-libnet-tls-plaintext-cve-2026-160809-2026-12", "verdict": "corrected", "note": "Merged the Net::SMTP record (duplicate); exec wording was stronger than the source."},
+    {"id": "perl-net-smtp-esmtp-parameter-injection-cve-2026-160810", "verdict": "corrected", "note": "Duplicate of the libnet 3.19 record; duplicate_of set."}
+  ],
+  "pages_read": [
+    {"url": "https://www.wyomingpublicmedia.org/politics-government/2026-12-28/gordon-declares-state-of-emergency-over-cyberattacks", "title": "Gordon declares state of emergency over cyberattacks", "used_in": "wyoming-governor-state-of-emergency-cyberattacks-2026-12"},
+    {"url": "https://svinews.com/2026/highlight/126019/governor-gordon-announces-state-of-emergency-designation-following-cyber-attacks/", "title": "Governor Gordon announces state of emergency designation", "used_in": "wyoming-governor-state-of-emergency-cyberattacks-2026-12"},
+    {"url": "https://cowboystatedaily.com/2026/12/28/wyoming-declares-state-of-emergency-over-cyberattacks-puts-national-guard-on-call/", "title": "Wyoming declares state of emergency over cyberattacks", "used_in": "wyoming-governor-state-of-emergency-cyberattacks-2026-12"},
+    {"url": "https://www.pymnts.com/cybersecurity/2026/wyoming-governor-declares-state-emergency-after-cyberattacks-force-systems-offline/", "title": "Wyoming governor declares state emergency after cyberattacks", "used_in": "wyoming-governor-state-of-emergency-cyberattacks-2026-12"},
+    {"url": "https://wtam.iheart.com/content/2026-12-29-wyoming-governor-declares-emergency-after-cyberattacks/", "title": "Wyoming governor declares emergency after cyberattacks", "used_in": "wyoming-governor-state-of-emergency-cyberattacks-2026-12"},
+    {"url": "https://metacpan.org/release/SHAY/libnet-3.19/changes", "title": "libnet 3.19 change log", "used_in": "perl-libnet-tls-plaintext-cve-2026-160809-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160809", "title": "CVE-2026-160809", "used_in": "perl-libnet-tls-plaintext-cve-2026-160809-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160808", "title": "CVE-2026-160808", "used_in": "perl-libnet-tls-plaintext-cve-2026-160809-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-161207", "title": "CVE-2026-161207", "used_in": "perl-libnet-tls-plaintext-cve-2026-160809-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160810", "title": "CVE-2026-160810", "used_in": "perl-net-smtp-esmtp-parameter-injection-cve-2026-160810"},
+    {"url": "https://security-tracker.debian.org/tracker/CVE-2026-160810", "title": "Debian tracker CVE-2026-160810", "used_in": "perl-net-smtp-esmtp-parameter-injection-cve-2026-160810"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-162945", "title": "CVE-2026-162945", "used_in": "d-link-dir-868l-cve-2026-162945-hnap-authentication-replay-2026-12"},
+    {"url": "https://supportannouncement.us.dlink.com/announcement/publication.aspx?name=SAP10325", "title": "D-Link SAP10325", "used_in": "d-link-dir-868l-cve-2026-162945-hnap-authentication-replay-2026-12"}
+  ],
+  "added": [],
+  "updated": ["perl-libnet-tls-plaintext-cve-2026-160809-2026-12", "perl-net-smtp-esmtp-parameter-injection-cve-2026-160810"],
+  "skipped": [],
+  "open_leads": [],
+  "failed_sites": [],
+  "notes": "One correction file added for the libnet merge. The worker guard refused one first command (a shell loop with variable expansion); it was not retried and the records were read with separate commands. build.mjs --check passed."
+}

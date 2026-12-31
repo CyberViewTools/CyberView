@@ -1,0 +1,28 @@
+{
+ "job": "review-r2",
+ "started_at": "2026-12-31T16:16:00Z",
+ "finished_at": "2026-12-31T16:17:49Z",
+ "model": "claude-sonnet-5-6",
+ "searches": [],
+ "reviewed": [
+  {"id": "iverify-d0wnp0ur-ios-exploit-development-reuters-2026-12", "verdict": "passed", "note": "Compared scope, title, date, iOS ranges and fixes, advice, 350 million figure and evidence quotes with iVerify, Report URI, Reuters (WMBD) and the two CVE records."},
+  {"id": "cass-andorra-diquital-contract-end-nia-leak-2026-12", "verdict": "passed", "note": "Compared scope, title, date note, KPMG report month, entry point, certificate count and single-source status with Altaveu; population wording with VilaWeb."}
+ ],
+ "pages_read": [
+  {"url": "https://www.iverify.com/blog/attackers-build-d0wnp0ur-ios-27-exploit-kit", "title": "iVerify on d0wnp0ur", "used_in": "iverify-d0wnp0ur-ios-exploit-development-reuters-2026-12"},
+  {"url": "https://blog.report-uri.com/discovering-d0wnp0ur-a-new-ios-27-exploit-kit-in-the-wild/", "title": "Report URI on d0wnp0ur", "used_in": "iverify-d0wnp0ur-ios-exploit-development-reuters-2026-12"},
+  {"url": "https://wmbdradio.com/2026/12/31/hackers-race-to-weaponize-recently-discovered-ios-vulnerabilities-researchers-say/", "title": "Reuters report on WMBD", "used_in": "iverify-d0wnp0ur-ios-exploit-development-reuters-2026-12"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-132519", "title": "CVE record CVE-2026-132519", "used_in": "iverify-d0wnp0ur-ios-exploit-development-reuters-2026-12"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-113897", "title": "CVE record CVE-2026-113897", "used_in": "iverify-d0wnp0ur-ios-exploit-development-reuters-2026-12"},
+  {"url": "https://www.altaveu.com/actualitat/societat/cass-rescindeix-contracte-filial-andorra-telecom-cas-filtracio-nias_82686_102.html", "title": "Altaveu on the CASS contract decision", "used_in": "cass-andorra-diquital-contract-end-nia-leak-2026-12"},
+  {"url": "https://www.vilaweb.cat/noticies/ciberseguretat-andorra-canviar-nia-ciberatac-cass/", "title": "VilaWeb on the CASS attack", "used_in": "cass-andorra-diquital-contract-end-nia-leak-2026-12"}
+ ],
+ "added": [],
+ "updated": [],
+ "skipped": [],
+ "open_leads": [
+  {"title": "Build check fails on france-titres-intrusion-driving-licence-service-suspended-2026-12", "url": "", "note": "node scripts/build.mjs --check: figure-no-evidence, '5.4 million' in summary is in no evidence quote. Not in this reviewer's assignment, so not changed.", "priority": "high"}
+ ],
+ "failed_sites": [],
+ "notes": "Worker guard refused two calls that began with cd (cd is not allowed); the scripts were then run from the session's starting folder without it. node scripts/build.mjs --check did not pass: one error on an event outside this assignment (see open_leads). Both assigned events validated with no quality problems. The iVerify record keeps the no-cve-meta flag (feeds job fills it); both CVE ids were confirmed against the CVE Program records. Quotes were checked through page fetches that return excerpts."
+}

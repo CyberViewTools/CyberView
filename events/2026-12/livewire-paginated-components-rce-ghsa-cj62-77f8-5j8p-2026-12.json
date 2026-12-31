@@ -1,17 +1,17 @@
 {
   "date": "2026-12-29",
   "category": "vuln",
-  "title": "Livewire 4.4.14 fixes a critical flaw that allowed code execution on Laravel app servers without login",
-  "summary": "Livewire, a framework for Laravel apps, has a critical flaw (GHSA-cj62-77f8-5j8p) that allowed unauthenticated attackers to run PHP code on servers, Daily Security Review reports. Versions 4.3.2 through 4.4.13 are vulnerable and 4.4.14 fixes it, the report says; affected apps have a reachable component using the WithPagination trait. It says no attacks or public exploit code had been reported at disclosure.",
-  "plain": "A serious flaw in Livewire, a tool used to build Laravel websites, could let outsiders run their own code on the server without logging in. An update fixes it.",
-  "exec": "Daily Security Review reports a critical Livewire flaw that allowed code execution on app servers without login; updating is the fix.",
-  "action": "The Livewire maintainers say there is no workaround other than upgrading to 4.4.14 or later, as Daily Security Review reports.",
-  "severity": 2,
+  "title": "Proof-of-concept code is public for a critical Livewire flaw fixed in 4.4.14 that allowed code execution without login",
+  "summary": "Livewire, a framework for Laravel apps, has a critical flaw (GHSA-cj62-77f8-5j8p) that allowed unauthenticated attackers to run PHP code on servers, Daily Security Review reports. Versions 4.3.2 through 4.4.13 are vulnerable; 4.4.14 fixes it. HackIndex has published a lab proof of concept with a public script. Phoenix Security says there were no reports of exploitation as of December 30, 2026.",
+  "plain": "A serious flaw in Livewire, a tool used to build Laravel websites, could let outsiders run their own code on the server without logging in. An update fixes it, and HackIndex has published proof-of-concept code.",
+  "exec": "HackIndex has published proof-of-concept code for a critical Livewire flaw that allowed code execution on app servers without login.",
+  "action": "Upgrade to 4.4.14 or later; Phoenix Security also advises rotating APP_KEY and all config credentials if the application was reachable on an affected version.",
+  "severity": 3,
   "status": "developing",
   "validation": {
-    "state": "single_source",
-    "checked_at": "2026-12-29T13:06:12Z",
-    "note": "Daily Security Review's report was read; Packagist's advisory list shows the same GHSA as critical for versions 4.3.2 up to before 4.4.14, relaying the project's advisory. The GitHub advisory page refused the reader; searches found no independent report."
+    "state": "corroborated",
+    "checked_at": "2026-12-31T20:14:51Z",
+    "note": "Daily Security Review and Phoenix Security each report the flaw, the affected versions and the 4.4.14 fix; HackIndex published the lab proof of concept. The GitHub advisory page was not read."
   },
   "source_tier": "established",
   "sources": [
@@ -24,6 +24,16 @@
       "name": "Packagist",
       "url": "https://packagist.org/packages/livewire/livewire/advisories",
       "published": "2026-12-29"
+    },
+    {
+      "name": "HackIndex",
+      "url": "https://hackindex.io/research/laravel-livewire-rce-snapshot-type-confusion",
+      "published": "2026-12-29"
+    },
+    {
+      "name": "Phoenix Security",
+      "url": "https://phoenix.security/livewire-rce-ghsa-cj62-77f8-5j8p/",
+      "published": "2026-12-30"
     }
   ],
   "attack": [
@@ -47,7 +57,8 @@
     "basis": "inferred"
   },
   "tags": [
-    "rce"
+    "rce",
+    "poc-public"
   ],
   "products": [
     "Livewire"
@@ -58,10 +69,14 @@
     {
       "url": "https://dailysecurityreview.com/resources/livewire-fixes-critical-code-execution-flaw-in-laravel-apps/",
       "quote": "Versions 4.3.2 through 4.4.13 are vulnerable, and version 4.4.14 contains the fix."
+    },
+    {
+      "url": "https://phoenix.security/livewire-rce-ghsa-cj62-77f8-5j8p/",
+      "quote": "There are no reports of exploitation as of December 30, 2026."
     }
   ],
   "first_seen": "2026-12-29T13:06:12Z",
-  "updated_at": "2026-12-29T13:06:12Z",
+  "updated_at": "2026-12-31T20:14:51Z",
   "review": {
     "state": "passed",
     "at": "2026-12-29T13:15:42Z",

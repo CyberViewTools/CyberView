@@ -1,0 +1,27 @@
+{
+  "job": "review-r1",
+  "started_at": "2026-12-31T04:18:00Z",
+  "finished_at": "2026-12-31T04:22:48Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "reviewed": [
+    {"id": "xwiki-notifications-unauth-rce-cve-2026-161908", "verdict": "corrected", "note": "Stronger than the source: 'exploit scripts' became one proof-of-concept script and trigger steps; correction file added."},
+    {"id": "m3u-editor-file-read-cve-2026-160882-2026-12", "verdict": "passed", "note": "Matches the VulnCheck advisory and both CVE records."},
+    {"id": "weaviate-google-module-ssrf-credential-leak-cve-2026-162908", "verdict": "corrected", "note": "Removed 'database program' from plain: not on either source read."}
+  ],
+  "pages_read": [
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-161908", "title": "CVE-2026-161908 record", "used_in": "xwiki-notifications-unauth-rce-cve-2026-161908"},
+    {"url": "https://jira.xwiki.org/browse/XWIKI-24225", "title": "XWIKI-24225", "used_in": "xwiki-notifications-unauth-rce-cve-2026-161908"},
+    {"url": "https://www.vulncheck.com/advisories/m3u-editor-before-0.14.15-local-file-read-via-file-playlist-url", "title": "VulnCheck m3u-editor advisory", "used_in": "m3u-editor-file-read-cve-2026-160882-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160882", "title": "CVE-2026-160882 record", "used_in": "m3u-editor-file-read-cve-2026-160882-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-162893", "title": "CVE-2026-162893 record", "used_in": "m3u-editor-file-read-cve-2026-160882-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-162908", "title": "CVE-2026-162908 record", "used_in": "weaviate-google-module-ssrf-credential-leak-cve-2026-162908"},
+    {"url": "https://vulnerability.circl.lu/vuln/cve-2026-162908", "title": "CIRCL CVE-2026-162908", "used_in": "weaviate-google-module-ssrf-credential-leak-cve-2026-162908"}
+  ],
+  "added": [],
+  "updated": ["xwiki-notifications-unauth-rce-cve-2026-161908", "weaviate-google-module-ssrf-credential-leak-cve-2026-162908"],
+  "skipped": [],
+  "open_leads": [],
+  "failed_sites": [],
+  "notes": "All three assigned events have verdicts. build.mjs --check passed; its warnings shown were about other events. No guard refusals. The CVE records were read through the CVE Program API, returned as summaries with short quotations by the page reader. started_at is approximate."
+}

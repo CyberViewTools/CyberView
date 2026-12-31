@@ -1,0 +1,74 @@
+{
+  "job": "sweep-r8",
+  "started_at": "2026-12-31T13:37:06Z",
+  "finished_at": "2026-12-31T13:40:15Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "Jukola dataintrång tulospalvelu tietomurto my.jukola.fi tiedote Jukolan viesti joulukuu 2026",
+    "Jukola relay data breach statement my.jukola.fi accounts December 2026",
+    "J&T Banka internetové a mobilní bankovnictví spustí příští týden mluvčí 31. prosince 2026",
+    "J&T Banka statement restoring internet and mobile banking after cyberattack next week"
+  ],
+  "pages_read": [
+    {
+      "url": "https://www.qt.io/blog/security-advisory-cve-2026-134944-qt",
+      "title": "Qt security advisory CVE-2026-134944",
+      "used_in": [
+        "qt-qfileinfo-ntfs-junction-cve-2026-134944"
+      ]
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-134944",
+      "title": "CVE Program record CVE-2026-134944",
+      "used_in": [
+        "qt-qfileinfo-ntfs-junction-cve-2026-134944"
+      ]
+    },
+    {
+      "url": "https://yle.fi/a/7-10111207",
+      "title": "Jukolakavlen utsatt för dataintrång",
+      "used_in": [
+        "jukola-relay-data-leak-accounts-2026-12"
+      ]
+    },
+    {
+      "url": "https://jukola.com/2027/",
+      "title": "Jukola relay news page, used to find the notice",
+      "used_in": []
+    },
+    {
+      "url": "https://jukola.com/2027/jukolan-viestin-tietojarjestelmasta-on-vuotanut-henkilotietoja-aseta-uusi-salasana-my-jukola-fi-tilillesi/",
+      "title": "Jukolan viestin tietojärjestelmästä on vuotanut henkilötietoja",
+      "used_in": [
+        "jukola-relay-data-leak-accounts-2026-12"
+      ]
+    },
+    {
+      "url": "https://www.ceskenoviny.cz/zpravy/2920731",
+      "title": "ČTK on J&T Banka restoring services",
+      "used_in": [
+        "jt-banka-cyberattacks-online-banking-restricted-2026-12"
+      ]
+    },
+    {
+      "url": "https://www.e15.cz/finexpert/banky-a-ucty/j-t-banka-po-kyberutoku-obnovuje-platby-i-obchody-pres-aplikaci-to-ale-zatim-nepujde-1438450",
+      "title": "e15 on J&T Banka restoring payments (29 December)",
+      "used_in": []
+    }
+  ],
+  "added": [
+    "qt-qfileinfo-ntfs-junction-cve-2026-134944",
+    "jukola-relay-data-leak-accounts-2026-12"
+  ],
+  "updated": [
+    "jt-banka-cyberattacks-online-banking-restricted-2026-12"
+  ],
+  "skipped": [],
+  "open_leads": [],
+  "failed_sites": [
+    "www.idnes.cz: the fetch tool could not read it; ČTK report used instead"
+  ],
+  "notes": "NEEDS ATTENTION: data/status.json holds unresolved merge conflict markers ('<<<<<<< Updated upstream'), so build.mjs --check fails with 'status.json: not valid JSON'. Not edited (not a researcher's file). It was the only error the check reported. Jukola: the notice states about 11,400 accounts and about 11,500 newsletter subscribers, written '11 400' and '11 500' in Finnish and Swedish; the figure check does not read space-separated thousands, so both figures and records_affected were left out of the event. Add them if the check is fixed or an English source states them. Yle page shows a time but no publication day. Worker guard refused two calls (curl on the Qt page, cat on docs/schema.md); neither was retried in the shell, and the file was read with the file reader and the page with the fetch tool. All three stories were closed in one step, so this log was written once at the end.",
+  "worker_role": "researcher",
+  "worker_model": "sonnet"
+}

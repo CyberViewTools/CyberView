@@ -1,0 +1,55 @@
+{
+  "job": "sweep-r6",
+  "started_at": "2026-12-31T13:37:06Z",
+  "finished_at": "2026-12-31T13:38:40Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "boblauer url-exists npm CVE-2026-162760 server-side request forgery",
+    "url-exists npm package urlExists SSRF advisory boblauer GitHub issue"
+  ],
+  "pages_read": [
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-163447",
+      "title": "CVE-2026-163447 record",
+      "used_in": "skipped"
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-162760",
+      "title": "CVE-2026-162760 record",
+      "used_in": "url-exists-urlexists-ssrf-cve-2026-162760"
+    },
+    {
+      "url": "https://api.npmjs.org/downloads/point/last-week/url-exists",
+      "title": "npm weekly downloads for url-exists",
+      "used_in": "severity check only"
+    },
+    {
+      "url": "https://pt.euronews.com/2026/12/31/policia-polaca-detem-suspeito-de-pagar-por-crime-na-dark-web-com-criptomoedas",
+      "title": "Euronews: Polish police arrest",
+      "used_in": "skipped"
+    }
+  ],
+  "added": [
+    "url-exists-urlexists-ssrf-cve-2026-162760"
+  ],
+  "updated": [],
+  "skipped": [
+    {
+      "title": "CVE-2026-163447 Listdom content injection",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-163447",
+      "reason": "CVSS 5.3; no exploitation, public exploit code or urgent notice; wide use not shown"
+    },
+    {
+      "title": "Polish police arrest suspect who paid for a violent crime via dark web",
+      "url": "https://pt.euronews.com/2026/12/31/policia-polaca-detem-suspeito-de-pagar-por-crime-na-dark-web-com-criptomoedas",
+      "reason": "outside CyberView's scope"
+    }
+  ],
+  "open_leads": [],
+  "failed_sites": [
+    "github.com/boblauer/url-exists (403)"
+  ],
+  "notes": "All three assigned stories closed. build.mjs --check fails only on data/status.json: it holds merge conflict markers ('<<<<<<< Updated upstream' at line 2), so it is not valid JSON. Not edited (workers must not edit it); the dispatcher needs to resolve it before committing. The new event passes validate.mjs; review flags show only no-cve-meta (filled by the feeds job).",
+  "worker_role": "researcher-deep",
+  "worker_model": "sonnet"
+}

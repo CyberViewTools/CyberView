@@ -1,0 +1,41 @@
+{
+  "job": "reviewer",
+  "started_at": "2026-12-31T13:35:00Z",
+  "finished_at": "2026-12-31T13:39:17Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "OAuth2 Proxy 7.15.5 security release skip-auth bypass GHSA-63jm-59jj-478j",
+    "\"oauth2-proxy\" \"v7.15.5\" released October 2026 authentication bypass skip_auth_routes"
+  ],
+  "reviewed": [
+    {"id": "icp-das-ua-5200-getweballlink-command-injection-cve-2026-162740", "verdict": "corrected", "note": "Plain called the products 'devices' and action asked for a 'firmware update'; the CVE records say neither. Now 'products' and 'a fix'. Possible-duplicate flag (HestiaCP) is a different product."},
+    {"id": "libre-space-upsat-ecss-services-stack-overflow-cve-2026-162635", "verdict": "passed", "note": "Matches the CVE Program record."},
+    {"id": "oauth2-proxy-skip-auth-path-bypass-cve-2026-162896-2026-12", "verdict": "corrected", "note": "The CVE record gives datePublic 2026-10-01; summary, plain, date note and action now reflect it. Correction file added. Event date stays 2026-12-31, the CVE record's publication."}
+  ],
+  "pages_read": [
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-162740", "title": "CVE-2026-162740 record", "used_in": "icp-das-ua-5200-getweballlink-command-injection-cve-2026-162740"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-162739", "title": "CVE-2026-162739 record", "used_in": "icp-das-ua-5200-getweballlink-command-injection-cve-2026-162740"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-162635", "title": "CVE-2026-162635 record", "used_in": "libre-space-upsat-ecss-services-stack-overflow-cve-2026-162635"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-162896", "title": "CVE-2026-162896 record", "used_in": "oauth2-proxy-skip-auth-path-bypass-cve-2026-162896-2026-12"},
+    {"url": "https://www.vulncheck.com/advisories/oauth2-proxy-7.5.1-before-7.15.5-authentication-bypass-via-skip-auth-path-matching", "title": "VulnCheck advisory", "used_in": "oauth2-proxy-skip-auth-path-bypass-cve-2026-162896-2026-12"},
+    {"url": "https://pkg.go.dev/github.com/oauth2-proxy/oauth2-proxy/v7?tab=versions", "title": "Go package versions: v7.15.5 dated 1 October 2026", "used_in": "date check only"},
+    {"url": "https://walterstein.eu/en/security-alerts/oauth2-proxy-cve-2026-162896", "title": "Third-party alert: says 7.15.5 and GHSA-63jm-59jj-478j came out 1 October", "used_in": "date check only"},
+    {"url": "https://cve.cat/CVE-2026-162896/", "title": "CVE mirror, no vendor dates", "used_in": "date check only"},
+    {"url": "https://www.endorlabs.com/vulnerability/ghsa-63jm-59jj-478j", "title": "Endor Labs entry", "used_in": "date check only"}
+  ],
+  "added": [],
+  "updated": [
+    "icp-das-ua-5200-getweballlink-command-injection-cve-2026-162740",
+    "oauth2-proxy-skip-auth-path-bypass-cve-2026-162896-2026-12"
+  ],
+  "skipped": [],
+  "open_leads": [
+    {"title": "data/status.json has unresolved git merge markers", "url": "", "note": "Lines from '<<<<<<< Updated upstream' to '>>>>>>> Stashed changes' make it invalid JSON, so node scripts/build.mjs --check fails ('status.json: not valid JSON'). Reviewers may not edit this file; the script or owner must resolve it before the data is pushed.", "priority": "high"},
+    {"title": "OAuth2 Proxy CVE-2026-162896: lowest affected version differs", "url": "https://www.endorlabs.com/vulnerability/ghsa-63jm-59jj-478j", "note": "Endor Labs gives 7.11.0 as the introduced version; the CVE record and VulnCheck give 7.5.1. The project's GitHub advisory was not readable (403). Record keeps the CVE figure.", "priority": "low"}
+  ],
+  "failed_sites": [
+    "github.com oauth2-proxy v7.15.5 release page: HTTP 403",
+    "api.osv.dev GHSA-63jm-59jj-478j: HTTP 404"
+  ],
+  "notes": "Worker guard refused two forms of command and they were not retried that way: one loop using a variable inside double quotes, and three commands starting with 'cd'; the same node scripts were then run directly from the repository folder. build --check did not pass because of status.json (see open_leads); validate.mjs reported no problems for both corrected events. started_at is approximate: the clock was not read when the run began."
+}

@@ -2,16 +2,16 @@
   "date": "2026-12-29",
   "category": "vuln",
   "title": "Proof-of-concept code is public for a critical Livewire flaw fixed in 4.4.14 that allowed code execution without login",
-  "summary": "Livewire, a framework for Laravel apps, has a critical flaw (GHSA-cj62-77f8-5j8p) that allowed unauthenticated attackers to run PHP code on servers, Daily Security Review reports. Versions 4.3.2 through 4.4.13 are vulnerable; 4.4.14 fixes it. HackIndex has published a lab proof of concept with a public script. Phoenix Security says there were no reports of exploitation as of December 30, 2026.",
-  "plain": "A serious flaw in Livewire, a tool used to build Laravel websites, could let outsiders run their own code on the server without logging in. An update fixes it, and HackIndex has published proof-of-concept code.",
-  "exec": "HackIndex has published proof-of-concept code for a critical Livewire flaw that allowed code execution on app servers without login.",
-  "action": "Upgrade to 4.4.14 or later; Phoenix Security also advises rotating APP_KEY and all config credentials if the application was reachable on an affected version.",
+  "summary": "Livewire, a framework for Laravel apps, has a critical flaw (GHSA-cj62-77f8-5j8p) that allowed unauthenticated attackers to run PHP code on servers, Daily Security Review reports. Versions 4.3.2 through 4.4.13 are vulnerable; 4.4.14 fixes it. A HackIndex write-up links a public script that reads a default app's APP_KEY; its authors have not shown arbitrary command execution using only Laravel's classes. Phoenix Security says there were no reports of exploitation as of December 30, 2026.",
+  "plain": "A serious flaw in Livewire, a tool used to build Laravel websites, could let outsiders run their own code on the server without logging in. An update fixes it. A public script can read an app's secret key, a HackIndex write-up says.",
+  "exec": "A public proof-of-concept script, linked from a HackIndex write-up, targets a critical Livewire flaw that allowed code execution on app servers without login.",
+  "action": "Phoenix Security advises upgrading to 4.4.14 or later, and rotating APP_KEY and config credentials if an internet-facing or open-registration app ran an affected version.",
   "severity": 3,
   "status": "developing",
   "validation": {
     "state": "corroborated",
     "checked_at": "2026-12-31T20:14:51Z",
-    "note": "Daily Security Review and Phoenix Security each report the flaw, the affected versions and the 4.4.14 fix; HackIndex published the lab proof of concept. The GitHub advisory page was not read."
+    "note": "Daily Security Review and Phoenix Security each report the flaw, the affected versions and the 4.4.14 fix; a write-up on HackIndex links the public proof-of-concept script and lab. The GitHub advisory page was not read."
   },
   "source_tier": "established",
   "sources": [
@@ -73,16 +73,29 @@
     {
       "url": "https://phoenix.security/livewire-rce-ghsa-cj62-77f8-5j8p/",
       "quote": "There are no reports of exploitation as of December 30, 2026."
+    },
+    {
+      "url": "https://hackindex.io/research/laravel-livewire-rce-snapshot-type-confusion",
+      "quote": "One Python script reads the APP_KEY from a default Laravel app over HTTP, without a login."
+    },
+    {
+      "url": "https://hackindex.io/research/laravel-livewire-rce-snapshot-type-confusion",
+      "quote": "We have not shown arbitrary command execution with only Laravel's own classes."
     }
   ],
   "first_seen": "2026-12-29T13:06:12Z",
-  "updated_at": "2026-12-31T20:14:51Z",
+  "updated_at": "2026-12-31T20:22:46Z",
   "review": {
-    "state": "passed",
-    "at": "2026-12-29T13:15:42Z",
+    "state": "corrected",
+    "at": "2026-12-31T20:22:59Z",
     "first_at": "2026-12-29T13:15:42Z",
-    "note": "Compared versions, fix, conditions, no reported attacks or public exploit code, workaround advice and date with Daily Security Review and the Packagist advisory entry.",
-    "flags": []
+    "note": "stronger than the source: HackIndex itself was said to publish the proof of concept; it is a write-up there linking a public script that reads a default app APP_KEY, with arbitrary command execution not shown using only Laravel classes. action advice now attributed to Phoenix Security with its condi",
+    "flags": [],
+    "categories": [
+      "overstated",
+      "action",
+      "attribution"
+    ]
   },
-  "qa_checked_at": "2026-12-29T13:15:42Z"
+  "qa_checked_at": "2026-12-31T20:22:59Z"
 }

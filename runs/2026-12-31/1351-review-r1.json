@@ -1,0 +1,30 @@
+{
+ "job": "review-r1",
+ "started_at": "2026-12-31T13:45:00Z",
+ "finished_at": "2026-12-31T13:51:45Z",
+ "model": "claude-sonnet-5-6",
+ "searches": ["Yle Jukolakavlen dataintrång 11 400 konton säkerhetskopior december 2026"],
+ "reviewed": [
+  {"id": "jukola-relay-data-leak-accounts-2026-12", "verdict": "passed", "note": "Matches the Jukola notice and Yle. The Yle page shows only a time, so its published day stays blank (source-published-partial)."},
+  {"id": "jt-banka-cyberattacks-online-banking-restricted-2026-12", "verdict": "passed", "note": "Matches Lupa.cz, Novinky, HN, CTK (both pages) and Pravda. The Lupa data access sentence may end in a colon rather than a full stop on the page; the words match."},
+  {"id": "qt-qfileinfo-ntfs-junction-cve-2026-134944", "verdict": "passed", "note": "Matches the Qt advisory and the CVE Program record (read through cveawg.mitre.org). The no-cve-meta flag is not a real problem: the CVE id exists."}
+ ],
+ "pages_read": [
+  {"url": "https://jukola.com/2027/jukolan-viestin-tietojarjestelmasta-on-vuotanut-henkilotietoja-aseta-uusi-salasana-my-jukola-fi-tilillesi/", "title": "Jukola relay notice", "used_in": "jukola-relay-data-leak-accounts-2026-12"},
+  {"url": "https://yle.fi/a/7-10111207", "title": "Yle report on the Jukola data leak", "used_in": "jukola-relay-data-leak-accounts-2026-12"},
+  {"url": "https://www.lupa.cz/aktuality/ceska-banka-po-kyberutoku-vypla-bankovnictvi-i-platby-unikla-data-zakazniku/", "title": "Lupa.cz on J&T Banka", "used_in": "jt-banka-cyberattacks-online-banking-restricted-2026-12"},
+  {"url": "https://www.novinky.cz/clanek/ekonomika-j-t-bance-nefunguje-web-penta-bank-zase-internetove-bankovnictvi-40615549", "title": "Novinky on J&T Banka", "used_in": "jt-banka-cyberattacks-online-banking-restricted-2026-12"},
+  {"url": "https://archiv.hn.cz/c1-67978090-banky-a-investicni-spolecnosti-celi-v-cesku-vlne-kyberutoku-hackeri-odcizili-casti-klientu-osobni-udaje-a-nekterym-i-penize", "title": "Hospodarske noviny on the Czech attacks", "used_in": "jt-banka-cyberattacks-online-banking-restricted-2026-12"},
+  {"url": "https://www.ceskenoviny.cz/zpravy/2920030", "title": "CTK on J&T Banka, 28 December", "used_in": "jt-banka-cyberattacks-online-banking-restricted-2026-12"},
+  {"url": "https://www.ceskenoviny.cz/zpravy/2920731", "title": "CTK on J&T Banka, 31 December", "used_in": "jt-banka-cyberattacks-online-banking-restricted-2026-12"},
+  {"url": "https://www.pravda.sk/spravy/domace/clanok/2107227-hackeri-udreli-na-dalsiu-banku-z-uctov-klientov-zmizlo-takmer-1-3-miliona-eur", "title": "Pravda on J&T Banka", "used_in": "jt-banka-cyberattacks-online-banking-restricted-2026-12"},
+  {"url": "https://www.qt.io/blog/security-advisory-cve-2026-134944-qt", "title": "Qt security advisory", "used_in": "qt-qfileinfo-ntfs-junction-cve-2026-134944"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-134944", "title": "CVE Program record", "used_in": "qt-qfileinfo-ntfs-junction-cve-2026-134944"}
+ ],
+ "added": [],
+ "updated": [],
+ "skipped": [],
+ "open_leads": [],
+ "failed_sites": [],
+ "notes": "One first Bash call was refused by the worker guard (expansion inside double quotes); the commands were run separately without it. The byznys.hn.cz link redirects to archiv.hn.cz. build --check passed (warnings only). started_at is approximate."
+}

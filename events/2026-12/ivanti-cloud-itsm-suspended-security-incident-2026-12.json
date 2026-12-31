@@ -1,5 +1,5 @@
 {
-  "action": "Microsoft advises disabling affected service principals' sign-in, checking Entra logs from 17 December for added credentials and rotating exposed ones. Ivanti urges rotating Exchange, Graph and Entra ID secrets first (heise) and disabling anonymous users on self-hosted ITSM (Boan).",
+  "action": "Microsoft advises disabling affected service principals' sign-in, checking Entra logs from 17 December for added credentials and rotating exposed ones. Ivanti urges priority rotation of secrets including Exchange, Graph and Entra ID (heise) and disabling anonymous users on self-hosted ITSM (Boan).",
   "actor": "",
   "attack": [],
   "category": "incident",
@@ -33,7 +33,7 @@
   "org": "Ivanti",
   "pin_type": "hq",
   "place": "South Jordan, Utah",
-  "plain": "Ivanti switched off its cloud help-desk service after attackers reached shared credentials. Microsoft says the intruder searched mailboxes for passwords. Ivanti knows of only a handful of customers whose data may be affected.",
+  "plain": "Ivanti switched off its cloud help-desk service after attackers reached shared credentials. Microsoft says the intruder searched some organizations' mailboxes for passwords. Ivanti knows of only a handful of customers whose data may be affected.",
   "products": [
     "Ivanti ITSM (cloud)",
     "Ivanti ITAM (cloud)"
@@ -111,14 +111,14 @@
     }
   ],
   "status": "confirmed",
-  "summary": "Ivanti suspended cloud ITSM, saying attackers accessed a shared-credential database, and cites AI tools including ARTEX, The Hacker News reports. SiliconANGLE reports ITAM disabled too. Microsoft, which calls the actor Storm-3429, says that in some tenants it searched mailboxes for passwords and added credentials to other applications. Ivanti reports attempted exploitation from hundreds of customers, possible data impact at only a handful and no zero-day evidence. Its status page showed ITSM suspended on 27 December.",
+  "summary": "Ivanti suspended cloud ITSM, saying attackers accessed a shared-credential database in an attack automated with AI tools including ARTEX, The Hacker News reports; SiliconANGLE says ITAM was disabled too. Microsoft, which calls the actor Storm-3429, says that in some tenants it searched mailboxes for credentials and added credentials to other applications. Ivanti reports attempted exploitation from hundreds of customers, possible data impact at only a handful and no zero-day evidence.",
   "tags": [
     "ai-enabled",
     "cloud",
     "identity"
   ],
   "title": "Ivanti suspends cloud ITSM after attackers access shared credentials",
-  "updated_at": "2026-12-31T21:59:08Z",
+  "updated_at": "2026-12-31T22:09:23Z",
   "validation": {
     "state": "corroborated",
     "checked_at": "2026-12-22T03:44:34Z",
@@ -135,11 +135,17 @@
     "basis": "stated"
   },
   "review": {
-    "state": "passed",
-    "at": "2026-12-27T02:01:41Z",
+    "state": "corrected",
+    "at": "2026-12-31T22:09:35Z",
     "first_at": "2026-12-21T19:16:31Z",
-    "note": "Compared title, summary, plain, exec, action, 21 December date, 27 December status and the four evidence quotes with Microsoft, the Ivanti status page, The Hacker News, SiliconANGLE, heise, Cyber Security News and Boan News. Borns, Korea IT Daily, Decipher and ThaiCERT were not reopened.",
-    "flags": []
+    "note": "Stronger than the source and summary length: summary was 5 sentences and over 75 words, now 3 sentences; plain now says Microsoft saw mailbox searches at some organizations, not generally; action advice now says the Exchange, Graph and Entra ID secrets are among the priority ones, as heise does, not",
+    "flags": [],
+    "categories": [
+      "overstated",
+      "action",
+      "figure",
+      "summary"
+    ]
   },
-  "qa_checked_at": "2026-12-27T02:01:41Z"
+  "qa_checked_at": "2026-12-31T22:09:35Z"
 }

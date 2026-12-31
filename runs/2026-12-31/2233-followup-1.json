@@ -1,0 +1,54 @@
+{
+  "job": "followup-1",
+  "started_at": "2026-12-31T22:32:57Z",
+  "finished_at": "2026-12-31T22:33:41Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "Tutor LMS CVE-2026-57694 exploited attacks Themeum 3.9.14 Wordfence OR Patchstack December 2026",
+    "CVE-2026-126983 Windows SMB signing flaw update Microsoft patch ADV260003 exploitation"
+  ],
+  "pages_read": [
+    {
+      "url": "https://patchstack.com/database/wordpress/plugin/tutor/vulnerability/wordpress-tutor-lms-plugin-3-9-13-insecure-direct-object-references-idor-vulnerability",
+      "title": "Patchstack: Tutor LMS <= 3.9.13 IDOR",
+      "used_in": "themeum-tutor-lms-cve-2026-57694-exploited-2026-12"
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-57694",
+      "title": "CVE Program record CVE-2026-57694",
+      "used_in": "themeum-tutor-lms-cve-2026-57694-exploited-2026-12"
+    },
+    {
+      "url": "https://api.msrc.microsoft.com/sug/v2.0/en-US/vulnerability/ADV260003",
+      "title": "Microsoft ADV260003",
+      "used_in": "microsoft-advisory-smb-aes-gmac-nonce-reuse-unpatched-2026-12"
+    },
+    {
+      "url": "https://www.acn.gov.it/portale/w/rilevato-sfruttamento-attivo-in-rete-della-cve-2026-126983-presente-nel-protocollo-smb",
+      "title": "CSIRT Italy alert on CVE-2026-126983",
+      "used_in": "microsoft-advisory-smb-aes-gmac-nonce-reuse-unpatched-2026-12"
+    }
+  ],
+  "added": [],
+  "updated": [],
+  "unchanged_checked": [
+    {
+      "id": "themeum-tutor-lms-cve-2026-57694-exploited-2026-12",
+      "url": "https://patchstack.com/database/wordpress/plugin/tutor/vulnerability/wordpress-tutor-lms-plugin-3-9-13-insecure-direct-object-references-idor-vulnerability"
+    },
+    {
+      "id": "microsoft-advisory-smb-aes-gmac-nonce-reuse-unpatched-2026-12",
+      "url": "https://api.msrc.microsoft.com/sug/v2.0/en-US/vulnerability/ADV260003"
+    }
+  ],
+  "unfinished": [],
+  "skipped": [],
+  "open_leads": [],
+  "failed_sites": [
+    "https://www.bleepingcomputer.com/news/security/microsoft-shares-mitigations-for-unpatched-windows-smb-flaw (403, not retried)",
+    "https://www.wordfence.com/threat-intel/vulnerabilities/wordpress-plugins/tutor/tutor-lms-elearning-and-online-course-solution-3913-unauthenticated-insecure-direct-object-reference (loaded empty)"
+  ],
+  "notes": "Tutor LMS: Patchstack still marks the flaw exploited and also says it is expected to become exploited; fixed in 3.9.14; the CVE record still carries CISA exploitation none. SMB: Microsoft's advisory shows only version 1 of 23 December (not exploited, update in development); CSIRT Italy's alert is still version 1.0 of 26 December reporting exploitation. No record changed. The worker guard refused one command (fuse.mjs list with output redirected to /tmp, chained with q.mjs finds); it was not worked around: the stories list and the finds were run without redirection. Validator warnings on the Tutor LMS event (figure-plus, source-published-partial) were already flagged in its passed review: WordPress.org itself writes 90,000+ and its page gives no publication day.",
+  "worker_role": "followup",
+  "worker_model": "sonnet"
+}

@@ -1,0 +1,32 @@
+{
+ "job": "review-r1",
+ "started_at": "2026-12-31T16:09:00Z",
+ "finished_at": "2026-12-31T16:11:50Z",
+ "model": "claude-sonnet-5-6",
+ "searches": ["Kela tietomurto sisäinen järjestelmä henkilöstön tietoja joulu 2026", "Kela data breach about 8,000 employees December 2026", "Kela tietomurto 8000 työntekijää; Kela dataintrång anställda uppgifter 8 000"],
+ "reviewed": [
+  {"id": "dehradun-graphic-era-society-bank-account-transfers-2026-12", "verdict": "passed", "note": "Scope, dates, figures and evidence quotes match Aaj Tak, Pardaphash and PTI on Rediff."},
+  {"id": "kela-internal-system-staff-data-breach-2026-12", "verdict": "corrected", "note": "Figure: scale was missing. Summary, plain and exec now say thousands of employees; Yle and ESS both say about 8,000."},
+  {"id": "hkma-orders-banks-cyber-review-post-quantum-group-2026-12", "verdict": "passed", "note": "Matches both HKMA pages, PANews, ChainCatcher and Unwire.hk. The possible-duplicate flag is a shared page with a different story (the 30 December incident report)."}
+ ],
+ "pages_read": [
+  {"url": "https://www.aajtak.in/india/uttarakhand/story/dehradun-8-crore-vanishes-graphic-era-society-bank-account-24-transactions-without-otp-lcla-strc-2735308-2026-12-31", "title": "Aaj Tak on Graphic Era transfers", "used_in": "dehradun-graphic-era-society-bank-account-transfers-2026-12"},
+  {"url": "https://hindi.pardaphash.com/no-otp-was-received-the-bank-was-not-alerted-and-no-consent-was-obtained-from-the-account-holder-cyber-fraudsters-siphoned-off-%E2%82%B97-13-crore-through-24-transactions/", "title": "Pardaphash on Graphic Era transfers", "used_in": "dehradun-graphic-era-society-bank-account-transfers-2026-12"},
+  {"url": "https://www.rediff.com/news/report/rs-813-crore-siphoned-from-graphic-era-accounts-in-dehradun/20261231.htm", "title": "PTI on Rediff: Graphic Era", "used_in": "dehradun-graphic-era-society-bank-account-transfers-2026-12"},
+  {"url": "https://yle.fi/a/74-20264703", "title": "Yle: Kela data breach", "used_in": "kela-internal-system-staff-data-breach-2026-12"},
+  {"url": "https://www.ess.fi/uutissuomalainen/10084734", "title": "ESS: Kela data breach", "used_in": "kela-internal-system-staff-data-breach-2026-12"},
+  {"url": "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/12/20261221-4/", "title": "HKMA Quantum Finance Expert Group", "used_in": "hkma-orders-banks-cyber-review-post-quantum-group-2026-12"},
+  {"url": "https://www.hkma.gov.hk/eng/news-and-media/insight/2026/12/20261230/", "title": "HKMA inSight by Arthur Yuen", "used_in": "hkma-orders-banks-cyber-review-post-quantum-group-2026-12"},
+  {"url": "https://www.panewslab.com/zh/articles/01a2960c-d4ee-7127-aa39-5a0ac80e41ee", "title": "PANews", "used_in": "hkma-orders-banks-cyber-review-post-quantum-group-2026-12"},
+  {"url": "https://www.chaincatcher.com/article/2314417", "title": "ChainCatcher", "used_in": "hkma-orders-banks-cyber-review-post-quantum-group-2026-12"},
+  {"url": "https://unwire.hk/2026/12/21/hkma-hong-kong-bank-cybersecurity-post-quantum/tech-secure/", "title": "Unwire.hk", "used_in": "hkma-orders-banks-cyber-review-post-quantum-group-2026-12"}
+ ],
+ "added": [],
+ "updated": ["kela-internal-system-staff-data-breach-2026-12"],
+ "skipped": [],
+ "open_leads": [
+  {"title": "Kela breach: exact figure of about 8,000 employees not on the record", "url": "https://yle.fi/a/74-20264703", "note": "The figure check does not read space-separated thousands ('8 000') in evidence quotes, so 'about 8,000' fails figure-no-evidence. quoteCountables in scripts/lib/validate.mjs would need to handle this; then add the figure and records_affected.", "priority": "medium"}
+ ],
+ "failed_sites": [],
+ "notes": "The Kela record was changed by another process during this review (it briefly held records_affected 8000 and the figure, then did not); the final version was checked. The worker guard refused two of my commands (a shell loop with expansion inside double quotes; a command with redirection); neither was retried in that form. Bandhan Bank: Pardaphash mentions a 28 December cyberattack on the bank's system; no page read links it to the Graphic Era transfers, so it was not added."
+}

@@ -1,0 +1,55 @@
+{
+  "job": "followup",
+  "started_at": "2026-12-31T21:26:09Z",
+  "finished_at": "2026-12-31T21:27:12Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "MikoPBX CVE-2026-160790 fix release exploitation",
+    "Mirth Connect CVE-2026-128050 exploitation CISA KEV December 2026",
+    "CISA adds CVE-2026-128050 Mirth Connect to Known Exploited Vulnerabilities catalog"
+  ],
+  "pages_read": [
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-160790",
+      "title": "CVE Program record CVE-2026-160790",
+      "used_in": "mikopbx-cdr-playback-file-read-cve-2026-160790-2026-12"
+    },
+    {
+      "url": "https://www.vulncheck.com/advisories/mikopbx-2026.11.1-unauthenticated-path-traversal-via-cdr-v2-playback-endpoint",
+      "title": "VulnCheck advisory on MikoPBX path traversal",
+      "used_in": "mikopbx-cdr-playback-file-read-cve-2026-160790-2026-12"
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-128050",
+      "title": "CVE Program record CVE-2026-128050",
+      "used_in": "unit42-mirth-connect-cve-2026-128050-exploitation-2026-12"
+    }
+  ],
+  "added": [],
+  "updated": [
+    "mikopbx-cdr-playback-file-read-cve-2026-160790-2026-12"
+  ],
+  "unchanged_checked": [
+    {
+      "id": "unit42-mirth-connect-cve-2026-128050-exploitation-2026-12",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-128050"
+    }
+  ],
+  "unfinished": [],
+  "skipped": [],
+  "open_leads": [
+    {
+      "title": "SecurityWeek: CISA warns of attacks exploiting NextGen Healthcare Mirth Connect flaw",
+      "url": "https://www.securityweek.com/cisa-warns-of-attacks-exploiting-nextgen-healthcare-mirth-connect-flaw/",
+      "note": "Seen as a search result only; the page answered 403, so its date and which CVE it covers were not read. The CVE-2026-128050 record shows no KEV entry and q.mjs kev lists none.",
+      "priority": "medium"
+    }
+  ],
+  "failed_sites": [
+    "https://www.securityweek.com/cisa-warns-of-attacks-exploiting-nextgen-healthcare-mirth-connect-flaw/ (403)",
+    "https://github.com/mikopbx/Core/releases/tag/2026.12.32 (403)"
+  ],
+  "notes": "MikoPBX: VulnCheck's advisory and the CVE record now give 2026.12.32 as the fixed version; event updated and correction filed. The release page was not read, so no release date is stated. Mirth Connect: nothing new found on the pages read. Worker guard refused one compound command that redirected output to /tmp; the story list and history lookups were then run without redirection.",
+  "worker_role": "followup-deep",
+  "worker_model": "sonnet"
+}

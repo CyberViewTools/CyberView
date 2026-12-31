@@ -1,0 +1,31 @@
+{
+ "job": "review-r1",
+ "started_at": "2026-12-31T11:48:28Z",
+ "finished_at": "2026-12-31T11:49:43Z",
+ "model": "claude-sonnet-5-6",
+ "searches": [],
+ "reviewed": [
+  {"id": "froala-editor-xss-cve-2026-162745-162746-2026-12", "verdict": "passed", "note": "Matches both CVE records and both researcher write-ups. The write-ups give no publication day, so the source-published-partial warning stays."},
+  {"id": "aula-f87-cve-2026-162748-missing-authentication-2026-12", "verdict": "passed", "note": "Matches the CVE Program record."},
+  {"id": "websockets-ws-decompression-dos-cve-2026-162250-2026-12", "verdict": "passed", "note": "Matches the three CVE records. CISA marks CVE-2026-162252 as proof of concept, which may meet the severity 3 rule; left at 2 because a review never raises severity."},
+  {"id": "dehradun-graphic-era-society-bank-account-transfers-2026-12", "verdict": "passed", "note": "Figures, dates, evidence quotes and scope match Aaj Tak and Pardaphash. WebFetch did not reproduce full pages; quotes were checked as exact sentences or fragments it returned."}
+ ],
+ "pages_read": [
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-162745", "title": "CVE-2026-162745", "used_in": "froala-editor-xss-cve-2026-162745-162746-2026-12"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-162746", "title": "CVE-2026-162746", "used_in": "froala-editor-xss-cve-2026-162745-162746-2026-12"},
+  {"url": "https://serial.experiments.network/security/froala-5.6.1-encoded-colon-bypass/", "title": "Froala 5.6.1 encoded colon bypass", "used_in": "froala-editor-xss-cve-2026-162745-162746-2026-12"},
+  {"url": "https://serial.experiments.network/security/froala-iframe-javascript-url-bypass/", "title": "Froala iframe javascript URL bypass", "used_in": "froala-editor-xss-cve-2026-162745-162746-2026-12"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-162748", "title": "CVE-2026-162748", "used_in": "aula-f87-cve-2026-162748-missing-authentication-2026-12"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-162250", "title": "CVE-2026-162250", "used_in": "websockets-ws-decompression-dos-cve-2026-162250-2026-12"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-162251", "title": "CVE-2026-162251", "used_in": "websockets-ws-decompression-dos-cve-2026-162250-2026-12"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-162252", "title": "CVE-2026-162252", "used_in": "websockets-ws-decompression-dos-cve-2026-162250-2026-12"},
+  {"url": "https://www.aajtak.in/india/uttarakhand/story/dehradun-8-crore-vanishes-graphic-era-society-bank-account-24-transactions-without-otp-lcla-strc-2735308-2026-12-31", "title": "Aaj Tak: Graphic Era society account transfers", "used_in": "dehradun-graphic-era-society-bank-account-transfers-2026-12"},
+  {"url": "https://hindi.pardaphash.com/no-otp-was-received-the-bank-was-not-alerted-and-no-consent-was-obtained-from-the-account-holder-cyber-fraudsters-siphoned-off-%E2%82%B97-13-crore-through-24-transactions/", "title": "Pardaphash: 7.13 crore in 24 transactions", "used_in": "dehradun-graphic-era-society-bank-account-transfers-2026-12"}
+ ],
+ "added": [],
+ "updated": [],
+ "skipped": [],
+ "open_leads": [],
+ "failed_sites": [],
+ "notes": "One Bash call with a for loop was refused by the worker guard (expansion inside double quotes); the commands were then run one by one. build.mjs --check passed (7562 events valid)."
+}

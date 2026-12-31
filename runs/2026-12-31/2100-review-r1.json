@@ -1,0 +1,34 @@
+{
+  "job": "review-r1",
+  "started_at": "2026-12-31T20:58:00Z",
+  "finished_at": "2026-12-31T21:00:20Z",
+  "model": "claude-sonnet-5-6",
+  "reviewed": [
+    {"id": "health-canada-recalls-baxter-dose-iq-ats-arco-fp-cybersecurity-2026-12", "verdict": "passed", "note": "Matches both Health Canada recall notices; CVE-2026-109618 is published in the CVE Program. That record says CISA listed it as exploited on 2026-10-26; the notices do not, so severity was not changed."},
+    {"id": "regione-toscana-cyberattack-digital-services-health-2026-12", "verdict": "corrected", "note": "validation: corroborated changed to single_source; the three outlets relay one statement from the Region."},
+    {"id": "mykolas-romeris-university-unauthorized-access-2026-12", "verdict": "passed", "note": "Matches the university notice."}
+  ],
+  "searches": [
+    "toscana-notizie Regione Toscana disservizi digitali attacco informatico 31 dicembre 2026",
+    "\"attacco informatico\" Regione Toscana 31 dicembre 2026 comunicato servizi sanitari Polizia Postale",
+    "Disservizi infrastrutture digitali, si tratta di un attacco informatico Toscana Notizie"
+  ],
+  "pages_read": [
+    {"url": "https://recalls-rappels.canada.ca/en/alert-recall/dose-iq-safety-software-0", "title": "Dose IQ Safety Software recall", "used_in": "health-canada-recalls-baxter-dose-iq-ats-arco-fp-cybersecurity-2026-12"},
+    {"url": "https://recalls-rappels.canada.ca/en/alert-recall/arco-fp-arco-fp-s", "title": "Arco FP, Arco FP-S recall", "used_in": "health-canada-recalls-baxter-dose-iq-ats-arco-fp-cybersecurity-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-109618", "title": "CVE-2026-109618 record", "used_in": "health-canada-recalls-baxter-dose-iq-ats-arco-fp-cybersecurity-2026-12"},
+    {"url": "https://www.nove.firenze.it/disservizi-digitali-alla-regione-si-tratta-di-un-attacco-informatico.htm", "title": "Nove da Firenze", "used_in": "regione-toscana-cyberattack-digital-services-health-2026-12"},
+    {"url": "https://www.lanazione.it/cronaca/attacco-informatico-regione-toscana-ygcdd78i", "title": "La Nazione", "used_in": "regione-toscana-cyberattack-digital-services-health-2026-12"},
+    {"url": "https://www.meteoweb.eu/2026/12/attacco-hacker-alla-regione-toscana-disservizi-anche-nella-sanita-scattano-le-procedure-di-sicurezza/1002021934/", "title": "MeteoWeb", "used_in": "regione-toscana-cyberattack-digital-services-health-2026-12"},
+    {"url": "https://www.lagazzettadelserchio.net/disservizi-infrastrutture-digitali-si-tratta-di-un-attacco-informatico/", "title": "La Gazzetta del Serchio", "used_in": "not used: same statement from the Region"},
+    {"url": "https://www.mruni.eu/news/informacija-apie-kibernetinio-saugumo-incidenta-mykolo-romerio-universitete/", "title": "Mykolas Romeris University notice", "used_in": "mykolas-romeris-university-unauthorized-access-2026-12"}
+  ],
+  "added": [],
+  "updated": ["regione-toscana-cyberattack-digital-services-health-2026-12"],
+  "skipped": [],
+  "open_leads": [
+    {"title": "Tuscany Region's own statement on the 31 December cyberattack", "url": "https://www.toscana-notizie.it/", "note": "Not found by search. If it loads later, add it as the first source and revisit validation.", "priority": "medium"}
+  ],
+  "failed_sites": [],
+  "notes": "One command using a shell variable inside quotes was refused by the worker guard; separate literal commands were run instead. build.mjs --check passed."
+}

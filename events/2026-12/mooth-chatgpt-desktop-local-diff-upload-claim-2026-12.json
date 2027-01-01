@@ -1,22 +1,14 @@
 {
-  "title": "Claim: ChatGPT desktop app uploads local code changes with training turned off",
+  "title": "OpenAI acknowledges ChatGPT desktop bug that uploaded users' local code",
   "date": "2026-12-31",
-  "date_note": "Date of Mooth's post; the page gives no earlier day for the test.",
-  "category": "report",
-  "severity": 1,
-  "status": "claimed",
+  "date_note": "Date of Mooth's post and SiliconANGLE's report; no earlier disclosure day is given.",
+  "category": "vuln",
+  "severity": 2,
+  "status": "confirmed",
   "org": "OpenAI",
   "sector": "Information technology",
-  "sectors": {
-    "values": [
-      "cross-sector"
-    ],
-    "basis": "inferred"
-  },
-  "surface": {
-    "value": "endpoint",
-    "basis": "stated"
-  },
+  "sectors": {"values": ["cross-sector"], "basis": "inferred"},
+  "surface": {"value": "endpoint", "basis": "stated"},
   "country": "United States",
   "place": "San Francisco",
   "lat": 37.7749,
@@ -24,43 +16,25 @@
   "pin_type": "hq",
   "geo_basis": "OpenAI headquarters",
   "actor": "",
-  "summary": "Mooth claims that ChatGPT Desktop on macOS sent OpenAI up to 1 MiB (1,048,576 bytes) of plaintext local workspace diffs per turn during conversations inside a local Git repository, even with model training and analytics turned off. Its test files included a synthetic .env.local file with fake credentials. Mooth says its test could not observe how long OpenAI keeps the data or whether it is later used for model training.",
-  "plain": "A researcher's post claims the ChatGPT desktop app for Mac sent OpenAI local code changes even with model training and analytics turned off. This has not been confirmed.",
-  "exec": "Mooth claims ChatGPT Desktop can send uncommitted code changes to OpenAI despite opt-outs; its test could not show retention or training use.",
-  "action": "Mooth advises using the standalone Codex CLI, or ChatGPT Desktop in API key or custom endpoint mode, for sensitive repositories, and checking that .gitignore covers .env files, keys and credentials.",
-  "products": [
-    "ChatGPT Desktop"
-  ],
+  "summary": "OpenAI's Thibault Sottiaux acknowledged on X a bug that made ChatGPT Desktop upload local code without permission, SiliconANGLE reports. Mooth, which found it, says up to 1 MiB (1,048,576 bytes) of local workspace diffs went out per turn, even with model training and analytics turned off. According to SiliconANGLE, OpenAI has fixed the bug and removed the uploaded data from its servers.",
+  "plain": "A bug in the ChatGPT desktop app sent users' local code to OpenAI without permission. SiliconANGLE reports that OpenAI has fixed it and removed the uploaded data.",
+  "exec": "SiliconANGLE reports OpenAI acknowledged that ChatGPT Desktop uploaded local code; Mooth says this happened despite privacy opt-outs.",
+  "action": "Mooth advises checking that .gitignore covers .env files, keys and credentials, and reviewing and deleting retained snapshots in ~/.codex/turn-diff-snapshots/checkpoints/.",
+  "products": ["ChatGPT Desktop"],
   "attack": [],
   "cves": [],
   "tags": [],
   "sources": [
-    {
-      "name": "Mooth",
-      "url": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass",
-      "published": "2026-12-31"
-    }
+    {"name": "SiliconANGLE", "url": "https://siliconangle.com/2026/12/31/chatgpt-desktop-bug-sent-users-code-to-openai-servers/", "published": "2026-12-31", "read_depth": "full"},
+    {"name": "Mooth", "url": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass", "published": "2026-12-31", "read_depth": "full"},
+    {"name": "SecurityOnline", "url": "https://securityonline.info/chatgpt-desktop-privacy-bug/", "published": "2027-01-01", "read_depth": "full"}
   ],
   "evidence": [
-    {
-      "url": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass",
-      "quote": "up to 1 MiB (1,048,576 bytes) of plaintext local workspace diffs per turn"
-    }
+    {"url": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass", "quote": "up to 1 MiB (1,048,576 bytes) of plaintext local workspace diffs per turn"},
+    {"url": "https://siliconangle.com/2026/12/31/chatgpt-desktop-bug-sent-users-code-to-openai-servers/", "quote": "OpenAI has fixed the bug and removed the user data that ChatGPT Desktop uploaded to its servers."}
   ],
   "source_tier": "established",
-  "validation": {
-    "state": "unconfirmed_claim",
-    "checked_at": "2026-12-31T20:08:50Z",
-    "note": "Only Mooth's own post states the test result among the pages cited. Two searches found no independent test and no OpenAI statement."
-  },
+  "validation": {"state": "corroborated", "checked_at": "2027-01-01T03:06:19Z", "note": "Mooth's own test and SiliconANGLE, which reports OpenAI's acknowledgement on X; SecurityOnline also reports it."},
   "first_seen": "2026-12-31T20:08:50Z",
-  "updated_at": "2026-12-31T20:08:50Z",
-  "review": {
-    "state": "passed",
-    "at": "2026-12-31T20:14:25Z",
-    "first_at": "2026-12-31T20:14:25Z",
-    "note": "compared title, date, 1 MiB figure and evidence quote, opt-out settings, test limits, advice and claimed status with the Mooth post",
-    "flags": []
-  },
-  "qa_checked_at": "2026-12-31T20:14:25Z"
+  "updated_at": "2027-01-01T03:06:19Z"
 }

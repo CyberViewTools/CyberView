@@ -1,10 +1,10 @@
 {
   "date": "2027-01-01",
-  "date_note": "Publication day of the CyberDefence24 report. Rzeczpospolita says Niebezpiecznik posted part of Accor's notice on 31 December; when the data was taken is not stated.",
-  "title": "Accor hotel guests' booking and payment data stolen, CyberDefence24 reports",
-  "summary": "Data on guests of the Accor hotel group was stolen, CyberDefence24 reports. According to a screenshot of Accor's notice, it includes names, contact details, loyalty programme numbers, booking details, payment information with masked card numbers and IP addresses; passwords were not stolen. CyberDefence24 also reports that Accor customers are receiving fake email and WhatsApp messages containing real booking details that lead to card-stealing pages.",
-  "plain": "Guest booking and payment information was stolen from the Accor hotel group, a Polish outlet reports. Fake messages using real booking details are trying to get card numbers.",
-  "exec": "Accor guest data was stolen, CyberDefence24 reports, and fake messages with real booking details are targeting customers' payment cards.",
+  "date_note": "Publication day of the reports. According to Accor's notice to guests, as relayed by gsmonline, the access happened on 28 and 29 December 2026.",
+  "title": "Accor notice to guests reports unauthorized access to some hotel reservations",
+  "summary": "An unauthorized person accessed some Accor hotel reservations on 28 and 29 December, according to Accor's notice to guests as relayed by gsmonline. Names, contact details, IP addresses, transaction data and partly masked card numbers could have been seen; Accor says passwords were not exposed. CyberDefence24, which calls it a theft, reports Polish customers are receiving fake messages with real booking details that lead to card-stealing pages.",
+  "plain": "Accor told guests someone got into some hotel reservations without permission. A Polish outlet reports that fake messages using real booking details are trying to get card numbers.",
+  "exec": "Accor told guests of unauthorized access to some reservations; CyberDefence24 reports fake messages with real booking details are after customers' cards.",
   "action": "Niebezpiecznik advises verifying any booking request for more payment or data by phone, using a number you look up, and contacting your bank at once if you entered card details on a fake form.",
   "category": "incident",
   "attack": [],
@@ -37,12 +37,18 @@
     "basis": "inferred"
   },
   "validation": {
-    "state": "single_source",
-    "checked_at": "2027-01-01T12:17:58Z",
-    "note": "CyberDefence24 relays a screenshot of Accor's notice; Rzeczpospolita relies on Niebezpiecznik and CyberDefence24, so it is not counted as independent. No statement published by Accor itself was read."
+    "state": "disputed",
+    "checked_at": "2027-01-01T12:25:04Z",
+    "note": "Second review: Date unsettled: gsmonline relays the Accor notice giving access on 28 and 29 December 2026, so the date should be 2026-12-28 and the file belongs in events/2026-12, but a reviewer cannot move files. Date left at 2027-01-01 an"
   },
   "source_tier": "established",
   "sources": [
+    {
+      "name": "gsmonline",
+      "url": "http://gsmonline.pl/artykuly/wyciek-danych-klientow-sieci-hoteli-accor-znamy-szczegoly-ataku",
+      "published": "2027-01-01",
+      "read_depth": "full"
+    },
     {
       "name": "CyberDefence24",
       "url": "https://cyberdefence24.pl/cyberbezpieczenstwo/wycieki-danych/wykradziono-dane-gosci-znanej-sieci-hoteli-ostrzezenie-dla-polskich-klientow",
@@ -62,15 +68,24 @@
       "read_depth": "full"
     }
   ],
-  "evidence": [],
+  "evidence": [
+    {
+      "url": "http://gsmonline.pl/artykuly/wyciek-danych-klientow-sieci-hoteli-accor-znamy-szczegoly-ataku",
+      "quote": "28 i 29 grudnia 2026 r. osoba nieuprawniona uzyskała dostęp do części rezerwacji w hotelach grupy"
+    }
+  ],
   "first_seen": "2027-01-01T06:37:17Z",
-  "updated_at": "2027-01-01T12:17:58Z",
+  "updated_at": "2027-01-01T12:24:47Z",
   "review": {
-    "state": "passed",
-    "at": "2027-01-01T06:44:13Z",
+    "state": "flagged",
+    "at": "2027-01-01T12:25:04Z",
     "first_at": "2027-01-01T06:44:13Z",
-    "note": "title, date, data types, the password statement, fake messages and advice compared with CyberDefence24 and Niebezpiecznik; a search found no Accor statement on this theft.",
-    "flags": []
+    "note": "Date unsettled: gsmonline relays the Accor notice giving access on 28 and 29 December 2026, so the date should be 2026-12-28 and the file belongs in events/2026-12, but a reviewer cannot move files. Date left at 2027-01-01 and explained in date_note. Fixed in this pass: stronger than the source (tit",
+    "flags": [],
+    "categories": [
+      "overstated",
+      "date"
+    ]
   },
-  "qa_checked_at": "2027-01-01T06:44:13Z"
+  "qa_checked_at": "2027-01-01T12:25:04Z"
 }

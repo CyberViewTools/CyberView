@@ -1,0 +1,28 @@
+{
+  "job": "review-r1",
+  "started_at": "2027-01-01T12:18:00Z",
+  "finished_at": "2027-01-01T12:25:24Z",
+  "model": "claude-sonnet-5-6",
+  "searches": ["Accor data breach guests notice December 2026", "Accor wyciek danych gości Niebezpiecznik komunikat 31 grudnia 2026"],
+  "reviewed": [
+    {"id": "camden-council-online-forms-bank-details-exposed-2026-12", "verdict": "passed", "note": "Title, dates, figure, evidence quote and advice match the three sources."},
+    {"id": "accor-guest-booking-data-theft-2027-01", "verdict": "flagged", "note": "Text corrected (stronger than the source) and correction file added; date should be 2026-12-28 but that needs a file move a reviewer cannot make."}
+  ],
+  "pages_read": [
+    {"url": "https://www.aol.co.uk/articles/london-council-admits-bank-details-113627000.html", "title": "London council admits bank details exposed (Evening Standard)", "used_in": "camden-council-online-forms-bank-details-exposed-2026-12"},
+    {"url": "https://fitzrovianews.com/2026/12/30/camden-council-reveals-more-details-of-cyber-attack-on-residents-online-accounts/", "title": "Camden Council reveals more details", "used_in": "camden-council-online-forms-bank-details-exposed-2026-12"},
+    {"url": "https://britbrief.co.uk/crime/cybercrime/camden-council-cyber-incident-residents-warned-data-may-be-accessed.html", "title": "Camden Council cyber incident", "used_in": "camden-council-online-forms-bank-details-exposed-2026-12"},
+    {"url": "http://gsmonline.pl/artykuly/wyciek-danych-klientow-sieci-hoteli-accor-znamy-szczegoly-ataku", "title": "gsmonline on the Accor notice", "used_in": "accor-guest-booking-data-theft-2027-01"},
+    {"url": "https://cyberdefence24.pl/cyberbezpieczenstwo/wycieki-danych/wykradziono-dane-gosci-znanej-sieci-hoteli-ostrzezenie-dla-polskich-klientow", "title": "CyberDefence24 on Accor", "used_in": "accor-guest-booking-data-theft-2027-01"},
+    {"url": "https://niebezpiecznik.pl/post/%E2%9A%A0%EF%B8%8F-uwaga-na-falszywe-wiadomosci-w-sprawie-rezerwacji-noclegow/", "title": "Niebezpiecznik warning on fake booking messages", "used_in": "accor-guest-booking-data-theft-2027-01"},
+    {"url": "https://www.rp.pl/bezpieczenstwo/art45705911-wyciek-danych-klientow-hoteli-accor-oszusci-juz-wykorzystuja-je-do-wyludzania-pieniedzy", "title": "Rzeczpospolita on Accor", "used_in": "accor-guest-booking-data-theft-2027-01"}
+  ],
+  "added": [],
+  "updated": ["accor-guest-booking-data-theft-2027-01"],
+  "skipped": [],
+  "open_leads": [
+    {"title": "Move Accor event to 2026-12 and set date 2026-12-28", "url": "http://gsmonline.pl/artykuly/wyciek-danych-klientow-sieci-hoteli-accor-znamy-szczegoly-ataku", "note": "Accor notice as relayed gives access on 28 and 29 December 2026. Needs git mv by a job allowed to move files.", "priority": "high"}
+  ],
+  "failed_sites": ["e-hotelarz.pl (connection reset, one try; not used)"],
+  "notes": "The worker guard refused two calls that began with cd; the same listed scripts were then run without it from the repository directory."
+}

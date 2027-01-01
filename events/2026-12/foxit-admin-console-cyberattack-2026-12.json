@@ -35,10 +35,10 @@
     "basis": "inferred"
   },
   "summary": "Foxit says attackers exploited a cross-tenant authorization flaw in Foxit Admin Console and accessed certain customer integration settings and credentials, including SAML single sign-on credentials and some Microsoft Entra ID client secrets. It saw unauthorized Entra ID sign-ins and released a hotfix, which does not revoke existing credentials. Huntress initially reported more than 100 sign-in attempts in environments it monitors, including 75 successful, Cyber Security News reports. Foxit is still investigating which customers were affected.",
-  "plain": "Foxit says attackers broke into its admin console for business customers and got some of their sign-in credentials. Customers have steps to take even though Foxit has issued a fix.",
+  "plain": "Foxit says attackers broke into its Admin Console and got some of their sign-in credentials. Customers have steps to take even though Foxit has issued a fix.",
   "exec": "Foxit says the hotfix does not revoke existing credentials, so Admin Console customers need to act on exposed sign-in secrets.",
   "action": "Foxit advises Admin Console customers to delete the client secret for Foxit directory synchronization, check for unauthorized sign-ins, review SAML settings, and not create a new secret until its advisory says it is safe.",
-  "impact": "Customer integration settings and credentials were accessed, according to Foxit; the number of customers affected has not been stated on the pages read.",
+  "impact": "Customer integration settings and credentials were accessed, according to Foxit; Foxit says it is still investigating which customers were affected.",
   "sources": [
     {
       "name": "Foxit",
@@ -80,13 +80,17 @@
   },
   "source_tier": "primary",
   "first_seen": "2027-01-01T05:07:20Z",
-  "updated_at": "2027-01-01T05:37:42Z",
+  "updated_at": "2027-01-01T05:43:45Z",
   "review": {
-    "state": "passed",
-    "at": "2027-01-01T05:13:21Z",
+    "state": "corrected",
+    "at": "2027-01-01T05:43:51Z",
     "first_at": "2027-01-01T05:13:21Z",
-    "note": "flaw, accessed credentials, Entra sign-ins, dates, evidence quotes, action and severity compared with the Foxit advisory and the Foxit release on onvista",
-    "flags": []
+    "note": "Stronger than the source: plain called the console one for business customers, and impact stated an absence in our own voice. Impact now says Foxit is still investigating which customers were affected. Flaw, credentials, dates, sign-in figures and action advice match the Foxit advisory, the Foxit re",
+    "flags": [],
+    "categories": [
+      "overstated",
+      "misstated"
+    ]
   },
-  "qa_checked_at": "2027-01-01T05:13:21Z"
+  "qa_checked_at": "2027-01-01T05:43:51Z"
 }

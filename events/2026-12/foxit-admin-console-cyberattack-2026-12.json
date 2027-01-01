@@ -34,10 +34,10 @@
     "value": "cloud-saas",
     "basis": "inferred"
   },
-  "summary": "Foxit says attackers exploited a cross-tenant authorization flaw in Foxit Admin Console and accessed certain customer integration settings and credentials, including SAML single sign-on credentials and some Microsoft Entra ID client secrets. Its hotfix does not revoke existing credentials. Huntress reported 591 sign-ins with client secrets to Foxit apps in 100 different tenants in 16 minutes on December 31, The Hacker News reports. Foxit is still investigating which customers were affected.",
-  "plain": "Foxit says attackers exploited a flaw in its Admin Console and got some customers' sign-in credentials. Customers have steps to take even though Foxit has issued a fix.",
-  "exec": "Foxit says the hotfix does not revoke existing credentials, so Admin Console customers need to act on exposed sign-in secrets.",
-  "action": "Foxit advises Admin Console customers to delete the Foxit directory sync client secret, create no new one until Foxit confirms it is safe, check sign-ins (including from IP 149.88.98.71), and identify SAML credentials to replace with their identity provider administrator.",
+  "summary": "Foxit says attackers exploited a cross-tenant authorization flaw in its Admin Console and accessed certain customer integration settings and credentials, including SAML credentials and some Microsoft Entra ID client secrets. Foxit also observed unauthorized sign-ins to Entra ID applications. Its hotfix does not revoke existing credentials. Huntress reported 591 sign-ins with client secrets to Foxit apps in 100 different tenants in 16 minutes on December 31, according to The Hacker News.",
+  "plain": "Foxit says attackers exploited a flaw in its Admin Console and got some customers' sign-in credentials, and that it has seen unauthorized sign-ins to Microsoft Entra ID applications. Its fix does not cancel those credentials.",
+  "exec": "Foxit says it observed unauthorized Entra ID sign-ins and that its hotfix does not revoke existing credentials, so Admin Console customers need to act.",
+  "action": "Foxit advises customers to delete the Foxit directory sync client secret and any older or replacement ones, create no new one until Foxit confirms it is safe, check sign-ins (including from IP 149.88.98.71), and identify SAML credentials to replace with their IdP administrator.",
   "impact": "Customer integration settings and credentials were accessed, according to Foxit, which says it has begun notifying customers and is still investigating which were affected.",
   "sources": [
     {
@@ -69,6 +69,12 @@
       "url": "https://dailysecurityreview.com/cyber-security/foxit-flaw-exposed-secrets-used-to-sign-in-to-microsoft-entra-id/",
       "published": "2027-01-01",
       "read_depth": "full"
+    },
+    {
+      "name": "GBHackers",
+      "url": "https://gbhackers.com/stolen-foxit-credentials/",
+      "published": "2027-01-01",
+      "read_depth": "full"
     }
   ],
   "evidence": [
@@ -96,7 +102,7 @@
   },
   "source_tier": "primary",
   "first_seen": "2027-01-01T05:07:20Z",
-  "updated_at": "2027-01-01T10:58:01Z",
+  "updated_at": "2027-01-01T18:51:06Z",
   "review": {
     "state": "passed",
     "at": "2027-01-01T11:30:48Z",

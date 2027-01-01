@@ -34,7 +34,7 @@
     "value": "cloud-saas",
     "basis": "inferred"
   },
-  "summary": "Foxit says attackers exploited a cross-tenant authorization flaw in Foxit Admin Console and accessed certain customer integration settings and credentials, including SAML single sign-on credentials and some Microsoft Entra ID client secrets. It saw unauthorized Entra ID sign-ins and released a hotfix, which does not revoke existing credentials. Huntress says it has seen 400 attempts, 237 of them successful, across environments it monitors, The Hacker News reports. Foxit is still investigating which customers were affected.",
+  "summary": "Foxit says attackers exploited a cross-tenant authorization flaw in Foxit Admin Console and accessed certain customer integration settings and credentials, including SAML single sign-on credentials and some Microsoft Entra ID client secrets. Its hotfix does not revoke existing credentials. Huntress reported 591 sign-ins with client secrets to Foxit apps in 100 different tenants in 16 minutes on December 31, The Hacker News reports. Foxit is still investigating which customers were affected.",
   "plain": "Foxit says attackers exploited a flaw in its Admin Console and got some customers' sign-in credentials. Customers have steps to take even though Foxit has issued a fix.",
   "exec": "Foxit says the hotfix does not revoke existing credentials, so Admin Console customers need to act on exposed sign-in secrets.",
   "action": "Foxit advises Admin Console customers to delete the Foxit directory sync client secret, create no new one until Foxit confirms it is safe, check sign-ins (including from IP 149.88.98.71), and identify SAML credentials to replace with their identity provider administrator.",
@@ -63,6 +63,12 @@
       "url": "https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html",
       "published": "2027-01-01",
       "read_depth": "full"
+    },
+    {
+      "name": "Daily Security Review",
+      "url": "https://dailysecurityreview.com/cyber-security/foxit-flaw-exposed-secrets-used-to-sign-in-to-microsoft-entra-id/",
+      "published": "2027-01-01",
+      "read_depth": "full"
     }
   ],
   "evidence": [
@@ -76,17 +82,21 @@
     },
     {
       "url": "https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html",
-      "quote": "Huntress, in a post shared on Reddit, said it has seen 400 attempts with 237 successful logins thus far across its fleet."
+      "quote": "signed in with client secrets to Foxit apps in 100 different tenants."
+    },
+    {
+      "url": "https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html",
+      "quote": "That is 591 sign-ins in 16 minutes"
     }
   ],
   "validation": {
     "state": "corroborated",
-    "checked_at": "2027-01-01T07:19:12Z",
-    "note": "Foxit's own security advisory (primary) and its release carried by onvista via Business Wire. The Hacker News gives sign-in counts that it attributes to a Huntress post; that post was not read."
+    "checked_at": "2027-01-01T10:58:01Z",
+    "note": "Foxit's own security advisory (primary) and its release carried by onvista via Business Wire. The Hacker News and Daily Security Review give the Huntress sign-in burst; Huntress's own post was not read."
   },
   "source_tier": "primary",
   "first_seen": "2027-01-01T05:07:20Z",
-  "updated_at": "2027-01-01T07:25:46Z",
+  "updated_at": "2027-01-01T10:58:01Z",
   "review": {
     "state": "corrected",
     "at": "2027-01-01T07:25:58Z",

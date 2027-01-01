@@ -1,0 +1,36 @@
+{
+  "job": "outage-o1",
+  "started_at": "2027-01-01T03:52:16Z",
+  "finished_at": "2027-01-01T03:52:59Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "Palau internet outage December 2026",
+    "Guinea-Bissau internet coupure panne décembre 2026",
+    "Comores internet panne coupure décembre 2026 Comores Telecom câble",
+    "Equatorial Guinea internet outage GETESA December 2026",
+    "Palau PNCC internet service disruption December 31 2026 Island Times",
+    "Guiné-Bissau falha de internet 31 dezembro 2026 Orange MTN TeleCel",
+    "Comores Télécom coupure internet 31 décembre 2026",
+    "Guinea Ecuatorial caída de internet 31 diciembre 2026 GETESA GITGE"
+  ],
+  "pages_read": [
+    {"url": "https://api.ioda.inetintel.cc.gatech.edu/v2/outages/events?entityType=country&entityCode=PW&from=1798588800&until=1798776000&format=ioda", "title": "IODA outage events, Palau", "used_in": "net-pw-20270101"},
+    {"url": "https://api.ioda.inetintel.cc.gatech.edu/v2/outages/events?entityType=country&entityCode=GW&from=1798588800&until=1798776000&format=ioda", "title": "IODA outage events, Guinea-Bissau", "used_in": "net-gw-20270101"},
+    {"url": "https://api.ioda.inetintel.cc.gatech.edu/v2/outages/events?entityType=country&entityCode=KM&from=1798588800&until=1798776000&format=ioda", "title": "IODA outage events, Comoros", "used_in": "net-km-20270101"},
+    {"url": "https://api.ioda.inetintel.cc.gatech.edu/v2/outages/events?entityType=country&entityCode=GQ&from=1798588800&until=1798776000&format=ioda", "title": "IODA outage events, Equatorial Guinea", "used_in": "net-gq-20270101"},
+    {"url": "https://api.ioda.inetintel.cc.gatech.edu/v2/signals/raw/country/PW?from=1797811200&until=1798776000&datasource=bgp&maxPoints=100", "title": "IODA BGP signal, Palau", "used_in": "net-pw-20270101"},
+    {"url": "https://api.ioda.inetintel.cc.gatech.edu/v2/signals/raw/country/GW?from=1797811200&until=1798776000&datasource=bgp&maxPoints=100", "title": "IODA BGP signal, Guinea-Bissau", "used_in": "net-gw-20270101"},
+    {"url": "https://api.ioda.inetintel.cc.gatech.edu/v2/signals/raw/country/GQ?from=1797811200&until=1798776000&datasource=bgp&maxPoints=100", "title": "IODA BGP signal, Equatorial Guinea", "used_in": "net-gq-20270101"}
+  ],
+  "added": [],
+  "updated": [],
+  "skipped": [
+    {"title": "IODA country page, Palau", "url": "https://ioda.inetintel.cc.gatech.edu/country/PW", "reason": "loaded without any outage data; the IODA API was read instead"},
+    {"title": "Search results: TorgLink outage report, Blackout Map, Voidly pages", "url": "https://blackoutmap.net/incidents", "reason": "automated monitoring pages seen only in search summaries; not opened and not a confirmation"}
+  ],
+  "open_leads": [
+    {"title": "IODA BGP events for PW, GW, KM and GQ share one start time", "url": "https://ioda.inetintel.cc.gatech.edu/country/PW", "note": "All four events start at Unix 1797907500 (22 December 02:45 UTC) and were open at 1 January 04:00 UTC. PW, GW and GQ each show a fall of about 7 in the BGP count. This may be a measurement artifact (our inference; no IODA note was found or read). The outage desk may want to check for it before listing such events as new.", "priority": "low"}
+  ],
+  "failed_sites": ["api.ioda.inetintel.cc.gatech.edu: HTTP 403 on the Comoros BGP signal request; not retried or worked around"],
+  "notes": "Outage checker 1, plan op-f0be73a5661c5a0b, batch 1: 0 confirmed, 4 not confirmed, 0 cyber leads, no events written. No build check needed as no event changed."
+}

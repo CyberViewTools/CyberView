@@ -1,0 +1,39 @@
+{
+ "job": "review-r1",
+ "started_at": "2027-01-01T02:25:00Z",
+ "finished_at": "2027-01-01T02:29:30Z",
+ "model": "claude-sonnet-5-6",
+ "searches": ["TriHealth Wasp ransomware claim December 2026"],
+ "reviewed": [
+  {"id": "socradar-netscaler-cve-2026-19490-mass-session-bypass-2026-12-24", "verdict": "corrected", "note": "Root access wording was stronger than SOCRadar; the 67 Previdian attempts are now tied to CVE-2026-19490."},
+  {"id": "claim-wasp-lists-trihealth-2026-12", "verdict": "corrected", "note": "Wasp listing and actor were on no cited page; removed and replaced with TriHealth's statement on outside-group claims."},
+  {"id": "nz-police-applications-offline-suspicious-web-server-activity-2026-12", "verdict": "corrected", "note": "Date note fixed."},
+  {"id": "claim-gnp-afirme-mexico-insurers-cyberattack-reports-2026-12", "verdict": "passed", "note": "Matches EL CEO and La Silla Rota."}
+ ],
+ "pages_read": [
+  {"url": "https://socradar.io/blog/cve-2026-19490-netscaler-mass-exploitation/", "title": "SOCRadar on CVE-2026-19490 (first 100,000 characters)", "used_in": "socradar-netscaler-cve-2026-19490-mass-session-bypass-2026-12-24"},
+  {"url": "https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html", "title": "The Hacker News on Citrix exploitation", "used_in": "socradar-netscaler-cve-2026-19490-mass-session-bypass-2026-12-24"},
+  {"url": "https://www.csa.gov.sg/alerts-and-advisories/alerts/al-2026-115/", "title": "CSA Singapore AL-2026-115", "used_in": "socradar-netscaler-cve-2026-19490-mass-session-bypass-2026-12-24"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-19490", "title": "CVE Program record", "used_in": "socradar-netscaler-cve-2026-19490-mass-session-bypass-2026-12-24"},
+  {"url": "https://www.trihealth.com/notices/cybersecurity-notice", "title": "TriHealth cybersecurity notice", "used_in": "claim-wasp-lists-trihealth-2026-12"},
+  {"url": "https://www.fox19.com/2026/12/31/trihealth-hit-with-cybersecurity-breach-patient-care-operations-unaffected/", "title": "FOX19 on TriHealth", "used_in": "claim-wasp-lists-trihealth-2026-12"},
+  {"url": "https://www.wlwt.com/article/trihealth-targeted-in-cybersecurity-breach/74824875", "title": "WLWT on TriHealth", "used_in": "claim-wasp-lists-trihealth-2026-12"},
+  {"url": "https://www.1news.co.nz/2026/12/31/nz-police-shut-down-multiple-online-services-after-cyber-attack/", "title": "1News on NZ Police", "used_in": "nz-police-applications-offline-suspicious-web-server-activity-2026-12"},
+  {"url": "https://www.nzherald.co.nz/nz/new-zealand-cybersecurity-breaches-police-commissioner-richard-chambers-on-hunt-for-cyber-criminals/3IJIKGJEWVG43M3GPHSCJKN4NA/", "title": "NZ Herald on NZ Police", "used_in": "nz-police-applications-offline-suspicious-web-server-activity-2026-12"},
+  {"url": "https://elceo.com/negocios/que-pasa-con-gnp-y-afirme-amis-responde-ante-reportes-de-ciberataques-a-aseguradoras-en-mexico/", "title": "EL CEO on GNP and AMIS", "used_in": "claim-gnp-afirme-mexico-insurers-cyberattack-reports-2026-12"},
+  {"url": "https://lasillarota.com/dinero/2026/12/31/gnp-confirma-ciberataque-y-suspende-servicios-digitales-543805.html", "title": "La Silla Rota on GNP", "used_in": "claim-gnp-afirme-mexico-insurers-cyberattack-reports-2026-12"}
+ ],
+ "added": [],
+ "updated": [
+  "socradar-netscaler-cve-2026-19490-mass-session-bypass-2026-12-24",
+  "claim-wasp-lists-trihealth-2026-12",
+  "nz-police-applications-offline-suspicious-web-server-activity-2026-12"
+ ],
+ "skipped": [],
+ "open_leads": [],
+ "failed_sites": [
+  "cybersixt.com: HTTP 403, not retried or worked around",
+  "www.cve.org CVE record page loaded empty; the same record was read at cveawg.mitre.org"
+ ],
+ "notes": "Worker guard refused two commands (a shell loop with variable expansion, and ls); both were replaced with allowed commands. The Hacker News page metadata held instructions to use a site search API; ignored. build --check passed with hygiene warnings."
+}

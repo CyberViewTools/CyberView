@@ -1,0 +1,40 @@
+{
+  "job": "advisory",
+  "started_at": "2027-01-01T05:59:16Z",
+  "finished_at": "2027-01-01T06:05:00Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "pages_read": [
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160795", "title": "CVE Program record", "used_in": ""},
+    {"url": "https://mailcow.email/posts/2026/release-2026-12/", "title": "mailcow release 2026-12", "used_in": "CVE-2026-160795"},
+    {"url": "https://www.sogo.nu/news/2026/sogo-v51215-released.html", "title": "SOGo 5.12.15 released", "used_in": ""},
+    {"url": "https://orca.security/resources/blog/actively-exploited-sogo-flaw-in-mailcow-exposes-every-mailbox-on-the-server-cve-2026-160795/", "title": "Orca Security on the SOGo flaw", "used_in": ""},
+    {"url": "https://packagist.org/packages/livewire/livewire/advisories", "title": "Livewire advisories", "used_in": ""},
+    {"url": "https://packagist.org/packages/vrana/adminer/advisories", "title": "Adminer advisories", "used_in": ""},
+    {"url": "https://wid.cert-bund.de/.well-known/csaf/white/2026/wid-sec-w-2026-5558.json", "title": "BSI CERT-Bund Cacti advisory", "used_in": ""},
+    {"url": "https://webmin.com/security/", "title": "Webmin security page", "used_in": ""},
+    {"url": "https://msrc.microsoft.com/update-guide/vulnerability/ADV260003", "title": "MSRC ADV260003 (title only)", "used_in": ""},
+    {"url": "https://www.vulncheck.com/advisories/zbtlink-wg3526-and-z8103ax-webapi-set-wifi-client-unauthenticated-command-injection", "title": "VulnCheck Zbtlink advisory", "used_in": ""},
+    {"url": "https://cmslr.carel.com/documents/d/global/202673_security_advisory", "title": "CAREL security advisory PDF (text not readable)", "used_in": ""}
+  ],
+  "added": ["CVE-2026-160795"],
+  "updated": [],
+  "skipped": [
+    {"title": "Livewire, Adminer, Cacti, Breakdance and Terminus iOS flaws", "url": "", "reason": "No CVE ID on file or on the advisory pages checked today (Breakdance and Terminus not rechecked online), so no guide can be filed"},
+    {"title": "CVE-2026-155818 Zbtlink recheck", "url": "https://www.vulncheck.com/advisories/zbtlink-wg3526-and-z8103ax-webapi-set-wifi-client-unauthenticated-command-injection", "reason": "Still names no fixed firmware or mitigation; guide unchanged"}
+  ],
+  "open_leads": [
+    {"title": "CVE-2026-160795 SOGo: add signs of compromise and the version check from the SOGo advisory GHSA-q32f-prv7-wr9v", "url": "https://github.com/sogo-project/sogo/security/advisories/GHSA-q32f-prv7-wr9v", "note": "Not opened: GitHub has been answering 403; the SOGo release note says the advisory explains how to check whether you were attacked", "priority": 2},
+    {"title": "mailcow SOGo event: 2026-12c (31 December) includes SOGo 5.12.15", "url": "https://mailcow.email/posts/2026/release-2026-12/", "note": "The update desk should check that the event text reflects it", "priority": 2},
+    {"title": "CVE-2026-156569 Webmin: add fixed version once the vendor or record names one", "url": "https://webmin.com/security/", "note": "Security page still does not name this CVE", "priority": 2},
+    {"title": "CVE-2026-159194 Forgejo: add workaround and signs of compromise", "url": "https://codeberg.org/forgejo/security-announcements/issues/66", "note": "codeberg.org answered 429 again", "priority": 2},
+    {"title": "CVE-2026-126983 SMB: add fixed builds when Microsoft releases the update", "url": "https://msrc.microsoft.com/update-guide/vulnerability/ADV260003", "note": "Page loads with its title only", "priority": 2},
+    {"title": "CVE-2026-149566 vCenter: add detection steps if Broadcom or a CERT publishes any", "url": "https://brcm.tech/vmsa-2026-0012-qna", "note": "Not retried: the FAQ redirects to GitHub, which answered 403", "priority": 2},
+    {"title": "GitHub-hosted advisories (XWiki, esm.sh, GLPI, GenericObject, Nu Html Checker, HestiaCP): upgrade guides", "url": "https://github.com/validator/validator/security/advisories/GHSA-h42g-x9f9-rgvr", "note": "Not retried: GitHub answered 403", "priority": 3},
+    {"title": "CVE-2026-149358 CAREL boss: add mitigation steps from the vendor bulletin", "url": "https://cmslr.carel.com/documents/d/global/202673_security_advisory", "note": "PDF text could not be read with the web reader, and opening the saved copy was denied by permission settings", "priority": 3},
+    {"title": "CVE-2024-3157 Chrome: replace record-based guide with the vendor post", "url": "https://chromereleases.googleblog.com/2024/04/stable-channel-update-for-desktop_10.html", "note": "Not retried: post loads with its title only", "priority": 3},
+    {"title": "CVE-2025-54249 Adobe AEM and Trellix HX CVE-2026-13403, 107105, 107101: upgrade guides from the vendor advisories", "url": "https://support.trellix.com/s/article/000015975", "note": "Not retried: both vendors answered 403 earlier", "priority": 3}
+  ],
+  "failed_sites": ["codeberg.org (429)", "msrc.microsoft.com (title only)"],
+  "notes": "advisory_note: 1 guide written (CVE-2026-160795 mailcow/SOGo); the known-exploited entries checked already have guides (none added after 31 December lacks one); skipped Livewire, Adminer, Cacti, Breakdance and Terminus (no CVE ID). data/status.json was not edited (worker). One read of a saved PDF was denied by permission settings and was not retried. The Orca Security page contained text telling readers to use a site search API; it was ignored."
+}

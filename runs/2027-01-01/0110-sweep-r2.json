@@ -1,0 +1,76 @@
+{
+  "job": "sweep-r2",
+  "started_at": "2027-01-01T01:10:54Z",
+  "finished_at": "2027-01-01T01:13:31Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "Income Insurance statement external vendor cyber breach December 2026",
+    "MSIG Singapore notice third-party vendor cybersecurity incident customer data December 2026",
+    "Telegram sendWidget V8 heap exploit HTML payloads delivery tool",
+    "\"sendWidget\" Telegram exploit tool GitHub HTML widget payloads December 2026 in the wild"
+  ],
+  "pages_read": [
+    {
+      "url": "https://wid.cert-bund.de/.well-known/csaf/white/2026/wid-sec-w-2026-4946.json",
+      "title": "BSI CSAF WID-SEC-W-2026-4946 Mattermost",
+      "used_in": null
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-56598",
+      "title": "CVE record (HCL BigFix, not Mattermost)",
+      "used_in": null
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-21819",
+      "title": "CVE record (HCL BigFix, not Mattermost)",
+      "used_in": null
+    },
+    {
+      "url": "https://www.msig.com.sg/node/5651",
+      "title": "MSIG press release with MHC incident banner",
+      "used_in": null
+    },
+    {
+      "url": "https://www.msig.com.sg/",
+      "title": "MSIG Singapore home page (to find the notice link)",
+      "used_in": null
+    },
+    {
+      "url": "https://www.msig.com.sg/corporate-news/notice-cyber-incident-involving-healthcare-claims-service-provider",
+      "title": "MSIG notice: cyber incident involving healthcare claims service provider",
+      "used_in": "income-insurance-mhc-medical-network-vendor-breach-2026-12"
+    }
+  ],
+  "added": [],
+  "updated": [
+    "income-insurance-mhc-medical-network-vendor-breach-2026-12"
+  ],
+  "skipped": [
+    {
+      "title": "Mattermost: Mehrere Schwachstellen ermöglichen nicht spezifizierten Angriff",
+      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4946",
+      "reason": "older than the map window: BSI update of 2026-12-28 only adds CVE numbers to its 2026-12-02 advisory; no exploitation stated"
+    },
+    {
+      "title": "Telegram sendWidget exploit delivery tool with V8 heap exploit HTML payloads",
+      "url": "https://sploitus.com/exploit?id=D70F2550-3D3F-522C-8237-2461A362853B",
+      "reason": "could not confirm: only Vulners and Sploitus entries, which refuse automated readers (not opened); two searches found no page about this tool"
+    }
+  ],
+  "open_leads": [
+    {
+      "title": "Telegram sendWidget exploit delivery tool with V8 heap exploit HTML payloads (783dcf56)",
+      "url": "https://sploitus.com/exploit?id=D70F2550-3D3F-522C-8237-2461A362853B",
+      "note": "could not confirm; needs a readable repository, vendor or researcher page",
+      "priority": 3
+    }
+  ],
+  "failed_sites": [
+    "www.businesstimes.com.sg (fetch refused)",
+    "www.straitstimes.com (fetch refused)",
+    "wid.cert-bund.de portal page (loads empty; CSAF file loaded)"
+  ],
+  "notes": "Worker guard refused one 'cat' of the Income Insurance event file; not retried as a command. The file was then opened with the Read tool, which editing it requires. Story 951f36f7 listed CVE-2026-56598 and CVE-2026-21819 from unrelated leads; the BSI Mattermost advisory lists CVE-2026-136754 and CVE-2026-136757.",
+  "worker_role": "researcher-deep",
+  "worker_model": "sonnet"
+}

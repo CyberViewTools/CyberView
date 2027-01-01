@@ -1,0 +1,72 @@
+{
+  "job": "sweep-r2",
+  "started_at": "2027-01-01T19:53:40Z",
+  "finished_at": "2027-01-01T19:55:04Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "DFRoot Android root exploit IPsec kernel module KernelSU GitHub",
+    "DFRoot Android root DirtyFrag exploit locked bootloader phones 2026 researchers",
+    "MikoPBX CVE-2026-162911 dialplan injection advisory proof of concept VulnCheck",
+    "MikoPBX 2026.12.32 уязвимость обновление безопасности инъекция в диалплан Caller ID"
+  ],
+  "pages_read": [
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-162911",
+      "title": "CVE Program record CVE-2026-162911",
+      "used_in": null
+    },
+    {
+      "url": "https://www.vulncheck.com/advisories/mikopbx-2021.1.54-before-2026.12.32-unauthenticated-dialplan-injection-via-caller-number",
+      "title": "VulnCheck advisory: MikoPBX dialplan injection",
+      "used_in": null
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-99235",
+      "title": "CVE Program record CVE-2026-99235",
+      "used_in": null
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-97935",
+      "title": "CVE Program record CVE-2026-97935",
+      "used_in": null
+    },
+    {
+      "url": "https://securityaffairs.com/207026/malware/linux-vc2-a-new-iot-botnet-combines-ddos-attacks-proxy-abuse-and-remote-control.html",
+      "title": "Linux/VC2: A New IoT Botnet Combines DDoS Attacks, Proxy Abuse and Remote Control",
+      "used_in": null
+    }
+  ],
+  "added": [],
+  "updated": [],
+  "skipped": [
+    {
+      "title": "Linux/VC2: A New IoT Botnet Combines DDoS Attacks, Proxy Abuse and Remote Control",
+      "url": "https://securityaffairs.com/207026/malware/linux-vc2-a-new-iot-botnet-combines-ddos-attacks-proxy-abuse-and-remote-control.html",
+      "reason": "Already on file (malwaremustdie-linux-vc2-iot-botnet-2026-12). Security Affairs relays MalwareMustDie's analysis with no separate verification, so the record stays single_source."
+    },
+    {
+      "title": "CVE-2026-162911 MikoPBX unauthenticated dialplan injection (fixed in 2026.12.32)",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-162911",
+      "reason": "The CVE record and VulnCheck advisory report no exploitation, no public exploit code and no official urgent notice; wide use not established."
+    },
+    {
+      "title": "DFRoot Android root exploit using kernel LKM and IPsec",
+      "url": "https://github.com/diabl0w/DFRoot/wiki",
+      "reason": "Could not confirm: Vulners and Sploitus refuse automated readers and GitHub answered 403; no dated report from the last 6 days and no exploitation reported."
+    }
+  ],
+  "open_leads": [
+    {
+      "title": "13f47312 DFRoot Android root exploit using kernel LKM and IPsec",
+      "url": "https://github.com/diabl0w/DFRoot/wiki",
+      "note": "Primary pages answered 403. A search summary says DFRoot uses CVE-2026-43284 (Dirty Frag); no page read in this run confirms it. Worth revisiting only if a publisher reports new use or exploitation.",
+      "priority": "low"
+    }
+  ],
+  "failed_sites": [
+    "github.com (403: mikopbx/Core security advisory GHSA-985j-8p6c-989x, diabl0w/DFRoot releases and wiki)"
+  ],
+  "notes": "All 3 assigned stories closed. No events written or changed. build.mjs --check passed (warnings only, none from this run). If CVE-2026-162911 is later reported exploited or gets public exploit code, it qualifies; the fixed version is the same 2026.12.32 named for CVE-2026-160790.",
+  "worker_role": "researcher-deep",
+  "worker_model": "sonnet"
+}

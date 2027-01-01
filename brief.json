@@ -1,56 +1,56 @@
 {
-  "generated_at": "2026-12-31T12:04:00Z",
-  "date": "2026-12-31",
-  "headline": "US deadlines for attacked SonicWall, Movable Type and Rocket flaws fall today",
-  "plain_summary": "US federal agencies must act today on attacked flaws in SonicWall, Movable Type and Rocket software. PaperCut confirms a small number of attacks on servers reachable from the internet, and flaws in Trellix and VMware software are listed as exploited, with a 2 January deadline. Singapore's health minister says hackers are targeting healthcare. If your organization runs any of this software, apply the vendor's fixes or protective steps now.",
+  "generated_at": "2027-01-01T01:18:19Z",
+  "date": "2027-01-01",
+  "headline": "US deadlines for attacked GLPI, CAREL and Nu HTML Checker flaws fall today",
+  "plain_summary": "US federal agencies have until today to deal with attacked flaws in GLPI, CAREL and Nu HTML Checker software. Deadlines for attacked PaperCut, Trellix and VMware flaws follow on 2 January, and for HaloPSA on 3 January. Virginia's social services agency confirms a cyberattack accessed food benefit card and personal information, and is still checking which records. If your organization runs any of this software, apply the fixes; Virginians using these benefits should never share card numbers or PINs.",
   "items": [
     {
+      "title": "GLPI GenericObject plugin: exploited code injection flaw, deadline today",
+      "why": "CISA says CVE-2026-52728 has been combined with another weakness to run code without a login, and it also lists the older GLPI flaw CVE-2020-15175 with the same deadline.",
+      "action": "CISA says to apply the vendor's mitigations, or stop using the product if none are available. The CVE record puts the fix in 2.14.15.",
+      "event_id": "glpi-genericobject-cve-2026-52728-exploited-2026-12"
+    },
+    {
+      "title": "Nu HTML Checker: exploited flaw used to break into W3C, deadline today",
+      "why": "W3C says an attacker who entered through its checker copied password hashes, and CISA lists CVE-2026-161211 as exploited.",
+      "action": "Nu HTML Checker operators: upgrade to 26.12.22, or block untrusted access or bad schema/preset input (POST too), CSO Online says; treat exposed servers as possibly compromised, maintainers told users, per The Hacker News. W3C: change reused passwords; verify payments.",
+      "event_id": "w3c-internal-systems-intrusion-2026-12"
+    },
+    {
+      "title": "CAREL boss supervisors: exploited login weakness, deadline today",
+      "why": "Predictable service-account credentials let an attacker who can reach the web interface take administrative control and change set points and alarms.",
+      "action": "CSIRT Italy advises updating boss, boss one and boss micro to Service Pack 1.15.0 and boss mini to 1.15.0 hotfix 20260501; CERT-FR advises not exposing administration interfaces to the internet.",
+      "event_id": "carel-boss-supervisors-weak-credentials-cve-2026-149358-exploited-2026-12"
+    },
+    {
       "title": "PaperCut: attacks on internet-facing servers, update and check for compromise",
-      "why": "PaperCut reports attacks chaining flaws to run code, and CISA listed three of the flaws as exploited on 30 December.",
+      "why": "PaperCut reports attacks chaining flaws to run code, and CISA lists flaws among them as exploited, with a first deadline of 2 January.",
       "action": "PaperCut advises upgrading to 26.0.8 or 25.0.15 (26.0.8 or later on Linux and macOS), blocking inbound internet access if you cannot patch yet, and checking every installation for compromise; if suspected, secure backups, then wipe and rebuild the server.",
       "event_id": "papercut-ng-mf-targeted-exploitation-internet-servers-2026-12"
     },
     {
-      "title": "SonicWall SMA 1000: exploited login bypass, deadline today",
-      "why": "CISA lists CVE-2026-152654, an authentication bypass in the management console, as exploited, with a due date of 31 December.",
-      "action": "CISA: apply vendor mitigations by December 31. SonicWall, per The Hacker News, advises 12.4.3-04052 (platform-hotfix) or higher and restricted management and SSH access. SOCRadar: if log checks match, preserve logs and rotate configuration passwords and keys.",
-      "event_id": "sonicwall-sma1000-auth-bypass-cve-2026-152654-2026-12"
-    },
-    {
-      "title": "Movable Type: exploited code execution flaw, deadline today",
-      "why": "CISA lists CVE-2026-139968, which JVN says may let attackers without a login run code, and Six Apart says it has seen attacks on it.",
-      "action": "Upgrade Movable Type to 9.3.3, 9.0.13 or 8.8.9 (Premium 2.x: 2.21), as Six Apart advises; until then disable the Data API, restrict mt.cgi and mt-data-api.cgi, and check logs. PowerCMS's developer advises limiting admin access and restricting or disabling the Data API.",
-      "event_id": "movable-type-cve-2026-144980-data-api-exploited-2026-12"
-    },
-    {
-      "title": "Rocket Terminal Emulator Web Edition: exploited flaw, deadline today",
-      "why": "CISA lists CVE-2026-155261 as exploited; the CVE record says attackers without a login can make connections to addresses the application reaches.",
-      "action": "Rocket urges upgrading RTE Web to 10.3.1.5 immediately and Web Deployment Manager (WDM) to 10.3.1.5, changing mainframe credentials stored in RTE Web or WDM sessions even if upgraded, and reviewing access and network logs for unusual activity.",
-      "event_id": "rocket-rte-web-cve-2026-155261-exploited-2026-12"
-    },
-    {
       "title": "Trellix HX Console: three exploited flaws, deadline 2 January",
-      "why": "The flaws allow login bypass, file upload and command execution; Trellix has confirmed exploitation and CISA lists all three.",
+      "why": "The flaws allow login bypass, file upload and command execution, and Trellix has confirmed exploitation.",
       "action": "NKI advises installing Hotfix 25 on every HX system, limiting internet access to HX controllers, reviewing logs and isolating any suspected compromise. Per The Hacker News, Trellix says to disconnect HX-DMZ appliances and apply HX-DMZ HF1.",
       "event_id": "trellix-hx-console-critical-flaws-exploited-nki-alert-2026-12"
     },
     {
-      "title": "VMware vCenter: command injection flaw listed as exploited",
-      "why": "CISA lists CVE-2026-149566 with a 2 January deadline; Broadcom says using it requires network access and administrative privileges, and lists no workarounds.",
+      "title": "VMware vCenter: exploited command injection flaw, deadline 2 January",
+      "why": "CISA lists CVE-2026-149566 as exploited; Broadcom says using it requires network access and administrative privileges, and lists no workarounds.",
       "action": "Broadcom lists fixes in 9.1.2.0100, 9.0.2.0400 and 8.0 U3n, with separate guidance for Cloud Foundation and Telco Cloud products; CISA requires US federal agencies to apply the vendor's mitigations.",
       "event_id": "vmware-vcenter-cve-2026-149566-command-injection-exploited-2026-12"
     },
     {
-      "title": "Dutch financial sector: check sign-up flows for AI-assisted probing",
-      "why": "The Dutch NCSC reports mostly exploratory activity using AI tools to open customer accounts and probe systems, with many attempts failing.",
-      "action": "The NCSC advises checking logs for unusual sign-ups, especially through APIs and onboarding flows, making sure users cannot skip mandatory checks, adding CAPTCHA and limiting attempts per IP address, device and account.",
-      "event_id": "ncsc-nl-financial-sector-exploratory-ai-attacks-2026-12"
+      "title": "HaloPSA: self-hosted servers exploited, check them even if patched",
+      "why": "Halo reports exploitation of some unpatched self-hosted servers, and CISA's deadline is 3 January.",
+      "action": "Halo says all self-hosted customers should run its checks, regardless of when they patched; keep unpatched servers offline, preserve logs, isolate suspect ones, disable xp_cmdshell. Lupovis advises searching tickets since 1 December for 'numa' or 'authorized assessment'.",
+      "event_id": "halopsa-halo2shell-unauth-rce-hosted-offline-2026-12"
     },
     {
-      "title": "Singapore: health minister says hackers are targeting healthcare",
-      "why": "Ong Ye Kung says some internet-facing systems linked to core systems may have to be temporarily disabled.",
-      "action": "No action needed; for awareness.",
-      "event_id": "singapore-ong-ye-kung-healthcare-cyberattacks-statement-2026-12"
+      "title": "Virginia: cyberattack accessed SNAP card and personal information",
+      "why": "The social services agency is still verifying which records were accessed, and the governor has declared a cyber state of emergency.",
+      "action": "VDSS says it will never ask clients to share an EBT card number or PIN, and not to respond to calls, texts or emails asking for them.",
+      "event_id": "virginia-dss-cyberattack-snap-ebt-information-2026-12"
     }
   ]
 }

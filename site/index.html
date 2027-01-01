@@ -770,9 +770,9 @@ body.globe #svg{cursor:grab}
 .arc.hot{stroke-opacity:1;stroke-width:2.6;stroke-dasharray:9 6;animation:flow 1.6s linear infinite}
 .arc.origin.hot{stroke-width:2}
 .arc.dim{stroke-opacity:.14}
-.arc.replay{stroke:var(--accent);stroke-width:2.4;stroke-opacity:.75;pointer-events:none}
-.arc.replay.soft{stroke-dasharray:3 5}
-.arc.replay.hot{stroke-opacity:1;stroke-width:3;stroke-dasharray:10 7}
+.arc.rparc{stroke:var(--accent);stroke-width:2.4;stroke-opacity:.75;pointer-events:none}
+.arc.rparc.soft{stroke-dasharray:3 5}
+.arc.rparc.hot{stroke-opacity:1;stroke-width:3;stroke-dasharray:10 7}
 @keyframes flow{to{stroke-dashoffset:-30}}
 .blast circle{fill:color-mix(in srgb,var(--accent) 7%,transparent);stroke:var(--accent);stroke-width:1.3;stroke-dasharray:4 4;pointer-events:none}
 .blast .b2{fill:none;stroke-opacity:.5}
@@ -784,9 +784,14 @@ body.globe #svg{cursor:grab}
 .todo.attr{border-left:3px dashed var(--ink)}
 .rel.links .src{font-family:var(--font-mono);font-size:11px}
 .acts button.primary,.rpctl button.primary{background:var(--accent);color:#fff}
-.replay{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:min(680px,calc(100vw - 32px));padding:12px 16px 10px;z-index:6;border-radius:16px}
+[data-theme="dark"] .acts button.primary,[data-theme="dark"] .rpctl button.primary{background:#0a6fe0}
+/* the replay's panel stands in the map's own column, between the rail and the side list, where the day strip was. The class is the
+   panel's alone: the lines it draws on the globe are .rparc (they once shared "replay" and were moved with the panel) */
+.replay{position:fixed;left:calc(var(--railw,96px) + 12px);right:454px;bottom:12px;max-width:760px;margin:0 auto;padding:12px 16px 10px;z-index:6;border-radius:16px;box-sizing:border-box}
+.replay .sheetclose{flex:none;width:36px;height:36px;padding:0;font-size:20px}
 .rphead{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
-.rphead b{display:block;font-family:var(--font-display);font-size:16px;line-height:1.25}
+.rphead>div{display:flex;flex-wrap:wrap;align-items:baseline;gap:1px 10px;min-width:0}   /* the label and the kind share a line, the title is under them */
+.rphead b{order:1;flex:1 0 100%;font-family:var(--font-display);font-size:16px;line-height:1.25}
 .rphead small{color:var(--muted);font-family:var(--font-mono);font-size:11px}
 .rplab{font-family:var(--font-mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--accent)}
 .rpstep{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:8px 0;align-items:baseline}
@@ -795,16 +800,19 @@ body.globe #svg{cursor:grab}
 .rpwhen{grid-column:1/-1;font-family:var(--font-mono);font-size:11.5px;color:var(--muted)}
 .rpev{grid-column:1/-1;text-align:left;background:none;border:0;padding:0;font-size:14px;color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
 .rpev:disabled{text-decoration:none;cursor:default}
-.rpctl{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.rpctl{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap}
 .rpctl button{background:var(--tint);color:var(--accent);border:0;border-radius:10px;padding:6px 12px;font-weight:600}
 .rpctl button:disabled{opacity:.4;cursor:default}
-.rpdots{display:flex;gap:5px;flex-wrap:wrap;margin-left:auto}
-.rpdots button{width:12px;height:12px;padding:0;border-radius:50%;background:transparent;border:1.5px solid var(--accent)}
-.rpdots button.done{background:color-mix(in srgb,var(--accent) 45%,transparent)}
-.rpdots button.cur{background:var(--accent);transform:scale(1.25)}
+#rpPlay{min-width:76px}   /* Pause and Play are one width, so Next stays put */
+/* one row whatever the number of steps (24 at most): the buttons share the width, the dot in each is always the same size */
+.rpdots{display:flex;flex:1 1 200px;min-width:0;justify-content:flex-end}
+.rpdots button{display:grid;place-items:center;flex:0 1 20px;min-width:0;height:24px;padding:0;border:0;border-radius:8px;background:none}
+.rpdots button::before{content:"";box-sizing:border-box;width:9px;height:9px;border-radius:50%;border:1.5px solid var(--accent)}
+.rpdots button.done::before{background:color-mix(in srgb,var(--accent) 45%,transparent)}
+.rpdots button.cur::before{background:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 35%,transparent)}
 .rpcav{margin:8px 0 0;font-size:11.5px;color:var(--muted)}
-body.replaying .days{visibility:hidden}
-@media (max-width:900px),(max-height:520px) and (pointer:coarse){.replay{position:fixed;bottom:8px}.rpstage{font-size:17px}}
+body.replaying .days,body.replaying .key{visibility:hidden}
+@media (max-width:1060px){.rpdots{flex-basis:100%;justify-content:flex-start}}   /* a narrow column: the dots have their own row */
 .wallui{position:fixed;inset:0;z-index:7;pointer-events:none;color:var(--ink)}
 .wallui>*{position:absolute}
 .wtl{left:28px;top:22px}
@@ -897,8 +905,28 @@ button,a,select,label,.zoomer,.days,.chips,.seg{touch-action:manipulation}
   #filtersDone{display:none}
   body.filters-open #filtersDone{display:inline-flex;flex-basis:100%;justify-content:center;min-height:44px}
   body.replaying #toMap{display:none!important}
-  .replay{max-height:42vh;overflow:auto}
-  .rpdots button{min-width:22px;min-height:22px}
+  /* a replay takes the screen above the dock: the globe on top, its panel under it (beside it on a phone turned sideways), nothing
+     under either. The page behind is hidden, not scrolled. --rph is the panel's height (replayFit in site/app.js) */
+  body.replaying{overflow:hidden}
+  body.replaying header.glass,body.replaying aside{visibility:hidden}
+  body.replaying #stage{position:fixed;z-index:5;height:auto!important;min-height:0;top:calc(10px + env(safe-area-inset-top,0px));
+    left:calc(10px + env(safe-area-inset-left,0px));right:calc(10px + env(safe-area-inset-right,0px));bottom:calc(var(--dockh,66px) + 30px + env(safe-area-inset-bottom,0px) + var(--rph,300px))}
+  .replay{left:calc(10px + env(safe-area-inset-left,0px));right:calc(10px + env(safe-area-inset-right,0px));bottom:calc(var(--dockh,66px) + 20px + env(safe-area-inset-bottom,0px));max-width:none;max-height:56vh;overflow:auto;overscroll-behavior:contain}
+  .rpstage{font-size:17px}
+  .rpctl>button{flex:1;min-height:36px}
+  .rpdots{flex-basis:100%;justify-content:center}
+  .rpdots button{flex-basis:24px}
+}
+/* short phones: the title and the event keep to two lines (the whole text is the element's tooltip and the event's own page), pinch replaces the zoom buttons */
+@media (max-width:900px) and (max-height:700px),(max-height:520px) and (pointer:coarse){
+  .rphead b,.rpev{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+  .replay{padding:10px 14px 8px}.rpstep{margin:5px 0;row-gap:0}.rpcav{margin-top:4px}
+  .rpctl{row-gap:4px}.rpctl>button{min-height:32px}
+  body.replaying .zoomer{display:none}
+}
+@media (max-width:900px) and (min-width:560px) and (max-height:520px),(min-width:560px) and (max-height:520px) and (pointer:coarse){
+  body.replaying #stage{right:calc(50% + 5px);bottom:calc(var(--dockh,66px) + 20px + env(safe-area-inset-bottom,0px))}
+  .replay{left:calc(50% + 5px);top:calc(10px + env(safe-area-inset-top,0px));max-height:none}
 }
 @media (max-width:380px){
   #phoneIntro span{flex-basis:160px}  /* "Latest events" stays beside the intro instead of taking a row of its own */

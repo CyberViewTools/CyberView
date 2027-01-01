@@ -1743,6 +1743,78 @@ async def main():
             await ctx.close()
         await serve(make_site(bundle), v123)
 
+        # v2.37: the replay on every screen: the globe is fitted beside its panel, nothing covers anything, and its lines stay on
+        # the globe (they shared the panel's class name and were moved half a screen with it)
+        # the longest words a pattern can carry, on places all over the globe, so the panel is at its tallest
+        rpb = copy.deepcopy(bundle); rpan = rpb["docs"].get("analysis/latest") or {}
+        rday = (datetime.datetime.utcnow() - datetime.timedelta(days=2)).strftime("%Y-%m-%d")
+        rgeo = [e for e in rpb["events"] if e.get("lat") is not None and e.get("lng") is not None and e.get("status") != "claimed" and not e.get("duplicate_of")][:14]
+        for i, e in enumerate(rgeo):
+            e["date"] = rday; e["lat"], e["lng"] = [(45.4, -75.7), (51.5, -0.1), (35.7, 139.7), (-33.9, 151.2), (-23.5, -46.6)][i % 5]
+            if i % 3 == 0: e["title"] = ("A long title for a step of the replay, as a real one can be, with the firm, the country and the number of people affected " * 2)[:158]
+        if rpan.get("patterns") and len(rgeo) >= 5:
+            rp0 = rpan["patterns"][0]; rp0["title"] = "Online checkouts: card skimmers hit two retailers and shared store scripts, while three shops report the same flaw"
+            rp0["event_ids"] = [e["id"] for e in rgeo]; rp0["chain"] = [e["id"] for e in rgeo]; rp0["edges"] = []; rp0["kind"] = "inferred"
+        rsite = make_site(rpb)
+
+        REPLAY_JS = """() => {
+          const R = e => { const r = e.getBoundingClientRect(); return {x: r.left, y: r.top, r: r.right, b: r.bottom, w: r.width, h: r.height}; };
+          const q = s => document.querySelector(s), seen = e => e && e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden';
+          const hit = (a, b) => Math.min(a.r, b.r) - Math.max(a.x, b.x) > 1 && Math.min(a.b, b.b) - Math.max(a.y, b.y) > 1;
+          const p = R(q('#replay')), globe = R(q('#svg .sphere')), bad = [];
+          const others = {zoom: '.zoomer', legend: '#key', list: 'aside', days: '#days', header: 'header.glass', rail: 'header.rail .sitenav', brand: 'header.rail .brand'};
+          for (const [k, s] of Object.entries(others)) if (seen(q(s))) { if (hit(R(q(s)), p)) bad.push(k + ' under the panel'); if (['zoom', 'legend', 'list', 'header', 'rail'].includes(k) && k !== 'zoom' && hit(R(q(s)), globe)) bad.push(k + ' on the globe'); }
+          if (hit(globe, p)) bad.push('globe under the panel');
+          if (p.x < 0 || p.y < 0 || p.r > innerWidth + 1 || p.b > innerHeight + 1) bad.push('panel off the screen');
+          if (globe.x < 0 || globe.y < 0 || globe.r > innerWidth + 1) bad.push('globe off the screen');
+          const el = q('#replay'), inside = [...el.querySelectorAll('b,small,span,button,p')].every(e => { const r = R(e); return r.x >= p.x - 1 && r.r <= p.r + 1; });
+          if (!inside || el.scrollWidth > el.clientWidth + 1) bad.push('words past the edge of the panel');
+          if (el.scrollHeight > el.clientHeight + 1) bad.push('panel scrolls by ' + (el.scrollHeight - el.clientHeight));
+          const x = R(q('#rpClose')); if (Math.abs(x.w - x.h) > .5) bad.push('close button is not a circle');
+          const d = [...document.querySelectorAll('#rpDots button')].map(R), c = d.map(r => (r.x + r.r) / 2), gaps = c.slice(1).map((v, i) => v - c[i]);
+          if (d.some(r => Math.abs(r.y - d[0].y) > 1)) bad.push('step dots on two rows'); if (gaps.some(g => Math.abs(g - gaps[0]) > .6 || g < 10)) bad.push('step dots uneven ' + gaps.map(g => g.toFixed(1)));
+          const arcs = [...document.querySelectorAll('#svg .rparc')]; const ex = globe.w * .2;
+          for (const a of arcs) { const r = R(a); if (getComputedStyle(a).transform !== 'none' || r.x < globe.x - ex || r.r > globe.r + ex || r.y < globe.y - ex || r.b > globe.b + ex) bad.push('a line off the globe'); }
+          if (document.querySelector('#svg .replay')) bad.push('a line shares the class of the panel');
+          const st = q('#svg .stepn'), m = q('#svg g.m, #svg g.cl'); if (st && m && !(m.compareDocumentPosition(st) & Node.DOCUMENT_POSITION_FOLLOWING)) bad.push('step numbers under the markers');
+          return {bad, arcs: arcs.length, panel: [p.x, p.y, p.w, p.h].map(Math.round), globe: [globe.x, globe.y, globe.w, globe.h].map(Math.round)};
+        }"""
+
+        async def v237(url):
+            for name, w, h, phone in [("phone", 390, 844, True), ("phone with Safari's bars", 390, 664, True), ("small phone", 320, 568, True), ("phone on its side", 844, 390, True), ("small phone on its side", 667, 375, True),
+                                      ("tablet", 820, 1180, True), ("narrow laptop", 1000, 700, False), ("desktop", 1440, 860, False), ("ultra-wide", 3440, 1440, False)]:
+                ctx = await browser.new_context(viewport={"width": w, "height": h}, **({"has_touch": True, "is_mobile": True, "device_scale_factor": 2} if phone else {}))
+                pg = await ctx.new_page(); errs = []
+                pg.on("pageerror", lambda e: errs.append(str(e)[:160]))
+                await pg.goto(url); await pg.wait_for_timeout(1500)
+                before = await pg.evaluate("JSON.stringify([document.getElementById('stage').getBoundingClientRect().height, Math.round(document.querySelector('#svg .sphere').getBoundingClientRect().width)])")
+                await pg.evaluate("document.getElementById('tab-pat').click()"); await pg.wait_for_timeout(200)
+                await pg.evaluate("[...document.querySelectorAll('#pat button')].find(b => b.textContent === 'Replay on globe').click()"); await pg.wait_for_timeout(700)
+                pw = await pg.evaluate("[document.getElementById('rpPlay').getBoundingClientRect().width, getComputedStyle(document.getElementById('rpPlay')).backgroundColor]")
+                await pg.evaluate("document.getElementById('rpPlay').click()")
+                pw2 = await pg.evaluate("document.getElementById('rpPlay').getBoundingClientRect().width")
+                ok(f"replay, {name}: Pause and Play are one width, white on the site's dark blue", abs(pw[0] - pw2) < .6 and pw[1] in ("rgb(10, 111, 224)", "rgb(0, 113, 227)"), [pw, pw2])
+                seen, lines = [], 0
+                for i in range(5):
+                    if i: await pg.evaluate("document.getElementById('rpNext').click()")
+                    await pg.wait_for_timeout(1750)
+                    g = await pg.evaluate(REPLAY_JS); seen += [f"step {i + 1}: {b}" for b in g["bad"]]; lines = max(lines, g["arcs"])
+                if os.environ.get("CV_SHOT_DIR"): await pg.screenshot(path=f"{os.environ['CV_SHOT_DIR']}/replay-{w}x{h}.jpg", type="jpeg", quality=55, scale="css")
+                ok(f"replay, {name}: nothing covers the globe, the panel or its controls, at five steps", not seen, [seen, g])
+                ok(f"replay, {name}: lines between the steps are drawn", lines >= 1, g)
+                await pg.evaluate("document.getElementById('rpClose').click()"); await pg.wait_for_timeout(500)
+                after = await pg.evaluate("JSON.stringify([document.getElementById('stage').getBoundingClientRect().height, Math.round(document.querySelector('#svg .sphere').getBoundingClientRect().width)])")
+                ok(f"replay, {name}: closing puts the page back as it was", after == before and await pg.evaluate("getComputedStyle(document.querySelector('aside')).visibility") == "visible", [before, after])
+                ok(f"replay, {name}: no script errors and no false fault notice", not errs and await pg.locator("#fault").is_hidden(), [errs, await pg.locator("#fault").text_content()])
+                await ctx.close()
+            pg, errs = await open_page(browser, url)
+            await pg.evaluate("dispatchEvent(new ErrorEvent('error', {message: 'ResizeObserver loop completed with undelivered notifications.'}))")
+            quiet = await pg.locator("#fault").is_hidden()
+            await pg.evaluate("dispatchEvent(new ErrorEvent('error', {message: 'Uncaught TypeError: x is undefined'}))")
+            ok("the fault notice shows for a real error, not for a size change put off to the next frame", quiet and await pg.locator("#fault").is_visible())
+            await pg.context.close()
+        await serve(rsite, v237)
+
         async def v121b(url):
             ctx = await browser.new_context(viewport={"width": 1440, "height": 860})
             pg = await ctx.new_page(); errs = []

@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { TTL_MS, RobotsError, parseRobots, selectGroup, robotsRules, robotsAllows, createGate, onRefusedDial, statusBlock, politeFetch, useGate } from "../../scripts/lib/robots.mjs";
+import { TTL_MS, ROBOTS_TIMEOUT_MS, RobotsError, parseRobots, selectGroup, robotsRules, robotsAllows, createGate, onRefusedDial, statusBlock, politeFetch, useGate } from "../../scripts/lib/robots.mjs";
 import { getSlow, get } from "../../scripts/lib/net.mjs";
 import { fetchFeed } from "../../scripts/collect.mjs";
 import { check } from "../../scripts/linkcheck.mjs";
@@ -77,10 +77,39 @@ test("status classes of robots.txt", async () => {
     const got = await why(gate.before("https://a.test/1", UA));
     if (expect) assert.match(got, new RegExp(expect), String(status)); else assert.equal(got, "", String(status));
     await why(gate.before("https://a.test/2", UA));
-    assert.equal(w.asked("robots.txt"), 1, `asked once per run (${status})`);
+    assert.equal(w.asked("robots.txt"), status >= 500 ? 2 : 1, `one read per run; only a server error gets a second try (${status})`);
   }
   const w = web({ "https://a.test/robots.txt": new TypeError("fetch failed", { cause: { code: "ECONNRESET" } }) });
   assert.match(await why(gateOn(w).gate.before("https://a.test/1", UA)), /could not be read \(ECONNRESET\)/);
+});
+
+test("a slow or broken robots.txt gets the patience a feed gets: 20 seconds, and one second try 5 seconds later", async () => {
+  assert.equal(ROBOTS_TIMEOUT_MS, 20e3);
+  const timeout = () => Object.assign(new Error("The operation was aborted due to timeout"), { name: "TimeoutError" });
+  const flaky = (...answers) => { let i = 0; return () => answers[Math.min(i++, answers.length - 1)]; };
+  // the second answer is obeyed like any other, whatever the first fault was
+  for (const first of [timeout(), new TypeError("fetch failed", { cause: { code: "ECONNRESET" } }), [500, ""], [503, "", { "retry-after": "10" }]]) {
+    const w = web({ "https://a.test/robots.txt": flaky(first, [200, "User-agent: *\nDisallow: /no"]) });
+    const { gate, clock } = gateOn(w);
+    await gate.before("https://a.test/yes", UA);
+    assert.match(await why(gate.before("https://a.test/no", UA)), /disallows \/no/);
+    assert.equal(w.asked("robots.txt"), 2);
+    assert.deepEqual(clock.slept, [Array.isArray(first) && first[2] ? 10e3 : 5e3]);
+    assert.equal(gate.stats.excluded.size, 1);
+  }
+  // two faults in a row: the host is still kept out for the run, and never asked a third time
+  const dead = web({ "https://a.test/robots.txt": timeout() }), one = gateOn(dead);
+  assert.match(await why(one.gate.before("https://a.test/1", UA)), /could not be read \(TimeoutError\)/);
+  await why(one.gate.before("https://a.test/2", UA));
+  assert.equal(dead.asked("robots.txt"), 2);
+  assert.equal(dead.asked("a.test/1"), 0);
+  // a host that asks for time gets it: no second try after a 429, or a 503 that wants more than a minute
+  for (const busy of [[429, ""], [503, "", { "retry-after": "3600" }]]) {
+    const w = web({ "https://a.test/robots.txt": busy }), { gate, clock } = gateOn(w);
+    assert.match(await why(gate.before("https://a.test/1", UA)), /could not be read/);
+    assert.equal(w.asked("robots.txt"), 1);
+    assert.deepEqual(clock.slept, []);
+  }
 });
 
 test("401 or 403 on robots.txt: reported and asked all the same by default, skipped under enforce", async () => {

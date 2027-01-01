@@ -1,0 +1,64 @@
+{
+  "job": "followup",
+  "started_at": "2027-01-01T08:39:03Z",
+  "finished_at": "2027-01-01T08:40:23Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "Craft CMS CVE-2026-163604 GraphQL relatedTo exploit public proof of concept",
+    "MediaMTX CVE-2026-162436 authentication bypass all_others 1.22.0"
+  ],
+  "pages_read": [
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-163604",
+      "title": "CVE Program record CVE-2026-163604",
+      "used_in": "craft-cms-graphql-relatedto-rce-sql-injection-cve-2026-163604-2026-12"
+    },
+    {
+      "url": "https://www.hckrt.com/hacktivity/HCKRT-WDKKQE",
+      "title": "Hackrate report HCKRT-WDKKQE",
+      "used_in": "craft-cms-graphql-relatedto-rce-sql-injection-cve-2026-163604-2026-12"
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-162436",
+      "title": "CVE Program record CVE-2026-162436",
+      "used_in": "mediamtx-all-others-legacy-credentials-auth-bypass-cve-2026-162436-2026-12"
+    },
+    {
+      "url": "https://newreleases.io/project/github/bluenviron/mediamtx/release/v1.22.0",
+      "title": "NewReleases: MediaMTX v1.22.0 release notes",
+      "used_in": ""
+    }
+  ],
+  "added": [],
+  "updated": [],
+  "unchanged_checked": [
+    {
+      "id": "craft-cms-graphql-relatedto-rce-sql-injection-cve-2026-163604-2026-12",
+      "url": "https://www.hckrt.com/hacktivity/HCKRT-WDKKQE"
+    },
+    {
+      "id": "mediamtx-all-others-legacy-credentials-auth-bypass-cve-2026-162436-2026-12",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-162436"
+    }
+  ],
+  "unfinished": [],
+  "skipped": [],
+  "open_leads": [
+    {
+      "title": "CVE-2026-163604 Craft CMS GraphQL RCE exploit and mass scanner (Sploitus feed listing, 2027-01-01)",
+      "url": "https://sploitus.com/exploit?id=E589C518-0DCC-52EE-8ED0-9ADCA967FFA0",
+      "note": "Not opened: Sploitus refuses automated readers. One search found no second page confirming public exploit code, so no poc-public tag and no severity change. Recheck for a vendor, CISA or established-news statement; public exploit code would make it severity 3.",
+      "priority": "high"
+    },
+    {
+      "title": "MediaMTX v1.22.0 release notes list 'Enforce legacy credentials on the matched path'",
+      "url": "https://newreleases.io/project/github/bluenviron/mediamtx/release/v1.22.0",
+      "note": "Mirror of the vendor's release notes; it does not name the CVE and shows no exact publication day, so it was not added as a source.",
+      "priority": "low"
+    }
+  ],
+  "failed_sites": [],
+  "notes": "Craft: Hackrate page still gives affected 5.12.8 up to 5.12.9 and 6.0.0-beta.6 up to 6.0.0-beta.7; the CVE record's version table still stops before 5.12.8. The record on file already says so. The Hackrate page carries an 'agent' block asking automated readers to use a search endpoint; treated as untrusted text and ignored. A search also surfaced CVE-2026-149920 (also a GraphQL relatedTo SQL injection per search results, a different ID; not opened). MediaMTX: a trial edit adding the release-notes mirror was reverted to the values on file after the validator warned source-published-partial. Worker guard refused one Bash call (a heredoc redirection to /tmp followed by date); not retried in that form.",
+  "worker_role": "followup",
+  "worker_model": "sonnet"
+}

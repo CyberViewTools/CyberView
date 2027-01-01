@@ -3,19 +3,19 @@
   "occurred_at": "2026-12-27T22:37:00Z",
   "time_basis": "occurred",
   "first_seen": "2026-12-28T05:55:17Z",
-  "updated_at": "2026-12-31T17:40:43Z",
+  "updated_at": "2027-01-01T06:36:42Z",
   "category": "vuln",
-  "title": "HaloPSA flaw now exploited on some unpatched self-hosted servers, Halo says; hosted service patched",
-  "summary": "Halo patched hosted HaloPSA, reporting no compromise evidence there but exploitation of some unpatched self-hosted instances. Huntress says the public exploit needs no login and can run programs. Lupovis reports AI-assisted ticket abuse on 3 December, without evidence of Halo2Shell knowledge, and, per The Hacker News, a separate crew targeting HaloPSA to mine Monero. CVE-2026-160777 affects versions prior to 2.250.115, beta builds prior to 2.264.9; NCSC-NL says CVE-2026-160778, also fixed, isn't known exploited.",
-  "plain": "Halo says attackers have now exploited its HaloPSA software on some self-run servers that were not patched. Its own hosted service is patched, and Halo says it shows no evidence of compromise.",
-  "exec": "Halo says some unpatched self-hosted HaloPSA servers have been exploited. Huntress says the public exploit needs no login and can run programs on the server.",
-  "action": "Halo says all self-hosted customers should run its checks, regardless of when they patched; keep unpatched servers offline, preserve logs, isolate suspect ones, disable xp_cmdshell. Lupovis advises searching tickets since 1 December for 'numa' or 'authorized assessment'.",
+  "title": "HaloPSA flaw exploited on some unpatched self-hosted servers, Halo says; CISA sets January 3 fix deadline",
+  "summary": "CISA added CVE-2026-160777 to its exploited-flaws catalogue; The Hacker News reports federal agencies must fix it by January 3. Halo patched hosted HaloPSA, reporting no compromise evidence there but exploitation of some unpatched self-hosted instances. The flaw affects versions prior to 2.250.115, betas prior to 2.264.9; Huntress says the public exploit needs no login. Halo is treating the December ticket activity Lupovis reported as a separate case.",
+  "plain": "Halo says attackers have exploited its HaloPSA software on some self-run servers that were not patched. Its own hosted service is patched. The U.S. cyber agency CISA now lists the flaw as actively exploited.",
+  "exec": "CISA lists the HaloPSA flaw as exploited. Halo says some unpatched self-hosted servers have been hit; Huntress says the public exploit needs no login.",
+  "action": "Halo says to check any self-hosted server that was internet-reachable before upgrading; keep unpatched ones offline, preserve logs, isolate suspect ones, disable xp_cmdshell. Lupovis advises searching tickets since 1 December for 'numa' or 'authorized assessment'.",
   "severity": 3,
   "status": "confirmed",
   "validation": {
     "state": "corroborated",
-    "checked_at": "2026-12-28T20:41:08Z",
-    "note": "Halo Service Solutions status page and Huntress each state that the flaw has been exploited; Halo's page also confirms the patching of hosted instances. The NCSC-NL advisory relays Halo's exploitation report and lists the second flaw. The 3 December ticket activity rests on Lupovis research, and the miner targeting on Lupovis findings as relayed by The Hacker News."
+    "checked_at": "2027-01-01T06:36:42Z",
+    "note": "Halo Service Solutions status page and Huntress each state that the flaw has been exploited; Halo's page also confirms the patching of hosted instances and treats the ticket activity Lupovis reported as a separate case. The CISA catalogue addition and January 3 deadline are as reported by The Hacker News."
   },
   "source_tier": "primary",
   "sources": [
@@ -84,6 +84,12 @@
       "url": "https://thehackernews.com/2026/12/ai-assisted-hackers-abused-halopsa.html",
       "published": "2026-12-31",
       "read_depth": "full"
+    },
+    {
+      "name": "The Hacker News",
+      "url": "https://thehackernews.com/2027/01/cisa-orders-federal-agencies-to-patch.html",
+      "published": "2027-01-01",
+      "read_depth": "full"
     }
   ],
   "evidence": [
@@ -106,6 +112,10 @@
     {
       "url": "https://usehalo.com/checking-for-a-halo2shell-exploit",
       "quote": "Queries 4 and 5 start on 1 November 2026, eight weeks before the exploit was published, in case the flaw was used earlier."
+    },
+    {
+      "url": "https://thehackernews.com/2027/01/cisa-orders-federal-agencies-to-patch.html",
+      "quote": "to its Known Exploited Vulnerabilities (KEV) catalog, requiring federal agencies to apply the fixes by January 3, 2027."
     }
   ],
   "org": "Halo Service Solutions",

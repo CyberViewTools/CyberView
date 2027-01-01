@@ -1,0 +1,38 @@
+{
+ "id": "foxit-admin-console-cyberattack-2026-12",
+ "date": "2026-12-31",
+ "date_note": "Foxit published its advisory on 31 December; it says it detected the unusual activity on 29 December and links activity from 24 November to the incident.",
+ "category": "incident",
+ "severity": 3,
+ "status": "confirmed",
+ "title": "Foxit says attackers exploited an Admin Console flaw and accessed customer credentials",
+ "org": "Foxit",
+ "sector": "software",
+ "country": "",
+ "pin_type": "none",
+ "geo_basis": "no city or headquarters is stated on the pages read",
+ "actor": "",
+ "attack": ["vulnerability exploitation", "credential access"],
+ "products": ["Foxit Admin Console"],
+ "cves": [],
+ "tags": ["data-breach", "cloud", "identity"],
+ "sectors": {"values": ["information-technology"], "basis": "inferred"},
+ "surface": {"value": "cloud-saas", "basis": "inferred"},
+ "summary": "Foxit says attackers exploited a cross-tenant authorization flaw in Foxit Admin Console and accessed certain customer integration settings and credentials. Its release says these included SAML single sign-on credentials and some Microsoft Entra ID client secrets. Foxit also observed unauthorized sign-ins to Entra ID applications. It released an emergency hotfix, which does not revoke existing credentials, and is still investigating which customers were affected.",
+ "plain": "Foxit says attackers broke into its admin console for business customers and got some of their sign-in credentials. Customers have steps to take even though Foxit has issued a fix.",
+ "exec": "Foxit says the hotfix does not revoke existing credentials, so Admin Console customers need to act on exposed sign-in secrets.",
+ "action": "Foxit advises Admin Console customers to delete the client secret for Foxit directory synchronization, check for unauthorized sign-ins, review SAML settings, and not create a new secret until its advisory says it is safe.",
+ "impact": "Customer integration settings and credentials were accessed, according to Foxit; the number of customers affected has not been stated on the pages read.",
+ "sources": [
+  {"name": "Foxit", "url": "https://www.foxit.com/support/security-advisories/", "published": "2026-12-31", "read_depth": "full"},
+  {"name": "onvista (Foxit release via Business Wire)", "url": "https://www.onvista.de/news/2027/01-01-foxit-informiert-ueber-koordinierten-cyberangriff-mit-auswirkungen-auf-foxit-systeme-0-5-26598750", "published": "2027-01-01", "read_depth": "full"}
+ ],
+ "evidence": [
+  {"url": "https://www.foxit.com/support/security-advisories/", "quote": "December 29 at 14:52 PT: Foxit detected unusual activity in Foxit Admin Console"},
+  {"url": "https://www.foxit.com/support/security-advisories/", "quote": "November 24: Unauthorized activity that the investigation has linked to this incident"}
+ ],
+ "validation": {"state": "corroborated", "checked_at": "2027-01-01T05:07:20Z", "note": "Foxit's own security advisory (primary) and its release carried by onvista via Business Wire; both are Foxit's account. Two searches found no independent report that could be read."},
+ "source_tier": "primary",
+ "first_seen": "2027-01-01T05:07:20Z",
+ "updated_at": "2027-01-01T05:07:20Z"
+}

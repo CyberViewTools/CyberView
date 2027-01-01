@@ -1,0 +1,71 @@
+{
+  "job": "sweep-r4",
+  "started_at": "2027-01-01T05:05:37Z",
+  "finished_at": "2027-01-01T05:06:59Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "서울대 구글 메일 개인정보 유출 에쓰비씨테크놀러지 공지 2026년 12월 30일",
+    "Seoul National University notice Google mail personal information leak maintenance vendor hacked December 2026"
+  ],
+  "pages_read": [
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-162809",
+      "title": "CVE Program record CVE-2026-162809",
+      "used_in": null
+    },
+    {
+      "url": "https://securitycontext.com/cve/CVE-2026-162809",
+      "title": "securitycontext.com: CVE-2026-162809",
+      "used_in": null
+    },
+    {
+      "url": "https://www.vulncheck.com/advisories/baarai-artex-before-0.7.3-improper-certificate-validation-in-https-global-egress-proxy",
+      "title": "VulnCheck advisory: BaaRai ARTEX certificate validation",
+      "used_in": null
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-163738",
+      "title": "CVE Program record CVE-2026-163738",
+      "used_in": null
+    },
+    {
+      "url": "https://view.asiae.co.kr/article/2027010113361845842",
+      "title": "Asia Economy: Seoul National University Google mail data leak",
+      "used_in": null
+    }
+  ],
+  "added": [],
+  "updated": [],
+  "skipped": [
+    {
+      "title": "CVE-2026-163738 SModelS eval() code execution",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-163738",
+      "reason": "Particle-physics research tool; the CVE record cites no exploit, exploitation or urgent notice, and wide use is not shown."
+    },
+    {
+      "title": "CVE-2026-162809 BaaRai ARTEX certificate validation",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-162809",
+      "reason": "Could not confirm public exploit code; CISA SSVC in the CVE record says exploitation none; wide use not shown."
+    },
+    {
+      "title": "Seoul National University Google mail data leak (Asia Economy)",
+      "url": "https://view.asiae.co.kr/article/2027010113361845842",
+      "reason": "Already on file: snu-google-mail-user-data-leak-sbc-technology-2026-12 (confirmed, corroborated)."
+    }
+  ],
+  "open_leads": [
+    {
+      "title": "e3195ca1 CVE-2026-162809 BaaRai ARTEX before 0.7.3",
+      "url": "https://securitycontext.com/cve/CVE-2026-162809",
+      "note": "securitycontext.com lists one public proof of concept (github.com/superslop/CVE-2026-162809, added 2026-12-31). That repository and the vendor advisory answered 403, so the exploit code was not seen. Write it up only if exploit code or exploitation is confirmed.",
+      "priority": "low"
+    }
+  ],
+  "failed_sites": [
+    "https://github.com/BaaRai/ARTEX/security/advisories/GHSA-6p7p-3gxm-pc52 (403)",
+    "https://github.com/superslop/CVE-2026-162809 (403)"
+  ],
+  "notes": "Run log written once after all three stories closed (the run was short). q.mjs dupes on the English headline did not surface the existing SNU email record (best match was a different SNU event at 0.67); q.mjs find 'Seoul National' did, after the two searches had been run. Asia Economy puts the leak at about 3:11 p.m. on 30 December; the existing record was not changed because the story headline adds nothing the record lacks. build.mjs --check passed (7688 events, hygiene warnings only, none in files written by this run).",
+  "worker_role": "researcher-deep",
+  "worker_model": "sonnet"
+}

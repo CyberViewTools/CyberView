@@ -4,7 +4,7 @@
   "status": "confirmed",
   "severity": 2,
   "date": "2026-12-29",
-  "date_note": "The publication date of TP-Link's advisory.",
+  "date_note": "GBHackers says TP-Link disclosed the flaws on 29 December. TP-Link's advisory page showed 31 December when read on 1 January.",
   "org": "TP-Link",
   "actor": "",
   "attack": [],
@@ -28,10 +28,10 @@
   "pin_type": "none",
   "geo_basis": "no vendor location is stated by the sources",
   "sector": "Networking",
-  "summary": "TP-Link's 29 December advisory lists six flaws in Omada Controller. The most serious, CVE-2026-126502, rated 9.3, may let an attacker with access to its cluster-coordination service run code on the controller. Software Controller 6.3.0.111 fixes it on Windows and 6.4.0.53 on Linux, the version GBHackers says fixes all six; hardware controllers need December firmware. Daily Security Review says no attacks or public exploit code have been reported.",
+  "summary": "TP-Link's advisory lists six flaws in Omada Controller. The most serious, CVE-2026-126502, rated 9.3, may let an attacker with access to its cluster-coordination service run code. Software Controller 6.3.0.111 fixes it on Windows and 6.4.0.53 on Linux; the advisory lists October firmware for OC200 v2 and v3 and December firmware for other hardware controllers. Daily Security Review says no attacks or public exploit code have been reported.",
   "plain": "TP-Link has fixed six security flaws in the software and devices used to manage its Omada business networks. The worst one could let an attacker run their own code on the management controller.",
   "exec": "A critical flaw in TP-Link's Omada network controllers could let an attacker who can reach an internal service run code on the system that manages the network.",
-  "action": "TP-Link strongly recommends updating affected devices to the firmware that fixes the flaws. Its advisory shows that on hardware controllers, only the December builds fix the critical flaw.",
+  "action": "TP-Link strongly recommends updating affected devices to the firmware that fixes the flaws. Check the advisory's table for your model: the build that fixes the critical flaw differs between hardware controllers.",
   "status_note": "",
   "validation": {
     "state": "corroborated",
@@ -73,15 +73,19 @@
     "basis": "inferred"
   },
   "first_seen": "2026-12-30T08:31:54Z",
-  "updated_at": "2027-01-01T14:41:43Z",
+  "updated_at": "2027-01-01T14:49:59Z",
   "review": {
-    "state": "passed",
-    "at": "2026-12-31T15:40:18Z",
+    "state": "corrected",
+    "at": "2027-01-01T14:50:26Z",
     "first_at": "2026-12-30T08:41:44Z",
-    "note": "Compared CVEs, 9.3 score, fixed versions, December firmware, date, recommendation and the no attacks statement against the TP-Link advisory, GBHackers and Daily Security Review.",
-    "flags": []
+    "note": "stronger than the source: the text said all hardware controllers need December firmware for the critical flaw, but the advisory table lists October builds for OC200 v2 and v3; summary, action and date note fixed",
+    "flags": [],
+    "categories": [
+      "overstated",
+      "action"
+    ]
   },
-  "qa_checked_at": "2026-12-31T15:40:18Z",
+  "qa_checked_at": "2027-01-01T14:50:26Z",
   "cve_meta": [
     {
       "id": "CVE-2026-126501",

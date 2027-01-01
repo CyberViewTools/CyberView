@@ -1,0 +1,34 @@
+{
+  "job": "reviewer",
+  "started_at": "2027-01-01T14:42:00Z",
+  "finished_at": "2027-01-01T14:51:00Z",
+  "model": "claude-sonnet-5-6",
+  "reviewed": [
+    {"id": "sourcecodester-payslip-generator-code-injection-cve-2026-162958-2026-12", "verdict": "passed", "note": "Matches the CVE record; the look-alike flag is a different product."},
+    {"id": "inhand-ir302-cve-2026-162750-command-injection-2026-12", "verdict": "corrected", "note": "date: 31 December was the record's publication day; the record gives 30 December as the disclosure day. Correction file added."},
+    {"id": "url-exists-urlexists-ssrf-cve-2026-162760", "verdict": "passed", "note": "Matches the CVE record."},
+    {"id": "pexip-infinity-input-validation-flaws-2027-01", "verdict": "passed", "note": "Matches the Pexip bulletin and CVE records. The bulletin gives no publication day, so source-published-partial remains. The CVE-2026-138584 record's version range includes 42.2 while its description and the bulletin say before 42.2; the event follows the bulletin."},
+    {"id": "linux-kernel-xdp-zero-copy-skb-overflow-cve-2026-157741-2026-12", "verdict": "passed", "note": "Matches the CVE record. The JSON-fragment evidence quotes were checked by value, as the page reader does not return raw JSON."},
+    {"id": "wordpress-upload-plugin-webshell-campaign-censys-2026-12", "verdict": "passed", "note": "Matches Censys, Cyber Security News, ThaiCERT and the CVE record."}
+  ],
+  "searches": [],
+  "pages_read": [
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-162958", "title": "CVE-2026-162958 record", "used_in": "sourcecodester-payslip-generator-code-injection-cve-2026-162958-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-162750", "title": "CVE-2026-162750 record", "used_in": "inhand-ir302-cve-2026-162750-command-injection-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-162760", "title": "CVE-2026-162760 record", "used_in": "url-exists-urlexists-ssrf-cve-2026-162760"},
+    {"url": "https://docs.pexip.com/admin/security_bulletins.htm", "title": "Pexip security bulletins", "used_in": "pexip-infinity-input-validation-flaws-2027-01"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-156884", "title": "CVE-2026-156884 record", "used_in": "pexip-infinity-input-validation-flaws-2027-01"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-138584", "title": "CVE-2026-138584 record", "used_in": "pexip-infinity-input-validation-flaws-2027-01"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-157741", "title": "CVE-2026-157741 record", "used_in": "linux-kernel-xdp-zero-copy-skb-overflow-cve-2026-157741-2026-12"},
+    {"url": "https://censys.com/blog/operator-mass-exploits-wordpress-file-upload-plugins-university-firewall/", "title": "Censys report on WordPress upload plugin campaign", "used_in": "wordpress-upload-plugin-webshell-campaign-censys-2026-12"},
+    {"url": "https://cybersecuritynews.com/wordpress-file-upload-plugins-flaws/", "title": "Cyber Security News on the campaign", "used_in": "wordpress-upload-plugin-webshell-campaign-censys-2026-12"},
+    {"url": "https://www.thaicert.or.th/2026/12/27/%e0%b9%81%e0%b8%88%e0%b9%89%e0%b8%87%e0%b9%80%e0%b8%95%e0%b8%b7%e0%b8%ad%e0%b8%99-%e0%b8%9e%e0%b8%9a%e0%b8%81%e0%b8%b2%e0%b8%a3%e0%b8%aa%e0%b9%81%e0%b8%81%e0%b8%99%e0%b9%80%e0%b8%a7%e0%b9%87%e0%b8%9a/", "title": "ThaiCERT warning", "used_in": "wordpress-upload-plugin-webshell-campaign-censys-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-13001", "title": "CVE-2026-13001 record", "used_in": "wordpress-upload-plugin-webshell-campaign-censys-2026-12"}
+  ],
+  "added": [],
+  "updated": ["inhand-ir302-cve-2026-162750-command-injection-2026-12"],
+  "skipped": [],
+  "open_leads": [],
+  "failed_sites": [],
+  "notes": "The worker guard refused two shell loop commands at the start ('expansion inside double quotes is not allowed'); plain node commands were used instead. The start time is approximate. build.mjs --check passed."
+}

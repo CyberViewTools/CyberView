@@ -26,7 +26,7 @@
   "actor": "",
   "summary": "Ansible Galaxy, offline from December 26, has resumed with downloads enabled and uploads disabled. The Ansible Community says it observed no evidence of data corruption or tampering in stored artifacts. Lava says a December 7 zero-day attack exposed 31 Galaxy API tokens and 62 GitHub user tokens in public logs. Red Hat's CVE-2026-146619 record, citing Lava, describes Automation Hub code execution by users who can upload collections, and gives mitigations.",
   "plain": "The official library for sharing Ansible automation code is back with uploads turned off. Researchers at Lava say access tokens, including users' GitHub tokens, were exposed in public logs.",
-  "exec": "Lava says the compromise raises the risk of malicious updates being distributed through trusted Ansible collections.",
+  "exec": "Ansible Galaxy uploads remain disabled, and Lava says API tokens, including users' GitHub tokens, were exposed in public logs.",
   "action": "Red Hat advises Automation Hub admins to set run_ansible_doc and run_ansible_lint to False. StepSecurity advises revoking the Ansible Galaxy GitHub app and rotating Galaxy API tokens. Lava advises checking collections downloaded since December 7.",
   "attack": [],
   "products": [
@@ -109,22 +109,23 @@
     "note": "The Ansible Community forum notice states the security actions taken on Galaxy and its limited return; Lava states the compromise. The zero-day and exposed token counts come from Lava; the Automation Hub flaw and its mitigation from Red Hat and the CVE record."
   },
   "first_seen": "2026-12-28T18:23:36Z",
-  "updated_at": "2027-01-01T14:41:43Z",
+  "updated_at": "2027-01-01T14:50:13Z",
   "review": {
     "state": "corrected",
-    "at": "2026-12-31T17:29:11Z",
+    "at": "2027-01-01T14:50:30Z",
     "first_at": "2026-12-28T18:32:53Z",
-    "note": "Stronger than the source and out of date: record said Galaxy is offline; the community notice says it resumed with downloads on and uploads off, with no evidence of corruption or tampering observed. Title, summary, plain, date note and evidence updated; correction file added.",
+    "note": "stronger than the source: exec stated a risk of malicious updates that the summary does not have; it now restates that uploads are disabled and that Lava says tokens were exposed. Checked notice, token counts and advice against the forum, Red Hat, Lava, StepSecurity and press pages.",
     "flags": [
-      "no-cve-meta",
       "source-published-partial"
     ],
     "categories": [
       "overstated",
+      "action",
+      "figure",
       "misstated"
     ]
   },
-  "qa_checked_at": "2026-12-31T17:29:11Z",
+  "qa_checked_at": "2027-01-01T14:50:30Z",
   "cve_meta": [
     {
       "id": "CVE-2026-146619",

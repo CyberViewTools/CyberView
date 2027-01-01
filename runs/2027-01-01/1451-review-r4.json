@@ -1,0 +1,41 @@
+{
+  "job": "reviewer",
+  "started_at": "2027-01-01T14:42:00Z",
+  "finished_at": "2027-01-01T14:50:48Z",
+  "model": "claude-sonnet-5-6",
+  "reviewed": [
+    {"id": "ffmpeg-mcp-command-injection-cve-2026-162946-2026-12", "verdict": "passed", "note": "Matches the CVE record. Possible-duplicate flag (Easypanel) is a different product."},
+    {"id": "code-projects-concert-management-sqli-claim-2026-12", "verdict": "passed", "note": "Matches all three CVE records."},
+    {"id": "sourcecodester-school-management-reportico-cve-2026-162959-2026-12", "verdict": "passed", "note": "Matches the CVE record."},
+    {"id": "oauth2-proxy-skip-auth-path-bypass-cve-2026-162896-2026-12", "verdict": "passed", "note": "Matches VulnCheck, the CVE record and Endor Labs. Endor Labs page shows no publication day."},
+    {"id": "time-local-perl-cache-wrong-epoch-cve-2026-162488-2026-12", "verdict": "passed", "note": "Matches the CVE record, MetaCPAN release notes and oss-security post."},
+    {"id": "cve-2026-162960-linksys-re6700-command-injection", "verdict": "corrected", "note": "validation and attribution: confirmed, severity 2 became claimed, severity 1."},
+    {"id": "tp-link-omada-controller-six-flaws-2026-12", "verdict": "corrected", "note": "stronger than the source: hardware firmware statement and action advice; date note."}
+  ],
+  "searches": [],
+  "pages_read": [
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-162946", "title": "CVE-2026-162946 record", "used_in": "ffmpeg-mcp-command-injection-cve-2026-162946-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-162955", "title": "CVE-2026-162955 record", "used_in": "code-projects-concert-management-sqli-claim-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-162953", "title": "CVE-2026-162953 record", "used_in": "code-projects-concert-management-sqli-claim-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-162954", "title": "CVE-2026-162954 record", "used_in": "code-projects-concert-management-sqli-claim-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-162959", "title": "CVE-2026-162959 record", "used_in": "sourcecodester-school-management-reportico-cve-2026-162959-2026-12"},
+    {"url": "https://www.vulncheck.com/advisories/oauth2-proxy-7.5.1-before-7.15.5-authentication-bypass-via-skip-auth-path-matching", "title": "VulnCheck OAuth2 Proxy advisory", "used_in": "oauth2-proxy-skip-auth-path-bypass-cve-2026-162896-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-162896", "title": "CVE-2026-162896 record", "used_in": "oauth2-proxy-skip-auth-path-bypass-cve-2026-162896-2026-12"},
+    {"url": "https://www.endorlabs.com/vulnerability/ghsa-63jm-59jj-478j", "title": "Endor Labs GHSA-63jm-59jj-478j", "used_in": "oauth2-proxy-skip-auth-path-bypass-cve-2026-162896-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-162960", "title": "CVE-2026-162960 record", "used_in": "cve-2026-162960-linksys-re6700-command-injection"},
+    {"url": "https://support.omadanetworks.com/us/document/143607/", "title": "TP-Link Omada Controller advisory", "used_in": "tp-link-omada-controller-six-flaws-2026-12"},
+    {"url": "https://gbhackers.com/critical-tp-link-omada-controller-flaw/", "title": "GBHackers on Omada Controller flaws", "used_in": "tp-link-omada-controller-six-flaws-2026-12"},
+    {"url": "https://dailysecurityreview.com/resources/tp-link-fixes-six-omada-controller-flaws-including-critical-rce/", "title": "Daily Security Review on Omada Controller flaws", "used_in": "tp-link-omada-controller-six-flaws-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-162488", "title": "CVE-2026-162488 record", "used_in": "time-local-perl-cache-wrong-epoch-cve-2026-162488-2026-12"},
+    {"url": "https://metacpan.org/release/DROLSKY/Time-Local-1.37/changes", "title": "Time-Local 1.37 release notes", "used_in": "time-local-perl-cache-wrong-epoch-cve-2026-162488-2026-12"},
+    {"url": "https://seclists.org/oss-sec/2026/q4/1419", "title": "oss-security CVE-2026-162488 post", "used_in": "time-local-perl-cache-wrong-epoch-cve-2026-162488-2026-12"}
+  ],
+  "added": [],
+  "updated": ["cve-2026-162960-linksys-re6700-command-injection", "tp-link-omada-controller-six-flaws-2026-12"],
+  "skipped": [],
+  "open_leads": [
+    {"title": "TP-Link Omada advisory date and hardware table", "url": "https://support.omadanetworks.com/us/document/143607/", "note": "Page shows an unlabelled 31 December; the source entry still says published 29 December. The table was read as flattened text; OC200 v2 and v3 rows read the same way twice.", "priority": "low"}
+  ],
+  "failed_sites": [],
+  "notes": "The worker guard refused two first commands that used a shell loop with a variable inside double quotes; the same listed scripts were then run one event per call with no expansion. CVE records were read through the CVE Program API because cve.org pages do not load for automated readers. The oss-security fetch reply mentioned formatting requests as page content; nothing was acted on."
+}

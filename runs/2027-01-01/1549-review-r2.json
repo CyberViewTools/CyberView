@@ -1,0 +1,28 @@
+{
+ "job": "review-r2",
+ "started_at": "2027-01-01T15:43:00Z",
+ "finished_at": "2027-01-01T15:49:00Z",
+ "model": "claude-sonnet-5-6",
+ "searches": ["ベル少額短期保険 不正アクセス 約9.6万人 鎌倉新書 2026年12月 漏えい"],
+ "reviewed": [
+  {"id": "cyberpanel-cve-2027-21409-21410-site-creation-command-injection-2026-12", "verdict": "passed", "note": "Both CVE records, change log and Brandefense match the record."},
+  {"id": "yakutia-official-portal-hack-altered-text-2026-12", "verdict": "passed", "note": "Matches SakhaLife."},
+  {"id": "bell-short-term-insurance-unauthorized-access-96000-2026-12", "verdict": "passed", "note": "Record is true to the page; 'tens of thousands' kept because the exact figure (about 96,000 including duplicates) fails figure-no-evidence."}
+ ],
+ "pages_read": [
+  {"url": "https://cyberpanel.net/KnowledgeBase/home/change-logs/", "title": "CyberPanel change log (first 100,000 characters)", "used_in": "cyberpanel-cve-2027-21409-21410-site-creation-command-injection-2026-12"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2027-21409", "title": "CVE-2027-21409", "used_in": "cyberpanel-cve-2027-21409-21410-site-creation-command-injection-2026-12"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2027-21410", "title": "CVE-2027-21410", "used_in": "cyberpanel-cve-2027-21409-21410-site-creation-command-injection-2026-12"},
+  {"url": "https://brandefense.io/security-news/cyberpanel-command-injection-website-creation/", "title": "Brandefense", "used_in": "cyberpanel-cve-2027-21409-21410-site-creation-command-injection-2026-12"},
+  {"url": "https://sakhalife.ru/news/incidents/novogodnyaya-kiberataka-na-portal-vlastej-yakutii-zloumyshlenniki-podmenili-tekst-vystupleniya-ajsena-nikolaeva/", "title": "SakhaLife", "used_in": "yakutia-official-portal-hack-altered-text-2026-12"},
+  {"url": "https://cybersecurity-jp.com/news/121835", "title": "Cybersecurity.com (Japan)", "used_in": "bell-short-term-insurance-unauthorized-access-96000-2026-12"}
+ ],
+ "added": [],
+ "updated": ["bell-short-term-insurance-unauthorized-access-96000-2026-12"],
+ "skipped": [],
+ "open_leads": [
+  {"title": "Figure check cannot read Japanese or Chinese figures that mix ten-thousand and thousand units", "url": "https://cybersecurity-jp.com/news/121835", "note": "scripts/lib/validate.mjs myriads() reads 9万6千 as 90,006 followed by 千, so 'about 96,000' fails figure-no-evidence. Once fixed, put the figure in the Bell record's summary, plain and exec.", "priority": 2}
+ ],
+ "failed_sites": [],
+ "notes": "Worker guard refused one command (a Python edit script passed by shell redirection); the edits were made with the file tools instead. Bell: the exact figure was tried, failed the build and was reverted, with 'customers' dropped from plain. The correction file written for that attempt, data/corrections/2027-01-01-bell-short-term-insurance-unauthorized-access-96000-2026-12.json, no longer applies; it could not be removed and holds only null, which the build ignores. A trial 'flagged' verdict set validation to disputed; it was replaced by 'passed' and validation restored to single_source. review.mjs may still count the earlier verdicts."
+}

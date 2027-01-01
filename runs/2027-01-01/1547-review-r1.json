@@ -1,0 +1,28 @@
+{
+ "job": "reviewer",
+ "started_at": "2027-01-01T15:45:51Z",
+ "finished_at": "2027-01-01T15:47:30Z",
+ "model": "claude-sonnet-5-6",
+ "searches": [],
+ "pages_read": [
+  {"url": "https://www.cmjornal.pt/portugal/detalhe/repsol-confirma-acesso-nao-autorizado-a-dados-pessoais-de-clientes-de-eletricidade-e-gas", "title": "Correio da Manhã: Repsol confirmation", "used_in": "repsol-portugal-customer-data-provider-platform-2026-12"},
+  {"url": "https://pplware.sapo.pt/informacao/repsol-sofre-incidente-de-ciberseguranca-dados-pessoais-de-clientes-expostos/", "title": "Pplware: Repsol incident", "used_in": "repsol-portugal-customer-data-provider-platform-2026-12"},
+  {"url": "https://cert-portal.siemens.com/productcert/html/ssa-252411.html", "title": "Siemens SSA-252411", "used_in": "siemens-ssa-252411-industrial-edge-keycloak-auth-bypass-2027-01"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-127227", "title": "CVE Program record CVE-2026-127227", "used_in": "siemens-ssa-252411-industrial-edge-keycloak-auth-bypass-2027-01"},
+  {"url": "https://www.hankyung.com/article/202701014833i", "title": "Hankyung: Japanese banks to hold less customer data", "used_in": "japan-megabanks-minimize-customer-data-nikkei-2027-01"},
+  {"url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008919524", "title": "SBS News: Japanese banks and customer data", "used_in": "japan-megabanks-minimize-customer-data-nikkei-2027-01"}
+ ],
+ "reviewed": [
+  {"id": "repsol-portugal-customer-data-provider-platform-2026-12", "verdict": "passed", "note": "Facts, incident-date quote and advice match the two sources."},
+  {"id": "siemens-ssa-252411-industrial-edge-keycloak-auth-bypass-2027-01", "verdict": "passed", "note": "Facts and workaround advice match the Siemens advisory and CVE record."},
+  {"id": "japan-megabanks-minimize-customer-data-nikkei-2027-01", "verdict": "passed", "note": "Figures, quote and Nikkei attribution match Hankyung and SBS News; single_source stands."}
+ ],
+ "added": [],
+ "updated": [],
+ "skipped": [],
+ "open_leads": [
+  {"title": "Severity of the Siemens Keycloak login bypass (CVE-2026-127227)", "url": "https://cveawg.mitre.org/api/cve/CVE-2026-127227", "note": "Left at severity 2 because a reviewer does not raise severity. The CVE record's references include GitHub repositories, one named as an exploitation guide, which were not opened. A writing job should check whether they are public exploit code, which would meet the severity 3 rule.", "priority": "medium"}
+ ],
+ "failed_sites": [],
+ "notes": "The first command (a shell loop) was refused by the worker guard for expansion inside double quotes; the same reads were then run one by one. Pages were read through a fetch tool that summarizes; quotes were checked with targeted requests for short fragments. build.mjs --check passed with 312 hygiene warnings."
+}

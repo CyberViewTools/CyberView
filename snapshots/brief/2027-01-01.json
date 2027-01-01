@@ -1,30 +1,12 @@
 {
-  "generated_at": "2027-01-01T01:18:19Z",
+  "generated_at": "2027-01-01T13:43:04Z",
   "date": "2027-01-01",
-  "headline": "US deadlines for attacked GLPI, CAREL and Nu HTML Checker flaws fall today",
-  "plain_summary": "US federal agencies have until today to deal with attacked flaws in GLPI, CAREL and Nu HTML Checker software. Deadlines for attacked PaperCut, Trellix and VMware flaws follow on 2 January, and for HaloPSA on 3 January. Virginia's social services agency confirms a cyberattack accessed food benefit card and personal information, and is still checking which records. If your organization runs any of this software, apply the fixes; Virginians using these benefits should never share card numbers or PINs.",
+  "headline": "PaperCut, Trellix and VMware flaws listed as exploited have a US fix deadline of 2 January",
+  "plain_summary": "US federal agencies must deal with exploited flaws in PaperCut, Trellix and VMware software by 2 January and in HaloPSA by 3 January, while GLPI, CAREL and Nu HTML Checker deadlines fall today. Foxit confirms attackers accessed some customers' login credentials and is still checking who was affected. Rabobank paused some savings account services over cyber threats, calling it a precaution. Organizations using the affected software or Foxit Admin Console should act now.",
   "items": [
     {
-      "title": "GLPI GenericObject plugin: exploited code injection flaw, deadline today",
-      "why": "CISA says CVE-2026-52728 has been combined with another weakness to run code without a login, and it also lists the older GLPI flaw CVE-2020-15175 with the same deadline.",
-      "action": "CISA says to apply the vendor's mitigations, or stop using the product if none are available. The CVE record puts the fix in 2.14.15.",
-      "event_id": "glpi-genericobject-cve-2026-52728-exploited-2026-12"
-    },
-    {
-      "title": "Nu HTML Checker: exploited flaw used to break into W3C, deadline today",
-      "why": "W3C says an attacker who entered through its checker copied password hashes, and CISA lists CVE-2026-161211 as exploited.",
-      "action": "Nu HTML Checker operators: upgrade to 26.12.22, or block untrusted access or bad schema/preset input (POST too), CSO Online says; treat exposed servers as possibly compromised, maintainers told users, per The Hacker News. W3C: change reused passwords; verify payments.",
-      "event_id": "w3c-internal-systems-intrusion-2026-12"
-    },
-    {
-      "title": "CAREL boss supervisors: exploited login weakness, deadline today",
-      "why": "Predictable service-account credentials let an attacker who can reach the web interface take administrative control and change set points and alarms.",
-      "action": "CSIRT Italy advises updating boss, boss one and boss micro to Service Pack 1.15.0 and boss mini to 1.15.0 hotfix 20260501; CERT-FR advises not exposing administration interfaces to the internet.",
-      "event_id": "carel-boss-supervisors-weak-credentials-cve-2026-149358-exploited-2026-12"
-    },
-    {
       "title": "PaperCut: attacks on internet-facing servers, update and check for compromise",
-      "why": "PaperCut reports attacks chaining flaws to run code, and CISA lists flaws among them as exploited, with a first deadline of 2 January.",
+      "why": "PaperCut reports attacks chaining flaws to run code, CISA lists flaws among them as exploited with a first deadline of 2 January, and version 24 or earlier gets no fix.",
       "action": "PaperCut advises upgrading to 26.0.8 or 25.0.15 (26.0.8 or later on Linux and macOS), blocking inbound internet access if you cannot patch yet, and checking every installation for compromise; if suspected, secure backups, then wipe and rebuild the server.",
       "event_id": "papercut-ng-mf-targeted-exploitation-internet-servers-2026-12"
     },
@@ -41,16 +23,34 @@
       "event_id": "vmware-vcenter-cve-2026-149566-command-injection-exploited-2026-12"
     },
     {
-      "title": "HaloPSA: self-hosted servers exploited, check them even if patched",
+      "title": "HaloPSA: check self-hosted servers that faced the internet, even if now patched",
       "why": "Halo reports exploitation of some unpatched self-hosted servers, and CISA's deadline is 3 January.",
-      "action": "Halo says all self-hosted customers should run its checks, regardless of when they patched; keep unpatched servers offline, preserve logs, isolate suspect ones, disable xp_cmdshell. Lupovis advises searching tickets since 1 December for 'numa' or 'authorized assessment'.",
+      "action": "Halo says to check any self-hosted server that was internet-reachable before upgrading; keep unpatched ones offline, preserve logs, isolate suspect ones, disable xp_cmdshell. Lupovis advises searching tickets since 1 December for 'numa' or 'authorized assessment'.",
       "event_id": "halopsa-halo2shell-unauth-rce-hosted-offline-2026-12"
     },
     {
-      "title": "Virginia: cyberattack accessed SNAP card and personal information",
-      "why": "The social services agency is still verifying which records were accessed, and the governor has declared a cyber state of emergency.",
-      "action": "VDSS says it will never ask clients to share an EBT card number or PIN, and not to respond to calls, texts or emails asking for them.",
-      "event_id": "virginia-dss-cyberattack-snap-ebt-information-2026-12"
+      "title": "Nu HTML Checker: exploited flaw used to get into W3C, deadline today",
+      "why": "W3C says an attacker who entered through its checker copied password hashes, and CISA lists CVE-2026-161211 as exploited.",
+      "action": "Nu HTML Checker operators: upgrade to 26.12.22, or block untrusted access or bad schema/preset input (POST too), CSO Online says; treat exposed servers as possibly compromised, maintainers told users, per The Hacker News. W3C: change reused passwords; verify payments.",
+      "event_id": "w3c-internal-systems-intrusion-2026-12"
+    },
+    {
+      "title": "Foxit Admin Console: attackers accessed customer sign-in credentials",
+      "why": "Foxit says its hotfix does not revoke existing credentials, and it is still investigating which customers were affected.",
+      "action": "Foxit advises Admin Console customers to delete the Foxit directory sync client secret, create no new one until Foxit confirms it is safe, check sign-ins (including from IP 149.88.98.71), and identify SAML credentials to replace with their identity provider administrator.",
+      "event_id": "foxit-admin-console-cyberattack-2026-12"
+    },
+    {
+      "title": "Rabobank pauses some savings account services over cyber threats",
+      "why": "The bank gives continuing cyber threats as the reason and calls the pause a precaution; customers can still deposit and withdraw savings.",
+      "action": "No action needed; for awareness.",
+      "event_id": "rabobank-pauses-savings-account-changes-cyber-threats-2027-01-01"
+    },
+    {
+      "title": "Malaysia's Cybercrimes Act 2026 takes effect today",
+      "why": "It replaces the Computer Crimes Act 1997, and Utusan Malaysia says the threats it covers include identity theft and threats to critical information infrastructure.",
+      "action": "General advice: if you operate in Malaysia, ask legal counsel to check how the Cybercrimes Act 2026 applies to your organization.",
+      "event_id": "malaysia-cybercrimes-act-2026-in-force-2027-01"
     }
   ]
 }

@@ -1,14 +1,14 @@
 {
   "date": "2026-12-30",
-  "date_note": "The day Datadog sent a security notice to at least one partner, as The Information reported and Reuters relayed (via SiliconANGLE); the day of the access is not given.",
+  "date_note": "The day Datadog sent a security notice to at least one partner, as The Information reported and Reuters relayed (via SiliconANGLE). Datadog's notice says it detected the access on 29 December.",
   "category": "incident",
   "severity": 2,
   "status": "confirmed",
   "title": "Datadog confirms leaked employee credentials affected some partner accounts",
-  "summary": "Datadog says it notified a small number of partners of an issue affecting some Partner Network accounts after an employee's credentials leaked, Reuters reported. Datadog says the issue is remediated and no other systems or customers were affected. Citing a 30 December notice to a partner, The Information reported that an unauthorized party used a stored application key to reach the partner's API keys, organization settings, and users' names and email addresses.",
-  "plain": "Datadog, an enterprise software firm, says an employee's leaked login details led to a problem affecting some partner accounts. It says the issue is fixed.",
-  "exec": "Datadog says leaked employee credentials affected some partner accounts; The Information reports a partner's API keys were reached.",
-  "action": "General advice: if you use Datadog, review where API and application keys are stored, rotate any that may be exposed and check audit logs for unfamiliar use.",
+  "summary": "Datadog's notice says it detected on 29 December that an unauthorized third party had accessed a system holding keys for Partner Network organizations and used them to read limited data; it revoked the affected keys. Datadog told Reuters the issue followed a leak of an employee's credentials. Citing a notice to one partner, The Information reported that the partner's API keys, organization settings, and users' names and email addresses were reached.",
+  "plain": "Datadog, an enterprise software firm, says an intruder got into a system holding access keys for its partner program and used them to read limited data. It says it cancelled the affected keys.",
+  "exec": "Datadog says an intruder used keys for partner organizations to read limited data; The Information reports a partner's API keys were reached.",
+  "action": "Datadog advises: if you received its notice, follow the steps it describes, including rotating any API keys it lists.",
   "org": "Datadog",
   "actor": "",
   "attack": [],
@@ -38,16 +38,21 @@
   "lng": -73.99,
   "geo_basis": "Datadog's headquarters in New York City",
   "validation": {
-    "state": "single_source",
-    "checked_at": "2026-12-31T23:11:56Z",
-    "note": "Datadog's spokesperson statement is quoted by Reuters (via WKZO) and relayed by SiliconANGLE, which is one wire account; the technical details come from The Information's one report. No notice on Datadog's own site was read."
+    "state": "corroborated",
+    "checked_at": "2027-01-01T10:26:46Z",
+    "note": "Datadog's Trust Center notice (the primary source, which carries no publication date) states the access, the use of the keys and the revocation; Reuters (via WKZO) quotes a Datadog spokesperson on the employee credentials. The data types come from The Information's one report."
   },
-  "source_tier": "established",
+  "source_tier": "primary",
   "sources": [
     {
       "name": "Reuters (via WKZO)",
       "url": "https://wkzo.com/2026/12/31/hackers-breached-datadog-system-and-accessed-partner-data-the-information-reports/",
       "published": "2026-12-31",
+      "read_depth": "full"
+    },
+    {
+      "name": "Datadog",
+      "url": "https://trust.datadoghq.com/?tcuUid=0d092cfd-1dca-41d5-b3e6-f35e1d4ebb59",
       "read_depth": "full"
     },
     {
@@ -70,7 +75,7 @@
     }
   ],
   "first_seen": "2026-12-31T18:27:18Z",
-  "updated_at": "2026-12-31T23:11:56Z",
+  "updated_at": "2027-01-01T10:26:46Z",
   "review": {
     "state": "passed",
     "at": "2026-12-31T23:17:47Z",

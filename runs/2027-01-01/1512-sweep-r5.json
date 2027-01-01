@@ -1,0 +1,49 @@
+{
+  "job": "sweep-r5",
+  "started_at": "2027-01-01T15:12:38Z",
+  "finished_at": "2027-01-01T15:14:33Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "BIP322 signature verification bypass vulnerability advisory December 2026"
+  ],
+  "pages_read": [
+    {
+      "url": "https://rustsec.org/advisories/RUSTSEC-2026-0334.html",
+      "title": "RUSTSEC-2026-0334",
+      "used_in": "none (older than the map window)"
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-163877",
+      "title": "CVE Program record CVE-2026-163877",
+      "used_in": "none (outside the inclusion bar)"
+    }
+  ],
+  "added": [],
+  "updated": [],
+  "skipped": [
+    {
+      "title": "BIP322 Signature Verification Bypass Proof of Concept",
+      "url": "https://rustsec.org/advisories/RUSTSEC-2026-0334.html",
+      "reason": "story 2c47af03: could not confirm; the proof of concept is only on Vulners and Sploitus, which refuse automated readers, and the readable bip322 crate advisory was issued 9 October 2026, older than the map window"
+    },
+    {
+      "title": "CVE-2026-163877 Lunalytics incorrect authorization",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-163877",
+      "reason": "story 7ca9327d: needs administrator rights; record states no exploitation; no urgent notice or wide use stated; public exploit code not confirmed"
+    }
+  ],
+  "open_leads": [
+    {
+      "title": "BIP322 Signature Verification Bypass Proof of Concept (story 2c47af03)",
+      "url": "https://rustsec.org/advisories/RUSTSEC-2026-0334.html",
+      "note": "Affected product of the proof-of-concept listing not confirmed; it may or may not be the Rust bip322 crate",
+      "priority": "low"
+    }
+  ],
+  "failed_sites": [
+    "https://github.com/KSJaay/Lunalytics/issues/217 (HTTP 403)"
+  ],
+  "notes": "Vulners and Sploitus not opened, as they refuse automated readers. The story 2c47af03 also bundled hostapd CVE-2026-162448 and OpenSign CVE-2026-160414 leads marked already handled; not re-researched. BUILD CHECK FAILED (twice): data/status.json is not valid JSON; it holds merge conflict markers (lines 2, 529 and 752: Updated upstream / Stashed changes). Not edited, as workers may not edit it; the dispatcher or owner needs to resolve it before committing. This run wrote no event files.",
+  "worker_role": "researcher-deep",
+  "worker_model": "sonnet"
+}

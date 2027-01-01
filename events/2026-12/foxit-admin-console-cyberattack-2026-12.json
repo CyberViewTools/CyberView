@@ -34,7 +34,7 @@
     "value": "cloud-saas",
     "basis": "inferred"
   },
-  "summary": "Foxit says attackers exploited a cross-tenant authorization flaw in Foxit Admin Console and accessed certain customer integration settings and credentials. Its release says these included SAML single sign-on credentials and some Microsoft Entra ID client secrets. Foxit also observed unauthorized sign-ins to Entra ID applications. It released an emergency hotfix, which does not revoke existing credentials, and is still investigating which customers were affected.",
+  "summary": "Foxit says attackers exploited a cross-tenant authorization flaw in Foxit Admin Console and accessed certain customer integration settings and credentials, including SAML single sign-on credentials and some Microsoft Entra ID client secrets. It saw unauthorized Entra ID sign-ins and released a hotfix, which does not revoke existing credentials. Huntress initially reported more than 100 sign-in attempts in environments it monitors, including 75 successful, Cyber Security News reports. Foxit is still investigating which customers were affected.",
   "plain": "Foxit says attackers broke into its admin console for business customers and got some of their sign-in credentials. Customers have steps to take even though Foxit has issued a fix.",
   "exec": "Foxit says the hotfix does not revoke existing credentials, so Admin Console customers need to act on exposed sign-in secrets.",
   "action": "Foxit advises Admin Console customers to delete the client secret for Foxit directory synchronization, check for unauthorized sign-ins, review SAML settings, and not create a new secret until its advisory says it is safe.",
@@ -51,6 +51,12 @@
       "url": "https://www.onvista.de/news/2027/01-01-foxit-informiert-ueber-koordinierten-cyberangriff-mit-auswirkungen-auf-foxit-systeme-0-5-26598750",
       "published": "2027-01-01",
       "read_depth": "full"
+    },
+    {
+      "name": "Cyber Security News",
+      "url": "https://cybersecuritynews.com/foxit-microsoft-entra-id-breach/",
+      "published": "2027-01-01",
+      "read_depth": "full"
     }
   ],
   "evidence": [
@@ -61,16 +67,20 @@
     {
       "url": "https://www.foxit.com/support/security-advisories/",
       "quote": "November 24: Unauthorized activity that the investigation has linked to this incident"
+    },
+    {
+      "url": "https://cybersecuritynews.com/foxit-microsoft-entra-id-breach/",
+      "quote": "Huntress initially reported more than 100 attempts across the environments it monitors, including 75 successful sign-ins."
     }
   ],
   "validation": {
     "state": "corroborated",
-    "checked_at": "2027-01-01T05:07:20Z",
-    "note": "Foxit's own security advisory (primary) and its release carried by onvista via Business Wire; both are Foxit's account. Two searches found no independent report that could be read."
+    "checked_at": "2027-01-01T05:37:42Z",
+    "note": "Foxit's own security advisory (primary) and its release carried by onvista via Business Wire. Cyber Security News adds sign-in counts that it attributes to Huntress; the Huntress support page answered 403 and was not read."
   },
   "source_tier": "primary",
   "first_seen": "2027-01-01T05:07:20Z",
-  "updated_at": "2027-01-01T05:07:20Z",
+  "updated_at": "2027-01-01T05:37:42Z",
   "review": {
     "state": "passed",
     "at": "2027-01-01T05:13:21Z",

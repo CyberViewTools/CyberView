@@ -7,8 +7,16 @@
   "status": "confirmed",
   "org": "OpenAI",
   "sector": "Information technology",
-  "sectors": {"values": ["cross-sector"], "basis": "inferred"},
-  "surface": {"value": "endpoint", "basis": "stated"},
+  "sectors": {
+    "values": [
+      "cross-sector"
+    ],
+    "basis": "inferred"
+  },
+  "surface": {
+    "value": "endpoint",
+    "basis": "stated"
+  },
   "country": "United States",
   "place": "San Francisco",
   "lat": 37.7749,
@@ -19,22 +27,61 @@
   "summary": "OpenAI's Thibault Sottiaux acknowledged on X a bug that made ChatGPT Desktop upload local code without permission, SiliconANGLE reports. Mooth, which found it, says up to 1 MiB (1,048,576 bytes) of local workspace diffs went out per turn, even with model training and analytics turned off. According to SiliconANGLE, OpenAI has fixed the bug and removed the uploaded data from its servers.",
   "plain": "A bug in the ChatGPT desktop app sent users' local code to OpenAI without permission. SiliconANGLE reports that OpenAI has fixed it and removed the uploaded data.",
   "exec": "SiliconANGLE reports OpenAI acknowledged that ChatGPT Desktop uploaded local code; Mooth says this happened despite privacy opt-outs.",
-  "action": "Mooth advises checking that .gitignore covers .env files, keys and credentials, and reviewing and deleting retained snapshots in ~/.codex/turn-diff-snapshots/checkpoints/.",
-  "products": ["ChatGPT Desktop"],
+  "action": "Mooth advises checking that .gitignore covers .env files, keys and credentials, and reviewing ~/.codex/turn-diff-snapshots/checkpoints/ and removing retained snapshot files where appropriate.",
+  "products": [
+    "ChatGPT Desktop"
+  ],
   "attack": [],
   "cves": [],
   "tags": [],
   "sources": [
-    {"name": "SiliconANGLE", "url": "https://siliconangle.com/2026/12/31/chatgpt-desktop-bug-sent-users-code-to-openai-servers/", "published": "2026-12-31", "read_depth": "full"},
-    {"name": "Mooth", "url": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass", "published": "2026-12-31", "read_depth": "full"},
-    {"name": "SecurityOnline", "url": "https://securityonline.info/chatgpt-desktop-privacy-bug/", "published": "2027-01-01", "read_depth": "full"}
+    {
+      "name": "SiliconANGLE",
+      "url": "https://siliconangle.com/2026/12/31/chatgpt-desktop-bug-sent-users-code-to-openai-servers/",
+      "published": "2026-12-31",
+      "read_depth": "full"
+    },
+    {
+      "name": "Mooth",
+      "url": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass",
+      "published": "2026-12-31",
+      "read_depth": "full"
+    },
+    {
+      "name": "SecurityOnline",
+      "url": "https://securityonline.info/chatgpt-desktop-privacy-bug/",
+      "published": "2027-01-01",
+      "read_depth": "full"
+    }
   ],
   "evidence": [
-    {"url": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass", "quote": "up to 1 MiB (1,048,576 bytes) of plaintext local workspace diffs per turn"},
-    {"url": "https://siliconangle.com/2026/12/31/chatgpt-desktop-bug-sent-users-code-to-openai-servers/", "quote": "OpenAI has fixed the bug and removed the user data that ChatGPT Desktop uploaded to its servers."}
+    {
+      "url": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass",
+      "quote": "up to 1 MiB (1,048,576 bytes) of plaintext local workspace diffs per turn"
+    },
+    {
+      "url": "https://siliconangle.com/2026/12/31/chatgpt-desktop-bug-sent-users-code-to-openai-servers/",
+      "quote": "OpenAI has fixed the bug and removed the user data that ChatGPT Desktop uploaded to its servers."
+    }
   ],
   "source_tier": "established",
-  "validation": {"state": "corroborated", "checked_at": "2027-01-01T03:06:19Z", "note": "Mooth's own test and SiliconANGLE, which reports OpenAI's acknowledgement on X; SecurityOnline also reports it."},
+  "validation": {
+    "state": "corroborated",
+    "checked_at": "2027-01-01T03:06:19Z",
+    "note": "Mooth's own test and SiliconANGLE, which reports OpenAI's acknowledgement on X; SecurityOnline also reports it."
+  },
   "first_seen": "2026-12-31T20:08:50Z",
-  "updated_at": "2027-01-01T03:06:19Z"
+  "updated_at": "2027-01-01T03:15:02Z",
+  "review": {
+    "state": "corrected",
+    "at": "2027-01-01T03:15:09Z",
+    "first_at": "2027-01-01T03:15:09Z",
+    "note": "action advice: Mooth says remove retained snapshot files where appropriate; the qualifier had been dropped. Title, date, 1 MiB figure, OpenAI acknowledgement and fix checked against SiliconANGLE, Mooth and SecurityOnline.",
+    "flags": [],
+    "categories": [
+      "action",
+      "figure"
+    ]
+  },
+  "qa_checked_at": "2027-01-01T03:15:09Z"
 }

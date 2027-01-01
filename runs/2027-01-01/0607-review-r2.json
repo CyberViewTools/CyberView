@@ -1,0 +1,32 @@
+{
+ "job": "review-r2",
+ "started_at": "2027-01-01T06:00:00Z",
+ "finished_at": "2027-01-01T06:07:00Z",
+ "model": "claude-sonnet-5-6",
+ "reviewed": [
+  {"id": "ionize-cms-pending-account-login-cve-2026-163458-2026-12", "verdict": "passed", "note": "Title, date, versions, CVSS, PoC listing, KEV status and evidence quote match VulnCheck, securitycontext.com and the CVE record."},
+  {"id": "dolibarr-ldap-empty-password-cve-2026-163740-2026-12", "verdict": "passed", "note": "Title, versions, conditions, CVSS, public date, patch links and evidence quote match VulnCheck and the CVE record."},
+  {"id": "jupyter-mcp-server-auth-flaw-cve-2026-160650-2026-12", "verdict": "passed", "note": "Title, dates, versions, evidence, exploit listing and fixed release match VulnCheck, the CVE record and securitycontext.com."},
+  {"id": "semantic-notes-vault-mcp-cve-2026-160654-code-injection-2026-12", "verdict": "passed", "note": "Title, dates, fixed version, route of attack, exploit listing and evidence match. The rce tag is kept: securitycontext.com labels the impact remote_code_execution, although the CVE record's CVSS vector is local (AV:L)."}
+ ],
+ "pages_read": [
+  {"url": "https://www.vulncheck.com/advisories/ionize-cms-through-1.0.8.1-improper-authentication-via-admin-auth-login-for-pending-accounts", "used_in": "ionize-cms-pending-account-login-cve-2026-163458-2026-12"},
+  {"url": "https://securitycontext.com/cve/CVE-2026-163458", "used_in": "ionize-cms-pending-account-login-cve-2026-163458-2026-12"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-163458", "used_in": "ionize-cms-pending-account-login-cve-2026-163458-2026-12"},
+  {"url": "https://www.vulncheck.com/advisories/CVE-2026-163740", "used_in": "dolibarr-ldap-empty-password-cve-2026-163740-2026-12"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-163740", "used_in": "dolibarr-ldap-empty-password-cve-2026-163740-2026-12"},
+  {"url": "https://www.vulncheck.com/advisories/jupyter-mcp-server-0.22.1-before-2.2.6-missing-authorization-via-connect-to-jupyter-tool", "used_in": "jupyter-mcp-server-auth-flaw-cve-2026-160650-2026-12"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160650", "used_in": "jupyter-mcp-server-auth-flaw-cve-2026-160650-2026-12"},
+  {"url": "https://securitycontext.com/cve/CVE-2026-160650", "used_in": "jupyter-mcp-server-auth-flaw-cve-2026-160650-2026-12"},
+  {"url": "https://www.vulncheck.com/advisories/semantic-notes-vault-mcp-before-0.13.4-code-injection-via-base-expressions", "used_in": "semantic-notes-vault-mcp-cve-2026-160654-code-injection-2026-12"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-160654", "used_in": "semantic-notes-vault-mcp-cve-2026-160654-code-injection-2026-12"},
+  {"url": "https://securitycontext.com/cve/CVE-2026-160654", "used_in": "semantic-notes-vault-mcp-cve-2026-160654-code-injection-2026-12"}
+ ],
+ "searches": [],
+ "added": [],
+ "updated": [],
+ "skipped": [],
+ "open_leads": [],
+ "failed_sites": [],
+ "notes": "The worker guard refused two shell loops at the start (substitution); the commands were then run one at a time. CVE record pages were read through cveawg.mitre.org. Evidence quotes were checked through WebFetch excerpts. build.mjs --check passed with hygiene warnings; those shown were for events outside this assignment."
+}

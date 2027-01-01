@@ -1,10 +1,9 @@
 {
-  "id": "lnd-gossip-stall-delayed-variant-2027-01",
   "type": "vuln",
   "category": "vuln",
   "severity": 1,
-  "status": "confirmed",
-  "title": "LND Lightning node flaw: delayed gossip-stall variant was fixed in v0.20.6 and v0.21.0, post says",
+  "status": "claimed",
+  "title": "Post claims delayed gossip-stall variant in LND Lightning nodes is fixed in v0.20.6 and v0.21.0",
   "summary": "Lightning Labs' advisory says a peer sending more than 1000 malformed channel_announcement messages could stall an LND node's gossip processing, and lists 0.20.1-beta as patched. A January 1 post by NishantBansal2003 says a delayed variant, referencing a future block, still affects v0.20.1 through v0.20.5, and that the flaw was fixed in v0.20.6 and v0.21.0.",
   "plain": "Software that runs Lightning payment nodes had a flaw that could stop a node from receiving network updates. A new post says some versions thought fixed were still exposed to a delayed form of the attack.",
   "exec": "A post says LND v0.20.1 through v0.20.5 remain exposed to a delayed form of a gossip-stall flaw; v0.20.6 and v0.21.0 fix it.",
@@ -12,31 +11,72 @@
   "date": "2027-01-01",
   "date_note": "The day the post describing the delayed variant was published. Lightning Labs disclosed the original flaw on September 21, 2026.",
   "first_seen": "2027-01-01T07:26:23Z",
-  "updated_at": "2027-01-01T07:26:23Z",
+  "updated_at": "2027-01-01T07:33:56Z",
   "org": "Lightning Labs",
   "actor": "",
-  "attack": ["ddos"],
-  "products": ["LND"],
-  "tags": ["ddos"],
+  "attack": [
+    "denial of service"
+  ],
+  "products": [
+    "LND"
+  ],
+  "tags": [],
   "cves": [],
-  "sectors": { "values": ["financial-services"], "basis": "inferred" },
-  "surface": { "value": "endpoint", "basis": "inferred" },
+  "sectors": {
+    "values": [
+      "financial-services"
+    ],
+    "basis": "inferred"
+  },
+  "surface": {
+    "value": "endpoint",
+    "basis": "inferred"
+  },
   "location": "",
   "country": "",
   "pin_type": "none",
   "geo_basis": "no place stated by the sources",
   "validation": {
-    "state": "corroborated",
-    "checked_at": "2027-01-01T07:26:23Z",
-    "note": "Lightning Labs' own advisory and the Delving Bitcoin post both describe the gossip stall. Only the post states the delayed variant and the v0.20.6 fix; a search found no second source for those."
+    "state": "unconfirmed_claim",
+    "checked_at": "2027-01-01T07:33:56Z",
+    "note": "Lightning Labs' advisory confirms only the original gossip stall. The delayed variant and the v0.20.6 fix are stated only by the Delving Bitcoin post; no vendor confirmation was found, and the GitHub release page for v0.20.6-beta answered 403."
   },
   "source_tier": "primary",
   "sources": [
-    { "name": "Lightning Labs", "url": "https://security.lightning.engineering/2026/09/21/lnd-gossip-validation-barrier-stall.html", "published": "2026-09-21", "read_depth": "full" },
-    { "name": "Delving Bitcoin (NishantBansal2003)", "url": "https://delvingbitcoin.org/t/disclosure-gossip-stall-vulnerability-fixed-in-lnd-v0-20-6-and-v0-21-0/4177", "published": "2027-01-01", "read_depth": "full" }
+    {
+      "name": "Lightning Labs",
+      "url": "https://security.lightning.engineering/2026/09/21/lnd-gossip-validation-barrier-stall.html",
+      "published": "2026-09-21",
+      "read_depth": "full"
+    },
+    {
+      "name": "Delving Bitcoin (NishantBansal2003)",
+      "url": "https://delvingbitcoin.org/t/disclosure-gossip-stall-vulnerability-fixed-in-lnd-v0-20-6-and-v0-21-0/4177",
+      "published": "2027-01-01",
+      "read_depth": "full"
+    }
   ],
   "evidence": [
-    { "url": "https://security.lightning.engineering/2026/09/21/lnd-gossip-validation-barrier-stall.html", "quote": "A peer could stall a victim node's entire gossip pipeline by sending more than 1000 malformed" },
-    { "url": "https://delvingbitcoin.org/t/disclosure-gossip-stall-vulnerability-fixed-in-lnd-v0-20-6-and-v0-21-0/4177", "quote": "this delayed variant still affects v0.20.1 through v0.20.5, which fixed only the direct attack." }
-  ]
+    {
+      "url": "https://security.lightning.engineering/2026/09/21/lnd-gossip-validation-barrier-stall.html",
+      "quote": "A peer could stall a victim node’s entire gossip pipeline by sending more than 1000 malformed"
+    },
+    {
+      "url": "https://delvingbitcoin.org/t/disclosure-gossip-stall-vulnerability-fixed-in-lnd-v0-20-6-and-v0-21-0/4177",
+      "quote": "this delayed variant still affects v0.20.1 through v0.20.5, which fixed only the direct attack."
+    }
+  ],
+  "review": {
+    "state": "corrected",
+    "at": "2027-01-01T07:34:13Z",
+    "first_at": "2027-01-01T07:34:13Z",
+    "note": "validation and status stronger than the source: only the Delving Bitcoin post states the delayed variant and v0.20.6 fix, so now claimed and unconfirmed claim, title says it is a claim; removed the ddos tag (single-peer denial of service)",
+    "flags": [],
+    "categories": [
+      "overstated",
+      "validation",
+      "tags"
+    ]
+  },
+  "qa_checked_at": "2027-01-01T07:34:13Z"
 }

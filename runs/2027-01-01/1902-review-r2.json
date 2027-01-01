@@ -1,0 +1,31 @@
+{
+  "job": "review-r2",
+  "started_at": "2027-01-01T18:58:00Z",
+  "finished_at": "2027-01-01T19:02:00Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "reviewed": [
+    {"id": "apache-tomee-cve-2026-87756-exploited-2027-01", "verdict": "passed", "note": "Matches the Apache page, CVE record and ENISA record data. The ENISA web page did not load; exploitedSince was read through ENISA's public API."},
+    {"id": "ionize-cms-filemanager-upload-cve-2026-163456-2026-12", "verdict": "passed", "note": "Matches VulnCheck, the CVE record and securitycontext.com."},
+    {"id": "relay-protocol-suspected-exploit-claim-2027-01", "verdict": "passed", "note": "Matches the status page, Unchained, crypto.news, The Crypto Basic and TokenPost. Bloomingbit and Al-Araby Al-Jadeed were not opened."}
+  ],
+  "pages_read": [
+    {"url": "https://tomee.apache.org/security/tomee.html", "title": "Apache TomEE security", "used_in": "apache-tomee-cve-2026-87756-exploited-2027-01"},
+    {"url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2026-121216", "title": "ENISA EUVD-2026-121216 record data", "used_in": "apache-tomee-cve-2026-87756-exploited-2027-01"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-87756", "title": "CVE-2026-87756 record", "used_in": "apache-tomee-cve-2026-87756-exploited-2027-01"},
+    {"url": "https://www.vulncheck.com/advisories/ionize-cms-through-1.0.8.1-missing-authentication-via-filemanager-upload", "title": "VulnCheck Ionize CMS advisory", "used_in": "ionize-cms-filemanager-upload-cve-2026-163456-2026-12"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-163456", "title": "CVE-2026-163456 record", "used_in": "ionize-cms-filemanager-upload-cve-2026-163456-2026-12"},
+    {"url": "https://securitycontext.com/cve/CVE-2026-163456", "title": "securitycontext.com CVE-2026-163456", "used_in": "ionize-cms-filemanager-upload-cve-2026-163456-2026-12"},
+    {"url": "https://status.relay.link/incidents/01MB841C0G61KF82DE936YAMB6", "title": "Relay status incident", "used_in": "relay-protocol-suspected-exploit-claim-2027-01"},
+    {"url": "https://unchainedcrypto.com/relay-starts-restoring-cross-chain-swaps-in-stages-after-new-years-day-shutdown/", "title": "Unchained on Relay restoration", "used_in": "relay-protocol-suspected-exploit-claim-2027-01"},
+    {"url": "https://crypto.news/relay-protocol-suspends-services-10-9m-exploit/", "title": "crypto.news on Relay pause", "used_in": "relay-protocol-suspected-exploit-claim-2027-01"},
+    {"url": "https://thecryptobasic.com/2027/01/01/relay-protocol-pauses-services-across-all-chains-after-suspected-10-9-million-exploit/", "title": "The Crypto Basic on Relay pause", "used_in": "relay-protocol-suspected-exploit-claim-2027-01"},
+    {"url": "https://www.tokenpost.com/news/technology/85039", "title": "TokenPost on Relay", "used_in": "relay-protocol-suspected-exploit-claim-2027-01"}
+  ],
+  "added": [],
+  "updated": [],
+  "skipped": [],
+  "open_leads": [],
+  "failed_sites": ["euvd.enisa.europa.eu (page application did not load)", "www.cve.org (page loaded empty)"],
+  "notes": "One Bash call was refused by the worker guard (expansion inside double quotes); the commands were reissued without expansion. www.cve.org was opened once although the job rules say not to; the CVE record API was used instead. node scripts/build.mjs --check passed; its warnings shown were on events outside this assignment."
+}

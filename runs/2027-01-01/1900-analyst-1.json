@@ -1,0 +1,49 @@
+{
+  "job": "exploit-analyst-1",
+  "started_at": "2027-01-01T19:00:21Z",
+  "finished_at": "2027-01-01T19:04:00Z",
+  "model": "claude-opus-5-6",
+  "searches": [
+    "CVE-2026-61550 Icinga 2 certificate update vulnerability advisory exploited",
+    "CVE-2026-87756 Apache TomEE remote deployment vulnerability exploited",
+    "TomEE openejb.system.apps tomee.remote.support default disable remote EJB deployer system applications documentation",
+    "Icinga 2 CVE-2026-61550 exploitation in the wild analysis researcher blog port 5665",
+    "Apache TomEE CVE-2026-87756 exploited in the wild December 2026 attackers deployer EJB analysis"
+  ],
+  "pages_read": [
+    {"url": "https://icinga.com/blog/icinga2-security-release-v2-16-2", "title": "Icinga 2 security release post", "used_in": "CVE-2026-61550"},
+    {"url": "https://icinga.com/?p=780857", "title": "Releasing Icinga 2 v2.16.2, 2.15.4 and 2.14.9 (same post)", "used_in": "CVE-2026-61550"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-61550", "title": "CVE record", "used_in": "CVE-2026-61550"},
+    {"url": "https://www.incibe.es/index.php/incibe-cert/alerta-temprana/vulnerabilidades/cve-2026-61550", "title": "INCIBE-CERT entry", "used_in": "CVE-2026-61550"},
+    {"url": "https://security-tracker.debian.org/tracker/CVE-2026-61550", "title": "Debian Security Tracker", "used_in": "CVE-2026-61550"},
+    {"url": "https://security-tracker.debian.org/tracker/DSA-6426-1", "title": "Debian DSA-6426-1", "used_in": "CVE-2026-61550"},
+    {"url": "https://icinga.com/docs/icinga-2/latest/doc/06-distributed-monitoring/", "title": "Icinga distributed monitoring documentation", "used_in": "CVE-2026-61550"},
+    {"url": "https://icinga.com/docs/icinga-2/latest/doc/15-troubleshooting/", "title": "Icinga troubleshooting documentation", "used_in": "CVE-2026-61550"},
+    {"url": "https://icinga.com/docs/icinga-2/latest/doc/19-technical-concepts/", "title": "Icinga technical concepts documentation", "used_in": ""},
+    {"url": "https://cybersecuritytracker.ai/vulnerabilities/CVE-2026-61550/", "title": "Cybersecurity Tracker entry", "used_in": ""},
+    {"url": "https://cvedato.com/cve/CVE-2026-61550", "title": "CVEdato entry", "used_in": ""},
+    {"url": "https://tomee.apache.org/security/tomee.html", "title": "Apache TomEE security advisories", "used_in": "CVE-2026-87756"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-87756", "title": "CVE record", "used_in": "CVE-2026-87756"},
+    {"url": "https://www.openwall.com/lists/oss-security/2026/11/12/3", "title": "Apache TomEE announcement on oss-security", "used_in": "CVE-2026-87756"},
+    {"url": "https://tomee.apache.org/10.3.0/migration-guide.html", "title": "TomEE 10.3.0 migration guide", "used_in": "CVE-2026-87756"},
+    {"url": "https://tomee.apache.org/latest/docs/ejbd-transport.html", "title": "TomEE EJBd transport documentation", "used_in": "CVE-2026-87756"},
+    {"url": "https://tomee.apache.org/latest/docs/properties-listing.html", "title": "TomEE system properties", "used_in": "CVE-2026-87756"},
+    {"url": "https://issues.apache.org/jira/browse/TOMEE-1650", "title": "TOMEE-1650 default settings change", "used_in": "CVE-2026-87756"},
+    {"url": "https://stack.watch/vuln/CVE-2026-87756/", "title": "stack.watch entry", "used_in": ""},
+    {"url": "https://cvedato.com/cve/CVE-2026-87756", "title": "CVEdato entry", "used_in": ""}
+  ],
+  "added": ["CVE-2026-61550", "CVE-2026-87756"],
+  "updated": [],
+  "skipped": [],
+  "open_leads": [
+    {"title": "Is CVE-2026-61550 (Icinga 2) really exploited?", "url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-83208", "note": "Only ENISA's database is on file as saying so, and its entry did not load in this run. The CISA note of 2026-09-21 says none and no incident report was found. Recheck the entry, a CISA listing and Icinga's GitHub advisory GHSA-vj39-ww8j-vvx5.", "priority": "high"},
+    {"title": "Is CVE-2026-87756 (Apache TomEE) really exploited?", "url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-121216", "note": "Same position: the ENISA entry did not load, the CISA note of 2026-11-16 says none and no incident report was found. Both entries carry the same exploited-since date, 1 January 2027, so check whether that date is a real observation or a database artefact.", "priority": "high"}
+  ],
+  "failed_sites": [
+    "euvd.enisa.europa.eu (application did not load: entry pages tried twice, data address once)",
+    "github.com (403 on the Icinga advisory)",
+    "feedly.com (403)",
+    "lists.apache.org (announcement loaded empty; the oss-security copy of the release announcement was read instead)"
+  ],
+  "notes": "The required 'node scripts/analyst.mjs check CVE-2026-61550 CVE-2026-87756' was refused by the worker guard (not in WORKER_SCRIPTS) and was not retried or worked around, so the analyses have NOT been passed by that check. Instead the rules in scripts/lib/validate.mjs were read and the files compared with them by text search and by eye. The script should run the check after this worker. 'node scripts/build.mjs --check' passed. One command containing 'ls' was also refused; its permitted parts were run again without it. The model field names claude-opus-5-6, the model that did the work, where the job text says claude-opus-5-5. Pages were read through a fetch tool that returns a condensed version. Exposure is set to internet for both because the flaws are remotely reachable; no source read counts internet-facing installations. finished_at is approximate."
+}

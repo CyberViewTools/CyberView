@@ -1,0 +1,26 @@
+{
+  "job": "review-r3",
+  "started_at": "2027-01-01T18:55:00Z",
+  "finished_at": "2027-01-01T19:01:30Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "reviewed": [
+    {"id": "enisa-icinga-2-cve-2026-61550-listed-exploited-2027-01", "verdict": "passed", "note": "Exploited-since date, flaw, fix versions and CISA note match the ENISA record API, Icinga release post and CVE record. Remaining flag no-cve-meta is for the feeds job."},
+    {"id": "claim-braincipher-lists-tdk-2026-12", "verdict": "passed", "note": "Listing date, 315GB figure, evidence quote and claimed status match ransomware.live and DeXpose."},
+    {"id": "ghana-financial-sector-cyber-committee-2026-12", "verdict": "passed", "note": "Matches The Rio Times. The page says the committee was agreed on 30 November and gives the council statement as 31 December."}
+  ],
+  "pages_read": [
+    {"url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2026-83208", "title": "ENISA EUVD record API", "used_in": "enisa-icinga-2-cve-2026-61550-listed-exploited-2027-01"},
+    {"url": "https://icinga.com/blog/icinga2-security-release-v2-16-2", "title": "Icinga security release post", "used_in": "enisa-icinga-2-cve-2026-61550-listed-exploited-2027-01"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-61550", "title": "CVE Program record", "used_in": "enisa-icinga-2-cve-2026-61550-listed-exploited-2027-01"},
+    {"url": "https://www.ransomware.live/id/dGRrLmNvbUBCcmFpbkNpcGhlcg==", "title": "ransomware.live TDK listing", "used_in": "claim-braincipher-lists-tdk-2026-12"},
+    {"url": "https://www.dexpose.io/braincipher-ransomware-attack-on-tdk-corporation/", "title": "DeXpose report on TDK claim", "used_in": "claim-braincipher-lists-tdk-2026-12"},
+    {"url": "https://www.riotimesonline.com/ghana-plans-joint-fight-against-hackers/", "title": "The Rio Times on Ghana committee", "used_in": "ghana-financial-sector-cyber-committee-2026-12"}
+  ],
+  "added": [],
+  "updated": [],
+  "skipped": [],
+  "open_leads": [],
+  "failed_sites": ["https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-83208 (page showed a load error; the record API loaded)"],
+  "notes": "Worker guard refused one shell loop over the three ids (expansion inside double quotes). The loop was not retried; the job's listed commands were then run one at a time. started_at is approximate."
+}

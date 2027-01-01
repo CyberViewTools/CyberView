@@ -3,8 +3,36 @@
   "date": "2026-12-31",
   "date_note": "Day Unit 42 published the research.",
   "category": "report",
-  "status": "confirmed",
+  "status": "official",
   "severity": 2,
+  "report": {
+    "publisher": "Palo Alto Networks Unit 42",
+    "publisher_type": "vendor",
+    "doc_id": "",
+    "published": "2026-12-31",
+    "key_findings": [
+      "Malware using EtherHiding keeps command-and-control data in smart contracts on public blockchains and reads it at no cost, leaving no domain or IP address to seize, Unit 42 says.",
+      "The Aeternum botnet loader spreads instructions over 22 contract addresses on Polygon, and one contract's event log shows five rotations in seven days.",
+      "The Smargaft campaign uses contracts on BNB Smart Chain and spreads like a worm through router and DVR vulnerabilities, according to the report.",
+      "ClearFake uses fake CAPTCHA pages and an encrypted configuration held in a contract to deliver the SectopRAT and ACRStealer malware.",
+      "Unit 42 links the ErrTraffic V3 and Aeternum tool sets to an actor it tracks as LenAI, citing shared operator infrastructure and contract templates."
+    ],
+    "recommendations": [
+      "Track state-changing transactions on malicious contracts and contract templates to keep watch on active command-and-control.",
+      "Use standard Web3 tools to read contract data and history as a source of real-time threat intelligence."
+    ],
+    "iocs_available": true,
+    "read_depth": "summary",
+    "url": "https://unit42.paloaltonetworks.com/etherhiding-blockchain-c2-threat-hunting/"
+  },
+  "hunt": [
+    {
+      "name": "Unit 42 indicators for the EtherHiding campaigns",
+      "format": "text",
+      "url": "https://unit42.paloaltonetworks.com/etherhiding-blockchain-c2-threat-hunting/",
+      "publisher": "Palo Alto Networks Unit 42"
+    }
+  ],
   "summary": "Palo Alto Networks researchers reported on 31 December that threat actors are moving malware command-and-control onto public blockchains, a technique called EtherHiding, which they say removes options such as domain seizures. They examined the Aeternum, Smargaft, ClearFake and ErrTraffic campaigns. They say Aeternum spreads instructions over 22 smart contract addresses on Polygon, and that the public transactions used for updates give defenders a record to monitor.",
   "plain": "Researchers say some malware now gets its instructions from public blockchains, which are hard to take down but leave a public trail defenders can watch.",
   "exec": "Palo Alto Networks researchers say seizing domains does not work against malware that takes its instructions from a blockchain.",
@@ -45,6 +73,10 @@
     {
       "url": "https://unit42.paloaltonetworks.com/etherhiding-blockchain-c2-threat-hunting/",
       "quote": "Aeternum distributes instructions over 22 distinct smart contract addresses on the Polygon network"
+    },
+    {
+      "url": "https://unit42.paloaltonetworks.com/etherhiding-blockchain-c2-threat-hunting/",
+      "quote": "One Aeternum contract's event log yields five rotations in seven days"
     }
   ],
   "source_tier": "primary",
@@ -54,7 +86,7 @@
     "note": "Unit 42's own research page read. Two searches found no second publisher covering this 31 December report."
   },
   "first_seen": "2026-12-31T15:39:15Z",
-  "updated_at": "2026-12-31T15:39:15Z",
+  "updated_at": "2027-01-01T13:53:11Z",
   "review": {
     "state": "passed",
     "at": "2026-12-31T16:00:53Z",

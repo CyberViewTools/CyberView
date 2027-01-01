@@ -3,7 +3,7 @@
   "occurred_at": "2026-12-27T22:37:00Z",
   "time_basis": "occurred",
   "first_seen": "2026-12-28T05:55:17Z",
-  "updated_at": "2027-01-01T06:36:42Z",
+  "updated_at": "2027-01-01T13:53:11Z",
   "category": "vuln",
   "title": "HaloPSA flaw exploited on some unpatched self-hosted servers, Halo says; CISA sets January 3 fix deadline",
   "summary": "CISA added CVE-2026-160777 to its exploited-flaws catalogue; The Hacker News reports federal agencies must fix it by January 3. Halo patched hosted HaloPSA, reporting no compromise evidence there but exploitation of some unpatched self-hosted instances. The flaw affects versions prior to 2.250.115, betas prior to 2.264.9; Huntress says the public exploit needs no login. Halo is treating the December ticket activity Lupovis reported as a separate case.",
@@ -11,7 +11,36 @@
   "exec": "CISA lists the HaloPSA flaw as exploited. Halo says some unpatched self-hosted servers have been hit; Huntress says the public exploit needs no login.",
   "action": "Halo says to check any self-hosted server that was internet-reachable before upgrading; keep unpatched ones offline, preserve logs, isolate suspect ones, disable xp_cmdshell. Lupovis advises searching tickets since 1 December for 'numa' or 'authorized assessment'.",
   "severity": 3,
-  "status": "confirmed",
+  "status": "official",
+  "report": {
+    "publisher": "Huntress",
+    "publisher_type": "vendor",
+    "doc_id": "",
+    "published": "2026-12-27",
+    "key_findings": [
+      "The Halo2Shell exploit chain against HaloPSA moves from an anonymous web request to code execution as NT AUTHORITY\\SYSTEM, Huntress says.",
+      "Huntress saw active exploitation from 08:47 UTC on December 28 and, as of that day, had seen one organization affected.",
+      "It identified about 56 likely HaloPSA servers running its agent and found no sign of the exploit's code-execution stage across them or its wider fleet.",
+      "Fixed self-hosted releases are Stable 2.250.115 and Beta 2.264.9."
+    ],
+    "recommendations": [
+      "Take self-hosted HaloPSA offline, including test instances, until a fixed version is installed.",
+      "If it cannot yet be taken offline, apply Halo's web application firewall rules as a temporary measure.",
+      "Preserve evidence, such as a server snapshot and IIS logs, before patching or cleaning up.",
+      "Check for compromise with the published indicators, and if compromised, isolate the server and rotate every secret stored in HaloPSA."
+    ],
+    "iocs_available": true,
+    "read_depth": "summary",
+    "url": "https://www.huntress.com/blog/halo2shell-halopsa"
+  },
+  "hunt": [
+    {
+      "name": "Huntress indicators and web log pattern for Halo2Shell",
+      "format": "text",
+      "url": "https://www.huntress.com/blog/halo2shell-halopsa",
+      "publisher": "Huntress"
+    }
+  ],
   "validation": {
     "state": "corroborated",
     "checked_at": "2027-01-01T06:36:42Z",
@@ -19,6 +48,12 @@
   },
   "source_tier": "primary",
   "sources": [
+    {
+      "name": "Huntress",
+      "url": "https://www.huntress.com/blog/halo2shell-halopsa",
+      "published": "2026-12-27",
+      "read_depth": "full"
+    },
     {
       "name": "Halo Service Solutions status page",
       "url": "https://status.haloservicesolutions.com/pages/incident/63ef45da7ee94905308a1a4a/6b318584f2a4d403d2308306",
@@ -29,12 +64,6 @@
       "name": "Halo compromise-check guide",
       "url": "https://usehalo.com/checking-for-a-halo2shell-exploit",
       "published": "2026-12-28",
-      "read_depth": "full"
-    },
-    {
-      "name": "Huntress",
-      "url": "https://www.huntress.com/blog/halo2shell-halopsa",
-      "published": "2026-12-27",
       "read_depth": "full"
     },
     {
@@ -108,6 +137,10 @@
     {
       "url": "https://www.huntress.com/blog/halo2shell-halopsa",
       "quote": "On December 28 at 08:47 UTC, the Huntress SOC started seeing active exploitation of this vulnerability across our telemetry."
+    },
+    {
+      "url": "https://www.huntress.com/blog/halo2shell-halopsa",
+      "quote": "We have identified about 56 likely HaloPSA servers running the Huntress agent and notified potentially affected partners."
     },
     {
       "url": "https://usehalo.com/checking-for-a-halo2shell-exploit",

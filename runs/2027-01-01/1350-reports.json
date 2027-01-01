@@ -1,0 +1,52 @@
+{
+  "job": "reports",
+  "started_at": "2027-01-01T13:50:15Z",
+  "finished_at": "2027-01-01T13:55:17Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "CISA advisory December 31, 2026 / January 1, 2027",
+    "Threat research December 31, 2026 (Unit 42, Talos, ESET, Check Point, SentinelOne)",
+    "Securelist, Huntress, Rapid7 blog December 31, 2026",
+    "Securelist December 30, 2026 Kaspersky GReAT",
+    "CERT-EU or ANSSI CERT-FR 31 December 2026",
+    "Check Point Research, ASEC, ThreatLabz December 31, 2026",
+    "Microsoft Security Blog December 30, 2026",
+    "Talos, Proofpoint, Trend Micro December 30, 2026",
+    "Microsoft Storm-3429 Ivanti",
+    "FBI IC3 PSA December 30, 2026",
+    "Huntress, Rapid7, Sophos December 30, 2026",
+    "Canadian Cyber Centre alert December 31, 2026"
+  ],
+  "pages_read": [
+    {"url": "https://www.huntress.com/blog/cybercrime-trends-2027", "title": "Huntress cybercrime trends 2027", "used_in": "plan item, checked; no change"},
+    {"url": "https://unit42.paloaltonetworks.com/what-using-artex-teaches-us-about-guardrails/", "title": "Unit 42 ARTEX lab test", "used_in": "plan item, checked; no change"},
+    {"url": "https://www.hkma.gov.hk/eng/news-and-media/insight/2026/12/20261230/", "title": "HKMA inSight on cyber risk", "used_in": "plan item, checked; no change"},
+    {"url": "https://www.kaspersky.com/about/press-releases/kaspersky-finds-a-backdoor-in-a-fake-vpn-app-for-android", "title": "Kaspersky fake Android VPN release", "used_in": "plan item, checked; no change"},
+    {"url": "https://habr.com/ru/companies/pt/articles/1124324/", "title": "Positive Technologies Ratnik analysis", "used_in": "plan item, checked; no change"},
+    {"url": "https://www.bacs.admin.ch/en/26w52-en", "title": "Swiss NCSC Week 52", "used_in": "plan item, checked; no change"},
+    {"url": "https://unit42.paloaltonetworks.com/etherhiding-blockchain-c2-threat-hunting/", "title": "Unit 42 EtherHiding research", "used_in": "unit42-etherhiding-blockchain-c2-hunting-2026-12"},
+    {"url": "https://www.huntress.com/blog/halo2shell-halopsa", "title": "Huntress Halo2Shell", "used_in": "halopsa-halo2shell-unauth-rce-hosted-offline-2026-12"},
+    {"url": "https://www.microsoft.com/en-us/security/blog/2026/12/30/turning-threat-intelligence-into-action-strengthening-defenses-against-emerging-ai-powered-attacks", "title": "Microsoft threat intelligence recap, 30 December", "used_in": "not used: recap of earlier posts, already a source on the Ivanti event"},
+    {"url": "https://cert.europa.eu/publications/security-advisories/2026-028/", "title": "CERT-EU 2026-028 Cisco ASA and FTD", "used_in": "not used: older than the window"},
+    {"url": "https://www.kaspersky.com/about/press-releases/kaspersky-forecasts-faster-exploits-attacks-on-ai-infrastructure-and-anti-ai-malware-in-2027", "title": "Kaspersky 2027 forecasts", "used_in": "not used: older than the window"},
+    {"url": "https://research.checkpoint.com/2026/hacking-on-autopilot-inside-artex-cybercrime-campaigns/", "title": "Check Point ARTEX campaigns", "used_in": "not used: older than the window"}
+  ],
+  "added": [],
+  "updated": [
+    "unit42-etherhiding-blockchain-c2-hunting-2026-12",
+    "halopsa-halo2shell-unauth-rce-hosted-offline-2026-12"
+  ],
+  "skipped": [
+    {"title": "CERT-EU 2026-028: critical vulnerability in Cisco ASA and FTD", "url": "https://cert.europa.eu/publications/security-advisories/2026-028/", "reason": "older than the map window (published 17 December)"},
+    {"title": "Kaspersky forecasts for 2027", "url": "https://www.kaspersky.com/about/press-releases/kaspersky-forecasts-faster-exploits-attacks-on-ai-infrastructure-and-anti-ai-malware-in-2027", "reason": "older than the map window (published 10 December)"},
+    {"title": "Check Point: Hacking on Autopilot, ARTEX campaigns", "url": "https://research.checkpoint.com/2026/hacking-on-autopilot-inside-artex-cybercrime-campaigns/", "reason": "older than the map window (published 5 November)"},
+    {"title": "Microsoft: turning threat intelligence into action", "url": "https://www.microsoft.com/en-us/security/blog/2026/12/30/turning-threat-intelligence-into-action-strengthening-defenses-against-emerging-ai-powered-attacks", "reason": "recap of earlier research, no separate report review written"}
+  ],
+  "open_leads": [
+    {"title": "Six planned reviews stay at read_depth summary", "url": "https://www.huntress.com/blog/cybercrime-trends-2027", "note": "The fetch tool returns a condensed version of each page, so the Huntress, Unit 42 ARTEX, HKMA, Kaspersky, Positive Technologies and Swiss NCSC originals could not be marked full. The plan will keep listing them.", "priority": "low"},
+    {"title": "Microsoft: CVE-2026-143945 in Node.js 26 JSON parsing", "url": "https://www.microsoft.com/en-us/security/blog/2026/12/30/turning-threat-intelligence-into-action-strengthening-defenses-against-emerging-ai-powered-attacks", "note": "Not checked against the events on file in this run; disclosed 17 December.", "priority": "low"},
+    {"title": "Check Point original for the India financial sector attack figures", "url": "https://cxotoday.com/cybersecurity/india-bfsi-sees-3697-weekly-attacks-check-point/", "note": "Check Point's own publication was not looked for in this run; the event has no report object.", "priority": "low"}
+  ],
+  "failed_sites": [],
+  "notes": "Report plan held 6 items, all already reviewed at summary; re-read, no facts changed and no upgrade to full. New report objects on 2 events, both read_depth summary, status set to official per the report job (both were confirmed). Huntress moved to first source on the HaloPSA event; its stored action (Halo and Lupovis advice) was kept. Hunt links added to both. No corrections. The worker guard refused one shell loop (for) at the start; the same lookups were then run one command at a time. No evidence of instructions in page text. status.json not edited (worker). Build passed with existing hygiene warnings, including hoot.json over its size budget."
+}

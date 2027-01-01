@@ -1,0 +1,31 @@
+{
+  "job": "review-r1",
+  "started_at": "2027-01-01T03:45:00Z",
+  "finished_at": "2027-01-01T03:48:24Z",
+  "model": "claude-sonnet-5-6",
+  "searches": ["Osceola Water Works Iowa online payments cybersecurity incident software provider December 2026"],
+  "pages_read": [
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-162960", "title": "CVE Program record CVE-2026-162960", "used_in": "cve-2026-162960-linksys-re6700-command-injection"},
+    {"url": "https://www.info.gov.hk/gia/general/202612/31/P2026123100705.htm", "title": "Police press release on HKPF Recruit", "used_in": "hong-kong-police-recruit-app-accounts-hacked-2026-12"},
+    {"url": "https://news.rthk.hk/rthk/en/component/k2/1883631-20270101.htm", "title": "RTHK on HKPF Recruit", "used_in": "hong-kong-police-recruit-app-accounts-hacked-2026-12"},
+    {"url": "https://www.wvtm13.com/article/jefferson-county-property-tax-portal-warning/74824436", "title": "WVTM 13 on Jefferson County portal", "used_in": "jefferson-county-alabama-property-tax-portal-card-skimming-2026-12"},
+    {"url": "https://guard.io/labs/partyline---the-card-skimming-crew-behind-papercut-on-300-payment-pages", "title": "Guardio Labs on card skimming crew", "used_in": "jefferson-county-alabama-property-tax-portal-card-skimming-2026-12"},
+    {"url": "https://osceolawaterworks.com/important-notice-fire-hydrant-replacement-that-will-affect-water-service-2/", "title": "Osceola Water Works: Online Payment Restored", "used_in": "osceola-water-works-online-payments-csg-forte-2026-12"},
+    {"url": "https://osceolaia.net/?p=961", "title": "Osceola payment notice (2020)", "used_in": ""},
+    {"url": "https://osceolaia.net/important-notice-osceola-water-works-online-bill-paying-link-updates/", "title": "Osceola bill paying link updates (2020)", "used_in": ""}
+  ],
+  "reviewed": [
+    {"id": "cve-2026-162960-linksys-re6700-command-injection", "verdict": "passed", "note": "Matches the CVE Program record."},
+    {"id": "hong-kong-police-recruit-app-accounts-hacked-2026-12", "verdict": "corrected", "note": "Stronger than the source: police release says unauthorized access, not a cyberattack. Added 30 December discovery and app suspension; action and date note fixed; correction file written."},
+    {"id": "jefferson-county-alabama-property-tax-portal-card-skimming-2026-12", "verdict": "passed", "note": "Matches WVTM 13; Guardio Labs lists Jefferson."},
+    {"id": "osceola-water-works-online-payments-csg-forte-2026-12", "verdict": "flagged", "note": "29 December cyber incident statement no longer on the only source page; no second source found."}
+  ],
+  "added": [],
+  "updated": ["hong-kong-police-recruit-app-accounts-hacked-2026-12"],
+  "skipped": [],
+  "open_leads": [
+    {"title": "build --check fails on another event", "url": "", "note": "data/events/2026-12/positive-technologies-silent-crow-data-claim-2026-12.json: figure-no-evidence for 'about 100,000' in summary. Not in this reviewer's assignment, so not edited.", "priority": "high"}
+  ],
+  "failed_sites": [],
+  "notes": "One worker-guard refusal: a command with a shell variable inside double quotes; replaced with separate plain node commands. One build --check call was piped into q.mjs runs by mistake and rerun on its own. The rerun fails only on an event outside this assignment; the four assigned events produced no build error."
+}

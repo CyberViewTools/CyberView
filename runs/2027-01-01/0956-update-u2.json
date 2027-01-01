@@ -1,0 +1,87 @@
+{
+  "job": "updater",
+  "started_at": null,
+  "finished_at": "2027-01-01T09:56:55Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "CVE-2026-163604 Craft CMS GraphQL exploit proof of concept",
+    "Chemist Warehouse shuts down website after cyberattack",
+    "Craft CMS GHSA-846q-854f-jh7g relatedTo GraphQL RCE exploited public PoC"
+  ],
+  "pages_read": [
+    {
+      "url": "https://sploitus.com/exploit?id=E589C518-0DCC-52EE-8ED0-9ADCA967FFA0&utm_source=rss&utm_medium=rss",
+      "title": "CVE-2026-163604 Craft CMS GraphQL RCE exploit and mass scanner",
+      "used_in": null
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-163604",
+      "title": "CVE Program record CVE-2026-163604",
+      "used_in": null
+    },
+    {
+      "url": "https://www.hckrt.com/hacktivity/HCKRT-WDKKQE",
+      "title": "Hackrate report HCKRT-WDKKQE",
+      "used_in": null
+    },
+    {
+      "url": "https://api.github.com/search/repositories?q=CVE-2026-163604",
+      "title": "GitHub repository search for CVE-2026-163604",
+      "used_in": null
+    },
+    {
+      "url": "https://aapnews.aap.com.au/news/chemist-warehouse-shuts-down-website-after-cyberattack",
+      "title": "Chemist Warehouse shuts down website after cyberattack",
+      "used_in": null
+    },
+    {
+      "url": "https://www.sbs.com.au/news/article/chemist-warehouse-cyberattack/84gapj1d2",
+      "title": "Chemist Warehouse says customer data stolen in cyber attack, shuts down website",
+      "used_in": null
+    }
+  ],
+  "added": [],
+  "updated": [],
+  "unchanged": [],
+  "unrelated": [],
+  "unreachable": [
+    {
+      "id": "chemist-warehouse-website-app-offline-2026-12",
+      "urls": [
+        "https://www.standard.net.au/story/9416242/chemist-warehouse-shuts-down-website-after-cyberattack/",
+        "https://www.inverelltimes.com.au/story/9416242/chemist-warehouse-shuts-down-website-after-cyberattack/"
+      ],
+      "reason": "both answered 403"
+    },
+    {
+      "id": "craft-cms-graphql-relatedto-rce-sql-injection-cve-2026-163604-2026-12",
+      "urls": [
+        "https://sploitus.com/exploit?id=E589C518-0DCC-52EE-8ED0-9ADCA967FFA0&utm_source=rss&utm_medium=rss"
+      ],
+      "reason": "sploitus.com is on the do-not-open list, so the page is not cited and nothing was taken from it into the event"
+    }
+  ],
+  "skipped": [],
+  "open_leads": [
+    {
+      "title": "Chemist Warehouse says customer data accessed; website taken offline on 1 January (new incident)",
+      "url": "https://www.sbs.com.au/news/article/chemist-warehouse-cyberattack/84gapj1d2",
+      "note": "Not yet written up by this run; check q.mjs for an existing event first. SBS (AAP, 1 January) and AAP report about 4,300 customers in Australia and New Zealand, breach identified and halted on 29 December, per a company spokesperson. Neither page read links it to the 10 December outage on file, so it looks like a separate event. A search summary also said Sigma had denied a data breach after the earlier outage: if a readable page says so, add that to chemist-warehouse-website-app-offline-2026-12.",
+      "priority": "high"
+    },
+    {
+      "title": "Public exploit code for Craft CMS CVE-2026-163604 not yet confirmed from a citable page",
+      "url": "https://github.com/0xNanzaa25/CVE_2026_163604",
+      "note": "The Sploitus page, opened in error, showed exploit code and a scanner. The GitHub search API lists this repository (created 2027-01-01T07:26:49Z, no description); the repository page answered 403. Hackrate's page does not say a proof of concept is public. When a readable, allowed source says exploit code is public, add the poc-public tag and raise severity to 3.",
+      "priority": "high"
+    }
+  ],
+  "failed_sites": [
+    "www.standard.net.au (403)",
+    "www.inverelltimes.com.au (403)",
+    "github.com/0xNanzaa25/CVE_2026_163604 (403)"
+  ],
+  "notes": "Opened a sploitus.com page against the CVE RECORDS rule; it was not used in any event. started_at was not captured. No events changed. build.mjs --check passed with hygiene warnings.",
+  "worker_role": "updater",
+  "worker_model": "sonnet"
+}

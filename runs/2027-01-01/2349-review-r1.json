@@ -1,0 +1,32 @@
+{
+  "job": "review-r1",
+  "started_at": "2027-01-01T23:44:00Z",
+  "finished_at": "2027-01-01T23:49:27Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "pages_read": [
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-163802", "title": "CVE-2026-163802 record", "used_in": "d-link-dcs-932l-cve-2026-163802-command-injection-2027-01"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-163799", "title": "CVE-2026-163799 record", "used_in": "d-link-dap-1360-cve-2026-163799-webupg-command-injection-2027-01"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-163800", "title": "CVE-2026-163800 record", "used_in": "d-link-dap-1360-cve-2026-163799-webupg-command-injection-2027-01"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-163801", "title": "CVE-2026-163801 record", "used_in": "d-link-dap-1360-cve-2026-163799-webupg-command-injection-2027-01"},
+    {"url": "https://supportannouncement.us.dlink.com/security/publication.aspx?name=SAP10451", "title": "D-Link SAP10451, DAP-1360", "used_in": "d-link-dap-1360-cve-2026-163799-webupg-command-injection-2027-01"},
+    {"url": "https://seclists.org/oss-sec/2026/q4/1425", "title": "oss-security post on Qt IPv6 certificate check", "used_in": "qt-tls-ipv6-certificate-check-bypass-claim-2026-12"},
+    {"url": "https://seclists.org/oss-sec/2027/q1/7", "title": "oss-security reply on Qt IPv6 certificate check", "used_in": "qt-tls-ipv6-certificate-check-bypass-claim-2026-12"},
+    {"url": "https://eldesconcierto.cl/actualidad/ciberataque-alerta-codelco-minera-confirma-incidente-proveedor-externo-que-gestiona-datos-trabajadores-n5465403", "title": "El Desconcierto on Codelco and Workmate", "used_in": "codelco-workmate-sucal-provider-cyberattack-2026-12"},
+    {"url": "https://www.eldinamo.cl/pais/2026/12/31/ciberataque-afecta-a-codelco-investigan-filtracion-de-documentos-de-miles-de-trabajadores/", "title": "El Dínamo on Codelco", "used_in": "codelco-workmate-sucal-provider-cyberattack-2026-12"},
+    {"url": "https://www.enter.co/empresas/seguridad/codelco-sucal-contratistas-ciberataque/", "title": "Enter.co on Codelco SUCAL", "used_in": "codelco-workmate-sucal-provider-cyberattack-2026-12"},
+    {"url": "https://aceroyroca.com/2027/01/01/noticias-ciberataques-en-la-mineria-caso-ammit-sucal/", "title": "Acero y Roca on the Ammit claim and SUCAL", "used_in": "codelco-workmate-sucal-provider-cyberattack-2026-12"}
+  ],
+  "reviewed": [
+    {"id": "d-link-dcs-932l-cve-2026-163802-command-injection-2027-01", "verdict": "passed", "note": "Matches the CVE record; claimed, severity 1. Checked through the CVE Program API copy of the record."},
+    {"id": "d-link-dap-1360-cve-2026-163799-webupg-command-injection-2027-01", "verdict": "passed", "note": "Matches the three CVE records and the D-Link end-of-life notice."},
+    {"id": "qt-tls-ipv6-certificate-check-bypass-claim-2026-12", "verdict": "passed", "note": "Matches both oss-security posts, including the evidence quote."},
+    {"id": "codelco-workmate-sucal-provider-cyberattack-2026-12", "verdict": "corrected", "note": "Stronger than the source: ITVIS is a supplier, not a contractor. Summary brought to four sentences; correction file added."}
+  ],
+  "added": [],
+  "updated": ["codelco-workmate-sucal-provider-cyberattack-2026-12"],
+  "skipped": [],
+  "open_leads": [],
+  "failed_sites": [],
+  "notes": "One call that used a shell variable expansion was refused by the worker guard; the commands were then run with the ids written out. build.mjs --check passed with warnings on other events and none shown for the four assigned ones."
+}

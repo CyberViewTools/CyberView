@@ -5,7 +5,7 @@
   "status": "claimed",
   "severity": 1,
   "title": "Researcher claims Qt's TLS certificate check can be bypassed for IPv6 addresses",
-  "summary": "A researcher posting to the oss-security list says Qt 5.9 to 6.12.1 are affected by a flaw that lets an attacker on the network path impersonate a server reached by IPv6 address, using a certificate for the attacker's own IPv6 address. The researcher says that in a test with their own certificate authority, Nextcloud's nextcloudcmd sent its user name and password to such a server. The post says there is no fix yet.",
+  "summary": "A researcher on the oss-security list says Qt 5.9 to 6.12.1 let an attacker on the network path impersonate a server reached by IPv6 address, using a certificate for the attacker's own address. The researcher says Nextcloud's nextcloudcmd, tested with their own certificate authority, sent such a server its user name and password. No fix exists yet, the post says. A reply by Sam James says Thiago acknowledged a real, low-severity issue.",
   "plain": "A researcher says some apps built with the Qt toolkit could be fooled by a fake server when connecting to a numeric IPv6 address.",
   "exec": "Researcher's unconfirmed claim: software built on Qt may accept an impostor server over IPv6 addresses; the post says there is no fix yet.",
   "action": "General advice: watch for a Qt advisory or fix. The researcher's post, which says there is no fix yet, attaches a proposed patch.",
@@ -34,6 +34,11 @@
       "name": "oss-security",
       "url": "https://seclists.org/oss-sec/2026/q4/1425",
       "published": "2026-12-31"
+    },
+    {
+      "name": "oss-security",
+      "url": "https://seclists.org/oss-sec/2027/q1/7",
+      "published": "2027-01-01"
     }
   ],
   "evidence": [
@@ -44,12 +49,12 @@
   ],
   "validation": {
     "state": "unconfirmed_claim",
-    "checked_at": "2026-12-31T22:16:13Z",
-    "note": "One researcher's oss-security post; two searches found no Qt statement or second source."
+    "checked_at": "2027-01-01T23:42:09Z",
+    "note": "One researcher's oss-security post; a list reply relays an acknowledgement second-hand, and no Qt advisory or statement of its own was read."
   },
   "source_tier": "established",
   "first_seen": "2026-12-31T22:16:13Z",
-  "updated_at": "2026-12-31T22:21:57Z",
+  "updated_at": "2027-01-01T23:42:09Z",
   "review": {
     "state": "corrected",
     "at": "2026-12-31T22:22:09Z",

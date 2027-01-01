@@ -1,0 +1,33 @@
+{
+  "job": "advisory",
+  "started_at": "2027-01-01T17:05:16Z",
+  "finished_at": "2027-01-01T17:07:00Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "pages_read": [
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-159389", "title": "CVE Program record", "used_in": ""},
+    {"url": "https://patchstack.com/database/vulnerability/shortpixel-image-optimiser/wordpress-shortpixel-image-optimizer-plugin-6-6-3-remote-code-execution-rce-vulnerability", "title": "Patchstack advisory on ShortPixel Image Optimizer", "used_in": "CVE-2026-159389"},
+    {"url": "https://wordpress.org/plugins/shortpixel-image-optimiser/", "title": "ShortPixel plugin page and changelog", "used_in": ""},
+    {"url": "https://webmin.com/security/", "title": "Webmin security page (no entry for CVE-2026-156569)", "used_in": ""},
+    {"url": "https://api.msrc.microsoft.com/sug/v2.0/en-US/vulnerability/ADV260003", "title": "Microsoft Security Update Guide data, ADV260003 (no fixed builds yet; guide unchanged)", "used_in": ""}
+  ],
+  "added": ["CVE-2026-159389"],
+  "updated": [],
+  "skipped": [
+    {"title": "Livewire, Adminer, Cacti, Breakdance, Terminus iOS and d0wnp0ur", "url": "", "reason": "No CVE ID on the event on file, so no guide can be filed"},
+    {"title": "CVE-2026-159152 facileManager and CVE-2026-137819 Yordam", "url": "", "reason": "No readable vendor advisory found in earlier runs; not retried"}
+  ],
+  "open_leads": [
+    {"title": "CVE-2026-160795 SOGo: add signs of compromise and the version check from the SOGo advisory GHSA-q32f-prv7-wr9v", "url": "https://github.com/sogo-project/sogo/security/advisories/GHSA-q32f-prv7-wr9v", "note": "Not retried: GitHub has been answering 403", "priority": 2},
+    {"title": "CVE-2026-159194 Forgejo: add workaround and signs of compromise", "url": "https://codeberg.org/forgejo/security-announcements/issues/66", "note": "codeberg.org answered 429 again", "priority": 2},
+    {"title": "CVE-2026-156569 Webmin: add fixed version once the vendor or record names one", "url": "https://webmin.com/security/", "note": "Security page still does not name this CVE", "priority": 2},
+    {"title": "CVE-2026-126983 SMB: add fixed builds when Microsoft releases the update", "url": "https://api.msrc.microsoft.com/sug/v2.0/en-US/vulnerability/ADV260003", "note": "This data address loads in full; revision 1 of 23 December still lists no fix", "priority": 2},
+    {"title": "CVE-2026-149566 vCenter: add detection steps if Broadcom or a CERT publishes any", "url": "https://brcm.tech/vmsa-2026-0012-qna", "note": "Not retried: the FAQ redirects to GitHub, which answered 403", "priority": 2},
+    {"title": "GitHub-hosted advisories (XWiki, esm.sh, GLPI, GenericObject, Nu Html Checker, HestiaCP): upgrade guides", "url": "https://github.com/validator/validator/security/advisories/GHSA-h42g-x9f9-rgvr", "note": "Not retried: GitHub answered 403", "priority": 3},
+    {"title": "CVE-2026-149358 CAREL boss: add mitigation steps from the vendor bulletin", "url": "https://cmslr.carel.com/documents/d/global/202673_security_advisory", "note": "Not retried: PDF text could not be read with the web reader", "priority": 3},
+    {"title": "CVE-2024-3157 Chrome: replace record-based guide with the vendor post", "url": "https://chromereleases.googleblog.com/2024/04/stable-channel-update-for-desktop_10.html", "note": "Not retried: post loads with its title only", "priority": 3},
+    {"title": "CVE-2025-54249 Adobe AEM and Trellix HX CVE-2026-13403, 107105, 107101: upgrade guides from the vendor advisories", "url": "https://support.trellix.com/s/article/000015975", "note": "Not retried: both vendors answered 403 earlier", "priority": 3}
+  ],
+  "failed_sites": ["codeberg.org (429)"],
+  "notes": "advisory_note: 1 guide written (CVE-2026-159389 ShortPixel Image Optimizer, from Patchstack); the known-exploited entries added in the last 45 days already have guides; skipped severity 3 flaws with no CVE ID on file. The worker guard refused two shell calls that began with cd; they were not retried in that form, and the files were listed with the file search tool instead. data/status.json was not edited (worker)."
+}

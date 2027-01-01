@@ -35,9 +35,9 @@
     "basis": "inferred"
   },
   "summary": "Foxit says attackers exploited a cross-tenant authorization flaw in Foxit Admin Console and accessed certain customer integration settings and credentials, including SAML single sign-on credentials and some Microsoft Entra ID client secrets. It saw unauthorized Entra ID sign-ins and released a hotfix, which does not revoke existing credentials. Huntress says it has seen 400 attempts, 237 of them successful, across environments it monitors, The Hacker News reports. Foxit is still investigating which customers were affected.",
-  "plain": "Foxit says attackers broke into its Admin Console and got some of their sign-in credentials. Customers have steps to take even though Foxit has issued a fix.",
+  "plain": "Foxit says attackers exploited a flaw in its Admin Console and got some customers' sign-in credentials. Customers have steps to take even though Foxit has issued a fix.",
   "exec": "Foxit says the hotfix does not revoke existing credentials, so Admin Console customers need to act on exposed sign-in secrets.",
-  "action": "Foxit advises Admin Console customers to delete the client secret for Foxit directory synchronization, check for unauthorized sign-ins (including from IP 149.88.98.71), review SAML settings, and not create a new secret until Foxit confirms it is safe.",
+  "action": "Foxit advises Admin Console customers to delete the Foxit directory sync client secret, create no new one until Foxit confirms it is safe, check sign-ins (including from IP 149.88.98.71), and identify SAML credentials to replace with their identity provider administrator.",
   "impact": "Customer integration settings and credentials were accessed, according to Foxit, which says it has begun notifying customers and is still investigating which were affected.",
   "sources": [
     {
@@ -86,17 +86,17 @@
   },
   "source_tier": "primary",
   "first_seen": "2027-01-01T05:07:20Z",
-  "updated_at": "2027-01-01T07:19:12Z",
+  "updated_at": "2027-01-01T07:25:46Z",
   "review": {
     "state": "corrected",
-    "at": "2027-01-01T05:43:51Z",
+    "at": "2027-01-01T07:25:58Z",
     "first_at": "2027-01-01T05:13:21Z",
-    "note": "Stronger than the source: plain called the console one for business customers, and impact stated an absence in our own voice. Impact now says Foxit is still investigating which customers were affected. Flaw, credentials, dates, sign-in figures and action advice match the Foxit advisory, the Foxit re",
+    "note": "Misstated wording and action advice: plain said the attackers got their sign-in credentials with no clear owner, and now says customers sign-in credentials; action said review SAML settings, and now says identify SAML credentials to replace with the identity provider administrator, as the Foxit advi",
     "flags": [],
     "categories": [
-      "overstated",
+      "action",
       "misstated"
     ]
   },
-  "qa_checked_at": "2027-01-01T05:43:51Z"
+  "qa_checked_at": "2027-01-01T07:25:58Z"
 }

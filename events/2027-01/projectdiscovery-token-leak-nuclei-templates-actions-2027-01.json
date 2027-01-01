@@ -1,0 +1,41 @@
+{
+  "title": "Leaked ProjectDiscovery token used to push credential-stealing Nuclei templates and alter GitHub Actions",
+  "date": "2027-01-01",
+  "time_basis": "occurred",
+  "category": "incident",
+  "severity": 2,
+  "status": "confirmed",
+  "org": "ProjectDiscovery",
+  "sector": "Security software",
+  "sectors": {"values": ["cross-sector"], "basis": "inferred"},
+  "surface": {"value": "supply-chain", "basis": "stated"},
+  "pin_type": "none",
+  "geo_basis": "No source gives a location.",
+  "actor": "",
+  "summary": "StepSecurity says a leaked ProjectDiscovery access token was used on 1 January to push signed probe templates, seven of them shipped in Nuclei Templates v10.5.6, and to alter two GitHub Actions to log secrets. SafeDep calls it an attacker's theft and says the templates send cloud credentials and Kubernetes tokens from machines running Nuclei with -code. ProjectDiscovery told StepSecurity the activity was its own red team's, which went beyond the intended scope.",
+  "plain": "A leaked key at security tool maker ProjectDiscovery was used to publish files that could steal passwords and cloud keys. The company told StepSecurity it was its own red team, which went too far.",
+  "exec": "Signed templates and build automation from a security scanner maker could have exposed your credentials.",
+  "action": "SafeDep advises deleting code/probes/, pinning nuclei-action to a full commit SHA and replacing credentials on machines that ran -code on v10.5.6; StepSecurity advises rotating secrets that affected workflow jobs could read.",
+  "attack": ["Supply-chain compromise", "Credential theft"],
+  "products": ["Nuclei Templates v10.5.6", "projectdiscovery/nuclei-action", "projectdiscovery/actions"],
+  "cves": [],
+  "tags": ["identity", "cloud"],
+  "duplicate_of": "projectdiscovery-ci-token-exposure-own-red-team-2027-01",
+  "sources": [
+    {"name": "StepSecurity", "url": "https://www.stepsecurity.io/blog/projectdiscovery-ci-credential-exposure-ongoing", "published": "2027-01-01"},
+    {"name": "SafeDep", "url": "https://safedep.io/blog/projectdiscovery-supply-chain-attack-nuclei-templates", "published": "2027-01-01"},
+    {"name": "Daily CyberSecurity", "url": "https://securityonline.info/projectdiscovery-supply-chain-attack/", "published": "2027-01-01"}
+  ],
+  "evidence": [
+    {"url": "https://www.stepsecurity.io/blog/projectdiscovery-ci-credential-exposure-ongoing", "quote": "This activity was ours."},
+    {"url": "https://www.stepsecurity.io/blog/projectdiscovery-ci-credential-exposure-ongoing", "quote": "Seven of the 81 shipped in `v10.5.6`, each matching its copy on `main` byte for byte."}
+  ],
+  "source_tier": "established",
+  "validation": {
+    "state": "corroborated",
+    "checked_at": "2027-01-01T08:59:59Z",
+    "note": "StepSecurity and SafeDep each analysed the changes; Daily CyberSecurity relays them. SafeDep found no ProjectDiscovery statement when it wrote; StepSecurity quotes a later reply saying the activity was ProjectDiscovery's own red team."
+  },
+  "first_seen": "2027-01-01T08:59:59Z",
+  "updated_at": "2027-01-01T09:00:22Z"
+}

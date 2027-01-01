@@ -1,0 +1,29 @@
+{
+  "job": "review-r1",
+  "started_at": "2027-01-01T08:57:00Z",
+  "finished_at": "2027-01-01T08:59:37Z",
+  "model": "claude-sonnet-5-6",
+  "reviewed": [
+    {"id": "pkcert-post-quantum-cryptography-advisory-2026-12", "verdict": "corrected", "note": "Added the missing TechJuice publication day, 2027-01-01 (publisher's site data). No published fact changed."},
+    {"id": "plaud-cloud-storage-recordings-access-2026-12", "verdict": "passed", "note": "Compared with the Plaud notice and GenK."},
+    {"id": "bolzano-province-mycivis-portal-pages-offline-2026-12", "verdict": "passed", "note": "Compared with ANSA and Alto Adige; evidence quote found on the page."}
+  ],
+  "searches": ["Plaud security incident notice unauthorized access recordings December 2026"],
+  "pages_read": [
+    {"url": "https://digitalpakistan.pk/national-cert-urges-pakistan-to-prepare-for-quantum-safe-encryption/", "title": "National CERT urges Pakistan to prepare for quantum-safe encryption", "used_in": "pkcert-post-quantum-cryptography-advisory-2026-12"},
+    {"url": "https://www.techjuice.pk/pkcert-urges-organisations-to-prepare-for-post-quantum-cryptography/", "title": "PKCERT urges organisations to prepare for post-quantum cryptography", "used_in": "pkcert-post-quantum-cryptography-advisory-2026-12"},
+    {"url": "https://www.techjuice.pk/wp-json/wp/v2/posts?slug=pkcert-urges-organisations-to-prepare-for-post-quantum-cryptography&_fields=date,date_gmt,link,title", "title": "TechJuice post date data", "used_in": "pkcert-post-quantum-cryptography-advisory-2026-12"},
+    {"url": "https://security.plaud.ai/notice", "title": "Plaud incident notice", "used_in": "plaud-cloud-storage-recordings-access-2026-12"},
+    {"url": "https://genk.vn/hang-may-ghi-am-ai-bi-hack-165270101145657276.chn", "title": "GenK report on Plaud", "used_in": "plaud-cloud-storage-recordings-access-2026-12"},
+    {"url": "https://www.ansa.it/trentino/notizie/2027/01/01/attacco-hacker-offline-portale-dei-cittadini-della-provincia-di-bolzano_129ae5fd-0031-43b7-9820-83b60833de4f.html", "title": "ANSA report on the Bolzano portal", "used_in": "bolzano-province-mycivis-portal-pages-offline-2026-12"},
+    {"url": "https://www.altoadige.it/cronaca/attacco-hacker-alla-provincia-slogan-pro-palestina-e-insulti-a-israele-servizi-online-sospesi-szt8o9pl", "title": "Alto Adige report on the Bolzano portal", "used_in": "bolzano-province-mycivis-portal-pages-offline-2026-12"}
+  ],
+  "added": [],
+  "updated": ["pkcert-post-quantum-cryptography-advisory-2026-12"],
+  "skipped": [],
+  "open_leads": [
+    {"title": "Build check fails on relay-protocol-suspected-exploit-claim-2027-01", "url": "https://t.me/s/investigations/382", "note": "social-source error: the event cites a Telegram post. Not in this reviewer's assignment, so not edited; it blocks the build until fixed.", "priority": "high"}
+  ],
+  "failed_sites": [],
+  "notes": "node scripts/build.mjs --check failed with 1 error, on an unassigned event (see open_leads). The three assigned events showed no build errors; validate.mjs on the edited PKCERT event found no problems. The worker guard refused the first command (a shell loop with variable expansion); the reads were then run as separate plain node commands. The PKCERT verdict was written twice to reword the note, which had been classed as an action-advice error."
+}

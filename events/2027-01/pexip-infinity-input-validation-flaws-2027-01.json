@@ -1,0 +1,36 @@
+{
+ "title": "Pexip discloses critical Infinity flaw that could let remote attackers run code",
+ "date": "2027-01-01",
+ "date_note": "The CVE records were published on 1 January 2027; Pexip's bulletin dates its entries December 2026 without giving a day.",
+ "category": "vuln",
+ "severity": 2,
+ "status": "confirmed",
+ "org": "Pexip",
+ "sector": "Video conferencing software",
+ "sectors": {"values": ["cross-sector"], "basis": "inferred"},
+ "surface": {"value": "endpoint", "basis": "inferred"},
+ "pin_type": "none",
+ "geo_basis": "The pages read give no location",
+ "summary": "Pexip's security bulletin reports a critical input validation flaw (CVE-2026-156884, CVSS 9.8) in Pexip Infinity before 41.3, plus 42.0 and 42.1. A remote attacker could crash the software or possibly run code as an unprivileged user on a Conferencing Node. A second flaw (CVE-2026-138584, rated High), affecting versions before 42.2, allows denial of service.",
+ "plain": "Pexip, which makes the Infinity video meeting software, says a serious flaw could let a remote attacker crash it or possibly run their own code. A second flaw could knock it offline. Updates are available.",
+ "exec": "Organizations running Pexip Infinity should check their version: the vendor rates one flaw Critical and has released fixed versions.",
+ "action": "Pexip's bulletin says to upgrade to Pexip Infinity v42.2 or v41.3 for CVE-2026-156884, and to v42.2 for CVE-2026-138584.",
+ "products": ["Pexip Infinity"],
+ "attack": [],
+ "cves": ["CVE-2026-156884", "CVE-2026-138584"],
+ "tags": ["rce"],
+ "sources": [
+  {"name": "Pexip", "url": "https://docs.pexip.com/admin/security_bulletins.htm"},
+  {"name": "CVE Program", "url": "https://www.cve.org/CVERecord?id=CVE-2026-156884", "published": "2027-01-01"},
+  {"name": "CVE Program", "url": "https://www.cve.org/CVERecord?id=CVE-2026-138584", "published": "2027-01-01"}
+ ],
+ "evidence": [
+  {"url": "https://www.cve.org/CVERecord?id=CVE-2026-156884", "quote": "Pexip Infinity before 41.3, plus 42.0 and 42.1, is affected by improper input validation"},
+  {"url": "https://www.cve.org/CVERecord?id=CVE-2026-138584", "quote": "Pexip Infinity before 42.2 is affected by improper input validation that allows a remote attacker to cause a denial of"},
+  {"url": "https://docs.pexip.com/admin/security_bulletins.htm", "quote": "Upgrade to Pexip Infinity v42.2 or v41.3."}
+ ],
+ "source_tier": "primary",
+ "validation": {"state": "corroborated", "checked_at": "2027-01-01T07:57:44Z", "note": "Pexip's own security bulletin (the vendor, primary) and the CVE Program records state the flaws and affected versions."},
+ "first_seen": "2027-01-01T07:57:44Z",
+ "updated_at": "2027-01-01T07:57:44Z"
+}

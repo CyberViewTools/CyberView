@@ -1,0 +1,68 @@
+{
+  "job": "followup-1",
+  "started_at": "2027-01-01T06:24:21Z",
+  "finished_at": "2027-01-01T06:25:01Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "Cacti 1.2.32 release fixes GHSA-qpc4-4j9q-wc9g authentication bypass nginx CVE",
+    "Cacti nginx PHP-FPM authentication bypass exploited CVE assigned patch January 2027",
+    "SEPPmail GINA vulnerability CVE 15.1.2.2 exploited attack follow-up BSI warning"
+  ],
+  "pages_read": [
+    {
+      "url": "https://cybersecuritynews.com/cacti-zero-day-vulnerability/",
+      "title": "Critical Cacti Zero-Day Could Give Hackers Full Admin Access Without a Password",
+      "used_in": "cacti-nginx-auth-bypass-admin-account-ghsa-qpc4-2026-12 (checked, no new fact)"
+    },
+    {
+      "url": "https://wid.cert-bund.de/.well-known/csaf/white/2026/wid-sec-w-2026-5558.json",
+      "title": "BSI CERT-Bund WID-SEC-W-2026-5558",
+      "used_in": "cacti-nginx-auth-bypass-admin-account-ghsa-qpc4-2026-12 (checked, still the initial version)"
+    },
+    {
+      "url": "https://seppmail.statuspal.eu/incidents/260837",
+      "title": "SEPPmail status page incident 260837",
+      "used_in": "seppmail-cloud-gina-targeted-attacks-2026-12 (checked, no update after 26 December)"
+    }
+  ],
+  "added": [],
+  "updated": [],
+  "unchanged_checked": [
+    {
+      "id": "cacti-nginx-auth-bypass-admin-account-ghsa-qpc4-2026-12",
+      "url": "https://wid.cert-bund.de/.well-known/csaf/white/2026/wid-sec-w-2026-5558.json"
+    },
+    {
+      "id": "seppmail-cloud-gina-targeted-attacks-2026-12",
+      "url": "https://seppmail.statuspal.eu/incidents/260837"
+    }
+  ],
+  "unfinished": [],
+  "skipped": [
+    {
+      "title": "Sploitus exploit listings for Cacti (1 January and 29 December)",
+      "url": "https://sploitus.com/exploit?id=60D5EEBB-6AE2-5703-8978-14904C92E1B9",
+      "reason": "Not opened: sploitus.com refuses automated readers."
+    }
+  ],
+  "open_leads": [
+    {
+      "title": "Cacti fixed release or CVE ID for GHSA-qpc4-4j9q-wc9g",
+      "url": "https://github.com/Cacti/cacti/security/advisories/GHSA-qpc4-4j9q-wc9g",
+      "note": "Advisory page answered 403, so a newer fix or CVE ID could not be checked with the project itself. No page read this run states either one.",
+      "priority": "medium"
+    },
+    {
+      "title": "Claimed unauthenticated remote code execution exploit chain for Cacti 1.2.31",
+      "url": "https://sploitus.com/exploit?id=60D5EEBB-6AE2-5703-8978-14904C92E1B9",
+      "note": "Known only from a feed title. Needs an independent readable source before anything is said about it.",
+      "priority": "medium"
+    }
+  ],
+  "failed_sites": [
+    "github.com (403 on the Cacti advisory)"
+  ],
+  "notes": "Worker guard refused one command (fuse.mjs list with output redirected to /tmp: redirection not allowed). It was not retried in any form, so the stories list was not checked this run. No event files changed, so no validation or correction was needed.",
+  "worker_role": "followup-deep",
+  "worker_model": "sonnet"
+}

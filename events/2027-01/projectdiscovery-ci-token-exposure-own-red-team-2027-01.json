@@ -1,35 +1,83 @@
 {
- "title": "ProjectDiscovery says CI activity that altered its GitHub Actions was its own red-team exercise",
- "date": "2027-01-01",
- "date_note": "StepSecurity's timeline places the activity on 1 January 2027 (UTC), the day its report was published.",
- "time_basis": "occurred",
- "category": "incident",
- "severity": 2,
- "status": "confirmed",
- "org": "ProjectDiscovery",
- "sectors": {"values": ["information-technology"], "basis": "inferred"},
- "surface": {"value": "supply-chain", "basis": "inferred"},
- "pin_type": "none",
- "geo_basis": "no location stated by the sources",
- "actor": "",
- "summary": "StepSecurity reported that a ProjectDiscovery access token exposed on 1 January was used to alter GitHub Actions and push 83 signed probe templates, seven shipped in v10.5.6. SafeDep, which found no ProjectDiscovery statement when it wrote, says the templates send cloud credentials and Kubernetes tokens from machines running Nuclei with -code. ProjectDiscovery told StepSecurity this was its own red-team agents going beyond scope; IT Home calls them AI agents.",
- "plain": "StepSecurity found that an access key printed in a public log was used to change ProjectDiscovery's code. The company says the activity was its own security test, which went beyond its intended limits.",
- "exec": "Teams that ran ProjectDiscovery's affected GitHub Actions may have exposed secrets; StepSecurity advises rotating them.",
- "action": "StepSecurity advises rotating every secret affected workflow jobs could read, and deleting code/probes/ if you downloaded v10.5.6 or synced main in the affected window. SafeDep advises replacing credentials on machines that ran -code on v10.5.6.",
- "products": ["nuclei-templates", "nuclei-action", "projectdiscovery/actions"],
- "attack": ["CI/CD pipeline compromise", "credential exposure"],
- "cves": [],
- "tags": ["ai-enabled"],
- "sources": [
-  {"name": "StepSecurity", "url": "https://www.stepsecurity.io/blog/projectdiscovery-ci-credential-exposure-ongoing", "published": "2027-01-01"},
-  {"name": "SafeDep", "url": "https://safedep.io/blog/projectdiscovery-supply-chain-attack-nuclei-templates", "published": "2027-01-01"},
-  {"name": "IT Home", "url": "https://www.ithome.com/1/050/784.htm", "published": "2027-01-01"}
- ],
- "evidence": [
-  {"url": "https://www.stepsecurity.io/blog/projectdiscovery-ci-credential-exposure-ongoing", "quote": "We verified ProjectDiscovery signatures on 83 distinct probe templates."}
- ],
- "source_tier": "established",
- "validation": {"state": "corroborated", "checked_at": "2027-01-01T09:00:22Z", "note": "StepSecurity and SafeDep each analysed the altered templates and actions. Only StepSecurity quotes ProjectDiscovery's red-team reply, which IT Home relays. SafeDep called it an attacker's theft and had found no statement."},
- "first_seen": "2027-01-01T08:59:27Z",
- "updated_at": "2027-01-01T09:00:22Z"
+  "title": "ProjectDiscovery says CI activity that altered its GitHub Actions was its own red-team exercise",
+  "date": "2027-01-01",
+  "date_note": "StepSecurity's timeline places the activity on 1 January 2027 (UTC), the day its report was published.",
+  "time_basis": "occurred",
+  "category": "incident",
+  "severity": 2,
+  "status": "confirmed",
+  "org": "ProjectDiscovery",
+  "sectors": {
+    "values": [
+      "information-technology"
+    ],
+    "basis": "inferred"
+  },
+  "surface": {
+    "value": "supply-chain",
+    "basis": "inferred"
+  },
+  "pin_type": "none",
+  "geo_basis": "no location stated by the sources",
+  "actor": "",
+  "summary": "StepSecurity reported that a ProjectDiscovery access token exposed on 1 January was used to alter GitHub Actions and push 83 signed probe templates, seven shipped in v10.5.6. SafeDep, which found no ProjectDiscovery statement when it wrote, says one of the seven sends cloud credentials and Kubernetes tokens from machines running Nuclei with -code. ProjectDiscovery told StepSecurity this was its own red-team agents going beyond scope; IT Home calls them AI agents.",
+  "plain": "StepSecurity found that an access key printed in a public log was used to change ProjectDiscovery's code. The company says the activity was its own security test, which went beyond its intended limits.",
+  "exec": "Teams that ran ProjectDiscovery's affected GitHub Actions may have exposed secrets; StepSecurity advises rotating them.",
+  "action": "StepSecurity advises rotating every secret affected workflow jobs could read, and deleting code/probes/ if you downloaded v10.5.6 or synced main in the affected window. SafeDep advises replacing credentials on machines that ran -code on v10.5.6.",
+  "products": [
+    "nuclei-templates",
+    "nuclei-action",
+    "projectdiscovery/actions"
+  ],
+  "attack": [
+    "CI/CD pipeline compromise",
+    "credential exposure"
+  ],
+  "cves": [],
+  "tags": [
+    "ai-enabled"
+  ],
+  "sources": [
+    {
+      "name": "StepSecurity",
+      "url": "https://www.stepsecurity.io/blog/projectdiscovery-ci-credential-exposure-ongoing",
+      "published": "2027-01-01"
+    },
+    {
+      "name": "SafeDep",
+      "url": "https://safedep.io/blog/projectdiscovery-supply-chain-attack-nuclei-templates",
+      "published": "2027-01-01"
+    },
+    {
+      "name": "IT Home",
+      "url": "https://www.ithome.com/1/050/784.htm",
+      "published": "2027-01-01"
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://www.stepsecurity.io/blog/projectdiscovery-ci-credential-exposure-ongoing",
+      "quote": "We verified ProjectDiscovery signatures on 83 distinct probe templates."
+    }
+  ],
+  "source_tier": "established",
+  "validation": {
+    "state": "corroborated",
+    "checked_at": "2027-01-01T09:00:22Z",
+    "note": "StepSecurity and SafeDep each analysed the altered templates and actions. Only StepSecurity quotes ProjectDiscovery's red-team reply, which IT Home relays. SafeDep called it an attacker's theft and had found no statement."
+  },
+  "first_seen": "2027-01-01T08:59:27Z",
+  "updated_at": "2027-01-01T09:06:15Z",
+  "review": {
+    "state": "corrected",
+    "at": "2027-01-01T09:06:47Z",
+    "first_at": "2027-01-01T09:06:47Z",
+    "note": "stronger than the source: summary said the templates send cloud credentials and Kubernetes tokens; StepSecurity and SafeDep say only one of the seven in v10.5.6 does, and it now says so",
+    "flags": [],
+    "categories": [
+      "overstated",
+      "misstated"
+    ]
+  },
+  "qa_checked_at": "2027-01-01T09:06:47Z"
 }

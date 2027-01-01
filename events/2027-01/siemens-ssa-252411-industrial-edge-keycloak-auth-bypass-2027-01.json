@@ -1,5 +1,4 @@
 {
-  "id": "siemens-ssa-252411-industrial-edge-keycloak-auth-bypass-2027-01",
   "title": "Siemens: Keycloak login bypass affects Industrial Edge Management; no fix yet for Pro and Virtual",
   "date": "2027-01-01",
   "date_note": "Publication day of Siemens advisory SSA-252411 (V1.0). The underlying Keycloak CVE record was published earlier, on 15 December 2026.",
@@ -16,24 +15,69 @@
   "geo_basis": "headquarters",
   "actor": "",
   "attack": [],
-  "products": ["Siemens Industrial Edge Management Cloud", "Siemens Industrial Edge Management Pro V1", "Siemens Industrial Edge Management Pro V2", "Siemens Industrial Edge Management Virtual", "Keycloak"],
-  "cves": ["CVE-2026-127227"],
-  "tags": ["ot-ics", "identity"],
+  "products": [
+    "Siemens Industrial Edge Management Cloud",
+    "Siemens Industrial Edge Management Pro V1",
+    "Siemens Industrial Edge Management Pro V2",
+    "Siemens Industrial Edge Management Virtual",
+    "Keycloak"
+  ],
+  "cves": [
+    "CVE-2026-127227"
+  ],
+  "tags": [
+    "ot-ics",
+    "identity"
+  ],
   "summary": "Siemens advisory SSA-252411 reports an authentication bypass (CVE-2026-127227) in the Keycloak component of Industrial Edge Management. According to Siemens, a remote attacker with a valid brokered account can log in as any local user, including realm administrators, without that user's password or MFA. Siemens says the Cloud service is fixed, but no fix is yet available for Pro V1, Pro V2 and Virtual with an external identity provider configured.",
   "plain": "Siemens says a flaw lets someone with a valid account from an outside login provider sign in to Industrial Edge Management as another user, even an administrator. The Cloud service is fixed; Pro and Virtual have no fix yet.",
   "exec": "Siemens says its Industrial Edge Management Cloud service is fixed, but Pro and Virtual installations that use an external identity provider have no fix yet.",
   "action": "Siemens advises Pro and Virtual users to disable all external identity providers in the IEM realm, review users created or linked through them and sign out all active sessions; re-enable only after updating to a release with the confirmed fix.",
   "sources": [
-    {"name": "Siemens ProductCERT", "url": "https://cert-portal.siemens.com/productcert/html/ssa-252411.html", "published": "2027-01-01"},
-    {"name": "CVE Program", "url": "https://www.cve.org/CVERecord?id=CVE-2026-127227", "published": "2026-12-15"}
+    {
+      "name": "Siemens ProductCERT",
+      "url": "https://cert-portal.siemens.com/productcert/html/ssa-252411.html",
+      "published": "2027-01-01"
+    },
+    {
+      "name": "CVE Program",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-127227",
+      "published": "2026-12-15"
+    }
   ],
   "source_tier": "primary",
-  "validation": {"state": "corroborated", "checked_at": "2027-01-01T14:55:45Z", "note": "Primary source: Siemens ProductCERT advisory SSA-252411, read in this run; the CVE Program record lists the same Siemens products as affected. Two searches found no independent report of the Siemens advisory."},
-  "sectors": {"values": ["cross-sector"], "basis": "inferred"},
-  "surface": {"value": "ot-ics", "basis": "inferred"},
+  "validation": {
+    "state": "corroborated",
+    "checked_at": "2027-01-01T14:55:45Z",
+    "note": "Primary source: Siemens ProductCERT advisory SSA-252411, read in this run; the CVE Program record lists the same Siemens products as affected. Two searches found no independent report of the Siemens advisory."
+  },
+  "sectors": {
+    "values": [
+      "cross-sector"
+    ],
+    "basis": "inferred"
+  },
+  "surface": {
+    "value": "ot-ics",
+    "basis": "inferred"
+  },
   "links": [
-    {"to": "keycloak-brokering-auth-bypass-cve-2026-127227-2026-12", "rel": "same Keycloak flaw CVE-2026-127227", "url": "https://www.cve.org/CVERecord?id=CVE-2026-127227"}
+    {
+      "to": "keycloak-brokering-auth-bypass-cve-2026-127227-2026-12",
+      "rel": "same Keycloak flaw CVE-2026-127227",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-127227"
+    }
   ],
   "first_seen": "2027-01-01T14:55:45Z",
-  "updated_at": "2027-01-01T14:55:45Z"
+  "updated_at": "2027-01-01T14:55:45Z",
+  "review": {
+    "state": "passed",
+    "at": "2027-01-01T15:01:25Z",
+    "first_at": "2027-01-01T15:01:25Z",
+    "note": "Compared title, date, CVE id, affected products, Cloud fix and no-fix status for Pro and Virtual, and the workaround advice against Siemens SSA-252411 and the CVE Program record; sectors and surface fit; no-cve-meta flag is harmless as the CVE record exists",
+    "flags": [
+      "no-cve-meta"
+    ]
+  },
+  "qa_checked_at": "2027-01-01T15:01:25Z"
 }

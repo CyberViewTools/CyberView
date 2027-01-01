@@ -1,0 +1,55 @@
+{
+  "job": "followup",
+  "started_at": "2027-01-01T09:44:29Z",
+  "finished_at": "2027-01-01T09:44:52Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "Weaviate CVE-2026-162908 Google module apiEndpoint advisory 1.39.3",
+    "ScanWorkX Cloud Inventory vulnerability CVE-2026-113805 patch advisory"
+  ],
+  "pages_read": [
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-162908",
+      "title": "CVE Program record for CVE-2026-162908",
+      "used_in": "weaviate-google-module-ssrf-credential-leak-cve-2026-162908"
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-113805",
+      "title": "CVE Program record for CVE-2026-113805",
+      "used_in": "cloud-inventory-scanworkx-rapid7-cve-2026-113805-2026-12"
+    },
+    {
+      "url": "https://www.rapid7.com/blog/post/ve-cve-2026-113805-cve-2026-113806-cve-2026-113807-cloud-inventory-scanworkx",
+      "title": "Rapid7 disclosure of the ScanWorkX flaws",
+      "used_in": "cloud-inventory-scanworkx-rapid7-cve-2026-113805-2026-12"
+    }
+  ],
+  "added": [],
+  "updated": [],
+  "unchanged_checked": [
+    {
+      "id": "weaviate-google-module-ssrf-credential-leak-cve-2026-162908",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-162908"
+    },
+    {
+      "id": "cloud-inventory-scanworkx-rapid7-cve-2026-113805-2026-12",
+      "url": "https://www.rapid7.com/blog/post/ve-cve-2026-113805-cve-2026-113806-cve-2026-113807-cloud-inventory-scanworkx"
+    }
+  ],
+  "unfinished": [],
+  "skipped": [],
+  "open_leads": [
+    {
+      "title": "Weaviate 1.39.3 release notes",
+      "url": "https://github.com/weaviate/weaviate/releases/tag/v1.39.3",
+      "note": "Answered 403, so the vendor's own notes were not read. The CVE record links them.",
+      "priority": "low"
+    }
+  ],
+  "failed_sites": [
+    "https://github.com/weaviate/weaviate/releases/tag/v1.39.3 (403)"
+  ],
+  "notes": "Weaviate: CVE record still gives versions before 1.39.3; the search found no report or advisory for this CVE. ScanWorkX: Rapid7 post still last updated 22 December and still says to apply a patch; CVE record still lists no fixed version; neither page read reports exploitation in the wild. Story list showed no open non-claim stories. The worker guard refused one combined command because it contained node -v; the commands were rerun separately without it.",
+  "worker_role": "followup",
+  "worker_model": "sonnet"
+}

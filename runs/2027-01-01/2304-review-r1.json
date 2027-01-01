@@ -1,0 +1,33 @@
+{
+ "job": "review-r1",
+ "started_at": "2027-01-01T23:02:00Z",
+ "finished_at": "2027-01-01T23:04:09Z",
+ "model": "claude-sonnet-5-6",
+ "searches": [],
+ "reviewed": [
+  {"id": "privatbank-privat24-ddos-2026-12", "verdict": "passed", "note": "Matches the ZN.UA, dev.ua and h.ua pages."},
+  {"id": "animax-loyalty-provider-data-breach-2027-01", "verdict": "passed", "note": "Matches the Mediafax, Business24 and Spotmedia pages, including both evidence quotes."},
+  {"id": "garanti-bbva-customer-data-leak-claim-denial-2027-01", "verdict": "corrected", "note": "validation: source note said Onedio relayed the post's details; it gives only the record count."},
+  {"id": "report-uri-card-skimmer-fake-css-font-1-pixel-image-2026-12", "verdict": "passed", "note": "Matches the Gadget Review page."}
+ ],
+ "pages_read": [
+  {"url": "https://zn.ua/ECONOMICS/privatbank-podtverdil-fakt-krupnomasshtabnoj-kiberataki-ona-dlilas-bolee-trjokh-chasov.html", "title": "ZN.UA on the PrivatBank attack", "used_in": "privatbank-privat24-ddos-2026-12"},
+  {"url": "https://dev.ua/news/pryvatbank-zaznav-odniiei-z-naibilshykh-ddos-atak-u-2026-rotsi-1798722125", "title": "dev.ua on the PrivatBank DDoS", "used_in": "privatbank-privat24-ddos-2026-12"},
+  {"url": "https://h.ua/2026/12/31/privat24-ddos-ataka-31-grudnya-2026", "title": "h.ua on the Privat24 DDoS", "used_in": "privatbank-privat24-ddos-2026-12"},
+  {"url": "https://www.mediafax.ro/externe/datele-personale-ale-unor-clienti-animax-au-fost-compromise-avertismentul-transmis-de-companie-23868466", "title": "Mediafax on Animax", "used_in": "animax-loyalty-provider-data-breach-2027-01"},
+  {"url": "https://business24.ro/atac-cibernetic/animax-intra-lista-magazine-lovite-hackeri-1680609", "title": "Business24 on Animax", "used_in": "animax-loyalty-provider-data-breach-2027-01"},
+  {"url": "https://spotmedia.ro/stiri/eveniment/un-alt-lant-de-magazine-anunta-atac-cibernetic-hackerii-au-extras-datele-clientilor-animax", "title": "Spotmedia on Animax", "used_in": "animax-loyalty-provider-data-breach-2027-01"},
+  {"url": "https://www.sozcu.com.tr/garanti-bbva-dan-veri-sizintisi-iddialarina-yanit-p395500", "title": "Sözcü on the Garanti BBVA denial", "used_in": "garanti-bbva-customer-data-leak-claim-denial-2027-01"},
+  {"url": "https://onedio.com/haber/garanti-bbva-musteri-verilerinin-sizdirildigi-iddialarina-yanit-verdi-1407305", "title": "Onedio on the Garanti BBVA denial", "used_in": "garanti-bbva-customer-data-leak-claim-denial-2027-01"},
+  {"url": "https://www.aksiyon.com.tr/garanti-bbva-iddia-edilen-veri-sizintisini-yalanladi-424982", "title": "Aksiyon on the Garanti BBVA denial", "used_in": "garanti-bbva-customer-data-leak-claim-denial-2027-01"},
+  {"url": "https://www.gadgetreview.com/one-invisible-pixel-on-a-checkout-page-is-all-it-takes-to-trigger-a-credit-card-skimmer-steal-your-card", "title": "Gadget Review on the 1-pixel card skimmer", "used_in": "report-uri-card-skimmer-fake-css-font-1-pixel-image-2026-12"},
+  {"url": "https://blog.report-uri.com/the-skimmer-that-adds-a-card-form-to-checkouts-that-never-ask-for-a-card/", "title": "Report URI blog on a different skimmer kit", "used_in": ""},
+  {"url": "https://www.tomshardware.com/tech-industry/cyber-security/malicious-1-pixel-image-on-checkout-page-triggers-credit-card-skimmer-disguised-javascript-steals-details-while-allowing-the-purchase-to-go-through", "title": "Tom's Hardware (article body did not load)", "used_in": ""}
+ ],
+ "added": [],
+ "updated": ["garanti-bbva-customer-data-leak-claim-denial-2027-01"],
+ "skipped": [],
+ "open_leads": [],
+ "failed_sites": [],
+ "notes": "All pages were read through WebFetch, which returns summaries and short quotes. The Onedio page showed no publication day in that output; its stored 'published' value was left as it was. The Report URI blog post read is about a different skimmer kit. build --check passed with 321 hygiene warnings, mostly on other events."
+}

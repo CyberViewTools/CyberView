@@ -1,0 +1,35 @@
+{
+  "job": "review-r1",
+  "started_at": "2027-01-01T22:50:00Z",
+  "finished_at": "2027-01-01T22:55:30Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [],
+  "reviewed": [
+    {"id": "gpac-mpeg4-form-out-of-bounds-read-cve-2026-163795-163796-2027-01", "verdict": "passed", "note": "Compared with both CVE Program records (read at cveawg.mitre.org, the same records the cited cve.org pages show)."},
+    {"id": "apache-kyuubi-ldap-access-restriction-bypass-cve-2026-86266-2027-01", "verdict": "corrected", "note": "stronger than the source: removed an unsupported description of Kyuubi from plain."},
+    {"id": "debian-dsa-6744-1-exiftool-code-execution-2027-01", "verdict": "corrected", "note": "place: removed 0,0 coordinates and Unknown country and place. Not a duplicate of the GitLab ExifTool event."},
+    {"id": "claim-wasp-lists-axa-sigorta-2027-01", "verdict": "corrected", "note": "stronger than the source: title no longer says Wasp listed the company; evidence quote made word for word."}
+  ],
+  "pages_read": [
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-163795", "title": "CVE Program record CVE-2026-163795", "used_in": "gpac-mpeg4-form-out-of-bounds-read-cve-2026-163795-163796-2027-01"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-163796", "title": "CVE Program record CVE-2026-163796", "used_in": "gpac-mpeg4-form-out-of-bounds-read-cve-2026-163795-163796-2027-01"},
+    {"url": "https://seclists.org/oss-sec/2027/q1/1", "title": "CVE-2026-86266 Apache Kyuubi advisory", "used_in": "apache-kyuubi-ldap-access-restriction-bypass-cve-2026-86266-2027-01"},
+    {"url": "https://lists.debian.org/debian-security-announce/2027/msg00001.html", "title": "DSA-6744-1", "used_in": "debian-dsa-6744-1-exiftool-code-execution-2027-01"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-151084", "title": "CVE Program record CVE-2026-151084", "used_in": "debian-dsa-6744-1-exiftool-code-execution-2027-01"},
+    {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-7580", "title": "CVE Program record CVE-2026-7580", "used_in": "debian-dsa-6744-1-exiftool-code-execution-2027-01"},
+    {"url": "https://www.dexpose.io/wasp-ransomware-targets-axa-sigorta-in-turkey/", "title": "Wasp Ransomware Targets AXA Sigorta in Turkey", "used_in": "claim-wasp-lists-axa-sigorta-2027-01"}
+  ],
+  "added": [],
+  "updated": [
+    "apache-kyuubi-ldap-access-restriction-bypass-cve-2026-86266-2027-01",
+    "debian-dsa-6744-1-exiftool-code-execution-2027-01",
+    "claim-wasp-lists-axa-sigorta-2027-01"
+  ],
+  "skipped": [],
+  "open_leads": [
+    {"title": "Build check fails: date-after-seen", "url": "", "note": "data/events/2026-12/microsoft-ends-thallium-court-monitor-request-2026-12.json has date 2026-12-30, after it was first seen on 2026-12-23. Not assigned to this reviewer, not changed.", "priority": "high"},
+    {"title": "Build check fails: listing-source", "url": "https://plugins.trac.wordpress.org/log/translatepress-multilingual/tags/3.4.4", "note": "data/events/2027-01/translatepress-password-reset-link-disclosure-cve-2026-156503-2027-01.json cites a tag listing page. Not assigned to this reviewer, not changed.", "priority": "high"}
+  ],
+  "failed_sites": [],
+  "notes": "node scripts/build.mjs --check did NOT pass: 2 errors, both in events outside this assignment (see open_leads). The four assigned events have no validation errors; the Debian event keeps a possible-duplicate warning that was judged not a duplicate. The worker guard refused two first commands that used a shell loop with variables; the listed scripts were then run as plain single commands."
+}

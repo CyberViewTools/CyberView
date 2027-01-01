@@ -1,0 +1,25 @@
+{
+ "job": "review-r2",
+ "started_at": "2027-01-01T22:50:00Z",
+ "finished_at": "2027-01-01T22:56:00Z",
+ "model": "claude-sonnet-5-6",
+ "reviewed": [
+  {"id": "d-link-dap-1360-cve-2026-163799-webupg-command-injection-2027-01", "verdict": "passed", "note": "Matches both CVE records and the D-Link notice. The possible-duplicate flag (D-Link DCS cameras) is a different product and CVE."},
+  {"id": "translatepress-password-reset-link-disclosure-cve-2026-156503-2027-01", "verdict": "corrected", "note": "Source: added the WordPress.org changeset page behind the 22 December tag date in date_note. Possible-duplicate is a different flaw (CVE-2026-158768); 400,000+ is the page's own wording; the plugin directory page gives no publication day."},
+  {"id": "nocobase-targetcollection-cve-2026-163905-authorization-bypass-2027-01", "verdict": "passed", "note": "Matches the VulnCheck advisory and the CVE Program record."}
+ ],
+ "pages_read": [
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-163799", "used_in": "d-link-dap-1360-cve-2026-163799-webupg-command-injection-2027-01"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-163800", "used_in": "d-link-dap-1360-cve-2026-163799-webupg-command-injection-2027-01"},
+  {"url": "https://supportannouncement.us.dlink.com/security/publication.aspx?name=SAP10451", "used_in": "d-link-dap-1360-cve-2026-163799-webupg-command-injection-2027-01"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-156503", "used_in": "translatepress-password-reset-link-disclosure-cve-2026-156503-2027-01"},
+  {"url": "https://wordpress.org/plugins/translatepress-multilingual/", "used_in": "translatepress-password-reset-link-disclosure-cve-2026-156503-2027-01"},
+  {"url": "https://plugins.trac.wordpress.org/log/translatepress-multilingual/tags/3.4.4", "used_in": ""},
+  {"url": "https://plugins.trac.wordpress.org/changeset/3885244/translatepress-multilingual", "used_in": "translatepress-password-reset-link-disclosure-cve-2026-156503-2027-01"},
+  {"url": "https://www.vulncheck.com/advisories/CVE-2026-163905", "used_in": "nocobase-targetcollection-cve-2026-163905-authorization-bypass-2027-01"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-163905", "used_in": "nocobase-targetcollection-cve-2026-163905-authorization-bypass-2027-01"}
+ ],
+ "open_leads": [],
+ "failed_sites": [],
+ "notes": "The worker guard refused one shell loop (variable expansion inside double quotes); the same listed scripts were then run as separate plain commands. The CVE records were read through the CVE Program API. The TranslatePress repository log URL was first added as a source, rejected by the build as a listing page, and replaced with the changeset page. build.mjs --check passed."
+}

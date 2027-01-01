@@ -1,0 +1,72 @@
+{
+  "job": "sweep-r4",
+  "started_at": "2027-01-01T12:11:03Z",
+  "finished_at": "2027-01-01T12:12:22Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "Carrington Colleges data breach Osiris ransomware statement",
+    "Carrington College cybersecurity incident notice students 2026",
+    "DirtyWrap Android kernel exploit CVE-2026-99235 CVE-2026-97935 root",
+    "DirtyWrap Linux kernel histogram use-after-free exploit github advisory Android"
+  ],
+  "pages_read": [
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-99235",
+      "title": "CVE-2026-99235 record",
+      "used_in": ""
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-97935",
+      "title": "CVE-2026-97935 record",
+      "used_in": ""
+    },
+    {
+      "url": "https://www.dexpose.io/osiris2026-breaches-carrington-colleges-group/",
+      "title": "Osiris2026 Breaches Carrington Colleges Group",
+      "used_in": "carrington-college-osiris-claim-2027-01"
+    },
+    {
+      "url": "https://www.ransomware.live/id/Q2FycmluZ3RvbiBDb2xsZWdlcyBHcm91cEBvc2lyaXM=",
+      "title": "ransomware.live: Carrington Colleges Group, osiris",
+      "used_in": "carrington-college-osiris-claim-2027-01"
+    },
+    {
+      "url": "https://carrington.edu/",
+      "title": "Carrington College front page (checked for a notice; none shown)",
+      "used_in": ""
+    },
+    {
+      "url": "https://www.dexpose.io/anubis-ransomware-strikes-fpm-heat-treating/",
+      "title": "Anubis Ransomware Strikes FPM Heat Treating",
+      "used_in": ""
+    }
+  ],
+  "added": [
+    "carrington-college-osiris-claim-2027-01"
+  ],
+  "updated": [],
+  "skipped": [
+    {
+      "title": "DirtyWrap Android kernel exploit and root privilege escalation toolkit",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-99235",
+      "reason": "could not confirm: only Vulners and Sploitus repository listings, which refuse automated readers; the CVE records read mention no public exploit or exploitation"
+    },
+    {
+      "title": "FPM Heat Treating (Anubis claim)",
+      "url": "https://www.dexpose.io/anubis-ransomware-strikes-fpm-heat-treating/",
+      "reason": "leak-site claim only against a company not shown to be of public importance"
+    }
+  ],
+  "open_leads": [
+    {
+      "title": "13f47312 DirtyWrap Android kernel exploit toolkit (CVE-2026-99235, CVE-2026-97935)",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-99235",
+      "note": "Could not confirm public exploit code from a readable page. Check for a vendor advisory or independent report. The kTLS Dirty Wrap flaw (CVE-2026-145930) is a different CVE, already on file.",
+      "priority": 2
+    }
+  ],
+  "failed_sites": [],
+  "notes": "All 3 assigned stories closed. The worker guard refused one combined Bash call because it included 'cat docs/schema.md' (cat is not allowed); it was not retried another way. Vulners and Sploitus were not opened, per the rules. build.mjs --check passed (7739 events valid); its warnings shown did not name this run's event.",
+  "worker_role": "researcher-deep",
+  "worker_model": "sonnet"
+}

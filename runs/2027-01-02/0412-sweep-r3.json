@@ -1,0 +1,50 @@
+{
+  "job": "sweep-r3",
+  "started_at": "2027-01-02T04:12:30Z",
+  "finished_at": "2027-01-02T04:14:53Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "Cesanta Mongoose 7.22 vulnerability CVE-2026-52068 ICMPv6 advisory",
+    "Dopamine jailbreak iOS 19 support release opa334 December 2026"
+  ],
+  "pages_read": [
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-52068",
+      "title": "CVE Program record CVE-2026-52068",
+      "used_in": "cesanta-mongoose-before-7-22-tls-tcpip-dns-flaws-2027-01"
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-52070",
+      "title": "CVE Program record CVE-2026-52070",
+      "used_in": "cesanta-mongoose-before-7-22-tls-tcpip-dns-flaws-2027-01"
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-163810",
+      "title": "CVE Program record CVE-2026-163810",
+      "used_in": ""
+    }
+  ],
+  "added": [],
+  "updated": [
+    "cesanta-mongoose-before-7-22-tls-tcpip-dns-flaws-2027-01"
+  ],
+  "skipped": [
+    {
+      "title": "CVE-2026-163810 deic-dk importer 1.0 file inclusion",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-163810",
+      "reason": "medium-rated flaw in a niche app; no sign of wide use or exploitation (the record does say an exploit is public)"
+    },
+    {
+      "title": "Dopamine jailbreak for iOS 15 through 19",
+      "url": "https://github.com/opa334/Dopamine",
+      "reason": "exploit-database reposts of an existing jailbreak; newest release found by search is from August 2026, older than the map window (release page not read)"
+    }
+  ],
+  "open_leads": [],
+  "failed_sites": [
+    "github.com/opa334/Dopamine/releases (403)"
+  ],
+  "notes": "The worker guard refused one command that wrote a helper script to /tmp by redirection; the event was edited with the file editor instead. While this run was finishing, the Mongoose record on disk also gained CVE-2026-52063 from another writer; that change was left as found and was not checked by this researcher.",
+  "worker_role": "researcher-deep",
+  "worker_model": "sonnet"
+}

@@ -1,0 +1,70 @@
+{
+  "job": "sweep-r2",
+  "started_at": "2027-01-02T04:12:59Z",
+  "finished_at": "2027-01-02T04:14:12Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "Qualcomm TrustZone keymaster exploit ROP gadget discovery toolkit GitHub",
+    "\"Qualcomm TrustZone\" keymaster exploit toolkit 2026 2027 proof of concept released QSEE",
+    "action_policy 0.7.10 security fix object_id rule cache key incorrect authorization CVE-2026-163994",
+    "palkan action_policy Ruby gem security advisory upgrade 0.7.10"
+  ],
+  "pages_read": [
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-163809",
+      "title": "CVE record CVE-2026-163809",
+      "used_in": ""
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-163994",
+      "title": "CVE record CVE-2026-163994",
+      "used_in": "action-policy-cache-authorization-cve-2026-163994-2026-12"
+    },
+    {
+      "url": "https://www.vulncheck.com/advisories/CVE-2026-163994",
+      "title": "action_policy 0.7.7 before 0.7.10 Incorrect Authorization via object_id Rule Cache Keys",
+      "used_in": "action-policy-cache-authorization-cve-2026-163994-2026-12"
+    },
+    {
+      "url": "https://rubygems.org/gems/action_policy/versions/0.7.10",
+      "title": "action_policy 0.7.10",
+      "used_in": "action-policy-cache-authorization-cve-2026-163994-2026-12"
+    },
+    {
+      "url": "https://rubygems.org/gems/action_policy",
+      "title": "action_policy on RubyGems",
+      "used_in": ""
+    }
+  ],
+  "added": [
+    "action-policy-cache-authorization-cve-2026-163994-2026-12"
+  ],
+  "updated": [],
+  "skipped": [
+    {
+      "title": "CVE-2026-163809 / CVE-2026-163808 deic-dk Nextcloud/ownCloud apps command injection (user_saml, user_group_admin)",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-163809",
+      "reason": "obscure plugin; the CVE record says the only known service running these apps has been retired and reports no exploitation, so no wide use for defenders"
+    },
+    {
+      "title": "Qualcomm TrustZone keymaster exploit and ROP gadget discovery toolkit",
+      "url": "https://sploitus.com/exploit?id=44686BAE-B1B1-55FE-A85C-14E19E5E8241",
+      "reason": "could not confirm: only vulners.com and sploitus.com entries, which refuse automated readers; two searches found no page about this toolkit"
+    }
+  ],
+  "open_leads": [
+    {
+      "title": "4bae82a0 Qualcomm TrustZone keymaster exploit and ROP gadget discovery toolkit",
+      "url": "https://sploitus.com/exploit?id=44686BAE-B1B1-55FE-A85C-14E19E5E8241",
+      "note": "could not confirm: no readable source",
+      "priority": "low"
+    }
+  ],
+  "failed_sites": [
+    "https://github.com/deic-dk/user_saml/issues/4 (403)",
+    "https://github.com/palkan/action_policy/blob/master/CHANGELOG.md (403)"
+  ],
+  "notes": "Worker guard refused one compound Bash call that included 'ls'; not retried with another listing method. The fuse.mjs done for 4bae82a0 in that call was run again on its own. CVE record for CVE-2026-163808 was not opened. No untrusted-text instructions seen.",
+  "worker_role": "researcher-deep",
+  "worker_model": "sonnet"
+}

@@ -6,7 +6,10 @@
     "CVE-2026-52062",
     "CVE-2026-52057",
     "CVE-2026-52049",
-    "CVE-2026-52064"
+    "CVE-2026-52064",
+    "CVE-2026-52068",
+    "CVE-2026-52070",
+    "CVE-2026-52063"
   ],
   "products": [
     "Cesanta Mongoose"
@@ -15,12 +18,12 @@
   "status": "developing",
   "source_tier": "primary",
   "first_seen": "2027-01-02T02:34:54Z",
-  "updated_at": "2027-01-02T02:39:37Z",
+  "updated_at": "2027-01-02T04:13:55Z",
   "pin_type": "none",
   "validation": {
     "state": "single_source",
     "checked_at": "2027-01-02T02:34:54Z",
-    "note": "Flaws taken from the CVE Program records only. Cesanta's 7.22 release page on GitHub answered 403 and was not read; two searches found no second source that was read for these five CVEs."
+    "note": "Flaws taken from the CVE Program records only. Cesanta's 7.22 release page on GitHub answered 403 and was not read; searches found no second source that was read for these CVEs."
   },
   "surface": {
     "value": "unknown",
@@ -42,10 +45,10 @@
   "lat": null,
   "lng": null,
   "geo_basis": "software library; no location stated",
-  "title": "Cesanta Mongoose before 7.22 has TLS, TCP/IP and DNS flaws, CVE records say",
-  "summary": "CVE Program records say Cesanta Mongoose before 7.22 has several flaws. Its builtin TLS stack allows server impersonation (about 1/256 probability per attempt) or crashes from crafted certificates. A network-adjacent spoofed IPv6 Router Advertisement can cause a heap overflow, potentially leading to code execution on embedded targets. Sequential DNS IDs could let spoofed responses inject forged answers, and many TCP connections can crash builds using epoll or poll.",
-  "plain": "Flaws in Cesanta Mongoose before 7.22 could let attackers pose as a trusted server, forge DNS answers or crash it.",
-  "exec": "CVE records list TLS, network and DNS flaws in Cesanta Mongoose versions before 7.22.",
+  "title": "Cesanta Mongoose before 7.22 has TLS, TCP/IP, DNS and Wi-Fi driver flaws, CVE records say",
+  "summary": "CVE Program records say Cesanta Mongoose before 7.22's TLS stack allows server impersonation (about 1/256 probability per attempt) or certificate crashes. A spoofed network-adjacent IPv6 Router Advertisement, or a CYW Wi-Fi password exceeding 64 bytes, can overflow buffers, possibly allowing code execution on embedded targets. Adjacent attackers' crafted ICMPv6 messages trigger out-of-bounds reads. Sequential DNS IDs could let spoofers forge answers, and many TCP connections can crash epoll or poll builds.",
+  "plain": "Flaws in Cesanta Mongoose before 7.22 could let attackers pose as a trusted server, forge DNS answers, crash it or possibly run code on devices.",
+  "exec": "CVE records list TLS, network, DNS and Wi-Fi driver flaws in Cesanta Mongoose versions before 7.22.",
   "action": "General advice: if your products or firmware embed Mongoose, upgrade to 7.22 or later; the CVE records list versions before 7.22 as affected.",
   "tags": [],
   "sources": [
@@ -78,6 +81,24 @@
       "url": "https://www.cve.org/CVERecord?id=CVE-2026-52064",
       "published": "2027-01-02",
       "read_depth": "full"
+    },
+    {
+      "name": "CVE Program (CVE-2026-52068)",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-52068",
+      "published": "2027-01-02",
+      "read_depth": "full"
+    },
+    {
+      "name": "CVE Program (CVE-2026-52070)",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-52070",
+      "published": "2027-01-02",
+      "read_depth": "full"
+    },
+    {
+      "name": "CVE Program (CVE-2026-52063)",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-52063",
+      "published": "2027-01-02",
+      "read_depth": "full"
     }
   ],
   "evidence": [
@@ -92,6 +113,10 @@
     {
       "url": "https://www.cve.org/CVERecord?id=CVE-2026-52064",
       "quote": "Cesanta Mongoose before 7.22 uses sequential DNS transaction IDs for concurrent DNS requests."
+    },
+    {
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-52063",
+      "quote": "A Wi-Fi password exceeding 64 bytes overflows a 68-byte stack buffer via an unchecked memcpy."
     }
   ],
   "cve_meta": [
@@ -126,6 +151,27 @@
     {
       "id": "CVE-2026-52064",
       "cvss": 5.3,
+      "epss": null,
+      "kev": false,
+      "kev_due": ""
+    },
+    {
+      "id": "CVE-2026-52068",
+      "cvss": 6.5,
+      "epss": null,
+      "kev": false,
+      "kev_due": ""
+    },
+    {
+      "id": "CVE-2026-52070",
+      "cvss": 3.1,
+      "epss": null,
+      "kev": false,
+      "kev_due": ""
+    },
+    {
+      "id": "CVE-2026-52063",
+      "cvss": 5.6,
       "epss": null,
       "kev": false,
       "kev_due": ""

@@ -1,5 +1,4 @@
 {
-  "id": "shim-15-7-secure-boot-bypass-researcher-claim-2027-01",
   "title": "Researcher claims shim 15.7 and later can be used to bypass UEFI Secure Boot",
   "date": "2027-01-02",
   "date_note": "Day of the oss-security post; the post gives no earlier discovery date.",
@@ -9,23 +8,57 @@
   "org": "shim",
   "pin_type": "none",
   "summary": "Radek Pilar claimed in a post to the oss-security list that shim 15.7 and later can be used to bypass UEFI Secure Boot, and linked to instructions. The post says the attack needs root or Administrator access on a system not booted using shim, and affects setups using standard Microsoft-signed keys. Setups with custom Secure Boot keys are mostly not vulnerable unless they also sign a shim binary, Pilar writes.",
-  "plain": "A researcher says a common piece of startup software can be used to get around a computer's Secure Boot protection, if the attacker already has full administrator control. This is not yet confirmed.",
+  "plain": "A researcher says a piece of startup software called shim can be used to get around a computer's Secure Boot protection, if the attacker already has full administrator control. This is not yet confirmed.",
   "exec": "An unconfirmed researcher claim of a Secure Boot bypass; according to the post, an attacker first needs root or Administrator access.",
   "action": "General advice: limit root and Administrator access, and follow your operating system vendor's advisories about shim and Secure Boot.",
   "attack": [],
-  "products": ["shim"],
+  "products": [
+    "shim"
+  ],
   "tags": [],
   "cves": [],
-  "sectors": { "values": ["cross-sector"], "basis": "inferred" },
-  "surface": { "value": "endpoint", "basis": "inferred" },
+  "sectors": {
+    "values": [
+      "cross-sector"
+    ],
+    "basis": "inferred"
+  },
+  "surface": {
+    "value": "endpoint",
+    "basis": "inferred"
+  },
   "sources": [
-    { "name": "oss-security", "url": "https://seclists.org/oss-sec/2027/q1/10", "published": "2027-01-02" }
+    {
+      "name": "oss-security",
+      "url": "https://seclists.org/oss-sec/2027/q1/10",
+      "published": "2027-01-02"
+    }
   ],
   "evidence": [
-    { "url": "https://seclists.org/oss-sec/2027/q1/10", "quote": "Secureboot bypass using shim >=15.7" }
+    {
+      "url": "https://seclists.org/oss-sec/2027/q1/10",
+      "quote": "Secureboot bypass using shim >=15.7"
+    }
   ],
   "source_tier": "established",
-  "validation": { "state": "unconfirmed_claim", "checked_at": "2027-01-02T08:23:26Z", "note": "One researcher's post; two searches found no second source or vendor statement. The linked instructions page did not load." },
+  "validation": {
+    "state": "unconfirmed_claim",
+    "checked_at": "2027-01-02T08:23:26Z",
+    "note": "One researcher's post; two searches found no second source or vendor statement. The linked instructions page did not load."
+  },
   "first_seen": "2027-01-02T08:23:26Z",
-  "updated_at": "2027-01-02T08:23:26Z"
+  "updated_at": "2027-01-02T08:30:47Z",
+  "review": {
+    "state": "corrected",
+    "at": "2027-01-02T08:30:59Z",
+    "first_at": "2027-01-02T08:30:59Z",
+    "note": "Stronger than the source: plain called shim a common piece of software, which the post read does not say; it now names shim. Checked claim, conditions and date against the oss-security post.",
+    "flags": [],
+    "categories": [
+      "overstated",
+      "unsourced",
+      "misstated"
+    ]
+  },
+  "qa_checked_at": "2027-01-02T08:30:59Z"
 }

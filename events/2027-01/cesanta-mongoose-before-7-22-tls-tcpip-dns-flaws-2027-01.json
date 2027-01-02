@@ -23,7 +23,7 @@
   "status": "developing",
   "source_tier": "primary",
   "first_seen": "2027-01-02T02:34:54Z",
-  "updated_at": "2027-01-02T05:22:57Z",
+  "updated_at": "2027-01-02T05:29:08Z",
   "pin_type": "none",
   "validation": {
     "state": "single_source",
@@ -51,7 +51,7 @@
   "lng": null,
   "geo_basis": "software library; no location stated",
   "title": "Cesanta Mongoose before 7.22 has TLS, TCP/IP, DNS and driver flaws, CVE records say",
-  "summary": "CVE records say Cesanta Mongoose before 7.22 has TLS flaws allowing server impersonation (about 1/256 probability per attempt), crashes or, without hardware RNG or /dev/urandom, session decryption. A spoofed adjacent IPv6 advertisement or CYW Wi-Fi password exceeding 64 bytes can overflow buffers, possibly allowing code execution. Others include ICMPv6 out-of-bounds reads, sequential DNS IDs, TCP-connection crashes, CYW SDIO/SPI out-of-bounds writes, a Windows directory-listing overflow and an RW612 Ethernet stall.",
+  "summary": "CVE records say Cesanta Mongoose before 7.22 has TLS flaws allowing server impersonation (about 1/256 probability per attempt), crashes or, with MbedTLS and no hardware RNG or /dev/urandom, session decryption. A spoofed adjacent IPv6 advertisement or CYW Wi-Fi password exceeding 64 bytes can overflow buffers, possibly allowing code execution. Others include ICMPv6 out-of-bounds reads, sequential DNS IDs, TCP-connection crashes, CYW SDIO/SPI out-of-bounds writes, a Windows directory-listing overflow and an RW612 Ethernet stall.",
   "plain": "Flaws in Cesanta Mongoose before 7.22 could let attackers pose as a trusted server, decrypt sessions, forge DNS answers, crash it or possibly run code on devices.",
   "exec": "CVE records list TLS, network, DNS, Wi-Fi and Ethernet driver flaws in Cesanta Mongoose versions before 7.22.",
   "action": "General advice: if your products or firmware embed Mongoose, upgrade to 7.22 or later; the CVE records list versions before 7.22 as affected.",
@@ -220,7 +220,7 @@
     },
     {
       "id": "CVE-2026-52076",
-      "cvss": 7.0,
+      "cvss": 7,
       "epss": null,
       "kev": false,
       "kev_due": ""
@@ -248,11 +248,14 @@
     }
   ],
   "review": {
-    "state": "passed",
-    "at": "2027-01-02T04:22:05Z",
+    "state": "corrected",
+    "at": "2027-01-02T05:29:52Z",
     "first_at": "2027-01-02T02:39:47Z",
-    "note": "Read all eight CVE records: versions before 7.22, each flaw and its conditions, 1/256 and 64-byte figures, evidence quotes, publication date and severity match the event.",
-    "flags": []
+    "note": "stronger than the source: session decryption from weak randomness now says it applies to the MbedTLS backend. All 13 CVE records read for versions, flaws, conditions, publication date and severity.",
+    "flags": [],
+    "categories": [
+      "overstated"
+    ]
   },
-  "qa_checked_at": "2027-01-02T04:22:05Z"
+  "qa_checked_at": "2027-01-02T05:29:52Z"
 }

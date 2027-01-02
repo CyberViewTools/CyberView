@@ -1,0 +1,28 @@
+{
+ "job": "review-r1",
+ "started_at": "2027-01-02T10:13:20Z",
+ "finished_at": "2027-01-02T10:16:05Z",
+ "model": "claude-sonnet-5-6",
+ "searches": [],
+ "reviewed": [
+  {"id": "hostapd-8021x-mic-stack-overflow-cve-2027-26740", "verdict": "corrected", "note": "Surface value identity changed to edge-appliance."},
+  {"id": "trendnet-tew-751dr-cve-2026-163818-fatlady-missing-authentication-2027-01", "verdict": "passed", "note": "Matches the CVE Program record."},
+  {"id": "postgis-topology-sql-injection-cve-2026-163904-2027-01", "verdict": "corrected", "note": "Stronger than the source: added that a superuser must call the functions."}
+ ],
+ "pages_read": [
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2027-26740", "title": "CVE-2027-26740 record", "used_in": "hostapd-8021x-mic-stack-overflow-cve-2027-26740"},
+  {"url": "https://www.vulncheck.com/advisories/CVE-2027-26740", "title": "VulnCheck advisory CVE-2027-26740", "used_in": "hostapd-8021x-mic-stack-overflow-cve-2027-26740"},
+  {"url": "https://security-tracker.debian.org/tracker/CVE-2027-26740", "title": "Debian tracker CVE-2027-26740", "used_in": "hostapd-8021x-mic-stack-overflow-cve-2027-26740"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-163818", "title": "CVE-2026-163818 record", "used_in": "trendnet-tew-751dr-cve-2026-163818-fatlady-missing-authentication-2027-01"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-163904", "title": "CVE-2026-163904 record", "used_in": "postgis-topology-sql-injection-cve-2026-163904-2027-01"},
+  {"url": "https://www.vulncheck.com/advisories/CVE-2026-163904", "title": "VulnCheck advisory CVE-2026-163904", "used_in": "postgis-topology-sql-injection-cve-2026-163904-2027-01"},
+  {"url": "https://postgis.net/2026/12/PostGIS-Patch-Releases/", "title": "PostGIS Patch Releases", "used_in": "postgis-topology-sql-injection-cve-2026-163904-2027-01"},
+  {"url": "https://postgis.net/docs/manual-3.6/release_notes.html", "title": "PostGIS 3.6 release notes", "used_in": ""}
+ ],
+ "added": [],
+ "updated": ["hostapd-8021x-mic-stack-overflow-cve-2027-26740", "postgis-topology-sql-injection-cve-2026-163904-2027-01"],
+ "skipped": [],
+ "open_leads": [],
+ "failed_sites": ["github.com (403 on the PostGIS patch commit; not retried)"],
+ "notes": "One worker-guard refusal: the first command used a shell loop with variables; the commands were then run one by one. The www.cve.org page for CVE-2026-163904 loaded without content, so the same record was read from cveawg.mitre.org."
+}

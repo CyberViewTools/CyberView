@@ -1,27 +1,43 @@
 {
- "generated_at": "2027-01-01T11:14:00Z",
+ "generated_at": "2027-01-02T11:14:00Z",
  "items": [
+  {
+   "event_id": "lithuania-viisp-e-government-gateway-intrusion-2026-12",
+   "basis": "stated",
+   "direct": ["Lithuania's State Digital Solutions Agency says data of 2.9 million individual and company users was taken from the Electronic Government Gateway, including names and personal codes (stated)."],
+   "downstream": ["The national cyber alert is going to its highest level and experts will review state IT systems, 15min reports (stated).", "Residents are warned that leaked data could bring more fraud (stated).", "Services that accept a personal code as proof of identity become easier to abuse (inferred)."],
+   "watch_for": ["Confirmation of whether bank account numbers, phone numbers and emails were taken", "Calls or messages that quote a personal code"],
+   "who_should_care": ["People and companies that have used Lithuania's state e-services", "Banks and employers that check identity by personal code", "Agencies elsewhere that give partners direct connections"]
+  },
   {
    "event_id": "foxit-admin-console-cyberattack-2026-12",
    "basis": "stated",
-   "direct": ["Foxit says attackers used a flaw in its Admin Console to access some customers' single sign-on credentials and Microsoft Entra ID client secrets (stated)."],
-   "downstream": ["Huntress reported 591 sign-ins with client secrets to Foxit apps in 100 tenants within 16 minutes on Dec 31, The Hacker News reports (stated).", "Foxit's hotfix does not revoke credentials that already exist (stated).", "Secrets that are not replaced could keep customer directories open to attackers (inferred)."],
-   "watch_for": ["Sign-ins by Foxit apps in Microsoft Entra ID from unfamiliar addresses", "Foxit naming which customers were affected"],
-   "who_should_care": ["Organizations that connected Foxit to single sign-on or Microsoft Entra ID", "Service providers that manage those tenants"]
+   "direct": ["Foxit says sign-on configuration for about 11,000 customer organizations may have been accessed, and the incident is not yet fully contained (stated)."],
+   "downstream": ["An estimated 4,500 to 5,000 organizations may have had identity provider credentials exposed (stated).", "At least 114 reported actual or attempted unauthorized use of credentials (stated).", "Secrets that are not replaced could keep customer directories open to attackers (inferred)."],
+   "watch_for": ["Sign-ins by Foxit apps in your identity provider from unfamiliar addresses", "Further Foxit updates on affected services and customers"],
+   "who_should_care": ["Organizations that connected Foxit to single sign-on or Microsoft Entra ID", "Foxit eSign users", "Service providers that manage those systems"]
+  },
+  {
+   "event_id": "cse-italy-banks-online-services-shutdown-2026-12",
+   "basis": "stated",
+   "direct": ["CSE, which connects 223 Italian banks, closed internet-facing services from Dec 31 until 07:00 on Jan 4 as a precaution (stated)."],
+   "downstream": ["Banks including Banca Generali suspended online services, Euronews reports (stated).", "Customers may find branches and phone lines busy when services return on Monday (inferred).", "Fake messages offering to restore access are likely to find an audience (inferred)."],
+   "watch_for": ["Services returning on time on Jan 4", "Any change to CSE's statement that no data or money was stolen"],
+   "who_should_care": ["Customers of Italian banks that use CSE", "Businesses with payments due in the first days of January", "Banks that share an IT provider"]
   },
   {
    "event_id": "virginia-dss-cyberattack-snap-ebt-information-2026-12",
    "basis": "stated",
    "direct": ["Virginia's Department of Social Services says a cyberattack accessed food assistance (SNAP) EBT card information and some personal information (stated)."],
    "downstream": ["January TANF cash assistance will be issued one day late (stated).", "The governor declared a 45-day cyber emergency (stated).", "Stolen card details could be used to drain food benefits (inferred)."],
-   "watch_for": ["The department saying which records were accessed", "Calls, texts or emails asking for an EBT card number or PIN"],
+   "watch_for": ["The department saying how many people are affected", "Calls, texts or emails asking for an EBT card number or PIN"],
    "who_should_care": ["Virginians who receive SNAP or TANF", "Other states' benefit agencies and their vendors"]
   },
   {
    "event_id": "us-state-unemployment-portals-offline-cyberattacks-2026-12",
    "basis": "stated",
-   "direct": ["AP reported in December that attacks hit unemployment systems in at least 17 US states, and some took their portals offline (stated)."],
-   "downstream": ["Around a dozen and a half states have had to stop or curtail new claims, Reuters reports (stated).", "National jobless claims figures are harder to read as a result, according to Reuters (stated).", "People laid off over the holidays may wait longer for a first payment (inferred)."],
+   "direct": ["AP reported in December that attacks hit unemployment systems in at least 17 US states, and at least 7 took portals offline (stated)."],
+   "downstream": ["Around a dozen and a half states have had to stop or curtail new filings, Reuters reports (stated).", "National jobless claims figures are harder to read as a result, according to Reuters (stated).", "People laid off over the holidays may wait longer for a first payment (inferred)."],
    "watch_for": ["Maryland and Texas, still offline on Dec 31 according to Al Jazeera, restoring service", "A jump in claims when states clear their backlogs"],
    "who_should_care": ["People who need to file a claim", "State labour agencies", "Anyone who relies on US labour market data"]
   },
@@ -29,25 +45,17 @@
    "event_id": "ns-ubeeo-job-applicant-data-breach-2026-12",
    "basis": "stated",
    "direct": ["A breach at recruitment supplier Ubeeo affected tens of thousands of NS applicants and interested people, the Dutch rail company says (stated)."],
-   "downstream": ["Dutch police cannot take job applications for now (stated).", "Albert Heijn, KVK and Odido are also affected or have cut links, NOS and others report (stated).", "Applicants may get fake job offers that quote a real application (inferred)."],
+   "downstream": ["Dutch police cannot take job applications for now (stated).", "Albert Heijn and KVK report people affected, and Odido cut its links, NOS reports (stated).", "Applicants may get fake job offers that quote a real application (inferred)."],
    "watch_for": ["More employers naming Ubeeo", "Publication of applicants' data after the ransom demand"],
    "who_should_care": ["Employers that recruit through Ubeeo", "People who applied for a job at its clients"]
   },
   {
-   "event_id": "commsec-au10tix-identity-documents-data-breach-2026-12",
+   "event_id": "bank-of-india-customer-accounts-theft-mfa-bypass-2026-12",
    "basis": "stated",
-   "direct": ["AAP reports that copies of CommSec customers' driver's licences and passports were stolen through identity checker AU10TIX (stated)."],
-   "downstream": ["Saxo and Coinbase customers were affected at the same provider (stated).", "Copied identity documents could be used to open accounts elsewhere (inferred)."],
-   "watch_for": ["Other AU10TIX clients giving notice", "Accounts or loans opened in a customer's name"],
-   "who_should_care": ["Firms that send identity checks to an outside provider", "People who were asked to upload a passport or licence"]
-  },
-  {
-   "event_id": "bng-bank-security-incident-municipal-benefit-payments-2026-12",
-   "basis": "stated",
-   "direct": ["A security incident at BNG Bank left some Dutch municipalities unable to pay benefits or living allowances, Security.NL reports (stated)."],
-   "downstream": ["BNG notified the data protection authority and is investigating possible unauthorized access (stated).", "Residents of Dongen were still waiting on Dec 30, though an alderman had heard the money was sent, Omroep Brabant reports (stated).", "People who depend on benefits may miss rent or bills at the turn of the month (inferred)."],
-   "watch_for": ["BNG saying whether there was unauthorized access", "Municipalities confirming that delayed payments arrived"],
-   "who_should_care": ["Dutch municipalities that pay through BNG", "Benefit recipients", "Landlords and utilities that may see late payments"]
+   "direct": ["At least Rs 5.22 crore was stolen from Bank of India customers, The Daily Jagran reports (stated)."],
+   "downstream": ["Police say the money went to 113 accounts at 33 banks, according to Tech-ish (stated).", "The central bank has asked banks for independent checks of their digital security, Business Standard reports (stated).", "More banks may pause online services while they check their systems (inferred)."],
+   "watch_for": ["Banks that disclosed incidents saying what happened", "Changes to transfer limits, OTP settings or user roles that nobody requested"],
+   "who_should_care": ["Customers of Indian banks", "Small and co-operative banks", "Banks that receive and can freeze stolen funds"]
   },
   {
    "event_id": "citrix-endpoint-management-cloud-data-theft-2026-12",
@@ -61,17 +69,9 @@
    "event_id": "ecuador-registro-civil-cyberattack-2026-12",
    "basis": "stated",
    "direct": ["Ecuador's Civil Registry says a cyberattack on Dec 26 suspended ID card and passport issuance (stated)."],
-   "downstream": ["Expired ID cards stay valid until Jan 31, 2027 (stated).", "The data protection regulator has inspected the Registry, Primicias reports (stated).", "Travel, property sales and bank paperwork may be delayed (inferred)."],
-   "watch_for": ["A date for ID cards and passports to resume", "Evidence for or against an unverified forum claim of a full compromise; the Registry says a review found no leak"],
+   "downstream": ["Some services resumed on Dec 31 (stated).", "Expired ID cards stay valid until Jan 31, 2027 (stated).", "Travel, property sales and bank paperwork may be delayed (inferred)."],
+   "watch_for": ["Confirmation that ID cards and passports are being issued again", "Evidence for or against an unverified forum claim of a full compromise; the Registry says initial analyses show no compromise of citizens' identities"],
    "who_should_care": ["People in Ecuador who need identity papers", "Notaries, banks and employers that check identity there"]
-  },
-  {
-   "event_id": "nhg-health-singapore-crm-data-breach-2026-12",
-   "basis": "stated",
-   "direct": ["NHG Health says personal data of about 1.1 million people in Singapore was accessed without authorization (stated)."],
-   "downstream": ["About 246,000 of them also had Healthier SG information accessed, The Straits Times and CNA report (stated).", "The health minister says some internet-facing healthcare systems may have to be disabled temporarily (stated).", "Patients may face slower online booking or records access if that happens (inferred)."],
-   "watch_for": ["The statement to Parliament expected in January", "Messages that quote an ID number or a health condition"],
-   "who_should_care": ["Patients of healthcare providers in Singapore", "Healthcare providers that rely on outside customer systems"]
   },
   {
    "event_id": "iverify-d0wnp0ur-ios-exploit-development-reuters-2026-12",

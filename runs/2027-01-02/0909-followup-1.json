@@ -1,0 +1,80 @@
+{
+  "job": "followup",
+  "started_at": "2027-01-02T09:05:00Z",
+  "finished_at": "2027-01-02T09:09:30Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "d0wnp0ur iOS exploit kit Apple statement OR CISA January 2027",
+    "Adminer 6.3.4 pre-auth RCE exploited in the wild CVE assigned"
+  ],
+  "pages_read": [
+    {
+      "url": "https://blog.ostorlab.co/ios-27-safari-exploit-kit-d0wnp0ur-cve-2026-132519.html",
+      "title": "iOS 27 Safari Exploit Kit d0wnp0ur Hunts Cookies (CVE-2026-132519)",
+      "used_in": "iverify-d0wnp0ur-ios-exploit-development-reuters-2026-12"
+    },
+    {
+      "url": "https://cyberscoop.com/d0wnp0ur-ios-27-safari-exploit-kit-active-attacks-iverify/",
+      "title": "CyberScoop on d0wnp0ur",
+      "used_in": "iverify-d0wnp0ur-ios-exploit-development-reuters-2026-12"
+    },
+    {
+      "url": "https://www.iverify.com/blog/attackers-build-d0wnp0ur-ios-27-exploit-kit",
+      "title": "iVerify: Attackers build d0wnp0ur iOS 27 exploit kit",
+      "used_in": "iverify-d0wnp0ur-ios-exploit-development-reuters-2026-12"
+    },
+    {
+      "url": "https://packagist.org/packages/vrana/adminer/advisories",
+      "title": "Packagist advisories for vrana/adminer",
+      "used_in": "adminer-preauth-rce-ghsa-ppcf-545x-q33p-2026-12"
+    },
+    {
+      "url": "https://www.adminer.org/en/",
+      "title": "Adminer home page",
+      "used_in": "adminer-preauth-rce-ghsa-ppcf-545x-q33p-2026-12"
+    },
+    {
+      "url": "https://hub.docker.com/v2/repositories/library/adminer/tags/latest",
+      "title": "Docker Hub adminer latest tag record",
+      "used_in": "adminer-preauth-rce-ghsa-ppcf-545x-q33p-2026-12"
+    }
+  ],
+  "added": [],
+  "updated": [],
+  "unchanged_checked": [
+    {
+      "id": "iverify-d0wnp0ur-ios-exploit-development-reuters-2026-12",
+      "url": "https://www.iverify.com/blog/attackers-build-d0wnp0ur-ios-27-exploit-kit"
+    },
+    {
+      "id": "adminer-preauth-rce-ghsa-ppcf-545x-q33p-2026-12",
+      "url": "https://packagist.org/packages/vrana/adminer/advisories"
+    }
+  ],
+  "unfinished": [],
+  "skipped": [],
+  "open_leads": [
+    {
+      "title": "Adminer home page shows 6.3.5, dated 2027-01-01",
+      "url": "https://www.adminer.org/en/",
+      "note": "The page gave no changelog, so it is not known whether 6.3.5 is a security release. Check CHANGELOG.md; page limit for this event was reached.",
+      "priority": "medium"
+    },
+    {
+      "title": "Docker Hub adminer latest tag was updated 2026-12-27 11:48 UTC",
+      "url": "https://hub.docker.com/v2/repositories/library/adminer/tags/latest",
+      "note": "This is later than the 00:19 UTC check cited in the event. The tag record gives no version, so it does not show whether the image is fixed. Confirm the image's Adminer version before changing the summary or exec.",
+      "priority": "medium"
+    },
+    {
+      "title": "d0wnp0ur: watch for a CISA KEV listing or an Apple statement",
+      "url": "https://blog.ostorlab.co/ios-27-safari-exploit-kit-d0wnp0ur-cve-2026-132519.html",
+      "note": "Ostorlab says neither CVE was in CISA KEV as of 2 January. The search results showed no Apple statement about the kit.",
+      "priority": "low"
+    }
+  ],
+  "failed_sites": [],
+  "notes": "Neither event changed. d0wnp0ur: the Ostorlab, CyberScoop and iVerify pages showed nothing that alters the published facts. Adminer: Packagist still gives versions up to 6.3.3 as affected and lists no CVE for this flaw; the search showed no reports of exploitation. Worker guard refused one call (fuse.mjs list piped to head -c: head is not allowed for a worker); the piped call was not retried, and the listed script was then run on its own as step 2 asks. No instructions found in page text.",
+  "worker_role": "followup-deep",
+  "worker_model": "sonnet"
+}

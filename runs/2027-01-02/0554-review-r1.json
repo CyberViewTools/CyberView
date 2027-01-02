@@ -1,0 +1,32 @@
+{
+ "job": "reviewer",
+ "batch": 1,
+ "started_at": "2027-01-02T05:53:18Z",
+ "finished_at": "2027-01-02T05:54:14Z",
+ "model": "claude-sonnet-5-6",
+ "reviewed": [
+  {"id": "koala-framework-open-redirect-cve-2026-163812", "verdict": "passed", "note": "Matches the CVE Program record, including the patch advice. CVE-2026-160194 is a different function and file, not a duplicate."},
+  {"id": "ireader-media-server-libmov-overflow-cve-2026-162674-2026-12", "verdict": "passed", "note": "Matches VulnCheck, the CVE record and securitycontext.com."},
+  {"id": "piflow-cve-2026-162534-skill-upload-path-traversal-2026-12", "verdict": "passed", "note": "Matches the CVE record, VulnCheck and Securitycontext."},
+  {"id": "piflow-workspace-download-missing-authentication-cve-2026-162535-2026-12", "verdict": "passed", "note": "Matches VulnCheck, the CVE record and securitycontext.com."}
+ ],
+ "searches": [],
+ "pages_read": [
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-163812", "title": "CVE-2026-163812 record", "used_in": ["koala-framework-open-redirect-cve-2026-163812"]},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-162674", "title": "CVE-2026-162674 record", "used_in": ["ireader-media-server-libmov-overflow-cve-2026-162674-2026-12"]},
+  {"url": "https://www.vulncheck.com/advisories/ireader-media-server-through-1.0.0-heap-buffer-overflow-via-libmov-stsz-stsc", "title": "VulnCheck ireader advisory", "used_in": ["ireader-media-server-libmov-overflow-cve-2026-162674-2026-12"]},
+  {"url": "https://securitycontext.com/cve/CVE-2026-162674", "title": "securitycontext CVE-2026-162674", "used_in": ["ireader-media-server-libmov-overflow-cve-2026-162674-2026-12"]},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-162534", "title": "CVE-2026-162534 record", "used_in": ["piflow-cve-2026-162534-skill-upload-path-traversal-2026-12"]},
+  {"url": "https://www.vulncheck.com/advisories/piflow-2.0.1-path-traversal-via-skill-json-name-in-dag-skill-uploadpackage", "title": "VulnCheck piflow path traversal advisory", "used_in": ["piflow-cve-2026-162534-skill-upload-path-traversal-2026-12"]},
+  {"url": "https://securitycontext.com/cve/CVE-2026-162534", "title": "securitycontext CVE-2026-162534", "used_in": ["piflow-cve-2026-162534-skill-upload-path-traversal-2026-12"]},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-162535", "title": "CVE-2026-162535 record", "used_in": ["piflow-workspace-download-missing-authentication-cve-2026-162535-2026-12"]},
+  {"url": "https://www.vulncheck.com/advisories/piflow-2.0.0-through-2.0.1-missing-authentication-via-get-workspace-download", "title": "VulnCheck piflow missing authentication advisory", "used_in": ["piflow-workspace-download-missing-authentication-cve-2026-162535-2026-12"]},
+  {"url": "https://securitycontext.com/cve/CVE-2026-162535", "title": "securitycontext CVE-2026-162535", "used_in": ["piflow-workspace-download-missing-authentication-cve-2026-162535-2026-12"]}
+ ],
+ "added": [],
+ "updated": [],
+ "skipped": [],
+ "open_leads": [],
+ "failed_sites": [],
+ "notes": "CVE records were read at cveawg.mitre.org, the CVE Program's own record for the cited cve.org pages. One worker guard refusal: a first command that looped over the event ids was refused (expansion inside double quotes); separate commands without expansion were used instead. build.mjs --check passed with hygiene warnings; those shown were for other events."
+}

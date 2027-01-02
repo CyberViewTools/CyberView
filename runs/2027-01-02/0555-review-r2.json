@@ -1,0 +1,35 @@
+{
+ "job": "review-r2",
+ "started_at": "2027-01-02T05:53:54Z",
+ "finished_at": "2027-01-02T05:54:53Z",
+ "model": "claude-sonnet-5-6",
+ "searches": [],
+ "reviewed": [
+  {"id": "webthings-gateway-cve-2026-163526-163523-authorization-flaws-2026-12", "verdict": "passed", "note": "Matches both CVE records, the VulnCheck advisory for CVE-2026-163526 and both Securitycontext pages."},
+  {"id": "mindee-doctr-cve-2026-163739-archive-path-traversal-2027-01", "verdict": "passed", "note": "Matches the CVE record, VulnCheck and Securitycontext."},
+  {"id": "smodels-slha-eval-code-execution-cve-2026-163738-2027-01", "verdict": "passed", "note": "Matches the CVE record, VulnCheck and Securitycontext."},
+  {"id": "litespeed-lscgid-root-escalation-cve-2026-163990-2027-01", "verdict": "corrected", "note": "Source: added the release log published day 2026-09-23 from its 6.3.7 entry."}
+ ],
+ "pages_read": [
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-163526", "title": "CVE-2026-163526 record", "used_in": "webthings-gateway-cve-2026-163526-163523-authorization-flaws-2026-12"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-163523", "title": "CVE-2026-163523 record", "used_in": "webthings-gateway-cve-2026-163526-163523-authorization-flaws-2026-12"},
+  {"url": "https://www.vulncheck.com/advisories/webthings-gateway-through-2.1.0-cross-thing-action-disclosure-via-global-action-id-lookup", "title": "VulnCheck advisory, WebThings Gateway", "used_in": "webthings-gateway-cve-2026-163526-163523-authorization-flaws-2026-12"},
+  {"url": "https://securitycontext.com/cve/CVE-2026-163526", "title": "Securitycontext CVE-2026-163526", "used_in": "webthings-gateway-cve-2026-163526-163523-authorization-flaws-2026-12"},
+  {"url": "https://securitycontext.com/cve/CVE-2026-163523", "title": "Securitycontext CVE-2026-163523", "used_in": "webthings-gateway-cve-2026-163526-163523-authorization-flaws-2026-12"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-163739", "title": "CVE-2026-163739 record", "used_in": "mindee-doctr-cve-2026-163739-archive-path-traversal-2027-01"},
+  {"url": "https://www.vulncheck.com/advisories/CVE-2026-163739", "title": "VulnCheck advisory, docTR", "used_in": "mindee-doctr-cve-2026-163739-archive-path-traversal-2027-01"},
+  {"url": "https://securitycontext.com/cve/CVE-2026-163739", "title": "Securitycontext CVE-2026-163739", "used_in": "mindee-doctr-cve-2026-163739-archive-path-traversal-2027-01"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-163738", "title": "CVE-2026-163738 record", "used_in": "smodels-slha-eval-code-execution-cve-2026-163738-2027-01"},
+  {"url": "https://www.vulncheck.com/advisories/CVE-2026-163738", "title": "VulnCheck advisory, SModelS", "used_in": "smodels-slha-eval-code-execution-cve-2026-163738-2027-01"},
+  {"url": "https://securitycontext.com/cve/CVE-2026-163738", "title": "Securitycontext CVE-2026-163738", "used_in": "smodels-slha-eval-code-execution-cve-2026-163738-2027-01"},
+  {"url": "https://cveawg.mitre.org/api/cve/CVE-2026-163990", "title": "CVE-2026-163990 record", "used_in": "litespeed-lscgid-root-escalation-cve-2026-163990-2027-01"},
+  {"url": "https://www.litespeedtech.com/products/litespeed-web-server/release-log", "title": "LiteSpeed release log", "used_in": "litespeed-lscgid-root-escalation-cve-2026-163990-2027-01"},
+  {"url": "https://securitycontext.com/cve/CVE-2026-163990", "title": "Securitycontext CVE-2026-163990", "used_in": "litespeed-lscgid-root-escalation-cve-2026-163990-2027-01"}
+ ],
+ "added": [],
+ "updated": ["litespeed-lscgid-root-escalation-cve-2026-163990-2027-01"],
+ "skipped": [],
+ "open_leads": [],
+ "failed_sites": [],
+ "notes": "CVE records were read through the CVE Program API for the cve.org links in sources. No public exploit repository was opened; exploit listings rest on Securitycontext, as the events say. LiteSpeed severity left at 2: reviewers do not raise severity, although a listed public exploit for internet-facing software may meet the severity 3 rule. The build check passed with hygiene warnings on other events. No worker-guard refusals. started_at is the first clock reading of the run, taken after the sources were read."
+}

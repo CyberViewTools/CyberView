@@ -4,7 +4,7 @@
   "category": "incident",
   "severity": 3,
   "status": "confirmed",
-  "title": "Foxit says attackers exploited an Admin Console flaw and accessed customer credentials",
+  "title": "Foxit says sign-on data of approximately 11,000 organizations may have been accessed in cyberattack",
   "org": "Foxit",
   "sector": "software",
   "country": "",
@@ -16,7 +16,9 @@
     "credential access"
   ],
   "products": [
-    "Foxit Admin Console"
+    "Foxit Admin Console",
+    "Foxit eSign",
+    "Foxit Account"
   ],
   "cves": [],
   "tags": [
@@ -34,16 +36,22 @@
     "value": "cloud-saas",
     "basis": "inferred"
   },
-  "summary": "Foxit says attackers exploited a cross-tenant authorization flaw in its Admin Console and accessed certain customer integration settings and credentials, including SAML credentials and some Microsoft Entra ID client secrets. Foxit also observed unauthorized sign-ins to Entra ID applications. Its hotfix does not revoke existing credentials. Huntress reported 591 sign-ins with client secrets to Foxit apps in 100 different tenants in 16 minutes on December 31, according to The Hacker News.",
-  "plain": "Foxit says attackers exploited a flaw in its Admin Console and got some customers' sign-in credentials, and that it has seen unauthorized sign-ins to Microsoft Entra ID applications. Its fix does not cancel those credentials.",
-  "exec": "Foxit says it observed unauthorized Entra ID sign-ins and that its hotfix does not revoke existing credentials, so Admin Console customers need to act.",
-  "action": "Foxit advises customers to delete the Foxit directory sync client secret and any older or replacement ones, create no new one until Foxit confirms it is safe, check sign-ins (including from IP 149.88.98.71), and identify SAML credentials to replace with their IdP administrator.",
-  "impact": "Customer integration settings and credentials were accessed, according to Foxit, which says it has begun notifying customers and is still investigating which were affected.",
+  "summary": "Foxit says attackers exploited a cross-tenant authorization flaw in its Admin Console, activity also involved Foxit eSign, Foxit Account and certain internal systems, and the incident is not yet fully contained. It says sign-on configuration for approximately 11,000 customer organizations may have been accessed, with an estimated 4,500 to 5,000 possibly having identity provider credentials exposed. At least 114 organizations reported actual or attempted unauthorized credential use. Foxit identified unauthorized access to 920 eSign accounts.",
+  "plain": "Foxit says attackers exploited a flaw in its software and that sign-on settings for approximately 11,000 customer organizations may have been accessed. It says the incident is not yet fully contained.",
+  "exec": "Foxit says at least 114 organizations reported actual or attempted unauthorized credential use, and the incident is not yet fully contained.",
+  "action": "Foxit advises deleting all Foxit directory sync client secrets (create no new one until it confirms it is safe), replacing affected identity provider credentials and eSign API keys, changing Foxit Account passwords and checking logs, including for IP 149.88.98.71.",
+  "impact": "According to Foxit, customer email addresses and certain sign-in tokens were also accessed, and approximately 889 of the 920 affected eSign accounts were trial accounts. Its Admin Console hotfix does not revoke existing credentials.",
   "sources": [
     {
       "name": "Foxit",
       "url": "https://www.foxit.com/support/security-advisories/",
       "published": "2026-12-31",
+      "read_depth": "full"
+    },
+    {
+      "name": "FinanzNachrichten (Foxit release via Business Wire)",
+      "url": "https://www.finanznachrichten.de/nachrichten-2027-01/70501845-foxit-provides-update-on-cybersecurity-incident-investigation-identifies-additional-affected-services-004.htm",
+      "published": "2027-01-02",
       "read_depth": "full"
     },
     {
@@ -87,22 +95,34 @@
       "quote": "November 24: Unauthorized activity that the investigation has linked to this incident"
     },
     {
-      "url": "https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html",
-      "quote": "signed in with client secrets to Foxit apps in 100 different tenants."
+      "url": "https://www.finanznachrichten.de/nachrichten-2027-01/70501845-foxit-provides-update-on-cybersecurity-incident-investigation-identifies-additional-affected-services-004.htm",
+      "quote": "Sign-on configuration information for approximately 11,000 customer organizations may have been accessed."
     },
     {
-      "url": "https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html",
-      "quote": "That is 591 sign-ins in 16 minutes"
+      "url": "https://www.finanznachrichten.de/nachrichten-2027-01/70501845-foxit-provides-update-on-cybersecurity-incident-investigation-identifies-additional-affected-services-004.htm",
+      "quote": "Within that group, an estimated 4,500 to 5,000 organizations may have had identity provider credentials exposed."
+    },
+    {
+      "url": "https://www.finanznachrichten.de/nachrichten-2027-01/70501845-foxit-provides-update-on-cybersecurity-incident-investigation-identifies-additional-affected-services-004.htm",
+      "quote": "At least 114 organizations have reported actual or attempted unauthorized use of credentials."
+    },
+    {
+      "url": "https://www.finanznachrichten.de/nachrichten-2027-01/70501845-foxit-provides-update-on-cybersecurity-incident-investigation-identifies-additional-affected-services-004.htm",
+      "quote": "Foxit has identified unauthorized access to 920 Foxit eSign accounts."
+    },
+    {
+      "url": "https://www.finanznachrichten.de/nachrichten-2027-01/70501845-foxit-provides-update-on-cybersecurity-incident-investigation-identifies-additional-affected-services-004.htm",
+      "quote": "Approximately 889 of these were trial accounts; the remainder were other account types."
     }
   ],
   "validation": {
     "state": "corroborated",
-    "checked_at": "2027-01-01T10:58:01Z",
-    "note": "Foxit's own security advisory (primary) and its release carried by onvista via Business Wire. The Hacker News and Daily Security Review give the Huntress sign-in burst; Huntress's own post was not read."
+    "checked_at": "2027-01-02T01:55:58Z",
+    "note": "Foxit's own security advisory (primary) and its releases carried by onvista and FinanzNachrichten via Business Wire, with reporting by The Hacker News and Daily Security Review. The scope figures are from Foxit's update release only."
   },
   "source_tier": "primary",
   "first_seen": "2027-01-01T05:07:20Z",
-  "updated_at": "2027-01-01T18:51:06Z",
+  "updated_at": "2027-01-02T01:55:58Z",
   "review": {
     "state": "passed",
     "at": "2027-01-01T19:00:42Z",

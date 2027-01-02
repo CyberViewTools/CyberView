@@ -1,0 +1,55 @@
+{
+ "id": "cesanta-mongoose-before-7-22-tls-tcpip-dns-flaws-2027-01",
+ "actor": "",
+ "attack": [],
+ "cves": ["CVE-2026-52059", "CVE-2026-52062", "CVE-2026-52057", "CVE-2026-52049", "CVE-2026-52064"],
+ "products": ["Cesanta Mongoose"],
+ "severity": 2,
+ "status": "developing",
+ "source_tier": "primary",
+ "first_seen": "2027-01-02T02:34:54Z",
+ "updated_at": "2027-01-02T02:34:54Z",
+ "pin_type": "none",
+ "validation": {
+  "state": "single_source",
+  "checked_at": "2027-01-02T02:34:54Z",
+  "note": "Flaws taken from the CVE Program records only. Cesanta's 7.22 release page on GitHub answered 403 and was not read; two searches found no second source that was read for these five CVEs."
+ },
+ "surface": {"value": "unknown", "basis": "inferred"},
+ "sectors": {"values": ["cross-sector"], "basis": "inferred"},
+ "sector": "Cross-sector",
+ "category": "vuln",
+ "country": "",
+ "date": "2027-01-02",
+ "date_note": "2 January is the day the CVE records were published; the day version 7.22 was released was not read.",
+ "org": "Cesanta",
+ "place": "",
+ "lat": null,
+ "lng": null,
+ "geo_basis": "software library; no location stated",
+ "title": "Cesanta Mongoose before 7.22 has TLS, TCP/IP and DNS flaws, CVE records say",
+ "summary": "CVE Program records say Cesanta Mongoose before 7.22 has several flaws. Its builtin TLS stack allows server impersonation (about 1/256 probability per attempt) or crashes from crafted certificates. A spoofed IPv6 Router Advertisement can cause a heap overflow, potentially leading to code execution on embedded targets. Sequential DNS IDs allow forged answers, and many TCP connections can crash builds using epoll or poll.",
+ "plain": "Flaws in Cesanta Mongoose before 7.22 could let attackers pose as a trusted server, forge DNS answers or crash it.",
+ "exec": "CVE records list TLS, network and DNS flaws in Cesanta Mongoose versions before 7.22.",
+ "action": "General advice: if your products or firmware embed Mongoose, upgrade to 7.22 or later; the CVE records list versions before 7.22 as affected.",
+ "tags": [],
+ "sources": [
+  {"name": "CVE Program (CVE-2026-52059)", "url": "https://www.cve.org/CVERecord?id=CVE-2026-52059", "published": "2027-01-02", "read_depth": "full"},
+  {"name": "CVE Program (CVE-2026-52062)", "url": "https://www.cve.org/CVERecord?id=CVE-2026-52062", "published": "2027-01-02", "read_depth": "full"},
+  {"name": "CVE Program (CVE-2026-52057)", "url": "https://www.cve.org/CVERecord?id=CVE-2026-52057", "published": "2027-01-02", "read_depth": "full"},
+  {"name": "CVE Program (CVE-2026-52049)", "url": "https://www.cve.org/CVERecord?id=CVE-2026-52049", "published": "2027-01-02", "read_depth": "full"},
+  {"name": "CVE Program (CVE-2026-52064)", "url": "https://www.cve.org/CVERecord?id=CVE-2026-52064", "published": "2027-01-02", "read_depth": "full"}
+ ],
+ "evidence": [
+  {"url": "https://www.cve.org/CVERecord?id=CVE-2026-52059", "quote": "This allows a remote attacker to forge a server's CertificateVerify message with approximately 1/256 probability"},
+  {"url": "https://www.cve.org/CVERecord?id=CVE-2026-52049", "quote": "A remote attacker can exhaust the stack by opening many concurrent TCP connections, crashing the server."},
+  {"url": "https://www.cve.org/CVERecord?id=CVE-2026-52064", "quote": "Cesanta Mongoose before 7.22 uses sequential DNS transaction IDs for concurrent DNS requests."}
+ ],
+ "cve_meta": [
+  {"id": "CVE-2026-52059", "cvss": 3.7, "epss": null, "kev": false, "kev_due": ""},
+  {"id": "CVE-2026-52062", "cvss": 6.4, "epss": null, "kev": false, "kev_due": ""},
+  {"id": "CVE-2026-52057", "cvss": 7.5, "epss": null, "kev": false, "kev_due": ""},
+  {"id": "CVE-2026-52049", "cvss": 5.9, "epss": null, "kev": false, "kev_due": ""},
+  {"id": "CVE-2026-52064", "cvss": 5.3, "epss": null, "kev": false, "kev_due": ""}
+ ]
+}

@@ -1,0 +1,91 @@
+{
+  "job": "sweep-r4",
+  "started_at": "2027-01-02T05:14:29Z",
+  "finished_at": "2027-01-02T05:17:30Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "LiteSpeed 6.3.7 OpenLiteSpeed 1.9.3 root privilege escalation CVE-2026-163990 advisory",
+    "\"LiteSpeed\" LS_STDERR_LOG lscgid root privilege escalation .htaccess vulnerability advisory",
+    "SModelS CVE-2026-163738 getParticlesFromSLHA eval code execution",
+    "SModelS release notes security fix eval SLHA particlesLoader 3.3.1"
+  ],
+  "pages_read": [
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-163738",
+      "title": "CVE record CVE-2026-163738",
+      "used_in": "smodels-slha-eval-code-execution-cve-2026-163738-2027-01"
+    },
+    {
+      "url": "https://www.vulncheck.com/advisories/CVE-2026-163738",
+      "title": "VulnCheck advisory",
+      "used_in": "smodels-slha-eval-code-execution-cve-2026-163738-2027-01"
+    },
+    {
+      "url": "https://securitycontext.com/cve/CVE-2026-163738",
+      "title": "Securitycontext CVE-2026-163738",
+      "used_in": "smodels-slha-eval-code-execution-cve-2026-163738-2027-01"
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-163990",
+      "title": "CVE record CVE-2026-163990",
+      "used_in": "litespeed-lscgid-root-escalation-cve-2026-163990-2027-01"
+    },
+    {
+      "url": "https://www.litespeedtech.com/products/litespeed-web-server/release-log",
+      "title": "LiteSpeed Web Server release log",
+      "used_in": "litespeed-lscgid-root-escalation-cve-2026-163990-2027-01"
+    },
+    {
+      "url": "https://securitycontext.com/cve/CVE-2026-163990",
+      "title": "Securitycontext CVE-2026-163990",
+      "used_in": "litespeed-lscgid-root-escalation-cve-2026-163990-2027-01"
+    },
+    {
+      "url": "https://thehackernews.com/2026/09/litespeed-enterprise-flaw-could-let-one.html",
+      "title": "LiteSpeed Enterprise flaw (September 2026)",
+      "used_in": ""
+    },
+    {
+      "url": "https://dev.to/weerachaiy/nuclei-supply-chain-attack-533j",
+      "title": "Nuclei Supply Chain Attack",
+      "used_in": ""
+    },
+    {
+      "url": "https://projectdiscovery.io/blog/post-mortem-1-january-2027-incident",
+      "title": "ProjectDiscovery post-mortem",
+      "used_in": ""
+    },
+    {
+      "url": "https://thehackernews.com/2027/01/projectdiscoverys-own-ai-agents-push.html",
+      "title": "The Hacker News on ProjectDiscovery",
+      "used_in": ""
+    }
+  ],
+  "added": [
+    "smodels-slha-eval-code-execution-cve-2026-163738-2027-01",
+    "litespeed-lscgid-root-escalation-cve-2026-163990-2027-01"
+  ],
+  "updated": [],
+  "skipped": [
+    {
+      "title": "Nuclei Supply Chain Attack",
+      "url": "https://dev.to/weerachaiy/nuclei-supply-chain-attack-533j",
+      "reason": "already on file: projectdiscovery-ci-token-exposure-own-red-team-2027-01"
+    }
+  ],
+  "open_leads": [
+    {
+      "title": "ProjectDiscovery published a post-mortem of the 1 January incident",
+      "url": "https://projectdiscovery.io/blog/post-mortem-1-january-2027-incident",
+      "note": "Not added: the assigned headline stated nothing new. The company's own page has a timeline, cause, affected windows, rotated credentials and fixed versions (Nuclei 3.12.0, templates 10.5.7) that could update projectdiscovery-ci-token-exposure-own-red-team-2027-01.",
+      "priority": "high"
+    }
+  ],
+  "failed_sites": [
+    "github.com (403 on SModelS issue 60 and the OpenLiteSpeed v1.9.3 release page)",
+    "www.vulncheck.com/advisories/CVE-2026-163990 (404)"
+  ],
+  "notes": "Worker guard refused one read command that used redirection; the file was then read with the Read tool. Securitycontext's listed exploit repositories were not opened. LiteSpeed set to severity 2, not 3: the only exploit listing is an unverified aggregator entry and the flaw needs a local user. The Hacker News page for Nuclei was reported to contain embedded instructions to use a site search API; ignored. source-published-partial warnings left on both new events because the pages give no publication day.",
+  "worker_role": "researcher-deep",
+  "worker_model": "sonnet"
+}

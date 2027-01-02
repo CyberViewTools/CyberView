@@ -1,0 +1,23 @@
+{
+ "job": "reviewer",
+ "started_at": "2027-01-02T10:49:24Z",
+ "finished_at": "2027-01-02T10:52:12Z",
+ "model": "claude-sonnet-5-6",
+ "searches": ["RBI press release \"Financial Stability Report, December 2026\" released 30 December 2026 cyber risks rbi.org.in"],
+ "reviewed": [
+  {"id": "rbi-financial-stability-report-cyber-ai-risks-2026-12", "verdict": "corrected", "note": "Source not read: the RBI press release link showed only a general listing, so it was removed (tier now established). Stronger than the source: the 'remains exposed' wording was replaced with the RBI statement on systemic cyber risk as The Pioneer reports it. Date and validation notes updated."}
+ ],
+ "pages_read": [
+  {"url": "https://news.webindia123.com/news/Articles/Business/20261230/4538600.html", "title": "ANI report on the RBI Financial Stability Report (webindia123)", "used_in": "rbi-financial-stability-report-cyber-ai-risks-2026-12"},
+  {"url": "https://hindi.business-standard.com/personal-finance/banking/rbi-flags-cyber-attacks-as-major-systemic-risk-to-indias-financial-sector-id-17950539203/", "title": "Business Standard Hindi report on RBI cyber risk warning", "used_in": "rbi-financial-stability-report-cyber-ai-risks-2026-12"},
+  {"url": "https://dailypioneer.com/business/eight-banks-reported-cyber-incidents-or-attempts-in-december-as-rbi-flags-systemic-risk", "title": "The Pioneer: eight banks reported cyber incidents or attempts in December", "used_in": "rbi-financial-stability-report-cyber-ai-risks-2026-12"}
+ ],
+ "added": [],
+ "updated": ["rbi-financial-stability-report-cyber-ai-risks-2026-12"],
+ "skipped": [],
+ "open_leads": [
+  {"title": "RBI's own December 2026 Financial Stability Report page", "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64288", "note": "The link showed a general listing or home page on 2 January, not the press release. If the RBI release or report chapter loads later, add it back as the first source and check the wording against it.", "priority": "medium"}
+ ],
+ "failed_sites": ["rbi.org.in (press release, report and RSS addresses returned listing or home pages)"],
+ "notes": "The worker guard refused one Bash call (curl with shell expansion, to read the source pages directly); it was not retried, and pages were read with WebFetch. No waits of 60 s or 120 s between retries, as workers cannot sleep. A first timestamp written into the record was a few seconds ahead of the clock and was set back to a time read with date -u before the verdict."
+}

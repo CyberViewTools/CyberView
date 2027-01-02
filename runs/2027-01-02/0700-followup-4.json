@@ -1,0 +1,60 @@
+{
+  "job": "followup-4",
+  "started_at": "2027-01-02T07:00:07Z",
+  "finished_at": "2027-01-02T07:00:07Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "Kroki CVE-2026-162920 TikZ command execution",
+    "CyberPanel 3.0.9 CVE-2027-21409 CVE-2027-21410 command injection"
+  ],
+  "pages_read": [
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-162920",
+      "title": "CVE Program record CVE-2026-162920",
+      "used_in": "kroki-tikz-rce-cve-2026-162920-2026-12"
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2027-21409",
+      "title": "CVE Program record CVE-2027-21409",
+      "used_in": "cyberpanel-cve-2027-21409-21410-site-creation-command-injection-2026-12"
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2027-21410",
+      "title": "CVE Program record CVE-2027-21410",
+      "used_in": "cyberpanel-cve-2027-21409-21410-site-creation-command-injection-2026-12"
+    },
+    {
+      "url": "https://cyberpanel.net/KnowledgeBase/home/change-logs/",
+      "title": "CyberPanel change log (first 100,000 characters, which include the 3.0.9 section)",
+      "used_in": "cyberpanel-cve-2027-21409-21410-site-creation-command-injection-2026-12"
+    }
+  ],
+  "added": [],
+  "updated": [],
+  "unchanged_checked": [
+    {
+      "id": "kroki-tikz-rce-cve-2026-162920-2026-12",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-162920"
+    },
+    {
+      "id": "cyberpanel-cve-2027-21409-21410-site-creation-command-injection-2026-12",
+      "url": "https://cyberpanel.net/KnowledgeBase/home/change-logs/"
+    }
+  ],
+  "unfinished": [],
+  "skipped": [],
+  "open_leads": [
+    {
+      "title": "VulnCheck advisory: CyberPanel 2.4.2 before 3.0.12, OS command injection in the AI Scanner file API",
+      "url": "https://www.vulncheck.com/advisories/cyberpanel-2.4.2-before-3.0.12-os-command-injection-via-ai-scanner-file-api",
+      "note": "Seen only as a search result, page not opened; outside this follow-up assignment. Check its publication date and whether it is on file.",
+      "priority": 2
+    }
+  ],
+  "failed_sites": [
+    "https://github.com/yuzutech/kroki/releases/tag/v0.37.1 (403, not retried)"
+  ],
+  "notes": "Both events unchanged. Kroki: CVE record not updated since 2026-12-31, no CISA note, not in the known-exploited list on file; release notes answered 403. CyberPanel: both CVE records still give 3.0.9 as the fix; CISA's note on CVE-2027-21409 lists exploitation as none; the change log's 3.0.9 section still recommends upgrading all servers. Worker guard refused one call (stories list with output redirected to /tmp); the listed command was then run without redirection.",
+  "worker_role": "followup-deep",
+  "worker_model": "sonnet"
+}

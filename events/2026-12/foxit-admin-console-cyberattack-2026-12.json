@@ -36,11 +36,11 @@
     "value": "cloud-saas",
     "basis": "inferred"
   },
-  "summary": "Foxit says attackers exploited a cross-tenant authorization flaw in its Admin Console, activity also involved Foxit eSign, Foxit Account and certain internal systems, and the incident is not yet fully contained. It says sign-on configuration for approximately 11,000 customer organizations may have been accessed, with an estimated 4,500 to 5,000 possibly having identity provider credentials exposed. At least 114 organizations reported actual or attempted unauthorized credential use. Foxit identified unauthorized access to 920 eSign accounts.",
+  "summary": "Foxit says attackers exploited a cross-tenant authorization flaw in its Admin Console; eSign, Foxit Account and certain internal systems were also involved, and containment is incomplete. It says sign-on configuration for approximately 11,000 customer organizations may have been accessed, and an estimated 4,500 to 5,000 may have had identity provider credentials exposed. At least 114 organizations reported actual or attempted credential misuse. It also reports 920 eSign accounts accessed and 52 test-account documents downloaded.",
   "plain": "Foxit says attackers exploited a flaw in its software and that sign-on settings for approximately 11,000 customer organizations may have been accessed. It says the incident is not yet fully contained.",
   "exec": "Foxit says at least 114 organizations reported actual or attempted unauthorized credential use, and the incident is not yet fully contained.",
   "action": "Foxit advises deleting all Foxit directory sync client secrets (create no new one until it confirms it is safe), replacing affected identity provider credentials and eSign API keys, changing Foxit Account passwords and checking logs, including for IP 149.88.98.71.",
-  "impact": "According to Foxit, customer email addresses and certain sign-in tokens were also accessed, and approximately 889 of the 920 affected eSign accounts were trial accounts. Its Admin Console hotfix does not revoke existing credentials.",
+  "impact": "According to Foxit, customer email addresses and certain sign-in tokens were also accessed, and approximately 889 of the 920 affected eSign accounts were trial accounts. Foxit says the 52 unauthorized document downloads were from its internal test accounts and included no customer information, and that it has submitted preliminary notifications to regulators. Its Admin Console hotfix does not revoke existing credentials.",
   "sources": [
     {
       "name": "Foxit",
@@ -83,6 +83,12 @@
       "url": "https://gbhackers.com/stolen-foxit-credentials/",
       "published": "2027-01-01",
       "read_depth": "full"
+    },
+    {
+      "name": "The Next Web",
+      "url": "https://thenextweb.com/news/foxit-breach-esign-11000-organisations-login-keys",
+      "published": "2027-01-02",
+      "read_depth": "full"
     }
   ],
   "evidence": [
@@ -113,6 +119,10 @@
     {
       "url": "https://www.finanznachrichten.de/nachrichten-2027-01/70501845-foxit-provides-update-on-cybersecurity-incident-investigation-identifies-additional-affected-services-004.htm",
       "quote": "Approximately 889 of these were trial accounts; the remainder were other account types."
+    },
+    {
+      "url": "https://www.finanznachrichten.de/nachrichten-2027-01/70501845-foxit-provides-update-on-cybersecurity-incident-investigation-identifies-additional-affected-services-004.htm",
+      "quote": "To date, the investigation has confirmed 52 unauthorized document downloads from internal Foxit test accounts"
     }
   ],
   "validation": {
@@ -122,7 +132,7 @@
   },
   "source_tier": "primary",
   "first_seen": "2027-01-01T05:07:20Z",
-  "updated_at": "2027-01-02T01:55:58Z",
+  "updated_at": "2027-01-02T11:46:51Z",
   "review": {
     "state": "passed",
     "at": "2027-01-02T02:01:17Z",

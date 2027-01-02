@@ -1,0 +1,56 @@
+{
+  "job": "sweep-r1",
+  "started_at": "2027-01-02T05:21:32Z",
+  "finished_at": "2027-01-02T05:23:30Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "Cesanta Mongoose 7.22 security vulnerabilities CVE-2026-52075 CVE-2026-52079 advisory",
+    "Cesanta Mongoose embedded web server library used by companies 7.22 vulnerability disclosure"
+  ],
+  "pages_read": [
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-52079",
+      "title": "CVE Program record CVE-2026-52079",
+      "used_in": "cesanta-mongoose-before-7-22-tls-tcpip-dns-flaws-2027-01"
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-52075",
+      "title": "CVE Program record CVE-2026-52075",
+      "used_in": "cesanta-mongoose-before-7-22-tls-tcpip-dns-flaws-2027-01"
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-163811",
+      "title": "CVE Program record CVE-2026-163811",
+      "used_in": ""
+    },
+    {
+      "url": "https://security-tracker.debian.org/tracker/CVE-2026-52075",
+      "title": "Debian tracker CVE-2026-52075",
+      "used_in": ""
+    },
+    {
+      "url": "https://security-tracker.debian.org/tracker/CVE-2026-52079",
+      "title": "Debian tracker CVE-2026-52079",
+      "used_in": ""
+    }
+  ],
+  "added": [],
+  "updated": [
+    "cesanta-mongoose-before-7-22-tls-tcpip-dns-flaws-2027-01"
+  ],
+  "skipped": [
+    {
+      "title": "CVE-2026-163811: session fixation in deic-dk files_sharding",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-163811",
+      "reason": "Niche rolling-release software. The record says a public exploit exists and that the GitHub issue was closed with a comment that the only known service running these apps has been retired. The issue page answered 403."
+    }
+  ],
+  "open_leads": [],
+  "failed_sites": [
+    "github.com/cesanta/mongoose/releases/tag/7.22 (403)",
+    "github.com/deic-dk/files_sharding/issues/2 (403)"
+  ],
+  "notes": "CVE-2026-52075 and CVE-2026-52079 were added to the existing Mongoose 7.22 event. Another worker was editing the same event during this run (added CVE-2026-52074, 52076, 52078); its additions were kept and the summary rewritten to cover both sets. Debian's tracker pages repeat the record text and were not counted as a second source. Worker guard refused two calls (an 'ls' and a command with a redirection); neither was needed or worked around.",
+  "worker_role": "researcher-deep",
+  "worker_model": "sonnet"
+}

@@ -1,0 +1,49 @@
+{
+  "job": "sweep-r2",
+  "started_at": "2027-01-02T05:21:34Z",
+  "finished_at": "2027-01-02T05:23:15Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "Cesanta Mongoose 7.22 vulnerabilities CVE-2026-52074 CVE-2026-52076 CVE-2026-52078 advisory",
+    "Cesanta Mongoose embedded web server library security fixes 7.22 out-of-bounds write researcher disclosure",
+    "koala-framework open redirect CVE-2026-163812 getTemplateVars advisory",
+    "koala-framework security notice redirect Issue 1219 patch Vivid Planet koala framework"
+  ],
+  "pages_read": [
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-52078",
+      "title": "CVE Program record CVE-2026-52078",
+      "used_in": "cesanta-mongoose-before-7-22-tls-tcpip-dns-flaws-2027-01"
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-52074",
+      "title": "CVE Program record CVE-2026-52074",
+      "used_in": "cesanta-mongoose-before-7-22-tls-tcpip-dns-flaws-2027-01"
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-52076",
+      "title": "CVE Program record CVE-2026-52076",
+      "used_in": "cesanta-mongoose-before-7-22-tls-tcpip-dns-flaws-2027-01"
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-163812",
+      "title": "CVE Program record CVE-2026-163812",
+      "used_in": "koala-framework-open-redirect-cve-2026-163812"
+    }
+  ],
+  "added": [
+    "koala-framework-open-redirect-cve-2026-163812"
+  ],
+  "updated": [
+    "cesanta-mongoose-before-7-22-tls-tcpip-dns-flaws-2027-01"
+  ],
+  "skipped": [],
+  "open_leads": [],
+  "failed_sites": [
+    "https://github.com/cesanta/mongoose/releases/tag/7.22 (403, not retried or worked around)",
+    "https://github.com/koala-framework/koala-framework/pull/1225 (403, not retried or worked around)"
+  ],
+  "notes": "Another writer changed the shared Mongoose event after this run's edit (added CVE-2026-52075 and 52079 and reworded the summary); this run's three CVEs are still on it and it validates. review.mjs flags reports the new koala event as a possible duplicate of koala-framework-open-redirect-cve-2026-160194: kept separate because the CVE id, function and file differ. It also reports no-cve-meta, which the feeds job fills. One Bash call containing a redirection was refused by the worker guard and not retried; it was not needed. build.mjs --check passed.",
+  "worker_role": "researcher-deep",
+  "worker_model": "sonnet"
+}

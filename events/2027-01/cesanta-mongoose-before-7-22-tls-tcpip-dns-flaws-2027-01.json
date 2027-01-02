@@ -9,7 +9,12 @@
     "CVE-2026-52064",
     "CVE-2026-52068",
     "CVE-2026-52070",
-    "CVE-2026-52063"
+    "CVE-2026-52063",
+    "CVE-2026-52074",
+    "CVE-2026-52076",
+    "CVE-2026-52078",
+    "CVE-2026-52075",
+    "CVE-2026-52079"
   ],
   "products": [
     "Cesanta Mongoose"
@@ -18,7 +23,7 @@
   "status": "developing",
   "source_tier": "primary",
   "first_seen": "2027-01-02T02:34:54Z",
-  "updated_at": "2027-01-02T04:13:55Z",
+  "updated_at": "2027-01-02T05:22:57Z",
   "pin_type": "none",
   "validation": {
     "state": "single_source",
@@ -45,10 +50,10 @@
   "lat": null,
   "lng": null,
   "geo_basis": "software library; no location stated",
-  "title": "Cesanta Mongoose before 7.22 has TLS, TCP/IP, DNS and Wi-Fi driver flaws, CVE records say",
-  "summary": "CVE Program records say Cesanta Mongoose before 7.22's TLS stack allows server impersonation (about 1/256 probability per attempt) or certificate crashes. A spoofed network-adjacent IPv6 Router Advertisement, or a CYW Wi-Fi password exceeding 64 bytes, can overflow buffers, possibly allowing code execution on embedded targets. Adjacent attackers' crafted ICMPv6 messages trigger out-of-bounds reads. Sequential DNS IDs could let spoofers forge answers, and many TCP connections can crash epoll or poll builds.",
-  "plain": "Flaws in Cesanta Mongoose before 7.22 could let attackers pose as a trusted server, forge DNS answers, crash it or possibly run code on devices.",
-  "exec": "CVE records list TLS, network, DNS and Wi-Fi driver flaws in Cesanta Mongoose versions before 7.22.",
+  "title": "Cesanta Mongoose before 7.22 has TLS, TCP/IP, DNS and driver flaws, CVE records say",
+  "summary": "CVE records say Cesanta Mongoose before 7.22 has TLS flaws allowing server impersonation (about 1/256 probability per attempt), crashes or, without hardware RNG or /dev/urandom, session decryption. A spoofed adjacent IPv6 advertisement or CYW Wi-Fi password exceeding 64 bytes can overflow buffers, possibly allowing code execution. Others include ICMPv6 out-of-bounds reads, sequential DNS IDs, TCP-connection crashes, CYW SDIO/SPI out-of-bounds writes, a Windows directory-listing overflow and an RW612 Ethernet stall.",
+  "plain": "Flaws in Cesanta Mongoose before 7.22 could let attackers pose as a trusted server, decrypt sessions, forge DNS answers, crash it or possibly run code on devices.",
+  "exec": "CVE records list TLS, network, DNS, Wi-Fi and Ethernet driver flaws in Cesanta Mongoose versions before 7.22.",
   "action": "General advice: if your products or firmware embed Mongoose, upgrade to 7.22 or later; the CVE records list versions before 7.22 as affected.",
   "tags": [],
   "sources": [
@@ -97,6 +102,36 @@
     {
       "name": "CVE Program (CVE-2026-52063)",
       "url": "https://www.cve.org/CVERecord?id=CVE-2026-52063",
+      "published": "2027-01-02",
+      "read_depth": "full"
+    },
+    {
+      "name": "CVE Program (CVE-2026-52074)",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-52074",
+      "published": "2027-01-02",
+      "read_depth": "full"
+    },
+    {
+      "name": "CVE Program (CVE-2026-52076)",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-52076",
+      "published": "2027-01-02",
+      "read_depth": "full"
+    },
+    {
+      "name": "CVE Program (CVE-2026-52078)",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-52078",
+      "published": "2027-01-02",
+      "read_depth": "full"
+    },
+    {
+      "name": "CVE Program (CVE-2026-52075)",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-52075",
+      "published": "2027-01-02",
+      "read_depth": "full"
+    },
+    {
+      "name": "CVE Program (CVE-2026-52079)",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-52079",
       "published": "2027-01-02",
       "read_depth": "full"
     }
@@ -172,6 +207,41 @@
     {
       "id": "CVE-2026-52063",
       "cvss": 5.6,
+      "epss": null,
+      "kev": false,
+      "kev_due": ""
+    },
+    {
+      "id": "CVE-2026-52074",
+      "cvss": 7.7,
+      "epss": null,
+      "kev": false,
+      "kev_due": ""
+    },
+    {
+      "id": "CVE-2026-52076",
+      "cvss": 7.0,
+      "epss": null,
+      "kev": false,
+      "kev_due": ""
+    },
+    {
+      "id": "CVE-2026-52078",
+      "cvss": 3.1,
+      "epss": null,
+      "kev": false,
+      "kev_due": ""
+    },
+    {
+      "id": "CVE-2026-52075",
+      "cvss": 4.8,
+      "epss": null,
+      "kev": false,
+      "kev_due": ""
+    },
+    {
+      "id": "CVE-2026-52079",
+      "cvss": 5.3,
       "epss": null,
       "kev": false,
       "kev_due": ""

@@ -1,0 +1,60 @@
+{
+  "job": "followup",
+  "started_at": "2027-01-02T03:38:41Z",
+  "finished_at": "2027-01-02T03:39:48Z",
+  "model": "claude-sonnet-5-6",
+  "last_followup_at": "2027-01-02T03:39:48Z",
+  "followup_note": "updated 0, unchanged 2 (HarnessRouter CVE-2026-159334, Fast DDS CVE-2026-162631), pages read 4",
+  "searches": [
+    "HarnessRouter CVE-2026-159334 default credentials Console",
+    "eProsima Fast DDS CVE-2026-162631 static discovery buffer overflow advisory"
+  ],
+  "pages_read": [
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-159334",
+      "title": "CVE Program record CVE-2026-159334",
+      "used_in": "harnessrouter-console-default-credentials-cve-2026-159334-2026-12"
+    },
+    {
+      "url": "https://dev.to/facilishz/29-harnessrouter-title-matches-need-launch-method-checks-g61",
+      "title": "DEV Community post on HarnessRouter launch methods",
+      "used_in": ""
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-162631",
+      "title": "CVE Program record CVE-2026-162631",
+      "used_in": "eprosima-fast-dds-static-discovery-overflow-cve-2026-162631-2026-12"
+    },
+    {
+      "url": "https://fast-dds.docs.eprosima.com/en/latest/notes/notes.html",
+      "title": "eProsima Fast DDS release notes (first 100,000 characters)",
+      "used_in": ""
+    }
+  ],
+  "added": [],
+  "updated": [],
+  "unchanged_checked": [
+    {
+      "id": "harnessrouter-console-default-credentials-cve-2026-159334-2026-12",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-159334"
+    },
+    {
+      "id": "eprosima-fast-dds-static-discovery-overflow-cve-2026-162631-2026-12",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-162631"
+    }
+  ],
+  "unfinished": [],
+  "skipped": [],
+  "open_leads": [
+    {
+      "title": "HarnessRouter: official image may replace the default password with a random one",
+      "url": "https://github.com/HarnessRouter/harnessrouter/issues/878",
+      "note": "A personal DEV Community post (25 December) says a correction on issue 878 states that the official image entrypoint replaces the fallback password with a random value, so the exposure is for consoles started outside that image. The issue itself was not read in this run (GitHub pages of this project answered 403 earlier), so the event was not changed.",
+      "priority": "medium"
+    }
+  ],
+  "failed_sites": [],
+  "notes": "Both CVE records still give the same affected and fixed versions as the events on file. Neither names a victim or reports exploitation in attacks; CISA's assessment in each marks exploitation as proof of concept. The story list held no lead on either. The Fast DDS release notes portion read does not mention the CVE. One story list command was first piped into q.mjs, which only printed help, and was rerun on its own. No event was changed, so validate was not needed.",
+  "worker_role": "followup",
+  "worker_model": "sonnet"
+}

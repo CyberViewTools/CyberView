@@ -1,0 +1,43 @@
+{
+  "job": "review-r1",
+  "started_at": "2027-01-02T03:38:45Z",
+  "finished_at": "2027-01-02T03:41:21Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "Electroline χάκερ Seven 57.165 πελατών λύτρα €50.000",
+    "Kraków cyberatak urząd miasta szyfrowania danych masowego niszczenia nie stwierdzono wyciek danych osobowych nie można wykluczyć CSIRT NASK komunikat",
+    "Electroline hackers \"Seven\" ransom €50,000 €35,000 57,165 customers Cyprus"
+  ],
+  "reviewed": [
+    {"id": "claim-electroline-cyprus-customer-data-ransom-2026-12", "verdict": "corrected", "note": "source not read: unreachable Greek Politis page replaced by Politis English edition; evidence quotes moved to it; company statement rechecked on Sigmalive."},
+    {"id": "krakow-city-office-cyberattack-reported-2026-12", "verdict": "flagged", "note": "source unreachable: both krakow.pl notices. Summary confirmed in added press sources; action advice reworded."}
+  ],
+  "pages_read": [
+    {"url": "https://www.sigmalive.com/news/local/1343946/kivernoepithesi-stin-electroline-prosokhi-se-minymata-phishing-kai-sms", "title": "Electroline statement, Sigmalive", "used_in": "claim-electroline-cyprus-customer-data-ransom-2026-12"},
+    {"url": "https://en.politis.com.cy/life/tech/1090875/electronics-retailer-targeted-in-alleged-cyberattack-as-hackers-demand-eur50000", "title": "Electronics Retailer Targeted in Alleged Cyberattack, Politis", "used_in": "claim-electroline-cyprus-customer-data-ransom-2026-12"},
+    {"url": "https://radiokrakow.pl/wiadomosci/krakow/aplikacja-karty-krakowskiej-znow-dziala-w-magistracie-wciaz-sa-utrudnienia/189464", "title": "Radio Kraków, card app working again", "used_in": "krakow-city-office-cyberattack-reported-2026-12"},
+    {"url": "https://radiokrakow.pl/wiadomosci/krakow/od-poniedzialku-trudniej-bedzie-zalatwic-sprawy-w-urzedzie-krakowski-magistrat-apeluje-do-mieszkancow/189395", "title": "Radio Kraków, city appeals to residents", "used_in": "krakow-city-office-cyberattack-reported-2026-12"},
+    {"url": "https://radiokrakow.pl/wiadomosci/krakow/krakowski-magistrat-przywraca-kolejne-uslugi-po-cyberataku-wazne-zmiany-od-4-stycznia/189539", "title": "Radio Kraków, more services restored", "used_in": "krakow-city-office-cyberattack-reported-2026-12"},
+    {"url": "https://natemat.pl/680995,nask-stanowczo-reaguje-po-cyberataku-w-krakowie-i-odpowiada-na-zarzut-gibaly", "title": "naTemat, NASK response", "used_in": "krakow-city-office-cyberattack-reported-2026-12"},
+    {"url": "https://cyberdefence24.pl/cyberbezpieczenstwo/cyberataki/sluzby-zwlekaly-z-pomoca-po-cyberataku-w-krakowie-nask-i-cbzc-zaprzeczaja", "title": "CyberDefence24, dispute over help", "used_in": "krakow-city-office-cyberattack-reported-2026-12"},
+    {"url": "https://lovekrakow.pl/incydent-cyberbezpieczenstwa-w-krakowskim-magistracie-czesc-miejskich-uslug-nie-dziala", "title": "LoveKraków.pl, incident at city office", "used_in": "krakow-city-office-cyberattack-reported-2026-12"},
+    {"url": "https://wiadomosci.onet.pl/krakow/incydent-cyberbezpieczenstwa-w-krakowie-zostala-poinformowana-nask/1c9vtt9", "title": "Onet, NASK informed", "used_in": "krakow-city-office-cyberattack-reported-2026-12"},
+    {"url": "https://www.rp.pl/spoleczenstwo/art45693301-krakow-mierzy-sie-ze-skutkami-cyberataku-nowy-komunikat-urzedu-miasta", "title": "Rzeczpospolita, new city statement", "used_in": "krakow-city-office-cyberattack-reported-2026-12"},
+    {"url": "https://imagazine.pl/2026/12/29/krakow-cyberatak-urzad-miasta-dane-mieszkancow/", "title": "iMagazine, city statement", "used_in": "krakow-city-office-cyberattack-reported-2026-12"},
+    {"url": "https://www.rmf24.pl/regiony/krakow/news-cyberatak-w-krakowie-urzad-miasta-zostal-odlaczony-od-intern,nIdn,1031854", "title": "RMF24, city office disconnected", "used_in": "krakow-city-office-cyberattack-reported-2026-12"}
+  ],
+  "added": [],
+  "updated": ["claim-electroline-cyprus-customer-data-ransom-2026-12", "krakow-city-office-cyberattack-reported-2026-12"],
+  "skipped": [],
+  "open_leads": [
+    {"title": "Recheck the City of Kraków notices", "url": "https://krakow.pl/aktualnosci/351169,29,komunikat,incydent_cyberbezpieczenstwa_w_urzedzie_miasta_krakowa.html", "note": "Both krakow.pl notices (351169 and 351190) reset the connection on every try; event stays flagged until they load.", "priority": 2}
+  ],
+  "failed_sites": [
+    "krakow.pl (connection reset)",
+    "www.politis.com.cy Greek article (HTTP 500)",
+    "secnews.gr (HTTP 403, not retried)",
+    "bankier.pl (HTTP 403, not retried)",
+    "Onet second article (wiadomosci.onet.pl .../kze4yqj) was not opened in this run"
+  ],
+  "notes": "The worker guard refused two commands that began with 'cd'; the same node scripts were then run without it from the repository root. Retries of krakow.pl were spread over later turns, without timed 60 s and 120 s waits because workers cannot sleep. WebFetch returns short quotations and summaries, not full page text."
+}

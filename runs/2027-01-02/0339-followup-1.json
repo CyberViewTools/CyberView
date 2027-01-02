@@ -1,0 +1,55 @@
+{
+  "job": "followup",
+  "started_at": "2027-01-02T03:36:00Z",
+  "finished_at": "2027-01-02T03:39:29Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "Zbtlink CVE-2026-155818 exploited router firmware update",
+    "Livewire GHSA-cj62-77f8-5j8p exploitation attacks observed CVE January 2027"
+  ],
+  "pages_read": [
+    {
+      "url": "https://www.vulncheck.com/advisories/zbtlink-wg3526-and-z8103ax-webapi-set-wifi-client-unauthenticated-command-injection",
+      "title": "VulnCheck advisory: Zbtlink set_wifi_client command injection",
+      "used_in": "zbtlink-wg3526-z8103ax-cve-2026-155818-command-injection-2026-12"
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/laravel-livewire-patches-critical-flaw.html",
+      "title": "The Hacker News: Laravel Livewire patches critical flaw",
+      "used_in": "livewire-paginated-components-rce-ghsa-cj62-77f8-5j8p-2026-12"
+    },
+    {
+      "url": "https://phoenix.security/livewire-rce-ghsa-cj62-77f8-5j8p/",
+      "title": "Phoenix Security: Livewire RCE GHSA-cj62-77f8-5j8p",
+      "used_in": "livewire-paginated-components-rce-ghsa-cj62-77f8-5j8p-2026-12"
+    }
+  ],
+  "added": [],
+  "updated": [],
+  "unchanged_checked": [
+    {
+      "id": "zbtlink-wg3526-z8103ax-cve-2026-155818-command-injection-2026-12",
+      "url": "https://www.vulncheck.com/advisories/zbtlink-wg3526-and-z8103ax-webapi-set-wifi-client-unauthenticated-command-injection"
+    },
+    {
+      "id": "livewire-paginated-components-rce-ghsa-cj62-77f8-5j8p-2026-12",
+      "url": "https://phoenix.security/livewire-rce-ghsa-cj62-77f8-5j8p/"
+    }
+  ],
+  "unfinished": [],
+  "skipped": [],
+  "open_leads": [
+    {
+      "title": "Livewire GitHub advisory GHSA-cj62-77f8-5j8p not read",
+      "url": "https://github.com/livewire/livewire/security/advisories/GHSA-cj62-77f8-5j8p",
+      "note": "Answered HTTP 403 in this run; not retried or worked around.",
+      "priority": "low"
+    }
+  ],
+  "failed_sites": [
+    "github.com (403 on the Livewire advisory page)"
+  ],
+  "notes": "No change to either event. VulnCheck's advisory lists no fix and still reports exploitation attempts seen by Sekoia since late November; it also says the flaw is in VulnCheck KEV (no CISA KEV entry on file). A search summary citing cvefeed.io gave the affected versions as fixed versions, which the VulnCheck advisory does not support, so it was not used. Phoenix Security shows no update after 30 December. Worker guard refused one command (a pipe into node -e after fuse.mjs list); it was a slip, and the list was then run on its own without the pipe. The stories list had nothing on either event.",
+  "worker_role": "followup-deep",
+  "worker_model": "sonnet"
+}

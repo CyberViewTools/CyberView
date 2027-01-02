@@ -1,0 +1,44 @@
+{
+  "id": "schedmd-slurm-security-release-15-issues-2026-12",
+  "date": "2026-12-29",
+  "duplicate_of": "schedmd-slurm-15-security-issues-cve-2026-147771-2026-12",
+  "date_note": "SchedMD's announcement on its slurm-announce list is dated 29 December 2026.",
+  "category": "vuln",
+  "title": "SchedMD fixes 15 security issues in Slurm that could let users escalate permissions in a cluster",
+  "summary": "SchedMD released Slurm 26.11.2, 26.05.7, 25.11.10 and 25.05.10 to fix 15 security issues that it says could be used to escalate permissions within a cluster or gain access to the slurmctld host. The changelog includes SQL injection fixes in slurmdbd. SchedMD says no mitigations are available. Debian's tracker listed its bookworm and trixie packages as vulnerable to CVE-2026-147765 and CVE-2026-147770 on 2 January.",
+  "plain": "SchedMD, which makes the Slurm software for running computing clusters, says it has fixed 15 security issues that could let someone gain more permissions than they should have.",
+  "exec": "SchedMD says there are no mitigations, so organizations running Slurm clusters need the updated releases.",
+  "action": "SchedMD says sites using slurmdbd, MailProg or oci.conf should update, and that slurmctld, slurmdbd and slurmd must be restarted to fully apply the fix.",
+  "org": "SchedMD",
+  "country": "United States",
+  "location": "Lehi, Utah",
+  "lat": 40.3916,
+  "lng": -111.8508,
+  "pin_type": "hq",
+  "geo_basis": "SchedMD's headquarters in Lehi, Utah, from a web search of public company descriptions; the advisory gives no location.",
+  "severity": 2,
+  "status": "confirmed",
+  "attack": ["unknown"],
+  "tags": [],
+  "products": ["Slurm"],
+  "cves": ["CVE-2026-137130", "CVE-2026-137132", "CVE-2026-137133", "CVE-2026-137134", "CVE-2026-142530", "CVE-2026-142536", "CVE-2026-142537", "CVE-2026-142538", "CVE-2026-142539", "CVE-2026-147765", "CVE-2026-147766", "CVE-2026-147767", "CVE-2026-147769", "CVE-2026-147770", "CVE-2026-147771"],
+  "sectors": {"values": ["cross-sector"], "basis": "inferred"},
+  "surface": {"value": "endpoint", "basis": "inferred"},
+  "validation": {
+    "state": "corroborated",
+    "checked_at": "2027-01-02T11:54:23Z",
+    "note": "Primary source: SchedMD's own announcement and 26.11 changelog. Debian's security tracker lists the slurm-wlm packages for two of the CVEs. Searches found no independent news report."
+  },
+  "source_tier": "primary",
+  "sources": [
+    {"name": "SchedMD (slurm-announce)", "url": "https://lists.schedmd.com/mailman3/hyperkitty/list/slurm-announce@lists.schedmd.com/thread/RVM2FF3EMAW2LR46NYNJ6J5H6IX4HJHX/", "published": "2026-12-29", "read_depth": "full"},
+    {"name": "SchedMD changelog (Slurm 26.11)", "url": "https://raw.githubusercontent.com/SchedMD/slurm/slurm-26.11/CHANGELOG/slurm-26.11.md", "read_depth": "full"},
+    {"name": "Debian Security Tracker (CVE-2026-147765)", "url": "https://security-tracker.debian.org/tracker/CVE-2026-147765", "read_depth": "full"},
+    {"name": "Debian Security Tracker (CVE-2026-147770)", "url": "https://security-tracker.debian.org/tracker/CVE-2026-147770", "read_depth": "full"}
+  ],
+  "evidence": [
+    {"url": "https://lists.schedmd.com/mailman3/hyperkitty/list/slurm-announce@lists.schedmd.com/thread/RVM2FF3EMAW2LR46NYNJ6J5H6IX4HJHX/", "quote": "There are 15 issues aggregated here."}
+  ],
+  "first_seen": "2027-01-02T11:54:23Z",
+  "updated_at": "2027-01-02T11:54:23Z"
+}

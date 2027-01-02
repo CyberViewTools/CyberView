@@ -1,0 +1,74 @@
+{
+  "job": "sweep-r2",
+  "started_at": "2027-01-02T04:38:57Z",
+  "finished_at": "2027-01-02T04:40:22Z",
+  "model": "claude-sonnet-5-6",
+  "searches": [
+    "OneDev 18.0.0 CVE-2026-163996 settings maintenance mode denial of service advisory VulnCheck",
+    "Scrapy CVE-2026-163997 robots.txt redirect denial of service advisory fixed version"
+  ],
+  "pages_read": [
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-163997",
+      "title": "CVE Program record CVE-2026-163997",
+      "used_in": "skip decision"
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-163996",
+      "title": "CVE Program record CVE-2026-163996",
+      "used_in": "skip decision"
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-163810",
+      "title": "CVE Program record CVE-2026-163810",
+      "used_in": "skip decision"
+    },
+    {
+      "url": "https://www.vulncheck.com/advisories/CVE-2026-163997",
+      "title": "VulnCheck advisory CVE-2026-163997",
+      "used_in": "skip decision"
+    },
+    {
+      "url": "https://code.onedev.io/onedev/server/~issues/3344",
+      "title": "OD-3344 Non-administrators can stop the server through system settings validation",
+      "used_in": "skip decision"
+    },
+    {
+      "url": "https://docs.scrapy.org/en/latest/news.html",
+      "title": "Scrapy release notes (first 100,000 characters)",
+      "used_in": "skip decision"
+    },
+    {
+      "url": "https://pypi.org/pypi/Scrapy/json",
+      "title": "PyPI Scrapy release data",
+      "used_in": "skip decision"
+    }
+  ],
+  "added": [],
+  "updated": [],
+  "skipped": [
+    {
+      "title": "CVE-2026-163997: Scrapy 2.20.0 denial of service via redirected robots.txt",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-163997",
+      "reason": "Older than the map window: the record gives datePublic 2026-11-13, although it was published on 2027-01-02."
+    },
+    {
+      "title": "CVE-2026-163996: OneDev denial of service via system settings validation",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-163996",
+      "reason": "Below the bar for a new CVE: medium-severity denial of service needing a signed-in user; no exploitation, public exploit code or urgent notice found on the pages read, and wide use not shown. Fixed in 18.0.0 according to the linked issue and record."
+    },
+    {
+      "title": "CVE-2026-163810: deic-dk importer file inclusion",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-163810",
+      "reason": "Niche app with no meaningful defender audience: the record says an exploit is public, but also that the only known service running these apps has been retired and the apps will be retired soon."
+    }
+  ],
+  "open_leads": [],
+  "failed_sites": [
+    "https://www.vulncheck.com/advisories/scrapy-2-20-0-denial-of-service-via-redirected-robots-txt-in-robotstxtmiddleware (404, guessed address; the record's own reference loaded)",
+    "https://github.com/scrapy/scrapy/releases (403; not retried)"
+  ],
+  "notes": "All 3 assigned stories closed without an event. Checked with build.mjs --check: passed (7817 events); its warnings are on files this worker did not write.",
+  "worker_role": "researcher-deep",
+  "worker_model": "sonnet"
+}
